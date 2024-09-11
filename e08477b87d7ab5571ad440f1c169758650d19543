@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bb0cc24_82fd5d1b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-11T07:31:33Z",
+      "side": 1,
+      "message": "What\u0027s the benefit or tradeoff? Is there a tracking bug?",
+      "revId": "e08477b87d7ab5571ad440f1c169758650d19543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10f9c679_54ab077a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-11T07:31:33Z",
+      "side": 1,
+      "message": "Nico ptal",
+      "revId": "e08477b87d7ab5571ad440f1c169758650d19543",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
