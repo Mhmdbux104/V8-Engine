@@ -1253,14 +1253,19 @@ void Heap::GarbageCollectionEpilogueInSafepoint(GarbageCollector collector) {
     resize_new_space_mode_ = ResizeNewSpaceMode::kNone;
 
     semi_space_new_space->MakeAllPagesInFromSpaceIterable();
+  }
 
-    // Discard pooled pages for scavenger if needed.
-    if (ShouldReduceMemory()) {
-      memory_allocator_->pool()->ReleasePooledChunks();
+  // Young generatin GCs only run with memory reducing flags during interleaved
+  // GCs.
+  DCHECK_IMPLIES(
+      v8_flags.separate_gc_phases && IsYoungGenerationCollector(collector),
+      !ShouldReduceMemory());
+  // Discard memory if the GC was requested to reduce memory.
+  if (ShouldReduceMemory()) {
+    memory_allocator_->pool()->ReleasePooledChunks();
 #if V8_ENABLE_WEBASSEMBLY
-      isolate_->stack_pool().ReleaseFinishedStacks();
+    isolate_->stack_pool().ReleaseFinishedStacks();
 #endif
-    }
   }
 
   // Remove CollectionRequested flag from main thread state, as the collection
