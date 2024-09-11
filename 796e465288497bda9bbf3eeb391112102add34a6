@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5a8937c_ee760450",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-09-11T10:36:12Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "796e465288497bda9bbf3eeb391112102add34a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e6c57f_ad48a5c7",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-09-11T10:36:12Z",
+      "side": 1,
+      "message": "Everything from here to line 408 is guarded by `!v8_flags.black_allocated_pages` but we have 3 separate blocks. Can you merge them?",
+      "range": {
+        "startLine": 395,
+        "startChar": 6,
+        "endLine": 395,
+        "endChar": 37
+      },
+      "revId": "796e465288497bda9bbf3eeb391112102add34a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7ce93f1_74a4a7d7",
@@ -82,6 +122,29 @@
         "startChar": 10,
         "endLine": 5830,
         "endChar": 11
+      },
+      "revId": "796e465288497bda9bbf3eeb391112102add34a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b029147_d64086de",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 42
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-09-11T10:36:12Z",
+      "side": 1,
+      "message": "Stale comment?",
+      "range": {
+        "startLine": 74,
+        "startChar": 16,
+        "endLine": 74,
+        "endChar": 61
       },
       "revId": "796e465288497bda9bbf3eeb391112102add34a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
