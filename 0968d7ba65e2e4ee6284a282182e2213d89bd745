@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd91dbd3_1f6671d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-11T07:38:32Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "0968d7ba65e2e4ee6284a282182e2213d89bd745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32bd90fe_30f8eba5",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-11T07:38:32Z",
+      "side": 1,
+      "message": "Alternatively we could also just check for GC \u003d\u003d MC here and avoid the DCHECK and just switch to what makes actual sense here.",
+      "range": {
+        "startLine": 1260,
+        "startChar": 2,
+        "endLine": 1260,
+        "endChar": 16
+      },
+      "revId": "0968d7ba65e2e4ee6284a282182e2213d89bd745",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
