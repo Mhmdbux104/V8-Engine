@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f1e10b5_c78f6401",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-09-11T14:30:57Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "a48c3a6f80d40dc256e7f9e3da17bcd6a1d5a46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2883161_735b2ced",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1954,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-09-11T14:30:57Z",
+      "side": 1,
+      "message": "Everywhere else, the shared EPT is guarded by V8_COMPRESS_POINTERS.",
+      "range": {
+        "startLine": 1954,
+        "startChar": 7,
+        "endLine": 1954,
+        "endChar": 27
+      },
+      "revId": "a48c3a6f80d40dc256e7f9e3da17bcd6a1d5a46b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
