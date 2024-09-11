@@ -422,6 +422,8 @@ void ReplaceWrapper(Isolate* isolate, Handle<WasmInstanceObject> instance,
           .ToHandleChecked();
   Handle<JSFunction> exported_function =
       WasmInternalFunction::GetOrCreateExternal(internal);
+  if (exported_function->shared()->HasWasmJSFunctionData()) return;
+  CHECK(exported_function->shared()->HasWasmExportedFunctionData());
   exported_function->set_code(*wrapper_code);
   Tagged<WasmExportedFunctionData> function_data =
       exported_function->shared()->wasm_exported_function_data();
