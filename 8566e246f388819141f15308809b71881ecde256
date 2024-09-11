@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b610499c_46dc9628",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-11T15:23:50Z",
+      "side": 1,
+      "message": "needed",
+      "range": {
+        "startLine": 11,
+        "startChar": 54,
+        "endLine": 11,
+        "endChar": 63
+      },
+      "revId": "8566e246f388819141f15308809b71881ecde256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4e017b6_6facd682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-11T15:23:50Z",
+      "side": 1,
+      "message": "Thibaud: I guess we can remove support here? There won\u0027t be any other users apart from shared-everything, so if you don\u0027t expect to need the unshared-\u003etrusted shared \"soon\" we should probably remove the support for now to keep things as simple as possible.",
+      "revId": "8566e246f388819141f15308809b71881ecde256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e04b049e_5e041dc3",
+        "filename": "src/heap/marking-barrier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-11T15:23:50Z",
+      "side": 1,
+      "message": "Lets make this a `CHECK()` here so that we immediately know when this changes.",
+      "range": {
+        "startLine": 70,
+        "startChar": 6,
+        "endLine": 70,
+        "endChar": 12
+      },
+      "revId": "8566e246f388819141f15308809b71881ecde256",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
