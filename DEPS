@@ -60,7 +60,7 @@ vars = {
   'checkout_fuchsia_no_hooks': False,
 
   # reclient CIPD package version
-  'reclient_version': 're_client_version:0.159.2.996d35d3-gomaip',
+  'reclient_version': 're_client_version:0.163.0.d27158ab-gomaip',
 
   # Fetch configuration files required for the 'use_remoteexec' gn arg
   'download_remoteexec_cfg': False,
@@ -129,9 +129,9 @@ vars = {
 
 deps = {
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '773dce11eff766c2ba97006a15bf40e9f2f5bc08',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'c08e101374b957f148b4cbf2200a2dcdd37ca957',
   'buildtools':
-    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '6a71c9b405a84a5fa0081f062ad700e666cda838',
+    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '34a8595e7595985d1b5ca6b6fb14a4a0ddd3b952',
   'buildtools/linux64': {
     'packages': [
       {
@@ -235,11 +235,11 @@ deps = {
     'condition': "checkout_centipede_deps",
   },
   'third_party/boringssl/src': {
-    'url': Var('boringssl_url') + '/boringssl.git' + '@' +  'f10c1dc37174843c504a80e94c252e35b7b1eb61',
+    'url': Var('boringssl_url') + '/boringssl.git' + '@' +  '40ec347196a939bd4fd1f801df896b2f4e2205dc',
     'condition': "checkout_centipede_deps",
   },
   'third_party/catapult': {
-    'url': Var('chromium_url') + '/catapult.git' + '@' + '39de890708247c0b53588fb927f1ecfd9884b83d',
+    'url': Var('chromium_url') + '/catapult.git' + '@' + 'c46e0e5bd633c5329040345a87aace0b2a0de1b3',
     'condition': 'checkout_android',
   },
   'third_party/clang-format/script':
@@ -253,7 +253,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '46f5de67e137de4101c1337dd9b95252d14523e9',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '61fad561d63c63a9ac8a76f4864cce113db78f32',
   'third_party/fp16/src':
     Var('chromium_url') + '/external/github.com/Maratyszcza/FP16.git' + '@' + '0a92994d729ff76a58f692d3028ca1b64b145d91',
   'third_party/fast_float/src':
@@ -305,7 +305,7 @@ deps = {
   'third_party/jsoncpp/source':
     Var('chromium_url') + '/external/github.com/open-source-parsers/jsoncpp.git'+ '@' + '42e892d96e47b1f6e29844cc705e148ec4856448',
   'third_party/libc++/src':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + '9be1056e883d3fe5cd6666ac69702a6c5e9a39df',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + '6ae6f38d10eda881c16d91932348fc6d4ee98332',
   'third_party/libc++abi/src':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxxabi.git' + '@' + '11b62edaf245bb83bc259c37f269446cb34ef01e',
   'third_party/libunwind/src':
@@ -493,7 +493,7 @@ deps = {
   'third_party/zlib':
     Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + 'd3aea2341cdeaf7e717bc257a59aa7a9407d318a',
   'tools/clang':
-    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '25c90d0f7051c7ac7641717147a23e30216386b0',
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '0a60bc45518d028c9564b9aa8d1e49762f17222c',
   'tools/luci-go': {
       'packages': [
         {
