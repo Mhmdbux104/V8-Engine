@@ -16,6 +16,92 @@
       "message": "ptal",
       "revId": "ccd67031e46986bb862c31b53e581ebcc1b62579",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4708f829_33a1144c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-11T13:03:11Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "ccd67031e46986bb862c31b53e581ebcc1b62579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acd6dea9_0df57e00",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-11T13:03:11Z",
+      "side": 1,
+      "message": "in?",
+      "range": {
+        "startLine": 631,
+        "startChar": 59,
+        "endLine": 631,
+        "endChar": 61
+      },
+      "revId": "ccd67031e46986bb862c31b53e581ebcc1b62579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e42d32c6_87e7b4c7",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 646,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-11T13:03:11Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 646,
+        "startChar": 59,
+        "endLine": 646,
+        "endChar": 61
+      },
+      "revId": "ccd67031e46986bb862c31b53e581ebcc1b62579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20952c6b_571c0492",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2739,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-11T13:03:11Z",
+      "side": 1,
+      "message": "Typo: computed.",
+      "range": {
+        "startLine": 2739,
+        "startChar": 62,
+        "endLine": 2739,
+        "endChar": 70
+      },
+      "revId": "ccd67031e46986bb862c31b53e581ebcc1b62579",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
