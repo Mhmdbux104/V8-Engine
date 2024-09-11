@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b72458dd_fcf43f67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-11T08:53:47Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "6736079cb087cd2a1ba4da0b15f326d0b41502a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e151a933_f53ffdfd",
+        "filename": "src/codegen/arm/assembler-arm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-11T08:53:47Z",
+      "side": 1,
+      "message": "nit: what\u0027s the point of that?",
+      "range": {
+        "startLine": 592,
+        "startChar": 1,
+        "endLine": 592,
+        "endChar": 53
+      },
+      "revId": "6736079cb087cd2a1ba4da0b15f326d0b41502a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
