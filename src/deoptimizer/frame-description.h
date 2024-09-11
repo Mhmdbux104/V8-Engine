@@ -170,7 +170,11 @@ class FrameDescription {
     constant_pool_ = constant_pool;
   }
 
+  bool HasCallerPc() const { return caller_pc_ != kZapUint32; }
+  intptr_t GetCallerPc() const { return caller_pc_; }
+
   void SetContinuation(intptr_t pc) { continuation_ = pc; }
+  intptr_t GetContinuation() const { return continuation_; }
 
   // Argument count, including receiver.
   int parameter_count() { return parameter_count_; }
@@ -211,6 +215,7 @@ class FrameDescription {
         pc_(kZapUint32),
         fp_(kZapUint32),
         constant_pool_(kZapUint32),
+        caller_pc_(kZapUint32),
         isolate_(isolate) {
     USE(isolate_);
     // Zap all the registers.
@@ -254,6 +259,7 @@ class FrameDescription {
   intptr_t pc_;
   intptr_t fp_;
   intptr_t constant_pool_;
+  intptr_t caller_pc_;
 
   Isolate* isolate_;
 

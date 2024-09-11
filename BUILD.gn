@@ -2900,7 +2900,7 @@ v8_source_set("v8_snapshot") {
   public = []
 
   sources = [ "src/init/setup-isolate-deserialize.cc" ]
-  if (v8_control_flow_integrity) {
+  if (v8_control_flow_integrity || v8_enable_cet_shadow_stack) {
     sources += [ "src/deoptimizer/deoptimizer-cfi-builtins.cc" ]
   }
   if (emit_builtins_as_inline_asm) {
@@ -7309,7 +7309,7 @@ if (current_toolchain == v8_snapshot_toolchain) {
       "src/snapshot/static-roots-gen.h",
     ]
 
-    if (v8_control_flow_integrity) {
+    if (v8_control_flow_integrity || v8_enable_cet_shadow_stack) {
       sources += [ "src/deoptimizer/deoptimizer-cfi-empty.cc" ]
     }
 
