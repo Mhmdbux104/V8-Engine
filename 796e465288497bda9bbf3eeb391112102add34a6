@@ -220,6 +220,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eeeb2ae9_ad741330",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 1995,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-12T19:36:30Z",
+      "side": 1,
+      "message": "They are very same in that we bail out marking an object in the shared heap if the page is allocated (see the call `collector-\u003eMarkRootObject()` right below the bail out checks), except for remembered sets we aslo return a value when bailing out.\n\nWe could use either the explicit `InBlackAllocatedPage()` (like now) or `ShouldMarkObject()`, which does some more checks, e.g. read-only, in-writeable-shared-space (which is already checked above). I\u0027m only advocating for consistency.",
+      "parentUuid": "923e3495_b79d97b1",
+      "range": {
+        "startLine": 1995,
+        "startChar": 15,
+        "endLine": 1995,
+        "endChar": 35
+      },
+      "revId": "796e465288497bda9bbf3eeb391112102add34a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96155fcd_4b9accb7",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 42
