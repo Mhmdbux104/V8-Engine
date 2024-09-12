@@ -22,6 +22,30 @@
       },
       "revId": "06847fbbd446aa9d8b48d9d98cb3608ccac605c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "208a5ec7_a16b33ed",
+        "filename": "src/wasm/wasm-constants.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-09-12T14:22:54Z",
+      "side": 1,
+      "message": "As comment says F16 is a packed type. It is used only as a lane type for SIMD values, but we still need it to describe semantic of operations in the spec.",
+      "parentUuid": "a19b7744_74b31dc2",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 10
+      },
+      "revId": "06847fbbd446aa9d8b48d9d98cb3608ccac605c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
