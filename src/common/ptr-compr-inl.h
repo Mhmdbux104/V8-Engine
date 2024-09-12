@@ -27,7 +27,7 @@ constexpr Address kPtrComprCageBaseMask = ~(kPtrComprCageBaseAlignment - 1);
 
 // static
 template <typename Cage>
-Address V8HeapCompressionSchemeImpl<Cage>::GetPtrComprCageBaseAddress(
+constexpr Address V8HeapCompressionSchemeImpl<Cage>::GetPtrComprCageBaseAddress(
     Address on_heap_addr) {
   return RoundDown<kPtrComprCageBaseAlignment>(on_heap_addr);
 }
@@ -273,7 +273,7 @@ V8_INLINE PtrComprCageBase GetPtrComprCageBase() {
 
 // static
 template <typename Cage>
-Address V8HeapCompressionSchemeImpl<Cage>::GetPtrComprCageBaseAddress(
+constexpr Address V8HeapCompressionSchemeImpl<Cage>::GetPtrComprCageBaseAddress(
     Address on_heap_addr) {
   UNREACHABLE();
 }

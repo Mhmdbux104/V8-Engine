@@ -18,7 +18,8 @@ class IsolateGroup;
 template <typename Cage>
 class V8HeapCompressionSchemeImpl {
  public:
-  V8_INLINE static Address GetPtrComprCageBaseAddress(Address on_heap_addr);
+  V8_INLINE static constexpr Address GetPtrComprCageBaseAddress(
+      Address on_heap_addr);
 
   V8_INLINE static Address GetPtrComprCageBaseAddress(
       PtrComprCageBase cage_base);
