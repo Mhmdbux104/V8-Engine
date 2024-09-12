@@ -250,6 +250,11 @@ void FreeListManyCached::Reset() {
   FreeListMany::Reset();
 }
 
+void FreeListManyCached::ResetForNonBlackAllocatedPages() {
+  ResetCache();
+  FreeListMany::ResetForNonBlackAllocatedPages();
+}
+
 bool FreeListManyCached::AddCategory(FreeListCategory* category) {
   bool was_added = FreeList::AddCategory(category);
 
@@ -433,6 +438,24 @@ Tagged<FreeSpace> FreeListManyCachedOrigin::Allocate(size_t size_in_bytes,
 void FreeList::Reset() {
   ForAllFreeListCategories(
       [this](FreeListCategory* category) { category->Reset(this); });
+  for (int i = kFirstCategory; i < number_of_categories_; i++) {
+    categories_[i] = nullptr;
+  }
+  wasted_bytes_ = 0;
+  available_ = 0;
+}
+
+void FreeList::ResetForNonBlackAllocatedPages() {
+  DCHECK(v8_flags.black_allocated_pages);
+  ForAllFreeListCategories([this](FreeListCategory* category) {
+    if (!category->is_empty()) {
+      auto* chunk = MemoryChunk::FromHeapObject(category->top());
+      if (chunk->IsFlagSet(MemoryChunk::BLACK_ALLOCATED)) {
+        return;
+      }
+    }
+    category->Reset(this);
+  });
   for (int i = kFirstCategory; i < number_of_categories_; i++) {
     categories_[i] = nullptr;
   }
