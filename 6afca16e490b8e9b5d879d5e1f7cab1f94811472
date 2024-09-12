@@ -16,6 +16,64 @@
       "message": "PTAL",
       "revId": "6afca16e490b8e9b5d879d5e1f7cab1f94811472",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f1c933_777a4d0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-12T16:20:30Z",
+      "side": 1,
+      "message": "I don\u0027t understand the test failure on `v8_linux64_no_pointer_compression`, how does this CL break some f64 spec test?\n\nI also have some basic questions, since I\u0027m out of my depth with fast API calls and what checks/conversions have to happen on the boundary exactly.",
+      "parentUuid": "b0984a7d_e2315ad4",
+      "revId": "6afca16e490b8e9b5d879d5e1f7cab1f94811472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d50df5fc_6aa11248",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-12T16:20:30Z",
+      "side": 1,
+      "message": "I am not yet familiar with fast API calls and the various string representations in V8, so let me make sure I understand correctly: `CTypeInfo::Type::kSeqOneByteString` is our representation of a `char*` in a C++ function that we want to call via fast API calls, i.e., a string stored sequentially in memory, consisting only of non-multibyte characters? Is it guaranteed that all characters are ASCII, i.e., the MSbit is never set? If not, what is the encoding?",
+      "revId": "6afca16e490b8e9b5d879d5e1f7cab1f94811472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "945bec2f_58fcda5f",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-12T16:20:30Z",
+      "side": 1,
+      "message": "Where do we need this runtime type check? I think I\u0027m missing some background knowledge here, sorry about the basic questions. How would a C function taking a `char*` be typed in WebAssembly? There is no string type, right, so just `externref`?",
+      "range": {
+        "startLine": 175,
+        "startChar": 7,
+        "endLine": 175,
+        "endChar": 26
+      },
+      "revId": "6afca16e490b8e9b5d879d5e1f7cab1f94811472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
