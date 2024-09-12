@@ -498,19 +498,25 @@ DEFINE_CHECK_OP_IMPL(GT, > )
 #define DCHECK_BOUNDS(index, limit) \
   DCHECK_LT(v8::base::ToUnsigned(index), v8::base::ToUnsigned(limit))
 #else
-#define DCHECK(condition)      ((void) 0)
-#define DCHECK_WITH_LOC(condition, location) ((void)0)
-#define DCHECK_WITH_MSG_AND_LOC(condition, message, location) ((void)0)
-#define DCHECK_EQ(v1, v2)      ((void) 0)
-#define DCHECK_NE(v1, v2)      ((void) 0)
-#define DCHECK_GT(v1, v2)      ((void) 0)
-#define DCHECK_GE(v1, v2)      ((void) 0)
-#define DCHECK_LT(v1, v2)      ((void) 0)
-#define DCHECK_LE(v1, v2)      ((void) 0)
-#define DCHECK_NULL(val)       ((void) 0)
-#define DCHECK_NOT_NULL(val)   ((void) 0)
-#define DCHECK_IMPLIES(v1, v2) ((void) 0)
-#define DCHECK_BOUNDS(index, limit) ((void)0)
+#define DCHECK(condition)      \
+  do {                         \
+    if (!(condition)) {        \
+      __builtin_unreachable(); \
+    }                          \
+  } while (false)
+#define DCHECK_WITH_LOC(condition, location) DCHECK(condition)
+#define DCHECK_WITH_MSG_AND_LOC(condition, message, location) DCHECK(condition)
+#define DCHECK_EQ(v1, v2) DCHECK(v1 == v2)
+#define DCHECK_NE(v1, v2) DCHECK(v1 != v2)
+#define DCHECK_GT(v1, v2) DCHECK(v1 > v2)
+#define DCHECK_GE(v1, v2) DCHECK(v1 >= v2)
+#define DCHECK_LT(v1, v2) DCHECK(v1 < v2)
+#define DCHECK_LE(v1, v2) DCHECK(v1 <= v2)
+#define DCHECK_NULL(val) DCHECK(val == nullptr)
+#define DCHECK_NOT_NULL(val) DCHECK(val != nullptr)
+#define DCHECK_IMPLIES(v1, v2) DCHECK(!v1 || v2)
+#define DCHECK_BOUNDS(index, limit) \
+  DCHECK(v8::base::ToUnsigned(index) < v8::base::ToUnsigned(limit))
 #endif
 
 #endif  // V8_BASE_LOGGING_H_
