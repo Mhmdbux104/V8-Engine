@@ -244,6 +244,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f7437a3e_b4b99f00",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 1995,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-12T20:47:50Z",
+      "side": 1,
+      "message": "I think everything that ends up marking an object should use `ShouldMarkObject()`. I still have my CL that returns different marking worklists depending on the object state. Arguably, these objects here are not in new space so they should never be on-hold.\n\nFor consistency, we should probably still use the same method and DCHECK that we receive the right worklist.",
+      "parentUuid": "eeeb2ae9_ad741330",
+      "range": {
+        "startLine": 1995,
+        "startChar": 15,
+        "endLine": 1995,
+        "endChar": 35
+      },
+      "revId": "796e465288497bda9bbf3eeb391112102add34a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96155fcd_4b9accb7",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 42
