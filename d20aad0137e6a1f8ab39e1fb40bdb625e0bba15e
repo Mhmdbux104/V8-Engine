@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0579de57_714d2196",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2024-09-12T14:57:06Z",
+      "side": 1,
+      "message": "Thanks for the note Igor, I\u0027ve uploaded patchset 2 with the previous reverted CL and patchest 3 with the final, fixed version.",
+      "revId": "d20aad0137e6a1f8ab39e1fb40bdb625e0bba15e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
