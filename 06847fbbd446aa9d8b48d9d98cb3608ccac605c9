@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a19b7744_74b31dc2",
+        "filename": "src/wasm/wasm-constants.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-12T10:50:03Z",
+      "side": 1,
+      "message": "I stumbled upon the existence of an `F16` value type in wasm.\nWhere is this defined?\nLooking at https://github.com/WebAssembly/half-precision/blob/main/proposals/half-precision/Overview.md I can\u0027t find any indication that there would be any `f16` value, it just adds SIMD instructions?\n\nIf this is outdated, can we get rid of this and the `wasm::ValueType::kF16`?",
+      "range": {
+        "startLine": 36,
+        "startChar": 2,
+        "endLine": 36,
+        "endChar": 10
+      },
+      "revId": "06847fbbd446aa9d8b48d9d98cb3608ccac605c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
