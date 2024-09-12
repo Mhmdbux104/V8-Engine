@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a42b2be_3d18e10e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2024-09-12T14:03:29Z",
+      "side": 1,
+      "message": "Sigh, I\u0027ve forgot to add V8_EXPORT_PRIVATE and use proper if guard for the no pointer compression configuration, now it is fixed.",
+      "revId": "42eb68cead3d069c81d652f6cb3bc7e41c23a3d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
