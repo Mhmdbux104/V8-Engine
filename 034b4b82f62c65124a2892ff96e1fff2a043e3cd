@@ -33,6 +33,24 @@
       "message": "I don\u0027t think this should be necessary for gardening, given that gardeners have the ability to use Owners-Override. For the particular error that Francis ran into, I filed https://crbug.com/365594096 (since I saw the same error last week and was surprised).\n\nI\u0027d still be up for +1ing this if Francis thinks this ownership would be useful; Francis, WDYT?",
       "revId": "034b4b82f62c65124a2892ff96e1fff2a043e3cd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b82de98_e213158b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115851
+      },
+      "writtenOn": "2024-09-12T21:39:18Z",
+      "side": 1,
+      "message": "Chatted with Francis offline and he affirmed, so approving.",
+      "parentUuid": "c8a30dfb_32f4246a",
+      "revId": "034b4b82f62c65124a2892ff96e1fff2a043e3cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
