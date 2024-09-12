@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "790bd896_bf6def67",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 981,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-12T12:28:14Z",
+      "side": 0,
+      "message": "This check is no longer necessary after your CL.",
+      "revId": "198db8e5fbc7d9719e53baf025aeadf0a8b5a441",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
