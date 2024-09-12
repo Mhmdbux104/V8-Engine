@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "087d9eae_944a1d01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-09-12T15:00:36Z",
+      "side": 1,
+      "message": "dlehmann: I need two CR+1s as a non-committer, are you willing to be the second given Leszek\u0027s signoff?",
+      "revId": "0f8eb367d9c3009f70c990736a15d54ad09a4561",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
