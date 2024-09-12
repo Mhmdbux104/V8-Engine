@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "493b6aad_829abad3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-09-12T11:40:10Z",
+      "side": 1,
+      "message": "sorry, meant to link to https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux%20-%20shared%20-%20builder/17727/overview",
+      "revId": "3f5ad2994c668157aff615eaeb38cdfe3cbf2a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
