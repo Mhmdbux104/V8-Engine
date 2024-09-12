@@ -34,6 +34,24 @@
       "parentUuid": "97722ce7_b9776328",
       "revId": "7732de6cdcce73745bafc5f160210965ce531f6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d49d4d0_0d71bf5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3562289
+      },
+      "writtenOn": "2024-09-12T02:31:35Z",
+      "side": 1,
+      "message": "thibaudm@: Thank you for checking it. Then, let me abandon this CL and mark the `LTS-NotApplicable-120` label to the bug.",
+      "parentUuid": "f45d9620_f9dda855",
+      "revId": "7732de6cdcce73745bafc5f160210965ce531f6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
