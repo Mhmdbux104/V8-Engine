@@ -520,6 +520,8 @@ constexpr int kTaggedSizeLog2 = 2;
 using Tagged_t = uint32_t;
 using AtomicTagged_t = base::Atomic32;
 
+constexpr Tagged_t kNullTagged = static_cast<uint32_t>(0U);
+
 #else
 
 constexpr int kTaggedSize = kSystemPointerSize;
@@ -529,6 +531,8 @@ constexpr int kTaggedSizeLog2 = kSystemPointerSizeLog2;
 // on V8 heap.
 using Tagged_t = Address;
 using AtomicTagged_t = base::AtomicWord;
+
+constexpr Tagged_t kNullTagged = kNullAddress;
 
 #endif  // V8_COMPRESS_POINTERS
 
