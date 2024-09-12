@@ -172,6 +172,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "71be524a_4537d07f",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 1995,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-12T18:21:20Z",
+      "side": 1,
+      "message": "The same argument would apply to the calls to `MarkRootObject` above?",
+      "parentUuid": "10e7f1bb_56eddd11",
+      "range": {
+        "startLine": 1995,
+        "startChar": 15,
+        "endLine": 1995,
+        "endChar": 35
+      },
+      "revId": "796e465288497bda9bbf3eeb391112102add34a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96155fcd_4b9accb7",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 42
