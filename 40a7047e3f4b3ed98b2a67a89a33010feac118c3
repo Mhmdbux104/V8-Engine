@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "958dd32d_e6479572",
+        "filename": "src/heap/heap-controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-09-12T19:30:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "87f909b3_a57c7713",
+      "range": {
+        "startLine": 34,
+        "startChar": 6,
+        "endLine": 34,
+        "endChar": 14
+      },
+      "revId": "40a7047e3f4b3ed98b2a67a89a33010feac118c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2802958e_3fc606b7",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c0a3af5_f0217699",
+        "filename": "src/heap/heap-controller.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-09-12T19:30:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2802958e_3fc606b7",
+      "range": {
+        "startLine": 155,
+        "startChar": 6,
+        "endLine": 155,
+        "endChar": 14
+      },
+      "revId": "40a7047e3f4b3ed98b2a67a89a33010feac118c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e9b6e2f_dba08666",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-09-12T18:47:44Z",
       "side": 1,
       "message": "nit: `const`",
+      "range": {
+        "startLine": 2531,
+        "startChar": 2,
+        "endLine": 2531,
+        "endChar": 17
+      },
+      "revId": "40a7047e3f4b3ed98b2a67a89a33010feac118c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c367392_67755672",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2531,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-09-12T19:30:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e9b6e2f_dba08666",
       "range": {
         "startLine": 2531,
         "startChar": 2,
