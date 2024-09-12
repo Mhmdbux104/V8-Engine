@@ -196,6 +196,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "923e3495_b79d97b1",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 1995,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-12T18:27:55Z",
+      "side": 1,
+      "message": "I only see one call in this file and the other calls area for keeping slots. I\u0027d prefer also using a utility method there, probably `GetLivenessMode()`.",
+      "parentUuid": "71be524a_4537d07f",
+      "range": {
+        "startLine": 1995,
+        "startChar": 15,
+        "endLine": 1995,
+        "endChar": 35
+      },
+      "revId": "796e465288497bda9bbf3eeb391112102add34a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96155fcd_4b9accb7",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 42
