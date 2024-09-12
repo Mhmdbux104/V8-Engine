@@ -148,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "10e7f1bb_56eddd11",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 1995,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-12T18:14:09Z",
+      "side": 1,
+      "message": "You are marking the object the line below. I think you should be using `ShouldMarkObject()` :)",
+      "parentUuid": "ee2fb1b1_b19deb3e",
+      "range": {
+        "startLine": 1995,
+        "startChar": 15,
+        "endLine": 1995,
+        "endChar": 35
+      },
+      "revId": "796e465288497bda9bbf3eeb391112102add34a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "96155fcd_4b9accb7",
         "filename": "src/heap/mark-compact.cc",
         "patchSetId": 42
@@ -183,6 +207,30 @@
       "side": 1,
       "message": "In the current PS I actually dropped all the freelist entries of the page. The problem is that it was not implicitly accounted as wasted. Instead, I think, it\u0027s better to reuse the free space (especially if there a few objects allocated on a page). I changed it and added a test.",
       "parentUuid": "96155fcd_4b9accb7",
+      "range": {
+        "startLine": 5828,
+        "startChar": 5,
+        "endLine": 5828,
+        "endChar": 6
+      },
+      "revId": "796e465288497bda9bbf3eeb391112102add34a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0262b08_ac0f9353",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 5828,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-12T18:14:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "baa1328a_885cd1bd",
       "range": {
         "startLine": 5828,
         "startChar": 5,
