@@ -114,7 +114,7 @@ void PlatformEmbeddedFileWriterGeneric::SourceInfo(int fileid,
 
 void PlatformEmbeddedFileWriterGeneric::DeclareFunctionBegin(const char* name,
                                                              uint32_t size) {
-  if (ENABLE_CONTROL_FLOW_INTEGRITY_BOOL
+  if (ENABLE_CONTROL_FLOW_INTEGRITY_BOOL || V8_CET_SHADOW_STACK_BOOL
 #if V8_ENABLE_DRUMBRAKE
       || IsDrumBrakeInstructionHandler(name)
 #endif  // V8_ENABLE_DRUMBRAKE
