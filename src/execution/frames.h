@@ -219,13 +219,16 @@ class StackFrame {
     return static_cast<Type>(type);
   }
 
-  // Check if a marker is a stack frame type marker or a tagged pointer.
+  // Check if a marker is a stack frame type marker.
   //
   // Returns true if the given marker is tagged as a stack frame type marker,
   // and should be converted back to a stack frame type using MarkerToType.
-  // Otherwise, the value is a tagged function pointer.
-  static bool IsTypeMarker(intptr_t function_or_marker) {
-    return (function_or_marker & kSmiTagMask) == kSmiTag;
+  static constexpr bool IsTypeMarker(uintptr_t function_or_marker) {
+    static_assert(kSmiTag == 0);
+    static_assert((std::numeric_limits<uintptr_t>::max() >> kSmiTagSize) >
+                  Type::NUMBER_OF_TYPES);
+    return (function_or_marker & kSmiTagMask) == kSmiTag &&
+           function_or_marker < (Type::NUMBER_OF_TYPES << kSmiTagSize);
   }
 
   // Copy constructor; it breaks the connection to host iterator
