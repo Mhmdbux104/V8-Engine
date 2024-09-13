@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39601d04_2c6367ae",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2024-09-13T19:19:15Z",
+      "side": 1,
+      "message": "I suspect we might want to do a security review of this.\n\nI see this now affects Chrome (or might do) because there is an ARM64 Windows version of Chrome now (https://blog.google/products/chrome/download-google-chrome-windows-pc-arm/).",
+      "revId": "65bd9d24b6eba234dd1ed5ae3de24697fc2e96e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bae0735a_441fd998",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 6008,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2024-09-13T19:19:15Z",
+      "side": 1,
+      "message": "Nit: Can now simplify this to say \"on arm64 and x64 on Linux, Mac and Windows\".",
+      "revId": "65bd9d24b6eba234dd1ed5ae3de24697fc2e96e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "643b179c_f1806d56",
+        "filename": "src/trap-handler/handler-inside-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2024-09-13T19:19:15Z",
+      "side": 1,
+      "message": "Can we have a clean #error for unsupported cases, like this, please? --\n\n```\n#if \u003carch\u003e\n...\n#elif \u003carch\u003e\n...\n#else\n# error Unsupported architecture\n#endif\n```\n\nLet\u0027s also put the x64 case first for general consistency across the codebase.",
+      "revId": "65bd9d24b6eba234dd1ed5ae3de24697fc2e96e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c730bbef_498342bb",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2024-09-13T19:19:15Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s try to keep the ordering the same as in the comment above for readability.",
+      "range": {
+        "startLine": 25,
+        "startChar": 28,
+        "endLine": 25,
+        "endChar": 51
+      },
+      "revId": "65bd9d24b6eba234dd1ed5ae3de24697fc2e96e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85bbdd8a_efbb79f0",
+        "filename": "test/unittests/wasm/trap-handler-native-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1000264
+      },
+      "writtenOn": "2024-09-13T19:19:15Z",
+      "side": 1,
+      "message": "Same here with having an #error case.",
+      "revId": "65bd9d24b6eba234dd1ed5ae3de24697fc2e96e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
