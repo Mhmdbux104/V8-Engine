@@ -809,9 +809,27 @@ void Return::GenerateCode(MaglevAssembler* masm, const ProcessingState& state) {
   // Compute the size of the actual parameters + receiver (in bytes).
   // TODO(leszeks): Consider making this an input into Return to re-use the
   // incoming argc's register (if it's still valid).
-  __ movq(actual_params_size,
-          MemOperand(rbp, StandardFrameConstants::kArgCOffset));
+  if (v8_flags.use_sp_addressing) {
+    int sp_to_fp_offset =
+        masm->code_gen_state()->stack_slots() * kSystemPointerSize +
+        StandardFrameConstants::kFixedFrameSizeFromFp;
+    if (v8_flags.debug_code) {
+      Register scratch_reg = actual_params_size;
+      __ leaq(scratch_reg, Operand(rsp, sp_to_fp_offset));
 
+      Label ok;
+      __ cmpq(scratch_reg, rbp);
+      __ j(equal, &ok);
+      __ DebugBreak();
+      __ bind(&ok);
+    }
+    __ movq(
+        actual_params_size,
+        Operand(rsp, sp_to_fp_offset + StandardFrameConstants::kArgCOffset));
+  } else {
+    __ movq(actual_params_size,
+            MemOperand(rbp, StandardFrameConstants::kArgCOffset));
+  }
   // Leave the frame.
   __ LeaveFrame(StackFrame::MAGLEV);
 
