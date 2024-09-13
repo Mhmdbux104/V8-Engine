@@ -56,7 +56,7 @@ void TaggedMember<T, CompressionScheme>::store(HeapObjectLayout* host,
     mode = UPDATE_WRITE_BARRIER;
 #endif
     DCHECK_NOT_NULL(GetHeapFromWritableObject(Tagged(host)));
-    CombinedWriteBarrier(host, this, value, mode);
+    WriteBarrier::ForValue(host, this, value, mode);
   }
 #endif
 }
