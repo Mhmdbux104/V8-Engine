@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd64b2ef_efd585ae",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2024-09-13T19:09:04Z",
+      "side": 1,
+      "message": "so far the code in the else branch is dead and never used. Maybe just put a CHECK(CpuFeatures::IsSupported(ZICOND)) in MoveIfZero?",
+      "revId": "05d926110e1f7e794577ba5d9724f8e1fad25d6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
