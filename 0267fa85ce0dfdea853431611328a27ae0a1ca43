@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6affce3d_ef76d52d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-13T13:01:30Z",
+      "side": 1,
+      "message": "lgtm, thanks a lot!",
+      "revId": "0267fa85ce0dfdea853431611328a27ae0a1ca43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c26768a6_1d8b2382",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-13T13:01:30Z",
+      "side": 1,
+      "message": "nit: perhaps ForArrayBufferExtension",
+      "range": {
+        "startLine": 341,
+        "startChar": 19,
+        "endLine": 341,
+        "endChar": 42
+      },
+      "revId": "0267fa85ce0dfdea853431611328a27ae0a1ca43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ba0055b_0f5e73c4",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-13T13:01:30Z",
+      "side": 1,
+      "message": "nit: maybe MarkingSlowFromTracedHandle?",
+      "range": {
+        "startLine": 385,
+        "startChar": 2,
+        "endLine": 385,
+        "endChar": 29
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "495fd828_84c26b88",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/heap/heap-write-barrier-inl.h",
+              "range": {
+                "startLine": 385,
+                "startChar": 0,
+                "endLine": 386,
+                "endChar": 0
+              },
+              "replacement": "  MarkingSlowFromTracedHandle(Cast\u003cHeapObject\u003e(value));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "0267fa85ce0dfdea853431611328a27ae0a1ca43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
