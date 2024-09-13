@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e426919_f2881465",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-09-13T08:36:49Z",
+      "side": 1,
+      "message": "Hi,\n\nSorry to bother you, but I found that register allocation result seems to be non-deterministic over repeat runs and it caused a cctest failure on loong64 port.\nI asked about it in v8-dev google group: https://groups.google.com/g/v8-dev/c/B5kp9cxdUZM, but got no response.\n\nI\u0027m not familiar with the regalloc part, and I wonder does the order of `RangeVoteMap` iteration in this CL affect the final result? Because it seems that the order is not deterministic when the map\u0027s size is over 16?\n\nDo you have any suggestions? Thank you very much!",
+      "revId": "af811430c5a67556a4ec791f941ba193aeb2f239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
