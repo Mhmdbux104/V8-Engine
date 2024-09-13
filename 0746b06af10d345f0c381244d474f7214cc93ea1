@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d79db52_fb4fcc75",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-13T12:13:10Z",
+      "side": 1,
+      "message": "This method should take a `Tagged\u003cMap\u003e host` and also check that if `host` is in shared writable space then `desciptor_array` must also be in shared writable space.\n\nI will try that as a follow up.",
+      "range": {
+        "startLine": 349,
+        "startChar": 19,
+        "endLine": 349,
+        "endChar": 37
+      },
+      "revId": "0746b06af10d345f0c381244d474f7214cc93ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b54097a7_d5545f4d",
+        "filename": "src/heap/heap-write-barrier.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-13T12:13:10Z",
+      "side": 1,
+      "message": "I think those two can be cleaned up in a follow up as they are just used to record slots from MC. We should have separate utility methods for those.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 101,
+        "endChar": 78
+      },
+      "revId": "0746b06af10d345f0c381244d474f7214cc93ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
