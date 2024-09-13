@@ -1555,12 +1555,12 @@ bool Object::ToIntegerIndex(Tagged<Object> obj, size_t* index) {
 
 WriteBarrierMode HeapObjectLayout::GetWriteBarrierMode(
     const DisallowGarbageCollection& promise) {
-  return GetWriteBarrierModeForObject(this, &promise);
+  return WriteBarrier::GetWriteBarrierModeForObject(this, promise);
 }
 
 WriteBarrierMode HeapObject::GetWriteBarrierMode(
     const DisallowGarbageCollection& promise) {
-  return GetWriteBarrierModeForObject(*this, &promise);
+  return WriteBarrier::GetWriteBarrierModeForObject(*this, promise);
 }
 
 // static

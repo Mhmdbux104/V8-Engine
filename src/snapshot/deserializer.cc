@@ -104,7 +104,7 @@ class SlotAccessorForHeapObject {
     IndirectPointerSlot dest = object_->RawIndirectPointerField(offset_, tag);
     dest.store(object);
 
-    IndirectPointerWriteBarrier(*object_, dest, value, mode);
+    WriteBarrier::ForIndirectPointer(*object_, dest, value, mode);
     return 1;
   }
 
@@ -114,7 +114,7 @@ class SlotAccessorForHeapObject {
     Tagged<TrustedObject> host = Cast<TrustedObject>(*object_);
     ProtectedPointerSlot dest = host->RawProtectedPointerField(offset_);
     dest.store(value);
-    ProtectedPointerWriteBarrier(host, dest, value, mode);
+    WriteBarrier::ForProtectedPointer(host, dest, value, mode);
     return 1;
   }
 

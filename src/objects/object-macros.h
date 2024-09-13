@@ -749,7 +749,7 @@
 #define INDIRECT_POINTER_WRITE_BARRIER(object, offset, tag, value)           \
   do {                                                                       \
     DCHECK_NOT_NULL(GetHeapFromWritableObject(object));                      \
-    IndirectPointerWriteBarrier(                                             \
+    WriteBarrier::ForIndirectPointer(                                        \
         object, Tagged(object)->RawIndirectPointerField(offset, tag), value, \
         UPDATE_WRITE_BARRIER);                                               \
   } while (false)
@@ -758,10 +758,10 @@
 #ifdef V8_DISABLE_WRITE_BARRIERS
 #define JS_DISPATCH_HANDLE_WRITE_BARRIER(object, handle)
 #else
-#define JS_DISPATCH_HANDLE_WRITE_BARRIER(object, handle)                \
-  do {                                                                  \
-    DCHECK_NOT_NULL(GetHeapFromWritableObject(object));                 \
-    JSDispatchHandleWriteBarrier(object, handle, UPDATE_WRITE_BARRIER); \
+#define JS_DISPATCH_HANDLE_WRITE_BARRIER(object, handle)                     \
+  do {                                                                       \
+    DCHECK_NOT_NULL(GetHeapFromWritableObject(object));                      \
+    WriteBarrier::ForJSDispatchHandle(object, handle, UPDATE_WRITE_BARRIER); \
   } while (false)
 #endif
 
@@ -811,7 +811,7 @@
                                                    mode)                       \
   do {                                                                         \
     DCHECK_NOT_NULL(GetHeapFromWritableObject(object));                        \
-    IndirectPointerWriteBarrier(                                               \
+    WriteBarrier::ForIndirectPointer(                                          \
         object, (object).RawIndirectPointerField(offset, tag), value, mode);   \
   } while (false)
 #endif
@@ -833,7 +833,7 @@
                                                     mode)                  \
   do {                                                                     \
     DCHECK_NOT_NULL(GetHeapFromWritableObject(object));                    \
-    ProtectedPointerWriteBarrier(                                          \
+    WriteBarrier::ForProtectedPointer(                                     \
         object, (object).RawProtectedPointerField(offset), value, mode);   \
   } while (false)
 
@@ -843,7 +843,7 @@
 #define CONDITIONAL_JS_DISPATCH_HANDLE_WRITE_BARRIER(object, handle, mode) \
   do {                                                                     \
     DCHECK_NOT_NULL(GetHeapFromWritableObject(object));                    \
-    JSDispatchHandleWriteBarrier(object, handle, mode);                    \
+    WriteBarrier::ForJSDispatchHandle(object, handle, mode);               \
   } while (false)
 #endif
 
