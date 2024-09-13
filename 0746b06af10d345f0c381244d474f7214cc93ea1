@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5c9292f6_1f500086",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-13T12:29:27Z",
+      "side": 1,
+      "message": "I removed a `DCHECK` I added here that `DescriptorArray` are never in the young generation. This fails on mksnapshot, likely because it can during serialization. I will investigate this in a followup.",
+      "parentUuid": "9d79db52_fb4fcc75",
+      "range": {
+        "startLine": 349,
+        "startChar": 19,
+        "endLine": 349,
+        "endChar": 37
+      },
+      "revId": "0746b06af10d345f0c381244d474f7214cc93ea1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b54097a7_d5545f4d",
         "filename": "src/heap/heap-write-barrier.h",
         "patchSetId": 5
