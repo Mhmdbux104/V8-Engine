@@ -538,8 +538,8 @@ std::optional<size_t> BackingStore::GrowWasmMemoryInPlace(Isolate* isolate,
 
   if (!is_shared_) {
     // Only do per-isolate accounting for non-shared backing stores.
-    reinterpret_cast<v8::Isolate*>(isolate)
-        ->AdjustAmountOfExternalAllocatedMemory(new_length - old_length);
+    external_memory_accounter_.Update(reinterpret_cast<v8::Isolate*>(isolate),
+                                      new_length - old_length);
   }
   return {old_length / wasm::kWasmPageSize};
 }
@@ -628,8 +628,8 @@ BackingStore::ResizeOrGrowResult BackingStore::ResizeInPlace(
   }
 
   // Do per-isolate accounting for non-shared backing stores.
-  reinterpret_cast<v8::Isolate*>(isolate)
-      ->AdjustAmountOfExternalAllocatedMemory(new_byte_length - byte_length_);
+  external_memory_accounter_.Update(reinterpret_cast<v8::Isolate*>(isolate),
+                                    new_byte_length - byte_length_);
   byte_length_ = new_byte_length;
   return kSuccess;
 }
