@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a564ace_b9c32242",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-09-13T08:53:41Z",
+      "side": 1,
+      "message": "The failing test is completely unrelated with this CL. I rebased the CL and ran the bot again, and it was green.",
+      "parentUuid": "71f1c933_777a4d0d",
+      "revId": "6afca16e490b8e9b5d879d5e1f7cab1f94811472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d50df5fc_6aa11248",
@@ -53,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b44cf662_8f1bf322",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-09-13T08:53:41Z",
+      "side": 1,
+      "message": "I\u0027m also not familiar with the string support in the fast API implementation. I recently saw in the fast implementation for JavaScript special handling for `kSeqOneByteStrings`, and such special handling does not exist in the wasm implementation at the moment. Since adding special handling was already difficult for TypedArrays, I thought it\u0027s not worth for now to add special handling for strings. That\u0027s why this CL disables the fast API now when `kSeqOneByteStrings` appears in the signature. Maybe in the future we could add support, but for now it\u0027s better to just not support strings.",
+      "parentUuid": "d50df5fc_6aa11248",
+      "revId": "6afca16e490b8e9b5d879d5e1f7cab1f94811472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "945bec2f_58fcda5f",
@@ -66,6 +102,30 @@
       "writtenOn": "2024-09-12T16:20:30Z",
       "side": 1,
       "message": "Where do we need this runtime type check? I think I\u0027m missing some background knowledge here, sorry about the basic questions. How would a C function taking a `char*` be typed in WebAssembly? There is no string type, right, so just `externref`?",
+      "range": {
+        "startLine": 175,
+        "startChar": 7,
+        "endLine": 175,
+        "endChar": 26
+      },
+      "revId": "6afca16e490b8e9b5d879d5e1f7cab1f94811472",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77a1e5de_875888b1",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-09-13T08:53:41Z",
+      "side": 1,
+      "message": "These are good questions which need to be answered if we ever want to add support for string parameters.\n\nMost likely a string parameter would be a JavaScript string, and therefore appear as an `externref` in WebAssembly. During a fast API call we would then have to check if the actual type of the `externref` is a `String` with an internal string representation that is compatible with whatever string type is expected by the C++ bindings function.\n\nIn the JavaScript implementation of the fast API we do these type checks. if they succeed, the fast API is used for the call, otherwise regular API calls are used.\n\nIn the WebAssembly implementation we don\u0027t currently use such a fallback, although it would probably not be too hard. We would just have to do a regular call to an imported JavaScript function. Anyways, since there is no indication that fast API calls with string parameters from WebAssembly are relevant in any ways, it\u0027s not worth providing support for that.",
+      "parentUuid": "945bec2f_58fcda5f",
       "range": {
         "startLine": 175,
         "startChar": 7,
