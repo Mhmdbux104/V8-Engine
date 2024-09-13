@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "adc9a0ed_bff2112b",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-13T13:19:28Z",
+      "side": 1,
+      "message": "Yip, that was a typo.",
+      "parentUuid": "c26768a6_1d8b2382",
+      "range": {
+        "startLine": 341,
+        "startChar": 19,
+        "endLine": 341,
+        "endChar": 42
+      },
+      "revId": "0267fa85ce0dfdea853431611328a27ae0a1ca43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ba0055b_0f5e73c4",
@@ -78,6 +102,30 @@
           ]
         }
       ],
+      "revId": "0267fa85ce0dfdea853431611328a27ae0a1ca43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "260e9ea4_3421ea99",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-13T13:19:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5ba0055b_0f5e73c4",
+      "range": {
+        "startLine": 385,
+        "startChar": 2,
+        "endLine": 385,
+        "endChar": 29
+      },
       "revId": "0267fa85ce0dfdea853431611328a27ae0a1ca43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
