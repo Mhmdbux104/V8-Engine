@@ -189,8 +189,6 @@ class V8_NODISCARD BytecodeGenerator::ControlScope::DeferredCommands final {
         token_register_(token_register),
         result_register_(result_register),
         message_register_(message_register),
-        return_token_(-1),
-        async_return_token_(-1),
         fallthrough_from_try_block_needed_(false) {
     // There's always a rethrow path.
     // TODO(leszeks): We could decouple deferred_ index and token to allow us
@@ -198,7 +196,7 @@ class V8_NODISCARD BytecodeGenerator::ControlScope::DeferredCommands final {
     static_assert(
         static_cast<int>(TryFinallyContinuationToken::kRethrowToken) == 0);
     deferred_.push_back(
-        {CMD_RETHROW, nullptr,
+        {CMD_RETHROW, nullptr, kNoSourcePosition,
          static_cast<int>(TryFinallyContinuationToken::kRethrowToken)});
   }
 
@@ -206,6 +204,7 @@ class V8_NODISCARD BytecodeGenerator::ControlScope::DeferredCommands final {
   struct Entry {
     Command command;       // The command type being applied on this path.
     Statement* statement;  // The target statement for the command or {nullptr}.
+    int source_position;   // The source position for return commands.
     int token;             // A token identifying this particular path.
   };
 
@@ -214,30 +213,18 @@ class V8_NODISCARD BytecodeGenerator::ControlScope::DeferredCommands final {
   // expects the result to be in the accumulator.
   void RecordCommand(Command command, Statement* statement) {
     int token = GetTokenForCommand(command, statement);
-
     DCHECK_LT(token, deferred_.size());
-    DCHECK_EQ(deferred_[token].command, command);
     DCHECK_EQ(deferred_[token].statement, statement);
-    DCHECK_EQ(deferred_[token].token, token);
+    DCHECK_EQ(deferred_[token].source_position, kNoSourcePosition);
+    RecordCommandImpl(command, token);
+  }
 
-    if (CommandUsesAccumulator(command)) {
-      builder()->StoreAccumulatorInRegister(result_register_);
-    }
-    builder()->LoadLiteral(Smi::FromInt(token));
-    builder()->StoreAccumulatorInRegister(token_register_);
-    if (!CommandUsesAccumulator(command)) {
-      // If we're not saving the accumulator in the result register, shove a
-      // harmless value there instead so that it is still considered "killed" in
-      // the liveness analysis. Normally we would LdaUndefined first, but the
-      // Smi token value is just as good, and by reusing it we save a bytecode.
-      builder()->StoreAccumulatorInRegister(result_register_);
-    }
-    if (command == CMD_RETHROW) {
-      // Clear message object as we enter the catch block. It will be restored
-      // if we rethrow.
-      builder()->LoadTheHole().SetPendingMessage().StoreAccumulatorInRegister(
-          message_register_);
-    }
+  void RecordCommand(Command command, int source_position) {
+    int token = GetTokenForCommand(command, source_position);
+    DCHECK_LT(token, deferred_.size());
+    DCHECK_EQ(deferred_[token].statement, nullptr);
+    DCHECK_EQ(deferred_[token].source_position, source_position);
+    RecordCommandImpl(command, token);
   }
 
   // Records the dispatch token to be used to identify the re-throw path when
@@ -274,7 +261,7 @@ class V8_NODISCARD BytecodeGenerator::ControlScope::DeferredCommands final {
       builder()->LoadAccumulatorWithRegister(result_register_);
     }
     execution_control()->PerformCommand(entry.command, entry.statement,
-                                        kNoSourcePosition);
+                                        entry.source_position);
   }
 
   // Applies all recorded control-flow commands after the finally-block again.
@@ -353,12 +340,35 @@ class V8_NODISCARD BytecodeGenerator::ControlScope::DeferredCommands final {
   ControlScope* execution_control() { return generator_->execution_control(); }
 
  private:
+  void RecordCommandImpl(Command command, int token) {
+    DCHECK_LT(token, deferred_.size());
+    DCHECK_EQ(deferred_[token].command, command);
+    DCHECK_EQ(deferred_[token].token, token);
+
+    if (CommandUsesAccumulator(command)) {
+      builder()->StoreAccumulatorInRegister(result_register_);
+    }
+    builder()->LoadLiteral(Smi::FromInt(token));
+    builder()->StoreAccumulatorInRegister(token_register_);
+    if (!CommandUsesAccumulator(command)) {
+      // If we're not saving the accumulator in the result register, shove a
+      // harmless value there instead so that it is still considered "killed" in
+      // the liveness analysis. Normally we would LdaUndefined first, but the
+      // Smi token value is just as good, and by reusing it we save a bytecode.
+      builder()->StoreAccumulatorInRegister(result_register_);
+    }
+    if (command == CMD_RETHROW) {
+      // Clear message object as we enter the catch block. It will be restored
+      // if we rethrow.
+      builder()->LoadTheHole().SetPendingMessage().StoreAccumulatorInRegister(
+          message_register_);
+    }
+  }
+
   int GetTokenForCommand(Command command, Statement* statement) {
+    DCHECK_NE(CMD_RETURN, command);
+    DCHECK_NE(CMD_ASYNC_RETURN, command);
     switch (command) {
-      case CMD_RETURN:
-        return GetReturnToken();
-      case CMD_ASYNC_RETURN:
-        return GetAsyncReturnToken();
       case CMD_RETHROW:
         return static_cast<int>(TryFinallyContinuationToken::kRethrowToken);
       default:
@@ -368,23 +378,26 @@ class V8_NODISCARD BytecodeGenerator::ControlScope::DeferredCommands final {
     }
   }
 
-  int GetReturnToken() {
-    if (return_token_ == -1) {
-      return_token_ = GetNewTokenForCommand(CMD_RETURN, nullptr);
+  int GetTokenForCommand(Command command, int source_position) {
+    DCHECK(command == CMD_RETURN || command == CMD_ASYNC_RETURN);
+    for (const Entry& entry : deferred_) {
+      if (entry.command == command &&
+          entry.source_position == source_position) {
+        return entry.token;
+      }
     }
-    return return_token_;
-  }
-
-  int GetAsyncReturnToken() {
-    if (async_return_token_ == -1) {
-      async_return_token_ = GetNewTokenForCommand(CMD_ASYNC_RETURN, nullptr);
-    }
-    return async_return_token_;
+    return GetNewTokenForCommand(command, source_position);
   }
 
   int GetNewTokenForCommand(Command command, Statement* statement) {
     int token = static_cast<int>(deferred_.size());
-    deferred_.push_back({command, statement, token});
+    deferred_.push_back({command, statement, kNoSourcePosition, token});
+    return token;
+  }
+
+  int GetNewTokenForCommand(Command command, int source_position) {
+    int token = static_cast<int>(deferred_.size());
+    deferred_.push_back({command, nullptr, source_position, token});
     return token;
   }
 
@@ -393,10 +406,6 @@ class V8_NODISCARD BytecodeGenerator::ControlScope::DeferredCommands final {
   Register token_register_;
   Register result_register_;
   Register message_register_;
-
-  // Tokens for commands that don't need a statement.
-  int return_token_;
-  int async_return_token_;
 
   // Whether a fallthrough is possible.
   bool fallthrough_from_try_block_needed_;
@@ -547,17 +556,17 @@ class BytecodeGenerator::ControlScopeForTryFinally final
   bool Execute(Command command, Statement* statement,
                int source_position) override {
     switch (command) {
-      case CMD_BREAK:
-      case CMD_CONTINUE:
       case CMD_RETURN:
       case CMD_ASYNC_RETURN:
+        PopContextToExpectedDepth();
+        commands_->RecordCommand(command, source_position);
+        try_finally_builder_->LeaveTry();
+        return true;
+
+      case CMD_BREAK:
+      case CMD_CONTINUE:
       case CMD_RETHROW:
         PopContextToExpectedDepth();
-        // We don't record source_position here since we don't generate return
-        // bytecode right here and will generate it later as part of finally
-        // block. Each return bytecode generated in finally block will get own
-        // return source position from corresponded return statement or we'll
-        // use end of function if no return statement is presented.
         commands_->RecordCommand(command, statement);
         try_finally_builder_->LeaveTry();
         return true;
