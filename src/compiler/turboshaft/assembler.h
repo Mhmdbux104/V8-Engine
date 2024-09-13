@@ -2448,6 +2448,13 @@ class TurboshaftAssemblerOpInterface
         static_cast<uint64_t>(canonical_id));
   }
 
+  V<Word32> RelocatableWasmCallTarget(int32_t handle) {
+    DCHECK_LE(0, handle);
+    return ReduceIfReachableConstant(
+        ConstantOp::Kind::kRelocatableWasmCallTarget,
+        static_cast<uint64_t>(handle));
+  }
+
   V<Context> NoContextConstant() {
     return V<Context>::Cast(TagSmi(Context::kNoContext));
   }

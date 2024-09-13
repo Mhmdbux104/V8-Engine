@@ -282,6 +282,17 @@ void WritableRelocInfo::set_wasm_canonical_sig_id(uint32_t canonical_sig_id) {
                                     SKIP_ICACHE_FLUSH);
 }
 
+uint32_t RelocInfo::wasm_call_target() const {
+  DCHECK_EQ(rmode_, WASM_CALL_TARGET);
+  return Assembler::uint32_constant_at(pc_, constant_pool_);
+}
+
+void WritableRelocInfo::set_wasm_call_target(uint32_t target) {
+  DCHECK_EQ(rmode_, WASM_CALL_TARGET);
+  Assembler::set_uint32_constant_at(pc_, constant_pool_, target,
+                                    SKIP_ICACHE_FLUSH);
+}
+
 void WritableRelocInfo::set_target_address(Address target,
                                            ICacheFlushMode icache_flush_mode) {
   DCHECK(IsCodeTargetMode(rmode_) || IsNearBuiltinEntry(rmode_) ||
@@ -370,6 +381,8 @@ const char* RelocInfo::RelocModeName(RelocInfo::Mode rmode) {
       return "wasm stub call";
     case WASM_CANONICAL_SIG_ID:
       return "wasm canonical signature id";
+    case WASM_CALL_TARGET:
+      return "wasm call target";
     case NUMBER_OF_MODES:
     case PC_JUMP:
       UNREACHABLE();
@@ -480,6 +493,7 @@ void RelocInfo::Verify(Isolate* isolate) {
     case WASM_CALL:
     case NO_INFO:
     case WASM_CANONICAL_SIG_ID:
+    case WASM_CALL_TARGET:
       break;
     case NUMBER_OF_MODES:
     case PC_JUMP:

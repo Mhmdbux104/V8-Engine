@@ -373,6 +373,9 @@ void WasmCode::Validate() const {
         CHECK_LE(sig_id, GetTypeCanonicalizer()->GetCurrentNumberOfTypes());
         break;
       }
+      case RelocInfo::WASM_CALL_TARGET: {
+        break;
+      }
       case RelocInfo::INTERNAL_REFERENCE:
       case RelocInfo::INTERNAL_REFERENCE_ENCODED: {
         Address target = it.rinfo()->target_internal_reference();
@@ -1094,8 +1097,9 @@ WasmCode* NativeModule::AddCodeForTesting(DirectHandle<Code> code) {
     // Apply the relocation delta by iterating over the RelocInfo.
     intptr_t delta = reinterpret_cast<Address>(dst_code_bytes.begin()) -
                      code->instruction_start();
-    int mode_mask =
-        RelocInfo::kApplyMask | RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL);
+    int mode_mask = RelocInfo::kApplyMask |
+                    RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL) |
+                    RelocInfo::ModeMask(RelocInfo::WASM_CALL_TARGET);
     auto jump_tables_ref =
         FindJumpTablesForRegionLocked(base::AddressRegionOf(dst_code_bytes));
     Address dst_code_addr = reinterpret_cast<Address>(dst_code_bytes.begin());
@@ -1113,6 +1117,11 @@ WasmCode* NativeModule::AddCodeForTesting(DirectHandle<Code> code) {
         Builtin builtin = static_cast<Builtin>(stub_call_tag);
         Address entry = GetJumpTableEntryForBuiltin(builtin, jump_tables_ref);
         it.rinfo()->set_wasm_stub_call_address(entry);
+      } else if (RelocInfo::IsWasmCallTarget(mode)) {
+        uint32_t function_index = it.rinfo()->wasm_call_target();
+        WasmCodePointerTable::Handle handle =
+            GetCodePointerHandle(function_index);
+        it.rinfo()->set_wasm_call_target(handle);
       } else {
         it.rinfo()->apply(delta);
       }
@@ -1301,7 +1310,8 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
     intptr_t delta = dst_code_bytes.begin() - desc.buffer;
     int mode_mask = RelocInfo::kApplyMask |
                     RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
-                    RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL);
+                    RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL) |
+                    RelocInfo::ModeMask(RelocInfo::WASM_CALL_TARGET);
     Address code_start = reinterpret_cast<Address>(dst_code_bytes.begin());
     Address constant_pool_start = code_start + constant_pool_offset;
 
@@ -1320,6 +1330,11 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
         Builtin builtin = static_cast<Builtin>(stub_call_tag);
         Address entry = GetJumpTableEntryForBuiltin(builtin, jump_tables);
         it.rinfo()->set_wasm_stub_call_address(entry);
+      } else if (RelocInfo::IsWasmCallTarget(mode)) {
+        uint32_t function_index = it.rinfo()->wasm_call_target();
+        WasmCodePointerTable::Handle handle =
+            GetCodePointerHandle(function_index);
+        it.rinfo()->set_wasm_call_target(handle);
       } else {
         it.rinfo()->apply(delta);
       }

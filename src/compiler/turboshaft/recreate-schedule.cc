@@ -1091,6 +1091,11 @@ Node* ScheduleBuilder::ProcessOperation(const ConstantOp& op) {
                          base::checked_cast<int32_t>(op.integral()),
                          RelocInfo::WASM_CANONICAL_SIG_ID),
                      {});
+    case ConstantOp::Kind::kRelocatableWasmCallTarget:
+      return AddNode(common.RelocatableInt32Constant(
+                         base::checked_cast<int32_t>(op.integral()),
+                         RelocInfo::WASM_CALL_TARGET),
+                     {});
   }
 }
 

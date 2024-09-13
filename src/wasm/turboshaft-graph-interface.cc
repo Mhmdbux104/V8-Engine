@@ -2778,14 +2778,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           // patched in. Something like:
           // V<WordPtr> inlined_target = __ RelocatableConstant(
           //     inlined_index, RelocInfo::WASM_CALL_TARGET);
-          bool shared_func =
-              decoder->module_->function_is_shared(inlined_index);
-          V<WordPtr> jump_table_start = LOAD_INSTANCE_FIELD(
-              trusted_instance_data(shared_func), JumpTableStart,
-              MemoryRepresentation::UintPtr());
-          V<WordPtr> inlined_target =
-              __ WordPtrAdd(jump_table_start,
-                            JumpTableOffset(decoder->module_, inlined_index));
+          V<Word32> inlined_target =
+              __ RelocatableWasmCallTarget(inlined_index);
 
           bool is_last_feedback_case = (i == feedback_cases.size() - 1);
           if (use_deopt_slowpath && is_last_feedback_case) {
@@ -2809,7 +2803,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
             V<FrameState> frame_state =
                 CreateFrameState(decoder, sig, &index, args);
             if (frame_state.valid()) {
-              DeoptIfNot(decoder, __ WordPtrEqual(target, inlined_target),
+              DeoptIfNot(decoder, __ Word32Equal(target_code, inlined_target),
                          frame_state);
             } else {
               emit_deopt = false;
@@ -2819,7 +2813,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
             TSBlock* inline_block = __ NewBlock();
             BranchHint hint =
                 is_last_feedback_case ? BranchHint::kTrue : BranchHint::kNone;
-            __ Branch({__ WordPtrEqual(target, inlined_target), hint},
+            __ Branch({__ Word32Equal(target_code, inlined_target), hint},
                       inline_block, case_blocks[i + 1]);
             __ Bind(inline_block);
           }

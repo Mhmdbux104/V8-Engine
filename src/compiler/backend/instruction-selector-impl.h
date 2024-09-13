@@ -424,6 +424,10 @@ class OperandGeneratorT : public Adapter {
             return Constant(RelocatablePtrConstantInfo(
                 base::checked_cast<int32_t>(constant->integral()),
                 RelocInfo::WASM_CANONICAL_SIG_ID));
+          case Kind::kRelocatableWasmCallTarget:
+            return Constant(RelocatablePtrConstantInfo(
+                base::checked_cast<int32_t>(constant->integral()),
+                RelocInfo::WASM_CALL_TARGET));
         }
       }
       UNREACHABLE();
