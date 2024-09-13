@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0caadda_89b5df26",
+        "filename": "test/unittests/interpreter/bytecode_expectations/AsyncGenerators.golden",
+        "patchSetId": 2
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-13T22:15:39Z",
+      "side": 1,
+      "message": "FYI this `AsyncGeneratorResolve; Return` case is for handling `AsyncGenerator.prototype.return()`, which has no source position.\n\nI don\u0027t think it\u0027s possible to give this case the return statement position (which would deduplicate these two cases), as it regresses debugger tests and also results in multiple `Return` bytecodes having the same statement position in synchronous generators.",
+      "revId": "262a54105a0304be08e9a9377252806ce45a85e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73755776_9c18c7ec",
+        "filename": "test/unittests/interpreter/bytecode_expectations/AsyncGenerators.golden",
+        "patchSetId": 2
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-13T22:15:39Z",
+      "side": 1,
+      "message": "And this case with the return statement position is the implicit `return undefined` at the end.",
+      "revId": "262a54105a0304be08e9a9377252806ce45a85e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
