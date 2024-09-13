@@ -39,6 +39,30 @@
       },
       "revId": "6c69d03f47796eb1684e7e386982e85a2645c9f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddc6aa97_322d5c0a",
+        "filename": "src/heap/paged-spaces.h",
+        "patchSetId": 47
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-13T09:06:53Z",
+      "side": 1,
+      "message": "I didn\u0027t like it tbh, because it\u0027d be too implicit, i.e. not actually resetting the freelist entries if a page is black-allocated.",
+      "parentUuid": "a41efbcb_9657824a",
+      "range": {
+        "startLine": 154,
+        "startChar": 18,
+        "endLine": 154,
+        "endChar": 48
+      },
+      "revId": "6c69d03f47796eb1684e7e386982e85a2645c9f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
