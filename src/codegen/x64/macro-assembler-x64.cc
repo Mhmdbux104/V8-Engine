@@ -3150,6 +3150,13 @@ void MacroAssembler::TailCallBuiltin(Builtin builtin, Condition cc) {
   }
 }
 
+void MacroAssembler::LoadFeedback(Register destination,
+                                  Register feedback_vector, int slot_index) {
+  LoadTaggedFieldWithoutDecompressing(
+      destination, FieldOperand(feedback_vector,
+                                FeedbackVector::OffsetOfElementAt(slot_index)));
+}
+
 void MacroAssembler::LoadCodeInstructionStart(Register destination,
                                               Register code_object,
                                               CodeEntrypointTag tag) {

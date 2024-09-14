@@ -105,7 +105,6 @@ int FeedbackMetadata::GetSlotSize(FeedbackSlotKind kind) {
 
     case FeedbackSlotKind::kCall:
     case FeedbackSlotKind::kCloneObject:
-    case FeedbackSlotKind::kLoadProperty:
     case FeedbackSlotKind::kLoadGlobalInsideTypeof:
     case FeedbackSlotKind::kLoadGlobalNotInsideTypeof:
     case FeedbackSlotKind::kLoadKeyed:
@@ -121,6 +120,8 @@ int FeedbackMetadata::GetSlotSize(FeedbackSlotKind kind) {
     case FeedbackSlotKind::kStoreInArrayLiteral:
     case FeedbackSlotKind::kDefineKeyedOwnPropertyInLiteral:
       return 2;
+    case FeedbackSlotKind::kLoadProperty:
+      return 3;
 
     case FeedbackSlotKind::kInvalid:
       UNREACHABLE();
@@ -529,7 +530,8 @@ FeedbackNexus::GetFeedbackPair() const {
     return std::make_pair(FromHandle(feedback_cache_->first),
                           FromHandle(feedback_cache_->second));
   }
-  auto pair = FeedbackMetadata::GetSlotSize(kind()) == 2
+  auto slot_size = FeedbackMetadata::GetSlotSize(kind());
+  auto pair = slot_size == 2 || slot_size == 3
                   ? config()->GetFeedbackPair(vector(), slot())
                   : std::make_pair(config()->GetFeedback(vector(), slot()),
                                    Tagged<MaybeObject>());
@@ -554,6 +556,18 @@ void FeedbackNexus::SetFeedback(Tagged<FeedbackType> feedback,
                                 WriteBarrierMode mode_extra) {
   config()->SetFeedbackPair(vector(), slot(), feedback, mode, feedback_extra,
                             mode_extra);
+}
+
+template <typename FeedbackType, typename FeedbackExtra0Type,
+          typename FeedbackExtra1Type>
+void FeedbackNexus::SetFeedback(Tagged<FeedbackType> feedback,
+                                WriteBarrierMode mode,
+                                Tagged<FeedbackExtra0Type> feedback_extra0,
+                                WriteBarrierMode mode_extra0,
+                                Tagged<FeedbackExtra1Type> feedback_extra1,
+                                WriteBarrierMode mode_extra1) {
+  config()->SetFeedbackTriple(vector(), slot(), feedback, mode, feedback_extra0,
+                              mode_extra0, feedback_extra1, mode_extra1);
 }
 
 }  // namespace v8::internal

@@ -134,6 +134,12 @@ class BaselineCompiler {
   void CallBuiltin(Args... args);
   template <typename... Args>
   void CallRuntime(Runtime::FunctionId function, Args... args);
+#if V8_TARGET_ARCH_X64
+  template <typename... Args>
+  void CallLoadICHandler(Register builtin_index, Args... args);
+
+  void LoadFeedback(Register output, int slot_index);
+#endif
 
   template <Builtin kBuiltin, typename... Args>
   void TailCallBuiltin(Args... args);

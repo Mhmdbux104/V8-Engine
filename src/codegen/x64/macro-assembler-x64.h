@@ -518,6 +518,9 @@ class V8_EXPORT_PRIVATE MacroAssembler
   void TailCallBuiltin(Builtin builtin);
   void TailCallBuiltin(Builtin builtin, Condition cc);
 
+  void LoadFeedback(Register destination, Register feedback_vector,
+                    int slot_index);
+
   // Load the code entry point from the Code object.
   void LoadCodeInstructionStart(Register destination, Register code_object,
                                 CodeEntrypointTag tag);
