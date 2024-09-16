@@ -1110,12 +1110,7 @@ TEST_F(ModuleTest, IsGraphAsyncTopLevelAwait) {
     ScriptCompiler::Source source(source_text, origin);
     Local<Module> async_leaf_module =
         ScriptCompiler::CompileModule(isolate(), &source).ToLocalChecked();
-    async_leaf_module_global.Reset(isolate(), async_leaf_module);
-    CHECK(async_leaf_module
-              ->InstantiateModule(context(),
-                                  ResolveCallbackForIsGraphAsyncTopLevelAwait)
-              .FromJust());
-    CHECK(async_leaf_module->IsGraphAsync());
+    CHECK(async_leaf_module->HasTLA());
   }
 
   {
@@ -1124,12 +1119,7 @@ TEST_F(ModuleTest, IsGraphAsyncTopLevelAwait) {
     ScriptCompiler::Source source(source_text, origin);
     Local<Module> sync_leaf_module =
         ScriptCompiler::CompileModule(isolate(), &source).ToLocalChecked();
-    sync_leaf_module_global.Reset(isolate(), sync_leaf_module);
-    CHECK(sync_leaf_module
-              ->InstantiateModule(context(),
-                                  ResolveCallbackForIsGraphAsyncTopLevelAwait)
-              .FromJust());
-    CHECK(!sync_leaf_module->IsGraphAsync());
+    CHECK(!sync_leaf_module->HasTLA());
   }
 
   {
@@ -1206,6 +1196,27 @@ TEST_F(ModuleTest, IsGraphAsyncTopLevelAwait) {
   cycle_self_module_global.Reset();
   cycle_one_module_global.Reset();
   cycle_two_module_global.Reset();
+}
+
+TEST_F(ModuleTest, HasTLA) {
+  HandleScope scope(isolate());
+  {
+    Local<String> source_text = NewString("await notExecuted();");
+    ScriptOrigin origin = ModuleOrigin(NewString("async_leaf.js"), isolate());
+    ScriptCompiler::Source source(source_text, origin);
+    Local<Module> async_leaf_module =
+        ScriptCompiler::CompileModule(isolate(), &source).ToLocalChecked();
+    CHECK(async_leaf_module->HasTLA());
+  }
+
+  {
+    Local<String> source_text = NewString("notExecuted();");
+    ScriptOrigin origin = ModuleOrigin(NewString("sync_leaf.js"), isolate());
+    ScriptCompiler::Source source(source_text, origin);
+    Local<Module> sync_leaf_module =
+        ScriptCompiler::CompileModule(isolate(), &source).ToLocalChecked();
+    CHECK(!sync_leaf_module->HasTLA());
+  }
 }
 
 TEST_F(ModuleTest, AsyncEvaluatingInEvaluateEntryPoint) {
