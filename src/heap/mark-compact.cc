@@ -230,6 +230,8 @@ int NumberOfAvailableCores() {
 
 int NumberOfParallelCompactionTasks(Heap* heap) {
   int tasks = v8_flags.parallel_compaction ? NumberOfAvailableCores() : 1;
+  // Artificially create a hard cap on #tasks.
+  tasks = std::max(tasks, 3);
   if (!heap->CanPromoteYoungAndExpandOldGeneration(
           static_cast<size_t>(tasks * PageMetadata::kPageSize))) {
     // Optimize for memory usage near the heap limit.
