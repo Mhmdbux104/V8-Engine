@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "218467dd_fb3a9ca8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-09-16T21:01:47Z",
+      "side": 1,
+      "message": "Fix LGTM with a NIT, thanks!\n\nThis made me wonder if we are leaking the nodes when all of them are in the same thread. e.g. an iframe in the main thread calling waitAsync and then removed from the DOM.",
+      "revId": "a31d04ed64c24d2eef6dfdbc8c63330d538406b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5085714b_c498710f",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 542,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-09-16T21:01:47Z",
+      "side": 1,
+      "message": "Outdated comment.",
+      "range": {
+        "startLine": 542,
+        "startChar": 7,
+        "endLine": 542,
+        "endChar": 31
+      },
+      "revId": "a31d04ed64c24d2eef6dfdbc8c63330d538406b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32bbba30_6ddf547e",
+        "filename": "src/objects/js-atomics-synchronization.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-09-16T21:01:47Z",
+      "side": 1,
+      "message": "Outdated comment.",
+      "range": {
+        "startLine": 1115,
+        "startChar": 7,
+        "endLine": 1115,
+        "endChar": 31
+      },
+      "revId": "a31d04ed64c24d2eef6dfdbc8c63330d538406b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
