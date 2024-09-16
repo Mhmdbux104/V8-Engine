@@ -3841,7 +3841,23 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
     if (drop_jsargs) {
       // Get the actual argument count.
       DCHECK(!call_descriptor->CalleeSavedRegisters().has(argc_reg));
-      __ Ldr(argc_reg, MemOperand(fp, StandardFrameConstants::kArgCOffset));
+      //*
+      {
+        UseScratchRegisterScope scope(masm());
+        Register temp = scope.AcquireX();
+        __ Add(temp, sp, Operand(frame_access_state()->GetSPToFPOffset()));
+
+        Label ok;
+        __ cmp(temp, fp);
+        __ B(eq, &ok);
+        __ Trap();
+        __ Bind(&ok);
+      }
+      //*/
+      __ RecordComment("=== drop JS args ===");
+      __ Ldr(argc_reg, MemOperand(sp, frame_access_state()->GetSPToFPOffset() +
+                                          StandardFrameConstants::kArgCOffset));
+      // __ Ldr(argc_reg, MemOperand(fp, StandardFrameConstants::kArgCOffset));
     }
     AssembleDeconstructFrame();
   }
