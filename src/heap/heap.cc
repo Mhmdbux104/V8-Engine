@@ -2631,6 +2631,7 @@ void Heap::RecomputeLimitsAfterLoadingIfNeeded() {
   }
 
   UpdateOldGenerationAllocationCounter();
+  external_allocation_counter_at_last_gc_ = ExternalAllocationCounter();
   old_generation_size_at_last_gc_ = OldGenerationSizeOfObjects();
   old_generation_wasted_at_last_gc_ = OldGenerationWastedBytes();
   external_memory_.UpdateLowSinceMarkCompact(external_memory_.total());
@@ -2685,6 +2686,7 @@ void Heap::MarkCompact() {
   PROFILE(isolate_, CodeMovingGCEvent());
 
   UpdateOldGenerationAllocationCounter();
+  external_allocation_counter_at_last_gc_ = ExternalAllocationCounter();
   uint64_t size_of_objects_before_gc = SizeOfObjects();
 
   mark_compact_collector()->Prepare();
@@ -2702,10 +2704,7 @@ void Heap::MarkCompact() {
     EvaluateOldSpaceLocalPretenuring(size_of_objects_before_gc);
   }
   // This should be updated before PostGarbageCollectionProcessing, which
-  // can cause another GC. Take into account the objects promoted during
-  // GC.
-  old_generation_allocation_counter_at_last_gc_ +=
-      static_cast<size_t>(promoted_objects_size_);
+  // can cause another GC.
   old_generation_size_at_last_gc_ = OldGenerationSizeOfObjects();
   old_generation_wasted_at_last_gc_ = OldGenerationWastedBytes();
   external_memory_.UpdateLowSinceMarkCompact(external_memory_.total());
@@ -7103,6 +7102,11 @@ bool Heap::AllowedToBeMigrated(Tagged<Map> map, Tagged<HeapObject> object,
 
 size_t Heap::EmbedderAllocationCounter() const {
   return cpp_heap_ ? CppHeap::From(cpp_heap_)->allocated_size() : 0;
+}
+
+size_t Heap::ExternalAllocationCounter() const {
+  return external_allocation_counter_at_last_gc_ +
+         static_cast<size_t>(external_memory_.AllocatedSinceMarkCompact());
 }
 
 void Heap::CreateObjectStats() {

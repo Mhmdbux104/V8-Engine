@@ -331,7 +331,8 @@ class V8_EXPORT_PRIVATE GCTracer {
   // Sample and accumulate bytes allocated since the last GC.
   void SampleAllocation(base::TimeTicks current, size_t new_space_counter_bytes,
                         size_t old_generation_counter_bytes,
-                        size_t embedder_counter_bytes);
+                        size_t embedder_counter_bytes,
+                        size_t external_counter_bytes);
 
   void AddCompactionEvent(double duration, size_t live_bytes_compacted);
 
@@ -545,6 +546,7 @@ class V8_EXPORT_PRIVATE GCTracer {
   size_t new_space_allocation_counter_bytes_ = 0;
   size_t old_generation_allocation_counter_bytes_ = 0;
   size_t embedder_allocation_counter_bytes_ = 0;
+  size_t external_allocation_counter_bytes_ = 0;
 
   double combined_mark_compact_speed_cache_ = 0.0;
 
@@ -565,6 +567,7 @@ class V8_EXPORT_PRIVATE GCTracer {
   BytesAndDurationBuffer recorded_new_generation_allocations_;
   BytesAndDurationBuffer recorded_old_generation_allocations_;
   BytesAndDurationBuffer recorded_embedder_generation_allocations_;
+  BytesAndDurationBuffer recorded_external_generation_allocations_;
   // Estimate for young generation speed. Based on walltime and concurrency
   // estimates.
   BytesAndDurationBuffer recorded_minor_gc_per_thread_;

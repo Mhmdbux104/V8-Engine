@@ -26,7 +26,7 @@ void SampleAllocation(GCTracer* tracer, base::TimeTicks time,
                       size_t per_space_counter_bytes) {
   // Increment counters of all spaces.
   tracer->SampleAllocation(time, per_space_counter_bytes,
-                           per_space_counter_bytes, per_space_counter_bytes);
+                           per_space_counter_bytes, per_space_counter_bytes, 0);
 }
 
 enum class StartTracingMode {
