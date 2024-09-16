@@ -16,6 +16,23 @@
       "message": "I think the concept is right, but I am not qualified to comment on the code itself.",
       "revId": "b332c02b84625514e0078f78da0bb1eb2c622851",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "501a0f6d_8a12756a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-16T12:03:59Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b332c02b84625514e0078f78da0bb1eb2c622851",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
