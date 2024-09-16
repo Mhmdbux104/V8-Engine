@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6afea962_24ab9d22",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-16T16:15:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26369d3a_8ed2408f",
+      "range": {
+        "startLine": 569,
+        "startChar": 6,
+        "endLine": 569,
+        "endChar": 47
+      },
+      "revId": "8fc82fa0fd5c2e27bc6e11c82b481b56bdb574d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0c4889c7_f83ffdd8",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 2
@@ -71,6 +95,30 @@
       "writtenOn": "2024-09-16T14:29:21Z",
       "side": 1,
       "message": "FWIW, this could also be dropped (it\u0027s always 0 nowadays). We can clean that up separately though.",
+      "range": {
+        "startLine": 602,
+        "startChar": 37,
+        "endLine": 602,
+        "endChar": 60
+      },
+      "revId": "8fc82fa0fd5c2e27bc6e11c82b481b56bdb574d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f54523_69f376a1",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-16T16:15:45Z",
+      "side": 1,
+      "message": "Oh, nice. Done.",
+      "parentUuid": "0c4889c7_f83ffdd8",
       "range": {
         "startLine": 602,
         "startChar": 37,
