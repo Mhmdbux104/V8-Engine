@@ -10,6 +10,7 @@
 
 #include "include/v8-array-buffer.h"
 #include "include/v8-internal.h"
+#include "include/v8-isolate.h"
 #include "src/handles/handles.h"
 
 namespace v8::internal {
@@ -223,6 +224,10 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
   bool globally_registered_ : 1;
   const bool custom_deleter_ : 1;
   const bool empty_deleter_ : 1;
+
+  Isolate* isolate_ = nullptr;
+  V8_NO_UNIQUE_ADDRESS v8::Isolate::ExternalMemoryAccounterBase
+      external_memory_accounter_;
 };
 
 // A global, per-process mapping from buffer addresses to backing stores
