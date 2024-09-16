@@ -170,7 +170,7 @@ declare_args() {
 
   # Change code emission and runtime features to be CET shadow-stack compliant
   # (incomplete and experimental).
-  v8_enable_cet_shadow_stack = false
+  v8_enable_cet_shadow_stack = v8_current_cpu == "x64"
 
   # Emit CET IBT landing pad instructions in JIT generated code (experimental).
   v8_enable_cet_ibt = false
