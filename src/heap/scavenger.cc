@@ -661,6 +661,8 @@ int ScavengerCollector::NumberOfScavengeTasks() {
   static int num_cores = V8::GetCurrentPlatform()->NumberOfWorkerThreads() + 1;
   int tasks = std::max(
       1, std::min({num_scavenge_tasks, kMaxScavengerTasks, num_cores}));
+  // Artificially create a hard cap on #tasks.
+  tasks = std::max(tasks, 3);
   if (!heap_->CanPromoteYoungAndExpandOldGeneration(
           static_cast<size_t>(tasks * PageMetadata::kPageSize))) {
     // Optimize for memory usage near the heap limit.
