@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbc2ab01_8c0ef7bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-09-16T18:37:59Z",
+      "side": 1,
+      "message": "This test was failing because of the AST rewrite of the async generator function bodies. Now that we fixed that, this one could be added to test262 tests. PTAL. Thanks!",
+      "revId": "ff6c2bc8a5c029ace1a2e17f2372eda083e719a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
