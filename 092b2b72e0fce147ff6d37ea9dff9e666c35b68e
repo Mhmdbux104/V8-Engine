@@ -16,6 +16,40 @@
       "message": "PTAL, thanks!",
       "revId": "092b2b72e0fce147ff6d37ea9dff9e666c35b68e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e2ea60_61e482dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-16T14:57:57Z",
+      "side": 1,
+      "message": "lgtm % renaming",
+      "revId": "092b2b72e0fce147ff6d37ea9dff9e666c35b68e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9390c37_3045c051",
+        "filename": "include/v8-script.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-16T14:57:57Z",
+      "side": 1,
+      "message": "Would prefer to avoid acronyms and name this `HasTopLevelAwait`, even if the spec field is named [[HasTLA]].",
+      "revId": "092b2b72e0fce147ff6d37ea9dff9e666c35b68e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
