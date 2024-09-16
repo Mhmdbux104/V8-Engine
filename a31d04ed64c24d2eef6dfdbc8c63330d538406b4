@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3121b22c_d3edf8ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-09-16T22:05:57Z",
+      "side": 1,
+      "message": "Even after. If the code inside an iframe makes a bunch of waitAsync calls, and then is destroyed, I don\u0027t think there is any logic to clean up the related WaiterQueueNodes until the main isolate itself if deleted. It\u0027s not a terrible leak because they don\u0027t hold edges to anything, but they are there.",
+      "parentUuid": "a0438ddf_5f5085e0",
+      "revId": "a31d04ed64c24d2eef6dfdbc8c63330d538406b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5085714b_c498710f",
         "filename": "src/objects/js-atomics-synchronization.cc",
         "patchSetId": 2
