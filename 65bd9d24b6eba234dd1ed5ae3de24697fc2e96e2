@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "35bae5ee_bfee044e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-09-16T09:42:11Z",
+      "side": 1,
+      "message": "I see. How should we initiate the security review?",
+      "parentUuid": "39601d04_2c6367ae",
+      "revId": "65bd9d24b6eba234dd1ed5ae3de24697fc2e96e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bae0735a_441fd998",
         "filename": "BUILD.gn",
         "patchSetId": 6
@@ -31,6 +49,24 @@
       "writtenOn": "2024-09-13T19:19:15Z",
       "side": 1,
       "message": "Nit: Can now simplify this to say \"on arm64 and x64 on Linux, Mac and Windows\".",
+      "revId": "65bd9d24b6eba234dd1ed5ae3de24697fc2e96e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acae814b_05b14408",
+        "filename": "BUILD.gn",
+        "patchSetId": 6
+      },
+      "lineNbr": 6008,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-09-16T09:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bae0735a_441fd998",
       "revId": "65bd9d24b6eba234dd1ed5ae3de24697fc2e96e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2024-09-13T19:19:15Z",
       "side": 1,
       "message": "Can we have a clean #error for unsupported cases, like this, please? --\n\n```\n#if \u003carch\u003e\n...\n#elif \u003carch\u003e\n...\n#else\n# error Unsupported architecture\n#endif\n```\n\nLet\u0027s also put the x64 case first for general consistency across the codebase.",
+      "revId": "65bd9d24b6eba234dd1ed5ae3de24697fc2e96e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac67b585_7b59ca43",
+        "filename": "src/trap-handler/handler-inside-win.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 125,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-09-16T09:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "643b179c_f1806d56",
       "revId": "65bd9d24b6eba234dd1ed5ae3de24697fc2e96e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +129,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "377a0237_19fb680c",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-09-16T09:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c730bbef_498342bb",
+      "range": {
+        "startLine": 25,
+        "startChar": 28,
+        "endLine": 25,
+        "endChar": 51
+      },
+      "revId": "65bd9d24b6eba234dd1ed5ae3de24697fc2e96e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1249601_63dcd05b",
+        "filename": "src/trap-handler/trap-handler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-09-16T09:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c730bbef_498342bb",
+      "range": {
+        "startLine": 25,
+        "startChar": 28,
+        "endLine": 25,
+        "endChar": 51
+      },
+      "revId": "65bd9d24b6eba234dd1ed5ae3de24697fc2e96e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "85bbdd8a_efbb79f0",
@@ -88,6 +190,42 @@
       "writtenOn": "2024-09-13T19:19:15Z",
       "side": 1,
       "message": "Same here with having an #error case.",
+      "revId": "65bd9d24b6eba234dd1ed5ae3de24697fc2e96e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "272df6c8_d55296ea",
+        "filename": "test/unittests/wasm/trap-handler-native-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-09-16T09:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85bbdd8a_efbb79f0",
+      "revId": "65bd9d24b6eba234dd1ed5ae3de24697fc2e96e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb5616c6_293a86f4",
+        "filename": "test/unittests/wasm/trap-handler-native-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-09-16T09:42:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85bbdd8a_efbb79f0",
       "revId": "65bd9d24b6eba234dd1ed5ae3de24697fc2e96e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
