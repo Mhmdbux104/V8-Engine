@@ -2820,7 +2820,9 @@ DEFINE_BOOL(freeze_flags_after_init, true,
 #else
 #define V8_CET_SHADOW_STACK_BOOL false
 #endif
-DEFINE_BOOL(cet_compatible, V8_CET_SHADOW_STACK_BOOL,
+// DEFINE_BOOL(cet_compatible, V8_CET_SHADOW_STACK_BOOL,
+//             "Generate Intel CET compatible code")
+DEFINE_BOOL(cet_compatible, true,
             "Generate Intel CET compatible code")
 
 // mksnapshot.cc
