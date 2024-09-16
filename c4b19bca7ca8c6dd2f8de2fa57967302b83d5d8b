@@ -80,6 +80,30 @@
       },
       "revId": "c4b19bca7ca8c6dd2f8de2fa57967302b83d5d8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83dc2091_9c965aee",
+        "filename": "src/heap/heap-layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-16T14:19:27Z",
+      "side": 1,
+      "message": "I forgot to make the ctor private but the intend was indeed to allow `friend` if it becomes necessary.",
+      "parentUuid": "21670586_a23ef9fc",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "c4b19bca7ca8c6dd2f8de2fa57967302b83d5d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
