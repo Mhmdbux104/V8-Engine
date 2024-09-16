@@ -16,6 +16,23 @@
       "message": "PTAL.",
       "revId": "60a9e3e172f9c4b12002ad0adae791dfd7b26976",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8631cdc7_53869e5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-09-16T11:26:02Z",
+      "side": 1,
+      "message": "Hi Leszek,\n\nWould you please take a look at the remaining files when you have a chance, thank you.",
+      "revId": "60a9e3e172f9c4b12002ad0adae791dfd7b26976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
