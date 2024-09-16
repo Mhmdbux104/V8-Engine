@@ -16,6 +16,23 @@
       "message": "@syg@chromium.org PATL, small fix.",
       "revId": "f236145a273e50758b13a0ef61d9aaae0995aab2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc26ca6a_2735caa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-16T18:19:50Z",
+      "side": 1,
+      "message": "lgtm, thanks for the fix. Could you cc me to 366643711?",
+      "revId": "f236145a273e50758b13a0ef61d9aaae0995aab2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
