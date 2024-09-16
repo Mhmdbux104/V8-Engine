@@ -3935,8 +3935,25 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
     }
     if (drop_jsargs) {
       // Get the actual argument count.
-      __ ldr(argc_reg, MemOperand(fp, StandardFrameConstants::kArgCOffset));
       DCHECK(!call_descriptor->CalleeSavedRegisters().has(argc_reg));
+      if (v8_flags.use_sp_addressing) {
+        int sp_to_fp_offset = frame_access_state()->GetSPToFPOffset();
+        if (v8_flags.debug_code) {
+          Register scratch_reg = argc_reg;
+          __ add(scratch_reg, sp, Operand(sp_to_fp_offset));
+
+          Label ok;
+          __ cmp(scratch_reg, fp);
+          __ b(eq, &ok);
+          __ Trap();
+          __ bind(&ok);
+        }
+        __ ldr(argc_reg,
+               MemOperand(
+                   sp, sp_to_fp_offset + StandardFrameConstants::kArgCOffset));
+      } else {
+        __ ldr(argc_reg, MemOperand(fp, StandardFrameConstants::kArgCOffset));
+      }
     }
     AssembleDeconstructFrame();
   }

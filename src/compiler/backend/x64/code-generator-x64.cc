@@ -7760,7 +7760,25 @@ void CodeGenerator::AssembleReturn(InstructionOperand* additional_pop_count) {
     if (drop_jsargs) {
       // Get the actual argument count.
       DCHECK(!call_descriptor->CalleeSavedRegisters().has(argc_reg));
-      __ movq(argc_reg, Operand(rbp, StandardFrameConstants::kArgCOffset));
+      if (v8_flags.use_sp_addressing) {
+        int sp_to_fp_offset = frame_access_state()->GetSPToFPOffset();
+        if (v8_flags.debug_code) {
+          Register scratch_reg = argc_reg;
+          __ leaq(scratch_reg, Operand(rsp, sp_to_fp_offset));
+
+          Label ok;
+          __ cmpq(scratch_reg, rbp);
+          __ j(equal, &ok);
+          __ DebugBreak();
+          __ bind(&ok);
+        }
+        __ RecordComment("=== drop JS args ===");
+        __ movq(argc_reg,
+                Operand(rsp,
+                        sp_to_fp_offset + StandardFrameConstants::kArgCOffset));
+      } else {
+        __ movq(argc_reg, Operand(rbp, StandardFrameConstants::kArgCOffset));
+      }
     }
     AssembleDeconstructFrame();
   }
