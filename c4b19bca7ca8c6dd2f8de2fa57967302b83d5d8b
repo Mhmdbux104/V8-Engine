@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbde016f_91eddb92",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-16T12:45:51Z",
+      "side": 1,
+      "message": "Anton, Leszek: PTAL",
+      "revId": "c4b19bca7ca8c6dd2f8de2fa57967302b83d5d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9eb69d34_2bf06137",
+        "filename": "src/heap/heap-layout.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-16T12:45:51Z",
+      "side": 1,
+      "message": "Moving this into `HeapLayout` allows us to distinguish it from `IsFoo()` checks that use map and instance types.",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 16
+      },
+      "revId": "c4b19bca7ca8c6dd2f8de2fa57967302b83d5d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
