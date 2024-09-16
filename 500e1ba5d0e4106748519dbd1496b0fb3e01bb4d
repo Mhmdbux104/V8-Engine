@@ -16,6 +16,24 @@
       "message": "Leszek, PTAL.\n\nAFAICT try-finallys have always swallowed return statement positions by combining all return paths into a single one. My previous CL that stopped generating fallthroughs surfaced this bug, because prior to that CL, there was an unreachable `LdaUndefined; Return` after the try-finally that got the `FunctionLiteral`\u0027s return statement position. My CL removed that unreachable return, which meant for async generators there was no longer _any_ `Return` with a return statement position, which seems to cause `SourcePositionTableIterator` to fall off the end.\n\nI don\u0027t love the bytecode duplication though...",
       "revId": "500e1ba5d0e4106748519dbd1496b0fb3e01bb4d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c86c62_4e8bab68",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-09-16T06:28:55Z",
+      "side": 1,
+      "message": "I don\u0027t think this is the right fix -- the code where SourcePositionTableIterator is falling off the end looks wrong to me.",
+      "parentUuid": "dbbb5201_3ef9081f",
+      "revId": "500e1ba5d0e4106748519dbd1496b0fb3e01bb4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
