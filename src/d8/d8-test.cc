@@ -94,6 +94,11 @@ class FastCApiObject {
     self->fast_call_count_++;
 
     HandleScope handle_scope(options.isolate);
+    if (!out->IsUint8Array()) {
+      options.isolate->ThrowError(
+          "Invalid parameter, the second parameter has to be a a Uint8Array.");
+      return;
+    }
     uint8_t* memory =
         reinterpret_cast<uint8_t*>(out.As<Uint8Array>()->Buffer()->Data());
     memcpy(memory, source.data, source.length);
