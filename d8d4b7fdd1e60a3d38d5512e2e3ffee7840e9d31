@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37200bd2_8ee9f127",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-16T10:05:33Z",
+      "side": 1,
+      "message": "Thanks for your contribution!\nAs too often, this is not as straight-forward as it might seem, see comment below.\n\n+Nico as compiler expert.",
+      "revId": "d8d4b7fdd1e60a3d38d5512e2e3ffee7840e9d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8297528f_91c7df22",
+        "filename": "src/compiler/pipeline-data-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-16T10:05:33Z",
+      "side": 1,
+      "message": "Two comments:\n1) `ẁasm::GetWasmEngine()` always returns a non-null pointer, so no need to check it.\n2) This changes the logic: Previously we only used the wasm engine\u0027s code tracer if this was actually a wasm compilation. For JS, the `wasm_engine_` field would be `nullptr`. Maybe we could check `if (info_-\u003eIsWasm())` instead?",
+      "range": {
+        "startLine": 384,
+        "startChar": 0,
+        "endLine": 385,
+        "endChar": 57
+      },
+      "revId": "d8d4b7fdd1e60a3d38d5512e2e3ffee7840e9d31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
