@@ -27,7 +27,6 @@ class MarkingBarrier;
 class RelocInfo;
 
 inline bool ObjectInYoungGeneration(Tagged<Object> object);
-inline bool IsReadOnlyHeapObject(Tagged<HeapObject> object);
 inline bool IsCodeSpaceObject(Tagged<HeapObject> object);
 inline bool IsTrustedSpaceObject(Tagged<HeapObject> object);
 inline bool IsImmortalImmovableHeapObject(Tagged<HeapObject> object);

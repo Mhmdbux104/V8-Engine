@@ -99,11 +99,6 @@ bool ObjectInYoungGeneration(Tagged<Object> object) {
   return HeapObjectInYoungGeneration(Cast<HeapObject>(object));
 }
 
-bool IsReadOnlyHeapObject(Tagged<HeapObject> object) {
-  MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
-  return chunk->InReadOnlySpace();
-}
-
 bool IsCodeSpaceObject(Tagged<HeapObject> object) {
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
   return chunk->InCodeSpace();
