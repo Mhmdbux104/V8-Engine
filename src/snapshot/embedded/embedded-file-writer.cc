@@ -126,7 +126,7 @@ void EmbeddedFileWriter::WriteBuiltin(PlatformEmbeddedFileWriterBase* w,
 
 void EmbeddedFileWriter::WriteBuiltinLabels(PlatformEmbeddedFileWriterBase* w,
                                             std::string name) const {
-  if (ENABLE_CONTROL_FLOW_INTEGRITY_BOOL) {
+  if (ENABLE_CONTROL_FLOW_INTEGRITY_BOOL || V8_CET_SHADOW_STACK_BOOL) {
     w->DeclareSymbolGlobal(name.c_str());
   }
 

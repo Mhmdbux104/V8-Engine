@@ -8,8 +8,8 @@ namespace v8 {
 namespace internal {
 
 // Dummy implementation when building mksnapshot.
-bool Deoptimizer::IsValidReturnAddress(Address address, Isolate* isolate) {
-  return false;
+Address Deoptimizer::IsValidReturnAddress(Address address, Isolate* isolate) {
+  UNREACHABLE();
 }
 
 }  // namespace internal
