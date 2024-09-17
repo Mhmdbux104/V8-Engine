@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cce3626_9055669c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-17T13:11:26Z",
+      "side": 1,
+      "message": "The `src/wasm` parts, where I\u0027m an OWNER LGTM, but I\u0027m not terribly experienced with relocations to be honest, hence some clarification questions.",
+      "revId": "150cc0be414dcc940da869949523595f12456aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82204404_62987172",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2451,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-17T13:11:26Z",
+      "side": 1,
+      "message": "(Possibly a naive clarification question due to lack of familiarity around relocations:) After relocation, this is an absolute (uintptr) address, but before it\u0027s a `uint32_t function_index`, and all call sites will always pass in the latter.\n\nShould we change this hence to `uint32_t function_index` and explicitly `static_cast\u003cAddress\u003e` here? Or is it idiomatic to use the relocated type here? (Matthias or Clemens might have an opinion, if they review the rest anyway.)",
+      "range": {
+        "startLine": 2451,
+        "startChar": 47,
+        "endLine": 2451,
+        "endChar": 61
+      },
+      "revId": "150cc0be414dcc940da869949523595f12456aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90adca22_246b461f",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-17T13:11:26Z",
+      "side": 1,
+      "message": "Again, possibly stupid question but just to double check: We print this only after relocation, hence the output as an address and not as, e.g., `\"relocatable wasm indirect call to function #\u003cindex\u003e\"`, correct?",
+      "revId": "150cc0be414dcc940da869949523595f12456aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f64738c4_df33b4e2",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-17T13:11:26Z",
+      "side": 1,
+      "message": "Can we strengthen the validation here by `CHECK`ing that the target lies in the main jump table bounds?",
+      "revId": "150cc0be414dcc940da869949523595f12456aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7955cdb8_b8e3edf7",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-17T13:11:26Z",
+      "side": 1,
+      "message": "Is it correct that we always `SKIP_ICACHE_FLUSH` here? (I\u0027m not too familiar whether that\u0027s OK on arm/arm64, but it\u0027s a bit curious that we don\u0027t have callers of `set_wasm_indirect_call_target` where this is not set to skip.)",
+      "range": {
+        "startLine": 1124,
+        "startChar": 58,
+        "endLine": 1124,
+        "endChar": 75
+      },
+      "revId": "150cc0be414dcc940da869949523595f12456aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d290783c_60120ea3",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2001,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-17T13:11:26Z",
+      "side": 1,
+      "message": "nit, documentation: Could you add a comment that we know/assume/check here that the call target of an indirect call is always a slot of the main jump table, never the near jump tables in subsequent code spaces.",
+      "revId": "150cc0be414dcc940da869949523595f12456aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3907548_a167e49c",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2044,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-17T13:11:26Z",
+      "side": 1,
+      "message": "tiny nit: see above, potentially rename to `function_index`",
+      "range": {
+        "startLine": 2044,
+        "startChar": 48,
+        "endLine": 2044,
+        "endChar": 53
+      },
+      "revId": "150cc0be414dcc940da869949523595f12456aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e730090_bf134ad5",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-17T13:11:26Z",
+      "side": 1,
+      "message": "Just to double check: this is an index into the CPT but that is also at the same time a function index, right? I.e., the CPT is indexed by function indices? If yes, then very tiny nit: rename to `function_index` (since we are dealing with so many indices here...)",
+      "range": {
+        "startLine": 874,
+        "startChar": 36,
+        "endLine": 874,
+        "endChar": 41
+      },
+      "revId": "150cc0be414dcc940da869949523595f12456aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
