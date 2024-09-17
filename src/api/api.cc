@@ -10270,6 +10270,70 @@ void Isolate::GetStackSample(const RegisterState& state, void** frames,
   sample_info->external_callback_entry = nullptr;
 }
 
+Isolate::ExternalMemoryAccounterBase::~ExternalMemoryAccounterBase() {
+#ifdef DEBUG
+  DCHECK_EQ(amount_of_external_memory_, 0U);
+#endif
+}
+
+Isolate::ExternalMemoryAccounterBase::ExternalMemoryAccounterBase(
+    ExternalMemoryAccounterBase&& other) {
+#if DEBUG
+  amount_of_external_memory_ =
+      std::exchange(other.amount_of_external_memory_, 0U);
+  isolate_ = std::exchange(other.isolate_, nullptr);
+#endif
+}
+
+Isolate::ExternalMemoryAccounterBase&
+Isolate::ExternalMemoryAccounterBase::operator=(
+    ExternalMemoryAccounterBase&& other) {
+#if DEBUG
+  if (this == &other) {
+    return *this;
+  }
+  DCHECK_EQ(amount_of_external_memory_, 0U);
+  amount_of_external_memory_ =
+      std::exchange(other.amount_of_external_memory_, 0U);
+  isolate_ = std::exchange(other.isolate_, nullptr);
+#endif
+  return *this;
+}
+
+void Isolate::ExternalMemoryAccounterBase::Increase(v8::Isolate* isolate,
+                                                    size_t size) {
+#ifdef DEBUG
+  DCHECK(isolate == isolate_ || isolate_ == nullptr);
+  isolate_ = isolate;
+  amount_of_external_memory_ += size;
+#endif
+  isolate->AdjustAmountOfExternalAllocatedMemory(static_cast<int64_t>(size));
+}
+
+void Isolate::ExternalMemoryAccounterBase::Update(v8::Isolate* isolate,
+                                                  int64_t delta) {
+#ifdef DEBUG
+  DCHECK(isolate == isolate_ || isolate_ == nullptr);
+  DCHECK_GE(static_cast<int64_t>(amount_of_external_memory_), -delta);
+  isolate_ = isolate;
+  amount_of_external_memory_ += delta;
+#endif
+  isolate->AdjustAmountOfExternalAllocatedMemory(delta);
+}
+
+void Isolate::ExternalMemoryAccounterBase::Decrease(v8::Isolate* isolate,
+                                                    size_t size) const {
+  if (size == 0) {
+    return;
+  }
+#ifdef DEBUG
+  DCHECK_EQ(isolate, isolate_);
+  DCHECK_GE(amount_of_external_memory_, size);
+  amount_of_external_memory_ -= size;
+#endif
+  isolate->AdjustAmountOfExternalAllocatedMemory(-static_cast<int64_t>(size));
+}
+
 int64_t Isolate::AdjustAmountOfExternalAllocatedMemory(
     int64_t change_in_bytes) {
   // Try to check for unreasonably large or small values from the embedder.
