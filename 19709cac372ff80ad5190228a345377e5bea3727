@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60fe01b_2d94cdbb",
+        "filename": "builders/crossbench.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-09-17T08:57:05Z",
+      "side": 1,
+      "message": "This adds a linux trybot with a different name. While it\u0027s possible to distinguish the config in the recipe based on the builder name, I\u0027d recommend an additional config, e.g. `target_platform` passed as a property.",
+      "range": {
+        "startLine": 46,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 102
+      },
+      "revId": "19709cac372ff80ad5190228a345377e5bea3727",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
