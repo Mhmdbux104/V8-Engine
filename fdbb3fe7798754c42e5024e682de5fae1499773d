@@ -119,6 +119,24 @@
       "message": "ftang: Friendly ping",
       "revId": "fdbb3fe7798754c42e5024e682de5fae1499773d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6f5b6de_d8f73ff6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-09-17T14:58:03Z",
+      "side": 1,
+      "message": "I tried to ping ftang internally over chat and still got no response. I have also classically gotten no response in the past when attempting to contact him.\n\nIt looks like the comment is just saying to use a static instance and call Get(), which seems kind of obvious, and it doesn\u0027t look like we\u0027ll be adding more callsites to this -- if we do, presumably they could copy one of the existing actual instances of this pattern, which is clearer than this comment.\n\nSo to me this seemed like it didn\u0027t provide any practical benefit. I think if you think there\u0027s potential value, I should just abandon this, as it\u0027s not worth debate.\n\nLMK whether to keep or drop.",
+      "parentUuid": "1fbabed8_51da0847",
+      "revId": "fdbb3fe7798754c42e5024e682de5fae1499773d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
