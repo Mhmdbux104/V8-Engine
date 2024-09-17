@@ -728,9 +728,9 @@ if (v8_enable_single_generation == true) {
 assert(!v8_enable_snapshot_compression || v8_use_zlib,
        "Snapshot compression requires zlib")
 
-assert(!v8_enable_cet_shadow_stack ||
-           (v8_target_cpu == "x64" && target_os == "win"),
-       "CET shadow stack is supported only on x64 Windows")
+# assert(!v8_enable_cet_shadow_stack ||
+#            (v8_target_cpu == "x64" && target_os == "win"),
+#        "CET shadow stack is supported only on x64 Windows")
 
 if (v8_expose_public_symbols == "") {
   v8_expose_public_symbols = v8_expose_symbols
@@ -2886,7 +2886,7 @@ v8_source_set("v8_snapshot") {
   public = []
 
   sources = [ "src/init/setup-isolate-deserialize.cc" ]
-  if (v8_control_flow_integrity) {
+  if (v8_control_flow_integrity || v8_enable_cet_shadow_stack) {
     sources += [ "src/deoptimizer/deoptimizer-cfi-builtins.cc" ]
   }
   if (emit_builtins_as_inline_asm) {
@@ -7294,7 +7294,7 @@ if (current_toolchain == v8_snapshot_toolchain) {
       "src/snapshot/static-roots-gen.h",
     ]
 
-    if (v8_control_flow_integrity) {
+    if (v8_control_flow_integrity || v8_enable_cet_shadow_stack) {
       sources += [ "src/deoptimizer/deoptimizer-cfi-empty.cc" ]
     }
 
