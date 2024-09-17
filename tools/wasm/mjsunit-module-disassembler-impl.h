@@ -339,6 +339,7 @@ class MjsunitNamesProvider {
       case kBottom:
         out << "/*<bot>*/";
         return;
+      case kTop:
       case kRtt:
       case kVoid:
         UNREACHABLE();
