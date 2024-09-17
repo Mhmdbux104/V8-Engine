@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b2c567_77682b83",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/await-using-in-async-generator-body.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-09-17T17:06:58Z",
+      "side": 1,
+      "message": "At first I had all the tests in one file with comments. When I realized that each test needs a separate file, I copy/paste each individual test. I forgot to remove some of the comments. I\u0027ve removed this one form this test.",
+      "parentUuid": "61afedea_44e24510",
+      "revId": "0e1a4b761f41c2eebe0925ef824b33517f8050c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e1a9177_144a3ce8",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-09-16T21:18:28Z",
       "side": 1,
       "message": "Would be good to also assert that the yielded value is as expected.",
+      "revId": "0e1a4b761f41c2eebe0925ef824b33517f8050c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "279db45a_f44afd37",
+        "filename": "test/test262/local-tests/test/staging/explicit-resource-management/await-using-in-async-generator-body.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-09-17T17:06:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e1a9177_144a3ce8",
       "revId": "0e1a4b761f41c2eebe0925ef824b33517f8050c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
