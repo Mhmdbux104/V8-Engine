@@ -26,7 +26,6 @@ class MarkCompactCollector;
 class MarkingBarrier;
 class RelocInfo;
 
-inline bool ObjectInYoungGeneration(Tagged<Object> object);
 inline bool IsCodeSpaceObject(Tagged<HeapObject> object);
 inline bool IsTrustedSpaceObject(Tagged<HeapObject> object);
 
