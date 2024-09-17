@@ -89,6 +89,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6a89a1a8_8f664b9b",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-09-17T18:08:23Z",
+      "side": 1,
+      "message": "Or is ABSweeper accounting enough?\nWe also account for non shared Wasm memory here.",
+      "parentUuid": "e09f63b3_cbf0519a",
+      "range": {
+        "startLine": 119,
+        "startChar": 0,
+        "endLine": 119,
+        "endChar": 12
+      },
+      "revId": "e26d1b5fbe43f7dd965444acda8dccd14b8bf4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49d4f929_a01a4cab",
         "filename": "src/objects/backing-store.cc",
         "patchSetId": 15
@@ -112,6 +136,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "357ddf2a_eca8b1c2",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-09-17T18:08:23Z",
+      "side": 1,
+      "message": "We called Adjust..() in GrowWasmMemoryInPlace, for non-shared wasm BackingStore.",
+      "parentUuid": "49d4f929_a01a4cab",
+      "range": {
+        "startLine": 153,
+        "startChar": 45,
+        "endLine": 153,
+        "endChar": 60
+      },
+      "revId": "e26d1b5fbe43f7dd965444acda8dccd14b8bf4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df54ce8c_792e82ef",
         "filename": "src/objects/backing-store.cc",
         "patchSetId": 15
@@ -123,6 +171,30 @@
       "writtenOn": "2024-09-17T17:47:44Z",
       "side": 1,
       "message": "Isn\u0027t ABSweeper::Append() also incrementing the counter.",
+      "range": {
+        "startLine": 157,
+        "startChar": 31,
+        "endLine": 157,
+        "endChar": 39
+      },
+      "revId": "e26d1b5fbe43f7dd965444acda8dccd14b8bf4fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afad4638_f18a8d83",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-09-17T18:08:23Z",
+      "side": 1,
+      "message": "Yes, maybe this is double accounting. But we call Adjust..() in ResizeInPlace(), and this is to balance it out.\nMaybe external memory should be removed from BackingStore altogether?",
+      "parentUuid": "df54ce8c_792e82ef",
       "range": {
         "startLine": 157,
         "startChar": 31,
