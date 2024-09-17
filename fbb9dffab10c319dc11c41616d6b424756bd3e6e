@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aedb493f_a193c778",
+        "filename": "src/objects/source-text-module.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1001934
+      },
+      "writtenOn": "2024-09-17T21:31:20Z",
+      "side": 1,
+      "message": "BTW, when `V8_ENABLE_WEBASSEMBLY` evaluates to false, the code here becomes:\n\n```\nUNREACHABLE();\nbreak;\n```\n\nand the compiler does not like that. I uploaded a fix here: https://chromium-review.googlesource.com/c/v8/v8/+/5870923",
+      "revId": "fbb9dffab10c319dc11c41616d6b424756bd3e6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
