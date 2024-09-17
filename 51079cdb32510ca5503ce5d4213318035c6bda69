@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d48a2c87_1176d3b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-09-17T14:04:22Z",
+      "side": 1,
+      "message": "Hi Omer,\n\nThis CL is causing a few dcheck failures on pointer compressed builds with no sandbox `v8_enable_sandbox \u003d false`, including on x64:\n\n```\nd8 --test test/mjsunit/mjsunit.js test/mjsunit/shared-memory/shared-string-copy-on-share.js --random-seed\u003d-1840054805 --nohard-abort --verify-heap --testing-d8-test-runner --stress-incremental-marking --harmony-struct --shared-string-table --allow-natives-syntax --expose-gc\n\n#\n# Fatal error in ../../src/objects/slots.h, line 387\n# Debug check failed: HasExternalPointerHandle().\n#\n#\n```",
+      "revId": "51079cdb32510ca5503ce5d4213318035c6bda69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
