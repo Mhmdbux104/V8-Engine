@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff1a81fb_94343e31",
+        "filename": "test/js-perf-test/RegExp/base.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-17T12:01:41Z",
+      "side": 0,
+      "message": "Should we really change this for all `RegExp` benchmarks? I guess it was done as the newly added tests are rather slow. Wouldn\u0027t it be better to add them as a new `RegExpReplace` or similar test instead of sub-tests to the current benchmarks?",
+      "range": {
+        "startLine": 34,
+        "startChar": 61,
+        "endLine": 34,
+        "endChar": 67
+      },
+      "revId": "ec33f487e1772e284ba28947c9b0ed795361230a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

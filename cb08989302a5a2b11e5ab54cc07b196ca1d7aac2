@@ -16,6 +16,52 @@
       "message": "I am no longer a committer but LGTM nonetheless! Glad to see this happen :)",
       "revId": "cb08989302a5a2b11e5ab54cc07b196ca1d7aac2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e1019b0_6912f1b4",
+        "filename": "test/js-perf-test/RegExp.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-17T12:01:41Z",
+      "side": 1,
+      "message": "Would be nice if we had a comment here to explain why we disable the results cache.\nProbably a good example why we should switch to hjson for v8 perf.\n\nFiled crbug.com/367440158 to track that task.",
+      "range": {
+        "startLine": 11,
+        "startChar": 11,
+        "endLine": 11,
+        "endChar": 40
+      },
+      "revId": "cb08989302a5a2b11e5ab54cc07b196ca1d7aac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "702fa459_ac3c6299",
+        "filename": "test/js-perf-test/RegExp/base_replace_emoji_g.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-17T12:01:41Z",
+      "side": 1,
+      "message": "Can you credit/reference the original github repository? Makes it easier to update these tests in the feature if that connection isn\u0027t lost.",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 29
+      },
+      "revId": "cb08989302a5a2b11e5ab54cc07b196ca1d7aac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
