@@ -886,6 +886,27 @@ class V8_EXPORT Isolate {
   void GetStackSample(const RegisterState& state, void** frames,
                       size_t frames_limit, SampleInfo* sample_info);
 
+  class ExternalMemoryAccounterBase {
+   public:
+    ExternalMemoryAccounterBase() = default;
+    ~ExternalMemoryAccounterBase();
+    ExternalMemoryAccounterBase(ExternalMemoryAccounterBase&&);
+    ExternalMemoryAccounterBase& operator=(ExternalMemoryAccounterBase&&);
+    ExternalMemoryAccounterBase(const ExternalMemoryAccounterBase&) = delete;
+    ExternalMemoryAccounterBase& operator=(const ExternalMemoryAccounterBase&) =
+        delete;
+
+    void Increase(Isolate* isolate, size_t size);
+    void Update(Isolate* isolate, int64_t delta);
+    void Decrease(Isolate* isolate, size_t size) const;
+
+   private:
+#ifdef DEBUG
+    mutable size_t amount_of_external_memory_ = 0;
+    v8::Isolate* isolate_ = nullptr;
+#endif
+  };
+
   /**
    * Adjusts the amount of registered external memory. Used to give V8 an
    * indication of the amount of externally allocated memory that is kept alive
