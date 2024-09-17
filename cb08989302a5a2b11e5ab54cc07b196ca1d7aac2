@@ -62,6 +62,30 @@
       },
       "revId": "cb08989302a5a2b11e5ab54cc07b196ca1d7aac2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c1ad465_97340f5e",
+        "filename": "test/js-perf-test/RegExp/base_replace_emoji_g.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-17T12:48:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "702fa459_ac3c6299",
+      "range": {
+        "startLine": 3,
+        "startChar": 0,
+        "endLine": 3,
+        "endChar": 29
+      },
+      "revId": "cb08989302a5a2b11e5ab54cc07b196ca1d7aac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

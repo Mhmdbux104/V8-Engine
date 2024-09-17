@@ -22,6 +22,30 @@
       },
       "revId": "ec33f487e1772e284ba28947c9b0ed795361230a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a537637_34293eae",
+        "filename": "test/js-perf-test/RegExp/base.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-17T12:48:26Z",
+      "side": 0,
+      "message": "This argument didn\u0027t have any effect, since doDeterministic (the 3rd parameter) is false. So this is simply a clarification, and making \u0027normal\u0027 and \u0027slow\u0027 benchmarks more consistent.\n\nI\u0027ll also add the custom minIterations\u003d2 arg to this call, so the 2 versions are fully consistent again.",
+      "parentUuid": "ff1a81fb_94343e31",
+      "range": {
+        "startLine": 34,
+        "startChar": 61,
+        "endLine": 34,
+        "endChar": 67
+      },
+      "revId": "ec33f487e1772e284ba28947c9b0ed795361230a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
