@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9de5d991_504a01af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-17T16:04:08Z",
+      "side": 1,
+      "message": "Same comments as the x64 port, otherwise LGTM.",
+      "revId": "0952c7e3311a22ba2b4a0e584bb8a7c2fead3201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b2542b9_0e4c67ae",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4379,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-17T16:04:08Z",
+      "side": 1,
+      "message": "```\n__ sub(ebp, esp);\n__ add(ebp, kReturnRegister0);\n```",
+      "range": {
+        "startLine": 4373,
+        "startChar": 0,
+        "endLine": 4379,
+        "endChar": 0
+      },
+      "revId": "0952c7e3311a22ba2b4a0e584bb8a7c2fead3201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5e2020c_8d14f0a8",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4196,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-17T16:04:08Z",
+      "side": 1,
+      "message": "A comment would be good to explain why we only set `ebp` and not `esp` here.",
+      "revId": "0952c7e3311a22ba2b4a0e584bb8a7c2fead3201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e1a6737_b198c86b",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-17T16:04:08Z",
+      "side": 1,
+      "message": "Same here",
+      "revId": "0952c7e3311a22ba2b4a0e584bb8a7c2fead3201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
