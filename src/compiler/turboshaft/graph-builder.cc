@@ -38,6 +38,7 @@
 #include "src/compiler/turboshaft/phase.h"
 #include "src/compiler/turboshaft/representations.h"
 #include "src/compiler/turboshaft/variable-reducer.h"
+#include "src/deoptimizer/deoptimize-reason.h"
 #include "src/flags/flags.h"
 #include "src/heap/factory-inl.h"
 #include "src/objects/map.h"
@@ -2000,6 +2001,69 @@ OpIndex GraphBuilder::Process(
         slow_call_arguments.push_back(Map(n.SlowCallArgument(i)));
       }
 
+      auto convert_fallback_return =
+          [this, dominating_frame_state, params](
+              CFunctionInfo::Int64Representation int64_rep,
+              CTypeInfo::Type return_type, V<Object> result) -> V<Any> {
+        switch (return_type) {
+          case CTypeInfo::Type::kVoid:
+            return __ UndefinedConstant();
+          case CTypeInfo::Type::kBool:
+            return __ TaggedEqual(result, __ TrueConstant());
+          case CTypeInfo::Type::kInt32:
+          case CTypeInfo::Type::kUint32:
+            return __ ConvertJSPrimitiveToUntaggedOrDeopt(
+                result, dominating_frame_state,
+                ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind::kNumber,
+                ConvertJSPrimitiveToUntaggedOrDeoptOp::UntaggedKind::kInt32,
+                CheckForMinusZeroMode::kCheckForMinusZero, params.feedback());
+          case CTypeInfo::Type::kInt64:
+          case CTypeInfo::Type::kUint64:
+            if (int64_rep == CFunctionInfo::Int64Representation::kBigInt) {
+              __ DeoptimizeIfNot(
+                  __ ObjectIsBigInt(result), dominating_frame_state,
+                  DeoptimizeReason::kNotABigInt, params.feedback());
+              return __ TruncateJSPrimitiveToUntagged(
+                  V<BigInt>::Cast(result),
+                  TruncateJSPrimitiveToUntaggedOp::UntaggedKind::kInt64,
+                  TruncateJSPrimitiveToUntaggedOp::InputAssumptions::kBigInt);
+            } else {
+              DCHECK_EQ(int64_rep, CFunctionInfo::Int64Representation::kNumber);
+              return __ ConvertJSPrimitiveToUntaggedOrDeopt(
+                  result, dominating_frame_state,
+                  ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind::
+                      kNumber,
+                  ConvertJSPrimitiveToUntaggedOrDeoptOp::UntaggedKind::kFloat64,
+                  CheckForMinusZeroMode::kCheckForMinusZero, params.feedback());
+            }
+          case CTypeInfo::Type::kFloat32:
+          case CTypeInfo::Type::kFloat64: {
+            V<Float64> f =
+                V<Float64>::Cast(__ ConvertJSPrimitiveToUntaggedOrDeopt(
+                    result, dominating_frame_state,
+                    ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind::
+                        kNumber,
+                    ConvertJSPrimitiveToUntaggedOrDeoptOp::UntaggedKind::
+                        kFloat64,
+                    CheckForMinusZeroMode::kCheckForMinusZero,
+                    params.feedback()));
+            if (return_type == CTypeInfo::Type::kFloat32) {
+              return __ TruncateFloat64ToFloat32(f);
+            } else {
+              return f;
+            }
+          }
+          case CTypeInfo::Type::kPointer:
+            return result;
+          case CTypeInfo::Type::kAny:
+          case CTypeInfo::Type::kSeqOneByteString:
+          case CTypeInfo::Type::kV8Value:
+          case CTypeInfo::Type::kApiObject:
+          case CTypeInfo::Type::kUint8:
+            UNREACHABLE();
+        }
+      };
+
       std::optional<decltype(assembler)::CatchScope> catch_scope;
       if (is_final_control) {
         Block* catch_block = Map(block->SuccessorAt(1));
@@ -2013,13 +2077,23 @@ OpIndex GraphBuilder::Process(
         resolution_result =
             fast_api_call::ResolveOverloads(c_functions, c_arg_count);
         if (!resolution_result.is_valid()) {
-          auto result = __ Call(
+          V<Object> result = V<Object>::Cast(__ Call(
               slow_call_callee, dominating_frame_state,
               base::VectorOf(slow_call_arguments),
               TSCallDescriptor::Create(params.descriptor(), CanThrow::kYes,
-                                       LazyDeoptOnThrow::kNo, __ graph_zone()));
-          __ Unreachable();
-          return result;
+                                       LazyDeoptOnThrow::kNo,
+                                       __ graph_zone())));
+          V<Any> converted_result = convert_fallback_return(
+              c_functions[0].signature->GetInt64Representation(),
+              c_functions[0].signature->ReturnInfo().GetType(), result);
+          if (is_final_control) {
+            // The `__ Call()` before has already created exceptional
+            // control flow and bound a new block for the success case. So we
+            // can just `Goto` the block that Turbofan designated as the
+            // `IfSuccess` successor.
+            __ Goto(Map(block->SuccessorAt(0)));
+          }
+          return converted_result;
         }
       }
 
@@ -2037,10 +2111,12 @@ OpIndex GraphBuilder::Process(
 
       // There is one return in addition to the return value of the C function,
       // which indicates if a fast API call actually happened.
-      CTypeInfo return_type = params.c_functions()[0].signature->ReturnInfo();
+      CTypeInfo return_type = parameters->c_signature()->ReturnInfo();
       bool return_is_void = return_type.GetType() == CTypeInfo::Type::kVoid;
       int return_count = 2;
 
+      // Allocate the out_reps vector in the zone, so that it lives through the
+      // whole compilation.
       const base::Vector<RegisterRepresentation> out_reps =
           graph_zone->AllocateVector<RegisterRepresentation>(return_count);
       out_reps[0] = RegisterRepresentation::Word32();
@@ -2050,11 +2126,11 @@ OpIndex GraphBuilder::Process(
         out_reps[1] = RegisterRepresentation::Tagged();
       } else if (return_type.GetType() == CTypeInfo::Type::kInt64 ||
                  return_type.GetType() == CTypeInfo::Type::kUint64) {
-        if (params.c_functions()[0].signature->GetInt64Representation() ==
+        if (parameters->c_signature()->GetInt64Representation() ==
             CFunctionInfo::Int64Representation::kBigInt) {
           out_reps[1] = RegisterRepresentation::Word64();
         } else {
-          DCHECK_EQ(params.c_functions()[0].signature->GetInt64Representation(),
+          DCHECK_EQ(parameters->c_signature()->GetInt64Representation(),
                     CFunctionInfo::Int64Representation::kNumber);
           out_reps[1] = RegisterRepresentation::Float64();
         }
@@ -2065,8 +2141,6 @@ OpIndex GraphBuilder::Process(
 
       Label<Object> done(this);
 
-      // Allocate the out_reps vector in the zone, so that it lives through the
-      // whole compilation.
       V<Tuple<Word32, Any>> fast_call_result =
           __ FastApiCall(dominating_frame_state, data_argument, context,
                          base::VectorOf(arguments), parameters, out_reps);
@@ -2074,38 +2148,27 @@ OpIndex GraphBuilder::Process(
       V<Word32> result_state = __ template Projection<0>(fast_call_result);
       V<Any> result_value =
           __ template Projection<1>(fast_call_result, out_reps[1]);
+      Variable result = __ NewVariable(out_reps[1]);
+      __ SetVariable(result, result_value);
 
       IF (UNLIKELY(
               __ Word32Equal(result_state, FastApiCallOp::kFailureValue))) {
-        // We need to generate a fallback (both fast and slow call) in case:
-        // 1) the generated code might fail, in case e.g. a Smi was passed where
-        // a JSObject was expected and an error must be thrown or
-        // 2) the embedder requested fallback possibility via providing options
-        // arg. None of the above usually holds true for Wasm functions with
+        // We need to generate a fallback (both fast and slow call) in case
+        // the generated code might fail, in case e.g. a Smi was passed where
+        // a JSObject was expected and an error must be thrown.
+        // None of this usually holds true for Wasm functions with
         // primitive types only, so we avoid generating an extra branch here.
 
-        __ Call(
+        V<Object> fallback_result = V<Object>::Cast(__ Call(
             slow_call_callee, dominating_frame_state,
             base::VectorOf(slow_call_arguments),
             TSCallDescriptor::Create(params.descriptor(), CanThrow::kYes,
-                                     LazyDeoptOnThrow::kNo, __ graph_zone()));
+                                     LazyDeoptOnThrow::kNo, __ graph_zone())));
 
-        // Currently we cannot handle return values of regular API calls here.
-        // Typically, regular API calls are only used when a parameter is
-        // invalid, so that the correct exception can be thrown by the regular
-        // API call. However, when a string is passed in the wrong format, the
-        // string is still a valid value, and the regular API call will succeed,
-        // even though a fast API call was not possible.
-        // TODO(ahaas): This issue could be solved by converting the return
-        // value of `__ CALL()` from Tagged to the correct type, and by
-        // introducing a `Variable` of the correct type to use the result of the
-        // regular API call and not unconditionally the return value of the fast
-        // API call.
-        if (!return_is_void) {
-          __ CodeComment(
-              "An API call returned that was supposed to throw an exception");
-          __ Unreachable();
-        }
+        __ SetVariable(result,
+                       convert_fallback_return(
+                           parameters->c_signature()->GetInt64Representation(),
+                           return_type.GetType(), fallback_result));
       }
       if (is_final_control) {
         // The `__ FastApiCall()` before has already created exceptional control
@@ -2114,7 +2177,7 @@ OpIndex GraphBuilder::Process(
         // successor.
         __ Goto(Map(block->SuccessorAt(0)));
       }
-      return result_value;
+      return __ GetVariable(result);
     }
 
     case IrOpcode::kRuntimeAbort:
