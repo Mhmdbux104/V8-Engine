@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2c8fe5_1039fb4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1214214
+      },
+      "writtenOn": "2024-09-17T07:19:17Z",
+      "side": 1,
+      "message": "I am no longer a committer but LGTM nonetheless! Glad to see this happen :)",
+      "revId": "cb08989302a5a2b11e5ab54cc07b196ca1d7aac2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
