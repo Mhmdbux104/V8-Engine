@@ -1281,9 +1281,6 @@ class WasmFrame : public TypedFrame {
 // It requires special handling on return. To indicate that, the WASM frame type
 // is replaced by WASM_SEGMENT_START.
 class WasmSegmentStartFrame : public WasmFrame {
- public:
-  Type type() const override { return WASM_SEGMENT_START; }
-
  protected:
   inline explicit WasmSegmentStartFrame(StackFrameIteratorBase* iterator);
 
