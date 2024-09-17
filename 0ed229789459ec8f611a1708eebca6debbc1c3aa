@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d384f81_3bf966db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-17T09:53:17Z",
+      "side": 1,
+      "message": "`linux-rel` is unhappy with the usual flakiness. Will submit manually.",
+      "revId": "0ed229789459ec8f611a1708eebca6debbc1c3aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
