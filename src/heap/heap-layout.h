@@ -14,6 +14,8 @@
 
 namespace v8::internal {
 
+class MemoryChunk;
+
 // Checks for heap layouts. The checks generally use Heap infrastructure (heap,
 // space, page, mark bits, etc) and do not rely on instance types.
 class HeapLayout final : public AllStatic {
@@ -21,11 +23,21 @@ class HeapLayout final : public AllStatic {
   // Returns whether `object` is part of a read-only space.
   static V8_INLINE bool InReadOnlySpace(Tagged<HeapObject> object);
 
+  static V8_INLINE bool InYoungGeneration(Tagged<Object> object);
+  static V8_INLINE bool InYoungGeneration(Tagged<HeapObject> object);
+  static V8_INLINE bool InYoungGeneration(const HeapObjectLayout* object);
+  static V8_INLINE bool InYoungGeneration(const MemoryChunk* chunk,
+                                          Tagged<HeapObject> object);
+
   // Returns whether `object` is in a writable shared space. The is agnostic to
   // how the shared space itself is managed.
   static V8_INLINE bool InWritableSharedSpace(Tagged<HeapObject> object);
   // Returns whether `object` is in a shared space.
   static V8_INLINE bool InAnySharedSpace(Tagged<HeapObject> object);
+
+ private:
+  static bool InYoungGenerationForStickyMarkbits(const MemoryChunk* chunk,
+                                                 Tagged<HeapObject> object);
 };
 
 }  // namespace v8::internal
