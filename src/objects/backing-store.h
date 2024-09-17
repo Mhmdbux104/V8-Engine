@@ -155,7 +155,7 @@ class V8_EXPORT_PRIVATE BackingStore : public BackingStoreBase {
       // freed after GC, it would not free the memory block.
       return 0;
     }
-    return byte_length();
+    return max_byte_length();
   }
 
   uint32_t id() const { return id_; }
