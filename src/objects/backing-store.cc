@@ -121,7 +121,7 @@ BackingStore::BackingStore(void* buffer_start, size_t byte_length,
                            SharedFlag shared, ResizableFlag resizable,
                            bool is_wasm_memory, bool is_wasm_memory64,
                            bool has_guard_regions, bool custom_deleter,
-                           bool empty_deleter)
+                           bool empty_deleter, Isolate* isolate)
     : buffer_start_(buffer_start),
       byte_length_(byte_length),
       max_byte_length_(max_byte_length),
@@ -135,7 +135,8 @@ BackingStore::BackingStore(void* buffer_start, size_t byte_length,
       has_guard_regions_(has_guard_regions),
       globally_registered_(false),
       custom_deleter_(custom_deleter),
-      empty_deleter_(empty_deleter) {
+      empty_deleter_(empty_deleter),
+      isolate_(isolate) {
   // TODO(v8:11111): RAB / GSAB - Wasm integration.
   DCHECK_IMPLIES(is_wasm_memory_, !is_resizable_by_js_);
   DCHECK_IMPLIES(is_resizable_by_js_, !custom_deleter_);
@@ -149,6 +150,13 @@ BackingStore::BackingStore(void* buffer_start, size_t byte_length,
   // loose information.
   // This is particularly important for shared Wasm memory.
   CHECK_IMPLIES(is_wasm_memory_, byte_capacity_ != 0);
+  if (!is_shared_ && (is_resizable_by_js_ || is_wasm_memory_) &&
+      isolate_ != nullptr) {
+    DCHECK(!custom_deleter);
+    // Only do per-isolate accounting for non-shared backing stores.
+    external_memory_accounter_.Increase(
+        reinterpret_cast<v8::Isolate*>(isolate_), byte_length);
+  }
 }
 
 BackingStore::~BackingStore() {
@@ -169,6 +177,10 @@ BackingStore::~BackingStore() {
   auto FreeResizableMemory = [this] {
     DCHECK(!custom_deleter_);
     DCHECK(is_resizable_by_js_ || is_wasm_memory_);
+    if (!is_shared_ && isolate_ != nullptr) {
+      external_memory_accounter_.Decrease(
+          reinterpret_cast<v8::Isolate*>(isolate_), byte_length_);
+    }
     auto region = GetReservedRegion(has_guard_regions_, is_wasm_memory64_,
                                     buffer_start_, byte_capacity_);
 
@@ -266,11 +278,12 @@ std::unique_ptr<BackingStore> BackingStore::Allocate(
                                  byte_length,                   // capacity
                                  shared,                        // shared
                                  ResizableFlag::kNotResizable,  // resizable
-                                 false,   // is_wasm_memory
-                                 false,   // is_wasm_memory64
-                                 false,   // has_guard_regions
-                                 false,   // custom_deleter
-                                 false);  // empty_deleter
+                                 false,  // is_wasm_memory
+                                 false,  // is_wasm_memory64
+                                 false,  // has_guard_regions
+                                 false,  // custom_deleter
+                                 false,  // empty_deleter
+                                 isolate);
 
   TRACE_BS("BS:alloc  bs=%p mem=%p (length=%zu)\n", result,
            result->buffer_start(), byte_length);
@@ -395,7 +408,8 @@ std::unique_ptr<BackingStore> BackingStore::TryAllocateAndPartiallyCommitMemory(
                                  is_wasm_memory64,  // is_wasm_memory64
                                  guards,            // has_guard_regions
                                  false,             // custom_deleter
-                                 false);            // empty_deleter
+                                 false,             // empty_deleter
+                                 isolate);
 
   TRACE_BS(
       "BSw:alloc bs=%p mem=%p (length=%zu, capacity=%zu, reservation=%zu)\n",
@@ -537,9 +551,10 @@ std::optional<size_t> BackingStore::GrowWasmMemoryInPlace(Isolate* isolate,
   }
 
   if (!is_shared_) {
+    DCHECK_EQ(isolate_, isolate);
     // Only do per-isolate accounting for non-shared backing stores.
-    reinterpret_cast<v8::Isolate*>(isolate)
-        ->AdjustAmountOfExternalAllocatedMemory(new_length - old_length);
+    external_memory_accounter_.Update(reinterpret_cast<v8::Isolate*>(isolate_),
+                                      new_length - old_length);
   }
   return {old_length / wasm::kWasmPageSize};
 }
@@ -609,6 +624,13 @@ BackingStore::ResizeOrGrowResult BackingStore::ResizeInPlace(
       }
     }
 
+    // Do per-isolate accounting for non-shared backing stores.
+    if (isolate_ != nullptr) {
+      external_memory_accounter_.Update(
+          reinterpret_cast<v8::Isolate*>(isolate_),
+          static_cast<int64_t>(new_byte_length) - byte_length_);
+    }
+
     // Changing the byte length wouldn't strictly speaking be needed, since
     // the JSArrayBuffer already stores the updated length. This is to keep
     // the BackingStore and JSArrayBuffer in sync.
@@ -628,8 +650,20 @@ BackingStore::ResizeOrGrowResult BackingStore::ResizeInPlace(
   }
 
   // Do per-isolate accounting for non-shared backing stores.
-  reinterpret_cast<v8::Isolate*>(isolate)
-      ->AdjustAmountOfExternalAllocatedMemory(new_byte_length - byte_length_);
+  DCHECK_NE(isolate, nullptr);
+  if (isolate != isolate_) {
+    if (isolate_ != nullptr) {
+      external_memory_accounter_.Decrease(
+          reinterpret_cast<v8::Isolate*>(isolate_), byte_length_);
+      external_memory_accounter_ = {};
+    }
+    external_memory_accounter_.Increase(reinterpret_cast<v8::Isolate*>(isolate),
+                                        new_byte_length);
+    isolate_ = isolate;
+  } else {
+    external_memory_accounter_.Update(reinterpret_cast<v8::Isolate*>(isolate),
+                                      new_byte_length - byte_length_);
+  }
   byte_length_ = new_byte_length;
   return kSuccess;
 }
@@ -695,11 +729,12 @@ std::unique_ptr<BackingStore> BackingStore::WrapAllocation(
                                  allocation_length,             // capacity
                                  shared,                        // shared
                                  ResizableFlag::kNotResizable,  // resizable
-                                 false,              // is_wasm_memory
-                                 false,              // is_wasm_memory64
-                                 false,              // has_guard_regions
-                                 true,               // custom_deleter
-                                 is_empty_deleter);  // empty_deleter
+                                 false,             // is_wasm_memory
+                                 false,             // is_wasm_memory64
+                                 false,             // has_guard_regions
+                                 true,              // custom_deleter
+                                 is_empty_deleter,  // empty_deleter
+                                 nullptr);
   result->type_specific_data_.deleter = {deleter, deleter_data};
   TRACE_BS("BS:wrap   bs=%p mem=%p (length=%zu)\n", result,
            result->buffer_start(), result->byte_length());
@@ -714,11 +749,12 @@ std::unique_ptr<BackingStore> BackingStore::EmptyBackingStore(
                                  0,                             // capacity
                                  shared,                        // shared
                                  ResizableFlag::kNotResizable,  // resizable
-                                 false,   // is_wasm_memory
-                                 false,   // is_wasm_memory64
-                                 false,   // has_guard_regions
-                                 false,   // custom_deleter
-                                 false);  // empty_deleter
+                                 false,  // is_wasm_memory
+                                 false,  // is_wasm_memory64
+                                 false,  // has_guard_regions
+                                 false,  // custom_deleter
+                                 false,  // empty_deleter
+                                 nullptr);
 
   return std::unique_ptr<BackingStore>(result);
 }
