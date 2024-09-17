@@ -33,6 +33,24 @@
       "message": "The change looks good, but the bots are unhappy.",
       "revId": "e7a98abcc5e9eed42486862a27b1deff714da106",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "986d70e1_088b9703",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-17T11:46:51Z",
+      "side": 1,
+      "message": "Yeah, there seems to be an expectation that my regression test would fail in certain configs, probably because \"wasm\" stuff doesn\u0027t work in `--jitless` and other scenarios. Trying out if moving it out of the wasm directory is enough to fix that expectation, otherwise I\u0027ll investigate the `mjsunit.status` logic, it didn\u0027t seem fully obvious to me which rule would need to be updated.",
+      "parentUuid": "49326d03_9ec5e3ef",
+      "revId": "e7a98abcc5e9eed42486862a27b1deff714da106",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
