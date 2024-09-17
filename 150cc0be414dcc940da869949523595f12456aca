@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe69c959_2e219f14",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2451,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-09-17T15:56:53Z",
+      "side": 1,
+      "message": "Yeah, good point. I changed it to uint32_t",
+      "parentUuid": "82204404_62987172",
+      "range": {
+        "startLine": 2451,
+        "startChar": 47,
+        "endLine": 2451,
+        "endChar": 61
+      },
+      "revId": "150cc0be414dcc940da869949523595f12456aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90adca22_246b461f",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75518ade_b95efde4",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 578,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-09-17T15:56:53Z",
+      "side": 1,
+      "message": "looking at the uses, it seems to be the latter. Updated to print the id as uint32_t",
+      "parentUuid": "90adca22_246b461f",
+      "revId": "150cc0be414dcc940da869949523595f12456aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f64738c4_df33b4e2",
@@ -71,6 +113,24 @@
       "writtenOn": "2024-09-17T13:11:26Z",
       "side": 1,
       "message": "Can we strengthen the validation here by `CHECK`ing that the target lies in the main jump table bounds?",
+      "revId": "150cc0be414dcc940da869949523595f12456aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bda06022_c3aa4366",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-09-17T15:56:53Z",
+      "side": 1,
+      "message": "I added a Check that the conversion target \u003d\u003e fn index \u003d\u003e target is equal (which includes checks that it\u0027s in the main jump table).",
+      "parentUuid": "f64738c4_df33b4e2",
       "revId": "150cc0be414dcc940da869949523595f12456aca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "14ac0ec9_d101149c",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-09-17T15:56:53Z",
+      "side": 1,
+      "message": "Yeah, you can check the call sites that there\u0027s always a `FlushInstructionCache()` call afterwards, except for in the `NativeModuleSerializer`, but that doesn\u0027t write to executable memory.",
+      "parentUuid": "7955cdb8_b8e3edf7",
+      "range": {
+        "startLine": 1124,
+        "startChar": 58,
+        "endLine": 1124,
+        "endChar": 75
+      },
+      "revId": "150cc0be414dcc940da869949523595f12456aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d290783c_60120ea3",
@@ -111,6 +195,24 @@
       "writtenOn": "2024-09-17T13:11:26Z",
       "side": 1,
       "message": "nit, documentation: Could you add a comment that we know/assume/check here that the call target of an indirect call is always a slot of the main jump table, never the near jump tables in subsequent code spaces.",
+      "revId": "150cc0be414dcc940da869949523595f12456aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06ff4069_7e3f03bc",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2001,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-09-17T15:56:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d290783c_60120ea3",
       "revId": "150cc0be414dcc940da869949523595f12456aca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -138,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46cf881a_72dca5ea",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2044,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-09-17T15:56:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3907548_a167e49c",
+      "range": {
+        "startLine": 2044,
+        "startChar": 48,
+        "endLine": 2044,
+        "endChar": 53
+      },
+      "revId": "150cc0be414dcc940da869949523595f12456aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e730090_bf134ad5",
@@ -151,6 +277,30 @@
       "writtenOn": "2024-09-17T13:11:26Z",
       "side": 1,
       "message": "Just to double check: this is an index into the CPT but that is also at the same time a function index, right? I.e., the CPT is indexed by function indices? If yes, then very tiny nit: rename to `function_index` (since we are dealing with so many indices here...)",
+      "range": {
+        "startLine": 874,
+        "startChar": 36,
+        "endLine": 874,
+        "endChar": 41
+      },
+      "revId": "150cc0be414dcc940da869949523595f12456aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03e5ae22_7a4c77c6",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 874,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-09-17T15:56:53Z",
+      "side": 1,
+      "message": "This is just the function_index between 0 and `num_functions()`.\nI added a comment and renamed it to func_index since that\u0027s the name used above.\n\nNote that this is not a CPT handle, but in the future this will return one.",
+      "parentUuid": "8e730090_bf134ad5",
       "range": {
         "startLine": 874,
         "startChar": 36,
