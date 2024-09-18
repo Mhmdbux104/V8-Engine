@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6c1147e_ea8393ca",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2027,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-09-18T09:23:57Z",
+      "side": 0,
+      "message": "The replaced range here (2015 - 2046) is the canonical implementation that\u0027s been moved to `WasmImportWrapperCache::CompileWasmImportCallWrapper()`. The highlighted range for this comment (2024-2027) is the key bit that was missing from the other copies.",
+      "range": {
+        "startLine": 2024,
+        "startChar": 10,
+        "endLine": 2027,
+        "endChar": 27
+      },
+      "revId": "94e495e1d2cb9bc359d1af411681cefd2c95b9a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

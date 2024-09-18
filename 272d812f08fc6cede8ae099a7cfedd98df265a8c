@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2af72695_2e77acc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-09-18T09:23:57Z",
+      "side": 1,
+      "message": "PTAL. This is *much* smaller than it looks, because it consolidates some previously-duplicated code into a single shared implementation. Reviewer\u0027s guidance: start with `module-instantiate.cc` (and note my comment there), then move on to `wasm-import-wrapper-cache.cc`.",
+      "revId": "272d812f08fc6cede8ae099a7cfedd98df265a8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9e49d33_bdc9b4eb",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-09-18T09:23:57Z",
+      "side": 1,
+      "message": "This is the actual bug fix.",
+      "range": {
+        "startLine": 182,
+        "startChar": 6,
+        "endLine": 182,
+        "endChar": 12
+      },
+      "revId": "272d812f08fc6cede8ae099a7cfedd98df265a8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
