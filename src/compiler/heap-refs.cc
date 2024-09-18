@@ -1705,6 +1705,7 @@ ScopeInfoRef ScopeInfoRef::OuterScopeInfo(JSHeapBroker* broker) const {
 }
 
 HEAP_ACCESSOR_C(SharedFunctionInfo, Builtin, builtin_id)
+HEAP_ACCESSOR_C(SharedFunctionInfo, bool, deoptimized)
 
 BytecodeArrayRef SharedFunctionInfoRef::GetBytecodeArray(
     JSHeapBroker* broker) const {

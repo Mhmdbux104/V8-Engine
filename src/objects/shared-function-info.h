@@ -581,6 +581,8 @@ class SharedFunctionInfo
   // closest outer class scope.
   DECL_BOOLEAN_ACCESSORS(private_name_lookup_skips_outer_class)
 
+  DECL_BOOLEAN_ACCESSORS(deoptimized)
+
   inline FunctionKind kind() const;
 
   int UniqueIdInScript() const;

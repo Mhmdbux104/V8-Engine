@@ -1111,6 +1111,7 @@ class V8_EXPORT_PRIVATE SharedFunctionInfoRef : public HeapObjectRef {
   Handle<SharedFunctionInfo> object() const;
 
   Builtin builtin_id() const;
+  bool deoptimized() const;
   int context_header_size() const;
   int context_parameters_start() const;
   BytecodeArrayRef GetBytecodeArray(JSHeapBroker* broker) const;
