@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f35f89e5_3ebd7066",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-09-18T14:03:05Z",
+      "side": 1,
+      "message": "Ideally you put it to the other [fast API tests](https://source.chromium.org/chromium/chromium/src/+/main:v8/test/cctest/test-api.cc;l\u003d28972;drc\u003da150b50c0ff706af12c449c7fccd3cf2745e2061) in test-api.cc.\n\nYou don\u0027t need `options.fallback` for that. With that you wouldn\u0027t even hit the right path. It\u0027s actually easier than that, you just have to return a string that is not a `SeqOneByteString`. Thereby the fast api cannot be used.",
+      "parentUuid": "5791448b_e8b6199f",
+      "revId": "64665a5c5a0cfb25394310fb019e4949dfa3a8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0091b7c_98464a28",
         "filename": "src/compiler/turboshaft/graph-builder.cc",
         "patchSetId": 2
@@ -108,6 +126,24 @@
       "side": 1,
       "message": "this sounds reasonable to me. what would be the right way to crash in ts generated code? do I need to call a runtime function?",
       "parentUuid": "ca60415c_6e768bd5",
+      "revId": "64665a5c5a0cfb25394310fb019e4949dfa3a8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10e81b1d_445a4650",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2015,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-09-18T14:03:05Z",
+      "side": 1,
+      "message": "I think you can just use `__ Unreachable();`. Maybe you can put a code comment before the `__ Unreachable();` so that for a crash we could get some information why the crash happened. `__ CodeComment(\"An API function returned a values with a type that does not match its specification\");`",
+      "parentUuid": "68a8b49c_90f7f741",
       "revId": "64665a5c5a0cfb25394310fb019e4949dfa3a8b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
