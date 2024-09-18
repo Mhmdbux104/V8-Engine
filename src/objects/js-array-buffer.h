@@ -115,6 +115,8 @@ class JSArrayBuffer
       DirectHandle<JSArrayBuffer> buffer, bool force_for_wasm_memory = false,
       Handle<Object> key = Handle<Object>());
 
+  V8_EXPORT_PRIVATE void Resize();
+
   // Get a reference to backing store of this array buffer, if there is a
   // backing store. Returns nullptr if there is no backing store (e.g. detached
   // or a zero-length array buffer).

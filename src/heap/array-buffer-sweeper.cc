@@ -8,6 +8,7 @@
 #include <memory>
 #include <utility>
 
+#include "heap.h"
 #include "src/base/logging.h"
 #include "src/heap/gc-tracer-inl.h"
 #include "src/heap/gc-tracer.h"
@@ -304,6 +305,8 @@ void ArrayBufferSweeper::ReleaseAll(ArrayBufferList* list) {
   ArrayBufferExtension* current = list->head_;
   while (current) {
     ArrayBufferExtension* next = current->next();
+    size_t bytes = current->ClearAccountingLength();
+    DecrementExternalMemoryCounters(bytes);
     FinalizeAndDelete(current);
     current = next;
   }
@@ -326,6 +329,18 @@ void ArrayBufferSweeper::Append(Tagged<JSArrayBuffer> object,
   }
 
   IncrementExternalMemoryCounters(bytes);
+}
+
+void ArrayBufferSweeper::Resize(ArrayBufferExtension* extension,
+                                size_t new_accounting_length) {
+  size_t bytes = extension->ClearAccountingLength();
+
+  if (new_accounting_length > bytes) {
+    IncrementExternalMemoryCounters(new_accounting_length - bytes);
+  } else {
+    DecrementExternalMemoryCounters(bytes - new_accounting_length);
+  }
+  extension->set_accounting_length(new_accounting_length);
 }
 
 void ArrayBufferSweeper::Detach(ArrayBufferExtension* extension) {
@@ -357,20 +372,19 @@ void ArrayBufferSweeper::Detach(ArrayBufferExtension* extension) {
 }
 
 void ArrayBufferSweeper::IncrementExternalMemoryCounters(size_t bytes) {
+  PrintF("IncrementExternalMemoryCounters %p %zu \n", heap_->isolate(), bytes);
   if (bytes == 0) return;
   heap_->IncrementExternalBackingStoreBytes(
       ExternalBackingStoreType::kArrayBuffer, bytes);
-  reinterpret_cast<v8::Isolate*>(heap_->isolate())
-      ->AdjustAmountOfExternalAllocatedMemory(static_cast<int64_t>(bytes));
+  external_memory_accounter_.Increase(heap_->isolate(), bytes);
 }
 
 void ArrayBufferSweeper::DecrementExternalMemoryCounters(size_t bytes) {
+  PrintF("DecrementExternalMemoryCounters %p %zu \n", heap_->isolate(), bytes);
   if (bytes == 0) return;
   heap_->DecrementExternalBackingStoreBytes(
       ExternalBackingStoreType::kArrayBuffer, bytes);
-  // Unlike IncrementExternalMemoryCounters we don't use
-  // AdjustAmountOfExternalAllocatedMemory such that we never start a GC here.
-  heap_->UpdateExternalMemory(-static_cast<int64_t>(bytes));
+  external_memory_accounter_.Decrease(heap_->isolate(), bytes);
 }
 
 void ArrayBufferSweeper::FinalizeAndDelete(ArrayBufferExtension* extension) {
