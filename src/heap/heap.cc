@@ -2172,6 +2172,10 @@ void Heap::CheckCollectionRequested() {
                     current_gc_callback_flags_);
 }
 
+void Heap::SetStartYoungGenerationSize(size_t bytes) {
+  start_new_space_size_ = bytes;
+}
+
 void Heap::UpdateSurvivalStatistics(int start_new_space_size) {
   if (start_new_space_size == 0) return;
 
@@ -2298,6 +2302,9 @@ void Heap::PerformGarbageCollection(GarbageCollector collector,
   PauseAllocationObserversScope pause_observers(this);
 
   const size_t new_space_capacity_before_gc = NewSpaceTargetCapacity();
+
+  SetStartYoungGenerationSize(
+      NewSpaceSize() + (new_lo_space() ? new_lo_space()->SizeOfObjects() : 0));
 
   if (collector == GarbageCollector::MARK_COMPACTOR) {
     MarkCompact();
@@ -3883,23 +3890,33 @@ Heap::YoungGenerationSizing Heap::ShouldResizeYoungGeneration() {
     return YoungGenerationSizing::kShrink;
   }
 
-  // TODO(365027679): Implement growing/shrinking based on survival rates.
+  static constexpr double kTargetSurvivalRatio = 0.1;
+  const size_t survived = SurvivedYoungObjectSize();
+  const double survival_rate =
+      static_cast<double>(survived) / start_new_space_size_;
+  const bool should_grow =
+      (new_space_->TotalCapacity() < new_space_->MaximumCapacity()) &&
+      (survival_rate < kTargetSurvivalRatio);
+  if (should_grow) {
+    if (V8_UNLIKELY(v8_flags.trace_gc_verbose)) {
+      PrintIsolate(
+          isolate(),
+          "ShouldResizeYoungGeneration: grow, survival_rate: %f, target: %f\n",
+          survival_rate, kTargetSurvivalRatio);
+    }
+    return YoungGenerationSizing::kGrow;
+  }
+
   static constexpr size_t kLowAllocationThroughput = 1000;
   const double allocation_throughput =
       tracer_->CurrentAllocationThroughputInBytesPerMillisecond();
   const bool should_shrink = (allocation_throughput != 0) &&
                              (allocation_throughput < kLowAllocationThroughput);
-  const bool should_grow =
-      (new_space_->TotalCapacity() < new_space_->MaximumCapacity()) &&
-      (survived_since_last_expansion_ > new_space_->TotalCapacity());
-  if (should_grow) {
-    survived_since_last_expansion_ = 0;
+  if (should_shrink) {
+    return YoungGenerationSizing::kShrink;
   }
-  if (should_grow == should_shrink) {
-    return YoungGenerationSizing::kKeepSameSize;
-  }
-  return should_grow ? YoungGenerationSizing::kGrow
-                     : YoungGenerationSizing::kShrink;
+
+  return YoungGenerationSizing::kKeepSameSize;
 }
 
 void Heap::ResizeYoungGeneration(YoungGenerationSizing sizing) {

@@ -1303,6 +1303,8 @@ class Heap final {
 
   void UpdateSurvivalStatistics(int start_new_space_size);
 
+  void SetStartYoungGenerationSize(size_t bytes);
+
   inline void IncrementPromotedObjectsSize(size_t object_size) {
     promoted_objects_size_ += object_size;
   }
@@ -2241,6 +2243,7 @@ class Heap final {
   size_t promoted_objects_size_ = 0;
   double promotion_ratio_ = 0.0;
   double promotion_rate_ = 0.0;
+  size_t start_new_space_size_ = 0;
   size_t new_space_surviving_object_size_ = 0;
   size_t previous_new_space_surviving_object_size_ = 0;
   double new_space_surviving_rate_ = 0.0;
