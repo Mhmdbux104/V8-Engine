@@ -197,7 +197,7 @@ class MarkCompactCollector final {
   ~MarkCompactCollector();
 
  private:
-  using ResizeNewSpaceMode = Heap::ResizeNewSpaceMode;
+  using YoungGenerationSizing = Heap::YoungGenerationSizing;
 
   void ComputeEvacuationHeuristics(size_t area_size,
                                    int* target_fragmentation_percent,
@@ -442,7 +442,8 @@ class MarkCompactCollector final {
   //   around.
   unsigned epoch_ = 0;
 
-  ResizeNewSpaceMode resize_new_space_ = ResizeNewSpaceMode::kNone;
+  YoungGenerationSizing resize_new_space_ =
+      YoungGenerationSizing::kKeepSameSize;
 
   // Bytecode flushing is disabled when the code coverage mode is changed. Since
   // that can happen while a GC is happening and we need the

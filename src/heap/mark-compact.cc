@@ -838,20 +838,11 @@ void MarkCompactCollector::Finish() {
     // With Minor MS we have already set the mode at the beginning of sweeping
     // the young generation.
     if (!v8_flags.minor_ms) {
-      DCHECK_EQ(Heap::ResizeNewSpaceMode::kNone, resize_new_space_);
-      resize_new_space_ = heap_->ShouldResizeNewSpace();
+      DCHECK_EQ(Heap::YoungGenerationSizing::kKeepSameSize, resize_new_space_);
+      resize_new_space_ = heap_->ShouldResizeYoungGeneration();
     }
-    switch (resize_new_space_) {
-      case ResizeNewSpaceMode::kShrink:
-        heap_->ReduceNewSpaceSize();
-        break;
-      case ResizeNewSpaceMode::kGrow:
-        heap_->ExpandNewSpaceSize();
-        break;
-      case ResizeNewSpaceMode::kNone:
-        break;
-    }
-    resize_new_space_ = ResizeNewSpaceMode::kNone;
+    heap_->ResizeYoungGeneration(resize_new_space_);
+    resize_new_space_ = YoungGenerationSizing::kKeepSameSize;
   }
 
   TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_FINISH);
@@ -5747,9 +5738,9 @@ void MarkCompactCollector::StartSweepNewSpace() {
 
   int will_be_swept = 0;
 
-  DCHECK_EQ(Heap::ResizeNewSpaceMode::kNone, resize_new_space_);
-  resize_new_space_ = heap_->ShouldResizeNewSpace();
-  if (resize_new_space_ == Heap::ResizeNewSpaceMode::kShrink) {
+  DCHECK_EQ(Heap::YoungGenerationSizing::kKeepSameSize, resize_new_space_);
+  resize_new_space_ = heap_->ShouldResizeYoungGeneration();
+  if (resize_new_space_ == Heap::YoungGenerationSizing::kShrink) {
     paged_space->StartShrinking();
   }
 

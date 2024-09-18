@@ -255,8 +255,8 @@ class NewSpace : NON_EXPORTED_BASE(public SpaceWithLinearArea) {
   virtual size_t MaximumCapacity() const = 0;
   virtual size_t AllocatedSinceLastGC() const = 0;
 
-  // Grow the capacity of the space.
   virtual void Grow() = 0;
+  virtual void Shrink() = 0;
 
   virtual void MakeIterable() = 0;
 
@@ -309,9 +309,7 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
   // Grow the capacity of the semispaces.  Assumes that they are not at
   // their maximum capacity.
   void Grow() final;
-
-  // Shrink the capacity of the semispaces.
-  void Shrink();
+  void Shrink() final;
 
   // Return the allocated bytes in the active semispace.
   size_t Size() const final;
@@ -612,12 +610,12 @@ class V8_EXPORT_PRIVATE PagedNewSpace final : public NewSpace {
     return paged_space_.ContainsSlow(a);
   }
 
-  // Grow the capacity of the space.
   void Grow() final { paged_space_.Grow(); }
-
-  // Shrink the capacity of the space.
+  void Shrink() final { paged_space_.FinishShrinking(); }
+  // Shrinking for a page-based new space is not an atomic operation. The
+  // `Shrink()` call merely finalizes a shrinking that has already started
+  // earlier.
   bool StartShrinking() { return paged_space_.StartShrinking(); }
-  void FinishShrinking() { paged_space_.FinishShrinking(); }
 
   // Return the allocated bytes in the active space.
   size_t Size() const final { return paged_space_.Size(); }

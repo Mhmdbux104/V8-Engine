@@ -193,7 +193,7 @@ class MinorMarkSweepCollector final {
   void DrainMarkingWorklistForTesting() { DrainMarkingWorklist(); }
 
  private:
-  using ResizeNewSpaceMode = Heap::ResizeNewSpaceMode;
+  using YoungGenerationSizing = Heap::YoungGenerationSizing;
 
   class RootMarkingVisitor;
 
@@ -241,7 +241,8 @@ class MinorMarkSweepCollector final {
   std::unique_ptr<YoungGenerationRememberedSetsMarkingWorklist>
       remembered_sets_marking_handler_;
 
-  ResizeNewSpaceMode resize_new_space_ = ResizeNewSpaceMode::kNone;
+  YoungGenerationSizing resize_new_space_ =
+      YoungGenerationSizing::kKeepSameSize;
 
   std::optional<bool> use_background_threads_in_cycle_;
 
