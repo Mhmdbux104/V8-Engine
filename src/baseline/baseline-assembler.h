@@ -186,6 +186,9 @@ class BaselineAssembler {
                                     int32_t index);
   inline void LoadFixedArrayElement(TaggedRegister output, TaggedRegister array,
                                     int32_t index);
+  inline void CallBuiltinByIndex(Register builtin_index);
+  inline void LoadFeedback(Register output, Register feedback_vector,
+                           int slot_index);
 #endif
 
   // Falls through and sets scratch_and_result to 0 on failure, jumps to

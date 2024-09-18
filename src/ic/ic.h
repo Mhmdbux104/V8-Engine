@@ -86,7 +86,8 @@ class IC {
   void ConfigureVectorState(Handle<Name> name, DirectHandle<Map> map,
                             Handle<Object> handler);
   void ConfigureVectorState(Handle<Name> name, DirectHandle<Map> map,
-                            const MaybeObjectHandle& handler);
+                            const MaybeObjectHandle& handler,
+                            LoadICHandlerKind kind = LoadICHandlerKind::kAny);
   // Configure the vector for POLYMORPHIC.
   void ConfigureVectorState(Handle<Name> name, MapHandlesSpan maps,
                             MaybeObjectHandles* handlers);
@@ -102,7 +103,8 @@ class IC {
                                 Handle<Object> key);
   MaybeHandle<Object> ReferenceError(Handle<Name> name);
 
-  void UpdateMonomorphicIC(const MaybeObjectHandle& handler, Handle<Name> name);
+  void UpdateMonomorphicIC(const MaybeObjectHandle& handler, Handle<Name> name,
+                           LoadICHandlerKind kind = LoadICHandlerKind::kAny);
   bool UpdateMegaDOMIC(const MaybeObjectHandle& handler,
                        DirectHandle<Name> name);
   bool UpdatePolymorphicIC(Handle<Name> name, const MaybeObjectHandle& handler);
@@ -115,7 +117,8 @@ class IC {
   bool IsTransitionOfMonomorphicTarget(Tagged<Map> source_map,
                                        Tagged<Map> target_map);
   void SetCache(Handle<Name> name, Handle<Object> handler);
-  void SetCache(Handle<Name> name, const MaybeObjectHandle& handler);
+  void SetCache(Handle<Name> name, const MaybeObjectHandle& handler,
+                LoadICHandlerKind kind = LoadICHandlerKind::kAny);
   FeedbackSlotKind kind() const { return kind_; }
   bool IsGlobalIC() const { return IsLoadGlobalIC() || IsStoreGlobalIC(); }
   bool IsLoadIC() const { return IsLoadICKind(kind_); }
@@ -206,7 +209,8 @@ class LoadIC : public IC {
   void UpdateCaches(LookupIterator* lookup);
 
  private:
-  MaybeObjectHandle ComputeHandler(LookupIterator* lookup);
+  MaybeObjectHandle ComputeHandler(LookupIterator* lookup,
+                                   LoadICHandlerKind* kind = nullptr);
 
   friend class IC;
   friend class NamedLoadHandlerCompiler;

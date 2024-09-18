@@ -815,6 +815,13 @@ class V8_EXPORT_PRIVATE NexusConfig {
                        Tagged<MaybeObject> feedback_extra,
                        WriteBarrierMode mode_extra) const;
 
+  void SetFeedbackTriple(Tagged<FeedbackVector> vector, FeedbackSlot start_slot,
+                         Tagged<MaybeObject> feedback, WriteBarrierMode mode,
+                         Tagged<MaybeObject> feedback_extra0,
+                         WriteBarrierMode mode_extra0,
+                         Tagged<MaybeObject> feedback_extra1,
+                         WriteBarrierMode mode_extra1) const;
+
  private:
   explicit NexusConfig(Isolate* isolate)
       : isolate_(isolate), local_heap_(nullptr) {}
@@ -901,8 +908,10 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   inline std::pair<Tagged<MaybeObject>, Tagged<MaybeObject>> GetFeedbackPair()
       const;
 
-  void ConfigureMonomorphic(Handle<Name> name, DirectHandle<Map> receiver_map,
-                            const MaybeObjectHandle& handler);
+  void ConfigureMonomorphic(
+      Handle<Name> name, DirectHandle<Map> receiver_map,
+      const MaybeObjectHandle& handler,
+      LoadICHandlerKind handler_kind = LoadICHandlerKind::kAny);
 
   void ConfigurePolymorphic(
       Handle<Name> name, std::vector<MapAndHandler> const& maps_and_handlers);
@@ -974,6 +983,14 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   inline void SetFeedback(Tagged<FeedbackType> feedback, WriteBarrierMode mode,
                           Tagged<FeedbackExtraType> feedback_extra,
                           WriteBarrierMode mode_extra = UPDATE_WRITE_BARRIER);
+  template <typename FeedbackType, typename FeedbackExtra0Type,
+            typename FeedbackExtra1Type>
+  inline void SetFeedback(Tagged<FeedbackType> feedback0,
+                          WriteBarrierMode mode0,
+                          Tagged<FeedbackExtra0Type> feedback1,
+                          WriteBarrierMode mode1,
+                          Tagged<FeedbackExtra1Type> feedback2,
+                          WriteBarrierMode mode2);
 
   inline Tagged<MaybeObject> UninitializedSentinel() const;
   inline Tagged<MaybeObject> MegamorphicSentinel() const;

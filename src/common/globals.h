@@ -744,6 +744,15 @@ enum class IndirectPointerMode {
   kCustom
 };
 
+enum class LoadICHandlerKind {
+  kAny,
+  kLoadInObjectNonDoubleField,
+  kLoadOutOfObjectNonDoubleField,
+  kLoadConstantFromPrototype,
+  kLoadNormal,
+  kLoadApiGetterFromPrototypeICBaseline
+};
+
 // Whether arguments are passed on a known stack location or through a
 // register.
 enum class ArgvMode { kStack, kRegister };
