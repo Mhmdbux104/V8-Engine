@@ -469,8 +469,6 @@ class TransitionArray : public WeakFixedArray {
                   Tagged<MaybeObject> target);
 
   inline Tagged<WeakFixedArray> GetSideStepTransitions();
-
-  OBJECT_CONSTRUCTORS(TransitionArray, WeakFixedArray);
 };
 
 }  // namespace v8::internal

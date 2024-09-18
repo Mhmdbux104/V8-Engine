@@ -99,6 +99,16 @@ V8_OBJECT class HeapObjectLayout {
 
  private:
   friend class HeapObject;
+  friend class Heap;
+  friend class CodeStubAssembler;
+
+  // HeapObjects shouldn't be copied or moved by C++ code, only by the GC.
+  // TODO(leszeks): Consider making these non-deleted if the GC starts using
+  // HeapObjectLayout rather than manual per-byte access.
+  HeapObjectLayout(HeapObjectLayout&&) V8_NOEXCEPT = delete;
+  HeapObjectLayout(const HeapObjectLayout&) V8_NOEXCEPT = delete;
+  HeapObjectLayout& operator=(HeapObjectLayout&&) V8_NOEXCEPT = delete;
+  HeapObjectLayout& operator=(const HeapObjectLayout&) V8_NOEXCEPT = delete;
 
   TaggedMember<Map> map_;
 } V8_OBJECT_END;
