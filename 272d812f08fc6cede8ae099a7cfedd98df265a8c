@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae10bce3_3b9420c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-18T10:20:41Z",
+      "side": 1,
+      "message": "Where\u0027s the drive-by-change? I don\u0027t see a modification that would change semantics in the test cases?",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 40
+      },
+      "revId": "272d812f08fc6cede8ae099a7cfedd98df265a8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "2af72695_2e77acc1",
@@ -18,6 +41,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afe00e22_ab5b7688",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-18T10:20:41Z",
+      "side": 1,
+      "message": "Thanks for the review guidance, LGTM, just a question on the commit message.",
+      "revId": "272d812f08fc6cede8ae099a7cfedd98df265a8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9e49d33_bdc9b4eb",
@@ -31,6 +71,30 @@
       "writtenOn": "2024-09-18T09:23:57Z",
       "side": 1,
       "message": "This is the actual bug fix.",
+      "range": {
+        "startLine": 182,
+        "startChar": 6,
+        "endLine": 182,
+        "endChar": 12
+      },
+      "revId": "272d812f08fc6cede8ae099a7cfedd98df265a8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c824541_ac9225fb",
+        "filename": "src/wasm/wasm-import-wrapper-cache.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 182,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-18T10:20:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d9e49d33_bdc9b4eb",
       "range": {
         "startLine": 182,
         "startChar": 6,
