@@ -705,7 +705,6 @@
 
 #ifdef V8_DISABLE_WRITE_BARRIERS
 #define WRITE_BARRIER(object, offset, value)
-#define WRITE_BARRIER_CPP(object, offset, value)
 #else
 #define WRITE_BARRIER(object, offset, value)                                \
   do {                                                                      \
@@ -725,21 +724,6 @@
     static_assert(kTaggedCanConvertToRawObjects);                             \
     WriteBarrier::ForValue(object, Tagged(object)->RawMaybeWeakField(offset), \
                            value, UPDATE_WRITE_BARRIER);                      \
-  } while (false)
-#endif
-
-#ifdef V8_DISABLE_WRITE_BARRIERS
-#define EPHEMERON_KEY_WRITE_BARRIER(object, offset, value)
-#elif V8_ENABLE_UNCONDITIONAL_WRITE_BARRIERS
-#define EPHEMERON_KEY_WRITE_BARRIER(object, offset, value) \
-  WRITE_BARRIER(object, offset, value)
-#else
-#define EPHEMERON_KEY_WRITE_BARRIER(object, offset, value)                 \
-  do {                                                                     \
-    DCHECK_NOT_NULL(GetHeapFromWritableObject(object));                    \
-    WriteBarrier::ForEphemeronHashTable(Cast<EphemeronHashTable>(object),  \
-                                        (object)->RawField(offset), value, \
-                                        UPDATE_WRITE_BARRIER);             \
   } while (false)
 #endif
 
@@ -789,18 +773,6 @@
     DCHECK_NOT_NULL(GetHeapFromWritableObject(object));                        \
     WriteBarrier::ForValue(object, (object)->RawMaybeWeakField(offset), value, \
                            mode);                                              \
-  } while (false)
-#endif
-
-#ifdef V8_DISABLE_WRITE_BARRIERS
-#define CONDITIONAL_EPHEMERON_KEY_WRITE_BARRIER(object, offset, value, mode)
-#else
-#define CONDITIONAL_EPHEMERON_KEY_WRITE_BARRIER(object, offset, value, mode) \
-  do {                                                                       \
-    DCHECK_NOT_NULL(GetHeapFromWritableObject(object));                      \
-    WriteBarrier::ForEphemeronHashTable(Cast<EphemeronHashTable>(object),    \
-                                        (object)->RawField(offset), value,   \
-                                        mode);                               \
   } while (false)
 #endif
 
