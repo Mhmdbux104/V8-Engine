@@ -374,7 +374,11 @@ void CollectSharedGarbage(Heap* heap) {
 void EmptyNewSpaceUsingGC(Heap* heap) { InvokeMajorGC(heap); }
 
 void ForceEvacuationCandidate(PageMetadata* page) {
-  IsolateSafepointScope safepoint(page->owner()->heap());
+  Isolate* isolate = page->owner()->heap()->isolate();
+  const SafepointKind safepoint_kind = isolate->is_shared_space_isolate()
+                                           ? SafepointKind::kGlobal
+                                           : SafepointKind::kIsolate;
+  SafepointScope safepoint(isolate, safepoint_kind);
   CHECK(v8_flags.manual_evacuation_candidates_selection);
   page->Chunk()->SetFlagNonExecutable(
       MemoryChunk::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
