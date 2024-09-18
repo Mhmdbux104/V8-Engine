@@ -16,6 +16,29 @@
       "message": "PTAL, I did the changes as you mentioned them yesterday",
       "revId": "6079dcea4c7654ef42e399d483ad19116af21ab6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "068835c5_b939f1ff",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 9194,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-18T15:56:19Z",
+      "side": 1,
+      "message": "I think this can be even simpler:\n```\nelse {\n  DCHECK(IsJSDataView(*self) || IsJSRabGsabDataView(*self));\n  Tagged\u003cJSDataViewOrRabGsabDataView\u003e view \u003d Cast\u003cJSDataViewOrRabGsabDataView\u003e(*self);\n  source \u003d reinterpret_cast\u003cchar*\u003e(data_view-\u003edata_pointer());\n}\n```\n\nWould this work?",
+      "range": {
+        "startLine": 9186,
+        "startChar": 6,
+        "endLine": 9194,
+        "endChar": 5
+      },
+      "revId": "6079dcea4c7654ef42e399d483ad19116af21ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
