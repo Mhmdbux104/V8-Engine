@@ -7,6 +7,8 @@
 
 #include <memory>
 
+#include "include/v8config.h"
+#include "src/api/api.h"
 #include "src/base/logging.h"
 #include "src/base/platform/mutex.h"
 #include "src/heap/sweeper.h"
@@ -104,6 +106,7 @@ class ArrayBufferSweeper final {
   std::unique_ptr<SweepingState> state_;
   ArrayBufferList young_{ArrayBufferList::Age::kYoung};
   ArrayBufferList old_{ArrayBufferList::Age::kOld};
+  V8_NO_UNIQUE_ADDRESS ExternalMemoryAccounterBase external_memory_accounter_;
 };
 
 }  // namespace internal
