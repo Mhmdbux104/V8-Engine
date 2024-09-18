@@ -265,7 +265,7 @@ void ShrinkNewSpace(NewSpace* new_space) {
       page->SetLiveBytes(page->allocated_bytes());
     }
   }
-  paged_new_space->FinishShrinking();
+  paged_new_space->Shrink();
   for (PageMetadata* page : *paged_new_space) {
     // We reset the number of live bytes to zero, as is expected after a GC.
     page->SetLiveBytes(0);

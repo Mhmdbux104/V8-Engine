@@ -3872,44 +3872,53 @@ void Heap::ActivateMemoryReducerIfNeededOnMainThread() {
   }
 }
 
-Heap::ResizeNewSpaceMode Heap::ShouldResizeNewSpace() {
+Heap::YoungGenerationSizing Heap::ShouldResizeYoungGeneration() {
+  DCHECK_NOT_NULL(new_space());
+  DCHECK_NOT_NULL(new_lo_space());
+
+  if (V8_UNLIKELY(v8_flags.predictable)) {
+    return YoungGenerationSizing::kKeepSameSize;
+  }
   if (ShouldReduceMemory()) {
-    return (v8_flags.predictable) ? ResizeNewSpaceMode::kNone
-                                  : ResizeNewSpaceMode::kShrink;
+    return YoungGenerationSizing::kShrink;
   }
 
-  static const size_t kLowAllocationThroughput = 1000;
+  // TODO(365027679): Implement growing/shrinking based on survival rates.
+  static constexpr size_t kLowAllocationThroughput = 1000;
   const double allocation_throughput =
       tracer_->CurrentAllocationThroughputInBytesPerMillisecond();
-  const bool should_shrink = !v8_flags.predictable &&
-                             (allocation_throughput != 0) &&
+  const bool should_shrink = (allocation_throughput != 0) &&
                              (allocation_throughput < kLowAllocationThroughput);
-
   const bool should_grow =
       (new_space_->TotalCapacity() < new_space_->MaximumCapacity()) &&
       (survived_since_last_expansion_ > new_space_->TotalCapacity());
-
-  if (should_grow) survived_since_last_expansion_ = 0;
-
-  if (should_grow == should_shrink) return ResizeNewSpaceMode::kNone;
-  return should_grow ? ResizeNewSpaceMode::kGrow : ResizeNewSpaceMode::kShrink;
-}
-
-void Heap::ExpandNewSpaceSize() {
-  // Grow the size of new space if there is room to grow, and enough data
-  // has survived scavenge since the last expansion.
-  new_space_->Grow();
-  new_lo_space()->SetCapacity(new_space()->TotalCapacity());
-}
-
-void Heap::ReduceNewSpaceSize() {
-  // MinorMS shrinks new space as part of sweeping.
-  if (!v8_flags.minor_ms) {
-    SemiSpaceNewSpace::From(new_space())->Shrink();
-  } else {
-    paged_new_space()->FinishShrinking();
+  if (should_grow) {
+    survived_since_last_expansion_ = 0;
   }
-  new_lo_space_->SetCapacity(new_space()->TotalCapacity());
+  if (should_grow == should_shrink) {
+    return YoungGenerationSizing::kKeepSameSize;
+  }
+  return should_grow ? YoungGenerationSizing::kGrow
+                     : YoungGenerationSizing::kShrink;
+}
+
+void Heap::ResizeYoungGeneration(YoungGenerationSizing sizing) {
+  DCHECK_NOT_NULL(new_space());
+  DCHECK_NOT_NULL(new_lo_space());
+
+  switch (sizing) {
+    case Heap::YoungGenerationSizing::kShrink:
+      new_space()->Shrink();
+      break;
+    case Heap::YoungGenerationSizing::kGrow:
+      new_space()->Grow();
+      break;
+    case Heap::YoungGenerationSizing::kKeepSameSize:
+      break;
+  }
+  // Grow new LO space by increasing capacity. Objects in this space occupy
+  // whole pages and are set up on allocation.
+  new_lo_space()->SetCapacity(new_space()->TotalCapacity());
 }
 
 size_t Heap::NewSpaceSize() {
