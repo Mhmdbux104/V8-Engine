@@ -342,7 +342,8 @@ size_t Heap::MaxOldGenerationSize(uint64_t physical_memory) {
   // Increase the heap size from 2GB to 4GB for 64-bit systems with physical
   // memory at least 16GB. The theshold is set to 15GB to accomodate for some
   // memory being reserved by the hardware.
-#ifdef V8_HOST_ARCH_64_BIT
+  // This does not apply to Android, which has the heap size 1GB and no swap.
+#if defined(V8_HOST_ARCH_64_BIT) && !defined(V8_OS_ANDROID)
   if ((physical_memory / GB) >= 15) {
     DCHECK_EQ(max_size / GB, 2u);
     max_size *= 2;
