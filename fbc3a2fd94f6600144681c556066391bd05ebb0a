@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a117bc0c_7320e1f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-18T15:13:50Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "fbc3a2fd94f6600144681c556066391bd05ebb0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a87dc05_876d16bc",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4242,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-18T15:13:50Z",
+      "side": 1,
+      "message": "```\n__ sub(fp, fp, sp);\n__ add(fp, fp, kReturnRegister0);\n```",
+      "range": {
+        "startLine": 4234,
+        "startChar": 0,
+        "endLine": 4242,
+        "endChar": 3
+      },
+      "revId": "fbc3a2fd94f6600144681c556066391bd05ebb0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7b5cf0d_cb665e3a",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3951,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-18T15:13:50Z",
+      "side": 1,
+      "message": "Please add a comment to explain why we only set `fp` and not `sp` here.",
+      "revId": "fbc3a2fd94f6600144681c556066391bd05ebb0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6673df1e_a9b99d4e",
+        "filename": "src/wasm/baseline/arm/liftoff-assembler-arm-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-18T15:13:50Z",
+      "side": 1,
+      "message": "Same here.",
+      "revId": "fbc3a2fd94f6600144681c556066391bd05ebb0a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
