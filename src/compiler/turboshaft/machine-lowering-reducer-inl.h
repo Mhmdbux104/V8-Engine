@@ -1073,6 +1073,28 @@ class MachineLoweringReducer : public Next {
         BIND(done, result);
         return result;
       }
+      case ConvertJSPrimitiveToUntaggedOp::UntaggedKind::kUint64:
+        if (input_assumptions ==
+            ConvertJSPrimitiveToUntaggedOp::InputAssumptions::kSmi) {
+          return __ ChangeUint32ToUint64(__ UntagSmi(V<Smi>::Cast(object)));
+        } else {
+          DCHECK_EQ(input_assumptions, ConvertJSPrimitiveToUntaggedOp::
+                                           InputAssumptions::kNumberOrOddball);
+          Label<Word64> done(this);
+
+          IF (LIKELY(__ ObjectIsSmi(object))) {
+            GOTO(done,
+                 __ ChangeUint32ToUint64(__ UntagSmi(V<Smi>::Cast(object))));
+          } ELSE {
+            V<Float64> value = __ template LoadField<Float64>(
+                object, AccessBuilder::ForHeapNumberOrOddballOrHoleValue());
+            GOTO(done, __ ReversibleFloat64ToUint64(value));
+          }
+
+          BIND(done, result);
+          return result;
+        }
+        UNREACHABLE();
       case ConvertJSPrimitiveToUntaggedOp::UntaggedKind::kBit:
         DCHECK_EQ(input_assumptions,
                   ConvertJSPrimitiveToUntaggedOp::InputAssumptions::kBoolean);
@@ -1298,6 +1320,25 @@ class MachineLoweringReducer : public Next {
         return result;
       }
       case TruncateJSPrimitiveToUntaggedOp::UntaggedKind::kInt64: {
+        DCHECK_EQ(input_assumptions,
+                  TruncateJSPrimitiveToUntaggedOp::InputAssumptions::kBigInt);
+        DCHECK(Is64());
+        Label<Word64> done(this);
+
+        V<Word32> bitfield = __ template LoadField<Word32>(
+            object, AccessBuilder::ForBigIntBitfield());
+        IF (__ Word32Equal(bitfield, 0)) {
+          GOTO(done, 0);
+        } ELSE {
+          V<Word64> lsd = __ template LoadField<Word64>(
+              object, AccessBuilder::ForBigIntLeastSignificantDigit64());
+          GOTO(done, lsd);
+        }
+
+        BIND(done, result);
+        return result;
+      }
+      case TruncateJSPrimitiveToUntaggedOp::UntaggedKind::kUint64: {
         DCHECK_EQ(input_assumptions,
                   TruncateJSPrimitiveToUntaggedOp::InputAssumptions::kBigInt);
         DCHECK(Is64());
