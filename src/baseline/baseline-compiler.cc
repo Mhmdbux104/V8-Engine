@@ -244,10 +244,7 @@ namespace {
 
 AssemblerOptions BaselineAssemblerOptions(Isolate* isolate) {
   AssemblerOptions options = AssemblerOptions::Default(isolate);
-  options.builtin_call_jump_mode =
-      isolate->is_short_builtin_calls_enabled()
-          ? BuiltinCallJumpMode::kPCRelative
-          : kFallbackBuiltinCallJumpModeForBaseline;
+  options.builtin_call_jump_mode = BuiltinCallJumpMode::kIndirect;
   return options;
 }
 
