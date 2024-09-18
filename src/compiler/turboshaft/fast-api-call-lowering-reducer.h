@@ -37,24 +37,8 @@ class FastApiCallLoweringReducer : public Next {
 
     Label<> handle_error(this);
     Label<Word32> done(this);
-    MachineType result_type =
-        MachineType::TypeForCType(c_signature->ReturnInfo());
-    if (result_type == MachineType::Pointer()) {
-      result_type = MachineType::TaggedPointer();
-    } else if (result_type.representation() == MachineRepresentation::kWord64) {
-      if (c_signature->GetInt64Representation() ==
-          CFunctionInfo::Int64Representation::kBigInt) {
-        // In the end we are only interested in the register representation, and
-        // that is the same for both Int64 and Uint64.
-        result_type = MachineType::Int64();
-      } else {
-        DCHECK_EQ(c_signature->GetInt64Representation(),
-                  CFunctionInfo::Int64Representation::kNumber);
-        result_type = MachineType::Float64();
-      }
-    }
-    Variable result =
-        __ NewVariable(RegisterRepresentation::FromMachineType(result_type));
+    Variable result = __ NewVariable(RegisterRepresentation::FromCTypeInfo(
+        c_signature->ReturnInfo(), c_signature->GetInt64Representation()));
 
     OpIndex callee;
     base::SmallVector<OpIndex, 16> args;
