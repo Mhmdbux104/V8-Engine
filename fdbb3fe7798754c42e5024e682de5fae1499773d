@@ -137,6 +137,24 @@
       "parentUuid": "1fbabed8_51da0847",
       "revId": "fdbb3fe7798754c42e5024e682de5fae1499773d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9c380b5_99f9791a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-18T09:16:41Z",
+      "side": 1,
+      "message": "It\u0027s a bummer that he didn\u0027t reply as the expert. Let\u0027s drop this change then.",
+      "parentUuid": "c6f5b6de_d8f73ff6",
+      "revId": "fdbb3fe7798754c42e5024e682de5fae1499773d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
