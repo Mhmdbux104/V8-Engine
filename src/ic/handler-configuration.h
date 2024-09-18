@@ -148,6 +148,13 @@ class LoadHandler final : public DataHandler {
   // Decodes kind from Smi-handler.
   static inline Kind GetHandlerKind(Tagged<Smi> smi_handler);
 
+  // Check if the handler is load from in-object non-double field.
+  static inline bool IsInObjectNonDoubleFieldHandler(Tagged<Smi> smi_handler);
+
+  // Check if the handler is load from in-object non-double field.
+  static inline bool IsOutOfObjectNonDoubleFieldHandler(
+      Tagged<Smi> smi_handler);
+
   // Creates a Smi-handler for loading a property from a slow object.
   static inline Handle<Smi> LoadNormal(Isolate* isolate);
 

@@ -670,6 +670,21 @@ void BaselineCompiler::CallRuntime(Runtime::FunctionId function, Args... args) {
   __ CallRuntime(function, nargs);
 }
 
+#if V8_TARGET_ARCH_X64
+template <typename... Args>
+void BaselineCompiler::CallLoadICHandler(Register builtin_index, Args... args) {
+  ASM_CODE_COMMENT(&masm_);
+  detail::MoveArgumentsForBuiltin<Builtin::kLoadICBaseline>(&basm_, args...);
+  __ CallBuiltinByIndex(builtin_index);
+}
+
+void BaselineCompiler::LoadFeedback(Register output, int slot_index) {
+  ASM_CODE_COMMENT(&masm_);
+  LoadFeedbackVector(output);
+  __ LoadFeedback(output, output, slot_index);
+}
+#endif
+
 // Returns into kInterpreterAccumulatorRegister
 void BaselineCompiler::JumpIfToBoolean(bool do_jump_if_true, Label* label,
                                        Label::Distance distance) {
@@ -885,9 +900,39 @@ void BaselineCompiler::VisitMov() {
 }
 
 void BaselineCompiler::VisitGetNamedProperty() {
+  // #if V8_TARGET_ARCH_X64
+  //   BaselineAssembler::ScratchRegisterScope scratch_scope(&basm_);
+  //   Register scratch = scratch_scope.AcquireScratch();
+  //   LoadFeedback(scratch, Index(2) + 2);
+  //   CallLoadICHandler(scratch, RegisterOperand(0), Constant<Name>(1),
+  //                     IndexAsTagged(2));
+
+  // #else
+  // CallBuiltin<Builtin::kLoadICBaseline>(RegisterOperand(0),  // object
+  //                                       Constant<Name>(1),   // name
+  //                                       IndexAsTagged(2));   // slot
+  // #endif
+  Label done, is_load_in_object_non_double_field;
+  BaselineAssembler::ScratchRegisterScope scratch_scope(&basm_);
+  Register scratch = scratch_scope.AcquireScratch();
+  LoadFeedback(scratch, Index(2) + 2);
+
+  __ JumpIfSmi(kEqual, scratch,
+               Smi::FromInt(static_cast<int>(
+                   Builtin::kLoadInObjectNonDoubleFieldICBaseline)),
+               &is_load_in_object_non_double_field, Label::kNear);
   CallBuiltin<Builtin::kLoadICBaseline>(RegisterOperand(0),  // object
                                         Constant<Name>(1),   // name
                                         IndexAsTagged(2));   // slot
+  __ Jump(&done, Label::kNear);
+
+  __ Bind(&is_load_in_object_non_double_field);
+
+  CallBuiltin<Builtin::kLoadInObjectNonDoubleFieldICBaseline>(
+      RegisterOperand(0),  // object
+      Constant<Name>(1),   // name
+      IndexAsTagged(2));   // slot
+  __ Bind(&done);
 }
 
 void BaselineCompiler::VisitGetNamedPropertyFromSuper() {

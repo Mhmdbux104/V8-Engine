@@ -365,13 +365,14 @@ void IC::ConfigureVectorState(Handle<Name> name, DirectHandle<Map> map,
 }
 
 void IC::ConfigureVectorState(Handle<Name> name, DirectHandle<Map> map,
-                              const MaybeObjectHandle& handler) {
+                              const MaybeObjectHandle& handler,
+                              LoadICHandlerKind kind) {
   if (IsGlobalIC()) {
     nexus()->ConfigureHandlerMode(handler);
   } else {
     // Non-keyed ICs don't track the name explicitly.
     if (!is_keyed()) name = Handle<Name>::null();
-    nexus()->ConfigureMonomorphic(name, map, handler);
+    nexus()->ConfigureMonomorphic(name, map, handler, kind);
   }
 
   OnFeedbackChanged(IsLoadGlobalIC() ? "LoadGlobal" : "Monomorphic");
@@ -721,9 +722,9 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
 }
 
 void IC::UpdateMonomorphicIC(const MaybeObjectHandle& handler,
-                             Handle<Name> name) {
+                             Handle<Name> name, LoadICHandlerKind kind) {
   DCHECK(IsHandler(*handler));
-  ConfigureVectorState(name, lookup_start_object_map(), handler);
+  ConfigureVectorState(name, lookup_start_object_map(), handler, kind);
 }
 
 void IC::CopyICToMegamorphicCache(DirectHandle<Name> name) {
@@ -755,7 +756,8 @@ void IC::SetCache(Handle<Name> name, Handle<Object> handler) {
   SetCache(name, MaybeObjectHandle(handler));
 }
 
-void IC::SetCache(Handle<Name> name, const MaybeObjectHandle& handler) {
+void IC::SetCache(Handle<Name> name, const MaybeObjectHandle& handler,
+                  LoadICHandlerKind kind) {
   DCHECK(IsHandler(*handler));
   // Currently only load and store ICs support non-code handlers.
   DCHECK(IsAnyLoad() || IsAnyStore() || IsAnyHas());
@@ -763,7 +765,7 @@ void IC::SetCache(Handle<Name> name, const MaybeObjectHandle& handler) {
     case NO_FEEDBACK:
       UNREACHABLE();
     case UNINITIALIZED:
-      UpdateMonomorphicIC(handler, name);
+      UpdateMonomorphicIC(handler, name, kind);
       break;
     case RECOMPUTE_HANDLER:
     case MONOMORPHIC:
@@ -794,6 +796,7 @@ void IC::SetCache(Handle<Name> name, const MaybeObjectHandle& handler) {
 
 void LoadIC::UpdateCaches(LookupIterator* lookup) {
   MaybeObjectHandle handler;
+  LoadICHandlerKind handler_kind = LoadICHandlerKind::kAny;
   if (lookup->state() == LookupIterator::ACCESS_CHECK) {
     handler = MaybeObjectHandle(LoadHandler::LoadSlow(isolate()));
   } else if (!lookup->IsFound()) {
@@ -825,7 +828,7 @@ void LoadIC::UpdateCaches(LookupIterator* lookup) {
         return;
       }
     }
-    handler = ComputeHandler(lookup);
+    handler = ComputeHandler(lookup, &handler_kind);
     auto holder = lookup->GetHolder<Object>();
     CHECK(*holder == *(lookup->lookup_start_object()) ||
           LoadHandler::CanHandleHolderNotLookupStart(*handler.object()) ||
@@ -834,7 +837,7 @@ void LoadIC::UpdateCaches(LookupIterator* lookup) {
   // Can't use {lookup->name()} because the LookupIterator might be in
   // "elements" mode for keys that are strings representing integers above
   // JSArray::kMaxIndex.
-  SetCache(lookup->GetName(), handler);
+  SetCache(lookup->GetName(), handler, handler_kind);
   TraceIC("LoadIC", lookup->GetName());
 }
 
@@ -859,7 +862,8 @@ void IC::UpdateMegamorphicCache(DirectHandle<Map> map, DirectHandle<Name> name,
   }
 }
 
-MaybeObjectHandle LoadIC::ComputeHandler(LookupIterator* lookup) {
+MaybeObjectHandle LoadIC::ComputeHandler(LookupIterator* lookup,
+                                         LoadICHandlerKind* kind) {
   DirectHandle<Object> receiver = lookup->GetReceiver();
   ReadOnlyRoots roots(isolate());
 
@@ -957,7 +961,7 @@ MaybeObjectHandle LoadIC::ComputeHandler(LookupIterator* lookup) {
         Handle<AccessorPair> accessor_pair = Cast<AccessorPair>(accessors);
         if (lookup->TryLookupCachedProperty(accessor_pair)) {
           DCHECK_EQ(LookupIterator::DATA, lookup->state());
-          return MaybeObjectHandle(ComputeHandler(lookup));
+          return MaybeObjectHandle(ComputeHandler(lookup, kind));
         }
 
         Handle<Object> getter(accessor_pair->getter(), isolate());
@@ -1001,6 +1005,7 @@ MaybeObjectHandle LoadIC::ComputeHandler(LookupIterator* lookup) {
               GetAccessorContext(call_optimization, holder->map(), isolate());
 
           TRACE_HANDLER_STATS(isolate(), LoadIC_LoadApiGetterFromPrototypeDH);
+          *kind = LoadICHandlerKind::kLoadApiGetterFromPrototypeICBaseline;
           return MaybeObjectHandle(LoadHandler::LoadFromPrototype(
               isolate(), map, holder, *smi_handler,
               MaybeObjectHandle::Weak(call_optimization.api_call_info()),
@@ -1029,8 +1034,12 @@ MaybeObjectHandle LoadIC::ComputeHandler(LookupIterator* lookup) {
         } else {
           smi_handler = LoadHandler::LoadNormal(isolate());
           TRACE_HANDLER_STATS(isolate(), LoadIC_LoadNormalDH);
-          if (holder_is_lookup_start_object)
+          if (holder_is_lookup_start_object) {
+            if (kind != nullptr) {
+              *kind = LoadICHandlerKind::kLoadNormal;
+            }
             return MaybeObjectHandle(smi_handler);
+          }
           TRACE_HANDLER_STATS(isolate(), LoadIC_LoadNormalFromPrototypeDH);
         }
 
@@ -1079,8 +1088,12 @@ MaybeObjectHandle LoadIC::ComputeHandler(LookupIterator* lookup) {
         }
         smi_handler = LoadHandler::LoadNormal(isolate());
         TRACE_HANDLER_STATS(isolate(), LoadIC_LoadNormalDH);
-        if (holder_is_lookup_start_object)
+        if (holder_is_lookup_start_object) {
+          if (kind != nullptr) {
+            *kind = LoadICHandlerKind::kLoadNormal;
+          }
           return MaybeObjectHandle(smi_handler);
+        }
         TRACE_HANDLER_STATS(isolate(), LoadIC_LoadNormalFromPrototypeDH);
       } else if (lookup->IsElement(*holder)) {
         TRACE_HANDLER_STATS(isolate(), LoadIC_SlowStub);
@@ -1119,6 +1132,9 @@ MaybeObjectHandle LoadIC::ComputeHandler(LookupIterator* lookup) {
                             : MaybeObjectHandle::Weak(*value, isolate());
 
           smi_handler = LoadHandler::LoadConstantFromPrototype(isolate());
+          if (kind != nullptr) {
+            *kind = LoadICHandlerKind::kLoadConstantFromPrototype;
+          }
           TRACE_HANDLER_STATS(isolate(), LoadIC_LoadConstantFromPrototypeDH);
           return MaybeObjectHandle(LoadHandler::LoadFromPrototype(
               isolate(), map, holder, *smi_handler, weak_value));
