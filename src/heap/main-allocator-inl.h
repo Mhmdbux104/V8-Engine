@@ -9,6 +9,7 @@
 #include "src/flags/flags.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/main-allocator.h"
+#include "src/heap/marking-state-inl.h"
 
 namespace v8 {
 namespace internal {
