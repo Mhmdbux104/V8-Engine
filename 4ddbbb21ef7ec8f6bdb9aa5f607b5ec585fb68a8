@@ -16,6 +16,23 @@
       "message": "+mlippautz too since I need 2 +1s (not a v8 committer)",
       "revId": "4ddbbb21ef7ec8f6bdb9aa5f607b5ec585fb68a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fce9cdbf_b07e1ff0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-09-18T20:10:40Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "4ddbbb21ef7ec8f6bdb9aa5f607b5ec585fb68a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
