@@ -344,7 +344,16 @@ size_t Heap::MaxOldGenerationSize(uint64_t physical_memory) {
   // memory being reserved by the hardware.
 #ifdef V8_HOST_ARCH_64_BIT
   if ((physical_memory / GB) >= 15) {
-    DCHECK_EQ(max_size / GB, 2u);
+#if V8_OS_ANDROID
+    // As of 2024, Android devices with 16GiB are shipping (for instance the
+    // Pixel 9 Pro). However, a large fraction of their memory is not usable,
+    // and there is no disk swap, so heaps are still smaller than on desktop for
+    // now.
+    constexpr size_t kExpectedHeapSizeInGb = 1;
+#else
+    constexpr size_t kExpectedHeapSizeInGb = 2;
+#endif
+    DCHECK_EQ(max_size / GB, kExpectedHeapSizeInGb);
     max_size *= 2;
   }
 #endif  // V8_HOST_ARCH_64_BIT
