@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5791448b_e8b6199f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-09-18T12:52:49Z",
+      "side": 1,
+      "message": "do you know what a good way to test it might be? I\u0027m kind of wishing for `options.fallback` to still exist so a test could force this code path to be taken.",
+      "parentUuid": "3094b99a_ca97648d",
+      "revId": "64665a5c5a0cfb25394310fb019e4949dfa3a8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e0091b7c_98464a28",
         "filename": "src/compiler/turboshaft/graph-builder.cc",
         "patchSetId": 2
@@ -72,6 +90,24 @@
       "side": 1,
       "message": "I think we should crash in that case. My reasoning is that if we ever get into this situation, then either something is wrong with the implementation of the API function, or something is wrong with the state. In both cases we should not just continue like nothing happened. If the implementation is wrong, then a crash may give us a signal that we should fix something. If the state is wrong, then maybe we are stopping an exploit.",
       "parentUuid": "15667ecf_97c16c9e",
+      "revId": "64665a5c5a0cfb25394310fb019e4949dfa3a8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a8b49c_90f7f741",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2015,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-09-18T12:52:49Z",
+      "side": 1,
+      "message": "this sounds reasonable to me. what would be the right way to crash in ts generated code? do I need to call a runtime function?",
+      "parentUuid": "ca60415c_6e768bd5",
       "revId": "64665a5c5a0cfb25394310fb019e4949dfa3a8b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
