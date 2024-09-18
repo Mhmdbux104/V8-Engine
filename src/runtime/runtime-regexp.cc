@@ -2073,5 +2073,188 @@ RUNTIME_FUNCTION(Runtime_RegExpStringFromFlags) {
   return *flags;
 }
 
+namespace {
+
+inline void RegExpMatchGlobalAtom_OneByteOneChar(
+    Isolate* isolate, Handle<String> subject_handle, Tagged<String> subject,
+    Tagged<String> pattern, int* number_of_matches, int* last_match_index,
+    const DisallowGarbageCollection& no_gc) {
+  DCHECK(subject->IsOneByteRepresentation());
+  DCHECK(pattern->IsOneByteRepresentation());
+  DCHECK(subject->IsFlat());
+  DCHECK(pattern->IsFlat());
+  DCHECK_EQ(pattern->length(), 1);
+  FlatStringReader subject_reader(isolate, subject_handle);
+  const char pattern_char = static_cast<char>(pattern->Get(0));
+  const int subject_length = subject->length();
+  for (int i = 0; i < subject_length; i++) {
+    if (subject_reader.Get<char>(i) != pattern_char) continue;
+    (*number_of_matches)++;
+    *last_match_index = i;
+  }
+}
+
+template <typename Char>
+inline int AdvanceStringIndex(base::Vector<const Char> subject, int index,
+                              bool is_unicode) {
+  // Taken from RegExpUtils::AdvanceStringIndex:
+
+  const int subject_length = subject.length();
+  if (is_unicode && index < subject_length) {
+    const uint16_t first = subject[index];
+    if (first >= 0xD800 && first <= 0xDBFF && index + 1 < subject_length) {
+      DCHECK_LT(index, std::numeric_limits<int>::max());
+      const uint16_t second = subject[index + 1];
+      if (second >= 0xDC00 && second <= 0xDFFF) {
+        return index + 2;
+      }
+    }
+  }
+
+  return index + 1;
+}
+
+template <typename SubjectChar, typename PatternChar>
+inline void RegExpMatchGlobalAtom_Generic(
+    Isolate* isolate, base::Vector<const SubjectChar> subject,
+    base::Vector<const PatternChar> pattern, bool is_unicode,
+    int* number_of_matches, int* last_match_index,
+    const DisallowGarbageCollection& no_gc) {
+  const int pattern_length = pattern.length();
+  StringSearch<PatternChar, SubjectChar> search(isolate, pattern);
+  int start_index = 0;
+  int found_at_index;
+
+  while (true) {
+    found_at_index = search.Search(subject, start_index);
+    if (found_at_index == -1) return;
+    (*number_of_matches)++;
+    *last_match_index = found_at_index;
+
+    if (pattern_length > 0) {
+      start_index = found_at_index + pattern_length;
+    } else {
+      start_index = AdvanceStringIndex(subject, start_index, is_unicode);
+    }
+  }
+}
+
+inline void RegExpMatchGlobalAtom_Generic(
+    Isolate* isolate, Handle<String> subject_handle, Tagged<String> subject,
+    Tagged<String> pattern, bool is_unicode, int* number_of_matches,
+    int* last_match_index, const DisallowGarbageCollection& no_gc) {
+  String::FlatContent subject_content = subject->GetFlatContent(no_gc);
+  String::FlatContent pattern_content = pattern->GetFlatContent(no_gc);
+  DCHECK(subject_content.IsFlat());
+  DCHECK(pattern_content.IsFlat());
+  if (pattern_content.IsOneByte()) {
+    if (subject_content.IsOneByte()) {
+      RegExpMatchGlobalAtom_Generic(isolate, subject_content.ToOneByteVector(),
+                                    pattern_content.ToOneByteVector(),
+                                    is_unicode, number_of_matches,
+                                    last_match_index, no_gc);
+    } else {
+      DCHECK(!subject_content.IsOneByte());
+      RegExpMatchGlobalAtom_Generic(isolate, subject_content.ToUC16Vector(),
+                                    pattern_content.ToOneByteVector(),
+                                    is_unicode, number_of_matches,
+                                    last_match_index, no_gc);
+    }
+  } else {
+    DCHECK(!pattern_content.IsOneByte());
+    if (subject_content.IsOneByte()) {
+      RegExpMatchGlobalAtom_Generic(isolate, subject_content.ToOneByteVector(),
+                                    pattern_content.ToUC16Vector(), is_unicode,
+                                    number_of_matches, last_match_index, no_gc);
+    } else {
+      DCHECK(!subject_content.IsOneByte());
+      RegExpMatchGlobalAtom_Generic(isolate, subject_content.ToUC16Vector(),
+                                    pattern_content.ToUC16Vector(), is_unicode,
+                                    number_of_matches, last_match_index, no_gc);
+    }
+  }
+}
+
+}  // namespace
+
+RUNTIME_FUNCTION(Runtime_RegExpMatchGlobalAtom) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(2, args.length());
+
+  // TODO(jgruber): Cache results for the same seq string subject. Also
+  // for overlapping slices of the same sliced.parent string.
+
+  Handle<JSRegExp> regexp_handle = args.at<JSRegExp>(0);
+  Handle<String> subject_handle = args.at<String>(1);
+
+  DCHECK(RegExpUtils::IsUnmodifiedRegExp(isolate, regexp_handle));
+  DCHECK(regexp_handle->flags() & JSRegExp::kGlobal);
+  DCHECK_EQ(regexp_handle->data(isolate)->type_tag(), RegExpData::Type::ATOM);
+
+  // Initialized below.
+  Handle<String> pattern_handle;
+  int pattern_length = -1;
+
+  int number_of_matches = 0;
+  int last_match_index = -1;
+
+  {
+    DisallowGarbageCollection no_gc;
+
+    Tagged<JSRegExp> regexp = *regexp_handle;
+    Tagged<String> subject = *subject_handle;
+    Tagged<String> pattern =
+        Cast<AtomRegExpData>(regexp->data(isolate))->pattern();
+
+    pattern_handle = handle(pattern, isolate);
+    pattern_length = pattern->length();
+
+    // Reset lastIndex (the final state after this call is always 0).
+    regexp->set_last_index(Smi::zero(), SKIP_WRITE_BARRIER);
+
+    if (subject->IsOneByteRepresentation() &&
+        pattern->IsOneByteRepresentation() && subject->IsFlat() &&
+        pattern->IsFlat() && pattern_length == 1) {
+      // TODO(jgruber): Widen this fast path.
+      RegExpMatchGlobalAtom_OneByteOneChar(isolate, subject_handle, subject,
+                                           pattern, &number_of_matches,
+                                           &last_match_index, no_gc);
+    } else {
+      bool is_unicode = (regexp->flags() & JSRegExp::kUnicode) != 0;
+      RegExpMatchGlobalAtom_Generic(isolate, subject_handle, subject, pattern,
+                                    is_unicode, &number_of_matches,
+                                    &last_match_index, no_gc);
+    }
+  }
+
+  if (last_match_index == -1) {
+    // Not matched.
+    return ReadOnlyRoots(isolate).null_value();
+  }
+
+  // Successfully matched at least once:
+  DCHECK_GE(last_match_index, 0);
+
+  // Update the LastMatchInfo.
+  static constexpr int kNumberOfCaptures = 0;  // ATOM.
+  int32_t match_indices[] = {last_match_index,
+                             last_match_index + pattern_length};
+  Handle<RegExpMatchInfo> last_match_info = isolate->regexp_last_match_info();
+  RegExp::SetLastMatchInfo(isolate, last_match_info, subject_handle,
+                           kNumberOfCaptures, match_indices);
+
+  // Create the result array.
+  Handle<FixedArray> xs = isolate->factory()->NewFixedArray(number_of_matches);
+  ObjectSlot dst_slot = xs->RawFieldOfFirstElement();
+  MemsetTagged(dst_slot, *pattern_handle, number_of_matches);
+  if (!HeapLayout::InReadOnlySpace(*pattern_handle)) {
+    WriteBarrier::ForRange(isolate->heap(), *xs, dst_slot,
+                           dst_slot + number_of_matches);
+  }
+  Handle<JSArray> result = isolate->factory()->NewJSArrayWithElements(
+      xs, TERMINAL_FAST_ELEMENTS_KIND, number_of_matches);
+  return *result;
+}
+
 }  // namespace internal
 }  // namespace v8
