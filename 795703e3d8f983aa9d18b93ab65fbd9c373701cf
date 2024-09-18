@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df0b23d9_194a5331",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-09-18T19:17:35Z",
+      "side": 1,
+      "message": "(Deferring this review to mlippautz@ since he\u0027s the expert of this; I don\u0027t have much to contribute aside what we discussed IRL)",
+      "revId": "795703e3d8f983aa9d18b93ab65fbd9c373701cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
