@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d0a812_7843b953",
+        "filename": "src/builtins/ia32/builtins-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4379,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-09-18T19:31:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b2542b9_0e4c67ae",
+      "range": {
+        "startLine": 4373,
+        "startChar": 0,
+        "endLine": 4379,
+        "endChar": 0
+      },
+      "revId": "0952c7e3311a22ba2b4a0e584bb8a7c2fead3201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e5e2020c_8d14f0a8",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "837d0d35_d442dc16",
+        "filename": "src/compiler/backend/ia32/code-generator-ia32.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4196,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-09-18T19:31:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e5e2020c_8d14f0a8",
+      "revId": "0952c7e3311a22ba2b4a0e584bb8a7c2fead3201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e1a6737_b198c86b",
@@ -71,6 +113,24 @@
       "writtenOn": "2024-09-17T16:04:08Z",
       "side": 1,
       "message": "Same here",
+      "revId": "0952c7e3311a22ba2b4a0e584bb8a7c2fead3201",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fdbe2f8_eaa25071",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-09-18T19:31:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e1a6737_b198c86b",
       "revId": "0952c7e3311a22ba2b4a0e584bb8a7c2fead3201",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
