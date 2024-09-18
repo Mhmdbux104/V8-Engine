@@ -688,6 +688,11 @@ namespace internal {
   TFH(LoadIC_Noninlined, LoadWithVector)                                       \
   TFH(LoadICTrampoline, Load)                                                  \
   TFH(LoadICBaseline, LoadBaseline)                                            \
+  TFH(LoadInObjectNonDoubleFieldICBaseline, LoadBaseline)                      \
+  TFH(LoadOutOfObjectNonDoubleFieldICBaseline, LoadBaseline)                   \
+  TFH(LoadConstantFromPrototypeICBaseline, LoadBaseline)                       \
+  TFH(LoadNormalICBaseline, LoadBaseline)                                      \
+  TFH(LoadPolyOrMegaICBaseline, LoadBaseline)                                  \
   TFH(LoadICTrampoline_Megamorphic, Load)                                      \
   TFH(LoadSuperIC, LoadWithReceiverAndVector)                                  \
   TFH(LoadSuperICBaseline, LoadWithReceiverBaseline)                           \

@@ -32,6 +32,11 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void GenerateLoadGlobalIC_NoFeedback();
   void GenerateLoadICTrampoline();
   void GenerateLoadICBaseline();
+  void GenerateLoadInObjectNonDoubleFieldICBaseline();
+  void GenerateLoadOutOfObjectNonDoubleFieldICBaseline();
+  void GenerateLoadConstantFromPrototypeICBaseline();
+  void GenerateLoadNormalICBaseline();
+  void GenerateLoadPolyOrMegaICBaseline();
   void GenerateLoadICTrampoline_Megamorphic();
   void GenerateLoadSuperIC();
   void GenerateLoadSuperICBaseline();
