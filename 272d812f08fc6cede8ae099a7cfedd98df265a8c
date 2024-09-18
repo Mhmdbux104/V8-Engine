@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "87cf3eb2_e571db27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-09-18T12:06:06Z",
+      "side": 1,
+      "message": "The drive-by change is the refactoring that makes us check `cache_scope[key] !\u003d nullptr` every time after acquiring the `cache_scope` lock.\nThe \"failing test\" is the failure log linked from issue 366007153 (for mjsunit/regress/wasm/regress-336214779), not one of the tests touched by this CL. That test didn\u0027t need to change; what V8 does when executing it is what was changed.",
+      "parentUuid": "ae10bce3_3b9420c5",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 15,
+        "endChar": 40
+      },
+      "revId": "272d812f08fc6cede8ae099a7cfedd98df265a8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "2af72695_2e77acc1",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -54,6 +78,23 @@
       "writtenOn": "2024-09-18T10:20:41Z",
       "side": 1,
       "message": "Thanks for the review guidance, LGTM, just a question on the commit message.",
+      "revId": "272d812f08fc6cede8ae099a7cfedd98df265a8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd9a07bf_1cbb4796",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-09-18T12:06:06Z",
+      "side": 1,
+      "message": "Thanks, landing.",
       "revId": "272d812f08fc6cede8ae099a7cfedd98df265a8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
