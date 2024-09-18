@@ -6,15 +6,12 @@
 #define V8_HEAP_HEAP_INL_H_
 
 #include <atomic>
-#include <cmath>
 #include <optional>
 
 // Clients of this interface shouldn't depend on lots of heap internals.
 // Avoid including anything but `heap.h` from `src/heap` where possible.
 #include "src/base/atomic-utils.h"
-#include "src/base/atomicops.h"
 #include "src/base/platform/mutex.h"
-#include "src/base/platform/platform.h"
 #include "src/common/assert-scope.h"
 #include "src/common/code-memory-access-inl.h"
 #include "src/execution/isolate-data.h"
@@ -23,7 +20,6 @@
 #include "src/heap/heap-write-barrier.h"
 #include "src/heap/heap.h"
 #include "src/heap/large-spaces.h"
-#include "src/heap/marking-state-inl.h"
 #include "src/heap/memory-allocator.h"
 #include "src/heap/memory-chunk-inl.h"
 #include "src/heap/memory-chunk-layout.h"
@@ -31,24 +27,14 @@
 #include "src/heap/new-spaces-inl.h"
 #include "src/heap/paged-spaces-inl.h"
 #include "src/heap/read-only-heap.h"
-#include "src/heap/read-only-spaces.h"
 #include "src/heap/safepoint.h"
 #include "src/heap/spaces-inl.h"
 #include "src/objects/allocation-site-inl.h"
 #include "src/objects/cell-inl.h"
-#include "src/objects/descriptor-array.h"
-#include "src/objects/feedback-cell-inl.h"
-#include "src/objects/feedback-vector.h"
 #include "src/objects/objects-inl.h"
-#include "src/objects/oddball.h"
-#include "src/objects/property-cell.h"
-#include "src/objects/scope-info.h"
 #include "src/objects/slots-inl.h"
-#include "src/objects/struct-inl.h"
 #include "src/objects/visitors-inl.h"
-#include "src/profiler/heap-profiler.h"
 #include "src/roots/static-roots.h"
-#include "src/strings/string-hasher.h"
 #include "src/utils/ostreams.h"
 #include "src/zone/zone-list-inl.h"
 
