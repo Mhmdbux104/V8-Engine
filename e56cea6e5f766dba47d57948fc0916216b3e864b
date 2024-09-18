@@ -16,6 +16,23 @@
       "message": "Ah, Samuel is out, Anton ptal",
       "revId": "e56cea6e5f766dba47d57948fc0916216b3e864b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e0e358c_ecb0e035",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-18T09:05:32Z",
+      "side": 1,
+      "message": "lgtm, thanks",
+      "revId": "e56cea6e5f766dba47d57948fc0916216b3e864b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
