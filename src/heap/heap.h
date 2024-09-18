@@ -1799,10 +1799,13 @@ class Heap final {
   bool HasLowOldGenerationAllocationRate();
   bool HasLowEmbedderAllocationRate();
 
-  enum class ResizeNewSpaceMode { kShrink, kGrow, kNone };
-  ResizeNewSpaceMode ShouldResizeNewSpace();
-  void ExpandNewSpaceSize();
-  void ReduceNewSpaceSize();
+  enum class YoungGenerationSizing {
+    kKeepSameSize,
+    kShrink,
+    kGrow,
+  };
+  YoungGenerationSizing ShouldResizeYoungGeneration();
+  void ResizeYoungGeneration(YoungGenerationSizing);
 
   void PrintMaxMarkingLimitReached();
   void PrintMaxNewSpaceSizeReached();
@@ -2390,9 +2393,6 @@ class Heap final {
   NonAtomicMarkingState non_atomic_marking_state_;
 
   PretenuringHandler pretenuring_handler_;
-
-  // This field is used only when not running with MinorMS.
-  ResizeNewSpaceMode resize_new_space_mode_ = ResizeNewSpaceMode::kNone;
 
   std::unique_ptr<MemoryBalancer> mb_;
 
