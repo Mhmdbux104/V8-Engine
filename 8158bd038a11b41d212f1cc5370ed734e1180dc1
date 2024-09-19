@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b0cf27d_be5b7c11",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-19T11:54:34Z",
+      "side": 1,
+      "message": "What was the reason to have the permute instruction in the first place and why don\u0027t we need it any more?\nJust trying to understand what it achieved.",
+      "revId": "8158bd038a11b41d212f1cc5370ed734e1180dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "ef61fe06_e6b8b4d4",
@@ -65,6 +82,46 @@
       "writtenOn": "2024-09-19T08:10:38Z",
       "side": 1,
       "message": "Hi Matthias, PTAL, Thanks!",
+      "revId": "8158bd038a11b41d212f1cc5370ed734e1180dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f39cef7_34c388ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-19T11:54:34Z",
+      "side": 1,
+      "message": "LGTM with a nit and a clarification question.",
+      "revId": "8158bd038a11b41d212f1cc5370ed734e1180dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eff7af81_4c25e733",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6192,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-19T11:54:34Z",
+      "side": 1,
+      "message": "As all cases use a `saturated_cast`, this could just be moved into the test by replacing `expected_op(x)` with `base::saturated_cast\u003cT\u003e(x)`? This would probably make the template a bit simpler to read as well.",
+      "range": {
+        "startLine": 6192,
+        "startChar": 31,
+        "endLine": 6192,
+        "endChar": 60
+      },
       "revId": "8158bd038a11b41d212f1cc5370ed734e1180dc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
