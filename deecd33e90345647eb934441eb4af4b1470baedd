@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7deac115_19a023af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-19T12:03:36Z",
+      "side": 1,
+      "message": "No objections to this change, but can you link a tracking bug or at least explain the rationale or motivation for this change?\n\n+Michael for the larger (editorial) changes to BUILD.gn",
+      "revId": "deecd33e90345647eb934441eb4af4b1470baedd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6b2413a_bf98f8a7",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-19T12:03:36Z",
+      "side": 1,
+      "message": "This needs a comment.",
+      "revId": "deecd33e90345647eb934441eb4af4b1470baedd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
