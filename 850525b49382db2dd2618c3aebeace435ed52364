@@ -50,6 +50,69 @@
       "message": "Could someone give me a +2 and merge please..? @martyn.capewell@arm.com has lost his powers.",
       "revId": "850525b49382db2dd2618c3aebeace435ed52364",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3800042f_f341633e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-19T13:57:38Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "850525b49382db2dd2618c3aebeace435ed52364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e8305c6_b1026d0a",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3540,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-19T13:57:38Z",
+      "side": 1,
+      "message": "Please switch this over to `AllocateVector` instead to get bounds checks in `DCHECK`-enabled builds.",
+      "range": {
+        "startLine": 3540,
+        "startChar": 2,
+        "endLine": 3540,
+        "endChar": 60
+      },
+      "revId": "850525b49382db2dd2618c3aebeace435ed52364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4bb33d8_92768373",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3548,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-19T13:57:38Z",
+      "side": 1,
+      "message": "If I see it correctly, there is only one other use of this that could also be switched over easily to use `base::Vector` instead which would also make this function safer.\n\nYou can either just pass `cases.begin()` here and add a `TODO(mliedtke): Switch over to base::Vector` or if you feel motivated, adapt this interface to get rid of the raw pointer + separate length. 😊",
+      "range": {
+        "startLine": 3548,
+        "startChar": 28,
+        "endLine": 3548,
+        "endChar": 60
+      },
+      "revId": "850525b49382db2dd2618c3aebeace435ed52364",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
