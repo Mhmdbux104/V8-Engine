@@ -217,8 +217,9 @@ class ArrayBufferExtension final
     return accounting_length_.load(std::memory_order_relaxed);
   }
 
-  void set_accounting_length(size_t accounting_length) {
-    accounting_length_.store(accounting_length, std::memory_order_relaxed);
+  size_t set_accounting_length(size_t accounting_length) {
+    return accounting_length_.exchange(accounting_length,
+                                       std::memory_order_relaxed);
   }
 
   size_t ClearAccountingLength() {
