@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ae9999_b0ce8c2c",
+        "filename": "src/objects/backing-store.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-19T08:37:17Z",
+      "side": 1,
+      "message": "I don\u0027t think this would be in the spirit of applying GC pressure for allocated bytes.\n\nIIUC, the max byte length can be very large for growable arrays where the actually used bytes are very small. We want to account for the pressure precisely.",
+      "range": {
+        "startLine": 158,
+        "startChar": 34,
+        "endLine": 158,
+        "endChar": 49
+      },
+      "revId": "e2f33f236c2324d800d11b93256b6c2f57271545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
