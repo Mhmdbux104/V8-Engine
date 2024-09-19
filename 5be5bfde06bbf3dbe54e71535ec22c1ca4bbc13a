@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e489734d_a561217c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-09-19T22:07:43Z",
+      "side": 1,
+      "message": "After merging the other CL to fix identifier bug, I will stage the feature. PTAL. Thanks!",
+      "revId": "5be5bfde06bbf3dbe54e71535ec22c1ca4bbc13a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
