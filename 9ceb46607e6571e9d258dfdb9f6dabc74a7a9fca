@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21a90efe_4c55dcae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2024-09-19T13:54:56Z",
+      "side": 1,
+      "message": "Simon and Leszek, can you take a look please? It\u0027s basically a no-op (functionally speaking) refactoring, adding one layer of abstraction to `v8::StackTrace`.\n\nThanks! 🙏",
+      "revId": "9ceb46607e6571e9d258dfdb9f6dabc74a7a9fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
