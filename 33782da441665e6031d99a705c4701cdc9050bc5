@@ -16,6 +16,46 @@
       "message": "PTAL.",
       "revId": "33782da441665e6031d99a705c4701cdc9050bc5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d786c11_4b1b2738",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-19T21:20:31Z",
+      "side": 1,
+      "message": "\u003e \"[...] so the easiest and safest fix is to drop the TypeGuard completely\"\n\nSo, about that...",
+      "revId": "33782da441665e6031d99a705c4701cdc9050bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85222dfd_035cf5e2",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1217,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-19T21:20:31Z",
+      "side": 1,
+      "message": "It looks a bit weird that we set `result-\u003etype` to `result-\u003etype` but that doesn\u0027t really matter here as it\u0027s already the correct type.",
+      "range": {
+        "startLine": 1217,
+        "startChar": 64,
+        "endLine": 1217,
+        "endChar": 76
+      },
+      "revId": "33782da441665e6031d99a705c4701cdc9050bc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
