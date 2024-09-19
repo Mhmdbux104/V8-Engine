@@ -17,6 +17,11 @@ extern transitioning macro RegExpBuiltinsAssembler::FlagGetter(
 extern macro LoadTrustedPointerFromObject(
     HeapObject, constexpr int31, constexpr uint64): TrustedObject;
 
+namespace runtime {
+extern runtime RegExpMatchGlobalAtom(
+    implicit context: Context)(JSRegExp, String): JSAny;
+}
+
 transitioning macro RegExpPrototypeMatchBody(
     implicit context: Context)(regexp: JSReceiver, string: String,
     isFastPath: constexpr bool): JSAny {
@@ -32,14 +37,6 @@ transitioning macro RegExpPrototypeMatchBody(
   }
 
   dcheck(isGlobal);
-  const isUnicode: bool = FlagGetter(regexp, Flag::kUnicode, isFastPath) ||
-      FlagGetter(regexp, Flag::kUnicodeSets, isFastPath);
-
-  StoreLastIndex(regexp, 0, isFastPath);
-
-  // Allocate an array to store the resulting match strings.
-
-  let array = growable_fixed_array::NewGrowableFixedArray();
 
   // Check if the regexp is an ATOM type. If so, then keep the literal string
   // to search for so that we can avoid calling substring in the loop below.
@@ -54,9 +51,16 @@ transitioning macro RegExpPrototypeMatchBody(
     if (data.type_tag == kATOM) {
       searchString = UnsafeCast<AtomRegExpData>(data).pattern;
       atom = true;
+      return runtime::RegExpMatchGlobalAtom(maybeAtomRegexp, string);
+      // TODO: Remove atom paths below.
     }
   }
 
+  const isUnicode: bool = FlagGetter(regexp, Flag::kUnicode, isFastPath) ||
+      FlagGetter(regexp, Flag::kUnicodeSets, isFastPath);
+  StoreLastIndex(regexp, 0, isFastPath);
+
+  let array = growable_fixed_array::NewGrowableFixedArray();
   while (true) {
     let match: String = EmptyStringConstant();
     try {
