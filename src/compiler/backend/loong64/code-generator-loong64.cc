@@ -3044,7 +3044,8 @@ void CodeGenerator::AssembleSwap(InstructionOperand* source,
   }
 }
 
-void CodeGenerator::AssembleJumpTable(Label** targets, size_t target_count) {
+void CodeGenerator::AssembleJumpTable(base::Vector<Label*> targets,
+                                      size_t target_count) {
   // On 64-bit LOONG64 we emit the jump tables inline.
   UNREACHABLE();
 }
