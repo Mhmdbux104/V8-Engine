@@ -419,7 +419,7 @@ TEST_F(FeedbackVectorTest, VectorCallSpeculationModeAndFeedbackContent) {
   DirectHandle<JSFunction> min = GetFunction("min");
   Handle<FeedbackVector> feedback_vector =
       Handle<FeedbackVector>(min->feedback_vector(), isolate);
-  FeedbackSlot slot(6);
+  FeedbackSlot slot(8);
   FeedbackNexus nexus(i_isolate(), feedback_vector, slot);
 
   CHECK_EQ(InlineCacheState::MONOMORPHIC, nexus.ic_state());

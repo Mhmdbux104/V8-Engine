@@ -318,8 +318,17 @@ Handle<FeedbackVector> FeedbackVector::New(
       case FeedbackSlotKind::kInvalid:
         UNREACHABLE();
     }
-    for (int j = 1; j < entry_size; j++) {
-      vector->Set(slot.WithOffset(j), extra_value, SKIP_WRITE_BARRIER);
+    if (kind == FeedbackSlotKind::kLoadProperty) {
+      DCHECK_EQ(entry_size, 3);
+      vector->Set(slot.WithOffset(1), *uninitialized_sentinel,
+                  SKIP_WRITE_BARRIER);
+      vector->Set(slot.WithOffset(2),
+                  Smi::FromInt(Builtins::ToInt(Builtin::kLoadICBaseline)),
+                  SKIP_WRITE_BARRIER);
+    } else {
+      for (int j = 1; j < entry_size; j++) {
+        vector->Set(slot.WithOffset(j), extra_value, SKIP_WRITE_BARRIER);
+      }
     }
     i += entry_size;
   }
@@ -571,6 +580,20 @@ NexusConfig::GetFeedbackPair(Tagged<FeedbackVector> vector,
   return std::make_pair(feedback, feedback_extra);
 }
 
+void NexusConfig::SetFeedbackTriple(
+    Tagged<FeedbackVector> vector, FeedbackSlot start_slot,
+    Tagged<MaybeObject> feedback, WriteBarrierMode mode,
+    Tagged<MaybeObject> feedback_extra0, WriteBarrierMode mode_extra0,
+    Tagged<MaybeObject> feedback_extra1, WriteBarrierMode mode_extra1) const {
+  CHECK(can_write());
+  CHECK_GT(vector->length(), start_slot.WithOffset(2).ToInt());
+  base::SharedMutexGuard<base::kExclusive> shared_mutex_guard(
+      isolate()->feedback_vector_access());
+  vector->Set(start_slot, feedback, mode);
+  vector->Set(start_slot.WithOffset(1), feedback_extra0, mode_extra0);
+  vector->Set(start_slot.WithOffset(2), feedback_extra1, mode_extra1);
+}
+
 FeedbackNexus::FeedbackNexus(Isolate* isolate, Handle<FeedbackVector> vector,
                              FeedbackSlot slot)
     : vector_handle_(vector),
@@ -626,13 +649,18 @@ void FeedbackNexus::ConfigureUninitialized() {
     case FeedbackSlotKind::kStoreInArrayLiteral:
     case FeedbackSlotKind::kDefineNamedOwn:
     case FeedbackSlotKind::kDefineKeyedOwn:
-    case FeedbackSlotKind::kLoadProperty:
     case FeedbackSlotKind::kLoadKeyed:
     case FeedbackSlotKind::kHasKeyed:
     case FeedbackSlotKind::kDefineKeyedOwnPropertyInLiteral:
       SetFeedback(UninitializedSentinel(), SKIP_WRITE_BARRIER,
                   UninitializedSentinel(), SKIP_WRITE_BARRIER);
       break;
+    case FeedbackSlotKind::kLoadProperty: {
+      int builtin_index = Builtins::ToInt(Builtin::kLoadICBaseline);
+      SetFeedback(UninitializedSentinel(), SKIP_WRITE_BARRIER,
+                  UninitializedSentinel(), SKIP_WRITE_BARRIER,
+                  Smi::FromInt(builtin_index), SKIP_WRITE_BARRIER);
+    } break;
     case FeedbackSlotKind::kJumpLoop:
       SetFeedback(ClearedValue(isolate), SKIP_WRITE_BARRIER);
       break;
@@ -701,7 +729,15 @@ bool FeedbackNexus::ConfigureMegamorphic() {
   Isolate* isolate = config()->isolate();
   Tagged<MaybeObject> sentinel = MegamorphicSentinel();
   if (GetFeedback() != sentinel) {
-    SetFeedback(sentinel, SKIP_WRITE_BARRIER, ClearedValue(isolate));
+    if (kind() == FeedbackSlotKind::kLoadProperty) {
+      int builtin_index = Builtins::ToInt(Builtin::kLoadPolyOrMegaICBaseline);
+      SetFeedback(sentinel, SKIP_WRITE_BARRIER, ClearedValue(isolate),
+                  SKIP_WRITE_BARRIER, Smi::FromInt(builtin_index),
+                  SKIP_WRITE_BARRIER);
+    } else {
+      SetFeedback(sentinel, SKIP_WRITE_BARRIER, ClearedValue(isolate),
+                  SKIP_WRITE_BARRIER);
+    }
     return true;
   }
 
@@ -711,8 +747,13 @@ bool FeedbackNexus::ConfigureMegamorphic() {
 void FeedbackNexus::ConfigureMegaDOM(const MaybeObjectHandle& handler) {
   DisallowGarbageCollection no_gc;
   Tagged<MaybeObject> sentinel = MegaDOMSentinel();
-
-  SetFeedback(sentinel, SKIP_WRITE_BARRIER, *handler, UPDATE_WRITE_BARRIER);
+  if (kind() == FeedbackSlotKind::kLoadProperty) {
+    int builtin_index = Builtins::ToInt(Builtin::kLoadICBaseline);
+    SetFeedback(sentinel, SKIP_WRITE_BARRIER, *handler, UPDATE_WRITE_BARRIER,
+                Smi::FromInt(builtin_index), SKIP_WRITE_BARRIER);
+  } else {
+    SetFeedback(sentinel, SKIP_WRITE_BARRIER, *handler, UPDATE_WRITE_BARRIER);
+  }
 }
 
 bool FeedbackNexus::ConfigureMegamorphic(IcCheckType property_type) {
@@ -725,7 +766,14 @@ bool FeedbackNexus::ConfigureMegamorphic(IcCheckType property_type) {
   bool update_required =
       feedback.first != sentinel || feedback.second != maybe_extra;
   if (update_required) {
-    SetFeedback(sentinel, SKIP_WRITE_BARRIER, maybe_extra, SKIP_WRITE_BARRIER);
+    if (kind() == FeedbackSlotKind::kLoadProperty) {
+      int builtin_index = Builtins::ToInt(Builtin::kLoadICBaseline);
+      SetFeedback(sentinel, SKIP_WRITE_BARRIER, maybe_extra, SKIP_WRITE_BARRIER,
+                  Smi::FromInt(builtin_index), SKIP_WRITE_BARRIER);
+    } else {
+      SetFeedback(sentinel, SKIP_WRITE_BARRIER, maybe_extra,
+                  SKIP_WRITE_BARRIER);
+    }
   }
   return update_required;
 }
@@ -1105,10 +1153,35 @@ float FeedbackNexus::ComputeCallFrequency() {
 
 void FeedbackNexus::ConfigureMonomorphic(Handle<Name> name,
                                          DirectHandle<Map> receiver_map,
-                                         const MaybeObjectHandle& handler) {
+                                         const MaybeObjectHandle& handler,
+                                         LoadICHandlerKind handler_kind) {
   DCHECK(handler.is_null() || IC::IsHandler(*handler));
   if (kind() == FeedbackSlotKind::kDefineKeyedOwnPropertyInLiteral) {
     SetFeedback(MakeWeak(*receiver_map), UPDATE_WRITE_BARRIER, *name);
+  } else if (kind() == FeedbackSlotKind::kLoadProperty) {
+    int builtin_index = Builtins::ToInt(Builtin::kLoadICBaseline);
+    if (IsSmi(*handler)) {
+      Tagged<Smi> smi_handler = Cast<Smi>(*handler);
+      if (LoadHandler::IsInObjectNonDoubleFieldHandler(smi_handler)) {
+        builtin_index =
+            Builtins::ToInt(Builtin::kLoadInObjectNonDoubleFieldICBaseline);
+      } else if (LoadHandler::IsOutOfObjectNonDoubleFieldHandler(smi_handler)) {
+        builtin_index =
+            Builtins::ToInt(Builtin::kLoadOutOfObjectNonDoubleFieldICBaseline);
+      }
+    } else if (handler_kind == LoadICHandlerKind::kLoadConstantFromPrototype) {
+      builtin_index =
+          Builtins::ToInt(Builtin::kLoadConstantFromPrototypeICBaseline);
+    } else if (handler_kind == LoadICHandlerKind::kLoadNormal) {
+      builtin_index = Builtins::ToInt(Builtin::kLoadNormalICBaseline);
+    } else if (handler_kind ==
+               LoadICHandlerKind::kLoadApiGetterFromPrototypeICBaseline) {
+      builtin_index =
+          Builtins::ToInt(Builtin::kLoadApiGetterFromPrototypeICBaseline);
+    }
+    SetFeedback(MakeWeak(*receiver_map), UPDATE_WRITE_BARRIER, *handler,
+                UPDATE_WRITE_BARRIER, Smi::FromInt(builtin_index),
+                SKIP_WRITE_BARRIER);
   } else {
     if (name.is_null()) {
       SetFeedback(MakeWeak(*receiver_map), UPDATE_WRITE_BARRIER, *handler);
@@ -1136,8 +1209,15 @@ void FeedbackNexus::ConfigurePolymorphic(
   }
 
   if (name.is_null()) {
-    SetFeedback(*array, UPDATE_WRITE_BARRIER, UninitializedSentinel(),
-                SKIP_WRITE_BARRIER);
+    if (kind() == FeedbackSlotKind::kLoadProperty) {
+      int builtin_index = Builtins::ToInt(Builtin::kLoadPolyOrMegaICBaseline);
+      SetFeedback(*array, UPDATE_WRITE_BARRIER, UninitializedSentinel(),
+                  SKIP_WRITE_BARRIER, Smi::FromInt(builtin_index),
+                  SKIP_WRITE_BARRIER);
+    } else {
+      SetFeedback(*array, UPDATE_WRITE_BARRIER, UninitializedSentinel(),
+                  SKIP_WRITE_BARRIER);
+    }
   } else {
     SetFeedback(*name, UPDATE_WRITE_BARRIER, *array);
   }

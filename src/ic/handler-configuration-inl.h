@@ -27,6 +27,28 @@ LoadHandler::Kind LoadHandler::GetHandlerKind(Tagged<Smi> smi_handler) {
   return KindBits::decode(smi_handler.value());
 }
 
+bool LoadHandler::IsInObjectNonDoubleFieldHandler(Tagged<Smi> smi_handler) {
+  Kind kind = GetHandlerKind(smi_handler);
+  if (kind != Kind::kField) return false;
+  int value = smi_handler.value();
+  if (!IsWasmStructBits::decode(value) && IsInobjectBits::decode(value) &&
+      !IsDoubleBits::decode(value)) {
+    return true;
+  }
+  return false;
+}
+
+bool LoadHandler::IsOutOfObjectNonDoubleFieldHandler(Tagged<Smi> smi_handler) {
+  Kind kind = GetHandlerKind(smi_handler);
+  if (kind != Kind::kField) return false;
+  int value = smi_handler.value();
+  if (!IsWasmStructBits::decode(value) && !IsInobjectBits::decode(value) &&
+      !IsDoubleBits::decode(value)) {
+    return true;
+  }
+  return false;
+}
+
 Handle<Smi> LoadHandler::LoadNormal(Isolate* isolate) {
   int config = KindBits::encode(Kind::kNormal);
   return handle(Smi::FromInt(config), isolate);
