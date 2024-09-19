@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d70038_98def982",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-19T06:10:57Z",
+      "side": 1,
+      "message": "Presumably the workload is not fixed an you get more FPS? I see more absolute cycles spent in copying but the profile looks much better.",
+      "parentUuid": "54db6340_6dd0c8a8",
+      "revId": "6079dcea4c7654ef42e399d483ad19116af21ab6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "068835c5_b939f1ff",
