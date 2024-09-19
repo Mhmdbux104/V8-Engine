@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32d17632_8cca74bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-19T10:27:27Z",
+      "side": 1,
+      "message": "PTAL Carl. As long as differential fuzzing produces false positives with this flag, we should just block it. We can later bring it back if these two mode can be made compatible.",
+      "revId": "89675156ae42900647e1faffed618d69026d5d63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
