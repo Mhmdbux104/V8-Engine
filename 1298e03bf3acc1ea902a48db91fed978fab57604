@@ -1,0 +1,82 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e6efcc6_333ebcd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-19T12:31:22Z",
+      "side": 1,
+      "message": "lgtm % nit question",
+      "revId": "1298e03bf3acc1ea902a48db91fed978fab57604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae53a46a_69215206",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 617,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-19T12:31:22Z",
+      "side": 1,
+      "message": "Wouldn\u0027t it be a bit clearer to provide both `StartShrinking()` (with noop implementation for `SemiSpaceNewSpace`) and `FinishShrinking()` in the base `NewSpace`?",
+      "range": {
+        "startLine": 615,
+        "startChar": 0,
+        "endLine": 617,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "43004245_37e95311",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/heap/new-spaces.h",
+              "range": {
+                "startLine": 259,
+                "startChar": 0,
+                "endLine": 260,
+                "endChar": 0
+              },
+              "replacement": "  virtual void StartShrinking() \u003d 0;\n  virtual void FinishShrinking() \u003d 0;\n"
+            },
+            {
+              "path": "src/heap/new-spaces.h",
+              "range": {
+                "startLine": 312,
+                "startChar": 0,
+                "endLine": 313,
+                "endChar": 0
+              },
+              "replacement": "  void StartShrinking() final;\n  void FinishShrinking() final;\n"
+            },
+            {
+              "path": "src/heap/new-spaces.h",
+              "range": {
+                "startLine": 614,
+                "startChar": 0,
+                "endLine": 619,
+                "endChar": 0
+              },
+              "replacement": "  void StartShrinking() final { paged_space_.StartShrinking(); }\n  void FinishShrinking() final { paged_space_.FinishShrinking(); }\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1298e03bf3acc1ea902a48db91fed978fab57604",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
