@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0c44b8e_915bf36e",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-19T13:01:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0cf6fb04_d5864017",
+      "range": {
+        "startLine": 2083,
+        "startChar": 1,
+        "endLine": 2083,
+        "endChar": 3
+      },
+      "revId": "e16c2e07a0f3aedb5b5be3725052ac5580a109d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ded10cf_4a71085b",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-09-19T11:56:00Z",
       "side": 1,
       "message": "```\nDCHECK_NOT_NULL(number_of_matches);\nDCHECK_NOT_NULL(last_match_index);\n```",
+      "range": {
+        "startLine": 2124,
+        "startChar": 9,
+        "endLine": 2124,
+        "endChar": 25
+      },
+      "revId": "e16c2e07a0f3aedb5b5be3725052ac5580a109d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b2a4da_c7942831",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2124,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-19T13:01:40Z",
+      "side": 1,
+      "message": "Added in the dispatch fn.",
+      "parentUuid": "3ded10cf_4a71085b",
       "range": {
         "startLine": 2124,
         "startChar": 9,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67544684_05afa5eb",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2142,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-19T13:01:40Z",
+      "side": 1,
+      "message": "Offline discussion: I\u0027ve tried both variants, and personally prefer sticking with the nested if.",
+      "parentUuid": "f707724c_f2fcca14",
+      "range": {
+        "startLine": 2142,
+        "startChar": 12,
+        "endLine": 2142,
+        "endChar": 42
+      },
+      "revId": "e16c2e07a0f3aedb5b5be3725052ac5580a109d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55141b95_42d6e7e9",
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2e38fba_37a13f78",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2202,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-19T13:01:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55141b95_42d6e7e9",
+      "range": {
+        "startLine": 2202,
+        "startChar": 27,
+        "endLine": 2202,
+        "endChar": 31
+      },
+      "revId": "e16c2e07a0f3aedb5b5be3725052ac5580a109d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b14bb685_dd067d80",
@@ -140,6 +236,30 @@
       "writtenOn": "2024-09-19T11:56:00Z",
       "side": 1,
       "message": "nit: Can you find a better name for this variable?",
+      "range": {
+        "startLine": 2249,
+        "startChar": 21,
+        "endLine": 2249,
+        "endChar": 23
+      },
+      "revId": "e16c2e07a0f3aedb5b5be3725052ac5580a109d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da8a2e4b_78ca52b0",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2249,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-19T13:01:40Z",
+      "side": 1,
+      "message": "Done (although tbh I think xs is perfectly fine here - it describes a generic array, it\u0027s a short name, and the use is clear from the context).",
+      "parentUuid": "b14bb685_dd067d80",
       "range": {
         "startLine": 2249,
         "startChar": 21,
