@@ -297,6 +297,8 @@ void ArrayBufferSweeper::Finalize() {
   CHECK(state_->IsDone());
   state_->MergeTo(this);
   state_.reset();
+  young_.bytes_ += std::exchange(yound_bytes_adjustment_, 0);
+  old_.bytes_ += std::exchange(old_bytes_adjustment_, 0);
   DCHECK(!sweeping_in_progress());
 }
 
@@ -304,6 +306,8 @@ void ArrayBufferSweeper::ReleaseAll(ArrayBufferList* list) {
   ArrayBufferExtension* current = list->head_;
   while (current) {
     ArrayBufferExtension* next = current->next();
+    size_t bytes = current->ClearAccountingLength();
+    DecrementExternalMemoryCounters(bytes);
     FinalizeAndDelete(current);
     current = next;
   }
@@ -326,6 +330,37 @@ void ArrayBufferSweeper::Append(Tagged<JSArrayBuffer> object,
   }
 
   IncrementExternalMemoryCounters(bytes);
+}
+
+void ArrayBufferSweeper::Resize(ArrayBufferExtension* extension,
+                                size_t new_accounting_length) {
+  size_t old_accounting_length =
+      extension->set_accounting_length(new_accounting_length);
+
+  switch (extension->age()) {
+    case ArrayBufferExtension::Age::kYoung:
+      if (sweeping_in_progress()) {
+        yound_bytes_adjustment_ +=
+            new_accounting_length - old_accounting_length;
+      } else {
+        young_.bytes_ += new_accounting_length - old_accounting_length;
+      }
+      break;
+    case ArrayBufferExtension::Age::kOld:
+      if (sweeping_in_progress()) {
+        old_bytes_adjustment_ += new_accounting_length - old_accounting_length;
+      } else {
+        old_.bytes_ += new_accounting_length - old_accounting_length;
+      }
+  }
+
+  if (new_accounting_length > old_accounting_length) {
+    IncrementExternalMemoryCounters(new_accounting_length -
+                                    old_accounting_length);
+  } else {
+    DecrementExternalMemoryCounters(old_accounting_length -
+                                    new_accounting_length);
+  }
 }
 
 void ArrayBufferSweeper::Detach(ArrayBufferExtension* extension) {
@@ -360,17 +395,14 @@ void ArrayBufferSweeper::IncrementExternalMemoryCounters(size_t bytes) {
   if (bytes == 0) return;
   heap_->IncrementExternalBackingStoreBytes(
       ExternalBackingStoreType::kArrayBuffer, bytes);
-  reinterpret_cast<v8::Isolate*>(heap_->isolate())
-      ->AdjustAmountOfExternalAllocatedMemory(static_cast<int64_t>(bytes));
+  external_memory_accounter_.Increase(heap_->isolate(), bytes);
 }
 
 void ArrayBufferSweeper::DecrementExternalMemoryCounters(size_t bytes) {
   if (bytes == 0) return;
   heap_->DecrementExternalBackingStoreBytes(
       ExternalBackingStoreType::kArrayBuffer, bytes);
-  // Unlike IncrementExternalMemoryCounters we don't use
-  // AdjustAmountOfExternalAllocatedMemory such that we never start a GC here.
-  heap_->UpdateExternalMemory(-static_cast<int64_t>(bytes));
+  external_memory_accounter_.Decrease(heap_->isolate(), bytes);
 }
 
 void ArrayBufferSweeper::FinalizeAndDelete(ArrayBufferExtension* extension) {
