@@ -16,6 +16,115 @@
       "message": "PTAL",
       "revId": "e16c2e07a0f3aedb5b5be3725052ac5580a109d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c2509e6_d46c7a24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-19T11:56:00Z",
+      "side": 1,
+      "message": "Amazing improvements on JS2!\n\nLGTM with comments.",
+      "revId": "e16c2e07a0f3aedb5b5be3725052ac5580a109d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0cf6fb04_d5864017",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2083,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-19T11:56:00Z",
+      "side": 1,
+      "message": "```\nDCHECK_NOT_NULL(number_of_matches);\nDCHECK_NOT_NULL(last_match_index);\n```",
+      "range": {
+        "startLine": 2083,
+        "startChar": 1,
+        "endLine": 2083,
+        "endChar": 3
+      },
+      "revId": "e16c2e07a0f3aedb5b5be3725052ac5580a109d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ded10cf_4a71085b",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2124,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-19T11:56:00Z",
+      "side": 1,
+      "message": "```\nDCHECK_NOT_NULL(number_of_matches);\nDCHECK_NOT_NULL(last_match_index);\n```",
+      "range": {
+        "startLine": 2124,
+        "startChar": 9,
+        "endLine": 2124,
+        "endChar": 25
+      },
+      "revId": "e16c2e07a0f3aedb5b5be3725052ac5580a109d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55141b95_42d6e7e9",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2202,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-19T11:56:00Z",
+      "side": 1,
+      "message": "I suspect it will be faster to pass `RegExpData` as argument instead of reloading it multiple times here.",
+      "range": {
+        "startLine": 2202,
+        "startChar": 27,
+        "endLine": 2202,
+        "endChar": 31
+      },
+      "revId": "e16c2e07a0f3aedb5b5be3725052ac5580a109d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b14bb685_dd067d80",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2249,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-19T11:56:00Z",
+      "side": 1,
+      "message": "nit: Can you find a better name for this variable?",
+      "range": {
+        "startLine": 2249,
+        "startChar": 21,
+        "endLine": 2249,
+        "endChar": 23
+      },
+      "revId": "e16c2e07a0f3aedb5b5be3725052ac5580a109d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
