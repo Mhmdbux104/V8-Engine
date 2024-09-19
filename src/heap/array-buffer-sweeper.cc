@@ -95,6 +95,10 @@ class ArrayBufferSweeper::SweepingState final {
   }
 
   void MergeTo(ArrayBufferSweeper* sweeper) {
+    new_old_.bytes_ = std::exchange(sweeper->old_bytes_adjustment_, 0) +
+                      old_bytes_adjustment_;
+    new_young_.bytes_ = std::exchange(sweeper->young_bytes_adjustment_, 0) +
+                        young_bytes_adjustment_;
     sweeper->young_.Append(new_young_);
     sweeper->old_.Append(new_old_);
     sweeper->DecrementExternalMemoryCounters(freed_bytes_);
@@ -113,6 +117,8 @@ class ArrayBufferSweeper::SweepingState final {
   ArrayBufferList new_young_{ArrayBufferList::Age::kYoung};
   ArrayBufferList new_old_{ArrayBufferList::Age::kOld};
   size_t freed_bytes_{0};
+  int64_t young_bytes_adjustment_{0};
+  int64_t old_bytes_adjustment_{0};
   std::unique_ptr<JobHandle> job_handle_;
 };
 
@@ -148,7 +154,8 @@ class ArrayBufferSweeper::SweepingState::SweepingJob final : public JobTask {
   // there are still array buffers left to sweep.
   bool SweepYoung(JobDelegate* delegate);
   bool SweepFull(JobDelegate* delegate);
-  bool SweepListFull(JobDelegate* delegate, ArrayBufferList& list);
+  bool SweepListFull(JobDelegate* delegate, ArrayBufferList& list,
+                     bool was_young);
 
   Heap* const heap_;
   SweepingState& state_;
@@ -276,12 +283,16 @@ void ArrayBufferSweeper::Prepare(
                  treat_all_young_as_promoted == TreatAllYoungAsPromoted::kYes);
   switch (type) {
     case SweepingType::kYoung: {
+      young_bytes_adjustment_ = young_.bytes_;
+      old_bytes_adjustment_ = 0;
       state_ = std::make_unique<SweepingState>(
           heap_, std::move(young_), ArrayBufferList(ArrayBufferList::Age::kOld),
           type, treat_all_young_as_promoted, trace_id);
       young_ = ArrayBufferList(ArrayBufferList::Age::kYoung);
     } break;
     case SweepingType::kFull: {
+      young_bytes_adjustment_ = young_.bytes_;
+      old_bytes_adjustment_ = old_.bytes_;
       state_ = std::make_unique<SweepingState>(
           heap_, std::move(young_), std::move(old_), type,
           treat_all_young_as_promoted, trace_id);
@@ -304,6 +315,8 @@ void ArrayBufferSweeper::ReleaseAll(ArrayBufferList* list) {
   ArrayBufferExtension* current = list->head_;
   while (current) {
     ArrayBufferExtension* next = current->next();
+    size_t bytes = current->ClearAccountingLength();
+    DecrementExternalMemoryCounters(bytes);
     FinalizeAndDelete(current);
     current = next;
   }
@@ -326,6 +339,41 @@ void ArrayBufferSweeper::Append(Tagged<JSArrayBuffer> object,
   }
 
   IncrementExternalMemoryCounters(bytes);
+}
+
+void ArrayBufferSweeper::Resize(ArrayBufferExtension* extension,
+                                size_t new_accounting_length) {
+  FinishIfDone();
+
+  size_t old_accounting_length =
+      extension->set_accounting_length(new_accounting_length);
+
+  switch (extension->age()) {
+    case ArrayBufferExtension::Age::kYoung:
+      if (!sweeping_in_progress()) {
+        DCHECK_GE(young_.bytes_ + new_accounting_length, old_accounting_length);
+        young_.bytes_ += new_accounting_length - old_accounting_length;
+      } else {
+        young_bytes_adjustment_ +=
+            new_accounting_length - old_accounting_length;
+      }
+      break;
+    case ArrayBufferExtension::Age::kOld:
+      if (!sweeping_in_progress()) {
+        DCHECK_GE(old_.bytes_ + new_accounting_length, old_accounting_length);
+        old_.bytes_ += new_accounting_length - old_accounting_length;
+      } else {
+        old_bytes_adjustment_ += new_accounting_length - old_accounting_length;
+      }
+  }
+
+  if (new_accounting_length > old_accounting_length) {
+    IncrementExternalMemoryCounters(new_accounting_length -
+                                    old_accounting_length);
+  } else {
+    DecrementExternalMemoryCounters(old_accounting_length -
+                                    new_accounting_length);
+  }
 }
 
 void ArrayBufferSweeper::Detach(ArrayBufferExtension* extension) {
@@ -360,17 +408,14 @@ void ArrayBufferSweeper::IncrementExternalMemoryCounters(size_t bytes) {
   if (bytes == 0) return;
   heap_->IncrementExternalBackingStoreBytes(
       ExternalBackingStoreType::kArrayBuffer, bytes);
-  reinterpret_cast<v8::Isolate*>(heap_->isolate())
-      ->AdjustAmountOfExternalAllocatedMemory(static_cast<int64_t>(bytes));
+  external_memory_accounter_.Increase(heap_->isolate(), bytes);
 }
 
 void ArrayBufferSweeper::DecrementExternalMemoryCounters(size_t bytes) {
   if (bytes == 0) return;
   heap_->DecrementExternalBackingStoreBytes(
       ExternalBackingStoreType::kArrayBuffer, bytes);
-  // Unlike IncrementExternalMemoryCounters we don't use
-  // AdjustAmountOfExternalAllocatedMemory such that we never start a GC here.
-  heap_->UpdateExternalMemory(-static_cast<int64_t>(bytes));
+  external_memory_accounter_.Decrease(heap_->isolate(), bytes);
 }
 
 void ArrayBufferSweeper::FinalizeAndDelete(ArrayBufferExtension* extension) {
@@ -402,12 +447,12 @@ void ArrayBufferSweeper::SweepingState::SweepingJob::Sweep(
 bool ArrayBufferSweeper::SweepingState::SweepingJob::SweepFull(
     JobDelegate* delegate) {
   DCHECK_EQ(SweepingType::kFull, type_);
-  if (!SweepListFull(delegate, young_)) return false;
-  return SweepListFull(delegate, old_);
+  if (!SweepListFull(delegate, young_, true)) return false;
+  return SweepListFull(delegate, old_, false);
 }
 
 bool ArrayBufferSweeper::SweepingState::SweepingJob::SweepListFull(
-    JobDelegate* delegate, ArrayBufferList& list) {
+    JobDelegate* delegate, ArrayBufferList& list, bool was_young) {
   static constexpr size_t kYieldCheckInterval = 256;
   static_assert(base::bits::IsPowerOfTwo(kYieldCheckInterval),
                 "kYieldCheckInterval must be power of 2");
@@ -416,6 +461,7 @@ bool ArrayBufferSweeper::SweepingState::SweepingJob::SweepListFull(
 
   ArrayBufferList& new_old = state_.new_old_;
   size_t freed_bytes = 0;
+  size_t accounting_length = 0;
   size_t swept_extensions = 0;
 
   while (current) {
@@ -432,12 +478,20 @@ bool ArrayBufferSweeper::SweepingState::SweepingJob::SweepListFull(
     } else {
       current->Unmark();
       new_old.Append(current);
+      if (bytes) accounting_length += bytes;
     }
 
     current = next;
   }
 
   state_.freed_bytes_ += freed_bytes;
+  if (was_young) {
+    state_.young_bytes_adjustment_ -= freed_bytes;
+    state_.young_bytes_adjustment_ -= accounting_length;
+    state_.old_bytes_adjustment_ += accounting_length;
+  } else {
+    state_.old_bytes_adjustment_ -= freed_bytes;
+  }
 
   list.head_ = current;
   return !current;
@@ -473,9 +527,12 @@ bool ArrayBufferSweeper::SweepingState::SweepingJob::SweepYoung(
           current->IsYoungPromoted()) {
         current->YoungUnmark();
         new_old.Append(current);
+        state_.young_bytes_adjustment_ -= bytes;
+        state_.old_bytes_adjustment_ += bytes;
       } else {
         current->YoungUnmark();
         new_young.Append(current);
+        state_.young_bytes_adjustment_ += bytes;
       }
     }
 
@@ -483,6 +540,7 @@ bool ArrayBufferSweeper::SweepingState::SweepingJob::SweepYoung(
   }
 
   state_.freed_bytes_ += freed_bytes;
+  state_.young_bytes_adjustment_ -= freed_bytes;
 
   young_.head_ = current;
   return !current;

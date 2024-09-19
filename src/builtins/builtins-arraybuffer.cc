@@ -442,6 +442,10 @@ static Tagged<Object> ResizeHelper(BuiltinArguments args, Isolate* isolate,
       }
     }
 
+    isolate->heap()->ResizeArrayBufferExtension(
+        array_buffer->extension(),
+        array_buffer->GetBackingStore()->PerIsolateAccountingLength());
+
     // [RAB] Set O.[[ArrayBufferByteLength]] to newLength.
     array_buffer->set_byte_length(new_byte_length);
   } else {
