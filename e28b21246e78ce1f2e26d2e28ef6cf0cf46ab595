@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37a609c7_21d78ce1",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3556,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-19T15:24:16Z",
+      "side": 1,
+      "message": "My proposal was to drop the `target_count` and use the `targets.size()` instead. 😊",
+      "range": {
+        "startLine": 3556,
+        "startChar": 38,
+        "endLine": 3556,
+        "endChar": 57
+      },
+      "revId": "e28b21246e78ce1f2e26d2e28ef6cf0cf46ab595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8d81643_11453b94",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3561,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-19T15:24:16Z",
+      "side": 1,
+      "message": "This can be a range based for afterwards.",
+      "range": {
+        "startLine": 3559,
+        "startChar": 2,
+        "endLine": 3561,
+        "endChar": 3
+      },
+      "revId": "e28b21246e78ce1f2e26d2e28ef6cf0cf46ab595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
