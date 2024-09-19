@@ -192,7 +192,9 @@ RUNTIME_FUNCTION(Runtime_ConstructThinString) {
     const bool kIsOneByte = true;
     string =
         isolate->factory()->NewConsString(isolate->factory()->empty_string(),
-                                          string, string->length(), kIsOneByte);
+                                          string, string->length(), kIsOneByte,
+                                          // Pretenure to ensure it stays thin.
+                                          AllocationType::kOld);
   }
   CHECK(IsConsString(*string));
   DirectHandle<String> internalized =
