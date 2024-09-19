@@ -83,6 +83,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f707724c_f2fcca14",
+        "filename": "src/runtime/runtime-regexp.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2142,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-09-19T11:59:14Z",
+      "side": 1,
+      "message": "Another quick comment:\n\nI think this can be simplified by using partial template specialization to avoid the nested ifs.",
+      "range": {
+        "startLine": 2142,
+        "startChar": 12,
+        "endLine": 2142,
+        "endChar": 42
+      },
+      "revId": "e16c2e07a0f3aedb5b5be3725052ac5580a109d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55141b95_42d6e7e9",
         "filename": "src/runtime/runtime-regexp.cc",
         "patchSetId": 8
