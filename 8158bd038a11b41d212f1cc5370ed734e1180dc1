@@ -50,6 +50,23 @@
       "message": "Hey! I\u0027m out of the office until mid October. \n\nPTAL, Nico :)",
       "revId": "8158bd038a11b41d212f1cc5370ed734e1180dc1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3af562d4_5d30f1d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2024-09-19T08:10:38Z",
+      "side": 1,
+      "message": "Hi Matthias, PTAL, Thanks!",
+      "revId": "8158bd038a11b41d212f1cc5370ed734e1180dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
