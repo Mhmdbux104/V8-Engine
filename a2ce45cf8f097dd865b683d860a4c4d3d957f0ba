@@ -33,6 +33,41 @@
       "message": "What\u0027s triggering GC? Is it `NameProvider`? I think the issue here is that this was never intended to do non-trivial stuff but due to all the improvements in this area we end up in a design that we never wanted to have.\n\nIf we allocate during snapshot generation we may end up in inconsistent state where some objects are not reachable, depending on when they are allocated.",
       "revId": "a2ce45cf8f097dd865b683d860a4c4d3d957f0ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e9ead3c_a1491c10",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-19T06:16:46Z",
+      "side": 1,
+      "message": "Ah, I see now that you use `DisallowGCScope` which will crash for that reason. That\u0027s good and then works as intended!",
+      "parentUuid": "dd47bc0f_7f5910fb",
+      "revId": "a2ce45cf8f097dd865b683d860a4c4d3d957f0ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76ecc95e_7774461d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-19T06:16:46Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "a2ce45cf8f097dd865b683d860a4c4d3d957f0ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
