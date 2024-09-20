@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "33fecc4a_0898959d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-09-20T13:16:55Z",
+      "side": 1,
+      "message": "\u003e completely ignoring the one-byte vs two-byte thing, would be good enough?\n\nit would be good enough for deno at least. I can\u0027t speak for any other embedders who were relying on this functionality.",
+      "parentUuid": "251b1041_e9a63a3d",
+      "revId": "5d12aed04cdcbbca225fb20ba42a15ea5559d1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd3d110c_0f98e375",
         "filename": "src/compiler/turboshaft/graph-builder.cc",
         "patchSetId": 9
@@ -113,6 +131,24 @@
       "writtenOn": "2024-09-20T09:57:21Z",
       "side": 1,
       "message": "Don\u0027t you have to check here that the value is a valid `int64`, and not something like 2.5 or a value outside the `int64` range? Same for `uint64`.",
+      "revId": "5d12aed04cdcbbca225fb20ba42a15ea5559d1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "65de059b_43042bb5",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-09-20T13:16:55Z",
+      "side": 1,
+      "message": "I don\u0027t think so, it isn\u0027t checked in the slow path and it wasn\u0027t checked in the fast path before this.",
+      "parentUuid": "736f478b_903230f8",
       "revId": "5d12aed04cdcbbca225fb20ba42a15ea5559d1a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
