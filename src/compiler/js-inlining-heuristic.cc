@@ -227,6 +227,7 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
       unsigned inlined_bytecode_size = 0;
       if (OptionalJSFunctionRef function = candidate.functions[i]) {
         if (OptionalCodeRef code = function->code(broker())) {
+          if (!code->IsOptimized()) return NoChange();
           inlined_bytecode_size = code->GetInlinedBytecodeSize();
           candidate.total_size += inlined_bytecode_size;
         }
