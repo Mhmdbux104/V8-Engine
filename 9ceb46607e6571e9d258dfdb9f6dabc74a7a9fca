@@ -16,6 +16,23 @@
       "message": "Simon and Leszek, can you take a look please? It\u0027s basically a no-op (functionally speaking) refactoring, adding one layer of abstraction to `v8::StackTrace`.\n\nThanks! 🙏",
       "revId": "9ceb46607e6571e9d258dfdb9f6dabc74a7a9fca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a3f6dfd_4eab90c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-09-20T05:59:50Z",
+      "side": 1,
+      "message": "lgtm\n\nDrive-by comment: At some point we should document all the objects in the stack trace machinery and their hierarchy. I wrote half of it and every time I have to re-trace the code to figure out how it works xD",
+      "revId": "9ceb46607e6571e9d258dfdb9f6dabc74a7a9fca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
