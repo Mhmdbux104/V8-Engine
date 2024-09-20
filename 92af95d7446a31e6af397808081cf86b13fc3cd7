@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22bba864_331b3aca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-20T15:56:50Z",
+      "side": 1,
+      "message": "See https://issues.chromium.org/u/1/issues/361862737#comment59, there is some stability concern with this fix.",
+      "revId": "92af95d7446a31e6af397808081cf86b13fc3cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
