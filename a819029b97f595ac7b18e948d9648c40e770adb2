@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "762c22f7_d31f01d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-09-20T13:09:43Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "a819029b97f595ac7b18e948d9648c40e770adb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "855db7d9_85ac3a50",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-09-20T13:09:43Z",
+      "side": 1,
+      "message": "nit: this is slightly inconsistent. Further up we have overloads for returning a single `Int32T` or `Uint32T`, and they `DCHECK_EQ` the descriptor\u0027s `ReturnType()`. The existing `WordT`/`Word32T` typed two-value overloads directly above check the return type\u0027s representation.\n\nSo there are several ways to make this more consistent. I\u0027d lean towards changing the signature (i.e. line 525, and in the header file) to take a `TNode\u003cWord32T\u003e value1`, to make it more flexible for future reuse of this helper. I\u0027m not sure whether having a tighter type provides any benefit; if you think it does and want to keep it, then please change this DCHECK to check the return type to be `MachineType::Uint32()`, not just its representation.",
+      "range": {
+        "startLine": 528,
+        "startChar": 29,
+        "endLine": 528,
+        "endChar": 36
+      },
+      "revId": "a819029b97f595ac7b18e948d9648c40e770adb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
