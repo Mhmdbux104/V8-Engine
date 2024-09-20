@@ -221,6 +221,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f615faee_edda315c",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-09-20T21:58:48Z",
+      "side": 1,
+      "message": "i mean this is sort of an inherent problem with fast calls. Before optimization the c++ function can return whatever it wants, and after optimization the c function can return a totally different thing. So I feel like the complexity it would require to do these checks is more hazardous than the existing behavior. And if SeqOneByteString is replaced with a different type in the future, then all this code can be deleted anyway.",
+      "parentUuid": "55ea8373_11358b52",
+      "revId": "5d12aed04cdcbbca225fb20ba42a15ea5559d1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19ddd18a_85b38ade",
         "filename": "src/compiler/turboshaft/graph-builder.cc",
         "patchSetId": 9
