@@ -39,6 +39,30 @@
       },
       "revId": "3dcc54cd0cfcd996ac37738a724bc600a91a7d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6374dcf0_09fb9b6c",
+        "filename": "builders/integration.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-09-20T23:50:12Z",
+      "side": 1,
+      "message": "If the version profile builder runs outside the highly privileged scope, the builder fails in [step 2.2](https://ci.chromium.org/ui/p/v8/builders/ci-hp/PGO%20Builder/b8736241581789979793/overview), as only the highly privileged pgo builder account [has access](http://bigstore/chromium-v8-builtins-pgo-state;tab\u003dpermissions) to this file.\n\nMaybe we could define which builder (git version or revision) should be used in the properties directly?",
+      "parentUuid": "22581e68_c38f67d7",
+      "range": {
+        "startLine": 208,
+        "startChar": 22,
+        "endLine": 208,
+        "endChar": 42
+      },
+      "revId": "3dcc54cd0cfcd996ac37738a724bc600a91a7d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
