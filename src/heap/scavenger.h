@@ -5,7 +5,8 @@
 #ifndef V8_HEAP_SCAVENGER_H_
 #define V8_HEAP_SCAVENGER_H_
 
-#include "src/base/platform/condition-variable.h"
+#include <new>
+
 #include "src/heap/base/worklist.h"
 #include "src/heap/ephemeron-remembered-set.h"
 #include "src/heap/evacuation-allocator.h"
@@ -37,7 +38,7 @@ using SurvivingNewLargeObjectMapEntry =
 
 class ScavengerCollector;
 
-class Scavenger {
+class alignas(kCacheLineSize) Scavenger {
  public:
   struct PromotionListEntry {
     Tagged<HeapObject> heap_object;
@@ -257,8 +258,7 @@ class ScavengerCollector {
  private:
   class JobTask : public v8::JobTask {
    public:
-    JobTask(ScavengerCollector* collector,
-            std::vector<std::unique_ptr<Scavenger>>* scavengers,
+    JobTask(ScavengerCollector* collector, std::span<Scavenger> scavengers,
             std::vector<std::pair<ParallelWorkItem, MutablePageMetadata*>>
                 old_to_new_chunks,
             const Scavenger::CopiedList& copied_list,
@@ -275,7 +275,7 @@ class ScavengerCollector {
 
     ScavengerCollector* collector_;
 
-    std::vector<std::unique_ptr<Scavenger>>* scavengers_;
+    std::span<Scavenger> scavengers_;
     std::vector<std::pair<ParallelWorkItem, MutablePageMetadata*>>
         old_to_new_chunks_;
     std::atomic<size_t> remaining_memory_chunks_{0};
@@ -301,10 +301,9 @@ class ScavengerCollector {
 
   void SweepArrayBufferExtensions();
 
-  void IterateStackAndScavenge(
-      RootScavengeVisitor* root_scavenge_visitor,
-      std::vector<std::unique_ptr<Scavenger>>* scavengers,
-      Scavenger& main_thread_scavenger);
+  void IterateStackAndScavenge(RootScavengeVisitor* root_scavenge_visitor,
+                               std::span<Scavenger> scavengers,
+                               Scavenger& main_thread_scavenger);
 
   size_t FetchAndResetConcurrencyEstimate() {
     const size_t estimate =

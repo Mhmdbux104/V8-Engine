@@ -432,6 +432,10 @@ constexpr uint32_t kDefaultMaxWasmCodeSpaceSizeMb = 32;
 constexpr uint32_t kDefaultMaxWasmCodeSpaceSizeMb = 1024;
 #endif
 
+// Replace use with `std::hardware_destructive_interference_size` when supported
+// by all embedders.
+static constexpr size_t kCacheLineSize = 64;
+
 // Align IsolateData to a most common CPU cache line size.
 constexpr size_t kIsolateDataAlignment = 64;
 
