@@ -106,7 +106,8 @@ namespace internal {
     "A type assertion failed in Turboshaft-generated code")                    \
   V(kMetadataAreaStartDoesNotMatch,                                            \
     "The metadata doesn't belong to the "                                      \
-    "chunk")
+    "chunk")                                                                   \
+  V(kFastCallFallbackInvalid, "Fast call fallback returned incorrect type")
 
 #define BAILOUT_MESSAGES_LIST(V)                                             \
   V(kNoReason, "no reason")                                                  \
