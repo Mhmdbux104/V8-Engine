@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "251b1041_e9a63a3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-09-20T13:05:20Z",
+      "side": 1,
+      "message": "So you mean that if the fast API flattens the string and then passes a pointer to the backing store, and completely ignoring the one-byte vs two-byte thing, would be good enough?\n\nIt\u0027s okay to land this CL for now, but I would like to have a perspective on how we could get rid of this wart eventually.",
+      "parentUuid": "9bd325ce_6cfd98fb",
+      "revId": "5d12aed04cdcbbca225fb20ba42a15ea5559d1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd3d110c_0f98e375",
         "filename": "src/compiler/turboshaft/graph-builder.cc",
         "patchSetId": 9
