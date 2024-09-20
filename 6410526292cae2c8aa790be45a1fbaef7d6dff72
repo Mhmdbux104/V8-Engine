@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7acab0f0_ad73f661",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-20T06:03:27Z",
+      "side": 1,
+      "message": "Not sure if it\u0027s worth to make this multi branch. On beta/stable/extended we basically have a pair of commit + version change and then the real pgo builder runs. This builder would now have an extra run on the first commit and the version change.\n\nThat might lead to quite some capacity explosion, e.g. if this builder kicks off 4 compilers. Maybe make this a normal builder on just the main branch? I.e. directly use the v8_builder abstraction and that\u0027s it? Maybe it needs to be on a different console for that for now. Let\u0027s maybe put it to experimental next to other non tree-closing builders. Then let\u0027s discuss where to move it next. I\u0027ve long had a plan to split off a few more builders from main and move them to a new non-multibranch console that closes the tree.",
+      "range": {
+        "startLine": 374,
+        "startChar": 4,
+        "endLine": 374,
+        "endChar": 28
+      },
+      "revId": "6410526292cae2c8aa790be45a1fbaef7d6dff72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5ec7493_e7026ce3",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-20T06:03:27Z",
+      "side": 1,
+      "message": "Just like the real pgo builder, I assume this should get multibot dimensions to ensure it runs on a small bot?",
+      "range": {
+        "startLine": 377,
+        "startChar": 8,
+        "endLine": 377,
+        "endChar": 61
+      },
+      "revId": "6410526292cae2c8aa790be45a1fbaef7d6dff72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
