@@ -22,6 +22,30 @@
       },
       "revId": "33a074a90545d736651f64818b897f316a60c143",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88dbc1b5_c8b4cb7f",
+        "filename": "src/wasm/wasm-code-pointer-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-09-20T13:36:20Z",
+      "side": 1,
+      "message": "Good idea. How do you feel about `GetOrCreateEternalHandle`?",
+      "parentUuid": "a431db19_d2ba88f4",
+      "range": {
+        "startLine": 101,
+        "startChar": 11,
+        "endLine": 101,
+        "endChar": 34
+      },
+      "revId": "33a074a90545d736651f64818b897f316a60c143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
