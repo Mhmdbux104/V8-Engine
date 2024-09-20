@@ -614,6 +614,58 @@ class FastCApiObject {
     info.GetReturnValue().Set(Number::New(isolate, sum));
   }
 
+  static void AddAll32BitIntEnforceRangeSlowCallback(
+      const FunctionCallbackInfo<Value>& info) {
+    DCHECK(i::ValidateCallbackInfo(info));
+    Isolate* isolate = info.GetIsolate();
+
+    FastCApiObject* self = UnwrapObject(info.This());
+    CHECK_SELF_OR_THROW_SLOW();
+    self->slow_call_count_++;
+
+    HandleScope handle_scope(isolate);
+
+    Local<Context> context = isolate->GetCurrentContext();
+    double sum = 0;
+    if (info.Length() > 0) {
+      if (!info[0]->IsInt32()) {
+        isolate->ThrowError("Parameter 1 is out of int32 range");
+        return;
+      }
+      sum += info[0]->Int32Value(context).FromJust();
+    }
+    if (info.Length() > 1) {
+      if (!info[1]->IsInt32()) {
+        isolate->ThrowError("Parameter 2 is out of int32 range");
+        return;
+      }
+      sum += info[1]->Int32Value(context).FromJust();
+    }
+    if (info.Length() > 2) {
+      if (!info[2]->IsInt32()) {
+        isolate->ThrowError("Parameter 3 is out of int32 range");
+        return;
+      }
+      sum += info[2]->Int32Value(context).FromJust();
+    }
+    if (info.Length() > 3) {
+      if (!info[3]->IsInt32()) {
+        isolate->ThrowError("Parameter 4 is out of int32 range");
+        return;
+      }
+      sum += info[3]->Uint32Value(context).FromJust();
+    }
+    if (info.Length() > 4) {
+      if (!info[4]->IsInt32()) {
+        isolate->ThrowError("Parameter 5 is out of int32 range");
+        return;
+      }
+      sum += info[4]->Uint32Value(context).FromJust();
+    }
+
+    info.GetReturnValue().Set(Number::New(isolate, sum));
+  }
+
 #ifdef V8_USE_SIMULATOR_WITH_GENERIC_C_CALLS
   template <v8::CTypeInfo::Flags flags>
   static AnyCType AddAllAnnotateFastCallbackPatch(
@@ -1894,8 +1946,8 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
     api_obj_ctor->PrototypeTemplate()->Set(
         isolate, "add_all_5args_enforce_range",
         FunctionTemplate::New(
-            isolate, FastCApiObject::AddAll32BitIntSlowCallback, Local<Value>(),
-            signature, 1, ConstructorBehavior::kThrow,
+            isolate, FastCApiObject::AddAll32BitIntEnforceRangeSlowCallback,
+            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
             SideEffectType::kHasNoSideEffect,
             &add_all_32bit_int_5args_enforce_range_c_func));
   }
