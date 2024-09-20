@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9bd325ce_6cfd98fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-09-20T13:00:23Z",
+      "side": 1,
+      "message": "in our code we handle the string exactly as we do in the fast path, so we need the slow path return to be usable.\n\nif you wanted to ensure the slow path isn\u0027t taken, maybe replace SeqOneByteString with a new SeqString that is a union of one byte and two byte, and include flattening as well.\n\nbut either way this is currently blocking our upgrade to 13.0 so I\u0027m not super picky as long as something is done to fix this.",
+      "parentUuid": "5cba28d2_86680442",
+      "revId": "5d12aed04cdcbbca225fb20ba42a15ea5559d1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd3d110c_0f98e375",
         "filename": "src/compiler/turboshaft/graph-builder.cc",
         "patchSetId": 9
@@ -191,6 +209,30 @@
       "writtenOn": "2024-09-20T09:57:21Z",
       "side": 1,
       "message": "Why is this needed here, but not in the default case below?",
+      "range": {
+        "startLine": 29531,
+        "startChar": 32,
+        "endLine": 29531,
+        "endChar": 48
+      },
+      "revId": "5d12aed04cdcbbca225fb20ba42a15ea5559d1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c5ce6dc_aeee80dd",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 29531,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-09-20T13:00:23Z",
+      "side": 1,
+      "message": "https://issues.chromium.org/u/2/issues/368341470",
+      "parentUuid": "99227e41_69bdbb1c",
       "range": {
         "startLine": 29531,
         "startChar": 32,
