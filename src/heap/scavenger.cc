@@ -220,8 +220,7 @@ bool IsUnscavengedHeapObjectSlot(Heap* heap, FullObjectSlot p) {
 }  // namespace
 
 ScavengerCollector::JobTask::JobTask(
-    ScavengerCollector* collector,
-    std::vector<std::unique_ptr<Scavenger>>* scavengers,
+    ScavengerCollector* collector, std::span<Scavenger> scavengers,
     std::vector<std::pair<ParallelWorkItem, MutablePageMetadata*>>
         memory_chunks,
     Scavenger::CopiedList* copied_list,
@@ -238,7 +237,7 @@ ScavengerCollector::JobTask::JobTask(
                     GCTracer::Scope::SCAVENGER)) {}
 
 void ScavengerCollector::JobTask::Run(JobDelegate* delegate) {
-  DCHECK_LT(delegate->GetTaskId(), scavengers_->size());
+  DCHECK_LT(delegate->GetTaskId(), scavengers_.size());
   // In case multi-cage pointer compression mode is enabled ensure that
   // current thread's cage base values are properly initialized.
   PtrComprCageAccessScope ptr_compr_cage_access_scope(
@@ -246,7 +245,7 @@ void ScavengerCollector::JobTask::Run(JobDelegate* delegate) {
 
   collector_->estimate_concurrency_.fetch_add(1, std::memory_order_relaxed);
 
-  Scavenger* scavenger = (*scavengers_)[delegate->GetTaskId()].get();
+  Scavenger* scavenger = &scavengers_[delegate->GetTaskId()];
   if (delegate->IsJoiningThread()) {
     TRACE_GC_WITH_FLOW(collector_->heap_->tracer(),
                        GCTracer::Scope::SCAVENGER_SCAVENGE_PARALLEL, trace_id_,
@@ -272,7 +271,7 @@ size_t ScavengerCollector::JobTask::GetMaxConcurrency(
       collector_->heap_->ShouldOptimizeForBattery()) {
     return std::min<size_t>(wanted_num_workers, 1);
   }
-  return std::min<size_t>(scavengers_->size(), wanted_num_workers);
+  return std::min<size_t>(scavengers_.size(), wanted_num_workers);
 }
 
 void ScavengerCollector::JobTask::ProcessItems(JobDelegate* delegate,
@@ -388,15 +387,17 @@ void ScavengerCollector::CollectGarbage() {
   EphemeronRememberedSet::TableList ephemeron_table_list;
 
   const int num_scavenge_tasks = NumberOfScavengeTasks();
-  std::vector<std::unique_ptr<Scavenger>> scavengers;
+  Scavenger raw_scavengers[kMaxScavengerTasks];
   {
     const bool is_logging = isolate_->log_object_relocation();
     for (int i = 0; i < num_scavenge_tasks; ++i) {
-      scavengers.emplace_back(
-          new Scavenger(this, heap_, is_logging, &empty_chunks, &copied_list,
-                        &promotion_list, &ephemeron_table_list, i));
+      new (&raw_scavengers[i])
+          Scavenger(this, heap_, is_logging, &empty_chunks, &copied_list,
+                    &promotion_list, &ephemeron_table_list, i);
     }
-    Scavenger& main_thread_scavenger = *scavengers[kMainThreadId].get();
+    const std::span<Scavenger> scavengers(&raw_scavengers[0],
+                                          num_scavenge_tasks);
+    Scavenger& main_thread_scavenger = raw_scavengers[0];
 
     std::vector<std::pair<ParallelWorkItem, MutablePageMetadata*>>
         memory_chunks;
@@ -441,7 +442,7 @@ void ScavengerCollector::CollectGarbage() {
           heap_->tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE_PARALLEL_PHASE,
           "UseBackgroundThreads", heap_->ShouldUseBackgroundThreads());
       auto job =
-          std::make_unique<JobTask>(this, &scavengers, std::move(memory_chunks),
+          std::make_unique<JobTask>(this, scavengers, std::move(memory_chunks),
                                     &copied_list, &promotion_list);
       TRACE_GC_NOTE_WITH_FLOW("Parallel scavenge started", job->trace_id(),
                               TRACE_EVENT_FLAG_FLOW_OUT);
@@ -455,7 +456,7 @@ void ScavengerCollector::CollectGarbage() {
     if (V8_UNLIKELY(v8_flags.scavenge_separate_stack_scanning)) {
       {
         RootScavengeVisitor root_scavenge_visitor(main_thread_scavenger);
-        IterateStackAndScavenge(&root_scavenge_visitor, &scavengers,
+        IterateStackAndScavenge(&root_scavenge_visitor, scavengers,
                                 main_thread_scavenger);
       }
       DCHECK(copied_list.IsEmpty());
@@ -480,9 +481,11 @@ void ScavengerCollector::CollectGarbage() {
       DCHECK(surviving_new_large_objects_.empty());
 
       for (auto& scavenger : scavengers) {
-        scavenger->Finalize();
+        scavenger.Finalize();
       }
-      scavengers.clear();
+      for (int i = 0; i < num_scavenge_tasks; ++i) {
+        raw_scavengers[i].~Scavenger();
+      }
 
 #ifdef V8_COMPRESS_POINTERS
       // Sweep the external pointer table, unless an incremental mark is in
@@ -592,22 +595,21 @@ void ScavengerCollector::CollectGarbage() {
 }
 
 void ScavengerCollector::IterateStackAndScavenge(
-    RootScavengeVisitor* root_scavenge_visitor,
-    std::vector<std::unique_ptr<Scavenger>>* scavengers,
+    RootScavengeVisitor* root_scavenge_visitor, std::span<Scavenger> scavengers,
     Scavenger& main_thread_scavenger) {
   // Scan the stack, scavenge the newly discovered objects, and report
   // the survival statistics before and after the stack scanning.
   // This code is not intended for production.
   TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE_STACK_ROOTS);
   const auto sum_survived_bytes = [](size_t count, auto& scavenger) {
-    return count + scavenger->bytes_copied() + scavenger->bytes_promoted();
+    return count + scavenger.bytes_copied() + scavenger.bytes_promoted();
   };
   const size_t survived_bytes_before = std::accumulate(
-      scavengers->begin(), scavengers->end(), 0, sum_survived_bytes);
+      scavengers.begin(), scavengers.end(), 0, sum_survived_bytes);
   heap_->IterateStackRoots(root_scavenge_visitor);
   main_thread_scavenger.Process();
   const size_t survived_bytes_after = std::accumulate(
-      scavengers->begin(), scavengers->end(), 0, sum_survived_bytes);
+      scavengers.begin(), scavengers.end(), 0, sum_survived_bytes);
   TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
                "V8.GCScavengerStackScanning", "survived_bytes_before",
                survived_bytes_before, "survived_bytes_after",
@@ -691,6 +693,10 @@ Scavenger::PromotionList::Local::Local(Scavenger::PromotionList* promotion_list)
           promotion_list->regular_object_promotion_list_),
       large_object_promotion_list_local_(
           promotion_list->large_object_promotion_list_) {}
+
+Scavenger::Scavenger()
+    : Scavenger(nullptr, nullptr, false, nullptr, nullptr, nullptr, nullptr,
+                0) {}
 
 Scavenger::Scavenger(ScavengerCollector* collector, Heap* heap, bool is_logging,
                      EmptyChunksList* empty_chunks, CopiedList* copied_list,
