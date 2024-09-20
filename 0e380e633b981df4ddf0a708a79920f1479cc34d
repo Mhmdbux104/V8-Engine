@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c04237f_25a108f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-09-20T16:37:01Z",
+      "side": 1,
+      "message": "I believe this is similar to https://chromium-review.googlesource.com/c/v8/v8/+/4573678 but it seems more of an edge case for instance initializers that can only be made possible through computed field keys (that are evaluated in the class scope), so I scoped this to that edge case specifically for now. PTAL, thanks!",
+      "revId": "0e380e633b981df4ddf0a708a79920f1479cc34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
