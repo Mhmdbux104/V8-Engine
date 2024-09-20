@@ -260,18 +260,29 @@ void ScavengerCollector::JobTask::Run(JobDelegate* delegate) {
   }
 }
 
+size_t TasksFromItems(size_t num_items) {
+  // We always want the main core and assume scalability issues with other
+  // cores.
+  return 1 + static_cast<int>(sqrt(static_cast<double>(num_items)));
+}
+
 size_t ScavengerCollector::JobTask::GetMaxConcurrency(
-    size_t worker_count) const {
-  // We need to account for local segments held by worker_count in addition to
-  // GlobalPoolSize() of copied_list_ and promotion_list_.
-  size_t wanted_num_workers = std::max<size_t>(
-      remaining_memory_chunks_.load(std::memory_order_relaxed),
-      worker_count + copied_list_.Size() + promotion_list_.Size());
-  if (!collector_->heap_->ShouldUseBackgroundThreads() ||
-      collector_->heap_->ShouldOptimizeForBattery()) {
-    return std::min<size_t>(wanted_num_workers, 1);
+    size_t current_worker_count) const {
+  Heap* heap = collector_->heap_;
+  if (!heap->ShouldUseBackgroundThreads() || heap->ShouldOptimizeForBattery()) {
+    // Minimize worker usage in these modes.
+    return std::min<size_t>(current_worker_count, 1);
   }
-  return std::min<size_t>(scavengers_.size(), wanted_num_workers);
+  const size_t parallelizable_items =
+      remaining_memory_chunks_.load(std::memory_order_relaxed) +
+      copied_list_.Size() + promotion_list_.Size();
+  // Assume at the time of querying this is all that is left for processing.
+  size_t wanted_tasks = TasksFromItems(parallelizable_items);
+  // Assume workers are already part of this set as they are started.
+  if (current_worker_count < wanted_tasks) {
+    wanted_tasks -= current_worker_count;
+  }
+  return std::min<size_t>(scavengers_.size(), wanted_tasks);
 }
 
 void ScavengerCollector::JobTask::ProcessItems(JobDelegate* delegate,
@@ -389,12 +400,30 @@ void ScavengerCollector::CollectGarbage() {
     Scavenger::PromotionList promotion_list;
     Scavenger raw_scavengers[kMaxScavengerTasks];
 
-    const int num_scavenge_tasks = NumberOfScavengeTasks();
+    std::vector<std::pair<ParallelWorkItem, MutablePageMetadata*>>
+        old_to_new_chunks;
+    // We must collect old-to-new pages before starting Scavenge because pages
+    // could be removed from the old generation for allocation which hides
+    // them from the iteration.
+    OldGenerationMemoryChunkIterator::ForAll(
+        heap_, [&old_to_new_chunks](MutablePageMetadata* chunk) {
+          if (chunk->slot_set<OLD_TO_NEW>() ||
+              chunk->typed_slot_set<OLD_TO_NEW>() ||
+              chunk->slot_set<OLD_TO_NEW_BACKGROUND>()) {
+            old_to_new_chunks.emplace_back(ParallelWorkItem{}, chunk);
+          }
+        });
+
+    // This number of tasks is just limiting how much Scavengers we are
+    // initializing. It's an upper bound of how much parallelism we can overall
+    // get.
+    const size_t num_scavenge_tasks =
+        NumberOfScavengeTasks(old_to_new_chunks.size());
     const bool is_logging = isolate_->log_object_relocation();
-    for (int i = 0; i < num_scavenge_tasks; ++i) {
+    for (size_t i = 0; i < num_scavenge_tasks; ++i) {
       new (&raw_scavengers[i])
           Scavenger(this, heap_, is_logging, &empty_chunks, &copied_list,
-                    &promotion_list, &ephemeron_table_list, i);
+                    &promotion_list, &ephemeron_table_list);
     }
     // Code used throughout the Scavenger should always refer to these locals.
     const std::span<Scavenger> scavengers(&raw_scavengers[0],
@@ -409,8 +438,6 @@ void ScavengerCollector::CollectGarbage() {
       isolate_->traced_handles()->ComputeWeaknessForYoungObjects();
     }
 
-    std::vector<std::pair<ParallelWorkItem, MutablePageMetadata*>>
-        old_to_new_chunks;
     {
       // Copy roots.
       TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE_ROOTS);
@@ -425,19 +452,6 @@ void ScavengerCollector::CollectGarbage() {
         options.Add(SkipRoot::kStack);
       }
       RootScavengeVisitor root_scavenge_visitor(main_thread_scavenger);
-
-      // We must collect old-to-new pages before starting Scavenge because pages
-      // could be removed from the old generation for allocation which hides
-      // them from the iteration.
-      OldGenerationMemoryChunkIterator::ForAll(
-          heap_, [&old_to_new_chunks](MutablePageMetadata* chunk) {
-            if (chunk->slot_set<OLD_TO_NEW>() ||
-                chunk->typed_slot_set<OLD_TO_NEW>() ||
-                chunk->slot_set<OLD_TO_NEW_BACKGROUND>()) {
-              old_to_new_chunks.emplace_back(ParallelWorkItem{}, chunk);
-            }
-          });
-
       heap_->IterateRoots(&root_scavenge_visitor, options);
       isolate_->global_handles()->IterateYoungStrongAndDependentRoots(
           &root_scavenge_visitor);
@@ -669,24 +683,23 @@ void ScavengerCollector::MergeSurvivingNewLargeObjects(
   }
 }
 
-int ScavengerCollector::NumberOfScavengeTasks() {
-  if (!v8_flags.parallel_scavenge) {
+size_t ScavengerCollector::NumberOfScavengeTasks(size_t old_to_new_chunks) {
+  if (V8_UNLIKELY(!v8_flags.parallel_scavenge)) {
     return 1;
   }
-  const int num_scavenge_tasks =
-      static_cast<int>(
-          SemiSpaceNewSpace::From(heap_->new_space())->TotalCapacity()) /
-          MB +
-      1;
-  static int num_cores = V8::GetCurrentPlatform()->NumberOfWorkerThreads() + 1;
-  int tasks = std::max(
-      1, std::min({num_scavenge_tasks, kMaxScavengerTasks, num_cores}));
-  if (!heap_->CanPromoteYoungAndExpandOldGeneration(
-          static_cast<size_t>(tasks * PageMetadata::kPageSize))) {
+  if (V8_UNLIKELY(!heap_->CanPromoteYoungAndExpandOldGeneration(
+          kMaxScavengerTasks * PageMetadata::kPageSize))) {
     // Optimize for memory usage near the heap limit.
-    tasks = 1;
+    return 1;
   }
-  return tasks;
+  // Assume a Scavenger has good parallelism for each MB new space and each page
+  // containing old-to-new references.
+  const size_t scavenger_parallelism =
+      old_to_new_chunks +
+      SemiSpaceNewSpace::From(heap_->new_space())->TotalCapacity() / MB;
+  const size_t wanted_tasks = TasksFromItems(scavenger_parallelism);
+  DCHECK_GE(wanted_tasks, 1);
+  return std::min(wanted_tasks, kMaxScavengerTasks);
 }
 
 Scavenger::PromotionList::Local::Local(Scavenger::PromotionList* promotion_list)
@@ -696,14 +709,12 @@ Scavenger::PromotionList::Local::Local(Scavenger::PromotionList* promotion_list)
           promotion_list->large_object_promotion_list_) {}
 
 Scavenger::Scavenger()
-    : Scavenger(nullptr, nullptr, false, nullptr, nullptr, nullptr, nullptr,
-                0) {}
+    : Scavenger(nullptr, nullptr, false, nullptr, nullptr, nullptr, nullptr) {}
 
 Scavenger::Scavenger(ScavengerCollector* collector, Heap* heap, bool is_logging,
                      EmptyChunksList* empty_chunks, CopiedList* copied_list,
                      PromotionList* promotion_list,
-                     EphemeronRememberedSet::TableList* ephemeron_table_list,
-                     int task_id)
+                     EphemeronRememberedSet::TableList* ephemeron_table_list)
     : collector_(collector),
       heap_(heap),
       local_empty_chunks_(*empty_chunks),
