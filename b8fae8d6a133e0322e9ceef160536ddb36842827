@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d0eab5b_59260885",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2024-09-20T13:59:43Z",
+      "side": 1,
+      "message": "Fixes a build error when enabling the flag.\n\n```\nexternal/v8/include/v8-local-handle.h:439:70: error: expected \u0027{\u0027\n  LocalUnchecked\u0026 operator\u003d(const LocalUnchecked\u0026) noexcept \u003d default;\n```",
+      "revId": "b8fae8d6a133e0322e9ceef160536ddb36842827",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
