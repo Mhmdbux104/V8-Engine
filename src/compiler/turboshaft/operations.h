@@ -4802,6 +4802,7 @@ struct ConvertJSPrimitiveToUntaggedOp
     kInt32,
     kInt64,
     kUint32,
+    kUint64,
     kBit,
     kFloat64,
   };
@@ -4827,6 +4828,7 @@ struct ConvertJSPrimitiveToUntaggedOp
       case UntaggedKind::kBit:
         return RepVector<RegisterRepresentation::Word32()>();
       case UntaggedKind::kInt64:
+      case UntaggedKind::kUint64:
         return RepVector<RegisterRepresentation::Word64()>();
       case UntaggedKind::kFloat64:
         return RepVector<RegisterRepresentation::Float64()>();
@@ -4929,6 +4931,7 @@ struct TruncateJSPrimitiveToUntaggedOp
   enum class UntaggedKind : uint8_t {
     kInt32,
     kInt64,
+    kUint64,
     kBit,
   };
   enum class InputAssumptions : uint8_t {
@@ -4952,6 +4955,7 @@ struct TruncateJSPrimitiveToUntaggedOp
       case UntaggedKind::kBit:
         return RepVector<RegisterRepresentation::Word32()>();
       case UntaggedKind::kInt64:
+      case UntaggedKind::kUint64:
         return RepVector<RegisterRepresentation::Word64()>();
     }
   }

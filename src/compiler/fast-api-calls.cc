@@ -139,21 +139,14 @@ bool CanOptimizeFastSignature(const CFunctionInfo* c_signature) {
 #endif
 
   for (unsigned int i = 0; i < c_signature->ArgumentCount(); ++i) {
-    // So far we do not support string parameters for API functions with return
-    // values. The reason is that with string parameters it is possible that the
-    // backup regular API call is used but does not throw an exception. However,
-    // return values of regular API calls cannot be handled correctly at the
-    // moment.
-    if (c_signature->ArgumentInfo(i).GetType() ==
-            CTypeInfo::Type::kSeqOneByteString &&
-        c_signature->ReturnInfo().GetType() != CTypeInfo::Type::kVoid) {
-      return false;
-    }
+    USE(i);
+
 #ifdef V8_TARGET_ARCH_X64
     // Clamp lowering in EffectControlLinearizer uses rounding.
-    uint8_t flags = uint8_t(c_signature->ArgumentInfo(i).GetFlags());
-    if (flags & uint8_t(CTypeInfo::Flags::kClampBit)) {
-      return CpuFeatures::IsSupported(SSE4_2);
+    uint8_t flags =
+        static_cast<uint8_t>(c_signature->ArgumentInfo(i).GetFlags());
+    if (flags & static_cast<uint8_t>(CTypeInfo::Flags::kClampBit)) {
+      if (!CpuFeatures::IsSupported(SSE4_2)) return false;
     }
 #endif  // V8_TARGET_ARCH_X64
 
