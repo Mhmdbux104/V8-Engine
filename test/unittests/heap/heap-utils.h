@@ -184,6 +184,20 @@ class V8_NODISCARD ManualGCScope final {
   const bool flag_cppheap_concurrent_marking_;
 };
 
+class V8_NODISCARD ManualEvacuationCandidatesSelectionScope final {
+ public:
+  // Marking a page as an evacuation candidate update the page flags which may
+  // race with reading the page flag during concurrent marking.
+  explicit ManualEvacuationCandidatesSelectionScope(ManualGCScope&) {
+    DCHECK(!v8_flags.manual_evacuation_candidates_selection);
+    v8_flags.manual_evacuation_candidates_selection = true;
+  }
+  ~ManualEvacuationCandidatesSelectionScope() {
+    DCHECK(v8_flags.manual_evacuation_candidates_selection);
+    v8_flags.manual_evacuation_candidates_selection = false;
+  }
+};
+
 // DisableHandleChecksForMockingScope disables the checks for v8::Local and
 // internal::DirectHandle, so that such handles can be allocated off-stack.
 // This is required for mocking functions that take such handles as parameters

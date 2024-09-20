@@ -883,6 +883,86 @@ TEST_F(SharedHeapTest, SharedUntrustedToSharedTrustedPointer) {
   bytecode_array->set_wrapper(*bytecode_wrapper);
 }
 
+namespace {
+class ThreadWithOnStackHandle final : public base::Thread {
+ public:
+  ThreadWithOnStackHandle(Tagged<FixedArray> array,
+                          v8::base::Semaphore& shared_isolate_ready,
+                          v8::base::Semaphore& client_isolate_ready)
+      : base::Thread(base::Thread::Options("ThreadWithOnStackHandle")),
+        array_(array),
+        shared_isolate_ready_(shared_isolate_ready),
+        client_isolate_ready_(client_isolate_ready) {}
+
+  void Run() override {
+    SetupClientIsolateAndRunCallback(
+        [this](v8::Isolate* client_isolate, Isolate* i_client_isolate) {
+          auto* i_isolate = reinterpret_cast<Isolate*>(client_isolate);
+
+          DirectHandle<FixedArray> h =
+              DirectHandle<FixedArray>::New(array_, i_isolate);
+
+          CHECK(IsFixedArray(*h));
+
+          client_isolate_ready_.Signal();
+
+          // Enter a safepoint every now and then.
+          const auto timeout = base::TimeDelta::FromMilliseconds(100);
+          do {
+            i_isolate->main_thread_local_isolate()->heap()->Safepoint();
+          } while (!shared_isolate_ready_.WaitFor(timeout));
+
+          CHECK(IsFixedArray(*h));
+        });
+  }
+
+ private:
+  Tagged<FixedArray> array_;
+  v8::base::Semaphore& shared_isolate_ready_;
+  v8::base::Semaphore& client_isolate_ready_;
+};
+}  // namespace
+
+TEST_F(SharedHeapTest, EvacuatedOnStackHandleInClientHeap) {
+  ManualGCScope manual_gc_scope(i_isolate());
+  ManualEvacuationCandidatesSelectionScope
+      manual_evacuation_candidate_selection_scope(manual_gc_scope);
+
+  // Free LABs and reset free-lists to make sure that the array below will be
+  // allocated on a fresh page, not marked as NEVER_EVACUATE (as the pages
+  // being deserialized into).
+  {
+    IsolateSafepointScope safepoint_scope(i_isolate()->heap());
+    i_isolate()->heap()->FreeLinearAllocationAreas();
+    i_isolate()->heap()->shared_space()->ResetFreeList();
+  }
+
+  HandleScope outer_scope(i_isolate());
+  Handle<FixedArray> h =
+      i_isolate()->factory()->NewFixedArray(1, AllocationType::kSharedOld);
+
+  v8::base::Semaphore client_isolate_ready(0);
+  v8::base::Semaphore shared_isolate_ready(0);
+  auto* page = PageMetadata::FromHeapObject(*h);
+  page->Chunk()->SetFlagNonExecutable(
+      MemoryChunk::FORCE_EVACUATION_CANDIDATE_FOR_TESTING);
+
+  auto thread = std::make_unique<ThreadWithOnStackHandle>(
+      *h, shared_isolate_ready, client_isolate_ready);
+  CHECK(thread->Start());
+
+  client_isolate_ready.Wait();
+
+  {
+    DisableConservativeStackScanningScopeForTesting no_stack_scanning(
+        i_isolate()->heap());
+    InvokeMajorGC(i_isolate());
+  }
+
+  shared_isolate_ready.Signal();
+  thread->Join();
+}
+
 }  // namespace internal
 }  // namespace v8
 
