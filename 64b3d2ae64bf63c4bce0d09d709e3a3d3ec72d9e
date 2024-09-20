@@ -16,6 +16,40 @@
       "message": "I\u0027ve updated the AUTHORS file. Appreciate if you could review.",
       "revId": "64b3d2ae64bf63c4bce0d09d709e3a3d3ec72d9e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac76f81_8ee3fdae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-20T16:12:43Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "64b3d2ae64bf63c4bce0d09d709e3a3d3ec72d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "635b472f_f71ed00c",
+        "filename": "AUTHORS",
+        "patchSetId": 6
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-20T16:12:43Z",
+      "side": 1,
+      "message": "Please move it up where it should be alphabetically.",
+      "revId": "64b3d2ae64bf63c4bce0d09d709e3a3d3ec72d9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
