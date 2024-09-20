@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d7cf134_4b7fa1d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-09-20T13:43:03Z",
+      "side": 1,
+      "message": "Still LGTM",
+      "revId": "33a074a90545d736651f64818b897f316a60c143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a431db19_d2ba88f4",
@@ -38,6 +55,30 @@
       "side": 1,
       "message": "Good idea. How do you feel about `GetOrCreateEternalHandle`?",
       "parentUuid": "a431db19_d2ba88f4",
+      "range": {
+        "startLine": 101,
+        "startChar": 11,
+        "endLine": 101,
+        "endChar": 34
+      },
+      "revId": "33a074a90545d736651f64818b897f316a60c143",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6711a8fb_9449220c",
+        "filename": "src/wasm/wasm-code-pointer-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-09-20T13:43:03Z",
+      "side": 1,
+      "message": "Up to you, I don\u0027t want to start too much of a naming discussion.\n\nIntuitively I would not know what an `EternalHandle` should be. If it is just used for CAPI functions, then I would make that obvious in the name. If it will be used for other things as well, then I guess you have to come up with an umbrella term.",
+      "parentUuid": "88dbc1b5_c8b4cb7f",
       "range": {
         "startLine": 101,
         "startChar": 11,
