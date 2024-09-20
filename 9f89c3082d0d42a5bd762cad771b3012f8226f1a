@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdca6934_7740d733",
+        "filename": "include/v8-debug.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-09-20T08:44:46Z",
+      "side": 1,
+      "message": "Is this useful for other embedders? We could also add a `int GetStackTraceId(v8::Local\u003cv8::StackTrace\u003e stack_trace);` function to `debug-interface.h` instead.",
+      "range": {
+        "startLine": 133,
+        "startChar": 0,
+        "endLine": 136,
+        "endChar": 20
+      },
+      "revId": "9f89c3082d0d42a5bd762cad771b3012f8226f1a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
