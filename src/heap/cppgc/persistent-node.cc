@@ -32,8 +32,10 @@ void PersistentRegionBase::ClearAllUsedNodes() {
 
       // Add nodes back to the free list to allow reusing for subsequent
       // creation calls.
+      Lock();
       node.InitializeAsFreeNode(free_list_head_);
       free_list_head_ = &node;
+      Unlock();
       CPPGC_DCHECK(nodes_in_use_ > 0);
       nodes_in_use_--;
     }
@@ -69,10 +71,12 @@ void PersistentRegionBase::RefillFreeList() {
     oom_handler_("Oilpan: PersistentRegionBase::RefillFreeList()");
   }
   nodes_.push_back(std::move(node_slots));
+  Lock();
   for (auto& node : *nodes_.back()) {
     node.InitializeAsFreeNode(free_list_head_);
     free_list_head_ = &node;
   }
+  Unlock();
 }
 
 PersistentNode* PersistentRegionBase::RefillFreeListAndAllocateNode(
@@ -83,13 +87,19 @@ PersistentNode* PersistentRegionBase::RefillFreeListAndAllocateNode(
   return node;
 }
 
+void PersistentRegionBase::Lock() { CHECK(!locked_.exchange(true)); }
+void PersistentRegionBase::Unlock() { CHECK(locked_.exchange(false)); }
+
 void PersistentRegionBase::Iterate(RootVisitor& root_visitor) {
+  Lock();
   free_list_head_ = nullptr;
   for (auto& slots : nodes_) {
     bool is_empty = true;
     for (auto& node : *slots) {
       if (node.IsUsed()) {
+        Unlock();
         node.Trace(root_visitor);
+        Lock();
         is_empty = false;
       } else {
         node.InitializeAsFreeNode(free_list_head_);
@@ -109,6 +119,7 @@ void PersistentRegionBase::Iterate(RootVisitor& root_visitor) {
   nodes_.erase(std::remove_if(nodes_.begin(), nodes_.end(),
                               [](const auto& ptr) { return !ptr; }),
                nodes_.end());
+  Unlock();
 }
 
 PersistentRegion::PersistentRegion(const FatalOutOfMemoryHandler& oom_handler)
