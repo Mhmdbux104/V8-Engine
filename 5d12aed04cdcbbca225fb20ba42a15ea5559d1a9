@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cba28d2_86680442",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-09-20T12:24:18Z",
+      "side": 1,
+      "message": "To be honest, I would prefer to get rid of this special handling for strings, and all the complexity that gets added with this CL.\n\nI\u0027m wondering what the regular API function is even supposed to do when a string is not a sequential one-byte string, but e.g. a sequential two-byte string? For example, if it is anyways throwing if the string is a two-byte string, But not if it\u0027s a cons string, then we could flatten the string in generated code.",
+      "revId": "5d12aed04cdcbbca225fb20ba42a15ea5559d1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd3d110c_0f98e375",
