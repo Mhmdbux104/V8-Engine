@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9197b22a_7597bc7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-09-20T14:14:51Z",
+      "side": 1,
+      "message": "LGTM.\n\nI\u0027m a bit worried that there might be places where an update is missing, but implicit `uint32_t`/`Address` conversions (or even type equality) are hiding that fact. It might be an interesting follow-up exercise to define\n```\nstruct WasmCodePointer {\n#if ...\n  Address target;\n#else\n  uint32_t handle;\n#endif\n};\n```\nto get C++-side type safety and see if that flushes out anything.",
+      "revId": "63421dcf71f960f2202eaa32701f86235bf9ff68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
