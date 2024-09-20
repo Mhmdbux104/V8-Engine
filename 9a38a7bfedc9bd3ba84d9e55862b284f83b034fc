@@ -33,6 +33,24 @@
       "message": "See https://tc39.es/ecma262/#sec-utc-t",
       "revId": "9a38a7bfedc9bd3ba84d9e55862b284f83b034fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ecdcbb0_fe942ba5",
+        "filename": "src/compiler/type-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-09-20T12:12:55Z",
+      "side": 1,
+      "message": "Oops, obviously this max range applies as an offset to 1970 in both directions.",
+      "parentUuid": "55879eb7_8d488115",
+      "revId": "9a38a7bfedc9bd3ba84d9e55862b284f83b034fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
