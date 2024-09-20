@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "121479a4_7975a9fe",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2024-09-20T08:06:45Z",
+      "side": 1,
+      "message": "Yes, that is a bit confusing.\nIn WASM SIMD spec, Integer to integer narrowing converts two input vectors into a smaller lane vector by narrowing each lane, signed or unsigned. \ni16x8.narrow_i32x4_s(a: v128, b: v128) -\u003e v128\ni16x8.narrow_i32x4_u(a: v128, b: v128) -\u003e v128\n\ndef S.narrow_T_s(a, b):\n    result \u003d S.New()\n    for i in range(T.Lanes):\n        result[i] \u003d S.SignedSaturate(a[i])\n    for i in range(T.Lanes):\n        result[T.Lanes + i] \u003d S.SignedSaturate(b[i])\n    return result\n\nfirst all the lanes of a will be narrowed, then b.\n\nwhen extended to 256 bit, I introduced kX64I16x16SConvertI32x8 opcode, it has the same order as 128 bit, first narrow all the lanes of a, then b. vpermq is required to achieve this semantic. \n\nbut I found this definition is not efficient. it requires more work in revec phase(shuffle the input of 256 node), if we change the kX64I16x16SConvertI32x8 definition to match vpackssdw instruction, vpermq is not required in code gen, and no addition work is required in revec phase. so actually this CL is not a bug fix, it change the semantic.\n\nVPACKSSDW Instruction (VEX.128 Encoded Version)\nDEST[15:0]  :\u003d SaturateSignedDwordToSignedWord (SRC1[31:0]);\nDEST[31:16] :\u003d SaturateSignedDwordToSignedWord (SRC1[63:32]);\nDEST[47:32] :\u003d SaturateSignedDwordToSignedWord (SRC1[95:64]);\nDEST[63:48] :\u003d SaturateSignedDwordToSignedWord (SRC1[127:96]);\nDEST[79:64] :\u003d SaturateSignedDwordToSignedWord (SRC2[31:0]);\nDEST[95:80] :\u003d SaturateSignedDwordToSignedWord (SRC2[63:32]);\nDEST[111:96] :\u003d SaturateSignedDwordToSignedWord (SRC2[95:64]);\nDEST[127:112] :\u003d SaturateSignedDwordToSignedWord (SRC2[127:96]);\nDEST[MAXVL-1:128] :\u003d 0;\n\nVPACKSSDW Instruction (VEX.256 Encoded Version)\nDEST[15:0]  :\u003d SaturateSignedDwordToSignedWord (SRC1[31:0]);\nDEST[31:16] :\u003d SaturateSignedDwordToSignedWord (SRC1[63:32]);\nDEST[47:32] :\u003d SaturateSignedDwordToSignedWord (SRC1[95:64]);\nDEST[63:48] :\u003d SaturateSignedDwordToSignedWord (SRC1[127:96]);\nDEST[79:64] :\u003d SaturateSignedDwordToSignedWord (SRC2[31:0]);\nDEST[95:80] :\u003d SaturateSignedDwordToSignedWord (SRC2[63:32]);\nDEST[111:96] :\u003d SaturateSignedDwordToSignedWord (SRC2[95:64]);\nDEST[127:112] :\u003d SaturateSignedDwordToSignedWord (SRC2[127:96]);\nDEST[143:128] :\u003d SaturateSignedDwordToSignedWord (SRC1[159:128]);\nDEST[159:144] :\u003d SaturateSignedDwordToSignedWord (SRC1[191:160]);\nDEST[175:160] :\u003d SaturateSignedDwordToSignedWord (SRC1[223:192]);\nDEST[191:176] :\u003d SaturateSignedDwordToSignedWord (SRC1[255:224]);\nDEST[207:192] :\u003d SaturateSignedDwordToSignedWord (SRC2[159:128]);\nDEST[223:208] :\u003d SaturateSignedDwordToSignedWord (SRC2[191:160]);\nDEST[239:224] :\u003d SaturateSignedDwordToSignedWord (SRC2[223:192]);\nDEST[255:240] :\u003d SaturateSignedDwordToSignedWord (SRC2[255:224]);\nDEST[MAXVL-1:256] :\u003d 0;",
+      "parentUuid": "6b0cf27d_be5b7c11",
+      "revId": "8158bd038a11b41d212f1cc5370ed734e1180dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "ef61fe06_e6b8b4d4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -116,6 +134,30 @@
       "writtenOn": "2024-09-19T11:54:34Z",
       "side": 1,
       "message": "As all cases use a `saturated_cast`, this could just be moved into the test by replacing `expected_op(x)` with `base::saturated_cast\u003cT\u003e(x)`? This would probably make the template a bit simpler to read as well.",
+      "range": {
+        "startLine": 6192,
+        "startChar": 31,
+        "endLine": 6192,
+        "endChar": 60
+      },
+      "revId": "8158bd038a11b41d212f1cc5370ed734e1180dc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab44385_11d9ba0e",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6192,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2024-09-20T08:06:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eff7af81_4c25e733",
       "range": {
         "startLine": 6192,
         "startChar": 31,
