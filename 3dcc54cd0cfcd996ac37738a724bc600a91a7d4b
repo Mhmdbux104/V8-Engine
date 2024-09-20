@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "3dcc54cd0cfcd996ac37738a724bc600a91a7d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22581e68_c38f67d7",
+        "filename": "builders/integration.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-20T12:23:14Z",
+      "side": 1,
+      "message": "Right now, the recipe will decide if to use the version or revision version based on the input commit. It is in principle also possible to trigger CI builders without input commit (e.g. by pressing trigger in the scheduler), in which case, we\u0027d trigger the version path, but with ci service account. We should check what would happen then and if it\u0027s a problem maybe have an extra guard, e.g. another property on this builder. Or a saveguard in the recipe that assures we don\u0027t use the compilators property in the version version.",
+      "range": {
+        "startLine": 208,
+        "startChar": 22,
+        "endLine": 208,
+        "endChar": 42
+      },
+      "revId": "3dcc54cd0cfcd996ac37738a724bc600a91a7d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
