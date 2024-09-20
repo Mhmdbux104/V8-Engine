@@ -16,6 +16,24 @@
       "message": "Feature request: support squashing multiple commits while preserving original commit messages.",
       "revId": "0496ecc95ac6e059a038fb5c1e91deb8625932f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "558ff2ff_333e70da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-20T14:27:49Z",
+      "side": 1,
+      "message": "https://crbug.com/368573915",
+      "parentUuid": "799d10b3_fdd1593d",
+      "revId": "0496ecc95ac6e059a038fb5c1e91deb8625932f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
