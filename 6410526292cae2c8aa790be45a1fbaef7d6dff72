@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c54a78aa_78ddce52",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-09-20T09:49:05Z",
+      "side": 1,
+      "message": "I moved the builder to the integrations console and restrict it to the x64 track.",
+      "parentUuid": "7acab0f0_ad73f661",
+      "range": {
+        "startLine": 374,
+        "startChar": 4,
+        "endLine": 374,
+        "endChar": 28
+      },
+      "revId": "6410526292cae2c8aa790be45a1fbaef7d6dff72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5ec7493_e7026ce3",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-09-20T06:03:27Z",
       "side": 1,
       "message": "Just like the real pgo builder, I assume this should get multibot dimensions to ensure it runs on a small bot?",
+      "range": {
+        "startLine": 377,
+        "startChar": 8,
+        "endLine": 377,
+        "endChar": 61
+      },
+      "revId": "6410526292cae2c8aa790be45a1fbaef7d6dff72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60734f53_bb0cd44e",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 5
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-09-20T09:49:05Z",
+      "side": 1,
+      "message": "The real pgo builder does run on a 8-core machine. That\u0027s not needed, but we currently [do not have smaller bots in our ci-hp pool](https://chromium-swarm.appspot.com/botlist?c\u003did\u0026c\u003dcores\u0026c\u003dos\u0026c\u003dpool\u0026d\u003dasc\u0026f\u003dpool%3Aluci.v8.highly-privileged\u0026k\u003dpool\u0026s\u003did).\n\nI added this new ci bot to the multibot fleet. If this doesn\u0027t have a performance impact, we should move the ci-hp builder too.",
+      "parentUuid": "b5ec7493_e7026ce3",
       "range": {
         "startLine": 377,
         "startChar": 8,
