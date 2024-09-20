@@ -6,6 +6,7 @@
 #define INCLUDE_CPPGC_INTERNAL_PERSISTENT_NODE_H_
 
 #include <array>
+#include <atomic>
 #include <memory>
 #include <vector>
 
@@ -95,6 +96,7 @@ class V8_EXPORT PersistentRegionBase {
 
   PersistentNode* TryAllocateNodeFromFreeList(void* owner,
                                               TraceRootCallback trace) {
+    Lock();
     PersistentNode* node = nullptr;
     if (V8_LIKELY(free_list_head_)) {
       node = free_list_head_;
@@ -103,14 +105,17 @@ class V8_EXPORT PersistentRegionBase {
       node->InitializeAsUsedNode(owner, trace);
       nodes_in_use_++;
     }
+    Unlock();
     return node;
   }
 
   void FreeNode(PersistentNode* node) {
     CPPGC_DCHECK(node);
     CPPGC_DCHECK(node->IsUsed());
+    Lock();
     node->InitializeAsFreeNode(free_list_head_);
     free_list_head_ = node;
+    Unlock();
     CPPGC_DCHECK(nodes_in_use_ > 0);
     nodes_in_use_--;
   }
@@ -128,6 +133,10 @@ class V8_EXPORT PersistentRegionBase {
   PersistentNode* free_list_head_ = nullptr;
   size_t nodes_in_use_ = 0;
   const FatalOutOfMemoryHandler& oom_handler_;
+
+  void Lock();
+  void Unlock();
+  std::atomic_bool locked_{false};
 
   friend class CrossThreadPersistentRegion;
 };
