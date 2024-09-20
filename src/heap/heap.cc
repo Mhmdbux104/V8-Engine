@@ -700,7 +700,7 @@ void Heap::PrintShortHeapStatistics() {
   PrintIsolate(isolate_, "Pool buffering %zu chunks of committed: %6zu KB\n",
                memory_allocator()->pool()->NumberOfCommittedChunks(),
                CommittedMemoryOfPool() / KB);
-  PrintIsolate(isolate_, "External memory reported: %6" PRId64 " KB\n",
+  PrintIsolate(isolate_, "External memory reported: %zu KB\n",
                external_memory() / KB);
   PrintIsolate(isolate_, "Backing store memory: %6" PRIu64 " KB\n",
                backing_store_bytes() / KB);
@@ -1504,7 +1504,7 @@ void Heap::HandleExternalMemoryInterrupt() {
       static_cast<GCCallbackFlags>(
           kGCCallbackFlagSynchronousPhantomCallbackProcessing |
           kGCCallbackFlagCollectAllExternalMemory);
-  int64_t current = external_memory();
+  size_t current = external_memory();
   if (current > external_memory_hard_limit()) {
     TRACE_EVENT2("devtools.timeline,v8", "V8.ExternalMemoryPressure",
                  "external_memory_mb", static_cast<int>((current) / MB),
@@ -1526,7 +1526,7 @@ void Heap::HandleExternalMemoryInterrupt() {
         kGCCallbackFlagsForExternalMemory);
     return;
   }
-  int64_t soft_limit = external_memory_.soft_limit();
+  size_t soft_limit = external_memory_.soft_limit();
   if (current <= soft_limit) {
     return;
   }
@@ -1552,11 +1552,11 @@ void Heap::HandleExternalMemoryInterrupt() {
   }
 }
 
-int64_t Heap::external_memory_limit_for_interrupt() {
+size_t Heap::external_memory_limit_for_interrupt() {
   return external_memory_.limit_for_interrupt();
 }
 
-int64_t Heap::external_memory_soft_limit() {
+size_t Heap::external_memory_soft_limit() {
   return external_memory_.soft_limit();
 }
 
@@ -6776,9 +6776,9 @@ size_t Heap::YoungArrayBufferBytes() {
   return array_buffer_sweeper()->YoungBytes();
 }
 
-int64_t Heap::UpdateExternalMemory(int64_t delta) {
-  int64_t amount = external_memory_.UpdateAmount(delta);
-  int64_t low_since_mark_compact = external_memory_.low_since_mark_compact();
+size_t Heap::UpdateExternalMemory(int64_t delta) {
+  size_t amount = external_memory_.UpdateAmount(delta);
+  size_t low_since_mark_compact = external_memory_.low_since_mark_compact();
   if (amount < low_since_mark_compact) {
     external_memory_.UpdateLowSinceMarkCompact(amount);
   }
