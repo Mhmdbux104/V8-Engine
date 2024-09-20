@@ -16,6 +16,24 @@
       "message": "There\u0027s a strange graph validation failure happening for the int64_t+kNumber case, I\u0027m not sure how to debug it or what\u0027s causing it.",
       "revId": "7d967024966e2bbc4ca722ac47c3417823acead6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4afc4360_54d7d249",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-09-20T00:29:59Z",
+      "side": 1,
+      "message": "fixed, turned out it was the default return value being wrong",
+      "parentUuid": "6dc581ef_850a188e",
+      "revId": "7d967024966e2bbc4ca722ac47c3417823acead6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
