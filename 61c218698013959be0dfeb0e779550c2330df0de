@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b73d78ba_002a3ffe",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-09-20T12:45:48Z",
+      "side": 1,
+      "message": "I think this is a problem: `codes_` is, among other use cases, used to map from a PC address in the middle of a wrapper\u0027s instruction sequence to that wrapper\u0027s `WasmCode` object (see the implementation of `WasmImportWrapperCache::Lookup(Address pc)`). So changing the map\u0027s key to a code pointer table\u0027s entry will break that lookup, AFAICS.\n\nI suspect we\u0027ll need a third map in this class. Perhaps we can at least populate that lazily?",
+      "range": {
+        "startLine": 96,
+        "startChar": 16,
+        "endLine": 96,
+        "endChar": 41
+      },
+      "revId": "61c218698013959be0dfeb0e779550c2330df0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
