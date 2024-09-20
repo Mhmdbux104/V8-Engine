@@ -22,6 +22,30 @@
       },
       "revId": "61c218698013959be0dfeb0e779550c2330df0de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bf261a2_88186df3",
+        "filename": "src/wasm/wasm-import-wrapper-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-09-20T13:04:58Z",
+      "side": 1,
+      "message": "Oh, good catch! How about leaving the key as an address and if we have to lookup a CPT handle, we can just resolve the entry.",
+      "parentUuid": "b73d78ba_002a3ffe",
+      "range": {
+        "startLine": 96,
+        "startChar": 16,
+        "endLine": 96,
+        "endChar": 41
+      },
+      "revId": "61c218698013959be0dfeb0e779550c2330df0de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
