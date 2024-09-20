@@ -155,6 +155,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55ea8373_11358b52",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-09-20T13:32:18Z",
+      "side": 1,
+      "message": "For me one main assumption with the fast API is that it should be a transparent optimization, that is, a user should not be able to tell the difference between a fast API call and a regular API call, except in terms of performance. Here we have a case where a fast API call would return an `int64`, but a regular API call would return something that is not an `int64`, e.g. `2.5`. I would consider that a bug that we would like to find, e.g. with a `DCHECK` that the value returned by the regular API function actually fits into an `int64`.",
+      "parentUuid": "65de059b_43042bb5",
+      "revId": "5d12aed04cdcbbca225fb20ba42a15ea5559d1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19ddd18a_85b38ade",
         "filename": "src/compiler/turboshaft/graph-builder.cc",
         "patchSetId": 9
