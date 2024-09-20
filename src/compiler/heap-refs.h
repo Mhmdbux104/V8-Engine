@@ -1242,6 +1242,7 @@ class CodeRef : public HeapObjectRef {
   Handle<Code> object() const;
 
   unsigned GetInlinedBytecodeSize() const;
+  bool IsOptimized() const;
 };
 
 class InternalizedStringRef : public StringRef {

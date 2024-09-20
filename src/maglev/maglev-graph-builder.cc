@@ -7216,6 +7216,7 @@ ReduceResult MaglevGraphBuilder::BuildInlined(ValueNode* context,
   TRACE_INLINING("  cannot inline " << shared << ": " << __VA_ARGS__)
 
 bool MaglevGraphBuilder::ShouldInlineCall(
+    compiler::OptionalJSFunctionRef callee,
     compiler::SharedFunctionInfoRef shared,
     compiler::OptionalFeedbackVectorRef feedback_vector, float call_frequency) {
   if (graph()->total_inlined_bytecode_size() >
@@ -7249,6 +7250,11 @@ bool MaglevGraphBuilder::ShouldInlineCall(
   if (inlineability != SharedFunctionInfo::Inlineability::kIsInlineable) {
     TRACE_CANNOT_INLINE(inlineability);
     return false;
+  }
+  if (callee.has_value()) {
+    if (compiler::OptionalCodeRef code = callee->code(broker())) {
+      if (!code->IsOptimized()) return false;
+    }
   }
   // TODO(victorgomes): Support NewTarget/RegisterInput in inlined functions.
   compiler::BytecodeArrayRef bytecode = shared.GetBytecodeArray(broker());
@@ -7296,14 +7302,18 @@ ReduceResult MaglevGraphBuilder::TryBuildInlinedCall(
     const compiler::FeedbackSource& feedback_source) {
   DCHECK_EQ(args.mode(), CallArguments::kDefault);
   float feedback_frequency = 0.0f;
+  compiler::OptionalJSFunctionRef callee;
   if (feedback_source.IsValid()) {
-    compiler::ProcessedFeedback const& feedback =
-        broker()->GetFeedbackForCall(feedback_source);
+    const compiler::CallFeedback& feedback =
+        broker()->GetFeedbackForCall(feedback_source).AsCall();
     feedback_frequency =
-        feedback.IsInsufficient() ? 0.0f : feedback.AsCall().frequency();
+        feedback.IsInsufficient() ? 0.0f : feedback.frequency();
+    if (feedback.target().has_value() && feedback.target()->IsJSFunction()) {
+      callee = feedback.target()->AsJSFunction();
+    }
   }
   float call_frequency = feedback_frequency * call_frequency_;
-  if (!ShouldInlineCall(shared, feedback_vector, call_frequency)) {
+  if (!ShouldInlineCall(callee, shared, feedback_vector, call_frequency)) {
     return ReduceResult::Fail();
   }
 

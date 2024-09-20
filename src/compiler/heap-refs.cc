@@ -2464,6 +2464,12 @@ unsigned CodeRef::GetInlinedBytecodeSize() const {
   return value;
 }
 
+bool CodeRef::IsOptimized() const {
+  Tagged<Code> code = *object();
+  return (code->is_maglevved() || code->is_turbofanned()) &&
+         !code->marked_for_deoptimization();
+}
+
 #undef BIMODAL_ACCESSOR
 #undef BIMODAL_ACCESSOR_B
 #undef BIMODAL_ACCESSOR_C
