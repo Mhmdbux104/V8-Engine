@@ -669,6 +669,17 @@ void Parser::DeserializeScopeChain(
       original_scope_->GetReceiverScope()->DeserializeReceiver(
           ast_value_factory());
     }
+    // When there is an instance member initializer, an arrow function
+    // in the computed field *key* can access super.prop, which after
+    // serialization, can appear as if the class scope needs to access
+    // the receiver of the outer scope.
+    if (flags().function_kind() ==
+        FunctionKind::kClassMembersInitializerFunction) {
+      DeclarationScope* receiver_scope = original_scope_->GetReceiverScope();
+      if (receiver_scope->HasReceiverToDeserialize()) {
+        receiver_scope->DeserializeReceiver(ast_value_factory());
+      }
+    }
     if (info->has_module_in_scope_chain()) {
       set_has_module_in_scope_chain();
     }
