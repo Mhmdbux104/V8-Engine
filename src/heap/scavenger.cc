@@ -220,8 +220,7 @@ bool IsUnscavengedHeapObjectSlot(Heap* heap, FullObjectSlot p) {
 }  // namespace
 
 ScavengerCollector::JobTask::JobTask(
-    ScavengerCollector* collector,
-    std::vector<std::unique_ptr<Scavenger>>* scavengers,
+    ScavengerCollector* collector, std::span<Scavenger> scavengers,
     std::vector<std::pair<ParallelWorkItem, MutablePageMetadata*>>
         old_to_new_chunks,
     const Scavenger::CopiedList& copied_list,
@@ -238,7 +237,7 @@ ScavengerCollector::JobTask::JobTask(
                     GCTracer::Scope::SCAVENGER)) {}
 
 void ScavengerCollector::JobTask::Run(JobDelegate* delegate) {
-  DCHECK_LT(delegate->GetTaskId(), scavengers_->size());
+  DCHECK_LT(delegate->GetTaskId(), scavengers_.size());
   // In case multi-cage pointer compression mode is enabled ensure that
   // current thread's cage base values are properly initialized.
   PtrComprCageAccessScope ptr_compr_cage_access_scope(
@@ -246,7 +245,7 @@ void ScavengerCollector::JobTask::Run(JobDelegate* delegate) {
 
   collector_->estimate_concurrency_.fetch_add(1, std::memory_order_relaxed);
 
-  Scavenger* scavenger = (*scavengers_)[delegate->GetTaskId()].get();
+  Scavenger* scavenger = &scavengers_[delegate->GetTaskId()];
   if (delegate->IsJoiningThread()) {
     TRACE_GC_WITH_FLOW(collector_->heap_->tracer(),
                        GCTracer::Scope::SCAVENGER_SCAVENGE_PARALLEL, trace_id_,
@@ -272,7 +271,7 @@ size_t ScavengerCollector::JobTask::GetMaxConcurrency(
       collector_->heap_->ShouldOptimizeForBattery()) {
     return std::min<size_t>(wanted_num_workers, 1);
   }
-  return std::min<size_t>(scavengers_->size(), wanted_num_workers);
+  return std::min<size_t>(scavengers_.size(), wanted_num_workers);
 }
 
 void ScavengerCollector::JobTask::ProcessItems(JobDelegate* delegate,
@@ -370,6 +369,14 @@ class V8_NODISCARD ScopedFullHeapCrashKey {
   Isolate* isolate_ = nullptr;
 };
 
+namespace {
+
+struct alignas(Scavenger) UninitializedScavenger {
+  std::byte raw_buffer[sizeof(Scavenger)];
+};
+
+}  // namespace
+
 void ScavengerCollector::CollectGarbage() {
   ScopedFullHeapCrashKey collect_full_heap_dump_if_crash(isolate_);
 
@@ -383,24 +390,24 @@ void ScavengerCollector::CollectGarbage() {
   heap_->new_lo_space()->ResetPendingObject();
 
   DCHECK(!heap_->allocator()->new_space_allocator()->IsLabValid());
-
-  DCHECK(surviving_new_large_objects_.empty());
-
   Scavenger::EmptyChunksList empty_chunks;
-  Scavenger::CopiedList copied_list;
-  Scavenger::PromotionList promotion_list;
   EphemeronRememberedSet::TableList ephemeron_table_list;
-
-  const int num_scavenge_tasks = NumberOfScavengeTasks();
-  std::vector<std::unique_ptr<Scavenger>> scavengers;
   {
+    Scavenger::CopiedList copied_list;
+    Scavenger::PromotionList promotion_list;
+    UninitializedScavenger raw_scavengers[kMaxScavengerTasks];
+
+    const int num_scavenge_tasks = NumberOfScavengeTasks();
     const bool is_logging = isolate_->log_object_relocation();
     for (int i = 0; i < num_scavenge_tasks; ++i) {
-      scavengers.emplace_back(
-          new Scavenger(this, heap_, is_logging, &empty_chunks, &copied_list,
-                        &promotion_list, &ephemeron_table_list, i));
+      new (&raw_scavengers[i])
+          Scavenger(this, heap_, is_logging, &empty_chunks, &copied_list,
+                    &promotion_list, &ephemeron_table_list, i);
     }
-    Scavenger& main_thread_scavenger = *scavengers[kMainThreadId].get();
+    // Code used throughout the Scavenger should always refer to these locals.
+    const std::span<Scavenger> scavengers(
+        reinterpret_cast<Scavenger*>(&raw_scavengers[0]), num_scavenge_tasks);
+    Scavenger& main_thread_scavenger = scavengers[0];
 
     {
       // Identify weak unmodified handles. Requires an unmodified graph.
@@ -449,8 +456,7 @@ void ScavengerCollector::CollectGarbage() {
       TRACE_GC_ARG1(
           heap_->tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE_PARALLEL_PHASE,
           "UseBackgroundThreads", heap_->ShouldUseBackgroundThreads());
-
-      auto job = std::make_unique<JobTask>(this, &scavengers,
+      auto job = std::make_unique<JobTask>(this, scavengers,
                                            std::move(old_to_new_chunks),
                                            copied_list, promotion_list);
       TRACE_GC_NOTE_WITH_FLOW("Parallel scavenge started", job->trace_id(),
@@ -465,7 +471,7 @@ void ScavengerCollector::CollectGarbage() {
     if (V8_UNLIKELY(v8_flags.scavenge_separate_stack_scanning)) {
       {
         RootScavengeVisitor root_scavenge_visitor(main_thread_scavenger);
-        IterateStackAndScavenge(&root_scavenge_visitor, &scavengers,
+        IterateStackAndScavenge(&root_scavenge_visitor, scavengers,
                                 main_thread_scavenger);
       }
       DCHECK(copied_list.IsEmpty());
@@ -486,33 +492,29 @@ void ScavengerCollector::CollectGarbage() {
     {
       // Finalize parallel scavenging.
       TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE_FINALIZE);
-
       DCHECK(surviving_new_large_objects_.empty());
-
       for (auto& scavenger : scavengers) {
-        scavenger->Finalize();
+        scavenger.Finalize();
       }
-      scavengers.clear();
-
-#ifdef V8_COMPRESS_POINTERS
-      // Sweep the external pointer table, unless an incremental mark is in
-      // progress, in which case leave sweeping to the end of the
-      // already-scheduled major GC cycle.  (If we swept here we'd clear EPT
-      // marks that the major marker was using, which would be an error.)
-      DCHECK(heap_->concurrent_marking()->IsStopped());
-      if (!heap_->incremental_marking()->IsMajorMarking()) {
-        heap_->isolate()->external_pointer_table().Sweep(
-            heap_->young_external_pointer_space(),
-            heap_->isolate()->counters());
-      }
-#endif  // V8_COMPRESS_POINTERS
-
-      HandleSurvivingNewLargeObjects();
-
-      heap_->tracer()->SampleConcurrencyEsimate(
-          FetchAndResetConcurrencyEstimate());
     }
   }
+
+#ifdef V8_COMPRESS_POINTERS
+  // Sweep the external pointer table, unless an incremental mark is in
+  // progress, in which case leave sweeping to the end of the
+  // already-scheduled major GC cycle.  (If we swept here we'd clear EPT
+  // marks that the major marker was using, which would be an error.)
+  DCHECK(heap_->concurrent_marking()->IsStopped());
+  if (!heap_->incremental_marking()->IsMajorMarking()) {
+    heap_->isolate()->external_pointer_table().Sweep(
+        heap_->young_external_pointer_space(), heap_->isolate()->counters());
+  }
+#endif  // V8_COMPRESS_POINTERS
+
+  HandleSurvivingNewLargeObjects();
+  DCHECK(surviving_new_large_objects_.empty());
+
+  heap_->tracer()->SampleConcurrencyEsimate(FetchAndResetConcurrencyEstimate());
 
   {
     // Update references into new space
@@ -602,22 +604,21 @@ void ScavengerCollector::CollectGarbage() {
 }
 
 void ScavengerCollector::IterateStackAndScavenge(
-    RootScavengeVisitor* root_scavenge_visitor,
-    std::vector<std::unique_ptr<Scavenger>>* scavengers,
+    RootScavengeVisitor* root_scavenge_visitor, std::span<Scavenger> scavengers,
     Scavenger& main_thread_scavenger) {
   // Scan the stack, scavenge the newly discovered objects, and report
   // the survival statistics before and after the stack scanning.
   // This code is not intended for production.
   TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE_STACK_ROOTS);
   const auto sum_survived_bytes = [](size_t count, auto& scavenger) {
-    return count + scavenger->bytes_copied() + scavenger->bytes_promoted();
+    return count + scavenger.bytes_copied() + scavenger.bytes_promoted();
   };
   const size_t survived_bytes_before = std::accumulate(
-      scavengers->begin(), scavengers->end(), 0, sum_survived_bytes);
+      scavengers.begin(), scavengers.end(), 0, sum_survived_bytes);
   heap_->IterateStackRoots(root_scavenge_visitor);
   main_thread_scavenger.Process();
   const size_t survived_bytes_after = std::accumulate(
-      scavengers->begin(), scavengers->end(), 0, sum_survived_bytes);
+      scavengers.begin(), scavengers.end(), 0, sum_survived_bytes);
   TRACE_EVENT2(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
                "V8.GCScavengerStackScanning", "survived_bytes_before",
                survived_bytes_before, "survived_bytes_after",

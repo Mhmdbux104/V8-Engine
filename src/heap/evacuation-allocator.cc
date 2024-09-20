@@ -12,7 +12,7 @@ namespace internal {
 EvacuationAllocator::EvacuationAllocator(
     Heap* heap, CompactionSpaceKind compaction_space_kind)
     : heap_(heap),
-      new_space_(heap->new_space()),
+      new_space_(heap_ ? heap->new_space() : nullptr),
       compaction_spaces_(heap, compaction_space_kind) {
   if (new_space_) {
     DCHECK(!heap_->allocator()->new_space_allocator()->IsLabValid());

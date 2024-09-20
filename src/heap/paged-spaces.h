@@ -413,8 +413,8 @@ class V8_EXPORT_PRIVATE CompactionSpace final : public PagedSpace {
 // A collection of |CompactionSpace|s used by a single compaction task.
 class CompactionSpaceCollection : public Malloced {
  public:
-  explicit CompactionSpaceCollection(Heap* heap,
-                                     CompactionSpaceKind compaction_space_kind);
+  CompactionSpaceCollection(Heap* heap,
+                            CompactionSpaceKind compaction_space_kind);
 
   CompactionSpace* Get(AllocationSpace space) {
     switch (space) {
