@@ -51,6 +51,24 @@
       "parentUuid": "55879eb7_8d488115",
       "revId": "9a38a7bfedc9bd3ba84d9e55862b284f83b034fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d28f91f_7a9f4892",
+        "filename": "src/compiler/type-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-21T15:00:13Z",
+      "side": 1,
+      "message": "I am not sure this is the correct range. How did you get to this lower bound? We have to be careful to avoid type confusion if this range is not correct/matching with others. I tried a few examples and couldn\u0027t verify this range.\nWhat\u0027s the benefit of having this range in the first place?",
+      "parentUuid": "5ecdcbb0_fe942ba5",
+      "revId": "9a38a7bfedc9bd3ba84d9e55862b284f83b034fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
