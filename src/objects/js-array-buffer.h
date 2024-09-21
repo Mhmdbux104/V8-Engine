@@ -192,8 +192,8 @@ class ArrayBufferExtension final
 #else
     : public Malloced {
 #endif  // V8_COMPRESS_POINTERS
-  static constexpr size_t kAgeMask = 1;
-  static constexpr size_t kAccountingLengthBitOffset = 1;
+  static constexpr uint64_t kAgeMask = 1;
+  static constexpr uint64_t kAccountingLengthBitOffset = 1;
 
  public:
   enum class Age : uint8_t { kYoung = 0, kOld = 1 };
@@ -202,11 +202,13 @@ class ArrayBufferExtension final
   // accounting.
   struct AccountingState {
     size_t accounting_length() const {
+      DCHECK_LE(value >> kAccountingLengthBitOffset,
+                std::numeric_limits<size_t>::max());
       return static_cast<size_t>(value >> kAccountingLengthBitOffset);
     }
     Age age() const { return static_cast<Age>(value & kAgeMask); }
 
-    size_t value;
+    uint64_t value;
   };
 
   ArrayBufferExtension() : backing_store_(std::shared_ptr<BackingStore>()) {}
@@ -232,7 +234,8 @@ class ArrayBufferExtension final
         .accounting_length();
   }
   void set_accounting_state(size_t accounting_length, Age age) {
-    accounting_value_.store((accounting_length << kAccountingLengthBitOffset) |
+    accounting_value_.store((static_cast<uint64_t>(accounting_length)
+                             << kAccountingLengthBitOffset) |
                                 static_cast<uint8_t>(age),
                             std::memory_order_relaxed);
   }
@@ -282,7 +285,7 @@ class ArrayBufferExtension final
   std::atomic<GcState> young_gc_state_{GcState::Dead};
   std::shared_ptr<BackingStore> backing_store_;
   ArrayBufferExtension* next_ = nullptr;
-  std::atomic<size_t> accounting_value_{kAgeMask};
+  std::atomic<uint64_t> accounting_value_{kAgeMask};
 
   GcState young_gc_state() const {
     return young_gc_state_.load(std::memory_order_relaxed);
