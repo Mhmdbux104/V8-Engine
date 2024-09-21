@@ -51,6 +51,23 @@
       "message": "The CSS bot is green!",
       "revId": "8651c6c2136961d54af425500bfa8d03a93a78e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2593732_08ae14a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-09-21T19:44:00Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "8651c6c2136961d54af425500bfa8d03a93a78e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
