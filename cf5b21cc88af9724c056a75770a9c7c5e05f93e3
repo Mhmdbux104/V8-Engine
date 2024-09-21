@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d644b0a3_ebd75af1",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7809,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-21T13:31:21Z",
+      "side": 1,
+      "message": "Is there anything else to do for RAB/GSAB than for the other ones? The byteOffset shouldn\u0027t change, does it? Not sure what the expected offset is if the RAB is in \"detached-like\" state when shrinking it out of bounds, that might need additional handling ...",
+      "range": {
+        "startLine": 7809,
+        "startChar": 2,
+        "endLine": 7809,
+        "endChar": 30
+      },
+      "revId": "cf5b21cc88af9724c056a75770a9c7c5e05f93e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
