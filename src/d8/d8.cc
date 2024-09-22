@@ -387,6 +387,12 @@ bool ThrowError(Isolate* isolate, Local<String> message) {
   return true;
 }
 
+bool ThrowException(Isolate* isolate, Local<Value> exception) {
+  if (isolate->IsExecutionTerminating()) return false;
+  isolate->ThrowException(exception);
+  return true;
+}
+
 static MaybeLocal<Value> TryGetValue(v8::Isolate* isolate,
                                      Local<Context> context,
                                      Local<v8::Object> object,
@@ -1183,7 +1189,14 @@ MaybeLocal<Object> Shell::FetchModuleSource(Local<Module> referrer,
       break;
     }
     default:
-      UNREACHABLE();
+      // https://tc39.es/proposal-source-phase-imports/#table-abstract-methods-of-module-records
+      // For Module Records that do not have a source representation,
+      // GetModuleSource() must always return a throw completion whose [[Value]]
+      // is a ReferenceError.
+      ThrowException(
+          isolate, v8::Exception::ReferenceError(String::NewFromUtf8Literal(
+                       isolate, "Module source can not be imported for type")));
+      return MaybeLocal<Object>();
   }
 
   CHECK(
@@ -1357,9 +1370,10 @@ MaybeLocal<Value> Shell::JSONModuleEvaluationSteps(Local<Context> context,
 struct DynamicImportData {
   DynamicImportData(Isolate* isolate_, Local<Context> context_,
                     Local<Value> referrer_, Local<String> specifier_,
+                    ModuleImportPhase phase_,
                     Local<FixedArray> import_attributes_,
                     Local<Promise::Resolver> resolver_)
-      : isolate(isolate_) {
+      : isolate(isolate_), phase(phase_) {
     context.Reset(isolate, context_);
     referrer.Reset(isolate, referrer_);
     specifier.Reset(isolate, specifier_);
@@ -1373,6 +1387,7 @@ struct DynamicImportData {
   Global<Context> context;
   Global<Value> referrer;
   Global<String> specifier;
+  ModuleImportPhase phase;
   Global<FixedArray> import_attributes;
   Global<Promise::Resolver> resolver;
 };
@@ -1435,6 +1450,15 @@ MaybeLocal<Promise> Shell::HostImportModuleDynamically(
     Local<Context> context, Local<Data> host_defined_options,
     Local<Value> resource_name, Local<String> specifier,
     Local<FixedArray> import_attributes) {
+  return HostImportModuleWithPhaseDynamically(
+      context, host_defined_options, resource_name, specifier,
+      ModuleImportPhase::kEvaluation, import_attributes);
+}
+
+MaybeLocal<Promise> Shell::HostImportModuleWithPhaseDynamically(
+    Local<Context> context, Local<Data> host_defined_options,
+    Local<Value> resource_name, Local<String> specifier,
+    ModuleImportPhase phase, Local<FixedArray> import_attributes) {
   Isolate* isolate = context->GetIsolate();
 
   MaybeLocal<Promise::Resolver> maybe_resolver =
@@ -1451,7 +1475,7 @@ MaybeLocal<Promise> Shell::HostImportModuleDynamically(
         .ToChecked();
   } else {
     DynamicImportData* data =
-        new DynamicImportData(isolate, context, resource_name, specifier,
+        new DynamicImportData(isolate, context, resource_name, specifier, phase,
                               import_attributes, resolver);
     PerIsolateData::Get(isolate)->AddDynamicImportData(data);
     isolate->EnqueueMicrotask(Shell::DoHostImportModuleDynamically, data);
@@ -1497,25 +1521,22 @@ void Shell::DoHostImportModuleDynamically(void* import_data) {
       static_cast<DynamicImportData*>(import_data);
 
   Isolate* isolate(import_data_->isolate);
-  Global<Context> global_realm;
-  Global<Promise::Resolver> global_resolver;
-  Global<Module> global_root_module;
-  Global<Value> global_result;
+  HandleScope handle_scope(isolate);
+  Local<Context> realm = import_data_->context.Get(isolate);
+  Local<Promise::Resolver> resolver = import_data_->resolver.Get(isolate);
+  Local<Value> result;
+  Local<Promise> result_promise;
 
   TryCatch try_catch(isolate);
   try_catch.SetVerbose(true);
 
   {
     HandleScope handle_scope(isolate);
-    Local<Context> realm = import_data_->context.Get(isolate);
     Local<Value> referrer = import_data_->referrer.Get(isolate);
     Local<String> v8_specifier = import_data_->specifier.Get(isolate);
+    ModuleImportPhase phase = import_data_->phase;
     Local<FixedArray> import_attributes =
         import_data_->import_attributes.Get(isolate);
-    Local<Promise::Resolver> resolver = import_data_->resolver.Get(isolate);
-
-    global_realm.Reset(isolate, realm);
-    global_resolver.Reset(isolate, resolver);
 
     PerIsolateData* data = PerIsolateData::Get(isolate);
     data->DeleteDynamicImportData(import_data_);
@@ -1544,35 +1565,59 @@ void Shell::DoHostImportModuleDynamically(void* import_data) {
         DirName(NormalizePath(source_url, GetWorkingDirectory()));
     std::string absolute_path = NormalizeModuleSpecifier(specifier, dir_name);
 
-    Local<Module> root_module;
-    auto module_it = module_data->module_map.find(
-        std::make_pair(absolute_path, module_type));
-    if (module_it != module_data->module_map.end()) {
-      root_module = module_it->second.Get(isolate);
-    } else if (!FetchModuleTree(Local<Module>(), realm, absolute_path,
-                                module_type)
-                    .ToLocal(&root_module)) {
-      CHECK(try_catch.HasCaught());
-      if (isolate->IsExecutionTerminating()) {
-        Shell::ReportException(isolate, try_catch);
-      } else {
-        resolver->Reject(realm, try_catch.Exception()).ToChecked();
+    if (phase == ModuleImportPhase::kSource) {
+      Local<Object> module_source;
+      auto module_it = module_data->module_source_map.find(
+          std::make_pair(absolute_path, module_type));
+      if (module_it != module_data->module_source_map.end()) {
+        module_source = module_it->second.Get(isolate);
+      } else if (!FetchModuleSource(Local<Module>(), realm, absolute_path,
+                                    module_type)
+                      .ToLocal(&module_source)) {
+        CHECK(try_catch.HasCaught());
+        if (isolate->IsExecutionTerminating()) {
+          Shell::ReportException(isolate, try_catch);
+        } else {
+          resolver->Reject(realm, try_catch.Exception()).ToChecked();
+        }
+        return;
       }
-      return;
-    }
-    global_root_module.Reset(isolate, root_module);
+      result = module_source;
+      Local<Promise::Resolver> module_resolver =
+          Promise::Resolver::New(realm).ToLocalChecked();
+      module_resolver->Resolve(realm, module_source).ToChecked();
+      result_promise = module_resolver->GetPromise();
+    } else {
+      Local<Module> root_module;
+      auto module_it = module_data->module_map.find(
+          std::make_pair(absolute_path, module_type));
+      if (module_it != module_data->module_map.end()) {
+        root_module = module_it->second.Get(isolate);
+      } else if (!FetchModuleTree(Local<Module>(), realm, absolute_path,
+                                  module_type)
+                      .ToLocal(&root_module)) {
+        CHECK(try_catch.HasCaught());
+        if (isolate->IsExecutionTerminating()) {
+          Shell::ReportException(isolate, try_catch);
+        } else {
+          resolver->Reject(realm, try_catch.Exception()).ToChecked();
+        }
+        return;
+      }
 
-    if (root_module
-            ->InstantiateModule(realm, ResolveModuleCallback,
-                                ResolveModuleSourceCallback)
-            .FromMaybe(false)) {
-      MaybeLocal<Value> maybe_result = root_module->Evaluate(realm);
-      CHECK(!maybe_result.IsEmpty());
-      global_result.Reset(isolate, maybe_result.ToLocalChecked());
+      if (root_module
+              ->InstantiateModule(realm, ResolveModuleCallback,
+                                  ResolveModuleSourceCallback)
+              .FromMaybe(false)) {
+        MaybeLocal<Value> maybe_result = root_module->Evaluate(realm);
+        CHECK(!maybe_result.IsEmpty());
+        result_promise = maybe_result.ToLocalChecked().As<Promise>();
+        result = root_module->GetModuleNamespace();
+      }
     }
   }
 
-  if (!global_result.IsEmpty()) {
+  if (!result_promise.IsEmpty()) {
     // This method is invoked from a microtask, where in general we may have an
     // non-trivial stack. Emptying the message queue below may trigger the
     // execution of a stackless GC. We need to override the embedder stack
@@ -1584,20 +1629,9 @@ void Shell::DoHostImportModuleDynamically(void* import_data) {
     EmptyMessageQueues(isolate);
   } else {
     DCHECK(try_catch.HasCaught());
-    HandleScope handle_scope(isolate);
-    Local<Context> realm = global_realm.Get(isolate);
-    Local<Promise::Resolver> resolver = global_resolver.Get(isolate);
     resolver->Reject(realm, try_catch.Exception()).ToChecked();
     return;
   }
-
-  HandleScope handle_scope(isolate);
-  Local<Context> realm = global_realm.Get(isolate);
-  Local<Module> root_module = global_root_module.Get(isolate);
-  Local<Promise::Resolver> resolver = global_resolver.Get(isolate);
-  Local<Value> result = global_result.Get(isolate);
-  Local<Value> module_namespace = root_module->GetModuleNamespace();
-  Local<Promise> result_promise = result.As<Promise>();
 
   // Setup callbacks, and then chain them to the result promise.
   Local<Array> module_resolution_data = v8::Array::New(isolate);
@@ -1605,7 +1639,7 @@ void Shell::DoHostImportModuleDynamically(void* import_data) {
       ->Set(realm, ModuleResolutionDataIndex::kResolver, resolver)
       .ToChecked();
   module_resolution_data
-      ->Set(realm, ModuleResolutionDataIndex::kNamespace, module_namespace)
+      ->Set(realm, ModuleResolutionDataIndex::kNamespace, result)
       .ToChecked();
   Local<Function> callback_success;
   CHECK(Function::New(realm, ModuleResolutionSuccessCallback,
@@ -4064,6 +4098,8 @@ void Shell::Initialize(Isolate* isolate, D8Console* console,
 
   isolate->SetHostImportModuleDynamicallyCallback(
       Shell::HostImportModuleDynamically);
+  isolate->SetHostImportModuleWithPhaseDynamicallyCallback(
+      Shell::HostImportModuleWithPhaseDynamically);
   isolate->SetHostInitializeImportMetaObjectCallback(
       Shell::HostInitializeImportMetaObject);
   isolate->SetHostCreateShadowRealmContextCallback(
