@@ -69,6 +69,24 @@
       "parentUuid": "5ecdcbb0_fe942ba5",
       "revId": "9a38a7bfedc9bd3ba84d9e55862b284f83b034fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "761fc020_33a1aef6",
+        "filename": "src/compiler/type-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-09-23T08:14:46Z",
+      "side": 1,
+      "message": "The range comes from the spec (https://tc39.es/ecma262/#sec-utc-t) as mentioned in a previous message.\n\nRight now there\u0027s no immediate benefit yet; but given the small integer range, in case of NumberToString we could know the maximum length of the resulting string. This can avoid string-length overflow checks on string-add.",
+      "parentUuid": "4d28f91f_7a9f4892",
+      "revId": "9a38a7bfedc9bd3ba84d9e55862b284f83b034fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
