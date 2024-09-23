@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c0e33a_332d11d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2024-09-23T16:05:58Z",
+      "side": 1,
+      "message": "Gated Isolate::current() access for non multi-cage config, PTAL",
+      "revId": "2d154f676b900eaabf759f715c5f702af8058c2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
