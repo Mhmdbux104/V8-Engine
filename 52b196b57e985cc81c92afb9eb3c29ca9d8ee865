@@ -16,6 +16,24 @@
       "message": "@dlehmann@chromium.org: Could you take a look at the CL, please? I\u0027m not so sure what would be the best way forward here, maybe I should get some local fuzzer coverage as a way to get some hints on whether this could potentially cause any issues? Or land it soon because we\u0027re \"just behind\" a branch point?\n\nWhile this change is meant to increase stability / security for our code base, there is obviously also a risk in changing the type system.",
       "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a11fb10a_24b45f52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-23T21:42:58Z",
+      "side": 1,
+      "message": "I didn\u0027t do a full review yet, but is there a reason to be very cautious here? Is this more dangerous than changing internals of, say isel, regalloc, or some optimization that is widely used in the pipeline?\n\nOtherwise, I would just apply our usual system of unittests, mjsunit tests, fuzzing, and gradual rollout through canary/dev/beta/stable. At least in terms of gcov (e.g. https://storage.googleapis.com/chromium-v8/coverage/ci/linux64_dbg/b3fadad7389fe6e33b05621787ff533d6a032519/index.html), `wasm-subtyping.cc` has ~80% line coverage. We could try to write tests for the remainder, if that is a point of concern. The Fuzzilli coverage dashboard is not working for me atm (orthogonal), but since it isn\u0027t generating Wasm GC instructions yet, it likely will have very little coverage. Do you think a Wasm fuzzer specifically targeting subtyping, casts would be helpful or necessary?\n\nWe could collect (together with the security team) what vulnerabilities due to subtyping bugs we had in the past and double check that this change makes them less likely or would have prevented them.",
+      "parentUuid": "c9b0a68f_469c5bd2",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
