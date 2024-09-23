@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "803c580c_5f266f62",
+        "filename": "tools/builtins-pgo/download_profiles.py",
+        "patchSetId": 13
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-09-23T08:26:57Z",
+      "side": 1,
+      "message": "This causes an issue when building Chromium across multiple versions as the directory is kept when checking out another version. A scenario which causes a build failure is:\n\n1. Building version A ([M129+](https://chromiumdash.appspot.com/commit/17e3ce47b8ff352a2efed381eaf46a19001fcf3d)) with the meta.json file,\n2. Building an earlier version B, which overrides the profiles, but keeps the meta.json file,\n3. Building the exact same version A again. This script checks the meta.json file (which is still the correct version A), and assumes that profiles are up-to-date. Though, they are the outdated profiles of version B.\n\nA workaround for builds across multiple versions is to manually add `--force` to the [profile fetching step](https://chromium.googlesource.com/chromium/src/+/3448feee7efef66a433b3620b0ed360a85d38edb/DEPS#5473).",
+      "range": {
+        "startLine": 223,
+        "startChar": 4,
+        "endLine": 223,
+        "endChar": 44
+      },
+      "revId": "17e3ce47b8ff352a2efed381eaf46a19001fcf3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
