@@ -1009,7 +1009,7 @@ Maybe<bool> JSReceiver::DeleteProperty(Handle<JSReceiver> object,
 Maybe<bool> JSReceiver::DeletePropertyOrElement(Handle<JSReceiver> object,
                                                 Handle<Name> name,
                                                 LanguageMode language_mode) {
-  Isolate* isolate = object->GetIsolate();
+  Isolate* isolate = object->GetIsolateMaybeShared();
   PropertyKey key(isolate, name);
   LookupIterator it(isolate, object, key, object, LookupIterator::OWN);
   return DeleteProperty(&it, language_mode);

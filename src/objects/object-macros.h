@@ -88,9 +88,10 @@
   inline void Type::CheckTypeOnCast() { SLOW_DCHECK(Is##Type(*this)); } \
   inline Type::Type(Address ptr) : Super(ptr) { CheckTypeOnCast(); }
 
-#define NEVER_READ_ONLY_SPACE   \
-  inline Heap* GetHeap() const; \
-  inline Isolate* GetIsolate() const;
+#define NEVER_READ_ONLY_SPACE         \
+  inline Heap* GetHeap() const;       \
+  inline Isolate* GetIsolate() const; \
+  inline Isolate* GetIsolateMaybeShared() const;
 
 // TODO(leszeks): Add checks in the factory that we never allocate these
 // objects in RO space.
@@ -98,6 +99,9 @@
   Heap* Type::GetHeap() const { return GetHeapFromWritableObject(*this); } \
   Isolate* Type::GetIsolate() const {                                      \
     return GetIsolateFromWritableObject(*this);                            \
+  }                                                                        \
+  Isolate* Type::GetIsolateMaybeShared() const {                           \
+    return GetIsolateFromWritableObjectMaybeShared(*this);                 \
   }
 
 #define DECL_PRIMITIVE_GETTER(name, type) inline type name() const;

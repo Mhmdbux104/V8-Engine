@@ -22,6 +22,16 @@ V8_INLINE Isolate* GetIsolateFromWritableObject(Tagged<HeapObject> object) {
   return Isolate::FromHeap(GetHeapFromWritableObject(object));
 }
 
+V8_INLINE Isolate* GetIsolateFromWritableObjectMaybeShared(
+    Tagged<HeapObject> object) {
+  MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+  if (chunk->InWritableSharedSpace()) {
+    return Isolate::Current();
+  } else {
+    return Isolate::FromHeap(chunk->GetHeap());
+  }
+}
+
 V8_INLINE Heap* GetHeapFromWritableObject(const HeapObjectLayout& object) {
   return GetHeapFromWritableObject(Tagged(&object));
 }
@@ -29,6 +39,11 @@ V8_INLINE Heap* GetHeapFromWritableObject(const HeapObjectLayout& object) {
 V8_INLINE Isolate* GetIsolateFromWritableObject(
     const HeapObjectLayout& object) {
   return GetIsolateFromWritableObject(Tagged(&object));
+}
+
+V8_INLINE Isolate* GetIsolateFromWritableObjectMaybeShared(
+    const HeapObjectLayout& object) {
+  return GetIsolateFromWritableObjectMaybeShared(Tagged(&object));
 }
 
 V8_INLINE bool GetIsolateFromHeapObject(Tagged<HeapObject> object,
