@@ -246,11 +246,25 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
     candidate.frequency = p.frequency();
   }
 
+  bool candidate_is_unoptimized = false;
+  if (OptionalJSFunctionRef function = candidate.functions[0]) {
+    if (OptionalCodeRef code = function->code(broker())) {
+      if (!code->IsOptimized()) {
+        if (OptionalFeedbackVectorRef feedback_vector =
+                function->feedback_vector(broker())) {
+          candidate_is_unoptimized = true;
+        }
+      }
+    }
+  }
   // Don't consider a {candidate} whose frequency is below the
   // threshold, i.e. a call site that is only hit once every N
   // invocations of the caller.
   if (candidate.frequency.IsKnown() &&
-      candidate.frequency.value() < v8_flags.min_inlining_frequency) {
+      (candidate_is_unoptimized
+           ? candidate.frequency.value() <
+                 v8_flags.min_inlining_frequency_for_unoptimized_callee
+           : candidate.frequency.value() < v8_flags.min_inlining_frequency)) {
     return NoChange();
   }
 
