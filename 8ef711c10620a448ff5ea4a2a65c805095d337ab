@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7806834_32298012",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3151,
+      "author": {
+        "id": 1370115
+      },
+      "writtenOn": "2024-09-23T18:20:07Z",
+      "side": 0,
+      "message": "I could call CheckAwaitNotInAsyncContext here, but I thought it should only be used in contexts where a specific token is expected. Instead, I suggest implementing another Expect function that can accept variable messages. What do you think?",
+      "revId": "8ef711c10620a448ff5ea4a2a65c805095d337ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
