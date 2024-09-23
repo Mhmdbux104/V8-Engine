@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "0934a21bc41497040c00411262d4633e9377641e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b68916a_6a0f172d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-23T12:28:25Z",
+      "side": 1,
+      "message": "lgtm modulo tests for 31-bit smis mode",
+      "revId": "0934a21bc41497040c00411262d4633e9377641e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0b9adc9_fe895651",
+        "filename": "test/unittests/api/smi-tagging-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-23T12:28:25Z",
+      "side": 1,
+      "message": "Not necessarily, see `V8_31BIT_SMIS_ON_64BIT_ARCH`. You might want to use `SmiValuesAre32Bits()` predicate.",
+      "range": {
+        "startLine": 62,
+        "startChar": 25,
+        "endLine": 62,
+        "endChar": 41
+      },
+      "revId": "0934a21bc41497040c00411262d4633e9377641e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
