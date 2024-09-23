@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b0a68f_469c5bd2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-23T11:36:04Z",
+      "side": 1,
+      "message": "@dlehmann@chromium.org: Could you take a look at the CL, please? I\u0027m not so sure what would be the best way forward here, maybe I should get some local fuzzer coverage as a way to get some hints on whether this could potentially cause any issues? Or land it soon because we\u0027re \"just behind\" a branch point?\n\nWhile this change is meant to increase stability / security for our code base, there is obviously also a risk in changing the type system.",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
