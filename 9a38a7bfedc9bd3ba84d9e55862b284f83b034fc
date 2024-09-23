@@ -105,6 +105,24 @@
       "parentUuid": "761fc020_33a1aef6",
       "revId": "9a38a7bfedc9bd3ba84d9e55862b284f83b034fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e74eb99_6142e153",
+        "filename": "src/compiler/type-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-23T09:17:46Z",
+      "side": 1,
+      "message": "I see, I couldn\u0027t figure out what the lower bound was from the section in your first comment.",
+      "parentUuid": "0db1b2e7_dd2bf574",
+      "revId": "9a38a7bfedc9bd3ba84d9e55862b284f83b034fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
