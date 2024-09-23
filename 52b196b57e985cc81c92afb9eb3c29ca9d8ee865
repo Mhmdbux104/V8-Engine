@@ -34,6 +34,24 @@
       "parentUuid": "c9b0a68f_469c5bd2",
       "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a1bcdb8_d4fa7329",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-23T21:51:47Z",
+      "side": 1,
+      "message": "It seems one worry here is not that the subtyping itself is buggy, but rather that the clients of it (i.e., optimizations) don\u0027t properly use it/are buggy themselves. So more tests for the subtyping relation itself won\u0027t help (and I\u0027m pretty confident the new enumerative tests you added already cover it well), but we should rather add tests for optimizations or any caller of `IsSubtypeOf` for example, right?",
+      "parentUuid": "a11fb10a_24b45f52",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
