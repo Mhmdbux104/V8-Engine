@@ -56,6 +56,30 @@
       },
       "revId": "e989ef201f0ed0c12c1f247ca48f22070e18bb06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7546044d_55fb776f",
+        "filename": "src/api/api-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-23T08:56:06Z",
+      "side": 1,
+      "message": "+1 to Highway for cross-platformness",
+      "parentUuid": "341e683a_f3605ff8",
+      "range": {
+        "startLine": 14,
+        "startChar": 7,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "revId": "e989ef201f0ed0c12c1f247ca48f22070e18bb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
