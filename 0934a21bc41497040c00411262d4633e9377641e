@@ -80,6 +80,30 @@
       },
       "revId": "0934a21bc41497040c00411262d4633e9377641e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c2dfd9b_71910204",
+        "filename": "test/unittests/api/smi-tagging-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-23T14:05:41Z",
+      "side": 1,
+      "message": "Ah, right. Thanks!",
+      "parentUuid": "83be9038_6d5e5e42",
+      "range": {
+        "startLine": 62,
+        "startChar": 25,
+        "endLine": 62,
+        "endChar": 41
+      },
+      "revId": "0934a21bc41497040c00411262d4633e9377641e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
