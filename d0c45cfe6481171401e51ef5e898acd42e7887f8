@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bdcf6fc_848ee946",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-09-23T10:31:51Z",
+      "side": 1,
+      "message": "Back merging to M130, please stamp.\nUpstream revert has already landed: https://crrev.com/c/5877010  \nWith the right branch, this time.",
+      "revId": "d0c45cfe6481171401e51ef5e898acd42e7887f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
