@@ -33,6 +33,24 @@
       "message": "Does anyone know why the Bazel build fails? Presumably it will need the same flags changes as BUILD.gn, but I wouldn\u0027t think it\u0027d fail at all with those missing, it\u0027d just not include the Node.js extras parts which should be fine.\n\nThe failure looks to be snapshot related? Do I need to do something for the additional builtins to work in the snapshot or something like that?",
       "revId": "aecb9f7a92fb907656957e1c5eece7aeb0ef3d01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a811124_11a1b6e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-09-23T12:57:55Z",
+      "side": 1,
+      "message": "You\u0027d have to run this in debug mode locally to see what\u0027s failing.\n\nFeel free to re-add me once you pick up work again.",
+      "parentUuid": "9ac9af3a_7ed130c8",
+      "revId": "aecb9f7a92fb907656957e1c5eece7aeb0ef3d01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
