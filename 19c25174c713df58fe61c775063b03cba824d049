@@ -16,6 +16,23 @@
       "message": "M130 already has merge approval, so let\u0027s get this in.",
       "revId": "19c25174c713df58fe61c775063b03cba824d049",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d096b292_7fe23bb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-23T10:17:12Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "19c25174c713df58fe61c775063b03cba824d049",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
