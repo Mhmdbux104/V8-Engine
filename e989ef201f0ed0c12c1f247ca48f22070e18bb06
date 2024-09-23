@@ -16,6 +16,46 @@
       "message": "I\u0027m not a good reviewer for this change. Removing myself.",
       "revId": "e989ef201f0ed0c12c1f247ca48f22070e18bb06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c983910_003345b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-23T07:50:37Z",
+      "side": 1,
+      "message": "Please don\u0027t randomly add reviewers. There\u0027s a tool to suggest owners when sending reviews.\n\n@bikineev@chromium.org should be the right reviewer here. Moved all others to CC.",
+      "revId": "e989ef201f0ed0c12c1f247ca48f22070e18bb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "341e683a_f3605ff8",
+        "filename": "src/api/api-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-23T07:50:37Z",
+      "side": 1,
+      "message": "Why only NEON? \n\nWe do have the highway library now as dep of V8.",
+      "range": {
+        "startLine": 14,
+        "startChar": 7,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "revId": "e989ef201f0ed0c12c1f247ca48f22070e18bb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
