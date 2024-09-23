@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f24e742_eb49ecaa",
+        "filename": "include/v8-metrics.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-23T12:20:41Z",
+      "side": 1,
+      "message": "This needs documentation. IIUC, then nullopt here means either we don\u0027t know or it\u0027s mixed throughout the GC cycle, right?",
+      "range": {
+        "startLine": 42,
+        "startChar": 7,
+        "endLine": 42,
+        "endChar": 15
+      },
+      "revId": "3901000463c5375fdc0d1040197e3005a01fc5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3f091969_45497e66",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 3
@@ -36,6 +59,99 @@
         "startChar": 20,
         "endLine": 6995,
         "endChar": 46
+      },
+      "revId": "3901000463c5375fdc0d1040197e3005a01fc5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a107d717_d31a9c57",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6995,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-23T12:20:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3f091969_45497e66",
+      "range": {
+        "startLine": 6995,
+        "startChar": 20,
+        "endLine": 6995,
+        "endChar": 46
+      },
+      "revId": "3901000463c5375fdc0d1040197e3005a01fc5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ed36710_ea39cc6b",
+        "filename": "src/heap/gc-tracer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-23T12:20:41Z",
+      "side": 1,
+      "message": "Let\u0027s format this nicer by using `{}` and/or combinding conditions.",
+      "range": {
+        "startLine": 1889,
+        "startChar": 7,
+        "endLine": 1889,
+        "endChar": 15
+      },
+      "revId": "3901000463c5375fdc0d1040197e3005a01fc5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90b65de0_03984eb5",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-23T12:20:41Z",
+      "side": 1,
+      "message": "include",
+      "range": {
+        "startLine": 19,
+        "startChar": 10,
+        "endLine": 19,
+        "endChar": 12
+      },
+      "revId": "3901000463c5375fdc0d1040197e3005a01fc5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14c5cb4b_72e0f236",
+        "filename": "src/heap/gc-tracer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 190,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-23T12:20:41Z",
+      "side": 1,
+      "message": "Similarly, this needs documentation on how it is maintained.",
+      "range": {
+        "startLine": 190,
+        "startChar": 28,
+        "endLine": 190,
+        "endChar": 36
       },
       "revId": "3901000463c5375fdc0d1040197e3005a01fc5d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
