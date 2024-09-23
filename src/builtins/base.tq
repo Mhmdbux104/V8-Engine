@@ -393,6 +393,7 @@ extern enum MessageTemplate {
   kInvalidArrayBufferLength,
   kInvalidArrayLength,
   kInvalidIndex,
+  kInvalidStringLength,
   kInvalidTypedArrayIndex,
   kNotConstructor,
   kNotGeneric,
@@ -621,6 +622,11 @@ const false: constexpr bool generates 'false';
 
 extern enum LanguageMode extends bool { kStrict, kSloppy }
 type LanguageModeSmi extends Smi;
+
+extern enum StringEncoding extends int31 constexpr 'String::Encoding' {
+  ONE_BYTE_ENCODING,
+  TWO_BYTE_ENCODING
+}
 
 const SKIP_WRITE_BARRIER:
     constexpr WriteBarrierMode generates 'SKIP_WRITE_BARRIER';

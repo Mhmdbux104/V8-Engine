@@ -65,6 +65,15 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
                             TNode<IntPtrT> character_count,
                             String::Encoding from_encoding,
                             String::Encoding to_encoding);
+  // TODO(pthier): Remove RawPtr template from CopyStringCharacters and create
+  // a shared CopyStringCharactersImpl method.
+  void CopyStringCharactersFromBuffer(TNode<RawPtrT> from_string,
+                                      TNode<String> to_string,
+                                      TNode<IntPtrT> from_index,
+                                      TNode<IntPtrT> to_index,
+                                      TNode<IntPtrT> character_count,
+                                      String::Encoding from_encoding,
+                                      String::Encoding to_encoding);
 
   // Torque wrapper methods for CallSearchStringRaw for each combination of
   // search and subject character widths (char8/char16). This is a workaround
