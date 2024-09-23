@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9bf15e7_b67d0831",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2024-09-23T16:20:56Z",
+      "side": 1,
+      "message": "Hey Michael, all reviewers were recommended by Gerrit. Sorry for the noise!",
+      "parentUuid": "6c983910_003345b9",
+      "revId": "e989ef201f0ed0c12c1f247ca48f22070e18bb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "341e683a_f3605ff8",
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "+1 to Highway for cross-platformness",
       "parentUuid": "341e683a_f3605ff8",
+      "range": {
+        "startLine": 14,
+        "startChar": 7,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "revId": "e989ef201f0ed0c12c1f247ca48f22070e18bb06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b983df42_ae94af7b",
+        "filename": "src/api/api-simd.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2024-09-23T16:20:56Z",
+      "side": 1,
+      "message": "Updated the implementation to use Highway. Thank you for the review.",
+      "parentUuid": "7546044d_55fb776f",
       "range": {
         "startLine": 14,
         "startChar": 7,
