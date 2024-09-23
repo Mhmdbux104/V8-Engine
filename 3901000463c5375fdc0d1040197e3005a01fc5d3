@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9fc70d3_5594145b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-09-23T08:15:10Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "3901000463c5375fdc0d1040197e3005a01fc5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f091969_45497e66",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6995,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-09-23T08:15:10Z",
+      "side": 1,
+      "message": "Not all Isolate priority changes will be observed via `Heap::ShouldUseBackgroundThreads`, but these will/should affect default task/job priorities and thus GC timing. Therefore I think it makes sense to update the current event for each priority change.",
+      "range": {
+        "startLine": 6995,
+        "startChar": 20,
+        "endLine": 6995,
+        "endChar": 46
+      },
+      "revId": "3901000463c5375fdc0d1040197e3005a01fc5d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
