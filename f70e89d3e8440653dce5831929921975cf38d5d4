@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be2aa1d4_b929bbf7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-23T21:01:50Z",
+      "side": 1,
+      "message": "I totally buy that we can do better than the existing error message for `await`, but the approach in this CL would be worse than the status quo in pointing out parse errors that don\u0027t exist.\n\nIMO improvements here would need to be pretty targeted, where we\u0027re actually fairly sure it looks like the user code is attempting to write an `await` expression, and we\u0027d have to weigh the performance penalty of any improvements on the non-error path.",
+      "revId": "f70e89d3e8440653dce5831929921975cf38d5d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f42efa78_24002c74",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-23T21:01:50Z",
+      "side": 1,
+      "message": "It is incorrect to report that error message for all unexpected `await` tokens. For one, it\u0027s possible to get unexpected `await` tokens inside of async functions. \n\nConsider the following, which doesn\u0027t parse:\n\n```\nasync function f() {\n  class C await { }\n}\n```\n\nThis CL would print the incorrect error message that await is only valid inside async functions.",
+      "revId": "f70e89d3e8440653dce5831929921975cf38d5d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
