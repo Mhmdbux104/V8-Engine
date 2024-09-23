@@ -546,7 +546,7 @@ bool ValidateCallbackInfo(const PropertyCallbackInfo<T>& info);
 
 DECLARE_CONTEXTUAL_VARIABLE_WITH_DEFAULT(StackAllocatedCheck, const bool, true);
 
-class ExternalMemoryAccounterBase {
+class V8_EXPORT_PRIVATE ExternalMemoryAccounterBase {
  public:
   ExternalMemoryAccounterBase() = default;
   ~ExternalMemoryAccounterBase();
