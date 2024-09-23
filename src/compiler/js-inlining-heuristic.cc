@@ -246,6 +246,16 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
     candidate.frequency = p.frequency();
   }
 
+  if (OptionalJSFunctionRef function = candidate.functions[0]) {
+    if (OptionalCodeRef code = function->code(broker())) {
+      if (!code->IsOptimized()) {
+        if (OptionalFeedbackVectorRef feedback_vector =
+                function->feedback_vector(broker())) {
+          if (!feedback_vector->tiering_up()) return NoChange();
+        }
+      }
+    }
+  }
   // Don't consider a {candidate} whose frequency is below the
   // threshold, i.e. a call site that is only hit once every N
   // invocations of the caller.
