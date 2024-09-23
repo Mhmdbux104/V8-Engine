@@ -910,8 +910,17 @@ void IncrementalMarking::Step(v8::base::TimeDelta max_duration,
   // marker doesn't rely on correct synchronization but e.g. on black allocation
   // and the on_hold worklist.
 #ifndef V8_ATOMIC_OBJECT_FIELD_WRITES
-  DCHECK(!v8_flags.concurrent_marking);
-  safepoint_scope.emplace(isolate(), SafepointKind::kIsolate);
+  {
+    DCHECK(!v8_flags.concurrent_marking);
+    // DisallowGarbageCollection is active when invoked from an allocation
+    // observer. We can manually overwrite this here because the SafepointScope
+    // ignores local GC requests. The DCHECK also prevents global
+    // safepints/shared GCs from happening here. So no GC will be triggered
+    // here.
+    DCHECK(!isolate()->has_shared_space());
+    AllowGarbageCollection allow_gc;
+    safepoint_scope.emplace(isolate(), SafepointKind::kIsolate);
+  }
 #endif
 
   size_t v8_bytes_processed = 0;
