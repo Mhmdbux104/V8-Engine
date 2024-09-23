@@ -33,6 +33,24 @@
       "message": "Hi Alex, Is there anything else needed in this CL? Thanks!",
       "revId": "033df39291dbf229f2b854f147cf0e2ffc01fc98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe9b79f_df6d87c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-09-23T21:04:06Z",
+      "side": 1,
+      "message": "AFAICT, the android recipe is named `perf/crossbench_android` ([source](crrev.com/c/5757459)), and requires the SDK version as a property.",
+      "parentUuid": "577608f6_9c803445",
+      "revId": "033df39291dbf229f2b854f147cf0e2ffc01fc98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
