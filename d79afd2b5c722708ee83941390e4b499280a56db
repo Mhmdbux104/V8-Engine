@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f8ce433_45554678",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-09-23T18:02:34Z",
+      "side": 1,
+      "message": "This is a fix for the first fuzzer test failure after staging explicit resource management. PTAL. Thanks!",
+      "revId": "d79afd2b5c722708ee83941390e4b499280a56db",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
