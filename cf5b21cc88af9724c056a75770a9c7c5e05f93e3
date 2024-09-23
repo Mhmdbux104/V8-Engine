@@ -22,6 +22,30 @@
       },
       "revId": "cf5b21cc88af9724c056a75770a9c7c5e05f93e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8deb0688_70092057",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7809,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-09-23T07:49:26Z",
+      "side": 1,
+      "message": "There is, we need the same logic as for length to check whether the byteOffset is out of bounds, and to return 0 in that case (see step 5 of https://tc39.es/ecma262/#sec-get-%typedarray%.prototype.byteoffset)",
+      "parentUuid": "d644b0a3_ebd75af1",
+      "range": {
+        "startLine": 7809,
+        "startChar": 2,
+        "endLine": 7809,
+        "endChar": 30
+      },
+      "revId": "cf5b21cc88af9724c056a75770a9c7c5e05f93e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
