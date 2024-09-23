@@ -16,6 +16,23 @@
       "message": "Back merging to M130, please stamp.  \nUpstream revert has already landed: https://crrev.com/c/5877010",
       "revId": "3f7208f5adff4a4a51d192ca9f3645dc2b094b74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "545ff91e_8c16c53d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-23T10:21:00Z",
+      "side": 1,
+      "message": "This doesn\u0027t look like the right merge branch. This is a V8 CL so it must go to a V8 named branch, no?",
+      "revId": "3f7208f5adff4a4a51d192ca9f3645dc2b094b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
