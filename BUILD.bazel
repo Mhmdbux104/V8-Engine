@@ -1272,6 +1272,8 @@ filegroup(
         "src/api/api-macros-undef.h",
         "src/api/api-natives.cc",
         "src/api/api-natives.h",
+        "src/api/api-simd.cc",
+        "src/api/api-simd.h",
         "src/asmjs/asm-js.h",
         "src/ast/ast.cc",
         "src/ast/ast.h",
