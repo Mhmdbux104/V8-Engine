@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc406aa6_2954443a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 43
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-23T17:25:59Z",
+      "side": 1,
+      "message": "ABSweeper",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "fd6dba97e79d138c70e49c917a24b7a4ab42edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7367ae8_0a1fb93f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 43
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-23T17:25:59Z",
+      "side": 1,
+      "message": "Let me add @dinfuehr@chromium.org here as well for another pair of eyes.\n\nThe accounting looks correct. I see that we do all of this to be able to tell how much AB bytes we have live in the young generation",
+      "revId": "fd6dba97e79d138c70e49c917a24b7a4ab42edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5c40d77_dad611c8",
+        "filename": "src/objects/js-array-buffer.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-23T17:25:59Z",
+      "side": 1,
+      "message": "Why? What\u0027s the case this protects? I assume it has to do with changing age during sweeping (?) I cannot see how though because young gen AB sweeping is finished before a Scavenge GC.",
+      "range": {
+        "startLine": 202,
+        "startChar": 5,
+        "endLine": 202,
+        "endChar": 15
+      },
+      "revId": "fd6dba97e79d138c70e49c917a24b7a4ab42edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
