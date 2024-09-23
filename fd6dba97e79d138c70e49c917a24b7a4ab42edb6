@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "931472ad_53059450",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 43
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-09-23T18:15:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc406aa6_2954443a",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 9
+      },
+      "revId": "fd6dba97e79d138c70e49c917a24b7a4ab42edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b7367ae8_0a1fb93f",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 43
@@ -54,6 +78,30 @@
       "writtenOn": "2024-09-23T17:25:59Z",
       "side": 1,
       "message": "Why? What\u0027s the case this protects? I assume it has to do with changing age during sweeping (?) I cannot see how though because young gen AB sweeping is finished before a Scavenge GC.",
+      "range": {
+        "startLine": 202,
+        "startChar": 5,
+        "endLine": 202,
+        "endChar": 15
+      },
+      "revId": "fd6dba97e79d138c70e49c917a24b7a4ab42edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aaf2474_2f3201e8",
+        "filename": "src/objects/js-array-buffer.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-09-23T18:15:55Z",
+      "side": 1,
+      "message": "Added comment.\nWe can call ArrayBufferSweeper::Resize which change `accounting_length`.\nwhile ABSweeper Job runs concurrently, which will move the ABExtension from new to old by calling set_age.\nWe want to avoid:\n-worker thread: SweepingJob::SweepListFull checks accounting_length()\u003d2\n-main thread: ArrayBufferSweeper::Resize, set_accounting_length(5) and checks age()\u003dyoung, to account for adjustment.\n-worker thread: moves the extension from young to old.\n\nAt this point, the main thread thinks it accounted for `accounting_length` in young, but the extension is now in old. However, the worker thread only thinks it moved 2 bytes from young to old.",
+      "parentUuid": "b5c40d77_dad611c8",
       "range": {
         "startLine": 202,
         "startChar": 5,
