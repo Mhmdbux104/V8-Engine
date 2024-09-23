@@ -949,10 +949,37 @@ class ParserBase {
     return false;
   }
 
+  V8_INLINE void CheckAwaitNotInAsyncContext() {
+    if (scanner()->current_token() == Token::kAwait && !is_async_function()) {
+      if (flags().parsing_while_debugging() == ParsingWhileDebugging::kYes) {
+        ReportMessageAt(scanner()->location(),
+                        MessageTemplate::kAwaitNotInDebugEvaluate);
+      } else {
+        ReportMessageAt(scanner()->location(),
+                        MessageTemplate::kAwaitNotInAsyncContext);
+      }
+    }
+  }
+
   void Expect(Token::Value token) {
-    Token::Value next = Next();
+    Token::Value next = peek();
     if (V8_UNLIKELY(next != token)) {
-      ReportUnexpectedToken(next);
+      CheckAwaitNotInAsyncContext();
+      ReportUnexpectedToken(Next());
+    } else {
+      Next();
+    }
+  }
+
+  template <typename... Ts>
+  void Expect(Token::Value token, MessageTemplate message, const Ts&... args) {
+    Token::Value next = peek();
+    if (V8_UNLIKELY(next != token)) {
+      CheckAwaitNotInAsyncContext();
+      Next();
+      ReportMessageAt(scanner()->location(), message, args...);
+    } else {
+      Next();
     }
   }
 
@@ -969,17 +996,7 @@ class ParserBase {
       return;
     }
 
-    if (scanner()->current_token() == Token::kAwait && !is_async_function()) {
-      if (flags().parsing_while_debugging() == ParsingWhileDebugging::kYes) {
-        ReportMessageAt(scanner()->location(),
-                        MessageTemplate::kAwaitNotInDebugEvaluate);
-      } else {
-        ReportMessageAt(scanner()->location(),
-                        MessageTemplate::kAwaitNotInAsyncContext);
-      }
-      return;
-    }
-
+    CheckAwaitNotInAsyncContext();
     ReportUnexpectedToken(Next());
   }
 
@@ -3146,10 +3163,7 @@ void ParserBase<Impl>::ParseArguments(
     return;
   }
 
-  Scanner::Location location = scanner_->location();
-  if (!Check(Token::kRightParen)) {
-    impl()->ReportMessageAt(location, MessageTemplate::kUnterminatedArgList);
-  }
+  Expect(Token::kRightParen, MessageTemplate::kUnterminatedArgList);
 }
 
 template <typename Impl>
