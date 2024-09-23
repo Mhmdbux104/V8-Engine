@@ -56,6 +56,30 @@
       },
       "revId": "0934a21bc41497040c00411262d4633e9377641e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83be9038_6d5e5e42",
+        "filename": "test/unittests/api/smi-tagging-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-23T13:41:05Z",
+      "side": 1,
+      "message": "Thanks, I rephrased the naming in the tests and add this as documentation.\n\nI think the tests essentially test for `SmallSmi` which are 31 bit and `LargeSmi` which are 32 bit.",
+      "parentUuid": "d0b9adc9_fe895651",
+      "range": {
+        "startLine": 62,
+        "startChar": 25,
+        "endLine": 62,
+        "endChar": 41
+      },
+      "revId": "0934a21bc41497040c00411262d4633e9377641e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
