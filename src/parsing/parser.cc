@@ -196,6 +196,8 @@ void Parser::ReportUnexpectedTokenAt(Scanner::Location location,
       ReportMessageAt(location, message, GetIdentifier());
       return;
     case Token::kAwait:
+      message = MessageTemplate::kAwaitNotInAsyncContext;
+      break;
     case Token::kEnum:
       message = MessageTemplate::kUnexpectedReserved;
       break;
