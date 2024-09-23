@@ -257,6 +257,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "689fc80c_cd9dd385",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2024-09-23T18:11:23Z",
+      "side": 1,
+      "message": "I looked into the behavior here a bit more and I ended up just adding Float64RoundToZero. This matches C\u0027s specified behavior for double to int conversion so I don\u0027t think any embedder would be surprised by this. I looked at the double-\u003eint-\u003edouble overflowing implementation as well but it ended up being more complex due to a lack of a change op in this direction that outputs overflow in the first place, and I think given that V8 can perform the truncation itself, making the embedder write a little static_cast incantation to avoid an abort is not worth it.",
+      "parentUuid": "5667fd67_eb4c4e8e",
+      "revId": "5d12aed04cdcbbca225fb20ba42a15ea5559d1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19ddd18a_85b38ade",
         "filename": "src/compiler/turboshaft/graph-builder.cc",
         "patchSetId": 9
