@@ -87,6 +87,24 @@
       "parentUuid": "4d28f91f_7a9f4892",
       "revId": "9a38a7bfedc9bd3ba84d9e55862b284f83b034fc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0db1b2e7_dd2bf574",
+        "filename": "src/compiler/type-cache.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 177,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-09-23T08:15:31Z",
+      "side": 1,
+      "message": "More specificaly https://tc39.es/ecma262/#sec-expanded-years",
+      "parentUuid": "761fc020_33a1aef6",
+      "revId": "9a38a7bfedc9bd3ba84d9e55862b284f83b034fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
