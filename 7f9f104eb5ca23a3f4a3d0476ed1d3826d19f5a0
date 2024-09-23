@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb08c3c1_5ece8a3d",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-23T12:11:48Z",
+      "side": 0,
+      "message": "The signed version was correct but it reads much clearer with the comparisons against limit and I checked that clang generates the same code both versions (when receiving a non-constexpr value).",
+      "range": {
+        "startLine": 163,
+        "startChar": 21,
+        "endLine": 163,
+        "endChar": 32
+      },
+      "revId": "7f9f104eb5ca23a3f4a3d0476ed1d3826d19f5a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
