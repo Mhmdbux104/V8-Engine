@@ -239,6 +239,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5667fd67_eb4c4e8e",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2062,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-09-23T04:00:07Z",
+      "side": 1,
+      "message": "Concretely I meant that the implementation here should be what I mentioned in the [comment below](https://chromium-review.googlesource.com/c/v8/v8/+/5870687/comment/19ddd18a_85b38ade/): First you convert the tagged result here to `int64`, and then you convert the `int64` to `float64`. If you use the `TryTruncateInt64ToFloat64`, you could even add a dcheck to check if the conversion worked. In total this 2 lines more than now.",
+      "parentUuid": "f615faee_edda315c",
+      "revId": "5d12aed04cdcbbca225fb20ba42a15ea5559d1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19ddd18a_85b38ade",
         "filename": "src/compiler/turboshaft/graph-builder.cc",
         "patchSetId": 9
