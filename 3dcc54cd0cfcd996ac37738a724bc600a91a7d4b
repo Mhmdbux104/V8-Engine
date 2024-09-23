@@ -63,6 +63,30 @@
       },
       "revId": "3dcc54cd0cfcd996ac37738a724bc600a91a7d4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aba6522_1b19f27c",
+        "filename": "builders/integration.star",
+        "patchSetId": 6
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-23T05:58:17Z",
+      "side": 1,
+      "message": "Yea, property directly would be an option, so that we really can\u0027t run into this error state. Leaving this up to you... the downside is a bit more boilerplate by yet another property.",
+      "parentUuid": "6374dcf0_09fb9b6c",
+      "range": {
+        "startLine": 208,
+        "startChar": 22,
+        "endLine": 208,
+        "endChar": 42
+      },
+      "revId": "3dcc54cd0cfcd996ac37738a724bc600a91a7d4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
