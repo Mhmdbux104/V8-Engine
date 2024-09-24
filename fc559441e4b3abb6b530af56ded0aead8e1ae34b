@@ -1,0 +1,251 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3a81910_1fa3418b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-24T13:11:03Z",
+      "side": 1,
+      "message": "PTAL. Alex for the implementation details. Matthias only for the main usage of this new feature.\n\nA few review hints below.",
+      "revId": "fc559441e4b3abb6b530af56ded0aead8e1ae34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40721e26_11e7d4ae",
+        "filename": "tools/clusterfuzz/foozzie/testdata/build3/d8.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-24T13:11:03Z",
+      "side": 1,
+      "message": "We grep for this output in the system test cases.",
+      "range": {
+        "startLine": 26,
+        "startChar": 2,
+        "endLine": 26,
+        "endChar": 30
+      },
+      "revId": "fc559441e4b3abb6b530af56ded0aead8e1ae34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e1553fa_350442a8",
+        "filename": "tools/clusterfuzz/foozzie/testdata/fuzz-123.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-24T13:11:03Z",
+      "side": 1,
+      "message": "We configure the generic integration tests with a regexp that matches this.",
+      "range": {
+        "startLine": 9,
+        "startChar": 8,
+        "endLine": 9,
+        "endChar": 23
+      },
+      "revId": "fc559441e4b3abb6b530af56ded0aead8e1ae34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfd63298_1c897e86",
+        "filename": "tools/clusterfuzz/foozzie/testdata/fuzz-wasm-struct-123.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-24T13:11:03Z",
+      "side": 1,
+      "message": "This is used to match in the real system test.",
+      "range": {
+        "startLine": 7,
+        "startChar": 6,
+        "endLine": 7,
+        "endChar": 19
+      },
+      "revId": "fc559441e4b3abb6b530af56ded0aead8e1ae34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28f6dcac_f12446ea",
+        "filename": "tools/clusterfuzz/foozzie/v8_commands.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-24T13:11:03Z",
+      "side": 1,
+      "message": "Calling list.remove repeatedly might actually be slower. This also ensures we don\u0027t mutate the existing list.",
+      "range": {
+        "startLine": 110,
+        "startChar": 9,
+        "endLine": 110,
+        "endChar": 21
+      },
+      "revId": "fc559441e4b3abb6b530af56ded0aead8e1ae34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91b2214e_cc7d47ed",
+        "filename": "tools/clusterfuzz/foozzie/v8_foozzie.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-24T13:11:03Z",
+      "side": 1,
+      "message": "In the config above, default and ignition_turbo are the same. The latter is a rather old name though...",
+      "range": {
+        "startLine": 95,
+        "startChar": 17,
+        "endLine": 95,
+        "endChar": 26
+      },
+      "revId": "fc559441e4b3abb6b530af56ded0aead8e1ae34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff09333_44e4f61a",
+        "filename": "tools/clusterfuzz/foozzie/v8_foozzie.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-24T13:11:03Z",
+      "side": 1,
+      "message": "This just moved up here. Extracted from main.",
+      "range": {
+        "startLine": 383,
+        "startChar": 4,
+        "endLine": 383,
+        "endChar": 28
+      },
+      "revId": "fc559441e4b3abb6b530af56ded0aead8e1ae34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5fef9e_b097ba3b",
+        "filename": "tools/clusterfuzz/foozzie/v8_foozzie.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-24T13:11:03Z",
+      "side": 1,
+      "message": "This makes it possible to unit-test the function with other args.",
+      "range": {
+        "startLine": 574,
+        "startChar": 12,
+        "endLine": 574,
+        "endChar": 22
+      },
+      "revId": "fc559441e4b3abb6b530af56ded0aead8e1ae34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b105f70_88257298",
+        "filename": "tools/clusterfuzz/foozzie/v8_foozzie_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-24T13:11:03Z",
+      "side": 1,
+      "message": "I\u0027ll have a pathlib round over this in a separate CL.",
+      "range": {
+        "startLine": 258,
+        "startChar": 14,
+        "endLine": 258,
+        "endChar": 26
+      },
+      "revId": "fc559441e4b3abb6b530af56ded0aead8e1ae34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64f32323_a825a850",
+        "filename": "tools/clusterfuzz/foozzie/v8_foozzie_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-24T13:11:03Z",
+      "side": 1,
+      "message": "This and the next test case go through various combinations on how to remove the flag when the content has mxtched. Separate test functions only because I needed to patch the configs slightly differently.",
+      "range": {
+        "startLine": 281,
+        "startChar": 2,
+        "endLine": 281,
+        "endChar": 39
+      },
+      "revId": "fc559441e4b3abb6b530af56ded0aead8e1ae34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "898daac6_5a510e49",
+        "filename": "tools/clusterfuzz/foozzie/v8_foozzie_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-24T13:11:03Z",
+      "side": 1,
+      "message": "Extracted from run_foozzie with flexible test name. And new auto-format.",
+      "range": {
+        "startLine": 370,
+        "startChar": 4,
+        "endLine": 370,
+        "endChar": 24
+      },
+      "revId": "fc559441e4b3abb6b530af56ded0aead8e1ae34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

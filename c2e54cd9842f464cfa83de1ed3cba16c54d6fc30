@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c36b0b8c_5ccb0357",
+        "filename": "tools/clusterfuzz/foozzie/v8_foozzie_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-24T13:11:03Z",
+      "side": 0,
+      "message": "This was weird. It seems we only had a case with jitless as second config. Using what\u0027s passed now anyways.",
+      "range": {
+        "startLine": 267,
+        "startChar": 20,
+        "endLine": 267,
+        "endChar": 29
+      },
+      "revId": "c2e54cd9842f464cfa83de1ed3cba16c54d6fc30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
