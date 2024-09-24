@@ -22,6 +22,30 @@
       },
       "revId": "e4ca1be70c35d7340249ffb8874854b8388fae2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f40696d_c75bc4ce",
+        "filename": "test/unittests/heap/heap-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-24T09:52:42Z",
+      "side": 1,
+      "message": "Hey Junliang. Could you check if https://chromium-review.googlesource.com/c/v8/v8/+/5886189 fixes the ppc64 issue?",
+      "parentUuid": "9344c639_a6bce2de",
+      "range": {
+        "startLine": 729,
+        "startChar": 0,
+        "endLine": 729,
+        "endChar": 40
+      },
+      "revId": "e4ca1be70c35d7340249ffb8874854b8388fae2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
