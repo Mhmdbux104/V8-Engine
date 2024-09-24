@@ -3,6 +3,77 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37b6ed57_68deea37",
+        "filename": "src/api/api-simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-24T10:32:20Z",
+      "side": 1,
+      "message": "Horizontal ops are expensive in SIMD, I\u0027d avoid having them in the loop. Instead, you could have vertical summation into a temporary vector and then perform the reduction on this vector outside of the loop. Something along these lines:\n```\n  auto sums \u003d hw::Zero(d);\n  for (; i + N \u003c\u003d length; i +\u003d N) {\n    auto chunk \u003d hn::Load(d, data + i);\n    auto mask \u003d hn::ShiftRight\u003c7\u003e(chunk);\n    sums +\u003d mask;\n  }\n  utf8_length \u003d hn::ReduceSum(d, sums);\n```",
+      "range": {
+        "startLine": 29,
+        "startChar": 23,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c76724d2_2ab81abb",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/api/api-simd.cc",
+              "range": {
+                "startLine": 25,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "  // Define Highway operations\n  const hn::ScalableTag\u003cint32_t\u003e i32;\n  const int N32 \u003d hn::Lanes(i32);\n\n"
+            },
+            {
+              "path": "src/api/api-simd.cc",
+              "range": {
+                "startLine": 26,
+                "startChar": 0,
+                "endLine": 26,
+                "endChar": 0
+              },
+              "replacement": "  auto sum \u003d hn::Zero(i32);\n"
+            },
+            {
+              "path": "src/api/api-simd.cc",
+              "range": {
+                "startLine": 29,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "    sum \u003d hn::Add(sum, hn::ReduceSum(d, mask));\n"
+            },
+            {
+              "path": "src/api/api-simd.cc",
+              "range": {
+                "startLine": 31,
+                "startChar": 0,
+                "endLine": 31,
+                "endChar": 0
+              },
+              "replacement": "  utf8_length +\u003d hn::ReduceSum(i32, sum);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "073f6f9b1b77060cff1320c59bc2ff65e8f522f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "df090896_858317ec",
         "filename": "src/api/api-simd.cc",
         "patchSetId": 6
@@ -14,6 +85,30 @@
       "writtenOn": "2024-09-24T09:19:15Z",
       "side": 1,
       "message": "I\u0027m new to Highway, so I have some questions.\n\nYou are not including foreach_target.h, so I\u0027m not sure how you are getting multiple versions of the function generated.  If only one version is generating, do you benefit from dynamic dispatch, or should you be using static dispatch?",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "073f6f9b1b77060cff1320c59bc2ff65e8f522f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ce218b_6eb4bfb8",
+        "filename": "src/api/api-simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-24T10:32:20Z",
+      "side": 1,
+      "message": "+1, STATIC_DISPATCH could be used here instead. Note that DYNAMIC_DISPATCH also comes with runtime penalty.",
+      "parentUuid": "df090896_858317ec",
       "range": {
         "startLine": 48,
         "startChar": 9,

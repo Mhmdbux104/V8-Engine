@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37dc2ae5_434276a2",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5916,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-24T10:32:20Z",
+      "side": 0,
+      "message": "Are you sure that the loop is not auto-vectorized by the compiler? godbolt suggests that it actually is: https://godbolt.org/z/jjMq3zh14. Please note that you also introduce runtime penalty due to the call, which may be visible on non-PGO bots.",
+      "range": {
+        "startLine": 5914,
+        "startChar": 0,
+        "endLine": 5916,
+        "endChar": 5
+      },
+      "revId": "9ac6c0740ede00998589ab0155b74d045af74a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
