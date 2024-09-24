@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df090896_858317ec",
+        "filename": "src/api/api-simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2024-09-24T09:19:15Z",
+      "side": 1,
+      "message": "I\u0027m new to Highway, so I have some questions.\n\nYou are not including foreach_target.h, so I\u0027m not sure how you are getting multiple versions of the function generated.  If only one version is generating, do you benefit from dynamic dispatch, or should you be using static dispatch?",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "073f6f9b1b77060cff1320c59bc2ff65e8f522f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
