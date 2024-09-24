@@ -536,6 +536,7 @@ class ConcurrentThread final : public ParkingThread {
   void Run() override {
     IsolateWrapper isolate_wrapper(kNoCounters);
     i_client_isolate_ = isolate_wrapper.i_isolate();
+    v8::Isolate::Scope isolate_scope(client_isolate());
 
     // Allocate the state on the stack, so that handles, direct handles or raw
     // pointers are stack-allocated.

@@ -20,8 +20,10 @@ class HeapObjectLayout;
 V8_INLINE PtrComprCageBase GetPtrComprCageBase(Tagged<HeapObject> object);
 
 V8_INLINE Heap* GetHeapFromWritableObject(Tagged<HeapObject> object);
-
 V8_INLINE Isolate* GetIsolateFromWritableObject(Tagged<HeapObject> object);
+
+V8_INLINE Heap* GetOwnerHeapFromWritableObject(Tagged<HeapObject> object);
+V8_INLINE Isolate* GetOwnerIsolateFromWritableObject(Tagged<HeapObject> object);
 
 // Support `*this` for HeapObjectLayout subclasses.
 // TODO(leszeks): Change the NEVER_READ_ONLY_SPACE_IMPL macro to pass `this`

@@ -423,7 +423,7 @@ bool String::MakeExternal(v8::String::ExternalStringResource* resource) {
   // Read-only strings cannot be made external, since that would mutate the
   // string.
   if (HeapLayout::InReadOnlySpace(this)) return false;
-  Isolate* isolate = GetIsolateFromWritableObject(this);
+  Isolate* isolate = GetOwnerIsolateFromWritableObject(this);
   if (IsShared()) {
     DCHECK(isolate->is_shared_space_isolate());
     return MarkForExternalizationDuringGC(isolate, resource);
@@ -514,7 +514,7 @@ bool String::MakeExternal(v8::String::ExternalOneByteStringResource* resource) {
   // Read-only strings cannot be made external, since that would mutate the
   // string.
   if (HeapLayout::InReadOnlySpace(this)) return false;
-  Isolate* isolate = GetIsolateFromWritableObject(this);
+  Isolate* isolate = GetOwnerIsolateFromWritableObject(this);
   if (IsShared()) {
     DCHECK(isolate->is_shared_space_isolate());
     return MarkForExternalizationDuringGC(isolate, resource);

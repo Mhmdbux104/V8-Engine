@@ -68,7 +68,7 @@ void FreeSpace::SetNext(const WritableFreeSpace& writable_free_space,
 }
 
 bool FreeSpace::IsValid() const {
-  Heap* heap = GetHeapFromWritableObject(*this);
+  Heap* heap = GetOwnerHeapFromWritableObject(*this);
   Tagged<Object> free_space_map =
       Isolate::FromHeap(heap)->root(RootIndex::kFreeSpaceMap);
   CHECK(!heap->deserialization_complete() ||

@@ -297,6 +297,7 @@ class ConcurrentStringThreadBase : public ParkingThread {
     IsolateWrapper isolate_wrapper(test_->NewClientIsolate());
     i_isolate = reinterpret_cast<Isolate*>(isolate_wrapper.isolate);
 
+    isolate_wrapper.isolate->Enter();
     Setup();
 
     sema_ready_->Signal();
@@ -313,6 +314,7 @@ class ConcurrentStringThreadBase : public ParkingThread {
 
     sema_execute_complete_->Signal();
 
+    isolate_wrapper.isolate->Exit();
     Teardown();
 
     i_isolate = nullptr;
@@ -2035,6 +2037,7 @@ class WorkerIsolateThread : public v8::base::Thread {
 
   void Run() override {
     v8::Isolate* client = test_->NewClientIsolate();
+    client->Enter();
     Isolate* i_client = reinterpret_cast<Isolate*>(client);
     Factory* factory = i_client->factory();
 
@@ -2059,6 +2062,7 @@ class WorkerIsolateThread : public v8::base::Thread {
     }
 
     CHECK(gh_shared_string.IsEmpty());
+    client->Exit();
     client->Dispose();
 
     V8::GetCurrentPlatform()

@@ -211,7 +211,7 @@ void StringForwardingTable::Record::DisposeUnusedExternalResource(
     Tagged<String> original) {
 #ifdef DEBUG
   Tagged<String> stored_original =
-      original_string(GetIsolateFromWritableObject(original));
+      original_string(GetOwnerIsolateFromWritableObject(original));
   if (IsThinString(stored_original)) {
     stored_original = Cast<ThinString>(stored_original)->actual();
   }

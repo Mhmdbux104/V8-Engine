@@ -17,6 +17,7 @@
 #include "src/execution/execution.h"
 #include "src/execution/frames-inl.h"
 #include "src/execution/isolate-inl.h"
+#include "src/execution/isolate-utils.h"
 #include "src/execution/isolate.h"
 #include "src/execution/protectors-inl.h"
 #include "src/execution/tiering-manager.h"
@@ -2527,8 +2528,9 @@ void KeyedStoreIC::StoreElementPolymorphicHandlers(
 namespace {
 
 bool MayHaveTypedArrayInPrototypeChain(DirectHandle<JSObject> object) {
-  for (PrototypeIterator iter(object->GetIsolate(), *object); !iter.IsAtEnd();
-       iter.Advance()) {
+  for (PrototypeIterator iter(GetOwnerIsolateFromWritableObject(*object),
+                              *object);
+       !iter.IsAtEnd(); iter.Advance()) {
     // Be conservative, don't walk into proxies.
     if (IsJSProxy(iter.GetCurrent())) return true;
     if (IsJSTypedArray(iter.GetCurrent())) return true;
