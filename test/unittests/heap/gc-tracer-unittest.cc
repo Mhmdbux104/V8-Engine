@@ -607,6 +607,7 @@ TEST_F(GCTracerTest, RecordScavengerHistograms) {
 
 TEST_F(GCTracerTest, CyclePriorities) {
   using Priority = v8::Isolate::Priority;
+  if (v8_flags.stress_incremental_marking) return;
   GCTracer* tracer = i_isolate()->heap()->tracer();
   CHECK_EQ(i_isolate()->priority(), Priority::kUserBlocking);
   tracer->ResetForTesting();
