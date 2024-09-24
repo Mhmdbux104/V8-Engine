@@ -46,6 +46,30 @@
       },
       "revId": "9ac6c0740ede00998589ab0155b74d045af74a5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f39177e_87dde22a",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5916,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2024-09-24T19:36:37Z",
+      "side": 0,
+      "message": "I ran the benchmarks with Debug build, on Release build, it gives me the following result:\n\n```\n------------------------------------------------------------\nBenchmark                  Time             CPU   Iterations\n------------------------------------------------------------\nAutoVectorization       7.52 ns         7.51 ns     93238851\nArmNEON                 5.40 ns         5.39 ns    129471387\n```",
+      "parentUuid": "8b9b6237_26200c88",
+      "range": {
+        "startLine": 5914,
+        "startChar": 0,
+        "endLine": 5916,
+        "endChar": 5
+      },
+      "revId": "9ac6c0740ede00998589ab0155b74d045af74a5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
