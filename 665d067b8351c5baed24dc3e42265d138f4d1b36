@@ -90,6 +90,24 @@
       "message": "Unrelated to your CL but how do we end up here without the flag given that in the pipeline we do `if (v8_flags.wasm_inlining \u0026\u0026 !is_asm_js) { pipeline.Run\u003cWasmInliningPhase\u003e(...); ... }`?\n\nBut it\u0027s turbofan, so best is probably to not do anything and wait for the code to get removed.",
       "revId": "665d067b8351c5baed24dc3e42265d138f4d1b36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b4f342a_3cd2287f",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-24T09:37:41Z",
+      "side": 1,
+      "message": "Right, the `return 0` case was probably a dead code path, since the `WasmInliningPhase` (and thus `WasmInliner::ReduceCall` and thus `WasmInliner::GetCallCount`) exactly then not run when this path could have been reached (the condition to disable the `WasmInliningPhase` was exactly the negation of the condition here). We also didn\u0027t have coverage for it, see https://storage.googleapis.com/chromium-v8/coverage/ci/linux64_dbg/b3fadad7389fe6e33b05621787ff533d6a032519/coverage/b/s/w/ir/cache/builder/v8/src/compiler/wasm-inlining.cc.html.\n\nI would keep it as-is, and hope we can finally remove this Turbofan code at the not-so-distant future.",
+      "parentUuid": "7c21218b_aca48b48",
+      "revId": "665d067b8351c5baed24dc3e42265d138f4d1b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
