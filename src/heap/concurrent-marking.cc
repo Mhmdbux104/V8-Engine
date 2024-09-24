@@ -317,7 +317,7 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
           break;
         }
         DCHECK(!HeapLayout::InReadOnlySpace(object));
-        DCHECK_EQ(GetIsolateFromWritableObject(object), isolate);
+        DCHECK_EQ(GetOwnerIsolateFromWritableObject(object), isolate);
         objects_processed++;
 
         Address new_space_top = kNullAddress;

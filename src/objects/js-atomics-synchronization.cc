@@ -7,6 +7,7 @@
 #include "src/base/macros.h"
 #include "src/base/platform/yield-processor.h"
 #include "src/execution/isolate-inl.h"
+#include "src/execution/isolate-utils.h"
 #include "src/objects/js-atomics-synchronization-inl.h"
 #include "src/objects/js-promise-inl.h"
 #include "src/objects/waiter-queue-node.h"
@@ -1124,7 +1125,7 @@ void JSAtomicsCondition::CleanupMatchingAsyncWaiters(Isolate* isolate,
   WaiterQueueLockGuard waiter_queue_lock_guard(state, current_state);
 
   WaiterQueueNode* waiter_head =
-      cv->DestructivelyGetWaiterQueueHead(cv->GetIsolate());
+      cv->DestructivelyGetWaiterQueueHead(isolate->shared_space_isolate());
   if (waiter_head) {
     WaiterQueueNode::DequeueAllMatchingForAsyncCleanup(&waiter_head, matcher);
   }
