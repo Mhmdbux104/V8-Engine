@@ -231,7 +231,8 @@ class RegExpResultsCache final : public AllStatic {
                     ResultsCacheType type);
   static void Clear(Tagged<FixedArray> cache);
 
-  static constexpr int kRegExpResultsCacheSize = 0x100;
+  static constexpr int kRegExpResultsCacheSize = 32;
+  static_assert(base::bits::IsPowerOfTwo(kRegExpResultsCacheSize));
 
  private:
   static constexpr int kStringOffset = 0;
@@ -239,6 +240,7 @@ class RegExpResultsCache final : public AllStatic {
   static constexpr int kArrayOffset = 2;
   static constexpr int kLastMatchOffset = 3;
   static constexpr int kArrayEntriesPerCacheEntry = 4;
+  static_assert(base::bits::IsPowerOfTwo(kArrayEntriesPerCacheEntry));
 };
 
 }  // namespace internal
