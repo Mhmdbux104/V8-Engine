@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "944cff95_213e2500",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-24T13:27:47Z",
+      "side": 0,
+      "message": "Removed completely as it does less than an experimental builder we already have.",
+      "range": {
+        "startLine": 150,
+        "startChar": 4,
+        "endLine": 150,
+        "endChar": 28
+      },
+      "revId": "b8d74a593359e6b3c4ec7618c9cb5929bfb0bb8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fef9d1f3_df1ee9ca",
+        "filename": "builders/multibranch/main.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-24T13:27:47Z",
+      "side": 0,
+      "message": "removed completely already as it\u0027s not working anyways.",
+      "range": {
+        "startLine": 247,
+        "startChar": 4,
+        "endLine": 247,
+        "endChar": 28
+      },
+      "revId": "b8d74a593359e6b3c4ec7618c9cb5929bfb0bb8a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

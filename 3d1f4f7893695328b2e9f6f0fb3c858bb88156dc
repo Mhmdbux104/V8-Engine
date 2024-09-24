@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6d86124_6f8d734c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-24T13:27:47Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "3d1f4f7893695328b2e9f6f0fb3c858bb88156dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99ba593e_2f7a862a",
+        "filename": "builders/experiments.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-24T13:27:47Z",
+      "side": 1,
+      "message": "moved from main.",
+      "range": {
+        "startLine": 217,
+        "startChar": 4,
+        "endLine": 217,
+        "endChar": 27
+      },
+      "revId": "3d1f4f7893695328b2e9f6f0fb3c858bb88156dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
