@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df2740e6_4b200186",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T11:59:18Z",
+      "side": 1,
+      "message": "LGTM with comments. I\u0027m not fully sold on the \"let\u0027s make this more generic instead of the `ReducerList` specific parts\" because the generic stuff is very hard to read, so I wouldn\u0027t say that I understood all these implementations to a degree where I\u0027d feel comfortable to say \"this does exactly what it should\".",
+      "revId": "ae916ff61c8704e298bae031e42ca2b01e3137e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60b42dd_26bb7afd",
+        "filename": "src/base/template-meta-programming/common.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T11:59:18Z",
+      "side": 1,
+      "message": "What do we need this for, can\u0027t we just use `std::is_same_v`?",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 50
+      },
+      "revId": "ae916ff61c8704e298bae031e42ca2b01e3137e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c3d1a0f_c391c433",
+        "filename": "src/base/template-meta-programming/list.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T11:59:18Z",
+      "side": 1,
+      "message": "Is this going to be used with the `equal` from above? Is there any need to make this part of the template, i.e. do we have different comparison operations here?",
+      "range": {
+        "startLine": 93,
+        "startChar": 25,
+        "endLine": 93,
+        "endChar": 68
+      },
+      "revId": "ae916ff61c8704e298bae031e42ca2b01e3137e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
