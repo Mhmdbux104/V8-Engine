@@ -148,7 +148,8 @@ inline std::ostream& operator<<(std::ostream& oss, TypeInModule type) {
              << reinterpret_cast<intptr_t>(type.module);
 }
 
-// Returns {kWasmBottom} if the union of {type1} and {type2} is not defined.
+// Returns the common ancestor of {type1} and {type2}. Returns kTop if they
+// don't have a common ancestor.
 V8_EXPORT_PRIVATE TypeInModule Union(ValueType type1, ValueType type2,
                                      const WasmModule* module1,
                                      const WasmModule* module2);
