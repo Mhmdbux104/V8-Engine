@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8b87ba6_c2d1f649",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-24T09:32:43Z",
+      "side": 1,
+      "message": "The goal of this CL is to make the composition of the assembler stack more understandable (I struggled badly to read through all those specialization in assembler.h, conditionally inserting additional reducers in specific places). I think this is now much more readable, but having a pretty straightforward logic in `ReducerStack` by using established meta programming stuff we mostly had lying around anyway.\n\nI had to reorganize a few TMP things, in particular:\n- Renamed `template-meta-programming/algorith.h` to `common.h`.\n- Kept only basic stuff in `common.h` and moved everything list specific (which is almost everything) into `list.h`.\n- `list1\u003c\u003e` (and the functionality for that) is basically a renaming/generalization of what `reducer_list\u003c\u003e` used to be, but integrated into the more generic framework of the type lists.\n\nPTAL, thanks",
+      "revId": "365c3a9c8dc4a31204197e4b844c1cc8257a57e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
