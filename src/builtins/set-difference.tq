@@ -87,7 +87,7 @@ transitioning javascript builtin SetPrototypeDifference(
     // 6. If thisSize ≤ otherRec.[[Size]], then
     if (Convert<Number>(thisSize) <= otherRec.size) {
       // a. Let index be 0.
-      let thisIter = collections::NewOrderedHashSetIterator(table.GetTable());
+      let thisIter = collections::NewOrderedHashSetIterator(resultSetData);
 
       // b. Repeat, while index < thisSize,
       while (true) {
