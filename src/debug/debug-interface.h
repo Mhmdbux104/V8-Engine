@@ -315,6 +315,7 @@ class DebugDelegate {
       const debug::BreakpointId instrumentationId) {
     return ActionAfterInstrumentation::kPauseIfBreakpointsHit;
   }
+  virtual void StackTraceCaptured(v8::Local<v8::StackTrace> stack_trace) {}
   virtual void ExceptionThrown(v8::Local<v8::Context> paused_context,
                                v8::Local<v8::Value> exception,
                                v8::Local<v8::Value> promise, bool is_uncaught,
