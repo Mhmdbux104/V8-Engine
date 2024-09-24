@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7389c43c_0d512a64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-09-24T10:48:40Z",
+      "side": 1,
+      "message": "lgtm, nice!",
+      "revId": "f8ec418053af1cf35896ec55abd40190a1bd7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71be005b_fde9b330",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-09-24T10:48:40Z",
+      "side": 1,
+      "message": "left-over?",
+      "range": {
+        "startLine": 318,
+        "startChar": 2,
+        "endLine": 318,
+        "endChar": 75
+      },
+      "revId": "f8ec418053af1cf35896ec55abd40190a1bd7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11e7fea7_ad006f65",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-09-24T10:48:40Z",
+      "side": 1,
+      "message": "It\u0027s somewhat unintuitive that a function called `GetDetailedStackTraceFromCallSiteInfos` has a side-effect. Wdyt about pushing it up the call stack into `CaptureAndSetErrorStack`? Then both Capture* methods emit the event.",
+      "range": {
+        "startLine": 1392,
+        "startChar": 2,
+        "endLine": 1392,
+        "endChar": 45
+      },
+      "revId": "f8ec418053af1cf35896ec55abd40190a1bd7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d5a0fd8_9fa89b8a",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-09-24T10:48:40Z",
+      "side": 1,
+      "message": "We should also clean up the signature of the factory method here. The second argument is typed as as union of either the limit or stack frame infos.",
+      "range": {
+        "startLine": 1456,
+        "startChar": 29,
+        "endLine": 1456,
+        "endChar": 46
+      },
+      "revId": "f8ec418053af1cf35896ec55abd40190a1bd7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7471b6d1_0545163f",
+        "filename": "src/inspector/v8-debugger.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-09-24T10:48:40Z",
+      "side": 1,
+      "message": "q: Why the `deque` + `pair` over `unordered_map`?",
+      "range": {
+        "startLine": 298,
+        "startChar": 37,
+        "endLine": 298,
+        "endChar": 57
+      },
+      "revId": "f8ec418053af1cf35896ec55abd40190a1bd7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
