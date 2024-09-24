@@ -52,6 +52,256 @@
       "parentUuid": "a11fb10a_24b45f52",
       "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a910548_9bf6c410",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-24T11:24:01Z",
+      "side": 1,
+      "message": "Overall this LGTM, but I have some minor clarification questions (still learning about our type system and related APIs) and optional nits. What gives me some confidence here is the `UNREACHABLE` cases you added, so we should quickly trip over wrong uses of `kTop`. What worries me a bit are places where we inadvertently handle `kTop` because it\u0027s hidden in a `default` case or \"convenience\" functions such as `Primitive` (see comment below).",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fce4619_df541221",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7255,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-24T11:24:01Z",
+      "side": 1,
+      "message": "There are no UNREACHABLE cases in this sub-switch (unlike in the `case wasm::kRef` above). Should this be added for kTop and kBottom? (if only for consistency with the above)",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8060dd41_55fd87f9",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-24T11:24:01Z",
+      "side": 1,
+      "message": "analogous to the `Store` below, could we avoid `default` and make the cases explicit instead?",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b84e220_e9bde864",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-24T11:24:01Z",
+      "side": 1,
+      "message": "Could you add a comment referring to the tracking bug (and make sure that links to your design doc) and give a one sentence intuition why this is needed/useful and what the difference to kBottom is? My very rough draft (to be shortened):\n```\nThis value is an internal type (not part of the official Wasm spec) that is the\ncommon supertype across all types from different type hierarchies. It should never\nappear in validated Wasm programs, but is useful to signify that we don\u0027t have any\ninformation about a particular value and to prevent bugs in our typed\noptimizations, see crbug.com/XXX. It doesn\u0027t make sense to generate code for\neither kTop or kBottom values, but there are differences between the two: kTop is\nthe neutral element wrt. to intersection (whereas kBottom is for union), and\nkBottom is indicating unreachable code, which might be used for subsequent\noptimizations, e.g., DCE, whereas kTop indicates a bug in our optimizations (if we\nattempt to generate code for it).\n```\n(Not 100% sure about the last sentence?)",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76393f20_13b00345",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-24T11:24:01Z",
+      "side": 1,
+      "message": "is kTop a \"valid\" type, i.e., should this be `kind \u003c\u003d kTop`? What does \"valid\" mean here exactly? Possibly rename the function or add a comment. Is it \"can generate code for\"? Is it \"part of the Wasm spec\"?",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a83851d3_f56c56eb",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-24T11:24:01Z",
+      "side": 1,
+      "message": "I am a bit surprised that `kBottom` and `kTop` are allowed as `Primitive`. Also my lack of background knowledge here shows: what\u0027s the difference between a primitive and a value type? I feel value type has a well-known and specified meaning, primitive not so much. Can we get rid of this concept? In other words, can we change this to `Value(ValueKind kind)` and `DCHECK_NE(kind, kTop); DCHECK_NE(kind, kBottom)` and then adapt the callers?\n\nMore generally, I think this is an example of a dangerous API, because it\u0027s prone to misuse/misunderstanding: Primitive seems to be Value type + bottom + top, but the latter two are clearly \"special\" concepts, so we should make them \"stand out\" more (even if it\u0027s slightly inconvenient at the caller side).",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9d1dfe0_551988ae",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-24T11:24:01Z",
+      "side": 1,
+      "message": "Could we unify the DCHECKs above and this switch by instead having just\n```\ncase kTop:\ncase kBottom:\n  UNREACHABLE():\ncase kRtt:\n  return kVoidCode; // or is this UNREACHABLE() as well?\n```",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2bc8ee7c_e498019d",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-24T11:24:01Z",
+      "side": 1,
+      "message": "Totally optional nit: You could add comments with the mathematical property that is being asserted, here: `// Idempotency.`",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e6ec15b_2de63cef",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-24T11:24:01Z",
+      "side": 1,
+      "message": "and here we could extend + document:\n```\n// Neutral elements: kWasmTop wrt. intersection, kWasmBottom wrt. union.\nINTERSECTION(type, kWasmTop, type);\nUNION(type, kWasmBottom, type);\n// Absorbing element: kWasmTop wrt. union, kWasmBottom wrt. intersection.\nINTERSECTION(type, kWasmBottom, kWasmBottom);\nUNION(type, kWasmTop, kWasmTop);\n```",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c05b3dc4_837c01c0",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-24T11:24:01Z",
+      "side": 1,
+      "message": "This is testing it for even more types than my proposition of adding generic neutral/absorbing element asserts above. So maybe just remove my proposition above and add the comments `// Neutral elements: kWasmTop for ...` and `// Absorbing elements: ...` here.",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53cd9ff6_86e9e09a",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-24T11:24:01Z",
+      "side": 1,
+      "message": "Ah, idempotency is already covered here, so maybe you can remove it above.",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02dec98e_3a0d4bff",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-24T11:24:01Z",
+      "side": 1,
+      "message": "Is it correct to use the overload here that takes only one `WasmModule*`? More generally asked: Can there ever be a problem when I accidentally call this overload instead of specifying both modules explicitly? If yes, is this a \"dangerous API\" and we should remove it? Or can we somehow DCHECK in this overload that we only ever call it with one type that is \"globally\" defined (i.e., not a user-defined type where the module plays a role)?",
+      "range": {
+        "startLine": 732,
+        "startChar": 10,
+        "endLine": 732,
+        "endChar": 21
+      },
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12d9fbdc_0b894b25",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-24T11:24:01Z",
+      "side": 1,
+      "message": "Even in terms of implementation, one could simply define/implement `IsSubtypeOf` in terms of `Union` or `Intersection`, namely `IsSubtypeOf(a, b) \u003d (Union(a, b) \u003d\u003d b)` or `IsSubtypeOf(a, b) \u003d (Intersection(a, b) \u003d\u003d a)`, see https://en.wikipedia.org/wiki/Lattice_(order)#Connection_between_the_two_definitions\n\nCould this be a way to simplify the implementation and make sure it\u0027s correct by construction?\n\nIf we cannot implement `IsSubtypeOf` in terms of `Union`/`Intersection`, could we add this as a generic oracle here, i.e., add tests for `IsSubtypeOf(a, b) \u003d\u003d (Union(a, b) \u003d\u003d b) \u003d\u003d (Intersection(a, b) \u003d\u003d a)`?",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b0f23a2_c386910d",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-24T11:24:01Z",
+      "side": 1,
+      "message": "Please fix the comment on `Union()` in `wasm-subtyping.h:152`, it currently says `Returns {kWasmBottom} if the union of {type1} and {type2} is not defined`",
+      "range": {
+        "startLine": 737,
+        "startChar": 30,
+        "endLine": 737,
+        "endChar": 35
+      },
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
