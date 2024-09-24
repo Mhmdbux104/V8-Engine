@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfdf0a6f_dce68271",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-09-24T15:36:10Z",
+      "side": 1,
+      "message": "The blink_rel failure seems unrelated; but the CHECK was a bit too aggressive: we\u0027d run into it even after catching the error, so guard it with `if (ok())`.\n\nTrying to land again...",
+      "revId": "1f5cd8dd74a9286b12b0030d211c52e01ba96994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
