@@ -7,6 +7,8 @@
 
 #include <memory>
 
+#include "include/v8config.h"
+#include "src/api/api.h"
 #include "src/base/logging.h"
 #include "src/base/platform/mutex.h"
 #include "src/heap/sweeper.h"
@@ -30,7 +32,7 @@ struct ArrayBufferList final {
   size_t ApproximateBytes() const { return bytes_; }
   size_t BytesSlow() const;
 
-  void Append(ArrayBufferExtension* extension);
+  size_t Append(ArrayBufferExtension* extension);
   void Append(ArrayBufferList& list);
 
   V8_EXPORT_PRIVATE bool ContainsSlow(ArrayBufferExtension* extension) const;
@@ -63,6 +65,8 @@ class ArrayBufferSweeper final {
 
   // Track the given ArrayBufferExtension for the given JSArrayBuffer.
   void Append(Tagged<JSArrayBuffer> object, ArrayBufferExtension* extension);
+
+  void Resize(ArrayBufferExtension* extension, int64_t delta);
 
   // Detaches an ArrayBufferExtension.
   void Detach(ArrayBufferExtension* extension);
@@ -104,6 +108,7 @@ class ArrayBufferSweeper final {
   std::unique_ptr<SweepingState> state_;
   ArrayBufferList young_{ArrayBufferList::Age::kYoung};
   ArrayBufferList old_{ArrayBufferList::Age::kOld};
+  V8_NO_UNIQUE_ADDRESS ExternalMemoryAccounterBase external_memory_accounter_;
 };
 
 }  // namespace internal
