@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94eea9ad_39f762ef",
+        "filename": "src/api/api.h",
+        "patchSetId": 46
+      },
+      "lineNbr": 562,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-09-24T17:15:57Z",
+      "side": 1,
+      "message": "N/A as it\u0027s no longer const (see below).",
+      "parentUuid": "5ce8d2a6_fd2df3fe",
+      "range": {
+        "startLine": 562,
+        "startChar": 47,
+        "endLine": 562,
+        "endChar": 52
+      },
+      "revId": "096f155bca36fcedad272f568c269fa0bb5421af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f7e74988_62e36984",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-09-24T14:20:34Z",
       "side": 1,
       "message": "What\u0027s the case that forced this to be `mutable`? I see that we could previously adjust the memory from const methods whcih wouldn\u0027t work now.",
+      "range": {
+        "startLine": 566,
+        "startChar": 2,
+        "endLine": 566,
+        "endChar": 9
+      },
+      "revId": "096f155bca36fcedad272f568c269fa0bb5421af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2334222d_a17cce13",
+        "filename": "src/api/api.h",
+        "patchSetId": 46
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-09-24T17:15:57Z",
+      "side": 1,
+      "message": "That case showed up on BackingStore but it\u0027s no longer relevant, so I removed the mutable.",
+      "parentUuid": "f7e74988_62e36984",
       "range": {
         "startLine": 566,
         "startChar": 2,

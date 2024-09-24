@@ -134,6 +134,30 @@
       },
       "revId": "fd6dba97e79d138c70e49c917a24b7a4ab42edb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4479b9d0_f5449e9f",
+        "filename": "src/objects/js-array-buffer.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-09-24T17:15:57Z",
+      "side": 1,
+      "message": "Discussed offline, CAS would work as another way to resolve the race, but I believe would result in larger more complex code.\nMeanwhile, bytes_adjustment is a bit confusing; I refactored to remove 2 variables and have a single source of truth for where bytes go.\n\nOne thing to note: during sweeping, we don\u0027t really know if an ABExtension being resized is on the mutator of sweeper; trying to track it in the right ArrayBufferList would be harder, and choosing to update a single (possibly wrong) ArrayBufferList to update can result in negative size (when shrinking). Instead, we account for the delta in adjustment for simplicity, to be applied when Sweeping ends; but this doesn\u0027t have much to do with resolving the race I mentioned above.",
+      "parentUuid": "868fbb90_7e389429",
+      "range": {
+        "startLine": 202,
+        "startChar": 5,
+        "endLine": 202,
+        "endChar": 15
+      },
+      "revId": "fd6dba97e79d138c70e49c917a24b7a4ab42edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
