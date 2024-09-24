@@ -16,6 +16,7 @@
 #include "src/codegen/register-configuration.h"
 #include "src/compiler/access-builder.h"
 #include "src/compiler/wasm-compiler.h"
+#include "src/deoptimizer/deoptimizer.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
 #include "src/objects/contexts.h"
@@ -8756,9 +8757,21 @@ class LiftoffCompiler {
   void StoreFrameDescriptionForDeopt(FullDecoder* decoder) {
     DCHECK(v8_flags.wasm_deopt);
     DCHECK(!frame_description_);
+
+#ifdef V8_ENABLE_CET_SHADOW_STACK
+    Label real_deopt_point;
+    __ emit_jump(&real_deopt_point);
+    auto adapt_shadow_stack_pc_offset = __ pc_offset();
+    __ CallBuiltin(Builtin::kAdaptShadowStackForDeopt);
+    __ bind(&real_deopt_point);
+#endif  // V8_ENABLE_CET_SHADOW_STACK
+
     frame_description_ = std::make_unique<LiftoffFrameDescriptionForDeopt>(
         LiftoffFrameDescriptionForDeopt{
             decoder->pc_offset(), static_cast<uint32_t>(__ pc_offset()),
+#ifdef V8_ENABLE_CET_SHADOW_STACK
+            static_cast<uint32_t>(adapt_shadow_stack_pc_offset),
+#endif  // V8_ENABLE_CET_SHADOW_STACK
             std::vector<LiftoffVarState>(__ cache_state()->stack_state.begin(),
                                          __ cache_state()->stack_state.end()),
             __ cache_state()->cached_instance_data});
