@@ -110,6 +110,30 @@
       },
       "revId": "fd6dba97e79d138c70e49c917a24b7a4ab42edb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "868fbb90_7e389429",
+        "filename": "src/objects/js-array-buffer.h",
+        "patchSetId": 43
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-24T14:20:34Z",
+      "side": 1,
+      "message": "If we have consistent (age+size) we should be able to resize while sweeping is running using CAS with retries, no?",
+      "parentUuid": "3aaf2474_2f3201e8",
+      "range": {
+        "startLine": 202,
+        "startChar": 5,
+        "endLine": 202,
+        "endChar": 15
+      },
+      "revId": "fd6dba97e79d138c70e49c917a24b7a4ab42edb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
