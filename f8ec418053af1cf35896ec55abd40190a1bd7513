@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3b5dd57_65aca388",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2024-09-24T13:02:07Z",
+      "side": 1,
+      "message": "Yes, good catch!",
+      "parentUuid": "71be005b_fde9b330",
+      "range": {
+        "startLine": 318,
+        "startChar": 2,
+        "endLine": 318,
+        "endChar": 75
+      },
+      "revId": "f8ec418053af1cf35896ec55abd40190a1bd7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11e7fea7_ad006f65",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-09-24T10:48:40Z",
       "side": 1,
       "message": "It\u0027s somewhat unintuitive that a function called `GetDetailedStackTraceFromCallSiteInfos` has a side-effect. Wdyt about pushing it up the call stack into `CaptureAndSetErrorStack`? Then both Capture* methods emit the event.",
+      "range": {
+        "startLine": 1392,
+        "startChar": 2,
+        "endLine": 1392,
+        "endChar": 45
+      },
+      "revId": "f8ec418053af1cf35896ec55abd40190a1bd7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "509faf1d_b3a95903",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1392,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2024-09-24T13:02:07Z",
+      "side": 1,
+      "message": "There are other call sites for `Isolate::CaptureDetailedStackTrace()`, so that needs to keep the `OnStackTraceCaptured()`. But I can move the call out of `GetDetailedStackTraceFromCallSiteInfos()` at least.",
+      "parentUuid": "11e7fea7_ad006f65",
       "range": {
         "startLine": 1392,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1f8fd72_3faa56d6",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1456,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2024-09-24T13:02:07Z",
+      "side": 1,
+      "message": "Not sure what you mean, the signature is saying `DirectHandle\u003cStackTraceInfo\u003e` for the second argument.",
+      "parentUuid": "7d5a0fd8_9fa89b8a",
+      "range": {
+        "startLine": 1456,
+        "startChar": 29,
+        "endLine": 1456,
+        "endChar": 46
+      },
+      "revId": "f8ec418053af1cf35896ec55abd40190a1bd7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7471b6d1_0545163f",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-09-24T10:48:40Z",
       "side": 1,
       "message": "q: Why the `deque` + `pair` over `unordered_map`?",
+      "range": {
+        "startLine": 298,
+        "startChar": 37,
+        "endLine": 298,
+        "endChar": 57
+      },
+      "revId": "f8ec418053af1cf35896ec55abd40190a1bd7513",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a850135d_36396fcc",
+        "filename": "src/inspector/v8-debugger.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2024-09-24T13:02:07Z",
+      "side": 1,
+      "message": "Because the `unordered_map` doesn\u0027t allow to delete the oldest entries.",
+      "parentUuid": "7471b6d1_0545163f",
       "range": {
         "startLine": 298,
         "startChar": 37,
