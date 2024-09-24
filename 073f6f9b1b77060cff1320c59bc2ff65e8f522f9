@@ -117,6 +117,53 @@
       },
       "revId": "073f6f9b1b77060cff1320c59bc2ff65e8f522f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec84abc8_a7e3f68c",
+        "filename": "src/api/api-simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-24T11:00:25Z",
+      "side": 1,
+      "message": "+1, otherwise I am not even sure performance for small strings wouldn\u0027t regress with all the inlining happening.",
+      "parentUuid": "c4ce218b_6eb4bfb8",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "073f6f9b1b77060cff1320c59bc2ff65e8f522f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca65daeb_b4a955be",
+        "filename": "src/api/api-simd.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-24T11:00:25Z",
+      "side": 1,
+      "message": "Here and elsewhere: 2024 : )",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "073f6f9b1b77060cff1320c59bc2ff65e8f522f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
