@@ -70,6 +70,30 @@
       },
       "revId": "e4ca1be70c35d7340249ffb8874854b8388fae2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38588476_dcdbe942",
+        "filename": "test/unittests/heap/heap-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-09-24T17:40:48Z",
+      "side": 1,
+      "message": "The reasons `next` may not be in the free-list:\n- compaction occurs. The scope in line 665 guards against this,\n- `arr` is the last allocated object on page and there is no space left in the lab (or space is too small and is wasted). This is not the case though since `arr` is allocated on a fresh black page.\n\nI fail to see what should be specific on ppc64 that would cause the expectation to fail.",
+      "parentUuid": "f221aedd_a0ef36a2",
+      "range": {
+        "startLine": 729,
+        "startChar": 0,
+        "endLine": 729,
+        "endChar": 40
+      },
+      "revId": "e4ca1be70c35d7340249ffb8874854b8388fae2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
