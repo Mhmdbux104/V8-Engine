@@ -1352,7 +1352,7 @@ void HeapObject::set_map(Tagged<Map> value, MemoryOrder order,
   DCHECK_IMPLIES(mode != VerificationMode::kSafeMapTransition,
                  !LocalHeap::Current());
   if (v8_flags.verify_heap && !value.is_null()) {
-    Heap* heap = GetHeapFromWritableObject(*this);
+    Heap* heap = GetOwnerHeapFromWritableObject(*this);
     if (mode == VerificationMode::kSafeMapTransition) {
       HeapVerifier::VerifySafeMapTransition(heap, *this, value);
     } else {
