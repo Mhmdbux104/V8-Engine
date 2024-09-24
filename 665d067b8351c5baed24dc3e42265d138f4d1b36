@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "8f197eb9_f220faa6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T08:45:04Z",
+      "side": 1,
+      "message": "I still find it confusing when adding it to any test case etc. 😄",
+      "range": {
+        "startLine": 16,
+        "startChar": 1,
+        "endLine": 16,
+        "endChar": 12
+      },
+      "revId": "665d067b8351c5baed24dc3e42265d138f4d1b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "74d841d3_3aea9ccd",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 10
@@ -31,6 +54,40 @@
       "writtenOn": "2024-09-23T21:19:47Z",
       "side": 1,
       "message": "CC\u0027ing Manos and Clemens as FYI, since you worked on Wasm-in-Wasm inlining before, and its launch process, etc.",
+      "revId": "665d067b8351c5baed24dc3e42265d138f4d1b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33707679_8c7deaad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T08:45:04Z",
+      "side": 1,
+      "message": "LGTM, thanks for the cleanup!",
+      "revId": "665d067b8351c5baed24dc3e42265d138f4d1b36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c21218b_aca48b48",
+        "filename": "src/compiler/wasm-inlining.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T08:45:04Z",
+      "side": 1,
+      "message": "Unrelated to your CL but how do we end up here without the flag given that in the pipeline we do `if (v8_flags.wasm_inlining \u0026\u0026 !is_asm_js) { pipeline.Run\u003cWasmInliningPhase\u003e(...); ... }`?\n\nBut it\u0027s turbofan, so best is probably to not do anything and wait for the code to get removed.",
       "revId": "665d067b8351c5baed24dc3e42265d138f4d1b36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
