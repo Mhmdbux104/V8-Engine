@@ -33,6 +33,7 @@
 #include "src/api/api-arguments.h"
 #include "src/api/api-inl.h"
 #include "src/api/api-natives.h"
+#include "src/api/api-simd.h"
 #include "src/base/functional.h"
 #include "src/base/logging.h"
 #include "src/base/platform/memory.h"
@@ -5909,18 +5910,14 @@ int String::Utf8Length(Isolate* v8_isolate) const {
   i::DisallowGarbageCollection no_gc;
   i::String::FlatContent flat = str->GetFlatContent(no_gc);
   DCHECK(flat.IsFlat());
-  int utf8_length = 0;
   if (flat.IsOneByte()) {
-    for (uint8_t c : flat.ToOneByteVector()) {
-      utf8_length += c >> 7;
-    }
-    utf8_length += length;
-  } else {
-    int last_character = unibrow::Utf16::kNoPreviousCharacter;
-    for (uint16_t c : flat.ToUC16Vector()) {
-      utf8_length += unibrow::Utf8::Length(c, last_character);
-      last_character = c;
-    }
+    return simd::GetOneByteUtf8StringLength(flat.ToOneByteVector());
+  }
+  int utf8_length = 0;
+  int last_character = unibrow::Utf16::kNoPreviousCharacter;
+  for (uint16_t c : flat.ToUC16Vector()) {
+    utf8_length += unibrow::Utf8::Length(c, last_character);
+    last_character = c;
   }
   return utf8_length;
 }
