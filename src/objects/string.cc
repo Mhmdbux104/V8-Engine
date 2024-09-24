@@ -830,7 +830,7 @@ void String::WriteToFlat(Tagged<String> source, sinkchar* sink, int start,
   DisallowGarbageCollection no_gc;
   if (length == 0) return;
   while (true) {
-    DCHECK_LT(0, length);
+    SBXCHECK_LT(0, length);  // Catch corrupted strings with negative length.
     DCHECK_LE(0, start);
     DCHECK_LE(length, source->length());
     switch (StringShape(source).representation_and_encoding_tag()) {
@@ -1586,7 +1586,8 @@ uint32_t HashString(Tagged<String> string, size_t start, int length,
                     const SharedStringAccessGuardIfNeeded& access_guard) {
   DisallowGarbageCollection no_gc;
 
-  if (length > String::kMaxHashCalcLength) {
+  // Unsigned comparison to catch corrupted strings with negative length.
+  if (static_cast<uint32_t>(length) > uint32_t{String::kMaxHashCalcLength}) {
     return StringHasher::GetTrivialHash(length);
   }
 
