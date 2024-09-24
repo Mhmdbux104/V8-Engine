@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03a00de1_2dd72789",
+        "filename": "src/base/template-meta-programming/common.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T12:59:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "eebb8681_44d643fe",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 50
+      },
+      "revId": "ae916ff61c8704e298bae031e42ca2b01e3137e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c3d1a0f_c391c433",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "I think at the moment we don\u0027t.",
       "parentUuid": "9c3d1a0f_c391c433",
+      "range": {
+        "startLine": 93,
+        "startChar": 25,
+        "endLine": 93,
+        "endChar": 68
+      },
+      "revId": "ae916ff61c8704e298bae031e42ca2b01e3137e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bec246f7_d6d8f036",
+        "filename": "src/base/template-meta-programming/list.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T12:59:25Z",
+      "side": 1,
+      "message": "I\u0027d propose to \"bake in\" the comparison then just to simplify then `all_equal_impl` anyways implies a very strict semantics, so not sure if it is really needed to make this configurable.",
+      "parentUuid": "66707eed_c7395dad",
       "range": {
         "startLine": 93,
         "startChar": 25,
