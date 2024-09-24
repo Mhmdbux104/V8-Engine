@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eebb8681_44d643fe",
+        "filename": "src/base/template-meta-programming/common.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-24T12:09:38Z",
+      "side": 1,
+      "message": "Yes, for `list` that\u0027s indeed the case and I did have this before, but for `list1` we need something that can compare (uninstantiated) class templates, so I had to provide something and I felt that it would be more consistent this way.",
+      "parentUuid": "a60b42dd_26bb7afd",
+      "range": {
+        "startLine": 16,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 50
+      },
+      "revId": "ae916ff61c8704e298bae031e42ca2b01e3137e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9c3d1a0f_c391c433",
         "filename": "src/base/template-meta-programming/list.h",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2024-09-24T11:59:18Z",
       "side": 1,
       "message": "Is this going to be used with the `equal` from above? Is there any need to make this part of the template, i.e. do we have different comparison operations here?",
+      "range": {
+        "startLine": 93,
+        "startChar": 25,
+        "endLine": 93,
+        "endChar": 68
+      },
+      "revId": "ae916ff61c8704e298bae031e42ca2b01e3137e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66707eed_c7395dad",
+        "filename": "src/base/template-meta-programming/list.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-09-24T12:09:38Z",
+      "side": 1,
+      "message": "I think at the moment we don\u0027t.",
+      "parentUuid": "9c3d1a0f_c391c433",
       "range": {
         "startLine": 93,
         "startChar": 25,
