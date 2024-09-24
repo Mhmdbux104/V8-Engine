@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14689db1_1da20d3a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7255,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T13:00:24Z",
+      "side": 1,
+      "message": "For `wasm-compiler.cc` my logic was: keep it consistent with how it was before, e.g. in respect to `kBottom` but do not change it in any other way.\nI\u0027m try to go with something like \"don\u0027t touch turbofan unless it provides a clear benefit within the next 3-6 months\" and I don\u0027t see a consistency benefit in code that we won\u0027t continue to maintain.",
+      "parentUuid": "3fce4619_df541221",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8060dd41_55fd87f9",
         "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
         "patchSetId": 6
@@ -101,6 +119,24 @@
       "writtenOn": "2024-09-24T11:24:01Z",
       "side": 1,
       "message": "analogous to the `Store` below, could we avoid `default` and make the cases explicit instead?",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c2ac2d_8bf36679",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T13:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8060dd41_55fd87f9",
       "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -124,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c480895_28ca5f48",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T13:00:24Z",
+      "side": 1,
+      "message": "Done, I\u0027ve cut it a bit, I still think the comment is very verbose but it might provide further context.\nI removed the last part of the last sentence, I think that might be confusing when we make use of `kTop` in our optimizations (like I\u0027m showcasing in https://crrev.com/c/5877013 where the analyzer will return `kTop` in many cases (vs. previously returning `ValueType()` (which is `kVoid`, so even more confusing)).",
+      "parentUuid": "2b84e220_e9bde864",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76393f20_13b00345",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 6
@@ -135,6 +189,24 @@
       "writtenOn": "2024-09-24T11:24:01Z",
       "side": 1,
       "message": "is kTop a \"valid\" type, i.e., should this be `kind \u003c\u003d kTop`? What does \"valid\" mean here exactly? Possibly rename the function or add a comment. Is it \"can generate code for\"? Is it \"part of the Wasm spec\"?",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c4fc91_75d5a9d4",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T13:00:24Z",
+      "side": 1,
+      "message": "These are the same questions I had which I felt tempted to add the comment that provides a bit of context. `is_valid` seems to mean (based on the implementation) that this is an object that isn\u0027t in an invalid state, so the name fits. If you check the use however, we seem to use it to guard against sandbox corruption leading to e.g. globals or tables using a corrputed `ValueKind`.\n@saelo@chromium.org: Why does this check include the `bottom` type which is not a type that should ever appear in a valid wasm global / table?",
+      "parentUuid": "76393f20_13b00345",
       "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -158,6 +230,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c5f20bfc_9f0d55c2",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T13:00:24Z",
+      "side": 1,
+      "message": "\u003e Can we get rid of this concept?\n\nPotentially yes. But this is the same as for the introduction of the top type: It makes sense but it has a not always obvious risk of changing the semantics of this.\nSo I\u0027d rather not do this as part of a change that I\u0027m somewhat concerned of the potential impact of changing the semantics of our type system (even if the change is a clear improvement, that doesn\u0027t mean that it isn\u0027t risky).",
+      "parentUuid": "a83851d3_f56c56eb",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9d1dfe0_551988ae",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 6
@@ -169,6 +259,24 @@
       "writtenOn": "2024-09-24T11:24:01Z",
       "side": 1,
       "message": "Could we unify the DCHECKs above and this switch by instead having just\n```\ncase kTop:\ncase kBottom:\n  UNREACHABLE():\ncase kRtt:\n  return kVoidCode; // or is this UNREACHABLE() as well?\n```",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e8df7fd_dda7728d",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T13:00:24Z",
+      "side": 1,
+      "message": "At least some of these cases are reachable in cctests. I didn\u0027t take a closer look, I don\u0027t think I want to do additional semantic changes anywhere in this CL unless required.",
+      "parentUuid": "b9d1dfe0_551988ae",
       "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -190,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e10762d_27bde209",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 424,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T13:00:24Z",
+      "side": 1,
+      "message": "Resolved with comment below.",
+      "parentUuid": "2bc8ee7c_e498019d",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e6ec15b_2de63cef",
@@ -203,6 +329,24 @@
       "writtenOn": "2024-09-24T11:24:01Z",
       "side": 1,
       "message": "and here we could extend + document:\n```\n// Neutral elements: kWasmTop wrt. intersection, kWasmBottom wrt. union.\nINTERSECTION(type, kWasmTop, type);\nUNION(type, kWasmBottom, type);\n// Absorbing element: kWasmTop wrt. union, kWasmBottom wrt. intersection.\nINTERSECTION(type, kWasmBottom, kWasmBottom);\nUNION(type, kWasmTop, kWasmTop);\n```",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "460a135d_3fd02a26",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T13:00:24Z",
+      "side": 1,
+      "message": "Resolved with comment below.",
+      "parentUuid": "8e6ec15b_2de63cef",
       "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -224,6 +368,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfb5f5e1_e440b7a4",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 719,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T13:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c05b3dc4_837c01c0",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53cd9ff6_86e9e09a",
@@ -237,6 +399,24 @@
       "writtenOn": "2024-09-24T11:24:01Z",
       "side": 1,
       "message": "Ah, idempotency is already covered here, so maybe you can remove it above.",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69dc2e17_dd61493f",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T13:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53cd9ff6_86e9e09a",
       "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -266,6 +446,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c877303b_a2658608",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T13:00:24Z",
+      "side": 1,
+      "message": "I guess, this overload is for e.g. compiler optimizations where it\u0027s guaranteed that we are only looking at types of the same module because we don\u0027t support cross module inlining etc. So this is dangerous in terms of future changes.\n\nSo while I agree with your concern, I think it\u0027s out of scope for this CL. (If you\u0027d like to address this, I\u0027ll happily review it. 😊)",
+      "parentUuid": "02dec98e_3a0d4bff",
+      "range": {
+        "startLine": 732,
+        "startChar": 10,
+        "endLine": 732,
+        "endChar": 21
+      },
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12d9fbdc_0b894b25",
         "filename": "test/unittests/wasm/subtyping-unittest.cc",
         "patchSetId": 6
@@ -283,6 +487,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63aabc77_8ce9c8e4",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T13:00:24Z",
+      "side": 1,
+      "message": "`Intersection` uses the subtype checks (`IsHeapSubtypeOf`), so they already share a common implementation.\nI added `EXPECT_EQ(Union(a, b).type \u003d\u003d b.type, Intersection(a, b).type \u003d\u003d a.type);`.",
+      "parentUuid": "12d9fbdc_0b894b25",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2b0f23a2_c386910d",
         "filename": "test/unittests/wasm/subtyping-unittest.cc",
         "patchSetId": 6
@@ -294,6 +516,30 @@
       "writtenOn": "2024-09-24T11:24:01Z",
       "side": 1,
       "message": "Please fix the comment on `Union()` in `wasm-subtyping.h:152`, it currently says `Returns {kWasmBottom} if the union of {type1} and {type2} is not defined`",
+      "range": {
+        "startLine": 737,
+        "startChar": 30,
+        "endLine": 737,
+        "endChar": 35
+      },
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd27ac04_1020e5f1",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T13:00:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b0f23a2_c386910d",
       "range": {
         "startLine": 737,
         "startChar": 30,
