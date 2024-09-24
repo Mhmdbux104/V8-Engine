@@ -16,6 +16,40 @@
       "message": "Hi Shu, would you mind taking a look at this? Thank you!",
       "revId": "f3defba0a1ac446c0e35dede1550b3488d50bd55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a99e6cfa_70f507ec",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1622,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-09-24T23:03:11Z",
+      "side": 1,
+      "message": "This reverses the if branch and reducing the nesting level when there is no exception.",
+      "revId": "f3defba0a1ac446c0e35dede1550b3488d50bd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8719386_52ba3c1b",
+        "filename": "test/mjsunit/d8/d8-module-source-js-source.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-09-24T23:03:11Z",
+      "side": 1,
+      "message": "This test might be superseded when the https://github.com/tc39/proposal-esm-phase-imports advances. There is no such test in test262 so I just add it here.",
+      "revId": "f3defba0a1ac446c0e35dede1550b3488d50bd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
