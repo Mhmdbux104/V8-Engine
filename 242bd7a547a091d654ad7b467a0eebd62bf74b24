@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b852d0e2_d34655e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-09-24T17:30:17Z",
+      "side": 1,
+      "message": "PTAL.\n\nHappy to iterate on the details if you like (print a different string, or print to `stderr` if that\u0027s easier to intercept).\n\nTested manually. We could check in a `messages` test, but the fuzzer would probably notice very quickly if this ever broke?",
+      "revId": "242bd7a547a091d654ad7b467a0eebd62bf74b24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
