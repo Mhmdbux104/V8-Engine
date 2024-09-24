@@ -33,6 +33,24 @@
       "message": "Don\u0027t we need an `else` here to avoid double deserializing?\n\nWhat about replacing these 2 complex cases with simply:\n```\nDeclarationScope* receiver_scope \u003d original_scope_-\u003eGetReceiverScope();\nif (receiver_scope-\u003eHasReceiverToDeserialize()) {\n  receiver_scope-\u003eDeserializeReceiver(ast_value_factory());\n}\n```\n\nIf the receiver scope is the original scope, it won\u0027t be scope_info backed, so `HasReceiverToDeserialize()` will fail. Otherwise if it succeeds it must be either eval, or an arrow function, or an initializer function.",
       "revId": "0e380e633b981df4ddf0a708a79920f1479cc34d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86afd389_9f6dc8d0",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-09-24T12:57:18Z",
+      "side": 1,
+      "message": "Did you mean to only replace the `kClassMembersInitializerFunction` branch here, or should we also remove the `flags().is_eval() || IsArrowFunction(flags().function_kind())...` case above and just use `HasReceiverToDeserialize()`?\n\nI was also wondering why it wasn\u0027t just checking `HasReceiverToDeserialize()` given that there is already a bit in the scope info storing whether the receiver is allocated, just wanted to keep it scoped to avoid accidentally regressing a case where `scope_info-\u003eHasAllocatedReceiver()()` is not an accurate check in itself (it also seems the bit was previously unused, probably the original user had been changed at some point). Happy to simplify it if this check is already accurate enough.",
+      "parentUuid": "8c1e654d_b5d74692",
+      "revId": "0e380e633b981df4ddf0a708a79920f1479cc34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
