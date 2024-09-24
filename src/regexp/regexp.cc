@@ -1300,9 +1300,8 @@ void RegExpResultsCache::Enter(Isolate* isolate,
 }
 
 void RegExpResultsCache::Clear(Tagged<FixedArray> cache) {
-  for (int i = 0; i < kRegExpResultsCacheSize; i++) {
-    cache->set(i, Smi::zero());
-  }
+  MemsetTagged(cache->RawFieldOfFirstElement(), Smi::zero(),
+               kRegExpResultsCacheSize);
 }
 
 std::ostream& operator<<(std::ostream& os, RegExpFlags flags) {
