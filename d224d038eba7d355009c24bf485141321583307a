@@ -16,6 +16,23 @@
       "message": "Victor: PTAL.",
       "revId": "d224d038eba7d355009c24bf485141321583307a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66ce5df9_ce64b51a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368736
+      },
+      "writtenOn": "2024-09-24T08:46:23Z",
+      "side": 1,
+      "message": "I don\u0027t have +1 permissions in V8, adding the original reviewer instead.\n\nLTS merge side LGTM",
+      "revId": "d224d038eba7d355009c24bf485141321583307a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
