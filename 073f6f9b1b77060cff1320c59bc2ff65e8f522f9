@@ -120,6 +120,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e6af44e_6b4105ab",
+        "filename": "src/api/api-simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2024-09-24T19:10:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "46e52c99_8453949a",
+      "range": {
+        "startLine": 29,
+        "startChar": 23,
+        "endLine": 29,
+        "endChar": 32
+      },
+      "revId": "073f6f9b1b77060cff1320c59bc2ff65e8f522f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "df090896_858317ec",
@@ -191,6 +215,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2de4b1d4_9f1389b2",
+        "filename": "src/api/api-simd.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2024-09-24T19:10:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ec84abc8_a7e3f68c",
+      "range": {
+        "startLine": 48,
+        "startChar": 9,
+        "endLine": 48,
+        "endChar": 29
+      },
+      "revId": "073f6f9b1b77060cff1320c59bc2ff65e8f522f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca65daeb_b4a955be",
@@ -204,6 +252,30 @@
       "writtenOn": "2024-09-24T11:00:25Z",
       "side": 1,
       "message": "Here and elsewhere: 2024 : )",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "073f6f9b1b77060cff1320c59bc2ff65e8f522f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e77bd85_ac3002d4",
+        "filename": "src/api/api-simd.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2024-09-24T19:10:17Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ca65daeb_b4a955be",
       "range": {
         "startLine": 1,
         "startChar": 13,
