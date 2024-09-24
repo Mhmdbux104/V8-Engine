@@ -772,6 +772,7 @@ class ValueNumberingReducer;
 template <class Next>
 class EmitProjectionReducer;
 
+#if 0
 template <class Assembler, bool has_gvn, template <class> class... Reducers>
 class ReducerStack {};
 
@@ -845,9 +846,49 @@ template <template <class> class... Reducers>
 struct reducer_stack_type<reducer_list<Reducers...>> {
   using type =
       ReducerStack<Assembler<reducer_list<Reducers...>>,
-                   (is_same_reducer<ValueNumberingReducer, Reducers>::value ||
+                   (base::tmp::equals1<ValueNumberingReducer, Reducers>::value ||
                     ...),
                    Reducers...>;
+};
+
+template <template <typename> typename Derived, typename Base>
+struct Instantiate {
+  using type = Derived<Base>;
+};
+
+#endif
+
+template <typename Reducers>
+struct StackBottom {
+  using AssemblerType = Assembler<Reducers>;
+  using ReducerList = Reducers;
+  Assembler<ReducerList>& Asm() {
+    return *static_cast<Assembler<ReducerList>*>(this);
+  }
+};
+
+template <typename ReducerList>
+struct RedStack {
+  static constexpr size_t length = reducer_list_length<ReducerList>::value;
+  // We assume a TSReducerBase is at the end of the list.
+  static constexpr size_t base_index =
+      reducer_list_index_of<ReducerList, TSReducerBase>::value;
+  static_assert(base_index == length - 1);
+  // Insert a GenericReducerBase before that.
+  using WithBase =
+      reducer_list_insert_at<ReducerList, base_index, GenericReducerBase>::type;
+  static_assert(reducer_list_length<WithBase>::value == length + 1);
+  // If we have a ValueNumberingReducer in the list, we insert at that index,
+  // otherwise before the reducer_base.
+  static constexpr size_t epr_index =
+      reducer_list_index_of<WithBase, ValueNumberingReducer, base_index>::value;
+  using WithBaseAndEmitProjection =
+      reducer_list_insert_at<WithBase, epr_index, EmitProjectionReducer>::type;
+  static_assert(reducer_list_length<WithBaseAndEmitProjection>::value ==
+                length + 2);
+
+  using type = reducer_list_to_stack<WithBaseAndEmitProjection,
+                                     StackBottom<ReducerList>>::type;
 };
 
 template <typename Next>
@@ -5222,13 +5263,18 @@ struct AssemblerData {
 };
 
 template <class Reducers>
-class Assembler : public AssemblerData,
-                  public reducer_stack_type<Reducers>::type,
-                  public TurboshaftAssemblerOpInterface<Assembler<Reducers>> {
-  using Stack = typename reducer_stack_type<Reducers>::type;
+class Assembler
+    : public AssemblerData,
+      public RedStack<Reducers>::type,  // reducer_stack_type<Reducers>::type,
+      public TurboshaftAssemblerOpInterface<Assembler<Reducers>> {
+  using Stack =
+      typename RedStack<Reducers>::type;  // reducer_stack_type<Reducers>::type;
   using node_t = typename Stack::node_t;
 
  public:
+  using AssemblerType = Assembler<Reducers>;
+  using ReducerList = Reducers;
+
   explicit Assembler(PipelineData* data, Graph& input_graph,
                      Graph& output_graph, Zone* phase_zone)
       : AssemblerData(data, input_graph, output_graph, phase_zone), Stack() {
