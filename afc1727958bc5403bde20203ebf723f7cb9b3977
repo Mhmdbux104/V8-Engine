@@ -1,0 +1,85 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c06a747_addc0f57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-09-24T19:59:05Z",
+      "side": 1,
+      "message": "lgtm from a programming side; more or less RS from a feature perspective.",
+      "revId": "afc1727958bc5403bde20203ebf723f7cb9b3977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1021e73e_47cb7fac",
+        "filename": "tools/clusterfuzz/foozzie/v8_commands.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-09-24T19:59:05Z",
+      "side": 1,
+      "message": "nit: `all`?",
+      "range": {
+        "startLine": 108,
+        "startChar": 15,
+        "endLine": 108,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "e88a0c60_0a4c3e02",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/clusterfuzz/foozzie/v8_commands.py",
+              "range": {
+                "startLine": 108,
+                "startChar": 0,
+                "endLine": 109,
+                "endChar": 0
+              },
+              "replacement": "    \"\"\"Removes all occurences of `remove_flag` from the config flags.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "afc1727958bc5403bde20203ebf723f7cb9b3977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "526f4c90_2485bdd3",
+        "filename": "tools/clusterfuzz/foozzie/v8_suppressions.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-09-24T19:59:05Z",
+      "side": 1,
+      "message": "Is this true for `--jitless`, or generally all other flags as well?",
+      "range": {
+        "startLine": 87,
+        "startChar": 15,
+        "endLine": 87,
+        "endChar": 66
+      },
+      "revId": "afc1727958bc5403bde20203ebf723f7cb9b3977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

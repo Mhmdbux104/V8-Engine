@@ -298,6 +298,93 @@
       },
       "revId": "fc559441e4b3abb6b530af56ded0aead8e1ae34b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff70441e_9e73700e",
+        "filename": "tools/clusterfuzz/foozzie/v8_foozzie_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-09-24T19:59:05Z",
+      "side": 1,
+      "message": "You can also use `filename \u003d kwargs.pop(\u0027filename\u0027, \u0027fuzz-123.js\u0027)`, same below.",
+      "range": {
+        "startLine": 389,
+        "startChar": 2,
+        "endLine": 389,
+        "endChar": 26
+      },
+      "revId": "fc559441e4b3abb6b530af56ded0aead8e1ae34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d388a709_62dd96f0",
+        "filename": "tools/clusterfuzz/foozzie/v8_foozzie_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-09-24T19:59:05Z",
+      "side": 1,
+      "message": "nit: Add `text\u003dTrue` here directly.",
+      "range": {
+        "startLine": 400,
+        "startChar": 40,
+        "endLine": 400,
+        "endChar": 46
+      },
+      "revId": "fc559441e4b3abb6b530af56ded0aead8e1ae34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2aa572cd_f1db8c9e",
+        "filename": "tools/clusterfuzz/foozzie/v8_suppressions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-09-24T19:59:05Z",
+      "side": 1,
+      "message": "nit: Maybe add the execution config label as well so it\u0027s easier to check the log. It\u0027s been slightly confusing already looking at the tests above.",
+      "range": {
+        "startLine": 296,
+        "startChar": 13,
+        "endLine": 296,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "10ab798a_4deed2ee",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/clusterfuzz/foozzie/v8_suppressions.py",
+              "range": {
+                "startLine": 296,
+                "startChar": 0,
+                "endLine": 297,
+                "endChar": 0
+              },
+              "replacement": "      return [f\u0027Dropped flag {flag} from {config.label} based on content rule.\u0027]\n"
+            }
+          ]
+        }
+      ],
+      "revId": "fc559441e4b3abb6b530af56ded0aead8e1ae34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
