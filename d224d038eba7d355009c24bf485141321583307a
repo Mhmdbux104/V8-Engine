@@ -33,6 +33,23 @@
       "message": "I don\u0027t have +1 permissions in V8, adding the original reviewer instead.\n\nLTS merge side LGTM",
       "revId": "d224d038eba7d355009c24bf485141321583307a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b9a6112_2c5f7571",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-24T08:53:54Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "d224d038eba7d355009c24bf485141321583307a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
