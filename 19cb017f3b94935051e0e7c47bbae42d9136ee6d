@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "764ab626_c47e8769",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-09-25T09:43:59Z",
+      "side": 1,
+      "message": "There\u0027s probably not much reason to call `Fail()` repeatedly, but it wouldn\u0027t hurt if someone did: the DCHECKs in 203/204 assert that the state after calling `Fail()` is compatible with what `Fail()` expects on entry (201).",
+      "range": {
+        "startLine": 199,
+        "startChar": 7,
+        "endLine": 199,
+        "endChar": 13
+      },
+      "revId": "19cb017f3b94935051e0e7c47bbae42d9136ee6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f622f0c_d285f23c",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-09-25T09:43:59Z",
+      "side": 0,
+      "message": "Here the comment was plain incorrect: we do always call `Finish()` after `Fail()`, to make the downloaded bytes available to the subsequent sync decoding that reconstructs the right error message.",
+      "range": {
+        "startLine": 286,
+        "startChar": 56,
+        "endLine": 286,
+        "endChar": 62
+      },
+      "revId": "9542895cdd3dbd97da3d9032ddb36fd4feb612e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
