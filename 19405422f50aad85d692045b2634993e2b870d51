@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "305f090c_c763fea8",
+        "filename": "src/objects/debug-objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-09-25T04:30:13Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand this syntax, but it seems a WebUI unit test runs into this DCHECK.",
+      "range": {
+        "startLine": 91,
+        "startChar": 27,
+        "endLine": 91,
+        "endChar": 68
+      },
+      "revId": "19405422f50aad85d692045b2634993e2b870d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
