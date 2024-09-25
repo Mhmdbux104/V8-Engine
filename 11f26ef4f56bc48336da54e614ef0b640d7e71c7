@@ -16,6 +16,24 @@
       "message": "Looks like some stuff got out of sync. What was the other flag in addition to `harmony_remove_intl_locale_info_getters`?",
       "revId": "11f26ef4f56bc48336da54e614ef0b640d7e71c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83afbbaa_580efccd",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2024-09-25T19:05:11Z",
+      "side": 0,
+      "message": "That is already flipped to ship in m130. harmony_intl_locale_info_func . I think that is a better move to ship the new one first so people can moved the code from the old one (if there are any) to the new one.",
+      "parentUuid": "8fc7ce45_abab7762",
+      "revId": "11f26ef4f56bc48336da54e614ef0b640d7e71c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
