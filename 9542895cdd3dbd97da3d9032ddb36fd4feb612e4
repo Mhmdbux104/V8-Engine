@@ -22,6 +22,30 @@
       },
       "revId": "9542895cdd3dbd97da3d9032ddb36fd4feb612e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4e589fd_9b2bfa89",
+        "filename": "src/wasm/streaming-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-25T09:52:24Z",
+      "side": 0,
+      "message": "Ack, this was probably just copy-pased from {Fail()} where it makes more sense but as you pointed out is also not necessary.",
+      "parentUuid": "1f622f0c_d285f23c",
+      "range": {
+        "startLine": 286,
+        "startChar": 56,
+        "endLine": 286,
+        "endChar": 62
+      },
+      "revId": "9542895cdd3dbd97da3d9032ddb36fd4feb612e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
