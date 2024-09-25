@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eccc8f24_811235e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-09-25T15:07:08Z",
+      "side": 1,
+      "message": "Aside from the risk of introducing canonicalized/module-relative type mixups, I like it. Just nits.",
+      "revId": "eb08647182c0c3bba440b7f55905e44af04b3efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57f650aa_3c839b94",
@@ -71,6 +88,75 @@
       "writtenOn": "2024-09-25T13:33:31Z",
       "side": 1,
       "message": "I don\u0027t think it\u0027s an improvement over the previous code that had a \"healthy\" `ValueType` and mapped that to the canonical type index vs. now having a `ValueType` which we have to be really careful with that we don\u0027t pass it anyhwere else that expects a \"regular\" `ValueType`.",
+      "revId": "eb08647182c0c3bba440b7f55905e44af04b3efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ecca5e_deaa6d0d",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-09-25T15:07:08Z",
+      "side": 1,
+      "message": "This (and the next function) now also deserves a `static_assert(wasm::kMaxCanonicalTypes \u003c\u003d wasm::kV8MaxWasmTypes)`, because if we ever try to raise that limit again, we\u0027ll have to remember to update this code.",
+      "range": {
+        "startLine": 189,
+        "startChar": 2,
+        "endLine": 189,
+        "endChar": 15
+      },
+      "revId": "eb08647182c0c3bba440b7f55905e44af04b3efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4d0c145_37b765e6",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-09-25T15:07:08Z",
+      "side": 1,
+      "message": "Probably quite a bit more now, with the additional lookup.",
+      "range": {
+        "startLine": 1774,
+        "startChar": 32,
+        "endLine": 1774,
+        "endChar": 36
+      },
+      "revId": "eb08647182c0c3bba440b7f55905e44af04b3efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cd033b7_429fa084",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-09-25T15:07:08Z",
+      "side": 1,
+      "message": "Since you dropped the use of `sig_in_module` below, I think it\u0027s fine to drop all of this as well.",
+      "range": {
+        "startLine": 1896,
+        "startChar": 2,
+        "endLine": 1905,
+        "endChar": 3
+      },
       "revId": "eb08647182c0c3bba440b7f55905e44af04b3efa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
