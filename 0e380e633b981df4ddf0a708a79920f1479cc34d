@@ -51,6 +51,24 @@
       "parentUuid": "8c1e654d_b5d74692",
       "revId": "0e380e633b981df4ddf0a708a79920f1479cc34d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5c43017_566fc887",
+        "filename": "src/parsing/parser.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-09-25T09:40:35Z",
+      "side": 1,
+      "message": "Yeah I mean merging it all, which 1) vastly simplifies the condition and probably makes it less error prone, and 2) prevents us from accidentally deserializing twice.",
+      "parentUuid": "86afd389_9f6dc8d0",
+      "revId": "0e380e633b981df4ddf0a708a79920f1479cc34d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
