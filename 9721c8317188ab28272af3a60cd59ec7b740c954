@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4771c0f_6c89c3f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-25T13:11:57Z",
+      "side": 1,
+      "message": "PTAL. Jakob mostly for the high-level usage of the new feature. Alex for the details. This prepares https://crrev.com/c/5886730 and can land at any time before it. Without the new output being printed, this should have no effect.",
+      "revId": "9721c8317188ab28272af3a60cd59ec7b740c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1449dcc_635518d2",
+        "filename": "tools/clusterfuzz/foozzie/v8_foozzie.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-25T13:11:57Z",
+      "side": 1,
+      "message": "This new logic happens right after the baseline run of which we have the output right here, and before we iterate over the comparison runs.",
+      "revId": "9721c8317188ab28272af3a60cd59ec7b740c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6581ff9_0957f521",
+        "filename": "tools/clusterfuzz/foozzie/v8_foozzie_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-25T13:11:57Z",
+      "side": 1,
+      "message": "2 unit tests with some more boilerplate testing the details and all corner cases.",
+      "revId": "9721c8317188ab28272af3a60cd59ec7b740c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c8bb827_9a081354",
+        "filename": "tools/clusterfuzz/foozzie/v8_foozzie_test.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 592,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-25T13:11:57Z",
+      "side": 1,
+      "message": "system test exploring the new feature, but checking only on high level.",
+      "revId": "9721c8317188ab28272af3a60cd59ec7b740c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
