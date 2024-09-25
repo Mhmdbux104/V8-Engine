@@ -16,6 +16,63 @@
       "message": "I couldn\u0027t find any parts which would make sense to pull out into smaller CLs. I hope it\u0027s manageable overall.\n\n+Mathias for src/compiler",
       "revId": "eb08647182c0c3bba440b7f55905e44af04b3efa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb8945d5_147fd08a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-25T13:33:31Z",
+      "side": 1,
+      "message": "Happy to discuss it offline, I consider putting a canonicalized type index into a `ValueType` a bug. We end up in a situation where `ref 0` either means \"a reference to the first type in this module\" or it means \"a reference to the first canonicalized type\" and it\u0027s impossible to tell without spending a considerable amount of time trying to figure out where this object was populated and where the index came from.",
+      "revId": "eb08647182c0c3bba440b7f55905e44af04b3efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57f650aa_3c839b94",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7227,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-25T13:33:31Z",
+      "side": 1,
+      "message": "IIRC there were multiple security-relevant bugs that were caused either by confusing canonicalized and non-canonicalized indices or by storing canonicalized indices in a `ValueType` that didn\u0027t use enough bits for the index vs. the maximum of canonicalized types.\nDoes this change mean that we increase the amount of places where we use `ValueType` (which is supposed to contain non-canonicalized indices, also see all the logic in `wasm-subtyping.h` that will expect that these are non-canonicalized indices) and therefore increase the risk of more of these bugs?",
+      "range": {
+        "startLine": 7227,
+        "startChar": 20,
+        "endLine": 7227,
+        "endChar": 36
+      },
+      "revId": "eb08647182c0c3bba440b7f55905e44af04b3efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc78a90_1e89c4c7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7416,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-25T13:33:31Z",
+      "side": 1,
+      "message": "I don\u0027t think it\u0027s an improvement over the previous code that had a \"healthy\" `ValueType` and mapped that to the canonical type index vs. now having a `ValueType` which we have to be really careful with that we don\u0027t pass it anyhwere else that expects a \"regular\" `ValueType`.",
+      "revId": "eb08647182c0c3bba440b7f55905e44af04b3efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
