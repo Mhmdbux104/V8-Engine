@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d46f0d3c_18f948df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 48
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-09-25T14:06:00Z",
+      "side": 1,
+      "message": "Hey, thanks a lot for your CL! It is really awesome that we have this functionality now in V8! I have a few minor suggestions which might help with making the logic around the accounting/adjustments a bit more (at least for me). Please ignore if they either don\u0027t work or you think they don\u0027t help for readability.",
+      "revId": "59e6ac11cbe62aead7a08c2885ff57a6de15f2ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d0dbe94_259d32cd",
@@ -32,6 +49,40 @@
       "side": 1,
       "message": "+1\n\nThis has always been the case: Decrease should not trigger GC.",
       "parentUuid": "8d0dbe94_259d32cd",
+      "revId": "59e6ac11cbe62aead7a08c2885ff57a6de15f2ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c529fa63_ec340045",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-09-25T14:06:00Z",
+      "side": 1,
+      "message": "It might be nice to have a field for this in ArrayBufferSweeper (e.g. young_bytes_adjustment_while_sweeping_), which would be only modified by the main thread during sweeping. And the sweeper would work exclusively on SweepingState::young_bytes_adjustment_. IIUC that way both fields (ArrayBufferSweeper::young_bytes_adjustment_while_sweeping_ and SweepingState::young_bytes_adjustment_) could be made non-atomic. This would help us with TSAN coverage. And in `MergeTo` we would correct for both fields. Wdyt?\n\nMergeTo would fix bytes something like this then:\n\n```\n// Apply main thread updates during sweeping but corrected by the adjustments found by the sweeper.\nsweeper-\u003eyoung_.bytes_ +\u003d\n        sweeper-\u003eyoung_bytes_adjustment_while_sweeping - young_bytes_adjustment_;\n```",
+      "revId": "59e6ac11cbe62aead7a08c2885ff57a6de15f2ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abfcb24f_1b73d96e",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-09-25T14:06:00Z",
+      "side": 1,
+      "message": "Wdyt about adding a comment here to explain the value we are calculating here? IIUC we are computing here the adjustments/updates from the main thread during sweeping which were also picked up the sweeper.\n\nAlso wdyt about having separate fields for the initial value (e.g. SweepingState::initial_young_bytes_)? Then this line might look this (if we could make it non-atomic as described in my other comment):\n\n```\n// The difference between the initial bytes and observed bytes is caused by concurrent main thread adjustments.\nstate_.young_bytes_adjustment_ \u003d initial_young_bytes_ - (freed_bytes + accounted_bytes)\n```\n\nI think initial_young_bytes_ could be const then and there would only be one assignment to young_bytes_adjustment_.",
       "revId": "59e6ac11cbe62aead7a08c2885ff57a6de15f2ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
