@@ -647,8 +647,8 @@ void CpuProfile::AddPath(base::TimeTicks timestamp,
     // so we don't post a task multiple times.
   }
 
-  const int kSamplesFlushCount = 100;
-  const int kNodesFlushCount = 10;
+  const int kSamplesFlushCount = 1000;
+  const int kNodesFlushCount = 1000;
   if (samples_.size() - streaming_next_sample_ >= kSamplesFlushCount ||
       top_down_.pending_nodes_count() >= kNodesFlushCount) {
     StreamPendingTraceEvents();
