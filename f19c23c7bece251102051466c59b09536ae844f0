@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e70a7d48_891b5747",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-25T22:32:18Z",
+      "side": 1,
+      "message": "Nit: strictly speaking, it\u0027s copying the data inside [[SetData]], not the entire `this` value.",
+      "revId": "f19c23c7bece251102051466c59b09536ae844f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "4fb564b6_087119b7",
@@ -14,6 +31,41 @@
       "writtenOn": "2024-09-25T18:20:27Z",
       "side": 1,
       "message": "This CL is ready for review. Interestingly, the iterator underlying table is not changing when the result table is changed. I think we are making a copy of the table when we get the iterator (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/collections.tq;l\u003d135). Please let me know if you disagree. Thanks.",
+      "revId": "f19c23c7bece251102051466c59b09536ae844f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee72e874_2ebfa550",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-25T22:32:18Z",
+      "side": 1,
+      "message": "The `OrderedHashSetIterator` knows how to update the underlying table in case it is modified, but it should still see the modifications. The spec calls for iterating a copy, which shouldn\u0027t see modifications to the original table at all.\n\nAre you sure Ms2ger\u0027s original test (with the logging checking the ordering and everything) passes with this CL?",
+      "parentUuid": "4fb564b6_087119b7",
+      "revId": "f19c23c7bece251102051466c59b09536ae844f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42543141_1c60cf66",
+        "filename": "test/mjsunit/harmony/set-difference.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-25T22:32:18Z",
+      "side": 1,
+      "message": "It seems like you modified Ms2ger\u0027s test and only testing the end result. We should be testing the order and arguments passed to `has` like the original test.",
       "revId": "f19c23c7bece251102051466c59b09536ae844f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
