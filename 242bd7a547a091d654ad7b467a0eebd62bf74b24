@@ -16,6 +16,23 @@
       "message": "PTAL.\n\nHappy to iterate on the details if you like (print a different string, or print to `stderr` if that\u0027s easier to intercept).\n\nTested manually. We could check in a `messages` test, but the fuzzer would probably notice very quickly if this ever broke?",
       "revId": "242bd7a547a091d654ad7b467a0eebd62bf74b24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44673fb3_94843add",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-25T07:07:43Z",
+      "side": 1,
+      "message": "LGTM and thanks!\n\nI assume the warning itself is stable across architectures? I.e. it will not by itself lead to even more comparison differences, right? In this case, this can land before my CL where I scan for it.",
+      "revId": "242bd7a547a091d654ad7b467a0eebd62bf74b24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
