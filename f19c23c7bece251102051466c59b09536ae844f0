@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fb564b6_087119b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-09-25T18:20:27Z",
+      "side": 1,
+      "message": "This CL is ready for review. Interestingly, the iterator underlying table is not changing when the result table is changed. I think we are making a copy of the table when we get the iterator (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/collections.tq;l\u003d135). Please let me know if you disagree. Thanks.",
+      "revId": "f19c23c7bece251102051466c59b09536ae844f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
