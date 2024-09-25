@@ -67,6 +67,24 @@
       "message": "What about making this a WeakFixedArray and holding the subject and pattern weakly?",
       "revId": "8d15440d1bbe800bbbc5025d18c35c86a57a11ed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b19740f3_0afa8ff1",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1317,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-09-25T09:04:10Z",
+      "side": 1,
+      "message": "Will do that for all regexp caches in a followup.",
+      "parentUuid": "5388bd11_8c57e0ae",
+      "revId": "8d15440d1bbe800bbbc5025d18c35c86a57a11ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
