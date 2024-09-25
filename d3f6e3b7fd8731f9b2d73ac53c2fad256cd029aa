@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b547084f_9fa80acb",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 807,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-09-25T18:47:50Z",
+      "side": 1,
+      "message": "Much cleaner than the mess I wrote before, thanks 😄\n\n(well, slightly hard to read, but with the comments that\u0027s ok. And the previous version was not easier to read anyways)",
+      "range": {
+        "startLine": 784,
+        "startChar": 0,
+        "endLine": 807,
+        "endChar": 2
+      },
+      "revId": "d3f6e3b7fd8731f9b2d73ac53c2fad256cd029aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
