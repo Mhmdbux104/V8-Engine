@@ -16,6 +16,46 @@
       "message": "Removing the -1 after doing some fuzzing for Turboshaft without any issues found.",
       "revId": "f3663b52c7b760ddc662fd6c5480ee3e32153ed1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4525bc4d_905ac8f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-25T11:32:17Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "f3663b52c7b760ddc662fd6c5480ee3e32153ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "805e3172_544606a5",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-25T11:32:17Z",
+      "side": 1,
+      "message": "nit: Wasm",
+      "range": {
+        "startLine": 112,
+        "startChar": 32,
+        "endLine": 112,
+        "endChar": 36
+      },
+      "revId": "f3663b52c7b760ddc662fd6c5480ee3e32153ed1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

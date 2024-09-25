@@ -106,6 +106,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63d6e72c_e273b00e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 7255,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-25T11:32:17Z",
+      "side": 1,
+      "message": "Makes sense, ack.",
+      "parentUuid": "14689db1_1da20d3a",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8060dd41_55fd87f9",
@@ -178,6 +196,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b924cd85_e114b9d1",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-25T11:32:17Z",
+      "side": 1,
+      "message": "Thanks! If it\u0027s still too long for your taste, feel free to cut it further. The important part is a) linking the bug for more background, and b) making sure people don\u0027t mix kTop and kBottom.",
+      "parentUuid": "7c480895_28ca5f48",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "76393f20_13b00345",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 6
@@ -207,6 +243,24 @@
       "side": 1,
       "message": "These are the same questions I had which I felt tempted to add the comment that provides a bit of context. `is_valid` seems to mean (based on the implementation) that this is an object that isn\u0027t in an invalid state, so the name fits. If you check the use however, we seem to use it to guard against sandbox corruption leading to e.g. globals or tables using a corrputed `ValueKind`.\n@saelo@chromium.org: Why does this check include the `bottom` type which is not a type that should ever appear in a valid wasm global / table?",
       "parentUuid": "76393f20_13b00345",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72ef0f9b_ab04e85f",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-25T11:32:17Z",
+      "side": 1,
+      "message": "\"valid \u003d\u003d an object that isn\u0027t in an invalid state\" is a bit of a tautological explanation, but thanks for pointing to the callers (there is only two), that helped: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wasm-objects-inl.h;drc\u003df522344e45882da4c7f7cb1b3a0a7bd747d654bb;bpv\u003d1;bpt\u003d1;l\u003d123\\\n\n@saelo@chromium.org: It seems this is trying to ensure the given ValueKind is \"in-bounds\", since it is read from the sandbox and its uint8_t value could thus be corrupted. I am personally not a huge fan of validating invariants on objects separately from the later use of those objects (since it can easily be forgotten, or the invariant broken again in the meantime), but this is certainly orthogonal to Matthias\u0027 CL here.\n\nProposition: 1. Let\u0027s copy the comment from the callers of `is_valid` to here, as a function-level comment, 2. rename it to something like `is_valid_enumerator_value`, 3. add a `kLastValueKind \u003d kBottom` as the last enumerator to `ValueKind`, and change the body of this here to `kind \u003c\u003d kLastValueKind`. This makes it less of a magic constants here and reduces the danger of becoming outdated when the enum grows.",
+      "parentUuid": "f5c4fc91_75d5a9d4",
       "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -248,6 +302,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14b5428c_2aa8e3ef",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-25T11:32:17Z",
+      "side": 1,
+      "message": "That makes sense, I created a tracking bug for further cleanup at https://crbug.com/369369573, could you add a `// TODO(369369573): Possibly get rid of this.`?",
+      "parentUuid": "c5f20bfc_9f0d55c2",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b9d1dfe0_551988ae",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 6
@@ -277,6 +349,24 @@
       "side": 1,
       "message": "At least some of these cases are reachable in cctests. I didn\u0027t take a closer look, I don\u0027t think I want to do additional semantic changes anywhere in this CL unless required.",
       "parentUuid": "b9d1dfe0_551988ae",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a53df252_3eb4cffb",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-25T11:32:17Z",
+      "side": 1,
+      "message": "Mhm, but `kTop` and `kBottom` cases cannot be reached in the switch, otherwise the DCHECK\u0027s above would have already tripped, right? So let\u0027s make those two `UNREACHABLE()` at least and remove the `DCHECK`s above.",
+      "parentUuid": "9e8df7fd_dda7728d",
       "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -470,6 +560,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3b887d6_cf12c486",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-25T11:32:17Z",
+      "side": 1,
+      "message": "Fair, let\u0027s not overload this CL. I created a tracking bug at https://crbug.com/369369573; could you add a `TODO(369369573): Make sure this overload is not misused.` to the `IsSubtypeOf(Module*)` overload?",
+      "parentUuid": "c877303b_a2658608",
+      "range": {
+        "startLine": 732,
+        "startChar": 10,
+        "endLine": 732,
+        "endChar": 21
+      },
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "12d9fbdc_0b894b25",
         "filename": "test/unittests/wasm/subtyping-unittest.cc",
         "patchSetId": 6
@@ -499,6 +613,24 @@
       "side": 1,
       "message": "`Intersection` uses the subtype checks (`IsHeapSubtypeOf`), so they already share a common implementation.\nI added `EXPECT_EQ(Union(a, b).type \u003d\u003d b.type, Intersection(a, b).type \u003d\u003d a.type);`.",
       "parentUuid": "12d9fbdc_0b894b25",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a40e2099_40c464d2",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-25T11:32:17Z",
+      "side": 1,
+      "message": "Thanks. (Further sharing implementation added to https://crbug.com/369369573)",
+      "parentUuid": "63aabc77_8ce9c8e4",
       "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
