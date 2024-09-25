@@ -212,6 +212,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "440bed72_53ce177e",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-25T12:46:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b924cd85_e114b9d1",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76393f20_13b00345",
@@ -261,6 +279,24 @@
       "side": 1,
       "message": "\"valid \u003d\u003d an object that isn\u0027t in an invalid state\" is a bit of a tautological explanation, but thanks for pointing to the callers (there is only two), that helped: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wasm-objects-inl.h;drc\u003df522344e45882da4c7f7cb1b3a0a7bd747d654bb;bpv\u003d1;bpt\u003d1;l\u003d123\\\n\n@saelo@chromium.org: It seems this is trying to ensure the given ValueKind is \"in-bounds\", since it is read from the sandbox and its uint8_t value could thus be corrupted. I am personally not a huge fan of validating invariants on objects separately from the later use of those objects (since it can easily be forgotten, or the invariant broken again in the meantime), but this is certainly orthogonal to Matthias\u0027 CL here.\n\nProposition: 1. Let\u0027s copy the comment from the callers of `is_valid` to here, as a function-level comment, 2. rename it to something like `is_valid_enumerator_value`, 3. add a `kLastValueKind \u003d kBottom` as the last enumerator to `ValueKind`, and change the body of this here to `kind \u003c\u003d kLastValueKind`. This makes it less of a magic constants here and reduces the danger of becoming outdated when the enum grows.",
       "parentUuid": "f5c4fc91_75d5a9d4",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fe6633d_fdcc9f7e",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-25T12:46:42Z",
+      "side": 1,
+      "message": "\u003e [...] a bit of a tautological explanation\n\nWhat I wanted to express is that is used to detect a `ValueType` that is \"impossible\" to construct using our code and how we think it should behave.\n`kWasmBottom` is valid from that perspective as we construct this a lot and similarly `kWasmTop`.\nAnd this is more \"generous\" than the stricter \"this is a valid ValueType for anything provided by the user\".\n\nOtherwise I\u0027d like to push back on any further changes here as part of the top type introduction: I haven\u0027t touched this function other than adding a (hopefully useful) comment. The top type does not interact with this function at all (other than that the value of `kBottom` is increased by 1.",
+      "parentUuid": "72ef0f9b_ab04e85f",
       "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -318,6 +354,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d74458ef_bd8dca8c",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-25T12:46:42Z",
+      "side": 1,
+      "message": "I thought we wanted to get rid of top and bottom in the `Primitive` factory function, not getting rid of it completely? How would you otherwise construct a value type for `i32` if not by using `ValueType::Primitive(kI32)` / `kWasmI32`?",
+      "parentUuid": "14b5428c_2aa8e3ef",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9d1dfe0_551988ae",
@@ -367,6 +421,24 @@
       "side": 1,
       "message": "Mhm, but `kTop` and `kBottom` cases cannot be reached in the switch, otherwise the DCHECK\u0027s above would have already tripped, right? So let\u0027s make those two `UNREACHABLE()` at least and remove the `DCHECK`s above.",
       "parentUuid": "9e8df7fd_dda7728d",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "beb3d2f6_74c19d6b",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 820,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-25T12:46:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a53df252_3eb4cffb",
       "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -572,6 +644,30 @@
       "side": 1,
       "message": "Fair, let\u0027s not overload this CL. I created a tracking bug at https://crbug.com/369369573; could you add a `TODO(369369573): Make sure this overload is not misused.` to the `IsSubtypeOf(Module*)` overload?",
       "parentUuid": "c877303b_a2658608",
+      "range": {
+        "startLine": 732,
+        "startChar": 10,
+        "endLine": 732,
+        "endChar": 21
+      },
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9545e5_0c829122",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-25T12:46:42Z",
+      "side": 1,
+      "message": "Sure done, I\u0027d still claim that this \"single module\" mode is the main use of `IsSubtypeOf`.",
+      "parentUuid": "c3b887d6_cf12c486",
       "range": {
         "startLine": 732,
         "startChar": 10,

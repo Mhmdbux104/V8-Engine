@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68795a4e_daab3e3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-25T12:46:42Z",
+      "side": 1,
+      "message": "CC @saelo@chromium.org: Please take a look at [this comment thread](https://chromium-review.googlesource.com/c/v8/v8/+/5870231/comment/76393f20_13b00345/).",
+      "revId": "79148acdaa27863e73a462dcf09713fbbafec149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
