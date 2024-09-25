@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "d43f244e2c2e56d748e928217a2c7a8b0ffe5b56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b83192b_6e37168e",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7850,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-25T12:02:59Z",
+      "side": 1,
+      "message": "I forgot to update that comment, I\u0027ll upload a new patch.",
+      "revId": "d43f244e2c2e56d748e928217a2c7a8b0ffe5b56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
