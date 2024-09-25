@@ -390,6 +390,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6db4291_3da973a9",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-25T13:11:14Z",
+      "side": 1,
+      "message": "Ah, see there already was another misunderstanding on my side: This is NOT just numeric value types, but numeric value types + void (+ currently top and bottom). If we can just make it accept only numeric value types (which I would strongly be in favor of), it should be renamed `Numeric()` and DCHECK that. If void (for whatever reason) has to be accepted as well, let\u0027s make it explicit in the name `NumericOrVoid`, because I don\u0027t think `Primitive` is well-specified. All of this is beyond the scope of this CL though.",
+      "parentUuid": "d74458ef_bd8dca8c",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9d1dfe0_551988ae",
