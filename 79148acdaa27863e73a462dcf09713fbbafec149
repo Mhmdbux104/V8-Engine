@@ -33,6 +33,23 @@
       "message": "@jgruber@chromium.org: Please component-review `src/debug`.\n@cbruni@chromium.org: Please component-review `src/profiler`.\nThanks!",
       "revId": "79148acdaa27863e73a462dcf09713fbbafec149",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1fa7e75_9eae1d45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-09-25T14:04:21Z",
+      "side": 1,
+      "message": "profiler LGTM",
+      "revId": "79148acdaa27863e73a462dcf09713fbbafec149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
