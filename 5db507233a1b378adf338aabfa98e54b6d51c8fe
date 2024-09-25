@@ -16,6 +16,23 @@
       "message": "PTAL. PS2 fixes the issue with streaming compilation and adds regression test.\nIt adds some boilerplate, because I changes the ModuleDecoder to always exception a pointer for detected features, to avoid dropping them accidentally.\n\nMathias for src/compiler again, but this is unchanged from the original CL.",
       "revId": "5db507233a1b378adf338aabfa98e54b6d51c8fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c21b3bc9_43e15d08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-25T10:15:43Z",
+      "side": 1,
+      "message": "No new changes to `src/compiler`, rubberstamping the owner review.",
+      "revId": "5db507233a1b378adf338aabfa98e54b6d51c8fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
