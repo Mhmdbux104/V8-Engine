@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad0e46a_fbae9382",
+        "filename": "src/api/api.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 12253,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-09-25T15:47:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3593e88_2234d88f",
+      "revId": "59e6ac11cbe62aead7a08c2885ff57a6de15f2ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c529fa63_ec340045",
@@ -70,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca1d829a_19bcadf2",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 371,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-09-25T15:47:49Z",
+      "side": 1,
+      "message": "I tried to merge the 2 for simplicity, but I agree it is nice to have them non-atomic. Done.",
+      "parentUuid": "c529fa63_ec340045",
+      "revId": "59e6ac11cbe62aead7a08c2885ff57a6de15f2ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abfcb24f_1b73d96e",
@@ -83,6 +119,24 @@
       "writtenOn": "2024-09-25T14:06:00Z",
       "side": 1,
       "message": "Wdyt about adding a comment here to explain the value we are calculating here? IIUC we are computing here the adjustments/updates from the main thread during sweeping which were also picked up the sweeper.\n\nAlso wdyt about having separate fields for the initial value (e.g. SweepingState::initial_young_bytes_)? Then this line might look this (if we could make it non-atomic as described in my other comment):\n\n```\n// The difference between the initial bytes and observed bytes is caused by concurrent main thread adjustments.\nstate_.young_bytes_adjustment_ \u003d initial_young_bytes_ - (freed_bytes + accounted_bytes)\n```\n\nI think initial_young_bytes_ could be const then and there would only be one assignment to young_bytes_adjustment_.",
+      "revId": "59e6ac11cbe62aead7a08c2885ff57a6de15f2ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61a310cd_c0e7c9a9",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-09-25T15:47:49Z",
+      "side": 1,
+      "message": "Added a comment in MergeTo.\n\n\u003e Also wdyt about having separate fields for the initial value\n\nI like the suggestion, this makes it obvious that we track accounted bytes.\nBecause of yielding, SweepListFull might run multiple time (and resume work), so it\u0027s a little bit more complicated.",
+      "parentUuid": "abfcb24f_1b73d96e",
       "revId": "59e6ac11cbe62aead7a08c2885ff57a6de15f2ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
