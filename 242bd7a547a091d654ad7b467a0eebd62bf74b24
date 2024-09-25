@@ -33,6 +33,24 @@
       "message": "LGTM and thanks!\n\nI assume the warning itself is stable across architectures? I.e. it will not by itself lead to even more comparison differences, right? In this case, this can land before my CL where I scan for it.",
       "revId": "242bd7a547a091d654ad7b467a0eebd62bf74b24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83a8204d_f6a2dffe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-25T07:09:35Z",
+      "side": 1,
+      "message": "E.g. how about when we compare with jitless where there\u0027s no wasm. Would we then only see this warning in the baseline config and not in the config running jitless?\n\nIf that\u0027s the case, I\u0027d land my CL first to not spam some new bugs ;)",
+      "parentUuid": "44673fb3_94843add",
+      "revId": "242bd7a547a091d654ad7b467a0eebd62bf74b24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
