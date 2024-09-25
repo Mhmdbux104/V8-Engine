@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c5c5d3_a3cedc2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-25T15:14:32Z",
+      "side": 1,
+      "message": "Ack, let\u0027s discuss offline, but I can say already that I share most of that concern. The problem is that once you have a canonicalized signature, you cannot easily go back to a \"ValueType + WasmModule*\" representation. But as it\u0027s indeed difficult to know when a ValueType holds canonical vs uncanonical type indexes (and this has lead to security issues before) I\u0027ll look into introducing something like a \"CanonicalValueType\" and other types to make it harder to confuse the two. We can then evaluate if this looks like a good design, or if we want something else.",
+      "parentUuid": "cb8945d5_147fd08a",
+      "revId": "eb08647182c0c3bba440b7f55905e44af04b3efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57f650aa_3c839b94",
