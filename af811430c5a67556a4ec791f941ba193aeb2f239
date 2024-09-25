@@ -16,6 +16,24 @@
       "message": "Hi,\n\nSorry to bother you, but I found that register allocation result seems to be non-deterministic over repeat runs and it caused a cctest failure on loong64 port.\nI asked about it in v8-dev google group: https://groups.google.com/g/v8-dev/c/B5kp9cxdUZM, but got no response.\n\nI\u0027m not familiar with the regalloc part, and I wonder does the order of `RangeVoteMap` iteration in this CL affect the final result? Because it seems that the order is not deterministic when the map\u0027s size is over 16?\n\nDo you have any suggestions? Thank you very much!",
       "revId": "af811430c5a67556a4ec791f941ba193aeb2f239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33cccdda_8b278588",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-25T14:11:49Z",
+      "side": 1,
+      "message": "Hi Zhao! Sorry for the late reply, I somehow missed your question on the v8-dev mailing list and just got back to this comment here now. Two comments and one question back:\n1. This CL changes from a ZoneMap (essentially a zone-allocated std::map, i.e., should be ordered by the keys) to a SmallMap, which stores key-value pairs also ordered by keys in the inline case, and a ZoneMap in the non-inline (\"large\") case. Hence, this CL shouldn\u0027t have introduced any additional non-determinism, since the iteration order is the same in the inline and non-inline case.\n2. Generally, I am not aware of the register allocator _not_ being deterministic and it would certainly be better if it is deterministic. But @thibaudm@chromium.org is the more senior colleague who might answer this better: Are we aware of any non-determinism so far?\n3. Question: Is there a particular concern with this CL, did you bisect the issue loong64 + Turboshaft-CSA to it or something? If yes, could you give more details on what the issue is exactly?",
+      "parentUuid": "0e426919_f2881465",
+      "revId": "af811430c5a67556a4ec791f941ba193aeb2f239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
