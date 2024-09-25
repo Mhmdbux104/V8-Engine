@@ -323,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f115212_71b96909",
+        "filename": "tools/clusterfuzz/foozzie/v8_foozzie_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-25T06:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff70441e_9e73700e",
+      "range": {
+        "startLine": 389,
+        "startChar": 2,
+        "endLine": 389,
+        "endChar": 26
+      },
+      "revId": "fc559441e4b3abb6b530af56ded0aead8e1ae34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d388a709_62dd96f0",
@@ -336,6 +360,30 @@
       "writtenOn": "2024-09-24T19:59:05Z",
       "side": 1,
       "message": "nit: Add `text\u003dTrue` here directly.",
+      "range": {
+        "startLine": 400,
+        "startChar": 40,
+        "endLine": 400,
+        "endChar": 46
+      },
+      "revId": "fc559441e4b3abb6b530af56ded0aead8e1ae34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "451a964f_870eed87",
+        "filename": "tools/clusterfuzz/foozzie/v8_foozzie_test.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 400,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-25T06:52:44Z",
+      "side": 1,
+      "message": "Ah, relic of the Py2/P3 compatibility. No longer needed indeed.",
+      "parentUuid": "d388a709_62dd96f0",
       "range": {
         "startLine": 400,
         "startChar": 40,
@@ -383,6 +431,30 @@
           ]
         }
       ],
+      "revId": "fc559441e4b3abb6b530af56ded0aead8e1ae34b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51056527_eafd9355",
+        "filename": "tools/clusterfuzz/foozzie/v8_suppressions.py",
+        "patchSetId": 5
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-25T06:52:44Z",
+      "side": 1,
+      "message": "Thanks, that\u0027s useful. A minor confusion source though could be that I called the second \"defined\" experiment \"second\" config. Though we always run \"default\" as second and \"second config\" as third... well well. I\u0027ll think about a different name in a follow up. I think we can just change that label in one place.",
+      "parentUuid": "2aa572cd_f1db8c9e",
+      "range": {
+        "startLine": 296,
+        "startChar": 13,
+        "endLine": 296,
+        "endChar": 19
+      },
       "revId": "fc559441e4b3abb6b530af56ded0aead8e1ae34b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -59,6 +59,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfdbb1ca_2092aefe",
+        "filename": "tools/clusterfuzz/foozzie/v8_commands.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-25T06:52:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1021e73e_47cb7fac",
+      "range": {
+        "startLine": 108,
+        "startChar": 15,
+        "endLine": 108,
+        "endChar": 26
+      },
+      "revId": "afc1727958bc5403bde20203ebf723f7cb9b3977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "526f4c90_2485bdd3",
@@ -72,6 +96,30 @@
       "writtenOn": "2024-09-24T19:59:05Z",
       "side": 1,
       "message": "Is this true for `--jitless`, or generally all other flags as well?",
+      "range": {
+        "startLine": 87,
+        "startChar": 15,
+        "endLine": 87,
+        "endChar": 66
+      },
+      "revId": "afc1727958bc5403bde20203ebf723f7cb9b3977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5412f976_53b0b03e",
+        "filename": "tools/clusterfuzz/foozzie/v8_suppressions.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-25T06:52:44Z",
+      "side": 1,
+      "message": "As formulated \"in many cases\". Clearly for jitless. For others it depends. Mostly for the current main experiments. I\u0027d revisit this if anyone ever adds a second flag here... which I think will be very rare. Even if we drop an experiment that wasn\u0027t redundant... the impact is minimal.\n\nWe already drop with every run all the experiments except the chosen one just randomly. If we had infinite compute resources, we should always run all experiments...",
+      "parentUuid": "526f4c90_2485bdd3",
       "range": {
         "startLine": 87,
         "startChar": 15,
