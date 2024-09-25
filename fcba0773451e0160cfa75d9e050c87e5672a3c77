@@ -33,6 +33,23 @@
       "message": "igor\u0027s LGMT should have more than enough power here :)",
       "revId": "fcba0773451e0160cfa75d9e050c87e5672a3c77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b390e6ee_69a42ac3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2024-09-25T12:18:23Z",
+      "side": 1,
+      "message": "Thanks for the review! I\u0027m not a committer so I always need two reviews on my CLs.",
+      "revId": "fcba0773451e0160cfa75d9e050c87e5672a3c77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
