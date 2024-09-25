@@ -637,3 +637,17 @@ function TestNestedSuspenders(suspend) {
   let combined_promise = wrapped_export();
   assertPromiseResult(combined_promise, v => assertEquals(2, v));
 })();
+
+(function TestUnwrappedExportError() {
+  print(arguments.callee.name);
+  let builder = new WasmModuleBuilder();
+  import_index = builder.addImport('m', 'import', kSig_v_v);
+  builder.addFunction("test", kSig_v_v)
+      .addBody([
+          kExprCallFunction, import_index,
+      ]).exportFunc();
+  let js_import = new WebAssembly.Suspending(() => Promise.resolve());
+  let instance = builder.instantiate({m: {import: js_import}});
+  assertThrows(instance.exports.test, WebAssembly.RuntimeError,
+      /attempting to suspend without a WebAssembly.promising export/);
+})();
