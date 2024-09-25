@@ -453,10 +453,20 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
                                         ClassInfo* class_info,
                                         const AstRawString* name,
                                         bool is_static, int pos);
+
+  DecoratorInfo* NewDecoratorInfo(ClassScope* scope, ClassInfo* class_info,
+                                  DecoratorListT decorator_list,
+                                  bool is_static);
+
   ClassLiteralProperty* NewClassLiteralPropertyWithAccessorInfo(
       ClassScope* scope, ClassInfo* class_info, const AstRawString* name,
-      Expression* key, Expression* value, bool is_static, bool is_computed_name,
-      bool is_private, int pos);
+      Expression* key, Expression* value, DecoratorListT decorator_list,
+      bool is_static, bool is_computed_name, bool is_private, int pos);
+
+  ClassLiteralProperty* NewFieldClassLiteralProperty(
+      ClassScope* scope, ClassInfo* class_info, const AstRawString* name,
+      Expression* key, Expression* value, DecoratorListT decorator_list,
+      bool is_static, bool is_computed_name, bool is_private);
 
   // Skip over a lazy function, either using cached data if we have it, or
   // by parsing the function with PreParser. Consumes the ending }.
