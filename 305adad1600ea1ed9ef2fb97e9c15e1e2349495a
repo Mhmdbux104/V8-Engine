@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e58948b6_b0169fe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-09-25T18:55:47Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "305adad1600ea1ed9ef2fb97e9c15e1e2349495a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8468f470_df622c25",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5540,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-09-25T18:55:47Z",
+      "side": 1,
+      "message": "I don\u0027t think this makes a big difference, but I reintroduced it to reduce risk.",
+      "range": {
+        "startLine": 5540,
+        "startChar": 22,
+        "endLine": 5540,
+        "endChar": 36
+      },
+      "revId": "305adad1600ea1ed9ef2fb97e9c15e1e2349495a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

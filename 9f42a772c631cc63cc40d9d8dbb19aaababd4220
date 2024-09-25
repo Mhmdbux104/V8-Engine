@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b98cf062_1a2f3595",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2560,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-09-25T18:55:47Z",
+      "side": 1,
+      "message": "I absolutely got this wrong the first time, resulting in limit not being updated after MARK_COMPACT.",
+      "range": {
+        "startLine": 2560,
+        "startChar": 44,
+        "endLine": 2560,
+        "endChar": 46
+      },
+      "revId": "9f42a772c631cc63cc40d9d8dbb19aaababd4220",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
