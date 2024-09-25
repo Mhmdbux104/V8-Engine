@@ -339,6 +339,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4bf08dd5_8647cfff",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-25T15:34:50Z",
+      "side": 1,
+      "message": "I guess, the question is \"into which arrays?\" Do these arrays have a slot for `bottom`? I\u0027d be surprised if they did even without knowing anything about those arrays...",
+      "parentUuid": "cf588fa7_6925193c",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a83851d3_f56c56eb",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 6
