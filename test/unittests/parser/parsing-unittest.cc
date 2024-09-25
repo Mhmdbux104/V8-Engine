@@ -13612,7 +13612,6 @@ TEST_F(ParsingTest, ClassDecoratorsReservedWordsErrors) {
 
 TEST_F(ParsingTest, ClassDecoratorAwaitError) {
   FLAG_SCOPE(js_decorators);
-  // clang-format off
   const char* context_data[][2] = {
     {"async function foo(){", "class C {}}"},
     {"async function foo(){let x = ", "class {}}"},
@@ -13623,10 +13622,6 @@ TEST_F(ParsingTest, ClassDecoratorAwaitError) {
     "@await ",
     nullptr,
   };
-  // clang-format on
-
-#undef TEST_CONTEXT
-#undef RESERVED_WORDS
 
   RunParserSyncTest(context_data, reserved_words, kError);
 }
