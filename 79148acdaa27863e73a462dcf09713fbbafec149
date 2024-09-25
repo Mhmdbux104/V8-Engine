@@ -50,6 +50,29 @@
       "message": "profiler LGTM",
       "revId": "79148acdaa27863e73a462dcf09713fbbafec149",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49dd9e83_889a4259",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-09-25T14:39:36Z",
+      "side": 1,
+      "message": "Can you expand on that a little? What is this preventing?",
+      "range": {
+        "startLine": 462,
+        "startChar": 0,
+        "endLine": 463,
+        "endChar": 26
+      },
+      "revId": "79148acdaa27863e73a462dcf09713fbbafec149",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

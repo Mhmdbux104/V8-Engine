@@ -321,6 +321,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cf588fa7_6925193c",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-09-25T14:39:36Z",
+      "side": 1,
+      "message": "Yeah IIRC what this was about, then I think the bug was just that we used the enum as index into some global array (I think it was code like this: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/value-type.h;l\u003d460;drc\u003d79f3f1276efa17a6172a0923dd13436ad8337a86). I think Jakob preferred validating when loading from the heap, but it\u0027d also be fine to instead validate where the out-of-sandbox access happens.\nThe assumption here is that the concrete type doesn\u0027t matter for sandbox security, just that it\u0027s any valid type so that it can be used as index into arrays.",
+      "parentUuid": "1d475407_496bb494",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a83851d3_f56c56eb",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 6
