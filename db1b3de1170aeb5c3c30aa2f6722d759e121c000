@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3653bae_d2e6a71f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001135
+      },
+      "writtenOn": "2024-09-25T18:55:30Z",
+      "side": 1,
+      "message": "See my comment on the bug (just seconds old)!\nI don\u0027t think it\u0027s necessary to revert or block your updates in V8.",
+      "revId": "db1b3de1170aeb5c3c30aa2f6722d759e121c000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
