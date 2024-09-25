@@ -16,6 +16,24 @@
       "message": "It feels like we rely on the fact that `Decrease()` does not trigger a GC. Should we add a `DisallowGarbageCollection` scope above this call and document this invariant in the comment for this method?",
       "revId": "59e6ac11cbe62aead7a08c2885ff57a6de15f2ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3593e88_2234d88f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 48
+      },
+      "lineNbr": 12253,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-25T13:26:02Z",
+      "side": 1,
+      "message": "+1\n\nThis has always been the case: Decrease should not trigger GC.",
+      "parentUuid": "8d0dbe94_259d32cd",
+      "revId": "59e6ac11cbe62aead7a08c2885ff57a6de15f2ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
