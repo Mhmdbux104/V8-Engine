@@ -301,6 +301,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d475407_496bb494",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-25T12:50:53Z",
+      "side": 1,
+      "message": "Fair, added to https://crbug.com/369369573.",
+      "parentUuid": "9fe6633d_fdcc9f7e",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a83851d3_f56c56eb",
