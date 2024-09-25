@@ -34,6 +34,24 @@
       "parentUuid": "0e426919_f2881465",
       "revId": "af811430c5a67556a4ec791f941ba193aeb2f239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "065c3998_f7659883",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-25T14:37:28Z",
+      "side": 1,
+      "message": "Hi, sorry for only noticing this now, but the `TopLevelLiveRangeComparator` was introduced specifically to make the ordering deterministic in the ZoneMap [1]. Otherwise this would compare the raw pointers which would indeed be nondeterministic.\nIt looks like we reverted back to the default comparison for the SmallZoneMap in this CL, so it\u0027s probably just a matter of reintroducing this comparator.\n\n[1] https://chromium-review.googlesource.com/c/v8/v8/+/1521107",
+      "parentUuid": "33cccdda_8b278588",
+      "revId": "af811430c5a67556a4ec791f941ba193aeb2f239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
