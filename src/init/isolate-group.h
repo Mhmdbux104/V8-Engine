@@ -27,6 +27,7 @@ namespace internal {
 
 #ifdef V8_ENABLE_SANDBOX
 class Sandbox;
+class JSDispatchTable;
 #endif
 class CodeRange;
 class Isolate;
@@ -158,6 +159,10 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
   ReadOnlyArtifacts* InitializeReadOnlyArtifacts();
   void ClearReadOnlyArtifacts();
 
+#ifdef V8_ENABLE_SANDBOX
+  JSDispatchTable* js_dispatch_table() { return js_dispatch_table_.get(); }
+#endif  // V8_ENABLE_SANDBOX
+
  private:
   friend class base::LeakyObject<IsolateGroup>;
 #ifndef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
@@ -215,6 +220,10 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
   std::unique_ptr<ReadOnlyArtifacts> read_only_artifacts_;
   ReadOnlyHeap* shared_read_only_heap_ = nullptr;
   Isolate* shared_space_isolate_ = nullptr;
+
+#ifdef V8_ENABLE_SANDBOX
+  std::unique_ptr<JSDispatchTable> js_dispatch_table_;
+#endif  // V8_ENABLE_SANDBOX
 };
 
 }  // namespace internal

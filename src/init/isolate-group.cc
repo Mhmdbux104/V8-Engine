@@ -11,6 +11,7 @@
 #include "src/heap/code-range.h"
 #include "src/heap/read-only-spaces.h"
 #include "src/heap/trusted-range.h"
+#include "src/sandbox/js-dispatch-table.h"
 #include "src/sandbox/sandbox.h"
 #include "src/utils/memcopy.h"
 #include "src/utils/utils.h"
@@ -69,7 +70,11 @@ IsolateGroup* IsolateGroup::GetProcessWideIsolateGroup() {
 }
 #endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
 
-IsolateGroup::IsolateGroup() {}
+IsolateGroup::IsolateGroup() {
+#ifdef V8_ENABLE_SANDBOX
+  js_dispatch_table_ = std::make_unique<JSDispatchTable>();
+#endif  // V8_ENABLE_SANDBOX
+}
 IsolateGroup::~IsolateGroup() {
   DCHECK_EQ(reference_count_.load(), 0);
   DCHECK_EQ(isolate_count_.load(), 0);

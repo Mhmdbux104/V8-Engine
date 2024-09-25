@@ -69,14 +69,6 @@ uint32_t JSDispatchTable::Sweep(Space* space, Counters* counters) {
   return num_live_entries;
 }
 
-#ifdef DEBUG
-// Static
-std::atomic<bool> JSDispatchTable::initialized_ = false;
-#endif  // DEBUG
-
-// Static
-base::LeakyObject<JSDispatchTable> JSDispatchTable::instance_;
-
 }  // namespace internal
 }  // namespace v8
 

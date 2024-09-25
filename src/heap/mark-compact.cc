@@ -3124,8 +3124,8 @@ void MarkCompactCollector::ClearNonLiveReferences() {
 #ifdef V8_ENABLE_LEAPTIERING
   {
     TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_SWEEP_JS_DISPATCH_TABLE);
-    GetProcessWideJSDispatchTable()->Sweep(heap_->js_dispatch_table_space(),
-                                           isolate->counters());
+    IsolateGroup::current()->js_dispatch_table()->Sweep(
+        heap_->js_dispatch_table_space(), isolate->counters());
   }
 #endif  // V8_ENABLE_LEAPTIERING
 
@@ -3510,7 +3510,7 @@ void MarkCompactCollector::ClearFlushedJsFunctions() {
   }
 
 #ifdef V8_ENABLE_LEAPTIERING
-  JSDispatchTable* const jdt = GetProcessWideJSDispatchTable();
+  JSDispatchTable* const jdt = IsolateGroup::current()->js_dispatch_table();
   jdt->IterateMarkedEntriesIn(
       heap_->js_dispatch_table_space(), [&](JSDispatchHandle handle) {
         Tagged<Code> code = jdt->GetCode(handle);
@@ -5681,7 +5681,7 @@ void MarkCompactCollector::UpdatePointersInPointerTables() {
 #endif  // V8_ENABLE_SANDBOX
 
 #ifdef V8_ENABLE_LEAPTIERING
-  JSDispatchTable* const jdt = GetProcessWideJSDispatchTable();
+  JSDispatchTable* const jdt = IsolateGroup::current()->js_dispatch_table();
   jdt->IterateActiveEntriesIn(
       heap_->js_dispatch_table_space(), [&](JSDispatchHandle handle) {
         Address code_address = jdt->GetCodeAddress(handle);
