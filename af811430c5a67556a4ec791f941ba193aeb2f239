@@ -52,6 +52,24 @@
       "parentUuid": "33cccdda_8b278588",
       "revId": "af811430c5a67556a4ec791f941ba193aeb2f239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef520ac4_89237bc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-25T14:56:51Z",
+      "side": 1,
+      "message": "Oh, good point! Thanks Thibaud, I totally didn\u0027t see the missing comparator here. I have prepared a fix, https://crrev.com/c/5891233.",
+      "parentUuid": "065c3998_f7659883",
+      "revId": "af811430c5a67556a4ec791f941ba193aeb2f239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
