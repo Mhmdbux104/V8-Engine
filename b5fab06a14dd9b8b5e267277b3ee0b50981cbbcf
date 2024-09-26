@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cb13f81_ca9e6fb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 51
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-09-26T07:15:16Z",
+      "side": 1,
+      "message": "Thanks! Still LGTM",
+      "revId": "b5fab06a14dd9b8b5e267277b3ee0b50981cbbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
