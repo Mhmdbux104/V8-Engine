@@ -357,6 +357,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6b65fa2b_b78a81be",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-09-26T11:21:09Z",
+      "side": 1,
+      "message": "IIRC it was arrays such as https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/value-type.h;l\u003d460;drc\u003d79f3f1276efa17a6172a0923dd13436ad8337a86 so with `FOREACH_VALUE_TYPE` values.",
+      "parentUuid": "4bf08dd5_8647cfff",
+      "revId": "52b196b57e985cc81c92afb9eb3c29ca9d8ee865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a83851d3_f56c56eb",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 6
