@@ -70,6 +70,24 @@
       "parentUuid": "065c3998_f7659883",
       "revId": "af811430c5a67556a4ec791f941ba193aeb2f239",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5bffca05_38eb400e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-09-26T03:11:36Z",
+      "side": 1,
+      "message": "Hi Daniel,\n\nThanks for your reply. Maybe it\u0027s kind of late, but FWIW, I found this CL because I added some logs and it seems the `RangeVoteMap`\u0027s iteration order is nondeterministic, and the test passed if I increase the max inline size from 16 to 32. So I think it maybe be the reason why register allocation result is nondeterministic on loong64, and this CL first introduced in `RangeVoteMap`.\n\nAnd according to my test, in the inline case (RangeVoteMap size less than 16), the iteration order is same as the emplace order below, instead of rely on the `TopLevelLiveRange` pointers, so it make sense that nondeterministic result only  occurs in the non-inline case.\n\nAny way, I tried your fix with `TopLevelLiveRangeComparator`, and the test passed on loong64. Thanks for your and Thibaud\u0027s kindly help!",
+      "parentUuid": "ef520ac4_89237bc7",
+      "revId": "af811430c5a67556a4ec791f941ba193aeb2f239",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
