@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68ff3dbe_153529a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-09-26T17:33:55Z",
+      "side": 1,
+      "message": "Hi Anton,\n\nPPC native seems iterate over one more node compared to other platforms which \nresets the value to false, these are addresses being compared under `IterateNodesForTesting`, only the first row shows up on x64, i\u0027m guessing this could be related to ppc\u0027s page size difference?\n```\n0x1cffd4300028 \u003d\u003d? 0x1cffd4300028 -\u003e true\n0x1cffd4340008 \u003d\u003d? 0x1cffd4300028 -\u003e false\n```",
+      "revId": "f4b944c000102e43fff7e26607170c0c5f78fec0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
