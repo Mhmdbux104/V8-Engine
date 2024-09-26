@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "363292c5_b31fe091",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-09-26T08:56:40Z",
+      "side": 1,
+      "message": "Yeah -- maybe I can get rid of the macro once we drop gcc/msvc long enough and it\u0027ll be more obvious.",
+      "parentUuid": "b4d915cd_3a26dd6b",
+      "range": {
+        "startLine": 113,
+        "startChar": 9,
+        "endLine": 113,
+        "endChar": 16
+      },
+      "revId": "8da07dde43730fd8136c8133af5ad95ed5ddae13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "37e1ecca_1eabdb4a",
         "filename": "src/objects/fixed-array.h",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2024-09-24T13:55:43Z",
       "side": 1,
       "message": "I found this comment initially a bit misleading. It must have space for the Smi slot but shouldn\u0027t that be automatic based on size computations for the overall array?",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 10
+      },
+      "revId": "8da07dde43730fd8136c8133af5ad95ed5ddae13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2907073_36f125c8",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-09-26T08:56:40Z",
+      "side": 1,
+      "message": "Oh yeah this comment is stale, thanks (it used to be that every Shape had to have an explicit Capacity slot).",
+      "parentUuid": "37e1ecca_1eabdb4a",
       "range": {
         "startLine": 83,
         "startChar": 3,
