@@ -16,6 +16,24 @@
       "message": "In general that\u0027s exactly what I was thinking about. Seems like the debugger isn\u0027t happy though.",
       "revId": "c05fd5fb9dea00b72226394715ed13094f740414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13e7019c_a127fa1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-09-26T19:18:40Z",
+      "side": 1,
+      "message": "The failures in the debugger tests are caused by the special scope info created by debug evaluate https://chromium.googlesource.com/v8/v8/+/603b3cdc440676bd29d8ce90947a846e9fbf12f5/src/debug/debug-evaluate.cc#159 - I included this case in HasReceiverToDeserialize(), though I still have a bit of doubt of whether this can replace flags().is_eval() completely but if not it will probably fail CI. Trying to check again with the CI...",
+      "parentUuid": "2c56c33a_e6915e7f",
+      "revId": "c05fd5fb9dea00b72226394715ed13094f740414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
