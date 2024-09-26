@@ -107,6 +107,30 @@
       },
       "revId": "9721c8317188ab28272af3a60cd59ec7b740c954",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5723ef9d_da92d327",
+        "filename": "tools/clusterfuzz/foozzie/v8_suppressions.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-26T11:04:33Z",
+      "side": 1,
+      "message": "d8.py is pure test data. Therefore I\u0027d avoid it in this direction. We could import v8_suppressions in d8.py to pick the string from here... but it\u0027s adding a few lines of boilerplate, which I\u0027m not sure is worth it. If the strings diverge, the test would fail... If you have a good idea, I can pursue it in a follow up.",
+      "parentUuid": "cb5f2a1f_07de590f",
+      "range": {
+        "startLine": 78,
+        "startChar": 7,
+        "endLine": 78,
+        "endChar": 64
+      },
+      "revId": "9721c8317188ab28272af3a60cd59ec7b740c954",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
