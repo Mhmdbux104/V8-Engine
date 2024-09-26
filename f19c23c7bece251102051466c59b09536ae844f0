@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "616eb5cc_161eb409",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-26T19:41:53Z",
+      "side": 1,
+      "message": "Oh I misread the CL and thought you were doing an `OrderedHashSetIterator` on [[SetData]], not resultSetData. It\u0027s not that `OrderedHashSetIterator` makes a copy, but that it knows how to deal with the underlying set being modified. So in this case, it works fine even when you\u0027re removing elements from the result data.",
+      "parentUuid": "1181fc66_7bc70208",
+      "revId": "f19c23c7bece251102051466c59b09536ae844f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42543141_1c60cf66",
