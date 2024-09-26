@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c43d03bc_8062c6bb",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-26T19:28:21Z",
+      "side": 1,
+      "message": "I guess we can afford a `CHECK()` here? \n\nAre all Blink use cases using the DCHECK helper?",
+      "range": {
+        "startLine": 249,
+        "startChar": 6,
+        "endLine": 249,
+        "endChar": 15
+      },
+      "revId": "e89fe827ac687d7f505cca0b6a6e3813488746aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
