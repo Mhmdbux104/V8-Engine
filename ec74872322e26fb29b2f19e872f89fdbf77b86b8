@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4064137_255e1919",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-09-26T17:57:24Z",
+      "side": 1,
+      "message": "@seth.brenith@microsoft.com PTAL. Thanks!",
+      "revId": "ec74872322e26fb29b2f19e872f89fdbf77b86b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
