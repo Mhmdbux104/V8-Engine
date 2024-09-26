@@ -22,6 +22,30 @@
       },
       "revId": "19405422f50aad85d692045b2634993e2b870d51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a4b2bb_7c59cfa3",
+        "filename": "src/objects/debug-objects-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2024-09-26T13:24:57Z",
+      "side": 1,
+      "message": "Good catch, the setter condition is bullshit, because one can assign to `error.stack` several times.",
+      "parentUuid": "305f090c_c763fea8",
+      "range": {
+        "startLine": 91,
+        "startChar": 27,
+        "endLine": 91,
+        "endChar": 68
+      },
+      "revId": "19405422f50aad85d692045b2634993e2b870d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
