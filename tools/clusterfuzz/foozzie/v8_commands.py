@@ -4,10 +4,11 @@
 
 # Fork from commands.py and output.py in v8 test driver.
 
-import os
 import signal
 import subprocess
 import sys
+
+from pathlib import Path
 from threading import Event, Timer
 
 PYTHON3 = sys.version_info >= (3, 0)
@@ -30,17 +31,17 @@ DEFAULT_FLAGS = [
     '--suppress-asm-messages',
 ]
 
-BASE_PATH = os.path.dirname(os.path.abspath(__file__))
+BASE_PATH = Path(__file__).parent
 
 # List of files passed to each d8 run before the testcase.
-DEFAULT_MOCK = os.path.join(BASE_PATH, 'v8_mock.js')
+DEFAULT_MOCK = BASE_PATH / 'v8_mock.js'
 
 # Suppressions on JavaScript level for known issues.
-JS_SUPPRESSIONS = os.path.join(BASE_PATH, 'v8_suppressions.js')
+JS_SUPPRESSIONS = BASE_PATH / 'v8_suppressions.js'
 
 # Config-specific mock files.
-ARCH_MOCKS = os.path.join(BASE_PATH, 'v8_mock_archs.js')
-WEBASSEMBLY_MOCKS = os.path.join(BASE_PATH, 'v8_mock_webassembly.js')
+ARCH_MOCKS = BASE_PATH / 'v8_mock_archs.js'
+WEBASSEMBLY_MOCKS = BASE_PATH / 'v8_mock_webassembly.js'
 
 
 def _startup_files(options):
@@ -49,7 +50,7 @@ def _startup_files(options):
   if not options.skip_suppressions:
     files.append(JS_SUPPRESSIONS)
   if options.first.arch != options.second.arch:
-    files.append(ARCH_MOCKS)
+    files.append(ARCH_MOCKS.as_posix())
   # Mock out WebAssembly when comparing with jitless mode.
   if '--jitless' in options.first.flags + options.second.flags:
     files.append(WEBASSEMBLY_MOCKS)
@@ -87,16 +88,17 @@ class Command(object):
 
   def run(self, testcase, timeout, verbose=False):
     """Run the executable with a specific testcase."""
-    args = [self.executable] + self.flags + self.files + [testcase]
+    raw_args = [self.executable] + self.flags + self.files + [testcase]
+    args = list(map(str, raw_args))
     if verbose:
       print('# Command line for %s comparison:' % self.label)
       print(' '.join(args))
-    if self.executable.endswith('.py'):
+    if self.executable.suffix == '.py':
       # Wrap with python in tests.
       args = [sys.executable] + args
     return Execute(
         args,
-        cwd=os.path.dirname(os.path.abspath(testcase)),
+        cwd=testcase.parent,
         timeout=timeout,
     )
 

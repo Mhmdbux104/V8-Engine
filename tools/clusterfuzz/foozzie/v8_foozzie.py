@@ -19,6 +19,7 @@ import sys
 import traceback
 
 from collections import namedtuple
+from pathlib import Path
 
 from v8_commands import Command, FailException, PassException
 import v8_suppressions
@@ -99,8 +100,8 @@ DEFAULT_D8 = 'd8'
 RETURN_PASS = 0
 RETURN_FAIL = 2
 
-BASE_PATH = os.path.dirname(os.path.abspath(__file__))
-SMOKE_TESTS = os.path.join(BASE_PATH, 'v8_smoke_tests.js')
+BASE_PATH = Path(__file__).parent
+SMOKE_TESTS = BASE_PATH / 'v8_smoke_tests.js'
 
 # Timeout for one d8 run.
 SMOKE_TEST_TIMEOUT_SEC = 1
@@ -236,7 +237,7 @@ def infer_arch(d8):
   """Infer the V8 architecture from the build configuration next to the
   executable.
   """
-  with open(os.path.join(os.path.dirname(d8), 'v8_build_config.json')) as f:
+  with (d8.parent / 'v8_build_config.json').open() as f:
     arch = json.load(f)['v8_current_cpu']
   arch = 'ia32' if arch == 'x86' else arch
   assert arch in SUPPORTED_ARCHS
@@ -276,10 +277,8 @@ class ExecutionArgumentsConfig(object):
     config = default_config or get('config')
     assert config in CONFIGS
 
-    d8 = default_d8 or get('d8')
-    if not os.path.isabs(d8):
-      d8 = os.path.join(BASE_PATH, d8)
-    assert os.path.exists(d8)
+    d8 = Path(default_d8 or get('d8')).resolve()
+    assert d8.exists()
 
     flags = filter_flags(CONFIGS[config] + get('config_extra_flags'))
 
@@ -619,7 +618,7 @@ def main():
   # Second, run all configs against the fuzz test case.
   run_comparisons(
       suppress, execution_configs,
-      test_case=options.testcase,
+      test_case=Path(options.testcase),
       timeout=TEST_TIMEOUT_SEC,
   )
 
