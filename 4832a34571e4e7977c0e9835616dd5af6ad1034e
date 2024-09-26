@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1658e778_906fd780",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-09-26T11:44:52Z",
+      "side": 1,
+      "message": "Do you want to add b/369748453 to this as well?",
+      "range": {
+        "startLine": 20,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 14
+      },
+      "revId": "4832a34571e4e7977c0e9835616dd5af6ad1034e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72a553a4_f357f1eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-09-26T11:44:52Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "4832a34571e4e7977c0e9835616dd5af6ad1034e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e61511_f9be779a",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1344,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-09-26T11:44:52Z",
+      "side": 1,
+      "message": "I wonder if it\u0027d make sense to reference b/369748453 from these comments and the explicit uint32_t conversions. I guess if we were to convert the field to a uint32_t, we would just remove these comments and explicit conversions again?",
+      "range": {
+        "startLine": 1342,
+        "startChar": 0,
+        "endLine": 1344,
+        "endChar": 42
+      },
+      "revId": "4832a34571e4e7977c0e9835616dd5af6ad1034e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb231797_382f1bda",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 833,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-09-26T11:44:52Z",
+      "side": 1,
+      "message": "Would we prefer to use `uint32_t length` or is the SBXCHECK the \"proper\" solution",
+      "range": {
+        "startLine": 833,
+        "startChar": 0,
+        "endLine": 833,
+        "endChar": 77
+      },
+      "revId": "4832a34571e4e7977c0e9835616dd5af6ad1034e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0428730_0f47f788",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1590,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-09-26T11:44:52Z",
+      "side": 1,
+      "message": "Same here, should we reference b/369748453 so we can potentially clean up these casts again in the future?",
+      "revId": "4832a34571e4e7977c0e9835616dd5af6ad1034e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
