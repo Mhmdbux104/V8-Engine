@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "472407c6_5f599e43",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4203,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2024-09-26T01:48:17Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "ce204cac_4544d9ba",
+      "range": {
+        "startLine": 4203,
+        "startChar": 28,
+        "endLine": 4203,
+        "endChar": 33
+      },
+      "revId": "fc25aa58125ac59281cb307f391dc81a0b7ae9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51090995_2b4da7fd",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-09-25T23:00:07Z",
       "side": 1,
       "message": "```suggestion\n                            kDontAdapt);\n```",
+      "range": {
+        "startLine": 4210,
+        "startChar": 28,
+        "endLine": 4210,
+        "endChar": 33
+      },
+      "revId": "fc25aa58125ac59281cb307f391dc81a0b7ae9d7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4048ea41_8b139051",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4210,
+      "author": {
+        "id": 1291594
+      },
+      "writtenOn": "2024-09-26T01:48:17Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "51090995_2b4da7fd",
       "range": {
         "startLine": 4210,
         "startChar": 28,
