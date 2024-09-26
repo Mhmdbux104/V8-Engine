@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "edb00a20_53dd9018",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 51
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-26T12:44:29Z",
+      "side": 1,
+      "message": "Please add the tracking bug.",
+      "revId": "b5fab06a14dd9b8b5e267277b3ee0b50981cbbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1cb13f81_ca9e6fb9",
@@ -14,6 +31,115 @@
       "writtenOn": "2024-09-26T07:15:16Z",
       "side": 1,
       "message": "Thanks! Still LGTM",
+      "revId": "b5fab06a14dd9b8b5e267277b3ee0b50981cbbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cafd8ddb_30bd18c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 51
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-26T12:44:29Z",
+      "side": 1,
+      "message": "lgtm, thanks a lot for refining the CL. I think it improved quite a bit",
+      "revId": "b5fab06a14dd9b8b5e267277b3ee0b50981cbbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21b73a7b_a64f2f30",
+        "filename": "src/api/api.h",
+        "patchSetId": 51
+      },
+      "lineNbr": 549,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-26T12:44:29Z",
+      "side": 1,
+      "message": "Let\u0027s add this (for others for context).\n\n```\n// TODO(bug): This should move to the API and be integrated into\n// `AdjustAmountOfExternalAllocatedMemory()` to make sure there are\n// no unbalanced bytes floating around.\n```\n\nReally looking forward to this!",
+      "range": {
+        "startLine": 549,
+        "startChar": 6,
+        "endLine": 549,
+        "endChar": 33
+      },
+      "revId": "b5fab06a14dd9b8b5e267277b3ee0b50981cbbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "861792e3_1d00d56c",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-26T12:44:29Z",
+      "side": 1,
+      "message": "nit: `const`",
+      "range": {
+        "startLine": 341,
+        "startChar": 4,
+        "endLine": 341,
+        "endChar": 10
+      },
+      "revId": "b5fab06a14dd9b8b5e267277b3ee0b50981cbbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e283c347_060e9022",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-26T12:44:29Z",
+      "side": 1,
+      "message": "Please factor this into a helper method. It\u0027s the same code as on L410-428 (roughly)",
+      "range": {
+        "startLine": 374,
+        "startChar": 1,
+        "endLine": 390,
+        "endChar": 3
+      },
+      "revId": "b5fab06a14dd9b8b5e267277b3ee0b50981cbbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3326b0ee_134cc6b7",
+        "filename": "src/heap/array-buffer-sweeper.cc",
+        "patchSetId": 51
+      },
+      "lineNbr": 481,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-26T12:44:29Z",
+      "side": 1,
+      "message": "Let\u0027s use the enum `ArrayBufferExtension::Age` here instead of `bool`",
+      "range": {
+        "startLine": 481,
+        "startChar": 50,
+        "endLine": 481,
+        "endChar": 54
+      },
       "revId": "b5fab06a14dd9b8b5e267277b3ee0b50981cbbcf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
