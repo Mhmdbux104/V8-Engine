@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1313d233_b88768c5",
+        "filename": "BUILD.gn",
+        "patchSetId": 5
+      },
+      "lineNbr": 2853,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-09-26T08:30:26Z",
+      "side": 1,
+      "message": "Please also take care of this next time. I fixed it now in https://chromium-review.googlesource.com/c/v8/v8/+/5891240",
+      "range": {
+        "startLine": 2852,
+        "startChar": 4,
+        "endLine": 2853,
+        "endChar": 66
+      },
+      "revId": "74e68ab3e4a7068eb27a07f3426f7433113b17d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
