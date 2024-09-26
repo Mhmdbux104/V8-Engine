@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b2e7068_2c73578a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-26T13:31:47Z",
+      "side": 1,
+      "message": "Are isolate groups behind a build flag these days? \n\nCFI will require sealing of CPT and friends which is not possible anymore if these are not known globals somewhere. \n\nI also don\u0027t see any LGTMs on the design doc. I am not sure we should proceed here until things are actually sorted out.",
+      "revId": "f4ae8182adb6f7971ea5f865086ba9b2300dbc6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
