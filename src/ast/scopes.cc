@@ -1392,6 +1392,18 @@ bool DeclarationScope::AllocateVariables(ParseInfo* info) {
   return true;
 }
 
+bool Scope::HasReceiverToDeserialize() const {
+  // The receiver needs to be deserialized during reparsing when:
+  // 1. During the initial parsing, it's been observed that the inner
+  //    scopes are accessing this, so the receiver should be allocated
+  //    again.
+  // 2. The scope is created as a debug evaluate scope, so this is not
+  //    an actual reparse, we are not sure if the inner scope will access
+  //    this, but the receiver should be allocated just in case.
+  return !scope_info_.is_null() && (scope_info_->HasAllocatedReceiver() ||
+                                    scope_info_->IsDebugEvaluateScope());
+}
+
 bool Scope::HasThisReference() const {
   if (is_declaration_scope() && AsDeclarationScope()->has_this_reference()) {
     return true;
