@@ -16,6 +16,92 @@
       "message": "@seth.brenith@microsoft.com PTAL. Thanks!",
       "revId": "435b108dcf7ae33170095a49a554c67f0b4a84b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61f59e27_d32c875a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-09-26T21:32:41Z",
+      "side": 1,
+      "message": "LGTM with some nits.",
+      "revId": "435b108dcf7ae33170095a49a554c67f0b4a84b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fef6a6c0_ac5dff4a",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3554,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-09-26T21:32:41Z",
+      "side": 1,
+      "message": "decorator_list already has two spaces for the class constructor and boilerplate; why do we need a new list here? Could we not just make a list which refers to the two existing registers?",
+      "range": {
+        "startLine": 3554,
+        "startChar": 46,
+        "endLine": 3554,
+        "endChar": 61
+      },
+      "revId": "435b108dcf7ae33170095a49a554c67f0b4a84b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b31fc1c_a21500e9",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3576,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-09-26T21:32:41Z",
+      "side": 1,
+      "message": "...and one for the class boilerplate entry",
+      "range": {
+        "startLine": 3576,
+        "startChar": 52,
+        "endLine": 3576,
+        "endChar": 58
+      },
+      "revId": "435b108dcf7ae33170095a49a554c67f0b4a84b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cf5cf7b_adf71c86",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-09-26T21:32:41Z",
+      "side": 1,
+      "message": "Is there any particular reason that some of these variables are Handle and others are DirectHandle?",
+      "range": {
+        "startLine": 675,
+        "startChar": 2,
+        "endLine": 675,
+        "endChar": 8
+      },
+      "revId": "435b108dcf7ae33170095a49a554c67f0b4a84b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
