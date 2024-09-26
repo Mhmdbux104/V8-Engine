@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c56c33a_e6915e7f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-09-26T08:04:00Z",
+      "side": 1,
+      "message": "In general that\u0027s exactly what I was thinking about. Seems like the debugger isn\u0027t happy though.",
+      "revId": "c05fd5fb9dea00b72226394715ed13094f740414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
