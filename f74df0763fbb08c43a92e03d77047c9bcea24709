@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b49e46eb_b1a9c791",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-26T12:29:05Z",
+      "side": 1,
+      "message": "PTAL. This configuration is supported now, this was disabled before we added switching to the central stack for JS/C++ calls.",
+      "revId": "f74df0763fbb08c43a92e03d77047c9bcea24709",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
