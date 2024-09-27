@@ -224,7 +224,8 @@ V8_OBJECT class Name : public PrimitiveHeapObject {
   friend class compiler::WasmGraphBuilder;
   friend class TorqueGeneratedNameAsserts;
 
-  inline uint32_t GetRawHashFromForwardingTable(uint32_t raw_hash) const;
+  inline uint32_t GetRawHashFromForwardingTable(Isolate* isolate,
+                                                uint32_t raw_hash) const;
 
   std::atomic_uint32_t raw_hash_field_;
 } V8_OBJECT_END;
