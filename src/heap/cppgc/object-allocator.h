@@ -168,11 +168,6 @@ RawHeap::RegularSpaceType ObjectAllocator::GetInitialSpaceIndexForSize(
     size_t size) {
   static_assert(kSmallestSpaceSize == 32,
                 "should be half the next larger size");
-  if (size < 64) {
-    if (size < kSmallestSpaceSize) return RawHeap::RegularSpaceType::kNormal1;
-    return RawHeap::RegularSpaceType::kNormal2;
-  }
-  if (size < 128) return RawHeap::RegularSpaceType::kNormal3;
   return RawHeap::RegularSpaceType::kNormal4;
 }
 
