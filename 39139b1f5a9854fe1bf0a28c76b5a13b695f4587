@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e01c54c_d0f14308",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-27T13:44:48Z",
+      "side": 1,
+      "message": "@nicohartmann@chromium.org: PTAL as second reviewer.",
+      "revId": "39139b1f5a9854fe1bf0a28c76b5a13b695f4587",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53b7a44c_277c9a97",
