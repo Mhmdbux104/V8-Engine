@@ -16,6 +16,47 @@
       "message": "Could you please review this CL?",
       "revId": "1ded5b5dbbeb24e01bd3d274410f57f732411c4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "545916ae_e61a0df0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-09-27T07:55:02Z",
+      "side": 1,
+      "message": "Nice result. Have you checked the other benchmarks? Jetstream and Speedometer2?",
+      "parentUuid": "cf633bb2_dc69eb70",
+      "revId": "1ded5b5dbbeb24e01bd3d274410f57f732411c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f4ca516_0f43575f",
+        "filename": "src/common/globals.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2393,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-09-27T07:55:02Z",
+      "side": 1,
+      "message": "so this happens only if ics are not stable early when compiling maglev?",
+      "range": {
+        "startLine": 2393,
+        "startChar": 27,
+        "endLine": 2393,
+        "endChar": 29
+      },
+      "revId": "1ded5b5dbbeb24e01bd3d274410f57f732411c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
