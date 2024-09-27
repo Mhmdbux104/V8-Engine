@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb6a3877_43980bca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-09-27T10:13:26Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "728073688e335498672cd4e10a3b1a385671fa49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f56fdf7f_8fe5eff1",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3673,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-09-27T10:13:26Z",
+      "side": 1,
+      "message": "Drive-by comment: comparing pointers (like in the line below) is Undefined Behavior in C++ unless both pointers are guaranteed to point into the same array allocation.\nThe safer alternative is to cast `stack.begin()` and `stack.end()` to `Address` instead.\n\n(That said, IIRC there\u0027s some need for cleaning up types in the stack switching code anyway, so we can also postpone this detail to a larger cleanup effort.)",
+      "range": {
+        "startLine": 3673,
+        "startChar": 22,
+        "endLine": 3673,
+        "endChar": 54
+      },
+      "revId": "728073688e335498672cd4e10a3b1a385671fa49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
