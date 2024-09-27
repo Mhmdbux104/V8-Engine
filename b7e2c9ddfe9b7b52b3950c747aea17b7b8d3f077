@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "89a2415f_a87166d4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7805,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-09-27T09:29:50Z",
+      "side": 1,
+      "message": "The old version simply forwards to the new version with `MakeExternal(nullptr, resource)`. That\u0027s why the isolate can be null here. Initially I tried to pass in the correct isolate from the old version as well. But that would have required a lot of code duplication because we can only invoke GetIsolateFromWritableObject after SupportsExternalization. We should probably forward ThinStrings as well. We need to open the handle as well.\n\nThinking about this more, we shouldn\u0027t really need all stuff. I think the old version could also simply use `Isolate::Current()` and pass that to the new version. Wdyt?",
+      "parentUuid": "b92b3e94_8202227a",
+      "range": {
+        "startLine": 7805,
+        "startChar": 7,
+        "endLine": 7805,
+        "endChar": 16
+      },
+      "revId": "b7e2c9ddfe9b7b52b3950c747aea17b7b8d3f077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cf18b460_789370ac",
         "filename": "src/objects/string.cc",
         "patchSetId": 7
