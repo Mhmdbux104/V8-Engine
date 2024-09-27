@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b9e34a0_44db4cc2",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7805,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-27T10:28:26Z",
+      "side": 1,
+      "message": "That sounds good.",
+      "parentUuid": "89a2415f_a87166d4",
+      "range": {
+        "startLine": 7805,
+        "startChar": 7,
+        "endLine": 7805,
+        "endChar": 16
+      },
+      "revId": "b7e2c9ddfe9b7b52b3950c747aea17b7b8d3f077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf18b460_789370ac",
