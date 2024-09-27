@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc2de5cb_ba535fcc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-27T07:33:54Z",
+      "side": 1,
+      "message": "As always: tracking bug",
+      "revId": "d09a0c4488aab6e77eae69f6ca200e0717909606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f58f5d70_3b0eae47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-27T07:33:54Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "d09a0c4488aab6e77eae69f6ca200e0717909606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f11c1e1b_e46a5aef",
+        "filename": "src/api/api.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 10306,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-27T07:33:54Z",
+      "side": 1,
+      "message": "nit: const",
+      "range": {
+        "startLine": 10306,
+        "startChar": 2,
+        "endLine": 10306,
+        "endChar": 10
+      },
+      "revId": "d09a0c4488aab6e77eae69f6ca200e0717909606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0865aa67_61e27ecc",
+        "filename": "src/api/api.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 10308,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-27T07:33:54Z",
+      "side": 1,
+      "message": "Since you are here: Can you add braces.",
+      "range": {
+        "startLine": 10308,
+        "startChar": 28,
+        "endLine": 10308,
+        "endChar": 34
+      },
+      "revId": "d09a0c4488aab6e77eae69f6ca200e0717909606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
