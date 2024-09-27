@@ -34,6 +34,24 @@
       "parentUuid": "2c56c33a_e6915e7f",
       "revId": "c05fd5fb9dea00b72226394715ed13094f740414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60f127e4_5e23a325",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-09-27T09:02:36Z",
+      "side": 1,
+      "message": "If we have eval, we should have a receiver to deserialize. Could we also guarantee that the bit is set for DebugEvaluate?",
+      "parentUuid": "13e7019c_a127fa1c",
+      "revId": "c05fd5fb9dea00b72226394715ed13094f740414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
