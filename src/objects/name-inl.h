@@ -161,10 +161,9 @@ bool Name::HasExternalForwardingIndex(AcquireLoadTag) const {
   return IsExternalForwardingIndex(raw_hash_field(kAcquireLoad));
 }
 
-uint32_t Name::GetRawHashFromForwardingTable(uint32_t raw_hash) const {
+uint32_t Name::GetRawHashFromForwardingTable(Isolate* isolate,
+                                             uint32_t raw_hash) const {
   DCHECK(IsForwardingIndex(raw_hash));
-  // TODO(pthier): Add parameter for isolate so we don't need to calculate it.
-  Isolate* isolate = GetIsolateFromWritableObject(this);
   const int index = ForwardingIndexValueBits::decode(raw_hash);
   return isolate->string_forwarding_table()->GetRawHash(isolate, index);
 }
@@ -175,7 +174,7 @@ uint32_t Name::EnsureRawHash() {
   if (IsHashFieldComputed(field)) return field;
   // The computed hash might be stored in the forwarding table.
   if (V8_UNLIKELY(IsForwardingIndex(field))) {
-    return GetRawHashFromForwardingTable(field);
+    return GetRawHashFromForwardingTable(Isolate::Current(), field);
   }
   // Slow case: compute hash code and set it. Has to be a string.
   return Cast<String>(this)->ComputeAndSetRawHash();
@@ -188,7 +187,7 @@ uint32_t Name::EnsureRawHash(
   if (IsHashFieldComputed(field)) return field;
   // The computed hash might be stored in the forwarding table.
   if (V8_UNLIKELY(IsForwardingIndex(field))) {
-    return GetRawHashFromForwardingTable(field);
+    return GetRawHashFromForwardingTable(Isolate::Current(), field);
   }
   // Slow case: compute hash code and set it. Has to be a string.
   return Cast<String>(this)->ComputeAndSetRawHash(access_guard);
@@ -197,7 +196,7 @@ uint32_t Name::EnsureRawHash(
 uint32_t Name::RawHash() {
   uint32_t field = raw_hash_field(kAcquireLoad);
   if (V8_UNLIKELY(IsForwardingIndex(field))) {
-    return GetRawHashFromForwardingTable(field);
+    return GetRawHashFromForwardingTable(Isolate::Current(), field);
   }
   return field;
 }
@@ -226,7 +225,8 @@ uint32_t Name::hash() const {
   uint32_t field = raw_hash_field(kAcquireLoad);
   if (V8_UNLIKELY(!IsHashFieldComputed(field))) {
     DCHECK(IsForwardingIndex(field));
-    return HashBits::decode(GetRawHashFromForwardingTable(field));
+    return HashBits::decode(
+        GetRawHashFromForwardingTable(Isolate::Current(), field));
   }
   return HashBits::decode(field);
 }
@@ -238,7 +238,8 @@ bool Name::TryGetHash(uint32_t* hash) const {
     return true;
   }
   if (V8_UNLIKELY(IsForwardingIndex(field))) {
-    *hash = HashBits::decode(GetRawHashFromForwardingTable(field));
+    *hash = HashBits::decode(
+        GetRawHashFromForwardingTable(Isolate::Current(), field));
     return true;
   }
   return false;
