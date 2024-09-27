@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2203b98f_2e9a8c60",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-09-27T09:04:15Z",
+      "side": 1,
+      "message": "Thanks. I deployed JetStream2 and Speedometer2 test just now, please wait a moment.",
+      "parentUuid": "545916ae_e61a0df0",
+      "revId": "1ded5b5dbbeb24e01bd3d274410f57f732411c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f4ca516_0f43575f",
@@ -66,6 +84,30 @@
       "writtenOn": "2024-09-27T07:55:02Z",
       "side": 1,
       "message": "so this happens only if ics are not stable early when compiling maglev?",
+      "range": {
+        "startLine": 2393,
+        "startChar": 27,
+        "endLine": 2393,
+        "endChar": 29
+      },
+      "revId": "1ded5b5dbbeb24e01bd3d274410f57f732411c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0910fb8d_d75a08e3",
+        "filename": "src/common/globals.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 2393,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-09-27T09:04:15Z",
+      "side": 1,
+      "message": "Yes.",
+      "parentUuid": "1f4ca516_0f43575f",
       "range": {
         "startLine": 2393,
         "startChar": 27,
