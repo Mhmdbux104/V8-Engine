@@ -52,6 +52,24 @@
       "parentUuid": "13e7019c_a127fa1c",
       "revId": "c05fd5fb9dea00b72226394715ed13094f740414",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f66ad4b8_690c5a16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-09-27T16:07:52Z",
+      "side": 1,
+      "message": "The bits for ScopeInfo::HasAllocatedReceiver are encoded in an VariableAllocationInfo in the ReceiverVariableBits, which has no value corresponding to VariableLocation::LOOKUP https://chromium.googlesource.com/v8/v8/+/7710cb8ee75501b3ac3b72b424a1b75d54d119c0/src/common/globals.h#2633 - not sure if it\u0027s reasonable to add one? Or maybe it\u0027s better to just include IsDebugEvaluateScopeBit in the computation of ScopeInfo::HasAllocatedReceiver() https://chromium.googlesource.com/v8/v8/+/8aa61e64e1bfdbf9c5f63043ffe7183b35599908/src/objects/scope-info.cc#728",
+      "parentUuid": "60f127e4_5e23a325",
+      "revId": "c05fd5fb9dea00b72226394715ed13094f740414",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
