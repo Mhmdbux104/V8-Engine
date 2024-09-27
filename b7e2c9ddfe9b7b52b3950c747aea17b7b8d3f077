@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf18b460_789370ac",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 429,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-09-27T08:37:30Z",
+      "side": 1,
+      "message": "Note that we now pass the current isolate to MarkForExternalizationDuringGC here. I believe we should always pass the current isolate to methods for consistency. Then the caller doesn\u0027t need to know which isolate to pass in and the callee can always trivially get the shared space isolate from that one. The other direction doesn\u0027t work.",
+      "revId": "b7e2c9ddfe9b7b52b3950c747aea17b7b8d3f077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce4e23f4_e27010b2",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-09-27T08:37:30Z",
+      "side": 1,
+      "message": "Below we need the shared space isolate, so here we need to get the shared space isolate.",
+      "revId": "b7e2c9ddfe9b7b52b3950c747aea17b7b8d3f077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
