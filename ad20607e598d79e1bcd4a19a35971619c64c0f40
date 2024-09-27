@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52225876_2d117373",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-27T13:58:52Z",
+      "side": 1,
+      "message": "Maybe this doesn\u0027t really include all flags yet as some might only be available in particular build configurations.",
+      "range": {
+        "startLine": 17,
+        "startChar": 36,
+        "endLine": 17,
+        "endChar": 49
+      },
+      "revId": "ad20607e598d79e1bcd4a19a35971619c64c0f40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceb57223_421565da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-27T13:58:52Z",
+      "side": 1,
+      "message": "PTAL. FYI, the script I used to generate the updated list is here: http://shortn/_nMgh0j5jA8\n\nMaybe I clean it up and commit it at some point.",
+      "revId": "ad20607e598d79e1bcd4a19a35971619c64c0f40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

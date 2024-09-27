@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4616b4d_59ac6154",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-27T13:58:52Z",
+      "side": 0,
+      "message": "Note, the previous listings are all still there. For some, the flag order has changed (left-right).\n\nNote, the auto-generation had originally also included a wasm flag --wasm-fuzzer-gen-test. But I think this can\u0027t be found or included by fuzzers, so I just ignored it now. Otherwise, this list here needs some ifdefs.",
+      "range": {
+        "startLine": 968,
+        "startChar": 27,
+        "endLine": 968,
+        "endChar": 41
+      },
+      "revId": "2c9079d1470f885ac523c2fa908a28ef492e69df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
