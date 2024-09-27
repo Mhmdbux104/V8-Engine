@@ -22,6 +22,30 @@
       },
       "revId": "2c9079d1470f885ac523c2fa908a28ef492e69df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5dddba1_e3b36603",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-27T15:38:45Z",
+      "side": 0,
+      "message": "`--wasm-fuzzer-gen-test` doesn\u0027t make much sense for fuzzing, so I think it\u0027s correct that the fuzzers shouldn\u0027t pick up this flag in the first place.",
+      "parentUuid": "e4616b4d_59ac6154",
+      "range": {
+        "startLine": 968,
+        "startChar": 27,
+        "endLine": 968,
+        "endChar": 41
+      },
+      "revId": "2c9079d1470f885ac523c2fa908a28ef492e69df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

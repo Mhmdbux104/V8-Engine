@@ -39,6 +39,46 @@
       "message": "PTAL. FYI, the script I used to generate the updated list is here: http://shortn/_nMgh0j5jA8\n\nMaybe I clean it up and commit it at some point.",
       "revId": "ad20607e598d79e1bcd4a19a35971619c64c0f40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a5e971_4e19c7de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-27T15:38:45Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "ad20607e598d79e1bcd4a19a35971619c64c0f40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1accda85_caa5f08f",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-09-27T15:38:45Z",
+      "side": 1,
+      "message": "Do we know why this is supposed to be a contradiction? (It\u0027s a bit difficult to follow the implications and unfortunately I don\u0027t know much about the lite mode but I\u0027ll just assume that this feature is not included to save binary size?)",
+      "range": {
+        "startLine": 990,
+        "startChar": 20,
+        "endLine": 990,
+        "endChar": 54
+      },
+      "revId": "ad20607e598d79e1bcd4a19a35971619c64c0f40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
