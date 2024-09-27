@@ -118,6 +118,30 @@
       },
       "revId": "e4ca1be70c35d7340249ffb8874854b8388fae2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f05f75e1_cf09a16d",
+        "filename": "test/unittests/heap/heap-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 729,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-09-27T14:03:45Z",
+      "side": 1,
+      "message": "Should get fixed by https://crrev.com/c/5890274",
+      "parentUuid": "19a99c73_1f96e833",
+      "range": {
+        "startLine": 729,
+        "startChar": 0,
+        "endLine": 729,
+        "endChar": 40
+      },
+      "revId": "e4ca1be70c35d7340249ffb8874854b8388fae2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
