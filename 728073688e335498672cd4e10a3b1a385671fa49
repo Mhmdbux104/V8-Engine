@@ -39,6 +39,30 @@
       },
       "revId": "728073688e335498672cd4e10a3b1a385671fa49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a710c21c_0470449e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3673,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-09-27T10:42:32Z",
+      "side": 1,
+      "message": "I don\u0027t think I\u0027m aware of the larger cleanup effort you\u0027re referring to, I\u0027ll take a look and see what I find but let me know if you have examples in mind.\nIn any case, I\u0027ve addressed this one.",
+      "parentUuid": "f56fdf7f_8fe5eff1",
+      "range": {
+        "startLine": 3673,
+        "startChar": 22,
+        "endLine": 3673,
+        "endChar": 54
+      },
+      "revId": "728073688e335498672cd4e10a3b1a385671fa49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
