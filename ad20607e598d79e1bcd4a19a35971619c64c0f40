@@ -79,6 +79,30 @@
       },
       "revId": "ad20607e598d79e1bcd4a19a35971619c64c0f40",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb97c0d1_40e2a24c",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 990,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-09-27T16:04:52Z",
+      "side": 1,
+      "message": "You can just pass the flags to d8 to find out. If I do that I get:\n\n\n    # Cycle in flag implications:\n    --optimize-for-size -\u003e --max-semi-space-size \u003d 1\n    --predictable-gc-schedule -\u003e --max-semi-space-size \u003d 4\n\n    There\u0027s \n    DEFINE_IMPLICATION(lite_mode, optimize_for_size)",
+      "parentUuid": "1accda85_caa5f08f",
+      "range": {
+        "startLine": 990,
+        "startChar": 20,
+        "endLine": 990,
+        "endChar": 54
+      },
+      "revId": "ad20607e598d79e1bcd4a19a35971619c64c0f40",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
