@@ -1750,6 +1750,10 @@ bool FeedbackVectorRef::was_once_deoptimized() const {
   return object()->was_once_deoptimized();
 }
 
+TieringState FeedbackVectorRef::tiering_state() const {
+  return object()->tiering_state();
+}
+
 OptionalObjectRef MapRef::GetStrongValue(JSHeapBroker* broker,
                                          InternalIndex descriptor_index) const {
   CHECK_LT(descriptor_index.as_int(), NumberOfOwnDescriptors());
@@ -2462,6 +2466,16 @@ unsigned CodeRef::GetInlinedBytecodeSize() const {
     return 0;
   }
   return value;
+}
+
+bool CodeRef::IsMaglevved() const {
+  Tagged<Code> code = *object();
+  return code->is_maglevved() && !code->marked_for_deoptimization();
+}
+
+bool CodeRef::IsTurbofanned() const {
+  Tagged<Code> code = *object();
+  return code->is_turbofanned() && !code->marked_for_deoptimization();
 }
 
 #undef BIMODAL_ACCESSOR

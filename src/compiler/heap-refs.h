@@ -825,6 +825,7 @@ class FeedbackVectorRef : public HeapObjectRef {
   FeedbackCellRef GetClosureFeedbackCell(JSHeapBroker* broker, int index) const;
 
   bool was_once_deoptimized() const;
+  TieringState tiering_state() const;
 };
 
 class AccessorInfoRef : public HeapObjectRef {
@@ -1242,6 +1243,8 @@ class CodeRef : public HeapObjectRef {
   Handle<Code> object() const;
 
   unsigned GetInlinedBytecodeSize() const;
+  bool IsMaglevved() const;
+  bool IsTurbofanned() const;
 };
 
 class InternalizedStringRef : public StringRef {
