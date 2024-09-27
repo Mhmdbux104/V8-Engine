@@ -133,6 +133,24 @@
       "parentUuid": "ce4e23f4_e27010b2",
       "revId": "b7e2c9ddfe9b7b52b3950c747aea17b7b8d3f077",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dccdb8f4_2890abb6",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 432,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-09-27T09:46:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dc6e028_35acc2af",
+      "revId": "b7e2c9ddfe9b7b52b3950c747aea17b7b8d3f077",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
