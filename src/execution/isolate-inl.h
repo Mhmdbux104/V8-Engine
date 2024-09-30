@@ -39,6 +39,13 @@ V8_INLINE Isolate* Isolate::Current() {
   return isolate;
 }
 
+// static
+V8_INLINE Isolate* Isolate::CurrentMaybeBackground() {
+  Isolate* isolate = TryGetCurrent();
+  if (isolate) return isolate;
+  return LocalHeap::Current()->heap()->isolate();
+}
+
 bool Isolate::IsCurrent() const { return this == TryGetCurrent(); }
 
 void Isolate::set_context(Tagged<Context> context) {
