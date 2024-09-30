@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "34e060d0_3900ddaa",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-09-30T13:25:02Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "551e5ae6_45b8e71c",
+      "range": {
+        "startLine": 989,
+        "startChar": 0,
+        "endLine": 998,
+        "endChar": 3
+      },
+      "revId": "6124ae5b6fd9fb4d37cf538071a46e48e20644a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0497d20_d7446a9a",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b6f7724_a410c913",
+        "filename": "src/inspector/v8-debugger-agent-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-09-30T13:25:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0497d20_d7446a9a",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "6124ae5b6fd9fb4d37cf538071a46e48e20644a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be527379_dc32c131",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-09-30T05:21:39Z",
       "side": 1,
       "message": "Rather than inventing a contestId that most not exist, why not pass an empty array?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 49
+      },
+      "revId": "6124ae5b6fd9fb4d37cf538071a46e48e20644a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f24db1f_76a5fc12",
+        "filename": "test/inspector/debugger/ignore-anonymous-and-content-script.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2024-09-30T13:25:02Z",
+      "side": 1,
+      "message": "I want to verify that providing a blackbox execution context does not ignore everything.",
+      "parentUuid": "be527379_dc32c131",
       "range": {
         "startLine": 49,
         "startChar": 0,
