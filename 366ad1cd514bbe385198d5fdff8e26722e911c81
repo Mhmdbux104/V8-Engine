@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "178fde55_1c34897c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-30T17:01:14Z",
+      "side": 1,
+      "message": "lgtm % flag question",
+      "revId": "366ad1cd514bbe385198d5fdff8e26722e911c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aad963b6_32f6f244",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-09-30T17:01:14Z",
+      "side": 1,
+      "message": "Is a separate flag needed? Can `kFloat16` be removed and use this flag, since this `TruncateFloat64ToFloat16` is an actual machine operator and float16 is a feature?",
+      "revId": "366ad1cd514bbe385198d5fdff8e26722e911c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
