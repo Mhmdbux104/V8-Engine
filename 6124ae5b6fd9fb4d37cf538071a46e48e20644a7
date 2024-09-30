@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "551e5ae6_45b8e71c",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-09-30T05:21:39Z",
+      "side": 1,
+      "message": "This got a bit convoluted. There is also a `nullptr` dereference in there in the case where `m_skipAnonymousScripts \u003d true, m_blackboxPattern \u003d nullptr, scriptSourceURL.isEmpty() \u003d false`.\n\n```suggestion\n  const String16\u0026 scriptSourceURL \u003d it-\u003esecond-\u003esourceURL();\n  if (m_blackboxPattern \u0026\u0026 !scriptSourceURL.isEmpty()\n      \u0026\u0026 m_blackboxPattern-\u003ematch(scriptSourceURL) !\u003d -1) {\n    return true;\n  }\n  if (m_skipAnonymousScripts \u0026\u0026 scriptSourceURL.isEmpty()) {\n    return true;\n  }\n```",
+      "range": {
+        "startLine": 989,
+        "startChar": 0,
+        "endLine": 998,
+        "endChar": 3
+      },
+      "revId": "6124ae5b6fd9fb4d37cf538071a46e48e20644a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0497d20_d7446a9a",
+        "filename": "src/inspector/v8-debugger-agent-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-09-30T05:21:39Z",
+      "side": 1,
+      "message": "Do we stash the blackbox patterns/flags in the state cookie? If so then we need to store/restore the new flag and context set.",
+      "range": {
+        "startLine": 45,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 17
+      },
+      "revId": "6124ae5b6fd9fb4d37cf538071a46e48e20644a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be527379_dc32c131",
+        "filename": "test/inspector/debugger/ignore-anonymous-and-content-script.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-09-30T05:21:39Z",
+      "side": 1,
+      "message": "Rather than inventing a contestId that most not exist, why not pass an empty array?",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 49
+      },
+      "revId": "6124ae5b6fd9fb4d37cf538071a46e48e20644a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
