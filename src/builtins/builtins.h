@@ -203,6 +203,14 @@ class Builtins {
 
   V8_EXPORT_PRIVATE static int GetStackParameterCount(Builtin builtin);
 
+  static constexpr inline int GetFormalParameterCount(Builtin builtin);
+
+  // Checks that the formal parameter count specified in CPP macro matches
+  // the value set in SharedFunctionInfo.
+  static bool CheckFormalParameterCount(
+      Builtin builtin, int function_length,
+      int formal_parameter_count_with_receiver);
+
   V8_EXPORT_PRIVATE static const char* name(Builtin builtin);
   V8_EXPORT_PRIVATE static const char* NameForStackTrace(Isolate* isolate,
                                                          Builtin builtin);
