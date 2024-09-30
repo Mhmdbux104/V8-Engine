@@ -16,6 +16,23 @@
       "message": "I realized this still hadn\u0027t landed when going through open/stale bugs last Friday. I checked the Finch data from Beta of the week before Sep 16 (when the Finch trial automatically ended) and couldn\u0027t find any regressions and a possible slight (albeit not significant) improvement in V8.ExecuteMicroseconds.\n\nCC\u0027ing Adam as this week\u0027s Wasm Perf Gardener, Camillo as this week\u0027s V8 Perf Gardener (in case there are more regressions than improvements), and Leszek since he previously reviewed JCC changes on the Chromium+Finch side.",
       "revId": "b9a3478df55bf88dd54c545b872bd240cd2d4b72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77998a3_643bf95b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-09-30T12:58:35Z",
+      "side": 1,
+      "message": "Thanks for pushing this forward! I support landing this finally, if only to reduce the amount of spurious performance regressions.",
+      "revId": "b9a3478df55bf88dd54c545b872bd240cd2d4b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
