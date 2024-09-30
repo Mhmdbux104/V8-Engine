@@ -406,7 +406,10 @@ class FactoryBase : public TorqueGeneratedFactory<Impl> {
                                              DirectHandle<HeapObject> filler,
                                              AllocationType allocation);
 
+ private:
   Handle<SharedFunctionInfo> NewSharedFunctionInfo(AllocationType allocation);
+
+ public:
   Handle<SharedFunctionInfo> NewSharedFunctionInfo(
       MaybeDirectHandle<String> maybe_name,
       MaybeDirectHandle<HeapObject> maybe_function_data, Builtin builtin,
