@@ -5349,7 +5349,7 @@ MaybeLocal<v8::Context> v8::Object::GetCreationContext(v8::Isolate* isolate) {
 
 MaybeLocal<v8::Context> v8::Object::GetCreationContext() {
   auto self = Utils::OpenDirectHandle(this);
-  return GetCreationContextImpl(self, self->GetIsolate());
+  return GetCreationContextImpl(self, i::Isolate::Current());
 }
 
 namespace {
@@ -5371,7 +5371,7 @@ Local<v8::Context> v8::Object::GetCreationContextChecked(v8::Isolate* isolate) {
 
 Local<v8::Context> v8::Object::GetCreationContextChecked() {
   auto self = Utils::OpenDirectHandle(this);
-  return GetCreationContextCheckedImpl(self, self->GetIsolate());
+  return GetCreationContextCheckedImpl(self, i::Isolate::Current());
 }
 
 namespace {
