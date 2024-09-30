@@ -33,6 +33,24 @@
       "message": "Thanks for pushing this forward! I support landing this finally, if only to reduce the amount of spurious performance regressions.",
       "revId": "b9a3478df55bf88dd54c545b872bd240cd2d4b72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6313b9d5_5e43f486",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-09-30T13:04:52Z",
+      "side": 1,
+      "message": "Thanks.\nCC\u0027ing Hao, who implemented the NOP insertion, CPU feature detection, etc.",
+      "parentUuid": "b77998a3_643bf95b",
+      "revId": "b9a3478df55bf88dd54c545b872bd240cd2d4b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
