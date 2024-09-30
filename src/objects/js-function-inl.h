@@ -126,6 +126,10 @@ void JSFunction::UpdateCode(Tagged<Code> value, WriteBarrierMode mode) {
   DCHECK(!value->is_context_specialized());
 
 #ifdef V8_ENABLE_LEAPTIERING
+  // Builtin closures do not have a feedback cell (i.e., they have the shared
+  // many closures feedback cell as a sentinel). Thus, they also don't have a
+  // canonical dispatch handle to update.
+  DCHECK(has_closure_feedback_cell_array());
   JSDispatchHandle canonical_handle = raw_feedback_cell()->dispatch_handle();
 
 #ifdef DEBUG
