@@ -33,6 +33,24 @@
       "message": "Is a separate flag needed? Can `kFloat16` be removed and use this flag, since this `TruncateFloat64ToFloat16` is an actual machine operator and float16 is a feature?",
       "revId": "366ad1cd514bbe385198d5fdff8e26722e911c81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ece87b2_176deb39",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-09-30T17:09:11Z",
+      "side": 1,
+      "message": "Initially, Arm64 supported `kFloat16` and `TruncateFloat64ToFloat16`, but x64 supported only `kFloat16`(before introduction of macro-hack, so technically it doesn\u0027t fully support it even now) and whats why it was introduced. As far as I know Arm supports f32-\u003ef16 conversion, but not f64-f16, so I think it still can be useful in future.",
+      "parentUuid": "aad963b6_32f6f244",
+      "revId": "366ad1cd514bbe385198d5fdff8e26722e911c81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
