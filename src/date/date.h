@@ -89,9 +89,7 @@ class V8_EXPORT_PRIVATE DateCache {
   }
 
   // ECMA 262 - ES#sec-local-time-zone-adjustment
-  int LocalOffsetInMs(int64_t time, bool is_utc) {
-    return GetLocalOffsetFromOS(time, is_utc);
-  }
+  int LocalOffsetInMs(int64_t time, bool is_utc);
 
   const char* LocalTimezone(int64_t time_ms) {
     if (time_ms < 0 || time_ms > kMaxEpochTimeInMs) {
@@ -186,7 +184,7 @@ class V8_EXPORT_PRIVATE DateCache {
   // In Egypt in 2010 they decided to suspend DST during Ramadan. This
   // led to a short interval where DST is in effect from September 10 to
   // September 30.
-  static const int kDefaultDSTDeltaInSec = 19 * kSecPerDay;
+  static const int kDefaultDSTDeltaInSec = 19 * kSecPerDay * 1000;
 
   // Size of the Daylight Savings Time cache.
   static const int kDSTSize = 32;
@@ -194,22 +192,27 @@ class V8_EXPORT_PRIVATE DateCache {
   // Daylight Savings Time segment stores a segment of time where
   // daylight savings offset does not change.
   struct DST {
-    int start_sec;
-    int end_sec;
+    int64_t start_sec; // FIXME: actually not seconds
+    int64_t end_sec;
     int offset_ms;
     int last_used;
   };
 
   // Computes the daylight savings offset for the given time.
   // ECMA 262 - 15.9.1.8
-  int DaylightSavingsOffsetInMs(int64_t time_ms);
+  int DaylightSavingsOffsetInMs(int64_t time_ms) {
+  int time_sec = (time_ms >= 0 && time_ms <= kMaxEpochTimeInMs)
+                     ? static_cast<int>(time_ms / 1000)
+                     : static_cast<int>(EquivalentTime(time_ms) / 1000);
+    return GetDaylightSavingsOffsetFromOS(time_sec);
+  }
 
   // Sets the before_ and the after_ segments from the DST cache such that
   // the before_ segment starts earlier than the given time and
   // the after_ segment start later than the given time.
   // Both segments might be invalid.
   // The last_used counters of the before_ and after_ are updated.
-  void ProbeDST(int time_sec);
+  void ProbeDST(int64_t time_sec); // FIXME: rename
 
   // Finds the least recently used segment from the DST cache that is not
   // equal to the given 'skip' segment.
@@ -217,7 +220,7 @@ class V8_EXPORT_PRIVATE DateCache {
 
   // Extends the after_ segment with the given point or resets it
   // if it starts later than the given time + kDefaultDSTDeltaInSec.
-  inline void ExtendTheAfterSegment(int time_sec, int offset_ms);
+  inline void ExtendTheAfterSegment(int64_t time_sec, int offset_ms);
 
   // Makes the given segment invalid.
   inline void ClearSegment(DST* segment);

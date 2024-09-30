@@ -68,8 +68,8 @@ void DateCache::ResetDateCache(
 }
 
 void DateCache::ClearSegment(DST* segment) {
-  segment->start_sec = kMaxEpochTimeInSec;
-  segment->end_sec = -kMaxEpochTimeInSec;
+  segment->start_sec = kMaxEpochTimeInMs;
+  segment->end_sec = -kMaxEpochTimeInMs;
   segment->offset_ms = 0;
   segment->last_used = 0;
 }
@@ -270,29 +270,46 @@ int DateCache::GetLocalOffsetFromOS(int64_t time_ms, bool is_utc) {
   return static_cast<int>(offset);
 }
 
-void DateCache::ExtendTheAfterSegment(int time_sec, int offset_ms) {
+void DateCache::ExtendTheAfterSegment(int64_t time_ms, int offset_ms) {
   if (after_->offset_ms == offset_ms &&
-      after_->start_sec - kDefaultDSTDeltaInSec <= time_sec &&
-      time_sec <= after_->end_sec) {
+      after_->start_sec - kDefaultDSTDeltaInSec <= time_ms &&
+      time_ms <= after_->end_sec) {
     // Extend the after_ segment.
-    after_->start_sec = time_sec;
+    after_->start_sec = time_ms;
   } else {
     // The after_ segment is either invalid or starts too late.
     if (!InvalidSegment(after_)) {
       // If the after_ segment is valid, replace it with a new segment.
       after_ = LeastRecentlyUsedDST(before_);
     }
-    after_->start_sec = time_sec;
-    after_->end_sec = time_sec;
+    after_->start_sec = time_ms;
+    after_->end_sec = time_ms;
     after_->offset_ms = offset_ms;
     after_->last_used = ++dst_usage_counter_;
   }
 }
 
-int DateCache::DaylightSavingsOffsetInMs(int64_t time_ms) {
-  int time_sec = (time_ms >= 0 && time_ms <= kMaxEpochTimeInMs)
-                     ? static_cast<int>(time_ms / 1000)
-                     : static_cast<int>(EquivalentTime(time_ms) / 1000);
+int DateCache::LocalOffsetInMs(int64_t time_ms, bool is_utc) {
+  if (!is_utc) {
+    return GetLocalOffsetFromOS(time_ms, is_utc);
+  }
+
+  /*printf("LocalOffsetInMs %ld, max is %ld\n", time_ms, kMaxEpochTimeInMs);
+
+  for (int i = 0; i < kDSTSize; ++i) {
+    if (dst_[i].start_sec > dst_[i].end_sec) {
+      printf("Cache item: invalid ");
+    } else {
+      printf("Cache item: [%ld,  %ld] -> %d ", dst_[i].start_sec, dst_[i].end_sec, dst_[i].offset_ms);
+    }
+    if (before_ == &dst_[i]) {
+      printf("(before_)");
+    }
+    if (after_ == &dst_[i]) {
+      printf("(after_)");
+    }
+    printf("\n");
+  }*/
 
   // Invalidate cache if the usage counter is close to overflow.
   // Note that dst_usage_counter is incremented less than ten times
@@ -305,133 +322,205 @@ int DateCache::DaylightSavingsOffsetInMs(int64_t time_ms) {
   }
 
   // Optimistic fast check.
-  if (before_->start_sec <= time_sec && time_sec <= before_->end_sec) {
+  if (before_->start_sec <= time_ms && time_ms <= before_->end_sec) {
     // Cache hit.
     before_->last_used = ++dst_usage_counter_;
+    DCHECK_EQ(before_->offset_ms, GetLocalOffsetFromOS(time_ms, is_utc));
     return before_->offset_ms;
   }
 
-  ProbeDST(time_sec);
+  ProbeDST(time_ms);
 
-  DCHECK(InvalidSegment(before_) || before_->start_sec <= time_sec);
-  DCHECK(InvalidSegment(after_) || time_sec < after_->start_sec);
+  /*printf("after probing\n");
+  for (int i = 0; i < kDSTSize; ++i) {
+    if (dst_[i].start_sec > dst_[i].end_sec) {
+      printf("Cache item: invalid ");
+    } else {
+      printf("Cache item: [%ld,  %ld] -> %d ", dst_[i].start_sec, dst_[i].end_sec, dst_[i].offset_ms);
+    }
+    if (before_ == &dst_[i]) {
+      printf("(before_)");
+    }
+    if (after_ == &dst_[i]) {
+      printf("(after_)");
+    }
+    printf("\n");
+  }*/
+
+  DCHECK(InvalidSegment(before_) || before_->start_sec <= time_ms);
+  DCHECK(InvalidSegment(after_) || time_ms < after_->start_sec);
 
   if (InvalidSegment(before_)) {
     // Cache miss.
-    before_->start_sec = time_sec;
-    before_->end_sec = time_sec;
-    before_->offset_ms = GetDaylightSavingsOffsetFromOS(time_sec);
+    before_->start_sec = time_ms;
+    before_->end_sec = time_ms;
+    before_->offset_ms = GetLocalOffsetFromOS(time_ms, is_utc);
     before_->last_used = ++dst_usage_counter_;
+    DCHECK_EQ(before_->offset_ms, GetLocalOffsetFromOS(time_ms, is_utc));
     return before_->offset_ms;
   }
 
-  if (time_sec <= before_->end_sec) {
+  if (time_ms <= before_->end_sec) {
     // Cache hit.
     before_->last_used = ++dst_usage_counter_;
+    DCHECK_EQ(before_->offset_ms, GetLocalOffsetFromOS(time_ms, is_utc));
     return before_->offset_ms;
   }
 
-  if (time_sec - kDefaultDSTDeltaInSec > before_->end_sec) {
+  if (time_ms - kDefaultDSTDeltaInSec > before_->end_sec) {
     // If the before_ segment ends too early, then just
-    // query for the offset of the time_sec
-    int offset_ms = GetDaylightSavingsOffsetFromOS(time_sec);
-    ExtendTheAfterSegment(time_sec, offset_ms);
+    // query for the offset of the time_ms
+    int offset_ms = GetLocalOffsetFromOS(time_ms, is_utc);
+    ExtendTheAfterSegment(time_ms, offset_ms);
     // This swap helps the optimistic fast check in subsequent invocations.
     DST* temp = before_;
     before_ = after_;
     after_ = temp;
+    DCHECK_EQ(offset_ms, GetLocalOffsetFromOS(time_ms, is_utc));
     return offset_ms;
   }
 
-  // Now the time_sec is between
+  // Now the time_ms is between
   // before_->end_sec and before_->end_sec + default DST delta.
   // Update the usage counter of before_ since it is going to be used.
   before_->last_used = ++dst_usage_counter_;
 
   // Check if after_ segment is invalid or starts too late.
   // Note that start_sec of invalid segments is kMaxEpochTimeInSec.
-  int new_after_start_sec =
-      before_->end_sec < kMaxEpochTimeInSec - kDefaultDSTDeltaInSec
+  // FIXME: what does this do?????
+  /*int64_t new_after_start_sec =
+      before_->end_sec < kMaxEpochTimeInMs - kDefaultDSTDeltaInSec
           ? before_->end_sec + kDefaultDSTDeltaInSec
-          : kMaxEpochTimeInSec;
-  if (new_after_start_sec <= after_->start_sec) {
-    int new_offset_ms = GetDaylightSavingsOffsetFromOS(new_after_start_sec);
+          : kMaxEpochTimeInMs;*/
+  int64_t new_after_start_sec = before_->end_sec + kDefaultDSTDeltaInSec;
+  //printf("is before_->end_sec small enough? %d\n", before_->end_sec < kMaxEpochTimeInMs - kDefaultDSTDeltaInSec);
+  //printf("new_after_start_sec: %ld\n", new_after_start_sec);
+  if (new_after_start_sec <= after_->start_sec || InvalidSegment(after_)) {
+    //printf("new after start sec is smaller\n");
+    int new_offset_ms = GetLocalOffsetFromOS(new_after_start_sec, is_utc);
     ExtendTheAfterSegment(new_after_start_sec, new_offset_ms);
   } else {
+    //printf("new after start sec is smaller - not\n");
     DCHECK(!InvalidSegment(after_));
     // Update the usage counter of after_ since it is going to be used.
     after_->last_used = ++dst_usage_counter_;
   }
 
-  // Now the time_sec is between before_->end_sec and after_->start_sec.
+  // Now the time_ms is between before_->end_sec and after_->start_sec.
   // Only one daylight savings offset change can occur in this interval.
 
   if (before_->offset_ms == after_->offset_ms) {
     // Merge two segments if they have the same offset.
     before_->end_sec = after_->end_sec;
     ClearSegment(after_);
+    DCHECK_EQ(before_->offset_ms, GetLocalOffsetFromOS(time_ms, is_utc)); // This fails
     return before_->offset_ms;
   }
 
   // Binary search for daylight savings offset change point,
   // but give up if we don't find it in five iterations.
   for (int i = 4; i >= 0; --i) {
-    int delta = after_->start_sec - before_->end_sec;
-    int middle_sec = (i == 0) ? time_sec : before_->end_sec + delta / 2;
-    int offset_ms = GetDaylightSavingsOffsetFromOS(middle_sec);
+    int64_t delta = after_->start_sec - before_->end_sec;
+    int64_t middle_sec = (i == 0) ? time_ms : before_->end_sec + delta / 2;
+    int offset_ms = GetLocalOffsetFromOS(middle_sec, is_utc);
     if (before_->offset_ms == offset_ms) {
       before_->end_sec = middle_sec;
-      if (time_sec <= before_->end_sec) {
+      if (time_ms <= before_->end_sec) {
         return offset_ms;
       }
     } else {
       DCHECK(after_->offset_ms == offset_ms);
       after_->start_sec = middle_sec;
-      if (time_sec >= after_->start_sec) {
+      if (time_ms >= after_->start_sec) {
         // This swap helps the optimistic fast check in subsequent invocations.
         DST* temp = before_;
         before_ = after_;
         after_ = temp;
+        DCHECK_EQ(offset_ms, GetLocalOffsetFromOS(time_ms, is_utc));
         return offset_ms;
       }
     }
   }
-  return 0;
+  // FIXME: prob should never end up here?
+  return GetLocalOffsetFromOS(time_ms, is_utc);
 }
 
-void DateCache::ProbeDST(int time_sec) {
+void DateCache::ProbeDST(int64_t time_ms) {
   DST* before = nullptr;
   DST* after = nullptr;
   DCHECK(before_ != after_);
 
   for (int i = 0; i < kDSTSize; ++i) {
-    if (dst_[i].start_sec <= time_sec) {
+    if (!InvalidSegment(&dst_[i]) && dst_[i].start_sec <= time_ms) {
       if (before == nullptr || before->start_sec < dst_[i].start_sec) {
         before = &dst_[i];
       }
-    } else if (time_sec < dst_[i].end_sec) {
+    } else if (!InvalidSegment(&dst_[i]) && time_ms < dst_[i].end_sec) {
       if (after == nullptr || after->end_sec > dst_[i].end_sec) {
         after = &dst_[i];
       }
     }
   }
 
+  /*printf("after probing:\n");
+
+  for (int i = 0; i < kDSTSize; ++i) {
+    if (dst_[i].start_sec > dst_[i].end_sec) {
+      printf("Cache item: invalid %ld %ld", dst_[i].start_sec, dst_[i].end_sec);
+    } else {
+      printf("Cache item: [%ld,  %ld] -> %d ", dst_[i].start_sec, dst_[i].end_sec, dst_[i].offset_ms);
+    }
+    if (before == &dst_[i]) {
+      printf("(before)");
+    }
+    if (after == &dst_[i]) {
+      printf("(after)");
+    }
+    if (before_ == &dst_[i]) {
+      printf("(before_)");
+    }
+    if (after_ == &dst_[i]) {
+      printf("(after_)");
+    }
+    printf("\n");
+  }*/
+
   // If before or after segments were not found,
   // then set them to any invalid segment.
   if (before == nullptr) {
+    //printf("no before, so setting it...\n");
     before = InvalidSegment(before_) ? before_ : LeastRecentlyUsedDST(after);
   }
   if (after == nullptr) {
+    //printf("no after, so setting it...\n");
     after = InvalidSegment(after_) && before != after_
                 ? after_
                 : LeastRecentlyUsedDST(before);
   }
 
+/*
+  printf("after setting before & after:\n");
+
+  for (int i = 0; i < kDSTSize; ++i) {
+    if (dst_[i].start_sec > dst_[i].end_sec) {
+      printf("Cache item: invalid %ld %ld\n", dst_[i].start_sec, dst_[i].end_sec);
+    } else {
+      printf("Cache item: [%ld,  %ld] -> %d ", dst_[i].start_sec, dst_[i].end_sec, dst_[i].offset_ms);
+    }
+    if (before == &dst_[i]) {
+      printf("(before)");
+    }
+    if (after  == &dst_[i]) {
+      printf("(after)");
+    }
+    printf("\n");
+  }*/
+
   DCHECK_NOT_NULL(before);
   DCHECK_NOT_NULL(after);
   DCHECK(before != after);
-  DCHECK(InvalidSegment(before) || before->start_sec <= time_sec);
-  DCHECK(InvalidSegment(after) || time_sec < after->start_sec);
+  DCHECK(InvalidSegment(before) || before->start_sec <= time_ms);
+  DCHECK(InvalidSegment(after) || time_ms < after->start_sec);
   DCHECK(InvalidSegment(before) || InvalidSegment(after) ||
          before->end_sec < after->start_sec);
 
