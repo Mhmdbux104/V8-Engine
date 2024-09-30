@@ -22,6 +22,30 @@
       },
       "revId": "90a146dce23e077ed243658218ff2cf18cb77ef6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36842493_086668d3",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-09-30T16:54:28Z",
+      "side": 0,
+      "message": "My main motivation was the use on line 1355 above (although it was GetHeapFromXX instead of GetIsolateFromXXX). This one didn\u0027t trigger the shared space DCHECK in GetIsolateFromXXX from what I have seen so far but it\u0027s also nice to get rid of this one.",
+      "parentUuid": "50f85918_7bd555cf",
+      "range": {
+        "startLine": 1393,
+        "startChar": 27,
+        "endLine": 1393,
+        "endChar": 55
+      },
+      "revId": "90a146dce23e077ed243658218ff2cf18cb77ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
