@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4921d062_43d02b02",
+        "filename": "src/heap/factory-base.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-09-30T18:20:22Z",
+      "side": 0,
+      "message": "It\u0027s too early to check the SFI because function length and formal parameter count is not set yet.\nGiven that the only caller of this `NewSharedFunctionInfo()` function is `NewSharedFunctionInfo()` at line 539 which does verification at the end anyway, we can just remove this call from here.",
+      "revId": "0deb0361e3aa31f8a6981930103f94cc63ae8953",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
