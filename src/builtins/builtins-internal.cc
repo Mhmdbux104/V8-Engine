@@ -23,6 +23,8 @@ BUILTIN(IllegalInvocationThrower) {
 
 BUILTIN(EmptyFunction) { return ReadOnlyRoots(isolate).undefined_value(); }
 
+BUILTIN(EmptyFunction1) { return ReadOnlyRoots(isolate).undefined_value(); }
+
 BUILTIN(UnsupportedThrower) {
   HandleScope scope(isolate);
   THROW_NEW_ERROR_RETURN_FAILURE(isolate,
