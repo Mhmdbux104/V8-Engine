@@ -34,6 +34,24 @@
       "parentUuid": "e2770c47_1cccee0c",
       "revId": "33bcae342187ecf32d7dffb0c08e944e938b868c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "405d3661_4c528f2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-09-30T14:50:08Z",
+      "side": 1,
+      "message": "We allow enabling them for trials, but fair enough.",
+      "parentUuid": "21cf2713_e89ec9c9",
+      "revId": "33bcae342187ecf32d7dffb0c08e944e938b868c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
