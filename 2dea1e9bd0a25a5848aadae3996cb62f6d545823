@@ -70,6 +70,30 @@
       },
       "revId": "2dea1e9bd0a25a5848aadae3996cb62f6d545823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe206eba_ddf48de7",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-09-30T14:18:25Z",
+      "side": 1,
+      "message": "ah, yes. actually we can, since we use a different method for initializing ro entries.",
+      "parentUuid": "87869dde_9c56d932",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 44
+      },
+      "revId": "2dea1e9bd0a25a5848aadae3996cb62f6d545823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
