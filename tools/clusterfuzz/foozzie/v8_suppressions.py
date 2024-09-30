@@ -179,6 +179,8 @@ def diff_output(output1, output2, allowed, ignore1, ignore2):
   # test case.
   source = None
 
+  pre_smoke_test = True
+
   for ((line1, lookahead1), (line2, lookahead2)) in zip_longest(
       line_pairs(lines1), line_pairs(lines2), fillvalue=(None, None)):
 
@@ -198,6 +200,11 @@ def diff_output(output1, output2, allowed, ignore1, ignore2):
       # are equal.
       if line1.startswith(ORIGINAL_SOURCE_PREFIX):
         source = line1[len(ORIGINAL_SOURCE_PREFIX):]
+      elif pre_smoke_test and line1 == '___foozzie___smoke_test_start___':
+        source = 'foozzie smoke test'
+      elif pre_smoke_test and line1 == '___foozzie___smoke_test_end___':
+        pre_smoke_test = False
+        source = None
       continue
 
     # Look ahead. If next line is a caret, ignore this line.

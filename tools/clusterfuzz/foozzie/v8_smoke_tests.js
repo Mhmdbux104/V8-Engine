@@ -7,6 +7,9 @@
 // A difference found in the prints below will prevent any further correctness
 // comparison for the selected configurations to avoid flooding bugs.
 
+// Don't change this line, it's used to separate smoketest output.
+print("___foozzie___smoke_test_start___");
+
 print("https://crbug.com/932656");
 print(Object.getOwnPropertyNames(this));
 
@@ -43,3 +46,6 @@ print("Sensitive runtime functions are neutered");
   const fun = new Function("f", "return %GetOptimizationStatus(f);");
   print(fun(foo));
 })();
+
+// Don't change this line, it's used to separate smoketest output.
+print("___foozzie___smoke_test_end___");
