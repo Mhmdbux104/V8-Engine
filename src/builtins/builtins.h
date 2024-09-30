@@ -203,6 +203,12 @@ class Builtins {
 
   V8_EXPORT_PRIVATE static int GetStackParameterCount(Builtin builtin);
 
+  // Checks that the formal parameter count specified in CPP macro matches
+  // the value set in SharedFunctionInfo.
+  static bool CheckFormalParameterCount(
+      Builtin builtin, int function_length,
+      int formal_parameter_count_with_receiver);
+
   V8_EXPORT_PRIVATE static const char* name(Builtin builtin);
   V8_EXPORT_PRIVATE static const char* NameForStackTrace(Isolate* isolate,
                                                          Builtin builtin);
@@ -214,6 +220,7 @@ class Builtins {
   // Returns the C++ entry point for builtins implemented in C++, and the null
   // Address otherwise.
   static Address CppEntryOf(Builtin builtin);
+  static constexpr int CppFormalParameterCountOf(Builtin builtin);
 
   // Loads the builtin's entry (start of instruction stream) from the isolate's
   // builtin_entry_table, initialized earlier via {InitializeIsolateDataTables}.
