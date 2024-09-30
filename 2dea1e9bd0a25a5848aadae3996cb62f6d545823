@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d15ba52c_4a36a1dc",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-09-30T13:20:18Z",
+      "side": 1,
+      "message": "How does the comment relate to the DCHECK? Aren\u0027t these somewhat different things? Can we instead check that our feedback_cell is not the canonical many_closures_cell?",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 44
+      },
+      "revId": "2dea1e9bd0a25a5848aadae3996cb62f6d545823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
