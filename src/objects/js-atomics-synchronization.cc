@@ -7,6 +7,7 @@
 #include "src/base/macros.h"
 #include "src/base/platform/yield-processor.h"
 #include "src/execution/isolate-inl.h"
+#include "src/execution/isolate-utils.h"
 #include "src/objects/js-atomics-synchronization-inl.h"
 #include "src/objects/js-promise-inl.h"
 #include "src/objects/waiter-queue-node.h"
