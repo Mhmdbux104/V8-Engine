@@ -22,6 +22,30 @@
       },
       "revId": "2dea1e9bd0a25a5848aadae3996cb62f6d545823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2ccd2c3_090ba9d1",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-09-30T13:57:51Z",
+      "side": 1,
+      "message": "uhm yeah, it was also bogus. this update method handles functions without canonical dispatch handles just fine. the problem was that we called this on r/o handles.",
+      "parentUuid": "d15ba52c_4a36a1dc",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 44
+      },
+      "revId": "2dea1e9bd0a25a5848aadae3996cb62f6d545823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
