@@ -528,8 +528,21 @@ wasm::ValueType WasmTableObject::type() {
   return type;
 }
 
+bool WasmTableObject::is_in_bounds(uint32_t entry_index) {
+  return entry_index < static_cast<uint32_t>(current_length());
+}
+
 bool WasmTableObject::is_table64() const {
   return index_type() == wasm::IndexType::kI64;
+}
+
+std::optional<uint64_t> WasmTableObject::maximum_length_u64() const {
+  Tagged<Object> max = maximum_length();
+  if (IsUndefined(max)) return std::nullopt;
+  DCHECK_EQ(is_table64(), IsBigInt(max));
+  if (IsSmi(max)) return Smi::ToInt(max);
+  if (IsHeapNumber(max)) return Cast<HeapNumber>(max)->value();
+  return Cast<BigInt>(maximum_length())->AsUint64();
 }
 
 bool WasmMemoryObject::has_maximum_pages() { return maximum_pages() >= 0; }
