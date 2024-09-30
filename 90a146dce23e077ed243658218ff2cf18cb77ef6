@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50f85918_7bd555cf",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1393,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-09-30T16:09:18Z",
+      "side": 0,
+      "message": "Just to clarify: This is the call we remove, right?",
+      "range": {
+        "startLine": 1393,
+        "startChar": 27,
+        "endLine": 1393,
+        "endChar": 55
+      },
+      "revId": "90a146dce23e077ed243658218ff2cf18cb77ef6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
