@@ -46,6 +46,30 @@
       },
       "revId": "2dea1e9bd0a25a5848aadae3996cb62f6d545823",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "87869dde_9c56d932",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-09-30T14:00:44Z",
+      "side": 1,
+      "message": "I see. Can we do something like adding a DCHECK in JSDispatchTable::SetCode that the entry is not in the RO segment or something like that?",
+      "parentUuid": "f2ccd2c3_090ba9d1",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 132,
+        "endChar": 44
+      },
+      "revId": "2dea1e9bd0a25a5848aadae3996cb62f6d545823",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
