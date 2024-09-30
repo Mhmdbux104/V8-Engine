@@ -16,6 +16,115 @@
       "message": "And the actual change to use BigInt, PTAL.",
       "revId": "42661a4ebaaf5f96a673270361064492309b984f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea28cac2_a9c1e680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-09-30T17:20:45Z",
+      "side": 1,
+      "message": "Thanks, LGTM! Also thanks for splitting it into two changes!",
+      "revId": "42661a4ebaaf5f96a673270361064492309b984f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d4e34bd_8b58beb5",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2143,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-09-30T17:20:45Z",
+      "side": 1,
+      "message": "Interesting that we throw the same message. \nShould we unify these two cases though?",
+      "range": {
+        "startLine": 2134,
+        "startChar": 0,
+        "endLine": 2143,
+        "endChar": 5
+      },
+      "revId": "42661a4ebaaf5f96a673270361064492309b984f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d3de3f8_8feda36b",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1304,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-09-30T17:20:45Z",
+      "side": 1,
+      "message": "`uint64_t`",
+      "range": {
+        "startLine": 1304,
+        "startChar": 49,
+        "endLine": 1304,
+        "endChar": 57
+      },
+      "revId": "42661a4ebaaf5f96a673270361064492309b984f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4abcfcf7_dd953c10",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-09-30T17:20:45Z",
+      "side": 1,
+      "message": "Use just `IndexTypeToStr(index)`?\nSame in line 383",
+      "range": {
+        "startLine": 348,
+        "startChar": 55,
+        "endLine": 348,
+        "endChar": 60
+      },
+      "revId": "42661a4ebaaf5f96a673270361064492309b984f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a6e64f1_597d40ee",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-09-30T17:20:45Z",
+      "side": 1,
+      "message": "nit: wrap around { or `",
+      "range": {
+        "startLine": 203,
+        "startChar": 5,
+        "endLine": 203,
+        "endChar": 30
+      },
+      "revId": "42661a4ebaaf5f96a673270361064492309b984f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
