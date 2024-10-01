@@ -16,6 +16,8 @@
 #include "src/heap/spaces.h"
 #include "src/heap/weak-object-worklists.h"
 
+#include "cache_model.h"
+
 namespace v8 {
 namespace internal {
 
@@ -55,6 +57,7 @@ class MarkingVisitorBase : public ConcurrentHeapVisitor<int, ConcreteVisitor> {
                      bool should_keep_ages_unchanged,
                      uint16_t code_flushing_increase)
       : ConcurrentHeapVisitor<int, ConcreteVisitor>(heap->isolate()),
+        cache_model_(heap->cache_model()),
         local_marking_worklists_(local_marking_worklists),
         local_weak_objects_(local_weak_objects),
         heap_(heap),
@@ -78,6 +81,8 @@ class MarkingVisitorBase : public ConcurrentHeapVisitor<int, ConcreteVisitor> {
 #endif  // V8_ENABLE_SANDBOX
   {
   }
+
+  EightWaySetAssociativeCache* const cache_model_;
 
   V8_INLINE int VisitDescriptorArrayStrongly(Tagged<Map> map,
                                              Tagged<DescriptorArray> object);

@@ -336,6 +336,10 @@ static bool ExternalPointerRememberedSetsEmpty(Space* space) {
 #endif
 
 void MinorMarkSweepCollector::StartMarking(bool force_use_background_threads) {
+
+LOG(heap_->isolate(), NewEvent("Start Minor Marking", 0, 0));
+heap_->cache_model()->InvalidateCache();
+
 #if defined(VERIFY_HEAP) && !V8_ENABLE_STICKY_MARK_BITS_BOOL
   if (v8_flags.verify_heap) {
     for (PageMetadata* page : *heap_->new_space()) {
@@ -449,6 +453,9 @@ void MinorMarkSweepCollector::CollectGarbage() {
     cpp_heap->FinishMarkingAndProcessWeakness();
   }
 
+  heap_->cache_model()->DumpCacheHitRate();
+  heap_->cache_model()->InvalidateCache();
+  LOG(heap_->isolate(), DeleteEvent("Finish Minor Marking", 0));
   Sweep();
   Finish();
 

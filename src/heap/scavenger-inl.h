@@ -472,6 +472,7 @@ class ScavengeVisitor final : public NewSpaceVisitor<ScavengeVisitor> {
     return false;
   }
 
+  EightWaySetAssociativeCache* const cache_model_;
  private:
   template <typename TSlot>
   V8_INLINE void VisitHeapObjectImpl(TSlot slot,
