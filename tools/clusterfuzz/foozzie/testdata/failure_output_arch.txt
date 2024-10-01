@@ -21,7 +21,6 @@
 name/to/file.js
 #
 ### Start of baseline output:
-
 1
 v8-foozzie source: name/to/a/file.js
 2
@@ -35,7 +34,6 @@ unknown
 ### End of baseline output
 #
 ### Start of comparison output:
-
 1
 v8-foozzie source: name/to/a/file.js
 2
