@@ -1,6 +1,10 @@
+# Command line for first comparison:
+/home/machenbach/v8/v8/v8/tools/clusterfuzz/foozzie/testdata/baseline/d8.py --correctness-fuzzer-suppressions --expose-gc --fuzzing --allow-natives-for-differential-fuzzing --invoke-weak-callbacks --omit-quit --harmony --js-staging --wasm-staging --no-wasm-async-compilation --wasm-max-mem-pages=32767 --suppress-asm-messages --random-seed 12345 --turbo-filter=~ --no-turbofan --no-sparkplug --liftoff --no-wasm-tier-up --no-maglev /home/machenbach/v8/v8/v8/tools/clusterfuzz/foozzie/v8_mock.js /home/machenbach/v8/v8/v8/tools/clusterfuzz/foozzie/v8_suppressions.js /home/machenbach/v8/v8/v8/tools/clusterfuzz/foozzie/v8_smoke_tests.js /home/machenbach/v8/v8/v8/tools/clusterfuzz/foozzie/testdata/fuzz-123.js
+# Command line for default comparison:
+/home/machenbach/v8/v8/v8/tools/clusterfuzz/foozzie/testdata/build2/d8.py --correctness-fuzzer-suppressions --expose-gc --fuzzing --allow-natives-for-differential-fuzzing --invoke-weak-callbacks --omit-quit --harmony --js-staging --wasm-staging --no-wasm-async-compilation --wasm-max-mem-pages=32767 --suppress-asm-messages --random-seed 12345 /home/machenbach/v8/v8/v8/tools/clusterfuzz/foozzie/v8_mock.js /home/machenbach/v8/v8/v8/tools/clusterfuzz/foozzie/v8_suppressions.js /home/machenbach/v8/v8/v8/tools/clusterfuzz/foozzie/v8_smoke_tests.js /home/machenbach/v8/v8/v8/tools/clusterfuzz/foozzie/testdata/fuzz-123.js
 #
 # V8 correctness failure
-# V8 correctness sources: smoke test failed
+# V8 correctness sources: f6
 # V8 correctness suppression: 
 #
 # CHECK
@@ -23,6 +27,7 @@ name/to/file.js
 #
 ### Start of baseline output:
 
+
 1
 v8-foozzie source: name/to/a/file.js
 2
@@ -36,6 +41,7 @@ unknown
 ### End of baseline output
 #
 ### Start of comparison output:
+
 
 1
 v8-foozzie source: name/to/a/file.js
