@@ -43,8 +43,9 @@ class IterateAndScavengePromotedObjectsVisitor final : public ObjectVisitor {
  public:
   IterateAndScavengePromotedObjectsVisitor(Scavenger* scavenger,
                                            bool record_slots)
-      : scavenger_(scavenger), record_slots_(record_slots) {}
+      : cache_model_(scavenger->heap()->cache_model()), scavenger_(scavenger), record_slots_(record_slots) {}
 
+  EightWaySetAssociativeCache* const cache_model_;
   V8_INLINE void VisitMapPointer(Tagged<HeapObject> host) final {
     if (!record_slots_) return;
     MapWord map_word = host->map_word(kRelaxedLoad);
@@ -993,6 +994,7 @@ RootScavengeVisitor::RootScavengeVisitor(Scavenger* scavenger)
 
 ScavengeVisitor::ScavengeVisitor(Scavenger* scavenger)
     : NewSpaceVisitor<ScavengeVisitor>(scavenger->heap()->isolate()),
+      cache_model_(scavenger->heap()->cache_model()),
       scavenger_(scavenger) {}
 
 }  // namespace internal

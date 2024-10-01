@@ -13,7 +13,7 @@
 #include "src/objects/heap-object.h"
 #include "src/objects/map.h"
 #include "src/utils/utils.h"
-
+#include "src/heap/cache_model.h"
 namespace v8::internal {
 
 class PageMetadata;
@@ -23,8 +23,9 @@ class MarkBit final {
   using CellType = uintptr_t;
   static_assert(sizeof(CellType) == sizeof(base::AtomicWord));
 
-  V8_ALLOW_UNUSED static inline MarkBit From(Address);
+  V8_ALLOW_UNUSED static inline MarkBit From(EightWaySetAssociativeCache*, Address);
   V8_ALLOW_UNUSED static inline MarkBit From(Tagged<HeapObject>);
+  V8_ALLOW_UNUSED static inline MarkBit FromT(Address);
 
   // These methods are meant to be used from the debugger and therefore
   // intentionally not inlined such that they are always available.
@@ -149,6 +150,7 @@ class V8_EXPORT_PRIVATE MarkingBitmap final {
 
   // Gets the MarkBit for an `address` which may be unaligned (include the tag
   // bit).
+  V8_INLINE static void CacheMarkBitFromAddress(EightWaySetAssociativeCache* cache_model, Address address);
   V8_INLINE static MarkBit MarkBitFromAddress(Address address);
 
   MarkingBitmap() = default;

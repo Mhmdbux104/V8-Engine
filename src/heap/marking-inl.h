@@ -155,10 +155,19 @@ MarkingBitmap* MarkingBitmap::FromAddress(Address address) {
 }
 
 // static
+void MarkingBitmap::CacheMarkBitFromAddress(EightWaySetAssociativeCache* cache_model, Address address) {
+  const auto index = AddressToIndex(address);
+  MarkBit::CellType* cell = FromAddress(address)->cells() + IndexToCell(index);
+
+  cache_model->Access(reinterpret_cast<uintptr_t>(cell), true, heap_dump::MemoryAccessReason::kMarkingBitMap);
+}
+
+// static
 MarkBit MarkingBitmap::MarkBitFromAddress(Address address) {
   const auto index = AddressToIndex(address);
   const auto mask = IndexInCellMask(index);
   MarkBit::CellType* cell = FromAddress(address)->cells() + IndexToCell(index);
+
   return MarkBit(cell, mask);
 }
 
@@ -255,14 +264,22 @@ inline Address MarkingBitmap::FindPreviousValidObject(const PageMetadata* page,
                                 cell_index * MarkingBitmap::kBitsPerCell +
                                 index_of_last_leading_one);
 }
+#include "src/heap/cache_model.h"
+// static
+MarkBit MarkBit::From(EightWaySetAssociativeCache* cache_model, Address address) {
+  MarkingBitmap::CacheMarkBitFromAddress(cache_model, address);
+  return MarkingBitmap::MarkBitFromAddress(address);
+}
 
 // static
-MarkBit MarkBit::From(Address address) {
+MarkBit MarkBit::FromT(Address address) {
   return MarkingBitmap::MarkBitFromAddress(address);
 }
 
 // static
 MarkBit MarkBit::From(Tagged<HeapObject> heap_object) {
+  EightWaySetAssociativeCache* cache_model = Heap::FromWritableHeapObject(heap_object)->cache_model();
+  MarkingBitmap::CacheMarkBitFromAddress(cache_model, heap_object.ptr());
   return MarkingBitmap::MarkBitFromAddress(heap_object.ptr());
 }
 

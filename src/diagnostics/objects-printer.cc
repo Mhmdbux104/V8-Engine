@@ -4182,7 +4182,7 @@ V8_DONT_STRIP_SYMBOL
 V8_EXPORT_PRIVATE extern void _v8_internal_Print_Object_MarkBit(void* object) {
 #ifdef OBJECT_PRINT
   const auto mark_bit =
-      v8::internal::MarkBit::From(reinterpret_cast<i::Address>(object));
+      v8::internal::MarkBit::FromT(reinterpret_cast<i::Address>(object));
   i::StdoutStream os;
   os << "Object " << object << " is "
      << (mark_bit.Get() ? "marked" : "unmarked") << std::endl;
