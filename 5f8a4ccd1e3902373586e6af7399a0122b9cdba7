@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "654a15eb_9b2ca7ba",
+        "filename": "src/heap/memory-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 3615300
+      },
+      "writtenOn": "2024-10-01T07:52:52Z",
+      "side": 1,
+      "message": "Disable this to avoid printing too many useless log",
+      "revId": "5f8a4ccd1e3902373586e6af7399a0122b9cdba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce7acc72_63c3ca1c",
+        "filename": "src/heap/minor-mark-sweep.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 3615300
+      },
+      "writtenOn": "2024-10-01T07:52:52Z",
+      "side": 1,
+      "message": "From my test, we\u0027ve never seen GC entered this function",
+      "revId": "5f8a4ccd1e3902373586e6af7399a0122b9cdba7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
