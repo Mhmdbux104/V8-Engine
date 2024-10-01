@@ -52,6 +52,24 @@
       "parentUuid": "2ffd07d6_6e65afe9",
       "revId": "9199019646b75b96f69eceaed308c384415fadab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b6c73ca_ed04ad9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-10-01T13:13:19Z",
+      "side": 1,
+      "message": "Yes, I think the change was incorrect, I\u0027ll revert it.\nLooking again at the different simulators, I understand now why I got confused. `kStackProtectionSize` has different meanings on different simulators.\nOn arm64 there is the `stack_` pointer, the `stack_limit_` which is `stack_ + kStackProtectionSize`, and the limit returned by `StackLimit()` which is `stack_limit_ + kAdditionalStackMargin`.\nOn arm we only have `kAdditionalStackMargin`.\nOn ppc and s390 there is a value called `kStackProtectionSize`, but it used the way `kAdditionalStackMargin` is used on other platforms, thus the confusion.",
+      "parentUuid": "0d387a5e_95acc866",
+      "revId": "9199019646b75b96f69eceaed308c384415fadab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
