@@ -39,6 +39,30 @@
       },
       "revId": "1ab1a3fa5b83e5e677c3fbde111396fba066ac19",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9a72de7_9cb78433",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-10-01T09:04:13Z",
+      "side": 1,
+      "message": "Added a comment.\n\nTLDR: formal parameter count is about JS calling convention and the minimum number of JS arguments expected by the target code on the stack and defines whether arguments adaptation is required or not and to which extend if yes.\nThe stack parameter count is about non-JS arguments expected by a builtin on the stack (in rare cases on x86 it\u0027s not enough free registers to accommodate all the parameters, so we pass some of them on the stack) and it does not include JS arguments at all.",
+      "parentUuid": "361211fb_036a28f5",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 71
+      },
+      "revId": "1ab1a3fa5b83e5e677c3fbde111396fba066ac19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
