@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9e6d090_1b7a80a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-01T19:20:06Z",
+      "side": 1,
+      "message": "Here are some better failures on the blink debug bot:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Blink%20Linux%20Debug/25845/infra\n\nSTDERR: # Fatal error in ../../v8/src/heap/heap.cc, line 1982\nSTDERR: # Debug check failed: !update_allocation_limits_after_loading_.\nSTDERR: #\nSTDERR: #\nSTDERR: #\nSTDERR: #FailureMessage Object: 0x7ffc9d8089e0#0 0x5ba48bb03e22 base::debug::CollectStackTrace()\nSTDERR: #1 0x5ba48baf232e base::debug::StackTrace::StackTrace()\nSTDERR: #2 0x5ba48dab831d gin::(anonymous namespace)::PrintStackTrace()\nSTDERR: #3 0x5ba48d82ee73 V8_Fatal()\nSTDERR: #4 0x5ba48d82e9e5 v8::base::(anonymous namespace)::DefaultDcheckHandler()\nSTDERR: #5 0x5ba4880a2538 v8::internal::Heap::StartIncrementalMarking()\nSTDERR: #6 0x5ba4880cef7d v8::internal::IncrementalMarkingJob::Task::RunInternal()\nSTDERR: #7 0x5ba48ba9d31f base::TaskAnnotator::RunTaskImpl()\nSTDERR: #8 0x5ba48bab8e99 base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWorkImpl()\nSTDERR: #9 0x5ba48bab890b base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWork()\nSTDERR: #10 0x5ba48bab92f5 base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::DoWork()\nSTDERR: #11 0x5ba48ba5da63 base::MessagePumpDefault::Run()\nSTDERR: #12 0x5ba48bab9690 base::sequence_manager::internal::ThreadControllerWithMessagePumpImpl::Run()\nSTDERR: #13 0x5ba48ba81391 base::RunLoop::Run()\nSTDERR: #14 0x5ba48e30f5a0 content::RendererMain()\nSTDERR: #15 0x5ba48683bf23 content::RunZygote()\nSTDERR: #16 0x5ba48683c762 content::RunOtherNamedProcessTypeMain()\nSTDERR: #17 0x5ba48683d7df content::ContentMainRunnerImpl::Run()\nSTDERR: #18 0x5ba48683b297 content::RunContentProcess()\nSTDERR: #19 0x5ba48683b4c7 content::ContentMain()\nSTDERR: #20 0x5ba4866ac1c0 main\nSTDERR: #21 0x7e7a22c29d90 (/usr/lib/x86_64-linux-gnu/libc.so.6+0x29d8f)\nSTDERR: #22 0x7e7a22c29e40 __libc_start_main\nSTDERR: #23 0x5ba4866ac02a _start",
+      "revId": "c8726f9526b873653d61a950f4d3899a6078d2f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
