@@ -1,0 +1,126 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20647eb9_01635fd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-01T12:27:57Z",
+      "side": 1,
+      "message": "You might have to wait for machenbach to switch off the gcc bots to land something with concepts, otherwise I think there\u0027s a conditional CONCEPT macro somewhere",
+      "revId": "e4f559ceaf01c6d615a67a5bc8030d3ac6d4ed68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b161c646_d413503d",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-01T12:27:57Z",
+      "side": 1,
+      "message": "nit: use `it.handler()` here without the temporary, so that there isn\u0027t a `Tagged` which is in scope across the callback",
+      "range": {
+        "startLine": 566,
+        "startChar": 9,
+        "endLine": 566,
+        "endChar": 22
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cb43baa2_d3931ec3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/objects/feedback-vector-inl.h",
+              "range": {
+                "startLine": 565,
+                "startChar": 0,
+                "endLine": 567,
+                "endChar": 0
+              },
+              "replacement": "    if (!it.handler().IsCleared()) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e4f559ceaf01c6d615a67a5bc8030d3ac6d4ed68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e651fcfc_ba71f3a4",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-01T12:27:57Z",
+      "side": 1,
+      "message": "😮",
+      "range": {
+        "startLine": 8,
+        "startChar": 10,
+        "endLine": 8,
+        "endChar": 18
+      },
+      "revId": "e4f559ceaf01c6d615a67a5bc8030d3ac6d4ed68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "429b9bc7_84d1ddc4",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-01T12:27:57Z",
+      "side": 1,
+      "message": "correct me if I\u0027m wrong, but I think this concept can already be in the template as\n\n```\ntemplate\u003cstd::invocable\u003cHandle\u003cMap\u003e\u003e F\u003e\n```",
+      "range": {
+        "startLine": 881,
+        "startChar": 0,
+        "endLine": 882,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "288f5206_d6492583",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/objects/feedback-vector.h",
+              "range": {
+                "startLine": 881,
+                "startChar": 0,
+                "endLine": 883,
+                "endChar": 0
+              },
+              "replacement": "  template \u003cstd::invocable\u003cHandle\u003cMap\u003e\u003e F\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e4f559ceaf01c6d615a67a5bc8030d3ac6d4ed68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
