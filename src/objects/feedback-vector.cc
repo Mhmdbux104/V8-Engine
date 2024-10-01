@@ -1154,26 +1154,6 @@ int FeedbackNexus::ExtractMaps(MapHandles* maps) const {
   return found;
 }
 
-int FeedbackNexus::ExtractMapsAndFeedback(
-    std::vector<MapAndFeedback>* maps_and_feedback) const {
-  DisallowGarbageCollection no_gc;
-  int found = 0;
-
-  for (FeedbackIterator it(this); !it.done(); it.Advance()) {
-    Handle<Map> map = config()->NewHandle(it.map());
-    Tagged<MaybeObject> maybe_handler = it.handler();
-    if (!maybe_handler.IsCleared()) {
-      DCHECK(IC::IsHandler(maybe_handler) ||
-             IsDefineKeyedOwnPropertyInLiteralKind(kind()));
-      MaybeObjectHandle handler = config()->NewHandle(maybe_handler);
-      maps_and_feedback->push_back(MapAndHandler(map, handler));
-      found++;
-    }
-  }
-
-  return found;
-}
-
 MaybeObjectHandle FeedbackNexus::ExtractMegaDOMHandler() {
   DCHECK(ic_state() == InlineCacheState::MEGADOM);
   DisallowGarbageCollection no_gc;
