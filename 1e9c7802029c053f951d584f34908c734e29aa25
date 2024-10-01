@@ -39,6 +39,30 @@
       },
       "revId": "1e9c7802029c053f951d584f34908c734e29aa25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78dd5143_d6aa5873",
+        "filename": "include/v8-object.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-01T12:11:42Z",
+      "side": 1,
+      "message": "No real reason, no. I now did this as well, PTALA.",
+      "parentUuid": "34a45afc_cafb50b3",
+      "range": {
+        "startLine": 720,
+        "startChar": 19,
+        "endLine": 720,
+        "endChar": 29
+      },
+      "revId": "1e9c7802029c053f951d584f34908c734e29aa25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
