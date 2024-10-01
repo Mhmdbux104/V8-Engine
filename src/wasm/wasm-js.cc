@@ -188,7 +188,6 @@ Local<String> v8_str(Isolate* isolate, const char* str) {
   i::MaybeHandle<i::Wasm##Type##Object> GetFirstArgumentAs##Type(    \
       const v8::FunctionCallbackInfo<v8::Value>& info,               \
       ErrorThrower* thrower) {                                       \
-    SLOW_DCHECK(i::ValidateCallbackInfo(info));                      \
     i::Handle<i::Object> arg0 = Utils::OpenHandle(*info[0]);         \
     if (!IsWasm##Type##Object(*arg0)) {                              \
       thrower->TypeError("Argument 0 must be a WebAssembly." #Type); \
@@ -202,10 +201,11 @@ GET_FIRST_ARGUMENT_AS(Tag)
 
 #undef GET_FIRST_ARGUMENT_AS
 
+static constexpr i::wasm::ModuleWireBytes kNoWireBytes{nullptr, nullptr};
+
 i::wasm::ModuleWireBytes GetFirstArgumentAsBytes(
     const v8::FunctionCallbackInfo<v8::Value>& info, size_t max_length,
     ErrorThrower* thrower, bool* is_shared) {
-  DCHECK(i::ValidateCallbackInfo(info));
   const uint8_t* start = nullptr;
   size_t length = 0;
   v8::Local<v8::Value> source = info[0];
@@ -230,18 +230,20 @@ i::wasm::ModuleWireBytes GetFirstArgumentAsBytes(
     *is_shared = buffer->IsSharedArrayBuffer();
   } else {
     thrower->TypeError("Argument 0 must be a buffer source");
+    return kNoWireBytes;
   }
   DCHECK_IMPLIES(length, start != nullptr);
   if (length == 0) {
     thrower->CompileError("BufferSource argument is empty");
+    return kNoWireBytes;
   }
   if (length > max_length) {
     // The spec requires a CompileError for implementation-defined limits, see
     // https://webassembly.github.io/spec/js-api/index.html#limits.
     thrower->CompileError("buffer source exceeds maximum size of %zu (is %zu)",
                           max_length, length);
+    return kNoWireBytes;
   }
-  if (thrower->error()) return i::wasm::ModuleWireBytes(nullptr, nullptr);
   return i::wasm::ModuleWireBytes(start, start + length);
 }
 
@@ -613,24 +615,78 @@ CompileTimeImports ArgumentToCompileOptions(
 
   return result;
 }
+
+// A scope object with accessors and destructur DCHECKs to be used in
+// implementations of Wasm JS-API methods.
+class WasmJSApiScope {
+ public:
+  explicit WasmJSApiScope(
+      const v8::FunctionCallbackInfo<v8::Value>& callback_info,
+      const char* api_name)
+      : callback_info_(callback_info),
+        isolate_{callback_info.GetIsolate()},
+        handle_scope_{isolate_},
+        thrower_{reinterpret_cast<i::Isolate*>(isolate_), api_name} {
+    DCHECK(i::ValidateCallbackInfo(callback_info));
+  }
+
+  WasmJSApiScope(const WasmJSApiScope&) = delete;
+  WasmJSApiScope& operator=(const WasmJSApiScope&) = delete;
+
+#if DEBUG
+  ~WasmJSApiScope() {
+    // If there was an exception we should not have a return value set.
+    DCHECK_IMPLIES(i_isolate()->has_exception() || thrower_.error(),
+                   callback_info_.GetReturnValue().Get()->IsUndefined());
+  }
+#endif
+
+  void AssertException() const {
+    DCHECK(callback_info_.GetReturnValue().Get()->IsUndefined());
+    DCHECK(i_isolate()->has_exception() || thrower_.error());
+  }
+
+  const v8::FunctionCallbackInfo<v8::Value>& callback_info() {
+    return callback_info_;
+  }
+
+  v8::Isolate* isolate() const { return isolate_; }
+
+  i::Isolate* i_isolate() const {
+    return reinterpret_cast<i::Isolate*>(isolate_);
+  }
+
+  ErrorThrower& thrower() { return thrower_; }
+
+  const char* api_name() const { return thrower_.context_name(); }
+
+  // Accessor for all essential fields. To be decomposed into individual aliases
+  // via structured binding.
+  std::tuple<v8::Isolate*, i::Isolate*, ErrorThrower&> get_essentials() {
+    return {isolate(), i_isolate(), thrower()};
+  }
+
+ private:
+  const v8::FunctionCallbackInfo<v8::Value>& callback_info_;
+  v8::Isolate* const isolate_;
+  HandleScope handle_scope_;
+  ErrorThrower thrower_;
+};
+
 }  // namespace
 
 // WebAssembly.compile(bytes, options) -> Promise
 void WebAssemblyCompileImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  constexpr const char* kAPIMethodName = "WebAssembly.compile()";
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  WasmJSApiScope js_api_scope{info, "WebAssembly.compile()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   RecordCompilationMethod(i_isolate, kAsyncCompilation);
-
-  HandleScope scope(isolate);
-  ErrorThrower thrower(i_isolate, kAPIMethodName);
 
   i::Handle<i::NativeContext> native_context = i_isolate->native_context();
   if (!i::wasm::IsWasmCodegenAllowed(i_isolate, native_context)) {
     i::DirectHandle<i::String> error =
         i::wasm::ErrorStringForCodegen(i_isolate, native_context);
     thrower.CompileError("%s", error->ToCString().get());
+    return;
   }
 
   Local<Context> context = isolate->GetCurrentContext();
@@ -645,7 +701,7 @@ void WebAssemblyCompileImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
   bool is_shared = false;
   auto bytes = GetFirstArgumentAsBytes(info, i::wasm::max_module_size(),
                                        &thrower, &is_shared);
-  if (thrower.error()) {
+  if (bytes == kNoWireBytes) {
     resolver->OnCompilationFailed(thrower.Reify());
     return;
   }
@@ -660,17 +716,13 @@ void WebAssemblyCompileImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
   // Asynchronous compilation handles copying wire bytes if necessary.
   i::wasm::GetWasmEngine()->AsyncCompile(
       i_isolate, enabled_features, std::move(compile_imports),
-      std::move(resolver), bytes, is_shared, kAPIMethodName);
+      std::move(resolver), bytes, is_shared, js_api_scope.api_name());
 }
 
 void WasmStreamingCallbackForTesting(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-
-  HandleScope scope(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.compile()");
+  WasmJSApiScope js_api_scope{info, "WebAssembly.compile()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
 
   std::shared_ptr<v8::WasmStreaming> streaming =
       v8::WasmStreaming::Unpack(info.GetIsolate(), info.Data());
@@ -681,7 +733,7 @@ void WasmStreamingCallbackForTesting(
   size_t unlimited = std::numeric_limits<size_t>::max();
   i::wasm::ModuleWireBytes bytes =
       GetFirstArgumentAsBytes(info, unlimited, &thrower, &is_shared);
-  if (thrower.error()) {
+  if (bytes == kNoWireBytes) {
     streaming->Abort(Utils::ToLocal(thrower.Reify()));
     return;
   }
@@ -702,13 +754,9 @@ void WasmStreamingPromiseFailedCallback(
 //   -> Promise<WebAssembly.Module>
 void WebAssemblyCompileStreaming(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  WasmJSApiScope js_api_scope{info, "WebAssembly.compileStreaming()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   RecordCompilationMethod(i_isolate, kStreamingCompilation);
-  HandleScope scope(isolate);
-  const char* const kAPIMethodName = "WebAssembly.compileStreaming()";
-  ErrorThrower thrower(i_isolate, kAPIMethodName);
   Local<Context> context = isolate->GetCurrentContext();
 
   // Create and assign the return value of this function.
@@ -745,7 +793,7 @@ void WebAssemblyCompileStreaming(
       i_isolate, 0,
       std::make_shared<WasmStreaming>(
           std::make_unique<WasmStreaming::WasmStreamingImpl>(
-              i_isolate, kAPIMethodName, std::move(compile_imports),
+              i_isolate, js_api_scope.api_name(), std::move(compile_imports),
               resolver)));
 
   DCHECK_NOT_NULL(i_isolate->wasm_streaming_callback());
@@ -774,20 +822,19 @@ void WebAssemblyCompileStreaming(
 
 // WebAssembly.validate(bytes, options) -> bool
 void WebAssemblyValidateImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  HandleScope scope(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.validate()");
+  WasmJSApiScope js_api_scope{info, "WebAssembly.validate()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
+  v8::ReturnValue<v8::Value> return_value = info.GetReturnValue();
 
   bool is_shared = false;
   auto bytes = GetFirstArgumentAsBytes(info, i::wasm::max_module_size(),
                                        &thrower, &is_shared);
-
-  v8::ReturnValue<v8::Value> return_value = info.GetReturnValue();
-
-  if (thrower.error()) {
-    if (thrower.wasm_error()) thrower.Reset();  // Clear error.
+  if (bytes == kNoWireBytes) {
+    js_api_scope.AssertException();
+    // Propagate anything except wasm exceptions.
+    if (!thrower.wasm_error()) return;
+    // Clear wasm exceptions; return false instead.
+    thrower.Reset();
     return_value.Set(v8::False(isolate));
     return;
   }
@@ -796,8 +843,8 @@ void WebAssemblyValidateImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
   CompileTimeImports compile_imports =
       ArgumentToCompileOptions(info[1], i_isolate, enabled_features);
   if (i_isolate->has_exception()) {
-    return_value.Set(v8::False(isolate));
     i_isolate->clear_exception();
+    return_value.Set(v8::False(isolate));
     return;
   }
   bool validated = false;
@@ -839,14 +886,10 @@ bool TransferPrototype(i::Isolate* isolate, i::Handle<i::JSObject> destination,
 
 // new WebAssembly.Module(bytes, options) -> WebAssembly.Module
 void WebAssemblyModuleImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Module()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   if (i_isolate->wasm_module_callback()(info)) return;
   RecordCompilationMethod(i_isolate, kSyncCompilation);
-
-  HandleScope scope(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Module()");
 
   if (!info.IsConstructCall()) {
     thrower.TypeError("WebAssembly.Module must be invoked with 'new'");
@@ -864,9 +907,8 @@ void WebAssemblyModuleImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
   auto bytes = GetFirstArgumentAsBytes(info, i::wasm::max_module_size(),
                                        &thrower, &is_shared);
 
-  if (thrower.error()) {
-    return;
-  }
+  if (bytes == kNoWireBytes) return js_api_scope.AssertException();
+
   auto enabled_features = WasmEnabledFeatures::FromIsolate(i_isolate);
   CompileTimeImports compile_imports =
       ArgumentToCompileOptions(info[1], i_isolate, enabled_features);
@@ -913,74 +955,69 @@ void WebAssemblyModuleImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
 // WebAssembly.Module.imports(module) -> Array<Import>
 void WebAssemblyModuleImportsImpl(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  HandleScope scope(info.GetIsolate());
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Module.imports()");
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Module.imports()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
 
-  auto maybe_module = GetFirstArgumentAsModule(info, &thrower);
-  if (thrower.error()) return;
-  auto imports = i::wasm::GetImports(i_isolate, maybe_module.ToHandleChecked());
+  i::Handle<i::WasmModuleObject> module_object;
+  if (!GetFirstArgumentAsModule(info, &thrower).ToHandle(&module_object)) {
+    return js_api_scope.AssertException();
+  }
+  auto imports = i::wasm::GetImports(i_isolate, module_object);
   info.GetReturnValue().Set(Utils::ToLocal(imports));
 }
 
 // WebAssembly.Module.exports(module) -> Array<Export>
 void WebAssemblyModuleExportsImpl(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  HandleScope scope(info.GetIsolate());
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Module.exports()");
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Module.exports()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
 
-  auto maybe_module = GetFirstArgumentAsModule(info, &thrower);
-  if (thrower.error()) return;
-  auto exports = i::wasm::GetExports(i_isolate, maybe_module.ToHandleChecked());
+  i::Handle<i::WasmModuleObject> module_object;
+  if (!GetFirstArgumentAsModule(info, &thrower).ToHandle(&module_object)) {
+    return js_api_scope.AssertException();
+  }
+  auto exports = i::wasm::GetExports(i_isolate, module_object);
   info.GetReturnValue().Set(Utils::ToLocal(exports));
 }
 
 // WebAssembly.Module.customSections(module, name) -> Array<Section>
 void WebAssemblyModuleCustomSectionsImpl(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  HandleScope scope(info.GetIsolate());
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Module.customSections()");
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Module.customSections()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
 
-  auto maybe_module = GetFirstArgumentAsModule(info, &thrower);
-  if (thrower.error()) return;
+  i::Handle<i::WasmModuleObject> module_object;
+  if (!GetFirstArgumentAsModule(info, &thrower).ToHandle(&module_object)) {
+    return js_api_scope.AssertException();
+  }
 
   if (info[1]->IsUndefined()) {
     thrower.TypeError("Argument 1 is required");
     return;
   }
 
-  i::MaybeHandle<i::Object> maybe_name =
-      i::Object::ToString(i_isolate, Utils::OpenHandle(*info[1]));
   i::Handle<i::Object> name;
-  if (!maybe_name.ToHandle(&name)) return;
-  auto custom_sections =
-      i::wasm::GetCustomSections(i_isolate, maybe_module.ToHandleChecked(),
-                                 i::Cast<i::String>(name), &thrower);
+  if (!i::Object::ToString(i_isolate, Utils::OpenHandle(*info[1]))
+           .ToHandle(&name)) {
+    return js_api_scope.AssertException();
+  }
+  auto custom_sections = i::wasm::GetCustomSections(
+      i_isolate, module_object, i::Cast<i::String>(name), &thrower);
   if (thrower.error()) return;
   info.GetReturnValue().Set(Utils::ToLocal(custom_sections));
 }
 
 // new WebAssembly.Instance(module, imports) -> WebAssembly.Instance
 void WebAssemblyInstanceImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Instance()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   RecordCompilationMethod(i_isolate, kAsyncInstantiation);
   i_isolate->CountUsage(
       v8::Isolate::UseCounterFeature::kWebAssemblyInstantiation);
 
-  HandleScope scope(info.GetIsolate());
   if (i_isolate->wasm_instance_callback()(info)) return;
 
-  i::MaybeHandle<i::JSObject> maybe_instance_obj;
+  i::Handle<i::JSObject> instance_obj;
   {
     ErrorThrower thrower(i_isolate, "WebAssembly.Instance()");
     if (!info.IsConstructCall()) {
@@ -988,11 +1025,10 @@ void WebAssemblyInstanceImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
       return;
     }
 
-    i::MaybeHandle<i::WasmModuleObject> maybe_module =
-        GetFirstArgumentAsModule(info, &thrower);
-    if (thrower.error()) return;
-
-    i::Handle<i::WasmModuleObject> module_obj = maybe_module.ToHandleChecked();
+    i::Handle<i::WasmModuleObject> module_object;
+    if (!GetFirstArgumentAsModule(info, &thrower).ToHandle(&module_object)) {
+      return js_api_scope.AssertException();
+    }
 
     Local<Value> ffi = info[1];
 
@@ -1000,17 +1036,14 @@ void WebAssemblyInstanceImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
       thrower.TypeError("Argument 1 must be an object");
       return;
     }
-    if (thrower.error()) return;
 
-    maybe_instance_obj = i::wasm::GetWasmEngine()->SyncInstantiate(
-        i_isolate, &thrower, module_obj, ImportsAsMaybeReceiver(ffi),
-        i::MaybeHandle<i::JSArrayBuffer>());
-  }
-
-  i::Handle<i::JSObject> instance_obj;
-  if (!maybe_instance_obj.ToHandle(&instance_obj)) {
-    DCHECK(i_isolate->has_exception());
-    return;
+    if (!i::wasm::GetWasmEngine()
+             ->SyncInstantiate(i_isolate, &thrower, module_object,
+                               ImportsAsMaybeReceiver(ffi),
+                               i::MaybeHandle<i::JSArrayBuffer>())
+             .ToHandle(&instance_obj)) {
+      return js_api_scope.AssertException();
+    }
   }
 
   // The infrastructure for `new Foo` calls allocates an object, which is
@@ -1034,17 +1067,13 @@ void WebAssemblyInstanceImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
 // (where ResultObject has a "module" and an "instance" field)
 void WebAssemblyInstantiateStreaming(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  WasmJSApiScope js_api_scope{info, "WebAssembly.instantiateStreaming()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   RecordCompilationMethod(i_isolate, kStreamingInstantiation);
   i_isolate->CountUsage(
       v8::Isolate::UseCounterFeature::kWebAssemblyInstantiation);
 
-  HandleScope scope(isolate);
   Local<Context> context = isolate->GetCurrentContext();
-  const char* const kAPIMethodName = "WebAssembly.instantiateStreaming()";
-  ErrorThrower thrower(i_isolate, kAPIMethodName);
 
   // Create and assign the return value of this function.
   ASSIGN(Promise::Resolver, result_resolver, Promise::Resolver::New(context));
@@ -1099,7 +1128,7 @@ void WebAssemblyInstantiateStreaming(
       i_isolate, 0,
       std::make_shared<WasmStreaming>(
           std::make_unique<WasmStreaming::WasmStreamingImpl>(
-              i_isolate, kAPIMethodName, std::move(compile_imports),
+              i_isolate, js_api_scope.api_name(), std::move(compile_imports),
               compilation_resolver)));
 
   DCHECK_NOT_NULL(i_isolate->wasm_streaming_callback());
@@ -1131,16 +1160,10 @@ void WebAssemblyInstantiateStreaming(
 //     {module: WebAssembly.Module, instance: WebAssembly.Instance}
 void WebAssemblyInstantiateImpl(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  constexpr const char* kAPIMethodName = "WebAssembly.instantiate()";
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  WasmJSApiScope js_api_scope{info, "WebAssembly.instantiate()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   i_isolate->CountUsage(
       v8::Isolate::UseCounterFeature::kWebAssemblyInstantiation);
-
-  ErrorThrower thrower(i_isolate, kAPIMethodName);
-
-  HandleScope scope(isolate);
 
   Local<Context> context = isolate->GetCurrentContext();
 
@@ -1182,7 +1205,7 @@ void WebAssemblyInstantiateImpl(
   bool is_shared = false;
   auto bytes = GetFirstArgumentAsBytes(info, i::wasm::max_module_size(),
                                        &thrower, &is_shared);
-  if (thrower.error()) {
+  if (bytes == kNoWireBytes) {
     resolver->OnInstantiationFailed(thrower.Reify());
     return;
   }
@@ -1217,9 +1240,10 @@ void WebAssemblyInstantiateImpl(
   }
 
   // Asynchronous compilation handles copying wire bytes if necessary.
-  i::wasm::GetWasmEngine()->AsyncCompile(
-      i_isolate, enabled_features, std::move(compile_imports),
-      std::move(compilation_resolver), bytes, is_shared, kAPIMethodName);
+  i::wasm::GetWasmEngine()->AsyncCompile(i_isolate, enabled_features,
+                                         std::move(compile_imports),
+                                         std::move(compilation_resolver), bytes,
+                                         is_shared, js_api_scope.api_name());
 }
 
 // Returns std::nullopt on error (exception or error set in the thrower), and
@@ -1339,11 +1363,15 @@ std::optional<IndexType> GetIndexType(Isolate* isolate, Local<Context> context,
 
   if (index_value->IsUndefined()) return IndexType::kI32;
 
-  v8::Local<v8::String> index;
-  if (!index_value->ToString(context).ToLocal(&index)) return std::nullopt;
+  i::Handle<i::String> index;
+  if (!i::Object::ToString(reinterpret_cast<i::Isolate*>(isolate),
+                           Utils::OpenHandle(*index_value))
+           .ToHandle(&index)) {
+    return std::nullopt;
+  }
 
-  if (index->StringEquals(v8_str(isolate, "i64"))) return IndexType::kI64;
-  if (index->StringEquals(v8_str(isolate, "i32"))) return IndexType::kI32;
+  if (index->IsEqualTo(base::CStrVector("i64"))) return IndexType::kI64;
+  if (index->IsEqualTo(base::CStrVector("i32"))) return IndexType::kI32;
 
   thrower->TypeError("Unknown index type; pass 'i32' or 'i64'");
   return std::nullopt;
@@ -1352,11 +1380,9 @@ std::optional<IndexType> GetIndexType(Isolate* isolate, Local<Context> context,
 
 // new WebAssembly.Table(descriptor) -> WebAssembly.Table
 void WebAssemblyTableImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  HandleScope scope(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Table()");
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Table()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
+
   if (!info.IsConstructCall()) {
     thrower.TypeError("WebAssembly.Table must be invoked with 'new'");
     return;
@@ -1370,35 +1396,39 @@ void WebAssemblyTableImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
   i::wasm::ValueType type;
   // Parse the 'element' property of the `descriptor`.
   {
-    v8::MaybeLocal<v8::Value> maybe =
-        descriptor->Get(context, v8_str(isolate, "element"));
     v8::Local<v8::Value> value;
-    if (!maybe.ToLocal(&value)) return;
-    v8::Local<v8::String> string;
-    if (!value->ToString(context).ToLocal(&string)) return;
+    if (!descriptor->Get(context, v8_str(isolate, "element")).ToLocal(&value)) {
+      return js_api_scope.AssertException();
+    }
+    i::Handle<i::String> string;
+    if (!i::Object::ToString(reinterpret_cast<i::Isolate*>(isolate),
+                             Utils::OpenHandle(*value))
+             .ToHandle(&string)) {
+      return js_api_scope.AssertException();
+    }
     auto enabled_features = WasmEnabledFeatures::FromIsolate(i_isolate);
     // The JS api uses 'anyfunc' instead of 'funcref'.
-    if (string->StringEquals(v8_str(isolate, "anyfunc"))) {
+    if (string->IsEqualTo(base::CStrVector("anyfunc"))) {
       type = i::wasm::kWasmFuncRef;
     } else if (enabled_features.has_type_reflection() &&
-               string->StringEquals(v8_str(isolate, "funcref"))) {
+               string->IsEqualTo(base::CStrVector("funcref"))) {
       // With the type reflection proposal, "funcref" replaces "anyfunc",
       // and anyfunc just becomes an alias for "funcref".
       type = i::wasm::kWasmFuncRef;
-    } else if (string->StringEquals(v8_str(isolate, "externref"))) {
+    } else if (string->IsEqualTo(base::CStrVector("externref"))) {
       type = i::wasm::kWasmExternRef;
     } else if (enabled_features.has_stringref() &&
-               string->StringEquals(v8_str(isolate, "stringref"))) {
+               string->IsEqualTo(base::CStrVector("stringref"))) {
       type = i::wasm::kWasmStringRef;
-    } else if (string->StringEquals(v8_str(isolate, "anyref"))) {
+    } else if (string->IsEqualTo(base::CStrVector("anyref"))) {
       type = i::wasm::kWasmAnyRef;
-    } else if (string->StringEquals(v8_str(isolate, "eqref"))) {
+    } else if (string->IsEqualTo(base::CStrVector("eqref"))) {
       type = i::wasm::kWasmEqRef;
-    } else if (string->StringEquals(v8_str(isolate, "structref"))) {
+    } else if (string->IsEqualTo(base::CStrVector("structref"))) {
       type = i::wasm::kWasmStructRef;
-    } else if (string->StringEquals(v8_str(isolate, "arrayref"))) {
+    } else if (string->IsEqualTo(base::CStrVector("arrayref"))) {
       type = i::wasm::kWasmArrayRef;
-    } else if (string->StringEquals(v8_str(isolate, "i31ref"))) {
+    } else if (string->IsEqualTo(base::CStrVector("i31ref"))) {
       type = i::wasm::kWasmI31Ref;
     } else {
       thrower.TypeError(
@@ -1413,8 +1443,7 @@ void WebAssemblyTableImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
       GetInitialOrMinimumProperty(isolate, &thrower, context, descriptor,
                                   i::wasm::max_table_init_entries());
   if (!maybe_initial) {
-    DCHECK(i_isolate->has_exception() || thrower.error());
-    return;
+    return js_api_scope.AssertException();
   }
   uint32_t initial = *maybe_initial;
 
@@ -1423,8 +1452,7 @@ void WebAssemblyTableImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
       &thrower, context, descriptor, v8_str(isolate, "maximum"), initial,
       std::numeric_limits<uint32_t>::max());
   if (!maybe_maybe_maximum) {
-    DCHECK(i_isolate->has_exception() || thrower.error());
-    return;
+    return js_api_scope.AssertException();
   }
   std::optional<uint32_t> maybe_maximum = *maybe_maybe_maximum;
 
@@ -1452,8 +1480,7 @@ void WebAssemblyTableImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
   // point, so we must overwrite that with the correct prototype for {Foo}.
   if (!TransferPrototype(i_isolate, table_obj,
                          Utils::OpenHandle(*info.This()))) {
-    DCHECK(i_isolate->has_exception());
-    return;
+    return js_api_scope.AssertException();
   }
 
   if (initial > 0 && info.Length() >= 2 && !info[1]->IsUndefined()) {
@@ -1496,11 +1523,9 @@ void WebAssemblyTableImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
 
 // new WebAssembly.Memory(descriptor) -> WebAssembly.Memory
 void WebAssemblyMemoryImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  HandleScope scope(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Memory()");
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Memory()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
+
   if (!info.IsConstructCall()) {
     thrower.TypeError("WebAssembly.Memory must be invoked with 'new'");
     return;
@@ -1528,8 +1553,7 @@ void WebAssemblyMemoryImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
   std::optional<uint32_t> maybe_initial = GetInitialOrMinimumProperty(
       isolate, &thrower, context, descriptor, max_supported_pages);
   if (!maybe_initial) {
-    DCHECK(i_isolate->has_exception() || thrower.error());
-    return;
+    return js_api_scope.AssertException();
   }
   uint32_t initial = *maybe_initial;
 
@@ -1538,16 +1562,14 @@ void WebAssemblyMemoryImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
       &thrower, context, descriptor, v8_str(isolate, "maximum"), initial,
       max_supported_pages);
   if (!maybe_maybe_maximum) {
-    DCHECK(i_isolate->has_exception() || thrower.error());
-    return;
+    return js_api_scope.AssertException();
   }
   std::optional<uint32_t> maybe_maximum = *maybe_maybe_maximum;
 
   // Parse the 'shared' property of the `descriptor`.
   v8::Local<v8::Value> value;
   if (!descriptor->Get(context, v8_str(isolate, "shared")).ToLocal(&value)) {
-    DCHECK(i_isolate->has_exception());
-    return;
+    return js_api_scope.AssertException();
   }
 
   auto shared = value->BooleanValue(isolate) ? i::SharedFlag::kShared
@@ -1580,8 +1602,7 @@ void WebAssemblyMemoryImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
   // point, so we must overwrite that with the correct prototype for {Foo}.
   if (!TransferPrototype(i_isolate, memory_obj,
                          Utils::OpenHandle(*info.This()))) {
-    DCHECK(i_isolate->has_exception());
-    return;
+    return js_api_scope.AssertException();
   }
 
   if (shared == i::SharedFlag::kShared) {
@@ -1607,43 +1628,47 @@ std::optional<i::wasm::ValueType> GetValueType(
     WasmEnabledFeatures enabled_features) {
   v8::Local<v8::Value> value;
   if (!maybe.ToLocal(&value)) return std::nullopt;
-  v8::Local<v8::String> string;
-  if (!value->ToString(context).ToLocal(&string)) return std::nullopt;
-  if (string->StringEquals(v8_str(isolate, "i32"))) {
+  i::Handle<i::String> string;
+  if (!i::Object::ToString(reinterpret_cast<i::Isolate*>(isolate),
+                           Utils::OpenHandle(*value))
+           .ToHandle(&string)) {
+    return std::nullopt;
+  }
+  if (string->IsEqualTo(base::CStrVector("i32"))) {
     return i::wasm::kWasmI32;
-  } else if (string->StringEquals(v8_str(isolate, "f32"))) {
+  } else if (string->IsEqualTo(base::CStrVector("f32"))) {
     return i::wasm::kWasmF32;
-  } else if (string->StringEquals(v8_str(isolate, "i64"))) {
+  } else if (string->IsEqualTo(base::CStrVector("i64"))) {
     return i::wasm::kWasmI64;
-  } else if (string->StringEquals(v8_str(isolate, "f64"))) {
+  } else if (string->IsEqualTo(base::CStrVector("f64"))) {
     return i::wasm::kWasmF64;
-  } else if (string->StringEquals(v8_str(isolate, "v128"))) {
+  } else if (string->IsEqualTo(base::CStrVector("v128"))) {
     return i::wasm::kWasmS128;
-  } else if (string->StringEquals(v8_str(isolate, "externref"))) {
+  } else if (string->IsEqualTo(base::CStrVector("externref"))) {
     return i::wasm::kWasmExternRef;
   } else if (enabled_features.has_type_reflection() &&
-             string->StringEquals(v8_str(isolate, "funcref"))) {
+             string->IsEqualTo(base::CStrVector("funcref"))) {
     // The type reflection proposal renames "anyfunc" to "funcref", and makes
     // "anyfunc" an alias of "funcref".
     return i::wasm::kWasmFuncRef;
-  } else if (string->StringEquals(v8_str(isolate, "anyfunc"))) {
+  } else if (string->IsEqualTo(base::CStrVector("anyfunc"))) {
     // The JS api spec uses 'anyfunc' instead of 'funcref'.
     return i::wasm::kWasmFuncRef;
-  } else if (string->StringEquals(v8_str(isolate, "eqref"))) {
+  } else if (string->IsEqualTo(base::CStrVector("eqref"))) {
     return i::wasm::kWasmEqRef;
   } else if (enabled_features.has_stringref() &&
-             string->StringEquals(v8_str(isolate, "stringref"))) {
+             string->IsEqualTo(base::CStrVector("stringref"))) {
     return i::wasm::kWasmStringRef;
-  } else if (string->StringEquals(v8_str(isolate, "anyref"))) {
+  } else if (string->IsEqualTo(base::CStrVector("anyref"))) {
     return i::wasm::kWasmAnyRef;
-  } else if (string->StringEquals(v8_str(isolate, "structref"))) {
+  } else if (string->IsEqualTo(base::CStrVector("structref"))) {
     return i::wasm::kWasmStructRef;
-  } else if (string->StringEquals(v8_str(isolate, "arrayref"))) {
+  } else if (string->IsEqualTo(base::CStrVector("arrayref"))) {
     return i::wasm::kWasmArrayRef;
-  } else if (string->StringEquals(v8_str(isolate, "i31ref"))) {
+  } else if (string->IsEqualTo(base::CStrVector("i31ref"))) {
     return i::wasm::kWasmI31Ref;
   } else if (enabled_features.has_exnref() &&
-             string->StringEquals(v8_str(isolate, "exnref"))) {
+             string->IsEqualTo(base::CStrVector("exnref"))) {
     return i::wasm::kWasmExnRef;
   }
   // Unrecognized type.
@@ -1693,11 +1718,9 @@ bool ToF64(Local<v8::Value> value, Local<Context> context, double* f64_value) {
 
 // WebAssembly.Global
 void WebAssemblyGlobalImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  HandleScope scope(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Global()");
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Global()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
+
   if (!info.IsConstructCall()) {
     thrower.TypeError("WebAssembly.Global must be invoked with 'new'");
     return;
@@ -1711,17 +1734,13 @@ void WebAssemblyGlobalImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
   auto enabled_features = WasmEnabledFeatures::FromIsolate(i_isolate);
 
   // The descriptor's 'mutable'.
-  bool is_mutable = false;
+  bool is_mutable;
   {
-    Local<String> mutable_key = v8_str(isolate, "mutable");
-    v8::MaybeLocal<v8::Value> maybe = descriptor->Get(context, mutable_key);
     v8::Local<v8::Value> value;
-    if (maybe.ToLocal(&value)) {
-      is_mutable = value->BooleanValue(isolate);
-    } else {
-      DCHECK(i_isolate->has_exception());
-      return;
+    if (!descriptor->Get(context, v8_str(isolate, "mutable")).ToLocal(&value)) {
+      return js_api_scope.AssertException();
     }
+    is_mutable = value->BooleanValue(isolate);
   }
 
   // The descriptor's type, called 'value'. It is called 'value' because this
@@ -1733,7 +1752,7 @@ void WebAssemblyGlobalImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
         descriptor->Get(context, v8_str(isolate, "value"));
     std::optional<i::wasm::ValueType> maybe_type =
         GetValueType(isolate, maybe, context, enabled_features);
-    if (!maybe_type) return;
+    if (!maybe_type) return js_api_scope.AssertException();
     type = *maybe_type;
     if (type == i::wasm::kWasmVoid) {
       thrower.TypeError(
@@ -1751,8 +1770,7 @@ void WebAssemblyGlobalImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
 
   i::Handle<i::WasmGlobalObject> global_obj;
   if (!maybe_global_obj.ToHandle(&global_obj)) {
-    thrower.RangeError("could not allocate memory");
-    return;
+    return js_api_scope.AssertException();
   }
 
   // The infrastructure for `new Foo` calls allocates an object, which is
@@ -1764,7 +1782,7 @@ void WebAssemblyGlobalImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
   // point, so we must overwrite that with the correct prototype for {Foo}.
   if (!TransferPrototype(i_isolate, global_obj,
                          Utils::OpenHandle(*info.This()))) {
-    return;
+    return js_api_scope.AssertException();
   }
 
   // Convert value to a WebAssembly value, the default value is 0.
@@ -1772,32 +1790,40 @@ void WebAssemblyGlobalImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
   switch (type.kind()) {
     case i::wasm::kI32: {
       int32_t i32_value = 0;
-      if (!ToI32(value, context, &i32_value)) return;
+      if (!ToI32(value, context, &i32_value)) {
+        return js_api_scope.AssertException();
+      }
       global_obj->SetI32(i32_value);
       break;
     }
     case i::wasm::kI64: {
       int64_t i64_value = 0;
-      if (!ToI64(value, context, &i64_value)) return;
+      if (!ToI64(value, context, &i64_value)) {
+        return js_api_scope.AssertException();
+      }
       global_obj->SetI64(i64_value);
       break;
     }
     case i::wasm::kF32: {
       float f32_value = 0;
-      if (!ToF32(value, context, &f32_value)) return;
+      if (!ToF32(value, context, &f32_value)) {
+        return js_api_scope.AssertException();
+      }
       global_obj->SetF32(f32_value);
       break;
     }
     case i::wasm::kF64: {
       double f64_value = 0;
-      if (!ToF64(value, context, &f64_value)) return;
+      if (!ToF64(value, context, &f64_value)) {
+        return js_api_scope.AssertException();
+      }
       global_obj->SetF64(f64_value);
       break;
     }
     case i::wasm::kRef:
       if (info.Length() < 2) {
         thrower.TypeError("Non-defaultable global needs initial value");
-        break;
+        return;
       }
       [[fallthrough]];
     case i::wasm::kRefNull: {
@@ -1817,7 +1843,7 @@ void WebAssemblyGlobalImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
                                      unused_canonical_index, &error_message)
                  .ToHandle(&value_handle)) {
           thrower.TypeError("%s", error_message);
-          break;
+          return;
         }
       }
       global_obj->SetRef(value_handle);
@@ -1859,12 +1885,9 @@ uint32_t GetIterableLength(i::Isolate* isolate, Local<Context> context,
 
 // WebAssembly.Tag
 void WebAssemblyTagImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  HandleScope scope(isolate);
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Tag()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
 
-  ErrorThrower thrower(i_isolate, "WebAssembly.Tag()");
   if (!info.IsConstructCall()) {
     thrower.TypeError("WebAssembly.Tag must be invoked with 'new'");
     return;
@@ -1939,7 +1962,7 @@ uint32_t GetEncodedSize(i::DirectHandle<i::WasmTagObject> tag_object) {
   return i::WasmExceptionPackage::GetEncodedSize(&sig);
 }
 
-void EncodeExceptionValues(
+V8_WARN_UNUSED_RESULT bool EncodeExceptionValues(
     v8::Isolate* isolate,
     i::DirectHandle<i::PodArray<i::wasm::ValueType>> signature,
     i::DirectHandle<i::WasmTagObject> tag_object, const Local<Value>& arg,
@@ -1948,49 +1971,47 @@ void EncodeExceptionValues(
   uint32_t index = 0;
   if (!arg->IsObject()) {
     thrower->TypeError("Exception values must be an iterable object");
-    return;
+    return false;
   }
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   auto values = arg.As<Object>();
   uint32_t length = GetIterableLength(i_isolate, context, values);
   if (length == i::kMaxUInt32) {
     thrower->TypeError("Exception values argument has no length");
-    return;
+    return false;
   }
   if (length != static_cast<uint32_t>(signature->length())) {
     thrower->TypeError(
         "Number of exception values does not match signature length");
-    return;
+    return false;
   }
   for (int i = 0; i < signature->length(); ++i) {
-    MaybeLocal<Value> maybe_value = values->Get(context, i);
-    i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-    if (i_isolate->has_exception()) return;
-    Local<Value> value = maybe_value.ToLocalChecked();
+    Local<Value> value;
+    if (!values->Get(context, i).ToLocal(&value)) return false;
     i::wasm::ValueType type = signature->get(i);
     switch (type.kind()) {
       case i::wasm::kI32: {
         int32_t i32 = 0;
-        if (!ToI32(value, context, &i32)) return;
+        if (!ToI32(value, context, &i32)) return false;
         i::EncodeI32ExceptionValue(values_out, &index, i32);
         break;
       }
       case i::wasm::kI64: {
         int64_t i64 = 0;
-        if (!ToI64(value, context, &i64)) return;
+        if (!ToI64(value, context, &i64)) return false;
         i::EncodeI64ExceptionValue(values_out, &index, i64);
         break;
       }
       case i::wasm::kF32: {
         float f32 = 0;
-        if (!ToF32(value, context, &f32)) return;
+        if (!ToF32(value, context, &f32)) return false;
         int32_t i32 = base::bit_cast<int32_t>(f32);
         i::EncodeI32ExceptionValue(values_out, &index, i32);
         break;
       }
       case i::wasm::kF64: {
         double f64 = 0;
-        if (!ToF64(value, context, &f64)) return;
+        if (!ToF64(value, context, &f64)) return false;
         int64_t i64 = base::bit_cast<int64_t>(f64);
         i::EncodeI64ExceptionValue(values_out, &index, i64);
         break;
@@ -2014,7 +2035,7 @@ void EncodeExceptionValues(
                                      canonical_index, &error_message)
                  .ToHandle(&value_handle)) {
           thrower->TypeError("%s", error_message);
-          return;
+          return false;
         }
         values_out->set(index++, *value_handle);
         break;
@@ -2030,17 +2051,15 @@ void EncodeExceptionValues(
         UNREACHABLE();
     }
   }
+  return true;
 }
 
 }  // namespace
 
 void WebAssemblyExceptionImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  HandleScope scope(isolate);
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Exception()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
 
-  ErrorThrower thrower(i_isolate, "WebAssembly.Exception()");
   if (!info.IsConstructCall()) {
     thrower.TypeError("WebAssembly.Exception must be invoked with 'new'");
     return;
@@ -2071,9 +2090,10 @@ void WebAssemblyExceptionImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
           i_isolate, runtime_exception));
   i::DirectHandle<i::PodArray<i::wasm::ValueType>> signature(
       tag_object->serialized_signature(), i_isolate);
-  EncodeExceptionValues(isolate, signature, tag_object, info[1], &thrower,
-                        values);
-  if (thrower.error()) return;
+  if (!EncodeExceptionValues(isolate, signature, tag_object, info[1], &thrower,
+                             values)) {
+    return js_api_scope.AssertException();
+  }
 
   // Third argument: optional ExceptionOption ({traceStack: <bool>}).
   if (!info[2]->IsNullOrUndefined() && !info[2]->IsObject()) {
@@ -2095,7 +2115,7 @@ void WebAssemblyExceptionImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
       if (!i::ErrorUtils::CaptureStackTrace(i_isolate, runtime_exception,
                                             i::SKIP_NONE, caller)
                .ToHandle(&capture_result)) {
-        return;
+        return js_api_scope.AssertException();
       }
     }
   }
@@ -2166,11 +2186,9 @@ i::Handle<i::JSFunction> NewPromisingWasmExportedFunction(
 
 // WebAssembly.Function
 void WebAssemblyFunction(const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  HandleScope scope(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Function()");
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Function()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
+
   if (!info.IsConstructCall()) {
     thrower.TypeError("WebAssembly.Function must be invoked with 'new'");
     return;
@@ -2205,11 +2223,11 @@ void WebAssemblyFunction(const v8::FunctionCallbackInfo<v8::Value>& info) {
   }
 
   // Load the 'results' property of the function type.
-  Local<String> results_key = v8_str(isolate, "results");
-  v8::MaybeLocal<v8::Value> results_maybe =
-      function_type->Get(context, results_key);
   v8::Local<v8::Value> results_value;
-  if (!results_maybe.ToLocal(&results_value)) return;
+  if (!function_type->Get(context, v8_str(isolate, "results"))
+           .ToLocal(&results_value)) {
+    return js_api_scope.AssertException();
+  }
   if (!results_value->IsObject()) {
     thrower.TypeError("Argument 0 must be a function type with 'results'");
     return;
@@ -2280,12 +2298,10 @@ void WebAssemblyFunction(const v8::FunctionCallbackInfo<v8::Value>& info) {
 
 // WebAssembly.promising(Function) -> Function
 void WebAssemblyPromising(const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  WasmJSApiScope js_api_scope{info, "WebAssembly.promising()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   i_isolate->CountUsage(v8::Isolate::kWasmJavaScriptPromiseIntegration);
-  HandleScope scope(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.promising()");
+
   if (!info[0]->IsFunction()) {
     thrower.TypeError("Argument 0 must be a function");
     return;
@@ -2308,18 +2324,15 @@ void WebAssemblyPromising(const v8::FunctionCallbackInfo<v8::Value>& info) {
   i::Handle<i::JSFunction> result =
       NewPromisingWasmExportedFunction(i_isolate, data, thrower);
   info.GetReturnValue().Set(Utils::ToLocal(i::Cast<i::JSObject>(result)));
-  return;
 }
 
 // WebAssembly.Suspending(Function) -> Suspending
 void WebAssemblySuspendingImpl(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Suspending()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   i_isolate->CountUsage(v8::Isolate::kWasmJavaScriptPromiseIntegration);
-  HandleScope scope(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Suspending()");
+
   if (!info.IsConstructCall()) {
     thrower.TypeError("WebAssembly.Suspending must be invoked with 'new'");
     return;
@@ -2345,11 +2358,8 @@ void WebAssemblySuspendingImpl(
 
 // WebAssembly.Function.prototype.type() -> FunctionType
 void WebAssemblyFunctionType(const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  HandleScope scope(isolate);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Function.type()");
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Function.type()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
 
   const i::wasm::FunctionSig* sig;
   i::Zone zone(i_isolate->allocator(), ZONE_NAME);
@@ -2408,41 +2418,34 @@ constexpr const char* kName_WasmExceptionPackage = "WebAssembly.Exception";
 
 void WebAssemblyInstanceGetExportsImpl(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  HandleScope scope(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Instance.exports()");
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Instance.exports()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   EXTRACT_THIS(receiver, WasmInstanceObject);
   i::Handle<i::JSObject> exports_object(receiver->exports_object(), i_isolate);
+
   info.GetReturnValue().Set(Utils::ToLocal(exports_object));
 }
 
 void WebAssemblyTableGetLengthImpl(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  HandleScope scope(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Table.length()");
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Table.length()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   EXTRACT_THIS(receiver, WasmTableObject);
+
   info.GetReturnValue().Set(
       v8::Number::New(isolate, receiver->current_length()));
 }
 
 // WebAssembly.Table.grow(num, init_value = null) -> num
 void WebAssemblyTableGrowImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  HandleScope scope(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Table.grow()");
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Table.grow()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   Local<Context> context = isolate->GetCurrentContext();
   EXTRACT_THIS(receiver, WasmTableObject);
 
   std::optional<uint32_t> maybe_grow_by =
       EnforceUint32("Argument 0", info[0], context, &thrower);
-  if (!maybe_grow_by) return;
+  if (!maybe_grow_by) return js_api_scope.AssertException();
   uint32_t grow_by = *maybe_grow_by;
 
   i::Handle<i::Object> init_value;
@@ -2475,39 +2478,34 @@ void WebAssemblyTableGrowImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
 }
 
 namespace {
-void WasmObjectToJSReturnValue(v8::ReturnValue<v8::Value>& return_value,
-                               i::Handle<i::Object> value,
-                               i::wasm::ValueType type, i::Isolate* isolate,
-                               ErrorThrower* thrower) {
+V8_WARN_UNUSED_RESULT bool WasmObjectToJSReturnValue(
+    v8::ReturnValue<v8::Value>& return_value, i::Handle<i::Object> value,
+    i::wasm::ValueType type, i::Isolate* isolate, ErrorThrower* thrower) {
   switch (type.heap_type().representation()) {
     case internal::wasm::HeapType::kStringViewWtf8:
       thrower->TypeError("%s", "stringview_wtf8 has no JS representation");
-      break;
+      return false;
     case internal::wasm::HeapType::kStringViewWtf16:
       thrower->TypeError("%s", "stringview_wtf16 has no JS representation");
-      break;
+      return false;
     case internal::wasm::HeapType::kStringViewIter:
       thrower->TypeError("%s", "stringview_iter has no JS representation");
-      break;
+      return false;
     case internal::wasm::HeapType::kExn:
     case internal::wasm::HeapType::kNoExn:
       thrower->TypeError("invalid type %s", type.name().c_str());
-      break;
-    default: {
+      return false;
+    default:
       return_value.Set(Utils::ToLocal(i::wasm::WasmToJSObject(isolate, value)));
-      break;
-    }
+      return true;
   }
 }
 }  // namespace
 
 // WebAssembly.Table.get(num) -> any
 void WebAssemblyTableGetImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  HandleScope scope(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Table.get()");
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Table.get()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   Local<Context> context = isolate->GetCurrentContext();
   EXTRACT_THIS(receiver, WasmTableObject);
 
@@ -2527,24 +2525,23 @@ void WebAssemblyTableGetImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
       i::WasmTableObject::Get(i_isolate, receiver, index);
 
   v8::ReturnValue<v8::Value> return_value = info.GetReturnValue();
-  WasmObjectToJSReturnValue(return_value, result, receiver->type(), i_isolate,
-                            &thrower);
+  if (!WasmObjectToJSReturnValue(return_value, result, receiver->type(),
+                                 i_isolate, &thrower)) {
+    return js_api_scope.AssertException();
+  }
 }
 
 // WebAssembly.Table.set(num, any)
 void WebAssemblyTableSetImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  HandleScope scope(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Table.set()");
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Table.set()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   Local<Context> context = isolate->GetCurrentContext();
   EXTRACT_THIS(table_object, WasmTableObject);
 
   // Parameter 0.
   std::optional<uint32_t> maybe_index =
       EnforceUint32("Argument 0", info[0], context, &thrower);
-  if (!maybe_index) return;
+  if (!maybe_index) return js_api_scope.AssertException();
   uint32_t index = *maybe_index;
 
   if (!table_object->is_in_bounds(index)) {
@@ -2577,13 +2574,10 @@ void WebAssemblyTableSetImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
 
 // WebAssembly.Table.type() -> TableType
 void WebAssemblyTableType(const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  HandleScope scope(isolate);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Table.type()");
-
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Table.type()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   EXTRACT_THIS(table, WasmTableObject);
+
   std::optional<uint32_t> max_size;
   if (!IsUndefined(table->maximum_length())) {
     uint64_t max_size64 = i::Object::NumberValue(table->maximum_length());
@@ -2599,17 +2593,14 @@ void WebAssemblyTableType(const v8::FunctionCallbackInfo<v8::Value>& info) {
 // WebAssembly.Memory.grow(num) -> num
 void WebAssemblyMemoryGrowImpl(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  HandleScope scope(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Memory.grow()");
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Memory.grow()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   Local<Context> context = isolate->GetCurrentContext();
   EXTRACT_THIS(receiver, WasmMemoryObject);
 
   std::optional<uint32_t> maybe_delta_pages =
       EnforceUint32("Argument 0", info[0], context, &thrower);
-  if (!maybe_delta_pages) return;
+  if (!maybe_delta_pages) return js_api_scope.AssertException();
   uint32_t delta_pages = *maybe_delta_pages;
 
   i::DirectHandle<i::JSArrayBuffer> old_buffer(receiver->array_buffer(),
@@ -2635,11 +2626,8 @@ void WebAssemblyMemoryGrowImpl(
 // WebAssembly.Memory.buffer -> ArrayBuffer
 void WebAssemblyMemoryGetBufferImpl(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  HandleScope scope(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Memory.buffer");
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Memory.buffer"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   EXTRACT_THIS(receiver, WasmMemoryObject);
 
   i::DirectHandle<i::Object> buffer_obj(receiver->array_buffer(), i_isolate);
@@ -2655,6 +2643,7 @@ void WebAssemblyMemoryGetBufferImpl(
     if (!result.FromJust()) {
       thrower.TypeError(
           "Status of setting SetIntegrityLevel of buffer is false.");
+      return;
     }
   }
   v8::ReturnValue<v8::Value> return_value = info.GetReturnValue();
@@ -2663,13 +2652,10 @@ void WebAssemblyMemoryGetBufferImpl(
 
 // WebAssembly.Memory.type() -> MemoryType
 void WebAssemblyMemoryType(const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  HandleScope scope(isolate);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Memory.type()");
-
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Memory.type()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   EXTRACT_THIS(memory, WasmMemoryObject);
+
   i::DirectHandle<i::JSArrayBuffer> buffer(memory->array_buffer(), i_isolate);
   size_t curr_size = buffer->byte_length() / i::wasm::kWasmPageSize;
   DCHECK_LE(curr_size, std::numeric_limits<uint32_t>::max());
@@ -2688,14 +2674,9 @@ void WebAssemblyMemoryType(const v8::FunctionCallbackInfo<v8::Value>& info) {
 
 // WebAssembly.Tag.type() -> FunctionType
 void WebAssemblyTagType(const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  HandleScope scope(isolate);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Tag.type()");
-
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Tag.type()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   EXTRACT_THIS(tag, WasmTagObject);
-  if (thrower.error()) return;
 
   int n = tag->serialized_signature()->length();
   std::vector<i::wasm::ValueType> data(n);
@@ -2710,23 +2691,18 @@ void WebAssemblyTagType(const v8::FunctionCallbackInfo<v8::Value>& info) {
 
 void WebAssemblyExceptionGetArgImpl(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  HandleScope scope(isolate);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Exception.getArg()");
-
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Exception.getArg()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   EXTRACT_THIS(exception, WasmExceptionPackage);
-  if (thrower.error()) return;
 
-  i::MaybeHandle<i::WasmTagObject> maybe_tag =
-      GetFirstArgumentAsTag(info, &thrower);
-  if (thrower.error()) return;
-  auto tag = maybe_tag.ToHandleChecked();
+  i::Handle<i::WasmTagObject> tag_object;
+  if (!GetFirstArgumentAsTag(info, &thrower).ToHandle(&tag_object)) {
+    return js_api_scope.AssertException();
+  }
   Local<Context> context = isolate->GetCurrentContext();
   std::optional<uint32_t> maybe_index =
       EnforceUint32("Index", info[1], context, &thrower);
-  if (!maybe_index) return;
+  if (!maybe_index) return js_api_scope.AssertException();
   uint32_t index = *maybe_index;
   auto maybe_values =
       i::WasmExceptionPackage::GetExceptionValues(i_isolate, exception);
@@ -2734,14 +2710,14 @@ void WebAssemblyExceptionGetArgImpl(
   auto this_tag =
       i::WasmExceptionPackage::GetExceptionTag(i_isolate, exception);
   DCHECK(IsWasmExceptionTag(*this_tag));
-  if (tag->tag() != *this_tag) {
+  if (tag_object->tag() != *this_tag) {
     thrower.TypeError("First argument does not match the exception tag");
     return;
   }
 
   DCHECK(!IsUndefined(*maybe_values));
   auto values = i::Cast<i::FixedArray>(maybe_values);
-  auto signature = tag->serialized_signature();
+  auto signature = tag_object->serialized_signature();
   if (index >= static_cast<uint32_t>(signature->length())) {
     thrower.RangeError("Index out of range");
     return;
@@ -2809,8 +2785,11 @@ void WebAssemblyExceptionGetArgImpl(
     case i::wasm::kRefNull: {
       i::Handle<i::Object> obj = handle(values->get(decode_index), i_isolate);
       ReturnValue<Value> return_value = info.GetReturnValue();
-      return WasmObjectToJSReturnValue(return_value, obj, signature->get(index),
-                                       i_isolate, &thrower);
+      if (!WasmObjectToJSReturnValue(return_value, obj, signature->get(index),
+                                     i_isolate, &thrower)) {
+        return js_api_scope.AssertException();
+      }
+      return;
     }
     case i::wasm::kRtt:
     case i::wasm::kI8:
@@ -2827,33 +2806,23 @@ void WebAssemblyExceptionGetArgImpl(
 
 void WebAssemblyExceptionIsImpl(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  HandleScope scope(isolate);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Exception.is()");
-
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Exception.is()"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   EXTRACT_THIS(exception, WasmExceptionPackage);
-  if (thrower.error()) return;
 
   auto tag = i::WasmExceptionPackage::GetExceptionTag(i_isolate, exception);
   DCHECK(IsWasmExceptionTag(*tag));
 
-  auto maybe_tag = GetFirstArgumentAsTag(info, &thrower);
-  if (thrower.error()) {
-    return;
+  i::Handle<i::WasmTagObject> tag_object;
+  if (!GetFirstArgumentAsTag(info, &thrower).ToHandle(&tag_object)) {
+    return js_api_scope.AssertException();
   }
-  auto tag_arg = maybe_tag.ToHandleChecked();
-  info.GetReturnValue().Set(tag_arg->tag() == *tag);
+  info.GetReturnValue().Set(tag_object->tag() == *tag);
 }
 
-void WebAssemblyGlobalGetValueCommon(
-    const v8::FunctionCallbackInfo<v8::Value>& info, const char* name) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  HandleScope scope(isolate);
-  ErrorThrower thrower(i_isolate, name);
+void WebAssemblyGlobalGetValueCommon(WasmJSApiScope& js_api_scope) {
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
+  auto& info = js_api_scope.callback_info();  // Needed by EXTRACT_THIS.
   EXTRACT_THIS(receiver, WasmGlobalObject);
 
   v8::ReturnValue<v8::Value> return_value = info.GetReturnValue();
@@ -2877,11 +2846,12 @@ void WebAssemblyGlobalGetValueCommon(
       thrower.TypeError("Can't get the value of s128 WebAssembly.Global");
       break;
     case i::wasm::kRef:
-    case i::wasm::kRefNull: {
-      WasmObjectToJSReturnValue(return_value, receiver->GetRef(),
-                                receiver->type(), i_isolate, &thrower);
+    case i::wasm::kRefNull:
+      if (!WasmObjectToJSReturnValue(return_value, receiver->GetRef(),
+                                     receiver->type(), i_isolate, &thrower)) {
+        return js_api_scope.AssertException();
+      }
       break;
-    }
     case i::wasm::kRtt:
     case i::wasm::kI8:
     case i::wasm::kI16:
@@ -2896,26 +2866,22 @@ void WebAssemblyGlobalGetValueCommon(
 // WebAssembly.Global.valueOf() -> num
 void WebAssemblyGlobalValueOfImpl(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  return WebAssemblyGlobalGetValueCommon(info, "WebAssembly.Global.valueOf()");
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Global.valueOf()"};
+  return WebAssemblyGlobalGetValueCommon(js_api_scope);
 }
 
 // get WebAssembly.Global.value -> num
 void WebAssemblyGlobalGetValueImpl(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  return WebAssemblyGlobalGetValueCommon(info, "get WebAssembly.Global.value");
+  WasmJSApiScope js_api_scope{info, "get WebAssembly.Global.value)"};
+  return WebAssemblyGlobalGetValueCommon(js_api_scope);
 }
 
 // set WebAssembly.Global.value(num)
 void WebAssemblyGlobalSetValueImpl(
     const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  HandleScope scope(isolate);
-  Local<Context> context = isolate->GetCurrentContext();
-  ErrorThrower thrower(i_isolate, "set WebAssembly.Global.value");
+  WasmJSApiScope js_api_scope{info, "set WebAssembly.Global.value)"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   EXTRACT_THIS(receiver, WasmGlobalObject);
 
   if (!receiver->is_mutable()) {
@@ -2927,28 +2893,37 @@ void WebAssemblyGlobalSetValueImpl(
     return;
   }
 
+  Local<Context> context = isolate->GetCurrentContext();
   switch (receiver->type().kind()) {
     case i::wasm::kI32: {
       int32_t i32_value = 0;
-      if (!info[0]->Int32Value(context).To(&i32_value)) return;
+      if (!info[0]->Int32Value(context).To(&i32_value)) {
+        return js_api_scope.AssertException();
+      }
       receiver->SetI32(i32_value);
       break;
     }
     case i::wasm::kI64: {
       v8::Local<v8::BigInt> bigint_value;
-      if (!info[0]->ToBigInt(context).ToLocal(&bigint_value)) return;
+      if (!info[0]->ToBigInt(context).ToLocal(&bigint_value)) {
+        return js_api_scope.AssertException();
+      }
       receiver->SetI64(bigint_value->Int64Value());
       break;
     }
     case i::wasm::kF32: {
       double f64_value = 0;
-      if (!info[0]->NumberValue(context).To(&f64_value)) return;
+      if (!info[0]->NumberValue(context).To(&f64_value)) {
+        return js_api_scope.AssertException();
+      }
       receiver->SetF32(i::DoubleToFloat32(f64_value));
       break;
     }
     case i::wasm::kF64: {
       double f64_value = 0;
-      if (!info[0]->NumberValue(context).To(&f64_value)) return;
+      if (!info[0]->NumberValue(context).To(&f64_value)) {
+        return js_api_scope.AssertException();
+      }
       receiver->SetF64(f64_value);
       break;
     }
@@ -2985,13 +2960,10 @@ void WebAssemblyGlobalSetValueImpl(
 
 // WebAssembly.Global.type() -> GlobalType
 void WebAssemblyGlobalType(const v8::FunctionCallbackInfo<v8::Value>& info) {
-  DCHECK(i::ValidateCallbackInfo(info));
-  v8::Isolate* isolate = info.GetIsolate();
-  HandleScope scope(isolate);
-  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
-  ErrorThrower thrower(i_isolate, "WebAssembly.Global.type()");
-
+  WasmJSApiScope js_api_scope{info, "WebAssembly.Global.type())"};
+  auto [isolate, i_isolate, thrower] = js_api_scope.get_essentials();
   EXTRACT_THIS(global, WasmGlobalObject);
+
   auto type = i::wasm::GetTypeForGlobal(i_isolate, global->is_mutable(),
                                         global->type());
   info.GetReturnValue().Set(Utils::ToLocal(type));
@@ -3002,6 +2974,8 @@ void WebAssemblyGlobalType(const v8::FunctionCallbackInfo<v8::Value>& info) {
 namespace internal {
 namespace wasm {
 
+// Define the callbacks in v8::internal::wasm namespace. The implementation is
+// in v8::internal directly.
 #define DEF_WASM_JS_EXTERNAL_REFERENCE(Name)                   \
   void Name(const v8::FunctionCallbackInfo<v8::Value>& info) { \
     Name##Impl(info);                                          \
