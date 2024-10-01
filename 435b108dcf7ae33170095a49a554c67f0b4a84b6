@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "afb79a7f_0f3c2b87",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3554,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-10-01T18:58:36Z",
+      "side": 1,
+      "message": "Good point.",
+      "parentUuid": "fef6a6c0_ac5dff4a",
+      "range": {
+        "startLine": 3554,
+        "startChar": 46,
+        "endLine": 3554,
+        "endChar": 61
+      },
+      "revId": "435b108dcf7ae33170095a49a554c67f0b4a84b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9b31fc1c_a21500e9",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f093339f_57a8acee",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3576,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-10-01T18:58:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9b31fc1c_a21500e9",
+      "range": {
+        "startLine": 3576,
+        "startChar": 52,
+        "endLine": 3576,
+        "endChar": 58
+      },
+      "revId": "435b108dcf7ae33170095a49a554c67f0b4a84b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cf5cf7b_adf71c86",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-09-26T21:32:41Z",
       "side": 1,
       "message": "Is there any particular reason that some of these variables are Handle and others are DirectHandle?",
+      "range": {
+        "startLine": 675,
+        "startChar": 2,
+        "endLine": 675,
+        "endChar": 8
+      },
+      "revId": "435b108dcf7ae33170095a49a554c67f0b4a84b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9284bf2_e3f0bb3d",
+        "filename": "src/runtime/runtime-classes.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-10-01T18:58:36Z",
+      "side": 1,
+      "message": "Yes. The transition from `Handle` to `DirectHandle` is not completed yet, so there are some places that an only work with handles. The Handles here are going to eventually be used in some of those places.",
+      "parentUuid": "3cf5cf7b_adf71c86",
       "range": {
         "startLine": 675,
         "startChar": 2,
