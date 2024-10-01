@@ -281,4 +281,21 @@ transitioning javascript builtin IteratorPrototypeSetConstructor(
   // 2. Return undefined.
   return Undefined;
 }
+
+// https://tc39.es/proposal-explicit-resource-management/#sec-%iteratorprototype%-@@dispose
+transitioning javascript builtin IteratorPrototypeDispose(
+    js-implicit context: NativeContext, receiver: JSAny)(): JSAny {
+  // 1. Let O be the this value.
+  // 2. Let return be ? GetMethod(O, "return").
+  const returnMethod = GetProperty(receiver, kReturnString);
+
+  // 3. If return is not undefined, then
+  if (returnMethod != Undefined) {
+    // a. Perform ? Call(return, O, « »).
+    Call(context, returnMethod, receiver);
+  }
+
+  // 4. Return NormalCompletion(empty).
+  return Undefined;
+}
 }  // namespace iterator
