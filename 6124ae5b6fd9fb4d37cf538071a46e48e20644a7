@@ -140,6 +140,30 @@
       },
       "revId": "6124ae5b6fd9fb4d37cf538071a46e48e20644a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "436e6b47_f3aed0eb",
+        "filename": "test/inspector/debugger/ignore-anonymous-and-content-script.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-10-01T07:55:10Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7f24db1f_76a5fc12",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 50,
+        "endChar": 49
+      },
+      "revId": "6124ae5b6fd9fb4d37cf538071a46e48e20644a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
