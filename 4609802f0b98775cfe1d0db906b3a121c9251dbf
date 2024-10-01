@@ -88,6 +88,30 @@
       },
       "revId": "4609802f0b98775cfe1d0db906b3a121c9251dbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89388a52_35fd480a",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-01T18:59:45Z",
+      "side": 1,
+      "message": "No, the iterator holds the polymorphic array by Handle, and just the individual entries by Tagged: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/feedback-vector.h;l\u003d1035;drc\u003d93095d0d24e2cf4c39916360a8082f15a6c996d2",
+      "parentUuid": "70fc6d3b_43bf915f",
+      "range": {
+        "startLine": 570,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 34
+      },
+      "revId": "4609802f0b98775cfe1d0db906b3a121c9251dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
