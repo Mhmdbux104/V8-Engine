@@ -175,6 +175,7 @@ KnownNodeAspects* KnownNodeAspects::CloneForLoopHeader(
         }
       }
     }
+    clone->may_have_aliasing_contexts = may_have_aliasing_contexts;
   }
   clone->loaded_constant_properties = loaded_constant_properties;
   clone->loaded_context_constants = loaded_context_constants;
@@ -296,6 +297,15 @@ bool KnownNodeAspects::IsCompatibleWithLoopHeader(
           [](auto a, auto b) { return AspectIncludes(a, b, SameValue); })) {
     if (V8_UNLIKELY(v8_flags.trace_maglev_loop_speeling)) {
       std::cout << "KNA after loop has incompatible loaded_properties\n";
+    }
+    DCHECK(had_effects);
+    return false;
+  }
+  if (loop_header.may_have_aliasing_contexts != ContextSlotLoadsAlias::Yes &&
+      loop_header.may_have_aliasing_contexts != may_have_aliasing_contexts) {
+    if (V8_UNLIKELY(v8_flags.trace_maglev_loop_speeling)) {
+      std::cout << "KNA after loop has incompatible "
+                   "loop_header.may_have_aliasing_contexts\n";
     }
     DCHECK(had_effects);
     return false;
