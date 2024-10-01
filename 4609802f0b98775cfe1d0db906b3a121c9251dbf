@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dea621dd_1c730442",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-10-01T14:13:25Z",
+      "side": 1,
+      "message": "Leszek, could you please check if it\u0027s legal to remove the DisallowGC scope here?",
+      "range": {
+        "startLine": 570,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 34
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "1da17860_1c193886",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/objects/feedback-vector-inl.h",
+              "range": {
+                "startLine": 570,
+                "startChar": 0,
+                "endLine": 571,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "4609802f0b98775cfe1d0db906b3a121c9251dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
