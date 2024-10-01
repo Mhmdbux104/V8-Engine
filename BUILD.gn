@@ -5518,6 +5518,8 @@ v8_source_set("v8_base_without_compiler") {
     "src/heap/heap-verifier.cc",
     "src/heap/heap-write-barrier.cc",
     "src/heap/heap.cc",
+    "src/heap/cache_model.cc",
+    "src/heap/cache_model.h",
     "src/heap/incremental-marking-job.cc",
     "src/heap/incremental-marking.cc",
     "src/heap/index-generator.cc",
