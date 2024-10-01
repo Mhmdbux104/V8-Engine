@@ -495,6 +495,7 @@ class GraphVisitor : public OutputGraphAssembler<GraphVisitor<AfterNext>,
 
   template <bool trace_reduction>
   void VisitBlock(const Block* input_block) {
+    tick_counter_->TickAndMaybeEnterSafepoint();
     Asm().SetCurrentOrigin(OpIndex::Invalid());
     current_block_needs_variables_ =
         blocks_needing_variables_.Contains(input_block->index().id());
@@ -967,6 +968,7 @@ class GraphVisitor : public OutputGraphAssembler<GraphVisitor<AfterNext>,
   }
 
   Graph& input_graph_;
+  TickCounter* const tick_counter_ = &Asm().data()->info()->tick_counter();
 
   const Block* current_input_block_;
 
