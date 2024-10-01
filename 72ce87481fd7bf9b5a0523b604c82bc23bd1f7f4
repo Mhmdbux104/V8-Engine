@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adfc0da2_4c1e42d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-01T12:30:07Z",
+      "side": 1,
+      "message": "I see you\u0027re discussing this offline elsewhere, but this seems reasonable as a  solution",
+      "revId": "72ce87481fd7bf9b5a0523b604c82bc23bd1f7f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
