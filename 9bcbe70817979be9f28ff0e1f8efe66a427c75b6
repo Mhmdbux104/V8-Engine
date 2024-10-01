@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fece8471_c7a3089e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-10-01T13:35:47Z",
+      "side": 1,
+      "message": "PTAL. I\u0027m still not 100% sure why this change was incorrect, AFAIU `UsableStackSize()` does not include `kStackProtectionSize` so we should add it here.\nAnyway, reverting it for now since this worked before.",
+      "revId": "9bcbe70817979be9f28ff0e1f8efe66a427c75b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
