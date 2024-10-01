@@ -1,0 +1,187 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75dca2c3_7eafc7f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-01T15:42:58Z",
+      "side": 1,
+      "message": "PTAL. Mainly Alex. Added also Carl as an FYI reviewer. I might need you to review some more in the future, when Alex is not around.\n\nLeft some hints in the code to help with the review. I\u0027ve also 1-2 more follow up refactorings in planning, which are hard to pull now before this change.",
+      "revId": "67b48373d46382b3973c9cd97a045364d54df4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d943360_d3ecfdca",
+        "filename": "tools/clusterfuzz/foozzie/testdata/build5/d8.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-01T15:42:58Z",
+      "side": 1,
+      "message": "This output is identical to baseline output. I.e. will show no diff, but make this fake crash below.",
+      "revId": "67b48373d46382b3973c9cd97a045364d54df4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cca5275c_05b9799e",
+        "filename": "tools/clusterfuzz/foozzie/testdata/simulated_crash_output.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-01T15:42:58Z",
+      "side": 1,
+      "message": "This is as in production today when we report simulated crashes for monitoring purposes.",
+      "range": {
+        "startLine": 4,
+        "startChar": 30,
+        "endLine": 4,
+        "endChar": 47
+      },
+      "revId": "67b48373d46382b3973c9cd97a045364d54df4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39710b34_268e5092",
+        "filename": "tools/clusterfuzz/foozzie/testdata/smoke_test_crash_output.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-01T15:42:58Z",
+      "side": 1,
+      "message": "This shows up in production when incompatible flags are used. Example: https://crbug.com/369652671",
+      "range": {
+        "startLine": 4,
+        "startChar": 30,
+        "endLine": 4,
+        "endChar": 48
+      },
+      "revId": "67b48373d46382b3973c9cd97a045364d54df4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80600179_91a90bfb",
+        "filename": "tools/clusterfuzz/foozzie/testdata/smoke_test_output.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-01T15:42:58Z",
+      "side": 1,
+      "message": "This part is retained as in the old behavior. This is the only thing that Clusterfuzz parses to report this as a bug.",
+      "range": {
+        "startLine": 3,
+        "startChar": 26,
+        "endLine": 3,
+        "endChar": 43
+      },
+      "revId": "67b48373d46382b3973c9cd97a045364d54df4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1be2408_d8a76061",
+        "filename": "tools/clusterfuzz/foozzie/testdata/smoke_test_output.txt",
+        "patchSetId": 11
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-01T15:42:58Z",
+      "side": 1,
+      "message": "This has its own test data in build4 now, with more reasonable output.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 30
+      },
+      "revId": "67b48373d46382b3973c9cd97a045364d54df4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99403ad3_4487db89",
+        "filename": "tools/clusterfuzz/foozzie/v8_commands.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-01T15:42:58Z",
+      "side": 1,
+      "message": "Wasn\u0027t able to simulate the negative exit code that d8 exhibits with python on linux.",
+      "range": {
+        "startLine": 46,
+        "startChar": 25,
+        "endLine": 46,
+        "endChar": 27
+      },
+      "revId": "67b48373d46382b3973c9cd97a045364d54df4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2858f506_cb52bcb8",
+        "filename": "tools/clusterfuzz/foozzie/v8_foozzie.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 540,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-01T15:42:58Z",
+      "side": 1,
+      "message": "Now that the output contains chatter from both the smoke and the real test, we reduce it to the relevant piece here. Otherwise users might get confused where the smoke-test output comes from when looking at the data. This also preserves old behavior.",
+      "revId": "67b48373d46382b3973c9cd97a045364d54df4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "417e0cbc_3dc6e0c8",
+        "filename": "tools/clusterfuzz/foozzie/v8_foozzie.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 551,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-01T15:42:58Z",
+      "side": 1,
+      "message": "Here is a tiny behavioral difference to before. Usually we have 3 runs. Baseline, default and a third experiment. Previously all 3 would run with smoke tests, and then with the real test.\n\nNow if the inlined smoke test already crashes in the second, default run, we report it right away, not waiting for the third run.\n\nThis is a super-rare thing and it shouldn\u0027t matter how we report it either way.",
+      "revId": "67b48373d46382b3973c9cd97a045364d54df4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

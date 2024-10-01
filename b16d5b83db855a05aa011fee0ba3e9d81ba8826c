@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ada58180_0e2a60ff",
+        "filename": "tools/clusterfuzz/foozzie/v8_foozzie.py",
+        "patchSetId": 11
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-01T15:42:58Z",
+      "side": 0,
+      "message": "This was the previous separate smoke-test run, which is now completely gone. Some code is simplified that was only needed for this, e.g. not to verbosely print the commands during this run.",
+      "revId": "b16d5b83db855a05aa011fee0ba3e9d81ba8826c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
