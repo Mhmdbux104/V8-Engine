@@ -3,6 +3,11 @@
 # found in the LICENSE file.
 
 print("""
+Some smoke-test output.
+___foozzie___smoke_test_end___
+""")
+
+print("""
 1
 v8-foozzie source: name/to/a/file.js
 2
