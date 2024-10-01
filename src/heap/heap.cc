@@ -2545,6 +2545,9 @@ Heap::LimitsCompuatationResult Heap::ComputeNewAllocationLimits(Heap* heap) {
           heap->min_old_generation_size_, heap->max_old_generation_size(),
           new_space_capacity, mode);
 
+  CHECK_GE(heap->GlobalConsumedBytesAtLastGC(),
+           heap->OldGenerationConsumedBytesAtLastGC());
+
   DCHECK_GT(global_growing_factor, 0);
   size_t new_global_allocation_limit =
       MemoryController<GlobalMemoryTrait>::BoundAllocationLimit(
@@ -2553,6 +2556,7 @@ Heap::LimitsCompuatationResult Heap::ComputeNewAllocationLimits(Heap* heap) {
           heap->min_global_memory_size_, heap->max_global_memory_size_,
           new_space_capacity, mode);
 
+  CHECK_GE(new_global_allocation_limit, new_old_generation_allocation_limit);
   return {new_old_generation_allocation_limit, new_global_allocation_limit};
 }
 
