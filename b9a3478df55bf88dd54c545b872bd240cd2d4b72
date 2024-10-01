@@ -51,6 +51,24 @@
       "parentUuid": "b77998a3_643bf95b",
       "revId": "b9a3478df55bf88dd54c545b872bd240cd2d4b72",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20fa3da5_bd3aa5ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-10-01T02:20:46Z",
+      "side": 1,
+      "message": "Thanks for CC\u0027ing me. Glad to know this is landed :)",
+      "parentUuid": "6313b9d5_5e43f486",
+      "revId": "b9a3478df55bf88dd54c545b872bd240cd2d4b72",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
