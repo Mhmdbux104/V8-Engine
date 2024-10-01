@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da4ac712_3e3aa63a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-01T16:36:39Z",
+      "side": 1,
+      "message": "PTAL and let me know if you don\u0027t think that this is an improvement. I tried to find the right balance between templates and macros, but of course we can decide against the `SIG` macro and have more repetition instead.",
+      "revId": "5a84909bbe114cb08b37a78428e2bfb460e12af5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
