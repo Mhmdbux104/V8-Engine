@@ -64,6 +64,30 @@
       },
       "revId": "4609802f0b98775cfe1d0db906b3a121c9251dbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70fc6d3b_43bf915f",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-10-01T14:47:16Z",
+      "side": 1,
+      "message": "Wouldn\u0027t the feedback iterator here already be unsafe, i.e. get invalidated if GC happens inside `function()`?",
+      "parentUuid": "d285a8a8_dc1b04dd",
+      "range": {
+        "startLine": 570,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 34
+      },
+      "revId": "4609802f0b98775cfe1d0db906b3a121c9251dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
