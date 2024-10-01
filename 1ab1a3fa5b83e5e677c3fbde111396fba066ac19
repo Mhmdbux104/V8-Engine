@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5acdb426_6f13a130",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-01T07:35:07Z",
+      "side": 1,
+      "message": "Really nice!",
+      "revId": "1ab1a3fa5b83e5e677c3fbde111396fba066ac19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "361211fb_036a28f5",
+        "filename": "src/builtins/builtins.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 206,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-01T07:35:07Z",
+      "side": 1,
+      "message": "What\u0027s the difference to `GetStackParameterCount`? Judging by the implementation, they are the same thing but for TFJ/TSJ and CPP builtins respectively? Maybe add a short comment?",
+      "range": {
+        "startLine": 206,
+        "startChar": 0,
+        "endLine": 206,
+        "endChar": 71
+      },
+      "revId": "1ab1a3fa5b83e5e677c3fbde111396fba066ac19",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
