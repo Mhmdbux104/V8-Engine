@@ -16,6 +16,69 @@
       "message": "PTAL.\nThis may prove helpful for debugging issues like https://crbug.com/357653515",
       "revId": "227844ac7867cfadad3820beeaa2588bed16b404",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3666e1e8_30947720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-01T08:13:16Z",
+      "side": 1,
+      "message": "I think this is useful if an object is marked but unaccounted, but not if an object is account with a wrong size. The former is probably a lot more likely as the root cause of a verifier issue, so hopefully this proves useful.\nCan we hold off for a bit on this CL until you\u0027re done with the current issue and we know if this additional output was actually useful or not?",
+      "revId": "227844ac7867cfadad3820beeaa2588bed16b404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef565638_2d629835",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-01T08:13:16Z",
+      "side": 1,
+      "message": "I don\u0027t think we would want this output all the time. Imo it should be behind a separate dedicated flag.",
+      "range": {
+        "startLine": 90,
+        "startChar": 6,
+        "endLine": 90,
+        "endChar": 23
+      },
+      "revId": "227844ac7867cfadad3820beeaa2588bed16b404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c77671d_49584e85",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-01T08:13:16Z",
+      "side": 1,
+      "message": "I think it would make sense to record marked bytes when the verifier is visiting pages. The verifier is already slow and this is adding a whole other heap iteration. I think we should avoid that as much as possible.",
+      "range": {
+        "startLine": 204,
+        "startChar": 12,
+        "endLine": 204,
+        "endChar": 32
+      },
+      "revId": "227844ac7867cfadad3820beeaa2588bed16b404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
