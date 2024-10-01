@@ -34,6 +34,24 @@
       "parentUuid": "c5f2cb4d_a92067d3",
       "revId": "9199019646b75b96f69eceaed308c384415fadab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d387a5e_95acc866",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-10-01T12:55:46Z",
+      "side": 1,
+      "message": "Thanks Thibaud. Removing kStackProtectionSize fixes the issue on both ppc and s390 sim. I noticed arm doesn\u0027t have it either, ppc and s390 are largely based off of arm (rather than arm64) and that might be related to why they pass, would you know why arm does\u0027t it but arm64 does? Would it be ok if I remove them for these two platforms?",
+      "parentUuid": "2ffd07d6_6e65afe9",
+      "revId": "9199019646b75b96f69eceaed308c384415fadab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
