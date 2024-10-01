@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "830423ef_79048a91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-10-01T12:52:56Z",
+      "side": 1,
+      "message": "I was hopeful and thought they were switched off already. I think I\u0027ll just retreat to the normal unconstrained syntax.",
+      "parentUuid": "20647eb9_01635fd0",
+      "revId": "e4f559ceaf01c6d615a67a5bc8030d3ac6d4ed68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b161c646_d413503d",
@@ -55,6 +73,30 @@
           ]
         }
       ],
+      "revId": "e4f559ceaf01c6d615a67a5bc8030d3ac6d4ed68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89fce711_7be47b24",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 566,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-10-01T12:52:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b161c646_d413503d",
+      "range": {
+        "startLine": 566,
+        "startChar": 9,
+        "endLine": 566,
+        "endChar": 22
+      },
       "revId": "e4f559ceaf01c6d615a67a5bc8030d3ac6d4ed68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -119,6 +161,30 @@
           ]
         }
       ],
+      "revId": "e4f559ceaf01c6d615a67a5bc8030d3ac6d4ed68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "636c1c0e_d5fba6bc",
+        "filename": "src/objects/feedback-vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 882,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-10-01T12:52:56Z",
+      "side": 1,
+      "message": "It can be, but I\u0027m not sure if our style-guide allows any syntaxes other than the requires-clause.",
+      "parentUuid": "429b9bc7_84d1ddc4",
+      "range": {
+        "startLine": 881,
+        "startChar": 0,
+        "endLine": 882,
+        "endChar": 43
+      },
       "revId": "e4f559ceaf01c6d615a67a5bc8030d3ac6d4ed68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
