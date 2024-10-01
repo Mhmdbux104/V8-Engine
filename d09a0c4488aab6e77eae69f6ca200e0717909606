@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d96e86c_b505fb0a",
+        "filename": "src/api/api.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 10306,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-10-01T00:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f11c1e1b_e46a5aef",
+      "range": {
+        "startLine": 10306,
+        "startChar": 2,
+        "endLine": 10306,
+        "endChar": 10
+      },
+      "revId": "d09a0c4488aab6e77eae69f6ca200e0717909606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0865aa67_61e27ecc",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-09-27T07:33:54Z",
       "side": 1,
       "message": "Since you are here: Can you add braces.",
+      "range": {
+        "startLine": 10308,
+        "startChar": 28,
+        "endLine": 10308,
+        "endChar": 34
+      },
+      "revId": "d09a0c4488aab6e77eae69f6ca200e0717909606",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d879e88_6e9d690e",
+        "filename": "src/api/api.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 10308,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-10-01T00:52:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0865aa67_61e27ecc",
       "range": {
         "startLine": 10308,
         "startChar": 28,
