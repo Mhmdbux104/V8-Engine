@@ -556,6 +556,19 @@ void FeedbackNexus::SetFeedback(Tagged<FeedbackType> feedback,
                             mode_extra);
 }
 
+template <typename F>
+  requires std::invocable<F, Handle<Map>>
+void FeedbackNexus::IterateMapsWithUnclearedHandler(F function) const {
+  DisallowGarbageCollection no_gc;
+  for (FeedbackIterator it(this); !it.done(); it.Advance()) {
+    Handle<Map> map = config()->NewHandle(it.map());
+    Tagged<MaybeObject> maybe_handler = it.handler();
+    if (!maybe_handler.IsCleared()) {
+      function(map);
+    }
+  }
+}
+
 }  // namespace v8::internal
 
 #include "src/objects/object-macros-undef.h"
