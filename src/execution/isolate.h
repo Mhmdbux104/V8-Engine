@@ -2298,6 +2298,12 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   }
 #endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
+#if V8_ENABLE_WEBASSEMBLY
+  bool IsOnCentralStack(Address addr);
+#else
+  bool IsOnCentralStack(Address addr) { return true; }
+#endif
+
  private:
   explicit Isolate(IsolateGroup* isolate_group);
   ~Isolate();
@@ -2403,12 +2409,6 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   }
 
   void AddCrashKeysForIsolateAndHeapPointers();
-
-#if V8_ENABLE_WEBASSEMBLY
-  bool IsOnCentralStack(Address addr);
-#else
-  bool IsOnCentralStack(Address addr) { return true; }
-#endif
 
   // This class contains a collection of data accessible from both C++ runtime
   // and compiled code (including assembly stubs, builtins, interpreter bytecode

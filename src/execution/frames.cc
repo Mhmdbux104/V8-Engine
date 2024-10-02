@@ -130,7 +130,10 @@ class StackHandlerIterator {
 // -------------------------------------------------------------------------
 
 StackFrameIteratorBase::StackFrameIteratorBase(Isolate* isolate)
-    : isolate_(isolate), frame_(nullptr), handler_(nullptr) {}
+    : isolate_(isolate),
+      frame_(nullptr),
+      handler_(nullptr),
+      continuation_(Handle<WasmContinuationObject>::null()) {}
 
 StackFrameIterator::StackFrameIterator(Isolate* isolate)
     : StackFrameIterator(isolate, isolate->thread_local_top()) {}
@@ -140,9 +143,23 @@ StackFrameIterator::StackFrameIterator(Isolate* isolate, ThreadLocalTop* t)
   Reset(t);
 }
 #if V8_ENABLE_WEBASSEMBLY
+StackFrameIterator::StackFrameIterator(Isolate* isolate, ThreadLocalTop* t,
+                                       FirstStackOnly)
+    : StackFrameIteratorBase(isolate) {
+  first_stack_only_ = true;
+  Reset(t);
+}
+
+StackFrameIterator::StackFrameIterator(Isolate* isolate, NoHandles)
+    : StackFrameIteratorBase(isolate) {
+  no_gc_.emplace();
+  Reset(isolate->thread_local_top());
+}
+
 StackFrameIterator::StackFrameIterator(Isolate* isolate,
                                        wasm::StackMemory* stack)
     : StackFrameIteratorBase(isolate) {
+  first_stack_only_ = true;
   Reset(isolate->thread_local_top(), stack);
 }
 #endif
@@ -154,12 +171,40 @@ void StackFrameIterator::Advance() {
   // frame code that computes the caller state to access the top
   // handler and the value of any callee-saved register if needed.
   StackFrame::State state;
-  StackFrame::Type type = frame_->GetCallerState(&state);
+  StackFrame::Type type;
+#if V8_ENABLE_WEBASSEMBLY
+  if (frame_->type() == StackFrame::STACK_SWITCH &&
+      Memory<Address>(frame_->fp() +
+                      StackSwitchFrameConstants::kCallerFPOffset) ==
+          kNullAddress &&
+      !first_stack_only_) {
+    // Handle stack switches here.
+    // Note: both the "callee" frame (outermost frame of the child stack) and
+    // the "caller" frame (top frame of the parent stack) have frame type
+    // STACK_SWITCH. We use the caller FP to distinguish them: the callee frame
+    // does not have a caller fp.
+    auto parent = continuation()->parent();
+    CHECK(!IsUndefined(parent));
+    set_continuation(Cast<WasmContinuationObject>(parent));
+    wasm_stack_ = reinterpret_cast<wasm::StackMemory*>(continuation()->stack());
+    CHECK_EQ(wasm_stack_->jmpbuf()->state, wasm::JumpBuffer::Inactive);
+    StackSwitchFrame::GetStateForJumpBuffer(wasm_stack_->jmpbuf(), &state);
+    SetNewFrame(StackFrame::STACK_SWITCH, &state);
+    return;
+  }
+#endif
+  type = frame_->GetCallerState(&state);
 
-  // Unwind handlers corresponding to the current frame.
-  StackHandlerIterator it(frame_, handler_);
-  while (!it.done()) it.Advance();
-  handler_ = it.handler();
+  // If we are not on the central stack, StackHandlerIterator::done() is
+  // unreliable because the current frame and the handler could be in different
+  // stacks, so their addresses should not be compared. We don't push stack
+  // handlers for wasm anyway, so just skip this.
+  if (isolate_->IsOnCentralStack(frame_->fp())) {
+    // Unwind handlers corresponding to the current frame.
+    StackHandlerIterator it(frame_, handler_);
+    while (!it.done()) it.Advance();
+    handler_ = it.handler();
+  }
 
   // Advance to the calling frame.
   SetNewFrame(type, &state);
@@ -227,14 +272,17 @@ void StackFrameIterator::Reset(ThreadLocalTop* top) {
   } else {
     type = ExitFrame::GetStateForFramePointer(Isolate::c_entry_fp(top), &state);
   }
-  handler_ = StackHandler::FromAddress(Isolate::handler(top));
 #if V8_ENABLE_WEBASSEMBLY
   auto active_continuation = isolate_->root(RootIndex::kActiveContinuation);
   if (!IsUndefined(active_continuation, isolate_)) {
-    wasm_stack_ = reinterpret_cast<wasm::StackMemory*>(
-        Cast<WasmContinuationObject>(active_continuation)->stack());
+    auto continuation = Cast<WasmContinuationObject>(active_continuation);
+    if (!first_stack_only_) {
+      set_continuation(continuation);
+    }
+    wasm_stack_ = reinterpret_cast<wasm::StackMemory*>(continuation->stack());
   }
 #endif
+  handler_ = StackHandler::FromAddress(Isolate::handler(top));
   SetNewFrame(type, &state);
 }
 
@@ -249,6 +297,7 @@ void StackFrameIterator::Reset(ThreadLocalTop* top, wasm::StackMemory* stack) {
   wasm_stack_ = stack;
   SetNewFrame(StackFrame::STACK_SWITCH, &state);
 }
+
 #endif
 
 void StackFrameIteratorBase::SetNewFrame(StackFrame::Type type,
@@ -276,6 +325,19 @@ void StackFrameIteratorBase::SetNewFrame(StackFrame::Type type) {
       break;
   }
   frame_ = nullptr;
+}
+
+Tagged<WasmContinuationObject> StackFrameIterator::continuation() {
+  return no_gc_.has_value() ? continuation_.obj_ : *continuation_.handle_;
+}
+
+void StackFrameIterator::set_continuation(
+    Tagged<WasmContinuationObject> continuation) {
+  if (no_gc_.has_value()) {
+    continuation_.obj_ = continuation;
+  } else {
+    continuation_.handle_ = handle(continuation, isolate_);
+  }
 }
 
 // -------------------------------------------------------------------------
@@ -861,7 +923,7 @@ StackFrame::Type SafeStackFrameType(StackFrame::Type candidate) {
 StackFrame::Type StackFrameIterator::ComputeStackFrameType(
     StackFrame::State* state) const {
 #if V8_ENABLE_WEBASSEMBLY
-  if (state->fp == kNullAddress) {
+  if (state->fp == kNullAddress && first_stack_only_) {
     DCHECK(!isolate_->wasm_stacks().empty());  // I.e., JSPI active
     return StackFrame::NO_FRAME_TYPE;
   }
@@ -1327,6 +1389,8 @@ const char* StringForStackFrameType(StackFrame::Type type) {
     return #name;
     STACK_FRAME_TYPE_LIST(CASE)
 #undef CASE
+    case StackFrame::NO_FRAME_TYPE:
+      return "NoFrameType";
     default:
       UNREACHABLE();
   }
