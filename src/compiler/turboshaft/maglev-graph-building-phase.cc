@@ -8,6 +8,7 @@
 #include <memory>
 #include <optional>
 #include <type_traits>
+#include <unordered_map>
 
 #include "src/base/logging.h"
 #include "src/base/small-vector.h"
@@ -79,10 +80,9 @@ MachineType MachineTypeFor(maglev::ValueRepresentation repr) {
   }
 }
 
-// TODO(dmercadier): use simply .contains once we have access to C++20.
 template <typename K, typename V>
-bool MapContains(ZoneUnorderedMap<K, V> map, K key) {
-  return map.find(key) != map.end();
+bool MapContains(const std::unordered_map<K, V>& map, const K& key) {
+  return map.contains(key);
 }
 
 int ElementsKindSize(ElementsKind element_kind) {
