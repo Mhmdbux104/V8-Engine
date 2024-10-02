@@ -16,6 +16,24 @@
       "message": "Just to double check: All these files where you removed `TestSignatures sigs;`, the tests didn\u0027t use them to begin with (i.e., an orthogonal cleanup to your simplification of the `TestSignatures` implementation below), right?",
       "revId": "1be447be2cb99283379e3e7864459d3955df4c87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be30a8a1_ff8a6eda",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2756,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-02T12:56:48Z",
+      "side": 0,
+      "message": "Right, but now the compiler started complaining about the unused variable (because the constructor is now trivial?), so I had to fix them.",
+      "parentUuid": "50a30730_ead1696e",
+      "revId": "1be447be2cb99283379e3e7864459d3955df4c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

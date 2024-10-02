@@ -34,6 +34,24 @@
       "parentUuid": "da4ac712_3e3aa63a",
       "revId": "5a84909bbe114cb08b37a78428e2bfb460e12af5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "262f97dc_eef5f2a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-02T12:56:48Z",
+      "side": 1,
+      "message": "I couldn\u0027t get something like this to work. I think there are multiple problems to overcome:\n- commas inside of macro arguments don\u0027t work without workarounds,\n- fixed size arrays need to be declared outside of the function call,\n- initializer lists have no constexpr size.\n\nI\u0027ll land this as-is for now, feel free to make it nicer in a follow-up CL.",
+      "parentUuid": "ec759fe6_15120fb3",
+      "revId": "5a84909bbe114cb08b37a78428e2bfb460e12af5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
