@@ -16,6 +16,24 @@
       "message": "LGTM!",
       "revId": "f781914247a859e652c49f64a9672a6e9771d9ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaaf8dc5_23b99eeb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2024-10-02T12:05:14Z",
+      "side": 1,
+      "message": "Hello @victorgomes@chromium.org, do you think it\u0027s possible to make someone (me or Yuri) an owner of risc-v specific maglev files ? so we would get attention if it to be modified and can participate in review",
+      "parentUuid": "b37ab095_e231255c",
+      "revId": "f781914247a859e652c49f64a9672a6e9771d9ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
