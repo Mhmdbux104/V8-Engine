@@ -24,7 +24,7 @@ void FinalizationRegistryCleanupTask::SlowAssertNoActiveJavaScript() {
    public:
     void VisitThread(Isolate* isolate, ThreadLocalTop* top) override {
       for (StackFrameIterator it(isolate, top); !it.done(); it.Advance()) {
-        DCHECK(!it.frame()->is_java_script());
+        DCHECK(!it.frame()->is_javascript());
       }
     }
   };

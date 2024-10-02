@@ -353,7 +353,7 @@ void Compiler::LogFunctionCompilation(Isolate* isolate,
     case CodeKind::MAGLEV:
       name = "maglev";
       break;
-    case CodeKind::TURBOFAN:
+    case CodeKind::JS_TURBOFAN:
       name = "turbofan";
       break;
     default:
@@ -1063,7 +1063,7 @@ bool PrepareJobWithHandleScope(OptimizedCompilationJob* job, Isolate* isolate,
 bool CompileTurbofan_NotConcurrent(Isolate* isolate,
                                    TurbofanCompilationJob* job) {
   OptimizedCompilationInfo* const compilation_info = job->compilation_info();
-  DCHECK_EQ(compilation_info->code_kind(), CodeKind::TURBOFAN);
+  DCHECK_EQ(compilation_info->code_kind(), CodeKind::JS_TURBOFAN);
 
   TimerEventScope<TimerEventRecompileSynchronous> timer(isolate);
   RCS_SCOPE(isolate, RuntimeCallCounterId::kOptimizeNonConcurrent);
@@ -1107,7 +1107,7 @@ bool CompileTurbofan_NotConcurrent(Isolate* isolate,
 bool CompileTurbofan_Concurrent(Isolate* isolate,
                                 std::unique_ptr<TurbofanCompilationJob> job) {
   OptimizedCompilationInfo* const compilation_info = job->compilation_info();
-  DCHECK_EQ(compilation_info->code_kind(), CodeKind::TURBOFAN);
+  DCHECK_EQ(compilation_info->code_kind(), CodeKind::JS_TURBOFAN);
   DirectHandle<JSFunction> function = compilation_info->closure();
 
   if (!isolate->optimizing_compile_dispatcher()->IsQueueAvailable()) {
@@ -1166,7 +1166,7 @@ bool ShouldOptimize(CodeKind code_kind,
                     DirectHandle<SharedFunctionInfo> shared) {
   DCHECK(CodeKindIsOptimizedJSFunction(code_kind));
   switch (code_kind) {
-    case CodeKind::TURBOFAN:
+    case CodeKind::JS_TURBOFAN:
       return v8_flags.turbofan && shared->PassesFilter(v8_flags.turbo_filter);
     case CodeKind::MAGLEV:
       return maglev::IsMaglevEnabled() &&
@@ -1371,7 +1371,7 @@ MaybeHandle<Code> GetOrCompileOptimized(
 
   DCHECK(shared->is_compiled());
 
-  if (code_kind == CodeKind::TURBOFAN) {
+  if (code_kind == CodeKind::JS_TURBOFAN) {
     return CompileTurbofan(isolate, function, shared, mode, osr_offset,
                            result_behavior);
   } else {
@@ -4463,7 +4463,7 @@ void Compiler::PostInstantiation(Isolate* isolate,
         !function->HasAvailableOptimizedCode(isolate)) {
       CompilerTracer::TraceMarkForAlwaysOpt(isolate, function);
       JSFunction::EnsureFeedbackVector(isolate, function, is_compiled_scope);
-      function->MarkForOptimization(isolate, CodeKind::TURBOFAN,
+      function->MarkForOptimization(isolate, CodeKind::JS_TURBOFAN,
                                     ConcurrencyMode::kSynchronous);
     }
   }

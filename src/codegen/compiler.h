@@ -39,6 +39,7 @@ namespace internal {
 class AlignedCachedData;
 class BackgroundCompileTask;
 class IsCompiledScope;
+class JsUnoptimizedFrame;
 class OptimizedCompilationInfo;
 class ParseInfo;
 class RuntimeCallStats;
@@ -46,7 +47,6 @@ class TimedHistogram;
 class TurbofanCompilationJob;
 class UnoptimizedCompilationInfo;
 class UnoptimizedCompilationJob;
-class UnoptimizedFrame;
 class WorkerThreadRuntimeCallStats;
 struct ScriptDetails;
 struct ScriptStreamingData;

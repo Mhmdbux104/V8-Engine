@@ -2357,8 +2357,8 @@ void MarkCompactCollector::ProcessTopOptimizedFrame(ObjectVisitor* visitor,
                                                     Isolate* isolate) {
   for (StackFrameIterator it(isolate, isolate->thread_local_top()); !it.done();
        it.Advance()) {
-    if (it.frame()->is_unoptimized()) return;
-    if (it.frame()->is_optimized()) {
+    if (it.frame()->is_js_unoptimized()) return;
+    if (it.frame()->is_js_optimized()) {
       Tagged<GcSafeCode> lookup_result = it.frame()->GcSafeLookupCode();
       if (!lookup_result->has_instruction_stream()) return;
       if (!lookup_result->CanDeoptAt(isolate,
@@ -3531,7 +3531,7 @@ void MarkCompactCollector::ClearFlushedJsFunctions() {
           DCHECK(code->kind() == CodeKind::FOR_TESTING ||
                  code->kind() == CodeKind::BASELINE ||
                  code->kind() == CodeKind::MAGLEV ||
-                 code->kind() == CodeKind::TURBOFAN);
+                 code->kind() == CodeKind::JS_TURBOFAN);
           jdt->SetCode(handle, *BUILTIN_CODE(heap_->isolate(), CompileLazy));
         }
       });

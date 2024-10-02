@@ -6433,7 +6433,7 @@ void AttemptOnStackReplacement(MaglevAssembler* masm,
   // Case 1).
   Label deopt;
   Register maybe_target_code = scratch1;
-  __ TryLoadOptimizedOsrCode(scratch1, CodeKind::TURBOFAN, scratch0,
+  __ TryLoadOptimizedOsrCode(scratch1, CodeKind::JS_TURBOFAN, scratch0,
                              feedback_slot, &deopt, Label::kFar);
 
   // Case 2).
