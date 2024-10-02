@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "eabeaa95aac52211f5919dc856b39bd0cad10f2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f6075be_64b1841d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-02T18:23:33Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "eabeaa95aac52211f5919dc856b39bd0cad10f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9056792c_4b3ed0dd",
+        "filename": "test/unittests/wasm/wasm-compile-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-02T18:23:33Z",
+      "side": 1,
+      "message": "nit: I suppose technically it doesn\u0027t matter, but we usually put the `#define` part of the header guard right after the `#ifndef` at the top.",
+      "range": {
+        "startLine": 93,
+        "startChar": 1,
+        "endLine": 93,
+        "endChar": 7
+      },
+      "revId": "eabeaa95aac52211f5919dc856b39bd0cad10f2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
