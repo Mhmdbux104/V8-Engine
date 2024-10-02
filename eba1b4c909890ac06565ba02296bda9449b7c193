@@ -50,6 +50,24 @@
       "message": "```suggestion\n// Flags: --allow-natives-syntax --expose-gc\n```",
       "revId": "eba1b4c909890ac06565ba02296bda9449b7c193",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ecb36d6_d7b1dbba",
+        "filename": "test/mjsunit/maglev/regress-369652820.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-02T13:10:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d97bf638_681f4c76",
+      "revId": "eba1b4c909890ac06565ba02296bda9449b7c193",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
