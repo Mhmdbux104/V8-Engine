@@ -16,6 +16,40 @@
       "message": "Issue fixed, PTAL again!",
       "revId": "f25f63126394d16bfab41f36dfba139118c99e9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b3812d9_ba2e52e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-10-02T13:10:21Z",
+      "side": 1,
+      "message": "still lgtm",
+      "revId": "f25f63126394d16bfab41f36dfba139118c99e9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a22dc46_8df4b44f",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-10-02T13:10:21Z",
+      "side": 1,
+      "message": "nit:\n```suggestion\n  VirtualObject::List virtual_objects \u003d GetVirtualObjects(*this);\n```",
+      "revId": "f25f63126394d16bfab41f36dfba139118c99e9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
