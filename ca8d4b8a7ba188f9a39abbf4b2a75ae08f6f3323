@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9887e408_c021a4a7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-02T17:41:38Z",
+      "side": 1,
+      "message": "Now that Jakob is working on making canonical type indexes and canonical value types safe in a follow-up, I\u0027d like to get this CL landed. PTAL.",
+      "revId": "ca8d4b8a7ba188f9a39abbf4b2a75ae08f6f3323",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

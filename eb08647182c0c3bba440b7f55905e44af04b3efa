@@ -93,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a49a5d2_0ae3addf",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7227,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-02T17:41:38Z",
+      "side": 1,
+      "message": "We discussed this extensively and follow-up work is planned to make this safe via static types.",
+      "parentUuid": "57f650aa_3c839b94",
+      "range": {
+        "startLine": 7227,
+        "startChar": 20,
+        "endLine": 7227,
+        "endChar": 36
+      },
+      "revId": "eb08647182c0c3bba440b7f55905e44af04b3efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fc78a90_1e89c4c7",
@@ -110,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2827d298_806f8ccf",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7416,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-02T17:41:38Z",
+      "side": 1,
+      "message": "Same.",
+      "parentUuid": "5fc78a90_1e89c4c7",
+      "revId": "eb08647182c0c3bba440b7f55905e44af04b3efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0ecca5e_deaa6d0d",
@@ -123,6 +165,30 @@
       "writtenOn": "2024-09-25T15:07:08Z",
       "side": 1,
       "message": "This (and the next function) now also deserves a `static_assert(wasm::kMaxCanonicalTypes \u003c\u003d wasm::kV8MaxWasmTypes)`, because if we ever try to raise that limit again, we\u0027ll have to remember to update this code.",
+      "range": {
+        "startLine": 189,
+        "startChar": 2,
+        "endLine": 189,
+        "endChar": 15
+      },
+      "revId": "eb08647182c0c3bba440b7f55905e44af04b3efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be30606f_1315678b",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-02T17:41:38Z",
+      "side": 1,
+      "message": "I put an additional `static_assert` in the type canonicalizer now. At this place the Smi is coming directly out of a `ValueType`, so putting it back into a `ValueType` should always be safe.",
+      "parentUuid": "b0ecca5e_deaa6d0d",
       "range": {
         "startLine": 189,
         "startChar": 2,
@@ -156,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28a072d7_01f4e1e1",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-02T17:41:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4d0c145_37b765e6",
+      "range": {
+        "startLine": 1774,
+        "startChar": 32,
+        "endLine": 1774,
+        "endChar": 36
+      },
+      "revId": "eb08647182c0c3bba440b7f55905e44af04b3efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3cd033b7_429fa084",
@@ -169,6 +259,30 @@
       "writtenOn": "2024-09-25T15:07:08Z",
       "side": 1,
       "message": "Since you dropped the use of `sig_in_module` below, I think it\u0027s fine to drop all of this as well.",
+      "range": {
+        "startLine": 1896,
+        "startChar": 2,
+        "endLine": 1905,
+        "endChar": 3
+      },
+      "revId": "eb08647182c0c3bba440b7f55905e44af04b3efa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71126008_4ada91c4",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-02T17:41:38Z",
+      "side": 1,
+      "message": "Ack, it might still save some work to *not* an entry in the table which can never be called anyway, but given that we want to use shared tables in the future anyway we can already remove it now. Donw.",
+      "parentUuid": "3cd033b7_429fa084",
       "range": {
         "startLine": 1896,
         "startChar": 2,
