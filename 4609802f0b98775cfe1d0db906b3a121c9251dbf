@@ -112,6 +112,30 @@
       },
       "revId": "4609802f0b98775cfe1d0db906b3a121c9251dbf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4db8cbe_ed784853",
+        "filename": "src/objects/feedback-vector-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-10-02T05:54:01Z",
+      "side": 1,
+      "message": "nice, thanks",
+      "parentUuid": "89388a52_35fd480a",
+      "range": {
+        "startLine": 570,
+        "startChar": 0,
+        "endLine": 570,
+        "endChar": 34
+      },
+      "revId": "4609802f0b98775cfe1d0db906b3a121c9251dbf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
