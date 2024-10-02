@@ -362,6 +362,24 @@
       "parentUuid": "c11e8c4d_7a9a1feb",
       "revId": "f3defba0a1ac446c0e35dede1550b3488d50bd55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2a1259a_35f7c714",
+        "filename": "test/mjsunit/d8/d8-module-source-js-source.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-10-02T23:21:26Z",
+      "side": 1,
+      "message": "Yeah that\u0027s obsolete.",
+      "parentUuid": "2f161d63_d64d1f4e",
+      "revId": "f3defba0a1ac446c0e35dede1550b3488d50bd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
