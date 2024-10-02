@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cac27edd_2f003163",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-10-02T16:12:48Z",
+      "side": 1,
+      "message": "Oops, forgot to add it to the diff somehow. Fixed.",
+      "parentUuid": "cde6414a_1430a217",
+      "revId": "df51826c959951006bad5501bdfaaee19e6e32c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "452d022f_c50059e5",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-10-01T18:42:10Z",
       "side": 1,
       "message": "Why not `|| IsDebugEvaluateScope()`?",
+      "revId": "df51826c959951006bad5501bdfaaee19e6e32c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e91950_6bb23740",
+        "filename": "src/objects/scope-info.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-10-02T16:12:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "452d022f_c50059e5",
       "revId": "df51826c959951006bad5501bdfaaee19e6e32c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
