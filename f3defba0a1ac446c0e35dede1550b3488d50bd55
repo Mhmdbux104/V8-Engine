@@ -125,6 +125,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "80971e38_3e68094d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 9977,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-10-02T23:40:22Z",
+      "side": 1,
+      "message": "Ah, good point. I\u0027m satisfied with the flag check at the point of the call.",
+      "parentUuid": "847e71a7_cf66193e",
+      "revId": "f3defba0a1ac446c0e35dede1550b3488d50bd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "a99e6cfa_70f507ec",
         "filename": "src/d8/d8.cc",
         "patchSetId": 7
@@ -206,6 +224,24 @@
       "side": 1,
       "message": "I reordered the registers value statements to init them in exact order. I hope this could be more intuitive than temporary `Register` variables.",
       "parentUuid": "bf4bbfab_fbc70d05",
+      "revId": "f3defba0a1ac446c0e35dede1550b3488d50bd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ca4c46b_fcfe16a1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7530,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-10-02T23:40:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "724f9be3_1d3e6640",
       "revId": "f3defba0a1ac446c0e35dede1550b3488d50bd55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
