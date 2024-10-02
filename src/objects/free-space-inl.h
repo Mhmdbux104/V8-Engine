@@ -32,8 +32,8 @@ inline void FreeSpace::SetSize(const WritableFreeSpace& writable_free_space,
 
 int FreeSpace::Size() { return size(kRelaxedLoad); }
 
-Tagged<FreeSpace> FreeSpace::next() const {
-  DCHECK(IsValid());
+Tagged<FreeSpace> FreeSpace::next(Isolate* isolate) const {
+  DCHECK(IsValid(isolate));
 #ifdef V8_EXTERNAL_CODE_SPACE
   intptr_t diff_to_next =
       static_cast<intptr_t>(TaggedField<Smi, kNextOffset>::load(*this).value());
@@ -48,9 +48,10 @@ Tagged<FreeSpace> FreeSpace::next() const {
 #endif  // V8_EXTERNAL_CODE_SPACE
 }
 
-void FreeSpace::SetNext(const WritableFreeSpace& writable_free_space,
+void FreeSpace::SetNext(Isolate* isolate,
+                        const WritableFreeSpace& writable_free_space,
                         Tagged<FreeSpace> next) {
-  DCHECK(IsValid());
+  DCHECK(IsValid(isolate));
 
 #ifdef V8_EXTERNAL_CODE_SPACE
   if (next.is_null()) {
@@ -67,11 +68,9 @@ void FreeSpace::SetNext(const WritableFreeSpace& writable_free_space,
 #endif  // V8_EXTERNAL_CODE_SPACE
 }
 
-bool FreeSpace::IsValid() const {
-  Heap* heap = GetHeapFromWritableObject(*this);
-  Tagged<Object> free_space_map =
-      Isolate::FromHeap(heap)->root(RootIndex::kFreeSpaceMap);
-  CHECK(!heap->deserialization_complete() ||
+bool FreeSpace::IsValid(Isolate* isolate) const {
+  Tagged<Object> free_space_map = isolate->root(RootIndex::kFreeSpaceMap);
+  CHECK(!isolate->heap()->deserialization_complete() ||
         map_slot().contains_map_value(free_space_map.ptr()));
   CHECK_LE(kNextOffset + kTaggedSize, size(kRelaxedLoad));
   return true;

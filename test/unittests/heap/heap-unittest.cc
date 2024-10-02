@@ -668,12 +668,12 @@ TEST_F(HeapTest, BlackAllocatedPages) {
   Isolate* iso = isolate();
   ManualGCScope manual_gc_scope(iso);
 
-  auto in_free_list = [](PageMetadata* page, Address address) {
+  auto in_free_list = [iso](PageMetadata* page, Address address) {
     bool found = false;
     page->ForAllFreeListCategories(
-        [address, &found](FreeListCategory* category) {
+        [address, &found, iso](FreeListCategory* category) {
           category->IterateNodesForTesting(
-              [address, &found](Tagged<FreeSpace> node) {
+              iso, [address, &found](Tagged<FreeSpace> node) {
                 if (!found) found = node.address() == address;
               });
         });

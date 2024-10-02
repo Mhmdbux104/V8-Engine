@@ -164,9 +164,9 @@ void FillPageInPagedSpace(PageMetadata* page,
   std::vector<int> available_sizes;
   // Collect all free list block sizes
   page->ForAllFreeListCategories(
-      [&available_sizes](FreeListCategory* category) {
+      [&available_sizes, isolate](FreeListCategory* category) {
         category->IterateNodesForTesting(
-            [&available_sizes](Tagged<FreeSpace> node) {
+            isolate, [&available_sizes](Tagged<FreeSpace> node) {
               int node_size = node->Size();
               if (node_size >= kMaxRegularHeapObjectSize) {
                 available_sizes.push_back(node_size);
@@ -193,12 +193,12 @@ void FillPageInPagedSpace(PageMetadata* page,
   // category to smallest.
   std::vector<std::vector<int>> remaining_sizes;
   page->ForAllFreeListCategories(
-      [&remaining_sizes](FreeListCategory* category) {
+      [&remaining_sizes, isolate](FreeListCategory* category) {
         remaining_sizes.push_back({});
         std::vector<int>& sizes_in_category =
             remaining_sizes[remaining_sizes.size() - 1];
         category->IterateNodesForTesting(
-            [&sizes_in_category](Tagged<FreeSpace> node) {
+            isolate, [&sizes_in_category](Tagged<FreeSpace> node) {
               int node_size = node->Size();
               DCHECK_LT(0, FixedArrayLenFromSize(node_size));
               sizes_in_category.push_back(node_size);
