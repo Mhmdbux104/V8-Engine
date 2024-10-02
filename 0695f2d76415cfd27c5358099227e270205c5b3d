@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09c9201e_80bb2ec0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-10-02T23:39:39Z",
+      "side": 1,
+      "message": "`test/test262/prune-local-tests.sh` is not used and might be worth to be removed as well?",
+      "revId": "0695f2d76415cfd27c5358099227e270205c5b3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
