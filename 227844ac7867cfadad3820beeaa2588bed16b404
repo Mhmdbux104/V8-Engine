@@ -132,6 +132,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d293012b_9b8b33df",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-02T14:03:44Z",
+      "side": 1,
+      "message": "Why wouldn\u0027t we print all pages where live bytes are off?\n\nIf live bytes on the page are off we don\u0027t know which object is the culprit. How can we only print a single object?",
+      "parentUuid": "84da2749_5bb5dc92",
+      "range": {
+        "startLine": 90,
+        "startChar": 6,
+        "endLine": 90,
+        "endChar": 23
+      },
+      "revId": "227844ac7867cfadad3820beeaa2588bed16b404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c77671d_49584e85",
         "filename": "src/heap/cppgc/marking-verifier.cc",
         "patchSetId": 2
@@ -215,6 +239,30 @@
       "side": 1,
       "message": "As I see it, we\u0027d be adding overhead (the mapping and the updating) to the normal case for something that will be used very rarely. Re-visiting the pages in the very unlikely case that there\u0027s a verifier mismatch does not hurt IMO, as we\u0027re going to die on the failing `CHECK` anyway.\n\nI\u0027m fine with what you suggest, however, if you prefer it.",
       "parentUuid": "121b2fb0_e99faf71",
+      "range": {
+        "startLine": 204,
+        "startChar": 12,
+        "endLine": 204,
+        "endChar": 32
+      },
+      "revId": "227844ac7867cfadad3820beeaa2588bed16b404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1154431f_d8bd442c",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-02T14:03:44Z",
+      "side": 1,
+      "message": "Saw this when looking for work on the bug. \n\n+1 to keeping the verifier passes same performance if possible (or actually improving performance if possible). There\u0027s appetite for verifying in more scenarios and we should stay slim if possible. \n\nSo far this looks like it would barely fire (one bug) and so keeping it behind a branch seems the right tradeoff.",
+      "parentUuid": "f4a6e868_ca8d403b",
       "range": {
         "startLine": 204,
         "startChar": 12,
