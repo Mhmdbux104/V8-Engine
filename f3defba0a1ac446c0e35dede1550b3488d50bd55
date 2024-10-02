@@ -326,6 +326,24 @@
       "parentUuid": "f5003880_3e91f752",
       "revId": "f3defba0a1ac446c0e35dede1550b3488d50bd55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c11e8c4d_7a9a1feb",
+        "filename": "test/mjsunit/d8/d8-module-source-js-source.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-10-02T23:17:28Z",
+      "side": 1,
+      "message": "E.g. this test logs: https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8735149950257080769/+/u/Test262_-_default/stdout",
+      "parentUuid": "1c514925_bbd132f3",
+      "revId": "f3defba0a1ac446c0e35dede1550b3488d50bd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
