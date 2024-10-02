@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca605db1_77116c0f",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6264,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2024-10-02T14:45:08Z",
+      "side": 0,
+      "message": "This can be used outside of maglev and cause scratch regs shortage ?",
+      "revId": "21c20cfdf22b704568565638db3d0a198826e06b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
