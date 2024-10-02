@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "14062d5a_adff191c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-10-02T08:57:08Z",
+      "side": 1,
+      "message": "lgtm \u0026 thanks",
+      "revId": "67b48373d46382b3973c9cd97a045364d54df4aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6d943360_d3ecfdca",
         "filename": "tools/clusterfuzz/foozzie/testdata/build5/d8.py",
         "patchSetId": 11
