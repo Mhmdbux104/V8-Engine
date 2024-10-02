@@ -744,8 +744,8 @@ void Heap::PrintFreeListsStats() {
          cat <= old_space()->free_list()->last_category(); cat++) {
       FreeListCategory* free_list =
           page->free_list_category(static_cast<FreeListCategoryType>(cat));
-      int length = free_list->FreeListLength();
-      size_t sum = free_list->SumFreeList();
+      int length = free_list->FreeListLength(isolate());
+      size_t sum = free_list->SumFreeList(isolate());
 
       if (v8_flags.trace_gc_freelists_verbose) {
         out_str << "[" << cat << ": " << std::setw(4) << length << " || "

@@ -39,8 +39,9 @@ class FreeSpace : public TorqueGeneratedFreeSpace<FreeSpace, HeapObject> {
   inline int Size();
 
   // Accessors for the next field.
-  inline Tagged<FreeSpace> next() const;
-  inline void SetNext(const WritableFreeSpace& writable_free_space,
+  inline Tagged<FreeSpace> next(Isolate* isolate) const;
+  inline void SetNext(Isolate* isolate,
+                      const WritableFreeSpace& writable_free_space,
                       Tagged<FreeSpace> next);
 
   // Dispatched behavior.
@@ -49,7 +50,7 @@ class FreeSpace : public TorqueGeneratedFreeSpace<FreeSpace, HeapObject> {
   class BodyDescriptor;
 
  private:
-  inline bool IsValid() const;
+  inline bool IsValid(Isolate* isolate) const;
 
   TQ_OBJECT_CONSTRUCTORS(FreeSpace)
 };

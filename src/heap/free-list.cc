@@ -32,7 +32,8 @@ void FreeListCategory::Reset(FreeList* owner) {
   available_ = 0;
 }
 
-Tagged<FreeSpace> FreeListCategory::PickNodeFromList(size_t minimum_size,
+Tagged<FreeSpace> FreeListCategory::PickNodeFromList(Isolate* isolate,
+                                                     size_t minimum_size,
                                                      size_t* node_size) {
   Tagged<FreeSpace> node = top();
   DCHECK(!node.is_null());
@@ -41,24 +42,25 @@ Tagged<FreeSpace> FreeListCategory::PickNodeFromList(size_t minimum_size,
     *node_size = 0;
     return FreeSpace();
   }
-  set_top(node->next());
+  set_top(node->next(isolate));
   *node_size = node->Size();
   UpdateCountersAfterAllocation(*node_size);
   return node;
 }
 
-Tagged<FreeSpace> FreeListCategory::SearchForNodeInList(size_t minimum_size,
+Tagged<FreeSpace> FreeListCategory::SearchForNodeInList(Isolate* isolate,
+                                                        size_t minimum_size,
                                                         size_t* node_size) {
   Tagged<FreeSpace> prev_non_evac_node;
   for (Tagged<FreeSpace> cur_node = top(); !cur_node.is_null();
-       cur_node = cur_node->next()) {
+       cur_node = cur_node->next(isolate)) {
     DCHECK(MemoryChunk::FromHeapObject(cur_node)->CanAllocate());
     size_t size = cur_node->size(kRelaxedLoad);
     if (size >= minimum_size) {
       DCHECK_GE(available_, size);
       UpdateCountersAfterAllocation(size);
       if (cur_node == top()) {
-        set_top(cur_node->next());
+        set_top(cur_node->next(isolate));
       }
       if (!prev_non_evac_node.is_null()) {
         if (MemoryChunk::FromHeapObject(prev_non_evac_node)->executable()) {
@@ -66,12 +68,14 @@ Tagged<FreeSpace> FreeListCategory::SearchForNodeInList(size_t minimum_size,
                                    prev_non_evac_node->Size());
           WritableFreeSpace free_space = jit_page.FreeRange(
               prev_non_evac_node->address(), prev_non_evac_node->Size());
-          prev_non_evac_node->SetNext(free_space, cur_node->next());
+          prev_non_evac_node->SetNext(isolate, free_space,
+                                      cur_node->next(isolate));
         } else {
           prev_non_evac_node->SetNext(
+              isolate,
               WritableFreeSpace::ForNonExecutableMemory(
                   prev_non_evac_node->address(), prev_non_evac_node->Size()),
-              cur_node->next());
+              cur_node->next(isolate));
         }
       }
       *node_size = size;
@@ -83,12 +87,13 @@ Tagged<FreeSpace> FreeListCategory::SearchForNodeInList(size_t minimum_size,
   return FreeSpace();
 }
 
-void FreeListCategory::Free(const WritableFreeSpace& writable_free_space,
+void FreeListCategory::Free(Isolate* isolate,
+                            const WritableFreeSpace& writable_free_space,
                             FreeMode mode, FreeList* owner) {
   Tagged<FreeSpace> free_space =
       Cast<FreeSpace>(HeapObject::FromAddress(writable_free_space.Address()));
   DCHECK_EQ(free_space->Size(), writable_free_space.Size());
-  free_space->SetNext(writable_free_space, top());
+  free_space->SetNext(isolate, writable_free_space, top());
   set_top(free_space);
   size_t size_in_bytes = writable_free_space.Size();
   available_ += size_in_bytes;
@@ -111,7 +116,7 @@ void FreeListCategory::RepairFreeList(Heap* heap) {
     } else {
       DCHECK(map_slot.contains_map_value(free_space_map.ptr()));
     }
-    n = n->next();
+    n = n->next(heap->isolate());
   }
 }
 
@@ -136,15 +141,17 @@ std::unique_ptr<FreeList> FreeList::CreateFreeListForNewSpace() {
   return std::make_unique<FreeListManyCachedFastPathForNewSpace>();
 }
 
-Tagged<FreeSpace> FreeList::TryFindNodeIn(FreeListCategoryType type,
+Tagged<FreeSpace> FreeList::TryFindNodeIn(Isolate* isolate,
+                                          FreeListCategoryType type,
                                           size_t minimum_size,
                                           size_t* node_size) {
   FreeListCategory* category = categories_[type];
   if (category == nullptr) return FreeSpace();
-  Tagged<FreeSpace> node = category->PickNodeFromList(minimum_size, node_size);
+  Tagged<FreeSpace> node =
+      category->PickNodeFromList(isolate, minimum_size, node_size);
   if (!node.is_null()) {
     DecreaseAvailableBytes(*node_size);
-    VerifyAvailable();
+    VerifyAvailable(isolate);
   }
   if (category->is_empty()) {
     RemoveCategory(category);
@@ -152,17 +159,18 @@ Tagged<FreeSpace> FreeList::TryFindNodeIn(FreeListCategoryType type,
   return node;
 }
 
-Tagged<FreeSpace> FreeList::SearchForNodeInList(FreeListCategoryType type,
+Tagged<FreeSpace> FreeList::SearchForNodeInList(Isolate* isolate,
+                                                FreeListCategoryType type,
                                                 size_t minimum_size,
                                                 size_t* node_size) {
   FreeListCategoryIterator it(this, type);
   Tagged<FreeSpace> node;
   while (it.HasNext()) {
     FreeListCategory* current = it.Next();
-    node = current->SearchForNodeInList(minimum_size, node_size);
+    node = current->SearchForNodeInList(isolate, minimum_size, node_size);
     if (!node.is_null()) {
       DecreaseAvailableBytes(*node_size);
-      VerifyAvailable();
+      VerifyAvailable(isolate);
       if (current->is_empty()) {
         RemoveCategory(current);
       }
@@ -172,7 +180,8 @@ Tagged<FreeSpace> FreeList::SearchForNodeInList(FreeListCategoryType type,
   return node;
 }
 
-size_t FreeList::Free(const WritableFreeSpace& free_space, FreeMode mode) {
+size_t FreeList::Free(Isolate* isolate, const WritableFreeSpace& free_space,
+                      FreeMode mode) {
   Address start = free_space.Address();
   size_t size_in_bytes = free_space.Size();
   PageMetadata* page = PageMetadata::FromAddress(start);
@@ -187,7 +196,7 @@ size_t FreeList::Free(const WritableFreeSpace& free_space, FreeMode mode) {
   // Insert other blocks at the head of a free list of the appropriate
   // magnitude.
   FreeListCategoryType type = SelectFreeListCategoryType(size_in_bytes);
-  page->free_list_category(type)->Free(free_space, mode, this);
+  page->free_list_category(type)->Free(isolate, free_space, mode, this);
   DCHECK_EQ(page->AvailableInFreeList(),
             page->AvailableInFreeListFromAllocatedBytes());
   return 0;
@@ -220,27 +229,28 @@ PageMetadata* FreeListMany::GetPageForSize(size_t size_in_bytes) {
   return page;
 }
 
-Tagged<FreeSpace> FreeListMany::Allocate(size_t size_in_bytes,
+Tagged<FreeSpace> FreeListMany::Allocate(Isolate* isolate, size_t size_in_bytes,
                                          size_t* node_size,
                                          AllocationOrigin origin) {
   DCHECK_GE(kMaxBlockSize, size_in_bytes);
   Tagged<FreeSpace> node;
   FreeListCategoryType type = SelectFreeListCategoryType(size_in_bytes);
   for (int i = type; i < last_category_ && node.is_null(); i++) {
-    node = TryFindNodeIn(static_cast<FreeListCategoryType>(i), size_in_bytes,
-                         node_size);
+    node = TryFindNodeIn(isolate, static_cast<FreeListCategoryType>(i),
+                         size_in_bytes, node_size);
   }
 
   if (node.is_null()) {
     // Searching each element of the last category.
-    node = SearchForNodeInList(last_category_, size_in_bytes, node_size);
+    node =
+        SearchForNodeInList(isolate, last_category_, size_in_bytes, node_size);
   }
 
   if (!node.is_null()) {
     PageMetadata::FromHeapObject(node)->IncreaseAllocatedBytes(*node_size);
   }
 
-  VerifyAvailable();
+  VerifyAvailable(isolate);
   return node;
 }
 
@@ -288,7 +298,8 @@ void FreeListManyCached::RemoveCategory(FreeListCategory* category) {
 #endif
 }
 
-size_t FreeListManyCached::Free(const WritableFreeSpace& free_space,
+size_t FreeListManyCached::Free(Isolate* isolate,
+                                const WritableFreeSpace& free_space,
                                 FreeMode mode) {
   Address start = free_space.Address();
   size_t size_in_bytes = free_space.Size();
@@ -304,7 +315,7 @@ size_t FreeListManyCached::Free(const WritableFreeSpace& free_space,
   // Insert other blocks at the head of a free list of the appropriate
   // magnitude.
   FreeListCategoryType type = SelectFreeListCategoryType(size_in_bytes);
-  page->free_list_category(type)->Free(free_space, mode, this);
+  page->free_list_category(type)->Free(isolate, free_space, mode, this);
 
   // Updating cache
   if (mode == kLinkCategory) {
@@ -320,7 +331,8 @@ size_t FreeListManyCached::Free(const WritableFreeSpace& free_space,
   return 0;
 }
 
-Tagged<FreeSpace> FreeListManyCached::Allocate(size_t size_in_bytes,
+Tagged<FreeSpace> FreeListManyCached::Allocate(Isolate* isolate,
+                                               size_t size_in_bytes,
                                                size_t* node_size,
                                                AllocationOrigin origin) {
   USE(origin);
@@ -330,14 +342,14 @@ Tagged<FreeSpace> FreeListManyCached::Allocate(size_t size_in_bytes,
   FreeListCategoryType type = SelectFreeListCategoryType(size_in_bytes);
   type = next_nonempty_category[type];
   for (; type < last_category_; type = next_nonempty_category[type + 1]) {
-    node = TryFindNodeIn(type, size_in_bytes, node_size);
+    node = TryFindNodeIn(isolate, type, size_in_bytes, node_size);
     if (!node.is_null()) break;
   }
 
   if (node.is_null()) {
     // Searching each element of the last category.
     type = last_category_;
-    node = SearchForNodeInList(type, size_in_bytes, node_size);
+    node = SearchForNodeInList(isolate, type, size_in_bytes, node_size);
   }
 
   // Updating cache
@@ -353,7 +365,7 @@ Tagged<FreeSpace> FreeListManyCached::Allocate(size_t size_in_bytes,
     PageMetadata::FromHeapObject(node)->IncreaseAllocatedBytes(*node_size);
   }
 
-  VerifyAvailable();
+  VerifyAvailable(isolate);
   return node;
 }
 
@@ -361,7 +373,8 @@ Tagged<FreeSpace> FreeListManyCached::Allocate(size_t size_in_bytes,
 // FreeListManyCachedFastPathBase implementation
 
 Tagged<FreeSpace> FreeListManyCachedFastPathBase::Allocate(
-    size_t size_in_bytes, size_t* node_size, AllocationOrigin origin) {
+    Isolate* isolate, size_t size_in_bytes, size_t* node_size,
+    AllocationOrigin origin) {
   USE(origin);
   DCHECK_GE(kMaxBlockSize, size_in_bytes);
   Tagged<FreeSpace> node;
@@ -372,7 +385,7 @@ Tagged<FreeSpace> FreeListManyCachedFastPathBase::Allocate(
   FreeListCategoryType type = first_category;
   for (type = next_nonempty_category[type]; type <= last_category_;
        type = next_nonempty_category[type + 1]) {
-    node = TryFindNodeIn(type, size_in_bytes, node_size);
+    node = TryFindNodeIn(isolate, type, size_in_bytes, node_size);
     if (!node.is_null()) break;
   }
 
@@ -384,7 +397,7 @@ Tagged<FreeSpace> FreeListManyCachedFastPathBase::Allocate(
         for (type = next_nonempty_category[kFastPathFallBackTiny];
              type < kFastPathFirstCategory;
              type = next_nonempty_category[type + 1]) {
-          node = TryFindNodeIn(type, size_in_bytes, node_size);
+          node = TryFindNodeIn(isolate, type, size_in_bytes, node_size);
           if (!node.is_null()) break;
         }
         first_category = kFastPathFallBackTiny;
@@ -396,7 +409,7 @@ Tagged<FreeSpace> FreeListManyCachedFastPathBase::Allocate(
   if (node.is_null()) {
     // Searching each element of the last category.
     type = last_category_;
-    node = SearchForNodeInList(type, size_in_bytes, node_size);
+    node = SearchForNodeInList(isolate, type, size_in_bytes, node_size);
   }
 
   // Finally, search the most precise category
@@ -404,7 +417,7 @@ Tagged<FreeSpace> FreeListManyCachedFastPathBase::Allocate(
     type = SelectFreeListCategoryType(size_in_bytes);
     for (type = next_nonempty_category[type]; type < first_category;
          type = next_nonempty_category[type + 1]) {
-      node = TryFindNodeIn(type, size_in_bytes, node_size);
+      node = TryFindNodeIn(isolate, type, size_in_bytes, node_size);
       if (!node.is_null()) break;
     }
   }
@@ -418,21 +431,23 @@ Tagged<FreeSpace> FreeListManyCachedFastPathBase::Allocate(
   CheckCacheIntegrity();
 #endif
 
-  VerifyAvailable();
+  VerifyAvailable(isolate);
   return node;
 }
 
 // ------------------------------------------------
 // FreeListManyCachedOrigin implementation
 
-Tagged<FreeSpace> FreeListManyCachedOrigin::Allocate(size_t size_in_bytes,
+Tagged<FreeSpace> FreeListManyCachedOrigin::Allocate(Isolate* isolate,
+                                                     size_t size_in_bytes,
                                                      size_t* node_size,
                                                      AllocationOrigin origin) {
   if (origin == AllocationOrigin::kGC) {
-    return FreeListManyCached::Allocate(size_in_bytes, node_size, origin);
+    return FreeListManyCached::Allocate(isolate, size_in_bytes, node_size,
+                                        origin);
   } else {
-    return FreeListManyCachedFastPath::Allocate(size_in_bytes, node_size,
-                                                origin);
+    return FreeListManyCachedFastPath::Allocate(isolate, size_in_bytes,
+                                                node_size, origin);
   }
 }
 
@@ -536,7 +551,7 @@ void FreeList::PrintCategories(FreeListCategoryType type) {
   PrintF("null\n");
 }
 
-size_t FreeListCategory::SumFreeList() {
+size_t FreeListCategory::SumFreeList(Isolate* isolate) {
   size_t sum = 0;
   Tagged<FreeSpace> cur = top();
   while (!cur.is_null()) {
@@ -549,27 +564,27 @@ size_t FreeListCategory::SumFreeList() {
                                                ->root(RootIndex::kFreeSpaceMap)
                                                .ptr()));
     sum += cur->size(kRelaxedLoad);
-    cur = cur->next();
+    cur = cur->next(isolate);
   }
   return sum;
 }
-int FreeListCategory::FreeListLength() {
+int FreeListCategory::FreeListLength(Isolate* isolate) {
   int length = 0;
   Tagged<FreeSpace> cur = top();
   while (!cur.is_null()) {
     length++;
-    cur = cur->next();
+    cur = cur->next(isolate);
   }
   return length;
 }
 
 #ifdef DEBUG
-bool FreeList::IsVeryLong() {
+bool FreeList::IsVeryLong(Isolate* isolate) {
   int len = 0;
   for (int i = kFirstCategory; i < number_of_categories_; i++) {
     FreeListCategoryIterator it(this, static_cast<FreeListCategoryType>(i));
     while (it.HasNext()) {
-      len += it.Next()->FreeListLength();
+      len += it.Next()->FreeListLength(isolate);
       if (len >= FreeListCategory::kVeryLongFreeList) return true;
     }
   }
@@ -579,10 +594,11 @@ bool FreeList::IsVeryLong() {
 // This can take a very long time because it is linear in the number of entries
 // on the free list, so it should not be called if FreeListLength returns
 // kVeryLongFreeList.
-size_t FreeList::SumFreeLists() {
+size_t FreeList::SumFreeLists(Isolate* isolate) {
   size_t sum = 0;
-  ForAllFreeListCategories(
-      [&sum](FreeListCategory* category) { sum += category->SumFreeList(); });
+  ForAllFreeListCategories([isolate, &sum](FreeListCategory* category) {
+    sum += category->SumFreeList(isolate);
+  });
   return sum;
 }
 #endif

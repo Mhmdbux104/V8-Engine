@@ -62,30 +62,32 @@ class FreeListCategory {
   // category is currently unlinked.
   void Relink(FreeList* owner);
 
-  void Free(const WritableFreeSpace& writable_free_space, FreeMode mode,
-            FreeList* owner);
+  void Free(Isolate* isolate, const WritableFreeSpace& writable_free_space,
+            FreeMode mode, FreeList* owner);
 
   // Performs a single try to pick a node of at least |minimum_size| from the
   // category. Stores the actual size in |node_size|. Returns nullptr if no
   // node is found.
-  V8_EXPORT_PRIVATE Tagged<FreeSpace> PickNodeFromList(size_t minimum_size,
+  V8_EXPORT_PRIVATE Tagged<FreeSpace> PickNodeFromList(Isolate* isolate,
+                                                       size_t minimum_size,
                                                        size_t* node_size);
 
   // Picks a node of at least |minimum_size| from the category. Stores the
   // actual size in |node_size|. Returns nullptr if no node is found.
-  Tagged<FreeSpace> SearchForNodeInList(size_t minimum_size, size_t* node_size);
+  Tagged<FreeSpace> SearchForNodeInList(Isolate* isolate, size_t minimum_size,
+                                        size_t* node_size);
 
   inline bool is_linked(FreeList* owner) const;
   bool is_empty() { return top().is_null(); }
   uint32_t available() const { return available_; }
 
-  size_t SumFreeList();
-  int FreeListLength();
+  size_t SumFreeList(Isolate* isolate);
+  int FreeListLength(Isolate* isolate);
 
   template <typename Callback>
-  void IterateNodesForTesting(Callback callback) {
+  void IterateNodesForTesting(Isolate* isolate, Callback callback) {
     for (Tagged<FreeSpace> cur_node = top(); !cur_node.is_null();
-         cur_node = cur_node->next()) {
+         cur_node = cur_node->next(isolate)) {
       callback(cur_node);
     }
   }
@@ -149,14 +151,16 @@ class FreeList {
   // was too small. Bookkeeping information will be written to the block, i.e.,
   // its contents will be destroyed. The start address should be word aligned,
   // and the size should be a non-zero multiple of the word size.
-  virtual size_t Free(const WritableFreeSpace& free_space, FreeMode mode);
+  virtual size_t Free(Isolate* isolate, const WritableFreeSpace& free_space,
+                      FreeMode mode);
 
   // Allocates a free space node from the free list of at least size_in_bytes
   // bytes. Returns the actual node size in node_size which can be bigger than
   // size_in_bytes. This method returns null if the allocation request cannot be
   // handled by the free list.
   virtual V8_WARN_UNUSED_RESULT Tagged<FreeSpace> Allocate(
-      size_t size_in_bytes, size_t* node_size, AllocationOrigin origin) = 0;
+      Isolate* isolate, size_t size_in_bytes, size_t* node_size,
+      AllocationOrigin origin) = 0;
 
   // Returns a page containing an entry for a given type, or nullptr otherwise.
   V8_EXPORT_PRIVATE virtual PageMetadata* GetPageForSize(
@@ -166,8 +170,8 @@ class FreeList {
   virtual void ResetForNonBlackAllocatedPages();
 
   // Return the number of bytes available on the free list.
-  size_t Available() {
-    VerifyAvailable();
+  size_t Available(Isolate* isolate) {
+    VerifyAvailable(isolate);
     return available_;
   }
 
@@ -238,22 +242,23 @@ class FreeList {
   };
 
 #ifdef DEBUG
-  V8_EXPORT_PRIVATE size_t SumFreeLists();
-  V8_EXPORT_PRIVATE bool IsVeryLong();
+  V8_EXPORT_PRIVATE size_t SumFreeLists(Isolate* isolate);
+  V8_EXPORT_PRIVATE bool IsVeryLong(Isolate* isolate);
 #endif
 
-  void VerifyAvailable() {
-    DCHECK(IsVeryLong() || available_ == SumFreeLists());
+  void VerifyAvailable(Isolate* isolate) {
+    DCHECK(IsVeryLong(isolate) || available_ == SumFreeLists(isolate));
   }
 
   // Tries to retrieve a node from the first category in a given |type|.
   // Returns nullptr if the category is empty or the top entry is smaller
   // than minimum_size.
-  Tagged<FreeSpace> TryFindNodeIn(FreeListCategoryType type,
+  Tagged<FreeSpace> TryFindNodeIn(Isolate* isolate, FreeListCategoryType type,
                                   size_t minimum_size, size_t* node_size);
 
   // Searches a given |type| for a node of at least |minimum_size|.
-  Tagged<FreeSpace> SearchForNodeInList(FreeListCategoryType type,
+  Tagged<FreeSpace> SearchForNodeInList(Isolate* isolate,
+                                        FreeListCategoryType type,
                                         size_t minimum_size, size_t* node_size);
 
   // Returns the smallest category in which an object of |size_in_bytes| could
@@ -300,7 +305,7 @@ class V8_EXPORT_PRIVATE FreeListMany : public FreeList {
   ~FreeListMany() override;
 
   V8_WARN_UNUSED_RESULT Tagged<FreeSpace> Allocate(
-      size_t size_in_bytes, size_t* node_size,
+      Isolate* isolate, size_t size_in_bytes, size_t* node_size,
       AllocationOrigin origin) override;
 
  protected:
@@ -356,10 +361,11 @@ class V8_EXPORT_PRIVATE FreeListManyCached : public FreeListMany {
   FreeListManyCached();
 
   V8_WARN_UNUSED_RESULT Tagged<FreeSpace> Allocate(
-      size_t size_in_bytes, size_t* node_size,
+      Isolate* isolate, size_t size_in_bytes, size_t* node_size,
       AllocationOrigin origin) override;
 
-  size_t Free(const WritableFreeSpace& free_space, FreeMode mode) override;
+  size_t Free(Isolate* isolate, const WritableFreeSpace& free_space,
+              FreeMode mode) override;
 
   void Reset() override;
   void ResetForNonBlackAllocatedPages() override;
@@ -447,7 +453,7 @@ class V8_EXPORT_PRIVATE FreeListManyCachedFastPathBase
   }
 
   V8_WARN_UNUSED_RESULT Tagged<FreeSpace> Allocate(
-      size_t size_in_bytes, size_t* node_size,
+      Isolate* isolate, size_t size_in_bytes, size_t* node_size,
       AllocationOrigin origin) override;
 
  protected:
@@ -511,7 +517,7 @@ class V8_EXPORT_PRIVATE FreeListManyCachedOrigin
     : public FreeListManyCachedFastPath {
  public:
   V8_WARN_UNUSED_RESULT Tagged<FreeSpace> Allocate(
-      size_t size_in_bytes, size_t* node_size,
+      Isolate* isolate, size_t size_in_bytes, size_t* node_size,
       AllocationOrigin origin) override;
 };
 

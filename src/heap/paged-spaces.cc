@@ -283,7 +283,7 @@ void PagedSpaceBase::ResetFreeList() {
     free_list_->EvictFreeListItems(page);
   }
   DCHECK(free_list_->IsEmpty());
-  DCHECK_EQ(0, free_list_->Available());
+  DCHECK_EQ(0, free_list_->Available(heap()->isolate()));
 }
 
 void PagedSpaceBase::ShrinkImmortalImmovablePages() {
@@ -330,7 +330,7 @@ int PagedSpaceBase::CountTotalPages() const {
 
 size_t PagedSpaceBase::Available() const {
   ConcurrentAllocationMutex guard(this);
-  return free_list_->Available();
+  return free_list_->Available(heap()->isolate());
 }
 
 size_t PagedSpaceBase::Waste() const {

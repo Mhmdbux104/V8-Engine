@@ -78,9 +78,9 @@ void FillPageInPagedSpace(PageMetadata* page,
   std::vector<int> available_sizes;
   // Collect all free list block sizes
   page->ForAllFreeListCategories(
-      [&available_sizes](FreeListCategory* category) {
+      [&available_sizes, heap](FreeListCategory* category) {
         category->IterateNodesForTesting(
-            [&available_sizes](Tagged<FreeSpace> node) {
+            heap->isolate(), [&available_sizes](Tagged<FreeSpace> node) {
               int node_size = node->Size();
               if (node_size >= kMaxRegularHeapObjectSize) {
                 available_sizes.push_back(node_size);
@@ -109,12 +109,12 @@ void FillPageInPagedSpace(PageMetadata* page,
   // category to smallest.
   std::vector<std::vector<int>> remaining_sizes;
   page->ForAllFreeListCategories(
-      [&remaining_sizes](FreeListCategory* category) {
+      [&remaining_sizes, isolate](FreeListCategory* category) {
         remaining_sizes.push_back({});
         std::vector<int>& sizes_in_category =
             remaining_sizes[remaining_sizes.size() - 1];
         category->IterateNodesForTesting(
-            [&sizes_in_category](Tagged<FreeSpace> node) {
+            isolate, [&sizes_in_category](Tagged<FreeSpace> node) {
               int node_size = node->Size();
               DCHECK_LT(0, FixedArrayLenFromSize(node_size));
               sizes_in_category.push_back(node_size);
@@ -167,7 +167,8 @@ void HeapInternalsBase::SimulateFullSpace(
     for (PageMetadata* page : *space) {
       FillPageInPagedSpace(page, out_handles);
     }
-    DCHECK_IMPLIES(space->free_list(), space->free_list()->Available() == 0);
+    DCHECK_IMPLIES(space->free_list(),
+                   space->free_list()->Available(heap->isolate()) == 0);
   } else {
     SemiSpaceNewSpace* space = SemiSpaceNewSpace::From(heap->new_space());
     do {

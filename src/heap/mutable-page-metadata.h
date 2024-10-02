@@ -161,7 +161,7 @@ class MutablePageMetadata : public MemoryChunkMetadata {
     return typed_slot_set;
   }
 
-  int ComputeFreeListsLength();
+  int ComputeFreeListsLength(Isolate* isolate);
 
   // Approximate amount of physical memory committed for this chunk.
   V8_EXPORT_PRIVATE size_t CommittedPhysicalMemory() const;

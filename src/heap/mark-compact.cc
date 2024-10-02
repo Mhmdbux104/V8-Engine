@@ -313,7 +313,8 @@ void MarkCompactCollector::AddEvacuationCandidate(PageMetadata* p) {
     PrintIsolate(
         heap_->isolate(),
         "Evacuation candidate: Free bytes: %6zu. Free Lists length: %4d.\n",
-        p->area_size() - p->allocated_bytes(), p->ComputeFreeListsLength());
+        p->area_size() - p->allocated_bytes(),
+        p->ComputeFreeListsLength(heap_->isolate()));
   }
 
   p->MarkEvacuationCandidate();
