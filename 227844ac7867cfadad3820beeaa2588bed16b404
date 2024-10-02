@@ -108,6 +108,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84da2749_5bb5dc92",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-02T10:30:22Z",
+      "side": 1,
+      "message": "Fine by me, if the reporter of https://crbug.com/357653515 can use the CL before it lands in V8.  I am adding Alex to the cc:.",
+      "parentUuid": "b0641604_a23ebfa6",
+      "range": {
+        "startLine": 90,
+        "startChar": 6,
+        "endLine": 90,
+        "endChar": 23
+      },
+      "revId": "227844ac7867cfadad3820beeaa2588bed16b404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c77671d_49584e85",
         "filename": "src/heap/cppgc/marking-verifier.cc",
         "patchSetId": 2
@@ -167,6 +191,30 @@
       "side": 1,
       "message": "Why not record the marked bytes during visitation? What would be the downside?\nWe would need to maintain a mapping from pages to marked bytes, but that doesn\u0027t strike me as a considerable cost.",
       "parentUuid": "59deb2b8_633ee961",
+      "range": {
+        "startLine": 204,
+        "startChar": 12,
+        "endLine": 204,
+        "endChar": 32
+      },
+      "revId": "227844ac7867cfadad3820beeaa2588bed16b404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4a6e868_ca8d403b",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-02T10:30:22Z",
+      "side": 1,
+      "message": "As I see it, we\u0027d be adding overhead (the mapping and the updating) to the normal case for something that will be used very rarely. Re-visiting the pages in the very unlikely case that there\u0027s a verifier mismatch does not hurt IMO, as we\u0027re going to die on the failing `CHECK` anyway.\n\nI\u0027m fine with what you suggest, however, if you prefer it.",
+      "parentUuid": "121b2fb0_e99faf71",
       "range": {
         "startLine": 204,
         "startChar": 12,
