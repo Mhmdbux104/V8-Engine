@@ -16,6 +16,24 @@
       "message": "PTAL and let me know if you don\u0027t think that this is an improvement. I tried to find the right balance between templates and macros, but of course we can decide against the `SIG` macro and have more repetition instead.",
       "revId": "5a84909bbe114cb08b37a78428e2bfb460e12af5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec759fe6_15120fb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-02T12:20:00Z",
+      "side": 1,
+      "message": "I think this is definitely an improvement, thanks for the cleanup! 😊 I\u0027d be happy to land this as-is, but here is a (totally optional) further idea:\n\nI don\u0027t like the `MakeSig1Return` and `MakeSigNoReturn` helpers: 1. They don\u0027t scale to arbitrary numbers of return values, 2. slightly verbose mention/repetition in the `SIG` macro, 3. it\u0027s not immediately obvious from the `VA_ARGS` list which is return and which is parameter (can be easily looked up of course, but because of the shorthand notation `r_p` this is adding to the confusion I think).\n\nHow about not flattening returns and parameters into one list, and avoiding these special-case/sanctioned \"Makers\", at the cost of another pair of braces/brackets. I\u0027m imagining something like (sketch):\nUsage: `SIG(i_v, {}, {kWasmI32})`\nExpands to something like:\n```\nstatic FunctionSig* name() {             \\\n    static auto kSig \u003d Builder(params, returns); \\\n    return \u0026kSig;                          \\\n  }\n...\ntemplate \u003cstd::size_t param_size, std::size_t return_size\u003e\nstatic FunctionSig Builder(const ValueType(\u0026)[param_size] params, const ValueType(\u0026)[return_size] returns) {\n  return FixedSizeSignature\u003cValueType\u003e::Returns(returns).Params(params);\n}\n```\nShouldn\u0027t this work because `param_size` and `return_size` template arguments are deducted from the static array expression, and because arrays decay to pointers for the `FixedSizeSignature` ctor?",
+      "parentUuid": "da4ac712_3e3aa63a",
+      "revId": "5a84909bbe114cb08b37a78428e2bfb460e12af5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
