@@ -16,6 +16,24 @@
       "message": "This can be used outside of maglev and cause scratch regs shortage ?",
       "revId": "21c20cfdf22b704568565638db3d0a198826e06b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b513546_6bf8e9b4",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6264,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2024-10-02T16:38:32Z",
+      "side": 0,
+      "message": "\u003e This can be used outside of maglev and cause scratch regs shortage ?\n\nYes, but I\u0027ve just reverted here the changes for [65a26fb](https://chromium.googlesource.com/v8/v8/+/65a26fbb91281d593dc1db1fe7b44d7600e11ad2). Perhaps we shouldn\u0027t do that in `Abort` but I have no strong preference what to choose.\n\nWhat is other reviewers\u0027 opinion? Lu Yahan - WDYT?",
+      "parentUuid": "ca605db1_77116c0f",
+      "revId": "21c20cfdf22b704568565638db3d0a198826e06b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
