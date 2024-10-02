@@ -5,7 +5,7 @@
 _RECIPE_NAME_PREFIX = "recipe:"
 
 def _recipe_for_package(cipd_package):
-    def recipe(*, name, cipd_version = "refs/heads/main", recipe = None):
+    def recipe(*, name, cipd_version = "git_revision:052013ef7f1e1379b7effd9edb11886d060cf16d", recipe = None):
         # Force the caller to put the recipe prefix rather than adding it
         # programatically to make the string greppable
         if not name.startswith(_RECIPE_NAME_PREFIX):
