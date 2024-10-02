@@ -398,6 +398,24 @@
       "parentUuid": "e2a1259a_35f7c714",
       "revId": "f3defba0a1ac446c0e35dede1550b3488d50bd55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18258226_47269400",
+        "filename": "test/mjsunit/d8/d8-module-source-js-source.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-10-02T23:34:51Z",
+      "side": 1,
+      "message": "Ah sorry, yes, you are right. I had the wrong impression when ran `test/test262/upstream-local-tests.sh`. The error of test has been fixed.",
+      "parentUuid": "f04c1461_a7c4d027",
+      "revId": "f3defba0a1ac446c0e35dede1550b3488d50bd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
