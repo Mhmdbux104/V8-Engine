@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b0641604_a23ebfa6",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-02T09:41:27Z",
+      "side": 1,
+      "message": "Ideally there would be only one page containing a single object that would be printed. In that case, the additional prints are not an issue.\nMy concern is that we get many pages with many objects and the additional prints makes it hard to navigate the output.\nI don\u0027t know what would actually be the average case (many pages or a single page), but I think it makes sense to hold off on landing this CL until the current usecase is done and we can use that to evaluate how much noise the prints are adding.\nWdyt?",
+      "parentUuid": "075e3c07_544f1f4e",
+      "range": {
+        "startLine": 90,
+        "startChar": 6,
+        "endLine": 90,
+        "endChar": 23
+      },
+      "revId": "227844ac7867cfadad3820beeaa2588bed16b404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c77671d_49584e85",
         "filename": "src/heap/cppgc/marking-verifier.cc",
         "patchSetId": 2
@@ -119,6 +143,30 @@
       "side": 1,
       "message": "This is only executed post-mortem (to be precise, slightly before death but when we know that death is imminent). It does not add anything to normal execution.",
       "parentUuid": "6c77671d_49584e85",
+      "range": {
+        "startLine": 204,
+        "startChar": 12,
+        "endLine": 204,
+        "endChar": 32
+      },
+      "revId": "227844ac7867cfadad3820beeaa2588bed16b404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "121b2fb0_e99faf71",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-02T09:41:27Z",
+      "side": 1,
+      "message": "Why not record the marked bytes during visitation? What would be the downside?\nWe would need to maintain a mapping from pages to marked bytes, but that doesn\u0027t strike me as a considerable cost.",
+      "parentUuid": "59deb2b8_633ee961",
       "range": {
         "startLine": 204,
         "startChar": 12,
