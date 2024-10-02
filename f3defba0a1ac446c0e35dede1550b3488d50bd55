@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a7a86da_34bdffbf",
+        "filename": "include/v8-callbacks.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-10-02T22:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b2271d8_51d24c9f",
+      "revId": "f3defba0a1ac446c0e35dede1550b3488d50bd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "324a3178_c6696bd1",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b805e694_74d42e45",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 677,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-10-02T22:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "324a3178_c6696bd1",
+      "revId": "f3defba0a1ac446c0e35dede1550b3488d50bd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19104304_906fa812",
@@ -65,6 +101,24 @@
       "writtenOn": "2024-09-30T19:04:26Z",
       "side": 1,
       "message": "Please add an `ApiCheck` here for --js-source_phase_imports.",
+      "revId": "f3defba0a1ac446c0e35dede1550b3488d50bd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "847e71a7_cf66193e",
+        "filename": "src/api/api.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 9977,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-10-02T22:41:09Z",
+      "side": 1,
+      "message": "Adding `ApiCheck` for setting the callback requires the embedder to parse the V8 flags to recognize `--js_source_phase_imports` and set the callback when the flag presents.\n\nWould checking the flag in the comment mentioned below to present be sufficient?",
+      "parentUuid": "19104304_906fa812",
       "revId": "f3defba0a1ac446c0e35dede1550b3488d50bd55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c75805e_2f4bf2dd",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 6422,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-10-02T22:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aac693d6_7fa2fe72",
+      "revId": "f3defba0a1ac446c0e35dede1550b3488d50bd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf4bbfab_fbc70d05",
@@ -122,6 +194,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "724f9be3_1d3e6640",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7530,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-10-02T22:41:09Z",
+      "side": 1,
+      "message": "I reordered the registers value statements to init them in exact order. I hope this could be more intuitive than temporary `Register` variables.",
+      "parentUuid": "bf4bbfab_fbc70d05",
+      "revId": "f3defba0a1ac446c0e35dede1550b3488d50bd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b722b16_679f3710",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 7
@@ -133,6 +223,30 @@
       "writtenOn": "2024-09-30T19:04:26Z",
       "side": 1,
       "message": "Typo here and below: peak -\u003e peek",
+      "range": {
+        "startLine": 4008,
+        "startChar": 23,
+        "endLine": 4008,
+        "endChar": 27
+      },
+      "revId": "f3defba0a1ac446c0e35dede1550b3488d50bd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39515ad8_c2de0fb9",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 4008,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-10-02T22:41:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b722b16_679f3710",
       "range": {
         "startLine": 4008,
         "startChar": 23,
