@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3004366_b1171a24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-10-02T11:17:59Z",
+      "side": 1,
+      "message": "ptal. On to p of what you asked I refactored CloneForLoopHeader to use a custom copy constructor. This should give us slightly more compiler warnings when adding a new member (without a default ctr...) and forgetting to deal with it in the copying.",
+      "revId": "a4f00dd499cb43f37a90b60050868e544a3097d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
