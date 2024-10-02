@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2da38b4c_f74f3770",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-10-02T19:34:36Z",
+      "side": 1,
+      "message": "Hi Olivier, this line is failing with gcc 12 with the strange error:\n```\nerror: ‘::LoopEffects’ has not been declared\n```\n\nAre gcc builds still maintained?",
+      "revId": "335ba43cb77ccdd07a4be4618e9f7a30c4a08c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
