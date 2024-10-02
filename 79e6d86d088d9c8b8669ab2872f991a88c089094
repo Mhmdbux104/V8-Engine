@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea194125_14542a6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-02T19:00:04Z",
+      "side": 1,
+      "message": "Yeah, let\u0027s get this landed and then harden it over the next couple of days.\n\nLGTM with two more comments.",
+      "revId": "79e6d86d088d9c8b8669ab2872f991a88c089094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b172914_19974fd1",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1793,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-02T19:00:04Z",
+      "side": 1,
+      "message": "I think it\u0027s fine, sig_index -\u003e sig lookups are cheap, and this function isn\u0027t considered very hot.\n(What we need more urgently is a fast lookup in the other direction.)",
+      "range": {
+        "startLine": 1793,
+        "startChar": 2,
+        "endLine": 1793,
+        "endChar": 69
+      },
+      "revId": "79e6d86d088d9c8b8669ab2872f991a88c089094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac4a7e35_5d01d41d",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1500,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-02T19:00:04Z",
+      "side": 1,
+      "message": "AFAICS this had only one caller, which you\u0027re migrating to `Canonicalize()`, so this can be dropped just like its `Deserialize()` counterpart.",
+      "range": {
+        "startLine": 1500,
+        "startChar": 52,
+        "endLine": 1500,
+        "endChar": 61
+      },
+      "revId": "79e6d86d088d9c8b8669ab2872f991a88c089094",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
