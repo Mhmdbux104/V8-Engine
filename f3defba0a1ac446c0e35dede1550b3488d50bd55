@@ -452,6 +452,24 @@
       "parentUuid": "f04c1461_a7c4d027",
       "revId": "f3defba0a1ac446c0e35dede1550b3488d50bd55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "055dd7ce_33dcd2d7",
+        "filename": "test/mjsunit/d8/d8-module-source-js-source.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-10-03T22:29:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "18258226_47269400",
+      "revId": "f3defba0a1ac446c0e35dede1550b3488d50bd55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

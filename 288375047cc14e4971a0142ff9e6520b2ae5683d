@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "924099c5_36a3fd33",
+        "filename": "test/mjsunit/wasm/esm/module-import-source-dynamic-not-found.mjs",
+        "patchSetId": 10
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-10-03T22:29:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e35a0e68_239ecbaf",
+      "revId": "288375047cc14e4971a0142ff9e6520b2ae5683d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1884b77d_30d3bde8",
@@ -65,6 +83,30 @@
       "writtenOn": "2024-10-03T21:46:12Z",
       "side": 1,
       "message": "Is this supposed to be `.js`?",
+      "range": {
+        "startLine": 5,
+        "startChar": 47,
+        "endLine": 5,
+        "endChar": 50
+      },
+      "revId": "288375047cc14e4971a0142ff9e6520b2ae5683d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deb9c7d2_e17dd1ce",
+        "filename": "test/test262/local-tests/test/staging/source-phase-imports/modules-import-source_FIXTURE.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1343844
+      },
+      "writtenOn": "2024-10-03T22:29:25Z",
+      "side": 1,
+      "message": "Ah, yes. Fixed in `import-source-source-text-module.js` that it should use `import()` to actually import this module and trigger indirect source import. Thanks for spotting this.",
+      "parentUuid": "1884b77d_30d3bde8",
       "range": {
         "startLine": 5,
         "startChar": 47,
