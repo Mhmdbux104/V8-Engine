@@ -33,6 +33,23 @@
       "message": "Thanks!",
       "revId": "bcc583e988cc1e86aae703995edfc4249b4e04d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "923774e3_6b75a9e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1137948
+      },
+      "writtenOn": "2024-10-03T12:56:28Z",
+      "side": 1,
+      "message": "Thanks for the review Benedikt. I\u0027m a little confused by the process. Gerrit seems to be telling me that \"Attention is currently required\" from me but, near as I can tell, there\u0027s not much for me to do at the moment? I assume it\u0027s just waiting for Jakob to review (thanks Jakob!)? Sorry for the silly question, but just want to make sure I\u0027m not holding things up. Thanks, again.",
+      "revId": "bcc583e988cc1e86aae703995edfc4249b4e04d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
