@@ -1281,6 +1281,12 @@
   'language/statements/with/set-mutable-binding-idref-compound-assign-with-proxy-env': [FAIL],
   'language/statements/with/set-mutable-binding-idref-with-proxy-env': [FAIL],
 
+  # https://issues.chromium.org/u/1/issues/42203506
+  'built-ins/AsyncDisposableStack/prototype/Symbol.asyncDispose': [FAIL],
+  'built-ins/AsyncIteratorPrototype/Symbol.asyncDispose/is-function': [FAIL],
+  'built-ins/DisposableStack/prototype/Symbol.dispose': [FAIL],
+  'built-ins/Iterator/prototype/Symbol.dispose/is-function': [FAIL],
+
   ######################## NEEDS INVESTIGATION ###########################
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=7833
