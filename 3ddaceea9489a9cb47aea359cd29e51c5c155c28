@@ -39,6 +39,30 @@
       },
       "revId": "3ddaceea9489a9cb47aea359cd29e51c5c155c28",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa903077_82b5d782",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 3395304
+      },
+      "writtenOn": "2024-10-03T00:47:29Z",
+      "side": 1,
+      "message": "Thanks for your review. At least I didn\u0027t find any other references to this function in V8\u0027s public code. I will submit it to tryjobs for testing, but I\u0027m not sure if there is any code in V8 that is only visible to googlers. Can you take a look?",
+      "parentUuid": "00bd3f73_d3db2167",
+      "range": {
+        "startLine": 84,
+        "startChar": 5,
+        "endLine": 84,
+        "endChar": 16
+      },
+      "revId": "3ddaceea9489a9cb47aea359cd29e51c5c155c28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
