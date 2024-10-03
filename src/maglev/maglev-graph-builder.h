@@ -962,9 +962,9 @@ class MaglevGraphBuilder {
       DCHECK_IMPLIES(sanity_check,
                      (StaticPropertiesForOpcode(op) &
                       candidate->properties()) == candidate->properties());
-      const bool epoch_check =
-          !Node::needs_epoch_check(op) ||
-          known_node_aspects().effect_epoch() <= exists->second.effect_epoch;
+      const bool epoch_check = !Node::needs_epoch_check(op) ||
+                               known_node_aspects().write_effect_epoch() <=
+                                   exists->second.write_effect_epoch;
       if (sanity_check && epoch_check) {
         if (static_cast<NodeT*>(candidate)->options() ==
             std::tuple{std::forward<Args>(args)...}) {
@@ -993,7 +993,7 @@ class MaglevGraphBuilder {
     }
     DCHECK_EQ(node->options(), std::tuple{std::forward<Args>(args)...});
     uint32_t epoch = Node::needs_epoch_check(op)
-                         ? known_node_aspects().effect_epoch()
+                         ? known_node_aspects().write_effect_epoch()
                          : KnownNodeAspects::kEffectEpochForPureInstructions;
     if (epoch != KnownNodeAspects::kEffectEpochOverflow) {
       known_node_aspects().available_expressions[value_number] = {node, epoch};
@@ -1683,7 +1683,7 @@ class MaglevGraphBuilder {
     if constexpr (!NodeT::kProperties.can_write()) return;
 
     if (v8_flags.maglev_cse) {
-      known_node_aspects().increment_effect_epoch();
+      known_node_aspects().increment_write_effect_epoch();
     }
 
     // We only need to clear unstable node aspects on the current builder, not

@@ -469,16 +469,16 @@ struct KnownNodeAspects {
 
   struct AvailableExpression {
     NodeBase* node;
-    uint32_t effect_epoch;
+    uint32_t write_effect_epoch;
   };
   ZoneMap<uint32_t, AvailableExpression> available_expressions;
-  uint32_t effect_epoch() const { return effect_epoch_; }
+  uint32_t write_effect_epoch() const { return write_effect_epoch_; }
   static constexpr uint32_t kEffectEpochForPureInstructions =
       std::numeric_limits<uint32_t>::max();
   static constexpr uint32_t kEffectEpochOverflow =
       kEffectEpochForPureInstructions - 1;
-  void increment_effect_epoch() {
-    if (effect_epoch_ < kEffectEpochOverflow) effect_epoch_++;
+  void increment_write_effect_epoch() {
+    if (write_effect_epoch_ < kEffectEpochOverflow) write_effect_epoch_++;
   }
 
   explicit KnownNodeAspects(Zone* zone)
@@ -489,13 +489,13 @@ struct KnownNodeAspects {
         loaded_context_slots(zone),
         available_expressions(zone),
         may_have_aliasing_contexts_(ContextSlotLoadsAlias::None),
-        effect_epoch_(0),
+        write_effect_epoch_(0),
         node_infos(zone) {}
 
  private:
   ContextSlotLoadsAlias may_have_aliasing_contexts_ =
       ContextSlotLoadsAlias::Invalid;
-  uint32_t effect_epoch_;
+  uint32_t write_effect_epoch_;
 
   NodeInfos node_infos;
 

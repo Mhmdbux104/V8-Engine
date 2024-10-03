@@ -48,19 +48,21 @@ void KnownNodeAspects::Merge(const KnownNodeAspects& other, Zone* zone) {
                            return !lhs.no_info_available();
                          });
 
-  if (effect_epoch_ != other.effect_epoch_) {
-    effect_epoch_ = std::max(effect_epoch_, other.effect_epoch_) + 1;
+  if (write_effect_epoch_ != other.write_effect_epoch_) {
+    write_effect_epoch_ =
+        std::max(write_effect_epoch_, other.write_effect_epoch_) + 1;
   }
   DestructivelyIntersect(
       available_expressions, other.available_expressions,
       [&](const AvailableExpression& lhs, const AvailableExpression& rhs) {
         DCHECK_IMPLIES(lhs.node == rhs.node,
-                       lhs.effect_epoch == rhs.effect_epoch);
-        DCHECK_NE(lhs.effect_epoch, kEffectEpochOverflow);
+                       lhs.write_effect_epoch == rhs.write_effect_epoch);
+        DCHECK_NE(lhs.write_effect_epoch, kEffectEpochOverflow);
         DCHECK_EQ(Node::needs_epoch_check(lhs.node->opcode()),
-                  lhs.effect_epoch != kEffectEpochForPureInstructions);
+                  lhs.write_effect_epoch != kEffectEpochForPureInstructions);
 
-        return lhs.node == rhs.node && lhs.effect_epoch >= effect_epoch_;
+        return lhs.node == rhs.node &&
+               lhs.write_effect_epoch >= write_effect_epoch_;
       });
 
   this->any_map_for_any_node_is_unstable = any_merged_map_is_unstable;
@@ -135,7 +137,7 @@ KnownNodeAspects::KnownNodeAspects(const KnownNodeAspects& other,
       available_expressions(zone),
       may_have_aliasing_contexts_(
           KnownNodeAspects::ContextSlotLoadsAlias::None),
-      effect_epoch_(other.effect_epoch_),
+      write_effect_epoch_(other.write_effect_epoch_),
       node_infos(zone) {
   if (!other.any_map_for_any_node_is_unstable) {
     node_infos = other.node_infos;
@@ -198,9 +200,9 @@ KnownNodeAspects::KnownNodeAspects(const KnownNodeAspects& other,
   // To account for the back-jump we must not allow effects to be reshuffled
   // across loop headers.
   // TODO(olivf): Only do this if the loop contains write effects.
-  increment_effect_epoch();
+  increment_write_effect_epoch();
   for (const auto& e : other.available_expressions) {
-    if (e.second.effect_epoch >= effect_epoch()) {
+    if (e.second.write_effect_epoch >= write_effect_epoch()) {
       available_expressions.emplace(e);
     }
   }
@@ -279,9 +281,20 @@ bool KnownNodeAspects::IsCompatibleWithLoopHeader(
     const KnownNodeAspects& loop_header) const {
   // Needs to be in sync with `CloneForLoopHeader(zone, true)`.
 
-  bool had_effects = effect_epoch() != loop_header.effect_epoch();
+  // Analysis state can change with loads.
+  if (loop_header.may_have_aliasing_contexts() != ContextSlotLoadsAlias::Yes &&
+      loop_header.may_have_aliasing_contexts() !=
+          may_have_aliasing_contexts()) {
+    if (V8_UNLIKELY(v8_flags.trace_maglev_loop_speeling)) {
+      std::cout << "KNA after loop has incompatible "
+                   "loop_header.may_have_aliasing_contexts\n";
+    }
+    return false;
+  }
 
-  if (!had_effects) {
+  bool seen_writes = write_effect_epoch() != loop_header.write_effect_epoch();
+
+  if (!seen_writes) {
     if (!AspectIncludes(loop_header.node_infos, node_infos, NodeInfoTypeIs,
                         NodeInfoIsEmpty)) {
       if (V8_UNLIKELY(v8_flags.trace_maglev_loop_speeling)) {
@@ -301,7 +314,7 @@ bool KnownNodeAspects::IsCompatibleWithLoopHeader(
     if (V8_UNLIKELY(v8_flags.trace_maglev_loop_speeling)) {
       std::cout << "KNA after loop has incompatible node_infos\n";
     }
-    DCHECK(had_effects);
+    DCHECK(seen_writes);
     return false;
   }
 
@@ -311,17 +324,7 @@ bool KnownNodeAspects::IsCompatibleWithLoopHeader(
     if (V8_UNLIKELY(v8_flags.trace_maglev_loop_speeling)) {
       std::cout << "KNA after loop has incompatible loaded_properties\n";
     }
-    DCHECK(had_effects);
-    return false;
-  }
-  if (loop_header.may_have_aliasing_contexts() != ContextSlotLoadsAlias::Yes &&
-      loop_header.may_have_aliasing_contexts() !=
-          may_have_aliasing_contexts()) {
-    if (V8_UNLIKELY(v8_flags.trace_maglev_loop_speeling)) {
-      std::cout << "KNA after loop has incompatible "
-                   "loop_header.may_have_aliasing_contexts\n";
-    }
-    DCHECK(had_effects);
+    DCHECK(seen_writes);
     return false;
   }
   if (!AspectIncludes(loop_header.loaded_context_slots, loaded_context_slots,
@@ -329,7 +332,7 @@ bool KnownNodeAspects::IsCompatibleWithLoopHeader(
     if (V8_UNLIKELY(v8_flags.trace_maglev_loop_speeling)) {
       std::cout << "KNA after loop has incompatible loaded_context_slots\n";
     }
-    DCHECK(had_effects);
+    DCHECK(seen_writes);
     return false;
   }
 
