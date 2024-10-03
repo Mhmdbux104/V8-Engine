@@ -2546,6 +2546,8 @@ class ClassLiteralProperty final : public LiteralProperty {
 
   bool is_auto_accessor() const { return kind() == AUTO_ACCESSOR; }
 
+  bool is_field() const { return kind() == FIELD; }
+
   void set_computed_name_proxy(VariableProxy* proxy) {
     DCHECK_EQ(FIELD, kind());
     DCHECK(!is_private());
@@ -2631,6 +2633,8 @@ class ClassLiteralStaticElement final : public ZoneObject {
     DCHECK(kind() == STATIC_BLOCK);
     return static_block_;
   }
+
+  bool is_property() const { return kind() == PROPERTY; }
 
  private:
   friend class AstNodeFactory;
@@ -2744,6 +2748,13 @@ class ClassLiteral final : public Expression {
   Variable* static_home_object() const { return static_home_object_; }
 
   ZonePtrList<Expression>* decorator_list() const { return decorator_list_; }
+
+  ZonePtrList<StaticElement>* static_elements() const {
+    return static_initializer_->body()
+        ->at(0)
+        ->AsInitializeClassStaticElementsStatement()
+        ->elements();
+  }
 
  private:
   friend class AstNodeFactory;

@@ -3447,6 +3447,50 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name,
     builder()->CallRuntime(Runtime::kDefineClass, args);
   }
 
+  {
+    RegisterAllocationScope register_scope(this);
+    Register class_constructor = register_allocator()->NewRegister();
+    builder()->StoreAccumulatorInRegister(class_constructor);
+
+    ZonePtrList<ClassLiteralStaticElement>* static_elements =
+        expr->static_elements();
+    for (int i = 0; i < static_elements->length(); i++) {
+      ClassLiteralStaticElement* element = static_elements->at(i);
+      if (element->is_property() && element->property()->is_field()) {
+        ClassLiteral::Property* property = element->property();
+        ZonePtrList<Expression>* decorator_list =
+            property->decorator_info()->decorator_list();
+        if (!decorator_list) continue;
+        RegisterList args =
+            register_allocator()->NewRegisterList(decorator_list->length() + 3);
+        if (property->is_computed_name()) {
+          BuildVariableLoad(property->computed_name_var(),
+                            HoleCheckMode::kElided);
+          builder()->StoreAccumulatorInRegister(args[0]);
+        } else {
+          builder()
+              ->LoadLiteral(property->key()->AsLiteral()->AsRawPropertyName())
+              .StoreAccumulatorInRegister(args[0]);
+        }
+        builder()
+            ->LoadBoolean(property->is_static())
+            .StoreAccumulatorInRegister(args[1])
+            .LoadBoolean(property->is_private())
+            .StoreAccumulatorInRegister(args[2]);
+        for (int j = decorator_list->length() - 1; j >= 0; j--) {
+          VisitForRegisterValue(decorator_list->at(j),
+                                args[decorator_list->length() - j + 2]);
+        }
+        builder()->CallRuntime(Runtime::kApplyDecoratorsToFieldDefinition,
+                               args);
+        BuildVariableAssignment(
+            property->decorator_info()->initializer_lists_proxy()->var(),
+            Token::kInit, HoleCheckMode::kElided);
+      }
+    }
+    builder()->LoadAccumulatorWithRegister(class_constructor);
+  }
+
   // Assign to the home object variable. Accumulator already contains the
   // prototype.
   Variable* home_object_variable = expr->home_object();

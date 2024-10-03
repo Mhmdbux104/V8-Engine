@@ -94,6 +94,7 @@ namespace internal {
   FOR_EACH_THROWING_INTRINSIC_CLASSES(F, I)  \
   F(DefineClass, -1 /* >= 3 */, 1)           \
   F(ApplyDecoratorsToClassDefinition, -1, 1) \
+  F(ApplyDecoratorsToFieldDefinition, -1, 1) \
   F(LoadFromSuper, 3, 1)                     \
   F(LoadKeyedFromSuper, 3, 1)                \
   F(RunExtraInitializers, 2, 1)              \
