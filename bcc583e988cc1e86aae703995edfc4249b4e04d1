@@ -16,6 +16,23 @@
       "message": "Hey Benedikt (I\u0027m guessing you\u0027re the Benedikt Jakob askd about this)? Do you mind reviewing this and firing up the tests?",
       "revId": "bcc583e988cc1e86aae703995edfc4249b4e04d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0456076c_d71be1aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2024-10-03T08:49:58Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "bcc583e988cc1e86aae703995edfc4249b4e04d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
