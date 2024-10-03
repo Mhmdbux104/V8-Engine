@@ -52,6 +52,24 @@
       "parentUuid": "d940f083_4e19c78c",
       "revId": "335ba43cb77ccdd07a4be4618e9f7a30c4a08c83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "687313a8_3db197c7",
+        "filename": "src/maglev/maglev-interpreter-frame-state.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-10-03T12:46:55Z",
+      "side": 1,
+      "message": "The status is that we\u0027ll not actively maintain the gcc build anymore after 13.0, i.e., now. See https://groups.google.com/g/v8-dev/c/9WLui7QgBI8/m/TewJ4rOjAQAJ?utm_medium\u003demail\u0026utm_source\u003dfooter\n\nThanks a lot for your patch.",
+      "parentUuid": "1c647d57_e9034c6e",
+      "revId": "335ba43cb77ccdd07a4be4618e9f7a30c4a08c83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
