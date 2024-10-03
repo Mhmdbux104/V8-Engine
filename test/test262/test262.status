@@ -1281,6 +1281,12 @@
   'language/statements/with/set-mutable-binding-idref-compound-assign-with-proxy-env': [FAIL],
   'language/statements/with/set-mutable-binding-idref-with-proxy-env': [FAIL],
 
+  # https://issues.chromium.org/u/1/issues/42203506
+  'built-ins/AsyncDisposableStack/prototype/Symbol.asyncDispose': [FAIL],
+  'built-ins/AsyncIteratorPrototype/Symbol.asyncDispose/is-function': [FAIL],
+  'built-ins/DisposableStack/prototype/Symbol.dispose': [FAIL],
+  'built-ins/Iterator/prototype/Symbol.dispose/is-function': [FAIL],
+
   ######################## NEEDS INVESTIGATION ###########################
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=7833
@@ -2349,6 +2355,23 @@
   'language/statements/with/set-mutable-binding-binding-deleted-with-typed-array-in-proto-chain-strict-mode': [SKIP],
 }],
 # End roll-watcher patch
+####
+
+####
+# import test262@1a0aa3b866c0e1953933dc9d259c12baf5998a0f
+[ALWAYS, {
+  'intl402/Temporal/PlainDate/from/canonicalize-era-codes': [SKIP],
+  'intl402/Temporal/PlainDateTime/from/canonicalize-era-codes': [SKIP],
+  'intl402/Temporal/PlainYearMonth/from/canonicalize-era-codes': [SKIP],
+  'intl402/Temporal/ZonedDateTime/from/canonicalize-era-codes': [SKIP],
+  'language/destructuring/binding/keyed-destructuring-property-reference-target-evaluation-order-with-bindings': [SKIP],
+  'language/expressions/delete/super-property-uninitialized-this': [SKIP],
+  'language/expressions/super/prop-expr-getsuperbase-before-topropertykey-getvalue': [SKIP],
+  'language/expressions/super/prop-expr-getsuperbase-before-topropertykey-putvalue-compound-assign': [SKIP],
+  'language/expressions/super/prop-expr-getsuperbase-before-topropertykey-putvalue-increment': [SKIP],
+  'language/expressions/super/prop-expr-getsuperbase-before-topropertykey-putvalue': [SKIP],
+}],
+# end import test262@1a0aa3b866c0e1953933dc9d259c12baf5998a0f
 ####
 
 ]
