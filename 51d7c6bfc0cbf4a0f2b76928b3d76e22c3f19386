@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5cc59da_2f7fe5da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-10-03T22:48:08Z",
+      "side": 1,
+      "message": "I didn\u0027t bisect what actually broke this or how it was working before, but currently `generate-bytecode-expectations` is crashing with DCHECKs on.",
+      "revId": "51d7c6bfc0cbf4a0f2b76928b3d76e22c3f19386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
