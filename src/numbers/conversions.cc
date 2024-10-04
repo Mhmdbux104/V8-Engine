@@ -871,7 +871,7 @@ class StringToBigIntHelper : public StringToIntHelper {
     base::SmallVector<bigint::digit_t, 8> digit_storage(num_digits);
     bigint::RWDigits digits(digit_storage.data(), num_digits);
     processor->FromString(digits, &accumulator_);
-    int num_chars = bigint::ToStringResultLength(digits, 10, false);
+    unsigned num_chars = bigint::ToStringResultLength(digits, 10, false);
     std::unique_ptr<char[]> out(new char[num_chars + 1]);
     processor->ToString(out.get(), &num_chars, digits, 10, false);
     out[num_chars] = '\0';
@@ -1337,9 +1337,9 @@ double FlatStringToDouble(Tagged<String> string, ConversionFlag flag,
 
 std::optional<double> TryStringToDouble(LocalIsolate* isolate,
                                         DirectHandle<String> object,
-                                        int max_length_for_conversion) {
+                                        uint32_t max_length_for_conversion) {
   DisallowGarbageCollection no_gc;
-  int length = object->length();
+  uint32_t length = object->length();
   if (length > max_length_for_conversion) {
     return std::nullopt;
   }
@@ -1354,8 +1354,8 @@ std::optional<double> TryStringToDouble(LocalIsolate* isolate,
 std::optional<double> TryStringToInt(LocalIsolate* isolate,
                                      DirectHandle<String> object, int radix) {
   DisallowGarbageCollection no_gc;
-  const int kMaxLengthForConversion = 20;
-  int length = object->length();
+  const uint32_t kMaxLengthForConversion = 20;
+  uint32_t length = object->length();
   if (length > kMaxLengthForConversion) {
     return std::nullopt;
   }
@@ -1385,8 +1385,8 @@ bool IsSpecialIndex(Tagged<String> string) {
 bool IsSpecialIndex(Tagged<String> string,
                     SharedStringAccessGuardIfNeeded& access_guard) {
   // Max length of canonical double: -X.XXXXXXXXXXXXXXXXX-eXXX
-  const int kBufferSize = 24;
-  const int length = string->length();
+  const uint32_t kBufferSize = 24;
+  const uint32_t length = string->length();
   if (length == 0 || length > kBufferSize) return false;
   uint16_t buffer[kBufferSize];
   String::WriteToFlat(string, buffer, 0, length, access_guard);
