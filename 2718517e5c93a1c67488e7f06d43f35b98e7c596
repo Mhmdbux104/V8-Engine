@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97cd7283_1bf648e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-10-04T14:12:52Z",
+      "side": 1,
+      "message": "Hi Clemens,\n\nThis test could potentially freeze during execution, I\u0027ve opened an issue here: https://issues.chromium.org/issues/371227640",
+      "revId": "2718517e5c93a1c67488e7f06d43f35b98e7c596",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
