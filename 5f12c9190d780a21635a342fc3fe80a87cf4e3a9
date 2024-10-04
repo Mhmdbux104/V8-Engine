@@ -22,6 +22,30 @@
       },
       "revId": "5f12c9190d780a21635a342fc3fe80a87cf4e3a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3bb4e67_0a65901c",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-10-04T19:17:57Z",
+      "side": 1,
+      "message": "That\u0027s sounds right, are you suggesting that we move the accounting stuff here?",
+      "parentUuid": "6b65cab6_8b432a09",
+      "range": {
+        "startLine": 248,
+        "startChar": 17,
+        "endLine": 248,
+        "endChar": 26
+      },
+      "revId": "5f12c9190d780a21635a342fc3fe80a87cf4e3a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
