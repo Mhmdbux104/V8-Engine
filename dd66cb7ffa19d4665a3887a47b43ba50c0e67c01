@@ -20,6 +20,69 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "175e1349_997f3a43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-04T14:18:04Z",
+      "side": 1,
+      "message": "LGTM with minor comments.",
+      "revId": "dd66cb7ffa19d4665a3887a47b43ba50c0e67c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03788225_b6df94e9",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-04T14:18:04Z",
+      "side": 1,
+      "message": "idea: does it work to put the initializer value into the class definition, i.e.:\n```\n  union {\n    ...\n  } continuation_{Handle\u003cWasmContinuationObject\u003e::null()};\n```\nto avoid this awkward formatting here? (If no, then never mind, no big deal.)",
+      "range": {
+        "startLine": 137,
+        "startChar": 6,
+        "endLine": 137,
+        "endChar": 7
+      },
+      "revId": "dd66cb7ffa19d4665a3887a47b43ba50c0e67c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce3e8c9f_37444393",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-04T14:18:04Z",
+      "side": 1,
+      "message": "This should probably be `t`, no? Passing it in and then ignoring it seems suboptimal.",
+      "range": {
+        "startLine": 176,
+        "startChar": 8,
+        "endLine": 176,
+        "endChar": 35
+      },
+      "revId": "dd66cb7ffa19d4665a3887a47b43ba50c0e67c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "978725ca_02e60f45",
         "filename": "src/execution/frames.cc",
         "patchSetId": 7
@@ -36,6 +99,53 @@
         "startChar": 0,
         "endLine": 216,
         "endChar": 0
+      },
+      "revId": "dd66cb7ffa19d4665a3887a47b43ba50c0e67c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13ce7b8b_4b0f3967",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-04T14:18:04Z",
+      "side": 1,
+      "message": "Yes, please do add a comment here.",
+      "parentUuid": "978725ca_02e60f45",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 0
+      },
+      "revId": "dd66cb7ffa19d4665a3887a47b43ba50c0e67c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "434cb4c0_b4dbda8b",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1684,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-04T14:18:04Z",
+      "side": 1,
+      "message": "I\u0027m confused. Doesn\u0027t `NoHandles` mean it is *not* handlified?\n\nFrom the code below, I\u0027m guessing this should read \"...and the {continuation_} object is stored unhandlified\"; is that what you meant?",
+      "range": {
+        "startLine": 1684,
+        "startChar": 11,
+        "endLine": 1684,
+        "endChar": 27
       },
       "revId": "dd66cb7ffa19d4665a3887a47b43ba50c0e67c01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
