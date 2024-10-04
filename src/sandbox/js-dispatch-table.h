@@ -236,6 +236,8 @@ class V8_EXPORT_PRIVATE JSDispatchTable
 
   void PrintEntry(JSDispatchHandle handle);
 
+  static constexpr bool kWriteBarrierMarksEntry = true;
+
  private:
 #ifdef DEBUG
   static std::atomic<bool> initialized_;

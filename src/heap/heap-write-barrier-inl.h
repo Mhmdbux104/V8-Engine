@@ -208,6 +208,7 @@ void WriteBarrier::ForJSDispatchHandle(Tagged<HeapObject> host,
     // is not required.
     return;
   }
+  static_assert(JSDispatchTable::kWriteBarrierMarksEntry);
   Marking(host, handle);
 }
 
