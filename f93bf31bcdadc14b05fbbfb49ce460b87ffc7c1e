@@ -33,6 +33,29 @@
       "message": "Hmm, actually thinking a bit more about this, I am not sure anymore if this is correct. I think this is what can happen:\n\n    Main                              GC\n                    \n                                      chunk.is_marking \u003d true\n                                      [JDT::Mark] read old_value\n    [JSFun::set_code] JDT::SetCode\n                                      [JDT::Mark] CAS -\u003e fails\n                                      chunk.is_marking \u003d false\n    [JSFun::set_code] JDH_W_BARRIER\n\n\nI.e., write barrier can be skipped if the marker finishes marking the chunk between the main thread updating the code and checking the write barrier.",
       "revId": "f93bf31bcdadc14b05fbbfb49ce460b87ffc7c1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f40055e7_2692398c",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-04T08:58:44Z",
+      "side": 1,
+      "message": "I think without a loop, this can race with `JSDispatchEntry::SetCodeAndEntrypointPointer`:\n\n- Thread 1 (SetCodeAndEntrypointPointer): load current payload and extract (unset) marking bit\n- Thread 2 (Mark): load current payload\n- Thread 1 (SetCodeAndEntrypointPointer): store new payload (unmarked)\n- Thread 2 (Mark): CAS fails \u003d\u003e do nothing\n\nIn that case, I think we would incorrectly end up with an unmarked entry. Probably we could fix it if we (again) always set the marking bit in `SetCodeAndEntrypointPointer`. WDYT?",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 66
+      },
+      "revId": "f93bf31bcdadc14b05fbbfb49ce460b87ffc7c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
