@@ -142,7 +142,8 @@ void WriteBarrier::MarkingSlow(Tagged<HeapObject> host,
   // object contained in it (because it's not a young-gen object).
   if (marking_barrier->is_minor()) return;
 
-  // Mark both the table entry and its content.
+  // Mark both the table entry and its content. The table entry is probably
+  // already marked, unless we just started marking, right after updating it.
   JSDispatchTable* jdt = GetProcessWideJSDispatchTable();
   jdt->Mark(handle);
   marking_barrier->MarkValue(host, jdt->GetCode(handle));
