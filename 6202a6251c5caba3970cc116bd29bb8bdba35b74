@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "6202a6251c5caba3970cc116bd29bb8bdba35b74",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ed6225_87578b01",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-04T11:15:03Z",
+      "side": 1,
+      "message": "Happy to chat over VC if that makes it easier",
+      "revId": "6202a6251c5caba3970cc116bd29bb8bdba35b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea200e66_9c53fa24",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-04T11:15:03Z",
+      "side": 1,
+      "message": "Sorry, I am confused now. `SetCodeAndEntrypointPointer()` is only executed from within the GC, right? At least That\u0027s what the `DEBUG` part checks.\n\nI see a callsite in `MarkCompact` which runs _after_ marking because `ClearNonLiveReferences()` runs strictly after marking. (It\u0027s weakness processing.)\n\nWe only need write barriers for code that runs while the incremental/concurrent marker runs.",
+      "range": {
+        "startLine": 121,
+        "startChar": 3,
+        "endLine": 121,
+        "endChar": 4
+      },
+      "revId": "6202a6251c5caba3970cc116bd29bb8bdba35b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
