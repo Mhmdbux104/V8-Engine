@@ -478,7 +478,7 @@ DirectHandle<String> NoSideEffectsErrorToString(Isolate* isolate,
 
   constexpr const char error_suffix[] = "<a very large string>";
   constexpr int error_suffix_size = sizeof(error_suffix);
-  int suffix_size = std::min(error_suffix_size, msg_str->length());
+  int suffix_size = std::min(error_suffix_size, msg_str->signed_length());
 
   IncrementalStringBuilder builder(isolate);
   if (name_str->length() + suffix_size + 2 /* ": " */ > String::kMaxLength) {
@@ -4434,7 +4434,7 @@ bool Script::GetPositionInfoInternal(
   if (info->line_end > 0) {
     DCHECK(IsString(source()));
     Tagged<String> src = Cast<String>(source());
-    if (src->length() >= info->line_end &&
+    if (src->length() >= static_cast<uint32_t>(info->line_end) &&
         src->Get(info->line_end - 1) == '\r') {
       info->line_end--;
     }

@@ -62,6 +62,7 @@ namespace {
 // which is different for example in case of `console.log` where it
 // is 1 compared to `console.assert` where it is 2.
 bool Formatter(Isolate* isolate, BuiltinArguments& args, int index) {
+  puts("Formatter");
   if (args.length() < index + 2 || !IsString(args[index])) {
     return true;
   }
@@ -76,7 +77,8 @@ bool Formatter(Isolate* isolate, BuiltinArguments& args, int index) {
   while (!states.empty() && index < args.length()) {
     State& state = states.top();
     state.off = String::IndexOf(isolate, state.str, percent, state.off);
-    if (state.off < 0 || state.off == state.str->length() - 1) {
+    if (state.off < 0 ||
+        state.off == static_cast<int>(state.str->length()) - 1) {
       states.pop();
       continue;
     }
