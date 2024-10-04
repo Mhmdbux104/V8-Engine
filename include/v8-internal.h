@@ -1638,6 +1638,13 @@ class ValueHelper final {
   }
 
   // Returns a handle's "value" for all kinds of abstract handles. For Local,
+  // it is equivalent to `*handle`.
+  template <template <typename T> typename H, typename T, typename... Ms>
+  V8_INLINE static T* HandleAsValue(const H<T>& handle) {
+    return handle.template value<T>();
+  }
+
+  // Returns a handle's "value" for all kinds of abstract handles. For Local,
   // it is equivalent to `*handle`. The variadic parameters support handle
   // types with extra type parameters, like `Persistent<T, M>`.
   template <template <typename T, typename... Ms> typename H, typename T,
