@@ -381,7 +381,13 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
                                    Register value);
   void BuildPrivateMethods(ClassLiteral* expr, bool is_static,
                            Register home_object);
+  // Expects the property value to be in the accumulator.
+  void BuildApplyClassFieldOrAutoAccessorInitializers(
+      ClassLiteral::Property* property);
+  void BuildApplyClassFieldOrAutoAccessorExtraInitializers(
+      ClassLiteral::Property* property);
   void BuildClassProperty(ClassLiteral::Property* property);
+  void BuildApplyDecoratorsToClassField(ClassLiteral::Property* property);
   void BuildClassLiteral(ClassLiteral* expr, Register name,
                          RegisterList decorators);
   void VisitClassLiteral(ClassLiteral* expr, Register name);
