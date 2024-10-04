@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f815263_900da6fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-10-04T12:49:48Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "ea578451e64911b3c5c9d560fd77fe6d9968ec12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c32221ca_a539a125",
@@ -48,6 +65,24 @@
       "writtenOn": "2024-10-04T12:34:22Z",
       "side": 1,
       "message": "Nit: since `known_correct_result` value is going to be used only when `--enable-slow-asserts` is specified, how about saving some cycles and calling the slow path behind `if (v8_flags.enable_slow_asserts)`?",
+      "revId": "ea578451e64911b3c5c9d560fd77fe6d9968ec12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b77d8a9_f49cf4ae",
+        "filename": "src/date/date.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-10-04T12:49:48Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c32221ca_a539a125",
       "revId": "ea578451e64911b3c5c9d560fd77fe6d9968ec12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
