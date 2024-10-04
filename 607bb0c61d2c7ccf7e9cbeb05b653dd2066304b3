@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dbd65cb_c5971be3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-04T09:28:58Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "607bb0c61d2c7ccf7e9cbeb05b653dd2066304b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f76f95_6b169300",
+        "filename": "src/date/date.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-04T09:28:58Z",
+      "side": 1,
+      "message": "Since both branches check this, how about pulling it out?\n```\n  if (InvalidSegment(\u0026cache_[i])) continue;\n  if (cache_[i].start_ms ...) {...} else if (...) {...}\n```",
+      "range": {
+        "startLine": 422,
+        "startChar": 9,
+        "endLine": 422,
+        "endChar": 35
+      },
+      "revId": "607bb0c61d2c7ccf7e9cbeb05b653dd2066304b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d2dfea1_139e9bab",
+        "filename": "src/date/date.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-04T09:28:58Z",
+      "side": 1,
+      "message": "nit: `more than one` (`one` is missing)",
+      "range": {
+        "startLine": 183,
+        "startChar": 5,
+        "endLine": 183,
+        "endChar": 14
+      },
+      "revId": "607bb0c61d2c7ccf7e9cbeb05b653dd2066304b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
