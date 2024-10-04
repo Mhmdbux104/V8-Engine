@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be7e9e8e_b5c13de8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-10-04T10:29:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acb978fc_cd887403",
+      "revId": "f93bf31bcdadc14b05fbbfb49ce460b87ffc7c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f40055e7_2692398c",
@@ -96,6 +114,30 @@
       "side": 1,
       "message": "Can we follow the semantics for regular objects where we unconditionally mark while marking is on?\n\nBlack-\u003eWhite (marked-\u003eunmarked) transitions are really problematic and almost always cause subtle bugs.",
       "parentUuid": "c92f9279_3eec936a",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 66
+      },
+      "revId": "f93bf31bcdadc14b05fbbfb49ce460b87ffc7c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fca20d8e_f4d75e3f",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-10-04T10:29:08Z",
+      "side": 1,
+      "message": "\u003e Can we follow the semantics for regular objects where we unconditionally mark while marking is on?\n\nBasically `SetCodeAndEntrypointPointer` should set the mark bit if marking is on! Is that what you meant?\n\nChanged the implementation to do this instead.\n\nCan we rely on enabling marking to be a synchronized on the main thread?",
+      "parentUuid": "dc086b39_f5e4d8fa",
       "range": {
         "startLine": 147,
         "startChar": 0,
