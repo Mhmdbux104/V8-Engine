@@ -406,9 +406,9 @@ class RawConfig:
                                             new_gn_args)
     # Remove stale goma_dir to silence GN warnings about unused options.
     new_gn_args = GOMA_DIR_LINE.sub("", new_gn_args)
-    if gn_args != new_gn_args:
-      print(f"# Updated gn args:{BUILD_DISTRIBUTION_LINE}")
-      _write(args_gn, new_gn_args, log=False)
+    #if gn_args != new_gn_args:
+    #print(f"# Updated gn args:{BUILD_DISTRIBUTION_LINE}")
+    #_write(args_gn, new_gn_args, log=False)
 
   def build(self):
     self.update_build_distribution_args()
