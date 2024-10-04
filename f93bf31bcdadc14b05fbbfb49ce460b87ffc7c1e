@@ -170,6 +170,30 @@
       },
       "revId": "f93bf31bcdadc14b05fbbfb49ce460b87ffc7c1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d09033c7_d8ea9656",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-10-04T12:16:48Z",
+      "side": 1,
+      "message": "after some offline discussion we concluded, that the loop is simply not necessary and our write barrier re-setting the bit is enough.\n\nI made this requirement on the callee extra clear by renaming the method to UpdateCodeNoWriteBarrier.",
+      "parentUuid": "6d1bcac1_7545499b",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 66
+      },
+      "revId": "f93bf31bcdadc14b05fbbfb49ce460b87ffc7c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
