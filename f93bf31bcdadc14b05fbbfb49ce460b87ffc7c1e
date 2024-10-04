@@ -80,6 +80,30 @@
       },
       "revId": "f93bf31bcdadc14b05fbbfb49ce460b87ffc7c1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc086b39_f5e4d8fa",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-04T09:05:22Z",
+      "side": 1,
+      "message": "Can we follow the semantics for regular objects where we unconditionally mark while marking is on?\n\nBlack-\u003eWhite (marked-\u003eunmarked) transitions are really problematic and almost always cause subtle bugs.",
+      "parentUuid": "c92f9279_3eec936a",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 66
+      },
+      "revId": "f93bf31bcdadc14b05fbbfb49ce460b87ffc7c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
