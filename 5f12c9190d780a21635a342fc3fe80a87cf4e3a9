@@ -46,6 +46,30 @@
       },
       "revId": "5f12c9190d780a21635a342fc3fe80a87cf4e3a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a4dd17_18943c55",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-10-04T19:18:41Z",
+      "side": 1,
+      "message": "We\u0027d still need a way to get the size from blink in that case.",
+      "parentUuid": "b3bb4e67_0a65901c",
+      "range": {
+        "startLine": 248,
+        "startChar": 17,
+        "endLine": 248,
+        "endChar": 26
+      },
+      "revId": "5f12c9190d780a21635a342fc3fe80a87cf4e3a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
