@@ -67,7 +67,7 @@ bool Formatter(Isolate* isolate, BuiltinArguments& args, int index) {
   }
   struct State {
     Handle<String> str;
-    int off;
+    unsigned off;
   };
   std::stack<State> states;
   HandleScope scope(isolate);
