@@ -168,7 +168,7 @@ namespace {
 // Identifies the sort of regexps where the regexp engine is faster
 // than the code used for atom matches.
 bool HasFewDifferentCharacters(DirectHandle<String> pattern) {
-  int length = std::min(kMaxLookaheadForBoyerMoore, pattern->length());
+  int length = std::min(kMaxLookaheadForBoyerMoore, pattern->signed_length());
   if (length <= kPatternTooShortForBoyerMoore) return false;
   const int kMod = 128;
   bool character_found[kMod];
@@ -385,7 +385,7 @@ int RegExpImpl::AtomExecRaw(Isolate* isolate,
   DCHECK(needle->IsFlat());
   DCHECK_LT(0, needle_len);
 
-  if (index + needle_len > subject->length()) {
+  if (index + needle_len > subject->signed_length()) {
     return RegExp::RE_FAILURE;
   }
 
@@ -766,7 +766,7 @@ MaybeHandle<Object> RegExpImpl::IrregexpExec(
 
   if (res == RegExp::RE_SUCCESS) {
     if (exec_quirks == RegExp::ExecQuirks::kTreatMatchAtEndAsFailure) {
-      if (output_registers[0] >= subject->length()) {
+      if (output_registers[0] >= subject->signed_length()) {
         return isolate->factory()->null_value();
       }
     }
@@ -878,8 +878,8 @@ bool RegExpImpl::Compile(Isolate* isolate, Zone* zone, RegExpCompileData* data,
 
   sample_subject = String::Flatten(isolate, sample_subject);
   int chars_sampled = 0;
-  int half_way = (sample_subject->length() - kSampleSize) / 2;
-  for (int i = std::max(0, half_way);
+  unsigned half_way = (sample_subject->length() - kSampleSize) / 2;
+  for (unsigned i = std::max(0u, half_way);
        i < sample_subject->length() && chars_sampled < kSampleSize;
        i++, chars_sampled++) {
     compiler.frequency_collator()->CountCharacter(sample_subject->Get(i));
@@ -1113,7 +1113,7 @@ RegExpGlobalCache::~RegExpGlobalCache() {
 
 int RegExpGlobalCache::AdvanceZeroLength(int last_index) {
   if (IsEitherUnicode(JSRegExp::AsRegExpFlags(regexp_data_->flags())) &&
-      last_index + 1 < subject_->length() &&
+      last_index + 1 < subject_->signed_length() &&
       unibrow::Utf16::IsLeadSurrogate(subject_->Get(last_index)) &&
       unibrow::Utf16::IsTrailSurrogate(subject_->Get(last_index + 1))) {
     // Advance over the surrogate pair.
@@ -1158,7 +1158,7 @@ int32_t* RegExpGlobalCache::FetchNext() {
           // Zero-length match. Advance by one code point.
           last_end_index = AdvanceZeroLength(last_end_index);
         }
-        if (last_end_index > subject_->length()) {
+        if (last_end_index > subject_->signed_length()) {
           num_matches_ = 0;  // Signal failed match.
           return nullptr;
         }

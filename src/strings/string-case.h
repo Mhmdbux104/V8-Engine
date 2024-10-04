@@ -9,7 +9,8 @@ namespace v8 {
 namespace internal {
 
 template <bool is_lower>
-int FastAsciiConvert(char* dst, const char* src, int length, bool* changed_out);
+unsigned FastAsciiConvert(char* dst, const char* src, unsigned length,
+                          bool* changed_out);
 
 }  // namespace internal
 }  // namespace v8

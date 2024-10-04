@@ -1486,7 +1486,7 @@ icu::number::FormattedNumber FormatDecimalString(
   string = String::Flatten(isolate, string);
   DisallowGarbageCollection no_gc;
   const String::FlatContent& flat = string->GetFlatContent(no_gc);
-  int32_t length = string->length();
+  int32_t length = string->signed_length();
   if (flat.IsOneByte()) {
     const char* char_buffer =
         reinterpret_cast<const char*>(flat.ToOneByteVector().begin());
@@ -1554,7 +1554,7 @@ Maybe<icu::number::FormattedNumber> IcuFormatNumber(
         // ICU accepts UTF8 string, so if the source is two-byte encoded,
         // copy into a UTF8 string via ToCString.
         formatted = number_format.formatDecimal(
-            {string->ToCString().get(), string->length()}, status);
+            {string->ToCString().get(), string->signed_length()}, status);
       }
     } else {
       double number = IsNaN(*numeric_obj)
@@ -1651,7 +1651,7 @@ std::pair<int, int> FindLeadingAndTrailingWhiteSpaceOrLineTerminator(
 Handle<String> TrimWhiteSpaceOrLineTerminator(Isolate* isolate,
                                               Handle<String> string) {
   string = String::Flatten(isolate, string);
-  std::pair<int, int> whitespace_offsets;
+  std::pair<int, unsigned> whitespace_offsets;
   {
     DisallowGarbageCollection no_gc;
     String::FlatContent flat = string->GetFlatContent(no_gc);

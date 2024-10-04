@@ -3688,7 +3688,7 @@ class StressBackgroundCompileThread : public ParkingThread {
     }
 
    private:
-    int source_length_;
+    unsigned source_length_;
     std::unique_ptr<char[]> source_buffer_;
     bool done_;
   };

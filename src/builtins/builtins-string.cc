@@ -236,7 +236,7 @@ inline bool ToUpperOverflows(base::uc32 character) {
 template <class Converter>
 V8_WARN_UNUSED_RESULT static Tagged<Object> ConvertCaseHelper(
     Isolate* isolate, Tagged<String> string, Tagged<SeqString> result,
-    int result_length, unibrow::Mapping<Converter, 128>* mapping) {
+    unsigned result_length, unibrow::Mapping<Converter, 128>* mapping) {
   DisallowGarbageCollection no_gc;
   // We try this twice, once with the assumption that the result is no longer
   // than the input and, if that assumption breaks, again with the exact
@@ -256,10 +256,10 @@ V8_WARN_UNUSED_RESULT static Tagged<Object> ConvertCaseHelper(
   // We can assume that the string is not empty
   base::uc32 current = stream.GetNext();
   bool ignore_overflow = Converter::kIsToLower || IsSeqTwoByteString(result);
-  for (int i = 0; i < result_length;) {
+  for (unsigned i = 0; i < result_length;) {
     bool has_next = stream.HasMore();
     base::uc32 next = has_next ? stream.GetNext() : 0;
-    int char_length = mapping->get(current, next, chars);
+    unsigned char_length = mapping->get(current, next, chars);
     if (char_length == 0) {
       // The case conversion of this character is the character itself.
       result->Set(i, current);
@@ -284,12 +284,12 @@ V8_WARN_UNUSED_RESULT static Tagged<Object> ConvertCaseHelper(
       // "realloc" it and probably, in the vast majority of cases,
       // extend the existing string to be able to hold the full
       // result.
-      int next_length = 0;
+      unsigned next_length = 0;
       if (has_next) {
         next_length = mapping->get(next, 0, chars);
         if (next_length == 0) next_length = 1;
       }
-      int current_length = i + char_length + next_length;
+      unsigned current_length = i + char_length + next_length;
       while (stream.HasMore()) {
         current = stream.GetNext();
         overflows |= ToUpperOverflows(current);
@@ -311,7 +311,7 @@ V8_WARN_UNUSED_RESULT static Tagged<Object> ConvertCaseHelper(
       return (overflows && !ignore_overflow) ? Smi::FromInt(-current_length)
                                              : Smi::FromInt(current_length);
     } else {
-      for (int j = 0; j < char_length; j++) {
+      for (unsigned j = 0; j < char_length; j++) {
         result->Set(i, chars[j]);
         i++;
       }
@@ -335,7 +335,7 @@ V8_WARN_UNUSED_RESULT static Tagged<Object> ConvertCase(
     Handle<String> s, Isolate* isolate,
     unibrow::Mapping<Converter, 128>* mapping) {
   s = String::Flatten(isolate, s);
-  int length = s->length();
+  unsigned length = s->length();
   // Assume that the string is not empty; we need this assumption later
   if (length == 0) return *s;
 
@@ -353,10 +353,12 @@ V8_WARN_UNUSED_RESULT static Tagged<Object> ConvertCase(
     String::FlatContent flat_content = s->GetFlatContent(no_gc);
     DCHECK(flat_content.IsFlat());
     bool has_changed_character = false;
-    int index_to_first_unprocessed = FastAsciiConvert<Converter::kIsToLower>(
-        reinterpret_cast<char*>(result->GetChars(no_gc)),
-        reinterpret_cast<const char*>(flat_content.ToOneByteVector().begin()),
-        length, &has_changed_character);
+    unsigned index_to_first_unprocessed =
+        FastAsciiConvert<Converter::kIsToLower>(
+            reinterpret_cast<char*>(result->GetChars(no_gc)),
+            reinterpret_cast<const char*>(
+                flat_content.ToOneByteVector().begin()),
+            length, &has_changed_character);
     // If not ASCII, we discard the result and take the 2 byte path.
     if (index_to_first_unprocessed == length)
       return has_changed_character ? *result : *s;

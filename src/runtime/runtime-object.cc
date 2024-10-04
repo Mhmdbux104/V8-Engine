@@ -705,7 +705,7 @@ RUNTIME_FUNCTION(Runtime_GetProperty) {
     // Fast case for string indexing using [] with a smi index.
     Handle<String> str = Cast<String>(lookup_start_obj);
     int smi_index = Cast<Smi>(*key_obj).value();
-    if (smi_index >= 0 && smi_index < str->length()) {
+    if (smi_index >= 0 && smi_index < str->signed_length()) {
       Factory* factory = isolate->factory();
       return *factory->LookupSingleCharacterStringFromCode(
           String::Flatten(isolate, str)->Get(smi_index));
