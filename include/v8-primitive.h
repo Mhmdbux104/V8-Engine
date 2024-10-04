@@ -247,6 +247,8 @@ class V8_EXPORT String : public Name {
    protected:
     ExternalStringResourceBase() = default;
 
+    virtual void Transfer(Isolate* isolate_before, Isolate* isolate_after) {}
+
     /**
      * Internally V8 will call this Dispose method when the external string
      * resource is no longer needed. The default implementation will use the
