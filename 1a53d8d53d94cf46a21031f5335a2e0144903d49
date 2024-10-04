@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b7d50c6_823c9e70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-04T19:57:33Z",
+      "side": 1,
+      "message": "PTAL. PS2..3 skips the test in official builds. I also added a respective CQ bot.",
+      "revId": "1a53d8d53d94cf46a21031f5335a2e0144903d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
