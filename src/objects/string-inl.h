@@ -1184,6 +1184,7 @@ void ExternalString::DisposeResource(Isolate* isolate) {
 
   // Dispose of the C++ object if it has not already been disposed.
   if (resource != nullptr) {
+    resource->Clear(isolate);
     resource->Dispose();
     resource_.store(isolate, kNullAddress);
   }

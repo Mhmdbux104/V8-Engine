@@ -255,6 +255,8 @@ class V8_EXPORT String : public Name {
      */
     virtual void Dispose() { delete this; }
 
+    virtual void Clear(Isolate* isolate) {}
+
     /**
      * For a non-cacheable string, the value returned by
      * |ExternalStringResource::data()| has to be stable between |Lock()| and
