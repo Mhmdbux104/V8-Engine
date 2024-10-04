@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca090bf_b3b44266",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-04T12:01:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b350698_79e427ba",
+      "range": {
+        "startLine": 21,
+        "startChar": 30,
+        "endLine": 22,
+        "endChar": 55
+      },
+      "revId": "4018f7327de30c68bdcdab7dd665e8ed77d7cb87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "514e8e1f_32c53ec3",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-09-26T13:25:56Z",
       "side": 1,
       "message": "This restriction is outdated (as of this CL).",
+      "range": {
+        "startLine": 225,
+        "startChar": 42,
+        "endLine": 225,
+        "endChar": 61
+      },
+      "revId": "4018f7327de30c68bdcdab7dd665e8ed77d7cb87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cd7a958_1b19bc3e",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-04T12:01:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "514e8e1f_32c53ec3",
       "range": {
         "startLine": 225,
         "startChar": 42,
