@@ -16,6 +16,29 @@
       "message": "Jakob, PTAL at the files that you own. I\u0027ll add reviewers for the rest later.\nCC Eric, this finally fixes the stack trace test, please double check that the new test expectation looks good.",
       "revId": "dd66cb7ffa19d4665a3887a47b43ba50c0e67c01",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "978725ca_02e60f45",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-10-04T13:33:49Z",
+      "side": 1,
+      "message": "I forgot to add a comment here, will do that in the next patch.\nThe reason for this new guard is that the `StackHandlerIterator` compares raw frame addresses and expects the FPs to have strictly increasing values, which breaks with multiple stacks.\nI could only find uses of `StackHandler` in these three frame types.",
+      "range": {
+        "startLine": 211,
+        "startChar": 0,
+        "endLine": 216,
+        "endChar": 0
+      },
+      "revId": "dd66cb7ffa19d4665a3887a47b43ba50c0e67c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
