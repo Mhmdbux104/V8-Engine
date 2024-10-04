@@ -546,17 +546,17 @@ char* ToStringFormatter::ProcessLevel(RecursionLevel* level, Digits chunk,
 
 }  // namespace
 
-void ProcessorImpl::ToString(char* out, int* out_length, Digits X, int radix,
-                             bool sign) {
+void ProcessorImpl::ToString(char* out, unsigned* out_length, Digits X,
+                             int radix, bool sign) {
   const bool use_fast_algorithm = X.len() >= kToStringFastThreshold;
   ToStringImpl(out, out_length, X, radix, sign, use_fast_algorithm);
 }
 
 // Factored out so that tests can call it.
-void ProcessorImpl::ToStringImpl(char* out, int* out_length, Digits X,
+void ProcessorImpl::ToStringImpl(char* out, unsigned* out_length, Digits X,
                                  int radix, bool sign, bool fast) {
 #if DEBUG
-  for (int i = 0; i < *out_length; i++) out[i] = kStringZapValue;
+  for (unsigned i = 0; i < *out_length; i++) out[i] = kStringZapValue;
 #endif
   ToStringFormatter formatter(X, radix, sign, out, *out_length, this);
   if (IsPowerOfTwo(radix)) {
@@ -578,7 +578,7 @@ void ProcessorImpl::ToStringImpl(char* out, int* out_length, Digits X,
   memset(out + *out_length, 0, excess);
 }
 
-Status Processor::ToString(char* out, int* out_length, Digits X, int radix,
+Status Processor::ToString(char* out, unsigned* out_length, Digits X, int radix,
                            bool sign) {
   ProcessorImpl* impl = static_cast<ProcessorImpl*>(this);
   impl->ToString(out, out_length, X, radix, sign);
