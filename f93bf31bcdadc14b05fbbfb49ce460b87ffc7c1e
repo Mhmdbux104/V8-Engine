@@ -56,6 +56,30 @@
       },
       "revId": "f93bf31bcdadc14b05fbbfb49ce460b87ffc7c1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c92f9279_3eec936a",
+        "filename": "src/sandbox/js-dispatch-table-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-10-04T09:02:52Z",
+      "side": 1,
+      "message": "Actually that would still be fine, as long as thread 1 triggers the write barrier. but what I realized is that thread 2 could finish marking before thread 1 runs the write barrier. so yeah, eagerly marking on update seems to be the only way, which also seems like a not so ideal idea.",
+      "parentUuid": "f40055e7_2692398c",
+      "range": {
+        "startLine": 147,
+        "startChar": 0,
+        "endLine": 147,
+        "endChar": 66
+      },
+      "revId": "f93bf31bcdadc14b05fbbfb49ce460b87ffc7c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
