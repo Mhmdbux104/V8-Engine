@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ff23a8f_790ff171",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-10-04T14:37:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03788225_b6df94e9",
+      "range": {
+        "startLine": 137,
+        "startChar": 6,
+        "endLine": 137,
+        "endChar": 7
+      },
+      "revId": "dd66cb7ffa19d4665a3887a47b43ba50c0e67c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce3e8c9f_37444393",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-10-04T14:18:04Z",
       "side": 1,
       "message": "This should probably be `t`, no? Passing it in and then ignoring it seems suboptimal.",
+      "range": {
+        "startLine": 176,
+        "startChar": 8,
+        "endLine": 176,
+        "endChar": 35
+      },
+      "revId": "dd66cb7ffa19d4665a3887a47b43ba50c0e67c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61958299_a0eb50d6",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-10-04T14:37:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce3e8c9f_37444393",
       "range": {
         "startLine": 176,
         "startChar": 8,
@@ -141,6 +189,30 @@
       "writtenOn": "2024-10-04T14:18:04Z",
       "side": 1,
       "message": "I\u0027m confused. Doesn\u0027t `NoHandles` mean it is *not* handlified?\n\nFrom the code below, I\u0027m guessing this should read \"...and the {continuation_} object is stored unhandlified\"; is that what you meant?",
+      "range": {
+        "startLine": 1684,
+        "startChar": 11,
+        "endLine": 1684,
+        "endChar": 27
+      },
+      "revId": "dd66cb7ffa19d4665a3887a47b43ba50c0e67c01",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9eed2d8d_66996181",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1684,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-10-04T14:37:00Z",
+      "side": 1,
+      "message": "Indeed, thanks! This is a leftover from a previous iteration where handles were opt-in instead of opt-out. Opt-out is much better in retrospect, it is safer and we get explicit errors if it is used incorrectly.",
+      "parentUuid": "434cb4c0_b4dbda8b",
       "range": {
         "startLine": 1684,
         "startChar": 11,
