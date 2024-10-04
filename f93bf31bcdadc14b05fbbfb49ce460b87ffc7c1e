@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "f93bf31bcdadc14b05fbbfb49ce460b87ffc7c1e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acb978fc_cd887403",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-10-04T08:48:37Z",
+      "side": 1,
+      "message": "Hmm, actually thinking a bit more about this, I am not sure anymore if this is correct. I think this is what can happen:\n\n    Main                              GC\n                    \n                                      chunk.is_marking \u003d true\n                                      [JDT::Mark] read old_value\n    [JSFun::set_code] JDT::SetCode\n                                      [JDT::Mark] CAS -\u003e fails\n                                      chunk.is_marking \u003d false\n    [JSFun::set_code] JDH_W_BARRIER\n\n\nI.e., write barrier can be skipped if the marker finishes marking the chunk between the main thread updating the code and checking the write barrier.",
+      "revId": "f93bf31bcdadc14b05fbbfb49ce460b87ffc7c1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
