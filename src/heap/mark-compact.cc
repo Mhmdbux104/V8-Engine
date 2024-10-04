@@ -3038,7 +3038,7 @@ void MarkCompactCollector::ClearNonLiveReferences() {
                           code->kind() == CodeKind::MAGLEV ||
                           code->kind() == CodeKind::TURBOFAN);
                    entry.SetCodeAndEntrypointPointer(
-                       compile_lazy.address(),
+                       {}, compile_lazy.ptr(),
                        compile_lazy->instruction_start());
                  }
                });
@@ -5709,7 +5709,7 @@ void MarkCompactCollector::UpdatePointersInPointerTables() {
         bool instruction_stream_was_relocated =
             code->instruction_start() != entrypoint_address;
         if (code_object_was_relocated || instruction_stream_was_relocated) {
-          jdt->SetCode(handle, code);
+          jdt->SetCode({}, handle, code);
         }
       });
 #endif  // V8_ENABLE_LEAPTIERING

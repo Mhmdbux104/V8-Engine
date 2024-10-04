@@ -42,7 +42,8 @@ struct JSDispatchEntry {
   inline Tagged<Code> GetCode() const;
   inline uint16_t GetParameterCount() const;
 
-  inline void SetCodeAndEntrypointPointer(Address new_object,
+  inline void SetCodeAndEntrypointPointer(Tagged<HeapObject> host,
+                                          Address new_object,
                                           Address new_entrypoint);
 
   // Make this entry a freelist entry, containing the index of the next entry
@@ -164,7 +165,8 @@ class V8_EXPORT_PRIVATE JSDispatchTable
   // Updates the entry referenced by the given handle to the given Code and its
   // entrypoint. The code must be compatible with the specified entry. In
   // particular, the two must use the same parameter count.
-  inline void SetCode(JSDispatchHandle handle, Tagged<Code> new_code);
+  inline void SetCode(Tagged<HeapObject> host, JSDispatchHandle handle,
+                      Tagged<Code> new_code);
 
   // Allocates a new entry in the table and initialize it.
   //
