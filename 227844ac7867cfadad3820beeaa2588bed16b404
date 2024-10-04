@@ -156,6 +156,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5d2f4a5_4c6b8e39",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1328910
+      },
+      "writtenOn": "2024-10-04T21:21:26Z",
+      "side": 1,
+      "message": "I pulled it into my CL and tested locally and didn\u0027t see the additional logging, but maybe I misconfigured. I sent an email with my latest batch of findings.",
+      "parentUuid": "d293012b_9b8b33df",
+      "range": {
+        "startLine": 90,
+        "startChar": 6,
+        "endLine": 90,
+        "endChar": 23
+      },
+      "revId": "227844ac7867cfadad3820beeaa2588bed16b404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c77671d_49584e85",
         "filename": "src/heap/cppgc/marking-verifier.cc",
         "patchSetId": 2
