@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce567a9_93f7f23e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-10-04T11:09:33Z",
+      "side": 1,
+      "message": "thanks!\n\nishell@, you\u0027re an OWNER, ptal. I somehow convinced jkummerow@ to do the actual review.",
+      "revId": "ea578451e64911b3c5c9d560fd77fe6d9968ec12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
