@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be78e15c_d8cd466a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-07T07:41:17Z",
+      "side": 1,
+      "message": "Merging fix to 12.9. PTAL!",
+      "revId": "3e8e43a4b7ae4a072604c43d2463d345cb63278b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
