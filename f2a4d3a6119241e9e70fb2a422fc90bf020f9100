@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1ca9aaa_5a2d7dcb",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5916,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-10-07T16:00:40Z",
+      "side": 1,
+      "message": "Issue #2: this should be a Smi containing number of arguments + receiver + BuiltinArguments::kNumExtraArgs. See `BuiltinExitFrame::ComputeParametersCount()`.",
+      "revId": "f2a4d3a6119241e9e70fb2a422fc90bf020f9100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

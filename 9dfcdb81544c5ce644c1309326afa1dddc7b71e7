@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cb39d27_1686698a",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1199,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-10-07T16:00:40Z",
+      "side": 0,
+      "message": "Issue #1: The value returned was off by one, it should be just the number of arguments and should not include receiver.",
+      "range": {
+        "startLine": 1199,
+        "startChar": 37,
+        "endLine": 1199,
+        "endChar": 38
+      },
+      "revId": "9dfcdb81544c5ce644c1309326afa1dddc7b71e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
