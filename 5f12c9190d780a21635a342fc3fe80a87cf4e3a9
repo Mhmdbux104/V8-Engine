@@ -205,6 +205,30 @@
       },
       "revId": "5f12c9190d780a21635a342fc3fe80a87cf4e3a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbbddd1d_c1bf4fba",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-07T14:44:24Z",
+      "side": 1,
+      "message": "Ah now I understand. Thanks for updating the CL description, that helped a lot.",
+      "parentUuid": "7a80cfa1_f3dc2e36",
+      "range": {
+        "startLine": 435,
+        "startChar": 4,
+        "endLine": 435,
+        "endChar": 12
+      },
+      "revId": "5f12c9190d780a21635a342fc3fe80a87cf4e3a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
