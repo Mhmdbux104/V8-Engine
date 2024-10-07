@@ -52,6 +52,24 @@
       "parentUuid": "31c57d05_d8a3637a",
       "revId": "2436588dea2227e0223c43cb7bde3ebd55bf9fe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6629c00_a16db7ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-10-07T08:46:33Z",
+      "side": 1,
+      "message": "\u003e We should always dispatch to a write barrier. When the callsite intends to skip it should pass\n\nBut this is exactly what happened here.. `set_dispatch_handle` takes the `mode` argument, which is set to `SKIP_WRITE_BARRIER` for young allocation.",
+      "parentUuid": "93e5d3c1_5b4e13db",
+      "revId": "2436588dea2227e0223c43cb7bde3ebd55bf9fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
