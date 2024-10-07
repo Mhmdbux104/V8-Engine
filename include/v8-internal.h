@@ -1637,6 +1637,15 @@ class ValueHelper final {
     return reinterpret_cast<Address>(value) == kEmpty;
   }
 
+  // TODO(42203211): This is required because of a change in clang introduced in
+  // https://github.com/llvm/llvm-project/commit/6afe56732a172d3f2cbd0330b1fcb34bbfd002a9
+  // which breaks the general version of the template. It will be removed, when
+  // the issue is resolved.
+  template <template <typename T> typename H, typename T>
+  V8_INLINE static T* HandleAsValue(const H<T>& handle) {
+    return handle.template value<T>();
+  }
+
   // Returns a handle's "value" for all kinds of abstract handles. For Local,
   // it is equivalent to `*handle`. The variadic parameters support handle
   // types with extra type parameters, like `Persistent<T, M>`.
