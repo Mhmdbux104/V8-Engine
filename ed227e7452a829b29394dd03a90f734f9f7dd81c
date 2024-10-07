@@ -16,6 +16,23 @@
       "message": "Samuel, PTAL @ all\nNico, PTAL @ compiler\nOli, PTAL @ maglev\nClemens, PTAL @ wasm",
       "revId": "ed227e7452a829b29394dd03a90f734f9f7dd81c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16828fad_f7c7d3de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-07T14:11:46Z",
+      "side": 1,
+      "message": "wasm LGTM.",
+      "revId": "ed227e7452a829b29394dd03a90f734f9f7dd81c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
