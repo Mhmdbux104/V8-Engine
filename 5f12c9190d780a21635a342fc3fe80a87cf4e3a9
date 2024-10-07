@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ab2bf47_5fb2e6f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-07T07:49:49Z",
+      "side": 1,
+      "message": "Patrick implemented the shared external string support. Could you PTAL as well?",
+      "revId": "5f12c9190d780a21635a342fc3fe80a87cf4e3a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b65cab6_8b432a09",
