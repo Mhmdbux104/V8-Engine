@@ -16,6 +16,24 @@
       "message": "It seems that the other compilers, except clang, don\u0027t like the addition of the new template. It is indeed ambiguous, as for zero template arguments both can be used.",
       "revId": "d4bff9c6a16b2d51ea9b5e5c935836a7465c76f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080f4651_1e4d54f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1403119
+      },
+      "writtenOn": "2024-10-07T17:42:42Z",
+      "side": 1,
+      "message": "The author is looking at this: https://github.com/llvm/llvm-project/pull/96023#issuecomment-2396652742. I think we should abandon this one.",
+      "parentUuid": "a3cb2683_17d9bbc5",
+      "revId": "d4bff9c6a16b2d51ea9b5e5c935836a7465c76f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
