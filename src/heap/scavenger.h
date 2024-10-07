@@ -247,7 +247,7 @@ class RootScavengeVisitor final : public RootVisitor {
 
 class ScavengerCollector {
  public:
-  static const int kMaxScavengerTasks = 8;
+  static constexpr size_t kMaxScavengerTasks = 8;
   static const int kMainThreadId = 0;
 
   explicit ScavengerCollector(Heap* heap);
@@ -265,7 +265,7 @@ class ScavengerCollector {
             const Scavenger::PromotionList& promotion_list);
 
     void Run(JobDelegate* delegate) override;
-    size_t GetMaxConcurrency(size_t worker_count) const override;
+    size_t GetMaxConcurrency(size_t current_worker_count) const override;
 
     uint64_t trace_id() const { return trace_id_; }
 
@@ -290,7 +290,7 @@ class ScavengerCollector {
   void MergeSurvivingNewLargeObjects(
       const SurvivingNewLargeObjectsMap& objects);
 
-  int NumberOfScavengeTasks();
+  size_t NumberOfScavengeTasks(size_t old_to_new_chunks);
 
   void ProcessWeakReferences(
       EphemeronRememberedSet::TableList* ephemeron_table_list);
