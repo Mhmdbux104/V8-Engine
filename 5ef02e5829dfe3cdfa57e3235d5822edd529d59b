@@ -16,6 +16,52 @@
       "message": "Hi Camillo, would you please review this change? Thanks!",
       "revId": "5ef02e5829dfe3cdfa57e3235d5822edd529d59b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e575e857_8c7f3129",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3258,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-07T18:21:13Z",
+      "side": 1,
+      "message": "```suggestion\n  if (AllocationTracker* tracker \u003d snapshot_-\u003eprofiler()-\u003eallocation_tracker()) {\n```",
+      "range": {
+        "startLine": 3257,
+        "startChar": 0,
+        "endLine": 3258,
+        "endChar": 16
+      },
+      "revId": "5ef02e5829dfe3cdfa57e3235d5822edd529d59b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f87a939_c19711d9",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3530,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-07T18:21:13Z",
+      "side": 1,
+      "message": "not used anymore",
+      "range": {
+        "startLine": 3530,
+        "startChar": 0,
+        "endLine": 3530,
+        "endChar": 13
+      },
+      "revId": "5ef02e5829dfe3cdfa57e3235d5822edd529d59b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
