@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "38328ff0e0e0dfab73232480e141695b93b3e54c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b0f77fb_30af4da6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-07T08:48:20Z",
+      "side": 1,
+      "message": "Nico, can you take over for Darius?",
+      "revId": "38328ff0e0e0dfab73232480e141695b93b3e54c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
