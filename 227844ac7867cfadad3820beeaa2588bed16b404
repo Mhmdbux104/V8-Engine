@@ -180,6 +180,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c58d58a_12271f47",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-07T08:32:46Z",
+      "side": 1,
+      "message": "\u003e Why wouldn\u0027t we print all pages where live bytes are off?\n\u003e \n\u003e If live bytes on the page are off we don\u0027t know which object is the culprit. How can we only print a single object?\n\nWhat I was saying if that if there\u0027s only a single page that\u0027s off, and that page happens to contain a single object, that would be the ideal situation.\nOn the other hand, if there are 100s of pages that are off, each containing 100s of objects, then the output may become unmanageable and result in more noise than value.\nIn practice we likely land somewhere in the middle. We don\u0027t know how much output we\u0027ll actually get on average and whether it will be too much to handle or not.",
+      "parentUuid": "b5d2f4a5_4c6b8e39",
+      "range": {
+        "startLine": 90,
+        "startChar": 6,
+        "endLine": 90,
+        "endChar": 23
+      },
+      "revId": "227844ac7867cfadad3820beeaa2588bed16b404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c77671d_49584e85",
         "filename": "src/heap/cppgc/marking-verifier.cc",
         "patchSetId": 2
