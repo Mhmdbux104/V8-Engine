@@ -16,6 +16,23 @@
       "message": "Thanks for the review! Comments addressed, need a fresh LGTM due to touching another file (the test).",
       "revId": "ee4b3ad622ca330460ed9b0594c022c910d01f97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5182a8a8_60fe5c00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-07T17:14:08Z",
+      "side": 1,
+      "message": "Thanks, LGTM!",
+      "revId": "ee4b3ad622ca330460ed9b0594c022c910d01f97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
