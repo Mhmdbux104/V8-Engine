@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe452007_c476be21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-07T08:01:33Z",
+      "side": 1,
+      "message": "Why do we have paths that do not emit a write barrier? Can we bottleneck things properly to avoid this in future?",
+      "revId": "2436588dea2227e0223c43cb7bde3ebd55bf9fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
