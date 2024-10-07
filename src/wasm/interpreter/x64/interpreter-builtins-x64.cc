@@ -1354,7 +1354,7 @@ void Builtins::Generate_GenericWasmToJSInterpreterWrapper(
 
   // We are calling Call_ReceiverIsAny which can call
   // AdaptorWithBuiltinExitFrame, which adds
-  // BuiltinExitFrameConstants::kNumExtraArgsWithoutReceiver additional tagged
+  // BuiltinExitFrameConstants::kNumExtraArgs additional tagged
   // arguments to the stack. We must also scan these additional args in case of
   // GC. We store the current stack pointer to be able to detect when this
   // happens.
