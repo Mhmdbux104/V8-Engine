@@ -16,6 +16,24 @@
       "message": "Why do we have paths that do not emit a write barrier? Can we bottleneck things properly to avoid this in future?",
       "revId": "2436588dea2227e0223c43cb7bde3ebd55bf9fe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31c57d05_d8a3637a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-10-07T08:18:10Z",
+      "side": 1,
+      "message": "The culprit is here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/factory.cc;l\u003d4753?q\u003dfactory.cc\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2F\n\nThe WB is skipped because the JSFunction is young allocated.\n\nHowever this store can kill the markbit of a dispatch entry that is shared with another JSFunction which is being marked.",
+      "parentUuid": "fe452007_c476be21",
+      "revId": "2436588dea2227e0223c43cb7bde3ebd55bf9fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
