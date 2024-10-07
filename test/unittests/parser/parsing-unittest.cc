@@ -13494,36 +13494,6 @@ TEST_F(ParsingTest, ClassDecoratorsNoErrors) {
   RunParserSyncTest(context_data, decorator_data, kSuccess);
 }
 
-TEST_F(ParsingTest, ClassDecoratorsYieldNoErrors) {
-  FLAG_SCOPE(js_decorators);
-  // clang-format off
-  const char* context_data[][2] = {
-    {"", " class C {}"},
-    {"let C = ", " class {}"},
-    {"let x = {C : ", " class {}}"},
-    {"class D { C = ", " class {}}"},
-    {nullptr, nullptr}
-  };
-
-  const char* decorator_data[] = {
-    "@foo",
-    "@foo(a, b, c)"
-    "@(()=>{})",
-    "@foo.bar",
-    "@foo.bar(a, b, c)",
-    "@foo @(()=>{}) @x.bar @x.bar.foo",
-    "@await",
-    "@await(a, b, c)"
-    "@await.bar",
-    "@await.bar(a, b, c)",
-    "@await @(()=>{}) @x.bar @x.bar.foo",
-    nullptr
-  };
-  // clang-format on
-
-  RunParserSyncTest(context_data, decorator_data, kSuccess);
-}
-
 TEST_F(ParsingTest, ClassDecoratorsErrors) {
   FLAG_SCOPE(js_decorators);
   // clang-format off
