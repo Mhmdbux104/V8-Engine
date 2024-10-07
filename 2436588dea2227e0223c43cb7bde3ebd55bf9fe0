@@ -34,6 +34,24 @@
       "parentUuid": "fe452007_c476be21",
       "revId": "2436588dea2227e0223c43cb7bde3ebd55bf9fe0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93e5d3c1_5b4e13db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-07T08:29:18Z",
+      "side": 1,
+      "message": "We have been through this journey with other kinds of objects where for many years we have had similar issues. We were always running after \"barrier was skipped because of X\" crashers. \n\nWe should always dispatch to a write barrier. When the callsite intends to skip it should pass `WriteBarrierMode::SKIP_WRITE_BARRIER`. This allows us to incrementally harden verification and find such problems.\n\n(For this particular issue we likely would have not had strong enough verification but at least there\u0027s a good path forward from there.)",
+      "parentUuid": "31c57d05_d8a3637a",
+      "revId": "2436588dea2227e0223c43cb7bde3ebd55bf9fe0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
