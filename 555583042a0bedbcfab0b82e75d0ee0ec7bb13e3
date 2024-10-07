@@ -105,6 +105,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4692e6c2_be2943d2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002927
+      },
+      "writtenOn": "2024-10-07T12:00:43Z",
+      "side": 1,
+      "message": "Upstream has confirmed (https://github.com/llvm/llvm-project/pull/96023#issuecomment-2396626811) this code is supposed to work, so we\u0027ll work with them to get a fix or revert as soon as possible.\n\nSorry for the noise.",
+      "revId": "555583042a0bedbcfab0b82e75d0ee0ec7bb13e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c057973_d870ebdc",
