@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b44ca3d_90d17be8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-10-07T16:04:12Z",
+      "side": 1,
+      "message": "thanks for the explanation. maglev lgtm",
+      "revId": "f2a4d3a6119241e9e70fb2a422fc90bf020f9100",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1ca9aaa_5a2d7dcb",
