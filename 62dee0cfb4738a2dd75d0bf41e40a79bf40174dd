@@ -16,6 +16,41 @@
       "message": "PTAL, I\u0027m not sure why this was missing.",
       "revId": "62dee0cfb4738a2dd75d0bf41e40a79bf40174dd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6a42aa8_3da30e6f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-07T08:36:23Z",
+      "side": 1,
+      "message": "Yeah, weird. It was this way since the beginning: https://crrev.com/c/4953361",
+      "parentUuid": "ef62e781_c2f7c393",
+      "revId": "62dee0cfb4738a2dd75d0bf41e40a79bf40174dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ff9fc09_9f7590bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-07T08:36:23Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "62dee0cfb4738a2dd75d0bf41e40a79bf40174dd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
