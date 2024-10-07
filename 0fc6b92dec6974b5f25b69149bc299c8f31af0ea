@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "556ea395_ba03ce66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-07T12:59:33Z",
+      "side": 1,
+      "message": "PTAL. This is adding a lot more infrastructure (various constructors etc) than it uses, because I took those class definitions from the larger experimental patch: we will need that functionality in upcoming CLs.",
+      "revId": "0fc6b92dec6974b5f25b69149bc299c8f31af0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
