@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83f37748_db943378",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-07T19:25:00Z",
+      "side": 1,
+      "message": "The next step, PTAL.\n\nThe selection of what went into this CL is pretty arbitrary: I created most of it by going through `wasm-module.h` looking for things one could describe as \"producers\" of type indices. I updated some local types at their usage sites where doing so made sense (had zero or very few knock-on effects, or even simplified things). I tried to avoid writing temporary code; in particular I only added uses of `.index` where I expect that they\u0027ll need to stay when we drop the implicit conversions. And I stopped when I thought that the CL probably shouldn\u0027t get any bigger :-)",
+      "revId": "1df1489d85a863462fdff29dababd7ea93c6c84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
