@@ -16,6 +16,23 @@
       "message": "nikolaos: Please take a look.\n\nThere\u0027s ongoing discussion about whether Clang is right to reject this or not: https://github.com/llvm/llvm-project/pull/96023#issuecomment-2393228464\n\nBut if possible, we\u0027d like to land this in the meantime to unblock the compiler release. If Clang reverts its behaviour, we can back this out.\n\n(I tried to edit the CL description, but don\u0027t have permission. Perhaps you can help tweak it?)",
       "revId": "555583042a0bedbcfab0b82e75d0ee0ec7bb13e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c057973_d870ebdc",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1642,
+      "author": {
+        "id": 1002927
+      },
+      "writtenOn": "2024-10-07T08:58:12Z",
+      "side": 1,
+      "message": "We should probably drop the `typename... Ms` here too (though it builds either way)",
+      "revId": "555583042a0bedbcfab0b82e75d0ee0ec7bb13e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
