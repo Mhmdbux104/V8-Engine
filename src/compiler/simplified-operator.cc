@@ -1541,45 +1541,45 @@ const Operator* SimplifiedOperatorBuilder::RttCanon(int index) {
 
 // Note: The following two operators have a control input solely to find the
 // typing context from the control path in wasm-gc-operator-reducer.
-struct IsNullOperator final : public Operator1<wasm::ValueType> {
-  explicit IsNullOperator(wasm::ValueType type)
+struct IsNullOperator final : public Operator1<wasm::ValueTypeImpl> {
+  explicit IsNullOperator(wasm::ValueTypeImpl type)
       : Operator1(IrOpcode::kIsNull, Operator::kPure, "IsNull", 1, 0, 1, 1, 0,
                   0, type) {}
 };
 
-struct IsNotNullOperator final : public Operator1<wasm::ValueType> {
-  explicit IsNotNullOperator(wasm::ValueType type)
+struct IsNotNullOperator final : public Operator1<wasm::ValueTypeImpl> {
+  explicit IsNotNullOperator(wasm::ValueTypeImpl type)
       : Operator1(IrOpcode::kIsNotNull, Operator::kPure, "IsNotNull", 1, 0, 1,
                   1, 0, 0, type) {}
 };
 
-struct NullOperator final : public Operator1<wasm::ValueType> {
-  explicit NullOperator(wasm::ValueType type)
+struct NullOperator final : public Operator1<wasm::ValueTypeImpl> {
+  explicit NullOperator(wasm::ValueTypeImpl type)
       : Operator1(IrOpcode::kNull, Operator::kPure, "Null", 0, 0, 0, 1, 0, 0,
                   type) {}
 };
 
 struct AssertNotNullOperator final : public Operator1<AssertNotNullParameters> {
-  explicit AssertNotNullOperator(wasm::ValueType type, TrapId trap_id)
+  explicit AssertNotNullOperator(wasm::ValueTypeImpl type, TrapId trap_id)
       : Operator1(
             IrOpcode::kAssertNotNull,
             Operator::kNoWrite | Operator::kNoThrow | Operator::kIdempotent,
             "AssertNotNull", 1, 1, 1, 1, 1, 1, {type, trap_id}) {}
 };
 
-const Operator* SimplifiedOperatorBuilder::Null(wasm::ValueType type) {
+const Operator* SimplifiedOperatorBuilder::Null(wasm::ValueTypeImpl type) {
   return zone()->New<NullOperator>(type);
 }
 
-const Operator* SimplifiedOperatorBuilder::AssertNotNull(wasm::ValueType type,
-                                                         TrapId trap_id) {
+const Operator* SimplifiedOperatorBuilder::AssertNotNull(
+    wasm::ValueTypeImpl type, TrapId trap_id) {
   return zone()->New<AssertNotNullOperator>(type, trap_id);
 }
 
-const Operator* SimplifiedOperatorBuilder::IsNull(wasm::ValueType type) {
+const Operator* SimplifiedOperatorBuilder::IsNull(wasm::ValueTypeImpl type) {
   return zone()->New<IsNullOperator>(type);
 }
-const Operator* SimplifiedOperatorBuilder::IsNotNull(wasm::ValueType type) {
+const Operator* SimplifiedOperatorBuilder::IsNotNull(wasm::ValueTypeImpl type) {
   return zone()->New<IsNotNullOperator>(type);
 }
 

@@ -273,13 +273,13 @@ class WasmGraphAssembler : public GraphAssembler {
   Node* WasmTypeCast(Node* object, Node* rtt, WasmTypeCheckConfig config);
   Node* WasmTypeCastAbstract(Node* object, WasmTypeCheckConfig config);
 
-  Node* Null(wasm::ValueType type);
+  Node* Null(wasm::ValueTypeImpl type);
 
-  Node* IsNull(Node* object, wasm::ValueType type);
+  Node* IsNull(Node* object, wasm::ValueTypeImpl type);
 
-  Node* IsNotNull(Node* object, wasm::ValueType type);
+  Node* IsNotNull(Node* object, wasm::ValueTypeImpl type);
 
-  Node* AssertNotNull(Node* object, wasm::ValueType type, TrapId trap_id);
+  Node* AssertNotNull(Node* object, wasm::ValueTypeImpl type, TrapId trap_id);
 
   Node* WasmAnyConvertExtern(Node* object);
 

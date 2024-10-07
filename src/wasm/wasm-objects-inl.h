@@ -384,9 +384,10 @@ inline WasmCodePointer WasmDispatchTable::target(int index) const {
   return ReadField<WasmCodePointer>(OffsetOf(index) + kTargetBias);
 }
 
-inline int WasmDispatchTable::sig(int index) const {
+inline wasm::CanonicalTypeIndex WasmDispatchTable::sig(int index) const {
   DCHECK_LT(index, length());
-  return ReadField<int>(OffsetOf(index) + kSigBias);
+  return wasm::CanonicalTypeIndex{
+      ReadField<uint32_t>(OffsetOf(index) + kSigBias)};
 }
 
 #if V8_ENABLE_DRUMBRAKE
@@ -448,7 +449,7 @@ PROTECTED_POINTER_ACCESSORS(WasmExportedFunctionData, instance_data,
 CODE_POINTER_ACCESSORS(WasmExportedFunctionData, c_wrapper_code,
                        kCWrapperCodeOffset)
 
-PRIMITIVE_ACCESSORS(WasmExportedFunctionData, sig, const wasm::FunctionSig*,
+PRIMITIVE_ACCESSORS(WasmExportedFunctionData, sig, const wasm::CanonicalSig*,
                     kSigOffset)
 
 // WasmJSFunction

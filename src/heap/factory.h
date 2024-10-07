@@ -97,7 +97,10 @@ enum class OnResume : int;
 enum Suspend : int;
 enum Promise : int;
 class ValueType;
-using FunctionSig = Signature<ValueType>;
+class CanonicalTypeIndex;
+class ModuleRelativeTypeIndex;
+class CanonicalValueType;
+using CanonicalSig = Signature<CanonicalValueType>;
 class StackMemory;
 }  // namespace wasm
 #endif
@@ -720,7 +723,8 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   Handle<WasmDispatchTable> NewWasmDispatchTable(int length);
   Handle<WasmTypeInfo> NewWasmTypeInfo(
       Address type_address, Handle<Map> opt_parent,
-      DirectHandle<WasmTrustedInstanceData> opt_instance, uint32_t type_index);
+      DirectHandle<WasmTrustedInstanceData> opt_instance,
+      wasm::ModuleRelativeTypeIndex type_index);
   Handle<WasmInternalFunction> NewWasmInternalFunction(
       DirectHandle<TrustedObject> ref, int function_index,
       uintptr_t signature_hash);
@@ -730,18 +734,19 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   Handle<WasmCapiFunctionData> NewWasmCapiFunctionData(
       Address call_target, DirectHandle<Foreign> embedder_data,
       DirectHandle<Code> wrapper_code, DirectHandle<Map> rtt,
-      const wasm::FunctionSig* sig, uintptr_t signature_hash);
+      const wasm::CanonicalSig* sig, uintptr_t signature_hash);
   Handle<WasmExportedFunctionData> NewWasmExportedFunctionData(
       DirectHandle<Code> export_wrapper,
       DirectHandle<WasmTrustedInstanceData> instance_data,
       DirectHandle<WasmFuncRef> func_ref,
       DirectHandle<WasmInternalFunction> internal_function,
-      const wasm::FunctionSig* sig, uint32_t canonical_type_index,
-      int wrapper_budget, wasm::Promise promise);
+      const wasm::CanonicalSig* sig,
+      wasm::CanonicalTypeIndex canonical_type_index, int wrapper_budget,
+      wasm::Promise promise);
   Handle<WasmImportData> NewWasmImportData(
       DirectHandle<HeapObject> callable, wasm::Suspend suspend,
       MaybeDirectHandle<WasmTrustedInstanceData> instance_data,
-      const wasm::FunctionSig* sig);
+      const wasm::CanonicalSig* sig);
   Handle<WasmImportData> NewWasmImportData(DirectHandle<WasmImportData> ref);
 
   Handle<WasmFastApiCallData> NewWasmFastApiCallData(
@@ -750,9 +755,10 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   // {opt_call_target} is kNullAddress for JavaScript functions, and
   // non-null for exported Wasm functions.
   Handle<WasmJSFunctionData> NewWasmJSFunctionData(
-      uint32_t canonical_sig_index, DirectHandle<JSReceiver> callable,
-      DirectHandle<Code> wrapper_code, DirectHandle<Map> rtt,
-      wasm::Suspend suspend, wasm::Promise promise, uintptr_t signature_hash);
+      wasm::CanonicalTypeIndex canonical_sig_index,
+      DirectHandle<JSReceiver> callable, DirectHandle<Code> wrapper_code,
+      DirectHandle<Map> rtt, wasm::Suspend suspend, wasm::Promise promise,
+      uintptr_t signature_hash);
   Handle<WasmResumeData> NewWasmResumeData(
       DirectHandle<WasmSuspenderObject> suspender, wasm::OnResume on_resume);
   Handle<WasmSuspenderObject> NewWasmSuspenderObject();

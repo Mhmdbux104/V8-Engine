@@ -12,6 +12,7 @@
 #include <unordered_map>
 
 #include "src/base/functional.h"
+#include "src/wasm/value-type.h"
 #include "src/wasm/wasm-module.h"
 
 namespace v8::internal::wasm {
@@ -50,8 +51,8 @@ static_assert(kInvalidCanonicalIndex > kMaxCanonicalTypes);
 //   rec. group.
 class TypeCanonicalizer {
  public:
-  static constexpr uint32_t kPredefinedArrayI8Index = 0;
-  static constexpr uint32_t kPredefinedArrayI16Index = 1;
+  static constexpr CanonicalTypeIndex kPredefinedArrayI8Index{0};
+  static constexpr CanonicalTypeIndex kPredefinedArrayI16Index{1};
   static constexpr uint32_t kNumberOfPredefinedTypes = 2;
 
   TypeCanonicalizer();
@@ -66,7 +67,7 @@ class TypeCanonicalizer {
   // {start_index}, and possibly canonicalizes it if an identical one has been
   // found. Modifies {module->isorecursive_canonical_type_ids}.
   V8_EXPORT_PRIVATE void AddRecursiveGroup(WasmModule* module, uint32_t size,
-                                           uint32_t start_index);
+                                           ModuleRelativeTypeIndex start_index);
 
   // Same as above, except it registers the last {size} types in the module.
   V8_EXPORT_PRIVATE void AddRecursiveGroup(WasmModule* module, uint32_t size);
@@ -76,27 +77,33 @@ class TypeCanonicalizer {
   V8_EXPORT_PRIVATE void AddRecursiveSingletonGroup(WasmModule* module);
 
   // Same as above, but receives an explicit start index.
-  V8_EXPORT_PRIVATE void AddRecursiveSingletonGroup(WasmModule* module,
-                                                    uint32_t start_index);
+  V8_EXPORT_PRIVATE void AddRecursiveSingletonGroup(
+      WasmModule* module, ModuleRelativeTypeIndex start_index);
 
   // Adds a module-independent signature as a recursive group, and canonicalizes
   // it if an identical is found. Returns the canonical index of the added
   // signature.
-  V8_EXPORT_PRIVATE uint32_t AddRecursiveGroup(const FunctionSig* sig);
+  V8_EXPORT_PRIVATE CanonicalTypeIndex
+  AddRecursiveGroup(const FunctionSig* sig);
+
+  // Temporary solution. "Simple" meaning: no indexed types.
+  // A long-term replacement should support recgroups; or we should store
+  // canonical signature indices elsewhere so we don't need to look them up.
+  CanonicalTypeIndex LookupCanonicalIndexForSimpleSignature(
+      const CanonicalSig* sig);
 
   // Retrieve back a function signature from a canonical index later.
-  V8_EXPORT_PRIVATE const FunctionSig* LookupFunctionSignature(
-      uint32_t canonical_index) const;
+  V8_EXPORT_PRIVATE const CanonicalSig* LookupFunctionSignature(
+      CanonicalTypeIndex canonical_index) const;
 
-  // Returns if {canonical_sub_index} is a canonical subtype of
-  // {canonical_super_index}.
-  V8_EXPORT_PRIVATE bool IsCanonicalSubtype(uint32_t canonical_sub_index,
-                                            uint32_t canonical_super_index);
+  // Returns if {sub_index} is a canonical subtype of {super_index}.
+  V8_EXPORT_PRIVATE bool IsCanonicalSubtype(CanonicalTypeIndex sub_index,
+                                            CanonicalTypeIndex super_index);
 
   // Returns if the type at {sub_index} in {sub_module} is a subtype of the
   // type at {super_index} in {super_module} after canonicalization.
-  V8_EXPORT_PRIVATE bool IsCanonicalSubtype(uint32_t sub_index,
-                                            uint32_t super_index,
+  V8_EXPORT_PRIVATE bool IsCanonicalSubtype(ModuleRelativeTypeIndex sub_index,
+                                            ModuleRelativeTypeIndex super_index,
                                             const WasmModule* sub_module,
                                             const WasmModule* super_module);
 
@@ -110,24 +117,84 @@ class TypeCanonicalizer {
 
   // Prepares wasm for the provided canonical type index. This reserves enough
   // space in the canonical rtts and the JSToWasm wrappers on the isolate roots.
-  V8_EXPORT_PRIVATE static void PrepareForCanonicalTypeId(Isolate* isolate,
-                                                          int id);
+  V8_EXPORT_PRIVATE static void PrepareForCanonicalTypeId(
+      Isolate* isolate, CanonicalTypeIndex id);
   // Reset the canonical rtts and JSToWasm wrappers on the isolate roots for
   // testing purposes (in production cases canonical type ids are never freed).
   V8_EXPORT_PRIVATE static void ClearWasmCanonicalTypesForTesting(
       Isolate* isolate);
 
-  bool IsFunctionSignature(uint32_t canonical_index) const;
+  bool IsFunctionSignature(CanonicalTypeIndex canonical_index) const;
 
 #if DEBUG
   // Check whether a function signature is canonicalized by checking whether the
   // pointer points into this class's storage.
-  V8_EXPORT_PRIVATE bool Contains(const FunctionSig* sig) const;
+  V8_EXPORT_PRIVATE bool Contains(const CanonicalSig* sig) const;
 #endif
 
  private:
+  // TODO(jkummerow): Merge into {CanonicalType} below?
+  struct CanonicalTypeDef {
+    enum Kind : int8_t { kFunction, kStruct, kArray };
+
+    constexpr CanonicalTypeDef(const CanonicalSig* sig,
+                               CanonicalTypeIndex supertype, bool is_final,
+                               bool is_shared)
+        : function_sig(sig),
+          supertype(supertype),
+          kind(kFunction),
+          is_final(is_final),
+          is_shared(is_shared) {}
+
+    constexpr CanonicalTypeDef(const CanonicalStructType* type,
+                               CanonicalTypeIndex supertype, bool is_final,
+                               bool is_shared)
+        : struct_type(type),
+          supertype(supertype),
+          kind(kStruct),
+          is_final(is_final),
+          is_shared(is_shared) {}
+
+    constexpr CanonicalTypeDef(const CanonicalArrayType* type,
+                               CanonicalTypeIndex supertype, bool is_final,
+                               bool is_shared)
+        : array_type(type),
+          supertype(supertype),
+          kind(kArray),
+          is_final(is_final),
+          is_shared(is_shared) {}
+
+    constexpr CanonicalTypeDef() = default;
+
+    bool operator==(const CanonicalTypeDef& other) const {
+      if (supertype != other.supertype) return false;
+      if (kind != other.kind) return false;
+      if (is_final != other.is_final) return false;
+      if (is_shared != other.is_shared) return false;
+      if (kind == kFunction) return *function_sig == *other.function_sig;
+      if (kind == kStruct) return *struct_type == *other.struct_type;
+      DCHECK_EQ(kArray, kind);
+      return *array_type == *other.array_type;
+    }
+
+    bool operator!=(const CanonicalTypeDef& other) const {
+      return !(*this == other);
+    }
+
+    union {
+      const CanonicalSig* function_sig = nullptr;
+      const CanonicalStructType* struct_type;
+      const CanonicalArrayType* array_type;
+    };
+    CanonicalTypeIndex supertype{kNoSuperType};
+    Kind kind = kFunction;
+    bool is_final = false;
+    bool is_shared = false;
+    uint8_t subtyping_depth = 0;
+  };
+
   struct CanonicalType {
-    TypeDefinition type_def;
+    CanonicalTypeDef type_def;
     bool is_relative_supertype;
 
     bool operator==(const CanonicalType& other) const {
@@ -140,17 +207,17 @@ class TypeCanonicalizer {
     }
 
     size_t hash_value() const {
-      uint32_t metadata = (type_def.supertype << 2) |
+      uint32_t metadata = (type_def.supertype.index << 2) |
                           (type_def.is_final ? 2 : 0) |
                           (is_relative_supertype ? 1 : 0);
       base::Hasher hasher;
       hasher.Add(metadata);
-      if (type_def.kind == TypeDefinition::kFunction) {
+      if (type_def.kind == CanonicalTypeDef::kFunction) {
         hasher.Add(*type_def.function_sig);
-      } else if (type_def.kind == TypeDefinition::kStruct) {
+      } else if (type_def.kind == CanonicalTypeDef::kStruct) {
         hasher.Add(*type_def.struct_type);
       } else {
-        DCHECK_EQ(TypeDefinition::kArray, type_def.kind);
+        DCHECK_EQ(CanonicalTypeDef::kArray, type_def.kind);
         hasher.Add(*type_def.array_type);
       }
       return hasher.hash();
@@ -194,37 +261,41 @@ class TypeCanonicalizer {
 
   void AddPredefinedArrayTypes();
 
-  int FindCanonicalGroup(const CanonicalGroup&) const;
-  int FindCanonicalGroup(const CanonicalSingletonGroup&,
-                         const FunctionSig** out_sig = nullptr) const;
+  CanonicalTypeIndex FindCanonicalGroup(const CanonicalGroup&) const;
+  CanonicalTypeIndex FindCanonicalGroup(
+      const CanonicalSingletonGroup&,
+      const CanonicalSig** out_sig = nullptr) const;
 
   // Canonicalize all types present in {type} (including supertype) according to
   // {CanonicalizeValueType}.
-  CanonicalType CanonicalizeTypeDef(const WasmModule* module,
-                                    TypeDefinition type,
-                                    uint32_t recursive_group_start);
+  CanonicalType CanonicalizeTypeDef(
+      const WasmModule* module, TypeDefinition type,
+      ModuleRelativeTypeIndex recursive_group_start);
 
   // An indexed type gets mapped to a {ValueType::CanonicalWithRelativeIndex}
   // if its index points inside the new canonical group; otherwise, the index
   // gets mapped to its canonical representative.
-  ValueType CanonicalizeValueType(const WasmModule* module, ValueType type,
-                                  uint32_t recursive_group_start) const;
+  CanonicalValueType CanonicalizeValueType(
+      const WasmModule* module, ValueType type,
+      ModuleRelativeTypeIndex recursive_group_start) const;
 
-  uint32_t AddRecursiveGroup(CanonicalType type);
+  CanonicalTypeIndex AddRecursiveGroup(CanonicalType type);
 
   void CheckMaxCanonicalIndex() const;
 
-  std::vector<uint32_t> canonical_supertypes_;
+  std::vector<CanonicalTypeIndex> canonical_supertypes_;
   // Maps groups of size >=2 to the canonical id of the first type.
-  std::unordered_map<CanonicalGroup, uint32_t, base::hash<CanonicalGroup>>
+  std::unordered_map<CanonicalGroup, CanonicalTypeIndex,
+                     base::hash<CanonicalGroup>>
       canonical_groups_;
   // Maps group of size 1 to the canonical id of the type.
-  std::unordered_map<CanonicalSingletonGroup, uint32_t,
+  std::unordered_map<CanonicalSingletonGroup, CanonicalTypeIndex,
                      base::hash<CanonicalSingletonGroup>>
       canonical_singleton_groups_;
   // Maps canonical indices of signatures in groups of size 1 back to the
   // function signature.
-  std::unordered_map<uint32_t, const FunctionSig*> canonical_function_sigs_;
+  std::unordered_map<CanonicalTypeIndex, const CanonicalSig*>
+      canonical_function_sigs_;
   AccountingAllocator allocator_;
   Zone zone_{&allocator_, "canonical type zone"};
   mutable base::Mutex mutex_;

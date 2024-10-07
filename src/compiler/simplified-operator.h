@@ -762,7 +762,7 @@ bool operator==(FastApiCallParameters const&, FastApiCallParameters const&);
 
 #if V8_ENABLE_WEBASSEMBLY
 struct AssertNotNullParameters {
-  wasm::ValueType type;
+  wasm::ValueTypeImpl type;
   TrapId trap_id;
 };
 
@@ -1178,10 +1178,10 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* CheckTurboshaftTypeOf();
 
 #if V8_ENABLE_WEBASSEMBLY
-  const Operator* AssertNotNull(wasm::ValueType type, TrapId trap_id);
-  const Operator* IsNull(wasm::ValueType type);
-  const Operator* IsNotNull(wasm::ValueType type);
-  const Operator* Null(wasm::ValueType type);
+  const Operator* AssertNotNull(wasm::ValueTypeImpl type, TrapId trap_id);
+  const Operator* IsNull(wasm::ValueTypeImpl type);
+  const Operator* IsNotNull(wasm::ValueTypeImpl type);
+  const Operator* Null(wasm::ValueTypeImpl type);
   const Operator* RttCanon(int index);
   const Operator* WasmTypeCheck(WasmTypeCheckConfig config);
   const Operator* WasmTypeCheckAbstract(WasmTypeCheckConfig config);

@@ -2162,7 +2162,7 @@ class WasmTurboshaftWrapperCompilationJob final
     : public turboshaft::TurboshaftCompilationJob {
  public:
   WasmTurboshaftWrapperCompilationJob(Isolate* isolate,
-                                      const wasm::FunctionSig* sig,
+                                      const wasm::CanonicalSig* sig,
                                       wasm::WrapperCompilationInfo wrapper_info,
                                       const wasm::WasmModule* module,
                                       std::unique_ptr<char[]> debug_name,
@@ -2219,7 +2219,7 @@ class WasmTurboshaftWrapperCompilationJob final
   Zone zone_;
   std::unique_ptr<char[]> debug_name_;
   OptimizedCompilationInfo info_;
-  const wasm::FunctionSig* sig_;
+  const wasm::CanonicalSig* sig_;
   wasm::WrapperCompilationInfo wrapper_info_;
   const wasm::WasmModule* module_;
   CallDescriptor* call_descriptor_;  // Incoming call descriptor.
@@ -2242,7 +2242,7 @@ std::unique_ptr<TurbofanCompilationJob> Pipeline::NewWasmHeapStubCompilationJob(
 // static
 std::unique_ptr<turboshaft::TurboshaftCompilationJob>
 Pipeline::NewWasmTurboshaftWrapperCompilationJob(
-    Isolate* isolate, const wasm::FunctionSig* sig,
+    Isolate* isolate, const wasm::CanonicalSig* sig,
     wasm::WrapperCompilationInfo wrapper_info, const wasm::WasmModule* module,
     std::unique_ptr<char[]> debug_name, const AssemblerOptions& options) {
   return std::make_unique<WasmTurboshaftWrapperCompilationJob>(
@@ -3135,7 +3135,7 @@ wasm::WasmCompilationResult Pipeline::GenerateCodeForWasmNativeStub(
 // static
 wasm::WasmCompilationResult
 Pipeline::GenerateCodeForWasmNativeStubFromTurboshaft(
-    const wasm::WasmModule* module, const wasm::FunctionSig* sig,
+    const wasm::WasmModule* module, const wasm::CanonicalSig* sig,
     wasm::WrapperCompilationInfo wrapper_info, const char* debug_name,
     const AssemblerOptions& options, SourcePositionTable* source_positions) {
   wasm::WasmEngine* wasm_engine = wasm::GetWasmEngine();

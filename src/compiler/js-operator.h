@@ -845,7 +845,7 @@ const ForInParameters& ForInParametersOf(const Operator* op);
 class JSWasmCallParameters {
  public:
   explicit JSWasmCallParameters(const wasm::WasmModule* module,
-                                const wasm::FunctionSig* signature,
+                                const wasm::CanonicalSig* signature,
                                 int function_index,
                                 SharedFunctionInfoRef shared_fct_info,
                                 wasm::NativeModule* native_module,
@@ -861,7 +861,7 @@ class JSWasmCallParameters {
   }
 
   const wasm::WasmModule* module() const { return module_; }
-  const wasm::FunctionSig* signature() const { return signature_; }
+  const wasm::CanonicalSig* signature() const { return signature_; }
   int function_index() const { return function_index_; }
   SharedFunctionInfoRef shared_fct_info() const { return shared_fct_info_; }
   wasm::NativeModule* native_module() const { return native_module_; }
@@ -871,7 +871,7 @@ class JSWasmCallParameters {
 
  private:
   const wasm::WasmModule* const module_;
-  const wasm::FunctionSig* const signature_;
+  const wasm::CanonicalSig* const signature_;
   int function_index_;
   SharedFunctionInfoRef shared_fct_info_;
   wasm::NativeModule* native_module_;
@@ -1550,7 +1550,7 @@ class JSConstructNodeBase final : public JSCallOrConstructNode {
   static_assert(kNewTargetInputCount ==
                 JSCallOrConstructNode::kReceiverOrNewTargetInputCount);
 
-  int ArgumentCount() const {
+  int ArgumentCount() const override {
     // Note: The count reported by this function depends only on the parameter,
     // thus adding/removing inputs will not affect it.
     return Parameters().arity_without_implicit_args();

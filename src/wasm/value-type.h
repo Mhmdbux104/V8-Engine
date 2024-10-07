@@ -53,13 +53,42 @@ namespace wasm {
 
 constexpr int kMaxValueTypeSize = 16;  // bytes
 
+struct TypeIndex {
+  uint32_t index;
+
+  // We intentionally don't define comparison operators here, because
+  // different subclasses must not be compared to each other.
+
+  static constexpr uint32_t kInvalid = ~0u;
+  constexpr bool valid() const { return index != kInvalid; }
+};
+
+struct ModuleRelativeTypeIndex : public TypeIndex {
+  // Can't use "=default" because the base class doesn't have operator<=>.
+  bool operator==(const ModuleRelativeTypeIndex& other) const {
+    return index == other.index;
+  }
+  auto operator<=>(const ModuleRelativeTypeIndex& other) const {
+    return index <=> other.index;
+  }
+};
+
+struct CanonicalTypeIndex : public TypeIndex {
+  bool operator==(const CanonicalTypeIndex& other) const {
+    return index == other.index;
+  }
+  auto operator<=>(const CanonicalTypeIndex& other) const {
+    return index <=> other.index;
+  }
+};
+
 // Represents a WebAssembly heap type, as per the typed-funcref and gc
 // proposals.
 // The underlying Representation enumeration encodes heap types as follows:
 // a number t < kV8MaxWasmTypes represents the type defined in the module at
 // index t. Numbers directly beyond that represent the generic heap types. The
 // next number represents the bottom heap type (internal use).
-class HeapType {
+class HeapTypeImpl {
  public:
   enum Representation : uint32_t {
     kFunc = kV8MaxWasmTypes,  // shorthand: c
@@ -103,55 +132,58 @@ class HeapType {
     kBottom
   };
 
-  static constexpr HeapType from_code(uint8_t code, bool is_shared) {
+  static constexpr HeapTypeImpl from_code(uint8_t code, bool is_shared) {
     switch (code) {
       case ValueTypeCode::kFuncRefCode:
-        return HeapType(is_shared ? kFuncShared : kFunc);
+        return HeapTypeImpl(is_shared ? kFuncShared : kFunc);
       case ValueTypeCode::kEqRefCode:
-        return HeapType(is_shared ? kEqShared : kEq);
+        return HeapTypeImpl(is_shared ? kEqShared : kEq);
       case ValueTypeCode::kI31RefCode:
-        return HeapType(is_shared ? kI31Shared : kI31);
+        return HeapTypeImpl(is_shared ? kI31Shared : kI31);
       case ValueTypeCode::kAnyRefCode:
-        return HeapType(is_shared ? kAnyShared : kAny);
+        return HeapTypeImpl(is_shared ? kAnyShared : kAny);
       case ValueTypeCode::kExternRefCode:
-        return HeapType(is_shared ? kExternShared : kExtern);
+        return HeapTypeImpl(is_shared ? kExternShared : kExtern);
       case ValueTypeCode::kExnRefCode:
-        return HeapType(is_shared ? kExnShared : kExn);
+        return HeapTypeImpl(is_shared ? kExnShared : kExn);
       case ValueTypeCode::kStructRefCode:
-        return HeapType(is_shared ? kStructShared : kStruct);
+        return HeapTypeImpl(is_shared ? kStructShared : kStruct);
       case ValueTypeCode::kArrayRefCode:
-        return HeapType(is_shared ? kArrayShared : kArray);
+        return HeapTypeImpl(is_shared ? kArrayShared : kArray);
       case ValueTypeCode::kStringRefCode:
-        return HeapType(is_shared ? kStringShared : kString);
+        return HeapTypeImpl(is_shared ? kStringShared : kString);
       case ValueTypeCode::kStringViewWtf8Code:
-        return HeapType(is_shared ? kStringViewWtf8Shared : kStringViewWtf8);
+        return HeapTypeImpl(is_shared ? kStringViewWtf8Shared
+                                      : kStringViewWtf8);
       case ValueTypeCode::kStringViewWtf16Code:
-        return HeapType(is_shared ? kStringViewWtf16Shared : kStringViewWtf16);
+        return HeapTypeImpl(is_shared ? kStringViewWtf16Shared
+                                      : kStringViewWtf16);
       case ValueTypeCode::kStringViewIterCode:
-        return HeapType(is_shared ? kStringViewIterShared : kStringViewIter);
+        return HeapTypeImpl(is_shared ? kStringViewIterShared
+                                      : kStringViewIter);
       case ValueTypeCode::kNoneCode:
-        return HeapType(is_shared ? kNoneShared : kNone);
+        return HeapTypeImpl(is_shared ? kNoneShared : kNone);
       case ValueTypeCode::kNoExternCode:
-        return HeapType(is_shared ? kNoExternShared : kNoExtern);
+        return HeapTypeImpl(is_shared ? kNoExternShared : kNoExtern);
       case ValueTypeCode::kNoFuncCode:
-        return HeapType(is_shared ? kNoFuncShared : kNoFunc);
+        return HeapTypeImpl(is_shared ? kNoFuncShared : kNoFunc);
       case ValueTypeCode::kNoExnCode:
-        return HeapType(is_shared ? kNoExnShared : kNoExn);
+        return HeapTypeImpl(is_shared ? kNoExnShared : kNoExn);
       default:
-        return HeapType(kBottom);
+        return HeapTypeImpl(kBottom);
     }
   }
 
-  explicit constexpr HeapType(Representation repr) : representation_(repr) {
+  explicit constexpr HeapTypeImpl(Representation repr) : representation_(repr) {
     DCHECK(is_bottom() || is_valid());
   }
-  explicit constexpr HeapType(uint32_t repr)
-      : HeapType(static_cast<Representation>(repr)) {}
+  explicit constexpr HeapTypeImpl(uint32_t repr)
+      : HeapTypeImpl(static_cast<Representation>(repr)) {}
 
-  constexpr bool operator==(HeapType other) const {
+  constexpr bool operator==(HeapTypeImpl other) const {
     return representation_ == other.representation_;
   }
-  constexpr bool operator!=(HeapType other) const {
+  constexpr bool operator!=(HeapTypeImpl other) const {
     return representation_ != other.representation_;
   }
 
@@ -415,7 +447,7 @@ class HeapType {
   }
 
  private:
-  friend class ValueType;
+  friend class ValueTypeImpl;
 
   constexpr bool is_valid() const { return representation_ <= kLastSentinel; }
 
@@ -425,6 +457,31 @@ class HeapType {
       static_cast<Representation>(kBottom - 1);
   Representation representation_;
 };
+
+// Module-relative type indices.
+class HeapType : public HeapTypeImpl {
+ public:
+  // The compiler insists on this for static_cast<HeapType>(HeapTypeImpl).
+  explicit constexpr HeapType(HeapTypeImpl base)
+      : HeapTypeImpl(base.representation()) {}
+
+  explicit constexpr HeapType(HeapTypeImpl::Representation representation)
+      : HeapTypeImpl(representation) {}
+
+  explicit constexpr HeapType(ModuleRelativeTypeIndex index)
+      : HeapTypeImpl(index.index) {}
+
+  static constexpr HeapType from_code(uint8_t code, bool is_shared) {
+    return static_cast<HeapType>(HeapTypeImpl::from_code(code, is_shared));
+  }
+
+  constexpr ModuleRelativeTypeIndex ref_index() const {
+    return ModuleRelativeTypeIndex{HeapTypeImpl::ref_index()};
+  }
+};
+
+// Canonicalized type indices.
+class CanonicalHeapType : public HeapTypeImpl {};
 
 enum Nullability : bool { kNonNullable, kNullable };
 
@@ -550,57 +607,58 @@ constexpr bool is_defaultable(ValueKind kind) {
 // (for internal use).
 // ValueType encoding includes an additional bit marking the index of a type as
 // relative. This should only be used during type canonicalization.
-class ValueType {
+class ValueTypeImpl {
  public:
   /******************************* Constructors *******************************/
-  constexpr ValueType() : bit_field_(KindField::encode(kVoid)) {}
-  static constexpr ValueType Primitive(ValueKind kind) {
+  constexpr ValueTypeImpl() : bit_field_(KindField::encode(kVoid)) {}
+  static constexpr ValueTypeImpl Primitive(ValueKind kind) {
     DCHECK(kind == kBottom || kind <= kF16);
-    return ValueType(KindField::encode(kind));
+    return ValueTypeImpl(KindField::encode(kind));
   }
-  static constexpr ValueType Ref(uint32_t heap_type) {
-    DCHECK(HeapType(heap_type).is_valid());
-    return ValueType(KindField::encode(kRef) |
-                     HeapTypeField::encode(heap_type));
+  static constexpr ValueTypeImpl Ref(uint32_t heap_type) {
+    DCHECK(HeapTypeImpl(heap_type).is_valid());
+    return ValueTypeImpl(KindField::encode(kRef) |
+                         HeapTypeField::encode(heap_type));
   }
-  static constexpr ValueType Ref(HeapType heap_type) {
+  static constexpr ValueTypeImpl Ref(HeapTypeImpl heap_type) {
     return Ref(heap_type.representation());
   }
-  static constexpr ValueType RefNull(uint32_t heap_type) {
-    DCHECK(HeapType(heap_type).is_valid());
-    return ValueType(KindField::encode(kRefNull) |
-                     HeapTypeField::encode(heap_type));
+  static constexpr ValueTypeImpl RefNull(uint32_t heap_type) {
+    DCHECK(HeapTypeImpl(heap_type).is_valid());
+    return ValueTypeImpl(KindField::encode(kRefNull) |
+                         HeapTypeField::encode(heap_type));
   }
-  static constexpr ValueType RefNull(HeapType heap_type) {
+  static constexpr ValueTypeImpl RefNull(HeapTypeImpl heap_type) {
     return RefNull(heap_type.representation());
   }
-  static constexpr ValueType RefMaybeNull(uint32_t heap_type,
-                                          Nullability nullability) {
-    DCHECK(HeapType(heap_type).is_valid());
-    return ValueType(
+  static constexpr ValueTypeImpl RefMaybeNull(uint32_t heap_type,
+                                              Nullability nullability) {
+    DCHECK(HeapTypeImpl(heap_type).is_valid());
+    return ValueTypeImpl(
         KindField::encode(nullability == kNullable ? kRefNull : kRef) |
         HeapTypeField::encode(heap_type));
   }
-  static constexpr ValueType RefMaybeNull(HeapType heap_type,
-                                          Nullability nullability) {
+  static constexpr ValueTypeImpl RefMaybeNull(HeapTypeImpl heap_type,
+                                              Nullability nullability) {
     return RefMaybeNull(heap_type.representation(), nullability);
   }
 
-  static constexpr ValueType Rtt(uint32_t type_index) {
-    DCHECK(HeapType(type_index).is_index());
-    return ValueType(KindField::encode(kRtt) |
-                     HeapTypeField::encode(type_index));
+  static constexpr ValueTypeImpl Rtt(uint32_t type_index) {
+    DCHECK(HeapTypeImpl(type_index).is_index());
+    return ValueTypeImpl(KindField::encode(kRtt) |
+                         HeapTypeField::encode(type_index));
   }
 
-  static constexpr ValueType FromIndex(ValueKind kind, uint32_t index) {
+  static constexpr ValueTypeImpl FromIndex(ValueKind kind, uint32_t index) {
     DCHECK(kind == kRefNull || kind == kRef || kind == kRtt);
     CHECK_LT(index, kV8MaxWasmTypes);
-    return ValueType(KindField::encode(kind) | HeapTypeField::encode(index));
+    return ValueTypeImpl(KindField::encode(kind) |
+                         HeapTypeField::encode(index));
   }
 
   // Useful when deserializing a type stored in a runtime object.
-  static constexpr ValueType FromRawBitField(uint32_t bit_field) {
-    return ValueType(bit_field);
+  static constexpr ValueTypeImpl FromRawBitField(uint32_t bit_field) {
+    return ValueTypeImpl(bit_field);
   }
 
   /******************************** Type checks *******************************/
@@ -639,45 +697,46 @@ class ValueType {
   // type propagation, or trivially uninhabitable parameters/locals, but never
   // in reachable control flow.
   constexpr bool is_uninhabited() const {
-    return is_bottom() ||
-           (is_non_nullable() && (is_reference_to(HeapType::kNone) ||
-                                  is_reference_to(HeapType::kNoExtern) ||
-                                  is_reference_to(HeapType::kNoFunc) ||
-                                  is_reference_to(HeapType::kNoneShared) ||
-                                  is_reference_to(HeapType::kNoExternShared) ||
-                                  is_reference_to(HeapType::kNoFuncShared)));
+    return is_bottom() || (is_non_nullable() &&
+                           (is_reference_to(HeapTypeImpl::kNone) ||
+                            is_reference_to(HeapTypeImpl::kNoExtern) ||
+                            is_reference_to(HeapTypeImpl::kNoFunc) ||
+                            is_reference_to(HeapTypeImpl::kNoneShared) ||
+                            is_reference_to(HeapTypeImpl::kNoExternShared) ||
+                            is_reference_to(HeapTypeImpl::kNoFuncShared)));
   }
 
   constexpr bool is_packed() const { return wasm::is_packed(kind()); }
 
-  constexpr ValueType Unpacked() const {
+  constexpr ValueTypeImpl Unpacked() const {
     return is_packed() ? Primitive(kI32) : *this;
   }
 
   // If {this} is (ref null $t), returns (ref $t). Otherwise, returns {this}.
-  constexpr ValueType AsNonNull() const {
+  constexpr ValueTypeImpl AsNonNull() const {
     return is_nullable() ? Ref(heap_type()) : *this;
   }
 
   // If {this} is (ref $t), returns (ref null $t). Otherwise, returns {this}.
-  constexpr ValueType AsNullable() const {
+  constexpr ValueTypeImpl AsNullable() const {
     return is_non_nullable() ? RefNull(heap_type()) : *this;
   }
 
   /***************************** Field Accessors ******************************/
   constexpr ValueKind kind() const { return KindField::decode(bit_field_); }
-  constexpr HeapType::Representation heap_representation() const {
+  constexpr HeapTypeImpl::Representation heap_representation() const {
     DCHECK(is_object_reference());
-    return static_cast<HeapType::Representation>(
+    return static_cast<HeapTypeImpl::Representation>(
         HeapTypeField::decode(bit_field_));
   }
-  constexpr HeapType::Representation heap_representation_non_shared() const {
+  constexpr HeapTypeImpl::Representation heap_representation_non_shared()
+      const {
     DCHECK(is_object_reference());
-    return HeapType(heap_representation()).representation_non_shared();
+    return HeapTypeImpl(heap_representation()).representation_non_shared();
   }
-  constexpr HeapType heap_type() const {
+  constexpr HeapTypeImpl heap_type() const {
     DCHECK(is_object_reference());
-    return HeapType(heap_representation());
+    return HeapTypeImpl(heap_representation());
   }
   constexpr uint32_t ref_index() const {
     DCHECK(has_index());
@@ -692,15 +751,15 @@ class ValueType {
   constexpr uint32_t raw_bit_field() const { return bit_field_; }
 
   /*************************** Other utility methods **************************/
-  constexpr bool operator==(ValueType other) const {
+  constexpr bool operator==(ValueTypeImpl other) const {
     return bit_field_ == other.bit_field_;
   }
-  constexpr bool operator!=(ValueType other) const {
+  constexpr bool operator!=(ValueTypeImpl other) const {
     return bit_field_ != other.bit_field_;
   }
 
   static constexpr size_t bit_field_offset() {
-    return offsetof(ValueType, bit_field_);
+    return offsetof(ValueTypeImpl, bit_field_);
   }
 
   constexpr int value_kind_size_log2() const {
@@ -724,7 +783,7 @@ class ValueType {
     return machine_type().representation();
   }
 
-  static ValueType For(MachineType type) {
+  static ValueTypeImpl For(MachineType type) {
     switch (type.representation()) {
       case MachineRepresentation::kWord8:
       case MachineRepresentation::kWord16:
@@ -737,7 +796,7 @@ class ValueType {
       case MachineRepresentation::kFloat64:
         return Primitive(kF64);
       case MachineRepresentation::kTaggedPointer:
-        return RefNull(HeapType::kAny);
+        return RefNull(HeapTypeImpl::kAny);
       case MachineRepresentation::kSimd128:
         return Primitive(kS128);
       default:
@@ -758,29 +817,29 @@ class ValueType {
     switch (kind()) {
       case kRefNull:
         switch (heap_representation()) {
-          case HeapType::kFunc:
+          case HeapTypeImpl::kFunc:
             return kFuncRefCode;
-          case HeapType::kEq:
+          case HeapTypeImpl::kEq:
             return kEqRefCode;
-          case HeapType::kExtern:
+          case HeapTypeImpl::kExtern:
             return kExternRefCode;
-          case HeapType::kAny:
+          case HeapTypeImpl::kAny:
             return kAnyRefCode;
-          case HeapType::kExn:
+          case HeapTypeImpl::kExn:
             return kExnRefCode;
-          case HeapType::kI31:
+          case HeapTypeImpl::kI31:
             return kI31RefCode;
-          case HeapType::kStruct:
+          case HeapTypeImpl::kStruct:
             return kStructRefCode;
-          case HeapType::kArray:
+          case HeapTypeImpl::kArray:
             return kArrayRefCode;
-          case HeapType::kString:
+          case HeapTypeImpl::kString:
             return kStringRefCode;
-          case HeapType::kNone:
+          case HeapTypeImpl::kNone:
             return kNoneCode;
-          case HeapType::kNoExtern:
+          case HeapTypeImpl::kNoExtern:
             return kNoExternCode;
-          case HeapType::kNoFunc:
+          case HeapTypeImpl::kNoFunc:
             return kNoFuncCode;
           default:
             return kRefNullCode;
@@ -788,11 +847,11 @@ class ValueType {
       case kRef:
         switch (heap_representation()) {
           // String views are non-nullable references.
-          case HeapType::kStringViewWtf8:
+          case HeapTypeImpl::kStringViewWtf8:
             return kStringViewWtf8Code;
-          case HeapType::kStringViewWtf16:
+          case HeapTypeImpl::kStringViewWtf16:
             return kStringViewWtf16Code;
-          case HeapType::kStringViewIter:
+          case HeapTypeImpl::kStringViewIter:
             return kStringViewIterCode;
           // Currently, no other non-nullable shorthands exist.
           default:
@@ -837,13 +896,13 @@ class ValueType {
         if (heap_type().is_abstract_non_shared() &&
             !heap_type().is_string_view()) {
           switch (heap_type().representation()) {
-            case HeapType::kNone:
+            case HeapTypeImpl::kNone:
               buf << "nullref";
               break;
-            case HeapType::kNoExtern:
+            case HeapTypeImpl::kNoExtern:
               buf << "nullexternref";
               break;
-            case HeapType::kNoFunc:
+            case HeapTypeImpl::kNoFunc:
               buf << "nullfuncref";
               break;
             default:
@@ -863,17 +922,6 @@ class ValueType {
     return buf.str();
   }
 
-  /********************** Type canonicalization utilities *********************/
-  static constexpr ValueType CanonicalWithRelativeIndex(ValueKind kind,
-                                                        uint32_t index) {
-    return ValueType(KindField::encode(kind) | HeapTypeField::encode(index) |
-                     CanonicalRelativeField::encode(true));
-  }
-
-  constexpr bool is_canonical_relative() const {
-    return has_index() && CanonicalRelativeField::decode(bit_field_);
-  }
-
   /**************************** Static constants ******************************/
   static constexpr int kLastUsedBit = 25;
   static constexpr int kKindBits = 5;
@@ -883,7 +931,8 @@ class ValueType {
 
  private:
   // {hash_value} directly reads {bit_field_}.
-  friend size_t hash_value(ValueType type);
+  friend size_t hash_value(ValueTypeImpl type);
+  friend class CanonicalValueType;
 
   using KindField = base::BitField<ValueKind, 0, kKindBits>;
   using HeapTypeField = KindField::Next<uint32_t, kHeapTypeBits>;
@@ -900,29 +949,141 @@ class ValueType {
                                       CanonicalRelativeField::kLastUsedBit)),
                 "kLastUsedBit is consistent");
 
-  constexpr explicit ValueType(uint32_t bit_field) : bit_field_(bit_field) {}
+  constexpr explicit ValueTypeImpl(uint32_t bit_field)
+      : bit_field_(bit_field) {}
 
   constexpr const char* kind_name() const { return wasm::name(kind()); }
 
   uint32_t bit_field_;
 };
+
+// Module-relative type indices.
+class ValueType : public ValueTypeImpl {
+ public:
+  static constexpr ValueType Primitive(ValueKind kind) {
+    return static_cast<ValueType>(ValueTypeImpl::Primitive(kind));
+  }
+
+  static constexpr ValueType Ref(uint32_t heap_type) {
+    return static_cast<ValueType>(ValueTypeImpl::Ref(heap_type));
+  }
+
+  static constexpr ValueType Ref(HeapType heap_type) {
+    return static_cast<ValueType>(ValueTypeImpl::Ref(heap_type));
+  }
+
+  static constexpr ValueType Ref(ModuleRelativeTypeIndex type) {
+    return static_cast<ValueType>(ValueType::Ref(type.index));
+  }
+
+  static constexpr ValueType RefNull(uint32_t heap_type) {
+    return static_cast<ValueType>(ValueTypeImpl::RefNull(heap_type));
+  }
+
+  static constexpr ValueType RefNull(HeapType heap_type) {
+    return static_cast<ValueType>(ValueTypeImpl::RefNull(heap_type));
+  }
+
+  static constexpr ValueType RefNull(ModuleRelativeTypeIndex type) {
+    return static_cast<ValueType>(ValueTypeImpl::RefNull(type.index));
+  }
+
+  static constexpr ValueType RefMaybeNull(uint32_t heap_type,
+                                          Nullability nullability) {
+    return static_cast<ValueType>(
+        ValueTypeImpl::RefMaybeNull(heap_type, nullability));
+  }
+
+  static constexpr ValueType RefMaybeNull(ModuleRelativeTypeIndex type,
+                                          Nullability nullability) {
+    return ValueType::RefMaybeNull(type.index, nullability);
+  }
+
+  static constexpr ValueType RefMaybeNull(HeapType heap_type,
+                                          Nullability nullability) {
+    return static_cast<ValueType>(
+        ValueTypeImpl::RefMaybeNull(heap_type, nullability));
+  }
+
+  static constexpr ValueType Rtt(ModuleRelativeTypeIndex type) {
+    return static_cast<ValueType>(ValueTypeImpl::Rtt(type.index));
+  }
+
+  static constexpr ValueType FromRawBitField(uint32_t bit_field) {
+    return static_cast<ValueType>(ValueTypeImpl::FromRawBitField(bit_field));
+  }
+
+  constexpr ValueType Unpacked() const {
+    return static_cast<ValueType>(ValueTypeImpl::Unpacked());
+  }
+
+  constexpr ValueType AsNonNull() const {
+    return static_cast<ValueType>(ValueTypeImpl::AsNonNull());
+  }
+
+  constexpr ValueType AsNullable() const {
+    return static_cast<ValueType>(ValueTypeImpl::AsNullable());
+  }
+
+  constexpr HeapType heap_type() const {
+    return static_cast<HeapType>(ValueTypeImpl::heap_type());
+  }
+
+  constexpr ModuleRelativeTypeIndex ref_index() const {
+    return ModuleRelativeTypeIndex{ValueTypeImpl::ref_index()};
+  }
+};
 ASSERT_TRIVIALLY_COPYABLE(ValueType);
 
-inline constexpr intptr_t ValueType::kBitFieldOffset =
-    offsetof(ValueType, bit_field_);
+// Canonicalized type indices.
+class CanonicalValueType : public ValueTypeImpl {
+ public:
+  static constexpr CanonicalValueType Primitive(ValueKind kind) {
+    return static_cast<CanonicalValueType>(ValueTypeImpl::Primitive(kind));
+  }
+
+  static constexpr CanonicalValueType RefNull(uint32_t heap_type) {
+    return static_cast<CanonicalValueType>(ValueTypeImpl::RefNull(heap_type));
+  }
+
+  static constexpr CanonicalValueType FromIndex(ValueKind kind,
+                                                CanonicalTypeIndex index) {
+    return static_cast<CanonicalValueType>(
+        ValueTypeImpl::FromIndex(kind, index.index));
+  }
+
+  static constexpr CanonicalValueType WithRelativeIndex(ValueKind kind,
+                                                        uint32_t index) {
+    return static_cast<CanonicalValueType>(
+        ValueTypeImpl(KindField::encode(kind) | HeapTypeField::encode(index) |
+                      CanonicalRelativeField::encode(true)));
+  }
+
+  constexpr CanonicalTypeIndex ref_index() const {
+    return CanonicalTypeIndex{ValueTypeImpl::ref_index()};
+  }
+
+  constexpr bool is_canonical_relative() const {
+    return has_index() && CanonicalRelativeField::decode(bit_field_);
+  }
+};
+ASSERT_TRIVIALLY_COPYABLE(CanonicalValueType);
+
+inline constexpr intptr_t ValueTypeImpl::kBitFieldOffset =
+    offsetof(ValueTypeImpl, bit_field_);
 
 static_assert(sizeof(ValueType) <= kUInt32Size,
               "ValueType is small and can be passed by value");
 static_assert(ValueType::kLastUsedBit < 8 * sizeof(ValueType) - kSmiTagSize,
               "ValueType has space to be encoded in a Smi");
 
-inline size_t hash_value(ValueType type) {
+inline size_t hash_value(ValueTypeImpl type) {
   // Just use the whole encoded bit field, similar to {operator==}.
   return static_cast<size_t>(type.bit_field_);
 }
 
 // Output operator, useful for DCHECKS and others.
-inline std::ostream& operator<<(std::ostream& oss, ValueType type) {
+inline std::ostream& operator<<(std::ostream& oss, ValueTypeImpl type) {
   return oss << type.name();
 }
 
@@ -964,6 +1125,15 @@ constexpr ValueType kWasmNullExternRef =
 constexpr ValueType kWasmNullExnRef = ValueType::RefNull(HeapType::kNoExn);
 constexpr ValueType kWasmNullFuncRef = ValueType::RefNull(HeapType::kNoFunc);
 
+constexpr CanonicalValueType kCanonicalI32 =
+    CanonicalValueType::Primitive(kI32);
+constexpr CanonicalValueType kCanonicalI64 =
+    CanonicalValueType::Primitive(kI64);
+constexpr CanonicalValueType kCanonicalF32 =
+    CanonicalValueType::Primitive(kF32);
+constexpr CanonicalValueType kCanonicalF64 =
+    CanonicalValueType::Primitive(kF64);
+
 // Constants used by the generic js-to-wasm wrapper.
 constexpr int kWasmValueKindBitsMask = (1u << ValueType::kKindBits) - 1;
 constexpr int kWasmHeapTypeBitsMask = (1u << ValueType::kHeapTypeBits) - 1;
@@ -976,6 +1146,7 @@ constexpr int kWasmHeapTypeBitsMask = (1u << ValueType::kHeapTypeBits) - 1;
   V(kS128, Simd128)
 
 using FunctionSig = Signature<ValueType>;
+using CanonicalSig = Signature<CanonicalValueType>;
 
 #define FOREACH_LOAD_TYPE(V) \
   V(I32, , Int32)            \

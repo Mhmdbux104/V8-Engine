@@ -494,20 +494,20 @@ Node* WasmGraphAssembler::WasmTypeCastAbstract(Node* object,
                                   object, effect(), control()));
 }
 
-Node* WasmGraphAssembler::Null(wasm::ValueType type) {
+Node* WasmGraphAssembler::Null(wasm::ValueTypeImpl type) {
   return AddNode(graph()->NewNode(simplified_.Null(type)));
 }
 
-Node* WasmGraphAssembler::IsNull(Node* object, wasm::ValueType type) {
+Node* WasmGraphAssembler::IsNull(Node* object, wasm::ValueTypeImpl type) {
   return AddNode(graph()->NewNode(simplified_.IsNull(type), object, control()));
 }
 
-Node* WasmGraphAssembler::IsNotNull(Node* object, wasm::ValueType type) {
+Node* WasmGraphAssembler::IsNotNull(Node* object, wasm::ValueTypeImpl type) {
   return AddNode(
       graph()->NewNode(simplified_.IsNotNull(type), object, control()));
 }
 
-Node* WasmGraphAssembler::AssertNotNull(Node* object, wasm::ValueType type,
+Node* WasmGraphAssembler::AssertNotNull(Node* object, wasm::ValueTypeImpl type,
                                         TrapId trap_id) {
   return AddNode(graph()->NewNode(simplified_.AssertNotNull(type, trap_id),
                                   object, effect(), control()));

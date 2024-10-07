@@ -1913,7 +1913,7 @@ void WebAssemblyTagImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
   // meaningful value when declared outside of a wasm module.
   auto tag = i::WasmExceptionTag::New(i_isolate, 0);
 
-  uint32_t canonical_type_index =
+  i::wasm::CanonicalTypeIndex canonical_type_index =
       i::wasm::GetWasmEngine()->type_canonicalizer()->AddRecursiveGroup(&sig);
 
   i::Handle<i::JSObject> tag_object =
@@ -3247,7 +3247,7 @@ void WasmJs::PrepareForSnapshot(Isolate* isolate) {
     auto js_tag = WasmExceptionTag::New(isolate, 0);
     // Note the canonical_type_index is reset in WasmJs::Install s.t.
     // type_canonicalizer bookkeeping remains valid.
-    static constexpr uint32_t kInitialCanonicalTypeIndex = 0;
+    static constexpr i::wasm::CanonicalTypeIndex kInitialCanonicalTypeIndex{0};
     DirectHandle<JSObject> js_tag_object = WasmTagObject::New(
         isolate, &kWasmExceptionTagSignature, kInitialCanonicalTypeIndex,
         js_tag, Handle<WasmTrustedInstanceData>());
