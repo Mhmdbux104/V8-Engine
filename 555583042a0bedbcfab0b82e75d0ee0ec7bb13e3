@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e6aa7df_4596641f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1002927
+      },
+      "writtenOn": "2024-10-07T09:46:23Z",
+      "side": 1,
+      "message": "It may be well be this was an unintended consequence of the Clang change, but until that\u0027s resolved, adding this separate case would unblock us.",
+      "parentUuid": "1bb0328d_83cceb66",
+      "revId": "555583042a0bedbcfab0b82e75d0ee0ec7bb13e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4c057973_d870ebdc",
         "filename": "include/v8-internal.h",
         "patchSetId": 1
