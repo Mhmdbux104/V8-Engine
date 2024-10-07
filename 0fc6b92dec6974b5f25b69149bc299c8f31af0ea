@@ -16,6 +16,74 @@
       "message": "PTAL. This is adding a lot more infrastructure (various constructors etc) than it uses, because I took those class definitions from the larger experimental patch: we will need that functionality in upcoming CLs.",
       "revId": "0fc6b92dec6974b5f25b69149bc299c8f31af0ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d14126c7_bbc1891f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-07T13:15:06Z",
+      "side": 1,
+      "message": "Nice first step! LGTM, also CCing Mathias.\nTest still need to be adapted, and two minor comments, more a style question, I think semantically it\u0027s equivalent.",
+      "revId": "0fc6b92dec6974b5f25b69149bc299c8f31af0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb07c462_d4c835ab",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-07T13:15:06Z",
+      "side": 1,
+      "message": "A `bit_cast` is very low level. Can we instead just `return CanonicalValueType{type.index}`?",
+      "revId": "0fc6b92dec6974b5f25b69149bc299c8f31af0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "448d90cd_6a82eabc",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 485,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-07T13:15:06Z",
+      "side": 1,
+      "message": "Yeah, I think style-wise we shouldn\u0027t even `static_cast`, but using the constructor directly, like `ModuleHeapType{heap_type}`.",
+      "revId": "0fc6b92dec6974b5f25b69149bc299c8f31af0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b60ab62_ff081566",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1001,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-07T13:15:06Z",
+      "side": 1,
+      "message": "This is where a think a `static_cast` is semantically slightly wrong. I feel like constructing a new `ModuleValueType` from the `ValueType` captures better what is happening here (also everywhere below, including in `CanonicalValueType`).",
+      "revId": "0fc6b92dec6974b5f25b69149bc299c8f31af0ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
