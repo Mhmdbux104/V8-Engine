@@ -46,6 +46,9 @@ class V8_EXPORT_PRIVATE IsolateForSandbox final {
   inline TrustedPointerTable::Space* GetTrustedPointerTableSpaceFor(
       IndirectPointerTag tag);
 
+  inline ExternalPointerTag GetExternalPointerTableTagFor(
+      Tagged<HeapObject> object, ExternalPointerHandle handle);
+
 #endif  // V8_ENABLE_SANDBOX
 
  private:
