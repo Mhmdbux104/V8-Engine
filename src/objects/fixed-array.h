@@ -760,10 +760,10 @@ class ArrayList : public TaggedArrayBase<ArrayList, ArrayListShape> {
       AllocationType allocation = AllocationType::kYoung);
 };
 
-enum SearchMode { ALL_ENTRIES, VALID_ENTRIES };
+enum EntryModeForSearch { ENTIES_ARE_SORTED, ENTRIES_WITH_SORT_KEY };
 
-template <SearchMode search_mode, typename T>
-inline int Search(T* array, Tagged<Name> name, int valid_entries = 0,
+template <EntryModeForSearch search_mode, typename T>
+inline int Search(T* array, Tagged<Name> name, int max_valid_index = 0,
                   int* out_insertion_index = nullptr,
                   bool concurrent_search = false);
 
