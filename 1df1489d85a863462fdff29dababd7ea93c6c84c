@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9550fe8_5f05168a",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7235,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-08T14:04:49Z",
+      "side": 1,
+      "message": "Done. I\u0027ve phrased it as \"consider\" because it\u0027s not critical, but could indeed be nice.",
+      "parentUuid": "68edc4db_54cae13c",
+      "revId": "1df1489d85a863462fdff29dababd7ea93c6c84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bddc9670_f056c35a",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-10-08T11:54:56Z",
       "side": 1,
       "message": "We have `V8_ASSUME`s in the other accessors, to avoid bounds checks on the vector access. We should do the same here, and then decide separately if we want to remove those assertions in a separate CL for more security.",
+      "revId": "1df1489d85a863462fdff29dababd7ea93c6c84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f61c2c1_df9b2e7e",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-08T14:04:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bddc9670_f056c35a",
       "revId": "1df1489d85a863462fdff29dababd7ea93c6c84c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "830ce919_dfd8ce7a",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-08T14:04:49Z",
+      "side": 1,
+      "message": "It is still needed (or at least useful), but that\u0027s not obvious here, so I\u0027ve added a comment.",
+      "parentUuid": "72a85332_c4853420",
+      "revId": "1df1489d85a863462fdff29dababd7ea93c6c84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b11757d_a9828741",
@@ -116,6 +170,30 @@
       "writtenOn": "2024-10-08T11:54:56Z",
       "side": 1,
       "message": "nit: `for (auto [from_heap, to_heap, should_pass] : tests) {`?",
+      "range": {
+        "startLine": 4292,
+        "startChar": 0,
+        "endLine": 4295,
+        "endChar": 41
+      },
+      "revId": "1df1489d85a863462fdff29dababd7ea93c6c84c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "336a9d85_77bd8c62",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4295,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-08T14:04:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b11757d_a9828741",
       "range": {
         "startLine": 4292,
         "startChar": 0,
