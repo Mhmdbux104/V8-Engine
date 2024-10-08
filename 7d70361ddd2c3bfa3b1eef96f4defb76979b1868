@@ -16,6 +16,24 @@
       "message": "We should rather be using `InterpretedFrame::GetBytecodeOffset()` version than this hacky static one.",
       "revId": "7d70361ddd2c3bfa3b1eef96f4defb76979b1868",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f853445_73672fd1",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3262,
+      "author": {
+        "id": 3167591
+      },
+      "writtenOn": "2024-10-08T14:53:24Z",
+      "side": 0,
+      "message": "\u003e We should rather be using `InterpretedFrame::GetBytecodeOffset()` version than this hacky static one.\n```suggestion\nint InterpretedFrame::GetBytecodeOffset() const {\n```",
+      "parentUuid": "13a11ddf_f77049c6",
+      "revId": "7d70361ddd2c3bfa3b1eef96f4defb76979b1868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
