@@ -101,6 +101,23 @@
       "message": "-Nico, +Matthias for src/deoptimizer",
       "revId": "1c6ae8563ce0bc4be5f1956826f890747b22b205",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eed7165_fead615f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-08T10:17:21Z",
+      "side": 1,
+      "message": "LGTM for `src/deoptimizer`, thanks for hiding this implementation detail!",
+      "revId": "1c6ae8563ce0bc4be5f1956826f890747b22b205",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
