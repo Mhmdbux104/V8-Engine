@@ -683,6 +683,49 @@ void MergePointInterpreterFrameState::InitializeWithBasicBlock(
   for (Phi* phi : phis_) {
     phi->set_owner(block);
   }
+  int back_edges = is_loop() ? 1 : 0;
+  if (predecessor_count_ > back_edges) {
+    if (predecessor_count_ == 1 + back_edges) {
+      block->set_dominator(predecessors_[0]);
+    } else {
+      DCHECK_NOT_NULL(dominator_);
+      block->set_dominator(dominator_);
+    }
+  }
+}
+
+void MergePointInterpreterFrameState::FindDominator() {
+  if (predecessors_so_far_ != predecessor_count_ - (is_loop() ? 1 : 0)) {
+    return;
+  }
+  DCHECK_NULL(dominator_);
+  std::unordered_set<BasicBlock*> dom;
+  std::list<BasicBlock*> todo;
+  for (int i = 0; i < predecessors_so_far_; ++i) {
+    todo.push_back(predecessors_[i]);
+  }
+  while (!todo.empty()) {
+    // TODO(olivf): Is this correct? How to do this fast?
+    BasicBlock* cur = todo.front();
+    DCHECK_NOT_NULL(cur);
+    todo.pop_front();
+    if (dom.count(cur)) {
+      dominator_ = cur;
+      break;
+    }
+    dom.insert(cur);
+    if (cur->dominator()) {
+      todo.push_back(cur->dominator());
+    } else {
+      if ((!cur->is_merge_block() && !cur->predecessor()) ||
+          (cur->is_merge_block() && cur->predecessor_count() == 0)) {
+        // entry block
+        dominator_ = cur;
+        break;
+      }
+      // else its ourselves.
+    }
+  }
 }
 
 void MergePointInterpreterFrameState::Merge(
@@ -707,6 +750,7 @@ void MergePointInterpreterFrameState::Merge(
 
   predecessors_so_far_++;
   DCHECK_LE(predecessors_so_far_, predecessor_count_);
+  FindDominator();
 }
 
 void MergePointInterpreterFrameState::MergeLoop(
@@ -830,6 +874,7 @@ bool MergePointInterpreterFrameState::TryMergeLoop(
   predecessors_so_far_++;
   DCHECK_EQ(predecessors_so_far_, predecessor_count_);
   ClearLoopInfo();
+
   return true;
 }
 

@@ -365,6 +365,7 @@ BlockProcessResult MaglevPrintingVisitor::PreProcessBasicBlock(
 
   int block_id = graph_labeller_->BlockId(block);
   os_ << "Block b" << block_id;
+  os_ << " dom:" << graph_labeller_->BlockId(block->dominator());
   if (block->is_exception_handler_block()) {
     os_ << " (exception handler)";
   }

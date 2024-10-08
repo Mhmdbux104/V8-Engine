@@ -855,6 +855,7 @@ class MergePointInterpreterFrameState {
     ReducePhiPredecessorCount(num);
     predecessor_count_ -= num;
     DCHECK_LE(predecessors_so_far_, predecessor_count_);
+    FindDominator();
   }
 
   // Merges a dead loop framestate (e.g. one where the block containing the
@@ -1063,6 +1064,8 @@ class MergePointInterpreterFrameState {
     return result;
   }
 
+  void FindDominator();
+
   int merge_offset_;
 
   int predecessor_count_;
@@ -1070,6 +1073,7 @@ class MergePointInterpreterFrameState {
 
   uint32_t bitfield_;
 
+  BasicBlock* dominator_ = nullptr;
   BasicBlock** predecessors_;
 
   Phi::List phis_;

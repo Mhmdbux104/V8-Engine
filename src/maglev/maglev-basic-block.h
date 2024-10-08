@@ -95,18 +95,27 @@ class BasicBlock {
     DCHECK(nodes_.is_empty());
     DCHECK(control_node()->Is<Jump>());
     type_ = kEdgeSplit;
-    predecessor_ = predecessor;
+    dominator_ = predecessor;
+  }
+
+  void set_predecessor(BasicBlock* predecessor) {
+    DCHECK(type_ == kEdgeSplit || type_ == kOther);
+    DCHECK_NULL(edge_split_block_register_state_);
+    dominator_ = predecessor;
   }
 
   BasicBlock* predecessor() const {
     DCHECK(type_ == kEdgeSplit || type_ == kOther);
-    return predecessor_;
+    return dominator_;
   }
-  void set_predecessor(BasicBlock* predecessor) {
-    DCHECK(type_ == kEdgeSplit || type_ == kOther);
-    DCHECK_NULL(edge_split_block_register_state_);
-    predecessor_ = predecessor;
+
+  void set_dominator(BasicBlock* dominator) {
+    DCHECK(type_ == kMerge);
+    DCHECK_NULL(dominator_);
+    dominator_ = dominator;
   }
+
+  BasicBlock* dominator() const { return dominator_; }
 
   bool is_start_block_of_switch_case() const {
     return is_start_block_of_switch_case_;
@@ -285,8 +294,7 @@ class BasicBlock {
     MergePointInterpreterFrameState* state_;
     MergePointRegisterState* edge_split_block_register_state_;
   };
-  // For kEdgeSplit and kOther blocks.
-  BasicBlock* predecessor_ = nullptr;
+  BasicBlock* dominator_ = nullptr;
   Label label_;
   // Hints about which nodes should be in registers or spilled when entering
   // this block. Only relevant for loop headers.
