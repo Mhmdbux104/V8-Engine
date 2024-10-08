@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13a11ddf_f77049c6",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3262,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-10-08T12:19:39Z",
+      "side": 0,
+      "message": "We should rather be using `InterpretedFrame::GetBytecodeOffset()` version than this hacky static one.",
+      "revId": "7d70361ddd2c3bfa3b1eef96f4defb76979b1868",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
