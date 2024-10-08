@@ -53,7 +53,7 @@ const Type* TypeOracle::GetGenericTypeInstance(GenericType* generic_type,
       v8::internal::torque::Scope* requester_scope = CurrentScope::Get();
       CurrentScope::Scope generic_scope(generic_type->ParentScope());
       type = TypeVisitor::ComputeType(generic_type->declaration(),
-                                      {{generic_type, arg_types}},
+                                      {{generic_type, std::move(arg_types)}},
                                       requester_scope);
     }
     generic_type->AddSpecialization(arg_types, type);
