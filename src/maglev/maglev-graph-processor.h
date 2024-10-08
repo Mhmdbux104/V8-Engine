@@ -54,9 +54,9 @@ enum class ProcessResult {
                // called on the node.
   kRemove,     // Remove the current node from the graph (and do not call the
                // following processors).
-  kHoist,      // Hoist the current instruction to the parent basic block
-               // and reset the current instruction to the beginning of the
-               // block. Parent block must be dominating.
+  kHoist,      // Hoist the current instruction out of the current innermost
+               // loop and reset the current instruction to the beginning of the
+               // block. The loop must have a single dominator entry block.
   kAbort,      // Stop processing now, do not process subsequent nodes/blocks.
                // Should not be used when processing Constants.
   kSkipBlock,  // Stop processing this block and skip the remaining nodes (no
@@ -175,15 +175,15 @@ class GraphProcessor {
             node_it_ = block->nodes().RemoveAt(node_it_);
             break;
           case ProcessResult::kHoist: {
-            DCHECK(block->predecessor_count() == 1 ||
-                   (block->predecessor_count() == 2 && block->is_loop()));
-            BasicBlock* target = block->predecessor_at(0);
+            BasicBlock* loop = block;
+            while (loop && !loop->is_loop()) loop = loop->dominator();
+            DCHECK(loop && loop->is_loop() && loop->predecessor_count() == 2);
+            BasicBlock* target = loop->predecessor_at(0);
             DCHECK(target->successors().size() == 1);
             Node* cur = *node_it_;
             cur->set_owner(target);
-            block->nodes().RemoveAt(node_it_);
+            node_it_ = block->nodes().RemoveAt(node_it_);
             target->nodes().Add(cur);
-            node_it_ = block->nodes().begin();
             break;
           }
           case ProcessResult::kAbort:
