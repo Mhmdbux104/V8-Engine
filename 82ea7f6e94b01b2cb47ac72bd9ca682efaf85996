@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c380fe47_abc65d18",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 7217,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2024-10-08T03:13:38Z",
+      "side": 1,
+      "message": "xzr should be zero_reg here?",
+      "revId": "82ea7f6e94b01b2cb47ac72bd9ca682efaf85996",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
