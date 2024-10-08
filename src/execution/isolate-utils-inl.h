@@ -15,6 +15,7 @@ namespace internal {
 
 V8_INLINE Heap* GetHeapFromWritableObject(Tagged<HeapObject> object) {
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+  DCHECK(!chunk->InWritableSharedSpace());
   return chunk->GetHeap();
 }
 
