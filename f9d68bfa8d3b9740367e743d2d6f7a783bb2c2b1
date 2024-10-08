@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6345e39e_9aea767b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3562289
+      },
+      "writtenOn": "2024-10-08T14:57:45Z",
+      "side": 1,
+      "message": "asumaneev@: The bug got approved. PTAL.",
+      "revId": "f9d68bfa8d3b9740367e743d2d6f7a783bb2c2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
