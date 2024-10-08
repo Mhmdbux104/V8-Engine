@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de55decf_d6b8e642",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 5202,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-08T12:45:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f8c5d2f_5b6564b8",
+      "range": {
+        "startLine": 5202,
+        "startChar": 69,
+        "endLine": 5202,
+        "endChar": 73
+      },
+      "revId": "7da159ea120ac557becd9a1f5987bb2156e7f7fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dacbf6de_8268c104",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-10-08T11:10:04Z",
       "side": 1,
       "message": "The loop isn\u0027t larger than the previous test case, only the iteration count, right? So maybe instead `// Loop with small fixed iteration count --\u003e will be partially unrolled.`?",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 11
+      },
+      "revId": "7da159ea120ac557becd9a1f5987bb2156e7f7fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d688c3f_1bedf3fc",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/regress-358461173-2.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-08T12:45:23Z",
+      "side": 1,
+      "message": "Indeed, done :)",
+      "parentUuid": "dacbf6de_8268c104",
       "range": {
         "startLine": 12,
         "startChar": 5,
