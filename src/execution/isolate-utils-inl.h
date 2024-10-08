@@ -16,6 +16,13 @@ namespace internal {
 
 V8_INLINE Heap* GetHeapFromWritableObject(Tagged<HeapObject> object) {
   MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+  // Do not use this method on shared objects. This method would always return
+  // the shared space isolate for shared objects. However, on worker isolates
+  // this might be different from the current isolate. In such cases either
+  // require the current isolate as an additional argument from the caller or
+  // use Isolate::Current(). From there you can access the shared space isolate
+  // with `isolate->shared_space_isolate()` if needed.
+  DCHECK(!chunk->InWritableSharedSpace());
   return chunk->GetHeap();
 }
 
@@ -48,7 +55,8 @@ V8_INLINE bool GetIsolateFromHeapObject(Tagged<HeapObject> object,
 V8_INLINE static IsolateForSandbox GetIsolateForSandbox(
     Tagged<HeapObject> object) {
 #ifdef V8_ENABLE_SANDBOX
-  return GetIsolateFromWritableObject(object);
+  MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+  return chunk->GetHeap()->isolate();
 #else
   // Not used in non-sandbox mode.
   return {};
