@@ -1158,6 +1158,10 @@ Address ExternalString::resource_as_address() const {
   return resource_.load(isolate);
 }
 
+Address ExternalString::resource_as_address(Isolate* isolate) const {
+  return resource_.load(isolate);
+}
+
 void ExternalString::set_address_as_resource(Isolate* isolate, Address value) {
   resource_.store(isolate, value);
   if (IsExternalOneByteString(this)) {
@@ -1193,17 +1197,28 @@ const ExternalOneByteString::Resource* ExternalOneByteString::resource() const {
   return reinterpret_cast<const Resource*>(resource_as_address());
 }
 
+const ExternalOneByteString::Resource* ExternalOneByteString::resource(
+    Isolate* isolate) const {
+  return reinterpret_cast<const Resource*>(resource_as_address(isolate));
+}
+
 ExternalOneByteString::Resource* ExternalOneByteString::mutable_resource() {
   return reinterpret_cast<Resource*>(resource_as_address());
+}
+
+ExternalOneByteString::Resource* ExternalOneByteString::mutable_resource(
+    Isolate* isolate) {
+  return reinterpret_cast<Resource*>(resource_as_address(isolate));
 }
 
 void ExternalOneByteString::update_data_cache(Isolate* isolate) {
   DisallowGarbageCollection no_gc;
   if (is_uncached()) {
-    if (resource()->IsCacheable()) mutable_resource()->UpdateDataCache();
+    if (resource(isolate)->IsCacheable())
+      mutable_resource(isolate)->UpdateDataCache();
   } else {
     resource_data_.store(isolate,
-                         reinterpret_cast<Address>(resource()->data()));
+                         reinterpret_cast<Address>(resource(isolate)->data()));
   }
 }
 
@@ -1224,7 +1239,8 @@ void ExternalOneByteString::set_resource(
 
 const uint8_t* ExternalOneByteString::GetChars() const {
   DisallowGarbageCollection no_gc;
-  auto res = resource();
+  Isolate* isolate = Isolate::Current();
+  auto res = resource(isolate);
   if (is_uncached()) {
     if (res->IsCacheable()) {
       // TODO(solanes): Teach TurboFan/CSA to not bailout to the runtime to
@@ -1234,11 +1250,7 @@ const uint8_t* ExternalOneByteString::GetChars() const {
 #if DEBUG
     // Check that this method is called only from the main thread if we have an
     // uncached string with an uncacheable resource.
-    {
-      Isolate* isolate;
-      DCHECK_IMPLIES(GetIsolateFromHeapObject(this, &isolate),
-                     ThreadId::Current() == isolate->thread_id());
-    }
+    DCHECK_EQ(ThreadId::Current(), isolate->thread_id());
 #endif
   }
 
@@ -1256,17 +1268,28 @@ const ExternalTwoByteString::Resource* ExternalTwoByteString::resource() const {
   return reinterpret_cast<const Resource*>(resource_as_address());
 }
 
+const ExternalTwoByteString::Resource* ExternalTwoByteString::resource(
+    Isolate* isolate) const {
+  return reinterpret_cast<const Resource*>(resource_as_address(isolate));
+}
+
 ExternalTwoByteString::Resource* ExternalTwoByteString::mutable_resource() {
   return reinterpret_cast<Resource*>(resource_as_address());
+}
+
+ExternalTwoByteString::Resource* ExternalTwoByteString::mutable_resource(
+    Isolate* isolate) {
+  return reinterpret_cast<Resource*>(resource_as_address(isolate));
 }
 
 void ExternalTwoByteString::update_data_cache(Isolate* isolate) {
   DisallowGarbageCollection no_gc;
   if (is_uncached()) {
-    if (resource()->IsCacheable()) mutable_resource()->UpdateDataCache();
+    if (resource(isolate)->IsCacheable())
+      mutable_resource(isolate)->UpdateDataCache();
   } else {
     resource_data_.store(isolate,
-                         reinterpret_cast<Address>(resource()->data()));
+                         reinterpret_cast<Address>(resource(isolate)->data()));
   }
 }
 
@@ -1287,7 +1310,8 @@ void ExternalTwoByteString::set_resource(
 
 const uint16_t* ExternalTwoByteString::GetChars() const {
   DisallowGarbageCollection no_gc;
-  auto res = resource();
+  Isolate* isolate = Isolate::Current();
+  auto res = resource(isolate);
   if (is_uncached()) {
     if (res->IsCacheable()) {
       // TODO(solanes): Teach TurboFan/CSA to not bailout to the runtime to
@@ -1297,11 +1321,7 @@ const uint16_t* ExternalTwoByteString::GetChars() const {
 #if DEBUG
     // Check that this method is called only from the main thread if we have an
     // uncached string with an uncacheable resource.
-    {
-      Isolate* isolate;
-      DCHECK_IMPLIES(GetIsolateFromHeapObject(this, &isolate),
-                     ThreadId::Current() == isolate->thread_id());
-    }
+    DCHECK_EQ(ThreadId::Current(), isolate->thread_id());
 #endif
   }
 
