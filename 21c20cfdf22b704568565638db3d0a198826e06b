@@ -34,6 +34,24 @@
       "parentUuid": "ca605db1_77116c0f",
       "revId": "21c20cfdf22b704568565638db3d0a198826e06b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81274c45_9a81845f",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 6264,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2024-10-08T00:42:27Z",
+      "side": 0,
+      "message": "LGTM",
+      "parentUuid": "4b513546_6bf8e9b4",
+      "revId": "21c20cfdf22b704568565638db3d0a198826e06b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
