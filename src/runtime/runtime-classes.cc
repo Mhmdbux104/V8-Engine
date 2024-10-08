@@ -741,6 +741,93 @@ RUNTIME_FUNCTION(Runtime_ApplyDecoratorsToClassDefinition) {
   return *constructor;
 }
 
+RUNTIME_FUNCTION(Runtime_ApplyDecoratorsToFieldDefinition) {
+  HandleScope scope(isolate);
+  Factory* factory = isolate->factory();
+  DirectHandle<String> field_name = args.at<String>(0);
+  DirectHandle<Boolean> is_static = args.at<Boolean>(1);
+  DirectHandle<Boolean> is_private = args.at<Boolean>(2);
+
+  Handle<ArrayList> initializers = factory->NewArrayList(0);
+  DirectHandle<ArrayList> extra_initializers = factory->NewArrayList(0);
+  for (int i = 3; i < args.length(); i++) {
+    Handle<Object> decorator = args.at(i);
+    if (!IsCallable(*decorator)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewTypeError(MessageTemplate::kCalledNonCallable, decorator));
+    }
+    Handle<JSDecoratorAccessObject> decorator_access_object =
+        factory->NewJSDecoratorAccessObject(field_name);
+    Handle<JSFunction> add_initializer_function =
+        factory->NewDecoratorAddInitializerFunction(isolate,
+                                                    extra_initializers);
+    Handle<JSClassElementDecoratorContextObject> decorator_context_object =
+        factory->NewJSClassElementDecoratorContextObject(
+            factory->field_string(), decorator_access_object, is_static,
+            is_private, field_name, add_initializer_function);
+    Handle<Object> args[2] = {factory->undefined_value(),
+                              decorator_context_object};
+    DirectHandle<Object> initializer;
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, initializer,
+        Execution::Call(isolate, decorator, decorator, 2, args));
+    if (!IsCallable(*initializer) && !IsUndefined(*initializer)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewTypeError(MessageTemplate::kCalledNonCallable, initializer));
+    }
+    if (IsCallable(*initializer)) {
+      initializers = ArrayList::Add(isolate, initializers, initializer);
+    }
+    extra_initializers =
+        direct_handle(Cast<ArrayList>(add_initializer_function->context()->get(
+                          DecoratorsBuiltins::AddInitializerContextSlots::
+                              kExtraInitializersContextSlot)),
+                      isolate);
+    // Set decorationState.[[Finished]] to true.
+    add_initializer_function->set_context(*isolate->native_context(),
+                                          kReleaseStore);
+  }
+  DirectHandle<Tuple2> initializer_lists = isolate->factory()->NewTuple2(
+      initializers, extra_initializers, AllocationType::kYoung);
+  return *initializer_lists;
+}
+
+RUNTIME_FUNCTION(Runtime_RunDecoratorFieldOrAutoAccessorInitializers) {
+  HandleScope scope(isolate);
+  Handle<Object> receiver = args.at<Object>(0);
+  DirectHandle<ArrayList> initializers =
+      Cast<ArrayList>(direct_handle(args.at<Tuple2>(1)->value1(), isolate));
+  Handle<Object> initial_value = args.at<Object>(2);
+  int length = initializers->length();
+  for (int i = 0; i < length; i++) {
+    Handle<Object> initializer(initializers->get(i), isolate);
+    Handle<Object> initializer_args[1] = {initial_value};
+    DCHECK(IsCallable(*initializer));
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, initial_value,
+        Execution::Call(isolate, initializer, receiver, 1, initializer_args));
+  }
+  return *initial_value;
+}
+
+RUNTIME_FUNCTION(Runtime_RunDecoratorFieldOrAutoAccessorExtraInitializers) {
+  HandleScope scope(isolate);
+  Handle<Object> receiver = args.at<Object>(0);
+  DirectHandle<ArrayList> extra_initializers =
+      Cast<ArrayList>(direct_handle(args.at<Tuple2>(1)->value2(), isolate));
+  int length = extra_initializers->length();
+  for (int i = 0; i < length; i++) {
+    Handle<Object> extra_initializer(extra_initializers->get(i), isolate);
+    DCHECK(IsCallable(*extra_initializer));
+    RETURN_FAILURE_ON_EXCEPTION(
+        isolate,
+        Execution::Call(isolate, extra_initializer, receiver, 0, nullptr));
+  }
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 namespace {
 
 enum class SuperMode { kLoad, kStore };
