@@ -98,7 +98,8 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
   class TemporaryRegisterScope;
 
   explicit MaglevAssembler(Isolate* isolate, MaglevCodeGenState* code_gen_state)
-      : MacroAssembler(isolate, CodeObjectRequired::kNo),
+      : MacroAssembler(isolate, code_gen_state->compilation_info()->zone(),
+                       CodeObjectRequired::kNo),
         code_gen_state_(code_gen_state) {}
 
   static constexpr RegList GetAllocatableRegisters() {
