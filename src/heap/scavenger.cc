@@ -6,11 +6,15 @@
 
 #include <atomic>
 #include <optional>
+#include <unordered_set>
 
 #include "src/common/globals.h"
+#include "src/execution/isolate.h"
+#include "src/flags/flags.h"
 #include "src/handles/global-handles.h"
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/concurrent-marking.h"
+#include "src/heap/conservative-stack-visitor.h"
 #include "src/heap/ephemeron-remembered-set.h"
 #include "src/heap/gc-tracer-inl.h"
 #include "src/heap/gc-tracer.h"
@@ -21,6 +25,7 @@
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/mark-compact.h"
 #include "src/heap/memory-chunk-layout.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-metadata-inl.h"
 #include "src/heap/mutable-page-metadata.h"
 #include "src/heap/objects-visiting-inl.h"
@@ -372,6 +377,57 @@ class V8_NODISCARD ScopedFullHeapCrashKey {
   Isolate* isolate_ = nullptr;
 };
 
+namespace {
+
+class ScavengerPinningVisitor final : public RootVisitor {
+ public:
+  ScavengerPinningVisitor(Isolate* isolate,
+                          std::unordered_set<Address>& pinned_objects)
+      : RootVisitor(), isolate_(isolate), pinned_objects_(pinned_objects) {}
+  ~ScavengerPinningVisitor() final {
+    if (v8_flags.trace_gc) {
+      PrintIsolate(isolate_, "Pages with pinned objects: %zu\n",
+                   pages_with_pinned_objects_.size());
+    }
+    TRACE_GC_NOTE_WITH_ARG("Pages with pinned objects", "value",
+                           pages_with_pinned_objects_.size());
+  }
+
+  void VisitRootPointer(Root root, const char* description,
+                        FullObjectSlot p) final {
+    PinPointer(p);
+  }
+
+  void VisitRootPointers(Root root, const char* description,
+                         FullObjectSlot start, FullObjectSlot end) final {
+    // Copy all HeapObject pointers in [start, end)
+    for (FullObjectSlot p = start; p < end; ++p) {
+      PinPointer(p);
+    }
+  }
+
+ private:
+  void PinPointer(FullObjectSlot p) {
+    Tagged<Object> object = *p;
+    DCHECK(!HasWeakHeapObjectTag(object));
+    DCHECK(!MapWord::IsPacked(object.ptr()));
+    if (!HeapLayout::InYoungGeneration(object)) return;
+    if (!Heap::InFromPage(object)) return;
+    const MemoryChunk* chunk =
+        MemoryChunk::FromHeapObject(Cast<HeapObject>(object));
+    if (chunk->IsLargePage()) return;
+    pinned_objects_.insert(object.ptr());
+    pages_with_pinned_objects_.insert(chunk);
+  }
+
+  Isolate* const isolate_;
+  std::unordered_set<Address>& pinned_objects_;
+  std::unordered_set<const MemoryChunk*, base::hash<const MemoryChunk*>>
+      pages_with_pinned_objects_;
+};
+
+}  // namespace
+
 void ScavengerCollector::CollectGarbage() {
   ScopedFullHeapCrashKey collect_full_heap_dump_if_crash(isolate_);
 
@@ -393,14 +449,22 @@ void ScavengerCollector::CollectGarbage() {
   Scavenger::PromotionList promotion_list;
   EphemeronRememberedSet::TableList ephemeron_table_list;
 
+  std::unordered_set<Address> pinned_objects;
+  if (heap_->IsGCWithMainThreadStack()) {
+    ScavengerPinningVisitor pinning_visitor(isolate_, pinned_objects);
+    ConservativeStackVisitor stack_visitor(isolate_, &pinning_visitor);
+    heap_->stack().IteratePointersUntilMarker(&stack_visitor);
+    isolate_->handle_scope_implementer()->Iterate(&pinning_visitor);
+  }
+
   const int num_scavenge_tasks = NumberOfScavengeTasks();
   std::vector<std::unique_ptr<Scavenger>> scavengers;
   {
     const bool is_logging = isolate_->log_object_relocation();
     for (int i = 0; i < num_scavenge_tasks; ++i) {
-      scavengers.emplace_back(
-          new Scavenger(this, heap_, is_logging, &empty_chunks, &copied_list,
-                        &promotion_list, &ephemeron_table_list));
+      scavengers.emplace_back(new Scavenger(
+          this, heap_, is_logging, &empty_chunks, &copied_list, &promotion_list,
+          &ephemeron_table_list, pinned_objects));
     }
     Scavenger& main_thread_scavenger = *scavengers[kMainThreadId].get();
 
@@ -491,10 +555,20 @@ void ScavengerCollector::CollectGarbage() {
 
       DCHECK(surviving_new_large_objects_.empty());
 
+      std::unordered_set<const MemoryChunk*, base::hash<const MemoryChunk*>>
+          pages_with_pinned_objects;
       for (auto& scavenger : scavengers) {
-        scavenger->Finalize();
+        scavenger->Finalize(pages_with_pinned_objects);
       }
       scavengers.clear();
+      if (heap_->IsGCWithMainThreadStack()) {
+        if (v8_flags.trace_gc) {
+          PrintIsolate(isolate_, "Pages with live pinned objects: %zu\n",
+                       pages_with_pinned_objects.size());
+        }
+        TRACE_GC_NOTE_WITH_ARG("Pages with live pinned objects", "value",
+                               pages_with_pinned_objects.size());
+      }
 
 #ifdef V8_COMPRESS_POINTERS
       // Sweep the external pointer table, unless an incremental mark is in
@@ -707,7 +781,8 @@ Scavenger::PromotionList::Local::Local(Scavenger::PromotionList* promotion_list)
 Scavenger::Scavenger(ScavengerCollector* collector, Heap* heap, bool is_logging,
                      EmptyChunksList* empty_chunks, CopiedList* copied_list,
                      PromotionList* promotion_list,
-                     EphemeronRememberedSet::TableList* ephemeron_table_list)
+                     EphemeronRememberedSet::TableList* ephemeron_table_list,
+                     const std::unordered_set<Address>& pinned_objects)
     : collector_(collector),
       heap_(heap),
       local_empty_chunks_(*empty_chunks),
@@ -716,6 +791,7 @@ Scavenger::Scavenger(ScavengerCollector* collector, Heap* heap, bool is_logging,
       local_ephemeron_table_list_(*ephemeron_table_list),
       local_pretenuring_feedback_(PretenuringHandler::kInitialFeedbackCapacity),
       allocator_(heap, CompactionSpaceKind::kCompactionSpaceForScavenge),
+      pinned_objects_(pinned_objects),
       is_logging_(is_logging),
       is_incremental_marking_(heap->incremental_marking()->IsMarking()),
       is_compacting_(heap->incremental_marking()->IsCompacting()),
@@ -933,7 +1009,10 @@ void ScavengerCollector::ClearOldEphemerons() {
   }
 }
 
-void Scavenger::Finalize() {
+void Scavenger::Finalize(
+    std::unordered_set<const MemoryChunk*, base::hash<const MemoryChunk*>>&
+        pages_with_pinned_objects) {
+  pages_with_pinned_objects.merge(pages_with_pinned_objects_);
   heap()->pretenuring_handler()->MergeAllocationSitePretenuringFeedback(
       local_pretenuring_feedback_);
   for (const auto& it : local_ephemeron_remembered_set_) {

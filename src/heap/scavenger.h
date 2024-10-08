@@ -5,6 +5,8 @@
 #ifndef V8_HEAP_SCAVENGER_H_
 #define V8_HEAP_SCAVENGER_H_
 
+#include <unordered_set>
+
 #include "src/base/platform/condition-variable.h"
 #include "src/heap/base/worklist.h"
 #include "src/heap/ephemeron-remembered-set.h"
@@ -92,7 +94,8 @@ class Scavenger {
   Scavenger(ScavengerCollector* collector, Heap* heap, bool is_logging,
             EmptyChunksList* empty_chunks, CopiedList* copied_list,
             PromotionList* promotion_list,
-            EphemeronRememberedSet::TableList* ephemeron_table_list);
+            EphemeronRememberedSet::TableList* ephemeron_table_list,
+            const std::unordered_set<Address>& pinned_objects);
 
   // Entry point for scavenging an old generation page. For scavenging single
   // objects see RootScavengingVisitor and ScavengeVisitor below.
@@ -103,7 +106,9 @@ class Scavenger {
   void Process(JobDelegate* delegate = nullptr);
 
   // Finalize the Scavenger. Needs to be called from the main thread.
-  void Finalize();
+  void Finalize(
+      std::unordered_set<const MemoryChunk*, base::hash<const MemoryChunk*>>&
+          pages_with_pinned_objects);
   void Publish();
 
   void AddEphemeronHashTable(Tagged<EphemeronHashTable> table);
@@ -214,6 +219,9 @@ class Scavenger {
   size_t copied_size_{0};
   size_t promoted_size_{0};
   EvacuationAllocator allocator_;
+  const std::unordered_set<Address>& pinned_objects_;
+  std::unordered_set<const MemoryChunk*, base::hash<const MemoryChunk*>>
+      pages_with_pinned_objects_;
 
   const bool is_logging_;
   const bool is_incremental_marking_;

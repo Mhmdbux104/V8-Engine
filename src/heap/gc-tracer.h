@@ -94,6 +94,11 @@ enum YoungGenerationSpeedMode {
     TRACE_EVENT0(TRACE_GC_CATEGORIES, note); \
   } while (0)
 
+#define TRACE_GC_NOTE_WITH_ARG(note, arg_name, arg_value)         \
+  do {                                                            \
+    TRACE_EVENT1(TRACE_GC_CATEGORIES, note, arg_name, arg_value); \
+  } while (0)
+
 #define TRACE_GC_NOTE_WITH_FLOW(note, bind_id, flow_flags)                  \
   do {                                                                      \
     TRACE_EVENT_WITH_FLOW0(TRACE_GC_CATEGORIES, note, bind_id, flow_flags); \

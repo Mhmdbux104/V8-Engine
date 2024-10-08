@@ -10,6 +10,7 @@
 #include "src/heap/heap-layout-inl.h"
 #include "src/heap/incremental-marking-inl.h"
 #include "src/heap/marking-state-inl.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-metadata.h"
 #include "src/heap/new-spaces.h"
 #include "src/heap/objects-visiting-inl.h"
@@ -419,6 +420,9 @@ SlotCallbackResult Scavenger::ScavengeObject(THeapObjectSlot p,
     return HeapLayout::InYoungGeneration(dest) ? KEEP_SLOT : REMOVE_SLOT;
   }
 
+  if (pinned_objects_.find(object.ptr()) != pinned_objects_.end()) {
+    pages_with_pinned_objects_.insert(MemoryChunk::FromHeapObject(object));
+  }
   Tagged<Map> map = first_word.ToMap();
   // AllocationMementos are unrooted and shouldn't survive a scavenge
   DCHECK_NE(ReadOnlyRoots(heap()).allocation_memento_map(), map);
