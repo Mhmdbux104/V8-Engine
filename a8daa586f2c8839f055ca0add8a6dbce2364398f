@@ -158,6 +158,24 @@
       "parentUuid": "7cebe9b1_92af0864",
       "revId": "a8daa586f2c8839f055ca0add8a6dbce2364398f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2c78bc0_34a85625",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-09T15:37:36Z",
+      "side": 1,
+      "message": "That looks good, thanks.\nI wonder if we could really just say `using MaybeAssemblerZone \u003d std::variant\u003cZone*, AccountingAllocator*\u003e;`. Would that work and be simpler?",
+      "parentUuid": "736821ce_b140dfb6",
+      "revId": "a8daa586f2c8839f055ca0add8a6dbce2364398f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

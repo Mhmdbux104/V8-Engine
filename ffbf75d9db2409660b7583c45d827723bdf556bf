@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62d1c36e_3f2a34b1",
+        "filename": "src/codegen/arm64/assembler-arm64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3363,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-09T15:37:36Z",
+      "side": 1,
+      "message": "Right, in addition to the `std::unique_ptr` you would have to have a raw pointer. Basically the same design as you chose now with the `std::optional`. `optional` works equally well, but requires some more space in case it is empty.",
+      "parentUuid": "d68020d2_84ef8b14",
+      "revId": "ffbf75d9db2409660b7583c45d827723bdf556bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "461ca353_aef8953c",
@@ -102,6 +120,24 @@
       "side": 1,
       "message": "Yeah I did this originally but `git cl presubmit` was unhappy with including `wasm-engine.h` in `jump-table-assembler.{cc,h}`, see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/DEPS;l\u003d2;drc\u003d8166b65a0f75dec66a632616206c27eb46888481\n\nUnless this is something that can be relaxed? I don\u0027t know if we ever plan to use the `JumpTableAssembler` outside of wasm.",
       "parentUuid": "461ca353_aef8953c",
+      "revId": "ffbf75d9db2409660b7583c45d827723bdf556bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f2f4a50_9e3ce202",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-09T15:37:36Z",
+      "side": 1,
+      "message": "Hm, I guess it can be relaxed, but maybe not worth it just for this.",
+      "parentUuid": "83d58f9c_408844a1",
       "revId": "ffbf75d9db2409660b7583c45d827723bdf556bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
