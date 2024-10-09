@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28d496d6_b974305b",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-09T14:08:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "43a4dd17_18943c55",
+      "range": {
+        "startLine": 248,
+        "startChar": 17,
+        "endLine": 248,
+        "endChar": 26
+      },
+      "revId": "5f12c9190d780a21635a342fc3fe80a87cf4e3a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc04246a_122ea297",
@@ -126,6 +150,30 @@
       "side": 1,
       "message": "The reason dispose doesn\u0027t unaccount automatically is to allow disposing strings that are already unaccountted.\nWe could track whether a string was unaccountted with an extra bit and that would make things a lot simpler, but I wanted to avoid adding data on the class and make this free (at the cost of manually unaccounting).",
       "parentUuid": "cc04246a_122ea297",
+      "range": {
+        "startLine": 7721,
+        "startChar": 21,
+        "endLine": 7721,
+        "endChar": 22
+      },
+      "revId": "5f12c9190d780a21635a342fc3fe80a87cf4e3a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9686ce2_1d75063e",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7721,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-09T14:08:15Z",
+      "side": 1,
+      "message": "Wouldn\u0027t `Unaccount()` just decrement the counter so that it\u0027s `0`? In that sense `Dispose()` should just work?",
+      "parentUuid": "ede273ee_37bdcdb8",
       "range": {
         "startLine": 7721,
         "startChar": 21,
