@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "701447f6_68785ead",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-10-09T22:08:43Z",
+      "side": 1,
+      "message": "Thanks for the quick code review, Camillo.  I think I\u0027ve addressed all your comments.  Please take a look at your convenience.",
+      "revId": "d39a18d267afa67df3fba82f628eb922c24c4ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

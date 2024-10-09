@@ -92,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "774950a4_3e6a935f",
+        "filename": "src/diagnostics/etw-debug-win.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-10-09T22:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5dc53cfb_bfe60bd1",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 13
+      },
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01ddec17_fbffca5c",
@@ -105,6 +129,30 @@
       "writtenOn": "2024-10-09T18:18:27Z",
       "side": 1,
       "message": "nit: spacing",
+      "range": {
+        "startLine": 23,
+        "startChar": 33,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f9acccb_ad3d464d",
+        "filename": "src/diagnostics/etw-debug-win.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-10-09T22:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01ddec17_fbffca5c",
       "range": {
         "startLine": 23,
         "startChar": 33,
@@ -138,6 +186,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5549c92_1db4dde5",
+        "filename": "src/diagnostics/etw-debug-win.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-10-09T22:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bbf3555_6056844d",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 14
+      },
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "31db8282_37a9e06d",
@@ -151,6 +223,30 @@
       "writtenOn": "2024-10-09T18:18:27Z",
       "side": 1,
       "message": "you never `undef DBGOUT`.\nDo you think you will keep on relying on the debug tracing in the future (I\u0027m ignorantly assuming this was mostly only relevant for debugging during development)",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 6
+      },
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9cd4b532_32c50504",
+        "filename": "src/diagnostics/etw-debug-win.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-10-09T22:08:43Z",
+      "side": 1,
+      "message": "I\u0027d like to continue using it for at least the next few changes I mentioned in the comment I left unresolved.  Happy to reduce or eliminate some of that debug spew thereafter.  If you\u0027d like more changes now though happy to pursue them.  Let me know.",
+      "parentUuid": "31db8282_37a9e06d",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -184,6 +280,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1868e4b_48905775",
+        "filename": "src/diagnostics/etw-isolate-capture-state-monitor-win.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-10-09T22:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0f84a949_54eb6c68",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 63
+      },
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f5a7aed_4b97ac50",
@@ -197,6 +317,30 @@
       "writtenOn": "2024-10-09T18:18:27Z",
       "side": 1,
       "message": "let\u0027s stick to the general comment, not too keen on too detailed comments that can easily bit-rod.",
+      "range": {
+        "startLine": 35,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6babe44f_fa98d4fc",
+        "filename": "src/diagnostics/etw-isolate-capture-state-monitor-win.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-10-09T22:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f5a7aed_4b97ac50",
       "range": {
         "startLine": 35,
         "startChar": 20,
@@ -230,6 +374,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56b6fa8d_7cab8e11",
+        "filename": "src/diagnostics/etw-isolate-capture-state-monitor-win.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-10-09T22:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eed717a1_feee033d",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 24
+      },
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "791d6622_db228f89",
@@ -243,6 +411,30 @@
       "writtenOn": "2024-10-09T18:18:27Z",
       "side": 1,
       "message": "same here I think:\n```suggestion\n  base::ConditionVariable isolates_ready_cv_;\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a05d59df_deb352aa",
+        "filename": "src/diagnostics/etw-isolate-capture-state-monitor-win.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-10-09T22:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "791d6622_db228f89",
       "range": {
         "startLine": 47,
         "startChar": 0,
@@ -276,6 +468,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b77066f2_3d1f4478",
+        "filename": "src/diagnostics/etw-jit-win.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-10-09T22:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9295b76_a7599432",
+      "range": {
+        "startLine": 417,
+        "startChar": 20,
+        "endLine": 417,
+        "endChar": 39
+      },
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3484ede1_2fab7149",
@@ -289,6 +505,30 @@
       "writtenOn": "2024-10-09T18:18:27Z",
       "side": 1,
       "message": "consistency-nit: We use `.*trace.*` for things that print to stdout direct\n```suggestion\nDEFINE_BOOL(etw_trace_debug, false, \"Enable etw debug logging (only on debug builds)\")\n```",
+      "range": {
+        "startLine": 3175,
+        "startChar": 12,
+        "endLine": 3175,
+        "endChar": 21
+      },
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fea7421_11c86ded",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3175,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-10-09T22:08:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3484ede1_2fab7149",
       "range": {
         "startLine": 3175,
         "startChar": 12,
