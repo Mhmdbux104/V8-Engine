@@ -484,12 +484,29 @@ class AsyncInstantiateCompileResultResolver
 constexpr char AsyncInstantiateCompileResultResolver::kGlobalPromiseHandle[];
 constexpr char AsyncInstantiateCompileResultResolver::kGlobalImportsHandle[];
 
-// TODO(clemensb): Make this less inefficient.
-std::string ToString(const char* name) { return std::string(name); }
+template <typename T>
+struct ToCString {};
 
-std::string ToString(const i::DirectHandle<i::String> name) {
-  return std::string("Property '") + name->ToCString().get() + "'";
-}
+template <>
+struct ToCString<const char*> {
+  const char* str;
+  const char* c_str() const { return str; }
+};
+
+template <>
+struct ToCString<Local<String>> {
+  std::string str;
+  explicit ToCString(Local<String> property_name)
+      : str((std::ostringstream{}
+             << "Property '"
+             << v8::Utils::OpenHandle(*property_name)->ToCString().get() << "'")
+                .str()) {}
+  const char* c_str() const { return str.c_str(); }
+};
+
+// Deduction guide:
+template <class T>
+ToCString(T) -> ToCString<T>;
 
 // Web IDL: '[EnforceRange] unsigned long'
 // https://heycam.github.io/webidl/#EnforceRange
@@ -500,22 +517,22 @@ std::optional<uint32_t> EnforceUint32(Name argument_name, Local<v8::Value> v,
   double double_number;
   if (!v->NumberValue(context).To(&double_number)) {
     thrower->TypeError("%s must be convertible to a number",
-                       ToString(argument_name).c_str());
+                       ToCString{argument_name}.c_str());
     return std::nullopt;
   }
   if (!std::isfinite(double_number)) {
     thrower->TypeError("%s must be convertible to a valid number",
-                       ToString(argument_name).c_str());
+                       ToCString{argument_name}.c_str());
     return std::nullopt;
   }
   if (double_number < 0) {
     thrower->TypeError("%s must be non-negative",
-                       ToString(argument_name).c_str());
+                       ToCString{argument_name}.c_str());
     return std::nullopt;
   }
   if (double_number > std::numeric_limits<uint32_t>::max()) {
     thrower->TypeError("%s must be in the unsigned long range",
-                       ToString(argument_name).c_str());
+                       ToCString{argument_name}.c_str());
     return std::nullopt;
   }
 
@@ -539,7 +556,7 @@ std::optional<uint64_t> EnforceBigIntUint64(Name argument_name, Local<Value> v,
   uint64_t result = bigint->AsUint64(&lossless);
   if (!lossless) {
     thrower->TypeError("%s must be in u64 range",
-                       ToString(argument_name).c_str());
+                       ToCString{argument_name}.c_str());
     return std::nullopt;
   }
 
@@ -1285,7 +1302,7 @@ std::optional<uint64_t> IndexValueToU64(ErrorThrower* thrower,
 // {IndexValueToU64} plus additional bounds checks.
 std::optional<uint64_t> IndexValueToBoundedU64(
     ErrorThrower* thrower, Local<Context> context, v8::Local<v8::Value> value,
-    i::Handle<i::String> property_name, IndexType index_type,
+    v8::Local<v8::String> property_name, IndexType index_type,
     uint64_t lower_bound, uint64_t upper_bound) {
   std::optional<uint64_t> maybe_index_value =
       IndexValueToU64(thrower, context, value, property_name, index_type);
@@ -1294,15 +1311,15 @@ std::optional<uint64_t> IndexValueToBoundedU64(
 
   if (index_value < lower_bound) {
     thrower->RangeError(
-        "Property '%s': value %" PRIu64 " is below the lower bound %" PRIx64,
-        property_name->ToCString().get(), index_value, lower_bound);
+        "%s: value %" PRIu64 " is below the lower bound %" PRIx64,
+        ToCString{property_name}.c_str(), index_value, lower_bound);
     return std::nullopt;
   }
 
   if (index_value > upper_bound) {
     thrower->RangeError(
-        "Property '%s': value %" PRIu64 " is above the upper bound %" PRIu64,
-        property_name->ToCString().get(), index_value, upper_bound);
+        "%s: value %" PRIu64 " is above the upper bound %" PRIu64,
+        ToCString{property_name}.c_str(), index_value, upper_bound);
     return std::nullopt;
   }
 
@@ -1328,11 +1345,8 @@ std::optional<std::optional<uint64_t>> GetOptionalIndexValue(
     return std::optional<uint64_t>{};
   }
 
-  i::Handle<i::String> property_name = v8::Utils::OpenHandle(*property);
-
-  std::optional<uint64_t> maybe_index_value =
-      IndexValueToBoundedU64(thrower, context, value, property_name, index_type,
-                             lower_bound, upper_bound);
+  std::optional<uint64_t> maybe_index_value = IndexValueToBoundedU64(
+      thrower, context, value, property, index_type, lower_bound, upper_bound);
   if (!maybe_index_value) return std::nullopt;
   return *maybe_index_value;
 }
