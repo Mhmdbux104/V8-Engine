@@ -144,6 +144,15 @@ void TieringManager::Optimize(Tagged<JSFunction> function,
                               OptimizationDecision d) {
   DCHECK(d.should_optimize());
   TraceRecompile(isolate_, function, d);
+  if (v8_flags.profile_guided_optimization && d.code_kind == CodeKind::MAGLEV &&
+      !function->feedback_vector()->guide_optimization() &&
+      function->shared()->cached_tiering_decision() ==
+          CachedTieringDecision::kNormal &&
+      !function->feedback_vector()->guide_optimization() &&
+      !function->feedback_vector()->was_once_deoptimized()) {
+    function->shared()->set_cached_tiering_decision(
+        CachedTieringDecision::kDelayMaglev);
+  }
   function->MarkForOptimization(isolate_, d.code_kind, d.concurrency_mode);
 }
 
@@ -187,6 +196,7 @@ bool TiersUpToMaglev(std::optional<CodeKind> code_kind) {
 int InterruptBudgetFor(std::optional<CodeKind> code_kind,
                        TieringState tiering_state,
                        CachedTieringDecision cached_tiering_decision,
+                       bool guide_optimization, bool was_once_deoptimized,
                        int bytecode_length) {
   if (IsRequestTurbofan(tiering_state) ||
       (code_kind.has_value() && code_kind.value() == CodeKind::TURBOFAN)) {
@@ -218,6 +228,16 @@ int InterruptBudgetFor(std::optional<CodeKind> code_kind,
     }
     return v8_flags.invocation_count_for_maglev * bytecode_length;
   }
+  if (v8_flags.profile_guided_optimization && !guide_optimization &&
+      !was_once_deoptimized) {
+    if (cached_tiering_decision == CachedTieringDecision::kDelayMaglev) {
+      return v8_flags.invocation_count_for_maglev_with_delay * bytecode_length;
+    } else if (cached_tiering_decision == CachedTieringDecision::kNormal) {
+      return (v8_flags.invocation_count_for_turbofan -
+              v8_flags.invocation_count_for_maglev_with_delay) *
+             bytecode_length;
+    }
+  }
   return v8_flags.invocation_count_for_turbofan * bytecode_length;
 }
 
@@ -246,7 +266,8 @@ int TieringManager::InterruptBudgetFor(
       override_active_tier ? override_active_tier
                            : function->GetActiveTier(isolate),
       function->tiering_state(), function->shared()->cached_tiering_decision(),
-      bytecode_length);
+      function->feedback_vector()->guide_optimization(),
+      function->feedback_vector()->was_once_deoptimized(), bytecode_length);
 }
 
 namespace {
@@ -397,6 +418,15 @@ OptimizationDecision TieringManager::ShouldOptimize(
     return OptimizationDecision::Maglev();
   }
 
+  if (v8_flags.profile_guided_optimization &&
+      shared->cached_tiering_decision() ==
+          CachedTieringDecision::kDelayMaglev &&
+      !feedback_vector->guide_optimization()) {
+    if (!feedback_vector->was_once_deoptimized()) {
+      shared->set_cached_tiering_decision(CachedTieringDecision::kNormal);
+    }
+    return OptimizationDecision::DoNotOptimize();
+  }
   if (V8_UNLIKELY(!v8_flags.turbofan ||
                   !shared->PassesFilter(v8_flags.turbo_filter) ||
                   (v8_flags.efficiency_mode_disable_turbofan &&

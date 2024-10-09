@@ -1393,6 +1393,10 @@ bool DeoptimizedMaglevvedCodeEarly(Isolate* isolate,
     // invocation_count_for_maglev_with_delay.
     return false;
   }
+  if (!function->feedback_vector()->guide_optimization() &&
+      !function->feedback_vector()->was_once_deoptimized()) {
+    return true;
+  }
   int current_invocation_budget =
       function->raw_feedback_cell()->interrupt_budget() /
       function->shared()->GetBytecodeArray(isolate)->length();
