@@ -50,6 +50,253 @@
       "message": "Hi Camillo, apologies for the churn with the cherry-picking issues on the previous CL.  Could you take a look at this one and share your thoughts as soon as its convenient?\n\nThanks for your help!\nBo",
       "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2d8921e_eff60016",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-09T18:18:27Z",
+      "side": 1,
+      "message": "Thanks for the CL, general comment: V8 is not super strict with code comments on methods. My general advice is to use better variable names / helper methods to reduce logic-duplication between code and comments (In my experience V8 is not good at updating comments, and stale comments are worse IMO and slight under documentation 😊)",
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5dc53cfb_bfe60bd1",
+        "filename": "src/diagnostics/etw-debug-win.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-09T18:18:27Z",
+      "side": 1,
+      "message": "Is this windows specific? V8 uses `ifdef DEBUG` usually",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 13
+      },
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01ddec17_fbffca5c",
+        "filename": "src/diagnostics/etw-debug-win.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-09T18:18:27Z",
+      "side": 1,
+      "message": "nit: spacing",
+      "range": {
+        "startLine": 23,
+        "startChar": 33,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4bbf3555_6056844d",
+        "filename": "src/diagnostics/etw-debug-win.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-09T18:18:27Z",
+      "side": 1,
+      "message": "nit: make keep this in sync with the flag name",
+      "range": {
+        "startLine": 25,
+        "startChar": 8,
+        "endLine": 25,
+        "endChar": 14
+      },
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31db8282_37a9e06d",
+        "filename": "src/diagnostics/etw-debug-win.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-09T18:18:27Z",
+      "side": 1,
+      "message": "you never `undef DBGOUT`.\nDo you think you will keep on relying on the debug tracing in the future (I\u0027m ignorantly assuming this was mostly only relevant for debugging during development)",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 6
+      },
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f84a949_54eb6c68",
+        "filename": "src/diagnostics/etw-isolate-capture-state-monitor-win.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-09T18:18:27Z",
+      "side": 1,
+      "message": "IMO this comment is quite hard to read (I find the code easier to read in this case)... either drop it or simplify to a single sentence.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 31,
+        "endChar": 63
+      },
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f5a7aed_4b97ac50",
+        "filename": "src/diagnostics/etw-isolate-capture-state-monitor-win.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-09T18:18:27Z",
+      "side": 1,
+      "message": "let\u0027s stick to the general comment, not too keen on too detailed comments that can easily bit-rod.",
+      "range": {
+        "startLine": 35,
+        "startChar": 20,
+        "endLine": 37,
+        "endChar": 24
+      },
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed717a1_feee033d",
+        "filename": "src/diagnostics/etw-isolate-capture-state-monitor-win.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-09T18:18:27Z",
+      "side": 1,
+      "message": "I think you can drop the comment if you rename the variable to be a bit more descriptive.\n```suggestion\n  size_t pending_isolate_count_;\n```",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 46,
+        "endChar": 24
+      },
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "791d6622_db228f89",
+        "filename": "src/diagnostics/etw-isolate-capture-state-monitor-win.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-09T18:18:27Z",
+      "side": 1,
+      "message": "same here I think:\n```suggestion\n  base::ConditionVariable isolates_ready_cv_;\n```",
+      "range": {
+        "startLine": 47,
+        "startChar": 0,
+        "endLine": 49,
+        "endChar": 30
+      },
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9295b76_a7599432",
+        "filename": "src/diagnostics/etw-jit-win.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-09T18:18:27Z",
+      "side": 1,
+      "message": "nit: use separate constant instead.",
+      "range": {
+        "startLine": 417,
+        "startChar": 20,
+        "endLine": 417,
+        "endChar": 39
+      },
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3484ede1_2fab7149",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3175,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-09T18:18:27Z",
+      "side": 1,
+      "message": "consistency-nit: We use `.*trace.*` for things that print to stdout direct\n```suggestion\nDEFINE_BOOL(etw_trace_debug, false, \"Enable etw debug logging (only on debug builds)\")\n```",
+      "range": {
+        "startLine": 3175,
+        "startChar": 12,
+        "endLine": 3175,
+        "endChar": 21
+      },
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
