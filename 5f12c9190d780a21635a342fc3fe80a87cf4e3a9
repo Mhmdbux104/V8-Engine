@@ -186,6 +186,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fcc35c86_61229f49",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7721,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-10-09T14:34:00Z",
+      "side": 1,
+      "message": "Not without a counter. Currently, we do in StringResourceBase:\n\n```\nvirtual ~StringResourceBase() {\n  int64_t reduced_external_memory \u003d 0;\n  if (!parkable_string_.IsNull()) {\n    reduced_external_memory \u003d parkable_string_.CharactersSizeInBytes();\n  } else {\n    reduced_external_memory \u003d plain_string_.CharactersSizeInBytes();\n    ...\n  }\n  memory_accounter_.Decrease(v8::Isolate::GetCurrent(),\n                             reduced_external_memory);\n}\n```\n\nthis will be move to Unaccount(), resulting in\n\n```\nvoid Unaccount() overrride {\n  int64_t reduced_external_memory \u003d 0;\n  if (!parkable_string_.IsNull()) {\n    reduced_external_memory \u003d parkable_string_.CharactersSizeInBytes();\n  } else {\n    reduced_external_memory \u003d plain_string_.CharactersSizeInBytes();\n    ...\n  }\n  memory_accounter_.Decrease(v8::Isolate::GetCurrent(),\n                             reduced_external_memory);\n}\n\nvirtual ~StringResourceBase() {}\n```\n\nIn destructor, `plain_string_/parkable_string_ ` is still valid because we didn\u0027t deallocate it in Unaccount(), we just called memory_accounter_.Decrease. In release builds, there\u0027s no way to know whether or not the bytes are accounted for without adding an extra member `accounted_bytes`, which I\u0027m trying to avoid. Instead, we trust that the caller called Unaccount() before ~StringResourceBase and we verify this assumption in DCHECK builds.",
+      "parentUuid": "e9686ce2_1d75063e",
+      "range": {
+        "startLine": 7721,
+        "startChar": 21,
+        "endLine": 7721,
+        "endChar": 22
+      },
+      "revId": "5f12c9190d780a21635a342fc3fe80a87cf4e3a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4204010f_3f214ddd",
         "filename": "src/objects/string.cc",
         "patchSetId": 5
