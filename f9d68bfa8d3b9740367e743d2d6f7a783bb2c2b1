@@ -16,6 +16,23 @@
       "message": "asumaneev@: The bug got approved. PTAL.",
       "revId": "f9d68bfa8d3b9740367e743d2d6f7a783bb2c2b1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "180a0aed_d033322d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3371902
+      },
+      "writtenOn": "2024-10-09T10:05:16Z",
+      "side": 1,
+      "message": "LGTM, but I ain\u0027t got vite.\n\nThibaud, could you approve a merge into LTS branch?",
+      "revId": "f9d68bfa8d3b9740367e743d2d6f7a783bb2c2b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
