@@ -163,6 +163,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e19cd86_53deceeb",
+        "filename": "src/diagnostics/etw-debug-win.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-10-09T23:12:43Z",
+      "side": 1,
+      "message": "I just realized this is `git cl format`ted.\n\n```\nC:\\Cr\\src\\v8\u003egit diff\ndiff --git a/src/diagnostics/etw-debug-win.h b/src/diagnostics/etw-debug-win.h\nindex 6a127e709c3..9fe703b82dc 100644\n--- a/src/diagnostics/etw-debug-win.h\n+++ b/src/diagnostics/etw-debug-win.h\n@@ -21,7 +21,7 @@ std::ostream\u0026 operator\u003c\u003c(std::ostream\u0026 os, const EtwTraceDebug\u0026);\n\n #undef ETWTRACEDBG\n #ifdef DEBUG\n-#define ETWTRACEDBG v8_flags.etw_trace_debug\u0026\u0026 std::cout \u003c\u003c EtwTraceDebug::info\n+#define ETWTRACEDBG v8_flags.etw_trace_debug \u0026\u0026 std::cout \u003c\u003c EtwTraceDebug::info\n #else\n #define ETWTRACEDBG 0 \u0026\u0026 std::cout\n #endif\n\nC:\\Cr\\src\\v8\u003egit cl format\n\nC:\\Cr\\src\\v8\u003egit diff\n\nC:\\Cr\\src\\v8\u003e\n```",
+      "parentUuid": "9f9acccb_ad3d464d",
+      "range": {
+        "startLine": 23,
+        "startChar": 33,
+        "endLine": 23,
+        "endChar": 35
+      },
+      "revId": "75425564aa2eb6c0d5d7bf1c9743acbeebe4bc7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bbf3555_6056844d",
