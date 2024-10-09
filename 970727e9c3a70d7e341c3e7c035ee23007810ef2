@@ -50,6 +50,24 @@
       "message": "Should we maybe document here why we duplicate the builtin instead of passing the parameter count in a register (like the code entrypoint)? Is that because we don\u0027t have enough spare registers on e.g. ia32 or because of performance reasons?",
       "revId": "970727e9c3a70d7e341c3e7c035ee23007810ef2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f67922c_a1c23ecb",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-10-09T12:17:12Z",
+      "side": 1,
+      "message": "It\u0027s because of both. Added a comment.",
+      "parentUuid": "7a2a8e52_e7fb18b3",
+      "revId": "970727e9c3a70d7e341c3e7c035ee23007810ef2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
