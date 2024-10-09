@@ -16,6 +16,23 @@
       "message": "asumaneev@: The bug was approved. PTAL.",
       "revId": "b7dd46a0a5cae23c133088d6a9ce8779ab709aca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc7a2b42_8fb0d0e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3371902
+      },
+      "writtenOn": "2024-10-09T10:02:56Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "b7dd46a0a5cae23c133088d6a9ce8779ab709aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
