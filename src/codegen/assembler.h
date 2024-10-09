@@ -256,6 +256,26 @@ struct V8_EXPORT_PRIVATE AssemblerOptions {
   static AssemblerOptions Default(Isolate* isolate);
 };
 
+// Wrapper around an optional Zone*. If the zone isn't present, the
+// AccountingAllocator* may be used to create a fresh one.
+//
+// This is useful for assemblers that want to Zone-allocate temporay data,
+// without forcing all users to have to create a Zone before using the
+// assembler.
+struct MaybeAssemblerZone {
+  MaybeAssemblerZone(Zone* zone)  // NOLINT(runtime/explicit)
+      : allocator(zone->allocator()), zone(zone) {}
+  MaybeAssemblerZone(
+      AccountingAllocator* allocator)  // NOLINT(runtime/explicit)
+      : allocator(allocator) {}
+
+  operator bool() const { return zone.has_value(); }
+  Zone* value() const { return zone.value(); }
+
+  AccountingAllocator* allocator;
+  std::optional<Zone*> zone = std::nullopt;
+};
+
 class AssemblerBuffer {
  public:
   virtual ~AssemblerBuffer() = default;
