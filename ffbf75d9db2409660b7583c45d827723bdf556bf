@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46475b6c_df2fcf9e",
+        "filename": "src/codegen/arm64/assembler-arm64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-10-09T14:31:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a88a0df6_0c5d1b27",
+      "revId": "ffbf75d9db2409660b7583c45d827723bdf556bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c2abc23f_8766ce2d",
@@ -37,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d68020d2_84ef8b14",
+        "filename": "src/codegen/arm64/assembler-arm64.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 3363,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-10-09T14:31:26Z",
+      "side": 1,
+      "message": "I went with a slightly different solution (see `AssemblerZone()` class) that uses a local `std::optional\u003cZone\u003e` which is only constructed when no `Zone` is passed from the user. This way we avoid the empty construction (which I didn\u0027t realise would get logged for no reason when tracing, that\u0027s not great).\n\nUnless I\u0027m missing something, I don\u0027t think we can use a `std::unique_ptr` here as the `Zone` is either owned by the user or the assembler. We need to check whos owns it to know if we can free it, I don\u0027t think we can do this with a single pointer field right?",
+      "parentUuid": "c2abc23f_8766ce2d",
+      "revId": "ffbf75d9db2409660b7583c45d827723bdf556bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "461ca353_aef8953c",
         "filename": "src/wasm/jump-table-assembler.h",
         "patchSetId": 4
@@ -48,6 +84,24 @@
       "writtenOn": "2024-07-26T13:42:12Z",
       "side": 1,
       "message": "Can\u0027t we just use `GetWasmEngine()-\u003eallocator()` in the `JumpTableAssembler` constructor instead of passing this here?",
+      "revId": "ffbf75d9db2409660b7583c45d827723bdf556bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83d58f9c_408844a1",
+        "filename": "src/wasm/jump-table-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 115,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-10-09T14:31:26Z",
+      "side": 1,
+      "message": "Yeah I did this originally but `git cl presubmit` was unhappy with including `wasm-engine.h` in `jump-table-assembler.{cc,h}`, see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/DEPS;l\u003d2;drc\u003d8166b65a0f75dec66a632616206c27eb46888481\n\nUnless this is something that can be relaxed? I don\u0027t know if we ever plan to use the `JumpTableAssembler` outside of wasm.",
+      "parentUuid": "461ca353_aef8953c",
       "revId": "ffbf75d9db2409660b7583c45d827723bdf556bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

@@ -140,6 +140,24 @@
       "parentUuid": "ff2e5ae0_64c6eb48",
       "revId": "a8daa586f2c8839f055ca0add8a6dbce2364398f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "736821ce_b140dfb6",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-10-09T14:31:26Z",
+      "side": 1,
+      "message": "It was getting a bit difficult to deal with so many constructors (`Zone*` or `AccountingAllocator*`), so I went with a new required `MaybeAssemblerZone` parameter to express `Zone|AccountingAllocator`. \n\nI also tried to place them in the `AssemblerOptions` but it didn\u0027t quite work well enough IMO. Mainly because I wanted to express that the `AccountingAllocator` was required and couldn\u0027t be `nullptr`, which meant we no longer could write `AssemblerOptions{}`. I tried doing something like `AssemblerOptions(required_allocator_param, AssemblerOptionsImpl{})` and even `AssemblerOptions{.allocator \u003d doesnt_build_if_ommitted, /* rest is optional */}`, but it didn\u0027t seem right, conflating different things (options and allocator) and otherwise too complicated.\n\nFinally, I changed the `PatchingAssembler()` to just take a mandatory `Zone*`, given it\u0027s always used inside another assembler, which now always has a zone. I think that looks better indeed.\n\nLet me know how this looks!",
+      "parentUuid": "7cebe9b1_92af0864",
+      "revId": "a8daa586f2c8839f055ca0add8a6dbce2364398f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47e8e0d_a9b58c59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-10-09T14:31:26Z",
+      "side": 1,
+      "message": "Hi Clemens,\n\nSorry it took a couple of months for me to find time to get back to this, it ended up being a lot more difficult than I expected. Hopefully the design looks OK now.\n\nThe bots should be OK but I\u0027m still building this CL on a Windows Arm64 machine, so I\u0027ll wait for that. I also understand rolling out turboshaft on wasm hasn\u0027t been easy and we might want to hold off any risky change on arm64, I think this is OK in that regard, but let me know if it should wait.\n\nThanks,\nPierre",
+      "revId": "93b37aa1c26b3099eef44d8d617d90c8b01041ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
