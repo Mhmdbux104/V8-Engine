@@ -10994,6 +10994,16 @@ void String::ValueView::CheckOneByte(bool is_one_byte) const {
   }
 }
 
+void String::ExternalStringResourceBase::Unaccount(Isolate* isolate) {
+  CHECK(!unaccounted);
+  unaccounted = true;
+}
+
+void String::ExternalStringResourceBase::Dispose() {
+  CHECK(unaccounted);
+  delete this;
+}
+
 #define DEFINE_ERROR(NAME, name)                                              \
   Local<Value> Exception::NAME(v8::Local<v8::String> raw_message,             \
                                v8::Local<v8::Value> raw_options) {            \

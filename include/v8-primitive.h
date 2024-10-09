@@ -245,7 +245,7 @@ class V8_EXPORT String : public Name {
      * resource should be unaccounted for. This method can be overridden in
      * subclasses to control how allocated external bytes are accounted.
      */
-    virtual void Unaccount(Isolate* isolate) {}
+    virtual void Unaccount(Isolate* isolate);
 
     // Disallow copying and assigning.
     ExternalStringResourceBase(const ExternalStringResourceBase&) = delete;
@@ -260,7 +260,7 @@ class V8_EXPORT String : public Name {
      * delete operator. This method can be overridden in subclasses to
      * control how allocated external string resources are disposed.
      */
-    virtual void Dispose() { delete this; }
+    virtual void Dispose();
 
     /**
      * For a non-cacheable string, the value returned by
@@ -285,6 +285,8 @@ class V8_EXPORT String : public Name {
     friend class v8::String;
     friend class internal::StringForwardingTable;
     friend class internal::ScopedExternalStringLock;
+
+    bool unaccounted = false;
   };
 
   /**
