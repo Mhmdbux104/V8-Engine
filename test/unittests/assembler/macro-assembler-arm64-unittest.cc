@@ -32,8 +32,7 @@ class MacroAssemblerTest : public TestWithIsolate {};
 
 TEST_F(MacroAssemblerTest, TestHardAbort) {
   auto buffer = AllocateAssemblerBuffer();
-  MacroAssembler masm(isolate(), AssemblerOptions{}, CodeObjectRequired::kNo,
-                      buffer->CreateView());
+  MacroAssembler masm(isolate(), CodeObjectRequired::kNo, buffer->CreateView());
   __ set_root_array_available(false);
   __ set_abort_hard(true);
 
@@ -55,8 +54,7 @@ TEST_F(MacroAssemblerTest, TestHardAbort) {
 
 TEST_F(MacroAssemblerTest, TestCheck) {
   auto buffer = AllocateAssemblerBuffer();
-  MacroAssembler masm(isolate(), AssemblerOptions{}, CodeObjectRequired::kNo,
-                      buffer->CreateView());
+  MacroAssembler masm(isolate(), CodeObjectRequired::kNo, buffer->CreateView());
   __ set_root_array_available(false);
   __ set_abort_hard(true);
 
@@ -90,8 +88,8 @@ TEST_F(MacroAssemblerTest, CompareAndBranch) {
     Condition cond = static_cast<Condition>(cc);
     TRACED_FOREACH(int, imm, kTestCases) {
       auto buffer = AllocateAssemblerBuffer();
-      MacroAssembler masm(isolate(), AssemblerOptions{},
-                          CodeObjectRequired::kNo, buffer->CreateView());
+      MacroAssembler masm(isolate(), CodeObjectRequired::kNo,
+                          buffer->CreateView());
       __ set_root_array_available(false);
       __ set_abort_hard(true);
 
@@ -171,7 +169,7 @@ TEST_P(MacroAssemblerTestMoveObjectAndSlot, MoveObjectAndSlot) {
   const MoveObjectAndSlotTestCase test_case = GetParam();
   TRACED_FOREACH(int32_t, offset, kOffsets) {
     auto buffer = AllocateAssemblerBuffer();
-    MacroAssembler masm(nullptr, AssemblerOptions{}, CodeObjectRequired::kNo,
+    MacroAssembler masm(isolate(), CodeObjectRequired::kNo,
                         buffer->CreateView());
 
     {
