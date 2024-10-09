@@ -102,6 +102,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   class TopLevelDeclarationsBuilder;
   class DisposablesStackScope;
   class ValueResultScope;
+  template <typename PropertyT>
+  class AccessorTable;
 
   using ToBooleanMode = BytecodeArrayBuilder::ToBooleanMode;
 
@@ -388,6 +390,11 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
       ClassLiteral::Property* property);
   void BuildClassProperty(ClassLiteral::Property* property);
   void BuildApplyDecoratorsToClassField(ClassLiteral::Property* property);
+  void BuildPrivateClassMemberEvaluation(
+      ClassLiteral::Property* property,
+      AccessorTable<ClassLiteral::Property>* accessor_table);
+  void BuildPublicClassMemberEvaluation(ClassLiteral::Property* property,
+                                        RegisterList* args);
   void BuildClassLiteral(ClassLiteral* expr, Register name,
                          RegisterList decorators);
   void VisitClassLiteral(ClassLiteral* expr, Register name);
