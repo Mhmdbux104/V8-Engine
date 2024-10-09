@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "293612cbcb75bc35411730364f4640eed881062d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7999a84f_9cbb1f78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-09T10:46:35Z",
+      "side": 1,
+      "message": "LGTM with one comment.",
+      "revId": "293612cbcb75bc35411730364f4640eed881062d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49f36306_709022a3",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3514,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-09T10:46:35Z",
+      "side": 1,
+      "message": "Maybe add a little comment that this is the inverse of what happens on decoding `TryTable`.",
+      "revId": "293612cbcb75bc35411730364f4640eed881062d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
