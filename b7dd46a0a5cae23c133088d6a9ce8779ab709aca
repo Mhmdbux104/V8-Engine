@@ -67,6 +67,24 @@
       "message": "I have already +1\u0027ed, I can\u0027t do that again for it to count twice 😊\n\nAdding Matthias.",
       "revId": "b7dd46a0a5cae23c133088d6a9ce8779ab709aca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c10a1fa4_8735646c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3371902
+      },
+      "writtenOn": "2024-10-09T10:42:11Z",
+      "side": 1,
+      "message": "+2 could work 😊\n\nI was looking at Author field instead of reviewers",
+      "parentUuid": "11202598_be99ef1e",
+      "revId": "b7dd46a0a5cae23c133088d6a9ce8779ab709aca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
