@@ -67,6 +67,23 @@
       "message": "Simon, does src/debug still LGTY?",
       "revId": "43c06a68298534f8b0f93fbba8ec6eedbfd85a90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8625c88a_444a5914",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-10-09T12:01:22Z",
+      "side": 1,
+      "message": "src/debug lgtm",
+      "revId": "43c06a68298534f8b0f93fbba8ec6eedbfd85a90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
