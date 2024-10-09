@@ -153,6 +153,10 @@ void V8::Initialize() {
   // already reads flags, so they should not be changed afterwards.
   if (v8_flags.freeze_flags_after_init) FlagList::FreezeFlags();
 
+  CHECK(v8_flags.test_A);
+  CHECK(!v8_flags.test_B);
+  CHECK(!v8_flags.test_C);
+
   if (v8_flags.trace_turbo) {
     // Create an empty file shared by the process (e.g. the wasm engine).
     std::ofstream(Isolate::GetTurboCfgFileName(nullptr).c_str(),

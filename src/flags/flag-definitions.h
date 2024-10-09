@@ -3299,6 +3299,14 @@ DEFINE_BOOL(update_allocation_limits_after_loading, false,
 DEFINE_BOOL(use_libm_trig_functions, true, "use libm trig functions")
 #endif
 
+// Desired end state would A,!B,!C.
+// Due to order of implications, what we actually get is A,!B,C.
+DEFINE_BOOL(test_A, true, "test_A")
+DEFINE_BOOL(test_B, true, "test_B")
+DEFINE_BOOL(test_C, false, "test_C")
+DEFINE_IMPLICATION(test_B, test_C)
+DEFINE_NEG_IMPLICATION(test_A, test_B)
+
 #undef FLAG
 
 #ifdef VERIFY_PREDICTABLE
