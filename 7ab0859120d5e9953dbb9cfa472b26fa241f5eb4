@@ -16,6 +16,23 @@
       "message": "Thanks. I don\u0027t really like this solution but at the same time I don\u0027t want to block this here. It\u0027s something we should rethink in future.",
       "revId": "7ab0859120d5e9953dbb9cfa472b26fa241f5eb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8565e54_3e25ffbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-10-09T15:50:03Z",
+      "side": 1,
+      "message": "Thanks, committing!",
+      "revId": "7ab0859120d5e9953dbb9cfa472b26fa241f5eb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
