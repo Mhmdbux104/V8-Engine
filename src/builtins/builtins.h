@@ -92,6 +92,10 @@ class Builtins {
                      ADD_ONE, ADD_ONE, ADD_ONE);
   static constexpr int kBuiltinTier0Count = 0 BUILTIN_LIST_TIER0(
       ADD_ONE, ADD_ONE, ADD_ONE, ADD_ONE, ADD_ONE, ADD_ONE, ADD_ONE);
+
+  static constexpr int kCppBuiltinCount = 0 BUILTIN_LIST(
+      ADD_ONE, IGNORE_BUILTIN, IGNORE_BUILTIN, IGNORE_BUILTIN, IGNORE_BUILTIN,
+      IGNORE_BUILTIN, IGNORE_BUILTIN, IGNORE_BUILTIN, IGNORE_BUILTIN);
 #undef ADD_ONE
 
   static constexpr Builtin kFirst = static_cast<Builtin>(0);
@@ -159,6 +163,9 @@ class Builtins {
   static inline constexpr Builtin IndirectPointerBarrier(
       SaveFPRegsMode fp_mode);
   static inline constexpr Builtin EphemeronKeyBarrier(SaveFPRegsMode fp_mode);
+
+  static inline constexpr Builtin AdaptorWithBuiltinExitFrame(
+      int formal_parameter_count);
 
   static inline constexpr Builtin CallFunction(
       ConvertReceiverMode = ConvertReceiverMode::kAny);
@@ -290,7 +297,8 @@ class Builtins {
       Handle<FunctionTemplateInfo> function, Handle<Object> receiver, int argc,
       Handle<Object> args[], Handle<HeapObject> new_target);
 
-  static void Generate_Adaptor(MacroAssembler* masm, Address builtin_address);
+  static void Generate_Adaptor(MacroAssembler* masm, int formal_parameter_count,
+                               Address builtin_address);
 
   static void Generate_CEntry(MacroAssembler* masm, int result_size,
                               ArgvMode argv_mode, bool builtin_exit_frame,
