@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa611f41_f26c0cdc",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-09T11:46:31Z",
+      "side": 1,
+      "message": "resolving.",
+      "parentUuid": "363292c5_b31fe091",
+      "range": {
+        "startLine": 113,
+        "startChar": 9,
+        "endLine": 113,
+        "endChar": 16
+      },
+      "revId": "8da07dde43730fd8136c8133af5ad95ed5ddae13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "37e1ecca_1eabdb4a",
@@ -102,6 +126,30 @@
       "side": 1,
       "message": "Oh yeah this comment is stale, thanks (it used to be that every Shape had to have an explicit Capacity slot).",
       "parentUuid": "37e1ecca_1eabdb4a",
+      "range": {
+        "startLine": 83,
+        "startChar": 3,
+        "endLine": 83,
+        "endChar": 10
+      },
+      "revId": "8da07dde43730fd8136c8133af5ad95ed5ddae13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7cbfbd6_4fed3986",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-09T11:46:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c2907073_36f125c8",
       "range": {
         "startLine": 83,
         "startChar": 3,
