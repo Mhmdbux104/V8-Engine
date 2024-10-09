@@ -176,6 +176,24 @@
       "parentUuid": "736821ce_b140dfb6",
       "revId": "a8daa586f2c8839f055ca0add8a6dbce2364398f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef58ff6a_600b3aec",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-10-09T16:38:51Z",
+      "side": 1,
+      "message": "I didn\u0027t know about `std::variant`, it works nicely indeed, thanks!",
+      "parentUuid": "f2c78bc0_34a85625",
+      "revId": "a8daa586f2c8839f055ca0add8a6dbce2364398f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
