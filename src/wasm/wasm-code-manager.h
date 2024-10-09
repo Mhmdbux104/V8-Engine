@@ -957,7 +957,9 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // minus the number of imported functions.
   void PatchJumpTablesLocked(uint32_t slot_index, Address target);
   void PatchJumpTableLocked(const CodeSpaceData&, uint32_t slot_index,
-                            Address target, RwxMemoryWriteScope& write_scope);
+                            Address target,
+                            WritableJumpTable& writable_jump_table,
+                            WritableJumpTable& writable_far_jump_table);
 
   // Called by the {WasmCodeAllocator} to register a new code space.
   void AddCodeSpaceLocked(base::AddressRegion);

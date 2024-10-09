@@ -1713,24 +1713,30 @@ void NativeModule::PatchJumpTablesLocked(uint32_t slot_index, Address target) {
   GetProcessWideWasmCodePointerTable()->SetEntrypoint(
       code_pointer_handles_[slot_index], target);
 
+  JitTransaction jit_transaction;
   for (auto& code_space_data : code_space_data_) {
     // TODO(sroettger): need to unlock both jump tables together
     DCHECK_IMPLIES(code_space_data.jump_table, code_space_data.far_jump_table);
     if (!code_space_data.jump_table) continue;
-    WritableJumpTablePair writable_jump_tables =
-        ThreadIsolation::LookupJumpTableAllocations(
-            code_space_data.jump_table->instruction_start(),
-            code_space_data.jump_table->instructions_size_,
-            code_space_data.far_jump_table->instruction_start(),
-            code_space_data.far_jump_table->instructions_size_);
+    WritableJumpTable writable_jump_table(
+        code_space_data.jump_table->instruction_start(),
+        code_space_data.jump_table->instructions_size_,
+        ThreadIsolation::JitAllocationType::kWasmJumpTable);
+    WritableJumpTable writable_far_jump_table(
+        code_space_data.far_jump_table->instruction_start(),
+        code_space_data.far_jump_table->instructions_size_,
+        ThreadIsolation::JitAllocationType::kWasmFarJumpTable);
     PatchJumpTableLocked(code_space_data, slot_index, target,
-                         writable_jump_tables.write_scope());
+                         writable_jump_table, writable_far_jump_table);
+    jit_transaction.MergeFrom(writable_far_jump_table.FinalizeJitTransaction());
+    jit_transaction.MergeFrom(writable_jump_table.FinalizeJitTransaction());
   }
 }
 
-void NativeModule::PatchJumpTableLocked(const CodeSpaceData& code_space_data,
-                                        uint32_t slot_index, Address target,
-                                        RwxMemoryWriteScope& write_scope) {
+void NativeModule::PatchJumpTableLocked(
+    const CodeSpaceData& code_space_data, uint32_t slot_index, Address target,
+    WritableJumpTable& writable_jump_table,
+    WritableJumpTable& writable_far_jump_table) {
   allocation_mutex_.AssertHeld();
 
   DCHECK_NOT_NULL(code_space_data.jump_table);
@@ -1753,10 +1759,12 @@ void NativeModule::PatchJumpTableLocked(const CodeSpaceData& code_space_data,
       has_far_jump_slot ? far_jump_table_start + far_jump_table_offset
                         : kNullAddress;
   JumpTableAssembler::PatchJumpTableSlot(jump_table_slot, far_jump_table_slot,
-                                         target);
+                                         target, writable_jump_table,
+                                         writable_far_jump_table);
   DCHECK_LT(slot_index, code_pointer_handles_size_);
-  GetProcessWideWasmCodePointerTable()->SetEntrypointWithRwxWriteScope(
-      code_pointer_handles_[slot_index], target, write_scope);
+  // TODO: use separate transaction
+  GetProcessWideWasmCodePointerTable()->SetEntrypoint(
+      code_pointer_handles_[slot_index], target);
 }
 
 void NativeModule::AddCodeSpaceLocked(base::AddressRegion region) {
@@ -1809,11 +1817,11 @@ void NativeModule::AddCodeSpaceLocked(base::AddressRegion region) {
       builtin_addresses[i] = embedded_data.InstructionStartOf(
           BuiltinLookup::BuiltinForJumptableIndex(i));
     }
-    WritableJitAllocation jit_allocation = ThreadIsolation::LookupJitAllocation(
+    WritableJumpTable writable_far_jump_table(
         far_jump_table->instruction_start(), far_jump_table->instructions_size_,
         ThreadIsolation::JitAllocationType::kWasmFarJumpTable);
     JumpTableAssembler::GenerateFarJumpTable(
-        far_jump_table->instruction_start(), builtin_addresses,
+        writable_far_jump_table, builtin_addresses,
         BuiltinLookup::BuiltinCount(), num_function_slots);
   }
 
@@ -1835,31 +1843,34 @@ void NativeModule::AddCodeSpaceLocked(base::AddressRegion region) {
     // Patch the new jump table(s) with existing functions. If this is the first
     // code space, there cannot be any functions that have been compiled yet.
     const CodeSpaceData& new_code_space_data = code_space_data_.back();
-    // TODO(sroettger): need to create two write scopes? Or have a write scope
-    // for multiple allocations.
-    WritableJumpTablePair writable_jump_tables =
-        ThreadIsolation::LookupJumpTableAllocations(
-            new_code_space_data.jump_table->instruction_start(),
 
-            new_code_space_data.jump_table->instructions_size_,
-            new_code_space_data.far_jump_table->instruction_start(),
+    WritableJumpTable writable_jump_table(
+        new_code_space_data.jump_table->instruction_start(),
+        new_code_space_data.jump_table->instructions_size_,
+        ThreadIsolation::JitAllocationType::kWasmJumpTable);
+    WritableJumpTable writable_far_jump_table(
+        new_code_space_data.far_jump_table->instruction_start(),
+        new_code_space_data.far_jump_table->instructions_size_,
+        ThreadIsolation::JitAllocationType::kWasmFarJumpTable);
 
-            new_code_space_data.far_jump_table->instructions_size_);
     for (uint32_t slot_index = 0; slot_index < num_wasm_functions;
          ++slot_index) {
       if (code_table_[slot_index]) {
         PatchJumpTableLocked(new_code_space_data, slot_index,
                              code_table_[slot_index]->instruction_start(),
-                             writable_jump_tables.write_scope());
+                             writable_jump_table, writable_far_jump_table);
       } else if (lazy_compile_table_) {
         Address lazy_compile_target =
             lazy_compile_table_->instruction_start() +
             JumpTableAssembler::LazyCompileSlotIndexToOffset(slot_index);
         PatchJumpTableLocked(new_code_space_data, slot_index,
-                             lazy_compile_target,
-                             writable_jump_tables.write_scope());
+                             lazy_compile_target, writable_jump_table,
+                             writable_far_jump_table);
       }
     }
+    JitTransaction jit_transaction =
+        writable_far_jump_table.FinalizeJitTransaction();
+    jit_transaction.MergeFrom(writable_jump_table.FinalizeJitTransaction());
   }
 }
 
