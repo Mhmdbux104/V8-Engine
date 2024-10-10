@@ -1010,6 +1010,8 @@ class TestOneByteResourceWithDisposeControl : public TestOneByteResource {
       : TestOneByteResource(data, &dispose_count), dispose_(dispose) {}
 
   void Dispose() override {
+    CHECK(unaccounted);
+    unaccounted = false;
     ++dispose_calls;
     if (dispose_) delete this;
   }
@@ -15133,7 +15135,10 @@ class OneByteVectorResource : public v8::String::ExternalOneByteStringResource {
   ~OneByteVectorResource() override = default;
   size_t length() const override { return data_.length(); }
   const char* data() const override { return data_.begin(); }
-  void Dispose() override {}
+  void Dispose() override {
+    CHECK(unaccounted);
+    unaccounted = false;
+  }
 
  private:
   v8::base::Vector<const char> data_;
@@ -15147,7 +15152,10 @@ class UC16VectorResource : public v8::String::ExternalStringResource {
   ~UC16VectorResource() override = default;
   size_t length() const override { return data_.length(); }
   const v8::base::uc16* data() const override { return data_.begin(); }
-  void Dispose() override {}
+  void Dispose() override {
+    CHECK(unaccounted);
+    unaccounted = false;
+  }
 
  private:
   v8::base::Vector<const v8::base::uc16> data_;

@@ -3727,6 +3727,7 @@ class SourceResource : public v8::String::ExternalOneByteStringResource {
     : data_(data), length_(strlen(data)) { }
 
   void Dispose() override {
+    CHECK(unaccounted);
     i::DeleteArray(data_);
     data_ = nullptr;
   }

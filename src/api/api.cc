@@ -665,7 +665,10 @@ class ExtensionResource : public String::ExternalOneByteStringResource {
       : data_(data), length_(length) {}
   const char* data() const override { return data_; }
   size_t length() const override { return length_; }
-  void Dispose() override {}
+  void Dispose() override {
+    CHECK(unaccounted);
+    unaccounted = false;
+  }
 
  private:
   const char* data_;
@@ -10992,6 +10995,16 @@ void String::ValueView::CheckOneByte(bool is_one_byte) const {
     Utils::ApiCheck(!is_one_byte_, "v8::String::ValueView::data16",
                     "Called the two-byte accessor on a one-byte string view.");
   }
+}
+
+void String::ExternalStringResourceBase::Unaccount(Isolate* isolate) {
+  CHECK(!unaccounted);
+  unaccounted = true;
+}
+
+void String::ExternalStringResourceBase::Dispose() {
+  CHECK(unaccounted);
+  delete this;
 }
 
 #define DEFINE_ERROR(NAME, name)                                              \

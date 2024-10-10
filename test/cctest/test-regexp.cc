@@ -33,7 +33,10 @@ class OneByteVectorResource : public String::ExternalOneByteStringResource {
   ~OneByteVectorResource() override = default;
   size_t length() const override { return data_.length(); }
   const char* data() const override { return data_.begin(); }
-  void Dispose() override {}
+  void Dispose() override {
+    CHECK(unaccounted);
+    unaccounted = false;
+  }
 
  private:
   base::Vector<const char> data_;
@@ -46,7 +49,10 @@ class UC16VectorResource : public String::ExternalStringResource {
   ~UC16VectorResource() override = default;
   size_t length() const override { return data_.length(); }
   const base::uc16* data() const override { return data_.begin(); }
-  void Dispose() override {}
+  void Dispose() override {
+    CHECK(unaccounted);
+    unaccounted = false;
+  }
 
  private:
   base::Vector<const base::uc16> data_;

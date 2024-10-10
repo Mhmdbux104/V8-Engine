@@ -584,6 +584,7 @@ class OneByteResource : public v8::String::ExternalOneByteStringResource {
   const char* data() const override { return data_; }
   size_t length() const override { return length_; }
   void Dispose() override {
+    CHECK(unaccounted);
     CHECK(!IsDisposed());
     i::DeleteArray(data_);
     data_ = nullptr;
@@ -602,6 +603,7 @@ class TwoByteResource : public v8::String::ExternalStringResource {
   const uint16_t* data() const override { return data_; }
   size_t length() const override { return length_; }
   void Dispose() override {
+    CHECK(unaccounted);
     i::DeleteArray(data_);
     data_ = nullptr;
   }
@@ -1624,6 +1626,7 @@ class ConcurrentExternalizationThread final
     OneByteResource* resource = Resource(counter);
     if (!input_string->MakeExternal(i_isolate, resource)) {
       if (!share_resources_) {
+        PrintF("!share_resources_ %p %p \n", resource, i_isolate);
         resource->Unaccount(reinterpret_cast<v8::Isolate*>(i_isolate));
         resource->Dispose();
       }
