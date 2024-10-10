@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7325ac74_fb6202f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-10T16:00:58Z",
+      "side": 1,
+      "message": "PTAL (not sure if there is a nicer way to get the register sizes somewhere)",
+      "revId": "69c07d5e103da4e7235ff95bde3987a11dfa3c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
