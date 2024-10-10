@@ -667,6 +667,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   // Returns the isolate inside which the current thread is running.
   V8_INLINE static Isolate* Current();
+  static void SetCurrent(Isolate* isolate);
 
   // Returns the isolate inside which the current thread is running.
   static Isolate* CurrentMaybeBackground();
