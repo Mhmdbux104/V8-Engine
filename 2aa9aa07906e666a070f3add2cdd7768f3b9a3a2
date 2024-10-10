@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a500228_953f502b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-10T12:18:05Z",
+      "side": 1,
+      "message": "FYI, this is my latest version of this script:\nhttp://shortn/_hr3kSmPEAL",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 11
+      },
+      "revId": "2aa9aa07906e666a070f3add2cdd7768f3b9a3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "559092ff_cc9a2926",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-10T12:18:05Z",
+      "side": 1,
+      "message": "PTAL Clemens, since you reviewed previous flag+fuzzing stuff.\n\nOmer and Carl FYI.",
+      "revId": "2aa9aa07906e666a070f3add2cdd7768f3b9a3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a13410df_66880c01",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 959,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-10T12:18:05Z",
+      "side": 1,
+      "message": "If we also want to include any !A \u0026\u0026 !B cases (currently no need), we\u0027d need to remove this condition completely. The impact is negligible though. Before this change, the whole resolution took below a microsecond. With this change around 3-5 and with this condition removed around 50, because it then does a couple of these inefficient flag-by-pointer look-ups. Most flags are off by default and this list gets hardly populated.",
+      "range": {
+        "startLine": 959,
+        "startChar": 3,
+        "endLine": 959,
+        "endChar": 35
+      },
+      "revId": "2aa9aa07906e666a070f3add2cdd7768f3b9a3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "438fd23c_69e387be",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 979,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-10T12:18:05Z",
+      "side": 1,
+      "message": "FYI, this entry fixes the bug referenced in this CL, where --no-turbofan and --always-osr-from-maglev conflicted on --osr-from-maglev.",
+      "range": {
+        "startLine": 979,
+        "startChar": 20,
+        "endLine": 979,
+        "endChar": 52
+      },
+      "revId": "2aa9aa07906e666a070f3add2cdd7768f3b9a3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd040c1e_e9c47342",
+        "filename": "test/unittests/flags/flag-definitions-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-10T12:18:05Z",
+      "side": 1,
+      "message": "Like the test above, this uses production flags. If someone wants to change these flags or their implications in the future, they might need to find other flags for this test or remove it. It\u0027s currently infeasible to write a test with flags only existing in the test.",
+      "range": {
+        "startLine": 335,
+        "startChar": 24,
+        "endLine": 336,
+        "endChar": 50
+      },
+      "revId": "2aa9aa07906e666a070f3add2cdd7768f3b9a3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

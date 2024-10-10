@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41f6bd30_6132c568",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-10T12:18:05Z",
+      "side": 0,
+      "message": "This was the only manually added pair. I listed it explicitly below now.",
+      "range": {
+        "startLine": 1003,
+        "startChar": 6,
+        "endLine": 1003,
+        "endChar": 78
+      },
+      "revId": "8e18266a98042875335dcba7f4e30f7397f4ba4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb4433c_36e39979",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1021,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-10T12:18:05Z",
+      "side": 0,
+      "message": "This code was never necessary. There are currently no flag combinations in the code where A is default and setting another flag !B already leads to a cycle. That\u0027d mean we couldn\u0027t turn off B at all.",
+      "range": {
+        "startLine": 1015,
+        "startChar": 4,
+        "endLine": 1021,
+        "endChar": 5
+      },
+      "revId": "8e18266a98042875335dcba7f4e30f7397f4ba4d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
