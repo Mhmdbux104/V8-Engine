@@ -16,6 +16,69 @@
       "message": "ptal",
       "revId": "06b32f7c279124b01a51b7948ae5a0b769f8bd9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d1884a9_36cd5aaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-10T10:56:02Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "06b32f7c279124b01a51b7948ae5a0b769f8bd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7dfc13e_23b4c14b",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-10T10:56:02Z",
+      "side": 1,
+      "message": "Should we replace all the inner scopes in this method with `DisabledScope`s as well? (make them similar to the new scopes you added to the sweeper)",
+      "range": {
+        "startLine": 604,
+        "startChar": 17,
+        "endLine": 604,
+        "endChar": 45
+      },
+      "revId": "06b32f7c279124b01a51b7948ae5a0b769f8bd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44325ec0_9b1784f6",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-10T10:56:02Z",
+      "side": 1,
+      "message": "I believe this one is currently unused.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 17
+      },
+      "revId": "06b32f7c279124b01a51b7948ae5a0b769f8bd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
