@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "303a0a01_99997bf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-10T08:37:12Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "b941b7dfd830426c5f65b25d8042f634af8abaf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "84396cd9_c923ceb3",
         "filename": "tools/wasm/module-inspector.cc",
         "patchSetId": 1
@@ -31,6 +48,30 @@
       "writtenOn": "2024-10-09T18:00:44Z",
       "side": 1,
       "message": "This bonus change causes `wami` to print the description for the last few bytes, rather than silently forgetting it. IOW, with this patch we get:\n```\n  0x50, 0x01, 0x0d,        // type #2 $type2 subtype extensible, supertype count 1: supertype\n```\nrather than just `0x50, 0x01, 0x0d,`.",
+      "range": {
+        "startLine": 405,
+        "startChar": 4,
+        "endLine": 405,
+        "endChar": 15
+      },
+      "revId": "b941b7dfd830426c5f65b25d8042f634af8abaf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d1b3cea_226f75ff",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 405,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-10T08:37:12Z",
+      "side": 1,
+      "message": "Nice!",
+      "parentUuid": "84396cd9_c923ceb3",
       "range": {
         "startLine": 405,
         "startChar": 4,
