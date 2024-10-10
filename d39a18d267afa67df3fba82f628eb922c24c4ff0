@@ -33,6 +33,23 @@
       "message": "Adding one quick note on a formatting nit that is being undone by `git cl format`.",
       "revId": "d39a18d267afa67df3fba82f628eb922c24c4ff0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ae2bb28_f13bd779",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-10T14:45:04Z",
+      "side": 1,
+      "message": "LGTM, thanks for the fixups",
+      "revId": "d39a18d267afa67df3fba82f628eb922c24c4ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
