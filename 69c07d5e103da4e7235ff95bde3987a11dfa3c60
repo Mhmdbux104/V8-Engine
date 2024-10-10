@@ -16,6 +16,23 @@
       "message": "PTAL (not sure if there is a nicer way to get the register sizes somewhere)",
       "revId": "69c07d5e103da4e7235ff95bde3987a11dfa3c60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "142c5ea8_d8f60b8a",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-10-10T16:37:13Z",
+      "side": 1,
+      "message": "It might jump to `\u0026scalar` label and bypass restoring the registers. And note that there\u0027s `CheckPosition` call before the pushes which might jump to `\u0026scalar` too.",
+      "revId": "69c07d5e103da4e7235ff95bde3987a11dfa3c60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
