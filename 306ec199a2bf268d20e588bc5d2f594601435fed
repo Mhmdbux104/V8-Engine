@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ae2a4b6_a095efaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-10T15:04:47Z",
+      "side": 1,
+      "message": "I extended this CL a bit by grepping the code base for Vector construction that uses casts, and casts between vectors, and simplified a number of locations.\n\n+leszeks for src/ast and src/compiler\n+saelo for src/fuzzilli",
+      "revId": "306ec199a2bf268d20e588bc5d2f594601435fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
