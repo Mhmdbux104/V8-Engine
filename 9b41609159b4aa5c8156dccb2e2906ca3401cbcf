@@ -318,6 +318,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f4afdfab_6cad167c",
+        "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1002927
+      },
+      "writtenOn": "2024-10-10T13:15:47Z",
+      "side": 1,
+      "message": "xmm6-xmm15 are callee-saved on x64 windows, and this code clobbers them.\n\nWe noticed this when trying to update Clang (crbug.com/369880653) as corrupted PGO counter values after running Speedometer, but there could be other issues which haven\u0027t been detected yet.",
+      "revId": "9b41609159b4aa5c8156dccb2e2906ca3401cbcf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "93c8f599_d53e9aab",
         "filename": "src/regexp/x64/regexp-macro-assembler-x64.cc",
         "patchSetId": 14
