@@ -116,6 +116,30 @@
       },
       "revId": "7753cd71bcde704630471ff3f90f36962b698d61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1db76838_ad158440",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-10T14:45:08Z",
+      "side": 1,
+      "message": "This attribute should only require a constant initializer according to the documentation (see [0]). The const attribute [1] would do something like this but doesn\u0027t seem to be allowed here.\n\n0: https://clang.llvm.org/docs/AttributeReference.html#require-constant-initialization-constinit-c-20\n1: https://gcc.gnu.org/onlinedocs/gcc/Common-Function-Attributes.html#index-const-function-attribute",
+      "parentUuid": "cc91c476_7200ca98",
+      "range": {
+        "startLine": 31,
+        "startChar": 46,
+        "endLine": 31,
+        "endChar": 58
+      },
+      "revId": "7753cd71bcde704630471ff3f90f36962b698d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
