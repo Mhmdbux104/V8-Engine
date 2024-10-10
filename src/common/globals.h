@@ -2396,6 +2396,7 @@ inline std::ostream& operator<<(std::ostream& os, TieringState marker) {
 // C3: ic was stable early
 // C4: turbofan compile
 // C5: ic change or deopt
+// C6: short execution after the first maglev compilation
 //
 // S0 - C0 -> S1 - C1 - C3 -> S3 - C4 -> S4 -|
 //                 |    |                    |
@@ -2403,7 +2404,7 @@ inline std::ostream& operator<<(std::ostream& os, TieringState marker) {
 //                 |             |
 //                 C2            C5
 //                 |             |
-//                 --> S2        --> S5
+//                 --> S2        --> S5 - C6 -> S2
 enum class CachedTieringDecision : int32_t {
   kPending,
   kEarlySparkplug,
