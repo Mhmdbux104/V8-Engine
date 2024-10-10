@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a750d74_4d09bc62",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-10T11:00:48Z",
+      "side": 1,
+      "message": "Yes, done.",
+      "parentUuid": "b7dfc13e_23b4c14b",
+      "range": {
+        "startLine": 604,
+        "startChar": 17,
+        "endLine": 604,
+        "endChar": 45
+      },
+      "revId": "06b32f7c279124b01a51b7948ae5a0b769f8bd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "44325ec0_9b1784f6",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-10-10T10:56:02Z",
       "side": 1,
       "message": "I believe this one is currently unused.",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 17
+      },
+      "revId": "06b32f7c279124b01a51b7948ae5a0b769f8bd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0528407f_e431c33b",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-10T11:00:48Z",
+      "side": 1,
+      "message": "It\u0027s used in `Finish` and I renamed it to `SweepFinish`.",
+      "parentUuid": "44325ec0_9b1784f6",
       "range": {
         "startLine": 60,
         "startChar": 4,

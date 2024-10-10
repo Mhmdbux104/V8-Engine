@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87c959b1_a90154ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-10T11:00:48Z",
+      "side": 1,
+      "message": "Thanks",
+      "revId": "7a741961acd5ff3cd6e781f099aafcc600709939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85c968ae_59084ae5",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-10T11:00:48Z",
+      "side": 1,
+      "message": "I had this return value wrong in a previous PS",
+      "range": {
+        "startLine": 480,
+        "startChar": 13,
+        "endLine": 480,
+        "endChar": 17
+      },
+      "revId": "7a741961acd5ff3cd6e781f099aafcc600709939",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
