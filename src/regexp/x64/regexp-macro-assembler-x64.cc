@@ -635,6 +635,13 @@ void RegExpMacroAssemblerX64::SkipUntilBitInTable(
     __ movq(hi_nibble_lookup_mask, r11);
     __ Movddup(hi_nibble_lookup_mask, hi_nibble_lookup_mask);
 
+#ifdef V8_TARGET_OS_WIN
+    // On Win64 XMM6-XMM15 are callee-save.
+    __ AllocateStackSpace(EntryFrameConstants::kXMMRegisterSize * 2);
+    __ movdqu(Operand(rsp, EntryFrameConstants::kXMMRegisterSize * 0), xmm6);
+    __ movdqu(Operand(rsp, EntryFrameConstants::kXMMRegisterSize * 1), xmm7);
+#endif  // V8_TARGET_OS_WIN
+
     Bind(&simd_repeat);
     // Load next characters into vector.
     XMMRegister input_vec = xmm4;
@@ -686,6 +693,14 @@ void RegExpMacroAssemblerX64::SkipUntilBitInTable(
     __ jmp(&simd_repeat);
 
     Bind(&found);
+
+#ifdef V8_TARGET_OS_WIN
+    // On Win64 XMM6-XMM15 are callee-save
+    __ movdqu(xmm6, Operand(rsp, EntryFrameConstants::kXMMRegisterSize * 0));
+    __ movdqu(xmm7, Operand(rsp, EntryFrameConstants::kXMMRegisterSize * 1));
+    __ addq(rsp, Immediate(EntryFrameConstants::kXMMRegisterSize * 2));
+#endif  // V8_TARGET_OS_WIN
+
     // Extract position.
     __ bsfl(r11, r11);
     if (mode_ == UC16) {
