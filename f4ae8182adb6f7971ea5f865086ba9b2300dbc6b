@@ -16,6 +16,24 @@
       "message": "Are isolate groups behind a build flag these days? \n\nCFI will require sealing of CPT and friends which is not possible anymore if these are not known globals somewhere. \n\nI also don\u0027t see any LGTMs on the design doc. I am not sure we should proceed here until things are actually sorted out.",
       "revId": "f4ae8182adb6f7971ea5f865086ba9b2300dbc6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f1c7820_01761a40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-10-10T11:26:52Z",
+      "side": 1,
+      "message": "Isolate groups API is avaliable by default but in default configuration it\u0027s not possible to create more than one group and thus all the per-group tables and cages are created only once (as it was in pre-Isolate group times). Only enabling multicage build flag makes it possible to create more than one isolate group with respective per-group stuff. So this CL just moves the storage from global to Isolate group instance (which is still",
+      "parentUuid": "8b2e7068_2c73578a",
+      "revId": "f4ae8182adb6f7971ea5f865086ba9b2300dbc6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
