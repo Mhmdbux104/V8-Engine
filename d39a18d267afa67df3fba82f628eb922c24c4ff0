@@ -67,6 +67,23 @@
       "message": "I\u0027m not a committer and can\u0027t add the second required vote on my own.  Adding Eva at Gerrit\u0027s suggestion to help with the other.\n\nThank you!",
       "revId": "d39a18d267afa67df3fba82f628eb922c24c4ff0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56ac926a_5e2674a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-10-10T21:11:29Z",
+      "side": 1,
+      "message": "Marking the change to be auto-submitted to the commit queue when a second vote is received.",
+      "revId": "d39a18d267afa67df3fba82f628eb922c24c4ff0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
