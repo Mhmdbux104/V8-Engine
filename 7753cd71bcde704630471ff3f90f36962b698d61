@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d1f6f27_bc19f93a",
+        "filename": "src/common/thread-local-storage.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-10T12:56:28Z",
+      "side": 1,
+      "message": "Let\u0027s copy over the comment to be self-contained here.",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "revId": "7753cd71bcde704630471ff3f90f36962b698d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "610d6cbd_22df01d2",
+        "filename": "src/common/thread-local-storage.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-10T12:56:28Z",
+      "side": 1,
+      "message": "`V8_INLINE`?",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 20
+      },
+      "revId": "7753cd71bcde704630471ff3f90f36962b698d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc91c476_7200ca98",
+        "filename": "src/heap/local-heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-10T12:56:28Z",
+      "side": 1,
+      "message": "I wonder if this would work: We (mis)use this for cage base where we know it\u0027s only initialized before first use and never actually changes.\n\nThis is not the case here. We will change the pointer and I guess we should reload it\u0027s value if it\u0027s loaded repeatedly? I wonder if you can observe nullptr because you cache an old version assuming it\u0027s a constant.",
+      "range": {
+        "startLine": 31,
+        "startChar": 46,
+        "endLine": 31,
+        "endChar": 58
+      },
+      "revId": "7753cd71bcde704630471ff3f90f36962b698d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
