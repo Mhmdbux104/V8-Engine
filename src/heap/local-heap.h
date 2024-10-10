@@ -14,6 +14,7 @@
 #include "src/base/platform/mutex.h"
 #include "src/common/assert-scope.h"
 #include "src/common/ptr-compr.h"
+#include "src/common/thread-local-storage.h"
 #include "src/execution/isolate.h"
 #include "src/handles/global-handles.h"
 #include "src/handles/persistent-handles.h"
@@ -145,7 +146,9 @@ class V8_EXPORT_PRIVATE LocalHeap {
   // difficult to get a pointer to the current instance of local heap otherwise.
   // The result may be a nullptr if there is no local heap instance associated
   // with the current thread.
-  static LocalHeap* Current();
+  V8_TLS_DECLARE_GETTER(Current, LocalHeap*, current_local_heap_)
+
+  static void SetCurrent(LocalHeap* local_heap);
 
 #ifdef DEBUG
   void VerifyCurrent() const;
@@ -350,6 +353,9 @@ class V8_EXPORT_PRIVATE LocalHeap {
 
   void SetUpMarkingBarrier();
   void SetUpSharedMarking();
+
+  __attribute__((tls_model(V8_TLS_MODEL))) static thread_local LocalHeap*
+      current_local_heap_ V8_CONSTINIT;
 
   Heap* heap_;
   V8_NO_UNIQUE_ADDRESS PtrComprCageAccessScope ptr_compr_cage_access_scope_;
