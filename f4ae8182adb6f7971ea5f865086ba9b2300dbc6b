@@ -34,6 +34,24 @@
       "parentUuid": "8b2e7068_2c73578a",
       "revId": "f4ae8182adb6f7971ea5f865086ba9b2300dbc6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fad468b2_6803f053",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-10-10T13:25:20Z",
+      "side": 1,
+      "message": "Michael, thanks for pointing out to the CPT sealing issue. \nWe discussed this offline with Stephen, the planned CPT sealing should be doable in default configuration (i.e. with a single instance of `IsolateGroup`).",
+      "parentUuid": "0f1c7820_01761a40",
+      "revId": "f4ae8182adb6f7971ea5f865086ba9b2300dbc6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
