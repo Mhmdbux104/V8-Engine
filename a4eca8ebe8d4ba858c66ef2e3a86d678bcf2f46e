@@ -16,6 +16,23 @@
       "message": "Hi Yuri\nCould you check that is CI failure related to this pr? On other pr, these cases pass.",
       "revId": "a4eca8ebe8d4ba858c66ef2e3a86d678bcf2f46e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f193f92a_51d07aa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2024-10-10T03:25:35Z",
+      "side": 1,
+      "message": "In my local machine, these cases pass.",
+      "revId": "a4eca8ebe8d4ba858c66ef2e3a86d678bcf2f46e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
