@@ -33,6 +33,24 @@
       "message": "A high-level question that come to mind while reading this, but is not directly related to this small CL: Can we somehow prevent accidentally using the \"handle\" (i.e., the `uint32_t` value of `WasmCodePointer` in the `V8_ENABLE_WASM_CODE_POINTER_TABLE` config) where we should use an `Address` instead? I am imagining use sites of `WasmCodePointer`s that were written with `Address` in mind, but now continue to work due to the implicit conversion from `WasmCodePointer \u003d\u003d uint32_t -\u003e uintptr_t \u003d\u003d Address`.\nE.g., would it make sense to define \n```\nstruct WasmCodePointer {\n#ifdef V8_ENABLE_WASM_CODE_POINTER_TABLE\n  uint32_t handle;\n#else\n  Address ptr;\n#endif\n}\n```\nor does this cause unnecessary churn?",
       "revId": "0d42d9b2b878f860193033cad0cf93d534e43f16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b29117bf_4bddbe6a",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1180,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-10-10T08:36:07Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m planning to try this at the end of the CL chain, before enabling the gn arg.\nI\u0027m not super worried about missing cases though, since missing one should break very quickly, but still worth trying to have strong typing.",
+      "parentUuid": "ec561dfa_7d39b625",
+      "revId": "0d42d9b2b878f860193033cad0cf93d534e43f16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
