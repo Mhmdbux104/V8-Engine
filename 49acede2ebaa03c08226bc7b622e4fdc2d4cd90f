@@ -16,6 +16,24 @@
       "message": "Taking a last look, I don\u0027t know why I removed `AssemblerOptions{}` here and elsewhere, I should undo that before landing",
       "revId": "49acede2ebaa03c08226bc7b622e4fdc2d4cd90f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52880da5_c5f364e4",
+        "filename": "test/unittests/assembler/macro-assembler-arm64-unittest.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-10-10T10:39:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffa80ab3_d2e45685",
+      "revId": "49acede2ebaa03c08226bc7b622e4fdc2d4cd90f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
