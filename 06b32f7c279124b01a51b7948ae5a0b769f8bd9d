@@ -127,6 +127,30 @@
       },
       "revId": "06b32f7c279124b01a51b7948ae5a0b769f8bd9d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3def858_7d6d41fd",
+        "filename": "src/heap/cppgc/stats-collector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-10T11:05:37Z",
+      "side": 1,
+      "message": "I missed that it existed before your CL and you just moved it.",
+      "parentUuid": "0528407f_e431c33b",
+      "range": {
+        "startLine": 60,
+        "startChar": 4,
+        "endLine": 60,
+        "endChar": 17
+      },
+      "revId": "06b32f7c279124b01a51b7948ae5a0b769f8bd9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
