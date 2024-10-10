@@ -93,6 +93,7 @@ namespace internal {
 #define FOR_EACH_INTRINSIC_CLASSES(F, I)                    \
   FOR_EACH_THROWING_INTRINSIC_CLASSES(F, I)                 \
   F(DefineClass, -1 /* >= 3 */, 1)                          \
+  F(ApplyDecoratorsToAutoAccessorDefinition, -1, 1)         \
   F(ApplyDecoratorsToClassDefinition, -1, 1)                \
   F(ApplyDecoratorsToFieldDefinition, -1, 1)                \
   F(ApplyDecoratorsToMethodOrAccessorDefinition, -1, 1)     \

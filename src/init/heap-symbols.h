@@ -306,6 +306,7 @@
   V(_, indices_string, "indices")                                             \
   V(_, Infinity_string, "Infinity")                                           \
   V(_, infinity_string, "infinity")                                           \
+  V(_, init_string, "init")                                                   \
   V(_, input_string, "input")                                                 \
   V(_, instance_members_initializer_string, "<instance_members_initializer>") \
   V(_, Int16Array_string, "Int16Array")                                       \

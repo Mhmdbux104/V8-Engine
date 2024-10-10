@@ -3569,6 +3569,21 @@ Handle<JSDecoratorAccessObject> Factory::NewJSDecoratorAccessObject(
   return access_object;
 }
 
+Handle<JSDecoratorAutoAccessorValue> Factory::NewJSDecoratorAutoAccessorValue(
+    Handle<Object> get, Handle<Object> set) {
+  DirectHandle<Map> map(
+      isolate()->native_context()->js_decorator_auto_accessor_value_map(),
+      isolate());
+  Handle<JSDecoratorAutoAccessorValue> auto_accessor_value =
+      Cast<JSDecoratorAutoAccessorValue>(
+          NewJSObjectFromMap(map, AllocationType::kYoung));
+  DisallowGarbageCollection no_gc;
+  Tagged<JSDecoratorAutoAccessorValue> raw = *auto_accessor_value;
+  raw->set_get(*get, SKIP_WRITE_BARRIER);
+  raw->set_set(*set, SKIP_WRITE_BARRIER);
+  return auto_accessor_value;
+}
+
 Handle<JSFunction> Factory::NewDecoratorAddInitializerFunction(
     Isolate* isolate, DirectHandle<ArrayList> extra_class_initializers) {
   Factory* factory = isolate->factory();

@@ -3271,6 +3271,36 @@ void BytecodeGenerator::BuildApplyDecoratorsToClassField(
       Token::kInit, HoleCheckMode::kElided);
 }
 
+void BytecodeGenerator::BuildApplyDecoratorsToAutoAccessors(
+    ClassLiteral::Property* property, Register getter, Register setter) {
+  DCHECK(property->decorator_info());
+  ZonePtrList<Expression>* decorator_list =
+      property->decorator_info()->decorator_list();
+  RegisterList args =
+      register_allocator()->NewRegisterList(decorator_list->length() + 5);
+  if (property->is_computed_name()) {
+    BuildVariableLoad(property->computed_name_var(), HoleCheckMode::kElided);
+    builder()->StoreAccumulatorInRegister(args[0]);
+  } else {
+    builder()
+        ->LoadLiteral(property->key()->AsLiteral()->AsRawPropertyName())
+        .StoreAccumulatorInRegister(args[0]);
+  }
+  builder()
+      ->LoadBoolean(property->is_static())
+      .StoreAccumulatorInRegister(args[1])
+      .LoadBoolean(property->is_private())
+      .StoreAccumulatorInRegister(args[2])
+      .MoveRegister(getter, args[3])
+      .MoveRegister(setter, args[4]);
+  for (int j = decorator_list->length() - 1; j >= 0; j--) {
+    VisitForRegisterValue(decorator_list->at(j),
+                          args[decorator_list->length() - j + 4]);
+  }
+  builder()->CallRuntime(Runtime::kApplyDecoratorsToAutoAccessorDefinition,
+                         args);
+}
+
 void BytecodeGenerator::BuildApplyDecoratorsToClassMethodOrAccessor(
     ClassLiteral::Property* property, Register class_boilerplate,
     const AstRawString* kind_string) {
@@ -3406,7 +3436,27 @@ void BytecodeGenerator::BuildPrivateClassMemberEvaluation(
                             accessors_reg[0]);
       VisitForRegisterValue(property->auto_accessor_info()->generated_setter(),
                             accessors_reg[1]);
-      builder()->CallRuntime(Runtime::kCreatePrivateAccessors, accessors_reg);
+      if (property->decorator_info()) {
+        Register decorator_result = register_allocator()->NewRegister();
+        BuildApplyDecoratorsToAutoAccessors(property, accessors_reg[0],
+                                            accessors_reg[1]);
+        builder()
+            ->StoreAccumulatorInRegister(decorator_result)
+            .LoadLiteral(Smi::FromInt(1))
+            .LoadKeyedProperty(
+                decorator_result,
+                feedback_index(feedback_spec()->AddKeyedLoadICSlot()));
+        BuildVariableAssignment(
+            property->decorator_info()->initializer_lists_proxy()->var(),
+            Token::kInit, HoleCheckMode::kElided);
+        builder()
+            ->LoadLiteral(Smi::FromInt(0))
+            .LoadKeyedProperty(
+                decorator_result,
+                feedback_index(feedback_spec()->AddKeyedLoadICSlot()));
+      } else {
+        builder()->CallRuntime(Runtime::kCreatePrivateAccessors, accessors_reg);
+      }
       BuildVariableAssignment(
           property->auto_accessor_info()->property_private_name_proxy()->var(),
           Token::kInit, HoleCheckMode::kElided);
@@ -3478,6 +3528,30 @@ void BytecodeGenerator::BuildPublicClassMemberEvaluation(
     AutoAccessorInfo* auto_accessor_info = property->auto_accessor_info();
     VisitForRegisterValue(auto_accessor_info->generated_getter(), getter);
     VisitForRegisterValue(auto_accessor_info->generated_setter(), setter);
+    if (property->decorator_info()) {
+      RegisterAllocationScope decorator_register_scope(this);
+      Register decorator_result = register_allocator()->NewRegister();
+      BuildApplyDecoratorsToAutoAccessors(property, getter, setter);
+      builder()
+          ->StoreAccumulatorInRegister(decorator_result)
+          .LoadLiteral(Smi::FromInt(0))
+          .LoadKeyedProperty(
+              decorator_result,
+              feedback_index(feedback_spec()->AddKeyedLoadICSlot()))
+          .StoreAccumulatorInRegister(getter)
+          .LoadLiteral(Smi::FromInt(1))
+          .LoadKeyedProperty(
+              decorator_result,
+              feedback_index(feedback_spec()->AddKeyedLoadICSlot()))
+          .StoreAccumulatorInRegister(setter)
+          .LoadLiteral(Smi::FromInt(2))
+          .LoadKeyedProperty(
+              decorator_result,
+              feedback_index(feedback_spec()->AddKeyedLoadICSlot()));
+      BuildVariableAssignment(
+          property->decorator_info()->initializer_lists_proxy()->var(),
+          Token::kInit, HoleCheckMode::kElided);
+    }
     return;
   }
 

@@ -885,6 +885,113 @@ RUNTIME_FUNCTION(Runtime_ApplyDecoratorsToMethodOrAccessorDefinition) {
   return *value;
 }
 
+RUNTIME_FUNCTION(Runtime_ApplyDecoratorsToAutoAccessorDefinition) {
+  HandleScope scope(isolate);
+  Factory* factory = isolate->factory();
+  DirectHandle<String> method_name = args.at<String>(0);
+  DirectHandle<Boolean> is_static = args.at<Boolean>(1);
+  DirectHandle<Boolean> is_private = args.at<Boolean>(2);
+  Handle<Object> getter = args.at<Object>(3);
+  Handle<Object> setter = args.at<Object>(4);
+
+  DirectHandle<ArrayList> extra_initializers = factory->NewArrayList(0);
+  Handle<ArrayList> initializers = factory->NewArrayList(0);
+  for (int i = 5; i < args.length(); i++) {
+    Handle<Object> decorator = args.at(i);
+    if (!IsCallable(*decorator)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewTypeError(MessageTemplate::kCalledNonCallable, decorator));
+    }
+    Handle<JSDecoratorAutoAccessorValue> value =
+        factory->NewJSDecoratorAutoAccessorValue(getter, setter);
+    Handle<JSDecoratorAccessObject> decorator_access_object =
+        factory->NewJSDecoratorAccessObject(method_name);
+    Handle<JSFunction> add_initializer_function =
+        factory->NewDecoratorAddInitializerFunction(isolate,
+                                                    extra_initializers);
+    Handle<JSClassElementDecoratorContextObject> decorator_context_object =
+        factory->NewJSClassElementDecoratorContextObject(
+            factory->accessor_string(), decorator_access_object, is_static,
+            is_private, method_name, add_initializer_function);
+    Handle<Object> args[2] = {value, decorator_context_object};
+    Handle<Object> decorator_result;
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, decorator_result,
+        Execution::Call(isolate, decorator, decorator, 2, args));
+
+    extra_initializers =
+        direct_handle(Cast<ArrayList>(add_initializer_function->context()->get(
+                          DecoratorsBuiltins::AddInitializerContextSlots::
+                              kExtraInitializersContextSlot)),
+                      isolate);
+    // Set decorationState.[[Finished]] to true.
+    add_initializer_function->set_context(*isolate->native_context(),
+                                          kReleaseStore);
+
+    if (IsUndefined(*decorator_result)) {
+      continue;
+    }
+
+    MaybeHandle<Object> maybe_new_get =
+        Object::GetProperty(isolate, decorator_result, factory->get_string());
+    if (!maybe_new_get.is_null()) {
+      Handle<Object> new_get = maybe_new_get.ToHandleChecked();
+      if (!IsCallable(*new_get) && !IsUndefined(*new_get)) {
+        THROW_NEW_ERROR_RETURN_FAILURE(
+            isolate,
+            NewTypeError(MessageTemplate::kCalledNonCallable, new_get));
+      }
+      if (IsCallable(*new_get)) {
+        getter = new_get;
+      }
+    }
+    MaybeHandle<Object> maybe_new_set =
+        Object::GetProperty(isolate, decorator_result, factory->set_string());
+    if (!maybe_new_set.is_null()) {
+      Handle<Object> new_set = maybe_new_set.ToHandleChecked();
+      if (!IsCallable(*new_set) && !IsUndefined(*new_set)) {
+        THROW_NEW_ERROR_RETURN_FAILURE(
+            isolate,
+            NewTypeError(MessageTemplate::kCalledNonCallable, new_set));
+      }
+      if (IsCallable(*new_set)) {
+        setter = new_set;
+      }
+    }
+    MaybeHandle<Object> maybe_initializer =
+        Object::GetProperty(isolate, decorator_result, factory->init_string());
+    if (!maybe_initializer.is_null()) {
+      Handle<Object> initializer = maybe_initializer.ToHandleChecked();
+      if (!IsCallable(*initializer) && !IsUndefined(*initializer)) {
+        THROW_NEW_ERROR_RETURN_FAILURE(
+            isolate,
+            NewTypeError(MessageTemplate::kCalledNonCallable, initializer));
+      }
+      if (IsCallable(*initializer)) {
+        initializers = ArrayList::Add(isolate, initializers, initializer);
+      }
+    }
+  }
+  DirectHandle<Tuple2> initializer_lists = factory->NewTuple2(
+      initializers, extra_initializers, AllocationType::kYoung);
+  if (IsTrue(*is_private)) {
+    DirectHandle<AccessorPair> pair = isolate->factory()->NewAccessorPair();
+    pair->SetComponents(*getter, *setter);
+    DirectHandle<FixedArray> result = factory->NewFixedArray(2);
+    result->set(0, *pair);
+    result->set(1, *initializer_lists);
+
+    return *factory->NewJSArrayWithElements(result);
+  }
+
+  DirectHandle<FixedArray> result = factory->NewFixedArray(3);
+  result->set(0, *getter);
+  result->set(1, *setter);
+  result->set(2, *initializer_lists);
+  return *factory->NewJSArrayWithElements(result);
+}
+
 RUNTIME_FUNCTION(Runtime_RunDecoratorFieldOrAutoAccessorInitializers) {
   HandleScope scope(isolate);
   Handle<Object> receiver = args.at<Object>(0);

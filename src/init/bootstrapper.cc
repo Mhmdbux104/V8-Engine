@@ -5936,6 +5936,11 @@ void Genesis::InitializeGlobal_js_decorators() {
   map = CreateLiteralObjectMapFromCache(isolate(),
                                         decorator_access_object_fields);
   native_context()->set_js_decorator_access_object_map(*map);
+  std::array<Handle<Name>, 2> decorator_auto_accessor_value_fields = {
+      factory()->get_string(), factory()->set_string()};
+  map = CreateLiteralObjectMapFromCache(isolate(),
+                                        decorator_auto_accessor_value_fields);
+  native_context()->set_js_decorator_auto_accessor_value_map(*map);
 }
 
 void Genesis::InitializeGlobal_js_source_phase_imports() {

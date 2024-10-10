@@ -297,7 +297,9 @@ struct CastTraits<JSClassElementDecoratorContextObject>
     : public CastTraits<JSObject> {};
 template <>
 struct CastTraits<JSDecoratorAccessObject> : public CastTraits<JSObject> {};
-
+template <>
+struct CastTraits<JSDecoratorAutoAccessorValue> : public CastTraits<JSObject> {
+};
 template <>
 struct CastTraits<DeoptimizationFrameTranslation>
     : public CastTraits<TrustedByteArray> {};
