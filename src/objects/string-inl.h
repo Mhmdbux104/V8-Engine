@@ -1186,6 +1186,7 @@ void ExternalString::DisposeResource(Isolate* isolate) {
   // Dispose of the C++ object if it has not already been disposed.
   if (resource != nullptr) {
     if (!IsShared() && !HeapLayout::InWritableSharedSpace(this)) {
+      PrintF("ExternalString::DisposeResource %p %p\n", resource, isolate);
       resource->Unaccount(reinterpret_cast<v8::Isolate*>(isolate));
     }
     resource->Dispose();
