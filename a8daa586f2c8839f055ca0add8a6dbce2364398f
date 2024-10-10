@@ -194,6 +194,24 @@
       "parentUuid": "f2c78bc0_34a85625",
       "revId": "a8daa586f2c8839f055ca0add8a6dbce2364398f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b5cc6e6_3a0ed86b",
+        "filename": "src/codegen/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 583,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-10-10T10:23:59Z",
+      "side": 1,
+      "message": "Marking as resolved now that bots pass and my own testing on Windows is done, let me know if it\u0027s OK to land",
+      "parentUuid": "ef58ff6a_600b3aec",
+      "revId": "a8daa586f2c8839f055ca0add8a6dbce2364398f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
