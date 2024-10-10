@@ -1187,7 +1187,7 @@ void FunctionEntryStackCheck::GenerateCode(MaglevAssembler* masm,
 }
 
 void RegisterInput::SetValueLocationConstraints() {
-  DefineAsFixed(this, input());
+  DefineAsFixed(this, input_value());
 }
 void RegisterInput::GenerateCode(MaglevAssembler* masm,
                                  const ProcessingState& state) {
@@ -1479,23 +1479,25 @@ void AssertInt32::GenerateCode(MaglevAssembler* masm,
                            ToCondition(condition_), reason_);
 }
 
-void CheckUint32IsSmi::SetValueLocationConstraints() { UseRegister(input()); }
+void CheckUint32IsSmi::SetValueLocationConstraints() {
+  UseRegister(input_value());
+}
 void CheckUint32IsSmi::GenerateCode(MaglevAssembler* masm,
                                     const ProcessingState& state) {
-  Register reg = ToRegister(input());
+  Register reg = ToRegister(input_value());
   // Perform an unsigned comparison against Smi::kMaxValue.
   __ CompareUInt32AndEmitEagerDeoptIf(reg, Smi::kMaxValue, kUnsignedGreaterThan,
                                       DeoptimizeReason::kNotASmi, this);
 }
 
 void CheckedSmiUntag::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineSameAsFirst(this);
 }
 
 void CheckedSmiUntag::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
-  Register value = ToRegister(input());
+  Register value = ToRegister(input_value());
   // TODO(leszeks): Consider optimizing away this test and using the carry bit
   // of the `sarl` for cases where the deopt uses the value from a different
   // register.
@@ -1504,18 +1506,20 @@ void CheckedSmiUntag::GenerateCode(MaglevAssembler* masm,
 }
 
 void UnsafeSmiUntag::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineSameAsFirst(this);
 }
 
 void UnsafeSmiUntag::GenerateCode(MaglevAssembler* masm,
                                   const ProcessingState& state) {
-  Register value = ToRegister(input());
+  Register value = ToRegister(input_value());
   __ AssertSmi(value);
   __ SmiToInt32(value);
 }
 
-void CheckInt32IsSmi::SetValueLocationConstraints() { UseRegister(input()); }
+void CheckInt32IsSmi::SetValueLocationConstraints() {
+  UseRegister(input_value());
+}
 void CheckInt32IsSmi::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
   // We shouldn't be emitting this node for 32-bit Smis.
@@ -1523,36 +1527,36 @@ void CheckInt32IsSmi::GenerateCode(MaglevAssembler* masm,
 
   // TODO(leszeks): This basically does a SmiTag and throws the result away.
   // Don't throw the result away if we want to actually use it.
-  Register reg = ToRegister(input());
+  Register reg = ToRegister(input_value());
   Label* fail = __ GetDeoptLabel(this, DeoptimizeReason::kNotASmi);
   __ CheckInt32IsSmi(reg, fail);
 }
 
 void CheckedInt32ToUint32::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineSameAsFirst(this);
 }
 void CheckedInt32ToUint32::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
   __ CompareInt32AndJumpIf(
-      ToRegister(input()), 0, kLessThan,
+      ToRegister(input_value()), 0, kLessThan,
       __ GetDeoptLabel(this, DeoptimizeReason::kNotUint32));
 }
 
 void UnsafeInt32ToUint32::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineSameAsFirst(this);
 }
 void UnsafeInt32ToUint32::GenerateCode(MaglevAssembler* masm,
                                        const ProcessingState& state) {}
 
 void CheckHoleyFloat64IsSmi::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   set_temporaries_needed(1);
 }
 void CheckHoleyFloat64IsSmi::GenerateCode(MaglevAssembler* masm,
                                           const ProcessingState& state) {
-  DoubleRegister value = ToDoubleRegister(input());
+  DoubleRegister value = ToDoubleRegister(input_value());
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register scratch = temps.Acquire();
   Label* fail = __ GetDeoptLabel(this, DeoptimizeReason::kNotASmi);
@@ -1563,12 +1567,12 @@ void CheckHoleyFloat64IsSmi::GenerateCode(MaglevAssembler* masm,
 }
 
 void CheckedSmiTagInt32::SetValueLocationConstraints() {
-  UseAndClobberRegister(input());
+  UseAndClobberRegister(input_value());
   DefineSameAsFirst(this);
 }
 void CheckedSmiTagInt32::GenerateCode(MaglevAssembler* masm,
                                       const ProcessingState& state) {
-  Register reg = ToRegister(input());
+  Register reg = ToRegister(input_value());
   Label* fail = __ GetDeoptLabel(this, DeoptimizeReason::kNotASmi);
   // None of the mutated input registers should be a register input into the
   // eager deopt info.
@@ -1578,7 +1582,7 @@ void CheckedSmiTagInt32::GenerateCode(MaglevAssembler* masm,
 }
 
 void CheckedSmiSizedInt32::SetValueLocationConstraints() {
-  UseAndClobberRegister(input());
+  UseAndClobberRegister(input_value());
   DefineSameAsFirst(this);
 }
 void CheckedSmiSizedInt32::GenerateCode(MaglevAssembler* masm,
@@ -1586,18 +1590,18 @@ void CheckedSmiSizedInt32::GenerateCode(MaglevAssembler* masm,
   // We shouldn't be emitting this node for 32-bit Smis.
   DCHECK(!SmiValuesAre32Bits());
 
-  Register reg = ToRegister(input());
+  Register reg = ToRegister(input_value());
   Label* fail = __ GetDeoptLabel(this, DeoptimizeReason::kNotASmi);
   __ CheckInt32IsSmi(reg, fail);
 }
 
 void CheckedSmiTagUint32::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineSameAsFirst(this);
 }
 void CheckedSmiTagUint32::GenerateCode(MaglevAssembler* masm,
                                        const ProcessingState& state) {
-  Register reg = ToRegister(input());
+  Register reg = ToRegister(input_value());
   Label* fail = __ GetDeoptLabel(this, DeoptimizeReason::kNotASmi);
   // None of the mutated input registers should be a register input into the
   // eager deopt info.
@@ -1607,21 +1611,21 @@ void CheckedSmiTagUint32::GenerateCode(MaglevAssembler* masm,
 }
 
 void UnsafeSmiTagInt32::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineSameAsFirst(this);
 }
 void UnsafeSmiTagInt32::GenerateCode(MaglevAssembler* masm,
                                      const ProcessingState& state) {
-  __ UncheckedSmiTagInt32(ToRegister(input()));
+  __ UncheckedSmiTagInt32(ToRegister(input_value()));
 }
 
 void UnsafeSmiTagUint32::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineSameAsFirst(this);
 }
 void UnsafeSmiTagUint32::GenerateCode(MaglevAssembler* masm,
                                       const ProcessingState& state) {
-  __ UncheckedSmiTagUint32(ToRegister(input()));
+  __ UncheckedSmiTagUint32(ToRegister(input_value()));
 }
 
 void CheckedSmiIncrement::SetValueLocationConstraints() {
@@ -1732,24 +1736,24 @@ void TryUnboxNumberOrOddball(MaglevAssembler* masm, DoubleRegister dst,
 }  // namespace
 
 void CheckedNumberOrOddballToFloat64::SetValueLocationConstraints() {
-  UseAndClobberRegister(input());
+  UseAndClobberRegister(input_value());
   DefineAsRegister(this);
 }
 void CheckedNumberOrOddballToFloat64::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
-  Register value = ToRegister(input());
+  Register value = ToRegister(input_value());
   TryUnboxNumberOrOddball(masm, ToDoubleRegister(result()), value,
                           conversion_type(),
                           __ GetDeoptLabel(this, deoptimize_reason()));
 }
 
 void UncheckedNumberOrOddballToFloat64::SetValueLocationConstraints() {
-  UseAndClobberRegister(input());
+  UseAndClobberRegister(input_value());
   DefineAsRegister(this);
 }
 void UncheckedNumberOrOddballToFloat64::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
-  Register value = ToRegister(input());
+  Register value = ToRegister(input_value());
   TryUnboxNumberOrOddball(masm, ToDoubleRegister(result()), value,
                           conversion_type(), nullptr);
 }
@@ -1843,12 +1847,12 @@ void CheckedObjectToIndex::GenerateCode(MaglevAssembler* masm,
 }
 
 void CheckedTruncateNumberOrOddballToInt32::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineSameAsFirst(this);
 }
 void CheckedTruncateNumberOrOddballToInt32::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
-  Register value = ToRegister(input());
+  Register value = ToRegister(input_value());
   Register result_reg = ToRegister(result());
   DCHECK_EQ(value, result_reg);
   Label* deopt_label =
@@ -1858,12 +1862,12 @@ void CheckedTruncateNumberOrOddballToInt32::GenerateCode(
 }
 
 void TruncateNumberOrOddballToInt32::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineSameAsFirst(this);
 }
 void TruncateNumberOrOddballToInt32::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
-  Register value = ToRegister(input());
+  Register value = ToRegister(input_value());
   Register result_reg = ToRegister(result());
   DCHECK_EQ(value, result_reg);
   EmitTruncateNumberOrOddballToInt32(masm, value, result_reg, conversion_type(),
@@ -1871,21 +1875,21 @@ void TruncateNumberOrOddballToInt32::GenerateCode(
 }
 
 void ChangeInt32ToFloat64::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineAsRegister(this);
 }
 void ChangeInt32ToFloat64::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
-  __ Int32ToDouble(ToDoubleRegister(result()), ToRegister(input()));
+  __ Int32ToDouble(ToDoubleRegister(result()), ToRegister(input_value()));
 }
 
 void ChangeUint32ToFloat64::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineAsRegister(this);
 }
 void ChangeUint32ToFloat64::GenerateCode(MaglevAssembler* masm,
                                          const ProcessingState& state) {
-  __ Uint32ToDouble(ToDoubleRegister(result()), ToRegister(input()));
+  __ Uint32ToDouble(ToDoubleRegister(result()), ToRegister(input_value()));
 }
 
 void CheckMaps::SetValueLocationConstraints() {
@@ -2280,14 +2284,14 @@ void Float64ToBoolean::GenerateCode(MaglevAssembler* masm,
 }
 
 void CheckedHoleyFloat64ToFloat64::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineSameAsFirst(this);
   set_temporaries_needed(1);
 }
 void CheckedHoleyFloat64ToFloat64::GenerateCode(MaglevAssembler* masm,
                                                 const ProcessingState& state) {
   MaglevAssembler::TemporaryRegisterScope temps(masm);
-  __ JumpIfHoleNan(ToDoubleRegister(input()), temps.Acquire(),
+  __ JumpIfHoleNan(ToDoubleRegister(input_value()), temps.Acquire(),
                    __ GetDeoptLabel(this, DeoptimizeReason::kHole));
 }
 
@@ -4382,13 +4386,13 @@ void GetKeyedGeneric::GenerateCode(MaglevAssembler* masm,
 }
 
 void Int32ToNumber::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineAsRegister(this);
 }
 void Int32ToNumber::GenerateCode(MaglevAssembler* masm,
                                  const ProcessingState& state) {
   Register object = ToRegister(result());
-  Register value = ToRegister(input());
+  Register value = ToRegister(input_value());
   ZoneLabelRef done(masm);
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   // Object is not allowed to alias value, because SmiTagInt32AndJumpIfFail will
@@ -4425,7 +4429,7 @@ void Int32ToNumber::GenerateCode(MaglevAssembler* masm,
 }
 
 void Uint32ToNumber::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
 #ifdef V8_TARGET_ARCH_X64
   // We emit slightly more efficient code if result is the same as input.
   DefineSameAsFirst(this);
@@ -4436,7 +4440,7 @@ void Uint32ToNumber::SetValueLocationConstraints() {
 void Uint32ToNumber::GenerateCode(MaglevAssembler* masm,
                                   const ProcessingState& state) {
   ZoneLabelRef done(masm);
-  Register value = ToRegister(input());
+  Register value = ToRegister(input_value());
   Register object = ToRegister(result());
   // Unlike Int32ToNumber, object is allowed to alias value here (indeed, the
   // code is better if it does). The difference is that Uint32 smi tagging first
@@ -4458,12 +4462,12 @@ void Uint32ToNumber::GenerateCode(MaglevAssembler* masm,
 }
 
 void Float64ToTagged::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineAsRegister(this);
 }
 void Float64ToTagged::GenerateCode(MaglevAssembler* masm,
                                    const ProcessingState& state) {
-  DoubleRegister value = ToDoubleRegister(input());
+  DoubleRegister value = ToDoubleRegister(input_value());
   Register object = ToRegister(result());
   Label box, done;
   if (canonicalize_smi()) {
@@ -4479,24 +4483,24 @@ void Float64ToTagged::GenerateCode(MaglevAssembler* masm,
 }
 
 void Float64ToHeapNumberForField::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineAsRegister(this);
 }
 void Float64ToHeapNumberForField::GenerateCode(MaglevAssembler* masm,
                                                const ProcessingState& state) {
-  DoubleRegister value = ToDoubleRegister(input());
+  DoubleRegister value = ToDoubleRegister(input_value());
   Register object = ToRegister(result());
   __ AllocateHeapNumber(register_snapshot(), object, value);
 }
 
 void HoleyFloat64ToTagged::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineAsRegister(this);
 }
 void HoleyFloat64ToTagged::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
   ZoneLabelRef done(masm);
-  DoubleRegister value = ToDoubleRegister(input());
+  DoubleRegister value = ToDoubleRegister(input_value());
   Register object = ToRegister(result());
   Label box;
   if (canonicalize_smi()) {
@@ -4520,7 +4524,7 @@ void HoleyFloat64ToTagged::GenerateCode(MaglevAssembler* masm,
 }
 
 void Float64Round::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineAsRegister(this);
   if (kind_ == Kind::kNearest) {
     set_double_temporaries_needed(1);
@@ -4528,22 +4532,22 @@ void Float64Round::SetValueLocationConstraints() {
 }
 
 void Int32AbsWithOverflow::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineSameAsFirst(this);
 }
 
 void Float64Abs::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineSameAsFirst(this);
 }
 
 void CheckedSmiTagFloat64::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineAsRegister(this);
 }
 void CheckedSmiTagFloat64::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
-  DoubleRegister value = ToDoubleRegister(input());
+  DoubleRegister value = ToDoubleRegister(input_value());
   Register object = ToRegister(result());
 
   __ TryTruncateDoubleToInt32(
@@ -5087,48 +5091,49 @@ void ThrowIfNotSuperConstructor::GenerateCode(MaglevAssembler* masm,
 }
 
 void TruncateUint32ToInt32::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineSameAsFirst(this);
 }
 void TruncateUint32ToInt32::GenerateCode(MaglevAssembler* masm,
                                          const ProcessingState& state) {
   // No code emitted -- as far as the machine is concerned, int32 is uint32.
-  DCHECK_EQ(ToRegister(input()), ToRegister(result()));
+  DCHECK_EQ(ToRegister(input_value()), ToRegister(result()));
 }
 
 void TruncateFloat64ToInt32::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineAsRegister(this);
 }
 void TruncateFloat64ToInt32::GenerateCode(MaglevAssembler* masm,
                                           const ProcessingState& state) {
-  __ TruncateDoubleToInt32(ToRegister(result()), ToDoubleRegister(input()));
+  __ TruncateDoubleToInt32(ToRegister(result()),
+                           ToDoubleRegister(input_value()));
 }
 
 void CheckedTruncateFloat64ToInt32::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineAsRegister(this);
 }
 void CheckedTruncateFloat64ToInt32::GenerateCode(MaglevAssembler* masm,
                                                  const ProcessingState& state) {
   __ TryTruncateDoubleToInt32(
-      ToRegister(result()), ToDoubleRegister(input()),
+      ToRegister(result()), ToDoubleRegister(input_value()),
       __ GetDeoptLabel(this, DeoptimizeReason::kNotInt32));
 }
 
 void CheckedTruncateFloat64ToUint32::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineAsRegister(this);
 }
 void CheckedTruncateFloat64ToUint32::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
   __ TryTruncateDoubleToUint32(
-      ToRegister(result()), ToDoubleRegister(input()),
+      ToRegister(result()), ToDoubleRegister(input_value()),
       __ GetDeoptLabel(this, DeoptimizeReason::kNotUint32));
 }
 
 void UnsafeTruncateFloat64ToInt32::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineAsRegister(this);
 }
 void UnsafeTruncateFloat64ToInt32::GenerateCode(MaglevAssembler* masm,
@@ -5140,51 +5145,52 @@ void UnsafeTruncateFloat64ToInt32::GenerateCode(MaglevAssembler* masm,
   __ Abort(AbortReason::kFloat64IsNotAInt32);
 
   __ bind(&start);
-  __ TryTruncateDoubleToInt32(ToRegister(result()), ToDoubleRegister(input()),
-                              &fail);
+  __ TryTruncateDoubleToInt32(ToRegister(result()),
+                              ToDoubleRegister(input_value()), &fail);
 #else
   // TODO(dmercadier): TruncateDoubleToInt32 does additional work when the
   // double doesn't fit in a 32-bit integer. This is not necessary for
   // UnsafeTruncateFloat64ToInt32 (since we statically know that it the double
   // fits in a 32-bit int) and could be instead just a Cvttsd2si (x64) or Fcvtzs
   // (arm64).
-  __ TruncateDoubleToInt32(ToRegister(result()), ToDoubleRegister(input()));
+  __ TruncateDoubleToInt32(ToRegister(result()),
+                           ToDoubleRegister(input_value()));
 #endif
 }
 
 void CheckedUint32ToInt32::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineSameAsFirst(this);
 }
 void CheckedUint32ToInt32::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
-  Register input_reg = ToRegister(input());
+  Register input_reg = ToRegister(input_value());
   Label* fail = __ GetDeoptLabel(this, DeoptimizeReason::kNotInt32);
   __ CompareInt32AndJumpIf(input_reg, 0, kLessThan, fail);
 }
 
 void UnsafeTruncateUint32ToInt32::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineSameAsFirst(this);
 }
 void UnsafeTruncateUint32ToInt32::GenerateCode(MaglevAssembler* masm,
                                                const ProcessingState& state) {
 #ifdef DEBUG
-  Register input_reg = ToRegister(input());
+  Register input_reg = ToRegister(input_value());
   __ CompareInt32AndAssert(input_reg, 0, kGreaterThanEqual,
                            AbortReason::kUint32IsNotAInt32);
 #endif
   // No code emitted -- as far as the machine is concerned, int32 is uint32.
-  DCHECK_EQ(ToRegister(input()), ToRegister(result()));
+  DCHECK_EQ(ToRegister(input_value()), ToRegister(result()));
 }
 
 void Int32ToUint8Clamped::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineSameAsFirst(this);
 }
 void Int32ToUint8Clamped::GenerateCode(MaglevAssembler* masm,
                                        const ProcessingState& state) {
-  Register value = ToRegister(input());
+  Register value = ToRegister(input_value());
   Register result_reg = ToRegister(result());
   DCHECK_EQ(value, result_reg);
   Label min, done;
@@ -5198,12 +5204,12 @@ void Int32ToUint8Clamped::GenerateCode(MaglevAssembler* masm,
 }
 
 void Uint32ToUint8Clamped::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineSameAsFirst(this);
 }
 void Uint32ToUint8Clamped::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
-  Register value = ToRegister(input());
+  Register value = ToRegister(input_value());
   DCHECK_EQ(value, ToRegister(result()));
   Label done;
   __ CompareInt32AndJumpIf(value, 255, kUnsignedLessThanEqual, &done,
@@ -5213,12 +5219,12 @@ void Uint32ToUint8Clamped::GenerateCode(MaglevAssembler* masm,
 }
 
 void Float64ToUint8Clamped::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineAsRegister(this);
 }
 void Float64ToUint8Clamped::GenerateCode(MaglevAssembler* masm,
                                          const ProcessingState& state) {
-  DoubleRegister value = ToDoubleRegister(input());
+  DoubleRegister value = ToDoubleRegister(input_value());
   Register result_reg = ToRegister(result());
   Label min, max, done;
   __ ToUint8Clamped(result_reg, value, &min, &max, &done);
@@ -5316,14 +5322,14 @@ void CheckedInternalizedString::GenerateCode(MaglevAssembler* masm,
 }
 
 void CheckedNumberToUint8Clamped::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineSameAsFirst(this);
   set_temporaries_needed(1);
   set_double_temporaries_needed(1);
 }
 void CheckedNumberToUint8Clamped::GenerateCode(MaglevAssembler* masm,
                                                const ProcessingState& state) {
-  Register value = ToRegister(input());
+  Register value = ToRegister(input_value());
   Register result_reg = ToRegister(result());
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register scratch = temps.Acquire();
@@ -6641,7 +6647,7 @@ void BranchIfFloat64IsHole::GenerateCode(MaglevAssembler* masm,
 }
 
 void HoleyFloat64IsHole::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineAsRegister(this);
   set_temporaries_needed(1);
 }
@@ -6649,7 +6655,7 @@ void HoleyFloat64IsHole::GenerateCode(MaglevAssembler* masm,
                                       const ProcessingState& state) {
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register scratch = temps.Acquire();
-  DoubleRegister value = ToDoubleRegister(input());
+  DoubleRegister value = ToDoubleRegister(input_value());
   Label done, if_not_hole;
   __ JumpIfNotHoleNan(value, scratch, &if_not_hole, Label::kNear);
   __ LoadRoot(ToRegister(result()), RootIndex::kTrueValue);
@@ -6930,7 +6936,7 @@ void StoreGlobal::PrintParams(std::ostream& os,
 
 void RegisterInput::PrintParams(std::ostream& os,
                                 MaglevGraphLabeller* graph_labeller) const {
-  os << "(" << input() << ")";
+  os << "(" << input_value() << ")";
 }
 
 void RootConstant::PrintParams(std::ostream& os,

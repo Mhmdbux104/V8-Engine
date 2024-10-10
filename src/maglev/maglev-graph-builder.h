@@ -1831,6 +1831,14 @@ class MaglevGraphBuilder {
     // stores within known_node_aspects. For this we could use a stack of
     // stores, which we push on split and pop on merge.
     unobserved_context_slot_stores_.clear();
+    int loop_header =
+        bytecode_analysis_.GetLoopOffsetFor(iterator_.current_offset());
+    if (loop_header > iterator_.current_offset()) {
+      const auto loop = bytecode_analysis_.GetLoopInfoFor(loop_header);
+      if (iterator_.current_offset() > loop.loop_start()) {
+        current_block_->set_loop_header(&jump_targets_[loop.loop_start()]);
+      }
+    }
 
     BasicBlock* block = current_block_;
     current_block_ = nullptr;
