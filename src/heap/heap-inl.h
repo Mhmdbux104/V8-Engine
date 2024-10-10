@@ -207,6 +207,9 @@ Address Heap::AllocateRawOrFail(int size, AllocationType allocation,
 void Heap::RegisterExternalString(Tagged<String> string) {
   DCHECK(IsExternalString(string));
   DCHECK(!IsThinString(string));
+  Tagged<ExternalString> ext_string = Cast<ExternalString>(string);
+  CHECK(!ext_string->IsShared() &&
+        !HeapLayout::InWritableSharedSpace(ext_string));
   external_string_table_.AddString(string);
 }
 
