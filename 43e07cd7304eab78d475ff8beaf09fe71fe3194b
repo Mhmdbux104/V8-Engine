@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b4af49d_a19acb75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-10T14:13:31Z",
+      "side": 1,
+      "message": "As discussed, PTAL.\nThis indeed allows to remove quite a few failing tests in `wasm-js` and `wasm-spec-tests`.",
+      "revId": "43e07cd7304eab78d475ff8beaf09fe71fe3194b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
