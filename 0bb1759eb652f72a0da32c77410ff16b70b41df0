@@ -16,6 +16,23 @@
       "message": "ptal\n\nTIL elements aren\u0027t necessarily set in the \"bottom of the prototype chain\" object",
       "revId": "0bb1759eb652f72a0da32c77410ff16b70b41df0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19f234a3_f2fb946c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-10-10T03:06:50Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "0bb1759eb652f72a0da32c77410ff16b70b41df0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
