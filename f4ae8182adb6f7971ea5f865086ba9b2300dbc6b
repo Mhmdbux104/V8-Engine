@@ -52,6 +52,29 @@
       "parentUuid": "0f1c7820_01761a40",
       "revId": "f4ae8182adb6f7971ea5f865086ba9b2300dbc6b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e15d46f1_b6f3ead7",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-10-10T14:06:25Z",
+      "side": 1,
+      "message": "couldn\u0027t we save an indirection here if we just embed the table instead of using a pointer?",
+      "range": {
+        "startLine": 225,
+        "startChar": 18,
+        "endLine": 225,
+        "endChar": 34
+      },
+      "revId": "f4ae8182adb6f7971ea5f865086ba9b2300dbc6b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
