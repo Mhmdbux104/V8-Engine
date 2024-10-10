@@ -48,7 +48,7 @@ void Int32AbsWithOverflow::GenerateCode(MaglevAssembler* masm,
                                         const ProcessingState& state) {
   Register out = ToRegister(result()).W();
   Label done;
-  DCHECK(ToRegister(input()).W().Aliases(out));
+  DCHECK(ToRegister(input_value()).W().Aliases(out));
   __ Cmp(out, Immediate(0));
   __ JumpIf(ge, &done);
   __ Negs(out, out);
@@ -555,26 +555,26 @@ void Float64Modulus::GenerateCode(MaglevAssembler* masm,
 }
 
 void Float64Negate::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineAsRegister(this);
 }
 void Float64Negate::GenerateCode(MaglevAssembler* masm,
                                  const ProcessingState& state) {
-  DoubleRegister value = ToDoubleRegister(input());
+  DoubleRegister value = ToDoubleRegister(input_value());
   DoubleRegister out = ToDoubleRegister(result());
   __ Fneg(out, value);
 }
 
 void Float64Abs::GenerateCode(MaglevAssembler* masm,
                               const ProcessingState& state) {
-  DoubleRegister in = ToDoubleRegister(input());
+  DoubleRegister in = ToDoubleRegister(input_value());
   DoubleRegister out = ToDoubleRegister(result());
   __ Fabs(out, in);
 }
 
 void Float64Round::GenerateCode(MaglevAssembler* masm,
                                 const ProcessingState& state) {
-  DoubleRegister in = ToDoubleRegister(input());
+  DoubleRegister in = ToDoubleRegister(input_value());
   DoubleRegister out = ToDoubleRegister(result());
   if (kind_ == Kind::kNearest) {
     MaglevAssembler::TemporaryRegisterScope temps(masm);
@@ -615,7 +615,7 @@ void Float64Exponentiate::GenerateCode(MaglevAssembler* masm,
 
 int Float64Ieee754Unary::MaxCallStackArgs() const { return 0; }
 void Float64Ieee754Unary::SetValueLocationConstraints() {
-  UseFixed(input(), v0);
+  UseFixed(input_value(), v0);
   DefineSameAsFirst(this);
 }
 void Float64Ieee754Unary::GenerateCode(MaglevAssembler* masm,
@@ -678,14 +678,15 @@ void CheckJSDataViewBounds::GenerateCode(MaglevAssembler* masm,
 }
 
 void HoleyFloat64ToMaybeNanFloat64::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineAsRegister(this);
 }
 void HoleyFloat64ToMaybeNanFloat64::GenerateCode(MaglevAssembler* masm,
                                                  const ProcessingState& state) {
   // The hole value is a signalling NaN, so just silence it to get the float64
   // value.
-  __ CanonicalizeNaN(ToDoubleRegister(result()), ToDoubleRegister(input()));
+  __ CanonicalizeNaN(ToDoubleRegister(result()),
+                     ToDoubleRegister(input_value()));
 }
 
 namespace {

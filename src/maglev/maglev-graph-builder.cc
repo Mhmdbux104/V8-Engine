@@ -3261,7 +3261,7 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfUndetectable(
       }
     case Opcode::kHoleyFloat64IsHole:
       return BuildBranchIfFloat64IsHole(
-          builder, result->Cast<HoleyFloat64IsHole>()->input().node());
+          builder, result->Cast<HoleyFloat64IsHole>()->input_value().node());
     case Opcode::kTestUndetectable:
       return builder.Build<BranchIfUndetectable>(
           {result->Cast<TestUndetectable>()->value().node()},
@@ -12327,7 +12327,12 @@ void MaglevGraphBuilder::BuildLoopForPeeling() {
       &bytecode_analysis_.GetLoopInfoFor(loop_header),
       /* has_been_peeled */ true);
 
-  BasicBlock* block = FinishBlock<Jump>({}, &jump_targets_[loop_header]);
+  BasicBlock* block;
+  if (need_checkpointed_loop_entry()) {
+    block = FinishBlock<CheckpointedJump>({}, &jump_targets_[loop_header]);
+  } else {
+    block = FinishBlock<Jump>({}, &jump_targets_[loop_header]);
+  }
   // If we ever want more peelings, we should ensure that only the last one
   // creates a loop header.
   DCHECK_LE(peeled_iteration_count_, 1);
@@ -12695,7 +12700,7 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfRootConstant(
           node->Cast<TestUndetectable>()->check_type());
     case Opcode::kHoleyFloat64IsHole:
       return builder.Build<BranchIfFloat64IsHole>(
-          {node->Cast<HoleyFloat64IsHole>()->input().node()});
+          {node->Cast<HoleyFloat64IsHole>()->input_value().node()});
     default:
       return builder.Build<BranchIfRootConstant>({node}, RootIndex::kTrueValue);
   }
