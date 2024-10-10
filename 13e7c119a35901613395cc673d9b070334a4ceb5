@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec36b22c_baedabe8",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 15
+      },
+      "lineNbr": 2829,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-10T10:54:55Z",
+      "side": 1,
+      "message": "This one is annoying. I cannot easily use TLS macros here because they require the thread_local to be defined before the class. At the same time I cannot move it there because I cannot forward-declare PerIsolateThreadData (which is a nested class).\n\nI would need to use void* and add another wrapper or so. Not sure it\u0027s worth it yet for this thread-local.",
+      "revId": "13e7c119a35901613395cc673d9b070334a4ceb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
