@@ -868,9 +868,12 @@ DEFINE_BOOL(always_osr_from_maglev, false,
 DEFINE_VALUE_IMPLICATION(always_osr_from_maglev, osr_from_maglev, true)
 
 // Tiering: Turbofan.
-DEFINE_INT(invocation_count_for_turbofan, 3000,
+DEFINE_INT(invocation_count_for_turbofan, 4000,
            "invocation count required for optimizing with TurboFan")
-DEFINE_INT(invocation_count_for_osr, 500, "invocation count required for OSR")
+DEFINE_INT(invocation_count_for_turbofan_if_profile_guided_non_turbofan, 6000,
+           "invocation count required for optimizing with TurboFan if profile "
+           "guided non TurboFan")
+DEFINE_INT(invocation_count_for_osr, 600, "invocation count required for OSR")
 DEFINE_INT(osr_to_tierup, 1,
            "number to decrease the invocation budget by when we follow OSR")
 DEFINE_INT(minimum_invocations_after_ic_update, 500,
@@ -1223,8 +1226,22 @@ DEFINE_INT(max_inlined_bytecode_size_absolute, 4600,
 DEFINE_FLOAT(
     reserve_inline_budget_scale_factor, 1.2,
     "scale factor of bytecode size used to calculate the inlining budget")
-DEFINE_INT(max_inlined_bytecode_size_small, 27,
-           "maximum size of bytecode considered for small function inlining")
+// Functions whose bytecode size is less than
+// {max_inlined_bytecode_size_greedy_inline} are inlined greedily by Turbofan.
+DEFINE_INT(max_inlined_bytecode_size_greedy_inline, 27,
+           "maximum size of bytecode considered for greedy function inlining")
+// Functions whose bytecode size is less than
+// {max_inlined_bytecode_size_free_inline} don't count towards the bytecode
+// budget limit for inlining.
+DEFINE_INT(max_inlined_bytecode_size_free_inline, 110,
+           "maximum size of bytecode for functions that don't count towards "
+           "the bytecode budget during inlining")
+// Functions whose graph contains less than
+// {max_inlined_node_count_free_inline} after inlining don't count towards the
+// bytecode budget limit for inlining.
+DEFINE_INT(max_inlined_node_count_free_inline, 35,
+           "maximum size of bytecode for functions that don't count towards "
+           "the bytecode budget during inlining")
 DEFINE_INT(max_optimized_bytecode_size, 60 * KB,
            "maximum bytecode size to "
            "be considered for turbofan optimization; too high values may cause "
