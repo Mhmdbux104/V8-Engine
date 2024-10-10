@@ -33,6 +33,46 @@
       "message": "Still LGTM from my side, feel free to either submit or ask Nico for extra review. 😊",
       "revId": "79412a8122fb25b7c18bddf82346af71908eeb2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "831d68e1_fd64111b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-10-10T15:19:24Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "79412a8122fb25b7c18bddf82346af71908eeb2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fcf31b9_e46d518f",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 5205,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-10-10T15:19:24Z",
+      "side": 1,
+      "message": "nit: This is pointless as we just checked this condition above.",
+      "range": {
+        "startLine": 5205,
+        "startChar": 6,
+        "endLine": 5205,
+        "endChar": 30
+      },
+      "revId": "79412a8122fb25b7c18bddf82346af71908eeb2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
