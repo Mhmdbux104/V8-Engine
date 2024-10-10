@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18698823_9ecc1ec1",
+        "filename": "src/common/thread-local-storage.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-10T13:49:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3d1f6f27_bc19f93a",
+      "range": {
+        "startLine": 17,
+        "startChar": 3,
+        "endLine": 17,
+        "endChar": 14
+      },
+      "revId": "7753cd71bcde704630471ff3f90f36962b698d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "610d6cbd_22df01d2",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-10T12:56:28Z",
       "side": 1,
       "message": "`V8_INLINE`?",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 20
+      },
+      "revId": "7753cd71bcde704630471ff3f90f36962b698d61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5703027c_bc0cfcb2",
+        "filename": "src/common/thread-local-storage.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-10T13:49:56Z",
+      "side": 1,
+      "message": "Great catch!",
+      "parentUuid": "610d6cbd_22df01d2",
       "range": {
         "startLine": 41,
         "startChar": 9,
