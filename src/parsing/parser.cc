@@ -3368,10 +3368,19 @@ FunctionLiteral* Parser::CreateStaticElementsInitializer(
 
 FunctionLiteral* Parser::CreateInstanceMembersInitializer(
     const AstRawString* name, ClassInfo* class_info) {
+  VariableProxy* extra_initializers_proxy = nullptr;
+  if (class_info->has_instance_method_or_accessor_decorators) {
+    extra_initializers_proxy = CreateSyntheticContextVariableProxy(
+        scope()->AsClassScope(), class_info,
+        InitializerListsVariableName(ast_value_factory(),
+                                     class_info->synthetic_var_count++),
+        false);
+  }
   return CreateInitializerFunction(
       name, class_info->instance_members_scope,
       class_info->instance_members_function_id,
       factory()->NewInitializeClassMembersStatement(class_info->instance_fields,
+                                                    extra_initializers_proxy,
                                                     kNoSourcePosition));
 }
 
@@ -3415,6 +3424,10 @@ Expression* Parser::RewriteClassLiteral(ClassScope* block_scope,
         class_info->instance_fields->length());
   }
 
+  if (class_info->has_instance_method_or_accessor_decorators) {
+    class_info->constructor->set_requires_instance_members_initializer(true);
+  }
+
   if (class_info->requires_brand) {
     class_info->constructor->set_class_scope_has_private_brand(true);
   }
@@ -3427,6 +3440,8 @@ Expression* Parser::RewriteClassLiteral(ClassScope* block_scope,
       class_info->private_non_field_members, static_initializer,
       instance_members_initializer_function, class_info->decorator_list, pos,
       end_pos, class_info->has_static_computed_names, class_info->is_anonymous,
+      class_info->has_instance_method_or_accessor_decorators,
+      class_info->has_static_method_or_accessor_decorators,
       class_info->home_object_variable,
       class_info->static_home_object_variable);
 

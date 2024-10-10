@@ -261,9 +261,11 @@ using AstRawStringMap =
   F(from, "from")                                  \
   F(function, "function")                          \
   F(get_space, "get ")                             \
+  F(getter, "getter")                              \
   F(length, "length")                              \
   F(let, "let")                                    \
   F(meta, "meta")                                  \
+  F(method, "method")                              \
   F(native, "native")                              \
   F(new_target, ".new.target")                     \
   F(next, "next")                                  \
@@ -274,6 +276,7 @@ using AstRawStringMap =
   F(prototype, "prototype")                        \
   F(return, "return")                              \
   F(set_space, "set ")                             \
+  F(setter, "setter")                              \
   F(source, "source")                              \
   F(string, "string")                              \
   F(symbol, "symbol")                              \

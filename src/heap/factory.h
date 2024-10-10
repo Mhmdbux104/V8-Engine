@@ -838,6 +838,9 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   Handle<JSFunction> NewDecoratorAddInitializerFunction(
       Isolate* isolate, DirectHandle<ArrayList> extra_class_initializers);
 
+  Handle<JSFunction> NewDecoratorRunExtraInitializersFunction(
+      Isolate* isolate, DirectHandle<ArrayList> extra_class_initializers);
+
   Handle<JSClassDecoratorContextObject> NewJSClassDecoratorContextObject(
       DirectHandle<String> name, Handle<JSFunction> add_initializer_function);
 

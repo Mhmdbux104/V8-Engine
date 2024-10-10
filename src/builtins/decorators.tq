@@ -63,4 +63,19 @@ transitioning javascript builtin DecoratorAccessHas(
   dcheck(Is<String>(name) || Is<Symbol>(name));
   return HasProperty(obj, name);
 }
+
+transitioning javascript builtin RunExtraInitializers(
+    js-implicit context: Context, receiver: JSAny)(): JSAny {
+  const extraInitializers = *ContextSlot(
+      context, AddInitializerContextSlots::kExtraInitializersContextSlot);
+  const length = extraInitializers.length;
+  for (let k: Smi = 0; k < length; k++) {
+    const initializer = extraInitializers.objects[k];
+    dcheck(Is<Callable>(initializer));
+    const callable: Callable = %RawDownCast<Callable>(initializer);
+    Call(context, callable, receiver);
+  }
+  return Undefined;
+}
+
 }  // namespace decorators

@@ -1618,6 +1618,9 @@ void Heap::CreateInitialMutableObjects() {
     set_decorator_access_set_sfi(*info);
     info = CreateSharedFunctionInfo(isolate_, Builtin::kDecoratorAccessHas, 1);
     set_decorator_access_has_sfi(*info);
+    info =
+        CreateSharedFunctionInfo(isolate_, Builtin::kRunExtraInitializers, 0);
+    set_run_extra_initializers_sfi(*info);
   }
 
   // Trusted roots:

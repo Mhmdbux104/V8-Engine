@@ -3590,6 +3590,27 @@ Handle<JSFunction> Factory::NewDecoratorAddInitializerFunction(
   return add_initializer_function;
 }
 
+Handle<JSFunction> Factory::NewDecoratorRunExtraInitializersFunction(
+    Isolate* isolate, DirectHandle<ArrayList> extra_class_initializers) {
+  Factory* factory = isolate->factory();
+  Handle<Context> add_initializer_context = factory->NewBuiltinContext(
+      isolate->native_context(),
+      DecoratorsBuiltins::AddInitializerContextSlots::
+          kAddInitializerContextLength);
+  add_initializer_context->set(DecoratorsBuiltins::AddInitializerContextSlots::
+                                   kExtraInitializersContextSlot,
+                               *extra_class_initializers);
+  Handle<SharedFunctionInfo> add_initializer_info(
+      isolate->heap()->run_extra_initializers_sfi(), isolate);
+  Handle<JSFunction> add_initializer_function =
+      Factory::JSFunctionBuilder{isolate, add_initializer_info,
+                                 add_initializer_context}
+          .set_map(isolate->strict_function_without_prototype_map())
+          .set_allocation_type(AllocationType::kYoung)
+          .Build();
+  return add_initializer_function;
+}
+
 Handle<JSClassDecoratorContextObject> Factory::NewJSClassDecoratorContextObject(
     DirectHandle<String> name, Handle<JSFunction> add_initializer_function) {
   DirectHandle<Map> map(

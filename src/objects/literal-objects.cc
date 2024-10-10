@@ -818,6 +818,8 @@ Handle<ClassBoilerplate> ClassBoilerplate::New(IsolateT* isolate,
   result->set_instance_computed_properties(
       *instance_desc.computed_properties());
   result->set_extra_class_initializers(*factory->NewArrayList(0));
+  result->set_extra_instance_initializers(*factory->NewArrayList(0));
+  result->set_extra_static_initializers(*factory->NewArrayList(0));
 
   return scope.CloseAndEscape(result);
 }

@@ -2663,15 +2663,24 @@ class InitializeClassMembersStatement final : public Statement {
   using Property = ClassLiteralProperty;
 
   ZonePtrList<Property>* fields() const { return fields_; }
+  VariableProxy* extra_initializers_proxy() const {
+    return extra_initializers_proxy_;
+  }
+  void ClearExtraInitializersProxy() { extra_initializers_proxy_ = nullptr; }
 
  private:
   friend class AstNodeFactory;
   friend Zone;
 
-  InitializeClassMembersStatement(ZonePtrList<Property>* fields, int pos)
-      : Statement(pos, kInitializeClassMembersStatement), fields_(fields) {}
+  InitializeClassMembersStatement(ZonePtrList<Property>* fields,
+                                  VariableProxy* extra_initializers_proxy,
+                                  int pos)
+      : Statement(pos, kInitializeClassMembersStatement),
+        fields_(fields),
+        extra_initializers_proxy_(extra_initializers_proxy) {}
 
   ZonePtrList<Property>* fields_;
+  VariableProxy* extra_initializers_proxy_;
 };
 
 class InitializeClassStaticElementsStatement final : public Statement {
@@ -2740,6 +2749,15 @@ class ClassLiteral final : public Expression {
   bool is_anonymous_expression() const {
     return IsAnonymousExpression::decode(bit_field_);
   }
+
+  bool has_instance_method_or_accessor_decorators() const {
+    return HasInstanceMethodOrAccessorDecorators::decode(bit_field_);
+  }
+
+  bool has_static_method_or_accessor_decorators() const {
+    return HasStaticMethodOrAccessorDecorators::decode(bit_field_);
+  }
+
   bool IsAnonymousFunctionDefinition() const {
     return is_anonymous_expression();
   }
@@ -2772,6 +2790,22 @@ class ClassLiteral final : public Expression {
         ->fields();
   }
 
+  void ClearExtraInstanceInitializersProxy() {
+    if (!instance_members_initializer_function_) return;
+    instance_members_initializer_function_->body()
+        ->at(0)
+        ->AsInitializeClassMembersStatement()
+        ->ClearExtraInitializersProxy();
+  }
+
+  VariableProxy* GetExtraInstanceInitializersProxy() {
+    DCHECK(instance_members_initializer_function_);
+    return instance_members_initializer_function_->body()
+        ->at(0)
+        ->AsInitializeClassMembersStatement()
+        ->extra_initializers_proxy();
+  }
+
  private:
   friend class AstNodeFactory;
   friend Zone;
@@ -2785,8 +2819,10 @@ class ClassLiteral final : public Expression {
                FunctionLiteral* instance_members_initializer_function,
                ZonePtrList<Expression>* decorator_list, int start_position,
                int end_position, bool has_static_computed_names,
-               bool is_anonymous, Variable* home_object,
-               Variable* static_home_object)
+               bool is_anonymous,
+               bool has_instance_method_or_accessor_decorators,
+               bool has_static_method_or_accessor_decorators,
+               Variable* home_object, Variable* static_home_object)
       : Expression(start_position, kClassLiteral),
         end_position_(end_position),
         scope_(scope),
@@ -2802,7 +2838,11 @@ class ClassLiteral final : public Expression {
         home_object_(home_object),
         static_home_object_(static_home_object) {
     bit_field_ |= HasStaticComputedNames::encode(has_static_computed_names) |
-                  IsAnonymousExpression::encode(is_anonymous);
+                  IsAnonymousExpression::encode(is_anonymous) |
+                  HasInstanceMethodOrAccessorDecorators::encode(
+                      has_instance_method_or_accessor_decorators) |
+                  HasStaticMethodOrAccessorDecorators::encode(
+                      has_static_method_or_accessor_decorators);
   }
 
   int end_position_;
@@ -2817,6 +2857,13 @@ class ClassLiteral final : public Expression {
   ZonePtrList<Expression>* decorator_list_;
   using HasStaticComputedNames = Expression::NextBitField<bool, 1>;
   using IsAnonymousExpression = HasStaticComputedNames::Next<bool, 1>;
+  // `HasInstanceMethodsOrAccessorsDecorators` and
+  // `HasStaticMethodsOrAccessorsDecorators` could be computed in the bytecode
+  // generator, but reusing this already allocated space looks cleaner.
+  using HasInstanceMethodOrAccessorDecorators =
+      IsAnonymousExpression::Next<bool, 1>;
+  using HasStaticMethodOrAccessorDecorators =
+      HasInstanceMethodOrAccessorDecorators::Next<bool, 1>;
   Variable* home_object_;
   Variable* static_home_object_;
 };
@@ -3585,12 +3632,16 @@ class AstNodeFactory final {
       FunctionLiteral* instance_members_initializer_function,
       ZonePtrList<Expression>* decorator_list, int start_position,
       int end_position, bool has_static_computed_names, bool is_anonymous,
-      Variable* home_object, Variable* static_home_object) {
+      bool has_instance_method_or_accessor_decorators,
+      bool has_static_method_or_accessor_decorators, Variable* home_object,
+      Variable* static_home_object) {
     return zone_->New<ClassLiteral>(
         scope, extends, constructor, public_members, private_fields,
         private_non_field_members, static_initializer,
         instance_members_initializer_function, decorator_list, start_position,
-        end_position, has_static_computed_names, is_anonymous, home_object,
+        end_position, has_static_computed_names, is_anonymous,
+        has_instance_method_or_accessor_decorators,
+        has_static_method_or_accessor_decorators, home_object,
         static_home_object);
   }
 
@@ -3649,8 +3700,10 @@ class AstNodeFactory final {
   }
 
   InitializeClassMembersStatement* NewInitializeClassMembersStatement(
-      ZonePtrList<ClassLiteral::Property>* args, int pos) {
-    return zone_->New<InitializeClassMembersStatement>(args, pos);
+      ZonePtrList<ClassLiteral::Property>* args,
+      VariableProxy* extra_initializers_proxy, int pos) {
+    return zone_->New<InitializeClassMembersStatement>(
+        args, extra_initializers_proxy, pos);
   }
 
   InitializeClassStaticElementsStatement*

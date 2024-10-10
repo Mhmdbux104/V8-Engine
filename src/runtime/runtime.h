@@ -95,11 +95,15 @@ namespace internal {
   F(DefineClass, -1 /* >= 3 */, 1)                          \
   F(ApplyDecoratorsToClassDefinition, -1, 1)                \
   F(ApplyDecoratorsToFieldDefinition, -1, 1)                \
+  F(ApplyDecoratorsToMethodOrAccessorDefinition, -1, 1)     \
   F(LoadFromSuper, 3, 1)                                    \
   F(LoadKeyedFromSuper, 3, 1)                               \
+  F(MakeRunExtraInitializersFunction, 1, 1)                 \
   F(RunDecoratorFieldOrAutoAccessorInitializers, 3, 1)      \
   F(RunDecoratorFieldOrAutoAccessorExtraInitializers, 2, 1) \
   F(RunExtraInitializers, -1, 1)                            \
+  F(RunInstanceMethodExtraInitializers, 2, 1)               \
+  F(RunStaticMethodExtraInitializers, 2, 1)                 \
   F(StoreKeyedToSuper, 4, 1)                                \
   F(StoreToSuper, 4, 1)
 
