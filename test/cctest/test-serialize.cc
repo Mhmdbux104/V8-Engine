@@ -2661,7 +2661,11 @@ class SerializerOneByteResource
       : data_(data), length_(length), dispose_count_(0) {}
   const char* data() const override { return data_; }
   size_t length() const override { return length_; }
-  void Dispose() override { dispose_count_++; }
+  void Dispose() override {
+    CHECK(unaccounted);
+    unaccounted = false;
+    dispose_count_++;
+  }
   int dispose_count() { return dispose_count_; }
 
  private:
@@ -2678,7 +2682,11 @@ class SerializerTwoByteResource : public v8::String::ExternalStringResource {
 
   const uint16_t* data() const override { return data_; }
   size_t length() const override { return length_; }
-  void Dispose() override { dispose_count_++; }
+  void Dispose() override {
+    CHECK(unaccounted);
+    unaccounted = false;
+    dispose_count_++;
+  }
   int dispose_count() { return dispose_count_; }
 
  private:

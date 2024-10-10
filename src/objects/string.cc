@@ -155,6 +155,7 @@ void MigrateExternalStringResource(Isolate* isolate,
     cast_from->SetResource(isolate, nullptr);
   } else if (to_resource_address != from->resource_as_address()) {
     // |to| already existed and has its own resource. Finalize |from|.
+    // from->Unaccount(reinterpret_cast<v8::Isolate*>(isolate));
     isolate->heap()->FinalizeExternalString(from);
   }
 }
@@ -272,6 +273,8 @@ bool String::MarkForExternalizationDuringGC(Isolate* isolate, T* resource) {
       // The external resource was concurrently updated by another thread.
       return false;
     }
+    PrintF("String::MarkForExternalizationDuringGC1 %p %p\n", resource,
+           isolate);
     resource->Unaccount(reinterpret_cast<v8::Isolate*>(isolate));
     raw_hash = Name::IsExternalForwardingIndexBit::update(raw_hash, true);
     set_raw_hash_field(raw_hash, kReleaseStore);
@@ -286,6 +289,7 @@ bool String::MarkForExternalizationDuringGC(Isolate* isolate, T* resource) {
     raw_hash = EnsureRawHash();
   }
   DCHECK(IsHashFieldComputed(raw_hash));
+  PrintF("String::MarkForExternalizationDuringGC2 %p %p\n", resource, isolate);
   resource->Unaccount(reinterpret_cast<v8::Isolate*>(isolate));
   int forwarding_index =
       isolate->string_forwarding_table()->AddExternalResourceAndHash(
@@ -432,6 +436,7 @@ bool String::MakeExternal(Isolate* isolate,
   // For strings in the shared space we need the shared space isolate instead of
   // the current isolate.
   if (HeapLayout::InWritableSharedSpace(this)) {
+    PrintF("String::MakeExternal %p %p\n", resource, isolate);
     resource->Unaccount(reinterpret_cast<v8::Isolate*>(isolate));
     isolate = isolate->shared_space_isolate();
   }
@@ -526,6 +531,7 @@ bool String::MakeExternal(Isolate* isolate,
   // For strings in the shared space we need the shared space isolate instead of
   // the current isolate.
   if (HeapLayout::InWritableSharedSpace(this)) {
+    PrintF("String::MakeExternal %p %p\n", resource, isolate);
     resource->Unaccount(reinterpret_cast<v8::Isolate*>(isolate));
     isolate = isolate->shared_space_isolate();
   }
