@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cc64fc0_c0b308b1",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-11T06:27:49Z",
+      "side": 1,
+      "message": "Ah yea definitely. This function used to set the BailoutReason, hence the explicit `if`, but now a simple return will be better :)",
+      "parentUuid": "fcd41d6f_60312688",
+      "range": {
+        "startLine": 436,
+        "startChar": 0,
+        "endLine": 440,
+        "endChar": 15
+      },
+      "revId": "a39b0242cbd552a3b3994a317235f9253910a935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8be706bf_2d034123",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-10T15:02:00Z",
       "side": 1,
       "message": "this is required to handle empty `__VA_ARGS__` right?",
+      "range": {
+        "startLine": 455,
+        "startChar": 35,
+        "endLine": 455,
+        "endChar": 37
+      },
+      "revId": "a39b0242cbd552a3b3994a317235f9253910a935",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b6616d_830f655d",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-11T06:27:49Z",
+      "side": 1,
+      "message": "Yes",
+      "parentUuid": "8be706bf_2d034123",
       "range": {
         "startLine": 455,
         "startChar": 35,
