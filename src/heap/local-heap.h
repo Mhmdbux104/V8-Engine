@@ -147,6 +147,8 @@ class V8_EXPORT_PRIVATE LocalHeap {
   // with the current thread.
   static LocalHeap* Current();
 
+  static void SetCurrent(LocalHeap* local_heap);
+
 #ifdef DEBUG
   void VerifyCurrent() const;
 #endif
@@ -359,6 +361,8 @@ class V8_EXPORT_PRIVATE LocalHeap {
 
   bool allocation_failed_;
   int nested_parked_scopes_;
+
+  Isolate* saved_current_isolate_ = nullptr;
 
   LocalHeap* prev_;
   LocalHeap* next_;
