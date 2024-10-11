@@ -33,6 +33,23 @@
       "message": "Looks reasonable to me, but since this has been a securtiy issue in the past I would like to have a second pair of eyes verifying this.\n\n@Stephen: Can you take a look please?",
       "revId": "a610a7e4f0287f0c8c45c15ab7ddd041a785ac0e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a730fadf_ec23570b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2024-10-11T14:25:24Z",
+      "side": 1,
+      "message": "Thanks for reviewing!",
+      "revId": "a610a7e4f0287f0c8c45c15ab7ddd041a785ac0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
