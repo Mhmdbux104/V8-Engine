@@ -25,6 +25,7 @@
 #include "src/objects/smi.h"
 #include "src/objects/string.h"
 #include "src/sandbox/external-pointer-inl.h"
+#include "src/sandbox/indirect-pointer-tag.h"
 #include "src/sandbox/js-dispatch-table-inl.h"
 
 // Has to be the last include (doesn't have include guards):
@@ -137,6 +138,9 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitPointersImpl(
     if (!optional_object) {
       continue;
     }
+
+    heap_->cache_model_->Access(reinterpret_cast<uintptr_t>(optional_object->ptr()), true, heap_dump::MemoryAccessReason::kFetchObject);
+
     typename TSlot::TObject object = *optional_object;
     Tagged<HeapObject> heap_object;
     if (object.GetHeapObjectIfStrong(&heap_object)) {
@@ -158,6 +162,9 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitStrongPointerImpl(
     Tagged<HeapObject> host, TSlot slot) {
   static_assert(!TSlot::kCanBeWeak);
   using THeapObjectSlot = typename TSlot::THeapObjectSlot;
+
+  heap_->cache_model()->Access(reinterpret_cast<uintptr_t>(slot.address()), true, heap_dump::MemoryAccessReason::kFetchSlotRaw);
+
   typename TSlot::TObject object = slot.Relaxed_Load();
   Tagged<HeapObject> heap_object;
   if (object.GetHeapObject(&heap_object)) {
@@ -165,6 +172,7 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitStrongPointerImpl(
   }
 }
 
+//FIXME: haven't hooked cache access
 template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::VisitEmbeddedPointer(
     Tagged<InstructionStream> host, RelocInfo* rinfo) {
@@ -189,6 +197,7 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitEmbeddedPointer(
   concrete_visitor()->RecordRelocSlot(host, rinfo, object);
 }
 
+//FIXME: haven't hooked cache access
 template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::VisitCodeTarget(
     Tagged<InstructionStream> host, RelocInfo* rinfo) {
@@ -204,6 +213,7 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitCodeTarget(
   concrete_visitor()->RecordRelocSlot(host, rinfo, target);
 }
 
+//FIXME: haven't hooked cache access
 template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::VisitExternalPointer(
     Tagged<HeapObject> host, ExternalPointerSlot slot) {
@@ -244,6 +254,9 @@ template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::VisitCppHeapPointer(
     Tagged<HeapObject> host, CppHeapPointerSlot slot) {
 #ifdef V8_COMPRESS_POINTERS
+
+  heap_->cache_model()->Access(reinterpret_cast<uintptr_t>(slot.address()), true, heap_dump::MemoryAccessReason::kFetchSlotRaw);
+
   const ExternalPointerHandle handle = slot.Relaxed_LoadHandle();
   if (handle == kNullExternalPointerHandle) {
     return;
@@ -265,6 +278,8 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitIndirectPointer(
     IndirectPointerMode mode) {
 #ifdef V8_ENABLE_SANDBOX
   if (mode == IndirectPointerMode::kStrong) {
+
+    heap_->cache_model()->Access(reinterpret_cast<uintptr_t>(slot.address()), true, heap_dump::MemoryAccessReason::kFetchSlotRaw);
     // Load the referenced object (if the slot is initialized) and mark it as
     // alive if necessary. Indirect pointers never have to be added to a
     // remembered set because the referenced object will update the pointer
@@ -291,6 +306,7 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitTrustedPointerTableEntry(
   concrete_visitor()->MarkPointerTableEntry(host, slot);
 }
 
+//FIXME: haven't hooked cache access
 template <typename ConcreteVisitor>
 void MarkingVisitorBase<ConcreteVisitor>::VisitJSDispatchTableEntry(
     Tagged<HeapObject> host, JSDispatchHandle handle) {
@@ -328,6 +344,9 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitJSFunction(
 #ifdef V8_ENABLE_LEAPTIERING
   // Here we can see JSFunctions that aren't fully initialized (e.g. during
   // deserialization) so we need to check for the null handle.
+
+  heap_->cache_model()->Access(reinterpret_cast<uintptr_t>(js_function->ptr() + JSFunction::kDispatchHandleOffset), true, heap_dump::MemoryAccessReason::kJSFunctionDispatchOffset);
+
   JSDispatchHandle handle = js_function->Relaxed_ReadField<JSDispatchHandle>(
       JSFunction::kDispatchHandleOffset);
   if (handle != kNullJSDispatchHandle) {
@@ -362,6 +381,7 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitJSFunction(
   return Base::VisitJSFunction(map, js_function);
 }
 
+//FIXME: haven't hooked cache access
 template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitSharedFunctionInfo(
     Tagged<Map> map, Tagged<SharedFunctionInfo> shared_info) {
@@ -523,7 +543,7 @@ bool MarkingVisitorBase<ConcreteVisitor>::ShouldFlushBaselineCode(
 // ===========================================================================
 // Fixed arrays that need incremental processing =============================
 // ===========================================================================
-
+//FIXME: haven't hooked cache access
 template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitFixedArrayWithProgressBar(
     Tagged<Map> map, Tagged<FixedArray> object, ProgressBar& progress_bar) {
@@ -558,7 +578,7 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitFixedArrayWithProgressBar(
   }
   return end - start;
 }
-
+//FIXME: haven't hooked cache access
 template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitFixedArray(
     Tagged<Map> map, Tagged<FixedArray> object) {
@@ -583,7 +603,7 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitJSArrayBuffer(
 // ===========================================================================
 // Weak JavaScript objects ===================================================
 // ===========================================================================
-
+//FIXME: haven't hooked cache access
 template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitEphemeronHashTable(
     Tagged<Map> map, Tagged<EphemeronHashTable> table) {
@@ -635,7 +655,7 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitEphemeronHashTable(
   }
   return table->SizeFromMap(map);
 }
-
+//FIXME: haven't hooked cache access
 template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitJSWeakRef(
     Tagged<Map> map, Tagged<JSWeakRef> weak_ref) {
@@ -658,7 +678,7 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitJSWeakRef(
   }
   return Base::VisitJSWeakRef(map, weak_ref);
 }
-
+//FIXME: haven't hooked cache access
 template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitWeakCell(
     Tagged<Map> map, Tagged<WeakCell> weak_cell) {
@@ -706,7 +726,7 @@ int MarkingVisitorBase<ConcreteVisitor>::VisitDescriptorArrayStrongly(
                     array->GetDescriptorSlot(array->number_of_descriptors())));
   return size;
 }
-
+//FIXME: haven't hooked cache access
 template <typename ConcreteVisitor>
 int MarkingVisitorBase<ConcreteVisitor>::VisitDescriptorArray(
     Tagged<Map> map, Tagged<DescriptorArray> array) {
@@ -755,6 +775,10 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitDescriptorsForMap(
   // non-empty descriptor array is marked, its header is also visited. The
   // slot holding the descriptor array will be implicitly recorded when the
   // pointer fields of this map are visited.
+#define FIELD_ADDR(p, offset) ((p).ptr() + offset - kHeapObjectTag)
+
+  heap_->cache_model()->Access(reinterpret_cast<uintptr_t>(FIELD_ADDR(map, Map::kInstanceDescriptorsOffset)), true, heap_dump::MemoryAccessReason::kFetchInstanceDescriptorsOffset);
+
   Tagged<Object> maybe_descriptors =
       TaggedField<Object, Map::kInstanceDescriptorsOffset>::Acquire_Load(
           heap_->isolate(), map);
@@ -778,8 +802,14 @@ void MarkingVisitorBase<ConcreteVisitor>::VisitDescriptorsForMap(
     return;
   }
 
+  heap_->cache_model()->Access(reinterpret_cast<uintptr_t>(FIELD_ADDR(map, Map::kBitField3Offset)), true, heap_dump::MemoryAccessReason::kFetchNumberOfOwnDescriptors);
   const int number_of_own_descriptors = map->NumberOfOwnDescriptors();
   if (number_of_own_descriptors) {
+
+    //can be found in descriptor-array-tq-inl.inc
+    heap_->cache_model()->Access(reinterpret_cast<uintptr_t>(FIELD_ADDR(descriptors, DescriptorArray::kNumberOfDescriptorsOffset)), true, heap_dump::MemoryAccessReason::kFetchNumberOfDescriptors);
+
+
     // It is possible that the concurrent marker observes the
     // number_of_own_descriptors out of sync with the descriptors. In that
     // case the marking write barrier for the descriptor array will ensure
@@ -825,6 +855,8 @@ void FullMarkingVisitorBase<ConcreteVisitor>::MarkPointerTableEntry(
     Tagged<HeapObject> host, IndirectPointerSlot slot) {
 #ifdef V8_ENABLE_SANDBOX
   DCHECK_NE(slot.tag(), kUnknownIndirectPointerTag);
+
+  this->heap_->cache_model()->Access(reinterpret_cast<uintptr_t>(slot.address()), true, heap_dump::MemoryAccessReason::kFetchSlotRaw);
 
   IndirectPointerHandle handle = slot.Relaxed_LoadHandle();
 

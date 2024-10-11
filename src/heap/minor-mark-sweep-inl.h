@@ -8,6 +8,7 @@
 #include <atomic>
 #include <optional>
 
+#include "src/logging/log.h"
 #include "src/base/build_config.h"
 #include "src/common/globals.h"
 #include "src/heap/minor-mark-sweep.h"
@@ -37,6 +38,7 @@ template <typename TSlot>
 void YoungGenerationRootMarkingVisitor::VisitPointersImpl(Root root,
                                                           TSlot start,
                                                           TSlot end) {
+  LOG(heap_->isolate(), NewEvent("YoungGen Visit", 0, 0));
   if (root == Root::kStackRoots) {
     for (TSlot slot = start; slot < end; ++slot) {
       main_marking_visitor_->VisitObjectViaSlot<
@@ -82,6 +84,7 @@ bool YoungGenerationRememberedSetsMarkingWorklist::ProcessNextItem(
 template <typename Visitor>
 void YoungGenerationRememberedSetsMarkingWorklist::MarkingItem::Process(
     Visitor* visitor) {
+    LOG(heap()->isolate(), NewEvent("YoungGen Process", 0, 0));
   if (slots_type_ == SlotsType::kRegularSlots) {
     MarkUntypedPointers(visitor);
   } else {
