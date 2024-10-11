@@ -772,20 +772,11 @@ class ConcurrentSweepTask final : public cppgc::JobTask,
   void Run(cppgc::JobDelegate* delegate) final {
     StatsCollector::EnabledConcurrentScope stats_scope(
         heap_.stats_collector(), StatsCollector::kConcurrentSweep);
-
-    while (auto page = empty_pages_->unswept_pages.Pop()) {
-      Traverse(**page);
-      if (delegate->ShouldYield()) {
-        return;
-      }
-    }
+    // Sweep empty pages first. These pages can be reused across all regular
+    // spaces.
+    SweepState(delegate, *empty_pages_);
     for (SweepingState& state : *space_states_) {
-      while (auto page = state.unswept_pages.Pop()) {
-        Traverse(**page);
-        if (delegate->ShouldYield()) {
-          return;
-        }
-      }
+      SweepState(delegate, state);
     }
     is_completed_.store(true, std::memory_order_relaxed);
   }
@@ -795,6 +786,17 @@ class ConcurrentSweepTask final : public cppgc::JobTask,
   }
 
  private:
+  void SweepState(cppgc::JobDelegate* delegate, SweepingState& state) {
+    current_sweeping_state_ = &state;
+    while (auto page = state.unswept_pages.Pop()) {
+      Traverse(**page);
+      if (delegate->ShouldYield()) {
+        return;
+      }
+    }
+    current_sweeping_state_ = nullptr;
+  }
+
   bool VisitNormalPage(NormalPage& page) {
     if (free_memory_handling_ == FreeMemoryHandling::kDiscardWherePossible) {
       page.ResetDiscardedMemory();
@@ -806,10 +808,8 @@ class ConcurrentSweepTask final : public cppgc::JobTask,
                   &page, *platform_->GetPageAllocator(), sticky_bits_)
             : SweepNormalPage<DeferredFinalizationBuilder<RegularFreeHandler>>(
                   &page, *platform_->GetPageAllocator(), sticky_bits_);
-    const size_t space_index = page.space().index();
-    DCHECK_GT(space_states_->size(), space_index);
-    SweepingState& space_state = (*space_states_)[space_index];
-    space_state.swept_unfinalized_pages.Push(std::move(sweep_result));
+    current_sweeping_state_->swept_unfinalized_pages.Push(
+        std::move(sweep_result));
     return true;
   }
 
@@ -838,6 +838,7 @@ class ConcurrentSweepTask final : public cppgc::JobTask,
     const size_t space_index = page.space().index();
     DCHECK_GT(space_states_->size(), space_index);
     SweepingState& state = (*space_states_)[space_index];
+    DCHECK_EQ(current_sweeping_state_, &state);
     // Avoid directly destroying large pages here as counter updates and
     // backend access in BasePage::Destroy() are not concurrency safe.
     state.swept_unfinalized_pages.Push(
@@ -848,6 +849,7 @@ class ConcurrentSweepTask final : public cppgc::JobTask,
   HeapBase& heap_;
   SpaceStates* const space_states_;
   SweepingState* empty_pages_;
+  SweepingState* current_sweeping_state_ = nullptr;
   Platform* const platform_;
   std::atomic_bool is_completed_{false};
   const FreeMemoryHandling free_memory_handling_;
@@ -904,12 +906,16 @@ class PrepareForSweepVisitor final
               [](const BasePage* a, const BasePage* b) {
                 return a->marked_bytes() < b->marked_bytes();
               });
-    auto first_non_empty_page = std::find_if(
-        space_pages.begin(), space_pages.end(),
-        [](const BasePage* page) { return page->marked_bytes() != 0; });
-    empty_pages_->unswept_pages.Insert(space_pages.begin(),
-                                       first_non_empty_page);
-    (*space_states_)[space.index()].unswept_pages.Insert(first_non_empty_page,
+    auto unswept_pages_begin = space_pages.begin();
+    if (!space.is_large()) {
+      auto first_non_empty_page = std::find_if(
+          space_pages.begin(), space_pages.end(),
+          [](const BasePage* page) { return page->marked_bytes() != 0; });
+      empty_pages_->unswept_pages.Insert(space_pages.begin(),
+                                         first_non_empty_page);
+      unswept_pages_begin = first_non_empty_page;
+    }
+    (*space_states_)[space.index()].unswept_pages.Insert(unswept_pages_begin,
                                                          space_pages.end());
   }
 
@@ -1512,7 +1518,9 @@ class Sweeper::SweeperImpl final {
   StatsCollector* const stats_collector_;
   SpaceStates space_states_;
   // States for empty pages. These pages do have a space as owner which is
-  // updated as soon as the page is reused for a specific space.
+  // updated as soon as the page is reused for a specific space. Only pages of
+  // regular spaces are added here as they can be immediately reused on
+  // allocation.
   SweepingState empty_pages_;
   // Number of pages that have been destroyed and have not been reused by the
   // allocator yet. We assume that returning early on
