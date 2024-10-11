@@ -16,6 +16,131 @@
       "message": "PTAL.",
       "revId": "4580445b72b29f8e209aedafd1ea1f47a5f80690",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "97c09c48_34860ea0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-11T14:05:08Z",
+      "side": 1,
+      "message": "LGTM with nits and minor open questions.",
+      "revId": "4580445b72b29f8e209aedafd1ea1f47a5f80690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36204c27_a412b8b3",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-11T14:05:08Z",
+      "side": 1,
+      "message": "Should we drop this?",
+      "revId": "4580445b72b29f8e209aedafd1ea1f47a5f80690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bbfe02d_dc4bd573",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-11T14:05:08Z",
+      "side": 1,
+      "message": "Should we drop this?",
+      "revId": "4580445b72b29f8e209aedafd1ea1f47a5f80690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef1c6bf2_2e998aa9",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-11T14:05:08Z",
+      "side": 1,
+      "message": "Instead of these two checks you could just do a `if (a_types.size() !\u003d b_types.size()) return false;` below.",
+      "range": {
+        "startLine": 1213,
+        "startChar": 0,
+        "endLine": 1214,
+        "endChar": 59
+      },
+      "revId": "4580445b72b29f8e209aedafd1ea1f47a5f80690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aea8fba1_2ef4da6b",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2413,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-11T14:05:08Z",
+      "side": 1,
+      "message": "Allocating a zone just to store a single signature in it seems excessive. Can you leave a TODO to avoid this?",
+      "revId": "4580445b72b29f8e209aedafd1ea1f47a5f80690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10c2f625_0c0a9a30",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-11T14:05:08Z",
+      "side": 1,
+      "message": "I think we never want this for canonical types. This is for type reflection, right? Then it should always use module-specific types.",
+      "revId": "4580445b72b29f8e209aedafd1ea1f47a5f80690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4437858_c8ede8c5",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2353,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-11T14:05:08Z",
+      "side": 1,
+      "message": "Do we actually want to deference here, or shouldn\u0027t we just compare the pointers?",
+      "revId": "4580445b72b29f8e209aedafd1ea1f47a5f80690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
