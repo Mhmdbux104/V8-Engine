@@ -601,15 +601,13 @@ void RegExpMacroAssemblerX64::CheckBitInTable(
   BranchOrBacktrack(not_equal, on_bit_set);
 }
 
-void RegExpMacroAssemblerX64::SkipUntilBitInTable(
+void RegExpMacroAssemblerX64::MaybeSkipUntilBitInTableSimd(
     int cp_offset, Handle<ByteArray> table,
-    Handle<ByteArray> nibble_table_array, int advance_by) {
-  Label cont, scalar_repeat;
-
+    Handle<ByteArray> nibble_table_array, int advance_by, ) {
   const bool use_simd = SkipUntilBitInTableUseSimd(advance_by);
   if (use_simd) {
     DCHECK(!nibble_table_array.is_null());
-    Label simd_repeat, found, scalar;
+    Label simd_repeat, found, scalar_after_simd, scalar_without_simd;
     static constexpr int kVectorSize = 16;
     const int kCharsPerVector = kVectorSize / char_size();
 
@@ -618,7 +616,7 @@ void RegExpMacroAssemblerX64::SkipUntilBitInTable(
     // We subtract 1 because CheckPosition assumes we are reading 1 character
     // plus cp_offset. So the -1 is the the character that is assumed to be
     // read by default.
-    CheckPosition(cp_offset + kCharsPerVector - 1, &scalar);
+    CheckPosition(cp_offset + kCharsPerVector - 1, &scalar_without_simd);
 
     // Load table and mask constants.
     // For a description of the table layout, check the comment on
@@ -634,6 +632,13 @@ void RegExpMacroAssemblerX64::SkipUntilBitInTable(
     __ Move(r11, 0x80402010'08040201);
     __ movq(hi_nibble_lookup_mask, r11);
     __ Movddup(hi_nibble_lookup_mask, hi_nibble_lookup_mask);
+
+#ifdef V8_TARGET_OS_WIN
+    // On Win64 XMM6-XMM15 are callee-save.
+    __ AllocateStackSpace(EntryFrameConstants::kXMMRegisterSize * 2);
+    __ movdqu(Operand(rsp, EntryFrameConstants::kXMMRegisterSize * 0), xmm6);
+    __ movdqu(Operand(rsp, EntryFrameConstants::kXMMRegisterSize * 1), xmm7);
+#endif  // V8_TARGET_OS_WIN
 
     Bind(&simd_repeat);
     // Load next characters into vector.
@@ -682,7 +687,7 @@ void RegExpMacroAssemblerX64::SkipUntilBitInTable(
     // The maximum lookahead for boyer moore is less than vector size, so we can
     // ignore advance_by in the vectorized version.
     AdvanceCurrentPosition(kCharsPerVector);
-    CheckPosition(cp_offset + kCharsPerVector - 1, &scalar);
+    CheckPosition(cp_offset + kCharsPerVector - 1, &scalar_after_simd);
     __ jmp(&simd_repeat);
 
     Bind(&found);
@@ -696,12 +701,35 @@ void RegExpMacroAssemblerX64::SkipUntilBitInTable(
       __ andl(r11, Immediate(0xfffe));
     }
     __ addq(rdi, r11);
-    __ jmp(&cont);
-    Bind(&scalar);
-  }
 
-  // Scalar version.
-  Register table_reg = r9;
+#ifdef V8_TARGET_OS_WIN
+    // On Win64 XMM6-XMM15 are callee-save
+    __ movdqu(xmm6, Operand(rsp, EntryFrameConstants::kXMMRegisterSize * 0));
+    __ movdqu(xmm7, Operand(rsp, EntryFrameConstants::kXMMRegisterSize * 1));
+    __ addq(rsp, Immediate(EntryFrameConstants::kXMMRegisterSize * 2));
+#endif  // V8_TARGET_OS_WIN
+    __ jmp(&cont);
+
+    Bind(&scalar_after_simd);
+#ifdef V8_TARGET_OS_WIN
+    // On Win64 XMM6-XMM15 are callee-save
+    __ movdqu(xmm6, Operand(rsp, EntryFrameConstants::kXMMRegisterSize * 0));
+    __ movdqu(xmm7, Operand(rsp, EntryFrameConstants::kXMMRegisterSize * 1));
+    __ addq(rsp, Immediate(EntryFrameConstants::kXMMRegisterSize * 2));
+#endif  // V8_TARGET_OS_WIN
+
+    Bind(&scalar_without_simd);
+  }
+}
+
+void RegExpMacroAssemblerX64::SkipUntilBitInTable(
+    int cp_offset, Handle<ByteArray> table,
+    Handle<ByteArray> nibble_table_array, int advance_by) {
+  Label cont, scalar_repeat;
+  MaybeSkipUntilBitInTableSimd()
+
+      // Scalar version.
+      Register table_reg = r9;
   __ Move(table_reg, table);
 
   Bind(&scalar_repeat);
