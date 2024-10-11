@@ -10,7 +10,7 @@
 #include <unordered_set>
 #include <vector>
 
-#include "src/base/logging.h"
+#include "src/logging/log.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/compilation-cache.h"
 #include "src/common/globals.h"
@@ -269,7 +269,9 @@ void YoungGenerationRememberedSetsMarkingWorklist::TearDown() {
 
 YoungGenerationRootMarkingVisitor::YoungGenerationRootMarkingVisitor(
     MinorMarkSweepCollector* collector)
-    : main_marking_visitor_(collector->main_marking_visitor()) {}
+    : heap_(collector->heap()),
+      main_marking_visitor_(collector->main_marking_visitor())
+     {}
 
 YoungGenerationRootMarkingVisitor::~YoungGenerationRootMarkingVisitor() =
     default;
@@ -336,6 +338,10 @@ static bool ExternalPointerRememberedSetsEmpty(Space* space) {
 #endif
 
 void MinorMarkSweepCollector::StartMarking(bool force_use_background_threads) {
+
+LOG(heap_->isolate(), NewEvent("Start Minor Marking", 0, 0));
+heap_->cache_model()->InvalidateCache();
+
 #if defined(VERIFY_HEAP) && !V8_ENABLE_STICKY_MARK_BITS_BOOL
   if (v8_flags.verify_heap) {
     for (PageMetadata* page : *heap_->new_space()) {
@@ -449,6 +455,9 @@ void MinorMarkSweepCollector::CollectGarbage() {
     cpp_heap->FinishMarkingAndProcessWeakness();
   }
 
+  heap_->cache_model()->DumpCacheHitRate();
+  heap_->cache_model()->InvalidateCache();
+  LOG(heap_->isolate(), DeleteEvent("Finish Minor Marking", 0));
   Sweep();
   Finish();
 
@@ -681,6 +690,7 @@ void MinorMarkSweepCollector::MarkRootsFromConservativeStack(
 void MinorMarkSweepCollector::MarkLiveObjects() {
   TRACE_GC(heap_->tracer(), GCTracer::Scope::MINOR_MS_MARK);
 
+  LOG(heap_->isolate(), NewEvent("MarkLiveObject", 0, 0));
   const bool was_marked_incrementally =
       !heap_->incremental_marking()->IsStopped();
   if (!was_marked_incrementally) {
