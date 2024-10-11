@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94f59b51_a4de4f13",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-11T14:36:47Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "defda3b1f4e4894879a21f1b06255fd87ec321ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06bc842d_1f1a5aef",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-11T14:36:47Z",
+      "side": 1,
+      "message": "Together with the `TRACE` above and the reprocessing of block `b3`:\n```\n[b13] Reprocessing loop header b3 at backedge #171\n[b3] Predecessors reachability: b13, b2\n[b13] Loop header b3 reprocessed at backedge #171: Scheduling loop body revisitation\n```",
+      "revId": "defda3b1f4e4894879a21f1b06255fd87ec321ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38d60447_2ea3c4d9",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-11T14:36:47Z",
+      "side": 1,
+      "message": "E.g.:\n```\n[b7] #61(Phi): Refine type for object #61(Phi) -\u003e i32\n- phi input 0: #52(StructGet) -\u003e i32\n- phi input 1: #58(StructGet) -\u003e i32\n```",
+      "revId": "defda3b1f4e4894879a21f1b06255fd87ec321ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4a6ccbd_cc895e83",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-11T14:36:47Z",
+      "side": 1,
+      "message": "E.g.: `[b6u] Block unreachable as #49(WasmTypeCheck) used in #50(Branch) is always true`",
+      "revId": "defda3b1f4e4894879a21f1b06255fd87ec321ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "518ecbc7_78d45f2b",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-11T14:36:47Z",
+      "side": 1,
+      "message": "E.g.: `[b6u] Block unreachable as #49(IsNull) used in #50(Branch) is always false`",
+      "range": {
+        "startLine": 395,
+        "startChar": 14,
+        "endLine": 396,
+        "endChar": 24
+      },
+      "revId": "defda3b1f4e4894879a21f1b06255fd87ec321ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c588c66_8bca382c",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-11T14:36:47Z",
+      "side": 1,
+      "message": "E.g. `[b7] Predecessors reachability: b6u, b5`\nMeaning that block b7 has two predecessors, b6 which is unreachable and b5 which is reachable.",
+      "revId": "defda3b1f4e4894879a21f1b06255fd87ec321ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b267a13_a3e27a21",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-11T14:36:47Z",
+      "side": 1,
+      "message": "E.g. `[b6u] #58(StructGet): Refine type for object #25(WasmAllocateStruct) -\u003e \u003cbot\u003e (unreachable!)`",
+      "revId": "defda3b1f4e4894879a21f1b06255fd87ec321ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
