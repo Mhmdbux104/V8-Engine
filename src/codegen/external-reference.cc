@@ -659,10 +659,12 @@ void WasmSignatureCheckFail(Address raw_internal_function,
 #if V8_ENABLE_SANDBOX
   Tagged<WasmInternalFunction> internal_function =
       Cast<WasmInternalFunction>(Tagged<Object>(raw_internal_function));
-  PrintF("Wasm sandbox violation! Expected signature hash %lx, got %lx\n",
-         expected_hash, internal_function->signature_hash());
-  SBXCHECK_EQ(expected_hash, internal_function->signature_hash());
+  FATAL(
+      "Detected signature mismatch during Wasm function call! Expected "
+      "signature hash %lx, got %lx\n",
+      expected_hash, internal_function->signature_hash());
 #endif
+  UNREACHABLE();
 }
 FUNCTION_REFERENCE(wasm_signature_check_fail, WasmSignatureCheckFail)
 
@@ -670,6 +672,16 @@ FUNCTION_REFERENCE(wasm_signature_check_fail, WasmSignatureCheckFail)
 WASM_JS_EXTERNAL_REFERENCE_LIST(V)
 #undef V
 #endif  // V8_ENABLE_WEBASSEMBLY
+
+void JSSignatureCheckFail() {
+#if V8_ENABLE_SANDBOX
+  // We could pass the actual and expected argument count and print them here,
+  // but it's not clear that that would provide much benefit.
+  FATAL("Detected signature mismatch during JavaScript function call!");
+#endif
+  UNREACHABLE();
+}
+FUNCTION_REFERENCE(js_signature_check_fail, JSSignatureCheckFail)
 
 static void f64_acos_wrapper(Address data) {
   double input = ReadUnalignedValue<double>(data);

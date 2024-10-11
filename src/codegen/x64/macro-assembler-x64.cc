@@ -3222,9 +3222,14 @@ void MacroAssembler::CallJSFunction(Register function_object,
   LoadEntrypointAndParameterCountFromJSDispatchTable(rcx, rbx, r15);
   Label ok;
   cmpl(rbx, Immediate(argument_count));
-  // If the parameter count doesn't match, we force a safe crash with an int3.
   j(less_equal, &ok);
-  int3();
+
+  // Signature mismatch detected.
+  PrepareCallCFunction(0);
+  LoadAddress(rax, ExternalReference::js_signature_check_fail());
+  call(rax);
+  int3();  // This should be unreachable.
+
   bind(&ok);
   call(rcx);
 #elif V8_ENABLE_SANDBOX

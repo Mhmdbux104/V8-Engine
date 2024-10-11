@@ -2544,10 +2544,15 @@ void MacroAssembler::CallJSFunction(Register function_object,
       FieldMemOperand(function_object, JSFunction::kDispatchHandleOffset));
   LoadEntrypointAndParameterCountFromJSDispatchTable(code, parameter_count,
                                                      dispatch_handle, scratch);
+  Label ok;
   Cmp(parameter_count, Immediate(argument_count));
-  // If the parameter count doesn't match, we force a safe crash by setting the
-  // code entrypoint to zero, causing a nullptr dereference during the call.
-  Csel(code, code, xzr, le);
+  B(le, &ok);
+
+  // Signature mismatch detected.
+  Call(ExternalReference::js_signature_check_fail());
+  Unreachable();
+
+  Bind(&ok);
   Call(code);
 #elif V8_ENABLE_SANDBOX
   // When the sandbox is enabled, we can directly fetch the entrypoint pointer
