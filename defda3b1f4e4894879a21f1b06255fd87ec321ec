@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b70ddeac_0b1189d2",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-11T15:29:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "06bc842d_1f1a5aef",
+      "revId": "defda3b1f4e4894879a21f1b06255fd87ec321ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38d60447_2ea3c4d9",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c2368c8_b644e8d1",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-11T15:29:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "38d60447_2ea3c4d9",
+      "revId": "defda3b1f4e4894879a21f1b06255fd87ec321ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e4a6ccbd_cc895e83",
@@ -65,6 +101,24 @@
       "writtenOn": "2024-10-11T14:36:47Z",
       "side": 1,
       "message": "E.g.: `[b6u] Block unreachable as #49(WasmTypeCheck) used in #50(Branch) is always true`",
+      "revId": "defda3b1f4e4894879a21f1b06255fd87ec321ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "248e2b8c_19171e68",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-11T15:29:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "e4a6ccbd_cc895e83",
       "revId": "defda3b1f4e4894879a21f1b06255fd87ec321ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +146,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4daf5e29_39df2fda",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 396,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-11T15:29:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "518ecbc7_78d45f2b",
+      "range": {
+        "startLine": 395,
+        "startChar": 14,
+        "endLine": 396,
+        "endChar": 24
+      },
+      "revId": "defda3b1f4e4894879a21f1b06255fd87ec321ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c588c66_8bca382c",
@@ -109,6 +187,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b93a7c95_508b3444",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-11T15:29:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9c588c66_8bca382c",
+      "revId": "defda3b1f4e4894879a21f1b06255fd87ec321ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8b267a13_a3e27a21",
@@ -122,6 +218,24 @@
       "writtenOn": "2024-10-11T14:36:47Z",
       "side": 1,
       "message": "E.g. `[b6u] #58(StructGet): Refine type for object #25(WasmAllocateStruct) -\u003e \u003cbot\u003e (unreachable!)`",
+      "revId": "defda3b1f4e4894879a21f1b06255fd87ec321ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb24edb_87d934f9",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-11T15:29:59Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8b267a13_a3e27a21",
       "revId": "defda3b1f4e4894879a21f1b06255fd87ec321ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
