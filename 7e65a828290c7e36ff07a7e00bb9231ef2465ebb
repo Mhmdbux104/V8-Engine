@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b908563_6197f8f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-11T13:43:07Z",
+      "side": 1,
+      "message": "+Nico for torque changes\n+Igor for the rest",
+      "revId": "7e65a828290c7e36ff07a7e00bb9231ef2465ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "610fd05d_3b495be9",
+        "filename": "src/builtins/array-concat.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-11T13:43:07Z",
+      "side": 1,
+      "message": "These are now specified as \"extern javascript\" builtins so we can use `TailCallJSBuiltin`. This in turn is important for the next CL in this chain when we actually change the JS calling convention (in which case `TailCallJSBuiltin` handles the dispatch_handle parameter depending on whether Leaptiering is enabled). I think it makes sense for these to be specified as `extern javascript` (that\u0027s what they are). It would be even nicer if the parameters could all be js-implicit (which they are), but we are currently not able to specify implicit arguments during tail calls (where we technically need to specify them). Implementing that seemed like quite an effort so I went with an easier solution (regular parameters) instead.",
+      "revId": "7e65a828290c7e36ff07a7e00bb9231ef2465ebb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
