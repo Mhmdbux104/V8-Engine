@@ -271,6 +271,11 @@ class JSCallReducerAssembler : public JSGraphAssembler {
     const StepFunction1 step_;
   };
 
+  ForBuilder0 For0(TNode<Number> initial_value, const ConditionFunction1& cond,
+                   const StepFunction1& step) {
+    return {this, initial_value, cond, step};
+  }
+
   ForBuilder0 ForZeroUntil(TNode<Number> excluded_limit) {
     TNode<Number> initial_value = ZeroConstant();
     auto cond = [=, this](TNode<Number> i) {
@@ -472,6 +477,12 @@ class IteratingArrayBuiltinReducerAssembler : public JSCallReducerAssembler {
   TNode<Object> ReduceArrayPrototypeIndexOfIncludes(
       ElementsKind kind, ArrayIndexOfIncludesVariant variant);
   TNode<Number> ReduceArrayPrototypePush(MapInference* inference);
+
+  TNode<JSArray> ReduceArrayPrototypeSlice(TNode<JSArray> receiver,
+                                           TNode<Object> start,
+                                           TNode<Object> end,
+                                           MapRef receiver_map,
+                                           NativeContextRef native_context);
 
  private:
   // Returns {index,value}. Assumes that the map has not changed, but possibly
@@ -1365,6 +1376,108 @@ TNode<Object> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeAt(
 
   Bind(&out);
   return out.PhiAt<Object>(0);
+}
+
+TNode<JSArray> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeSlice(
+    TNode<JSArray> receiver, TNode<Object> start, TNode<Object> end,
+    MapRef receiver_map, NativeContextRef native_context) {
+  FrameState frame_state = FrameStateInput();
+  ElementsKind kind = receiver_map.elements_kind();
+
+  auto done = MakeLabel(MachineRepresentation::kTagged);
+  auto done_with_emty_array = MakeLabel();
+
+  TNode<Number> receiver_length = LoadJSArrayLength(receiver, kind);
+
+  TNode<Number> start_smi = CheckSmi(start);
+
+  // If start >= array.length, return empty array
+  GotoIf(NumberLessThanOrEqual(receiver_length, start_smi),
+         &done_with_emty_array, BranchHint::kFalse);
+
+  TNode<Boolean> start_less_than_minus_length = NumberLessThan(
+      start_smi, NumberSubtract(ZeroConstant(), receiver_length));
+
+  start_smi =
+      SelectIf<Number>(start_less_than_minus_length)
+          .Then(_ {
+            // If start < -array.length, start = 0
+            return ZeroConstant();
+          })
+          .Else(_ {
+            return SelectIf<Number>(NumberLessThan(start_smi, ZeroConstant()))
+                .Then(_ {
+                  // If -array.length <= start < 0, start = start + array.length
+                  return NumberAdd(receiver_length, start_smi);
+                })
+                .Else(_ { return start_smi; })
+                .Value();
+          })
+          .Value();
+
+  // TNode<Number> end_smi = receiver_length;
+
+  TNode<Number> end_smi = SelectIf<Number>(IsUndefined(end))
+                              .Then(_ {
+                                // Undefined end ==> use array.length
+                                return receiver_length;
+                              })
+                              .Else(_ { return CheckSmi(end); })
+                              .Value();
+
+  TNode<Boolean> end_less_than_minus_length =
+      NumberLessThan(end_smi, NumberSubtract(ZeroConstant(), receiver_length));
+  GotoIf(end_less_than_minus_length, &done_with_emty_array);
+
+  end_smi =
+      SelectIf<Number>(NumberLessThanOrEqual(receiver_length, end_smi))
+          .Then(_ {
+            // end >= array.length => use array.length
+            return receiver_length;
+          })
+          .Else(_ {
+            return SelectIf<Number>(NumberLessThan(end_smi, ZeroConstant()))
+                .Then(_ {
+                  // end < 0 => use end + array.length
+                  return NumberAdd(end_smi, receiver_length);
+                })
+                .Else(_ { return end_smi; })
+                .Value();
+          })
+          .Value();
+
+  GotoIf(NumberLessThanOrEqual(end_smi, start_smi), &done_with_emty_array,
+         BranchHint::kFalse);
+
+  TNode<Number> new_length = NumberSubtract(end_smi, start_smi);
+
+  ElementAccess access = IsDoubleElementsKind(receiver_map.elements_kind())
+                             ? AccessBuilder::ForFixedDoubleArrayElement()
+                             : AccessBuilder::ForFixedArrayElement();
+
+  TNode<Object> array_ctor =
+      Constant(native_context.GetInitialJSArrayMap(broker(), kind)
+                   .GetConstructor(broker()));
+  TNode<JSArray> new_array =
+      CreateArrayNoThrow(array_ctor, new_length, frame_state);
+
+  TNode<FixedArrayBase> receiver_elements = LoadElements(receiver);
+  TNode<FixedArrayBase> new_elements = LoadElements(new_array);
+
+  ForZeroUntil(new_length).Do([&](TNode<Number> k) {
+    Node* element =
+        LoadElement(access, receiver_elements, NumberAdd(k, start_smi));
+
+    StoreElement(access, new_elements, k, element);
+  });
+  Goto(&done, new_array);
+
+  Bind(&done_with_emty_array);
+  Goto(&done,
+       AllocateEmptyJSArray(receiver_map.elements_kind(), native_context));
+
+  Bind(&done);
+  return TNode<JSArray>::UncheckedCast(done.PhiAt(0));
 }
 
 TNode<Number> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypePush(
@@ -6428,28 +6541,43 @@ Reduction JSCallReducer::ReduceArrayPrototypeSlice(Node* node) {
   inference.RelyOnMapsPreferStability(dependencies(), jsgraph(), &effect,
                                       control, p.feedback());
 
-  // TODO(turbofan): We can do even better here, either adding a CloneArray
-  // simplified operator, whose output type indicates that it's an Array,
-  // saving subsequent checks, or yet better, by introducing new operators
-  // CopySmiOrObjectElements / CopyDoubleElements and inlining the JSArray
-  // allocation in here. That way we'd even get escape analysis and scalar
-  // replacement to help in some cases.
-  Callable callable =
-      Builtins::CallableFor(isolate(), Builtin::kCloneFastJSArray);
-  auto call_descriptor = Linkage::GetStubCallDescriptor(
-      graph()->zone(), callable.descriptor(),
-      callable.descriptor().GetStackParameterCount(), CallDescriptor::kNoFlags,
-      Operator::kNoThrow | Operator::kNoDeopt);
+  ZoneRefSet<Map> const& maps = inference.GetMaps();
+  if (maps.size() == 1) {
+    IteratingArrayBuiltinReducerAssembler a(this, node);
+    Node* subgraph = a.ReduceArrayPrototypeSlice(
+        TNode<JSArray>::UncheckedCast(receiver),
+        TNode<Object>::UncheckedCast(start), TNode<Object>::UncheckedCast(end),
+        maps.at(0), native_context());
+    return ReplaceWithSubgraph(&a, subgraph);
+  } else {
+    if (!NumberMatcher(start).Is(0) ||
+        !HeapObjectMatcher(end).Is(factory()->undefined_value())) {
+      return inference.NoChange();
+    }
 
-  // Calls to Builtin::kCloneFastJSArray produce COW arrays
-  // if the original array is COW
-  Node* clone = effect =
-      graph()->NewNode(common()->Call(call_descriptor),
-                       jsgraph()->HeapConstantNoHole(callable.code()), receiver,
-                       context, effect, control);
+    // TODO(turbofan): We can do even better here, either adding a CloneArray
+    // simplified operator, whose output type indicates that it's an Array,
+    // saving subsequent checks, or yet better, by introducing new operators
+    // CopySmiOrObjectElements / CopyDoubleElements and inlining the JSArray
+    // allocation in here. That way we'd even get escape analysis and scalar
+    // replacement to help in some cases.
+    Callable callable =
+        Builtins::CallableFor(isolate(), Builtin::kCloneFastJSArray);
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        graph()->zone(), callable.descriptor(),
+        callable.descriptor().GetStackParameterCount(),
+        CallDescriptor::kNoFlags, Operator::kNoThrow | Operator::kNoDeopt);
 
-  ReplaceWithValue(node, clone, effect, control);
-  return Replace(clone);
+    // Calls to Builtin::kCloneFastJSArray produce COW arrays
+    // if the original array is COW
+    Node* clone = effect =
+        graph()->NewNode(common()->Call(call_descriptor),
+                         jsgraph()->HeapConstantNoHole(callable.code()),
+                         receiver, context, effect, control);
+
+    ReplaceWithValue(node, clone, effect, control);
+    return Replace(clone);
+  }
 }
 
 // ES6 section 22.1.2.2 Array.isArray ( arg )
