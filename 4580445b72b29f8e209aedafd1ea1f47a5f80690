@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af380fe8_c258ffae",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-11T15:52:46Z",
+      "side": 1,
+      "message": "Done. (This was copied from upstream and we just left it as it was; happy to drop it though as it\u0027s not actionable for us.)",
+      "parentUuid": "36204c27_a412b8b3",
+      "revId": "4580445b72b29f8e209aedafd1ea1f47a5f80690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bbfe02d_dc4bd573",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-10-11T14:05:08Z",
       "side": 1,
       "message": "Should we drop this?",
+      "revId": "4580445b72b29f8e209aedafd1ea1f47a5f80690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f0326fe_c0b298ab",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-11T15:52:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bbfe02d_dc4bd573",
       "revId": "4580445b72b29f8e209aedafd1ea1f47a5f80690",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f6c531b_03ef0284",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-11T15:52:46Z",
+      "side": 1,
+      "message": "No: if one type has a parameter and the other has a return value, we need to distinguish them.",
+      "parentUuid": "ef1c6bf2_2e998aa9",
+      "range": {
+        "startLine": 1213,
+        "startChar": 0,
+        "endLine": 1214,
+        "endChar": 59
+      },
+      "revId": "4580445b72b29f8e209aedafd1ea1f47a5f80690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aea8fba1_2ef4da6b",
@@ -105,6 +165,24 @@
       "writtenOn": "2024-10-11T14:05:08Z",
       "side": 1,
       "message": "Allocating a zone just to store a single signature in it seems excessive. Can you leave a TODO to avoid this?",
+      "revId": "4580445b72b29f8e209aedafd1ea1f47a5f80690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0ff406_6b3e8dd0",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2413,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-11T15:52:46Z",
+      "side": 1,
+      "message": "Done. (Very low priority though, given that it\u0027s (1) only for the Type Reflection proposal, and (2) we generally consider `.type()` calls on various Wasm things non-performance-critical.)",
+      "parentUuid": "aea8fba1_2ef4da6b",
       "revId": "4580445b72b29f8e209aedafd1ea1f47a5f80690",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "24610325_eb5717a2",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-11T15:52:46Z",
+      "side": 1,
+      "message": "It is mostly used with module-specific types; the only exception is when calling `.type()` on a `WasmJSFunction`: it doesn\u0027t have a module, so doesn\u0027t have much choice but to use its canonical signature.",
+      "parentUuid": "10c2f625_0c0a9a30",
+      "revId": "4580445b72b29f8e209aedafd1ea1f47a5f80690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4437858_c8ede8c5",
@@ -139,6 +235,24 @@
       "writtenOn": "2024-10-11T14:05:08Z",
       "side": 1,
       "message": "Do we actually want to deference here, or shouldn\u0027t we just compare the pointers?",
+      "revId": "4580445b72b29f8e209aedafd1ea1f47a5f80690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "209d0ff5_6e22be06",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2353,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-11T15:52:46Z",
+      "side": 1,
+      "message": "Yeah, I also realized that this is less efficient than it could be. My upcoming follow-up CL switches to comparing the signature indices for identity (which is even better than pointer-comparing signatures). So I\u0027ll leave it as is to minimize rebasing churn. Good observation though!",
+      "parentUuid": "d4437858_c8ede8c5",
       "revId": "4580445b72b29f8e209aedafd1ea1f47a5f80690",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
