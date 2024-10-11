@@ -87,6 +87,30 @@
       },
       "revId": "8bffff9272e64c6241199cd625c513d6be0fcd4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88696438_1b2f838c",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-11T18:30:16Z",
+      "side": 1,
+      "message": "1. Done.\n2. `std::span` is C++20 and, last time I checked, we were not supposed to use it in V8. If this has changed, there\u0027s a lot to clean up.",
+      "parentUuid": "d9870e84_81628027",
+      "range": {
+        "startLine": 840,
+        "startChar": 6,
+        "endLine": 840,
+        "endChar": 18
+      },
+      "revId": "8bffff9272e64c6241199cd625c513d6be0fcd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
