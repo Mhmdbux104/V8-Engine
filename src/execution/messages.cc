@@ -329,8 +329,8 @@ MaybeHandle<Object> ErrorUtils::FormatStackTrace(
         ASSIGN_RETURN_ON_EXCEPTION(isolate, sites,
                                    GetStackFrames(isolate, elems));
 
-        const int argc = 2;
-        base::ScopedVector<Handle<Object>> argv(argc);
+        constexpr int argc = 2;
+        Handle<Object> argv[argc];
         if (V8_UNLIKELY(IsJSGlobalObject(*error))) {
           // Pass global proxy instead of global object.
           argv[0] =
@@ -342,11 +342,9 @@ MaybeHandle<Object> ErrorUtils::FormatStackTrace(
 
         Handle<Object> result;
 
-        ASSIGN_RETURN_ON_EXCEPTION(
-            isolate, result,
-            Execution::Call(isolate, prepare_stack_trace, global_error, argc,
-                            argv.begin()));
-
+        ASSIGN_RETURN_ON_EXCEPTION(isolate, result,
+                                   Execution::Call(isolate, prepare_stack_trace,
+                                                   global_error, argc, argv));
         return result;
       }
     }
