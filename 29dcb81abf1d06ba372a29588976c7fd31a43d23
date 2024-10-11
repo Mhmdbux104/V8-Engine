@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15177712_3ca5a662",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2024-10-11T05:38:43Z",
+      "side": 1,
+      "message": "that was wrong. MaceoAasembler::Assert checks the aflag register only, as a result all we need to check (to get an asseertion) - aflag is not zero. passing cond var down yhe line is wrong here",
+      "revId": "29dcb81abf1d06ba372a29588976c7fd31a43d23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
