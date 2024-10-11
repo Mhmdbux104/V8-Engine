@@ -46,6 +46,30 @@
       },
       "revId": "8bffff9272e64c6241199cd625c513d6be0fcd4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9870e84_81628027",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-11T16:16:27Z",
+      "side": 1,
+      "message": "Acknowledged.\nTwo followups:\n1) Please document that the contents of the base::vector must be scanned by CSS and that this should be guaranteed by whoever passes the base::vector.\n2) Can we use a std::span instead?",
+      "parentUuid": "92ecaa10_9b0dd191",
+      "range": {
+        "startLine": 840,
+        "startChar": 6,
+        "endLine": 840,
+        "endChar": 18
+      },
+      "revId": "8bffff9272e64c6241199cd625c513d6be0fcd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
