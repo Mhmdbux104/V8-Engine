@@ -138,6 +138,7 @@ class YoungGenerationRootMarkingVisitor final : public RootVisitor {
       const YoungGenerationRootMarkingVisitor&) = delete;
 
  private:
+  Heap* const heap_;
   template <typename TSlot>
   void VisitPointersImpl(Root root, TSlot start, TSlot end);
 
@@ -192,6 +193,7 @@ class MinorMarkSweepCollector final {
 
   void DrainMarkingWorklistForTesting() { DrainMarkingWorklist(); }
 
+  Heap* heap() { return heap_; }
  private:
   using ResizeNewSpaceMode = Heap::ResizeNewSpaceMode;
 
