@@ -22,6 +22,30 @@
       },
       "revId": "8bffff9272e64c6241199cd625c513d6be0fcd4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92ecaa10_9b0dd191",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-11T10:28:47Z",
+      "side": 1,
+      "message": "A `base::Vector\u003cT\u003e` is essentially the same as a `std::span\u003cT\u003e`.  It is a pointer with a length; it does not care where the memory area really is, as long as the memory is alive during the span\u0027s lifetime. In this sense, this method just iterates through the vector, so such a span is enough. It is the responsibility of the caller to ensure that the memory survives during this call and that the direct handles will be scanned during CSS.\n\nThe span could have come from a `DirectHandleVector\u003cT\u003e`, a stack-allocated array of `DirectHandle\u003cT\u003e`, a `std::array\u003cDirectHandle\u003cT\u003e, ...\u003e` or possibly other sources that satisfy these invariants.",
+      "parentUuid": "78f28c87_9df834df",
+      "range": {
+        "startLine": 840,
+        "startChar": 6,
+        "endLine": 840,
+        "endChar": 18
+      },
+      "revId": "8bffff9272e64c6241199cd625c513d6be0fcd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
