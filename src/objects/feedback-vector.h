@@ -330,6 +330,8 @@ class FeedbackVector
   inline bool was_once_deoptimized() const;
   inline void set_was_once_deoptimized();
 
+  inline bool first_time_tier_up_to_optimized_tier() const;
+
   void reset_flags();
 
   // Conversion from a slot to an integer index to the underlying array.
