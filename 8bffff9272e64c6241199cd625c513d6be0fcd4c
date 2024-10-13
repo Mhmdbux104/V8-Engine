@@ -111,6 +111,30 @@
       },
       "revId": "8bffff9272e64c6241199cd625c513d6be0fcd4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f8f50da_086d7567",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-13T21:33:07Z",
+      "side": 1,
+      "message": "1. Please add the comment to the other instances of `base::vector\u0027 as well.\n2. You\u0027re right.",
+      "parentUuid": "88696438_1b2f838c",
+      "range": {
+        "startLine": 840,
+        "startChar": 6,
+        "endLine": 840,
+        "endChar": 18
+      },
+      "revId": "8bffff9272e64c6241199cd625c513d6be0fcd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
