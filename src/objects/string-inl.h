@@ -118,15 +118,15 @@ class V8_NODISCARD SharedStringAccessGuardIfNeeded {
   std::optional<base::SharedMutexGuard<base::kShared>> mutex_guard;
 };
 
-int32_t String::length() const { return length_; }
+uint32_t String::length() const { return length_; }
 
-int32_t String::length(AcquireLoadTag) const {
+uint32_t String::length(AcquireLoadTag) const {
   return base::AsAtomic32::Acquire_Load(&length_);
 }
 
-void String::set_length(int32_t value) { length_ = value; }
+void String::set_length(uint32_t value) { length_ = value; }
 
-void String::set_length(int32_t value, ReleaseStoreTag) {
+void String::set_length(uint32_t value, ReleaseStoreTag) {
   base::AsAtomic32::Release_Store(&length_, value);
 }
 
@@ -689,10 +689,9 @@ Handle<String> String::Flatten(LocalIsolate* isolate, Handle<String> string,
 
 // static
 std::optional<String::FlatContent> String::TryGetFlatContentFromDirectString(
-    const DisallowGarbageCollection& no_gc, Tagged<String> string, int offset,
-    int length, const SharedStringAccessGuardIfNeeded& access_guard) {
-  DCHECK_GE(offset, 0);
-  DCHECK_GE(length, 0);
+    const DisallowGarbageCollection& no_gc, Tagged<String> string,
+    uint32_t offset, uint32_t length,
+    const SharedStringAccessGuardIfNeeded& access_guard) {
   DCHECK_LE(offset + length, string->length());
   switch (StringShape{string}.representation_and_encoding_tag()) {
     case kSeqOneByteStringTag:
@@ -796,28 +795,28 @@ Handle<String> String::Share(Isolate* isolate, Handle<String> string) {
   }
 }
 
-uint16_t String::Get(int index) const {
+uint16_t String::Get(uint32_t index) const {
   DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(this));
   return GetImpl(index, SharedStringAccessGuardIfNeeded::NotNeeded());
 }
 
-uint16_t String::Get(int index, Isolate* isolate) const {
+uint16_t String::Get(uint32_t index, Isolate* isolate) const {
   SharedStringAccessGuardIfNeeded scope(isolate);
   return GetImpl(index, scope);
 }
 
-uint16_t String::Get(int index, LocalIsolate* local_isolate) const {
+uint16_t String::Get(uint32_t index, LocalIsolate* local_isolate) const {
   SharedStringAccessGuardIfNeeded scope(local_isolate);
   return GetImpl(index, scope);
 }
 
 uint16_t String::Get(
-    int index, const SharedStringAccessGuardIfNeeded& access_guard) const {
+    uint32_t index, const SharedStringAccessGuardIfNeeded& access_guard) const {
   return GetImpl(index, access_guard);
 }
 
 uint16_t String::GetImpl(
-    int index, const SharedStringAccessGuardIfNeeded& access_guard) const {
+    uint32_t index, const SharedStringAccessGuardIfNeeded& access_guard) const {
   DCHECK(index >= 0 && index < length());
 
   class StringGetDispatcher : public AllStatic {
@@ -842,7 +841,7 @@ uint16_t String::GetImpl(
                                                              access_guard);
 }
 
-void String::Set(int index, uint16_t value) {
+void String::Set(uint32_t index, uint16_t value) {
   DCHECK(index >= 0 && index < length());
   DCHECK(StringShape(this).IsSequential());
 
@@ -975,19 +974,19 @@ inline base::Vector<const base::uc16> String::GetCharVector(
   return flat.ToUC16Vector();
 }
 
-uint8_t SeqOneByteString::Get(int index) const {
+uint8_t SeqOneByteString::Get(uint32_t index) const {
   DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(this));
   return Get(index, SharedStringAccessGuardIfNeeded::NotNeeded());
 }
 
 uint8_t SeqOneByteString::Get(
-    int index, const SharedStringAccessGuardIfNeeded& access_guard) const {
+    uint32_t index, const SharedStringAccessGuardIfNeeded& access_guard) const {
   USE(access_guard);
   DCHECK(index >= 0 && index < length());
   return chars()[index];
 }
 
-void SeqOneByteString::SeqOneByteStringSet(int index, uint16_t value) {
+void SeqOneByteString::SeqOneByteStringSet(uint32_t index, uint16_t value) {
   DisallowGarbageCollection no_gc;
   DCHECK_GE(index, 0);
   DCHECK_LT(index, length());
@@ -995,7 +994,7 @@ void SeqOneByteString::SeqOneByteStringSet(int index, uint16_t value) {
   chars()[index] = value;
 }
 
-void SeqOneByteString::SeqOneByteStringSetChars(int index,
+void SeqOneByteString::SeqOneByteStringSetChars(uint32_t index,
                                                 const uint8_t* string,
                                                 int string_length) {
   DisallowGarbageCollection no_gc;
@@ -1042,13 +1041,13 @@ base::uc16* SeqTwoByteString::GetChars(
 }
 
 uint16_t SeqTwoByteString::Get(
-    int index, const SharedStringAccessGuardIfNeeded& access_guard) const {
+    uint32_t index, const SharedStringAccessGuardIfNeeded& access_guard) const {
   USE(access_guard);
   DCHECK(index >= 0 && index < length());
   return chars()[index];
 }
 
-void SeqTwoByteString::SeqTwoByteStringSet(int index, uint16_t value) {
+void SeqTwoByteString::SeqTwoByteStringSet(uint32_t index, uint16_t value) {
   DisallowGarbageCollection no_gc;
   DCHECK(index >= 0 && index < length());
   chars()[index] = value;
@@ -1250,7 +1249,7 @@ const uint8_t* ExternalOneByteString::GetChars() const {
 }
 
 uint8_t ExternalOneByteString::Get(
-    int index, const SharedStringAccessGuardIfNeeded& access_guard) const {
+    uint32_t index, const SharedStringAccessGuardIfNeeded& access_guard) const {
   USE(access_guard);
   DCHECK(index >= 0 && index < length());
   return GetChars()[index];
@@ -1313,14 +1312,14 @@ const uint16_t* ExternalTwoByteString::GetChars() const {
 }
 
 uint16_t ExternalTwoByteString::Get(
-    int index, const SharedStringAccessGuardIfNeeded& access_guard) const {
+    uint32_t index, const SharedStringAccessGuardIfNeeded& access_guard) const {
   USE(access_guard);
   DCHECK(index >= 0 && index < length());
   return GetChars()[index];
 }
 
 const uint16_t* ExternalTwoByteString::ExternalTwoByteStringGetData(
-    unsigned start) {
+    uint32_t start) {
   return GetChars() + start;
 }
 
