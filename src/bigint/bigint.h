@@ -306,7 +306,8 @@ class Processor {
 
   // {out_length} initially contains the allocated capacity of {out}, and
   // upon return will be set to the actual length of the result string.
-  Status ToString(char* out, int* out_length, Digits X, int radix, bool sign);
+  Status ToString(char* out, uint32_t* out_length, Digits X, int radix,
+                  bool sign);
 
   // Z := the contents of {accumulator}.
   // Assume that this leaves {accumulator} in unusable state.
