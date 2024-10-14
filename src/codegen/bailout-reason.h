@@ -82,6 +82,7 @@ namespace internal {
     "Unexpected initial map for Array function")                               \
   V(kUnexpectedLevelAfterReturnFromApiCall,                                    \
     "Unexpected level after return from api call")                             \
+  V(kUnexpectedMap, "Unexpected map")                                          \
   V(kUnexpectedNegativeValue, "Unexpected negative value")                     \
   V(kUnexpectedReturnFromFrameDropper,                                         \
     "Unexpectedly returned from dropping frames")                              \

@@ -3102,6 +3102,14 @@ class GraphBuildingNodeProcessor {
     SetMap(node, ConvertWord32ToJSBool(bool_res));
     return maglev::ProcessResult::kContinue;
   }
+  maglev::ProcessResult Process(maglev::Int32NumberCompare* node,
+                                const maglev::ProcessingState& state) {
+    V<Word32> bool_res =
+        ConvertCompare<Float64>(node->left_input(), node->right_input(),
+                                node->operation(), Sign::kSigned);
+    SetMap(node, ConvertWord32ToJSBool(bool_res));
+    return maglev::ProcessResult::kContinue;
+  }
   maglev::ProcessResult Process(maglev::TaggedEqual* node,
                                 const maglev::ProcessingState& state) {
     SetMap(node, ConvertWord32ToJSBool(
@@ -3256,6 +3264,14 @@ class GraphBuildingNodeProcessor {
   maglev::ProcessResult Process(maglev::BranchIfInt32ToBooleanTrue* node,
                                 const maglev::ProcessingState& state) {
     V<Word32> condition = Map(node->condition_input());
+    __ Branch(condition, Map(node->if_true()), Map(node->if_false()));
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(maglev::BranchIfInt32NumberCompare* node,
+                                const maglev::ProcessingState& state) {
+    V<Word32> condition =
+        ConvertCompare<Float64>(node->left_input(), node->right_input(),
+                                node->operation(), Sign::kSigned);
     __ Branch(condition, Map(node->if_true()), Map(node->if_false()));
     return maglev::ProcessResult::kContinue;
   }
