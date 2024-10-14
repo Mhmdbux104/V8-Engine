@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4349b1fa_5ba4a36d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-14T14:37:08Z",
+      "side": 1,
+      "message": "PTAL, and thanks for spotting what triggered this DCHECK failure!",
+      "revId": "550cc30001b636cefcdaf68d3b87c786564c5733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
