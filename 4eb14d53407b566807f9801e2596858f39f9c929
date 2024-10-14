@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11512d14_63948946",
+        "filename": "src/wasm/struct-types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 210,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-14T16:50:16Z",
+      "side": 0,
+      "message": "While this looks like it was just dropped, it was actually addressed by this CL.",
+      "range": {
+        "startLine": 210,
+        "startChar": 2,
+        "endLine": 210,
+        "endChar": 74
+      },
+      "revId": "4eb14d53407b566807f9801e2596858f39f9c929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a95070_708ee36c",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-14T16:50:16Z",
+      "side": 0,
+      "message": "This has moved to the subclass.",
+      "range": {
+        "startLine": 155,
+        "startChar": 28,
+        "endLine": 155,
+        "endChar": 37
+      },
+      "revId": "4eb14d53407b566807f9801e2596858f39f9c929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02744447_77cd6831",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-14T16:50:16Z",
+      "side": 0,
+      "message": "This, and `AsNonNull`, and `AsNullable`, and `For` have all moved to the `ValueType` subclass.",
+      "range": {
+        "startLine": 738,
+        "startChar": 22,
+        "endLine": 738,
+        "endChar": 30
+      },
+      "revId": "4eb14d53407b566807f9801e2596858f39f9c929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da72c43a_d11f30b1",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 952,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-14T16:50:16Z",
+      "side": 0,
+      "message": "This has already been dead code since one of the preceding CLs.",
+      "range": {
+        "startLine": 952,
+        "startChar": 29,
+        "endLine": 952,
+        "endChar": 55
+      },
+      "revId": "4eb14d53407b566807f9801e2596858f39f9c929",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

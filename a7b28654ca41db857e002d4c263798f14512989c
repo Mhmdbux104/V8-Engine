@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "526b596d_fe394917",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-14T16:50:16Z",
+      "side": 1,
+      "message": "Another day, another refactoring. PTAL: Clemens overall, Matthias for src/compiler/OWNERS.\n\nThis CL does what it says in the description by renaming things inside `value-type.h` and `struct-types.h`, and then it contains the minimal set of changes outside those two files to make things compile again. Line count looks high, but it\u0027s almost entirely mechanical: lots of renamings, and a bit of moving code around (see my comments in value-type.h).\n\nThis was the biggest step in the series, I think. Now what\u0027s left is taking care of the TODO comments: making the superclasses private/protected as much as makes sense to prevent fresh mixups from sneaking into the code, and dropping implicit conversions from `TypeIndex` to `uint32_t`.",
+      "revId": "a7b28654ca41db857e002d4c263798f14512989c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67197b6c_9048f4eb",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-14T16:50:16Z",
+      "side": 1,
+      "message": "I am surprised that we haven\u0027t needed this class for anything yet. If that continues to be the case, I\u0027ll drop it again...",
+      "range": {
+        "startLine": 503,
+        "startChar": 2,
+        "endLine": 503,
+        "endChar": 51
+      },
+      "revId": "a7b28654ca41db857e002d4c263798f14512989c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
