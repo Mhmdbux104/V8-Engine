@@ -63,11 +63,6 @@ void JSDispatchTable::InitializePreAllocatedEntry(Space* space,
                                 parameter_count, space->allocate_black());
 }
 
-#ifdef DEBUG
-// Static
-std::atomic<bool> JSDispatchTable::initialized_ = false;
-#endif  // DEBUG
-
 void JSDispatchTable::PrintEntry(JSDispatchHandle handle) {
   uint32_t index = HandleToIndex(handle);
   i::PrintF("JSDispatchEntry @ %p\n", &at(index));
@@ -75,9 +70,6 @@ void JSDispatchTable::PrintEntry(JSDispatchHandle handle) {
   i::PrintF("* params %d\n", at(HandleToIndex(handle)).GetParameterCount());
   i::PrintF("* entrypoint 0x%lx\n", GetEntrypoint(handle));
 }
-
-// Static
-base::LeakyObject<JSDispatchTable> JSDispatchTable::instance_;
 
 }  // namespace internal
 }  // namespace v8

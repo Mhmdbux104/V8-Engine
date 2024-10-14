@@ -201,7 +201,6 @@ void V8::Initialize() {
   CHECK_EQ(kSandboxSize, GetProcessWideSandbox()->size());
 
   GetProcessWideCodePointerTable()->Initialize();
-  JSDispatchTable::Initialize();
 
   // Enable sandbox testing mode if requested.
   //
@@ -241,6 +240,10 @@ void V8::Initialize() {
 #if V8_ENABLE_WEBASSEMBLY
   wasm::WasmEngine::InitializeOncePerProcess();
 #endif  // V8_ENABLE_WEBASSEMBLY
+
+#ifdef V8_ENABLE_SANDBOX
+  IsolateGroup::current()->js_dispatch_table()->Initialize();
+#endif  // V8_ENABLE_SANDBOX
 
 #ifndef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
   ExternalReferenceTable::InitializeOncePerIsolateGroup(
