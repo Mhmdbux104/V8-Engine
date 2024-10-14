@@ -2816,6 +2816,50 @@ void MaglevGraphBuilder::VisitCompareOperation() {
         SetAccumulator(AddNewNode<Int32Compare>({left, right}, kOperation));
         return;
       }
+      if (left->value_representation() == ValueRepresentation::kInt32 &&
+          right->value_representation() == ValueRepresentation::kTagged) {
+        if (nexus.GetCompareOperationFeedback() ==
+            CompareOperationHint::kNumber) {
+          BuildCheckNumber(right);
+        }
+        if (CheckType(right, NodeType::kNumber) ||
+            CheckType(right, NodeType::kBoolean)) {
+          SetAccumulator(
+              AddNewNode<Int32NumberCompare>({left, right}, kOperation));
+          return;
+        }
+      } else if (left->value_representation() == ValueRepresentation::kTagged &&
+                 right->value_representation() == ValueRepresentation::kInt32) {
+        if (nexus.GetCompareOperationFeedback() ==
+            CompareOperationHint::kNumber) {
+          BuildCheckNumber(left);
+        }
+        if (CheckType(left, NodeType::kNumber) ||
+            CheckType(left, NodeType::kBoolean)) {
+          Operation int32_tagged_operation = kOperation;
+          switch (kOperation) {
+            case Operation::kEqual:
+            case Operation::kStrictEqual:
+              int32_tagged_operation = kOperation;
+              break;
+            case Operation::kLessThanOrEqual:
+              int32_tagged_operation = Operation::kGreaterThan;
+              break;
+            case Operation::kLessThan:
+              int32_tagged_operation = Operation::kGreaterThanOrEqual;
+              break;
+            case Operation::kGreaterThanOrEqual:
+              int32_tagged_operation = Operation::kLessThan;
+              break;
+            case Operation::kGreaterThan:
+              int32_tagged_operation = Operation::kLessThanOrEqual;
+              break;
+          }
+          SetAccumulator(AddNewNode<Int32NumberCompare>(
+              {right, left}, int32_tagged_operation));
+          return;
+        }
+      }
       ToNumberHint to_number_hint =
           nexus.GetCompareOperationFeedback() ==
                   CompareOperationHint::kNumberOrBoolean
@@ -12742,6 +12786,11 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfRootConstant(
       return BuildBranchIfReferenceEqual(
           builder, node->Cast<TaggedNotEqual>()->lhs().node(),
           node->Cast<TaggedNotEqual>()->rhs().node());
+    case Opcode::kInt32NumberCompare:
+      return builder.Build<BranchIfInt32NumberCompare>(
+          {node->Cast<Int32NumberCompare>()->left_input().node(),
+           node->Cast<Int32NumberCompare>()->right_input().node()},
+          node->Cast<Int32NumberCompare>()->operation());
     case Opcode::kInt32Compare:
       return builder.Build<BranchIfInt32Compare>(
           {node->Cast<Int32Compare>()->left_input().node(),
