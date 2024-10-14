@@ -16,6 +16,24 @@
       "message": "PTAL. I wanted to land this a few days after your flag but I forgot...\nDoes the experimental implication on the branch point prevent us from finching it on 131? :/",
       "revId": "c5aca3e5295e2672026229803312e0e246186119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6d973f_b4176ffa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-14T13:55:52Z",
+      "side": 1,
+      "message": "I also just realized that I already had a CL for this: https://chromium-review.googlesource.com/c/v8/v8/+/5772792\nI\u0027ll wait for the bots to report on the liftoff implication stuff that might be needed.",
+      "parentUuid": "184b264c_212ea07b",
+      "revId": "c5aca3e5295e2672026229803312e0e246186119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
