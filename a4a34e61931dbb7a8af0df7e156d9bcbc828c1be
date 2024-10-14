@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd0b21bf_bc99b5dc",
+        "filename": "test/mjsunit/regress/wasm/regress-342602616.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 3,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-14T12:46:45Z",
+      "side": 1,
+      "message": "Yes, ideally this test case would be even shorter, however this started with a 38 KB binary wasm module, so I think I did fine. 😄",
+      "revId": "a4a34e61931dbb7a8af0df7e156d9bcbc828c1be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
