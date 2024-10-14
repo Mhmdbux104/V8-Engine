@@ -135,6 +135,30 @@
       },
       "revId": "8bffff9272e64c6241199cd625c513d6be0fcd4c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d3cc453_ea78d2ea",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-14T08:20:47Z",
+      "side": 1,
+      "message": "1. I added the comment to two more functions, leaving out `HasExcludedProperty` which cannot invoke a GC. Notice however that passing `base::Vector\u003cDirectHandle\u003cT\u003e\u003e` as parameters to methods that may invoke GC has always implied this (just as passing `base::Vector\u003cHandle\u003cT\u003e\u003e` has always implied that both the backing store and all involved handle scopes would be alive). E.g., we had `Factory::NewError` [here][1]. In the future we\u0027ll have many more and we\u0027ll probably not want to repeat the comment everywhere.\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/factory.h;drc\u003d0afdaad03fc3fc271a751cb77dea8c8efb84b49f;l\u003d887",
+      "parentUuid": "3f8f50da_086d7567",
+      "range": {
+        "startLine": 840,
+        "startChar": 6,
+        "endLine": 840,
+        "endChar": 18
+      },
+      "revId": "8bffff9272e64c6241199cd625c513d6be0fcd4c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
