@@ -34,6 +34,41 @@
       "parentUuid": "184b264c_212ea07b",
       "revId": "c5aca3e5295e2672026229803312e0e246186119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32301e41_88f5f816",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-14T14:33:33Z",
+      "side": 1,
+      "message": "LGTM. I should also imply `--wasm_inlinin_call_indirect` on `--future`...",
+      "revId": "c5aca3e5295e2672026229803312e0e246186119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "787a11cb_bc8b42a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-14T14:33:33Z",
+      "side": 1,
+      "message": "I am not sure which one you want to land now (I assume this one here). But in any case, I like it better that you solve the Liftoff requirement via flags vs. in the code. I think that\u0027s more accessible (nobody has to dive deep into the graph builder) and has clearer behavior/error messages (\"why is deopt not working!?\" when silently disabling it in no-Liftoff mode).",
+      "parentUuid": "6e6d973f_b4176ffa",
+      "revId": "c5aca3e5295e2672026229803312e0e246186119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
