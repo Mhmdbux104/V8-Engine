@@ -6,6 +6,7 @@
 
 #include <optional>
 
+#include "src/codegen/flush-instruction-cache.h"
 #include "src/common/code-memory-access-inl.h"
 #include "src/objects/instruction-stream-inl.h"
 #include "src/utils/allocation.h"
@@ -481,14 +482,6 @@ WritableJitAllocation ThreadIsolation::LookupJitAllocation(
 }
 
 // static
-WritableJumpTablePair ThreadIsolation::LookupJumpTableAllocations(
-    Address jump_table_address, size_t jump_table_size,
-    Address far_jump_table_address, size_t far_jump_table_size) {
-  return WritableJumpTablePair(jump_table_address, jump_table_size,
-                               far_jump_table_address, far_jump_table_size);
-}
-
-// static
 void ThreadIsolation::RegisterJitAllocations(Address start,
                                              const std::vector<size_t>& sizes,
                                              JitAllocationType type) {
@@ -682,6 +675,172 @@ void ThreadIsolation::CheckTrackedMemoryEmpty() {
 }
 
 #endif  // DEBUG
+
+WritableJumpTable::WritableJumpTable(Address address, size_t size,
+                                     ThreadIsolation::JitAllocationType type)
+    : address_(address), size_(size) {
+  jit_transaction_.LockJitPage(address_, size_);
+}
+
+WritableJumpTable::~WritableJumpTable() {
+  if (!jit_transaction_.Empty()) {
+    FinalizeJitTransaction().Commit();
+  }
+}
+
+void WritableJumpTable::WriteEntry(size_t offset, const uint8_t* buf,
+                                   size_t size) {
+  DCHECK(!jit_transaction_.Empty());
+  jit_transaction_.WriteCode(address_ + offset, buf, size);
+}
+
+void WritableJumpTable::PatchFarJumpSlot(Address address, Address target) {
+  DCHECK(!jit_transaction_.Empty());
+  jit_transaction_.WriteValue(address, target);
+}
+
+JitTransaction WritableJumpTable::FinalizeJitTransaction() {
+  jit_transaction_.UnlockJitPage(address_, size_);
+  return std::move(jit_transaction_);
+}
+
+JitTransaction::JitTransaction() {
+#ifdef DEBUG
+  jit_was_readable_ =
+      !ThreadIsolation::PkeyIsAvailable() ||
+      base::MemoryProtectionKey::GetKeyPermission(ThreadIsolation::pkey()) !=
+          base::MemoryProtectionKey::kDisableAccess;
+#endif
+}
+
+JitTransaction::~JitTransaction() { Commit(); }
+
+void JitTransaction::LockJitPage(Address address, size_t size) {
+  AddOperation(std::make_unique<LockJitPageOperation>(address, size));
+}
+
+void JitTransaction::UnlockJitPage(Address address, size_t size) {
+  AddOperation(std::make_unique<UnlockJitPageOperation>(address, size));
+}
+
+void JitTransaction::RegisterAllocation(Address address, size_t size) {
+  AddOperation(std::make_unique<RegisterJitAllocationOperation>(address, size));
+}
+
+void JitTransaction::ClearBytes(Address address, size_t size) {
+  AddOperation(std::make_unique<ClearBytesOperation>(address, size));
+}
+
+void JitTransaction::AddOperation(std::unique_ptr<JitWriteOperation> op) {
+#ifdef DEBUG
+  if (ops_.empty() && ThreadIsolation::PkeyIsAvailable() && jit_was_readable_) {
+    // Remove JIT read access, since the data might be outdated while we have
+    // pending operations.
+    base::MemoryProtectionKey::SetPermissionsForKey(
+        ThreadIsolation::pkey(), base::MemoryProtectionKey::kDisableAccess);
+  }
+#endif
+  ops_.emplace_back(std::move(op));
+}
+
+void JitTransaction::Commit() {
+  JitWriteInterface::ExecuteOperations(std::move(ops_));
+#ifdef DEBUG
+  if (ThreadIsolation::PkeyIsAvailable() && !jit_was_readable_) {
+    base::MemoryProtectionKey::SetPermissionsForKey(
+        ThreadIsolation::pkey(), base::MemoryProtectionKey::kDisableAccess);
+  }
+#endif
+}
+
+bool JitTransaction::Empty() const { return ops_.empty(); }
+
+void JitTransaction::MergeFrom(JitTransaction&& other) {
+  std::move(other.ops_.begin(), other.ops_.end(), std::back_inserter(ops_));
+  other.ops_.clear();
+}
+
+void JitTransaction::WriteCode(Address addr, const uint8_t* buf, size_t size) {
+  std::vector<uint8_t> code(size);
+  code.assign(buf, buf + size);
+  AddOperation(std::make_unique<WriteCodeOperation>(addr, std::move(code)));
+}
+
+// static
+void JitWriteInterface::ExecuteOperations(
+    std::vector<std::unique_ptr<JitWriteOperation>>&& ops) {
+  if (ops.empty()) return;
+
+  if (ThreadIsolation::PkeyIsAvailable()) {
+    CHECK_NE(
+        base::MemoryProtectionKey::GetKeyPermission(ThreadIsolation::pkey()),
+        base::MemoryProtectionKey::kNoRestrictions);
+    base::MemoryProtectionKey::SetPermissionsForKey(
+        ThreadIsolation::pkey(), base::MemoryProtectionKey::kNoRestrictions);
+  }
+
+  std::optional<ThreadIsolation::JitPageReference> jit_page;
+  for (auto& op : ops) {
+    switch (op->kind()) {
+      case JitWriteOperation::Kind::kLockJitPage: {
+        CHECK(!jit_page.has_value());
+        LockJitPageOperation* lock_op =
+            reinterpret_cast<LockJitPageOperation*>(op.get());
+        jit_page.emplace(ThreadIsolation::LookupJitPage(lock_op->address(),
+                                                        lock_op->size()));
+        break;
+      }
+      case JitWriteOperation::Kind::kUnlockJitPage: {
+        UnlockJitPageOperation* unlock_op =
+            reinterpret_cast<UnlockJitPageOperation*>(op.get());
+        CHECK(jit_page.has_value());
+        // TODO do this at code write? Or add explicit flush operation?
+        FlushInstructionCache(unlock_op->address(), unlock_op->size());
+        jit_page.reset();
+        break;
+      }
+      case JitWriteOperation::Kind::kRegisterAllocation: {
+        RegisterJitAllocationOperation* register_op =
+            reinterpret_cast<RegisterJitAllocationOperation*>(op.get());
+        CHECK(jit_page.has_value());
+        jit_page->RegisterAllocation(
+            register_op->address(), register_op->size(),
+            ThreadIsolation::JitAllocationType::kWasmCode);
+        break;
+      }
+      case JitWriteOperation::Kind::kWriteCode: {
+        WriteCodeOperation* write_code_op =
+            reinterpret_cast<WriteCodeOperation*>(op.get());
+        CHECK(jit_page.has_value());
+        memcpy(reinterpret_cast<void*>(write_code_op->address()),
+               write_code_op->code().data(), write_code_op->code().size());
+        break;
+      }
+      case JitWriteOperation::Kind::kWriteValue: {
+        WriteValueOperation* write_value_op =
+            reinterpret_cast<WriteValueOperation*>(op.get());
+        CHECK(jit_page.has_value());
+        CHECK_EQ(write_value_op->value_size(), sizeof(Address));
+        WriteMaybeUnalignedValue<Address>(write_value_op->address(),
+                                          write_value_op->value());
+        break;
+      }
+      case JitWriteOperation::Kind::kClearBytes: {
+        ClearBytesOperation* clear_bytes_op =
+            reinterpret_cast<ClearBytesOperation*>(op.get());
+        // CHECK(jit_page.has_value());
+        memset(reinterpret_cast<void*>(clear_bytes_op->address()), 0,
+               clear_bytes_op->size());
+        break;
+      }
+    }
+  }
+
+  if (ThreadIsolation::PkeyIsAvailable()) {
+    base::MemoryProtectionKey::SetPermissionsForKey(
+        ThreadIsolation::pkey(), base::MemoryProtectionKey::kDisableWrite);
+  }
+}
 
 }  // namespace internal
 }  // namespace v8

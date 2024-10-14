@@ -11,6 +11,7 @@
 #include "include/v8-internal.h"
 #include "include/v8-platform.h"
 #include "src/base/build_config.h"
+#include "src/base/compiler-specific.h"
 #include "src/base/macros.h"
 #include "src/base/memory.h"
 #include "src/base/platform/mutex.h"
@@ -127,7 +128,201 @@ class V8_NODISCARD RwxMemoryWriteScope {
 
 class WritableJitPage;
 class WritableJitAllocation;
-class WritableJumpTablePair;
+class WritableJumpTable;
+
+class JitWriteOperation;
+
+// TODO(sroettger): rename to AsyncJitTransaction to make it more explicit?
+class JitTransaction {
+ public:
+  JitTransaction();
+  JitTransaction(JitTransaction&&) V8_NOEXCEPT = default;
+  ~JitTransaction();
+
+  JitTransaction(const JitTransaction&) = delete;
+  JitTransaction& operator=(const JitTransaction&) = delete;
+
+  //   // TODO: remove jit read access while ops_ is not empty.
+  //   explicit JitTransaction(bool dummy = false);
+
+  void LockJitPage(Address addr, size_t size);
+  void UnlockJitPage(Address addr, size_t size);
+  //   void RegisterJitPage(Address addr, size_t size);
+  //   void UnregisterJitPage(Address addr, size_t size);
+  void WriteCode(Address addr, const uint8_t* buf, size_t size);
+  //   void WriteData(Address addr, const uint8_t* buf, size_t size);
+  void ClearBytes(Address addr, size_t size);
+  template <typename T>
+  void WriteValue(Address addr, T value);
+  //   void MoveCode(Address dest, Address src, size_t size);
+  //   void FreeRange(Address addr, size_t size);
+
+  void RegisterAllocation(Address addr, size_t size);
+
+  //   static JitTransaction Dummy();
+
+  void Commit();
+  void MergeFrom(JitTransaction&& other);
+
+  bool Empty() const;
+
+ private:
+  void AddOperation(std::unique_ptr<JitWriteOperation> op);
+
+  std::vector<std::unique_ptr<JitWriteOperation>> ops_;
+
+#ifdef DEBUG
+  bool jit_was_readable_;
+#endif
+};
+
+class JitWriteInterface {
+ public:
+  static void ExecuteOperations(
+      std::vector<std::unique_ptr<JitWriteOperation>>&& ops);
+};
+
+class JitWriteOperation {
+ public:
+  enum class Kind {
+    kLockJitPage,
+    kUnlockJitPage,
+    // kRegisterJitPage,
+    // kUnregisterJitPage,
+    kRegisterAllocation,
+    kWriteCode,
+    // kWriteData,
+    kClearBytes,
+    kWriteValue,
+    // kMoveCode,
+  };
+  explicit JitWriteOperation(Kind kind) : kind_(kind) {}
+  Kind kind() const { return kind_; }
+
+ private:
+  Kind kind_;
+};
+
+class LockJitPageOperation : public JitWriteOperation {
+ public:
+  LockJitPageOperation(Address address, size_t size)
+      : JitWriteOperation(Kind::kLockJitPage), address_(address), size_(size) {}
+  Address address() const { return address_; }
+  size_t size() const { return size_; }
+
+ private:
+  Address address_;
+  size_t size_;
+};
+
+class UnlockJitPageOperation : public JitWriteOperation {
+ public:
+  UnlockJitPageOperation(Address address, size_t size)
+      : JitWriteOperation(Kind::kUnlockJitPage),
+        address_(address),
+        size_(size) {}
+  Address address() const { return address_; }
+  size_t size() const { return size_; }
+
+ private:
+  Address address_;
+  size_t size_;
+};
+
+// +
+// +class RegisterJitPageOperation : public JitWriteOperation {
+// +  public:
+// +   RegisterJitPageOperation(Address address, size_t size)
+// +       : JitWriteOperation(Kind::kRegisterJitPage),
+// +         address_(address),
+// +         size_(size) {}
+// +   Address address() const { return address_; }
+// +   size_t size() const { return size_; }
+// +  private:
+// +    Address address_;
+// +    size_t size_;
+// +};
+// +
+// +class UnregisterJitPageOperation : public JitWriteOperation {
+// +  public:
+// +   UnregisterJitPageOperation(Address address, size_t size)
+// +       : JitWriteOperation(Kind::kUnregisterJitPage),
+// +         address_(address),
+// +         size_(size) {}
+// +   Address address() const { return address_; }
+// +   size_t size() const { return size_; }
+// +  private:
+// +    Address address_;
+// +    size_t size_;
+// +};
+
+class RegisterJitAllocationOperation : public JitWriteOperation {
+ public:
+  RegisterJitAllocationOperation(Address address, size_t size)
+      : JitWriteOperation(Kind::kRegisterAllocation),
+        address_(address),
+        size_(size) {}
+  Address address() const { return address_; }
+  size_t size() const { return size_; }
+
+ private:
+  Address address_;
+  size_t size_;
+};
+
+class WriteCodeOperation : public JitWriteOperation {
+ public:
+  WriteCodeOperation(Address address, std::vector<uint8_t>&& code)
+      : JitWriteOperation(Kind::kWriteCode), address_(address), code_(code) {}
+  Address address() const { return address_; }
+  const std::vector<uint8_t>& code() const { return code_; }
+
+ private:
+  Address address_;
+  std::vector<uint8_t> code_;
+};
+
+// +class WriteDataOperation : public JitWriteOperation {
+// +  public:
+// +   WriteDataOperation(Address address, std::vector<uint8_t>&& code)
+// +       : JitWriteOperation(Kind::kWriteData),
+// +         address_(address),
+// +         code_(code) {}
+// +   Address address() const { return address_; }
+// +  private:
+// +    Address address_;
+// +    std::vector<uint8_t> code_;
+// +};
+// +
+
+class ClearBytesOperation : public JitWriteOperation {
+ public:
+  ClearBytesOperation(Address address, size_t size)
+      : JitWriteOperation(Kind::kClearBytes), address_(address), size_(size) {}
+  Address address() const { return address_; }
+  size_t size() const { return size_; }
+
+ private:
+  Address address_;
+  size_t size_;
+};
+
+class WriteValueOperation : public JitWriteOperation {
+ public:
+  WriteValueOperation(Address address, uint64_t value, size_t value_size)
+      : JitWriteOperation(Kind::kWriteValue),
+        address_(address),
+        value_(value),
+        value_size_(value_size) {}
+  Address address() const { return address_; }
+  uint64_t value() const { return value_; }
+  size_t value_size() const { return value_size_; }
+
+ private:
+  Address address_;
+  uint64_t value_;
+  size_t value_size_;
+};
 
 // The ThreadIsolation API is used to protect executable memory using per-thread
 // memory permissions and perform validation for any writes into it.
@@ -178,11 +373,7 @@ class V8_EXPORT ThreadIsolation {
   // this is where we perform CFI validation.
   static WritableJitAllocation LookupJitAllocation(Address addr, size_t size,
                                                    JitAllocationType type);
-  // A special case of LookupJitAllocation since in Wasm, we sometimes have to
-  // unlock two allocations (jump tables) together.
-  static WritableJumpTablePair LookupJumpTableAllocations(
-      Address jump_table_address, size_t jump_table_size,
-      Address far_jump_table_address, size_t far_jump_table_size);
+
   // Unlock a larger region. This allowsV us to lookup allocations in this
   // region more quickly without switching the write permissions all the time.
   static WritableJitPage LookupWritableJitPage(Address addr, size_t size);
@@ -372,7 +563,8 @@ class V8_EXPORT ThreadIsolation {
   friend struct StlAllocator;
   friend class WritableJitPage;
   friend class WritableJitAllocation;
-  friend class WritableJumpTablePair;
+  friend class WritableJumpTable;
+  friend class JitWriteInterface;
 };
 
 // A scope class that temporarily makes the JitAllocation writable. All writes
@@ -514,24 +706,27 @@ class WritableJitPage {
   ThreadIsolation::JitPageReference page_ref_;
 };
 
-class WritableJumpTablePair {
+// TODO(sroettger): merge with WritableJitAllocation
+class WritableJumpTable {
  public:
-  // TODO(sroettger): add functions to write to the jump tables.
-  RwxMemoryWriteScope& write_scope() { return write_scope_; }
+  // TODO(sroettger): add JitTransaction parameter to make it explicit that this
+  // is a transactional API.
+  WritableJumpTable(Address address, size_t size,
+                    ThreadIsolation::JitAllocationType type);
+  ~WritableJumpTable();
+
+  void WriteEntry(size_t offset, const uint8_t* buf, size_t size);
+
+  Address address() const { return address_; }
+
+  JitTransaction FinalizeJitTransaction();
+
+  void PatchFarJumpSlot(Address address, Address target);
 
  private:
-  V8_INLINE WritableJumpTablePair(Address jump_table_address,
-                                  size_t jump_table_size,
-                                  Address far_jump_table_address,
-                                  size_t far_jump_table_size);
-  RwxMemoryWriteScope write_scope_;
-  std::pair<ThreadIsolation::JitPageReference,
-            ThreadIsolation::JitPageReference>
-      jump_table_pages_;
-  const ThreadIsolation::JitAllocation& jump_table_;
-  const ThreadIsolation::JitAllocation& far_jump_table_;
-
-  friend class ThreadIsolation;
+  Address address_;
+  size_t size_;
+  JitTransaction jit_transaction_;
 };
 
 template <class T>
