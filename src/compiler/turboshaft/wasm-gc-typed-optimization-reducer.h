@@ -89,11 +89,13 @@ class WasmGCTypeAnalyzer {
                            base::Vector<const bool> reachable);
 
   // Updates the knowledge in the side table about the type of {object},
-  // returning the previous known type.
+  // returning the previous known type. Returns bottom if the refined type is
+  // uninhabited. In this case the operation shall always trap.
   wasm::ValueType RefineTypeKnowledge(OpIndex object, wasm::ValueType new_type,
                                       const Operation& op);
   // Updates the knowledge in the side table to be a non-nullable type for
-  // {object}, returning the previous known type.
+  // {object}, returning the previous known type. Returns bottom if the refined
+  // type is uninhabited. In this case the operation shall always trap.
   wasm::ValueType RefineTypeKnowledgeNotNull(OpIndex object,
                                              const Operation& op);
 
@@ -145,9 +147,20 @@ class WasmGCTypedOptimizationReducer : public Next {
     if (ShouldSkipOptimizationStep()) goto no_change;
 
     wasm::ValueType type = analyzer_.GetInputType(op_idx);
-    if (type != wasm::ValueType() && !type.is_uninhabited()) {
-      DCHECK(wasm::IsSameTypeHierarchy(type.heap_type(),
-                                       cast_op.config.to.heap_type(), module_));
+    if (type == wasm::kWasmBottom) {
+      // We are either already in unreachable code (then this instruction isn't
+      // even emitted) or the type analyzer inferred that this instruction will
+      // always trap. In either case emitting an unconditional trap to increase
+      // the chances of logic errors just leading to wrong behaviors but not
+      // resulting in stability / security issues.
+      __ TrapIf(1, TrapId::kTrapIllegalCast);
+      __ Unreachable();
+      return OpIndex::Invalid();
+    }
+    if (type != wasm::ValueType()) {
+      CHECK(!type.is_uninhabited());
+      CHECK(wasm::IsSameTypeHierarchy(type.heap_type(),
+                                      cast_op.config.to.heap_type(), module_));
       bool to_nullable = cast_op.config.to.is_nullable();
       if (wasm::IsHeapSubtypeOf(type.heap_type(), cast_op.config.to.heap_type(),
                                 module_, module_)) {
@@ -199,8 +212,13 @@ class WasmGCTypedOptimizationReducer : public Next {
     if (ShouldSkipOptimizationStep()) goto no_change;
 
     wasm::ValueType type = analyzer_.GetInputType(op_idx);
-    if (type != wasm::ValueType() && !type.is_uninhabited()) {
-      DCHECK(wasm::IsSameTypeHierarchy(
+    if (type == wasm::kWasmBottom) {
+      __ Unreachable();
+      return OpIndex::Invalid();
+    }
+    if (type != wasm::ValueType()) {
+      CHECK(!type.is_uninhabited());
+      CHECK(wasm::IsSameTypeHierarchy(
           type.heap_type(), type_check.config.to.heap_type(), module_));
       bool to_nullable = type_check.config.to.is_nullable();
       if (wasm::IsHeapSubtypeOf(type.heap_type(),
@@ -247,6 +265,16 @@ class WasmGCTypedOptimizationReducer : public Next {
     if (ShouldSkipOptimizationStep()) goto no_change;
 
     wasm::ValueType type = analyzer_.GetInputType(op_idx);
+    if (type == wasm::kWasmBottom) {
+      // We are either already in unreachable code (then this instruction isn't
+      // even emitted) or the type analyzer inferred that this instruction will
+      // always trap. In either case emitting an unconditional trap to increase
+      // the chances of logic errors just leading to wrong behaviors but not
+      // resulting in stability / security issues.
+      __ TrapIf(1, assert_not_null.trap_id);
+      __ Unreachable();
+      return OpIndex::Invalid();
+    }
     if (type.is_non_nullable()) {
       return __ MapToNewGraph(assert_not_null.object());
     }
@@ -261,10 +289,14 @@ class WasmGCTypedOptimizationReducer : public Next {
     if (ShouldSkipOptimizationStep()) goto no_change;
 
     const wasm::ValueType type = analyzer_.GetInputType(op_idx);
+    if (type == wasm::kWasmBottom) {
+      __ Unreachable();
+      return OpIndex::Invalid();
+    }
     if (type.is_non_nullable()) {
       return __ Word32Constant(0);
     }
-    if (type != wasm::ValueType() && type != wasm::kWasmBottom &&
+    if (type != wasm::ValueType() &&
         wasm::ToNullSentinel({type, module_}) == type) {
       return __ Word32Constant(1);
     }
@@ -285,6 +317,16 @@ class WasmGCTypedOptimizationReducer : public Next {
     if (ShouldSkipOptimizationStep()) goto no_change;
 
     const wasm::ValueType type = analyzer_.GetInputType(op_idx);
+    if (type == wasm::kWasmBottom) {
+      // We are either already in unreachable code (then this instruction isn't
+      // even emitted) or the type analyzer inferred that this instruction will
+      // always trap. In either case emitting an unconditional trap to increase
+      // the chances of logic errors just leading to wrong behaviors but not
+      // resulting in stability / security issues.
+      __ TrapIf(1, TrapId::kTrapNullDereference);
+      __ Unreachable();
+      return OpIndex::Invalid();
+    }
     // Remove the null check if it is known to be not null.
     if (struct_get.null_check == kWithNullCheck && type.is_non_nullable()) {
       return __ StructGet(__ MapToNewGraph(struct_get.object()),
@@ -303,6 +345,16 @@ class WasmGCTypedOptimizationReducer : public Next {
     if (ShouldSkipOptimizationStep()) goto no_change;
 
     const wasm::ValueType type = analyzer_.GetInputType(op_idx);
+    if (type == wasm::kWasmBottom) {
+      // We are either already in unreachable code (then this instruction isn't
+      // even emitted) or the type analyzer inferred that this instruction will
+      // always trap. In either case emitting an unconditional trap to increase
+      // the chances of logic errors just leading to wrong behaviors but not
+      // resulting in stability / security issues.
+      __ TrapIf(1, TrapId::kTrapNullDereference);
+      __ Unreachable();
+      return OpIndex::Invalid();
+    }
     // Remove the null check if it is known to be not null.
     if (struct_set.null_check == kWithNullCheck && type.is_non_nullable()) {
       __ StructSet(__ MapToNewGraph(struct_set.object()),
