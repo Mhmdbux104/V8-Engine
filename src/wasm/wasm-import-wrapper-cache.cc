@@ -59,8 +59,11 @@ WasmCode* WasmImportWrapperCache::ModificationScope::AddWrapper(
   cache_->mutex_.AssertHeld();
   // Equivalent of NativeModule::AddCode().
   const CodeDesc& desc = result.code_desc;
+  JitTransaction jit_transaction = JitTransaction::StartTransaction();
   base::Vector<uint8_t> code_space =
-      cache_->code_allocator_->AllocateForWrapper(desc.instr_size);
+      cache_->code_allocator_->AllocateForWrapper(jit_transaction,
+                                                  desc.instr_size);
+  jit_transaction.Commit();
 
   // Equivalent of NativeModule::AddCodeWithCodeSpace().
   base::Vector<uint8_t> reloc_info{
