@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26fde0ac_be42e414",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-14T10:07:09Z",
+      "side": 1,
+      "message": "LGTM (after offline discussion) with a final nit.",
+      "revId": "c98e044228d99663eddcf59a5e4ff94791d0e200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6d0f2fa_05c3adaa",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-14T10:07:09Z",
+      "side": 1,
+      "message": "I\u0027d just drop this part, because it\u0027s not the main motivation (on the contrary: if it was possible to turn compiler bugs into crash reports, we\u0027d choose to do so).\nSame in the other repetitions of this comment.",
+      "range": {
+        "startLine": 168,
+        "startChar": 22,
+        "endLine": 168,
+        "endChar": 33
+      },
+      "revId": "c98e044228d99663eddcf59a5e4ff94791d0e200",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
