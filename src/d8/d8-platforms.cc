@@ -32,6 +32,10 @@ class PredictablePlatform final : public Platform {
     return platform_->GetPageAllocator();
   }
 
+  v8::ThreadIsolatedAllocator* GetThreadIsolatedAllocator() override {
+    return platform_->GetThreadIsolatedAllocator();
+  }
+
   void OnCriticalMemoryPressure() override {
     platform_->OnCriticalMemoryPressure();
   }

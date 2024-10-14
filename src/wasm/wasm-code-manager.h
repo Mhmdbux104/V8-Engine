@@ -581,14 +581,15 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // {AddCode} is thread safe w.r.t. other calls to {AddCode} or methods adding
   // code below, i.e. it can be called concurrently from background threads.
   // The returned code still needs to be published via {PublishCode}.
-  std::unique_ptr<WasmCode> AddCode(
-      int index, const CodeDesc& desc, int stack_slots, int ool_spill_count,
-      uint32_t tagged_parameter_slots,
-      base::Vector<const uint8_t> protected_instructions,
-      base::Vector<const uint8_t> source_position_table,
-      base::Vector<const uint8_t> inlining_positions,
-      base::Vector<const uint8_t> deopt_data, WasmCode::Kind kind,
-      ExecutionTier tier, ForDebugging for_debugging);
+  // std::unique_ptr<WasmCode> AddCode(
+  //     int index, const CodeDesc& desc, int stack_slots, int ool_spill_count,
+  //     uint32_t tagged_parameter_slots,
+  //     base::Vector<const uint8_t> protected_instructions,
+  //     base::Vector<const uint8_t> source_position_table,
+  //     base::Vector<const uint8_t> inlining_positions,
+  //     base::Vector<const uint8_t> deopt_data, WasmCode::Kind kind,
+  //     ExecutionTier tier, ForDebugging for_debugging, JitTransaction&
+  //     jit_transaction);
 
   // {PublishCode} makes the code available to the system by entering it into
   // the code table and patching the jump table. It returns a raw pointer to the
@@ -638,7 +639,8 @@ class V8_EXPORT_PRIVATE NativeModule final {
 
   // Allocates and initializes the {lazy_compile_table_} and initializes the
   // first jump table with jumps to the {lazy_compile_table_}.
-  void InitializeJumpTableForLazyCompilation(uint32_t num_wasm_functions);
+  void InitializeJumpTableForLazyCompilation(uint32_t num_wasm_functions,
+                                             JitTransaction& jit_transaction);
 
   // Initialize/Free the code pointer table handles for declared functions.
   void InitializeCodePointerTableHandles(uint32_t num_wasm_functions);
@@ -936,13 +938,15 @@ class V8_EXPORT_PRIVATE NativeModule final {
       base::Vector<const uint8_t> deopt_data, WasmCode::Kind kind,
       ExecutionTier tier, ForDebugging for_debugging,
       bool frame_has_feedback_slot, base::Vector<uint8_t> code_space,
-      const JumpTablesRef& jump_tables_ref);
+      const JumpTablesRef& jump_tables_re, JitTransaction& jit_transaction);
 
-  WasmCode* CreateEmptyJumpTableLocked(int jump_table_size, JumpTableType type);
+  WasmCode* CreateEmptyJumpTableLocked(int jump_table_size, JumpTableType type,
+                                       JitTransaction& jit_transaction);
 
   WasmCode* CreateEmptyJumpTableInRegionLocked(int jump_table_size,
                                                base::AddressRegion,
-                                               JumpTableType type);
+                                               JumpTableType type,
+                                               JitTransaction& jit_transaction);
 
   // Finds the jump tables that should be used for given code region. This
   // information is then passed to {GetNearCallTargetForFunction} and
@@ -957,7 +961,9 @@ class V8_EXPORT_PRIVATE NativeModule final {
   // minus the number of imported functions.
   void PatchJumpTablesLocked(uint32_t slot_index, Address target);
   void PatchJumpTableLocked(const CodeSpaceData&, uint32_t slot_index,
-                            Address target, RwxMemoryWriteScope& write_scope);
+                            Address target,
+                            WritableJumpTable& writable_jump_table,
+                            WritableJumpTable& writable_far_jump_table);
 
   // Called by the {WasmCodeAllocator} to register a new code space.
   void AddCodeSpaceLocked(base::AddressRegion);

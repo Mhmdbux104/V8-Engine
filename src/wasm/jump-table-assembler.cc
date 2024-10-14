@@ -13,37 +13,35 @@ namespace wasm {
 // static
 void JumpTableAssembler::GenerateLazyCompileTable(
     AccountingAllocator* allocator, Address base, uint32_t num_slots,
-    uint32_t num_imported_functions, Address wasm_compile_lazy_target) {
+    uint32_t num_imported_functions, Address wasm_compile_lazy_target,
+    JitTransaction& jit_transaction) {
   uint32_t lazy_compile_table_size = num_slots * kLazyCompileTableSlotSize;
-  WritableJitAllocation jit_allocation = ThreadIsolation::LookupJitAllocation(
+  WritableJumpTable jump_table(
       base, RoundUp<kCodeAlignment>(lazy_compile_table_size),
       ThreadIsolation::JitAllocationType::kWasmLazyCompileTable);
-  // Assume enough space, so the Assembler does not try to grow the buffer.
-  JumpTableAssembler jtasm(allocator, base, lazy_compile_table_size + 256);
+
   for (uint32_t slot_index = 0; slot_index < num_slots; ++slot_index) {
-    DCHECK_EQ(slot_index * kLazyCompileTableSlotSize, jtasm.pc_offset());
+    JumpTableAssembler jtasm(allocator, jump_table,
+                             slot_index * kLazyCompileTableSlotSize);
     jtasm.EmitLazyCompileJumpSlot(slot_index + num_imported_functions,
                                   wasm_compile_lazy_target);
   }
-  DCHECK_EQ(lazy_compile_table_size, jtasm.pc_offset());
-  FlushInstructionCache(base, lazy_compile_table_size);
+  jit_transaction.MergeFrom(jump_table.FinalizeJitTransaction());
 }
 
 void JumpTableAssembler::InitializeJumpsToLazyCompileTable(
     AccountingAllocator* allocator, Address base, uint32_t num_slots,
-    Address lazy_compile_table_start) {
+    Address lazy_compile_table_start, JitTransaction& jit_transaction) {
   uint32_t jump_table_size = SizeForNumberOfSlots(num_slots);
-  WritableJitAllocation jit_allocation = ThreadIsolation::LookupJitAllocation(
+  WritableJumpTable jump_table(
       base, RoundUp<kCodeAlignment>(jump_table_size),
       ThreadIsolation::JitAllocationType::kWasmJumpTable);
-  JumpTableAssembler jtasm(allocator, base, jump_table_size + 256);
 
   for (uint32_t slot_index = 0; slot_index < num_slots; ++slot_index) {
     // Make sure we write at the correct offset.
     int slot_offset =
         static_cast<int>(JumpTableAssembler::JumpSlotIndexToOffset(slot_index));
-
-    jtasm.SkipUntil(slot_offset);
+    JumpTableAssembler jtasm(allocator, jump_table, slot_offset);
 
     Address target =
         lazy_compile_table_start +
@@ -67,7 +65,7 @@ void JumpTableAssembler::InitializeJumpsToLazyCompileTable(
     // disassembler.
     jtasm.NopBytes(kJumpTableSlotSize - written_bytes);
   }
-  FlushInstructionCache(base, jump_table_size);
+  jit_transaction.MergeFrom(jump_table.FinalizeJitTransaction());
 }
 
 // The implementation is compact enough to implement it inline here. If it gets
@@ -78,16 +76,14 @@ void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
   // Use a push, because mov to an extended register takes 6 bytes.
   pushq_imm32(func_index);  // 5 bytes
   intptr_t displacement =
-      static_cast<intptr_t>(reinterpret_cast<uint8_t*>(lazy_compile_target) -
-                            (pc_ + kIntraSegmentJmpInstrSize));
+      lazy_compile_target - (real_pc() + kIntraSegmentJmpInstrSize);
   DCHECK(is_int32(displacement));
   near_jmp(displacement, RelocInfo::NO_INFO);  // 5 bytes
 }
 
 bool JumpTableAssembler::EmitJumpSlot(Address target) {
   intptr_t displacement =
-      static_cast<intptr_t>(reinterpret_cast<uint8_t*>(target) -
-                            (pc_ + kEndbrSize + kIntraSegmentJmpInstrSize));
+      target - (real_pc() + kEndbrSize + kIntraSegmentJmpInstrSize);
   if (!is_int32(displacement)) return false;
   CodeEntry();                                 // kEndbrSize bytes (0 or 4)
   near_jmp(displacement, RelocInfo::NO_INFO);  // 5 bytes
@@ -107,12 +103,12 @@ void JumpTableAssembler::EmitFarJumpSlot(Address target) {
 }
 
 // static
-void JumpTableAssembler::PatchFarJumpSlot(Address slot, Address target) {
+void JumpTableAssembler::PatchFarJumpSlot(Address slot, Address target,
+                                          WritableJumpTable& jump_table) {
   // The slot needs to be pointer-size aligned so we can atomically update it.
   DCHECK(IsAligned(slot, kSystemPointerSize));
   // Offset of the target is at 8 bytes, see {EmitFarJumpSlot}.
-  reinterpret_cast<std::atomic<Address>*>(slot + kSystemPointerSize)
-      ->store(target, std::memory_order_relaxed);
+  jump_table.PatchFarJumpSlot(slot + kSystemPointerSize, target);
   // The update is atomic because the address is properly aligned.
   // Because of cache coherence, the data update will eventually be seen by all
   // cores. It's ok if they temporarily jump to the old target.
