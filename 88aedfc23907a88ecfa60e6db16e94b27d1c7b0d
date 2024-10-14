@@ -16,6 +16,23 @@
       "message": "Nico, please take a look. This is the original CL without changes.",
       "revId": "88aedfc23907a88ecfa60e6db16e94b27d1c7b0d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c726c8f8_5251cabb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-14T08:24:26Z",
+      "side": 1,
+      "message": "Nico is out today.\n\nIf this is just the original CL without changes and the owners of motionmark agree to reland despite the regression, then LGTM :)",
+      "revId": "88aedfc23907a88ecfa60e6db16e94b27d1c7b0d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
