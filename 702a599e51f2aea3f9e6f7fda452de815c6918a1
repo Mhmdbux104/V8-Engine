@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "06c9312f_24446f5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2024-10-14T13:39:27Z",
+      "side": 1,
+      "message": "Many thanks to Igor, Michael and Stephen for feedback and suggestion. I\u0027ve removed one level of indirection and so, CPT now is just a non-pointer field in isolate group. \nI think since in shared cage we only have one isolate group it is possible to seal CPT and friends since all locations will be known.",
+      "revId": "702a599e51f2aea3f9e6f7fda452de815c6918a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
