@@ -16,6 +16,92 @@
       "message": "PTAL, and thanks for spotting what triggered this DCHECK failure!",
       "revId": "550cc30001b636cefcdaf68d3b87c786564c5733",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1cff2cd_57a217f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-14T16:01:01Z",
+      "side": 1,
+      "message": "LGTM with very minor nits (which you may ignore if you don\u0027t think they\u0027re worth your time). Nice testcase!",
+      "revId": "550cc30001b636cefcdaf68d3b87c786564c5733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60d2c24b_6c52d5c0",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-14T16:01:01Z",
+      "side": 1,
+      "message": "nit: `than`",
+      "range": {
+        "startLine": 1123,
+        "startChar": 44,
+        "endLine": 1123,
+        "endChar": 48
+      },
+      "revId": "550cc30001b636cefcdaf68d3b87c786564c5733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9943f0c_14524c86",
+        "filename": "test/cctest/wasm/test-wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-14T16:01:01Z",
+      "side": 1,
+      "message": "nit: no trailing underscore for names of local variables",
+      "range": {
+        "startLine": 665,
+        "startChar": 32,
+        "endLine": 665,
+        "endChar": 33
+      },
+      "revId": "550cc30001b636cefcdaf68d3b87c786564c5733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f3b614_7972d2b0",
+        "filename": "test/cctest/wasm/test-wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-14T16:01:01Z",
+      "side": 1,
+      "message": "nit: `a`",
+      "range": {
+        "startLine": 674,
+        "startChar": 31,
+        "endLine": 674,
+        "endChar": 33
+      },
+      "revId": "550cc30001b636cefcdaf68d3b87c786564c5733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
