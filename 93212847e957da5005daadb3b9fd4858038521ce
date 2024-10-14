@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc90c90_b384fb4c",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 1303,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-10-14T21:20:10Z",
+      "side": 1,
+      "message": "Let\u0027s mark this as [SKIP] so that we can roll tzdb, otherwise the tzdb roll will flip this to expected fail to unexpected pass, which will still fail CI.\n\nAfter tzdb is rolled, we\u0027ll remove the [SKIP].",
+      "revId": "93212847e957da5005daadb3b9fd4858038521ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
