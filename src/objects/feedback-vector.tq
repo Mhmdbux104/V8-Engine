@@ -46,6 +46,9 @@ extern class FeedbackVector extends HeapObject {
   const length: int32;
   invocation_count: int32;
   @if(TAGGED_SIZE_8_BYTES) optional_padding: uint32;
+  // 0: guide phase of profile guided optimization
+  // 1 ~ 0xFE: profile phase of profile guided optimization
+  // 0xFF: was once deoptimized
   invocation_count_before_stable: uint8;
   osr_state: OsrState;
   flags: FeedbackVectorFlags;

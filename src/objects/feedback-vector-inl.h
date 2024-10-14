@@ -220,6 +220,12 @@ void FeedbackVector::set_was_once_deoptimized() {
                                      kRelaxedStore);
 }
 
+bool FeedbackVector::first_time_tier_up_to_optimized_tier() const {
+  return invocation_count_before_stable(kRelaxedLoad) != 0 &&
+         invocation_count_before_stable(kRelaxedLoad) !=
+             kInvocationCountBeforeStableDeoptSentinel;
+}
+
 #ifndef V8_ENABLE_LEAPTIERING
 
 Tagged<Code> FeedbackVector::optimized_code(IsolateForSandbox isolate) const {

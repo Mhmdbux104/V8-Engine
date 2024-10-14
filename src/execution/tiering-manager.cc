@@ -144,6 +144,13 @@ void TieringManager::Optimize(Tagged<JSFunction> function,
                               OptimizationDecision d) {
   DCHECK(d.should_optimize());
   TraceRecompile(isolate_, function, d);
+  if (v8_flags.profile_guided_optimization && d.code_kind == CodeKind::MAGLEV &&
+      function->feedback_vector()->first_time_tier_up_to_optimized_tier() &&
+      function->shared()->cached_tiering_decision() ==
+          CachedTieringDecision::kNormal) {
+    function->shared()->set_cached_tiering_decision(
+        CachedTieringDecision::kDelayMaglev);
+  }
   function->MarkForOptimization(isolate_, d.code_kind, d.concurrency_mode);
 }
 
@@ -189,6 +196,7 @@ bool TiersUpToMaglev(std::optional<CodeKind> code_kind) {
 int InterruptBudgetFor(std::optional<CodeKind> code_kind,
                        TieringState tiering_state,
                        CachedTieringDecision cached_tiering_decision,
+                       Tagged<FeedbackVector> feedback_vector,
                        int bytecode_length) {
   if (IsRequestTurbofan(tiering_state) ||
       (code_kind.has_value() && code_kind.value() == CodeKind::TURBOFAN)) {
@@ -220,6 +228,16 @@ int InterruptBudgetFor(std::optional<CodeKind> code_kind,
     }
     return v8_flags.invocation_count_for_maglev * bytecode_length;
   }
+  if (v8_flags.profile_guided_optimization &&
+      feedback_vector->first_time_tier_up_to_optimized_tier()) {
+    if (cached_tiering_decision == CachedTieringDecision::kDelayMaglev) {
+      return v8_flags.invocation_count_for_maglev_with_delay * bytecode_length;
+    } else if (cached_tiering_decision == CachedTieringDecision::kNormal) {
+      return (v8_flags.invocation_count_for_turbofan -
+              v8_flags.invocation_count_for_maglev_with_delay) *
+             bytecode_length;
+    }
+  }
   return v8_flags.invocation_count_for_turbofan * bytecode_length;
 }
 
@@ -248,7 +266,7 @@ int TieringManager::InterruptBudgetFor(
       override_active_tier ? override_active_tier
                            : function->GetActiveTier(isolate),
       function->tiering_state(), function->shared()->cached_tiering_decision(),
-      bytecode_length);
+      function->feedback_vector(), bytecode_length);
 }
 
 namespace {
@@ -399,6 +417,14 @@ OptimizationDecision TieringManager::ShouldOptimize(
     return OptimizationDecision::Maglev();
   }
 
+  if (v8_flags.profile_guided_optimization &&
+      shared->cached_tiering_decision() ==
+          CachedTieringDecision::kDelayMaglev &&
+      feedback_vector->first_time_tier_up_to_optimized_tier()) {
+    shared->set_cached_tiering_decision(CachedTieringDecision::kNormal);
+    return OptimizationDecision::DoNotOptimize();
+  }
+
   if (V8_UNLIKELY(!v8_flags.turbofan ||
                   !shared->PassesFilter(v8_flags.turbo_filter) ||
                   (v8_flags.efficiency_mode_disable_turbofan &&
@@ -477,26 +503,23 @@ void TieringManager::NotifyICChanged(Tagged<FeedbackVector> vector) {
       } else {
         // Record how many invocation count were consumed before the last IC
         // change.
-        int new_invocation_count_before_stable;
+        int new_consumed_budget;
         if (vector->interrupt_budget_reset_by_ic_change()) {
           // Initial interrupt budget is
           // v8_flags.minimum_invocations_after_ic_update * bytecodes
-          int new_consumed_budget = new_budget - current_budget;
-          new_invocation_count_before_stable =
-              vector->invocation_count_before_stable(kRelaxedLoad) +
-              std::ceil(static_cast<float>(new_consumed_budget) / bytecodes);
+          new_consumed_budget = new_budget - current_budget;
         } else {
           // Initial interrupt budget is
           // v8_flags.invocation_count_for_{maglev|turbofan} * bytecodes
-          int total_consumed_budget =
-              (maglev::IsMaglevEnabled()
-                   ? v8_flags.invocation_count_for_maglev
-                   : v8_flags.invocation_count_for_turbofan) *
-                  bytecodes -
-              current_budget;
-          new_invocation_count_before_stable =
-              std::ceil(static_cast<float>(total_consumed_budget) / bytecodes);
+          new_consumed_budget = (maglev::IsMaglevEnabled()
+                                     ? v8_flags.invocation_count_for_maglev
+                                     : v8_flags.invocation_count_for_turbofan) *
+                                    bytecodes -
+                                current_budget;
         }
+        int new_invocation_count_before_stable =
+            vector->invocation_count_before_stable(kRelaxedLoad) +
+            std::ceil(static_cast<float>(new_consumed_budget) / bytecodes);
         DCHECK_LT(v8_flags.invocation_count_for_early_optimization,
                   FeedbackVector::kInvocationCountBeforeStableDeoptSentinel);
         if (new_invocation_count_before_stable >
