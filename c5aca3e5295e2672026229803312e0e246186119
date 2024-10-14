@@ -69,6 +69,24 @@
       "parentUuid": "6e6d973f_b4176ffa",
       "revId": "c5aca3e5295e2672026229803312e0e246186119",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2aecd66_0e647291",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-14T14:55:44Z",
+      "side": 1,
+      "message": "Yeah, this CL seems fine in terms of flag implications.",
+      "parentUuid": "787a11cb_bc8b42a6",
+      "revId": "c5aca3e5295e2672026229803312e0e246186119",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
