@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4be22441_e665d6e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-10-14T17:14:14Z",
+      "side": 1,
+      "message": "This test is passed on an android bot but failed on a linux bo. So let\u0027s skip it.",
+      "revId": "76b0c35c374446de3f48e7a6dbddaed63c55387d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
