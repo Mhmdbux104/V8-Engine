@@ -5,6 +5,8 @@
 #ifndef V8_MAGLEV_MAGLEV_ASSEMBLER_H_
 #define V8_MAGLEV_MAGLEV_ASSEMBLER_H_
 
+#include <initializer_list>
+
 #include "src/codegen/machine-type.h"
 #include "src/codegen/macro-assembler.h"
 #include "src/common/globals.h"
@@ -536,6 +538,11 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
                                           Label* if_false,
                                           Label::Distance false_distance,
                                           bool fallthrough_when_false);
+
+#ifdef V8_ENABLE_DEBUG_CODE
+  inline void AssertMaps(Register heap_object, std::initializer_list<RootIndex>,
+                         Register scratch);
+#endif  // V8_ENABLE_DEBUG_CODE
 
   inline void CompareMapWithRoot(Register object, RootIndex index,
                                  Register scratch);

@@ -2816,6 +2816,40 @@ void MaglevGraphBuilder::VisitCompareOperation() {
         SetAccumulator(AddNewNode<Int32Compare>({left, right}, kOperation));
         return;
       }
+      if (left->value_representation() == ValueRepresentation::kInt32 &&
+          right->value_representation() == ValueRepresentation::kTagged) {
+        // This is only beneficial if we don't already have a doulbe available.
+        NodeInfo* node_info = GetOrCreateInfoFor(right);
+        if (!node_info->alternative().float64()) {
+          if (nexus.GetCompareOperationFeedback() ==
+              CompareOperationHint::kNumber) {
+            BuildCheckNumber(right);
+          }
+          // TODO(olivf): We need a CheckNumberOrOddball instruction to avoid
+          // this static check.
+          if (CheckType(right, NodeType::kNumberOrOddball)) {
+            SetAccumulator(AddNewNode<Int32NumberCompare>(
+                {left, right}, kOperation, /* negate */ false));
+            return;
+          }
+        }
+      } else if (left->value_representation() == ValueRepresentation::kTagged &&
+                 right->value_representation() == ValueRepresentation::kInt32) {
+        NodeInfo* node_info = GetOrCreateInfoFor(left);
+        if (!node_info->alternative().float64()) {
+          if (nexus.GetCompareOperationFeedback() ==
+              CompareOperationHint::kNumber) {
+            BuildCheckNumber(left);
+          }
+          // TODO(olivf): We need a CheckNumberOrOddball instruction to avoid
+          // this static check.
+          if (CheckType(left, NodeType::kNumberOrOddball)) {
+            SetAccumulator(AddNewNode<Int32NumberCompare>(
+                {right, left}, kOperation, /* negate */ true));
+            return;
+          }
+        }
+      }
       ToNumberHint to_number_hint =
           nexus.GetCompareOperationFeedback() ==
                   CompareOperationHint::kNumberOrBoolean
@@ -12741,6 +12775,14 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfRootConstant(
       return BuildBranchIfReferenceEqual(
           builder, node->Cast<TaggedNotEqual>()->lhs().node(),
           node->Cast<TaggedNotEqual>()->rhs().node());
+    case Opcode::kInt32NumberCompare:
+      if (node->Cast<Int32NumberCompare>()->negate()) {
+        builder.SwapTargets();
+      }
+      return builder.Build<BranchIfInt32NumberCompare>(
+          {node->Cast<Int32NumberCompare>()->left_input().node(),
+           node->Cast<Int32NumberCompare>()->right_input().node()},
+          node->Cast<Int32NumberCompare>()->operation());
     case Opcode::kInt32Compare:
       return builder.Build<BranchIfInt32Compare>(
           {node->Cast<Int32Compare>()->left_input().node(),
