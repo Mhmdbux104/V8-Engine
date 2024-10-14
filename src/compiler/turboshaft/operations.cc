@@ -1231,6 +1231,8 @@ std::ostream& operator<<(std::ostream& os,
       return os << "Int64";
     case ConvertJSPrimitiveToUntaggedOp::UntaggedKind::kUint32:
       return os << "Uint32";
+    case ConvertJSPrimitiveToUntaggedOp::UntaggedKind::kUint64:
+      return os << "Uint64";
     case ConvertJSPrimitiveToUntaggedOp::UntaggedKind::kBit:
       return os << "Bit";
     case ConvertJSPrimitiveToUntaggedOp::UntaggedKind::kFloat64:
@@ -1295,6 +1297,8 @@ std::ostream& operator<<(std::ostream& os,
       return os << "Int32";
     case TruncateJSPrimitiveToUntaggedOp::UntaggedKind::kInt64:
       return os << "Int64";
+    case TruncateJSPrimitiveToUntaggedOp::UntaggedKind::kUint64:
+      return os << "Uint64";
     case TruncateJSPrimitiveToUntaggedOp::UntaggedKind::kBit:
       return os << "Bit";
   }
