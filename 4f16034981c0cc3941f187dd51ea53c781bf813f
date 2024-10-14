@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ade8fa_6025033b",
+        "filename": "test/mjsunit/regress/regress-372524119.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-14T20:39:45Z",
+      "side": 1,
+      "message": "drive-by nit: Thanks for adding this test. I think there\u0027s value in also having a unittest that recreates the exact conditions leading to this crash. wdyt?",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "4f16034981c0cc3941f187dd51ea53c781bf813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
