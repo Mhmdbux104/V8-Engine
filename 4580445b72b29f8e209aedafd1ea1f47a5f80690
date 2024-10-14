@@ -152,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e65fba7d_87312d88",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 1214,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-14T08:18:51Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "4f6c531b_03ef0284",
+      "range": {
+        "startLine": 1213,
+        "startChar": 0,
+        "endLine": 1214,
+        "endChar": 59
+      },
+      "revId": "4580445b72b29f8e209aedafd1ea1f47a5f80690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aea8fba1_2ef4da6b",
@@ -218,6 +242,24 @@
       "side": 1,
       "message": "It is mostly used with module-specific types; the only exception is when calling `.type()` on a `WasmJSFunction`: it doesn\u0027t have a module, so doesn\u0027t have much choice but to use its canonical signature.",
       "parentUuid": "10c2f625_0c0a9a30",
+      "revId": "4580445b72b29f8e209aedafd1ea1f47a5f80690",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5569eb18_62583537",
+        "filename": "src/wasm/wasm-module.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-14T08:18:51Z",
+      "side": 1,
+      "message": "Hm, yes, for `WasmJSFunction` is does not make a difference currently because `WebAssembly.Function` does not support indexed types. Once this changes (however that would be specified) then we probably do want to generate the type before canonicalization here. Until then, we could just `reinterpret_cast` it to a `ModuleFunctionSig` with a comment that this does not make a difference.",
+      "parentUuid": "24610325_eb5717a2",
       "revId": "4580445b72b29f8e209aedafd1ea1f47a5f80690",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
