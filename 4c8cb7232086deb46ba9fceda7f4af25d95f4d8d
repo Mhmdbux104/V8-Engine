@@ -67,6 +67,24 @@
       "message": "Please update this comment to something like\n```\n// Computes a hash value for this map, to be used in HashTables and such.\n// The prototype value should be either the Map\u0027s prototype or another\n// prototype in case the hash is supposed to be computed for a copy of\n// this map with a changed prototype value.\n```",
       "revId": "4c8cb7232086deb46ba9fceda7f4af25d95f4d8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2998b36_bd54b955",
+        "filename": "src/objects/map.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-14T08:38:07Z",
+      "side": 1,
+      "message": "Good point, thanks!",
+      "parentUuid": "be431abd_3b0b85b1",
+      "revId": "4c8cb7232086deb46ba9fceda7f4af25d95f4d8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
