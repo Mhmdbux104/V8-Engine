@@ -56,6 +56,30 @@
       },
       "revId": "306ec199a2bf268d20e588bc5d2f594601435fed",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7038449a_e206e996",
+        "filename": "src/base/vector.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-14T10:36:20Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "8d34b8eb_c8e47264",
+      "range": {
+        "startLine": 151,
+        "startChar": 18,
+        "endLine": 151,
+        "endChar": 23
+      },
+      "revId": "306ec199a2bf268d20e588bc5d2f594601435fed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
