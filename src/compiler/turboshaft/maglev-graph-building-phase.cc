@@ -3086,6 +3086,11 @@ class GraphBuildingNodeProcessor {
     return maglev::ProcessResult::kContinue;
   }
 
+  maglev::ProcessResult Process(maglev::Int32CompareTagged* node,
+                                const maglev::ProcessingState& state) {
+    UNREACHABLE();
+  }
+
   maglev::ProcessResult Process(maglev::Int32Compare* node,
                                 const maglev::ProcessingState& state) {
     V<Word32> bool_res =
@@ -3228,6 +3233,10 @@ class GraphBuildingNodeProcessor {
     V<Word32> condition = ToBit(node->condition_input(), assumption);
     __ Branch(condition, Map(node->if_true()), Map(node->if_false()));
     return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(maglev::BranchIfInt32CompareTagged* node,
+                                const maglev::ProcessingState& state) {
+    UNREACHABLE();
   }
   maglev::ProcessResult Process(maglev::BranchIfInt32Compare* node,
                                 const maglev::ProcessingState& state) {

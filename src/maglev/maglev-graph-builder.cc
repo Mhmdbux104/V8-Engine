@@ -2806,6 +2806,44 @@ void MaglevGraphBuilder::VisitCompareOperation() {
           break;
         }
       }
+      if (nexus.GetCompareOperationFeedback() ==
+          CompareOperationHint::kNumber) {
+        if (left->value_representation() == ValueRepresentation::kInt32 &&
+            right->value_representation() == ValueRepresentation::kTagged) {
+          BuildCheckNumber(right);
+          SetAccumulator(
+              AddNewNode<Int32CompareTagged>({left, right}, kOperation));
+          return;
+        }
+        if (right->value_representation() == ValueRepresentation::kInt32 &&
+            left->value_representation() == ValueRepresentation::kTagged) {
+          BuildCheckNumber(left);
+          Operation operation;
+          switch (kOperation) {
+            case Operation::kEqual:
+            case Operation::kStrictEqual:
+              operation = kOperation;
+              break;
+            case Operation::kLessThanOrEqual:
+              operation = Operation::kGreaterThan;
+              break;
+            case Operation::kLessThan:
+              operation = Operation::kGreaterThanOrEqual;
+              break;
+            case Operation::kGreaterThanOrEqual:
+              operation = Operation::kLessThan;
+              break;
+            case Operation::kGreaterThan:
+              operation = Operation::kLessThanOrEqual;
+              break;
+            default:
+              UNREACHABLE();
+          }
+          SetAccumulator(
+              AddNewNode<Int32CompareTagged>({right, left}, operation));
+          return;
+        }
+      }
       ToNumberHint to_number_hint =
           nexus.GetCompareOperationFeedback() ==
                   CompareOperationHint::kNumberOrBoolean
@@ -12733,6 +12771,11 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfRootConstant(
       return BuildBranchIfReferenceEqual(
           builder, node->Cast<TaggedNotEqual>()->lhs().node(),
           node->Cast<TaggedNotEqual>()->rhs().node());
+    case Opcode::kInt32CompareTagged:
+      return builder.Build<BranchIfInt32CompareTagged>(
+          {node->Cast<Int32CompareTagged>()->int32_input().node(),
+           node->Cast<Int32CompareTagged>()->tagged_input().node()},
+          node->Cast<Int32CompareTagged>()->operation());
     case Opcode::kInt32Compare:
       return builder.Build<BranchIfInt32Compare>(
           {node->Cast<Int32Compare>()->left_input().node(),

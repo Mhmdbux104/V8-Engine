@@ -114,6 +114,7 @@ class ExceptionHandlerInfo;
   V(Int32IncrementWithOverflow)       \
   V(Int32DecrementWithOverflow)       \
   V(Int32Compare)                     \
+  V(Int32CompareTagged)               \
   V(Int32ToBoolean)
 
 #define FLOAT64_OPERATIONS_NODE_LIST(V) \
@@ -360,6 +361,7 @@ class ExceptionHandlerInfo;
   V(BranchIfFloat64IsHole)          \
   V(BranchIfReferenceEqual)         \
   V(BranchIfInt32Compare)           \
+  V(BranchIfInt32CompareTagged)     \
   V(BranchIfUint32Compare)          \
   V(BranchIfFloat64Compare)         \
   V(BranchIfUndefinedOrNull)        \
@@ -2931,6 +2933,35 @@ class Int32Compare : public FixedInputValueNodeT<2, Int32Compare> {
   static constexpr int kRightIndex = 1;
   Input& left_input() { return Node::input(kLeftIndex); }
   Input& right_input() { return Node::input(kRightIndex); }
+
+  constexpr Operation operation() const {
+    return OperationBitField::decode(bitfield());
+  }
+
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+  auto options() const { return std::tuple{operation()}; }
+
+ private:
+  using OperationBitField = NextBitField<Operation, 5>;
+};
+
+class Int32CompareTagged : public FixedInputValueNodeT<2, Int32CompareTagged> {
+  using Base = FixedInputValueNodeT<2, Int32CompareTagged>;
+
+ public:
+  explicit Int32CompareTagged(uint64_t bitfield, Operation operation)
+      : Base(OperationBitField::update(bitfield, operation)) {}
+
+  static constexpr Base::InputTypes kInputTypes{ValueRepresentation::kInt32,
+                                                ValueRepresentation::kTagged};
+
+  static constexpr int kLeftIndex = 0;
+  static constexpr int kRightIndex = 1;
+  Input& int32_input() { return Node::input(kLeftIndex); }
+  Input& tagged_input() { return Node::input(kRightIndex); }
 
   constexpr Operation operation() const {
     return OperationBitField::decode(bitfield());
@@ -10082,6 +10113,34 @@ class BranchIfInt32Compare
 
   static constexpr typename Base::InputTypes kInputTypes{
       ValueRepresentation::kInt32, ValueRepresentation::kInt32};
+
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+  Operation operation() const { return operation_; }
+
+ private:
+  Operation operation_;
+};
+
+class BranchIfInt32CompareTagged
+    : public BranchControlNodeT<2, BranchIfInt32CompareTagged> {
+  using Base = BranchControlNodeT<2, BranchIfInt32CompareTagged>;
+
+ public:
+  static constexpr int kLeftIndex = 0;
+  static constexpr int kRightIndex = 1;
+  Input& int32_input() { return NodeBase::input(kLeftIndex); }
+  Input& tagged_input() { return NodeBase::input(kRightIndex); }
+
+  explicit BranchIfInt32CompareTagged(uint64_t bitfield, Operation operation,
+                                      BasicBlockRef* if_true_refs,
+                                      BasicBlockRef* if_false_refs)
+      : Base(bitfield, if_true_refs, if_false_refs), operation_(operation) {}
+
+  static constexpr typename Base::InputTypes kInputTypes{
+      ValueRepresentation::kInt32, ValueRepresentation::kTagged};
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);

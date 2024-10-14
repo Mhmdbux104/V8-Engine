@@ -589,11 +589,19 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
                                       Condition cond, Label* target,
                                       Label* nan_failed,
                                       Label::Distance distance = Label::kFar);
+  inline void CompareInt32Float64AndJumpIf(
+      Register src1, DoubleRegister src2, Condition cond, Label* target,
+      Label* nan_failed, Label::Distance distance = Label::kFar);
   inline void CompareFloat64AndBranch(DoubleRegister src1, DoubleRegister src2,
                                       Condition cond, BasicBlock* if_true,
                                       BasicBlock* if_false,
                                       BasicBlock* next_block,
                                       BasicBlock* nan_failed);
+  inline void CompareInt32Float64AndBranch(Register src1, DoubleRegister src2,
+                                           Condition cond, BasicBlock* if_true,
+                                           BasicBlock* if_false,
+                                           BasicBlock* next_block,
+                                           BasicBlock* nan_failed);
   inline void PrepareCallCFunction(int num_reg_arguments,
                                    int num_double_registers = 0);
 

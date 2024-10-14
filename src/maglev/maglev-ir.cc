@@ -2204,6 +2204,46 @@ void Int32Compare::GenerateCode(MaglevAssembler* masm,
   __ bind(&end);
 }
 
+void Int32CompareTagged::SetValueLocationConstraints() {
+  UseRegister(tagged_input());
+  UseRegister(int32_input());
+  DefineAsRegister(this);
+  set_temporaries_needed(1);
+  set_double_temporaries_needed(1);
+}
+
+void Int32CompareTagged::GenerateCode(MaglevAssembler* masm,
+                                      const ProcessingState& state) {
+  MaglevAssembler::TemporaryRegisterScope temps(masm);
+  Register result = ToRegister(this->result());
+  Register int32_val = ToRegister(int32_input());
+  Register tagged_val = ToRegister(tagged_input());
+  Register scratch = temps.Acquire();
+  DoubleRegister double_scratch = temps.AcquireDouble();
+
+  Label with_heap_number, if_equal, if_not_equal, end;
+  __ JumpIfNotSmi(tagged_val, &with_heap_number, Label::kNear);
+  __ SmiUntag(scratch, tagged_val);
+  __ CompareInt32AndJumpIf(int32_val, scratch, ConditionFor(operation()),
+                           &if_equal, Label::kNear);
+  __ Jump(&if_not_equal, Label::kNear);
+
+  __ bind(&with_heap_number);
+  __ LoadHeapNumberValue(double_scratch, tagged_val);
+  __ CompareInt32Float64AndJumpIf(int32_val, double_scratch,
+                                  ConditionFor(operation()), &if_equal,
+                                  &if_not_equal, Label::kNear);
+
+  __ bind(&if_not_equal);
+  __ LoadRoot(result, RootIndex::kFalseValue);
+  __ jmp(&end, Label::kNear);
+  {
+    __ bind(&if_equal);
+    __ LoadRoot(result, RootIndex::kTrueValue);
+  }
+  __ bind(&end);
+}
+
 void Int32ToBoolean::SetValueLocationConstraints() {
   UseRegister(value());
   DefineAsRegister(this);
@@ -6696,6 +6736,33 @@ void BranchIfInt32Compare::GenerateCode(MaglevAssembler* masm,
                            if_false(), state.next_block());
 }
 
+void BranchIfInt32CompareTagged::SetValueLocationConstraints() {
+  UseRegister(tagged_input());
+  UseRegister(int32_input());
+  set_temporaries_needed(1);
+  set_double_temporaries_needed(1);
+}
+void BranchIfInt32CompareTagged::GenerateCode(MaglevAssembler* masm,
+                                              const ProcessingState& state) {
+  MaglevAssembler::TemporaryRegisterScope temps(masm);
+  Register int32_val = ToRegister(int32_input());
+  Register tagged_val = ToRegister(tagged_input());
+  Register scratch = temps.Acquire();
+  DoubleRegister double_scratch = temps.AcquireDouble();
+
+  Label with_heap_number;
+  __ JumpIfNotSmi(tagged_val, &with_heap_number, Label::kNear);
+  __ SmiUntag(scratch, tagged_val);
+  __ CompareInt32AndBranch(int32_val, scratch, ConditionFor(operation_),
+                           if_true(), if_false(), state.next_block());
+
+  __ bind(&with_heap_number);
+  __ LoadHeapNumberValue(double_scratch, tagged_val);
+  __ CompareInt32Float64AndBranch(int32_val, double_scratch,
+                                  ConditionFor(operation_), if_true(),
+                                  if_false(), state.next_block(), if_false());
+}
+
 void BranchIfUint32Compare::SetValueLocationConstraints() {
   UseRegister(left_input());
   UseRegister(right_input());
@@ -7233,6 +7300,11 @@ void Int32Compare::PrintParams(std::ostream& os,
   os << "(" << operation() << ")";
 }
 
+void Int32CompareTagged::PrintParams(
+    std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
+  os << "(" << operation() << ")";
+}
+
 void Int32ToBoolean::PrintParams(std::ostream& os,
                                  MaglevGraphLabeller* graph_labeller) const {
   if (flip()) {
@@ -7370,6 +7442,11 @@ void BranchIfFloat64Compare::PrintParams(
 }
 
 void BranchIfInt32Compare::PrintParams(
+    std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
+  os << "(" << operation_ << ")";
+}
+
+void BranchIfInt32CompareTagged::PrintParams(
     std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
   os << "(" << operation_ << ")";
 }

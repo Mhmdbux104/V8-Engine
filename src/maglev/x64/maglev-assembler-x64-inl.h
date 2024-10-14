@@ -884,6 +884,21 @@ inline Condition MaglevAssembler::CompareInstanceTypeRange(
   return kUnsignedLessThanEqual;
 }
 
+inline void MaglevAssembler::CompareInt32Float64AndJumpIf(
+    Register src1, DoubleRegister src2, Condition cond, Label* target,
+    Label* nan_failed, Label::Distance distance) {
+  Uint32ToDouble(kScratchDoubleReg, src1);
+  Ucomisd(kScratchDoubleReg, src2);
+  // Ucomisd sets these flags accordingly:
+  //   UNORDERED(one of the operands is a NaN): ZF,PF,CF := 111;
+  //   GREATER_THAN: ZF,PF,CF := 000;
+  //   LESS_THAN: ZF,PF,CF := 001;
+  //   EQUAL: ZF,PF,CF := 100;
+  // Since ZF can be set by NaN or EQUAL, we check for NaN first.
+  JumpIf(ConditionForNaN(), nan_failed);
+  JumpIf(cond, target, distance);
+}
+
 inline void MaglevAssembler::CompareFloat64AndJumpIf(
     DoubleRegister src1, DoubleRegister src2, Condition cond, Label* target,
     Label* nan_failed, Label::Distance distance) {
@@ -903,6 +918,15 @@ inline void MaglevAssembler::CompareFloat64AndBranch(
     BasicBlock* if_true, BasicBlock* if_false, BasicBlock* next_block,
     BasicBlock* nan_failed) {
   Ucomisd(src1, src2);
+  JumpIf(ConditionForNaN(), nan_failed->label());
+  Branch(cond, if_true, if_false, next_block);
+}
+
+inline void MaglevAssembler::CompareInt32Float64AndBranch(
+    Register src1, DoubleRegister src2, Condition cond, BasicBlock* if_true,
+    BasicBlock* if_false, BasicBlock* next_block, BasicBlock* nan_failed) {
+  Uint32ToDouble(kScratchDoubleReg, src1);
+  Ucomisd(kScratchDoubleReg, src2);
   JumpIf(ConditionForNaN(), nan_failed->label());
   Branch(cond, if_true, if_false, next_block);
 }
