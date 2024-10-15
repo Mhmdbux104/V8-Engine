@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "src/base/logging.h"
+#include "src/base/macros.h"
 #include "src/compiler/globals.h"
 #include "src/compiler/turboshaft/assembler.h"
 #include "src/compiler/turboshaft/copying-phase.h"
@@ -18,6 +19,13 @@
 #include "src/compiler/turboshaft/phase.h"
 
 namespace v8::internal::compiler::turboshaft {
+
+#define TRACE(x)                                                 \
+  do {                                                           \
+    if (V8_UNLIKELY(v8_flags.turboshaft_trace_loop_unrolling)) { \
+      StdoutStream() << x << std::endl;                          \
+    }                                                            \
+  } while (false)
 
 #include "src/compiler/turboshaft/define-assembler-macros.inc"
 
@@ -508,6 +516,7 @@ template <class Next>
 void LoopUnrollingReducer<Next>::PartiallyUnrollLoop(const Block* header) {
   DCHECK_EQ(unrolling_, UnrollingStatus::kNotUnrolling);
   DCHECK(!skip_next_stack_check_);
+  TRACE("Partially unrolling loop at " << header->index());
   unrolling_ = UnrollingStatus::kUnrolling;
 
   auto loop_body = analyzer_.GetLoopBody(header);
@@ -609,6 +618,7 @@ template <class Next>
 void LoopUnrollingReducer<Next>::RemoveLoop(const Block* header) {
   DCHECK_EQ(unrolling_, UnrollingStatus::kNotUnrolling);
   DCHECK(!skip_next_stack_check_);
+  TRACE("Removing loop at " << header->index());
   // When removing a loop, we still need to emit the header (since it has to
   // always be executed before the 1st iteration anyways), but by setting
   // {unrolling_} to `kRemoveLoop`, the final Branch of the loop will become a
@@ -622,6 +632,7 @@ template <class Next>
 void LoopUnrollingReducer<Next>::FullyUnrollLoop(const Block* header) {
   DCHECK_EQ(unrolling_, UnrollingStatus::kNotUnrolling);
   DCHECK(!skip_next_stack_check_);
+  TRACE("Fully unrolling loop at " << header->index());
   ScopedModification<bool> skip_stack_checks(&skip_next_stack_check_, true);
 
   size_t iter_count = analyzer_.GetIterationCount(header).exact_count();
@@ -643,6 +654,8 @@ void LoopUnrollingReducer<Next>::FullyUnrollLoop(const Block* header) {
 
   unrolling_ = UnrollingStatus::kNotUnrolling;
 }
+
+#undef TRACE
 
 #include "src/compiler/turboshaft/undef-assembler-macros.inc"
 

@@ -1456,6 +1456,9 @@ DEFINE_NEG_IMPLICATION(experimental_wasm_shared, liftoff)
 DEFINE_IMPLICATION(experimental_wasm_fp16, turboshaft_wasm)
 #endif
 
+DEFINE_BOOL(turboshaft_trace_loop_unrolling, false,
+            "trace Turboshaft's loop unrolling phase")
+
 #ifdef DEBUG
 
 DEFINE_UINT64(turboshaft_opt_bisect_limit, std::numeric_limits<uint64_t>::max(),
