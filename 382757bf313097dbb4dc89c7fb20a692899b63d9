@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "393579a0_4e06b0e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 26
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-15T09:08:01Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "382757bf313097dbb4dc89c7fb20a692899b63d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25db4227_e1275e11",
@@ -60,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b4c43715_7b0691dc",
+        "filename": "src/api/api.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 6083,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-15T09:08:01Z",
+      "side": 1,
+      "message": "I think this is ok here. The function is only used by ::WriteOneByte and ::Write below. We could copy that DCHECK there, but not sure that makes much of a difference.",
+      "parentUuid": "25db4227_e1275e11",
+      "range": {
+        "startLine": 6083,
+        "startChar": 23,
+        "endLine": 6083,
+        "endChar": 35
+      },
+      "revId": "382757bf313097dbb4dc89c7fb20a692899b63d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1c715fa_b843f2a9",
         "filename": "src/json/json-stringifier.cc",
         "patchSetId": 26
@@ -71,6 +112,30 @@
       "writtenOn": "2024-10-15T07:56:35Z",
       "side": 1,
       "message": "Didn\u0027t look closely: Do we need a cast here to be future proof?",
+      "range": {
+        "startLine": 623,
+        "startChar": 28,
+        "endLine": 623,
+        "endChar": 41
+      },
+      "revId": "382757bf313097dbb4dc89c7fb20a692899b63d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cd7c5e5_ab164913",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-15T09:08:01Z",
+      "side": 1,
+      "message": "Ah yeah I guess we can just use `DoubleToUint32(value)` :)",
+      "parentUuid": "f1c715fa_b843f2a9",
       "range": {
         "startLine": 623,
         "startChar": 28,
