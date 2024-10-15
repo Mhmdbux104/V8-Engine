@@ -1,0 +1,98 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8d5323a_3fca1aea",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-10-15T23:40:34Z",
+      "side": 1,
+      "message": "If we schedule low priority task with the same delay as SweepForTask, it feels like it would race, and we might end up with both doing SweepInForegroundTaskImpl(); that\u0027s not too bad but a little awkward.\nMaybe we want a slightly smaller delay for the low priority one to avoid raciness.",
+      "range": {
+        "startLine": 1019,
+        "startChar": 8,
+        "endLine": 1020,
+        "endChar": 57
+      },
+      "revId": "072dfd41591f216b3a2de7c547f8ecb2728755e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26c58662_bab50dab",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-10-15T23:40:34Z",
+      "side": 1,
+      "message": "Would it be enough to have a single bool `low_priority_task_ran_`, that\u0027s cleared in ScheduleIncrementalSweeping(), and set in SweepForLowPriorityTask()?",
+      "range": {
+        "startLine": 1508,
+        "startChar": 2,
+        "endLine": 1513,
+        "endChar": 44
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3732a6dd_c5ea217b",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/heap/cppgc/sweeper.cc",
+              "range": {
+                "startLine": 985,
+                "startChar": 0,
+                "endLine": 986,
+                "endChar": 0
+              },
+              "replacement": "    if (low_priority_task_ran_) {\n"
+            },
+            {
+              "path": "src/heap/cppgc/sweeper.cc",
+              "range": {
+                "startLine": 1009,
+                "startChar": 0,
+                "endLine": 1010,
+                "endChar": 0
+              },
+              "replacement": "    low_priority_task_ran_ \u003d true;\n"
+            },
+            {
+              "path": "src/heap/cppgc/sweeper.cc",
+              "range": {
+                "startLine": 1423,
+                "startChar": 0,
+                "endLine": 1424,
+                "endChar": 0
+              },
+              "replacement": "    low_priority_task_ran_ \u003d false;\n"
+            },
+            {
+              "path": "src/heap/cppgc/sweeper.cc",
+              "range": {
+                "startLine": 1508,
+                "startChar": 0,
+                "endLine": 1514,
+                "endChar": 0
+              },
+              "replacement": "  // Indicates whether a low priority task has been invoked since the last\n  // scheduling of an incremental task.\n  bool low_priority_task_ran_ \u003d false;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "072dfd41591f216b3a2de7c547f8ecb2728755e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
