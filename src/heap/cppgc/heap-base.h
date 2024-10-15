@@ -263,6 +263,8 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
 
   using HeapHandle::is_incremental_marking_in_progress;
 
+  virtual bool IsCurrentThread(int thread_id) const;
+
  protected:
   static std::unique_ptr<PageBackend> InitializePageBackend(
       PageAllocator& allocator);
