@@ -310,6 +310,8 @@ TEST_F(PrefinalizerDeathTest, PrefinalizerCanRewireGraphWithDeadObjects) {
   PreciseGC();
 }
 
+#ifdef ENABLE_SLOW_DCHECKS
+
 TEST_F(PrefinalizerDeathTest, PrefinalizerCantRessurectObjectOnStack) {
   Persistent<GCed> persistent;
   MakeGarbageCollected<RessurectingPrefinalizer<Persistent>>(
@@ -317,6 +319,8 @@ TEST_F(PrefinalizerDeathTest, PrefinalizerCantRessurectObjectOnStack) {
       MakeGarbageCollected<GCed>(GetAllocationHandle()));
   EXPECT_DEATH_IF_SUPPORTED(PreciseGC(), "");
 }
+
+#endif  // ENABLE_SLOW_DCHECKS
 
 TEST_F(PrefinalizerDeathTest, PrefinalizerCantRessurectObjectOnHeap) {
   Persistent<GCedHolder> persistent(
