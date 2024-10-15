@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b0a391a_e2377554",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-15T10:39:26Z",
+      "side": 1,
+      "message": "(I didn\u0027t do a full review, just spot-checked a few places out of interest.)",
+      "revId": "4bbc0a5958e04876b76de221f20dc095d1b46b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e1aa61c_405a6665",
+        "filename": "src/bigint/bigint.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 353,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-15T10:39:26Z",
+      "side": 1,
+      "message": "Probably want to update this too, for consistency. (You\u0027re already casting to `uint32_t` at the callers.)",
+      "range": {
+        "startLine": 353,
+        "startChar": 0,
+        "endLine": 353,
+        "endChar": 3
+      },
+      "revId": "4bbc0a5958e04876b76de221f20dc095d1b46b1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
