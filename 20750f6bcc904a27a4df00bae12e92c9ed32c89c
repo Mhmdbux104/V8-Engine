@@ -74,6 +74,53 @@
       },
       "revId": "20750f6bcc904a27a4df00bae12e92c9ed32c89c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0d6850a_e056aeb2",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 6010,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-10-15T14:42:16Z",
+      "side": 1,
+      "message": "In config/BUILDCONFIG.gn:\n\n  is_mac \u003d current_os \u003d\u003d \"mac\"\n  ...\n  is_apple \u003d is_ios || is_mac\n  \nI also think `is_apple` should work, but I would keep this as future improvement, given this is unrelated to this change.",
+      "parentUuid": "56ec41fb_2898faae",
+      "range": {
+        "startLine": 6010,
+        "startChar": 63,
+        "endLine": 6010,
+        "endChar": 69
+      },
+      "revId": "20750f6bcc904a27a4df00bae12e92c9ed32c89c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d1f171a_e5faebb7",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 6015,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-10-15T14:42:16Z",
+      "side": 1,
+      "message": "Note that in BUILD.bazel there is:\n\n    }) + select({\n        \"@v8//bazel/config:is_windows\": [\n            \"src/trap-handler/handler-inside-win.cc\",\n            \"src/trap-handler/handler-inside-win.h\",\n            \"src/trap-handler/handler-outside-win.cc\",\n        ],\n        \"//conditions:default\": [],\n    }) + select({\n\nwhich should mean that it was already also adding these files on arm64 builds?",
+      "range": {
+        "startLine": 6015,
+        "startChar": 8,
+        "endLine": 6015,
+        "endChar": 78
+      },
+      "revId": "20750f6bcc904a27a4df00bae12e92c9ed32c89c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
