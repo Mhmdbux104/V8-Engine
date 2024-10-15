@@ -824,7 +824,7 @@ class FeedbackVectorRef : public HeapObjectRef {
 
   FeedbackCellRef GetClosureFeedbackCell(JSHeapBroker* broker, int index) const;
 
-  bool was_once_deoptimized() const;
+  bool deopted_in_hoisted_instruction() const;
 };
 
 class AccessorInfoRef : public HeapObjectRef {
