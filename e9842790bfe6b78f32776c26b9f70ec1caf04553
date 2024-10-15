@@ -16,6 +16,24 @@
       "message": "Any idea why this seems to affect S3 score? I am assuming that practically nothing changes here.",
       "revId": "e9842790bfe6b78f32776c26b9f70ec1caf04553",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7731483_ba86da30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-10-15T21:48:26Z",
+      "side": 1,
+      "message": "The sp3 change was for another CL, https://chromium-review.googlesource.com/c/v8/v8/+/5934858\nI don\u0027t think this affects anything significantly.",
+      "parentUuid": "0ec2e90b_9e94fbdb",
+      "revId": "e9842790bfe6b78f32776c26b9f70ec1caf04553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
