@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd03e35f_e8d79e36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-15T10:53:40Z",
+      "side": 1,
+      "message": "Thanks, LGTM with comments.",
+      "revId": "91c4d64a5e4ef2d3ded1971a08b80e82314ddac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ddbed26_5fe57d4b",
+        "filename": "test/mjsunit/maglev/regress-373473130.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-15T10:53:40Z",
+      "side": 1,
+      "message": "I always prefer simply `OptimizeFunctionOnNextCall`, we have `stress_maglev` to trigger the maglev specific behaviour, but this version also can help increase the coverage for TF/TS/other compilers in the future.",
+      "range": {
+        "startLine": 15,
+        "startChar": 1,
+        "endLine": 15,
+        "endChar": 25
+      },
+      "revId": "91c4d64a5e4ef2d3ded1971a08b80e82314ddac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de46457d_a3e6e2fd",
+        "filename": "test/mjsunit/maglev/regress-6565476905713664.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-15T10:53:40Z",
+      "side": 1,
+      "message": "Same as in the other test. I would prefer `OptimizeFunctionOnNextCall` for increased coverage.",
+      "range": {
+        "startLine": 12,
+        "startChar": 1,
+        "endLine": 12,
+        "endChar": 25
+      },
+      "revId": "91c4d64a5e4ef2d3ded1971a08b80e82314ddac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
