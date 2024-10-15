@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ff1c8b8_0c2f2218",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390085
+      },
+      "writtenOn": "2024-10-15T13:09:29Z",
+      "side": 1,
+      "message": "Updated previous comments.",
+      "revId": "ad252af75479a1b5341634f010e9cd41bced2272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ad91cbe_2c5c2703",
@@ -48,6 +65,24 @@
       "writtenOn": "2024-10-15T12:16:22Z",
       "side": 1,
       "message": "This regex should have matched K, k, and 212A. K has simple case folding to k, so the set is reduced to k. However, the canonicalize step in the character set matcher will still fold the input to k. \n\nPreviously we made the assumption that in iv mode, the case folding is eagerly applied to the set operand. Reading the spec I think this is not true, the canonicalize step is applied on the input regardless of whether or not the MaybeSimpleCaseFolding is applied to the matcher set.",
+      "revId": "ad252af75479a1b5341634f010e9cd41bced2272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "025da744_d645f83b",
+        "filename": "test/mjsunit/regexp-unicode-sets.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1390085
+      },
+      "writtenOn": "2024-10-15T13:09:29Z",
+      "side": 1,
+      "message": "\u003e K has simple case folding to k, so the set is reduced to k. However, the canonicalize step in the character set matcher will still fold the input to k. \n\nUpdate: I didn\u0027t correctly reason the regex before. This should be \"K has simple case folding to k, so the set K--k is reduced to K. However, given the input K, k or U+212A, the canonicalize step in the character set matcher will still fold the input to k, and it fold the matcher set element K to k during comparison. So the regex should match K, k and U+212A.",
+      "parentUuid": "5ad91cbe_2c5c2703",
       "revId": "ad252af75479a1b5341634f010e9cd41bced2272",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
