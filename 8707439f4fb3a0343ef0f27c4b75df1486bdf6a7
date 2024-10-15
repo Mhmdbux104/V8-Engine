@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceebe114_5e7d6001",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-10-15T08:57:38Z",
+      "side": 1,
+      "message": "Looping in @liviurau as Michael is OOO.",
+      "revId": "8707439f4fb3a0343ef0f27c4b75df1486bdf6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
