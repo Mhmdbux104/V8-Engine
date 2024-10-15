@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9545880_df7d8220",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390085
+      },
+      "writtenOn": "2024-10-15T13:30:09Z",
+      "side": 1,
+      "message": "Thanks for your clarification.",
+      "revId": "ad252af75479a1b5341634f010e9cd41bced2272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5ad91cbe_2c5c2703",
@@ -101,6 +118,24 @@
       "side": 1,
       "message": "No I think this shouldn\u0027t match anything.\n\nNote that this is subtraction and not intersection. If this was an intersection, it would match K, k, and 212A.\nFor subraction: The left operand is case folded to `k`, and so is the right operand. `k -- k \u003d\u003d []`, so it matches nothing.\n\n\u003e Previously we made the assumption that in iv mode, the case folding is eagerly applied to the set operand. \n\nIt depends. For operands that are single characters case folding is eagerly applied. This is the case here. Both operands are single characters. This is exactly the production rule you linked in the bug.",
       "parentUuid": "5ad91cbe_2c5c2703",
+      "revId": "ad252af75479a1b5341634f010e9cd41bced2272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4492fe4c_8a0283ea",
+        "filename": "test/mjsunit/regexp-unicode-sets.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1390085
+      },
+      "writtenOn": "2024-10-15T13:30:09Z",
+      "side": 1,
+      "message": "\u003e For subraction: The left operand is case folded to k, and so is the right operand. k -- k \u003d\u003d [], so it matches nothing.\n\nYou are right. I overlooked the fact that MaybeSimpleCaseFolding maps characters to the folded form.\n\n\u003e Previously we made the assumption that in iv mode, the case folding is eagerly applied to the set operand. \n\nI noticed this issue when investigating why `/\\p{ASCII}/iv` does not match 212A (while /iu matches) in Chrome. The canonicalize step will fold 212A to k so /\\p{ASCII}/iv should match 212A. But we didn\u0027t add the expected unicode case equivalents in as it is guarded by is_case_folded.",
+      "parentUuid": "b419e4bd_ee32a241",
       "revId": "ad252af75479a1b5341634f010e9cd41bced2272",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
