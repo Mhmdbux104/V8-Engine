@@ -160,9 +160,9 @@ class BaselineCompiler {
 
   LocalIsolate* local_isolate_;
   RuntimeCallStats* stats_;
-  Handle<SharedFunctionInfo> shared_function_info_;
-  Handle<HeapObject> interpreter_data_;
-  Handle<BytecodeArray> bytecode_;
+  IndirectHandle<SharedFunctionInfo> shared_function_info_;
+  IndirectHandle<HeapObject> interpreter_data_;
+  IndirectHandle<BytecodeArray> bytecode_;
   Zone zone_;
   MacroAssembler masm_;
   BaselineAssembler basm_;
