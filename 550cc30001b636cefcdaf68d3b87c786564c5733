@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e599e1f9_be86b7a2",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1123,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-15T11:50:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60d2c24b_6c52d5c0",
+      "range": {
+        "startLine": 1123,
+        "startChar": 44,
+        "endLine": 1123,
+        "endChar": 48
+      },
+      "revId": "550cc30001b636cefcdaf68d3b87c786564c5733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9943f0c_14524c86",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03b40aac_af3b89c7",
+        "filename": "test/cctest/wasm/test-wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 665,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-15T11:50:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9943f0c_14524c86",
+      "range": {
+        "startLine": 665,
+        "startChar": 32,
+        "endLine": 665,
+        "endChar": 33
+      },
+      "revId": "550cc30001b636cefcdaf68d3b87c786564c5733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4f3b614_7972d2b0",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-10-14T16:01:01Z",
       "side": 1,
       "message": "nit: `a`",
+      "range": {
+        "startLine": 674,
+        "startChar": 31,
+        "endLine": 674,
+        "endChar": 33
+      },
+      "revId": "550cc30001b636cefcdaf68d3b87c786564c5733",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bee2d20b_0efee34b",
+        "filename": "test/cctest/wasm/test-wasm-serialization.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 674,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-15T11:50:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4f3b614_7972d2b0",
       "range": {
         "startLine": 674,
         "startChar": 31,
