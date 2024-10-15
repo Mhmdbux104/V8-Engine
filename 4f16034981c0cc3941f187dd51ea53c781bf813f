@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce3727a2_fbabbd8a",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-15T15:40:13Z",
+      "side": 1,
+      "message": "Added a `SLOW_DCHECK(HeapLayout::InYoungGeneration(host))` now",
+      "parentUuid": "6f0a7905_bce3ec1c",
+      "range": {
+        "startLine": 184,
+        "startChar": 10,
+        "endLine": 184,
+        "endChar": 11
+      },
+      "revId": "4f16034981c0cc3941f187dd51ea53c781bf813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0098c7b3_bb03aa91",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-15T07:06:45Z",
       "side": 1,
       "message": "Can we rework this block (and the same in `js-atomics-synchronization-inl.h` to use something like `WriteExternalPointerField()` that automatically uses the write barrier. \n\nFor most parts we have the macros generating accessors that hide the barrier. Since that\u0027s not possible here, maybe we can rely on other bottlenecks.",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 30
+      },
+      "revId": "4f16034981c0cc3941f187dd51ea53c781bf813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c56bb1c_dff58ef7",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-15T15:40:13Z",
+      "side": 1,
+      "message": "Well so we already have `WriteLazilyInitializedExternalPointerField` which does exactly this and has the WB now, but we cannot use this here because we\u0027re `V8_COMPRESS_POINTERS` and not `V8_ENABLE_SANDBOX`. There\u0027s already a TODO here to deduplicate this logic once we use the EPT always in the no-sandbox-ptr-compression config, and then we\u0027d also remove the write barrier.",
+      "parentUuid": "0098c7b3_bb03aa91",
       "range": {
         "startLine": 121,
         "startChar": 2,
@@ -72,6 +120,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ab67260_d9004de0",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-15T15:40:13Z",
+      "side": 1,
+      "message": "We have shared external strings which reference EPT entries, but they don\u0027t currently use this WB. What would the stricter check be?",
+      "parentUuid": "19bde2de_9d16dc8e",
+      "range": {
+        "startLine": 726,
+        "startChar": 23,
+        "endLine": 726,
+        "endChar": 39
+      },
+      "revId": "4f16034981c0cc3941f187dd51ea53c781bf813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "55fc6d1e_d17858d1",
         "filename": "src/sandbox/external-pointer-table-inl.h",
         "patchSetId": 9
@@ -95,6 +167,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4d9d4658_7010c013",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-15T15:40:13Z",
+      "side": 1,
+      "message": "`V8_LIKELY` or `V8_UNLIKLEY`? I guess we normally expect `mark_as_alive` to be false?",
+      "parentUuid": "55fc6d1e_d17858d1",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "4f16034981c0cc3941f187dd51ea53c781bf813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d4807e2_1311d81a",
         "filename": "src/sandbox/external-pointer-table.cc",
         "patchSetId": 9
@@ -106,6 +202,30 @@
       "writtenOn": "2024-10-15T07:06:45Z",
       "side": 1,
       "message": "I guess this doesn\u0027t hold yet?",
+      "range": {
+        "startLine": 251,
+        "startChar": 7,
+        "endLine": 251,
+        "endChar": 12
+      },
+      "revId": "4f16034981c0cc3941f187dd51ea53c781bf813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aee5f07_279db951",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-15T15:40:13Z",
+      "side": 1,
+      "message": "Right, see https://issues.chromium.org/issues/372524119#comment8\nI can also drop this entirely until we get to fixing it, but I thought it\u0027d be nice to already document the property that we would like to have here.",
+      "parentUuid": "6d4807e2_1311d81a",
       "range": {
         "startLine": 251,
         "startChar": 7,

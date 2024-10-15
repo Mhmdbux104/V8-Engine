@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d94a1619_1f7aefad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-15T15:40:13Z",
+      "side": 1,
+      "message": "Thanks, PTAL!",
+      "revId": "f44d65ec32e20f20e630083908d687dfa805b068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55e73a55_d6432cb3",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-15T15:40:13Z",
+      "side": 1,
+      "message": "I think technically we never need a WB here because this is only ever called when initializing a newly-allocated object. But probably still better to have this?",
+      "range": {
+        "startLine": 928,
+        "startChar": 0,
+        "endLine": 928,
+        "endChar": 77
+      },
+      "revId": "f44d65ec32e20f20e630083908d687dfa805b068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
