@@ -330,6 +330,22 @@ inline void MaglevAssembler::CompareUInt32AndEmitEagerDeoptIf(
 }
 #endif
 
+#ifdef V8_ENABLE_DEBUG_CODE
+inline void MaglevAssembler::AssertMaps(Register heap_object,
+                                        std::initializer_list<RootIndex> maps,
+                                        Register scratch) {
+  if (v8_flags.debug_code) {
+    Label ok;
+    LoadMapForCompare(scratch, heap_object);
+    for (auto map : maps) {
+      JumpIfRoot(scratch, map, &ok);
+    }
+    Abort(AbortReason::kUnexpectedMap);
+    bind(&ok);
+  }
+}
+#endif  // V8_ENABLE_DEBUG_CODE
+
 inline void MaglevAssembler::CompareInt32AndBranch(Register r1, int32_t value,
                                                    Condition cond,
                                                    BasicBlock* if_true,

@@ -895,7 +895,7 @@ inline void MaglevAssembler::CompareFloat64AndJumpIf(
   //   LESS_THAN: ZF,PF,CF := 001;
   //   EQUAL: ZF,PF,CF := 100;
   // Since ZF can be set by NaN or EQUAL, we check for NaN first.
-  JumpIf(ConditionForNaN(), nan_failed);
+  JumpIf(ConditionForNaN(), nan_failed, distance);
   JumpIf(cond, target, distance);
 }
 
