@@ -44,6 +44,8 @@ void SameThreadEnabledCheckingPolicyBase::CheckPointerImpl(
   // valid for large objects.
   DCHECK_IMPLIES(base_page->is_large(), points_to_payload);
 
+#ifdef ENABLE_SLOW_DCHECKS
+
   // References cannot change their heap association which means that state is
   // immutable once it is set.
   bool is_on_heap = true;
@@ -99,6 +101,10 @@ void SameThreadEnabledCheckingPolicyBase::CheckPointerImpl(
 #else
   USE(is_on_heap);
 #endif  // CPPGC_VERIFY_HEAP
+
+#else   // !ENABLE_SLOW_DCHECKS
+  USE(heap);
+#endif  // !ENABLE_SLOW_DCHECKS
 }
 
 PersistentRegion& StrongPersistentPolicy::GetPersistentRegion(
