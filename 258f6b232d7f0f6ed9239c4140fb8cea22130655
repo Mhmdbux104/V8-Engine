@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2c6904e_7d72e501",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-10-15T22:30:35Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "258f6b232d7f0f6ed9239c4140fb8cea22130655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a55d66_1b4615cd",
+        "filename": "src/objects/js-number-format.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1327,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-10-15T22:30:35Z",
+      "side": 1,
+      "message": "Can these `xx` steps be the final step numbers now, or are you expecting more spec changes?",
+      "range": {
+        "startLine": 1327,
+        "startChar": 5,
+        "endLine": 1327,
+        "endChar": 7
+      },
+      "revId": "258f6b232d7f0f6ed9239c4140fb8cea22130655",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
