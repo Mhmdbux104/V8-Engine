@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "606d699b_03097135",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 6
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-15T12:22:25Z",
+      "side": 1,
+      "message": "My team doesn\u0027t have the capacity to do security reviews at the moment and I don\u0027t think we\u0027re particularly familiar with the security considerations around the trap handling mechanism. We could also reach out to security@chromium.org to ask for advice here.",
+      "parentUuid": "be1b9515_7f0658c6",
+      "revId": "65bd9d24b6eba234dd1ed5ae3de24697fc2e96e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bae0735a_441fd998",
         "filename": "BUILD.gn",
         "patchSetId": 6
