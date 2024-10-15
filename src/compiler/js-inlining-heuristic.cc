@@ -224,15 +224,16 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
       can_inline_candidate = true;
       BytecodeArrayRef bytecode = candidate.bytecode[i].value();
       candidate.total_size += bytecode.length();
-      unsigned inlined_bytecode_size = 0;
-      if (OptionalJSFunctionRef function = candidate.functions[i]) {
-        if (OptionalCodeRef code = function->code(broker())) {
-          inlined_bytecode_size = code->GetInlinedBytecodeSize();
-          candidate.total_size += inlined_bytecode_size;
-        }
-      }
-      candidate_is_small = candidate_is_small &&
-                           IsSmall(bytecode.length() + inlined_bytecode_size);
+      // unsigned inlined_bytecode_size = 0;
+      // if (OptionalJSFunctionRef function = candidate.functions[i]) {
+      //   if (OptionalCodeRef code = function->code(broker())) {
+      //     inlined_bytecode_size = code->GetInlinedBytecodeSize();
+      //     candidate.total_size += inlined_bytecode_size;
+      //   }
+      // }
+      candidate_is_small =
+          candidate_is_small &&
+          IsSmall(bytecode.length());  // + inlined_bytecode_size);
     }
   }
   if (!can_inline_candidate) return NoChange();
