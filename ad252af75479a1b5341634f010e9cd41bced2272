@@ -138,6 +138,24 @@
       "parentUuid": "b419e4bd_ee32a241",
       "revId": "ad252af75479a1b5341634f010e9cd41bced2272",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6afc413c_fb39c531",
+        "filename": "test/mjsunit/regexp-unicode-sets.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-15T16:24:07Z",
+      "side": 1,
+      "message": "Looking at the spec, `/\\p{ASCII}/iv` should match `\\u{212A}`. This is another bug affecting unicode property value expressions in the general category, unrelated to the one fixed here.\nI will address it in another CL.",
+      "parentUuid": "4492fe4c_8a0283ea",
+      "revId": "ad252af75479a1b5341634f010e9cd41bced2272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
