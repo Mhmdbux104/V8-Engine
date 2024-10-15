@@ -43,6 +43,9 @@ void SameThreadEnabledCheckingPolicyBase::CheckPointerImpl(
   // Large objects do not support mixins. This also means that `base_page` is
   // valid for large objects.
   DCHECK_IMPLIES(base_page->is_large(), points_to_payload);
+  USE(base_page);
+
+#ifdef ENABLE_SLOW_DCHECKS
 
   // References cannot change their heap association which means that state is
   // immutable once it is set.
@@ -99,6 +102,10 @@ void SameThreadEnabledCheckingPolicyBase::CheckPointerImpl(
 #else
   USE(is_on_heap);
 #endif  // CPPGC_VERIFY_HEAP
+
+#else   // !ENABLE_SLOW_DCHECKS
+  USE(heap_);
+#endif  // !ENABLE_SLOW_DCHECKS
 }
 
 PersistentRegion& StrongPersistentPolicy::GetPersistentRegion(
