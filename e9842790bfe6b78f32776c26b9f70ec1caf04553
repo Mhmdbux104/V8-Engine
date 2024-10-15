@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec2e90b_9e94fbdb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-15T20:36:41Z",
+      "side": 1,
+      "message": "Any idea why this seems to affect S3 score? I am assuming that practically nothing changes here.",
+      "revId": "e9842790bfe6b78f32776c26b9f70ec1caf04553",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
