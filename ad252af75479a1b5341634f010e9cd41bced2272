@@ -85,6 +85,24 @@
       "parentUuid": "5ad91cbe_2c5c2703",
       "revId": "ad252af75479a1b5341634f010e9cd41bced2272",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b419e4bd_ee32a241",
+        "filename": "test/mjsunit/regexp-unicode-sets.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-15T13:16:06Z",
+      "side": 1,
+      "message": "No I think this shouldn\u0027t match anything.\n\nNote that this is subtraction and not intersection. If this was an intersection, it would match K, k, and 212A.\nFor subraction: The left operand is case folded to `k`, and so is the right operand. `k -- k \u003d\u003d []`, so it matches nothing.\n\n\u003e Previously we made the assumption that in iv mode, the case folding is eagerly applied to the set operand. \n\nIt depends. For operands that are single characters case folding is eagerly applied. This is the case here. Both operands are single characters. This is exactly the production rule you linked in the bug.",
+      "parentUuid": "5ad91cbe_2c5c2703",
+      "revId": "ad252af75479a1b5341634f010e9cd41bced2272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
