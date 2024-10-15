@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "ad252af75479a1b5341634f010e9cd41bced2272",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcafb569_fb5e38fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390085
+      },
+      "writtenOn": "2024-10-15T12:16:22Z",
+      "side": 1,
+      "message": "Thanks for the quick fix. I left a comment, if we agree, we can open a new patch to fix it.",
+      "revId": "ad252af75479a1b5341634f010e9cd41bced2272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ad91cbe_2c5c2703",
+        "filename": "test/mjsunit/regexp-unicode-sets.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 183,
+      "author": {
+        "id": 1390085
+      },
+      "writtenOn": "2024-10-15T12:16:22Z",
+      "side": 1,
+      "message": "This regex should have matched K, k, and 212A. K has simple case folding to k, so the set is reduced to k. However, the canonicalize step in the character set matcher will still fold the input to k. \n\nPreviously we made the assumption that in iv mode, the case folding is eagerly applied to the set operand. Reading the spec I think this is not true, the canonicalize step is applied on the input regardless of whether or not the MaybeSimpleCaseFolding is applied to the matcher set.",
+      "revId": "ad252af75479a1b5341634f010e9cd41bced2272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
