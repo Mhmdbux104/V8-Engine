@@ -343,6 +343,37 @@ macro TwoStringsToSlices<Result: type, Functor: type>(
   }
 }
 
+macro TwoStringsToSlicesWithEncoding<Result: type, Functor: type>(
+    s1: String, s2: String, f: Functor): Result {
+  try {
+    StringToSlice(s1) otherwise FirstOneByte, FirstTwoByte;
+  } label FirstOneByte(s1Slice: ConstSlice<char8>) {
+    try {
+      StringToSlice(s2) otherwise SecondOneByte, SecondTwoByte;
+    } label SecondOneByte(s2Slice: ConstSlice<char8>) {
+      return Call(
+          f, s1Slice, s2Slice, StringEncoding::ONE_BYTE_ENCODING,
+          StringEncoding::ONE_BYTE_ENCODING, StringEncoding::ONE_BYTE_ENCODING);
+    } label SecondTwoByte(s2Slice: ConstSlice<char16>) {
+      return Call(
+          f, s1Slice, s2Slice, StringEncoding::ONE_BYTE_ENCODING,
+          StringEncoding::TWO_BYTE_ENCODING, StringEncoding::TWO_BYTE_ENCODING);
+    }
+  } label FirstTwoByte(s1Slice: ConstSlice<char16>) {
+    try {
+      StringToSlice(s2) otherwise SecondOneByte, SecondTwoByte;
+    } label SecondOneByte(s2Slice: ConstSlice<char8>) {
+      return Call(
+          f, s1Slice, s2Slice, StringEncoding::TWO_BYTE_ENCODING,
+          StringEncoding::ONE_BYTE_ENCODING, StringEncoding::TWO_BYTE_ENCODING);
+    } label SecondTwoByte(s2Slice: ConstSlice<char16>) {
+      return Call(
+          f, s1Slice, s2Slice, StringEncoding::TWO_BYTE_ENCODING,
+          StringEncoding::TWO_BYTE_ENCODING, StringEncoding::TWO_BYTE_ENCODING);
+    }
+  }
+}
+
 macro StaticAssertStringLengthFitsSmi(): void {
   const kMaxStringLengthFitsSmi: constexpr bool =
       kStringMaxLengthUintptr < kSmiMaxValue;

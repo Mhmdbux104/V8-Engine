@@ -199,3 +199,24 @@ macro NewFixedDoubleArray<Iterator: type>(
     floats: ...it
   };
 }
+
+// Stores an element to a fixed array and return the fixed array. If the fixed
+// array is not large enough, create and return a new, larger fixed array that
+// contains all previously elements and the new element.
+macro StoreAndGrowFixedArray<T: type>(
+    fixedArray: FixedArray, index: intptr, element: T): FixedArray {
+  const length: intptr = fixedArray.length_intptr;
+  dcheck(index <= length);
+  if (index < length) {
+    fixedArray.objects[index] = element;
+    return fixedArray;
+  } else
+    deferred {
+      const newLength: intptr = CalculateNewElementsCapacity(length);
+      dcheck(index < newLength);
+      const newfixedArray: FixedArray =
+          ExtractFixedArray(fixedArray, 0, length, newLength, TheHole);
+      newfixedArray.objects[index] = element;
+      return newfixedArray;
+    }
+}
