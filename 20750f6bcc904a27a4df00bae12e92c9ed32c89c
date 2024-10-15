@@ -33,6 +33,47 @@
       "message": "Moving Andreas and Mark M. to reviewers, as Mark S. is unresponsive.\n\nPTAL and advise if you think a security review is necessary.",
       "revId": "20750f6bcc904a27a4df00bae12e92c9ed32c89c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cd7519b_77fe2cff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2024-10-15T13:53:32Z",
+      "side": 1,
+      "message": "\u003e Moving Andreas and Mark M. to reviewers, as Mark S. is unresponsive.\n\u003e \n\u003e PTAL and advise if you think a security review is necessary.\n\nI took a look and don’t think there’s additional exposure in adding win-arm64. I think this is OK.",
+      "parentUuid": "c72fe488_e022882f",
+      "revId": "20750f6bcc904a27a4df00bae12e92c9ed32c89c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56ec41fb_2898faae",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 6010,
+      "author": {
+        "id": 1174099
+      },
+      "writtenOn": "2024-10-15T13:53:32Z",
+      "side": 1,
+      "message": "For the future:\n\nThis can probably be simplified to is_apple. x86-64 + is_apple basically means is_mac, plus some simulator builds for which this configuration likely also works. It’s likely that where `#ifdef`s are used to enable features, this is already set up to work properly, by virtue of using `V8_OS_DARWIN`, which is more of an is_apple analogue than an is_mac one.\n\nIn case it’s possible to do that, then the logic for this entire section can also become simpler:\n\n```\n  if (cpu in (arm64, x86-64)) {\n    if (os in (linux, chromeos, apple)) {\n      # use POSIX trap handler\n    } else if (os \u003d\u003d win) {\n      # use Windows trap handler\n    }\n  }\n```\n\nrather than repeating the CPU tests per-OS.",
+      "range": {
+        "startLine": 6010,
+        "startChar": 63,
+        "endLine": 6010,
+        "endChar": 69
+      },
+      "revId": "20750f6bcc904a27a4df00bae12e92c9ed32c89c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
