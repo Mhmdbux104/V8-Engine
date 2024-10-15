@@ -36,11 +36,41 @@ The perf data is written to OUT_DIR separate by renderer process.
 See https://v8.dev/docs/linux-perf for more detailed instructions.
 """
 parser = optparse.OptionParser(usage=usage)
+
 parser.add_option(
-    '--perf-data-dir',
+    "--perf-data-dir",
     default=None,
     metavar="OUT_DIR",
-    help="Output directory for linux perf profile files")
+    help=("Output directory for linux perf profile files."
+          "Defaults to './perf_profile_%Y-%m-%d_%H%M%S'"))
+
+linux_perf_group = optparse.OptionGroup(
+    parser,
+    "Linux perf options",
+)
+linux_perf_group.add_option(
+    "--perf-freq",
+    metavar="FREQUENCY",
+    help=("Sampling frequency in herz. Either use int or 'max'. "
+          "Sets `perf record --freq=FREQUENCY'. Defaults to 10000"))
+linux_perf_group.add_option(
+    "--perf-count",
+    type=int,
+    metavar="COUNT",
+    help=("Sample trigger after count events. "
+          "Sets `perf record --count=COUNT'. Not used by default."))
+linux_perf_group.add_option(
+    "--perf-call-graph",
+    metavar="TYPE",
+    type=str,
+    help="Sets `perf record --call-graph=TYPE`. Defaults to `fp`.")
+linux_perf_group.add_option(
+    "--perf-clockid",
+    metavar="TYPE",
+    type=str,
+    help="Sets `perf record --clockid=TYPE`. Defaults to 'mono'")
+parser.add_option_group(linux_perf_group)
+
 parser.add_option(
     "--profile-browser-process",
     action="store_true",
@@ -98,12 +128,27 @@ chrome_bin = Path(args.pop(0)).absolute()
 if not chrome_bin.exists():
   parser.error(f"Chrome '{chrome_bin}' does not exist")
 
-if options.renderer_cmd_prefix is not None:
-  if options.perf_data_dir is not None:
-    parser.error("Cannot specify --perf-data-dir "
-                 "if a custom --renderer-cmd-prefix is provided")
+CUSOTM_PERF_OPTIONS = ("perf_data_dir", "perf_clockid", "perf_call_graph",
+                       "perf_freq", "perf_count")
+
+if options.renderer_cmd_prefix:
+  for perf_option in CUSOTM_PERF_OPTIONS:
+    if getattr(options, perf_option):
+      flag_name = perf_option.replace("_", "-")
+      parser.error(f"Cannot specify --{flag_name} "
+                   "if a custom --renderer-cmd-prefix is provided")
 else:
-  options.renderer_cmd_prefix = str(renderer_cmd_file)
+  if not options.perf_data_dir:
+    date = datetime.now().strftime("%Y-%m-%d_%H%M%S")
+    options.perf_data_dir = Path.cwd() / f"perf_profile_{date}"
+  renderer_cmd_prefix = [str(renderer_cmd_file)]
+  for perf_option in CUSOTM_PERF_OPTIONS:
+    flag_value = getattr(options, perf_option)
+    if flag_value:
+      flag_name = perf_option.replace("_", "-")
+      renderer_cmd_prefix.append(f"--{flag_name}={flag_value}")
+
+  options.renderer_cmd_prefix = shlex.join(renderer_cmd_prefix)
 
 if options.perf_data_dir is None:
   options.perf_data_dir = Path.cwd()
@@ -171,8 +216,13 @@ with tempfile.TemporaryDirectory(prefix="chrome-") as tmp_dir_path:
   if options.profile_browser_process:
     perf_data_file = f"{tempdir.name}_browser.perf.data"
     perf_cmd = [
-        "perf", "record", "--call-graph=fp", "--freq=max", "--clockid=mono",
-        f"--output={perf_data_file}", "--"
+        "perf",
+        "record",
+        f"--call-graph={options.perf_call_graph or 'fp'}",
+        f"--freq={options.perf_freq or 10000}",
+        f"--clockid={options.perf_clockid or 'mono'}",
+        f"--output={perf_data_file}",
+        "--",
     ]
     cmd = perf_cmd + cmd
     log("LINUX PERF CMD: ", shlex.join(cmd))

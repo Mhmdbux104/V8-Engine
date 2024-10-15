@@ -81,17 +81,20 @@ See `perf record --help for more` informationn
 
 perf_options.add_option(
     "--freq",
-    default="max",
+    default="10000",
     help="Sampling frequency, either 'max' or a number in herz. "
-    "Might be reduced depending on the platform.")
+    "Might be reduced depending on the platform. "
+    "Default is 10000.")
+perf_options.add_option(
+    "--count", default=None, help="Event period to sample. Not set by default.")
 perf_options.add_option("--call-graph", default="fp", help="Defaults tp 'fp'")
+perf_options.add_option("--clockid", default="mono", help="Defaults to 'mono'")
 perf_options.add_option("--event", default=None, help="Not set by default.")
 perf_options.add_option(
     "--raw-samples",
     default=None,
     help="Collect raw samples. Not set by default")
-perf_options.add_option(
-    "--count", default=None, help="Event period to sample. Not set by default.")
+
 perf_options.add_option(
     "--no-inherit",
     action="store_true",
@@ -113,12 +116,25 @@ def main():
   try:
     # ==========================================================================
     (options, args) = parser.parse_args()
+    if options.freq and options.count:
+      parser.error("--freq and --count are mutually exclusive. "
+                   "See `perf record --help' for more details.")
 
     if len(args) == 0:
       parser.error("No d8 binary provided")
 
-    d8_bin = Path(args.pop(0)).absolute()
-    if not d8_bin.exists():
+    raw_perf_args = []
+    d8_bin = None
+    while args:
+      additional_arg = args.pop(0)
+      maybe_d8_bin = Path(additional_arg).absolute()
+      if maybe_d8_bin.exists():
+        d8_bin = maybe_d8_bin
+        break
+      else:
+        raw_perf_args.append(additional_arg)
+
+    if not d8_bin:
       parser.error(f"D8 '{d8_bin}' does not exist")
 
     if options.perf_data_dir is None:
@@ -190,8 +206,13 @@ def main():
     datetime_str = datetime.now().strftime("%Y-%m-%d_%H%M%S")
     perf_data_file = Path.cwd() / f"d8_{datetime_str}.perf.data"
     perf_cmd = [
-        "perf", "record", f"--call-graph={options.call_graph}",
-        f"--freq={options.freq}", "--clockid=mono", f"--output={perf_data_file}"
+        "perf",
+        "record",
+        f"--call-graph={options.call_graph}",
+        f"--freq={options.freq}",
+        f"--clockid={options.clockid}",
+        f"--output={perf_data_file}",
+        *raw_perf_args,
     ]
     if options.count:
       perf_cmd += [f"--count={options.count}"]
