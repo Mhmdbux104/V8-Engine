@@ -123,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "940adbf4_acd55cd7",
+        "filename": "src/api/api.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 6083,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-15T11:57:34Z",
+      "side": 1,
+      "message": "As discussed offline, filed https://crbug.com/373485796 to track this",
+      "parentUuid": "31e577ee_bfdd27a8",
+      "range": {
+        "startLine": 6083,
+        "startChar": 23,
+        "endLine": 6083,
+        "endChar": 35
+      },
+      "revId": "382757bf313097dbb4dc89c7fb20a692899b63d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1c715fa_b843f2a9",
