@@ -287,6 +287,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "213e44c7_52449845",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-15T16:40:59Z",
+      "side": 1,
+      "message": "Ah, right, yeah, it\u0027s likely that black allocation is off.",
+      "parentUuid": "2627a171_59ce2957",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "4f16034981c0cc3941f187dd51ea53c781bf813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d4807e2_1311d81a",
         "filename": "src/sandbox/external-pointer-table.cc",
         "patchSetId": 9

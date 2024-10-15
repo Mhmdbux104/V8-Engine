@@ -104,6 +104,30 @@
       },
       "revId": "f44d65ec32e20f20e630083908d687dfa805b068",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9b462c2c_2c3ce5d6",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-15T16:40:59Z",
+      "side": 1,
+      "message": "Fair, I think we should leave the call if we cannot trivially guarantee and see that they go hand in hand.",
+      "parentUuid": "32bc6394_ce614e9b",
+      "range": {
+        "startLine": 928,
+        "startChar": 0,
+        "endLine": 928,
+        "endChar": 77
+      },
+      "revId": "f44d65ec32e20f20e630083908d687dfa805b068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
