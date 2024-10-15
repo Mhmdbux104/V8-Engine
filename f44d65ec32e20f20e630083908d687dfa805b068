@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65d5c4d9_768cedee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-15T15:49:57Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "f44d65ec32e20f20e630083908d687dfa805b068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55e73a55_d6432cb3",
@@ -55,6 +72,30 @@
       "side": 1,
       "message": "Old space initialization requires write barriers because objects may be pretenured to the old generation.",
       "parentUuid": "55e73a55_d6432cb3",
+      "range": {
+        "startLine": 928,
+        "startChar": 0,
+        "endLine": 928,
+        "endChar": 77
+      },
+      "revId": "f44d65ec32e20f20e630083908d687dfa805b068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32bc6394_ce614e9b",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-15T15:49:57Z",
+      "side": 1,
+      "message": "Right, but in that case we\u0027d also allocate a marked EPT entry, no? Anyway, probably best to just leave this here?",
+      "parentUuid": "cac698aa_1e66975e",
       "range": {
         "startLine": 928,
         "startChar": 0,

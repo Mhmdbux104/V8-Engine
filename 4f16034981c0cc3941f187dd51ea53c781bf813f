@@ -263,6 +263,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2627a171_59ce2957",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-15T15:49:57Z",
+      "side": 1,
+      "message": "Isn\u0027t it likely that we take the branch? The branch condition is `!mark_as_alive` (i.e. black allocation is not active) and I think that\u0027s the common case?\nIt\u0027s a bit weird because the branch needs to _unmark_ the entry, as the marking bit is normally set as it\u0027s part of the tag. That\u0027s maybe something we can refactor as well...",
+      "parentUuid": "a010efd4_219d5d5f",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "4f16034981c0cc3941f187dd51ea53c781bf813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d4807e2_1311d81a",
         "filename": "src/sandbox/external-pointer-table.cc",
         "patchSetId": 9
@@ -369,6 +393,30 @@
       "side": 1,
       "message": "Not sure, wouldn\u0027t such a test also just allocate a bunch of objects with external pointers until things crash? I think having JS tests is more useful since those can be picked up by fuzzers and mutated further to possibly discover similar issues in the future. So their scope should be bigger.\nHowever, I\u0027m also not even sure this testcase is particularly useful since it should only take a fuzzer a few hours at most to generate a loop that does `new ArrayBuffer()`;\nI think what would actually provide the most value is adding a unit test to ensure --stress-compaction works correctly and compacts as soon as we have 2 segments with some free entries. I can look into creating such a test as a follow-up.",
       "parentUuid": "09ade8fa_6025033b",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "4f16034981c0cc3941f187dd51ea53c781bf813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3287e521_86cc1d50",
+        "filename": "test/mjsunit/regress/regress-372524119.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-15T15:49:57Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b43a1af7_1f0f5a35",
       "range": {
         "startLine": 7,
         "startChar": 0,
