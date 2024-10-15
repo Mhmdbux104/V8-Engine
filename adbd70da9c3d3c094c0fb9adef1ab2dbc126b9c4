@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a181a3f_8012c7d1",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-15T11:35:58Z",
+      "side": 1,
+      "message": "I\u0027m changing this to `std::array`, here and elsewhere.\n\nPassing a `span`, however, requires many changes in `Execution::New` and related methods. It will be left for a subsequent CL.",
+      "parentUuid": "42e26080_c4a94708",
+      "range": {
+        "startLine": 240,
+        "startChar": 4,
+        "endLine": 240,
+        "endChar": 10
+      },
+      "revId": "adbd70da9c3d3c094c0fb9adef1ab2dbc126b9c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cf6e634_c0ae9638",
@@ -60,6 +84,47 @@
         "endLine": 846,
         "endChar": 18
       },
+      "revId": "adbd70da9c3d3c094c0fb9adef1ab2dbc126b9c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95d41514_3b6cf6bc",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 846,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-15T11:35:58Z",
+      "side": 1,
+      "message": "My interpretation is that `v8::MemorySpan` is defined as part of the API and used mostly outside V8, whereas `base::Vector` is used inside V8. Both will become `std::span` soon, I hope, so probably it\u0027s not worth the effort changing them.",
+      "parentUuid": "8cf6e634_c0ae9638",
+      "range": {
+        "startLine": 846,
+        "startChar": 12,
+        "endLine": 846,
+        "endChar": 18
+      },
+      "revId": "adbd70da9c3d3c094c0fb9adef1ab2dbc126b9c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37155386_0096f3f7",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 595,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-15T11:35:58Z",
+      "side": 1,
+      "message": "I\u0027m changing this to `base::Vector\u003cconst DirectHandle\u003cObject\u003e\u003e` as well.",
       "revId": "adbd70da9c3d3c094c0fb9adef1ab2dbc126b9c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
