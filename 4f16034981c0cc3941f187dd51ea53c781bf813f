@@ -3,6 +3,121 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6f0a7905_bce3ec1c",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 184,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-15T07:06:45Z",
+      "side": 1,
+      "message": "Can we add a `SLOW_DCHECK()` here, similar to the other barriers. At the very least we can check that `host` is in the young generation. I guess there\u0027s nothing to check for `slot`.\n\n(We are only allowed to omit WBs for the last allocated object and the verification check should be improved but we can do that separately for all of the WBs.)",
+      "range": {
+        "startLine": 184,
+        "startChar": 10,
+        "endLine": 184,
+        "endChar": 11
+      },
+      "revId": "4f16034981c0cc3941f187dd51ea53c781bf813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0098c7b3_bb03aa91",
+        "filename": "src/objects/js-array-buffer-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-15T07:06:45Z",
+      "side": 1,
+      "message": "Can we rework this block (and the same in `js-atomics-synchronization-inl.h` to use something like `WriteExternalPointerField()` that automatically uses the write barrier. \n\nFor most parts we have the macros generating accessors that hide the barrier. Since that\u0027s not possible here, maybe we can rely on other bottlenecks.",
+      "range": {
+        "startLine": 121,
+        "startChar": 2,
+        "endLine": 121,
+        "endChar": 30
+      },
+      "revId": "4f16034981c0cc3941f187dd51ea53c781bf813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19bde2de_9d16dc8e",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 726,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-15T07:06:45Z",
+      "side": 1,
+      "message": "Do we expect these objects to be shared? I wonder if we should make this check stricter for now.",
+      "range": {
+        "startLine": 726,
+        "startChar": 23,
+        "endLine": 726,
+        "endChar": 39
+      },
+      "revId": "4f16034981c0cc3941f187dd51ea53c781bf813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55fc6d1e_d17858d1",
+        "filename": "src/sandbox/external-pointer-table-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-15T07:06:45Z",
+      "side": 1,
+      "message": "`V8_UNLIKELY()`",
+      "range": {
+        "startLine": 26,
+        "startChar": 7,
+        "endLine": 26,
+        "endChar": 20
+      },
+      "revId": "4f16034981c0cc3941f187dd51ea53c781bf813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d4807e2_1311d81a",
+        "filename": "src/sandbox/external-pointer-table.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-15T07:06:45Z",
+      "side": 1,
+      "message": "I guess this doesn\u0027t hold yet?",
+      "range": {
+        "startLine": 251,
+        "startChar": 7,
+        "endLine": 251,
+        "endChar": 12
+      },
+      "revId": "4f16034981c0cc3941f187dd51ea53c781bf813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09ade8fa_6025033b",
         "filename": "test/mjsunit/regress/regress-372524119.js",
         "patchSetId": 9
