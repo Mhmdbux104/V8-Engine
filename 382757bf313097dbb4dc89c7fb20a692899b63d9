@@ -101,6 +101,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "31e577ee_bfdd27a8",
+        "filename": "src/api/api.cc",
+        "patchSetId": 26
+      },
+      "lineNbr": 6083,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-15T09:18:02Z",
+      "side": 1,
+      "message": "Can we also add new public APIs and start deprecating the existing ones? \n\nDo we need a `CHECK()` in the old version and \"nothing\" in the new version?",
+      "parentUuid": "b4c43715_7b0691dc",
+      "range": {
+        "startLine": 6083,
+        "startChar": 23,
+        "endLine": 6083,
+        "endChar": 35
+      },
+      "revId": "382757bf313097dbb4dc89c7fb20a692899b63d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f1c715fa_b843f2a9",
         "filename": "src/json/json-stringifier.cc",
         "patchSetId": 26
