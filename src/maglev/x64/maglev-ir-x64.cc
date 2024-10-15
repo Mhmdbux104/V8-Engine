@@ -618,13 +618,13 @@ void Float64Modulus::GenerateCode(MaglevAssembler* masm,
 }
 
 void Float64Negate::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineSameAsFirst(this);
 }
 
 void Float64Negate::GenerateCode(MaglevAssembler* masm,
                                  const ProcessingState& state) {
-  DoubleRegister value = ToDoubleRegister(input());
+  DoubleRegister value = ToDoubleRegister(input_value());
   __ Negpd(value, value, kScratchRegister);
 }
 
@@ -636,7 +636,7 @@ void Float64Abs::GenerateCode(MaglevAssembler* masm,
 
 void Float64Round::GenerateCode(MaglevAssembler* masm,
                                 const ProcessingState& state) {
-  DoubleRegister in = ToDoubleRegister(input());
+  DoubleRegister in = ToDoubleRegister(input_value());
   DoubleRegister out = ToDoubleRegister(result());
 
   if (kind_ == Kind::kNearest) {
@@ -682,7 +682,7 @@ int Float64Ieee754Unary::MaxCallStackArgs() const {
   return MaglevAssembler::ArgumentStackSlotsForCFunctionCall(1);
 }
 void Float64Ieee754Unary::SetValueLocationConstraints() {
-  UseFixed(input(), xmm0);
+  UseFixed(input_value(), xmm0);
   DefineSameAsFirst(this);
 }
 void Float64Ieee754Unary::GenerateCode(MaglevAssembler* masm,
@@ -693,12 +693,12 @@ void Float64Ieee754Unary::GenerateCode(MaglevAssembler* masm,
 }
 
 void HoleyFloat64ToMaybeNanFloat64::SetValueLocationConstraints() {
-  UseRegister(input());
+  UseRegister(input_value());
   DefineSameAsFirst(this);
 }
 void HoleyFloat64ToMaybeNanFloat64::GenerateCode(MaglevAssembler* masm,
                                                  const ProcessingState& state) {
-  DoubleRegister value = ToDoubleRegister(input());
+  DoubleRegister value = ToDoubleRegister(input_value());
   // The hole value is a signalling NaN, so just silence it to get the float64
   // value.
   __ Xorpd(kScratchDoubleReg, kScratchDoubleReg);
