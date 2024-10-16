@@ -39,6 +39,30 @@
       },
       "revId": "e65db5ee7aca9d822f039f9ce89b2c4e176e1ead",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f25b6fc3_d4bffa1b",
+        "filename": "src/compiler/node-matchers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-16T16:32:45Z",
+      "side": 1,
+      "message": "`ValueMatcher\u003cT, ...\u003e` contains a field of type `T`.  `HeapObjectMatcher` is defined via `HeapObjectMatcherImpl` and inherits `ValueMatcher\u003cHandle\u003cHeapObject\u003e, ...`. It matches against heap objects, referenced by handles.\n\nHandle comparison is based on comparing handle locations; that\u0027s what `Handle\u003cT\u003e::address` does ([see here][1]).\n\nSo, this is related to the discussion about canonical handles which, as of now, need to be indirect. If they are not, `ValueMatcher` itself will not break but its use will break other invariants in the compiler.\n\nIt\u0027s ok to skip the changes in this file (at least for now), if you find this controversial.\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/node-matchers.h;drc\u003d6849bf6b37e96bd1c38a5f77f7deaa28b53779c4;l\u003d225",
+      "parentUuid": "085a7024_34bc9ae4",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "e65db5ee7aca9d822f039f9ce89b2c4e176e1ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
