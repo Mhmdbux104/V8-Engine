@@ -110,6 +110,30 @@
       },
       "revId": "664a1443e2da47f3d811756fc46e61cfd57660e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "134c54e3_9a38a9f0",
+        "filename": "src/heap/cppgc/prefinalizer-handler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-16T13:19:38Z",
+      "side": 1,
+      "message": "I think we really only want to check that the we run this code on the heap that is assigned to this thread. If ThreadLocker is used the assigned heap changes and we should allow that.\n\nIn Blink this is a nop. Other embedders need to ensure that their code works when switching threads. If they use ThreadLocker then they anwyways need to ensure that I think.\n\nWe used OS threads as for stand-alone Oilpan the conditions coincide.",
+      "parentUuid": "ff68c556_fce61742",
+      "range": {
+        "startLine": 93,
+        "startChar": 15,
+        "endLine": 93,
+        "endChar": 30
+      },
+      "revId": "664a1443e2da47f3d811756fc46e61cfd57660e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
