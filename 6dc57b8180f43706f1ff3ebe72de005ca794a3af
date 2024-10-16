@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "6dc57b8180f43706f1ff3ebe72de005ca794a3af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8861765_f13fe817",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390085
+      },
+      "writtenOn": "2024-10-16T18:03:10Z",
+      "side": 1,
+      "message": "I am not familiar with the implementation. Left an aside comment for the test.",
+      "revId": "6dc57b8180f43706f1ff3ebe72de005ca794a3af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07ea87e5_0a766808",
+        "filename": "test/mjsunit/regexp-unicode-sets.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1390085
+      },
+      "writtenOn": "2024-10-16T18:03:10Z",
+      "side": 1,
+      "message": "Aside: for the next line `assertFalse(/^\\P{Lowercase}/iv.test(\u0027A\u0027));`. I guess the desired test is `assertTrue(/[^\\P{Lowercase}]/iv.test(\u0027A\u0027))` or `assertFalse(/[^\\p{Lowercase}]/iv.test(\u0027A\u0027))`, right? Otherwise the `^` here just matches the line start, which is not very relevant here?",
+      "revId": "6dc57b8180f43706f1ff3ebe72de005ca794a3af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
