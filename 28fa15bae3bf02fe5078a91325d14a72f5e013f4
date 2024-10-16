@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "438a7774_1b81196b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2024-10-16T15:42:01Z",
+      "side": 1,
+      "message": "Informal review.\n\nThanks first: good to see a significant refactor that cleans up things a bit. And adding unit tests.\n\nI added a few minor nitpicks. Otherwise, main thing is that I would have preferred to have the patch in several steps, to avoid mixing adding the new feature (the unit tests) from the refactoring. It makes it a bit easier the reviews. But yes, just a personal preference.",
+      "revId": "28fa15bae3bf02fe5078a91325d14a72f5e013f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d20f63f_5243d1f6",
+        "filename": "src/diagnostics/etw-isolate-operations-win.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2024-10-16T15:42:01Z",
+      "side": 1,
+      "message": "From google coding style standards, I think we should add explicitely the required includes. In this case, optional and string.",
+      "revId": "28fa15bae3bf02fe5078a91325d14a72f5e013f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcbe809d_727ae914",
+        "filename": "src/diagnostics/etw-jit-metadata-win.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2024-10-16T15:42:01Z",
+      "side": 1,
+      "message": "As said before, I think we are missing the explicit includes for what is used in this .h. In Chromium (and I think it is the same case in V8), it is expected to avoid assuming indirect dependencies.",
+      "revId": "28fa15bae3bf02fe5078a91325d14a72f5e013f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
