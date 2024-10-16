@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1cbdc72_9c9773f6",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-16T10:52:55Z",
+      "side": 1,
+      "message": "`TypeIndexImmediate` is the same as `IndexImmediate` except for the type of this field.",
+      "range": {
+        "startLine": 553,
+        "startChar": 2,
+        "endLine": 553,
+        "endChar": 24
+      },
+      "revId": "087eb372d62645d85b87f74a0dcb36cc3c3c913c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8dd2dc59_4ebec24f",
+        "filename": "src/wasm/names-provider.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-16T10:52:55Z",
+      "side": 1,
+      "message": "This overload is still useful for places where we take an unboxed type index straight from a `WasmTypeInfo` or similar objects. We could refactor such code further if we care, but I\u0027m not sure it\u0027d be an improvement.",
+      "range": {
+        "startLine": 49,
+        "startChar": 7,
+        "endLine": 49,
+        "endChar": 60
+      },
+      "revId": "087eb372d62645d85b87f74a0dcb36cc3c3c913c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c180e3e_03fe41a0",
+        "filename": "test/cctest/wasm/test-gc.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-16T10:52:55Z",
+      "side": 1,
+      "message": "The only non-formatting change here is this wrapping into `ToByte(...)` of the occurrences of `type0` and `type1`.",
+      "range": {
+        "startLine": 700,
+        "startChar": 58,
+        "endLine": 700,
+        "endChar": 71
+      },
+      "revId": "087eb372d62645d85b87f74a0dcb36cc3c3c913c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eccc347b_5b263b5a",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 838,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-16T10:52:55Z",
+      "side": 1,
+      "message": "`clangd` recently started showing a warning when you use `push_back()` in a loop without presizing. OK, fine, let\u0027s make the tool happy.",
+      "range": {
+        "startLine": 838,
+        "startChar": 4,
+        "endLine": 838,
+        "endChar": 41
+      },
+      "revId": "087eb372d62645d85b87f74a0dcb36cc3c3c913c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

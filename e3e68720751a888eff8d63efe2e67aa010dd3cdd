@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bac0be0_ed00b0c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-16T10:52:55Z",
+      "side": 1,
+      "message": "Oof, it\u0027s big. But it\u0027s almost entirely the same few changes over and over again, so I hope it\u0027s manageable:\n- replacing `s/uint32_t/ModuleTypeIndex/`\n- constructing `ModuleTypeIndex{...}` where it enters the typed world\n- unpacking `type_index.index` where it unfortunately has to leave the typed world\n- switching from direct `module-\u003etypes[raw_int]` access to the `module-\u003etype(ModuleTypeIndex)` getter; and the same for canonical types\n\nPTAL: Clemens as overall reviewer, Matthias for src/compiler/. Note that I kept the Turbofan changes to a minimum, one could probably push the refactoring a few steps further there but I don\u0027t think that\u0027s worth our time at this point.",
+      "revId": "e3e68720751a888eff8d63efe2e67aa010dd3cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0854bd23_14d7fe0e",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-16T10:52:55Z",
+      "side": 1,
+      "message": "Oopsie. This relied on implicit bool-to-uint32 conversion before, and hence failed to test what it intended to test (i.e. the last parameter, `shared`, having its non-default `true` value).",
+      "range": {
+        "startLine": 150,
+        "startChar": 61,
+        "endLine": 150,
+        "endChar": 73
+      },
+      "revId": "e3e68720751a888eff8d63efe2e67aa010dd3cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

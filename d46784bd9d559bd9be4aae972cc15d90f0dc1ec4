@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80fef56b_72ee1b46",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2008,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-16T10:52:55Z",
+      "side": 0,
+      "message": "This was dead code.",
+      "range": {
+        "startLine": 2008,
+        "startChar": 7,
+        "endLine": 2008,
+        "endChar": 19
+      },
+      "revId": "d46784bd9d559bd9be4aae972cc15d90f0dc1ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9433554_ca41e8ae",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2016,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-16T10:52:55Z",
+      "side": 0,
+      "message": "This was redundant with `Validate(..., SigIndexImmediate\u0026)`.",
+      "range": {
+        "startLine": 2016,
+        "startChar": 7,
+        "endLine": 2016,
+        "endChar": 24
+      },
+      "revId": "d46784bd9d559bd9be4aae972cc15d90f0dc1ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09890886_dc84e5fe",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2461,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-16T10:52:55Z",
+      "side": 0,
+      "message": "This was a (rather benign) bug: the actual decoding logic for this instruction (line 5327) uses a `HeapTypeImmediate`, so this function should do that as well.",
+      "range": {
+        "startLine": 2461,
+        "startChar": 12,
+        "endLine": 2461,
+        "endChar": 26
+      },
+      "revId": "d46784bd9d559bd9be4aae972cc15d90f0dc1ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b399be8_ad281209",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1792,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-16T10:52:55Z",
+      "side": 0,
+      "message": "Oopsie. This only worked because all we need from `sig1` is that it is invalid, and there are many ways to get an invalid signature ID, such as using a function ID.\n\nPerhaps we should introduce a `struct FunctionIndex { uint32_t index; }` as well... 😊",
+      "range": {
+        "startLine": 1792,
+        "startChar": 25,
+        "endLine": 1792,
+        "endChar": 36
+      },
+      "revId": "d46784bd9d559bd9be4aae972cc15d90f0dc1ec4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
