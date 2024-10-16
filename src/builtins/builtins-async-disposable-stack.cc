@@ -236,9 +236,12 @@ BUILTIN(AsyncDisposableStackPrototypeDisposeAsync) {
   // 8. Perform ! Call(promiseCapability.[[Resolve]], undefined, « result
   // »).
   // 9. Return promiseCapability.[[Promise]].
-  MAYBE_RETURN(JSAsyncDisposableStack::NextDisposeAsyncIteration(
-                   isolate, async_disposable_stack, promise),
-               ReadOnlyRoots(isolate).exception());
+  if (JSAsyncDisposableStack::NextDisposeAsyncIteration(
+          isolate, async_disposable_stack, promise)
+          .IsNothing()) {
+    DCHECK(isolate->has_exception());
+    return ReadOnlyRoots(isolate).exception();
+  }
   return *promise;
 }
 
