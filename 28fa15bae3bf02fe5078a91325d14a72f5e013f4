@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a7316e4_267d5c19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-10-16T21:41:18Z",
+      "side": 1,
+      "message": "Sorry about moving and changing code at once.  I agree that makes things harder to review and was debating whether to push this change in its current form because of that.  I realize now I could have done git cl upload multiple times and then Gerrit would have let you see diffs from patchset to patchset.  I guess technically I could still do that now on top of this change or in a separate one.  It might create confusion though as I\u0027d either need to abandon this change or leave instructions to start diff\u0027ing from this one from patchset 5.  I\u0027m inclined to continue as is for now and follow this advice for future changes.  If anyone is finding it too difficult though I\u0027m willing to replay the change in parts as described above.",
+      "parentUuid": "438a7774_1b81196b",
+      "revId": "28fa15bae3bf02fe5078a91325d14a72f5e013f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d20f63f_5243d1f6",
