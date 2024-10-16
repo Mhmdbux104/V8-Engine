@@ -971,7 +971,7 @@ class Sweeper::SweeperImpl final {
 
     if (config.sweeping_type >= SweepingConfig::SweepingType::kIncremental) {
       ScheduleLowPriorityIncrementalSweeping();
-      ScheduleIncrementalSweeping(kDelayWhileLowPrioritySweepingMakesProgress);
+      // ScheduleIncrementalSweeping(kDelayWhileLowPrioritySweepingMakesProgress);
     }
     if (config.sweeping_type >=
         SweepingConfig::SweepingType::kIncrementalAndConcurrent) {
@@ -979,31 +979,7 @@ class Sweeper::SweeperImpl final {
     }
   }
 
-  void SweepForTask(v8::base::TimeDelta max_duration) {
-    // Before sweeping in a task, handle low priority sweeping cases. These are
-    // no-ops if low priority sweeping is not running.
-    if (low_priority_task_ran_) {
-      // Low priority task made progress. Reschedule with delay.
-      ScheduleIncrementalSweeping(kDelayWhileLowPrioritySweepingMakesProgress);
-      return;
-    }
-
-    // Low priority sweeping is not running or not being invoked on time.
-    switch (
-        SweepInForegroundTaskImpl(max_duration, StatsCollector::kSweepInTask)) {
-      case SweepResult::kFullyDone:
-        return;
-      case SweepResult::kInProgress:
-        ScheduleIncrementalSweeping();
-        return;
-      case SweepResult::kMainThreadDoneConcurrentInProgress:
-        // Throttle incremental sweeping while the concurrent Job is still
-        // making progress.
-        ScheduleIncrementalSweeping(kDelayWhileConcurrentSweepingMakesProgress);
-        return;
-    }
-    UNREACHABLE();
-  }
+  void SweepForTask(v8::base::TimeDelta max_duration) {}
 
   void SweepForLowPriorityTask(v8::base::TimeDelta max_duration) {
     low_priority_task_ran_ = true;
@@ -1346,7 +1322,7 @@ class Sweeper::SweeperImpl final {
       }
       switch (priority_) {
         case kForegroundRegularPriority:
-          sweeper_.SweepForTask(kMaxSweepDuration);
+          // sweeper_.SweepForTask(kMaxSweepDuration);
           return;
         case kForegroundLowPriority:
           sweeper_.SweepForLowPriorityTask(kMaxSweepDuration);
@@ -1413,20 +1389,7 @@ class Sweeper::SweeperImpl final {
   }
 
   void ScheduleIncrementalSweeping(
-      std::optional<v8::base::TimeDelta> delay = {}) {
-    DCHECK(platform_);
-    DCHECK_GE(config_.sweeping_type,
-              SweepingConfig::SweepingType::kIncremental);
-
-    if (!foreground_task_runner_) {
-      return;
-    }
-
-    low_priority_task_ran_ = false;
-    incremental_sweeper_handle_.CancelIfNonEmpty();
-    incremental_sweeper_handle_ = IncrementalSweepTask::Post(
-        *this, foreground_task_runner_, kForegroundRegularPriority, delay);
-  }
+      std::optional<v8::base::TimeDelta> delay = {}) {}
 
   void ScheduleLowPriorityIncrementalSweeping(
       std::optional<v8::base::TimeDelta> delay = {}) {
