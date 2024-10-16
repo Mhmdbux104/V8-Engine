@@ -134,6 +134,30 @@
       },
       "revId": "664a1443e2da47f3d811756fc46e61cfd57660e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e3c96a2_58c4af7d",
+        "filename": "src/heap/cppgc/prefinalizer-handler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-16T15:18:10Z",
+      "side": 1,
+      "message": "OK, then I\u0027m removing the redundant fields and adjusting the checks.",
+      "parentUuid": "134c54e3_9a38a9f0",
+      "range": {
+        "startLine": 93,
+        "startChar": 15,
+        "endLine": 93,
+        "endChar": 30
+      },
+      "revId": "664a1443e2da47f3d811756fc46e61cfd57660e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
