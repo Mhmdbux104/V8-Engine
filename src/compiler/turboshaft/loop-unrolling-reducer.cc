@@ -12,19 +12,31 @@
 
 namespace v8::internal::compiler::turboshaft {
 
+#define TRACE(x)                                                 \
+  do {                                                           \
+    if (V8_UNLIKELY(v8_flags.turboshaft_trace_loop_unrolling)) { \
+      StdoutStream() << x << std::endl;                          \
+    }                                                            \
+  } while (false)
+
 using CmpOp = StaticCanonicalForLoopMatcher::CmpOp;
 using BinOp = StaticCanonicalForLoopMatcher::BinOp;
 
 void LoopUnrollingAnalyzer::DetectUnrollableLoops() {
   for (const auto& [start, info] : loop_finder_.LoopHeaders()) {
+    TRACE("Analyzing loop at " << start->index());
     IterationCount iter_count = GetLoopIterationCount(info);
     loop_iteration_count_.insert({start, iter_count});
+    TRACE("> Loop starting at " << start->index()
+                                << " ==> iter_count=" << iter_count);
 
     if (ShouldFullyUnrollLoop(start) || ShouldPartiallyUnrollLoop(start)) {
+      TRACE("> This loop can be partially and/or fully unrolled");
       can_unroll_at_least_one_loop_ = true;
     }
 
     if (iter_count.IsSmallerThan(kMaxIterForStackCheckRemoval)) {
+      TRACE("> Stack check can be removed from this loop");
       stack_checks_to_remove_.insert(start->index().id());
     }
   }
@@ -43,6 +55,7 @@ IterationCount LoopUnrollingAnalyzer::GetLoopIterationCount(
   if (!branch) {
     // This looks like an infinite loop, or like something weird is used to
     // decide whether to loop or not.
+    TRACE("> First block doesn't end with a branch");
     return {};
   }
 
@@ -52,6 +65,7 @@ IterationCount LoopUnrollingAnalyzer::GetLoopIterationCount(
   const Block* if_true_header = loop_finder_.GetLoopHeader(branch->if_true);
   const Block* if_false_header = loop_finder_.GetLoopHeader(branch->if_false);
   if (if_true_header == if_false_header) {
+    TRACE("> First block doesn't branch out of the loop");
     return {};
   }
 
@@ -73,6 +87,7 @@ bool StaticCanonicalForLoopMatcher::MatchPhiCompareCst(
   if (const ComparisonOp* cmp = cond.TryCast<ComparisonOp>()) {
     *cmp_op = ComparisonKindToCmpOp(cmp->kind);
   } else {
+    TRACE(" > Condition is not a comparison");
     return false;
   }
 
@@ -91,6 +106,7 @@ bool StaticCanonicalForLoopMatcher::MatchPhiCompareCst(
       return true;
     }
   }
+  TRACE(" > No Phi on either side of the comparison");
   return false;
 }
 
@@ -163,6 +179,8 @@ StaticCanonicalForLoopMatcher::GetIterCountIfStaticCanonicalForLoop(
           // eg, for (i = 0; i < 42; i = i + 2)
           return CountIterations(cmp_cst, cmp_op, phi_cst, binop_cst, binop_op,
                                  binop_rep, loop_if_cond_is);
+        } else {
+          TRACE(" > Binop doesn't have a constant as 'other' input");
         }
       } else if (right == phi_idx) {
         // We have: phi(phi_cst, ... binop_op phi) cmp_op cmp_cst
@@ -173,9 +191,17 @@ StaticCanonicalForLoopMatcher::GetIterCountIfStaticCanonicalForLoop(
           // eg, for (i = 0; i < 42; i = 2 + i)
           return CountIterations(cmp_cst, cmp_op, phi_cst, binop_cst, binop_op,
                                  binop_rep, loop_if_cond_is);
+        } else {
+          TRACE(" > Binop doesn't have a constant as 'other' input");
         }
+      } else {
+        TRACE(" > Binop doesn't have loop Phi in its inputs");
       }
+    } else {
+      TRACE(" > Phi input is neither WordBinop nor CheckedOverflowBinop");
     }
+  } else {
+    TRACE(" > Phi doesn't have a constant as first input");
   }
 
   // The condition is not an operation that we support.
