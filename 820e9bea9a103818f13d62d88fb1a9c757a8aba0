@@ -97,6 +97,30 @@
       },
       "revId": "820e9bea9a103818f13d62d88fb1a9c757a8aba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49794933_b62e7bfe",
+        "filename": "src/heap/cppgc/heap-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-16T23:39:32Z",
+      "side": 1,
+      "message": "I\u0027ve only seen usages with either `DCHECK` or `CPPGC_DCHECK`.\nBecause the `DCHECK` macros were not available on the api, cppgc uses its own `CPPGC_DCHECK` macro for files under `include/cppgc`. This is equivalent to a regular `DCHECK` and should be fine to replace with a `DCHECK` if moved away from the api.",
+      "parentUuid": "d84b8dc5_59a22b73",
+      "range": {
+        "startLine": 209,
+        "startChar": 7,
+        "endLine": 209,
+        "endChar": 32
+      },
+      "revId": "820e9bea9a103818f13d62d88fb1a9c757a8aba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
