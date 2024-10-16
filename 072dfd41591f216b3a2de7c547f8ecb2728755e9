@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4282009f_5dd8cb88",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-10-16T19:37:32Z",
+      "side": 1,
+      "message": "We pass `delay\u003dkDelayWhileLowPrioritySweepingMakesProgress` as argument here.\nI realize now that `delay` isn\u0027t used in ScheduleLowPriorityIncrementalSweeping(), so maybe just remove it?\n\nI do think we should throttle low priority task when kMainThreadDoneConcurrentInProgress though, otherwise we end up busy looping and burning cpu if nothing else runs.",
+      "parentUuid": "7a115c67_f659c43c",
+      "range": {
+        "startLine": 1019,
+        "startChar": 8,
+        "endLine": 1020,
+        "endChar": 57
+      },
+      "revId": "072dfd41591f216b3a2de7c547f8ecb2728755e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4acfe5e8_7957e526",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 6
