@@ -281,4 +281,106 @@ transitioning javascript builtin IteratorPrototypeSetConstructor(
   // 2. Return undefined.
   return Undefined;
 }
+
+// https://tc39.es/proposal-explicit-resource-management/#sec-%iteratorprototype%-@@dispose
+transitioning javascript builtin IteratorPrototypeDispose(
+    js-implicit context: NativeContext, receiver: JSAny)(): JSAny {
+  // 1. Let O be the this value.
+  // 2. Let return be ? GetMethod(O, "return").
+  const returnMethod = GetProperty(receiver, kReturnString);
+
+  // 3. If return is not undefined, then
+  if (returnMethod != Undefined) {
+    // a. Perform ? Call(return, O, « »).
+    Call(context, returnMethod, receiver);
+  }
+
+  // 4. Return NormalCompletion(empty).
+  return Undefined;
+}
+
+extern macro AllocateRootFunctionWithContext(
+    constexpr intptr, FunctionContext, NativeContext): JSFunction;
+
+extern macro
+AsyncIteratorPrototypeAsyncDisposeResolveClosureSharedFunConstant():
+    SharedFunctionInfo;
+
+const kAsyncIteratorPrototypeAsyncDisposeResolveClosureSharedFun:
+    constexpr intptr
+    generates 'RootIndex::kAsyncIteratorPrototypeAsyncDisposeResolveClosureSharedFun'
+    ;
+
+type AsyncIteratorPrototypeAsyncDisposeResolveContext extends FunctionContext;
+extern enum AsyncIteratorPrototypeAsyncDisposeResolveContextSlot extends intptr
+    constexpr 'IteratorBuiltins::AsyncIteratorPrototypeAsyncDisposeResolveContextSlot'
+{ kAsyncIteratorPrototypeAsyncDisposeResolveContextLength }
+
+javascript builtin AsyncIteratorPrototypeAsyncDisposeResolveClosure(
+    js-implicit context: NativeContext, receiver: JSAny)(): JSAny {
+  return Undefined;
+}
+
+// https://tc39.es/proposal-explicit-resource-management/#sec-%asynciteratorprototype%-@@asyncdispose
+transitioning javascript builtin AsyncIteratorPrototypeAsyncDispose(
+    js-implicit context: Context, receiver: JSAny)(): JSAny {
+  // 1. Let O be the this value.
+  // 2. Let promiseCapability be ! NewPromiseCapability(%Promise%).
+  const capability = promise::NewJSPromise();
+  const funcs = promise::CreatePromiseResolvingFunctions(
+      capability, True, %RawDownCast<NativeContext>(context));
+  const resolve = funcs.resolve;
+  const reject = funcs.reject;
+
+  try {
+    // 3. Let return be GetMethod(O, "return").
+    // 4. IfAbruptRejectPromise(return, promiseCapability).
+    const returnMethod = GetProperty(receiver, kReturnString);
+
+    // 5. If return is undefined, then
+    if (returnMethod == Undefined) {
+      // a. Perform ! Call(promiseCapability.[[Resolve]], undefined, « undefined
+      // »).
+      Call(context, UnsafeCast<Callable>(resolve), Undefined, Undefined);
+    } else {
+      // 6. Else,
+      // a. Let result be Call(return, O, « undefined »).
+      // b. IfAbruptRejectPromise(result, promiseCapability).
+      const result = Call(context, returnMethod, receiver, Undefined);
+
+      // c. Let resultWrapper be Completion(PromiseResolve(%Promise%, result)).
+      // d. IfAbruptRejectPromise(resultWrapper, promiseCapability).
+      const resultWrapper =
+          promise::PromiseResolve(UnsafeCast<JSReceiver>(receiver), result);
+
+
+      // e. Let unwrap be a new Abstract Closure that performs the following
+      // steps when called: i. Return undefined.
+      // f. Let onFulfilled be CreateBuiltinFunction(unwrap, 1, "", « »).
+      const resolveContext =
+          %RawDownCast<AsyncIteratorPrototypeAsyncDisposeResolveContext>(
+              AllocateSyntheticFunctionContext(
+                  %RawDownCast<NativeContext>(context),
+                  AsyncIteratorPrototypeAsyncDisposeResolveContextSlot::
+                      kAsyncIteratorPrototypeAsyncDisposeResolveContextLength));
+      const onFulfilled = AllocateRootFunctionWithContext(
+          kAsyncIteratorPrototypeAsyncDisposeResolveClosureSharedFun,
+          resolveContext, %RawDownCast<NativeContext>(context));
+
+      // g. Perform PerformPromiseThen(resultWrapper, onFulfilled, undefined,
+      // promiseCapability).
+      promise::PerformPromiseThen(
+          UnsafeCast<JSPromise>(resultWrapper), onFulfilled,
+          UndefinedConstant(), capability);
+    }
+
+    // 7. Return promiseCapability.[[Promise]].
+    return capability;
+  } catch (e, _message) {
+    goto Reject(e);
+  } label Reject(e: JSAny) {
+    Call(context, UnsafeCast<JSAny>(reject), Undefined, e);
+    return capability;
+  }
+}
 }  // namespace iterator
