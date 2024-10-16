@@ -1685,6 +1685,9 @@ class MaglevGraphBuilder {
     if (v8_flags.maglev_cse) {
       known_node_aspects().increment_effect_epoch();
     }
+    //    if (is_loop_effect_tracking()) {
+    //      loop_effects_->any_write = true;
+    //    }
 
     // We only need to clear unstable node aspects on the current builder, not
     // the parent, since we'll anyway copy the known_node_aspects to the parent
@@ -1831,6 +1834,15 @@ class MaglevGraphBuilder {
     // stores within known_node_aspects. For this we could use a stack of
     // stores, which we push on split and pop on merge.
     unobserved_context_slot_stores_.clear();
+    int loop_header =
+        bytecode_analysis_.GetLoopOffsetFor(iterator_.current_offset());
+    if (loop_header > iterator_.current_offset()) {
+      const auto loop = bytecode_analysis_.GetLoopInfoFor(loop_header);
+      if (iterator_.current_offset() > loop.loop_start()) {
+        // current_block_->set_loop_header(
+        //     jump_targets_[loop.loop_start()].block_ptr());
+      }
+    }
 
     BasicBlock* block = current_block_;
     current_block_ = nullptr;

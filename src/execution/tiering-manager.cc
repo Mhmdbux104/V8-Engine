@@ -497,8 +497,10 @@ void TieringManager::NotifyICChanged(Tagged<FeedbackVector> vector) {
           new_invocation_count_before_stable =
               std::ceil(static_cast<float>(total_consumed_budget) / bytecodes);
         }
-        DCHECK_LT(v8_flags.invocation_count_for_early_optimization,
-                  FeedbackVector::kInvocationCountBeforeStableDeoptSentinel);
+        DCHECK_LT(
+            v8_flags.invocation_count_for_early_optimization,
+            FeedbackVector::kInvocationCountBeforeStableDeoptHoistedSentinel);
+
         if (new_invocation_count_before_stable >
             v8_flags.invocation_count_for_early_optimization) {
           shared->set_cached_tiering_decision(CachedTieringDecision::kNormal);
