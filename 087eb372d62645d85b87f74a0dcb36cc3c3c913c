@@ -91,6 +91,29 @@
       },
       "revId": "087eb372d62645d85b87f74a0dcb36cc3c3c913c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4215176_feb23597",
+        "filename": "tools/wasm/module-inspector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 841,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-16T12:06:08Z",
+      "side": 1,
+      "message": "Couldn\u0027t this be replaced with\n```suggestion\n    std::vector\u003cstd::pair\u003cuint32_t, uint32_t\u003e\u003e sig_uses_vector(uses.begin(), uses.end());\n```",
+      "range": {
+        "startLine": 837,
+        "startChar": 0,
+        "endLine": 841,
+        "endChar": 5
+      },
+      "revId": "087eb372d62645d85b87f74a0dcb36cc3c3c913c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
