@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ffa0fc_ae55b68d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-10-16T15:48:28Z",
+      "side": 1,
+      "message": "Thanks for the clarification and fix Patrick!",
+      "revId": "ef4f8a0173586ae7efe301beea378c4481c0cf28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
