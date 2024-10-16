@@ -355,21 +355,16 @@ void GCTracer::StopObservablePause(GarbageCollector collector,
     if (current_.type == Event::Type::INCREMENTAL_MARK_COMPACTOR) {
       RecordIncrementalMarkingSpeed(current_.incremental_marking_bytes,
                                     current_.incremental_marking_duration);
-      recorded_incremental_mark_compacts_.Push(
-          BytesAndDuration(current_.end_object_size, duration));
       for (int i = 0; i < Scope::NUMBER_OF_INCREMENTAL_SCOPES; i++) {
         current_.incremental_scopes[i] = incremental_scopes_[i];
         current_.scopes[i] = incremental_scopes_[i].duration;
         new (&incremental_scopes_[i]) IncrementalInfos;
       }
     } else {
-      recorded_mark_compacts_.Push(
-          BytesAndDuration(current_.end_object_size, duration));
       DCHECK_EQ(0u, current_.incremental_marking_bytes);
       DCHECK(current_.incremental_marking_duration.IsZero());
     }
     RecordGCSumCounters();
-    combined_mark_compact_speed_cache_ = 0.0;
     long_task_stats->gc_full_atomic_wall_clock_duration_us +=
         duration.InMicroseconds();
     RecordMutatorUtilization(current_.end_time,
@@ -1268,37 +1263,8 @@ double GCTracer::CompactionSpeedInBytesPerMillisecond() const {
   return BoundedAverageSpeed(recorded_compactions_);
 }
 
-double GCTracer::MarkCompactSpeedInBytesPerMillisecond() const {
-  return BoundedAverageSpeed(recorded_mark_compacts_);
-}
-
-double GCTracer::FinalIncrementalMarkCompactSpeedInBytesPerMillisecond() const {
-  return BoundedAverageSpeed(recorded_incremental_mark_compacts_);
-}
-
-double GCTracer::CombinedMarkCompactSpeedInBytesPerMillisecond() {
-  const double kMinimumMarkingSpeed = 0.5;
-  if (combined_mark_compact_speed_cache_ > 0)
-    return combined_mark_compact_speed_cache_;
-  // MarkCompact speed is more stable than incremental marking speed, because
-  // there might not be many incremental marking steps because of concurrent
-  // marking.
-  combined_mark_compact_speed_cache_ = MarkCompactSpeedInBytesPerMillisecond();
-  if (combined_mark_compact_speed_cache_ > 0)
-    return combined_mark_compact_speed_cache_;
-  double speed1 = IncrementalMarkingSpeedInBytesPerMillisecond();
-  double speed2 = FinalIncrementalMarkCompactSpeedInBytesPerMillisecond();
-  if (speed1 < kMinimumMarkingSpeed || speed2 < kMinimumMarkingSpeed) {
-    // No data for the incremental marking speed.
-    // Return the non-incremental mark-compact speed.
-    combined_mark_compact_speed_cache_ =
-        MarkCompactSpeedInBytesPerMillisecond();
-  } else {
-    // Combine the speed of incremental step and the speed of the final step.
-    // 1 / (1 / speed1 + 1 / speed2) = speed1 * speed2 / (speed1 + speed2).
-    combined_mark_compact_speed_cache_ = speed1 * speed2 / (speed1 + speed2);
-  }
-  return combined_mark_compact_speed_cache_;
+double GCTracer::OldGenerationSpeedInBytesPerMillisecond() const {
+  return BoundedAverageSpeed(recorded_major_totals_);
 }
 
 double GCTracer::CombineSpeedsInBytesPerMillisecond(double default_speed,
@@ -1444,6 +1410,9 @@ void GCTracer::RecordGCSumCounters() {
     marking_background_duration =
         background_scopes_[Scope::MC_BACKGROUND_MARKING];
   }
+
+  recorded_major_totals_.Push(
+      BytesAndDuration(current_.end_object_size, overall_duration));
 
   // Emit trace event counters.
   TRACE_EVENT_INSTANT2(

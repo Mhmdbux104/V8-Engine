@@ -373,18 +373,9 @@ class V8_EXPORT_PRIVATE GCTracer {
   // Returns 0 if not enough events have been recorded.
   double CompactionSpeedInBytesPerMillisecond() const;
 
-  // Compute the average mark-sweep speed in bytes/millisecond.
-  // Returns 0 if no events have been recorded.
-  double MarkCompactSpeedInBytesPerMillisecond() const;
-
-  // Compute the average incremental mark-sweep finalize speed in
-  // bytes/millisecond.
-  // Returns 0 if no events have been recorded.
-  double FinalIncrementalMarkCompactSpeedInBytesPerMillisecond() const;
-
-  // Compute the overall mark compact speed including incremental steps
-  // and the final mark-compact step.
-  double CombinedMarkCompactSpeedInBytesPerMillisecond();
+  // Compute the overall old generation mark compact speed including incremental
+  // steps and the final mark-compact step.
+  double OldGenerationSpeedInBytesPerMillisecond() const;
 
   // Allocation throughput in the new space in bytes/millisecond.
   // Returns 0 if no allocation events have been recorded.
@@ -553,8 +544,6 @@ class V8_EXPORT_PRIVATE GCTracer {
   size_t old_generation_allocation_counter_bytes_ = 0;
   size_t embedder_allocation_counter_bytes_ = 0;
 
-  double combined_mark_compact_speed_cache_ = 0.0;
-
   // Used for computing average mutator utilization.
   double average_mutator_duration_ = 0.0;
   double average_mark_compact_duration_ = 0.0;
@@ -566,8 +555,7 @@ class V8_EXPORT_PRIVATE GCTracer {
   base::TimeDelta total_duration_since_last_mark_compact_;
 
   BytesAndDurationBuffer recorded_compactions_;
-  BytesAndDurationBuffer recorded_incremental_mark_compacts_;
-  BytesAndDurationBuffer recorded_mark_compacts_;
+  BytesAndDurationBuffer recorded_major_totals_;
   BytesAndDurationBuffer recorded_embedder_marking_;
   BytesAndDurationBuffer recorded_new_generation_allocations_;
   BytesAndDurationBuffer recorded_old_generation_allocations_;
