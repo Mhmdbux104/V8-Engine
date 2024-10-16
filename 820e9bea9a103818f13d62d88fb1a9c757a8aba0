@@ -73,6 +73,30 @@
       },
       "revId": "820e9bea9a103818f13d62d88fb1a9c757a8aba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d84b8dc5_59a22b73",
+        "filename": "src/heap/cppgc/heap-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-16T16:40:50Z",
+      "side": 1,
+      "message": "This is used by other methods returning `bool`, namely `PersistentRegion::IsCreationThread` and `PreFinalizerHandler::CurrentThreadIsCreationThread`, so I would need to also change them as well. The former is not used with `DCHECK` but with `CPPGC_DCHECK` and with `CPPGC_CHECK`, so it\u0027s becoming rather complicated. I think it\u0027s better to keep the `bool` versions.",
+      "parentUuid": "72023c12_6eb7e2e9",
+      "range": {
+        "startLine": 209,
+        "startChar": 7,
+        "endLine": 209,
+        "endChar": 32
+      },
+      "revId": "820e9bea9a103818f13d62d88fb1a9c757a8aba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
