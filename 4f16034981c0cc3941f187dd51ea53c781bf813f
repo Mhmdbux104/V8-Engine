@@ -473,6 +473,30 @@
       },
       "revId": "4f16034981c0cc3941f187dd51ea53c781bf813f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da9258d1_48a8492b",
+        "filename": "test/mjsunit/regress/regress-372524119.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-16T09:46:28Z",
+      "side": 1,
+      "message": "Sorry for interrupting again.\nWe wouldn\u0027t have known that --stress-compaction doesn\u0027t work if we haven\u0027t spent the time to write a unittest. I think that\u0027s very valuable and a reason to also have a unittest. Hopefully the rest works as expected, but if something else is broken/missing we wouldn\u0027t know that by only having a mjsunit test.",
+      "parentUuid": "3287e521_86cc1d50",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "4f16034981c0cc3941f187dd51ea53c781bf813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
