@@ -497,6 +497,30 @@
       },
       "revId": "4f16034981c0cc3941f187dd51ea53c781bf813f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a094330_f59699b5",
+        "filename": "test/mjsunit/regress/regress-372524119.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-16T11:21:58Z",
+      "side": 1,
+      "message": "I strongly prefer a JS test here that also works with the fuzzer. \n\nA cctest will run stale and not actually improve the coverage in the long run.\n\nWe should make sure that `--stress-compaction` works though with a cctest.",
+      "parentUuid": "da9258d1_48a8492b",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "4f16034981c0cc3941f187dd51ea53c781bf813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
