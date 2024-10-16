@@ -20,6 +20,64 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4d157a44_f518a3a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-16T12:01:32Z",
+      "side": 1,
+      "message": "\u003e Note that I kept the Turbofan changes to a minimum, [...]\n\nThis is the way to go. The only reason for us to touch Turbofan again is bug fixes and there it only helps us for back-merging if the code didn\u0027t change much between revisions. 😊",
+      "parentUuid": "8bac0be0_ed00b0c0",
+      "revId": "e3e68720751a888eff8d63efe2e67aa010dd3cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0608e2d_61dc0849",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-16T12:01:32Z",
+      "side": 1,
+      "message": "LGTM for src/compiler + graph builders with a nit.",
+      "revId": "e3e68720751a888eff8d63efe2e67aa010dd3cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9811120_dd7d09dc",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4747,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-16T12:01:32Z",
+      "side": 1,
+      "message": "Nit: Redundant namespace (also below).",
+      "range": {
+        "startLine": 4747,
+        "startChar": 37,
+        "endLine": 4747,
+        "endChar": 43
+      },
+      "revId": "e3e68720751a888eff8d63efe2e67aa010dd3cdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0854bd23_14d7fe0e",
         "filename": "test/unittests/wasm/subtyping-unittest.cc",
         "patchSetId": 2
