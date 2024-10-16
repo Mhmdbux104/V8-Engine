@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba2effbd_0e16649c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-16T13:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d18e6152_b641c530",
+      "range": {
+        "startLine": 10,
+        "startChar": 39,
+        "endLine": 10,
+        "endChar": 42
+      },
+      "revId": "5fd4e3fb01107b4128ef6322f1737e65288c37ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cd3987f_e24d6c73",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-16T10:44:49Z",
       "side": 1,
       "message": "This is an amazing quality of life improvement, thanks a lot! 😊",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 65
+      },
+      "revId": "5fd4e3fb01107b4128ef6322f1737e65288c37ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5408a635_c431922f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-16T13:29:26Z",
+      "side": 1,
+      "message": "🎉",
+      "parentUuid": "9cd3987f_e24d6c73",
       "range": {
         "startLine": 13,
         "startChar": 2,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a7c066b_65efabc2",
+        "filename": "tools/profiling/linux-perf-chrome.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-16T13:29:26Z",
+      "side": 1,
+      "message": "yeah I think that will just work a bit nicer here 👍",
+      "parentUuid": "2270583f_d11bc266",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 12
+      },
+      "revId": "5fd4e3fb01107b4128ef6322f1737e65288c37ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d2785fe_420202f0",
@@ -100,6 +172,24 @@
       "writtenOn": "2024-10-16T10:44:49Z",
       "side": 1,
       "message": "Should the following lines (until 164) be merged into the previous else branch? It seems they are partially redundant/dead, e.g., if the `renderer_cmd_prefix` is set, we shouldn\u0027t create any directory, if it is not set, there already is code above.",
+      "revId": "5fd4e3fb01107b4128ef6322f1737e65288c37ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "582d1d03_482a2d6b",
+        "filename": "tools/profiling/linux-perf-chrome.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-16T13:29:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d2785fe_420202f0",
       "revId": "5fd4e3fb01107b4128ef6322f1737e65288c37ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
