@@ -1991,8 +1991,6 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   void SetRAILMode(RAILMode rail_mode);
 
-  RAILMode rail_mode() { return rail_mode_.load(); }
-
   void set_code_coverage_mode(debug::CoverageMode coverage_mode) {
     code_coverage_mode_.store(coverage_mode, std::memory_order_relaxed);
   }
