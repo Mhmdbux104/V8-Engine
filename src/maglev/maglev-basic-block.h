@@ -237,6 +237,21 @@ class BasicBlock {
   bool is_deferred() const { return deferred_; }
   void set_deferred(bool deferred) { deferred_ = deferred; }
 
+  BasicBlock* loop_header() {
+    UNREACHABLE();
+    // DCHECK(in_loop());
+    // if (is_loop()) return this;
+    // DCHECK(loop_header_->is_loop());
+    // return loop_header_;
+  }
+  bool in_loop() const {
+    UNREACHABLE();  // return is_loop() || !!loop_header_;
+  }
+  void set_loop_header(BasicBlock* block) {
+    UNREACHABLE();
+    //  loop_header_ = block;
+  }
+
  private:
   bool HasPhisOrRegisterMerges() const {
     if (!has_state()) {
@@ -296,6 +311,7 @@ class BasicBlock {
   // phi tagging nodes that come out of this basic block.
   MaybeSnapshot snapshot_;
   BasicBlock* real_jump_target_cache_ = nullptr;
+  //  BasicBlock* loop_header_ = nullptr;
   bool deferred_ = false;
 };
 
