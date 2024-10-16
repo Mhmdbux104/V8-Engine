@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ade8f9bf_8a6e1c1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-10-16T10:18:33Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "072dfd41591f216b3a2de7c547f8ecb2728755e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8d5323a_3fca1aea",
@@ -20,6 +37,67 @@
         "endLine": 1020,
         "endChar": 57
       },
+      "revId": "072dfd41591f216b3a2de7c547f8ecb2728755e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4acfe5e8_7957e526",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-10-16T10:18:33Z",
+      "side": 1,
+      "message": "nit: could you move it into a constant?",
+      "range": {
+        "startLine": 1346,
+        "startChar": 32,
+        "endLine": 1346,
+        "endChar": 72
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "7b15fc5e_00ec4f79",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/heap/cppgc/sweeper.cc",
+              "range": {
+                "startLine": 1346,
+                "startChar": 0,
+                "endLine": 1347,
+                "endChar": 0
+              },
+              "replacement": "          sweeper_.SweepForTask(kForegroundTaskDuration);\n"
+            },
+            {
+              "path": "src/heap/cppgc/sweeper.cc",
+              "range": {
+                "startLine": 1349,
+                "startChar": 0,
+                "endLine": 1351,
+                "endChar": 0
+              },
+              "replacement": "          sweeper_.SweepForLowPriorityTask(kForegroundTaskDuration);\n"
+            },
+            {
+              "path": "src/heap/cppgc/sweeper.cc",
+              "range": {
+                "startLine": 1382,
+                "startChar": 0,
+                "endLine": 1382,
+                "endChar": 0
+              },
+              "replacement": "  static constexpr auto kForegroundTaskDuration \u003d\n      v8::base::TimeDelta::FromMilliseconds(5);\n\n"
+            }
+          ]
+        }
+      ],
       "revId": "072dfd41591f216b3a2de7c547f8ecb2728755e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
