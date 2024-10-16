@@ -22,6 +22,30 @@
       },
       "revId": "3b3de10eaf9b3930e392a8c88799d705b3b9a99f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62fe871a_88a50b54",
+        "filename": "src/diagnostics/etw-jit-win.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-10-16T15:10:41Z",
+      "side": 0,
+      "message": "There was no problem with your original implementation doing this, but now that we\u0027ve added support for capturing state, the request to do so will always follow a call that previously enabled the session which would make that flag true.  If we want to reemit state on demand, we need to be able to continue to the code that will request another interrupt of the isolate with the kJitCodeEventEnumExisting flag set.",
+      "parentUuid": "581fa4d5_f5b93afc",
+      "range": {
+        "startLine": 431,
+        "startChar": 2,
+        "endLine": 431,
+        "endChar": 29
+      },
+      "revId": "3b3de10eaf9b3930e392a8c88799d705b3b9a99f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

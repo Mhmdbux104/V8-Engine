@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "61762b8b_977c20c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-10-16T15:10:41Z",
+      "side": 1,
+      "message": "Answering two questions posed by Paolo.  Thanks for taking a look, Paolo.",
+      "revId": "fce692307e6e795ffea2d7050e58a715602964dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fda401f2_d306f947",
@@ -48,6 +65,30 @@
       "writtenOn": "2024-10-16T13:10:10Z",
       "side": 1,
       "message": "Why `virtual`? Could these methods be all static?",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "revId": "fce692307e6e795ffea2d7050e58a715602964dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c957e400_33f82984",
+        "filename": "src/diagnostics/etw-isolate-operations-win.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-10-16T15:10:41Z",
+      "side": 1,
+      "message": "There is an alternative, but it would have required more changes to the code that templatized the methods that called into the Isolate (or whatever dependencies we wanted to mock away).  See the section on mocking non-virtual methods in the [GMock cookbook](https://github.com/google/googletest/blob/main/docs/gmock_cook_book.md) for the details.  My lay explanation is you need to have an indirect call in the code if you a) want to use the objects we previously compiled for other non-test targets in the v8_unittests (which we are doing) and b) want to redirect it to a mock implementation.",
+      "parentUuid": "fda401f2_d306f947",
       "range": {
         "startLine": 21,
         "startChar": 2,
