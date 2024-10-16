@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c3f88a_ba74eb88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-10-16T15:17:44Z",
+      "side": 1,
+      "message": "Adding Michael to review the v8.gni file.  When adding the new unit test files to the build and attempting to guard them with the same build flags used on the types they are testing, I needed to move the definition of the flags to a place that could be included from both BUILD.gn files.  I first attempted to replicate the flag in the gn file applicable to the unit test, but the build system insisted I place it in a common include instead.",
+      "revId": "fce692307e6e795ffea2d7050e58a715602964dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fda401f2_d306f947",
