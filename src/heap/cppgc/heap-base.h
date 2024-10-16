@@ -206,7 +206,9 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
     stats_collector_->SetMetricRecorder(std::move(histogram_recorder));
   }
 
-  int GetCreationThreadId() const { return creation_thread_id_; }
+  bool CurrentThreadIsHeapThread() const {
+    return IsCurrentThread(creation_thread_id_);
+  }
 
   MarkingType marking_support() const { return marking_support_; }
   SweepingType sweeping_support() const { return sweeping_support_; }
@@ -262,6 +264,8 @@ class V8_EXPORT_PRIVATE HeapBase : public cppgc::HeapHandle {
   }
 
   using HeapHandle::is_incremental_marking_in_progress;
+
+  virtual bool IsCurrentThread(int thread_id) const;
 
  protected:
   static std::unique_ptr<PageBackend> InitializePageBackend(

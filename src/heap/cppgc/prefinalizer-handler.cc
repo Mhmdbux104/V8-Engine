@@ -90,7 +90,7 @@ void PreFinalizerHandler::InvokePreFinalizers() {
 
 bool PreFinalizerHandler::CurrentThreadIsCreationThread() {
 #ifdef DEBUG
-  return creation_thread_id_ == v8::base::OS::GetCurrentThreadId();
+  return heap_.IsCurrentThread(creation_thread_id_);
 #else
   return true;
 #endif

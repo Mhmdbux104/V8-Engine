@@ -18,6 +18,7 @@ namespace internal {
 
 class CrossThreadPersistentRegion;
 class FatalOutOfMemoryHandler;
+class HeapBase;
 class RootVisitor;
 
 // PersistentNode represents a variant of two states:
@@ -136,7 +137,7 @@ class V8_EXPORT PersistentRegionBase {
 // freeing happens only on the thread that created the region.
 class V8_EXPORT PersistentRegion final : public PersistentRegionBase {
  public:
-  explicit PersistentRegion(const FatalOutOfMemoryHandler&);
+  explicit PersistentRegion(const HeapBase&, const FatalOutOfMemoryHandler&);
   // Clears Persistent fields to avoid stale pointers after heap teardown.
   ~PersistentRegion() = default;
 
@@ -162,6 +163,7 @@ class V8_EXPORT PersistentRegion final : public PersistentRegionBase {
   bool IsCreationThread();
 
   int creation_thread_id_;
+  const HeapBase& heap_;
 };
 
 // CrossThreadPersistent uses PersistentRegionBase but protects it using this
