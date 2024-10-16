@@ -1093,17 +1093,23 @@ FrameDescription* Deoptimizer::DoComputeWasmLiftoffFrame(
         }
         break;
       case wasm::LiftoffVarState::kStack:
+#ifdef V8_TARGET_BIG_ENDIAN
+#define STACK_BIAS 4
+#else
+#define STACK_BIAS 0
+#endif
         switch (liftoff_iter->kind()) {
           case wasm::ValueKind::kI32:
             CHECK(value.kind() == TranslatedValue::Kind::kInt32 ||
                   value.kind() == TranslatedValue::Kind::kUint32);
             output_frame->SetLiftoffFrameSlot32(
-                base_offset - liftoff_iter->offset(), value.int32_value_);
+                base_offset - liftoff_iter->offset() + STACK_BIAS,
+                value.int32_value_);
             break;
           case wasm::ValueKind::kF32:
             CHECK_EQ(value.kind(), TranslatedValue::Kind::kFloat);
             output_frame->SetLiftoffFrameSlot32(
-                base_offset - liftoff_iter->offset(),
+                base_offset - liftoff_iter->offset() + STACK_BIAS,
                 value.float_value().get_bits());
             break;
           case wasm::ValueKind::kI64:
