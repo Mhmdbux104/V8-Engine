@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a115c67_f659c43c",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-16T18:36:54Z",
+      "side": 1,
+      "message": "Low priority is scheduled immediately whereas regular tasks is delaye with a time. I don\u0027t think they should ever sync up.",
+      "parentUuid": "e8d5323a_3fca1aea",
+      "range": {
+        "startLine": 1019,
+        "startChar": 8,
+        "endLine": 1020,
+        "endChar": 57
+      },
+      "revId": "072dfd41591f216b3a2de7c547f8ecb2728755e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "4acfe5e8_7957e526",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 6
@@ -98,6 +122,30 @@
           ]
         }
       ],
+      "revId": "072dfd41591f216b3a2de7c547f8ecb2728755e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb2be111_d9402208",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1346,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-16T18:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4acfe5e8_7957e526",
+      "range": {
+        "startLine": 1346,
+        "startChar": 32,
+        "endLine": 1346,
+        "endChar": 72
+      },
       "revId": "072dfd41591f216b3a2de7c547f8ecb2728755e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -169,6 +217,30 @@
           ]
         }
       ],
+      "revId": "072dfd41591f216b3a2de7c547f8ecb2728755e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1286f8f_87de609d",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1513,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-16T18:36:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "26c58662_bab50dab",
+      "range": {
+        "startLine": 1508,
+        "startChar": 2,
+        "endLine": 1513,
+        "endChar": 44
+      },
       "revId": "072dfd41591f216b3a2de7c547f8ecb2728755e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
