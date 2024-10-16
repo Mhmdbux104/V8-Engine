@@ -113,6 +113,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "585685c7_c16a82eb",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1020,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-10-16T20:08:19Z",
+      "side": 1,
+      "message": "True, I guess if the phase is different then we\u0027re fine, and probability of phase syncing is low (I think)?",
+      "parentUuid": "90ecd0c6_dff48811",
+      "range": {
+        "startLine": 1019,
+        "startChar": 8,
+        "endLine": 1020,
+        "endChar": 57
+      },
+      "revId": "072dfd41591f216b3a2de7c547f8ecb2728755e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4acfe5e8_7957e526",

@@ -16,6 +16,23 @@
       "message": "I have to check S3 now as somewhere in addressing the comments a performance issue slipped in.",
       "revId": "7f408ae9063a2245779d03062a7882fa1919f1c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de3da26e_4ae43f54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-10-16T20:08:19Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "7f408ae9063a2245779d03062a7882fa1919f1c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
