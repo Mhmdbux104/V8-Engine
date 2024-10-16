@@ -16,6 +16,52 @@
       "message": "lgtm",
       "revId": "664a1443e2da47f3d811756fc46e61cfd57660e4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eecb4c10_e6d7d008",
+        "filename": "src/heap/cppgc/pointer-policies.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-16T11:36:47Z",
+      "side": 1,
+      "message": "Don\u0027t we actually want to check `CurrentThreadIsHeapThread()`?\n\nIf so, the current vs \"heap owning thread\" tracking can be solely encapsulated in `HeapBase`.",
+      "range": {
+        "startLine": 64,
+        "startChar": 16,
+        "endLine": 64,
+        "endChar": 31
+      },
+      "revId": "664a1443e2da47f3d811756fc46e61cfd57660e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5a7c634_68e5a5f6",
+        "filename": "src/heap/cppgc/prefinalizer-handler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-16T11:36:47Z",
+      "side": 1,
+      "message": "This could also be `CurrentThreadIsHeapThread()`, right?\n\nWe would not track the creation id but jut make sure that the thread that is assigned to `HeapBase` is the currently running thread.",
+      "range": {
+        "startLine": 93,
+        "startChar": 15,
+        "endLine": 93,
+        "endChar": 30
+      },
+      "revId": "664a1443e2da47f3d811756fc46e61cfd57660e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
