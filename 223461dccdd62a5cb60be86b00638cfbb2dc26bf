@@ -16,6 +16,24 @@
       "message": "Patrick could you double-check, could shortcutting result in any other string types?",
       "revId": "223461dccdd62a5cb60be86b00638cfbb2dc26bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efea660d_854cdcd9",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1394,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-16T08:24:35Z",
+      "side": 1,
+      "message": "I think this comment is wrong. I don\u0027t think this has anything to do with GC. Shortcutting during GC can turn a `ThinString` into an `InternalizedString` or a `ConsString` into a `SequentialString`.\n\nWhat\u0027s happening here is that the string just get\u0027s internalized (by using it as a property key in the regression test).\n\nCan you please update the comment (and commit message)?",
+      "parentUuid": "3581a850_8d758da0",
+      "revId": "223461dccdd62a5cb60be86b00638cfbb2dc26bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
