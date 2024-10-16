@@ -39,6 +39,30 @@
       },
       "revId": "399dfe00e24a1fe8a8408bff665cfa843c0ef602",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "228bbd35_4610140c",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1345,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-16T12:58:48Z",
+      "side": 1,
+      "message": "Discussed offline: the gc part refers to an internalization-\u003eshortcutting transitive shape change.",
+      "parentUuid": "500828e5_dad0db32",
+      "range": {
+        "startLine": 1345,
+        "startChar": 20,
+        "endLine": 1345,
+        "endChar": 54
+      },
+      "revId": "399dfe00e24a1fe8a8408bff665cfa843c0ef602",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
