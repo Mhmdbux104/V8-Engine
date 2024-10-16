@@ -128,6 +128,30 @@
       },
       "revId": "f44d65ec32e20f20e630083908d687dfa805b068",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45be1272_e40b8081",
+        "filename": "src/objects/objects-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 928,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-16T08:47:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9b462c2c_2c3ce5d6",
+      "range": {
+        "startLine": 928,
+        "startChar": 0,
+        "endLine": 928,
+        "endChar": 77
+      },
+      "revId": "f44d65ec32e20f20e630083908d687dfa805b068",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
