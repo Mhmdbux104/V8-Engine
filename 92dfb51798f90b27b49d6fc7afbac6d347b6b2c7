@@ -16,6 +16,24 @@
       "message": "Hi Yuri\n\nThis pr cause v8 ci failed, but i can\u0027t reproduce on my local machine.  Could you try to reproduce on your machine?",
       "revId": "92dfb51798f90b27b49d6fc7afbac6d347b6b2c7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e3dcf33_9a1d6d8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2024-10-16T06:33:01Z",
+      "side": 1,
+      "message": "Hi Lu Yahan,\nDo you mean `fuchsia-unittests` (https://ci.chromium.org/ui/p/v8/builders/try/v8_fuchsia_rel/b8734497862024709361/overview) or some other tests? Please advice any docs/guides to reproduce the failures locally.\nThanks.",
+      "parentUuid": "66881ab1_9102a61d",
+      "revId": "92dfb51798f90b27b49d6fc7afbac6d347b6b2c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
