@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1701b1b7_47c6ce02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-10-16T08:22:13Z",
+      "side": 1,
+      "message": "Here\u0027s another v8 ETW provider related change.  It builds upon this [previous change](https://chromium-review.googlesource.com/c/v8/v8/+/5918068) by adding capture state support for the URL filtered path through the code.  It also adds tests cases for controlling the v8 ETW provider.\n\nPaolo could you do a review?  Camillo, I will also need your review and approval as the code owner.\n\nThank you for the help!",
+      "revId": "fce692307e6e795ffea2d7050e58a715602964dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
