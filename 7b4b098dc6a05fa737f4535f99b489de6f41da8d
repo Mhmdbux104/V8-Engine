@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "47e6bb60_4b484072",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3508,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-16T16:36:44Z",
+      "side": 1,
+      "message": "Oh, right. Done!",
+      "parentUuid": "cef6e473_6c4a9955",
+      "range": {
+        "startLine": 3505,
+        "startChar": 2,
+        "endLine": 3508,
+        "endChar": 46
+      },
+      "revId": "7b4b098dc6a05fa737f4535f99b489de6f41da8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0ef1a92c_1fd47ae5",
         "filename": "test/mjsunit/regress/wasm/regress-644682.js",
         "patchSetId": 2
@@ -71,6 +95,30 @@
       "writtenOn": "2024-10-16T12:34:39Z",
       "side": 1,
       "message": "wat.\n\nTurns out almost everything in this function definition is bogus: the very first `kExprBlock` needs a type immediate, so the `kExprI32Const \u003d\u003d 0x41` is used for that, which is an invalid value type, so we stop decoding at that point. But since the test only requires that the module is invalid, it\u0027s fine I guess?\n\nWild guess: this made more sense, and triggered more interesting compiler paths, with some pre-release spec for the Wasm wire bytes format.",
+      "range": {
+        "startLine": 15,
+        "startChar": 40,
+        "endLine": 15,
+        "endChar": 47
+      },
+      "revId": "7b4b098dc6a05fa737f4535f99b489de6f41da8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af3ca41_301a3c2f",
+        "filename": "test/mjsunit/regress/wasm/regress-644682.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-16T16:36:44Z",
+      "side": 1,
+      "message": "Yeah, this is from 2016. Can probably be removed without losing any coverage. But we usually don\u0027t do that.",
+      "parentUuid": "0ef1a92c_1fd47ae5",
       "range": {
         "startLine": 15,
         "startChar": 40,
