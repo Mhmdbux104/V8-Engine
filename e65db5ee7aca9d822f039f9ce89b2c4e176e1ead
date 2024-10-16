@@ -80,6 +80,30 @@
       },
       "revId": "e65db5ee7aca9d822f039f9ce89b2c4e176e1ead",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b5f6715_30899956",
+        "filename": "src/compiler/node-matchers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-16T23:45:00Z",
+      "side": 1,
+      "message": "If `ValueMatcher` cannot work with direct handles, then this is fine.\nIf you added the `static_assert` just to document that it is currently never used with direct handles (which I assume is the case here), we need to add a comment explaining this, so that if the assert ever fails we know why it was there.\n\nRe canonical handles, didn\u0027t you conclude the with direct handles, canonical handles are not needed since you can just compare the handles?",
+      "parentUuid": "f25b6fc3_d4bffa1b",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "e65db5ee7aca9d822f039f9ce89b2c4e176e1ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
