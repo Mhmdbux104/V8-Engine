@@ -16,6 +16,23 @@
       "message": "WDYT?",
       "revId": "fd8f6b469cc062b6461a30d3476adf10a773ce12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bab15c4_99801bc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-16T14:55:19Z",
+      "side": 1,
+      "message": "+Omer in case you also want to take a look",
+      "revId": "fd8f6b469cc062b6461a30d3476adf10a773ce12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
