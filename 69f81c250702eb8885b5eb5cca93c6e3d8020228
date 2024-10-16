@@ -1,0 +1,158 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4348a9c2_ac222427",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-16T16:02:50Z",
+      "side": 1,
+      "message": "Phew, I am through! 🎉🎉🎉\n\nLGTM with a few comments.",
+      "revId": "69f81c250702eb8885b5eb5cca93c6e3d8020228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bf8b5eb_083b3cfc",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-16T16:02:50Z",
+      "side": 1,
+      "message": "This is a weird computation. Maybe valid because of the way we generate types?\nAnyway, unrelated to this refactoring.",
+      "range": {
+        "startLine": 1417,
+        "startChar": 0,
+        "endLine": 1418,
+        "endChar": 80
+      },
+      "revId": "69f81c250702eb8885b5eb5cca93c6e3d8020228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4639457_4cdb3eff",
+        "filename": "src/wasm/wasm-init-expr.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-16T16:02:50Z",
+      "side": 1,
+      "message": "Why not just `return RefNullConst(static_cast\u003cHeapType::Representation\u003e(type_index.index));`?",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "69f81c250702eb8885b5eb5cca93c6e3d8020228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b149ea1_c8e6ecd7",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-16T16:02:50Z",
+      "side": 1,
+      "message": "Huh, what are places where we emit type indexes as signed LEB?",
+      "revId": "69f81c250702eb8885b5eb5cca93c6e3d8020228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ffc91ec_9b0de3a2",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-16T16:02:50Z",
+      "side": 1,
+      "message": "We should replace `-1` by `CanonicalTypeIndex::Invalid()`.",
+      "revId": "69f81c250702eb8885b5eb5cca93c6e3d8020228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dadf4f70_d7e2e234",
+        "filename": "test/common/wasm/wasm-macro-gen.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-16T16:02:50Z",
+      "side": 1,
+      "message": "Can we add DCHECKs that the values are within `uint8_t` range? Or (if they fail) add a TODO?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 1
+      },
+      "revId": "69f81c250702eb8885b5eb5cca93c6e3d8020228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09958660_e74c96e4",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-16T16:02:50Z",
+      "side": 1,
+      "message": "Did you add this before you added `ToByte`? As it\u0027s just 5 more characters and it\u0027s a lot clearer what it means, I would prefer using `ToByte` instead.",
+      "revId": "69f81c250702eb8885b5eb5cca93c6e3d8020228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f503c4da_02d253eb",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3621,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-16T16:02:50Z",
+      "side": 1,
+      "message": "Is this a typo? Should it be `RefNull`? If so, why didn\u0027t it fail?",
+      "revId": "69f81c250702eb8885b5eb5cca93c6e3d8020228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
