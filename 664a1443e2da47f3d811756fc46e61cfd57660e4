@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "524213ea_93e4314a",
+        "filename": "src/heap/cppgc/pointer-policies.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 64,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-16T13:04:36Z",
+      "side": 1,
+      "message": "Right. I\u0027m removing `HeapBase::GetCreationThreadId` and introducing `HeapBase::CurrentThreadIsHeapThread`.",
+      "parentUuid": "eecb4c10_e6d7d008",
+      "range": {
+        "startLine": 64,
+        "startChar": 16,
+        "endLine": 64,
+        "endChar": 31
+      },
+      "revId": "664a1443e2da47f3d811756fc46e61cfd57660e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c5a7c634_68e5a5f6",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-16T11:36:47Z",
       "side": 1,
       "message": "This could also be `CurrentThreadIsHeapThread()`, right?\n\nWe would not track the creation id but jut make sure that the thread that is assigned to `HeapBase` is the currently running thread.",
+      "range": {
+        "startLine": 93,
+        "startChar": 15,
+        "endLine": 93,
+        "endChar": 30
+      },
+      "revId": "664a1443e2da47f3d811756fc46e61cfd57660e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff68c556_fce61742",
+        "filename": "src/heap/cppgc/prefinalizer-handler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-16T13:04:36Z",
+      "side": 1,
+      "message": "Both here and in line 124 of `src/heap/cppgc/persistent-node.cc`, I used `HeapBase::IsCurrentThread` to check that the \"creation thread\" is the current one. In both cases, \"creation\" does not refer to the creation of the heap, but to the creation of the `PersistentRegion` (there) and the `PreFinalizerHandler` (here). In both cases, the ID of the creation thread is stored in the respective objects.\n\nIf we are certain that any of these thread IDs will necessarily coincide with that of the thread that created the heap, then as further simplification can be done in `PersistentRegion` and in `PreFinalizerHandler` as you suggest, where `creation_thread_id_` will not be necessary anymore. Otherwise, your suggestion will change the semantics of the current check. Do we want to do that?",
+      "parentUuid": "c5a7c634_68e5a5f6",
       "range": {
         "startLine": 93,
         "startChar": 15,
