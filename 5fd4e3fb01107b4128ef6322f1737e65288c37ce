@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d18e6152_b641c530",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-16T10:44:49Z",
+      "side": 1,
+      "message": "typo: `very high max`",
+      "range": {
+        "startLine": 10,
+        "startChar": 39,
+        "endLine": 10,
+        "endChar": 42
+      },
+      "revId": "5fd4e3fb01107b4128ef6322f1737e65288c37ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9cd3987f_e24d6c73",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-16T10:44:49Z",
+      "side": 1,
+      "message": "This is an amazing quality of life improvement, thanks a lot! 😊",
+      "range": {
+        "startLine": 13,
+        "startChar": 2,
+        "endLine": 13,
+        "endChar": 65
+      },
+      "revId": "5fd4e3fb01107b4128ef6322f1737e65288c37ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cb70353_983d505f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-16T10:44:49Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "5fd4e3fb01107b4128ef6322f1737e65288c37ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2270583f_d11bc266",
+        "filename": "tools/profiling/linux-perf-chrome.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-16T10:44:49Z",
+      "side": 1,
+      "message": "Optional bikeshedding: For consistency with `linux-perf-d8.py`, could we do without the `--perf` prefix, i.e., just `--freq\u003d10000`? (That would also be what I would try intuitively first.) And if yes, the same applies to `--count`, `--call-graph`, `--clockid`.",
+      "range": {
+        "startLine": 52,
+        "startChar": 7,
+        "endLine": 52,
+        "endChar": 12
+      },
+      "revId": "5fd4e3fb01107b4128ef6322f1737e65288c37ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d2785fe_420202f0",
+        "filename": "tools/profiling/linux-perf-chrome.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-16T10:44:49Z",
+      "side": 1,
+      "message": "Should the following lines (until 164) be merged into the previous else branch? It seems they are partially redundant/dead, e.g., if the `renderer_cmd_prefix` is set, we shouldn\u0027t create any directory, if it is not set, there already is code above.",
+      "revId": "5fd4e3fb01107b4128ef6322f1737e65288c37ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
