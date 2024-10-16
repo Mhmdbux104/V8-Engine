@@ -54,9 +54,8 @@ enum class ProcessResult {
                // called on the node.
   kRemove,     // Remove the current node from the graph (and do not call the
                // following processors).
-  kHoist,      // Hoist the current instruction to the parent basic block
-               // and reset the current instruction to the beginning of the
-               // block. Parent block must be dominating.
+  kHoist,      // Hoist the current instruction out of the current innermost
+               // loop. The loop must have a single dominator entry block.
   kAbort,      // Stop processing now, do not process subsequent nodes/blocks.
                // Should not be used when processing Constants.
   kSkipBlock,  // Stop processing this block and skip the remaining nodes (no
@@ -175,15 +174,13 @@ class GraphProcessor {
             node_it_ = block->nodes().RemoveAt(node_it_);
             break;
           case ProcessResult::kHoist: {
-            DCHECK(block->predecessor_count() == 1 ||
-                   (block->predecessor_count() == 2 && block->is_loop()));
-            BasicBlock* target = block->predecessor_at(0);
+            BasicBlock* loop = block->loop_header();
+            BasicBlock* target = loop->predecessor_at(0);
             DCHECK(target->successors().size() == 1);
             Node* cur = *node_it_;
             cur->set_owner(target);
-            block->nodes().RemoveAt(node_it_);
+            node_it_ = block->nodes().RemoveAt(node_it_);
             target->nodes().Add(cur);
-            node_it_ = block->nodes().begin();
             break;
           }
           case ProcessResult::kAbort:
@@ -282,6 +279,9 @@ class NodeMultiProcessor<Processor, Processors...>
 
   template <typename Node>
   ProcessResult Process(Node* node, const ProcessingState& state) {
+    if (skip_block_) {
+      return Base::Process(node, state);
+    }
     auto res = processor_.Process(node, state);
     switch (res) {
       [[likely]] case ProcessResult::kContinue:
@@ -290,10 +290,10 @@ class NodeMultiProcessor<Processor, Processors...>
       case ProcessResult::kRemove:
         return res;
       case ProcessResult::kHoist:
+        return res;
       case ProcessResult::kSkipBlock:
-        // TODO(olivf): How to combine these with multiple processors depends on
-        // the needs of the actual processors. Implement once needed.
-        UNREACHABLE();
+        skip_block_ = true;
+        return Base::Process(node, state);
     }
   }
   void PreProcessGraph(Graph* graph) {
@@ -306,14 +306,14 @@ class NodeMultiProcessor<Processor, Processors...>
     processor_.PostProcessGraph(graph);
   }
   BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    skip_block_ = false;
     BlockProcessResult res = processor_.PreProcessBasicBlock(block);
     switch (res) {
+      case BlockProcessResult::kSkip:
+        skip_block_ = true;
+        [[fallthrough]];
       [[likely]] case BlockProcessResult::kContinue:
         return Base::PreProcessBasicBlock(block);
-      case BlockProcessResult::kSkip:
-        // TODO(olivf): How to combine this with multiple processors depends on
-        // the needs of the actual processors. Implement once needed.
-        UNREACHABLE();
     }
   }
   void PostPhiProcessing() {
@@ -322,6 +322,7 @@ class NodeMultiProcessor<Processor, Processors...>
   }
 
  private:
+  bool skip_block_ = false;
   Processor processor_;
 };
 
