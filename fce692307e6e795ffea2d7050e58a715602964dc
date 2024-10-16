@@ -16,6 +16,46 @@
       "message": "Here\u0027s another v8 ETW provider related change.  It builds upon this [previous change](https://chromium-review.googlesource.com/c/v8/v8/+/5918068) by adding capture state support for the URL filtered path through the code.  It also adds tests cases for controlling the v8 ETW provider.\n\nPaolo could you do a review?  Camillo, I will also need your review and approval as the code owner.\n\nThank you for the help!",
       "revId": "fce692307e6e795ffea2d7050e58a715602964dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eea12975_b13b8864",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-10-16T13:10:10Z",
+      "side": 1,
+      "message": "Looks good to me!",
+      "revId": "fce692307e6e795ffea2d7050e58a715602964dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fda401f2_d306f947",
+        "filename": "src/diagnostics/etw-isolate-operations-win.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-10-16T13:10:10Z",
+      "side": 1,
+      "message": "Why `virtual`? Could these methods be all static?",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 9
+      },
+      "revId": "fce692307e6e795ffea2d7050e58a715602964dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
