@@ -33,6 +33,23 @@
       "message": "+Omer in case you also want to take a look",
       "revId": "fd8f6b469cc062b6461a30d3476adf10a773ce12",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50583040_68479642",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-16T15:18:12Z",
+      "side": 1,
+      "message": "lgtm. thanks!",
+      "revId": "fd8f6b469cc062b6461a30d3476adf10a773ce12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
