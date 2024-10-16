@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9c6ffbe6_9ab610e8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-16T08:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0b98b30_57fd4f56",
+      "revId": "ad252af75479a1b5341634f010e9cd41bced2272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "dc55f773_9ba04dae",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -116,6 +134,24 @@
       "writtenOn": "2024-10-16T05:53:11Z",
       "side": 1,
       "message": "This is the same line twice, also below.",
+      "revId": "ad252af75479a1b5341634f010e9cd41bced2272",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b93a1de4_bde0b39c",
+        "filename": "test/mjsunit/regexp-unicode-sets.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-16T08:08:21Z",
+      "side": 1,
+      "message": "No it\u0027s not. In the first line the second `K` is a Kelvin sign, in the second line the first `K` is a Kelvin sign. Same as the next two-lines below but as a character instead of the escape sequence.",
+      "parentUuid": "817767c1_68a5f647",
       "revId": "ad252af75479a1b5341634f010e9cd41bced2272",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
