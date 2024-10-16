@@ -1165,7 +1165,14 @@ RegExpTree* RegExpParserImpl<CharT>::ParseDisjunction() {
                 RegExpClassSetOperand* op =
                     zone()->template New<RegExpClassSetOperand>(ranges,
                                                                 strings);
-                builder->AddTerm(op);
+                ZoneList<RegExpTree*>* ops =
+                    zone()->template New<ZoneList<RegExpTree*>>(1, zone());
+                ops->Add(op, zone());
+                RegExpClassSetExpression* expr =
+                    zone()->template New<RegExpClassSetExpression>(
+                        RegExpClassSetExpression::OperationType::kUnion, false,
+                        op->has_strings(), ops);
+                builder->AddTerm(expr);
               } else {
                 RegExpClassRanges* cc =
                     zone()->template New<RegExpClassRanges>(zone(), ranges);
@@ -2018,7 +2025,10 @@ bool LookupPropertyValueName(UProperty property,
     if (set.hasStrings()) {
       ExtractStringsFromUnicodeSet(set, result_strings, flags, zone);
     }
-    const bool needs_case_folding = IsUnicodeSets(flags) && IsIgnoreCase(flags);
+    const bool is_general_category = property == UCHAR_GENERAL_CATEGORY ||
+                                     property == UCHAR_GENERAL_CATEGORY_MASK;
+    const bool needs_case_folding =
+        IsUnicodeSets(flags) && IsIgnoreCase(flags) && !is_general_category;
     if (needs_case_folding) set.closeOver(USET_SIMPLE_CASE_INSENSITIVE);
     set.removeAllStrings();
     if (negate) set.complement();

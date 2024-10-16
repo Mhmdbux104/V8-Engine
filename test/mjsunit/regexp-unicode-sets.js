@@ -275,5 +275,10 @@ assertTrue(/[\p{RGI_Emoji_Flag_Sequence}\p{RGI_Emoji_Tag_Sequence}]/v.test(
 // Check new case-folding semantics.
 assertEquals('XXXXXX4#', 'aAbBcC4#'.replaceAll(/\p{Lowercase_Letter}/giv, 'X'));
 assertEquals('XXXXXX4#', 'aAbBcC4#'.replaceAll(/[^\P{Lowercase_Letter}]/giv, 'X'));
-assertFalse(/\P{ASCII}/iv.test('K'));
+assertTrue(/\p{ASCII}/iv.test('K'));
+assertTrue(/\p{ASCII}/iv.test('\u{212A}'));
+assertTrue(/\p{ASCII}/iv.test('\u{017F}'));
+assertTrue(/[^\P{ASCII}]/iv.test('K'));
+assertTrue(/[^\P{ASCII}]/iv.test('\u{212A}'));
+assertTrue(/[^\P{ASCII}]/iv.test('\u{017F}'));
 assertFalse(/^\P{Lowercase}/iv.test('A'));

@@ -412,6 +412,8 @@ class RegExpClassSetOperand final : public RegExpTree {
   void Subtract(RegExpClassSetOperand* other,
                 ZoneList<CharacterRange>* temp_ranges, Zone* zone);
 
+  RegExpNode* ToNode(RegExpCompiler* compiler, RegExpNode* on_success,
+                     bool is_root);
   bool has_strings() const { return strings_ != nullptr && !strings_->empty(); }
   ZoneList<CharacterRange>* ranges() { return ranges_; }
   CharacterClassStrings* strings() {

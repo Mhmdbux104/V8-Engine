@@ -518,6 +518,12 @@ RegExpNode* RegExpClassRanges::ToNode(RegExpCompiler* compiler,
 
 RegExpNode* RegExpClassSetOperand::ToNode(RegExpCompiler* compiler,
                                           RegExpNode* on_success) {
+  return ToNode(compiler, on_success, false);
+}
+
+RegExpNode* RegExpClassSetOperand::ToNode(RegExpCompiler* compiler,
+                                          RegExpNode* on_success,
+                                          bool is_root) {
   Zone* zone = compiler->zone();
   const int size = (has_strings() ? static_cast<int>(strings()->size()) : 0) +
                    (ranges()->is_empty() ? 0 : 1);
@@ -549,8 +555,13 @@ RegExpNode* RegExpClassSetOperand::ToNode(RegExpCompiler* compiler,
     // (e.g. before building complements).
     // It is therefore the parsers responsibility to case fold (sub-) ranges
     // before creating ClassSetOperands.
+    // The exception is the ClassSetOperand that's the root of a computed
+    // ClassSetExpression, for which we do case folding to guarantee that every
+    // character in the computed set has a case close over.
     alternatives->Add(zone->template New<RegExpClassRanges>(
-                          zone, ranges(), RegExpClassRanges::IS_CASE_FOLDED),
+                          zone, ranges(),
+                          is_root ? RegExpClassRanges::ClassRangesFlags()
+                                  : RegExpClassRanges::IS_CASE_FOLDED),
                       zone);
   }
   if (empty_string != nullptr) {
@@ -573,7 +584,7 @@ RegExpNode* RegExpClassSetExpression::ToNode(RegExpCompiler* compiler,
   ZoneList<CharacterRange>* temp_ranges =
       zone->template New<ZoneList<CharacterRange>>(4, zone);
   RegExpClassSetOperand* root = ComputeExpression(this, temp_ranges, zone);
-  return root->ToNode(compiler, on_success);
+  return root->ToNode(compiler, on_success, true);
 }
 
 void RegExpClassSetOperand::Union(RegExpClassSetOperand* other, Zone* zone) {
