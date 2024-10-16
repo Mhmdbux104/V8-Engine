@@ -5327,11 +5327,9 @@ bool Heap::AllocationLimitOvershotByLargeMargin() const {
 }
 
 bool Heap::ShouldOptimizeForLoadTime() const {
-  return isolate()->rail_mode() == PERFORMANCE_LOAD &&
-         !AllocationLimitOvershotByLargeMargin() &&
-         MonotonicallyIncreasingTimeInMs() <
-             (load_start_time_ms_.load(std::memory_order_relaxed) +
-              kMaxLoadTimeMs);
+  double load_start_time = load_start_time_ms_.load(std::memory_order_relaxed);
+  return load_start_time > 0 && !AllocationLimitOvershotByLargeMargin() &&
+         MonotonicallyIncreasingTimeInMs() < load_start_time + kMaxLoadTimeMs;
 }
 
 // This predicate is called when an old generation space cannot allocated from
@@ -7402,6 +7400,7 @@ void Heap::NotifyLoadingStarted() {
 }
 
 void Heap::NotifyLoadingEnded() {
+  load_start_time_ms_.store(0, std::memory_order_relaxed);
   RecomputeLimitsAfterLoadingIfNeeded();
   if (auto* job = incremental_marking()->incremental_marking_job()) {
     // The task will start incremental marking (if needed not already started)
@@ -7411,8 +7410,9 @@ void Heap::NotifyLoadingEnded() {
 }
 
 void Heap::UpdateLoadStartTime() {
-  load_start_time_ms_.store(MonotonicallyIncreasingTimeInMs(),
-                            std::memory_order_relaxed);
+  double now = MonotonicallyIncreasingTimeInMs();
+  DCHECK_GT(now, 0);
+  load_start_time_ms_.store(now, std::memory_order_relaxed);
 }
 
 int Heap::NextScriptId() {

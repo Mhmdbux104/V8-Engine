@@ -10567,7 +10567,7 @@ void Isolate::ClearCachesForTesting() {
 
 void Isolate::SetRAILMode(RAILMode rail_mode) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(this);
-  return i_isolate->SetRAILMode(rail_mode);
+  i_isolate->SetRAILMode(rail_mode);
 }
 
 void Isolate::UpdateLoadStartTime() {
