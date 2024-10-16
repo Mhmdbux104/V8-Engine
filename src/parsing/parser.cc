@@ -149,7 +149,7 @@ AutoAccessorInfo* Parser::NewAutoAccessorInfo(ClassScope* scope,
       CreateSyntheticContextVariableProxy(
           scope, class_info,
           AutoAccessorVariableName(ast_value_factory(),
-                                   class_info->autoaccessor_count++),
+                                   class_info->synthetic_var_count++),
           is_static);
   // The property value position will match the beginning of the "accessor"
   // keyword, which can be the same as the start of the parent class scope, use
@@ -162,14 +162,43 @@ AutoAccessorInfo* Parser::NewAutoAccessorInfo(ClassScope* scope,
                                         accessor_storage_name_proxy);
 }
 
+DecoratorInfo* Parser::NewDecoratorInfo(Scope* scope, ClassInfo* class_info,
+                                        DecoratorListT decorator_list,
+                                        bool is_static) {
+  VariableProxy* decorator_lists_proxy = CreateSyntheticContextVariableProxy(
+      scope->AsClassScope(), class_info,
+      InitializerListsVariableName(ast_value_factory(),
+                                   class_info->synthetic_var_count++),
+      is_static);
+  return factory()->NewDecoratorInfo(decorator_list, decorator_lists_proxy);
+}
+
 ClassLiteralProperty* Parser::NewClassLiteralPropertyWithAccessorInfo(
     ClassScope* scope, ClassInfo* class_info, const AstRawString* name,
-    Expression* key, Expression* value, bool is_static, bool is_computed_name,
-    bool is_private, int pos) {
+    Expression* key, Expression* value, DecoratorListT decorator_list,
+    bool is_static, bool is_computed_name, bool is_private, int pos) {
   AutoAccessorInfo* accessor_info =
       NewAutoAccessorInfo(scope, class_info, name, is_static, pos);
+
+  DecoratorInfo* decorator_info =
+      !decorator_list
+          ? nullptr
+          : NewDecoratorInfo(scope, class_info, decorator_list, is_static);
+  return factory()->NewClassLiteralProperty(key, value, accessor_info,
+                                            decorator_info, is_static,
+                                            is_computed_name, is_private);
+}
+
+ClassLiteralProperty* Parser::NewFieldClassLiteralProperty(
+    Scope* scope, ClassInfo* class_info, const AstRawString* name,
+    Expression* key, Expression* value, DecoratorListT decorator_list,
+    bool is_static, bool is_computed_name, bool is_private) {
+  DecoratorInfo* decorator_info =
+      !decorator_list
+          ? nullptr
+          : NewDecoratorInfo(scope, class_info, decorator_list, is_static);
   return factory()->NewClassLiteralProperty(
-      key, value, accessor_info, is_static, is_computed_name, is_private);
+      key, value, decorator_info, is_static, is_computed_name, is_private);
 }
 
 void Parser::ReportUnexpectedTokenAt(Scanner::Location location,
@@ -1251,8 +1280,14 @@ Statement* Parser::ParseModuleItem() {
 
   Token::Value next = peek();
 
+  DecoratorListT decorator_list = NullDecoratorList();
+  if (v8_flags.js_decorators && next == Token::kAt) {
+    decorator_list = ParseTopLevelDecoratorList();
+    next = peek();
+  }
+
   if (next == Token::kExport) {
-    return ParseExportDeclaration();
+    return ParseExportDeclaration(decorator_list);
   }
 
   if (next == Token::kImport) {
@@ -1265,7 +1300,7 @@ Statement* Parser::ParseModuleItem() {
     }
   }
 
-  return ParseStatementListItem();
+  return ParseStatementListItem(decorator_list);
 }
 
 void Parser::ParseModuleItemList(ScopedPtrList<Statement>* body) {
@@ -1620,13 +1655,17 @@ void Parser::ParseImportDeclaration() {
   }
 }
 
-Statement* Parser::ParseExportDefault() {
+Statement* Parser::ParseExportDefault(DecoratorListT decorator_list) {
   //  Supports the following productions, starting after the 'default' token:
   //    'export' 'default' HoistableDeclaration
   //    'export' 'default' ClassDeclaration
   //    'export' 'default' AssignmentExpression[In] ';'
 
+  // If decorator_list is not null, `ParseTopLevelDecorators` already checked
+  // that the decorator syntax is valid.
+
   Expect(Token::kDefault);
+  DCHECK_IMPLIES(!IsNull(decorator_list), peek() == Token::kClass);
   Scanner::Location default_loc = scanner()->location();
 
   ZonePtrList<const AstRawString> local_names(1, zone());
@@ -1636,9 +1675,15 @@ Statement* Parser::ParseExportDefault() {
       result = ParseHoistableDeclaration(&local_names, true);
       break;
 
+    case Token::kAt:
+      if (!v8_flags.js_decorators) {
+        impl()->ReportUnexpectedToken(peek());
+        return nullptr;
+      }
+      decorator_list = ParseClassDecoratorList();
+      [[fallthrough]];
     case Token::kClass:
-      Consume(Token::kClass);
-      result = ParseClassDeclaration(&local_names, true);
+      result = ParseClassDeclaration(&local_names, decorator_list, true);
       break;
 
     case Token::kAsync:
@@ -1741,7 +1786,7 @@ void Parser::ParseExportStar() {
   module()->AddExport(local_name, export_name, export_name_loc, zone());
 }
 
-Statement* Parser::ParseExportDeclaration() {
+Statement* Parser::ParseExportDeclaration(DecoratorListT decorator_list) {
   // ExportDeclaration:
   //    'export' '*' 'from' ModuleSpecifier ';'
   //    'export' '*' 'from' ModuleSpecifier [no LineTerminator here]
@@ -1756,19 +1801,18 @@ Statement* Parser::ParseExportDeclaration() {
   //    'export' ExportClause ('from' ModuleSpecifier [no LineTerminator here]
   //        AssertClause)? ';'
   //    'export' VariableStatement
-  //    'export' Declaration
-  //    'export' 'default' ... (handled in ParseExportDefault)
+  //    DecoratorList opt 'export' Declaration
+  //    DecoratorList opt 'export' 'default' ... (handled in ParseExportDefault)
   //
   // ModuleExportName :
   //   StringLiteral
-
   Expect(Token::kExport);
   Statement* result = nullptr;
   ZonePtrList<const AstRawString> names(1, zone());
   Scanner::Location loc = scanner()->peek_location();
   switch (peek()) {
     case Token::kDefault:
-      return ParseExportDefault();
+      return ParseExportDefault(decorator_list);
 
     case Token::kMul:
       ParseExportStar();
@@ -1833,9 +1877,15 @@ Statement* Parser::ParseExportDeclaration() {
       result = ParseHoistableDeclaration(&names, false);
       break;
 
+    case Token::kAt:
+      if (!v8_flags.js_decorators || !IsNull(decorator_list)) {
+        ReportUnexpectedToken(scanner()->current_token());
+        return nullptr;
+      }
+      decorator_list = ParseClassDecoratorList();
+      [[fallthrough]];
     case Token::kClass:
-      Consume(Token::kClass);
-      result = ParseClassDeclaration(&names, false);
+      result = ParseClassDeclaration(&names, decorator_list, false);
       break;
 
     case Token::kVar:
@@ -3184,7 +3234,11 @@ void Parser::DeclarePrivateClassMember(ClassScope* scope,
       kind == ClassLiteralProperty::Kind::AUTO_ACCESSOR) {
     AddInstanceFieldOrStaticElement(property, class_info, is_static);
   }
-  class_info->private_members->Add(property, zone());
+  if (kind == ClassLiteralProperty::Kind::FIELD) {
+    class_info->private_fields->Add(property, zone());
+  } else {
+    class_info->private_non_field_members->Add(property, zone());
+  }
 
   VariableProxy* proxy;
   if (scope->is_reparsed()) {
@@ -3264,10 +3318,19 @@ FunctionLiteral* Parser::CreateStaticElementsInitializer(
 
 FunctionLiteral* Parser::CreateInstanceMembersInitializer(
     const AstRawString* name, ClassInfo* class_info) {
+  VariableProxy* extra_initializers_proxy = nullptr;
+  if (class_info->has_instance_method_or_accessor_decorators) {
+    extra_initializers_proxy = CreateSyntheticContextVariableProxy(
+        scope()->AsClassScope(), class_info,
+        InitializerListsVariableName(ast_value_factory(),
+                                     class_info->synthetic_var_count++),
+        false);
+  }
   return CreateInitializerFunction(
       name, class_info->instance_members_scope,
       class_info->instance_members_function_id,
       factory()->NewInitializeClassMembersStatement(class_info->instance_fields,
+                                                    extra_initializers_proxy,
                                                     kNoSourcePosition));
 }
 
@@ -3311,6 +3374,10 @@ Expression* Parser::RewriteClassLiteral(ClassScope* block_scope,
         class_info->instance_fields->length());
   }
 
+  if (class_info->has_instance_method_or_accessor_decorators) {
+    class_info->constructor->set_requires_instance_members_initializer(true);
+  }
+
   if (class_info->requires_brand) {
     class_info->constructor->set_class_scope_has_private_brand(true);
   }
@@ -3319,9 +3386,12 @@ Expression* Parser::RewriteClassLiteral(ClassScope* block_scope,
   }
   ClassLiteral* class_literal = factory()->NewClassLiteral(
       block_scope, class_info->extends, class_info->constructor,
-      class_info->public_members, class_info->private_members,
-      static_initializer, instance_members_initializer_function, pos, end_pos,
-      class_info->has_static_computed_names, class_info->is_anonymous,
+      class_info->public_members, class_info->private_fields,
+      class_info->private_non_field_members, static_initializer,
+      instance_members_initializer_function, class_info->decorator_list, pos,
+      end_pos, class_info->has_static_computed_names, class_info->is_anonymous,
+      class_info->has_instance_method_or_accessor_decorators,
+      class_info->has_static_method_or_accessor_decorators,
       class_info->home_object_variable,
       class_info->static_home_object_variable);
 

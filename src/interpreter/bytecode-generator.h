@@ -102,6 +102,8 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
   class TopLevelDeclarationsBuilder;
   class DisposablesStackScope;
   class ValueResultScope;
+  template <typename PropertyT>
+  class AccessorTable;
 
   using ToBooleanMode = BytecodeArrayBuilder::ToBooleanMode;
 
@@ -381,8 +383,29 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
                                    Register value);
   void BuildPrivateMethods(ClassLiteral* expr, bool is_static,
                            Register home_object);
+  // Expects the property value to be in the accumulator.
+  void BuildApplyClassFieldOrAutoAccessorInitializers(
+      ClassLiteral::Property* property);
+  void BuildApplyClassFieldOrAutoAccessorExtraInitializers(
+      ClassLiteral::Property* property);
   void BuildClassProperty(ClassLiteral::Property* property);
-  void BuildClassLiteral(ClassLiteral* expr, Register name);
+  void BuildApplyDecoratorsToClassField(ClassLiteral::Property* property);
+  void BuildApplyDecoratorsToAutoAccessors(ClassLiteral::Property* property,
+                                           Register getter, Register setter);
+  // Expects the property value to be in the accumulator.
+  // Stores the result in the accumulator.
+  void BuildApplyDecoratorsToClassMethodOrAccessor(
+      ClassLiteral::Property* property, Register class_boilerplate,
+      const AstRawString* kind_string);
+  void BuildPrivateClassMemberEvaluation(
+      ClassLiteral::Property* property,
+      AccessorTable<ClassLiteral::Property>* accessor_table,
+      Register class_boilerplate);
+  void BuildPublicClassMemberEvaluation(ClassLiteral::Property* property,
+                                        RegisterList* args,
+                                        Register class_boilerplate);
+  void BuildClassLiteral(ClassLiteral* expr, Register name,
+                         RegisterList decorators);
   void VisitClassLiteral(ClassLiteral* expr, Register name);
   void VisitNewTargetVariable(Variable* variable);
   void VisitThisFunctionVariable(Variable* variable);
