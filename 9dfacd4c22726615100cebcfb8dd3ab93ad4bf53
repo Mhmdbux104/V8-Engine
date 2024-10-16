@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73dbb5d7_a6ab5ce5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-16T20:16:49Z",
+      "side": 1,
+      "message": "`CPPGC_DCHECK()` seems to work now. I still cannot land the CL as there\u0027s some decompression triggered before the cage is fully set up:\n```\n#\n# Fatal error in ../../v8/include/cppgc/internal/member-storage.h, line 159\n# Debug check failed: CageBaseGlobal::IsSet().\n#\n```",
+      "revId": "9dfacd4c22726615100cebcfb8dd3ab93ad4bf53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
