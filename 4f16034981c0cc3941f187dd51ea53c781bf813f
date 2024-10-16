@@ -569,6 +569,30 @@
       },
       "revId": "4f16034981c0cc3941f187dd51ea53c781bf813f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d97cefee_ebb3ac64",
+        "filename": "test/mjsunit/regress/regress-372524119.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-16T13:25:10Z",
+      "side": 1,
+      "message": "I added a test for --stress-compaction now here: https://chromium-review.googlesource.com/c/v8/v8/+/5938540\nI think the important thing is that we made sure to use --stress-compaction for the test. The choice between JS and C++ tests wasn\u0027t important for that IMO.",
+      "parentUuid": "670cc534_c3a04ce5",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 3
+      },
+      "revId": "4f16034981c0cc3941f187dd51ea53c781bf813f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
