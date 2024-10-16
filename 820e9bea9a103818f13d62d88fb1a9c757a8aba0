@@ -33,6 +33,46 @@
       "message": "lgtm",
       "revId": "820e9bea9a103818f13d62d88fb1a9c757a8aba0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fcdc9d9_6fa010d1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-16T15:57:10Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "820e9bea9a103818f13d62d88fb1a9c757a8aba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72023c12_6eb7e2e9",
+        "filename": "src/heap/cppgc/heap-base.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-16T15:57:10Z",
+      "side": 1,
+      "message": "nit: You could rename this to `CheckCurrentThreadIsHeapThread` and have the DCHECK already here.",
+      "range": {
+        "startLine": 209,
+        "startChar": 7,
+        "endLine": 209,
+        "endChar": 32
+      },
+      "revId": "820e9bea9a103818f13d62d88fb1a9c757a8aba0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
