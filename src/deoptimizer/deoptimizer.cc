@@ -1567,7 +1567,10 @@ void Deoptimizer::DoComputeOutputFrames() {
     }
     function_->reset_tiering_state();
     function_->SetInterruptBudget(isolate_, CodeKind::INTERPRETED_FUNCTION);
-    function_->feedback_vector()->set_was_once_deoptimized();
+    if (Deoptimizer::GetDeoptInfo().deopt_reason ==
+        DeoptimizeReason::kHoistedCheck) {
+      function_->feedback_vector()->set_deopted_in_hoisted_instruction();
+    }
   }
 
   // Print some helpful diagnostic information.
