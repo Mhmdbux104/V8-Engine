@@ -63,6 +63,30 @@
       },
       "revId": "4372d5b5be6410070761a86042ffe61ad059ccb9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcbf7923_13bfbbd7",
+        "filename": "src/heap/heap-write-barrier.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-17T13:03:46Z",
+      "side": 1,
+      "message": "Sure, I now made it\n```\nif (heap-\u003ecpp_heap() \u0026\u0026 object) {\n  ...\n}\n```\nhope that works!",
+      "parentUuid": "8d408c18_a04f7e9b",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 42
+      },
+      "revId": "4372d5b5be6410070761a86042ffe61ad059ccb9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
