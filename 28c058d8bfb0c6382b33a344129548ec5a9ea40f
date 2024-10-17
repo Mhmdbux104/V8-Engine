@@ -16,6 +16,46 @@
       "message": "Hi Matthias,\n\nWe use a 4 byte stack bias on big endian when dealing with 4 byte values, i.e during `fill` or `spill` on liftoff:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/baseline/s390/liftoff-assembler-s390-inl.h;l\u003d1496\n\nReason for having this goes back a long time but I\u0027m assuming it was partly added to make writing `int32` then reading `int64` possible on BE.\n\nHere deoptimizer is accessing the frame directly and writing a 4 byte value without using liftoff functions, then later liftoff reads it back with `::fill` which is failing for use as the address it\u0027s reading is off by 4 bytes. This CL adds a 4 byte bias as needed.\n\nPlease let me know if you like this fixed differently.",
       "revId": "28c058d8bfb0c6382b33a344129548ec5a9ea40f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "daa39672_c8c2ffb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-17T08:46:41Z",
+      "side": 1,
+      "message": "LGTM with a comment",
+      "revId": "28c058d8bfb0c6382b33a344129548ec5a9ea40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4289cd7d_853099a7",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-17T08:46:41Z",
+      "side": 1,
+      "message": "Can we change this to:\n```suggestion\n#ifdef V8_TARGET_BIG_ENDIAN\n        static constexpr int kLiftoffStackBias \u003d 4;\n#else\n        static constexpr int kLiftoffStackBias \u003d 0;\n#endif\n```\nIt\u0027s a lot more verbose but the definition doesn\u0027t escape the scope and less macros is always good. 😊",
+      "range": {
+        "startLine": 1096,
+        "startChar": 0,
+        "endLine": 1100,
+        "endChar": 6
+      },
+      "revId": "28c058d8bfb0c6382b33a344129548ec5a9ea40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
