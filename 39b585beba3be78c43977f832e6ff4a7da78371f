@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd48cc47_6f3ace21",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-17T11:19:51Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "39b585beba3be78c43977f832e6ff4a7da78371f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3bef8156_7f6a11a1",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-17T11:19:51Z",
+      "side": 1,
+      "message": "I added the `ClassNameAsHeapObjectNameScope` and `kExposeInternals` param only for Oilpan OOMs for now, but I think it makes sense to have it by default for all on-oom and on-gc snapshots.",
+      "range": {
+        "startLine": 234,
+        "startChar": 4,
+        "endLine": 237,
+        "endChar": 61
+      },
+      "revId": "39b585beba3be78c43977f832e6ff4a7da78371f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
