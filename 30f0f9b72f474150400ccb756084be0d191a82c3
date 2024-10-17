@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ab3d169_f54f4623",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-17T10:25:41Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "30f0f9b72f474150400ccb756084be0d191a82c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "646045a7_357f61bd",
+        "filename": "generated/commit-queue.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 1188,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-17T10:25:41Z",
+      "side": 1,
+      "message": "Let\u0027s investigate this in a separate issue. It seems to affect all singly defined bots?\n\nhttps://crbug.com/374045507",
+      "range": {
+        "startLine": 1188,
+        "startChar": 22,
+        "endLine": 1188,
+        "endChar": 24
+      },
+      "revId": "30f0f9b72f474150400ccb756084be0d191a82c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38ceaca5_ecbdf136",
+        "filename": "generated/cr-buildbucket.cfg",
+        "patchSetId": 1
+      },
+      "lineNbr": 25947,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-17T10:25:41Z",
+      "side": 1,
+      "message": "For compile-only bots there should be no functional difference. We should check separately if the only difference is the cancellation support. Would do that in https://crbug.com/374045507.",
+      "range": {
+        "startLine": 25947,
+        "startChar": 22,
+        "endLine": 25947,
+        "endChar": 24
+      },
+      "revId": "30f0f9b72f474150400ccb756084be0d191a82c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
