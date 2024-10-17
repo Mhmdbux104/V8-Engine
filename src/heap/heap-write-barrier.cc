@@ -59,10 +59,27 @@ void WriteBarrier::MarkingSlowFromTracedHandle(Tagged<HeapObject> value) {
 }
 
 // static
-void WriteBarrier::MarkingSlowFromCppHeapWrappable(Heap* heap, void* object) {
+void WriteBarrier::MarkingSlowFromCppHeapWrappable(Heap* heap,
+                                                   Tagged<JSObject> host,
+                                                   CppHeapPointerSlot slot,
+                                                   void* object) {
+  // Note: this is currently a combined barrier for marking both the
+  // referenced object and the CppHeapPointerTable entry.
+
   if (auto* cpp_heap = heap->cpp_heap()) {
     CppHeap::From(cpp_heap)->WriteBarrier(object);
   }
+
+#ifdef V8_ENABLE_SANDBOX
+  MarkingBarrier* marking_barrier = CurrentMarkingBarrier(host);
+  IsolateForPointerCompression isolate(marking_barrier->heap()->isolate());
+
+  CppHeapPointerTable& table = isolate.GetCppHeapPointerTable();
+  CppHeapPointerTable::Space* space = isolate.GetCppHeapPointerTableSpace();
+
+  ExternalPointerHandle handle = slot.Relaxed_LoadHandle();
+  table.Mark(space, handle, slot.address());
+#endif
 }
 
 void WriteBarrier::MarkingSlow(Tagged<InstructionStream> host,
