@@ -430,9 +430,10 @@ RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
   if (osr_offset.IsNone()) {
     Deoptimizer::DeoptimizeFunction(*function, *optimized_code);
     DeoptAllOsrLoopsContainingDeoptExit(isolate, *function, deopt_exit_offset);
-  } else if (deopt_reason != DeoptimizeReason::kOSREarlyExit &&
-             Deoptimizer::DeoptExitIsInsideOsrLoop(
-                 isolate, *function, deopt_exit_offset, osr_offset)) {
+  } else if (deopt_reason == DeoptimizeReason::kHoistedCheck ||
+             (deopt_reason != DeoptimizeReason::kOSREarlyExit &&
+              Deoptimizer::DeoptExitIsInsideOsrLoop(
+                  isolate, *function, deopt_exit_offset, osr_offset))) {
     Deoptimizer::DeoptimizeFunction(*function, *optimized_code);
   }
 
