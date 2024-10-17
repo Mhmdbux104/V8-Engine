@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "0e5f525d447b756b370a7a4ae7acbed28bb36886",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dfbbf19_4fdb740a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-17T13:46:37Z",
+      "side": 1,
+      "message": "LGTM with an unrelated nit.",
+      "revId": "0e5f525d447b756b370a7a4ae7acbed28bb36886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e15cc323_67812137",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2051,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-17T13:46:37Z",
+      "side": 1,
+      "message": "While you\u0027re here, how about adding `{}`?",
+      "range": {
+        "startLine": 2048,
+        "startChar": 6,
+        "endLine": 2051,
+        "endChar": 30
+      },
+      "revId": "0e5f525d447b756b370a7a4ae7acbed28bb36886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
