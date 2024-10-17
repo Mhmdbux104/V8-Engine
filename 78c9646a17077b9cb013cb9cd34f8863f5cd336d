@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b86a19c9_92aa8359",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-17T12:27:42Z",
+      "side": 1,
+      "message": "Ah yes, we shouldn\u0027t try to mark the object is the pointer is nullptr I guess",
+      "parentUuid": "20a6f779_663617b7",
+      "revId": "78c9646a17077b9cb013cb9cd34f8863f5cd336d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2528757f_b617bde1",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-10-17T11:45:56Z",
       "side": 1,
       "message": "The table is old and there\u0027s no young table so we should not mark the entry and say this in a comment.",
+      "range": {
+        "startLine": 373,
+        "startChar": 12,
+        "endLine": 373,
+        "endChar": 17
+      },
+      "revId": "78c9646a17077b9cb013cb9cd34f8863f5cd336d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90687c48_8be1e73a",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 373,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-17T12:27:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2528757f_b617bde1",
       "range": {
         "startLine": 373,
         "startChar": 12,
