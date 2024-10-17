@@ -56,6 +56,30 @@
       },
       "revId": "28c058d8bfb0c6382b33a344129548ec5a9ea40f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b3c4d2c_0de87480",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-10-17T11:40:22Z",
+      "side": 1,
+      "message": "I have applied the change, thank you for reviewing.",
+      "parentUuid": "4289cd7d_853099a7",
+      "range": {
+        "startLine": 1096,
+        "startChar": 0,
+        "endLine": 1100,
+        "endChar": 6
+      },
+      "revId": "28c058d8bfb0c6382b33a344129548ec5a9ea40f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
