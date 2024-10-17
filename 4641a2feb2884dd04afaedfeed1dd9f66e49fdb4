@@ -73,6 +73,30 @@
       },
       "revId": "4641a2feb2884dd04afaedfeed1dd9f66e49fdb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbe4c1fa_82f5478a",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3778,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-10-17T13:40:37Z",
+      "side": 1,
+      "message": "Good catch, that was it.",
+      "parentUuid": "3f6d6a48_24e50dec",
+      "range": {
+        "startLine": 3778,
+        "startChar": 37,
+        "endLine": 3778,
+        "endChar": 45
+      },
+      "revId": "4641a2feb2884dd04afaedfeed1dd9f66e49fdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
