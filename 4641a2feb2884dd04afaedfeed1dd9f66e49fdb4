@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "406a7b64_1a9d16ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-17T13:32:52Z",
+      "side": 1,
+      "message": "LGTM but the bots aren\u0027t happy yet. Let me guess (see below).",
+      "revId": "4641a2feb2884dd04afaedfeed1dd9f66e49fdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bb6fb474_d6df862a",
         "filename": "src/builtins/arm/builtins-arm.cc",
         "patchSetId": 2
@@ -31,6 +48,29 @@
       "writtenOn": "2024-10-17T13:17:19Z",
       "side": 1,
       "message": "Note: there is no sandbox on 32 bit, but we might as well enable this check by default, it is still a useful and low-overhead protection (same for ia32).",
+      "revId": "4641a2feb2884dd04afaedfeed1dd9f66e49fdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f6d6a48_24e50dec",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3778,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-17T13:32:52Z",
+      "side": 1,
+      "message": "I think this bit is what you forgot to port (switching to `Suspended` here).",
+      "range": {
+        "startLine": 3778,
+        "startChar": 37,
+        "endLine": 3778,
+        "endChar": 45
+      },
       "revId": "4641a2feb2884dd04afaedfeed1dd9f66e49fdb4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
