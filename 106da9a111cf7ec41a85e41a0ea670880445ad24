@@ -1,0 +1,197 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d6347a2_ea19406d",
+        "filename": "src/builtins/builtins-iterator-gen.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-10-17T00:26:19Z",
+      "side": 1,
+      "message": "Style nit: it\u0027s probably cleaner to make this an `enum class` so you don\u0027t need to nest this inside a `class`.",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f720182a_1f91945d",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-10-17T00:26:19Z",
+      "side": 1,
+      "message": "GetMethod does more than GetProperty. I think we actually have a GetMethod macro in Torque already.",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c6c182c_d10d0bd3",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-10-17T00:26:19Z",
+      "side": 1,
+      "message": "This is a typo in the spec (EMPTY is a spec-internal value that shouldn\u0027t ever escape to user code).\n\n```suggestion\n  // 4. Return NormalCompletion(undefined).\n```",
+      "range": {
+        "startLine": 298,
+        "startChar": 32,
+        "endLine": 298,
+        "endChar": 37
+      },
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab897db1_7129b511",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-10-17T00:26:19Z",
+      "side": 1,
+      "message": "Since you\u0027re always creating a built-in Promise here, you don\u0027t need to create the resolving functions and can resolve/reject the promise directly, like `promise::ResolvePromise` and `promise::RejectPromise`.",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78af2c50_0fa8f295",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-10-17T00:26:19Z",
+      "side": 1,
+      "message": "Ditto here on GetMethod.",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1ddfac0_f84b616f",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-10-17T00:26:19Z",
+      "side": 1,
+      "message": "Continuation of the above comment: this can be `promise::ResolvePromise`.",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41cb48e2_c79de2b1",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-10-17T00:26:19Z",
+      "side": 1,
+      "message": "The first argument here should be the built-in promise constructor, not the receiver.",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "034b8ca0_9178dde5",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-10-17T00:26:19Z",
+      "side": 1,
+      "message": "I think you should do `PerformPromiseThenImpl` here?",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "264a421e_051cc20e",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-10-17T00:26:19Z",
+      "side": 1,
+      "message": "Any reason why this is a separate label and not inlined in the catch block?",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f63b733_259665d5",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-10-17T00:26:19Z",
+      "side": 1,
+      "message": "Please flag this behind `v8_flags.js_explicit_resource_management`.",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c169b87_258311e6",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-10-17T00:26:19Z",
+      "side": 1,
+      "message": "Please flag this behind `v8_flags.js_explicit_resource_management`.",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
