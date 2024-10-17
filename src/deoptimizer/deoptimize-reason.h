@@ -120,6 +120,10 @@ constexpr bool IsDeoptimizationWithoutCodeInvalidation(
          reason == DeoptimizeReason::kOSREarlyExit;
 }
 
+constexpr bool AlwaysKeepDeoptimizationReason(DeoptimizeReason reason) {
+  return IsDeoptimizationWithoutCodeInvalidation(reason);
+}
+
 }  // namespace internal
 }  // namespace v8
 

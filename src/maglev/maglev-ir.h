@@ -1000,6 +1000,9 @@ class OpProperties {
   constexpr bool can_participate_in_cse() const {
     return !can_write() && !not_idempotent();
   }
+  constexpr bool can_participate_in_licm() const {
+    return !can_lazy_deopt() && !can_write() && !not_idempotent();
+  }
 
   constexpr OpProperties operator|(const OpProperties& that) {
     return OpProperties(bitfield_ | that.bitfield_);
@@ -1796,6 +1799,7 @@ class NodeBase : public ZoneObject {
     DCHECK_LT(index, input_count());
     return *(input_base() - index);
   }
+  constexpr ValueNode* input_node(int index) { return input(index).node(); }
 
   // Input iterators, use like:
   //
