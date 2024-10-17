@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "c1658088fcf3778b901f10029487b1b9ed89bbb5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c0d5480_6be80cc0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-17T11:43:53Z",
+      "side": 1,
+      "message": "nice",
+      "revId": "c1658088fcf3778b901f10029487b1b9ed89bbb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e12a0a8b_3fdb7093",
+        "filename": "src/handles/traced-handles.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-17T11:43:53Z",
+      "side": 1,
+      "message": "Just `if (node-\u003eis_droppable() \u0026\u0026 JSObject::IsUnmodifiedApiObject(node-\u003elocaton))` ?",
+      "range": {
+        "startLine": 381,
+        "startChar": 5,
+        "endLine": 387,
+        "endChar": 7
+      },
+      "revId": "c1658088fcf3778b901f10029487b1b9ed89bbb5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
