@@ -453,7 +453,8 @@ class SweepFinalizer final {
   // free list and false otherwise.
   bool FinalizeWithDeadlineAndSize(StatsCollector::ScopeId scope_id,
                                    SweepingState& state,
-                                   v8::base::TimeTicks deadline, size_t size) {
+                                   v8::base::TimeTicks deadline, size_t size,
+                                   bool is_large_space_) {
     if (state.swept_unfinalized_pages.IsEmpty()) {
       return false;
     }
@@ -461,8 +462,14 @@ class SweepFinalizer final {
     DeadlineChecker deadline_check(deadline);
     while (auto page_state = state.swept_unfinalized_pages.Pop()) {
       FinalizePage(&*page_state);
-      if (size <= largest_new_free_list_entry()) {
-        return true;
+      if (is_large_space_) {
+        if (size + LargePage::PageHeaderSize() <= largest_destroyed_page_) {
+          return true;
+        }
+      } else {
+        if (size <= largest_new_free_list_entry_) {
+          return true;
+        }
       }
       if (deadline_check.Check()) {
         break;
@@ -488,10 +495,6 @@ class SweepFinalizer final {
       }
     }
     return true;
-  }
-
-  size_t largest_new_free_list_entry() const {
-    return largest_new_free_list_entry_;
   }
 
  private:
@@ -528,13 +531,22 @@ class SweepFinalizer final {
 
     // Unmap page if empty.
     if (page_state->is_empty) {
+      DCHECK_IMPLIES(page->is_large(),
+                     empty_page_handling_ == EmptyPageHandling::kDestroy);
       if (empty_page_handling_ == EmptyPageHandling::kDestroy) {
         if (!page->is_large()) {
           (*unused_destroyed_pages_)++;
         }
+        largest_destroyed_page_ =
+            std::max(page->is_large() ? LargePage::From(page)->PayloadSize() +
+                                            LargePage::PageHeaderSize()
+                                      : kPageSize,
+                     largest_destroyed_page_);
         BasePage::Destroy(page, free_memory_handling_);
         return;
       }
+
+      DCHECK(!page->is_large());
 
       // Otherwise, we currently sweep on allocation. Reinitialize the empty
       // page and return it right away.
@@ -590,6 +602,7 @@ class SweepFinalizer final {
   BaseSpace* space_;
   size_t* unused_destroyed_pages_;
   size_t largest_new_free_list_entry_ = 0;
+  size_t largest_destroyed_page_ = 0;
   const FreeMemoryHandling free_memory_handling_;
   const EmptyPageHandling empty_page_handling_;
 };
@@ -650,13 +663,10 @@ class MutatorThreadSweeper final : private HeapVisitor<MutatorThreadSweeper> {
     return true;
   }
 
-  size_t largest_new_free_list_entry() const {
-    return largest_new_free_list_entry_;
-  }
-
   bool SweepWithDeadlineAndSize(StatsCollector::ScopeId scope_id,
                                 SweepingState& state,
-                                v8::base::TimeTicks deadline, size_t size) {
+                                v8::base::TimeTicks deadline, size_t size,
+                                bool is_large_space_) {
     if (state.unswept_pages.IsEmpty()) {
       return false;
     }
@@ -664,8 +674,14 @@ class MutatorThreadSweeper final : private HeapVisitor<MutatorThreadSweeper> {
     DeadlineChecker deadline_check(deadline);
     while (auto page = state.unswept_pages.Pop()) {
       SweepPage(**page);
-      if (size <= largest_new_free_list_entry()) {
-        return true;
+      if (is_large_space_) {
+        if (size + LargePage::PageHeaderSize() <= largest_destroyed_page_) {
+          return true;
+        }
+      } else {
+        if (size <= largest_new_free_list_entry_) {
+          return true;
+        }
       }
       if (deadline_check.Check()) {
         break;
@@ -701,6 +717,7 @@ class MutatorThreadSweeper final : private HeapVisitor<MutatorThreadSweeper> {
                   &page, *platform_->GetPageAllocator(), sticky_bits_);
     if (result.is_empty &&
         empty_page_handling_ == EmptyPageHandling::kDestroy) {
+      largest_destroyed_page_ = std::max(kPageSize, largest_destroyed_page_);
       NormalPage::Destroy(&page, free_memory_handling_);
       (*unused_destroyed_pages_)++;
     } else {
@@ -736,7 +753,11 @@ class MutatorThreadSweeper final : private HeapVisitor<MutatorThreadSweeper> {
       }
       page.space().AddPage(&page);
     } else {
+      DCHECK_EQ(empty_page_handling_, EmptyPageHandling::kDestroy);
       header->Finalize();
+      largest_destroyed_page_ =
+          std::max(page.PayloadSize() + LargePage::PageHeaderSize(),
+                   largest_destroyed_page_);
       LargePage::Destroy(&page);
     }
     return true;
@@ -745,6 +766,7 @@ class MutatorThreadSweeper final : private HeapVisitor<MutatorThreadSweeper> {
   cppgc::Platform* platform_;
   StatsCollector* stats_collector_;
   size_t largest_new_free_list_entry_ = 0;
+  size_t largest_destroyed_page_ = 0;
   BaseSpace* space_;
   size_t* unused_destroyed_pages_;
   const FreeMemoryHandling free_memory_handling_;
@@ -907,6 +929,22 @@ class PrepareForSweepVisitor final
     auto first_non_empty_page = std::find_if(
         space_pages.begin(), space_pages.end(),
         [](const BasePage* page) { return page->marked_bytes() != 0; });
+    DCHECK_IMPLIES(
+        space.is_large() && (space_pages.begin() != first_non_empty_page),
+        std::all_of(space_pages.begin(), first_non_empty_page,
+                    [](const BasePage* page) {
+                      return !static_cast<const LargePage*>(page)
+                                  ->ObjectHeader()
+                                  ->IsMarked();
+                    }));
+    DCHECK_IMPLIES(
+        space.is_large() && (first_non_empty_page != space_pages.end()),
+        std::all_of(first_non_empty_page, space_pages.end(),
+                    [](const BasePage* page) {
+                      return static_cast<const LargePage*>(page)
+                          ->ObjectHeader()
+                          ->IsMarked();
+                    }));
     empty_pages_->unswept_pages.Insert(space_pages.begin(),
                                        first_non_empty_page);
     (*space_states_)[space.index()].unswept_pages.Insert(first_non_empty_page,
@@ -1024,7 +1062,7 @@ class Sweeper::SweeperImpl final {
     UNREACHABLE();
   }
 
-  bool SweepForAllocationIfRunning(NormalPageSpace* space, size_t size,
+  bool SweepForAllocationIfRunning(BaseSpace* space, size_t size,
                                    v8::base::TimeDelta max_duration) {
     if (!is_in_progress_) {
       return false;
@@ -1036,7 +1074,8 @@ class Sweeper::SweeperImpl final {
       return false;
     }
 
-    if (unused_destroyed_pages_ > 0 && page_pool_.pooled() > 0) {
+    if (!space->is_large() && unused_destroyed_pages_ > 0 &&
+        page_pool_.pooled() > 0) {
       unused_destroyed_pages_--;
       // Destroyed pages during sweeping in tasks are generally sitting in the
       // page pool and can be reused without increasing memory footprint.
@@ -1046,7 +1085,7 @@ class Sweeper::SweeperImpl final {
     SweepingState& space_state = space_states_[space->index()];
 
     // Bail out if there's no empty pages and no pages to be processed for the
-    // specific space space at this moment.
+    // specific space at this moment.
     if (empty_pages_.swept_unfinalized_pages.IsEmpty() &&
         empty_pages_.unswept_pages.IsEmpty() &&
         space_state.swept_unfinalized_pages.IsEmpty() &&
@@ -1062,38 +1101,50 @@ class Sweeper::SweeperImpl final {
 
     const auto deadline = v8::base::TimeTicks::Now() + max_duration;
 
-    SweepFinalizer finalizer(
-        platform_, stats_collector_, space, &unused_destroyed_pages_,
-        config_.free_memory_handling, EmptyPageHandling::kReturn);
+    const bool is_large_page_space = space->is_large();
+
+    SweepFinalizer finalizer(platform_, stats_collector_, space,
+                             &unused_destroyed_pages_,
+                             config_.free_memory_handling,
+                             is_large_page_space ? EmptyPageHandling::kDestroy
+                                                 : EmptyPageHandling::kReturn);
     // Check empty pages first. Try to just finalize a page without sweeping.
     // If there's a single page in there we will use it.
     if (finalizer.FinalizeWithDeadlineAndSize(
             StatsCollector::kSweepFinalizeEmptyPages, empty_pages_, deadline,
-            size)) {
+            size, is_large_page_space)) {
       return true;
     }
-    MutatorThreadSweeper sweeper(heap_.heap(), platform_, stats_collector_,
-                                 space, &unused_destroyed_pages_,
-                                 config_.free_memory_handling,
-                                 EmptyPageHandling::kReturn);
+    MutatorThreadSweeper sweeper(
+        heap_.heap(), platform_, stats_collector_, space,
+        &unused_destroyed_pages_, config_.free_memory_handling,
+        is_large_page_space ? EmptyPageHandling::kDestroy
+                            : EmptyPageHandling::kReturn);
     // Sweeping an empty page in case there's nothing with finalizers. If
     // there's a single page in there we will use it.
     if (sweeper.SweepWithDeadlineAndSize(StatsCollector::kSweepEmptyPages,
-                                         empty_pages_, deadline, size)) {
+                                         empty_pages_, deadline, size,
+                                         is_large_page_space)) {
       return true;
     }
-    // Process unfinalized non-empty pages as finalizing a page is generally
-    // faster than sweeping.
-    if (finalizer.FinalizeWithDeadlineAndSize(
-            StatsCollector::kSweepFinalizeSweptPages, space_state, deadline,
-            size)) {
-      return true;
-    }
-    // Then, if no matching slot is found in the unfinalized pages, search the
-    // unswept page. This also helps out the concurrent sweeper.
-    if (sweeper.SweepWithDeadlineAndSize(StatsCollector::kSweepPages,
-                                         space_state, deadline, size)) {
-      return true;
+    DCHECK_IMPLIES(is_large_page_space,
+                   space_state.swept_unfinalized_pages.IsEmpty());
+    DCHECK_IMPLIES(is_large_page_space, space_state.unswept_pages.IsEmpty());
+    if (!is_large_page_space) {
+      // Process unfinalized non-empty pages as finalizing a page is generally
+      // faster than sweeping.
+      if (finalizer.FinalizeWithDeadlineAndSize(
+              StatsCollector::kSweepFinalizeSweptPages, space_state, deadline,
+              size, is_large_page_space)) {
+        return true;
+      }
+      // Then, if no matching slot is found in the unfinalized pages, search the
+      // unswept page. This also helps out the concurrent sweeper.
+      if (sweeper.SweepWithDeadlineAndSize(StatsCollector::kSweepPages,
+                                           space_state, deadline, size,
+                                           is_large_page_space)) {
+        return true;
+      }
     }
     return false;
   }
@@ -1563,7 +1614,7 @@ void Sweeper::WaitForConcurrentSweepingForTesting() {
   impl_->WaitForConcurrentSweepingForTesting();
 }
 
-bool Sweeper::SweepForAllocationIfRunning(NormalPageSpace* space, size_t size,
+bool Sweeper::SweepForAllocationIfRunning(BaseSpace* space, size_t size,
                                           v8::base::TimeDelta max_duration) {
   return impl_->SweepForAllocationIfRunning(space, size, max_duration);
 }
