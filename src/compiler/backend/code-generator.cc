@@ -1009,9 +1009,9 @@ Handle<DeoptimizationData> CodeGenerator::GenerateDeoptimizationData() {
   if (info->has_shared_info()) {
     DirectHandle<SharedFunctionInfoWrapper> sfi_wrapper =
         isolate()->factory()->NewSharedFunctionInfoWrapper(info->shared_info());
-    data->SetSharedFunctionInfoWrapper(*sfi_wrapper);
+    data->SetSharedFunctionInfoWrapperFn(*sfi_wrapper);
   } else {
-    data->SetSharedFunctionInfoWrapper(Smi::zero());
+    data->SetSharedFunctionInfoWrapperFn(Smi::zero());
   }
 
   DirectHandle<DeoptimizationLiteralArray> literals =
