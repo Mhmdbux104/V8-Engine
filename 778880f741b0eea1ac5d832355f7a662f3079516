@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a2a4794_3564604a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-17T11:20:58Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "778880f741b0eea1ac5d832355f7a662f3079516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37fc879f_91d7bfed",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-17T11:20:58Z",
+      "side": 1,
+      "message": "Turns out this is the only actual bottleneck from Oilpan to V8 so it\u0027s easy to DCHECK the sweeping state here.",
+      "range": {
+        "startLine": 1219,
+        "startChar": 2,
+        "endLine": 1219,
+        "endChar": 16
+      },
+      "revId": "778880f741b0eea1ac5d832355f7a662f3079516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
