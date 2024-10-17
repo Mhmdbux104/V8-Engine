@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c88289_a317f38e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-10-17T13:17:19Z",
+      "side": 1,
+      "message": "PTAL, with all platforms this time. ;)",
+      "revId": "4641a2feb2884dd04afaedfeed1dd9f66e49fdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb6fb474_d6df862a",
+        "filename": "src/builtins/arm/builtins-arm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2937,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-10-17T13:17:19Z",
+      "side": 1,
+      "message": "Note: there is no sandbox on 32 bit, but we might as well enable this check by default, it is still a useful and low-overhead protection (same for ia32).",
+      "revId": "4641a2feb2884dd04afaedfeed1dd9f66e49fdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
