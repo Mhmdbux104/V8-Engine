@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "36ce385e_1463e6a3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-17T12:49:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce0b248b_3a892b83",
+      "range": {
+        "startLine": 20,
+        "startChar": 16,
+        "endLine": 20,
+        "endChar": 32
+      },
+      "revId": "e65db5ee7aca9d822f039f9ce89b2c4e176e1ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "638bb66c_0e382c40",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -167,6 +191,30 @@
       "side": 1,
       "message": "`ValueMatcher` can work with direct handles, if object address equality is what we want to match. I should at least add a comment to this `static_assert`, if it stays.",
       "parentUuid": "6b5f6715_30899956",
+      "range": {
+        "startLine": 68,
+        "startChar": 2,
+        "endLine": 68,
+        "endChar": 15
+      },
+      "revId": "e65db5ee7aca9d822f039f9ce89b2c4e176e1ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c7d5310_f0692170",
+        "filename": "src/compiler/node-matchers.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-17T12:49:25Z",
+      "side": 1,
+      "message": "I added the comment.",
+      "parentUuid": "4898ebb0_5908b7e3",
       "range": {
         "startLine": 68,
         "startChar": 2,
