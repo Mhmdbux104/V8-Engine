@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a4fddc_29d8da8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1395734
+      },
+      "writtenOn": "2024-10-17T06:12:21Z",
+      "side": 1,
+      "message": "Sure sure, unless you have in your repository the patches already split, it is OK (at least from my side) that you keep the patch as is.\n\nFor the future, if you have a nice git commit history for one feature, that you want to preserve uploading to gerrit, you can use `git cl upload --no-squash`. That will upload the chain of commits as is, following a more gerrit-convencional flow.\n\nIn any case, thanks!\n\nNow, deferring to the owners.",
+      "parentUuid": "3a7316e4_267d5c19",
+      "revId": "28fa15bae3bf02fe5078a91325d14a72f5e013f4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d20f63f_5243d1f6",
