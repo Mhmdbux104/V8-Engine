@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a739d84e_3f75ca69",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-17T11:20:40Z",
+      "side": 1,
+      "message": "unnecessarily new line :)",
+      "parentUuid": "b644c2fc_da7777c9",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 47
+      },
+      "revId": "eecb32251e47380fb7c3de20e4be2801a9ccdb10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b9753180_753130fb",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -95,6 +119,30 @@
       "side": 1,
       "message": "Oh. Yes for sure. So we allocated that object in trusted space but it didn\u0027t inherit from `TrustedObject`?\nWe should have checks for this in the heap verifier: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/diagnostics/objects-debug.cc;l\u003d199;drc\u003ddfe69cf3b4da3248033de7ae9fd420eb8f5c81ec so I\u0027m not sure why that wasn\u0027t caught?",
       "parentUuid": "1084d960_0a596543",
+      "range": {
+        "startLine": 21,
+        "startChar": 45,
+        "endLine": 21,
+        "endChar": 71
+      },
+      "revId": "eecb32251e47380fb7c3de20e4be2801a9ccdb10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9213b791_49a4e659",
+        "filename": "src/objects/deoptimization-data-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-17T11:20:40Z",
+      "side": 1,
+      "message": "I guess the instance type was actually correct, just the C++ object hierarchy wasn\u0027t.",
+      "parentUuid": "a6df5bbf_157d6414",
       "range": {
         "startLine": 21,
         "startChar": 45,
