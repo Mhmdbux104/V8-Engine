@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c48cacdb_95bef8fc",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 947,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-17T15:19:50Z",
+      "side": 1,
+      "message": "I had to revive the lazy initialization of the runners.",
+      "range": {
+        "startLine": 947,
+        "startChar": 9,
+        "endLine": 947,
+        "endChar": 32
+      },
+      "revId": "4eb7bcf6642c3a0b169e015d5e7b71a62c91111a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
