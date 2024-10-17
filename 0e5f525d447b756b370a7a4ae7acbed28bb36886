@@ -56,6 +56,30 @@
       },
       "revId": "0e5f525d447b756b370a7a4ae7acbed28bb36886",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5827148_44f9194d",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2051,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-17T13:52:57Z",
+      "side": 1,
+      "message": "Ack, done. While doing this I checked what `String::PrintOn` does. It\u0027s a nightmare:\n```\nvoid String::PrintOn(std::ostream\u0026 ostream) {                                     \n  uint32_t length \u003d this-\u003elength();                                               \n  for (uint32_t i \u003d 0; i \u003c length; i++) {                                         \n    ostream.put(Get(i));                                                          \n  }                                                                               \n}                                                                                 \n```",
+      "parentUuid": "e15cc323_67812137",
+      "range": {
+        "startLine": 2048,
+        "startChar": 6,
+        "endLine": 2051,
+        "endChar": 30
+      },
+      "revId": "0e5f525d447b756b370a7a4ae7acbed28bb36886",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
