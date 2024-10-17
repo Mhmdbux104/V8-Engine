@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9140e1c8_a14a0380",
+        "filename": "src/objects/deoptimization-data.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-10-17T16:20:56Z",
+      "side": 1,
+      "message": "Hi Leszek, this doesn\u0027t compile with gcc:\n```\n`::SharedFunctionInfoWrapper() const\u0027 changes meaning of \u0027SharedFunctionInfoWrapper\u0027\n```\nHere is sample to reproduce it: https://godbolt.org/z/G6x76oeM6\n\nEither the class name needs to change or the member function name. Which one would you rather have changed or do you prefer a different workaround?",
+      "revId": "e6271ded1c9b0fb543367086c553d1b9cc4161a0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
