@@ -39,6 +39,53 @@
       },
       "revId": "778880f741b0eea1ac5d832355f7a662f3079516",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "108dc0c0_a29eb804",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1219,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-17T11:51:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "37fc879f_91d7bfed",
+      "range": {
+        "startLine": 1219,
+        "startChar": 2,
+        "endLine": 1219,
+        "endChar": 16
+      },
+      "revId": "778880f741b0eea1ac5d832355f7a662f3079516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4f413d8_77f18863",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-17T11:51:14Z",
+      "side": 1,
+      "message": "Can this be a `constexpr GCConfig k.... \u003d `? I find this more readable than the getter (which is not named as a getter)",
+      "range": {
+        "startLine": 136,
+        "startChar": 19,
+        "endLine": 136,
+        "endChar": 46
+      },
+      "revId": "778880f741b0eea1ac5d832355f7a662f3079516",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
