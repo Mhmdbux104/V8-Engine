@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc156e99_d201870c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-17T10:31:05Z",
+      "side": 1,
+      "message": "nit: `debug`",
+      "range": {
+        "startLine": 11,
+        "startChar": 25,
+        "endLine": 11,
+        "endChar": 30
+      },
+      "revId": "2c7246ff4c2726560d80b802c0e7d92836fe0b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "1a8a5759_411ed534",
@@ -14,6 +37,46 @@
       "writtenOn": "2024-10-17T08:34:47Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "2c7246ff4c2726560d80b802c0e7d92836fe0b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e6032eb_5e9ee5eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-17T10:31:05Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "2c7246ff4c2726560d80b802c0e7d92836fe0b16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f16d3d_4a7bbb0a",
+        "filename": "src/wasm/stacks.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-17T10:31:05Z",
+      "side": 1,
+      "message": "I like this detailed comment! 😊",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 4
+      },
       "revId": "2c7246ff4c2726560d80b802c0e7d92836fe0b16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
