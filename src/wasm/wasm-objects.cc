@@ -2342,7 +2342,7 @@ Handle<WasmSuspenderObject> WasmSuspenderObject::New(Isolate* isolate) {
   // that they are initialized before the allocation below.
   suspender->set_has_js_frames(0);
   suspender->set_promise(*promise);
-  suspender->set_state(kInactive);
+  suspender->set_state(kSuspended);
   // Instantiate the callable object which resumes this Suspender. This will be
   // used implicitly as the onFulfilled callback of the returned JS promise.
   DirectHandle<WasmResumeData> resume_data =
