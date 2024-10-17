@@ -1356,7 +1356,8 @@ void ApiCallbackExitFrame::Summarize(std::vector<FrameSummary>* frames) const {
   DirectHandle<JSFunction> function = GetFunction();
   DisallowGarbageCollection no_gc;
   Tagged<Code> code = LookupCode();
-  int code_offset = code->GetOffsetFromInstructionStart(isolate(), pc());
+  int code_offset =
+      code->GetOffsetFromInstructionStart(isolate(), unauthenticated_pc());
   FrameSummary::JavaScriptFrameSummary summary(
       isolate(), receiver(), *function, Cast<AbstractCode>(code), code_offset,
       IsConstructor(), *parameters);
