@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "468f443c_09ed9f5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-17T14:39:39Z",
+      "side": 1,
+      "message": "ptal. I removed the more expensive pointer policies stuff and scoped this CL to just `CPPGC_DCHECK()`.",
+      "revId": "3a4462cf49f57708592737ab9be3a98ea211e287",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
