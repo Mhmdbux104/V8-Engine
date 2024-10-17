@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1c181882_9dabe3cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-10-17T11:57:07Z",
+      "side": 1,
+      "message": "lgtm \u0026 thanks",
+      "revId": "30f0f9b72f474150400ccb756084be0d191a82c3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "646045a7_357f61bd",
         "filename": "generated/commit-queue.cfg",
         "patchSetId": 1
