@@ -72,6 +72,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "214794c0_db2f617e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-17T14:10:09Z",
+      "side": 1,
+      "message": "Is there something we could done to detect this? I don\u0027t want to audit every class in this CL to double check whether it\u0027s stack or heap allocated.",
+      "parentUuid": "36ce385e_1463e6a3",
+      "range": {
+        "startLine": 20,
+        "startChar": 16,
+        "endLine": 20,
+        "endChar": 32
+      },
+      "revId": "e65db5ee7aca9d822f039f9ce89b2c4e176e1ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "638bb66c_0e382c40",
