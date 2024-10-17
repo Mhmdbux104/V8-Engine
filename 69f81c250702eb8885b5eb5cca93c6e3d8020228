@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9753eec_4438bc1e",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1418,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-17T17:37:26Z",
+      "side": 1,
+      "message": "Yeah, this fuzzer makes the unusual decision to establish a 1:1 relationship between functions and their signatures, so function IDs and signature IDs are interchangeable.",
+      "parentUuid": "1bf8b5eb_083b3cfc",
+      "range": {
+        "startLine": 1417,
+        "startChar": 0,
+        "endLine": 1418,
+        "endChar": 80
+      },
+      "revId": "69f81c250702eb8885b5eb5cca93c6e3d8020228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c4639457_4cdb3eff",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-16T16:02:50Z",
       "side": 1,
       "message": "Why not just `return RefNullConst(static_cast\u003cHeapType::Representation\u003e(type_index.index));`?",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 111,
+        "endChar": 0
+      },
+      "revId": "69f81c250702eb8885b5eb5cca93c6e3d8020228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9736e965_1668ae56",
+        "filename": "src/wasm/wasm-init-expr.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-17T17:37:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c4639457_4cdb3eff",
       "range": {
         "startLine": 107,
         "startChar": 0,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a98e655_10ed40ab",
+        "filename": "src/wasm/wasm-module-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-17T17:37:26Z",
+      "side": 1,
+      "message": "Yeah, this is subtle. At first I thought we could get by with the U32V version, but certain instructions (such as `ref.cast`) take their type immediate as an \"s33\", where negative values are generic types (such as `struct` or `eq`) and positive type are indices, and even if you know that you\u0027re emitting a positive type index, you have to use the signed emitter, because `U32V(64) \u003d\u003d [0x40]` whereas `I32V(64) \u003d\u003d [0xC0, 0x00]`.\n\nAdded a summary of that explanation as a comment now.",
+      "parentUuid": "6b149ea1_c8e6ecd7",
+      "revId": "69f81c250702eb8885b5eb5cca93c6e3d8020228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ffc91ec_9b0de3a2",
@@ -94,6 +160,24 @@
       "writtenOn": "2024-10-16T16:02:50Z",
       "side": 1,
       "message": "We should replace `-1` by `CanonicalTypeIndex::Invalid()`.",
+      "revId": "69f81c250702eb8885b5eb5cca93c6e3d8020228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7583f407_e0e57c0e",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-17T17:37:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ffc91ec_9b0de3a2",
       "revId": "69f81c250702eb8885b5eb5cca93c6e3d8020228",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +205,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da6fbbed_fbf199e1",
+        "filename": "test/common/wasm/wasm-macro-gen.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-17T17:37:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dadf4f70_d7e2e234",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 1
+      },
+      "revId": "69f81c250702eb8885b5eb5cca93c6e3d8020228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09958660_e74c96e4",
@@ -138,6 +246,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c694b589_faab6220",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1124,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-17T17:37:26Z",
+      "side": 1,
+      "message": "Done.\n(Yes, I added this first, and decided to keep it because I liked that it was so short. I don\u0027t feel strongly about it though.)",
+      "parentUuid": "09958660_e74c96e4",
+      "revId": "69f81c250702eb8885b5eb5cca93c6e3d8020228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f503c4da_02d253eb",
@@ -151,6 +277,24 @@
       "writtenOn": "2024-10-16T16:02:50Z",
       "side": 1,
       "message": "Is this a typo? Should it be `RefNull`? If so, why didn\u0027t it fail?",
+      "revId": "69f81c250702eb8885b5eb5cca93c6e3d8020228",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbee97bd_13d3ed7b",
+        "filename": "test/unittests/wasm/function-body-decoder-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3621,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-17T17:37:26Z",
+      "side": 1,
+      "message": "Done. Great catch! Yes, it\u0027s a typo. It didn\u0027t fail because it\u0027s only used by tests for `ref.eq`, which accepts both nullable and non-nullable inputs. So, IOW, it affected test coverage but not test outcomes.",
+      "parentUuid": "f503c4da_02d253eb",
       "revId": "69f81c250702eb8885b5eb5cca93c6e3d8020228",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
