@@ -4130,8 +4130,8 @@ bool LiftoffAssembler::supports_f16_mem_access() {
   return CpuFeatures::IsSupported(FP16);
 }
 
-void LiftoffAssembler::set_trap_on_oob_mem64(Register index, uint64_t oob_size,
-                                             uint64_t oob_index) {
+void LiftoffAssembler::set_trap_on_oob_mem64(Register index,
+                                             uint64_t max_mem_size) {
   Label done;
   Cmp(index, oob_size);
   B(&done, kUnsignedLessThan);
