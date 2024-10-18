@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5258cc3a_1d0ad9f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159306
+      },
+      "writtenOn": "2024-10-18T16:32:24Z",
+      "side": 1,
+      "message": "Do not submit until Chrome rolls deps to get https://crrev.com/c/5942540?usp\u003ddashboard and removes calls to these functions.",
+      "revId": "4237f978c496f4fd266ea7c50f90e13591d46fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
