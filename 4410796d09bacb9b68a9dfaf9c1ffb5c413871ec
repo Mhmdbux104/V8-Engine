@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6bd7ce8_1073e71d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-18T09:17:15Z",
+      "side": 1,
+      "message": "Thanks, please check performance on S3 and MM. Hopefully we dont need to find optimizations right away.",
+      "revId": "4410796d09bacb9b68a9dfaf9c1ffb5c413871ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f929a07f_3a6532ea",
@@ -41,6 +58,99 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b17eab58_a2752366",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-18T09:17:15Z",
+      "side": 1,
+      "message": "The problem with separate LO pages that could yield in a page that\u0027s good to use is indeed tricky. Let\u0027s start with 0.5ms here.",
+      "parentUuid": "f929a07f_3a6532ea",
+      "range": {
+        "startLine": 93,
+        "startChar": 24,
+        "endLine": 93,
+        "endChar": 66
+      },
+      "revId": "4410796d09bacb9b68a9dfaf9c1ffb5c413871ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f3a279e_19f31b52",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-18T09:17:15Z",
+      "side": 1,
+      "message": "nit: `{}`",
+      "range": {
+        "startLine": 107,
+        "startChar": 66,
+        "endLine": 107,
+        "endChar": 72
+      },
+      "revId": "4410796d09bacb9b68a9dfaf9c1ffb5c413871ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7127ef2_a148d79b",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-18T09:17:15Z",
+      "side": 1,
+      "message": "nit: Trailing `_`",
+      "range": {
+        "startLine": 457,
+        "startChar": 40,
+        "endLine": 457,
+        "endChar": 55
+      },
+      "revId": "4410796d09bacb9b68a9dfaf9c1ffb5c413871ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "647ab2d6_4c618318",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-18T09:17:15Z",
+      "side": 1,
+      "message": "nit: I\u0027d prefer\n```\nconst auto size_to_check \u003d is_large_space ? largest_destroyed_large_page_ : largest_new_free_list_entry_;\nif (size \u003c\u003d size_to_check) {\n  return true;\n}\n```\n\n(Also in the other path that uses this check)",
+      "range": {
+        "startLine": 465,
+        "startChar": 6,
+        "endLine": 473,
+        "endChar": 7
+      },
+      "revId": "4410796d09bacb9b68a9dfaf9c1ffb5c413871ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d526017_dcf5061b",
@@ -59,6 +169,99 @@
         "startChar": 18,
         "endLine": 546,
         "endChar": 25
+      },
+      "revId": "4410796d09bacb9b68a9dfaf9c1ffb5c413871ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef755af6_66a019b6",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-18T09:17:15Z",
+      "side": 1,
+      "message": "Agree. I think this may be interesting for Speedometer if it tickles this area. Certainly an optimization and not needed for the bugfix.",
+      "parentUuid": "5d526017_dcf5061b",
+      "range": {
+        "startLine": 546,
+        "startChar": 18,
+        "endLine": 546,
+        "endChar": 25
+      },
+      "revId": "4410796d09bacb9b68a9dfaf9c1ffb5c413871ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f7d67d9_2658ebb3",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-18T09:17:15Z",
+      "side": 1,
+      "message": "This DCHECK is in the `NormalPage::From()` cast (by design).",
+      "range": {
+        "startLine": 550,
+        "startChar": 6,
+        "endLine": 550,
+        "endChar": 12
+      },
+      "revId": "4410796d09bacb9b68a9dfaf9c1ffb5c413871ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae7681b0_f1a680e6",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-18T09:17:15Z",
+      "side": 1,
+      "message": "I think you can avoid this parameter and just read `page-\u003eis_large()` below.",
+      "range": {
+        "startLine": 670,
+        "startChar": 37,
+        "endLine": 670,
+        "endChar": 52
+      },
+      "revId": "4410796d09bacb9b68a9dfaf9c1ffb5c413871ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7033c696_e8e0ebe8",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-18T09:17:15Z",
+      "side": 1,
+      "message": "Let\u0027s use an early return here for `is_large_page_space` to avoid the nesting.",
+      "range": {
+        "startLine": 1131,
+        "startChar": 4,
+        "endLine": 1131,
+        "endChar": 18
       },
       "revId": "4410796d09bacb9b68a9dfaf9c1ffb5c413871ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
