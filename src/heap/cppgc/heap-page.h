@@ -238,10 +238,7 @@ class V8_EXPORT_PRIVATE NormalPage final : public BasePage {
     allocated_bytes_at_last_gc_ = bytes;
   }
 
-  PlatformAwareObjectStartBitmap& object_start_bitmap() {
-    return object_start_bitmap_;
-  }
-  const PlatformAwareObjectStartBitmap& object_start_bitmap() const {
+  PlatformAwareObjectStartBitmap& object_start_bitmap() const {
     return object_start_bitmap_;
   }
 
@@ -250,7 +247,7 @@ class V8_EXPORT_PRIVATE NormalPage final : public BasePage {
   ~NormalPage() = default;
 
   size_t allocated_bytes_at_last_gc_ = 0;
-  PlatformAwareObjectStartBitmap object_start_bitmap_;
+  mutable PlatformAwareObjectStartBitmap object_start_bitmap_;
 };
 
 class V8_EXPORT_PRIVATE LargePage final : public BasePage {
@@ -326,12 +323,27 @@ const HeapObjectHeader* ObjectHeaderFromInnerAddressImpl(const BasePage* page,
   if (page->is_large()) {
     return LargePage::From(page)->ObjectHeader();
   }
-  const PlatformAwareObjectStartBitmap& bitmap =
+  PlatformAwareObjectStartBitmap& bitmap =
       NormalPage::From(page)->object_start_bitmap();
   const HeapObjectHeader* header =
       bitmap.FindHeader<mode>(static_cast<ConstAddress>(address));
-  DCHECK_LT(address, reinterpret_cast<ConstAddress>(header) +
-                         header->AllocatedSize<AccessMode::kAtomic>());
+  ConstAddress object_end =
+      ((void*)header < page->PayloadStart())
+          ? page->PayloadStart()
+          : reinterpret_cast<ConstAddress>(header) +
+                header->AllocatedSize<AccessMode::kAtomic>();
+  const ConstAddress page_end = page->PayloadEnd();
+  USE(page_end);
+  while (object_end <= address) {
+    // Assuming no past-the-end pointers, object_end may not refer to the
+    // payload end.
+    DCHECK_NE(object_end, page_end);
+    // TODO: DCHECK not in lab
+    bitmap.SetBit(object_end);
+    header = reinterpret_cast<const HeapObjectHeader*>(object_end);
+    object_end += header->AllocatedSize<AccessMode::kAtomic>();
+  }
+  DCHECK_LT(address, object_end);
   return header;
 }
 

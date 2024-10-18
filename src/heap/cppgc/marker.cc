@@ -480,6 +480,12 @@ void MarkerBase::VisitLocalRoots(StackState stack_state) {
   // ObjectStartBitmap handling without considering LABs.
   heap().object_allocator().ResetLinearAllocationBuffers();
 
+  for (auto& space : heap().raw_heap()) {
+    if (!space->is_large()) {
+      NormalPageSpace::From(*space).free_list().Clear();
+    }
+  }
+
   {
     StatsCollector::DisabledScope inner_stats_scope(
         heap().stats_collector(), StatsCollector::kMarkVisitPersistents);

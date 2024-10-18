@@ -216,6 +216,9 @@ bool ObjectAllocator::TryExpandAndRefillLinearAllocationBuffer(
   ReplaceLinearAllocationBuffer(space, stats_collector_,
                                 new_page->PayloadStart(),
                                 new_page->PayloadSize());
+  //// Set the bit for the very first HoH.
+  //new_page->object_start_bitmap().SetBit<AccessMode::kAtomic>(
+      //new_page->PayloadStart());
   return true;
 }
 
