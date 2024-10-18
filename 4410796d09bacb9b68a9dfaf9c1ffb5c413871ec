@@ -384,6 +384,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "eb805230_f6a8d0ad",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-18T10:19:48Z",
+      "side": 1,
+      "message": "I cannot follow. The following should hold below on L678:\n```\nCHECK_EQ(is_large_space, page.is_large());\n```\n\nAgree?",
+      "parentUuid": "57cb9865_769f5d62",
+      "range": {
+        "startLine": 670,
+        "startChar": 37,
+        "endLine": 670,
+        "endChar": 52
+      },
+      "revId": "4410796d09bacb9b68a9dfaf9c1ffb5c413871ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7033c696_e8e0ebe8",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 2
