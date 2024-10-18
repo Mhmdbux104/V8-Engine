@@ -33,6 +33,29 @@
       "message": "lgtm, thanks",
       "revId": "9e05e1d49d612f9269db46ce89a690507b332eb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "588c64c5_463d76b6",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5331,
+      "author": {
+        "id": 1159306
+      },
+      "writtenOn": "2024-10-18T15:40:59Z",
+      "side": 1,
+      "message": "I realized this isn\u0027t equivalent after all - there\u0027s a path that calls UpdateLoadStartTime even when not loading (https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/platform/scheduler/main_thread/main_thread_scheduler_impl.cc;l\u003d2017;drc\u003deeb3f11a0a79620bcb2e8c9bbd228fa0f550dd42, which can be called when both loading + input is happening so the RAIL mode is kResponse).\n\nWithout a separate \"is_loading\" flag, that path would start optimizing for load time, which might be a regression. (At least it\u0027ll make it hard to validate intentional changes.)\n\nWithdrawing this patch.",
+      "range": {
+        "startLine": 5331,
+        "startChar": 9,
+        "endLine": 5331,
+        "endChar": 28
+      },
+      "revId": "9e05e1d49d612f9269db46ce89a690507b332eb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
