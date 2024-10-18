@@ -2147,6 +2147,38 @@ TEST_F(ParsingTest, NoErrorsEvalAndArgumentsStrict) {
   RunParserSyncTest(context_data, statement_data, kSuccess);
 }
 
+#define STRICT_RESERVED_WORDS(V) \
+  V(break)                       \
+  V(case)                        \
+  V(class)                       \
+  V(const)                       \
+  V(continue)                    \
+  V(debugger)                    \
+  V(do)                          \
+  V(else)                        \
+  V(enum)                        \
+  V(export)                      \
+  V(extends)                     \
+  V(false)                       \
+  V(finally)                     \
+  V(for)                         \
+  V(function)                    \
+  V(if)                          \
+  V(import)                      \
+  V(in)                          \
+  V(instanceof)                  \
+  V(new)                         \
+  V(return)                      \
+  V(switch)                      \
+  V(throw)                       \
+  V(true)                        \
+  V(try)                         \
+  V(typeof)                      \
+  V(var)                         \
+  V(void)                        \
+  V(while)                       \
+  V(with)
+
 #define FUTURE_STRICT_RESERVED_WORDS_NO_LET(V) \
   V(implements)                                \
   V(interface)                                 \
@@ -8176,6 +8208,82 @@ TEST_F(ParsingTest, BasicImportExportParsing) {
   }
 }
 
+TEST_F(ParsingTest, ExportDecoratedClassNoErrors) {
+  FLAG_SCOPE(js_decorators);
+  // clang-format off
+  const char* kSources[] = {
+      "export @foo class C {}",
+      "export @(()=>{}) class C {}",
+      "export @foo.bar class C {}",
+      "export @foo(a, b) class C {}",
+      "export @foo.bar(a, b) class C {}",
+      "export @foo @(()=>{}) @x.bar @x.bar.foo class C {}",
+      "export @foo @(()=>{}) @x.bar @x.bar.foo class C extends D {}",
+      "export default @foo class C {}",
+      "export default @(()=>{}) class C {}",
+      "export default @foo.bar class C {}",
+      "export default @foo @(()=>{}) @x.bar @x.bar.foo class C {}",
+      "export default @foo @(()=>{}) @x.bar @x.bar.foo class C extends D {}",
+      "export default @foo class {}",
+      "export default @(()=>{}) class {}",
+      "export default @foo.bar class {}",
+      "export default @foo @(()=>{}) @x.bar @x.bar.foo class {}",
+      "export default @foo @(()=>{}) @x.bar @x.bar.foo class extends D {}",
+      "@foo export class C {}",
+      "@(()=>{}) export class C {}",
+      "@foo.bar export class C {}",
+      "@foo @(()=>{}) @x.bar @x.bar.foo export class C {}",
+      "@foo @(()=>{}) @x.bar @x.bar.foo export class C extends D {}",
+      "@foo export default class C {}",
+      "@(()=>{}) export default class C {}",
+      "@foo.bar export default class C {}",
+      "@foo @(()=>{}) @x.bar @x.bar.foo export default class C {}",
+      "@foo @(()=>{}) @x.bar @x.bar.foo export default class C extends D {}",
+      "@foo export default class {}",
+      "@(()=>{}) export default class {}",
+      "@foo.bar export default class {}",
+      "@foo @(()=>{}) @x.bar @x.bar.foo export default class {}",
+      "@foo @(()=>{}) @x.bar @x.bar.foo export default class extends D {}",
+  };
+  // clang-format on
+
+  i::Isolate* isolate = i_isolate();
+  i::Factory* factory = isolate->factory();
+
+  isolate->stack_guard()->SetStackLimit(i::GetCurrentStackPosition() -
+                                        128 * 1024);
+
+  for (unsigned i = 0; i < arraysize(kSources); ++i) {
+    i::DirectHandle<i::String> source =
+        factory->NewStringFromAsciiChecked(kSources[i]);
+
+    // Show that parsing as a module works
+    {
+      i::Handle<i::Script> script = factory->NewScript(source);
+      i::UnoptimizedCompileState compile_state;
+      i::ReusableUnoptimizedCompileState reusable_state(isolate);
+      i::UnoptimizedCompileFlags flags =
+          i::UnoptimizedCompileFlags::ForScriptCompile(isolate, *script);
+      flags.set_is_module(true);
+      i::ParseInfo info(isolate, flags, &compile_state, &reusable_state);
+      CHECK_PARSE_PROGRAM(&info, script, isolate);
+    }
+
+    // And that parsing a script does not.
+    {
+      i::UnoptimizedCompileState compile_state;
+      i::ReusableUnoptimizedCompileState reusable_state(isolate);
+      i::Handle<i::Script> script = factory->NewScript(source);
+      i::UnoptimizedCompileFlags flags =
+          i::UnoptimizedCompileFlags::ForScriptCompile(isolate, *script);
+      i::ParseInfo info(isolate, flags, &compile_state, &reusable_state);
+      CHECK(!i::parsing::ParseProgram(&info, script, isolate,
+                                      parsing::ReportStatisticsMode::kYes));
+      CHECK(info.pending_error_handler()->has_pending_error());
+    }
+  }
+}
+
 TEST_F(ParsingTest, NamespaceExportParsing) {
   // clang-format off
   const char* kSources[] = {
@@ -8305,6 +8413,108 @@ TEST_F(ParsingTest, ImportExportParsingErrors) {
     CHECK(!i::parsing::ParseProgram(&info, script, isolate,
                                     parsing::ReportStatisticsMode::kYes));
     CHECK(info.pending_error_handler()->has_pending_error());
+  }
+}
+
+TEST_F(ParsingTest, ExportClassDecoratorsError) {
+  // Decorators are allowed before or after the export (default) keyword, but
+  // not both.
+  FLAG_SCOPE(js_decorators);
+  // clang-format off
+  const char* kErrorSources[] = {
+      "@foo export @bar class {",
+      "@foo export default @bar class {"
+  };
+  // clang-format on
+
+  i::Isolate* isolate = i_isolate();
+  i::Factory* factory = isolate->factory();
+
+  isolate->stack_guard()->SetStackLimit(i::GetCurrentStackPosition() -
+                                        128 * 1024);
+
+  for (unsigned i = 0; i < arraysize(kErrorSources); ++i) {
+    i::DirectHandle<i::String> source =
+        factory->NewStringFromAsciiChecked(kErrorSources[i]);
+
+    i::Handle<i::Script> script = factory->NewScript(source);
+    i::UnoptimizedCompileState compile_state;
+    i::ReusableUnoptimizedCompileState reusable_state(isolate);
+    i::UnoptimizedCompileFlags flags =
+        i::UnoptimizedCompileFlags::ForScriptCompile(isolate, *script);
+    flags.set_is_module(true);
+    i::ParseInfo info(isolate, flags, &compile_state, &reusable_state);
+    CHECK(!i::parsing::ParseProgram(&info, script, isolate,
+                                    parsing::ReportStatisticsMode::kYes));
+    CHECK(info.pending_error_handler()->has_pending_error());
+  }
+}
+
+TEST_F(ParsingTest, ExportClassDecoratorReservedWordsErrors) {
+  FLAG_SCOPE(js_decorators);
+  const char* context_data[][2] = {{"", " export class C {}"},
+                                   {"", " export default class C {}"},
+                                   {"", " export default class {}"},
+                                   {"export ", " class C {}}"},
+                                   {"export default ", " class C {}}"},
+                                   {"export default ", " class {}}"},
+                                   {nullptr, nullptr}};
+  const char* statement_data[][2] = {{"@", ""},
+                                     {"@", "(a, b, c)"},
+                                     {"@", ".foo)"},
+                                     {"@", ".foo(a,b,c))"},
+                                     {nullptr, nullptr}};
+
+#define STRING_VALUE(NAME) #NAME,
+  const char* reserved_words[] = {
+      // await is disallowed in class export declaration.
+      "await",
+      // Modules are parsed on strict mode by default
+      STRICT_RESERVED_WORDS(STRING_VALUE)
+          FUTURE_STRICT_RESERVED_WORDS(STRING_VALUE) nullptr};
+#undef STRING_VALUE
+
+  i::Isolate* isolate = i_isolate();
+  i::Factory* factory = isolate->factory();
+
+  isolate->stack_guard()->SetStackLimit(i::GetCurrentStackPosition() -
+                                        128 * 1024);
+
+  for (int i = 0; context_data[i][0] != nullptr; ++i) {
+    for (int j = 0; statement_data[j][0] != nullptr; ++j) {
+      for (int k = 0; reserved_words[k] != nullptr; ++k) {
+        int kContextPrefixLen = static_cast<int>(strlen(context_data[i][0]));
+        int kStatementPrefixLen =
+            static_cast<int>(strlen(statement_data[j][0]));
+        int kReservedWordLen = static_cast<int>(strlen(reserved_words[k]));
+        int kStatementSuffixLen =
+            static_cast<int>(strlen(statement_data[j][1]));
+        int kContextSuffixLen = static_cast<int>(strlen(context_data[i][1]));
+        int kProgramSize = kContextPrefixLen + kStatementPrefixLen +
+                           kReservedWordLen + kStatementSuffixLen +
+                           kContextSuffixLen;
+
+        // Plug the source code pieces together.
+        base::ScopedVector<char> program(kProgramSize + 1);
+        int length = base::SNPrintF(program, "%s%s%s%s%s", context_data[i][0],
+                                    statement_data[j][0], reserved_words[k],
+                                    statement_data[j][1], context_data[i][1]);
+        CHECK_EQ(length, kProgramSize);
+        i::DirectHandle<i::String> source =
+            factory->NewStringFromAsciiChecked(program.begin());
+
+        i::Handle<i::Script> script = factory->NewScript(source);
+        i::UnoptimizedCompileState compile_state;
+        i::ReusableUnoptimizedCompileState reusable_state(isolate);
+        i::UnoptimizedCompileFlags flags =
+            i::UnoptimizedCompileFlags::ForScriptCompile(isolate, *script);
+        flags.set_is_module(true);
+        i::ParseInfo info(isolate, flags, &compile_state, &reusable_state);
+        CHECK(!i::parsing::ParseProgram(&info, script, isolate,
+                                        parsing::ReportStatisticsMode::kYes));
+        CHECK(info.pending_error_handler()->has_pending_error());
+      }
+    }
   }
 }
 
@@ -13070,6 +13280,105 @@ TEST_F(ParsingTest, LogicalAssignmentDestructuringErrors) {
   // clang-format on
 
   RunParserSyncTest(context_data, error_data, kError);
+}
+
+TEST_F(ParsingTest, ClassDecoratorsNoErrors) {
+  FLAG_SCOPE(js_decorators);
+  // clang-format off
+  const char* context_data[][2] = {
+    {"", " class C {}"},
+    {"let C = ", " class {}"},
+    {"let x = {C : ", " class {}}"},
+    {"class D { C = ", " class {}}"},
+    {nullptr, nullptr}
+  };
+
+  const char* decorator_data[] = {
+    "@foo",
+    "@foo(a, b, c)"
+    "@(()=>{})",
+    "@foo.bar",
+    "@foo.bar(a, b, c)",
+    "@foo @(()=>{}) @x.bar @x.bar.foo",
+    "@await",
+    "@await(a, b, c)"
+    "@await.bar",
+    "@await.bar(a, b, c)",
+    "@await @(()=>{}) @x.bar @x.bar.foo",
+    nullptr
+  };
+  // clang-format on
+
+  RunParserSyncTest(context_data, decorator_data, kSuccess);
+}
+
+TEST_F(ParsingTest, ClassDecoratorsErrors) {
+  FLAG_SCOPE(js_decorators);
+  // clang-format off
+  const char* context_data[][2] = {
+    {"", "class C {}"},
+    {"let C =", "class {}"},
+    {"let x = {C : ", "class {}}"},
+    {"class D { C = ", "class {}}"},
+    {nullptr, nullptr}
+  };
+
+  const char* decorator_data[] = {
+    " @foo[0] ", // Only dot access allowed
+    " @foo.bar[0] ", // Only dot access allowed
+    " @(()=>{})(a, b, c) ", // Parenthesized expression cannot be called.
+    " @(()=>{) ", // Incomplete expression
+    " @(()=>{} ", // No matching parenthesis
+    nullptr
+  };
+  // clang-format on
+
+  RunParserSyncTest(context_data, decorator_data, kError);
+}
+
+TEST_F(ParsingTest, ClassDecoratorsReservedWordsErrors) {
+  FLAG_SCOPE(js_decorators);
+  // clang-format off
+  const char* context_data[][2] = {
+    {"", "class C {}"},
+    {"let C =", "class {}"},
+    {"let x = {C : ", "class {}}"},
+    {"class D { C = ", "class {}}"},
+    {nullptr, nullptr}
+  };
+
+#define TEST_CONTEXT(NAME) \
+  "@"#NAME" ",                 \
+  "@"#NAME"(a, b, c) ",        \
+  "@"#NAME".foo) ",            \
+  "@"#NAME".foo(a,b,c) ",
+
+  const char* reserved_words[] = {
+    STRICT_RESERVED_WORDS(TEST_CONTEXT)
+    FUTURE_STRICT_RESERVED_WORDS(TEST_CONTEXT)
+    nullptr
+  };
+
+#undef TEST_CONTEXT
+  // clang-format off
+
+  RunParserSyncTest(context_data, reserved_words, kError);
+}
+
+TEST_F(ParsingTest, ClassDecoratorAwaitError) {
+  FLAG_SCOPE(js_decorators);
+  const char* context_data[][2] = {
+    {"async function foo(){", "class C {}}"},
+    {"async function foo(){let x = ", "class {}}"},
+    {nullptr, nullptr}
+  };
+
+  const char* reserved_words[] = {
+    "@await ",
+    nullptr,
+  };
+
+  RunParserSyncTest(context_data, reserved_words, kError);
 }
 
 }  // namespace test_parsing
