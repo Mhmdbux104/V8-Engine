@@ -106,10 +106,10 @@ class MemoryMeasurementResultBuilder {
 class V8_EXPORT_PRIVATE MeasureMemoryDelegate
     : public v8::MeasureMemoryDelegate {
  public:
-  MeasureMemoryDelegate(Isolate* isolate, DirectHandle<NativeContext> context,
-                        DirectHandle<JSPromise> promise,
+  MeasureMemoryDelegate(Isolate* isolate, v8::Local<v8::Context> context,
+                        v8::Local<v8::Promise::Resolver> promise,
                         v8::MeasureMemoryMode mode);
-  ~MeasureMemoryDelegate() override;
+  ~MeasureMemoryDelegate() override = default;
 
   // v8::MeasureMemoryDelegate overrides:
   bool ShouldMeasure(v8::Local<v8::Context> context) override;
@@ -117,27 +117,23 @@ class V8_EXPORT_PRIVATE MeasureMemoryDelegate
 
  private:
   Isolate* isolate_;
-  Handle<JSPromise> promise_;
-  Handle<NativeContext> context_;
+  v8::Global<v8::Context> context_;
+  v8::Global<v8::Promise::Resolver> promise_;
   v8::MeasureMemoryMode mode_;
 };
 
 MeasureMemoryDelegate::MeasureMemoryDelegate(
-    Isolate* isolate, DirectHandle<NativeContext> context,
-    DirectHandle<JSPromise> promise, v8::MeasureMemoryMode mode)
-    : isolate_(isolate), mode_(mode) {
-  context_ = isolate->global_handles()->Create(*context);
-  promise_ = isolate->global_handles()->Create(*promise);
-}
+    Isolate* isolate, v8::Local<v8::Context> context,
+    v8::Local<v8::Promise::Resolver> promise, v8::MeasureMemoryMode mode)
+    : isolate_(isolate),
+      context_(reinterpret_cast<v8::Isolate*>(isolate_), context),
+      promise_(reinterpret_cast<v8::Isolate*>(isolate_), promise),
+      mode_(mode) {}
 
-MeasureMemoryDelegate::~MeasureMemoryDelegate() {
-  isolate_->global_handles()->Destroy(promise_.location());
-  isolate_->global_handles()->Destroy(context_.location());
-}
-
-bool MeasureMemoryDelegate::ShouldMeasure(v8::Local<v8::Context> context) {
-  auto native_context = Cast<NativeContext>(Utils::OpenDirectHandle(*context));
-  return context_->security_token() == native_context->security_token();
+bool MeasureMemoryDelegate::ShouldMeasure(
+    v8::Local<v8::Context> other_context) {
+  return context_.Get(reinterpret_cast<v8::Isolate*>(isolate_))
+             ->GetSecurityToken() == other_context->GetSecurityToken();
 }
 
 void MeasureMemoryDelegate::MeasurementComplete(Result result) {
@@ -145,14 +141,14 @@ void MeasureMemoryDelegate::MeasurementComplete(Result result) {
   size_t wasm_code = result.wasm_code_size_in_bytes;
   size_t wasm_metadata = result.wasm_metadata_size_in_bytes;
   v8::Local<v8::Context> v8_context =
-      Utils::Convert<HeapObject, v8::Context>(context_);
+      context_.Get(reinterpret_cast<v8::Isolate*>(isolate_));
   v8::Context::Scope scope(v8_context);
   size_t total_size = 0;
   size_t current_size = 0;
   DCHECK_EQ(result.contexts.size(), result.sizes_in_bytes.size());
   for (size_t i = 0; i < result.contexts.size(); ++i) {
     total_size += result.sizes_in_bytes[i];
-    if (*Utils::OpenDirectHandle(*result.contexts[i]) == *context_) {
+    if (context_ == result.contexts[i]) {
       current_size = result.sizes_in_bytes[i];
     }
   }
@@ -166,7 +162,7 @@ void MeasureMemoryDelegate::MeasurementComplete(Result result) {
     result_builder.AddCurrent(current_size, current_size,
                               current_size + shared_size);
     for (size_t i = 0; i < result.contexts.size(); ++i) {
-      if (*Utils::OpenDirectHandle(*result.contexts[i]) != *context_) {
+      if (context_ != result.contexts[i]) {
         size_t other_size = result.sizes_in_bytes[i];
         result_builder.AddOther(other_size, other_size,
                                 other_size + shared_size);
@@ -174,8 +170,9 @@ void MeasureMemoryDelegate::MeasurementComplete(Result result) {
     }
   }
 
-  Handle<JSObject> jsresult = result_builder.Build();
-  if (JSPromise::Resolve(promise_, jsresult).is_null()) {
+  auto v8_result = ToApiHandle<v8::Object>(result_builder.Build());
+  auto v8_promise = promise_.Get(reinterpret_cast<v8::Isolate*>(isolate_));
+  if (v8_promise->Resolve(v8_context, v8_result).IsNothing()) {
     CHECK(isolate_->is_execution_terminating());
   }
 }
@@ -366,8 +363,8 @@ void MemoryMeasurement::ReportResults() {
 }
 
 std::unique_ptr<v8::MeasureMemoryDelegate> MemoryMeasurement::DefaultDelegate(
-    Isolate* isolate, Handle<NativeContext> context, Handle<JSPromise> promise,
-    v8::MeasureMemoryMode mode) {
+    Isolate* isolate, v8::Local<v8::Context> context,
+    v8::Local<v8::Promise::Resolver> promise, v8::MeasureMemoryMode mode) {
   return std::make_unique<MeasureMemoryDelegate>(isolate, context, promise,
                                                  mode);
 }
