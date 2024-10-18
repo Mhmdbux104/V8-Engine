@@ -13381,6 +13381,122 @@ TEST_F(ParsingTest, ClassDecoratorAwaitError) {
   RunParserSyncTest(context_data, reserved_words, kError);
 }
 
+TEST_F(ParsingTest, ClassMemberDecoratorNoError) {
+  FLAG_SCOPE(js_decorators);
+  // clang-format off
+  const char* context_data[][2] = {
+    {"class C {", " x}"},
+    {"class C {w;", " x;y}"},
+    {"class C {", " x = 1;}"},
+    {"class C {w;", " x = 1;y}"},
+    {"class C {w;", " #x = 1;y}"},
+    {"class C {", " static x}"},
+    {"class C {w;", " static x;y}"},
+    {"class C {", " static x = 1;}"},
+    {"class C {w;", " static x = 1;y}"},
+    {"class C {w;", " static #x = 1;y}"},
+    {"class C {", " accessor x}"},
+    {"class C {w;", " accessor x;y}"},
+    {"class C {", " accessor x = 1;}"},
+    {"class C {w;", " accessor x = 1;y}"},
+    {"class C {w;", " accessor #x = 1;y}"},
+    {"class C {", " static accessor x}"},
+    {"class C {w;", " static accessor x;y}"},
+    {"class C {", " static accessor x = 1;}"},
+    {"class C {w;", " static accessor x = 1;y}"},
+    {"class C {w;", " static accessor #x = 1;y}"},
+    {"class C {", " x(){}}"},
+    {"class C {w;", " x(){}y}"},
+    {"class C {w;", " #x(){}y}"},
+    {"class C {", " static x(){}}"},
+    {"class C {w;", " static x(){}y}"},
+    {"class C {w;", " static #x(){}y}"},
+    {"class C {", " get x(){}}"},
+    {"class C {w;", " get x(){}y}"},
+    {"class C {w;", " get #x(){}y}"},
+    {"class C {", " static get x(){}}"},
+    {"class C {w;", " static get x(){}y}"},
+    {"class C {w;", " static get #x(){}y}"},
+    {"class C {", " set x(val){}}"},
+    {"class C {w;", " set x(val){}y}"},
+    {"class C {w;", " set #x(val){}y}"},
+    {"class C {", " static set x(val){}}"},
+    {"class C {w;", " static set x(val){}y}"},
+    {"class C {w;", " static set #x(val){}y}"},
+    {nullptr, nullptr}
+  };
+
+  const char* decorator_data[] = {
+    "@foo",
+    "@foo(a, b, c)"
+    "@(()=>{})",
+    "@foo.bar",
+    "@foo.bar(a, b, c)",
+    "@foo @(()=>{}) @x.bar @x.bar.foo",
+    "@await",
+    "@await(a, b, c)",
+    "@await.bar",
+    "@await.bar(a, b, c)",
+    "@await @(()=>{}) @x.bar @x.bar.foo",
+    nullptr
+  };
+  // clang-format on
+
+  RunParserSyncTest(context_data, decorator_data, kSuccess);
+}
+
+TEST_F(ParsingTest, ClassMemberAwaitDecoratorInAsyncFunctionError) {
+  FLAG_SCOPE(js_decorators);
+  // clang-format off
+  const char* context_data[][2] = {
+    {"async function foo(){class C {", " x}}"},
+    {"async function foo(){class C {", " accessor x}}"},
+    {"async function foo(){class C {", " x(){}}}"},
+    {"async function foo(){class C {", " get x(){}}}"},
+    {"async function foo(){class C {", " set x(val){}}}"},
+    {nullptr, nullptr}
+  };
+
+  const char* decorator_data[] = {
+    "@await",
+    "@await(a, b, c)",
+    "@await.bar",
+    nullptr
+  };
+  // clang-format on
+
+  RunParserSyncTest(context_data, decorator_data, kError);
+}
+
+TEST_F(ParsingTest, ClassMemberDecoratorsReservedWordsErrors) {
+  FLAG_SCOPE(js_decorators);
+  // clang-format off
+  const char* context_data[][2] = {
+    {"class C {", " x}"},
+    {"class C {", " accessor x}"},
+    {"class C {", " x(){}}"},
+    {"class C {", " get x(){}}"},
+    {"class C {", " set x(val){}}"},
+    {nullptr, nullptr}
+  };
+
+#define TEST_CONTEXT(NAME) \
+  "@"#NAME" ",                 \
+  "@"#NAME"(a, b, c) ",        \
+  "@"#NAME".foo) ",            \
+  "@"#NAME".foo(a,b,c) ",
+
+  const char* reserved_words[] = {
+    STRICT_RESERVED_WORDS(TEST_CONTEXT)
+    FUTURE_STRICT_RESERVED_WORDS(TEST_CONTEXT)
+    nullptr
+  };
+#undef TEST_CONTEXT
+  // clang-format off
+
+  RunParserSyncTest(context_data, reserved_words, kError);
+}
+
 }  // namespace test_parsing
 }  // namespace internal
 }  // namespace v8
