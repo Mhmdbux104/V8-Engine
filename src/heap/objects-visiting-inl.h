@@ -84,6 +84,9 @@ template <typename ResultType, typename ConcreteVisitor>
 template <typename T>
 Tagged<T> HeapVisitor<ResultType, ConcreteVisitor>::Cast(
     Tagged<HeapObject> object) {
+  if constexpr (ConcreteVisitor::ShouldUseUncheckedCast()) {
+    return i::UncheckedCast<T>(object);
+  }
   return i::Cast<T>(object);
 }
 
@@ -97,7 +100,8 @@ template <typename ResultType, typename ConcreteVisitor>
 ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit(
     Tagged<Map> map, Tagged<HeapObject> object) {
   ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
-  switch (map->visitor_id()) {
+  VisitorId visitor_id = map->visitor_id();
+  switch (visitor_id) {
 #define CASE(TypeName)                                                        \
   case kVisit##TypeName:                                                      \
     /* If this DCHECK fails, it means that the object type wasn't added       \
@@ -165,10 +169,10 @@ template <typename ResultType, typename ConcreteVisitor>
 template <VisitorId visitor_id>
 void HeapVisitor<ResultType, ConcreteVisitor>::VisitMapPointerIfNeeded(
     Tagged<HeapObject> host) {
-  DCHECK(!host->map_word(cage_base(), kRelaxedLoad).IsForwardingAddress());
   if constexpr (!ConcreteVisitor::ShouldVisitMapPointer()) {
     return;
   }
+  DCHECK(!host->map_word(cage_base(), kRelaxedLoad).IsForwardingAddress());
   if constexpr (!ConcreteVisitor::ShouldVisitReadOnlyMapPointer()) {
     if (ContainsReadOnlyMap<visitor_id>(cage_base(), host)) {
       return;

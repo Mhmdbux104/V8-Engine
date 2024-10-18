@@ -500,15 +500,17 @@ void HeapVerification::VerifyReadOnlyHeap() {
   VerifySpace(read_only_space());
 }
 
-class SlotVerifyingVisitor : public ObjectVisitorWithCageBases {
+class SlotVerifyingVisitor : public HeapVisitor<int, SlotVerifyingVisitor> {
  public:
   SlotVerifyingVisitor(Isolate* isolate, std::set<Address>* untyped,
                        std::set<std::pair<SlotType, Address>>* typed,
                        std::set<Address>* protected_pointer)
-      : ObjectVisitorWithCageBases(isolate),
+      : HeapVisitor(isolate),
         untyped_(untyped),
         typed_(typed),
         protected_(protected_pointer) {}
+
+  V8_INLINE static constexpr bool EnableConcurrentVisitation() { return false; }
 
   virtual bool ShouldHaveBeenRecorded(Tagged<HeapObject> host,
                                       Tagged<MaybeObject> target) = 0;
@@ -573,6 +575,10 @@ class SlotVerifyingVisitor : public ObjectVisitorWithCageBases {
       CHECK_NOT_NULL(protected_);
       CHECK_GT(protected_->count(slot.address()), 0);
     }
+  }
+
+  void VisitMapPointer(Tagged<HeapObject> object) override {
+    VisitPointers(object, object->map_slot(), object->map_slot() + 1);
   }
 
  protected:
@@ -742,7 +748,7 @@ void HeapVerification::VerifyRememberedSetFor(Tagged<HeapObject> object) {
   OldToNewSlotVerifyingVisitor old_to_new_visitor(
       isolate(), &old_to_new, &typed_old_to_new,
       heap()->ephemeron_remembered_set()->tables());
-  object->IterateBody(cage_base_, &old_to_new_visitor);
+  old_to_new_visitor.Visit(object);
 
   std::set<Address> old_to_shared;
   std::set<std::pair<SlotType, Address>> typed_old_to_shared;
