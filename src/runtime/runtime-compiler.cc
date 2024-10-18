@@ -24,7 +24,9 @@ namespace {
 void LogExecution(Isolate* isolate, DirectHandle<JSFunction> function) {
   DCHECK(v8_flags.log_function_events);
   if (!function->has_feedback_vector()) return;
+#ifndef V8_ENABLE_LEAPTIERING
   if (!function->feedback_vector()->log_next_execution()) return;
+#endif
   DirectHandle<SharedFunctionInfo> sfi(function->shared(), isolate);
   DirectHandle<String> name = SharedFunctionInfo::DebugName(isolate, sfi);
   DisallowGarbageCollection no_gc;
@@ -39,7 +41,12 @@ void LogExecution(Isolate* isolate, DirectHandle<JSFunction> function) {
   LOG(isolate, FunctionEvent(
                    event_name.c_str(), Cast<Script>(raw_sfi->script())->id(), 0,
                    raw_sfi->StartPosition(), raw_sfi->EndPosition(), *name));
+#ifdef V8_ENABLE_LEAPTIERING
+  GetProcessWideJSDispatchTable()->ResetTieringRequest(
+      function->dispatch_handle());
+#else
   function->feedback_vector()->set_log_next_execution(false);
+#endif  // V8_ENABLE_LEAPTIERING
 }
 }  // namespace
 
@@ -66,9 +73,11 @@ RUNTIME_FUNCTION(Runtime_CompileLazy) {
                          &is_compiled_scope)) {
     return ReadOnlyRoots(isolate).exception();
   }
+#ifndef V8_ENABLE_LEAPTIERING
   if (V8_UNLIKELY(v8_flags.log_function_events)) {
     LogExecution(isolate, function);
   }
+#endif  // !V8_ENABLE_LEAPTIERING
   DCHECK(function->is_compiled(isolate));
   return function->code(isolate);
 }
@@ -90,12 +99,17 @@ RUNTIME_FUNCTION(Runtime_InstallBaselineCode) {
     DisallowGarbageCollection no_gc;
     Tagged<Code> baseline_code = sfi->baseline_code(kAcquireLoad);
     function->UpdateCode(baseline_code);
+#ifdef V8_ENABLE_LEAPTIERING
+    return baseline_code;
+  }
+#else
     if V8_LIKELY (!v8_flags.log_function_events) return baseline_code;
   }
   DCHECK(v8_flags.log_function_events);
   LogExecution(isolate, function);
   // LogExecution might allocate, reload the baseline code
   return sfi->baseline_code(kAcquireLoad);
+#endif  // V8_ENABLE_LEAPTIERING
 }
 
 RUNTIME_FUNCTION(Runtime_InstallSFICode) {
@@ -124,6 +138,73 @@ RUNTIME_FUNCTION(Runtime_InstallSFICode) {
   function->UpdateCode(sfi_code);
   return sfi_code;
 }
+
+#ifdef V8_ENABLE_LEAPTIERING
+
+namespace {
+
+Tagged<Object> CompileOptimized(Handle<JSFunction> function,
+                                ConcurrencyMode mode, CodeKind target_kind,
+                                Isolate* isolate) {
+  // As a pre- and post-condition of CompileOptimized, the function *must* be
+  // compiled, i.e. the installed InstructionStream object must not be
+  // CompileLazy.
+  IsCompiledScope is_compiled_scope(function->shared(), isolate);
+
+  if (!is_compiled_scope.is_compiled() &&
+      !Compiler::Compile(isolate, function, Compiler::KEEP_EXCEPTION,
+                         &is_compiled_scope)) {
+    return ReadOnlyRoots(isolate).exception();
+  }
+  DCHECK(is_compiled_scope.is_compiled());
+
+  StackLimitCheck check(isolate);
+  // Concurrent optimization runs on another thread, thus no additional gap.
+  const int gap =
+      IsConcurrent(mode) ? 0 : kStackSpaceRequiredForCompilation * KB;
+  if (check.JsHasOverflowed(gap)) return isolate->StackOverflow();
+
+  Compiler::CompileOptimized(isolate, function, mode, target_kind);
+
+  DCHECK(function->is_compiled(isolate));
+  return function->code(isolate);
+}
+
+}  // namespace
+
+RUNTIME_FUNCTION(Runtime_StartMaglevCompileJob) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  Handle<JSFunction> function = args.at<JSFunction>(0);
+  return CompileOptimized(function, ConcurrencyMode::kConcurrent,
+                          CodeKind::MAGLEV, isolate);
+}
+
+RUNTIME_FUNCTION(Runtime_StartTurbofanCompileJob) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  Handle<JSFunction> function = args.at<JSFunction>(0);
+  return CompileOptimized(function, ConcurrencyMode::kConcurrent,
+                          CodeKind::TURBOFAN_JS, isolate);
+}
+
+RUNTIME_FUNCTION(Runtime_CompileMaglevEager) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  Handle<JSFunction> function = args.at<JSFunction>(0);
+  return CompileOptimized(function, ConcurrencyMode::kSynchronous,
+                          CodeKind::MAGLEV, isolate);
+}
+
+RUNTIME_FUNCTION(Runtime_CompileTurbofanEager) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  Handle<JSFunction> function = args.at<JSFunction>(0);
+  return CompileOptimized(function, ConcurrencyMode::kSynchronous,
+                          CodeKind::TURBOFAN_JS, isolate);
+}
+
+#else
 
 RUNTIME_FUNCTION(Runtime_CompileOptimized) {
   HandleScope scope(isolate);
@@ -176,17 +257,6 @@ RUNTIME_FUNCTION(Runtime_CompileOptimized) {
   return function->code(isolate);
 }
 
-RUNTIME_FUNCTION(Runtime_FunctionLogNextExecution) {
-  HandleScope scope(isolate);
-  DCHECK_EQ(1, args.length());
-  DirectHandle<JSFunction> js_function = args.at<JSFunction>(0);
-  DCHECK(v8_flags.log_function_events);
-  LogExecution(isolate, js_function);
-  return js_function->code(isolate);
-}
-
-#ifndef V8_ENABLE_LEAPTIERING
-
 RUNTIME_FUNCTION(Runtime_HealOptimizedCodeSlot) {
   SealHandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
@@ -200,6 +270,15 @@ RUNTIME_FUNCTION(Runtime_HealOptimizedCodeSlot) {
 }
 
 #endif  // !V8_ENABLE_LEAPTIERING
+
+RUNTIME_FUNCTION(Runtime_FunctionLogNextExecution) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  DirectHandle<JSFunction> js_function = args.at<JSFunction>(0);
+  DCHECK(v8_flags.log_function_events);
+  LogExecution(isolate, js_function);
+  return js_function->code(isolate);
+}
 
 // The enum values need to match "AsmJsInstantiateResult" in
 // tools/metrics/histograms/enums.xml.
@@ -650,9 +729,11 @@ RUNTIME_FUNCTION(Runtime_LogOrTraceOptimizedOSREntry) {
            "[OSR - entry. function: %s, osr offset: %d]\n",
            function->DebugNameCStr().get(), osr_offset.ToInt());
   }
+#ifndef V8_ENABLE_LEAPTIERING
   if (V8_UNLIKELY(v8_flags.log_function_events)) {
     LogExecution(isolate, function);
   }
+#endif  // !V8_ENABLE_LEAPTIERING
   return ReadOnlyRoots(isolate).undefined_value();
 }
 

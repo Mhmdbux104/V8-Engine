@@ -1363,7 +1363,7 @@ bool DeoptimizedMaglevvedCodeEarly(Isolate* isolate,
                                    Tagged<JSFunction> function,
                                    Tagged<Code> code) {
   if (!code->is_maglevved()) return false;
-  if (IsRequestTurbofan(function->feedback_vector()->tiering_state())) {
+  if (function->IsTurbofanCompilationRequested(isolate)) {
     // We request turbofan after consuming the invocation_count_for_turbofan
     // budget which is greater than
     // invocation_count_for_maglev_with_delay.
@@ -1565,7 +1565,7 @@ void Deoptimizer::DoComputeOutputFrames() {
             CachedTieringDecision::kNormal);
       }
     }
-    function_->reset_tiering_state();
+    function_->ResetTieringRequests();
     function_->SetInterruptBudget(isolate_, CodeKind::INTERPRETED_FUNCTION);
     function_->feedback_vector()->set_was_once_deoptimized();
   }

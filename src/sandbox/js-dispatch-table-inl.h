@@ -61,6 +61,12 @@ Tagged<Code> JSDispatchTable::GetCode(JSDispatchHandle handle) {
 }
 
 void JSDispatchTable::SetCode(JSDispatchHandle handle, Tagged<Code> new_code) {
+  SetCodeAndEntrypoint(handle, new_code, new_code->instruction_start());
+}
+
+void JSDispatchTable::SetCodeAndEntrypoint(JSDispatchHandle handle,
+                                           Tagged<Code> new_code,
+                                           Address new_entrypoint) {
   // The new code must use JS linkage and its parameter count must match that
   // of the entry, unless the code does not assume a particular parameter count
   // (so uses the kDontAdaptArgumentsSentinel).
@@ -68,14 +74,48 @@ void JSDispatchTable::SetCode(JSDispatchHandle handle, Tagged<Code> new_code) {
   CHECK(new_code->parameter_count() == kDontAdaptArgumentsSentinel ||
         new_code->parameter_count() == GetParameterCount(handle));
 
+  // TODO(olivf) CHECK entrypoint is correct or tiering
+
   // The object should be in old space to avoid creating old-to-new references.
   DCHECK(!HeapLayout::InYoungGeneration(new_code));
 
   uint32_t index = HandleToIndex(handle);
   DCHECK_GE(index, kEndOfInternalReadOnlySegment);
-  Address new_entrypoint = new_code->instruction_start();
   CFIMetadataWriteScope write_scope("JSDispatchTable update");
   at(index).SetCodeAndEntrypointPointer(new_code.ptr(), new_entrypoint);
+}
+
+template <Builtin kTieringRequest>
+void JSDispatchTable::SetTieringRequest(JSDispatchHandle handle,
+                                        Isolate* isolate) {
+  uint32_t index = HandleToIndex(handle);
+  DCHECK_GE(index, kEndOfInternalReadOnlySegment);
+  CFIMetadataWriteScope write_scope("JSDispatchTable update");
+  at(index).SetEntrypointPointer(
+      isolate->builtin_entry_table()[static_cast<uint32_t>(kTieringRequest)]);
+}
+
+Address JSDispatchTable::IsAnyTieringOrLoggingRequested(
+    JSDispatchHandle handle) {
+  uint32_t index = HandleToIndex(handle);
+  DCHECK_GE(index, kEndOfInternalReadOnlySegment);
+  Address entrypoint = at(index).GetEntrypoint();
+  Address code_entrypoint = at(index).GetCode()->instruction_start();
+  bool in_progress = code_entrypoint != entrypoint;
+  if (in_progress) {
+    // TODO(olivf): Check it's a valid tiering builtin.
+    return entrypoint;
+  } else {
+    DCHECK_EQ(entrypoint, code_entrypoint);
+    return false;
+  }
+}
+
+void JSDispatchTable::ResetTieringRequest(JSDispatchHandle handle) {
+  uint32_t index = HandleToIndex(handle);
+  DCHECK_GE(index, kEndOfInternalReadOnlySegment);
+  CFIMetadataWriteScope write_scope("JSDispatchTable update");
+  at(index).SetEntrypointPointer(at(index).GetCode()->instruction_start());
 }
 
 JSDispatchHandle JSDispatchTable::AllocateAndInitializeEntry(
@@ -121,6 +161,10 @@ void JSDispatchEntry::SetCodeAndEntrypointPointer(Address new_object,
                                                     std::memory_order_relaxed);
   } while (!success);
 
+  entrypoint_.store(new_entrypoint, std::memory_order_relaxed);
+}
+
+void JSDispatchEntry::SetEntrypointPointer(Address new_entrypoint) {
   entrypoint_.store(new_entrypoint, std::memory_order_relaxed);
 }
 
