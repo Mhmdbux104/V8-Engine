@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99dcc7e3_00589f8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1159306
+      },
+      "writtenOn": "2024-10-18T16:13:56Z",
+      "side": 1,
+      "message": "Review note: this replaces https://crrev.com/c/5937334 which had a logic error if callers use UpdateLoadStartTime when not loading.",
+      "range": {
+        "startLine": 10,
+        "startChar": 38,
+        "endLine": 10,
+        "endChar": 66
+      },
+      "revId": "f4d580fa2438577ac76531d6f6ff4ea2fae085cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db86f1f3_e806150d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159306
+      },
+      "writtenOn": "2024-10-18T16:13:56Z",
+      "side": 1,
+      "message": "PTAL - sorry for the churn.",
+      "revId": "f4d580fa2438577ac76531d6f6ff4ea2fae085cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
