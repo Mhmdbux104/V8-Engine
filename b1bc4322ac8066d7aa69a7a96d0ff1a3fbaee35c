@@ -16,6 +16,23 @@
       "message": "PTAL: \nMatthias for overall review, \nBenedikt for src/debug/OWNERS",
       "revId": "b1bc4322ac8066d7aa69a7a96d0ff1a3fbaee35c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f468c69e_db73877e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2024-10-18T10:49:04Z",
+      "side": 1,
+      "message": "LGTM on src/debug",
+      "revId": "b1bc4322ac8066d7aa69a7a96d0ff1a3fbaee35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
