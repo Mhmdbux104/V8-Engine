@@ -16,6 +16,23 @@
       "message": "Thanks for the reviews! Comments addressed in ps3, rebased in ps4, need fresh LGTMs due to touching more files now.",
       "revId": "edcb60a65c19ed3e36f9618529c4af5c61448b70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3021082c_f2d73976",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-18T15:37:54Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "edcb60a65c19ed3e36f9618529c4af5c61448b70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
