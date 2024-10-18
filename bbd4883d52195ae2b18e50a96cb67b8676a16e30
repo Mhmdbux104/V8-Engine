@@ -33,6 +33,23 @@
       "message": "Looks saner than https://chromium-review.googlesource.com/c/v8/v8/+/5912816, thanks :)",
       "revId": "bbd4883d52195ae2b18e50a96cb67b8676a16e30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "860cccf2_90197b5a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-10-18T10:05:36Z",
+      "side": 1,
+      "message": "lgtm with the side note that I don\u0027t have the parser stuff paged in in my brain at all, if you want a review from someone who has, it\u0027s not me at the moment.",
+      "revId": "bbd4883d52195ae2b18e50a96cb67b8676a16e30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
