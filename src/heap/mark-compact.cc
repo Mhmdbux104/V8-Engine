@@ -5710,7 +5710,16 @@ void MarkCompactCollector::UpdatePointersInPointerTables() {
         bool instruction_stream_was_relocated =
             code->instruction_start() != entrypoint_address;
         if (code_object_was_relocated || instruction_stream_was_relocated) {
-          jdt->SetCode(handle, code);
+          Address old_entrypoint = jdt->GetEntrypoint(handle);
+          Address new_entrypoint = code->instruction_start();
+#define CASE(name, ...)                                            \
+  if (old_entrypoint ==                                            \
+      BUILTIN_CODE(heap_->isolate(), name)->instruction_start()) { \
+    new_entrypoint = old_entrypoint;                               \
+  }
+          BUILTIN_LIST_BASE_TIERING(CASE)
+#undef CASE
+          jdt->SetCodeAndEntrypoint(handle, code, new_entrypoint);
         }
       });
 #endif  // V8_ENABLE_LEAPTIERING

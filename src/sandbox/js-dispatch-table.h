@@ -10,6 +10,7 @@
 #include "src/base/memory.h"
 #include "src/base/platform/mutex.h"
 #include "src/common/globals.h"
+#include "src/runtime/runtime.h"
 #include "src/sandbox/external-entity-table.h"
 
 #ifdef V8_ENABLE_SANDBOX
@@ -20,6 +21,7 @@ namespace internal {
 class Isolate;
 class Counters;
 class Code;
+enum class Builtin;
 
 /**
  * The entries of a JSDispatchTable.
@@ -44,6 +46,7 @@ struct JSDispatchEntry {
 
   inline void SetCodeAndEntrypointPointer(Address new_object,
                                           Address new_entrypoint);
+  inline void SetEntrypointPointer(Address new_entrypoint);
 
   // Make this entry a freelist entry, containing the index of the next entry
   // on the freelist.
@@ -165,6 +168,13 @@ class V8_EXPORT_PRIVATE JSDispatchTable
   // entrypoint. The code must be compatible with the specified entry. In
   // particular, the two must use the same parameter count.
   inline void SetCode(JSDispatchHandle handle, Tagged<Code> new_code);
+  inline void SetCodeAndEntrypoint(JSDispatchHandle handle,
+                                   Tagged<Code> new_code, Address entrypoint);
+
+  template <Builtin kTieringRequest>
+  inline void SetTieringRequest(JSDispatchHandle handle, Isolate* isolate);
+  inline void ResetTieringRequest(JSDispatchHandle handle);
+  inline Address IsAnyTieringOrLoggingRequested(JSDispatchHandle handle);
 
   // Allocates a new entry in the table and initialize it.
   //

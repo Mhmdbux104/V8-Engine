@@ -1237,6 +1237,9 @@ void MacroAssembler::ReplaceClosureCodeWithOptimizedCode(
 // is optimized code or a tiering state that needs to be processed.
 Condition MacroAssembler::CheckFeedbackVectorFlagsNeedsProcessing(
     Register feedback_vector, CodeKind current_code_kind) {
+#ifdef V8_ENABLE_LEAPTIERING
+  UNREACHABLE();
+#else
   ASM_CODE_COMMENT(this);
   DCHECK(CodeKindCanTierUp(current_code_kind));
   uint32_t flag_mask =
@@ -1244,35 +1247,25 @@ Condition MacroAssembler::CheckFeedbackVectorFlagsNeedsProcessing(
   testw(FieldOperand(feedback_vector, FeedbackVector::kFlagsOffset),
         Immediate(flag_mask));
   return not_zero;
+#endif  // V8_ENABLE_LEAPTIERING
 }
 
 void MacroAssembler::CheckFeedbackVectorFlagsAndJumpIfNeedsProcessing(
     Register feedback_vector, CodeKind current_code_kind,
     Label* flags_need_processing) {
+#ifndef V8_ENABLE_LEAPTIERING
   ASM_CODE_COMMENT(this);
   j(CheckFeedbackVectorFlagsNeedsProcessing(feedback_vector, current_code_kind),
     flags_need_processing);
+#endif  // !V8_ENABLE_LEAPTIERING
 }
 
 void MacroAssembler::OptimizeCodeOrTailCallOptimizedCodeSlot(
     Register feedback_vector, Register closure, JumpMode jump_mode) {
+#ifndef V8_ENABLE_LEAPTIERING
   ASM_CODE_COMMENT(this);
   DCHECK(!AreAliased(feedback_vector, closure));
 
-#ifdef V8_ENABLE_LEAPTIERING
-  // In the leaptiering case, we don't load optimized code from the feedback
-  // vector so only need to call CompileOptimized or FunctionLogNextExecution
-  // here. See also CheckFeedbackVectorFlagsNeedsProcessing above.
-  Label needs_logging;
-  testw(FieldOperand(feedback_vector, FeedbackVector::kFlagsOffset),
-        Immediate(FeedbackVector::kFlagsTieringStateIsAnyRequested));
-  j(zero, &needs_logging);
-
-  GenerateTailCallToReturnedCode(Runtime::kCompileOptimized, jump_mode);
-
-  bind(&needs_logging);
-  GenerateTailCallToReturnedCode(Runtime::kFunctionLogNextExecution, jump_mode);
-#else
   Label maybe_has_optimized_code, maybe_needs_logging;
   // Check if optimized code is available.
   testw(FieldOperand(feedback_vector, FeedbackVector::kFlagsOffset),

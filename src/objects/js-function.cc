@@ -191,6 +191,7 @@ bool JSFunction::CanDiscardCompiled(IsolateForSandbox isolate) const {
 
 namespace {
 
+#ifndef V8_ENABLE_LEAPTIERING
 constexpr TieringState TieringStateFor(CodeKind target_kind,
                                        ConcurrencyMode mode) {
   DCHECK(target_kind == CodeKind::MAGLEV ||
@@ -202,8 +203,46 @@ constexpr TieringState TieringStateFor(CodeKind target_kind,
                     ? TieringState::kRequestTurbofan_Concurrent
                     : TieringState::kRequestTurbofan_Synchronous);
 }
+#endif  // !V8_ENABLE_LEAPTIERING
 
 }  // namespace
+
+void JSFunction::RequestCompilation(CodeKind target_kind, ConcurrencyMode mode,
+                                    Isolate* isolate) {
+#ifdef V8_ENABLE_LEAPTIERING
+  JSDispatchTable* jdt = GetProcessWideJSDispatchTable();
+  switch (target_kind) {
+    case CodeKind::MAGLEV:
+      switch (mode) {
+        case ConcurrencyMode::kConcurrent:
+          jdt->SetTieringRequest<Builtin::kStartMaglevCompileJob>(
+              dispatch_handle(), isolate);
+          break;
+        case ConcurrencyMode::kSynchronous:
+          jdt->SetTieringRequest<Builtin::kCompileMaglevEager>(
+              dispatch_handle(), isolate);
+          break;
+      }
+      break;
+    case CodeKind::TURBOFAN_JS:
+      switch (mode) {
+        case ConcurrencyMode::kConcurrent:
+          jdt->SetTieringRequest<Builtin::kStartTurbofanCompileJob>(
+              dispatch_handle(), isolate);
+          break;
+        case ConcurrencyMode::kSynchronous:
+          jdt->SetTieringRequest<Builtin::kCompileTurbofanEager>(
+              dispatch_handle(), isolate);
+          break;
+      }
+      break;
+    default:
+      UNREACHABLE();
+  }
+#else
+  set_tiering_state(isolate, TieringStateFor(target_kind, mode));
+#endif  // V8_ENABLE_LEAPTIERING
+}
 
 void JSFunction::MarkForOptimization(Isolate* isolate, CodeKind target_kind,
                                      ConcurrencyMode mode) {
@@ -221,7 +260,7 @@ void JSFunction::MarkForOptimization(Isolate* isolate, CodeKind target_kind,
          !shared()->optimization_disabled());
 
   if (IsConcurrent(mode)) {
-    if (IsInProgress(tiering_state())) {
+    if (TieringRequestedOrInProgress()) {
       if (v8_flags.trace_concurrent_recompilation) {
         PrintF("  ** Not marking ");
         ShortPrint(*this);
@@ -237,7 +276,7 @@ void JSFunction::MarkForOptimization(Isolate* isolate, CodeKind target_kind,
     }
   }
 
-  set_tiering_state(isolate, TieringStateFor(target_kind, mode));
+  RequestCompilation(target_kind, mode, isolate);
 }
 
 void JSFunction::SetInterruptBudget(
@@ -621,8 +660,10 @@ void JSFunction::CreateAndAttachFeedbackVector(
   DCHECK_EQ(function->raw_feedback_cell()->value(), *feedback_vector);
   function->SetInterruptBudget(isolate);
 
+#ifndef V8_ENABLE_LEAPTIERING
   DCHECK_EQ(v8_flags.log_function_events,
             feedback_vector->log_next_execution());
+#endif
 
   if (v8_flags.profile_guided_optimization &&
       v8_flags.profile_guided_optimization_for_empty_feedback_vector &&
