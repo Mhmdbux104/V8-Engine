@@ -65,6 +65,7 @@
 #include "src/heap/incremental-marking.h"
 #include "src/heap/large-spaces.h"
 #include "src/heap/local-heap-inl.h"
+#include "src/heap/low-level-heap-snapshot.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/mark-compact.h"
 #include "src/heap/marking-barrier-inl.h"
@@ -2359,6 +2360,12 @@ void Heap::PerformGarbageCollection(GarbageCollector collector,
   }
 
   PerformHeapVerification();
+
+  if (collector == GarbageCollector::MARK_COMPACTOR &&
+      v8_flags.low_level_heap_snapshot_on_gc_interval > 0 &&
+      (ms_count_ % v8_flags.low_level_heap_snapshot_on_gc_interval == 0)) {
+    GenerateLowLevelHeapSnapshot(this);
+  }
 
   GarbageCollectionEpilogueInSafepoint(collector);
 
