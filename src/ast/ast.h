@@ -2530,8 +2530,12 @@ class AutoAccessorInfo final : public ZoneObject {
 
 class DecoratorInfo : public ZoneObject {
  public:
-  ZonePtrList<Expression>* decorator_list() const { return decorator_list_; }
+  ZonePtrList<Expression>* decorator_list() const {
+    DCHECK_NOT_NULL(decorator_list_);
+    return decorator_list_;
+  }
   VariableProxy* initializer_lists_proxy() const {
+    DCHECK_NOT_NULL(initializer_lists_proxy_);
     return initializer_lists_proxy_;
   }
 
@@ -2561,6 +2565,8 @@ class ClassLiteralProperty final : public LiteralProperty {
   bool is_private() const { return is_private_; }
 
   bool is_auto_accessor() const { return kind() == AUTO_ACCESSOR; }
+
+  bool is_field() const { return kind() == FIELD; }
 
   void set_computed_name_proxy(VariableProxy* proxy) {
     DCHECK_EQ(FIELD, kind());
@@ -2647,6 +2653,8 @@ class ClassLiteralStaticElement final : public ZoneObject {
     DCHECK(kind() == STATIC_BLOCK);
     return static_block_;
   }
+
+  bool is_property() const { return kind() == PROPERTY; }
 
  private:
   friend class AstNodeFactory;
@@ -2760,6 +2768,22 @@ class ClassLiteral final : public Expression {
   Variable* static_home_object() const { return static_home_object_; }
 
   ZonePtrList<Expression>* decorator_list() const { return decorator_list_; }
+
+  ZonePtrList<StaticElement>* static_elements() const {
+    if (!static_initializer_) return nullptr;
+    return static_initializer_->body()
+        ->at(0)
+        ->AsInitializeClassStaticElementsStatement()
+        ->elements();
+  }
+
+  ZonePtrList<Property>* instance_fields() const {
+    if (!instance_members_initializer_function_) return nullptr;
+    return instance_members_initializer_function_->body()
+        ->at(0)
+        ->AsInitializeClassMembersStatement()
+        ->fields();
+  }
 
  private:
   friend class AstNodeFactory;
