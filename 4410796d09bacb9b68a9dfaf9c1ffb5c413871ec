@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f290b9eb_a787b3b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-18T09:00:39Z",
+      "side": 1,
+      "message": "Ptal.\n\nI\u0027m still evaluating locally, but so far this seems to work.",
+      "revId": "4410796d09bacb9b68a9dfaf9c1ffb5c413871ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f929a07f_3a6532ea",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-18T09:00:39Z",
+      "side": 1,
+      "message": "This is similar to what we do for normal pages.\nFor normal pages, after the 500ms deadline we try allocating a new page. Here, since it\u0027s large pages, we anyway try to allocate a new page, so the same rationale doesn\u0027t apply.\nI kept it though because we might be able to allocate by merging two destroyed smaller large pages. I figured it\u0027s worth capping sweeping on the off chance that the allocation succeeds and we don\u0027t need to keep going.",
+      "range": {
+        "startLine": 93,
+        "startChar": 24,
+        "endLine": 93,
+        "endChar": 66
+      },
+      "revId": "4410796d09bacb9b68a9dfaf9c1ffb5c413871ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d526017_dcf5061b",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 546,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-18T09:00:39Z",
+      "side": 1,
+      "message": "We always destroy the large page and then reallocate it. Alternatively we could revise sweeping to return the page immediately without destroying it. This will be a larger change to sweeping, so let\u0027s wait until it comes up on perf profiles.",
+      "range": {
+        "startLine": 546,
+        "startChar": 18,
+        "endLine": 546,
+        "endChar": 25
+      },
+      "revId": "4410796d09bacb9b68a9dfaf9c1ffb5c413871ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
