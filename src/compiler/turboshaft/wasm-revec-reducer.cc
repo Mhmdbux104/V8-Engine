@@ -383,6 +383,151 @@ ShufflePackNode* SLPTree::X64TryMatch256Shuffle(const NodeGroup& node_group,
 }
 #endif  // V8_TARGET_ARCH_X64
 
+// Try to match the following pattern, which converts i8x16/i16x8 to f32x4
+//  (f32x4.replace_lane 3
+//     (f32x4.replace_lane 2
+//       (f32x4.replace_lane 1
+//         (f32x4.splat
+//           (f32.convert_i32_u
+//             (i8x16.extract_lane_u 0
+//               (local.tee 7
+//                 (v128.load align=1
+//                   (local.get 0))))))
+//         (f32.convert_i32_u
+//           (i8x16.extract_lane_u 1
+//             (local.get 7))))
+//       (f32.convert_i32_u
+//         (i8x16.extract_lane_u 2
+//           (local.get 7))))
+//     (f32.convert_i32_u
+//       (i8x16.extract_lane_u 3
+//         (local.get 7))))
+SLPTree::ExtendIntToF32x4Info SLPTree::TryGetExtendIntToF32x4Info(
+    OpIndex index) {
+  OpIndex current = index;
+  ExtendIntToF32x4Info invalid{OpIndex::Invalid(), 0, 0, false};
+  LaneExtendInfo lane_extend_info[4];
+
+  // Get information for lane 1-3
+  for (int lane_index = 3; lane_index > 0; lane_index--) {
+    const Simd128ReplaceLaneOp* replace_lane_op =
+        graph_.Get(current).TryCast<Simd128ReplaceLaneOp>();
+    if (!replace_lane_op ||
+        replace_lane_op->kind != Simd128ReplaceLaneOp::Kind::kF32x4) {
+      TRACE("Mismatch in replace lane\n");
+      return invalid;
+    }
+    const Operation& new_lane_op = graph_.Get(replace_lane_op->new_lane());
+    if (!new_lane_op.Is<ChangeOp>()) {
+      TRACE("Mismatch in type convert\n");
+      return invalid;
+    }
+    const Simd128ExtractLaneOp* extract_lane_op =
+        graph_.Get(new_lane_op.input(0)).TryCast<Simd128ExtractLaneOp>();
+    if (extract_lane_op == nullptr) {
+      TRACE("Mismatch in extract lane\n");
+      return invalid;
+    }
+    lane_extend_info[lane_index].replace_lane_index = replace_lane_op->lane;
+    lane_extend_info[lane_index].change_kind =
+        new_lane_op.TryCast<ChangeOp>()->kind;
+    lane_extend_info[lane_index].extract_from = extract_lane_op->input();
+    lane_extend_info[lane_index].extract_kind = extract_lane_op->kind;
+    lane_extend_info[lane_index].extract_lane_index = extract_lane_op->lane;
+
+    current = replace_lane_op->into();
+  }
+
+  // Get information for lane 0(splat)
+  const Simd128SplatOp* splat = graph_.Get(current).TryCast<Simd128SplatOp>();
+  if (!splat) {
+    TRACE("Mismatch in splat\n");
+    return invalid;
+  }
+  const Operation& change_op = graph_.Get(splat->input());
+  if (!change_op.Is<ChangeOp>()) {
+    TRACE("Mismatch in splat type convert\n");
+    return invalid;
+  }
+  const Simd128ExtractLaneOp* extract_lane_op =
+      graph_.Get(change_op.input(0)).TryCast<Simd128ExtractLaneOp>();
+  if (extract_lane_op == nullptr) {
+    TRACE("Mismatch in splat extract lane\n");
+    return invalid;
+  }
+  lane_extend_info[0].replace_lane_index = 0;
+  lane_extend_info[0].change_kind = change_op.Cast<ChangeOp>().kind;
+  lane_extend_info[0].extract_from = extract_lane_op->input();
+  lane_extend_info[0].extract_kind = extract_lane_op->kind;
+  lane_extend_info[0].extract_lane_index = extract_lane_op->lane;
+
+  // Pattern matching for f32x4.convert_i32x4(i32x4.extract_lane)
+  for (int i = 0; i < 4; i++) {
+    if (lane_extend_info[i].replace_lane_index != i) {
+      return invalid;
+    }
+    if (lane_extend_info[i].change_kind != lane_extend_info[0].change_kind ||
+        (lane_extend_info[i].change_kind != ChangeOp::Kind::kSignedToFloat &&
+         lane_extend_info[i].change_kind != ChangeOp::Kind::kUnsignedToFloat)) {
+      return invalid;
+    }
+    if (lane_extend_info[i].extract_from != lane_extend_info[0].extract_from) {
+      return invalid;
+    }
+    if (lane_extend_info[i].extract_kind != lane_extend_info[0].extract_kind ||
+        (lane_extend_info[i].extract_kind !=
+             Simd128ExtractLaneOp::Kind::kI8x16S &&
+         lane_extend_info[i].extract_kind !=
+             Simd128ExtractLaneOp::Kind::kI8x16U &&
+         lane_extend_info[i].extract_kind !=
+             Simd128ExtractLaneOp::Kind::kI16x8S &&
+         lane_extend_info[i].extract_kind !=
+             Simd128ExtractLaneOp::Kind::kI16x8S)) {
+      return invalid;
+    }
+    if (lane_extend_info[i].extract_lane_index !=
+        lane_extend_info[0].extract_lane_index + i) {
+      return invalid;
+    }
+  }
+
+  ExtendIntToF32x4Info info;
+  info.extend_from = lane_extend_info[0].extract_from;
+  info.start_lane = lane_extend_info[0].extract_lane_index;
+  if (lane_extend_info[0].extract_kind == Simd128ExtractLaneOp::Kind::kI8x16S ||
+      lane_extend_info[0].extract_kind == Simd128ExtractLaneOp::Kind::kI8x16U) {
+    info.lane_size = 1;
+  } else {
+    info.lane_size = 2;
+  }
+  if (lane_extend_info[0].extract_kind != Simd128ExtractLaneOp::Kind::kI8x16S ||
+      lane_extend_info[0].extract_kind == Simd128ExtractLaneOp::Kind::kI16x8S) {
+    info.is_sign_extend = true;
+  } else {
+    info.is_sign_extend = false;
+  }
+
+  TRACE("Extend int to f32x4 (%d, %d, %d, %d)\n", info.extend_from.id(),
+        int(info.start_lane), int(info.lane_size), int(info.is_sign_extend));
+  return info;
+}
+
+bool SLPTree::TryMatchExtendIntToF32x4(const NodeGroup& node_group) {
+  OpIndex node0 = node_group[0];
+  OpIndex node1 = node_group[1];
+  ExtendIntToF32x4Info info0 = TryGetExtendIntToF32x4Info(node0);
+  ExtendIntToF32x4Info info1 = TryGetExtendIntToF32x4Info(node1);
+  if (info0.extend_from != info1.extend_from ||
+      info0.extend_from == OpIndex::Invalid() ||
+      info0.is_sign_extend != info1.is_sign_extend ||
+      info0.lane_size != info1.lane_size ||
+      (info0.start_lane - info1.start_lane) != -4) {
+    TRACE("Failed to match extend int to F32x4\n");
+    return false;
+  }
+  return true;
+}
+
 void SLPTree::DeleteTree() { node_to_packnode_.clear(); }
 
 bool CannotSwapProtectedLoads(OpEffects first, OpEffects second) {
@@ -846,6 +991,15 @@ PackNode* SLPTree::BuildTreeRec(const NodeGroup& node_group,
         // (128loadzero64+shuffle)x2 -> s256load8x8u
         return nullptr;
       }
+    }
+
+    case Opcode::kSimd128ReplaceLane: {
+      if (TryMatchExtendIntToF32x4(node_group)) {
+        // Just print the message, not used yet.
+        TRACE("Match i8x4/i16x4 extend to f32x4\n");
+        return nullptr;
+      }
+      return nullptr;
     }
 
     default:
