@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72052d52_15ee834a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-18T09:41:19Z",
+      "side": 1,
+      "message": "Benchmarks are already running on pinpoint.\nI\u0027ll update with the results when I have them.",
+      "parentUuid": "b6bd7ce8_1073e71d",
+      "revId": "4410796d09bacb9b68a9dfaf9c1ffb5c413871ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f929a07f_3a6532ea",
@@ -105,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4329b4af_eb1a3e53",
+        "filename": "src/heap/cppgc/object-allocator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-18T09:41:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f3a279e_19f31b52",
+      "range": {
+        "startLine": 107,
+        "startChar": 66,
+        "endLine": 107,
+        "endChar": 72
+      },
+      "revId": "4410796d09bacb9b68a9dfaf9c1ffb5c413871ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7127ef2_a148d79b",
@@ -128,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "122e2095_46bc57f9",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-18T09:41:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a7127ef2_a148d79b",
+      "range": {
+        "startLine": 457,
+        "startChar": 40,
+        "endLine": 457,
+        "endChar": 55
+      },
+      "revId": "4410796d09bacb9b68a9dfaf9c1ffb5c413871ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "647ab2d6_4c618318",
@@ -141,6 +207,30 @@
       "writtenOn": "2024-10-18T09:17:15Z",
       "side": 1,
       "message": "nit: I\u0027d prefer\n```\nconst auto size_to_check \u003d is_large_space ? largest_destroyed_large_page_ : largest_new_free_list_entry_;\nif (size \u003c\u003d size_to_check) {\n  return true;\n}\n```\n\n(Also in the other path that uses this check)",
+      "range": {
+        "startLine": 465,
+        "startChar": 6,
+        "endLine": 473,
+        "endChar": 7
+      },
+      "revId": "4410796d09bacb9b68a9dfaf9c1ffb5c413871ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8f21239_f37427e5",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 473,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-18T09:41:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "647ab2d6_4c618318",
       "range": {
         "startLine": 465,
         "startChar": 6,
@@ -221,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b1fd3e5_eb0894a5",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-18T09:41:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f7d67d9_2658ebb3",
+      "range": {
+        "startLine": 550,
+        "startChar": 6,
+        "endLine": 550,
+        "endChar": 12
+      },
+      "revId": "4410796d09bacb9b68a9dfaf9c1ffb5c413871ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae7681b0_f1a680e6",
@@ -246,6 +360,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57cb9865_769f5d62",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-18T09:41:19Z",
+      "side": 1,
+      "message": "This method is also called for empty pages, which atm mixes normal and large pages.\nIf we\u0027re sweeping for a large page and we sweep a normal page, we don\u0027t want to compare against the freelist  size.\n\nNow that I think about it, since normal pages go to the pool, we should avoid sweeping them when sweeping for a large page. If we exclude large pages from the empty pages optimization (so that all large pages go to the space state worklist), this will already be the case.\nI\u0027ll suggest we leave this CL as is and revisit separately in a followup (and perhaps split your CL between excluding large pages and fixing the empty pages bug).",
+      "parentUuid": "ae7681b0_f1a680e6",
+      "range": {
+        "startLine": 670,
+        "startChar": 37,
+        "endLine": 670,
+        "endChar": 52
+      },
+      "revId": "4410796d09bacb9b68a9dfaf9c1ffb5c413871ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7033c696_e8e0ebe8",
         "filename": "src/heap/cppgc/sweeper.cc",
         "patchSetId": 2
@@ -257,6 +395,30 @@
       "writtenOn": "2024-10-18T09:17:15Z",
       "side": 1,
       "message": "Let\u0027s use an early return here for `is_large_page_space` to avoid the nesting.",
+      "range": {
+        "startLine": 1131,
+        "startChar": 4,
+        "endLine": 1131,
+        "endChar": 18
+      },
+      "revId": "4410796d09bacb9b68a9dfaf9c1ffb5c413871ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c9b0cc_5bf4a783",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1131,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-18T09:41:19Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7033c696_e8e0ebe8",
       "range": {
         "startLine": 1131,
         "startChar": 4,
