@@ -350,6 +350,23 @@ class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
         root_(nullptr),
         node_to_packnode_(zone) {}
 
+  // Extend information for i8x16/i16x8 to f32x4
+  struct ExtendIntToF32x4Info {
+    OpIndex extend_from;
+    uint8_t start_lane;
+    uint8_t lane_size;    // 1(i8) or 2(i16)
+    bool is_sign_extend;  // extract_lane_s or extract_lane_u
+  };
+
+  // Extend i8x16/i16x8 to f32x4 Information for each lane
+  struct LaneExtendInfo {
+    OpIndex extract_from;
+    Simd128ExtractLaneOp::Kind extract_kind;
+    int extract_lane_index;
+    ChangeOp::Kind change_kind;
+    int replace_lane_index;
+  };
+
   PackNode* BuildTree(const NodeGroup& roots);
   void DeleteTree();
 
@@ -399,6 +416,9 @@ class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
                                          const uint8_t* shuffle0,
                                          const uint8_t* shuffle1);
 #endif  // V8_TARGET_ARCH_X64
+
+  bool TryMatchExtendIntToF32x4(const NodeGroup& node_group);
+  ExtendIntToF32x4Info TryGetExtendIntToF32x4Info(OpIndex index);
 
   bool IsSideEffectFree(OpIndex first, OpIndex second);
   bool CanBePacked(const NodeGroup& node_group);
