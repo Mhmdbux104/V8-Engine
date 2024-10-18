@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c87ddca_1e9fc465",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1050,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-18T10:41:26Z",
+      "side": 1,
+      "message": "This should have happened in crrev.com/c/5928691, it was an oversight that I didn\u0027t do it there.",
+      "range": {
+        "startLine": 1050,
+        "startChar": 34,
+        "endLine": 1050,
+        "endChar": 47
+      },
+      "revId": "8a7e50b584e95eb03bbe511d1ffb13c83ef6ff1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

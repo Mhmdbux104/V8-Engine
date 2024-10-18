@@ -1,0 +1,188 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e9882b7_3377f1ca",
+        "filename": "src/compiler/turboshaft/wasm-lowering-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-18T10:41:26Z",
+      "side": 0,
+      "message": "We had entirely too many copies of this condition. Sooner or later I\u0027m sure some of them would have become inconsistent.",
+      "range": {
+        "startLine": 47,
+        "startChar": 8,
+        "endLine": 48,
+        "endChar": 67
+      },
+      "revId": "58c696668323b96937e642a90aa8f0ca4e44c466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbf1161b_954188f8",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8933,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-18T10:41:26Z",
+      "side": 0,
+      "message": "Did I mention that we had too many copies of this condition?",
+      "range": {
+        "startLine": 8932,
+        "startChar": 8,
+        "endLine": 8933,
+        "endChar": 66
+      },
+      "revId": "58c696668323b96937e642a90aa8f0ca4e44c466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17e415db_fce8bdae",
+        "filename": "src/wasm/constant-expression-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-18T10:41:26Z",
+      "side": 0,
+      "message": "We sure had a generous number of copies of this condition!",
+      "range": {
+        "startLine": 208,
+        "startChar": 23,
+        "endLine": 209,
+        "endChar": 77
+      },
+      "revId": "58c696668323b96937e642a90aa8f0ca4e44c466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ef95211_0ad6172e",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1924,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-18T10:41:26Z",
+      "side": 0,
+      "message": "Oopsie. `kBottom` is an entry in the `ValueTypeKind` enum, i.e. this code was equivalent to `HeapType{ModuleTypeIndex{13}}`. Luckily this value wasn\u0027t used for anything, so I don\u0027t think this was an observable/exploitable bug.",
+      "range": {
+        "startLine": 1924,
+        "startChar": 17,
+        "endLine": 1924,
+        "endChar": 34
+      },
+      "revId": "58c696668323b96937e642a90aa8f0ca4e44c466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5250b7c5_98b07869",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1278,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-18T10:41:26Z",
+      "side": 0,
+      "message": "Oh look, another copy of the condition! Oh look, it\u0027s inconsistent with the other copies!",
+      "range": {
+        "startLine": 1278,
+        "startChar": 10,
+        "endLine": 1278,
+        "endChar": 58
+      },
+      "revId": "58c696668323b96937e642a90aa8f0ca4e44c466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af7650e8_80c2e070",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-18T10:41:26Z",
+      "side": 0,
+      "message": "We ended up not needing this at all.",
+      "range": {
+        "startLine": 508,
+        "startChar": 6,
+        "endLine": 508,
+        "endChar": 23
+      },
+      "revId": "58c696668323b96937e642a90aa8f0ca4e44c466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "497cbb25_0e71f90d",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-18T10:41:26Z",
+      "side": 0,
+      "message": "I was able to drop all overloads that consume plain `uint32_t`s, and moved the others down to the `protected:` section.",
+      "range": {
+        "startLine": 643,
+        "startChar": 22,
+        "endLine": 643,
+        "endChar": 66
+      },
+      "revId": "58c696668323b96937e642a90aa8f0ca4e44c466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4cae837_151d6286",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 754,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-18T10:41:26Z",
+      "side": 0,
+      "message": "This and `ref_index()` right below are now `protected`. They are generally unsafe insofar as they offer no guardrails to prevent ModuleTypeIndex/CanonicalTypeIndex mixups, so only subclasses that know what they\u0027re doing are allowed to access these raw values (and cast them).",
+      "range": {
+        "startLine": 754,
+        "startChar": 25,
+        "endLine": 754,
+        "endChar": 34
+      },
+      "revId": "58c696668323b96937e642a90aa8f0ca4e44c466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
