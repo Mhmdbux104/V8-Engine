@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ae04596_f5b8b580",
+        "filename": "src/compiler/js-operator.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1527,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-18T13:59:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d3f2174_ec15843a",
+      "range": {
+        "startLine": 1527,
+        "startChar": 36,
+        "endLine": 1527,
+        "endChar": 42
+      },
+      "revId": "b1bc4322ac8066d7aa69a7a96d0ff1a3fbaee35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dfbab7a0_ce2bbecc",
@@ -88,6 +112,30 @@
       "writtenOn": "2024-10-18T13:14:31Z",
       "side": 1,
       "message": "It\u0027s a bit unfortunate that we use the strong types on the torque boundary. Could you please add a comment then to `type_index: uint32;` that this is a module type index, so that it is at least documented in the definition of the torque class?",
+      "range": {
+        "startLine": 1073,
+        "startChar": 34,
+        "endLine": 1073,
+        "endChar": 57
+      },
+      "revId": "b1bc4322ac8066d7aa69a7a96d0ff1a3fbaee35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f9436ac_884204fc",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1073,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-18T13:59:58Z",
+      "side": 1,
+      "message": "Done. Even better than a comment: I\u0027ve renamed the Torque-generated getter to `uint32_t module_type_index()`, and introduced a handwritten wrapper `ModuleTypeIndex type_index()` around it.",
+      "parentUuid": "dfbab7a0_ce2bbecc",
       "range": {
         "startLine": 1073,
         "startChar": 34,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d25715d_ce564487",
+        "filename": "src/wasm/struct-types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-18T13:59:58Z",
+      "side": 1,
+      "message": "Done.\n(FWIW, I\u0027m not sure what I prefer. Moving the field as you suggest is a nice simplification; OTOH the previous design emphasized the fact that the behavior and in-memory layout of `ArrayType` and `CanonicalArrayType` are identical, and the difference between them is just on the level of C++ type annotations to prevent accidental casts.)",
+      "parentUuid": "865dacfa_fc821d66",
+      "range": {
+        "startLine": 287,
+        "startChar": 8,
+        "endLine": 287,
+        "endChar": 26
+      },
+      "revId": "b1bc4322ac8066d7aa69a7a96d0ff1a3fbaee35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4bf28695_96bde670",
@@ -134,6 +206,24 @@
       "writtenOn": "2024-10-18T13:14:31Z",
       "side": 1,
       "message": "Nit: This becomes obsolete with the comment above.",
+      "revId": "b1bc4322ac8066d7aa69a7a96d0ff1a3fbaee35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a56906f_1c8e3505",
+        "filename": "src/wasm/struct-types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-18T13:59:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4bf28695_96bde670",
       "revId": "b1bc4322ac8066d7aa69a7a96d0ff1a3fbaee35c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9fa97be_98117bca",
+        "filename": "src/wasm/struct-types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-18T13:59:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16c02f08_2878a154",
+      "revId": "b1bc4322ac8066d7aa69a7a96d0ff1a3fbaee35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9891d71_850d0624",
@@ -168,6 +276,24 @@
       "writtenOn": "2024-10-18T13:14:31Z",
       "side": 1,
       "message": "I can\u0027t find a user for this in the existing code base, can we just remove it?",
+      "revId": "b1bc4322ac8066d7aa69a7a96d0ff1a3fbaee35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07dc8bad_62d4ea04",
+        "filename": "src/wasm/struct-types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-18T13:59:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9891d71_850d0624",
       "revId": "b1bc4322ac8066d7aa69a7a96d0ff1a3fbaee35c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +315,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d04f5bbe_89a0d292",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-18T13:59:58Z",
+      "side": 1,
+      "message": "Yeah, it\u0027s weird, I\u0027m not sure what the reasoning behind it may have been. Let\u0027s not touch it in this CL.\nSpeculation: \"is_valid()\" is meant to mean \"can show up in wire bytes\"; in that case the recently-introduced `is_top()` should also count as \"not valid\". Or we can change the meaning of \"is_valid()\" to \"is not random garbage\", in which case `is_bottom()` should count as \"valid\".",
+      "parentUuid": "d1b20197_4f11b62f",
+      "revId": "b1bc4322ac8066d7aa69a7a96d0ff1a3fbaee35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94f5f1c7_e389daee",
@@ -202,6 +346,30 @@
       "writtenOn": "2024-10-18T13:14:31Z",
       "side": 1,
       "message": "Why does this construct a `ValueTypeBase` and not a `ValueType` given that `HeapType` seems to indicate it\u0027s a module-specific index?",
+      "range": {
+        "startLine": 895,
+        "startChar": 19,
+        "endLine": 895,
+        "endChar": 57
+      },
+      "revId": "b1bc4322ac8066d7aa69a7a96d0ff1a3fbaee35c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bee8708_4fb4daa6",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 895,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-18T13:59:58Z",
+      "side": 1,
+      "message": "Typo. This only has one caller (in `ValueType`) so the inaccuracy doesn\u0027t really matter. Inlined it there to avoid the issue once and for all.",
+      "parentUuid": "94f5f1c7_e389daee",
       "range": {
         "startLine": 895,
         "startChar": 19,
