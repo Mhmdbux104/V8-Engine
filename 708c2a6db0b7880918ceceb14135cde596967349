@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6a445e3_537efc90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-18T15:07:38Z",
+      "side": 1,
+      "message": "This is renaming the `IndexType` enum and related variables and methods. It\u0027s still being discussed if the JS-API property should be called \"address\" or \"addressType\"; I\u0027ll fix that once it\u0027s decided (https://github.com/WebAssembly/memory64/pull/91#issuecomment-2422667231).",
+      "revId": "708c2a6db0b7880918ceceb14135cde596967349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
