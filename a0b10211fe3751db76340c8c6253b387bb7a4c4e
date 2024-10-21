@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b35d7ca5_05799a5d",
+        "filename": "test/debugger/debugger.status",
+        "patchSetId": 8
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-21T13:21:13Z",
+      "side": 1,
+      "message": "olivf FYI.",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 38
+      },
+      "revId": "a0b10211fe3751db76340c8c6253b387bb7a4c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
