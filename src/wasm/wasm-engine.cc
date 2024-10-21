@@ -1339,6 +1339,11 @@ void WasmEngine::RemoveIsolate(Isolate* isolate) {
   for (auto& [script_id, code_to_log] : isolate_info->code_to_log) {
     for (WasmCode* code : code_to_log.code) {
       if (!native_modules_with_code_to_log.count(code->native_module())) {
+        if (native_modules_.count(code->native_module()) == 0) {
+          // We have seen null pointers here, indicating the native module
+          // was not found in the map.
+          continue;
+        }
         std::shared_ptr<NativeModule> shared_native_module =
             native_modules_[code->native_module()]->weak_ptr.lock();
         if (!shared_native_module) {
