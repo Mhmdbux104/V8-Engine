@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1491c127_bd9e238a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-21T13:54:08Z",
+      "side": 1,
+      "message": "The motivation for this one (apart from cleaning up) is that with direct handles it becomes less likely to have a non-empty `HandleScope` in place, before creating a persistent one.",
+      "revId": "9ffce12c497ff8edc1e47f97f2a1d31a11c829c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
