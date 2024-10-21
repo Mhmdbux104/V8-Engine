@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35eff345_ff6d3dac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-21T14:12:11Z",
+      "side": 1,
+      "message": "double alignment is the bane of my existence. Fixed, hopefully.",
+      "parentUuid": "a9698dfa_35348c11",
+      "revId": "b028bb0138be24224854e5f16d19fcee5a95e21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf1cf4a5_9fdae089",
