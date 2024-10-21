@@ -44,9 +44,9 @@ struct EphemeronMarking {
 // concurrently. On the other hand, the reference summarizer is not supposed to
 // write into heap objects.
 template <typename ConcreteVisitor>
-class MarkingVisitorBase : public ConcurrentHeapVisitor<int, ConcreteVisitor> {
+class MarkingVisitorBase : public ConcurrentHeapVisitor<ConcreteVisitor> {
  public:
-  using Base = ConcurrentHeapVisitor<int, ConcreteVisitor>;
+  using Base = ConcurrentHeapVisitor<ConcreteVisitor>;
 
   MarkingVisitorBase(MarkingWorklists::Local* local_marking_worklists,
                      WeakObjects::Local* local_weak_objects, Heap* heap,
@@ -54,7 +54,7 @@ class MarkingVisitorBase : public ConcurrentHeapVisitor<int, ConcreteVisitor> {
                      base::EnumSet<CodeFlushMode> code_flush_mode,
                      bool should_keep_ages_unchanged,
                      uint16_t code_flushing_increase)
-      : ConcurrentHeapVisitor<int, ConcreteVisitor>(heap->isolate()),
+      : ConcurrentHeapVisitor<ConcreteVisitor>(heap->isolate()),
         local_marking_worklists_(local_marking_worklists),
         local_weak_objects_(local_weak_objects),
         heap_(heap),
@@ -178,7 +178,7 @@ class MarkingVisitorBase : public ConcurrentHeapVisitor<int, ConcreteVisitor> {
       Tagged<HeapObject> host, Tagged<HeapObject> heap_object);
 
  protected:
-  using ConcurrentHeapVisitor<int, ConcreteVisitor>::concrete_visitor;
+  using ConcurrentHeapVisitor<ConcreteVisitor>::concrete_visitor;
 
   template <typename THeapObjectSlot>
   void ProcessStrongHeapObject(Tagged<HeapObject> host, THeapObjectSlot slot,
