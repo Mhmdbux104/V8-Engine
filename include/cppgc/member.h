@@ -305,17 +305,38 @@ class V8_TRIVIAL_ABI BasicMember final : private MemberBase<StorageType>,
     return static_cast<const T*>(Base::GetRawAtomic());
   }
 
+  template <typename U, typename = void>
+  struct ConservativeHasGarbageCollectedTypeMarker : std::false_type {};
+
+  template <typename U>
+  struct ConservativeHasGarbageCollectedTypeMarker<
+      U, std::void_t<
+             typename std::remove_const_t<U>::IsGarbageCollectedTypeMarker>>
+      : std::true_type {};
+
+  template <typename U>
+  static constexpr WriteBarrierValueAddressMode
+  GetWriteBarrierValueAddressMode() {
+    if constexpr (ConservativeHasGarbageCollectedTypeMarker<U>::value) {
+      return WriteBarrierValueAddressMode::kObjectStart;
+    }
+    return WriteBarrierValueAddressMode::kInnerAddress;
+  }
+
   V8_INLINE void InitializingWriteBarrier(T* value) const {
-    WriteBarrierPolicy::InitializingBarrier(Base::GetRawSlot(), value);
+    WriteBarrierPolicy::template InitializingBarrier<
+        GetWriteBarrierValueAddressMode<T>()>(Base::GetRawSlot(), value);
   }
   V8_INLINE void AssigningWriteBarrier(T* value) const {
     WriteBarrierPolicy::template AssigningBarrier<
-        StorageType::kWriteBarrierSlotType>(Base::GetRawSlot(), value);
+        StorageType::kWriteBarrierSlotType,
+        GetWriteBarrierValueAddressMode<T>()>(Base::GetRawSlot(), value);
   }
   V8_INLINE void AssigningWriteBarrier() const {
     WriteBarrierPolicy::template AssigningBarrier<
-        StorageType::kWriteBarrierSlotType>(Base::GetRawSlot(),
-                                            Base::GetRawStorage());
+        StorageType::kWriteBarrierSlotType,
+        GetWriteBarrierValueAddressMode<T>()>(Base::GetRawSlot(),
+                                              Base::GetRawStorage());
   }
 
   V8_INLINE void ClearFromGC() const { Base::ClearFromGC(); }
