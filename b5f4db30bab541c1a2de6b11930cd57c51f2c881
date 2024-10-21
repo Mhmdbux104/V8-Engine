@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44be448a_fdb60ed1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-10-21T17:43:58Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "b5f4db30bab541c1a2de6b11930cd57c51f2c881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe1a5b89_f2e595cb",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10570,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-10-21T17:43:58Z",
+      "side": 1,
+      "message": "Since this isn\u0027t exposed publicly and now does the same thing as SetIsLoading(), can we remove in this CL and delegate to `SetIsLoading(rail_mode \u003d\u003d PERFORMANCE_LOAD)`?",
+      "range": {
+        "startLine": 10570,
+        "startChar": 2,
+        "endLine": 10570,
+        "endChar": 36
+      },
+      "revId": "b5f4db30bab541c1a2de6b11930cd57c51f2c881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
