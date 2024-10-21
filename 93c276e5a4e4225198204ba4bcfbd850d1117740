@@ -16,6 +16,46 @@
       "message": "+Jakob, PTAL at src/execution/isolate.cc",
       "revId": "93c276e5a4e4225198204ba4bcfbd850d1117740",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbb350cc_f1506512",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-21T14:37:57Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "93c276e5a4e4225198204ba4bcfbd850d1117740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c3dd82c_e3474d0a",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-21T14:37:57Z",
+      "side": 1,
+      "message": "For robustness towards future refactorings, please add either a `dcheck`, or phrase the last case as `else if (promise \u003d\u003d Promise::kStressSwitch) {...} else { unreachable; }`",
+      "range": {
+        "startLine": 757,
+        "startChar": 4,
+        "endLine": 757,
+        "endChar": 8
+      },
+      "revId": "93c276e5a4e4225198204ba4bcfbd850d1117740",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
