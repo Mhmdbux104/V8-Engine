@@ -33,6 +33,24 @@
       "message": "LGTM.\n\nAt first I thought that this could still fail, if modules on two threads kick off compilation jobs for the same wrapper at the same time. But on second thought, modules on different threads should be using different isolates, so each will have its own cache, so this should be fine. (This is contrary to the per-process `WasmImportWrapperCache`, where we do have to check after compilation whether the wrapper has \"magically\" appeared in the meantime via a racing compilation job.)",
       "revId": "b032bf60172bd892824a72bc49e5c0da8e2bdee5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "415ede53_e9455a47",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-21T12:31:43Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "f3c43da0_8fbfac4e",
+      "revId": "b032bf60172bd892824a72bc49e5c0da8e2bdee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
