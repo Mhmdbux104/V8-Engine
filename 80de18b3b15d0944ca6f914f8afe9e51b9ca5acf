@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4999a63f_ae75e644",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-21T10:56:43Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "80de18b3b15d0944ca6f914f8afe9e51b9ca5acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b08af8c_3c9b1aa9",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-21T10:56:43Z",
+      "side": 1,
+      "message": "Let\u0027s call this `StressSwitchStack` instead of just `StressSwitch`, so we later still know that this actually stress-switches.",
+      "revId": "80de18b3b15d0944ca6f914f8afe9e51b9ca5acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2619c99d_3925a276",
+        "filename": "src/wasm/module-instantiate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-21T10:56:43Z",
+      "side": 1,
+      "message": "Oh-oh, you might have to undo this change I just landed: https://chromium-review.googlesource.com/c/v8/v8/+/5941633/3/src/wasm/wasm-objects.h\n\nOr, actually, do we want to store `kStressSwitch` there? I am not exactly sure what this is used for, but maybe we should always only store `kPromise` and `kNoPromise` there.",
+      "revId": "80de18b3b15d0944ca6f914f8afe9e51b9ca5acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83336ae0_ad2b3c8d",
+        "filename": "test/mjsunit/wasm/stack-switching-no-stress.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-21T10:56:43Z",
+      "side": 1,
+      "message": "Can\u0027t you even enforce this by putting `--no-stress-wasm-stack-switching` in the flags?\nYou could then skip the test by defining `INCOMPATIBLE_FLAGS_PER_VARIANT` for your new variant in `v8/tools/testrunner/local/variants.py`, instead of explicitly skipping it in the status file.",
+      "revId": "80de18b3b15d0944ca6f914f8afe9e51b9ca5acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
