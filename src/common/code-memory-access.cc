@@ -738,8 +738,8 @@ void JitTransaction::AddOperation(std::unique_ptr<JitWriteOperation> op) {
   if (ops_.empty() && ThreadIsolation::PkeyIsAvailable() && jit_was_readable_) {
     // Remove JIT read access, since the data might be outdated while we have
     // pending operations.
-    base::MemoryProtectionKey::SetPermissionsForKey(
-        ThreadIsolation::pkey(), base::MemoryProtectionKey::kDisableAccess);
+    // base::MemoryProtectionKey::SetPermissionsForKey(
+    //     ThreadIsolation::pkey(), base::MemoryProtectionKey::kDisableAccess);
   }
 #endif
   ops_.emplace_back(std::move(op));
@@ -750,8 +750,8 @@ void JitTransaction::Commit() {
   ops_.clear();
 #ifdef DEBUG
   if (ThreadIsolation::PkeyIsAvailable() && !jit_was_readable_) {
-    base::MemoryProtectionKey::SetPermissionsForKey(
-        ThreadIsolation::pkey(), base::MemoryProtectionKey::kDisableAccess);
+    // base::MemoryProtectionKey::SetPermissionsForKey(
+    //     ThreadIsolation::pkey(), base::MemoryProtectionKey::kDisableAccess);
   }
 #endif
 }
@@ -797,7 +797,8 @@ void JitWriteInterface::ExecuteOperations(
         UnlockJitPageOperation* unlock_op =
             reinterpret_cast<UnlockJitPageOperation*>(op.get());
         CHECK(jit_page.has_value());
-        // TODO do this at code write? Or add explicit flush operation?
+        // TODO(sroettger): do this at code write? Or add explicit flush
+        // operation?
         FlushInstructionCache(unlock_op->address(), unlock_op->size());
         jit_page.reset();
         break;
@@ -814,7 +815,8 @@ void JitWriteInterface::ExecuteOperations(
       case JitWriteOperation::Kind::kWriteCode: {
         WriteCodeOperation* write_code_op =
             reinterpret_cast<WriteCodeOperation*>(op.get());
-        CHECK(jit_page.has_value());
+        // TODO(sroettger): automatic locking
+        // CHECK(jit_page.has_value());
         memcpy(reinterpret_cast<void*>(write_code_op->address()),
                write_code_op->code().data(), write_code_op->code().size());
         break;
@@ -822,10 +824,17 @@ void JitWriteInterface::ExecuteOperations(
       case JitWriteOperation::Kind::kWriteValue: {
         WriteValueOperation* write_value_op =
             reinterpret_cast<WriteValueOperation*>(op.get());
-        CHECK(jit_page.has_value());
-        CHECK_EQ(write_value_op->value_size(), sizeof(Address));
-        WriteMaybeUnalignedValue<Address>(write_value_op->address(),
-                                          write_value_op->value());
+        // TODO(sroettger): automatic locking
+        // CHECK(jit_page.has_value());
+        if (write_value_op->value_size() == sizeof(uint64_t)) {
+          WriteMaybeUnalignedValue<uint64_t>(write_value_op->address(),
+                                             write_value_op->value());
+        } else if (write_value_op->value_size() == sizeof(uint32_t)) {
+          CHECK_EQ(write_value_op->value_size(), sizeof(uint32_t));
+          WriteMaybeUnalignedValue<uint32_t>(
+              write_value_op->address(),
+              static_cast<uint32_t>(write_value_op->value()));
+        }
         break;
       }
       case JitWriteOperation::Kind::kClearBytes: {

@@ -530,9 +530,8 @@ class WriteProtectedSlot : public SlotT {
   using TObject = typename SlotT::TObject;
   using SlotT::kCanBeWeak;
 
-  explicit WriteProtectedSlot(WritableJitAllocation& jit_allocation,
-                              Address ptr)
-      : SlotT(ptr), jit_allocation_(jit_allocation) {}
+  explicit WriteProtectedSlot(JitTransaction& jit_transaction, Address ptr)
+      : SlotT(ptr), jit_transaction_(jit_transaction) {}
 
   inline TObject Relaxed_Load() const { return SlotT::Relaxed_Load(); }
   inline TObject Relaxed_Load(PtrComprCageBase cage_base) const {
@@ -542,7 +541,7 @@ class WriteProtectedSlot : public SlotT {
   inline void Relaxed_Store(TObject value) const;
 
  private:
-  WritableJitAllocation& jit_allocation_;
+  JitTransaction& jit_transaction_;
 };
 
 }  // namespace internal

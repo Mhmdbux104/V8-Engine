@@ -5221,19 +5221,18 @@ class RememberedSetUpdatingItem : public UpdatingItem {
       // When updating pointer in an InstructionStream (in particular, the
       // pointer to relocation info), we need to use WriteProtectedSlots that
       // ensure that the code page is unlocked.
-      WritableJitPage jit_page(chunk_->area_start(), chunk_->area_size());
+      JitTransaction jit_transaction = JitTransaction::StartTransaction();
       RememberedSet<OLD_TO_OLD>::Iterate(
           chunk_,
           [&](MaybeObjectSlot slot) {
-            WritableJitAllocation jit_allocation =
-                jit_page.LookupAllocationContaining(slot.address());
             UpdateSlot(cage_base, WriteProtectedSlot<ObjectSlot>(
-                                      jit_allocation, slot.address()));
+                                      jit_transaction, slot.address()));
             // Always keep slot since all slots are dropped at once after
             // iteration.
             return KEEP_SLOT;
           },
           SlotSet::KEEP_EMPTY_BUCKETS);
+      jit_transaction.Commit();
     } else {
       RememberedSet<OLD_TO_OLD>::Iterate(
           chunk_,
@@ -5299,21 +5298,19 @@ class RememberedSetUpdatingItem : public UpdatingItem {
     if (chunk_->Chunk()->executable()) {
       // When updating the InstructionStream -> Code pointer, we need to use
       // WriteProtectedSlots that ensure that the code page is unlocked.
-      WritableJitPage jit_page(chunk_->area_start(), chunk_->area_size());
-
+      JitTransaction jit_transaction = JitTransaction::StartTransaction();
       RememberedSet<TRUSTED_TO_TRUSTED>::Iterate(
           chunk_,
           [&](MaybeObjectSlot slot) {
-            WritableJitAllocation jit_allocation =
-                jit_page.LookupAllocationContaining(slot.address());
             UpdateStrongSlot(unused_cage_base,
                              WriteProtectedSlot<ProtectedPointerSlot>(
-                                 jit_allocation, slot.address()));
+                                 jit_transaction, slot.address()));
             // Always keep slot since all slots are dropped at once after
             // iteration.
             return KEEP_SLOT;
           },
           SlotSet::FREE_EMPTY_BUCKETS);
+      jit_transaction.Commit();
     } else {
       RememberedSet<TRUSTED_TO_TRUSTED>::Iterate(
           chunk_,

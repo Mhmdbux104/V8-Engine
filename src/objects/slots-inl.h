@@ -441,7 +441,9 @@ Tagged<Object> IndirectPointerSlot::ResolveCodePointerHandle(
 
 template <typename SlotT>
 void WriteProtectedSlot<SlotT>::Relaxed_Store(TObject value) const {
-  jit_allocation_.WriteHeaderSlot(this->address(), value, kRelaxedStore);
+  typename SlotT::TData data;
+  SlotT(reinterpret_cast<Address>(&data)).Relaxed_Store(value);
+  jit_transaction_.WriteValue(this->address(), data);
 }
 
 //
