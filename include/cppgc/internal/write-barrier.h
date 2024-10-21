@@ -84,26 +84,28 @@ class V8_EXPORT WriteBarrier final {
   // A write barrier that combines `GenerationalBarrier()` and
   // `DijkstraMarkingBarrier()`. We only pass a single parameter here to clobber
   // as few registers as possible.
-  template <WriteBarrierSlotType>
+  template <WriteBarrierSlotType, WriteBarrierValueAddressMode>
   static V8_NOINLINE void V8_PRESERVE_MOST
   CombinedWriteBarrierSlow(const void* slot);
 #endif  // CPPGC_SLIM_WRITE_BARRIER
 
+  template <WriteBarrierValueAddressMode>
   static V8_INLINE void DijkstraMarkingBarrier(const Params& params,
                                                const void* object);
   static V8_INLINE void DijkstraMarkingBarrierRange(
       const Params& params, const void* first_element, size_t element_size,
       size_t number_of_elements, TraceCallback trace_callback);
+  template <WriteBarrierValueAddressMode>
   static V8_INLINE void SteeleMarkingBarrier(const Params& params,
                                              const void* object);
 #if defined(CPPGC_YOUNG_GENERATION)
-  template <GenerationalBarrierType>
+  template <GenerationalBarrierType, WriteBarrierValueAddressMode>
   static V8_INLINE void GenerationalBarrier(const Params& params,
                                             const void* slot);
 #else  // !CPPGC_YOUNG_GENERATION
-  template <GenerationalBarrierType>
+  template <GenerationalBarrierType, WriteBarrierValueAddressMode>
   static V8_INLINE void GenerationalBarrier(const Params& params,
-                                            const void* slot){}
+                                            const void* slot) {}
 #endif  // CPPGC_YOUNG_GENERATION
 
 #if V8_ENABLE_CHECKS
@@ -126,14 +128,18 @@ class V8_EXPORT WriteBarrier final {
   using WriteBarrierTypePolicy = WriteBarrierTypeForNonCagedHeapPolicy;
 #endif  // !CPPGC_CAGED_HEAP
 
+  template <WriteBarrierValueAddressMode>
   static void DijkstraMarkingBarrierSlow(const void* value);
+  template <WriteBarrierValueAddressMode>
   static void DijkstraMarkingBarrierSlowWithSentinelCheck(const void* value);
   static void DijkstraMarkingBarrierRangeSlow(HeapHandle& heap_handle,
                                               const void* first_element,
                                               size_t element_size,
                                               size_t number_of_elements,
                                               TraceCallback trace_callback);
+  template <WriteBarrierValueAddressMode>
   static void SteeleMarkingBarrierSlow(const void* value);
+  template <WriteBarrierValueAddressMode>
   static void SteeleMarkingBarrierSlowWithSentinelCheck(const void* value);
 
 #if defined(CPPGC_YOUNG_GENERATION)
@@ -145,6 +151,7 @@ class V8_EXPORT WriteBarrier final {
   static void GenerationalBarrierForUncompressedSlotSlow(
       const CagedHeapLocalData& local_data, const AgeTable& age_table,
       const void* slot, uintptr_t value_offset, HeapHandle* heap_handle);
+  template <WriteBarrierValueAddressMode>
   static void GenerationalBarrierForSourceObjectSlow(
       const CagedHeapLocalData& local_data, const void* object,
       HeapHandle* heap_handle);
@@ -416,14 +423,15 @@ WriteBarrier::Type WriteBarrier::GetWriteBarrierType(
 }
 
 // static
+template <WriteBarrierValueAddressMode AddressMode>
 void WriteBarrier::DijkstraMarkingBarrier(const Params& params,
                                           const void* object) {
   CheckParams(Type::kMarking, params);
 #if defined(CPPGC_CAGED_HEAP)
   // Caged heap already filters out sentinels.
-  DijkstraMarkingBarrierSlow(object);
+  DijkstraMarkingBarrierSlow<AddressMode>(object);
 #else   // !CPPGC_CAGED_HEAP
-  DijkstraMarkingBarrierSlowWithSentinelCheck(object);
+  DijkstraMarkingBarrierSlowWithSentinelCheck<AddressMode>(object);
 #endif  // !CPPGC_CAGED_HEAP
 }
 
@@ -439,21 +447,23 @@ void WriteBarrier::DijkstraMarkingBarrierRange(const Params& params,
 }
 
 // static
+template <WriteBarrierValueAddressMode AddressMode>
 void WriteBarrier::SteeleMarkingBarrier(const Params& params,
                                         const void* object) {
   CheckParams(Type::kMarking, params);
 #if defined(CPPGC_CAGED_HEAP)
   // Caged heap already filters out sentinels.
-  SteeleMarkingBarrierSlow(object);
+  SteeleMarkingBarrierSlow<AddressMode>(object);
 #else   // !CPPGC_CAGED_HEAP
-  SteeleMarkingBarrierSlowWithSentinelCheck(object);
+  SteeleMarkingBarrierSlowWithSentinelCheck<AddressMode>(object);
 #endif  // !CPPGC_CAGED_HEAP
 }
 
 #if defined(CPPGC_YOUNG_GENERATION)
 
 // static
-template <WriteBarrier::GenerationalBarrierType type>
+template <WriteBarrier::GenerationalBarrierType type,
+          WriteBarrierValueAddressMode AddressMode>
 void WriteBarrier::GenerationalBarrier(const Params& params, const void* slot) {
   CheckParams(Type::kGenerational, params);
 
@@ -475,7 +485,8 @@ void WriteBarrier::GenerationalBarrier(const Params& params, const void* slot) {
     GenerationalBarrierForUncompressedSlotSlow(
         local_data, age_table, slot, params.value_offset, params.heap);
   } else {
-    GenerationalBarrierForSourceObjectSlow(local_data, slot, params.heap);
+    GenerationalBarrierForSourceObjectSlow<AddressMode>(local_data, slot,
+                                                        params.heap);
   }
 }
 
