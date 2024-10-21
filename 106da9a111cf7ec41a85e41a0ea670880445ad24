@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "17e1e061_b0772f14",
+        "filename": "src/builtins/builtins-iterator-gen.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-10-21T19:54:30Z",
+      "side": 1,
+      "message": "I am not sure if that\u0027s possible. I tried it and when I use enum class, I need to remove `constexpr` from the definition in the tq file. That cause failure on calling `AllocateSyntheticFunctionContext` because it is expected to receive `constexpr` value.",
+      "parentUuid": "3d6347a2_ea19406d",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f720182a_1f91945d",
         "filename": "src/builtins/iterator.tq",
         "patchSetId": 9
@@ -31,6 +49,24 @@
       "writtenOn": "2024-10-17T00:26:19Z",
       "side": 1,
       "message": "GetMethod does more than GetProperty. I think we actually have a GetMethod macro in Torque already.",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5096ce8b_86890b24",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-10-21T19:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f720182a_1f91945d",
       "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -58,6 +94,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e649801_96baced7",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-10-21T19:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c6c182c_d10d0bd3",
+      "range": {
+        "startLine": 298,
+        "startChar": 32,
+        "endLine": 298,
+        "endChar": 37
+      },
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab897db1_7129b511",
@@ -71,6 +131,24 @@
       "writtenOn": "2024-10-17T00:26:19Z",
       "side": 1,
       "message": "Since you\u0027re always creating a built-in Promise here, you don\u0027t need to create the resolving functions and can resolve/reject the promise directly, like `promise::ResolvePromise` and `promise::RejectPromise`.",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fd8e4ca_d8761244",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-10-21T19:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab897db1_7129b511",
       "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -92,6 +170,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ca30a44_638ef252",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-10-21T19:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "78af2c50_0fa8f295",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1ddfac0_f84b616f",
@@ -105,6 +201,24 @@
       "writtenOn": "2024-10-17T00:26:19Z",
       "side": 1,
       "message": "Continuation of the above comment: this can be `promise::ResolvePromise`.",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da4a9adb_fdbb3bb3",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-10-21T19:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1ddfac0_f84b616f",
       "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +240,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1c96d83_9d9a5cbb",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 354,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-10-21T19:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41cb48e2_c79de2b1",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "034b8ca0_9178dde5",
@@ -139,6 +271,24 @@
       "writtenOn": "2024-10-17T00:26:19Z",
       "side": 1,
       "message": "I think you should do `PerformPromiseThenImpl` here?",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3d29906_f0de6b3c",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 372,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-10-21T19:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "034b8ca0_9178dde5",
       "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -160,6 +310,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90d5cdb3_7a735764",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 383,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-10-21T19:54:30Z",
+      "side": 1,
+      "message": "I don\u0027t remember why I did this honestly. Moved it to catch block.",
+      "parentUuid": "264a421e_051cc20e",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f63b733_259665d5",
@@ -177,6 +345,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d142863b_69226683",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1006,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-10-21T19:54:30Z",
+      "side": 1,
+      "message": "Good point. Done",
+      "parentUuid": "9f63b733_259665d5",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4c169b87_258311e6",
@@ -190,6 +376,24 @@
       "writtenOn": "2024-10-17T00:26:19Z",
       "side": 1,
       "message": "Please flag this behind `v8_flags.js_explicit_resource_management`.",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fb81024_2057ea73",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1097,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-10-21T19:54:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4c169b87_258311e6",
       "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
