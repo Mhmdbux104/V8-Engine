@@ -377,9 +377,7 @@ Address ArrayIndexOfIncludes(Address array_start, uintptr_t array_len,
   if constexpr (kind == ArrayIndexOfIncludesKind::DOUBLE) {
     Tagged<FixedDoubleArray> fixed_array =
         Cast<FixedDoubleArray>(Tagged<Object>(array_start));
-    double* array = static_cast<double*>(
-        fixed_array->RawField(FixedDoubleArray::OffsetOfElementAt(0))
-            .ToVoidPtr());
+    double* array = fixed_array->begin();
 
     double search_num;
     if (IsSmi(Tagged<Object>(search_element))) {
