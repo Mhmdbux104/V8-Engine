@@ -16,6 +16,69 @@
       "message": "This is renaming the `IndexType` enum and related variables and methods. It\u0027s still being discussed if the JS-API property should be called \"address\" or \"addressType\"; I\u0027ll fix that once it\u0027s decided (https://github.com/WebAssembly/memory64/pull/91#issuecomment-2422667231).",
       "revId": "708c2a6db0b7880918ceceb14135cde596967349",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0538d112_4be8bc09",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-10-21T08:50:04Z",
+      "side": 1,
+      "message": "Thanks a lot for adjusting it!",
+      "revId": "708c2a6db0b7880918ceceb14135cde596967349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4ddbc4d_b0bc2a63",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1404,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-10-21T08:50:04Z",
+      "side": 1,
+      "message": "address",
+      "range": {
+        "startLine": 1404,
+        "startChar": 12,
+        "endLine": 1404,
+        "endChar": 22
+      },
+      "revId": "708c2a6db0b7880918ceceb14135cde596967349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a49f5da_850f6ae9",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1427,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-10-21T08:50:04Z",
+      "side": 1,
+      "message": "address",
+      "range": {
+        "startLine": 1427,
+        "startChar": 30,
+        "endLine": 1427,
+        "endChar": 35
+      },
+      "revId": "708c2a6db0b7880918ceceb14135cde596967349",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
