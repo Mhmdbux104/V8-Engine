@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35bc8b34_88aee0cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-10-21T13:12:30Z",
+      "side": 1,
+      "message": "before the return type was different, i.e it was `int foo();`.",
+      "parentUuid": "e0db910a_5f6d264d",
+      "revId": "0c8fd74a2a8f9d03c6b2541b16a54e8d95cc8b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e9c36875_02027e24",
