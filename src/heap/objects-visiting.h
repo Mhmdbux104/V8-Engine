@@ -176,6 +176,8 @@ class HeapVisitor : public ObjectVisitorWithCageBases {
 
   V8_INLINE size_t Visit(Tagged<HeapObject> object);
   V8_INLINE size_t Visit(Tagged<Map> map, Tagged<HeapObject> object);
+  V8_INLINE size_t Visit(Tagged<Map> map, Tagged<HeapObject> object,
+                         int object_size);
 
  protected:
   // If this predicate returns false the default implementations of Visit*
@@ -191,6 +193,11 @@ class HeapVisitor : public ObjectVisitorWithCageBases {
   V8_INLINE static constexpr bool CanEncounterFillerOrFreeSpace() {
     return true;
   }
+  // If this predicate returns false the default implementation of
+  // `VisitFiller()` and `VisitFreeSpace()` will be unreachable.
+  V8_INLINE static constexpr bool ShouldUseUncheckedCast() { return false; }
+
+  static constexpr bool kPrecomputeObjectSize = false;
 
   // Only visits the Map pointer if `ShouldVisitMapPointer()` returns true.
   template <VisitorId visitor_id>
@@ -204,27 +211,36 @@ class HeapVisitor : public ObjectVisitorWithCageBases {
     return static_cast<const ConcreteVisitor*>(this);
   }
 
-#define VISIT(TypeName) \
-  V8_INLINE size_t Visit##TypeName(Tagged<Map> map, Tagged<TypeName> object);
+#define VISIT(TypeName)                                                      \
+  V8_INLINE size_t Visit##TypeName(Tagged<Map> map, Tagged<TypeName> object, \
+                                   int object_size);
   TYPED_VISITOR_ID_LIST(VISIT)
   TYPED_VISITOR_WITH_SLACK_ID_LIST(VISIT)
   TORQUE_VISITOR_ID_LIST(VISIT)
   TRUSTED_VISITOR_ID_LIST(VISIT)
 #undef VISIT
   V8_INLINE size_t VisitShortcutCandidate(Tagged<Map> map,
-                                          Tagged<ConsString> object);
-  V8_INLINE size_t VisitJSObjectFast(Tagged<Map> map, Tagged<JSObject> object);
-  V8_INLINE size_t VisitJSApiObject(Tagged<Map> map, Tagged<JSObject> object);
-  V8_INLINE size_t VisitStruct(Tagged<Map> map, Tagged<HeapObject> object);
-  V8_INLINE size_t VisitFiller(Tagged<Map> map, Tagged<HeapObject> object);
-  V8_INLINE size_t VisitFreeSpace(Tagged<Map> map, Tagged<FreeSpace> object);
+                                          Tagged<ConsString> object,
+                                          int object_size);
+  V8_INLINE size_t VisitJSObjectFast(Tagged<Map> map, Tagged<JSObject> object,
+                                     int object_size);
+  V8_INLINE size_t VisitJSApiObject(Tagged<Map> map, Tagged<JSObject> object,
+                                    int object_size);
+  V8_INLINE size_t VisitStruct(Tagged<Map> map, Tagged<HeapObject> object,
+                               int object_size);
+  V8_INLINE size_t VisitFiller(Tagged<Map> map, Tagged<HeapObject> object,
+                               int object_size);
+  V8_INLINE size_t VisitFreeSpace(Tagged<Map> map, Tagged<FreeSpace> object,
+                                  int object_size);
 
   template <typename T, typename TBodyDescriptor = typename T::BodyDescriptor>
-  V8_INLINE size_t VisitJSObjectSubclass(Tagged<Map> map, Tagged<T> object);
+  V8_INLINE size_t VisitJSObjectSubclass(Tagged<Map> map, Tagged<T> object,
+                                         int object_size);
 
   template <VisitorId visitor_id, typename T,
             typename TBodyDescriptor = typename T::BodyDescriptor>
-  V8_INLINE size_t VisitWithBodyDescriptor(Tagged<Map> map, Tagged<T> object);
+  V8_INLINE size_t VisitWithBodyDescriptor(Tagged<Map> map, Tagged<T> object,
+                                           int object_size);
 
   template <typename T>
   static V8_INLINE Tagged<T> Cast(Tagged<HeapObject> object);
@@ -270,8 +286,9 @@ class ConcurrentHeapVisitor : public HeapVisitor<ConcreteVisitor> {
   V8_INLINE static constexpr bool EnableConcurrentVisitation() { return false; }
 
  protected:
-#define VISIT_AS_LOCKED_STRING(VisitorId, TypeName) \
-  V8_INLINE size_t Visit##TypeName(Tagged<Map> map, Tagged<TypeName> object);
+#define VISIT_AS_LOCKED_STRING(VisitorId, TypeName)                          \
+  V8_INLINE size_t Visit##TypeName(Tagged<Map> map, Tagged<TypeName> object, \
+                                   int object_size);
 
   UNSAFE_STRING_TRANSITION_SOURCES(VISIT_AS_LOCKED_STRING)
 #undef VISIT_AS_LOCKED_STRING
@@ -310,16 +327,21 @@ class NewSpaceVisitor : public ConcurrentHeapVisitor<ConcreteVisitor> {
 
   // Special cases: Unreachable visitors for objects that are never found in the
   // young generation.
-  size_t VisitNativeContext(Tagged<Map>, Tagged<NativeContext>) {
+  size_t VisitNativeContext(Tagged<Map>, Tagged<NativeContext>,
+                            int object_size) {
     UNREACHABLE();
   }
-  size_t VisitBytecodeArray(Tagged<Map>, Tagged<BytecodeArray>) {
+  size_t VisitBytecodeArray(Tagged<Map>, Tagged<BytecodeArray>,
+                            int object_size) {
     UNREACHABLE();
   }
-  size_t VisitSharedFunctionInfo(Tagged<Map> map, Tagged<SharedFunctionInfo>) {
+  size_t VisitSharedFunctionInfo(Tagged<Map> map, Tagged<SharedFunctionInfo>,
+                                 int object_size) {
     UNREACHABLE();
   }
-  size_t VisitWeakCell(Tagged<Map>, Tagged<WeakCell>) { UNREACHABLE(); }
+  size_t VisitWeakCell(Tagged<Map>, Tagged<WeakCell>, int object_size) {
+    UNREACHABLE();
+  }
 
   friend class HeapVisitor<ConcreteVisitor>;
 };
