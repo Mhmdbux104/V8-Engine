@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d18c1d3b_739dce72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-21T07:42:59Z",
+      "side": 1,
+      "message": "How did this work before? Both the method and the class name existed before...",
+      "revId": "0c8fd74a2a8f9d03c6b2541b16a54e8d95cc8b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9c36875_02027e24",
+        "filename": "src/objects/deoptimization-data.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-21T07:42:59Z",
+      "side": 1,
+      "message": "This isn\u0027t a good name, it implies that this field is pointing to a function. How about `WrappedSharedFunctionInfo`?",
+      "range": {
+        "startLine": 306,
+        "startChar": 25,
+        "endLine": 306,
+        "endChar": 52
+      },
+      "revId": "0c8fd74a2a8f9d03c6b2541b16a54e8d95cc8b18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
