@@ -68,6 +68,16 @@ class Driver(object):
     self.device = device_utils.DeviceUtils.HealthyDevices(
         retries=5, enable_usb_resets=True, device_arg=device)[0]
 
+    # Request device parameters
+    params = {
+      'fingerprint': self.device.adb.Shell('getprop ro.build.fingerprint'),
+      'manufacturer': self.device.adb.Shell('getprop ro.build.manufacturer'),
+      'model': self.device.adb.Shell('getprop ro.build.model'),
+      'characteristics': self.device.adb.Shell('getprop ro.build.characteristics'),
+    }
+
+    assert False, params
+
     # This remembers what we have already pushed to the device.
     self.pushed = set()
 
