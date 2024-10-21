@@ -9,6 +9,20 @@ import os
 from . import base
 
 
+class AndroidDeviceTypeFilterProc(base.TestProcFilter):
+  """Filters tests by the Android device type."""
+  def __init__(self, target_os, ctx):
+    self.target_os = target_os
+    self.ctx = ctx
+
+  def _filter(self, test):
+    if not self.target_os == 'android':
+      return False
+
+    print('Filtering foobartest: ', test.name)
+    return True
+
+
 class StatusFileFilterProc(base.TestProcFilter):
   """Filters tests by outcomes from status file.
 
