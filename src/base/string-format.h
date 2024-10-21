@@ -50,12 +50,21 @@ struct FormattedStringPart {
 };
 
 template <>
-struct FormattedStringPart<int> {
-  // Integer range: [-2147483647, 2147483647]. Representable in 11 characters.
+struct FormattedStringPart<int32_t> {
+  // int32_t range: [-2147483647, 2147483647]. Representable in 11 characters.
   static constexpr int kMaxLen = 11;
   static constexpr std::string_view kFormatPart = "%d";
 
   int value;
+};
+
+template <>
+struct FormattedStringPart<uint32_t> {
+  // uint32_t range: [0, 4294967296]. Representable in 10 characters.
+  static constexpr int kMaxLen = 10;
+  static constexpr std::string_view kFormatPart = "%u";
+
+  uint32_t value;
 };
 
 template <>
