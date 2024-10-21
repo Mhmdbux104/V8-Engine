@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "039a8b22_aa7b793a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-21T14:38:59Z",
+      "side": 1,
+      "message": "Looks good, thanks -- a few DirectHandleVector suggestions, otherwise I think the rest is legit.",
+      "revId": "fea2fcc20722f04f0d2e718370df6e56080fa16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8fb274e_c9815b4f",
+        "filename": "src/codegen/assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-21T14:38:59Z",
+      "side": 1,
+      "message": "I think code_targets_ can be DirectHandleVector",
+      "range": {
+        "startLine": 273,
+        "startChar": 4,
+        "endLine": 273,
+        "endChar": 17
+      },
+      "revId": "fea2fcc20722f04f0d2e718370df6e56080fa16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9489b04d_775c0d65",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2240,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-21T14:38:59Z",
+      "side": 1,
+      "message": "I think this can be a DirectHandleVector",
+      "range": {
+        "startLine": 2240,
+        "startChar": 14,
+        "endLine": 2240,
+        "endChar": 28
+      },
+      "revId": "fea2fcc20722f04f0d2e718370df6e56080fa16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
