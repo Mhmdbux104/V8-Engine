@@ -22,6 +22,30 @@
       },
       "revId": "f23f3ffa833458c864624e468424df867f86b771",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e41c3bd_9a7608cd",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 1359,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-10-21T11:18:39Z",
+      "side": 1,
+      "message": "Done. Actually, after our offline discussion I realized that quite some changes were not necessary.",
+      "parentUuid": "1e0e0979_15dabec6",
+      "range": {
+        "startLine": 1358,
+        "startChar": 10,
+        "endLine": 1359,
+        "endChar": 72
+      },
+      "revId": "f23f3ffa833458c864624e468424df867f86b771",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

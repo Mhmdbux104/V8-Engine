@@ -72,6 +72,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d0642ac_46b83021",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-10-21T11:18:39Z",
+      "side": 1,
+      "message": "As mentioned, this comment will get addressed in a different CL.",
+      "parentUuid": "33fecc4a_0898959d",
+      "revId": "5d12aed04cdcbbca225fb20ba42a15ea5559d1a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd3d110c_0f98e375",
