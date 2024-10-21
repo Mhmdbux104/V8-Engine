@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4c4c3e3_8fd0e48d",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1174,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-10-21T13:48:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b08af8c_3c9b1aa9",
+      "revId": "80de18b3b15d0944ca6f914f8afe9e51b9ca5acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2619c99d_3925a276",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b171b148_43c3354d",
+        "filename": "src/wasm/module-instantiate.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-10-21T13:48:34Z",
+      "side": 1,
+      "message": "I was able to keep the one-bit field. We did store `kStressSwitch` in this field in one place, but I\u0027ve removed it, it does not seem to be actually used.",
+      "parentUuid": "2619c99d_3925a276",
+      "revId": "80de18b3b15d0944ca6f914f8afe9e51b9ca5acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "83336ae0_ad2b3c8d",
@@ -65,6 +101,24 @@
       "writtenOn": "2024-10-21T10:56:43Z",
       "side": 1,
       "message": "Can\u0027t you even enforce this by putting `--no-stress-wasm-stack-switching` in the flags?\nYou could then skip the test by defining `INCOMPATIBLE_FLAGS_PER_VARIANT` for your new variant in `v8/tools/testrunner/local/variants.py`, instead of explicitly skipping it in the status file.",
+      "revId": "80de18b3b15d0944ca6f914f8afe9e51b9ca5acf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "701a1288_b29da7b7",
+        "filename": "test/mjsunit/wasm/stack-switching-no-stress.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-10-21T13:48:34Z",
+      "side": 1,
+      "message": "I wasn\u0027t aware of this option, that is indeed nicer, done!",
+      "parentUuid": "83336ae0_ad2b3c8d",
       "revId": "80de18b3b15d0944ca6f914f8afe9e51b9ca5acf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
