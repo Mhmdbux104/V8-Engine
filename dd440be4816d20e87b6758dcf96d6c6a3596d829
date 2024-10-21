@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b98fedb_2e0e4862",
+        "filename": "builders/multibranch/ports.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-21T11:13:25Z",
+      "side": 1,
+      "message": "I think you\u0027ll need the first_branch_version flag set to 13.2, as the testing config won\u0027t be found in older branches.",
+      "revId": "dd440be4816d20e87b6758dcf96d6c6a3596d829",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
