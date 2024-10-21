@@ -1251,6 +1251,14 @@
   'language/statements/with/set-mutable-binding-idref-compound-assign-with-proxy-env': [FAIL],
   'language/statements/with/set-mutable-binding-idref-with-proxy-env': [FAIL],
 
+  # https://issues.chromium.org/issues/42203506
+  'built-ins/AsyncIteratorPrototype/Symbol.asyncDispose/length': [FAIL],
+  'built-ins/AsyncIteratorPrototype/Symbol.asyncDispose/name': [FAIL],
+  'built-ins/AsyncIteratorPrototype/Symbol.asyncDispose/prop-desc': [FAIL],
+  'built-ins/Iterator/prototype/Symbol.dispose/length': [FAIL],
+  'built-ins/Iterator/prototype/Symbol.dispose/name': [FAIL],
+  'built-ins/Iterator/prototype/Symbol.dispose/prop-desc': [FAIL],
+
   ######################## NEEDS INVESTIGATION ###########################
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=7833
@@ -2243,12 +2251,6 @@
 ####
 # Roll-watcher patch
 [ALWAYS, {
-  'built-ins/AsyncIteratorPrototype/Symbol.asyncDispose/length': [SKIP],
-  'built-ins/AsyncIteratorPrototype/Symbol.asyncDispose/name': [SKIP],
-  'built-ins/AsyncIteratorPrototype/Symbol.asyncDispose/prop-desc': [SKIP],
-  'built-ins/Iterator/prototype/Symbol.dispose/length': [SKIP],
-  'built-ins/Iterator/prototype/Symbol.dispose/name': [SKIP],
-  'built-ins/Iterator/prototype/Symbol.dispose/prop-desc': [SKIP],
   'built-ins/RegExp/escape/cross-realm': [SKIP],
   'built-ins/RegExp/escape/escaped-control-characters': [SKIP],
   'built-ins/RegExp/escape/escaped-lineterminator': [SKIP],

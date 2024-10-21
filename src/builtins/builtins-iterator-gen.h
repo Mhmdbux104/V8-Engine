@@ -6,6 +6,7 @@
 #define V8_BUILTINS_BUILTINS_ITERATOR_GEN_H_
 
 #include "src/codegen/code-stub-assembler.h"
+#include "src/objects/contexts.h"
 
 namespace v8 {
 namespace internal {
@@ -96,6 +97,14 @@ class IteratorBuiltinsAssembler : public CodeStubAssembler {
                           TVariable<JSArray>* var_result, Label* slow);
   TNode<JSArray> FastIterableToList(TNode<Context> context,
                                     TNode<Object> iterable, Label* slow);
+};
+
+class IteratorBuiltins {
+ public:
+  enum AsyncIteratorPrototypeAsyncDisposeResolveContextSlot {
+    kAsyncIteratorPrototypeAsyncDisposeResolveContextLength =
+        Context::MIN_CONTEXT_SLOTS
+  };
 };
 
 }  // namespace internal
