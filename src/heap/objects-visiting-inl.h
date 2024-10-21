@@ -84,6 +84,9 @@ template <typename ResultType, typename ConcreteVisitor>
 template <typename T>
 Tagged<T> HeapVisitor<ResultType, ConcreteVisitor>::Cast(
     Tagged<HeapObject> object) {
+  if constexpr (ConcreteVisitor::ShouldUseUncheckedCast()) {
+    return i::UncheckedCast<T>(object);
+  }
   return i::Cast<T>(object);
 }
 
@@ -97,7 +100,8 @@ template <typename ResultType, typename ConcreteVisitor>
 ResultType HeapVisitor<ResultType, ConcreteVisitor>::Visit(
     Tagged<Map> map, Tagged<HeapObject> object) {
   ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
-  switch (map->visitor_id()) {
+  VisitorId visitor_id = map->visitor_id();
+  switch (visitor_id) {
 #define CASE(TypeName)                                                        \
   case kVisit##TypeName:                                                      \
     /* If this DCHECK fails, it means that the object type wasn't added       \
@@ -165,7 +169,6 @@ template <typename ResultType, typename ConcreteVisitor>
 template <VisitorId visitor_id>
 void HeapVisitor<ResultType, ConcreteVisitor>::VisitMapPointerIfNeeded(
     Tagged<HeapObject> host) {
-  DCHECK(!host->map_word(cage_base(), kRelaxedLoad).IsForwardingAddress());
   if constexpr (!ConcreteVisitor::ShouldVisitMapPointer()) {
     return;
   }
@@ -294,8 +297,9 @@ ResultType HeapVisitor<ResultType, ConcreteVisitor>::VisitWithBodyDescriptor(
   // when running concurrently. `RefineAllocatedBytesAfterSweeping()` ensures
   // that we only see sizes that get smaller during marking.
 #ifdef DEBUG
-  if (!SupportsRightTrim<visitor_id>() ||
-      !ConcreteVisitor::EnableConcurrentVisitation()) {
+  if ((!SupportsRightTrim<visitor_id>() ||
+       !ConcreteVisitor::EnableConcurrentVisitation()) &&
+      !ConcreteVisitor::ShouldUseUncheckedCast()) {
     DCHECK_EQ(object->SizeFromMap(map), TBodyDescriptor::SizeOf(map, object));
   }
 #endif  // DEBUG
