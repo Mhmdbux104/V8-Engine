@@ -16,6 +16,23 @@
       "message": "nicohartmann@: PTAL.",
       "revId": "537234f6f0ff29f15473aef466f6b728237a860c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63f7d104_e93bd1a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3562289
+      },
+      "writtenOn": "2024-10-21T08:31:29Z",
+      "side": 1,
+      "message": "Add miersh@google.com as a sheriff.",
+      "revId": "537234f6f0ff29f15473aef466f6b728237a860c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
