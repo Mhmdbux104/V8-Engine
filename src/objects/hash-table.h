@@ -112,7 +112,13 @@ class V8_EXPORT_PRIVATE HashTableBase : public NON_EXPORTED_BASE(FixedArray) {
 
   // Returns probe entry.
   inline static InternalIndex FirstProbe(uint32_t hash, uint32_t size) {
-    return InternalIndex(hash & (size - 1));
+    if (size <= (1 << 20)) {
+      return InternalIndex(hash & (size - 1));
+    }
+    // The hash stored in JSReceiver (see PropertyArray::HashField) only has 20
+    // bits. This is suboptimal, if the hash table size is larger than 1 << 20.
+    // This distributes the probes more evenly even in that case.
+    return InternalIndex((hash * (size >> 20)) & (size - 1));
   }
 
   inline static InternalIndex NextProbe(InternalIndex last, uint32_t number,
