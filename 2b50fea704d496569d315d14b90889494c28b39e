@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "183c40c1_d92bb61f",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2379,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-21T08:13:47Z",
+      "side": 1,
+      "message": "Could you provide some explanation here what an implicit table index is?\nIt seems like based on line 2373, in case of `!has_table_index`, the `table_index` variable is always 0, but then we can still reach this if the `module_-\u003etables.size()` is also 0? In which cases can this happen?",
+      "revId": "2b50fea704d496569d315d14b90889494c28b39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
