@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a46316b_8cc6ab7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-21T14:01:17Z",
+      "side": 1,
+      "message": "PTALA, I have switched the visitors to size_t.",
+      "revId": "9e21a1f44320541bc7c84fd54b0a288d3b6aab9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
