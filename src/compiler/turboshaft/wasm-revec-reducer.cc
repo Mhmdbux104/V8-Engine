@@ -242,6 +242,41 @@ PackNode* SLPTree::NewPackNode(const NodeGroup& node_group) {
 PackNode* SLPTree::NewForcePackNode(const NodeGroup& node_group,
                                     PackNode::ForcePackType type,
                                     const Graph& graph) {
+  // Currently we only support force-packing two nodes.
+  DCHECK_EQ(node_group.size(), 2);
+  // We should guarantee that the {node_group[1]} do not rely on the result of
+  // {node_group[0]}. Because it is costly to force pack such candidates. For
+  // example, we have four nodes {A, B, C, D} which are connected by input edge:
+  // A <-- B <-- C <-- D. If {B} and {D} are already packed into a PackNode and
+  // we want to force pack {A} and {C}, we need to duplicate {B} and the result
+  // will be {A, B, C}, {B, D}. This increase the cost of ForcePack so currently
+  // we do not support it.
+  OpIndex start, end;
+  if (node_group[0] < node_group[1]) {
+    start = node_group[0];
+    end = node_group[1];
+  } else {
+    start = node_group[1];
+    end = node_group[0];
+  }
+  // Do BFS from the second node and see if there is a path to the first node.
+  ZoneQueue<OpIndex> to_visit(phase_zone_);
+  to_visit.push(end);
+  while (!to_visit.empty()) {
+    Operation& op = graph_.Get(to_visit.front());
+    to_visit.pop();
+    for (OpIndex input : op.inputs()) {
+      if (input == start) {
+        TRACE("ForcePackNode %s(#%d, #%d) failed due to input dependencies\n",
+              GetSimdOpcodeName(graph_.Get(node_group[0])).c_str(),
+              node_group[0].id(), node_group[1].id());
+        return nullptr;
+      } else if (input > start) {
+        to_visit.push(input);
+      }
+    }
+  }
+
   TRACE("ForcePackNode %s(#%d, #%d)\n",
         GetSimdOpcodeName(graph_.Get(node_group[0])).c_str(),
         node_group[0].id(), node_group[1].id());
