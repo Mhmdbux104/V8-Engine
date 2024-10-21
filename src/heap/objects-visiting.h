@@ -191,6 +191,9 @@ class HeapVisitor : public ObjectVisitorWithCageBases {
   V8_INLINE static constexpr bool CanEncounterFillerOrFreeSpace() {
     return true;
   }
+  // If this predicate returns false the default implementation of
+  // `VisitFiller()` and `VisitFreeSpace()` will be unreachable.
+  V8_INLINE static constexpr bool ShouldUseUncheckedCast() { return false; }
 
   // Only visits the Map pointer if `ShouldVisitMapPointer()` returns true.
   template <VisitorId visitor_id>
