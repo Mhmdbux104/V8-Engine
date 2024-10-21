@@ -503,7 +503,8 @@ class WasmRevecReducer : public UniformReducerAdapter<WasmRevecReducer, Next> {
       // Extract128 is needed for the additional Simd128 store before
       // Simd256 store in case of OOB trap at the higher 128-bit
       // address.
-      if (auto use_pnode = analyzer_.GetPackNode(use)) {
+      auto use_pnode = analyzer_.GetPackNode(use);
+      if (use_pnode != nullptr && !use_pnode->is_force_pack()) {
         DCHECK_GE(use_pnode->nodes().size(), 2);
         if (__ input_graph().Get(use).opcode != Opcode::kStore ||
             use_pnode->nodes()[0] != use ||
