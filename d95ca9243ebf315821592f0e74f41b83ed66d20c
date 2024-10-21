@@ -33,6 +33,24 @@
       "message": "also the .h file I guess.",
       "revId": "d95ca9243ebf315821592f0e74f41b83ed66d20c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95914a89_4980278e",
+        "filename": "BUILD.bazel",
+        "patchSetId": 1
+      },
+      "lineNbr": 3317,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-21T14:05:45Z",
+      "side": 1,
+      "message": "No, we need the header in both places. For bazel header visibility.",
+      "parentUuid": "6d9c3811_7a416462",
+      "revId": "d95ca9243ebf315821592f0e74f41b83ed66d20c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
