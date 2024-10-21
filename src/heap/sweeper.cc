@@ -476,14 +476,17 @@ class PromotedPageRecordMigratedSlotVisitor final
   }
 
   V8_INLINE int VisitJSArrayBuffer(Tagged<Map> map,
-                                   Tagged<JSArrayBuffer> object) {
+                                   Tagged<JSArrayBuffer> object,
+                                   int object_size) {
     object->YoungMarkExtensionPromoted();
     return NewSpaceVisitor<
-        PromotedPageRecordMigratedSlotVisitor>::VisitJSArrayBuffer(map, object);
+        PromotedPageRecordMigratedSlotVisitor>::VisitJSArrayBuffer(map, object,
+                                                                   object_size);
   }
 
   V8_INLINE int VisitEphemeronHashTable(Tagged<Map> map,
-                                        Tagged<EphemeronHashTable> table) {
+                                        Tagged<EphemeronHashTable> table,
+                                        int object_size) {
     NewSpaceVisitor<PromotedPageRecordMigratedSlotVisitor>::
         VisitMapPointerIfNeeded<VisitorId::kVisitEphemeronHashTable>(table);
     EphemeronRememberedSet::IndicesSet indices;

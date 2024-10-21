@@ -462,10 +462,13 @@ class ScavengeVisitor final : public NewSpaceVisitor<ScavengeVisitor> {
   V8_INLINE void VisitPointers(Tagged<HeapObject> host, MaybeObjectSlot start,
                                MaybeObjectSlot end) final;
   V8_INLINE int VisitEphemeronHashTable(Tagged<Map> map,
-                                        Tagged<EphemeronHashTable> object);
+                                        Tagged<EphemeronHashTable> object,
+                                        int object_size);
   V8_INLINE int VisitJSArrayBuffer(Tagged<Map> map,
-                                   Tagged<JSArrayBuffer> object);
-  V8_INLINE int VisitJSApiObject(Tagged<Map> map, Tagged<JSObject> object);
+                                   Tagged<JSArrayBuffer> object,
+                                   int object_size);
+  V8_INLINE int VisitJSApiObject(Tagged<Map> map, Tagged<JSObject> object,
+                                 int object_size);
   V8_INLINE void VisitExternalPointer(Tagged<HeapObject> host,
                                       ExternalPointerSlot slot);
 
@@ -524,15 +527,16 @@ void ScavengeVisitor::VisitPointersImpl(Tagged<HeapObject> host, TSlot start,
 }
 
 int ScavengeVisitor::VisitJSArrayBuffer(Tagged<Map> map,
-                                        Tagged<JSArrayBuffer> object) {
+                                        Tagged<JSArrayBuffer> object,
+                                        int object_size) {
   object->YoungMarkExtension();
   int size = JSArrayBuffer::BodyDescriptor::SizeOf(map, object);
   JSArrayBuffer::BodyDescriptor::IterateBody(map, object, size, this);
   return size;
 }
 
-int ScavengeVisitor::VisitJSApiObject(Tagged<Map> map,
-                                      Tagged<JSObject> object) {
+int ScavengeVisitor::VisitJSApiObject(Tagged<Map> map, Tagged<JSObject> object,
+                                      int object_size) {
   int size = JSAPIObjectWithEmbedderSlots::BodyDescriptor::SizeOf(map, object);
   JSAPIObjectWithEmbedderSlots::BodyDescriptor::IterateBody(map, object, size,
                                                             this);
@@ -566,7 +570,8 @@ void ScavengeVisitor::VisitExternalPointer(Tagged<HeapObject> host,
 }
 
 int ScavengeVisitor::VisitEphemeronHashTable(Tagged<Map> map,
-                                             Tagged<EphemeronHashTable> table) {
+                                             Tagged<EphemeronHashTable> table,
+                                             int object_size) {
   // Register table with the scavenger, so it can take care of the weak keys
   // later. This allows to only iterate the tables' values, which are treated
   // as strong independently of whether the key is live.
