@@ -16,6 +16,75 @@
       "message": "PTAL, mostly mechanical except for fixed-array-inl.h",
       "revId": "b028bb0138be24224854e5f16d19fcee5a95e21f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf1cf4a5_9fdae089",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 764,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-21T10:13:01Z",
+      "side": 1,
+      "message": "introduced these to match `ByteArray::get_int`, rather than an adhoc implementation in the deopt data.",
+      "range": {
+        "startLine": 764,
+        "startChar": 27,
+        "endLine": 764,
+        "endChar": 34
+      },
+      "revId": "b028bb0138be24224854e5f16d19fcee5a95e21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76aae801_f4c6280e",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-21T10:13:01Z",
+      "side": 1,
+      "message": "I unified the equivalent of `Base::kHeaderSize + index * sizeof(T)` into a helper here, that\u0027s vaguely interesting to review.",
+      "range": {
+        "startLine": 799,
+        "startChar": 40,
+        "endLine": 799,
+        "endChar": 59
+      },
+      "revId": "b028bb0138be24224854e5f16d19fcee5a95e21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fc5bfad_ad01903a",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 824,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-21T10:13:01Z",
+      "side": 1,
+      "message": "I moved these to be in the same order as the header, rather than in the middle of `FixedIntegerArrayBase`",
+      "range": {
+        "startLine": 824,
+        "startChar": 37,
+        "endLine": 824,
+        "endChar": 58
+      },
+      "revId": "b028bb0138be24224854e5f16d19fcee5a95e21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
