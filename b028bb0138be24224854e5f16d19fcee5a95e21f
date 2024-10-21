@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e654510_26f6ce6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-21T10:10:29Z",
+      "side": 1,
+      "message": "PTAL, mostly mechanical except for fixed-array-inl.h",
+      "revId": "b028bb0138be24224854e5f16d19fcee5a95e21f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
