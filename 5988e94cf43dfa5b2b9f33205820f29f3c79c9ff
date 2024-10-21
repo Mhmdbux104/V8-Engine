@@ -68,6 +68,24 @@
       "message": "Should there be a `DCHECK_LT(end_offset, memory-\u003emax_memory_size)`, like there is for TurboFan and Liftoff?",
       "revId": "5988e94cf43dfa5b2b9f33205820f29f3c79c9ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b84b69eb_fbee061c",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 7050,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-21T15:18:44Z",
+      "side": 1,
+      "message": "Ack, why not. It\u0027s kind of redundant with the function-entry `DCHECK`, but we can repeat it here to document that we thought about potential wrapping.",
+      "parentUuid": "cfebad06_49c32d1e",
+      "revId": "5988e94cf43dfa5b2b9f33205820f29f3c79c9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
