@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a496b313_f4ee953d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-21T11:58:54Z",
+      "side": 1,
+      "message": "A minor follow-up that I had lying around. PTAL.",
+      "revId": "b032bf60172bd892824a72bc49e5c0da8e2bdee5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
