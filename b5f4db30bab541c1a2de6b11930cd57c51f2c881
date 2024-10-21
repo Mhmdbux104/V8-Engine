@@ -39,6 +39,30 @@
       },
       "revId": "b5f4db30bab541c1a2de6b11930cd57c51f2c881",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "914acd79_7a61d0ac",
+        "filename": "src/api/api.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 10570,
+      "author": {
+        "id": 1159306
+      },
+      "writtenOn": "2024-10-21T18:26:58Z",
+      "side": 1,
+      "message": "It\u0027s not the exact same semantics, because SetRAILMode only calls the Heap methods when was_loading !\u003d is_loading, and SetIsLoading calls them unconditionally. The plan is for SetIsLoading to cover both SetRAILMode and UpdateLoadStartTime, so it needs slightly different semantics (see the commit message of https://crrev.com/c/5943044, which can\u0027t land until after rolling deps.)",
+      "parentUuid": "fe1a5b89_f2e595cb",
+      "range": {
+        "startLine": 10570,
+        "startChar": 2,
+        "endLine": 10570,
+        "endChar": 36
+      },
+      "revId": "b5f4db30bab541c1a2de6b11930cd57c51f2c881",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
