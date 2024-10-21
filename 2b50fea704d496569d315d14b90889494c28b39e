@@ -52,6 +52,24 @@
       "parentUuid": "80b8bfb1_3529106d",
       "revId": "2b50fea704d496569d315d14b90889494c28b39e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca7fdfe8_196fe48c",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2379,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-21T08:58:28Z",
+      "side": 1,
+      "message": "Oh, wait, is it \"if you don\u0027t provide an index, we assume it\u0027s the first table\"?\nWhere do we have such semantics?",
+      "parentUuid": "0b03870b_7b26ca69",
+      "revId": "2b50fea704d496569d315d14b90889494c28b39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
