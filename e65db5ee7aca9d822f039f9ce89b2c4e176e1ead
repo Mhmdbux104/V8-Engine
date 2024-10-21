@@ -98,6 +98,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "dfc23239_3f0cdcbc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-21T14:22:32Z",
+      "side": 1,
+      "message": "As we discussed offline, I\u0027m afraid that this it not easy to detect automatically. It would require a plugin (as in the case of Oilpan) that does some program analysis and distinguishes between classes that are always allocated on stack and classes that may be off-stack. Implementing such an analysis would probably be not worth the effort, now.\n\nSo far, I\u0027m doing this analysis semi-manually, i.e., I\u0027m using dynamic checks (on debug builds) to verify that direct handles are stack allocated, after forcing all `Handle\u003cT\u003e` to be direct ones.\n\nIf during this process something is converted from `Handle\u003cT\u003e` to `IndirectHandle\u003cT\u003e` by mistake (i.e., the conversion could have been avoided), then for production builds there will be no difference. For the CSS build, it will be something to further optimize in the future.",
+      "parentUuid": "214794c0_db2f617e",
+      "range": {
+        "startLine": 20,
+        "startChar": 16,
+        "endLine": 20,
+        "endChar": 32
+      },
+      "revId": "e65db5ee7aca9d822f039f9ce89b2c4e176e1ead",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "638bb66c_0e382c40",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
