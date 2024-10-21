@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a91ea681_dd2dcb7a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-21T12:34:53Z",
+      "side": 1,
+      "message": "PTAL.\n\nThe bug\u0027s subject line gave me a brief moment of panic, but on closer inspection it turns out to be harmless 😊",
+      "revId": "00a013f290ae4d1db6d0d54efdc15129346dfc60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
