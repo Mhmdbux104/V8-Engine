@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72eb1ec7_1a53cac2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-21T13:12:02Z",
+      "side": 1,
+      "message": "https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux%20-%20full%20debug/33124/overview\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Mac64%20-%20debug/51711/overview",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 38
+      },
+      "revId": "c6bbd6eac951ce44e6fbf213a8ccdc344dc4f895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78b723d7_90d9bbfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-21T13:12:02Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "c6bbd6eac951ce44e6fbf213a8ccdc344dc4f895",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
