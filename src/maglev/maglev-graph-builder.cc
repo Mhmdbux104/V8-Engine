@@ -996,6 +996,13 @@ void MaglevGraphBuilder::StartPrologue() {
 }
 
 BasicBlock* MaglevGraphBuilder::EndPrologue() {
+  if (!MaglevIsTopTier() &&
+      (!compilation_unit_->is_osr() || compilation_unit_->is_inline())) {
+    ValueNode* js_function = current_interpreter_frame_.get(
+        interpreter::Register::function_closure());
+    AddNewNode<IncrementInvocationCount>({js_function});
+  }
+
   BasicBlock* first_block;
   if (!is_inline() &&
       (v8_flags.maglev_hoist_osr_value_phi_untagging && graph_->is_osr())) {

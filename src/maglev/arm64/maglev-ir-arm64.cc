@@ -788,6 +788,22 @@ void ReduceInterruptBudgetForReturn::GenerateCode(
                                 amount());
 }
 
+void IncrementInvocationCount::GenerateCode(MaglevAssembler* masm,
+                                            const ProcessingState& state) {
+  MaglevAssembler::TemporaryRegisterScope temps(masm);
+  Register scratch = temps.AcquireScratch();
+  Register invocation_count = temps.Acquire().W();
+  __ LoadTaggedField(scratch, FieldMemOperand(ToRegister(input(0)),
+                                              JSFunction::kFeedbackCellOffset));
+  __ LoadTaggedField(scratch,
+                     FieldMemOperand(scratch, FeedbackCell::kValueOffset));
+  __ ldr(invocation_count,
+         FieldMemOperand(scratch, FeedbackVector::kInvocationCountOffset));
+  __ add(invocation_count, invocation_count, Operand(1));
+  __ str(invocation_count,
+         FieldMemOperand(scratch, FeedbackVector::kInvocationCountOffset));
+}
+
 // ---
 // Control nodes
 // ---

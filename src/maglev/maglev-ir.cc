@@ -6849,6 +6849,13 @@ void HandleNoHeapWritesInterrupt::GenerateCode(MaglevAssembler* masm,
   __ bind(*done);
 }
 
+void IncrementInvocationCount::SetValueLocationConstraints() {
+  UseRegister(input(0));
+#ifndef V8_TARGET_ARCH_X64
+  set_temporaries_needed(1);
+#endif
+}
+
 #endif  // V8_ENABLE_MAGLEV
 
 // ---

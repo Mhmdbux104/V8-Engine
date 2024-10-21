@@ -323,6 +323,7 @@ class ExceptionHandlerInfo;
   V(DebugBreak)                               \
   V(FunctionEntryStackCheck)                  \
   V(GeneratorStore)                           \
+  V(IncrementInvocationCount)                 \
   V(TryOnStackReplacement)                    \
   V(StoreMap)                                 \
   V(StoreDoubleField)                         \
@@ -9355,6 +9356,22 @@ class ReduceInterruptBudgetForReturn
 
  private:
   const int amount_;
+};
+
+class IncrementInvocationCount
+    : public FixedInputNodeT<1, IncrementInvocationCount> {
+  using Base = FixedInputNodeT<1, IncrementInvocationCount>;
+
+ public:
+  explicit IncrementInvocationCount(uint64_t bitfield) : Base(bitfield) {}
+
+  static constexpr OpProperties kProperties = OpProperties::NotIdempotent();
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
+
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
 class ThrowReferenceErrorIfHole

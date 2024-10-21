@@ -4281,6 +4281,12 @@ class GraphBuildingNodeProcessor {
     // Turboshaft is the top tier compiler, so we never need to OSR from it.
     return maglev::ProcessResult::kContinue;
   }
+  maglev::ProcessResult Process(maglev::IncrementInvocationCount*,
+                                const maglev::ProcessingState&) {
+    // Turboshaft is the top tier compiler, so we don't need accurate
+    // invocation counts anymore.
+    return maglev::ProcessResult::kContinue;
+  }
   maglev::ProcessResult Process(maglev::ReduceInterruptBudgetForReturn*,
                                 const maglev::ProcessingState&) {
     // No need to update the interrupt budget once we reach Turboshaft.
