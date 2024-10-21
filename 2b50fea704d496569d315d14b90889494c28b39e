@@ -34,6 +34,24 @@
       "parentUuid": "183c40c1_d92bb61f",
       "revId": "2b50fea704d496569d315d14b90889494c28b39e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b03870b_7b26ca69",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2379,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-21T08:57:31Z",
+      "side": 1,
+      "message": "My question is: What is an implicit table index? 😊",
+      "parentUuid": "80b8bfb1_3529106d",
+      "revId": "2b50fea704d496569d315d14b90889494c28b39e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
