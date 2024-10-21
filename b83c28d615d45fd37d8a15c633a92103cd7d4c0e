@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5e88ac_e7cc37bb",
+        "filename": "src/runtime/runtime-strings.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-21T12:32:35Z",
+      "side": 1,
+      "message": "This was the only other runtime function I found by auditing that\u0027s reachable from Wasm\u0027s strings system and doesn\u0027t have a `SaveAndClearThreadInWasmFlag` scope yet.",
+      "range": {
+        "startLine": 175,
+        "startChar": 2,
+        "endLine": 175,
+        "endChar": 55
+      },
+      "revId": "b83c28d615d45fd37d8a15c633a92103cd7d4c0e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
