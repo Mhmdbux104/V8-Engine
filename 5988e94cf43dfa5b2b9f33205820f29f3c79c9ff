@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e7c847d_8d471fdc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-21T11:59:46Z",
+      "side": 1,
+      "message": "A little follow-up to save at least 50% of the reserved size.\nThibaud, PTAL.\nPaolo feel free to also review this, but it\u0027s optional.",
+      "revId": "5988e94cf43dfa5b2b9f33205820f29f3c79c9ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
