@@ -39,6 +39,40 @@
       "message": "PTAL - sorry for the churn.",
       "revId": "f4d580fa2438577ac76531d6f6ff4ea2fae085cc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c8991dc_c4027059",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-21T12:44:05Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "f4d580fa2438577ac76531d6f6ff4ea2fae085cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "473a560f_e318b29c",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1467,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-21T12:44:05Z",
+      "side": 1,
+      "message": "I assume the embedder should generally also call `SetIsLoading(false)` when they are done loading. Can you add a sentence here?",
+      "revId": "f4d580fa2438577ac76531d6f6ff4ea2fae085cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
