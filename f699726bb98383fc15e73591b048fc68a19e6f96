@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "297896d5_03b25381",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-21T11:00:00Z",
+      "side": 1,
+      "message": "A little follow-up to https://crrev.com/c/5938316 which moved the termination check above `PerformCheckpoint`.\nPTAL.",
+      "revId": "f699726bb98383fc15e73591b048fc68a19e6f96",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
