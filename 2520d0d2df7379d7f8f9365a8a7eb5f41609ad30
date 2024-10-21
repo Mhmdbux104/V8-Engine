@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d561cf2_b899d0d2",
+        "filename": "infra/testing/builders.pyl",
+        "patchSetId": 2
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-21T11:19:40Z",
+      "side": 1,
+      "message": "Can be that we don\u0027t need that much. Let\u0027s have a look how this performs after it lands and them maybe adjust.",
+      "range": {
+        "startLine": 55,
+        "startChar": 58,
+        "endLine": 55,
+        "endChar": 60
+      },
+      "revId": "2520d0d2df7379d7f8f9365a8a7eb5f41609ad30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
