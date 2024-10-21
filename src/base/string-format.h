@@ -6,6 +6,7 @@
 #define V8_BASE_STRING_FORMAT_H_
 
 #include <array>
+#include <cinttypes>
 #include <limits>
 #include <string_view>
 #include <tuple>
@@ -50,20 +51,28 @@ struct FormattedStringPart {
 };
 
 template <>
-struct FormattedStringPart<int> {
-  // Integer range: [-2147483647, 2147483647]. Representable in 11 characters.
+struct FormattedStringPart<int32_t> {
+  // int32_t range: [-2147483647, 2147483647]. Representable in 11 characters.
   static constexpr int kMaxLen = 11;
-  static constexpr std::string_view kFormatPart = "%d";
+  static constexpr std::string_view kFormatPart = "%" PRId32;
 
   int value;
 };
 
 template <>
-struct FormattedStringPart<size_t> {
-  // size_t range: [0, 4294967295] on 32-bit, [0, +18446744073709551615] on
-  // 64-bit. Needs 10 or 20 characters.
-  static constexpr int kMaxLen = sizeof(size_t) == sizeof(uint32_t) ? 10 : 20;
-  static constexpr std::string_view kFormatPart = "%zu";
+struct FormattedStringPart<uint32_t> {
+  // uint32_t range: [0, 4294967296]. Representable in 10 characters.
+  static constexpr int kMaxLen = 10;
+  static constexpr std::string_view kFormatPart = "%" PRIu32;
+
+  uint32_t value;
+};
+
+template <>
+struct FormattedStringPart<uint64_t> {
+  // uint64_t range: [0, +18446744073709551615]. Needs 20 characters.
+  static constexpr int kMaxLen = 20;
+  static constexpr std::string_view kFormatPart = "%" PRIu64;
 
   size_t value;
 };
