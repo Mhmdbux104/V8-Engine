@@ -16,6 +16,138 @@
       "message": "The motivation for this one (apart from cleaning up) is that with direct handles it becomes less likely to have a non-empty `HandleScope` in place, before creating a persistent one.",
       "revId": "9ffce12c497ff8edc1e47f97f2a1d31a11c829c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6556ba6a_013d0ed9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-22T08:32:45Z",
+      "side": 1,
+      "message": "Nice, thanks Niko!",
+      "revId": "9ffce12c497ff8edc1e47f97f2a1d31a11c829c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34b460bd_e879a32d",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11901,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-22T08:32:45Z",
+      "side": 1,
+      "message": "nit: `HasPersistentScope()`",
+      "range": {
+        "startLine": 11901,
+        "startChar": 8,
+        "endLine": 11901,
+        "endChar": 49
+      },
+      "revId": "9ffce12c497ff8edc1e47f97f2a1d31a11c829c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52393e16_28dd5e3c",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11919,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-22T08:32:45Z",
+      "side": 1,
+      "message": "nit: `HasPersistentScope()`",
+      "range": {
+        "startLine": 11919,
+        "startChar": 17,
+        "endLine": 11919,
+        "endChar": 58
+      },
+      "revId": "9ffce12c497ff8edc1e47f97f2a1d31a11c829c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a213eaa5_a4eccddf",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11920,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-22T08:32:45Z",
+      "side": 1,
+      "message": "Can the value still be `nullptr`? In many places it is now only checked if we have a value and not that it is `!\u003d nullptr`",
+      "range": {
+        "startLine": 11920,
+        "startChar": 62,
+        "endLine": 11920,
+        "endChar": 69
+      },
+      "revId": "9ffce12c497ff8edc1e47f97f2a1d31a11c829c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24be8556_92a68cb4",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 11984,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-22T08:32:45Z",
+      "side": 1,
+      "message": "Can we move this `DCHECK` to the top? Seems to be a pre-condition for this method. Also: `HasPersistentScope()`",
+      "range": {
+        "startLine": 11984,
+        "startChar": 9,
+        "endLine": 11984,
+        "endChar": 38
+      },
+      "revId": "9ffce12c497ff8edc1e47f97f2a1d31a11c829c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "680efc4e_e714f04c",
+        "filename": "src/api/api.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-22T08:32:45Z",
+      "side": 1,
+      "message": "nit: Since this doesn\u0027t point at the beginning of a block, but somewhere in the middle, I think calling this `block` is misleading.",
+      "range": {
+        "startLine": 399,
+        "startChar": 4,
+        "endLine": 399,
+        "endChar": 33
+      },
+      "revId": "9ffce12c497ff8edc1e47f97f2a1d31a11c829c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
