@@ -2397,7 +2397,7 @@ class Heap final {
 
   std::unique_ptr<MemoryBalancer> mb_;
 
-  // Time that the embedder started loading resources.
+  // Time that the embedder started loading resources, or 0 if it's not loading.
   std::atomic<double> load_start_time_ms_{0};
 
   bool update_allocation_limits_after_loading_ = false;
