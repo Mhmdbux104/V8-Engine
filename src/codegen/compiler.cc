@@ -4304,6 +4304,13 @@ MaybeHandle<Code> Compiler::CompileOptimizedOSR(Isolate* isolate,
   if (result.is_null()) {
     CompilerTracer::TraceOptimizeOSRUnavailable(isolate, function, osr_offset,
                                                 mode);
+    if (IsOSR(osr_offset) && mode == ConcurrencyMode::kConcurrent &&
+        code_kind == CodeKind::MAGLEV &&
+        function->IsOptimizationRequested(isolate) &&
+        isolate->maglev_concurrent_dispatcher()->queued() == 1 &&
+        function->feedback_vector()->invocation_count() > 10) {
+      GetOrCompileOptimized(isolate, function, mode, code_kind);
+    }
   } else {
     DCHECK_GE(result.ToHandleChecked()->kind(), CodeKind::MAGLEV);
     CompilerTracer::TraceOptimizeOSRAvailable(isolate, function, osr_offset,

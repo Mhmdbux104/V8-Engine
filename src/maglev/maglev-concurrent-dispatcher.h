@@ -116,6 +116,8 @@ class V8_EXPORT_PRIVATE MaglevConcurrentDispatcher final {
 
   bool is_enabled() const { return static_cast<bool>(job_handle_); }
 
+  size_t queued() const;
+
  private:
   Isolate* const isolate_;
   std::unique_ptr<JobHandle> job_handle_;

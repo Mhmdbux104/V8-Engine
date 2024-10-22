@@ -423,6 +423,10 @@ void MaglevConcurrentDispatcher::Flush(BlockingBehavior behavior) {
   }
 }
 
+size_t MaglevConcurrentDispatcher::queued() const {
+  return incoming_queue_.size();
+}
+
 }  // namespace maglev
 }  // namespace internal
 }  // namespace v8
