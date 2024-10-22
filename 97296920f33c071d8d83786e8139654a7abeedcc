@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1b68034a_25740bf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-22T10:28:52Z",
+      "side": 1,
+      "message": "As discussed offline, maybe see if you can turn this into using status file variables.",
+      "revId": "97296920f33c071d8d83786e8139654a7abeedcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6de28fec_60d2d2fe",
         "filename": "tools/testrunner/testproc/filter_test.py",
         "patchSetId": 8
