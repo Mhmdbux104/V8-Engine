@@ -327,6 +327,7 @@ class V8_EXPORT_PRIVATE NativeModuleSerializer {
   bool write_called_ = false;
   size_t total_written_code_ = 0;
   int num_turbofan_functions_ = 0;
+  absl::flat_hash_map<WasmCodePointer, uint32_t> function_index_map_;
 };
 
 NativeModuleSerializer::NativeModuleSerializer(
@@ -334,7 +335,9 @@ NativeModuleSerializer::NativeModuleSerializer(
     base::Vector<WellKnownImport const> import_statuses)
     : native_module_(module),
       code_table_(code_table),
-      import_statuses_(import_statuses) {
+      import_statuses_(import_statuses),
+      function_index_map_(
+          native_module_->CreateIndirectCallTargetToFunctionIndexMap()) {
   DCHECK_NOT_NULL(native_module_);
   // TODO(mtrofin): persist the export wrappers. Ideally, we'd only persist
   // the unique ones, i.e. the cache.
@@ -494,6 +497,7 @@ void NativeModuleSerializer::WriteCode(const WasmCode* code, Writer* writer) {
       RelocInfo::ModeMask(RelocInfo::INTERNAL_REFERENCE_ENCODED);
   RelocIterator orig_iter(code->instructions(), code->reloc_info(),
                           code->constant_pool(), kMask);
+
   WritableJitAllocation jit_allocation =
       WritableJitAllocation::ForNonExecutableMemory(
           reinterpret_cast<Address>(code_start), code->instructions().size(),
@@ -526,8 +530,7 @@ void NativeModuleSerializer::WriteCode(const WasmCode* code, Writer* writer) {
       } break;
       case RelocInfo::WASM_INDIRECT_CALL_TARGET: {
         WasmCodePointer target = orig_iter.rinfo()->wasm_indirect_call_target();
-        uint32_t function_index =
-            native_module_->GetFunctionIndexFromIndirectCallTarget(target);
+        uint32_t function_index = function_index_map_.at(target);
         iter.rinfo()->set_wasm_indirect_call_target(function_index,
                                                     SKIP_ICACHE_FLUSH);
       } break;
