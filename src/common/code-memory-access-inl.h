@@ -35,11 +35,19 @@ RwxMemoryWriteScope::~RwxMemoryWriteScope() {
   }
 }
 
-WritableJitAllocation::~WritableJitAllocation() = default;
+WritableJitAllocation::~WritableJitAllocation() {
+#ifdef DEBUG
+  if (enforce_write_api_) {
+    // We disabled RWX write access for debugging. But we'll need it in the
+    // destructor again to release the jit page reference.
+    write_scope_.emplace("~WritableJitAllocation");
+  }
+#endif
+}
 
 WritableJitAllocation::WritableJitAllocation(
     Address addr, size_t size, ThreadIsolation::JitAllocationType type,
-    JitAllocationSource source)
+    JitAllocationSource source, bool enforce_write_api)
     : address_(addr),
       // The order of these is important. We need to create the write scope
       // before we lookup the Jit page, since the latter will take a mutex in
@@ -48,7 +56,16 @@ WritableJitAllocation::WritableJitAllocation(
       page_ref_(ThreadIsolation::LookupJitPage(addr, size)),
       allocation_(source == JitAllocationSource::kRegister
                       ? page_ref_->RegisterAllocation(addr, size, type)
-                      : page_ref_->LookupAllocation(addr, size, type)) {}
+                      : page_ref_->LookupAllocation(addr, size, type)),
+      enforce_write_api_(enforce_write_api) {
+#ifdef DEBUG
+  if (enforce_write_api_) {
+    // Reset the write scope for debugging. We'll create fine-grained scopes in
+    // all Write functions of this class instead.
+    write_scope_.reset();
+  }
+#endif
+}
 
 WritableJitAllocation::WritableJitAllocation(
     Address addr, size_t size, ThreadIsolation::JitAllocationType type)
@@ -58,6 +75,16 @@ WritableJitAllocation::WritableJitAllocation(
 WritableJitAllocation WritableJitAllocation::ForNonExecutableMemory(
     Address addr, size_t size, ThreadIsolation::JitAllocationType type) {
   return WritableJitAllocation(addr, size, type);
+}
+
+std::optional<RwxMemoryWriteScope>
+WritableJitAllocation::WriteScopeForApiEnforcement() const {
+#ifdef DEBUG
+  if (enforce_write_api_) {
+    return std::optional<RwxMemoryWriteScope>("WriteScopeForApiEnforcement");
+  }
+#endif
+  return {};
 }
 
 WritableJumpTablePair::WritableJumpTablePair(Address jump_table_address,
@@ -144,6 +171,8 @@ V8_INLINE void WritableJitAllocation::WriteHeaderSlot(Address address, T value,
 
 void WritableJitAllocation::CopyCode(size_t dst_offset, const uint8_t* src,
                                      size_t num_bytes) {
+  std::optional<RwxMemoryWriteScope> write_scope =
+      WriteScopeForApiEnforcement();
   CopyBytes(reinterpret_cast<uint8_t*>(address_ + dst_offset), src, num_bytes);
 }
 
