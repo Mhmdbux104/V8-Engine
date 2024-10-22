@@ -56,6 +56,30 @@
       },
       "revId": "ede80ae96df24c6da74e0faa6019e81eefbf2095",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab97eabb_bf03a466",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2587,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-22T09:47:03Z",
+      "side": 1,
+      "message": "`std::format` does dynamic allocations. The point of `base::FormattedString` is that it does not. It statically computes the maximum string length and then has inline storage for that string. This allows us to use it e.g. for generating OOM messages where we do not want to allocate any more.",
+      "parentUuid": "5b1ea07e_dc0ac331",
+      "range": {
+        "startLine": 2587,
+        "startChar": 13,
+        "endLine": 2587,
+        "endChar": 27
+      },
+      "revId": "ede80ae96df24c6da74e0faa6019e81eefbf2095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
