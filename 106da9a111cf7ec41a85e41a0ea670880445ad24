@@ -38,6 +38,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d39d8411_118b0a0c",
+        "filename": "src/builtins/builtins-iterator-gen.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-10-22T23:24:35Z",
+      "side": 1,
+      "message": "Yeah the \"unnecessary constexpr\" thing is weird. Thinking about this more, we don\u0027t need an enum at all, because there aren\u0027t any slots. I think you can remove this and have something like the following just in Torque:\n\n```\nconst AsyncIteratorPrototypeAsyncDisposeResolveContextLength: constexpr intptr \u003d Context::MIN_CONTEXT_SLOTS;\n```",
+      "parentUuid": "17e1e061_b0772f14",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f720182a_1f91945d",
         "filename": "src/builtins/iterator.tq",
         "patchSetId": 9
