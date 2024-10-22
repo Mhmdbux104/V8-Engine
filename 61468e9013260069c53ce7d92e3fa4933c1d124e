@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b29c5268_db0025c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-22T08:53:59Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "61468e9013260069c53ce7d92e3fa4933c1d124e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82d91a9f_7ebee324",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1022,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-22T08:53:59Z",
+      "side": 1,
+      "message": "Trying to alphasort the flags reset when --fuzzing.",
+      "range": {
+        "startLine": 1021,
+        "startChar": 6,
+        "endLine": 1022,
+        "endChar": 45
+      },
+      "revId": "61468e9013260069c53ce7d92e3fa4933c1d124e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
