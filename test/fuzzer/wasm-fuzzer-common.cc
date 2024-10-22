@@ -104,6 +104,9 @@ Handle<WasmModuleObject> CompileReferenceModule(
   // caller before).
   module->set_all_functions_validated();
 
+  native_module->compilation_state()->set_compilation_id(-3);
+  InitializeCompilationForTesting(native_module.get());
+
   // Compile all functions with Liftoff.
   CompileAllFunctionsForReferenceExecution(native_module.get(), max_steps,
                                            nondeterminism);
