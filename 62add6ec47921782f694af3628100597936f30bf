@@ -1,6 +1,75 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d94a14e_7b144321",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-22T18:38:43Z",
+      "side": 1,
+      "message": "dispatch",
+      "range": {
+        "startLine": 7,
+        "startChar": 59,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "62add6ec47921782f694af3628100597936f30bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1a77451_77debefa",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-22T18:38:43Z",
+      "side": 1,
+      "message": "from",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "revId": "62add6ec47921782f694af3628100597936f30bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91b7a35e_623d5f16",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-22T18:38:43Z",
+      "side": 1,
+      "message": "Scavenger",
+      "range": {
+        "startLine": 18,
+        "startChar": 11,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "62add6ec47921782f694af3628100597936f30bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "81aa57a6_51890ac3",
@@ -14,6 +83,92 @@
       "writtenOn": "2024-10-22T09:40:57Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "62add6ec47921782f694af3628100597936f30bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56b90c4a_c28a0d28",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-22T18:38:43Z",
+      "side": 1,
+      "message": "Generally looks good. Can we already get rid of some of the `HeapObject::IterateXXX` methods in this CL?",
+      "revId": "62add6ec47921782f694af3628100597936f30bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b152769_99efceb7",
+        "filename": "src/heap/objects-visiting-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-22T18:38:43Z",
+      "side": 1,
+      "message": "Those versions shouldn\u0027t work if `kPrecomputeObjectSize` is enabled, right? \n\nCan we disable them via concept or `enable_if` or something similar that statically removes them?",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 0
+      },
+      "revId": "62add6ec47921782f694af3628100597936f30bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5213ff8_1655838d",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-22T18:38:43Z",
+      "side": 1,
+      "message": "nit: no explicit",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 10
+      },
+      "revId": "62add6ec47921782f694af3628100597936f30bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36137c38_b87e3cf4",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-22T18:38:43Z",
+      "side": 1,
+      "message": "Why is this a `kConstant` and the others are getters?",
+      "range": {
+        "startLine": 226,
+        "startChar": 24,
+        "endLine": 226,
+        "endChar": 45
+      },
       "revId": "62add6ec47921782f694af3628100597936f30bf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
