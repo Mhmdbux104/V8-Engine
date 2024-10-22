@@ -77,7 +77,8 @@ namespace internal {
   TFC(StartMaglevCompileJob, JSTrampoline)    \
   TFC(StartTurbofanCompileJob, JSTrampoline)  \
   TFC(CompileMaglevEager, JSTrampoline)       \
-  TFC(CompileTurbofanEager, JSTrampoline)
+  TFC(CompileTurbofanEager, JSTrampoline)     \
+  TFC(FinalizeOptimizingCompileJob, JSTrampoline)
 
 #else
 

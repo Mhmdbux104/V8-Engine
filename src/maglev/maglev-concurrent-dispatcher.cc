@@ -82,8 +82,10 @@ void ExportedMaglevCompilationInfo::set_canonical_handles(
 
 // static
 std::unique_ptr<MaglevCompilationJob> MaglevCompilationJob::New(
-    Isolate* isolate, Handle<JSFunction> function, BytecodeOffset osr_offset) {
-  auto info = maglev::MaglevCompilationInfo::New(isolate, function, osr_offset);
+    Isolate* isolate, JSDispatchHandle dispatch_handle,
+    Handle<JSFunction> function, BytecodeOffset osr_offset) {
+  auto info = maglev::MaglevCompilationInfo::New(isolate, dispatch_handle,
+                                                 function, osr_offset);
   return std::unique_ptr<MaglevCompilationJob>(
       new MaglevCompilationJob(isolate, std::move(info)));
 }
@@ -188,6 +190,10 @@ MaybeHandle<Code> MaglevCompilationJob::code() const {
   return info_->get_code();
 }
 
+JSDispatchHandle MaglevCompilationJob::dispatch_handle() const {
+  return info_->dispatch_handle();
+}
+
 Handle<JSFunction> MaglevCompilationJob::function() const {
   return info_->toplevel_function();
 }
@@ -283,8 +289,15 @@ class MaglevConcurrentDispatcher::JobTask final : public v8::JobTask {
                   RuntimeCallCounterId::kOptimizeBackgroundMaglev);
         CompilationJob::Status status =
             job->ExecuteJob(local_isolate.runtime_call_stats(), &local_isolate);
+        bool is_osr = job->is_osr();
+        JSDispatchHandle dispatch_handle = job->dispatch_handle();
         if (status == CompilationJob::SUCCEEDED) {
           outgoing_queue()->Enqueue(std::move(job));
+          if (!is_osr) {
+            GetProcessWideJSDispatchTable()
+                ->SetTieringRequest<Builtin::kFinalizeOptimizingCompileJob>(
+                    dispatch_handle, isolate());
+          }
           isolate()->stack_guard()->RequestInstallMaglevCode();
         }
       } else if (destruction_queue()->Dequeue(&job)) {

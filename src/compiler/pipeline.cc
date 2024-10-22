@@ -578,7 +578,8 @@ PipelineCompilationJob::PipelineCompilationJob(
                              CompilationJob::State::kReadyToPrepare),
       zone_(isolate->allocator(), kPipelineCompilationJobZoneName),
       zone_stats_(isolate->allocator()),
-      compilation_info_(&zone_, isolate, shared_info, function, code_kind,
+      compilation_info_(&zone_, isolate, shared_info,
+                        function->dispatch_handle(), function, code_kind,
                         osr_offset),
       pipeline_statistics_(CreatePipelineStatistics(
           handle(Cast<Script>(shared_info->script()), isolate),

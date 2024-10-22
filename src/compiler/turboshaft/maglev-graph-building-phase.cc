@@ -5697,8 +5697,8 @@ std::optional<BailoutReason> MaglevGraphBuildingPhase::Run(PipelineData* data,
 
   std::unique_ptr<maglev::MaglevCompilationInfo> compilation_info =
       maglev::MaglevCompilationInfo::NewForTurboshaft(
-          data->isolate(), broker, data->info()->closure(),
-          data->info()->osr_offset(),
+          data->isolate(), broker, data->info()->closure()->dispatch_handle(),
+          data->info()->closure(), data->info()->osr_offset(),
           data->info()->function_context_specializing());
 
   if (V8_UNLIKELY(data->info()->trace_turbo_graph())) {

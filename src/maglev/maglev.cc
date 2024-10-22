@@ -10,6 +10,7 @@
 #include "src/logging/runtime-call-stats-scope.h"
 #include "src/maglev/maglev-compilation-info.h"
 #include "src/maglev/maglev-compiler.h"
+#include "src/objects/js-function-inl.h"
 #include "src/utils/utils.h"
 
 namespace v8 {
@@ -20,7 +21,8 @@ MaybeHandle<Code> Maglev::Compile(Isolate* isolate, Handle<JSFunction> function,
   DCHECK(v8_flags.maglev);
   RCS_SCOPE(isolate, RuntimeCallCounterId::kOptimizeNonConcurrentMaglev);
   std::unique_ptr<maglev::MaglevCompilationInfo> info =
-      maglev::MaglevCompilationInfo::New(isolate, function, osr_offset);
+      maglev::MaglevCompilationInfo::New(isolate, function->dispatch_handle(),
+                                         function, osr_offset);
   if (!maglev::MaglevCompiler::Compile(isolate->main_thread_local_isolate(),
                                        info.get())) {
     return {};

@@ -102,14 +102,16 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   // Construct a compilation info for optimized compilation.
   OptimizedCompilationInfo(Zone* zone, Isolate* isolate,
                            Handle<SharedFunctionInfo> shared,
+                           JSDispatchHandle dispatch_handle,
                            Handle<JSFunction> closure, CodeKind code_kind,
                            BytecodeOffset osr_offset);
   // For testing.
   OptimizedCompilationInfo(Zone* zone, Isolate* isolate,
                            Handle<SharedFunctionInfo> shared,
+                           JSDispatchHandle dispatch_handle,
                            Handle<JSFunction> closure, CodeKind code_kind)
-      : OptimizedCompilationInfo(zone, isolate, shared, closure, code_kind,
-                                 BytecodeOffset::None()) {}
+      : OptimizedCompilationInfo(zone, isolate, shared, dispatch_handle,
+                                 closure, code_kind, BytecodeOffset::None()) {}
   // Construct a compilation info for stub compilation, Wasm, and testing.
   OptimizedCompilationInfo(base::Vector<const char> debug_name, Zone* zone,
                            CodeKind code_kind,
@@ -126,6 +128,10 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   bool has_shared_info() const { return !shared_info().is_null(); }
   Handle<BytecodeArray> bytecode_array() const { return bytecode_array_; }
   bool has_bytecode_array() const { return !bytecode_array_.is_null(); }
+  bool has_dispatch_handle() const {
+    return dispatch_handle_ != kNullJSDispatchHandle;
+  }
+  JSDispatchHandle dispatch_handle() const { return dispatch_handle_; }
   Handle<JSFunction> closure() const { return closure_; }
   Handle<Code> code() const { return code_; }
   CodeKind code_kind() const { return code_kind_; }
@@ -297,6 +303,7 @@ class V8_EXPORT_PRIVATE OptimizedCompilationInfo final {
   // get flushed while we are optimizing the code.
   Handle<BytecodeArray> bytecode_array_;
   Handle<SharedFunctionInfo> shared_info_;
+  JSDispatchHandle dispatch_handle_;
   Handle<JSFunction> closure_;
 
   // The compiled code.

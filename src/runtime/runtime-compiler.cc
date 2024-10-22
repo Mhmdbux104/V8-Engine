@@ -204,6 +204,23 @@ RUNTIME_FUNCTION(Runtime_CompileTurbofanEager) {
                           CodeKind::TURBOFAN_JS, isolate);
 }
 
+RUNTIME_FUNCTION(Runtime_FinalizeOptimizingCompileJob) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(1, args.length());
+  Handle<JSFunction> function = args.at<JSFunction>(0);
+  DCHECK(isolate->concurrent_recompilation_enabled());
+
+  StackLimitCheck check(isolate);
+  if (check.JsHasOverflowed(kStackSpaceRequiredForCompilation))
+    return isolate->StackOverflow();
+
+  DCHECK(function->is_compiled(isolate));
+
+  isolate->stack_guard()->HandleInterrupts(
+      StackGuard::InterruptLevel::kAnyEffect);
+  return function->code(isolate);
+}
+
 #else
 
 RUNTIME_FUNCTION(Runtime_CompileOptimized) {

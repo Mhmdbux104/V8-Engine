@@ -1263,7 +1263,8 @@ MaybeHandle<Code> CompileMaglev(Isolate* isolate, Handle<JSFunction> function,
   // ...
 
   // Prepare the job.
-  auto job = maglev::MaglevCompilationJob::New(isolate, function, osr_offset);
+  auto job = maglev::MaglevCompilationJob::New(
+      isolate, function->dispatch_handle(), function, osr_offset);
 
   if (IsConcurrent(mode) &&
       !isolate->maglev_concurrent_dispatcher()->is_enabled()) {

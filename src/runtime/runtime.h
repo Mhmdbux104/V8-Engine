@@ -133,7 +133,8 @@ namespace internal {
   F(CompileMaglevEager, 1, 1)            \
   F(StartMaglevCompileJob, 1, 1)         \
   F(CompileTurbofanEager, 1, 1)          \
-  F(StartTurbofanCompileJob, 1, 1)
+  F(StartTurbofanCompileJob, 1, 1)       \
+  F(FinalizeOptimizingCompileJob, 1, 1)
 
 #define FOR_EACH_INTRINSIC_COMPILER(F, I)   \
   FOR_EACH_INTRINSIC_COMPILER_GENERIC(F, I) \

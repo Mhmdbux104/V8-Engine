@@ -104,7 +104,14 @@ void OptimizingCompileDispatcher::CompileNext(TurbofanCompilationJob* job,
     output_queue_.push(job);
   }
 
-  if (finalize()) isolate_->stack_guard()->RequestInstallCode();
+  if (finalize()) {
+    if (job->compilation_info()->has_dispatch_handle()) {
+      GetProcessWideJSDispatchTable()
+          ->SetTieringRequest<Builtin::kFinalizeOptimizingCompileJob>(
+              job->compilation_info()->dispatch_handle(), isolate_);
+    }
+    isolate_->stack_guard()->RequestInstallCode();
+  }
 }
 
 void OptimizingCompileDispatcher::FlushOutputQueue() {

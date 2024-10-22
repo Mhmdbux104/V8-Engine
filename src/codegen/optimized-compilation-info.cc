@@ -23,7 +23,8 @@ namespace internal {
 
 OptimizedCompilationInfo::OptimizedCompilationInfo(
     Zone* zone, Isolate* isolate, Handle<SharedFunctionInfo> shared,
-    Handle<JSFunction> closure, CodeKind code_kind, BytecodeOffset osr_offset)
+    JSDispatchHandle dispatch_handle, Handle<JSFunction> closure,
+    CodeKind code_kind, BytecodeOffset osr_offset)
     : isolate_unsafe_(isolate),
       code_kind_(code_kind),
       osr_offset_(osr_offset),
@@ -34,6 +35,7 @@ OptimizedCompilationInfo::OptimizedCompilationInfo(
   DCHECK_IMPLIES(is_osr(), IsOptimizing());
   bytecode_array_ = handle(shared->GetBytecodeArray(isolate), isolate);
   shared_info_ = shared;
+  dispatch_handle_ = dispatch_handle;
   closure_ = closure;
   canonical_handles_ = std::make_unique<CanonicalHandlesMap>(
       isolate->heap(), ZoneAllocationPolicy(zone));

@@ -265,10 +265,11 @@ void JSFunction::set_shared(Tagged<SharedFunctionInfo> value,
 
 bool JSFunction::tiering_in_progress() const {
 #ifdef V8_ENABLE_LEAPTIERING
-  DCHECK_IMPLIES(
-      feedback_vector()->tiering_in_progress(),
-      !GetProcessWideJSDispatchTable()->IsAnyTieringOrLoggingRequested(
-          dispatch_handle()));
+  // TODO(olivf): check only finalization is requested.
+  //  DCHECK_IMPLIES(
+  //      feedback_vector()->tiering_in_progress(),
+  //      !GetProcessWideJSDispatchTable()->IsAnyTieringOrLoggingRequested(
+  //          dispatch_handle()));
   return feedback_vector()->tiering_in_progress();
 #else
   return IsInProgress(tiering_state());

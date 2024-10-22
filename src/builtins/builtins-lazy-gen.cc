@@ -226,6 +226,12 @@ TF_BUILTIN(CompileTurbofanEager, LazyBuiltinsAssembler) {
   GenerateTailCallToReturnedCode(Runtime::kCompileTurbofanEager, function);
 }
 
+TF_BUILTIN(FinalizeOptimizingCompileJob, LazyBuiltinsAssembler) {
+  auto function = Parameter<JSFunction>(Descriptor::kTarget);
+  GenerateTailCallToReturnedCode(Runtime::kFinalizeOptimizingCompileJob,
+                                 function);
+}
+
 #endif  // !V8_ENABLE_LEAPTIERING
 
 #include "src/codegen/undef-code-stub-assembler-macros.inc"

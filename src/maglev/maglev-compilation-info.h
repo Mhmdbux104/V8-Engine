@@ -49,19 +49,20 @@ class MaglevCompilationInfo final {
  public:
   static std::unique_ptr<MaglevCompilationInfo> NewForTurboshaft(
       Isolate* isolate, compiler::JSHeapBroker* broker,
-      Handle<JSFunction> function, BytecodeOffset osr_offset,
-      bool specialize_to_function_context) {
+      JSDispatchHandle dispatch_handle, Handle<JSFunction> function,
+      BytecodeOffset osr_offset, bool specialize_to_function_context) {
     // Doesn't use make_unique due to the private ctor.
     return std::unique_ptr<MaglevCompilationInfo>(new MaglevCompilationInfo(
-        isolate, function, osr_offset, broker, specialize_to_function_context,
+        isolate, dispatch_handle, function, osr_offset, broker,
+        specialize_to_function_context,
         /*for_turboshaft_frontend*/ true));
   }
-  static std::unique_ptr<MaglevCompilationInfo> New(Isolate* isolate,
-                                                    Handle<JSFunction> function,
-                                                    BytecodeOffset osr_offset) {
+  static std::unique_ptr<MaglevCompilationInfo> New(
+      Isolate* isolate, JSDispatchHandle dispatch_handle,
+      Handle<JSFunction> function, BytecodeOffset osr_offset) {
     // Doesn't use make_unique due to the private ctor.
-    return std::unique_ptr<MaglevCompilationInfo>(
-        new MaglevCompilationInfo(isolate, function, osr_offset));
+    return std::unique_ptr<MaglevCompilationInfo>(new MaglevCompilationInfo(
+        isolate, dispatch_handle, function, osr_offset));
   }
   ~MaglevCompilationInfo();
 
@@ -127,9 +128,12 @@ class MaglevCompilationInfo final {
     could_not_inline_all_candidates_ = true;
   }
 
+  JSDispatchHandle dispatch_handle() const { return dispatch_handle_; }
+
  private:
   MaglevCompilationInfo(
-      Isolate* isolate, Handle<JSFunction> function, BytecodeOffset osr_offset,
+      Isolate* isolate, JSDispatchHandle dispatch_handle,
+      Handle<JSFunction> function, BytecodeOffset osr_offset,
       std::optional<compiler::JSHeapBroker*> broker = std::nullopt,
       std::optional<bool> specialize_to_function_context = std::nullopt,
       bool for_turboshaft_frontend = false);
@@ -146,6 +150,7 @@ class MaglevCompilationInfo final {
   compiler::JSHeapBroker* broker_;
   // Must be initialized late since it requires an initialized heap broker.
   MaglevCompilationUnit* toplevel_compilation_unit_ = nullptr;
+  JSDispatchHandle dispatch_handle_;
   Handle<JSFunction> toplevel_function_;
   Handle<Code> code_;
   BytecodeOffset osr_offset_;

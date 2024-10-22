@@ -74,7 +74,8 @@ static bool SpecializeToFunctionContext(
 }  // namespace
 
 MaglevCompilationInfo::MaglevCompilationInfo(
-    Isolate* isolate, Handle<JSFunction> function, BytecodeOffset osr_offset,
+    Isolate* isolate, JSDispatchHandle dispatch_handle,
+    Handle<JSFunction> function, BytecodeOffset osr_offset,
     std::optional<compiler::JSHeapBroker*> js_broker,
     std::optional<bool> specialize_to_function_context,
     bool for_turboshaft_frontend)
@@ -84,6 +85,7 @@ MaglevCompilationInfo::MaglevCompilationInfo(
                   : new compiler::JSHeapBroker(isolate, zone(),
                                                v8_flags.trace_heap_broker,
                                                CodeKind::MAGLEV)),
+      dispatch_handle_(dispatch_handle),
       toplevel_function_(function),
       osr_offset_(osr_offset),
       owns_broker_(!js_broker.has_value()),

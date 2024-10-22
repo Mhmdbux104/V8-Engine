@@ -46,9 +46,9 @@ class ExportedMaglevCompilationInfo final {
 // The job is a single actual compilation task.
 class MaglevCompilationJob final : public OptimizedCompilationJob {
  public:
-  static std::unique_ptr<MaglevCompilationJob> New(Isolate* isolate,
-                                                   Handle<JSFunction> function,
-                                                   BytecodeOffset osr_offset);
+  static std::unique_ptr<MaglevCompilationJob> New(
+      Isolate* isolate, JSDispatchHandle dispatch_handle,
+      Handle<JSFunction> function, BytecodeOffset osr_offset);
   ~MaglevCompilationJob() override;
 
   Status PrepareJobImpl(Isolate* isolate) override;
@@ -56,6 +56,7 @@ class MaglevCompilationJob final : public OptimizedCompilationJob {
                         LocalIsolate* local_isolate) override;
   Status FinalizeJobImpl(Isolate* isolate) override;
 
+  JSDispatchHandle dispatch_handle() const;
   Handle<JSFunction> function() const;
   MaybeHandle<Code> code() const;
   BytecodeOffset osr_offset() const;
