@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "8b3909e82badf6284677c255f6b9538de9aab073",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbdd12b2_39b71933",
+        "filename": "test/mjsunit/compiler/fast-api-annotations.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-10-22T06:02:20Z",
+      "side": 1,
+      "message": "leftover?",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "8b3909e82badf6284677c255f6b9538de9aab073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
