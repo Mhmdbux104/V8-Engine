@@ -1108,6 +1108,7 @@ class VectorBackedMatch : public String::Match {
         captures_(captures) {
     subject_ = String::Flatten(isolate, subject);
 
+    DCHECK_GE(match_position_, 0);
     DCHECK(IsUndefined(*groups_obj, isolate) || IsJSReceiver(*groups_obj));
     has_named_captures_ = !IsUndefined(*groups_obj, isolate);
     if (has_named_captures_) groups_obj_ = Cast<JSReceiver>(groups_obj);
@@ -1116,12 +1117,17 @@ class VectorBackedMatch : public String::Match {
   Handle<String> GetMatch() override { return match_; }
 
   Handle<String> GetPrefix() override {
-    return isolate_->factory()->NewSubString(subject_, 0, match_position_);
+    // match_position_ and match_ are user-controlled, hence we manually bound
+    // the index here.
+    int end = std::min(subject->length(), match_position_);
+    return isolate_->factory()->NewSubString(subject_, 0, end);
   }
 
   Handle<String> GetSuffix() override {
-    const int match_end_position = match_position_ + match_->length();
-    return isolate_->factory()->NewSubString(subject_, match_end_position,
+    // match_position_ and match_ are user-controlled, hence we manually bound
+    // the index here.
+    int start = std::min(subject->length(), match_position_ + match_->length());
+    return isolate_->factory()->NewSubString(subject_, start,
                                              subject_->length());
   }
 
