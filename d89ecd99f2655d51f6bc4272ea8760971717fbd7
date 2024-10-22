@@ -46,6 +46,30 @@
       },
       "revId": "d89ecd99f2655d51f6bc4272ea8760971717fbd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69176343_c5cf4568",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1537,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-22T10:52:23Z",
+      "side": 1,
+      "message": "Ah yes, good catch! Fixed that as well now",
+      "parentUuid": "42774f10_665771e0",
+      "range": {
+        "startLine": 1535,
+        "startChar": 0,
+        "endLine": 1537,
+        "endChar": 80
+      },
+      "revId": "d89ecd99f2655d51f6bc4272ea8760971717fbd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
