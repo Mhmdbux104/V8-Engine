@@ -34,6 +34,8 @@ using ToBooleanMode = BytecodeArrayBuilder::ToBooleanMode;
 
 TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
   FlagScope<bool> const_tracking_let(&i::v8_flags.const_tracking_let, true);
+  FlagScope<bool> script_context_mutable_heap_number(
+      &i::v8_flags.script_context_mutable_heap_number, true);
 
   FeedbackVectorSpec feedback_spec(zone());
   BytecodeArrayBuilder builder(zone(), 1, 131, &feedback_spec);
@@ -129,6 +131,9 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
   Variable var1(&scope, name, VariableMode::kVar, VariableKind::NORMAL_VARIABLE,
                 InitializationFlag::kCreatedInitialized);
   var1.AllocateTo(VariableLocation::CONTEXT, 1);
+  Variable var2(&scope, name, VariableMode::kVar, VariableKind::NORMAL_VARIABLE,
+                InitializationFlag::kCreatedInitialized);
+  var2.AllocateTo(VariableLocation::CONTEXT, 1);
   Variable var3(&scope, name, VariableMode::kVar, VariableKind::NORMAL_VARIABLE,
                 InitializationFlag::kCreatedInitialized);
   var3.AllocateTo(VariableLocation::CONTEXT, 3);
@@ -139,22 +144,22 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
 
   builder.PushContext(reg)
       .PopContext(reg)
-      .LoadContextSlot(reg, 1, 0, BytecodeArrayBuilder::kMutableSlot)
+      .LoadContextSlot(reg, &var1, 0, BytecodeArrayBuilder::kMutableSlot)
       .StoreContextSlot(reg, &var1, 0)
-      .LoadContextSlot(reg, 2, 0, BytecodeArrayBuilder::kImmutableSlot)
+      .LoadContextSlot(reg, &var2, 0, BytecodeArrayBuilder::kImmutableSlot)
       .StoreContextSlot(reg, &var3, 0)
-      .LoadContextSlot(reg, 1, 0, BytecodeArrayBuilder::kMutableSlot)
+      .LoadContextSlot(reg, &var1, 0, BytecodeArrayBuilder::kMutableSlot)
       .StoreContextSlot(reg, &let_var, 0);
 
   // Emit context operations which operate on the local context.
   builder
-      .LoadContextSlot(Register::current_context(), 1, 0,
+      .LoadContextSlot(Register::current_context(), &var1, 0,
                        BytecodeArrayBuilder::kMutableSlot)
       .StoreContextSlot(Register::current_context(), &var1, 0)
-      .LoadContextSlot(Register::current_context(), 2, 0,
+      .LoadContextSlot(Register::current_context(), &var2, 0,
                        BytecodeArrayBuilder::kImmutableSlot)
       .StoreContextSlot(Register::current_context(), &var3, 0)
-      .LoadContextSlot(Register::current_context(), 1, 0,
+      .LoadContextSlot(Register::current_context(), &var1, 0,
                        BytecodeArrayBuilder::kMutableSlot)
       .StoreContextSlot(Register::current_context(), &let_var, 0);
 
@@ -402,7 +407,7 @@ TEST_F(BytecodeArrayBuilderTest, AllBytecodesGenerated) {
                InitializationFlag::kCreatedInitialized);
   var.AllocateTo(VariableLocation::CONTEXT, 1024);
 
-  builder.LoadContextSlot(reg, 1024, 0, BytecodeArrayBuilder::kMutableSlot)
+  builder.LoadContextSlot(reg, &var, 0, BytecodeArrayBuilder::kMutableSlot)
       .StoreContextSlot(reg, &var, 0);
 
   // Emit wide load / store lookup slots.
