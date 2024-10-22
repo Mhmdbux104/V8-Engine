@@ -96,6 +96,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffd4f9e2_dff1c8e2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-22T15:18:36Z",
+      "side": 1,
+      "message": "Ack. Let\u0027s add a TODO that `CloseAndEscape` doesn\u0027t need to be called for actually direct handles, and to clean it up after direct handles ship.",
+      "parentUuid": "15b853dd_22df2a5a",
+      "range": {
+        "startLine": 14,
+        "startChar": 32,
+        "endLine": 14,
+        "endChar": 46
+      },
+      "revId": "3a27cc66865dd37ec6e9659e6cb29f5640095c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9115ac2f_7732d889",
@@ -109,6 +133,23 @@
       "writtenOn": "2024-10-22T09:10:26Z",
       "side": 1,
       "message": "PTAL.\n\nThis is required for initializing direct handle vectors when we have a local heap/isolate (e.g., in https://crrev.com/c/5934872).",
+      "revId": "3a27cc66865dd37ec6e9659e6cb29f5640095c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fb25cbf_98a908c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-22T15:18:36Z",
+      "side": 1,
+      "message": "lgtm",
       "revId": "3a27cc66865dd37ec6e9659e6cb29f5640095c42",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
