@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "30316ce4_edaefc19",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-22T14:42:19Z",
+      "side": 1,
+      "message": "Is this just for the intermediary state where `DirectHandle` can be either direct or indirect? For the final state, I think there\u0027s no reason to call `CloseAndEscape` with a direct handle.",
+      "parentUuid": "9c2cdae4_babff9c3",
+      "range": {
+        "startLine": 14,
+        "startChar": 32,
+        "endLine": 14,
+        "endChar": 46
+      },
+      "revId": "3a27cc66865dd37ec6e9659e6cb29f5640095c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9115ac2f_7732d889",
