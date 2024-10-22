@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5f5824d_22b0f5e2",
+        "filename": "src/base/string-format.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-22T11:44:01Z",
+      "side": 1,
+      "message": "As Nico suggested, I dropped this and just made this a struct declaration. This should give even better error messages.",
+      "revId": "b3133715200b9f2a4f4ca0fa2c7619ad9e220fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2500563_30f0fe85",
@@ -48,6 +65,30 @@
       "writtenOn": "2024-10-22T10:52:24Z",
       "side": 1,
       "message": "Nit: You could use nested arrays, then this would be just `[kIS64Bit][kIsSigned]` without you having to provide any factors.",
+      "range": {
+        "startLine": 71,
+        "startChar": 14,
+        "endLine": 71,
+        "endChar": 44
+      },
+      "revId": "b3133715200b9f2a4f4ca0fa2c7619ad9e220fc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a29762ba_fad670f3",
+        "filename": "src/base/string-format.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 71,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-22T11:44:01Z",
+      "side": 1,
+      "message": "Ah, nice! Done.",
+      "parentUuid": "d2500563_30f0fe85",
       "range": {
         "startLine": 71,
         "startChar": 14,
