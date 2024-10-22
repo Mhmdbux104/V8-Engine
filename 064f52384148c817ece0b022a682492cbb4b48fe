@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e886dd4d_f7e53c42",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-22T16:08:47Z",
+      "side": 1,
+      "message": "For this one maybe reference https://crbug.com/374300658",
+      "range": {
+        "startLine": 11,
+        "startChar": 5,
+        "endLine": 11,
+        "endChar": 14
+      },
+      "revId": "064f52384148c817ece0b022a682492cbb4b48fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "98491bb0_20cb04c4",
@@ -14,6 +37,29 @@
       "writtenOn": "2024-10-22T15:31:12Z",
       "side": 1,
       "message": "ptal",
+      "revId": "064f52384148c817ece0b022a682492cbb4b48fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b3885c0_50e46773",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 8
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-22T16:08:47Z",
+      "side": 1,
+      "message": "Also here.",
+      "range": {
+        "startLine": 340,
+        "startChar": 22,
+        "endLine": 340,
+        "endChar": 31
+      },
       "revId": "064f52384148c817ece0b022a682492cbb4b48fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
