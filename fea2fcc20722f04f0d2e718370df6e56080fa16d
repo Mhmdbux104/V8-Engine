@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "056b8291_a2821b4d",
+        "filename": "src/codegen/assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-22T09:24:58Z",
+      "side": 1,
+      "message": "This is a bit tricky, because initializing the `DirectHandleVector` requires the isolate, which has to reach the `AssemblerBase` constructor somehow through the architecture-specific `Assembler` constructor. Neither of those requires it, as of now. I would add it to `AssemblerOptions`. There may be data races, however, if the assembler migrates through threads. Let\u0027s leave this for a separate CL.",
+      "parentUuid": "e8fb274e_c9815b4f",
+      "range": {
+        "startLine": 273,
+        "startChar": 4,
+        "endLine": 273,
+        "endChar": 17
+      },
+      "revId": "fea2fcc20722f04f0d2e718370df6e56080fa16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9489b04d_775c0d65",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-21T14:38:59Z",
       "side": 1,
       "message": "I think this can be a DirectHandleVector",
+      "range": {
+        "startLine": 2240,
+        "startChar": 14,
+        "endLine": 2240,
+        "endChar": 28
+      },
+      "revId": "fea2fcc20722f04f0d2e718370df6e56080fa16d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d423d005_68d7ebf5",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2240,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-22T09:24:58Z",
+      "side": 1,
+      "message": "This is less tricky but it would be helpful to have a constructor for `DirectHandleVector` that takes the local heap. I\u0027m doing this in https://crrev.com/c/5946970. Let\u0027s leave this for a separate CL as well.",
+      "parentUuid": "9489b04d_775c0d65",
       "range": {
         "startLine": 2240,
         "startChar": 14,
