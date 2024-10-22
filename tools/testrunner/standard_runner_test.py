@@ -253,11 +253,24 @@ class StandardRunnerTest(TestRunnerTest):
             use_sanitizer=True,
             v8_target_cpu='x86',
         ))
-    result.stdout_includes('>>> Autodetected:')
+    result.stdout_includes('>>> Statusfile variables:')
     result.stdout_includes(
-        'arch="ia32", asan, cfi, dcheck_always_on, has_webassembly, i18n, '
-        'msan, target_cpu="x86", tsan, ubsan, use_sanitizer, '
-        'v8_target_cpu="x86"')
+        "{'arch': 'ia32', 'asan': True, 'cfi': True, 'component_build': False, "
+        "'dcheck_always_on': True, 'debugging_features': False, "
+        "'full_debug': False, 'i18n': True, 'is_android': False, "
+        "'is_ios': False, 'lite_mode': False, 'msan': True, "
+        "'simulator_run': False, 'tsan': True, 'ubsan': True, "
+        "'use_sanitizer': True, 'verify_predictable': False, "
+        "'code_comments': False, 'DEBUG_defined': False, 'verify_heap': False, "
+        "'debug_code': False, 'disassembler': False, 'slow_dchecks': False, "
+        "'gdbjit': False, 'has_maglev': False, 'has_turbofan': False, "
+        "'has_jitless': False, 'dict_property_const_tracking': False, "
+        "'has_webassembly': True, 'target_cpu': 'x86', 'v8_target_cpu': 'x86', "
+        "'byteorder': 'little', 'deopt_fuzzer': False, "
+        "'endurance_fuzzer': False, 'gc_fuzzer': False, 'gc_stress': False, "
+        "'isolates': False, 'interrupt_fuzzer': False, 'mode': 'debug', "
+        "'no_harness': False, 'no_simd_hardware': False, 'novfp3': False, "
+        "'optimize_for_size': False, 'system': 'macos', 'device_type': None}")
     result.stdout_includes('>>> Running tests for ia32.release')
     result.has_returncode(0)
     # TODO(machenbach): Test some more implications of the auto-detected
@@ -282,8 +295,8 @@ class StandardRunnerTest(TestRunnerTest):
           '--progress=verbose',
           'sweet',
       )
-      result.stdout_includes('===>Starting stuff\n'
-                             '>>> Running tests for x64.release\n'
+      result.stdout_includes('===>Starting stuff')
+      result.stdout_includes('>>> Running tests for x64.release\n'
                              '>>> Running with test processors\n')
       result.stdout_includes('--- stdout ---\nfake stdout 1')
       result.stdout_includes('--- stderr ---\nfake stderr 1')
@@ -608,7 +621,7 @@ class NumFuzzerTest(TestRunnerTest):
               'sweet/bananas',
             )
             result.has_returncode(0)
-            result.stdout_includes('>>> Autodetected')
+            result.stdout_includes('>>> Statusfile variables:')
             result.stdout_includes('11 tests ran')
 
 
