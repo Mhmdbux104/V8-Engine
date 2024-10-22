@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ef93894_ec944a6f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-22T13:13:13Z",
+      "side": 1,
+      "message": "What does `CloseAndEscape` do for direct handles?\nIIRC `CloseAndEscape` is used such that an indirect handle can be retained when its handle scope goes out of scope. A direct handle is on stack, and should not be affected by handle scopes afaict.",
+      "range": {
+        "startLine": 14,
+        "startChar": 32,
+        "endLine": 14,
+        "endChar": 46
+      },
+      "revId": "3a27cc66865dd37ec6e9659e6cb29f5640095c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9115ac2f_7732d889",
