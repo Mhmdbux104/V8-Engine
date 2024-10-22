@@ -16,6 +16,47 @@
       "message": "ptal",
       "revId": "44ff5adeaefe6391ea04833bd10dd4e0da370b99",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "564fa5bf_b9f10630",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 12
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-22T13:02:51Z",
+      "side": 1,
+      "message": "nit: Maybe we can print them a bit prettier? E.g. sorted by key and not showing quotations around the keys? All in one line. Comma separated. More like\n```\ntarget_arch\u003d\u0027x86\u0027, next_var\u003dFalse, ...\n```\n\nLooks like the AI somewhat understood after I listed all requirements ;)",
+      "range": {
+        "startLine": 537,
+        "startChar": 10,
+        "endLine": 537,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6bc5d083_a1d20d09",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/testrunner/base_runner.py",
+              "range": {
+                "startLine": 537,
+                "startChar": 0,
+                "endLine": 538,
+                "endChar": 0
+              },
+              "replacement": "    print(\u0027, \u0027.join(f\u0027{k}\u003d{v}\u0027 for k, v in sorted(variables.items())))\n"
+            }
+          ]
+        }
+      ],
+      "revId": "44ff5adeaefe6391ea04833bd10dd4e0da370b99",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
