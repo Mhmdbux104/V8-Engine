@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c2cdae4_babff9c3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-22T13:20:35Z",
+      "side": 1,
+      "message": "With direct handles enabled, if `CloseAndEscape` is called a direct handle, it just closes the scope and returns the direct handle.",
+      "parentUuid": "9ef93894_ec944a6f",
+      "range": {
+        "startLine": 14,
+        "startChar": 32,
+        "endLine": 14,
+        "endChar": 46
+      },
+      "revId": "3a27cc66865dd37ec6e9659e6cb29f5640095c42",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9115ac2f_7732d889",
