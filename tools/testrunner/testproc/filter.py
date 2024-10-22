@@ -9,6 +9,39 @@ import os
 from . import base
 
 
+class AndroidDeviceTypeFilterProc(base.TestProcFilter):
+  """Filters tests by the Android device type.
+
+  Some android devices cannot run the full test suite due to performance
+  constraints. This filter implements a curated test list for specific
+  device types."""
+
+  def __init__(self, target_os, ctx):
+    super(AndroidDeviceTypeFilterProc, self).__init__()
+    self.target_os = target_os
+    self.ctx = ctx
+
+  def _filter(self, test):
+    if not self.target_os == 'android':
+      return False
+
+    device_type = self.ctx.command.driver.device_type
+    return self._filter_nexus(device_type, test)
+
+  def _filter_nexus(self, device_type, test):
+    # Nexus 5 (hammerhead), Nexus 5X (bullhead)
+    if device_type not in {'hammerhead', 'bullhead'}:
+      return False
+
+    if test.suite.name != 'unittests':
+      return False
+
+    if test.name.startswith('sandbox/'):
+      return True
+
+    return False
+
+
 class StatusFileFilterProc(base.TestProcFilter):
   """Filters tests by outcomes from status file.
 
