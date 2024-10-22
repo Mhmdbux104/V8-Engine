@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6de28fec_60d2d2fe",
+        "filename": "tools/testrunner/testproc/filter_test.py",
+        "patchSetId": 8
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-10-22T08:16:50Z",
+      "side": 1,
+      "message": "I did not use `unittest.mock` here, as it does not easily support the relative imports and dynamic path modifications in the testrunner.\n\nAlso, the manual creation of mock objects is similarly simple.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 27,
+        "endChar": 28
+      },
+      "revId": "97296920f33c071d8d83786e8139654a7abeedcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
