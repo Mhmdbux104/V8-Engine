@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "ede80ae96df24c6da74e0faa6019e81eefbf2095",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85db42cd_027957ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-22T09:41:52Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "ede80ae96df24c6da74e0faa6019e81eefbf2095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b1ea07e_dc0ac331",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2587,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-22T09:41:52Z",
+      "side": 1,
+      "message": "Another option would be to switch to `std::format` now that we have C++20.",
+      "range": {
+        "startLine": 2587,
+        "startChar": 13,
+        "endLine": 2587,
+        "endChar": 27
+      },
+      "revId": "ede80ae96df24c6da74e0faa6019e81eefbf2095",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
