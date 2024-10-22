@@ -515,7 +515,7 @@ void MaglevAssembler::Prologue(Graph* graph) {
   }
 
   // Tiering support.
-  if (v8_flags.turbofan) {
+  if (!V8_ENABLE_LEAPTIERING_BOOL && v8_flags.turbofan) {
     using D = MaglevOptimizeCodeOrTailCallOptimizedCodeSlotDescriptor;
     Register feedback_vector = D::GetRegisterParameter(D::kFeedbackVector);
     DCHECK(!AreAliased(feedback_vector, kJavaScriptCallArgCountRegister,
