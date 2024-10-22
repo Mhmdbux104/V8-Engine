@@ -22,6 +22,30 @@
       },
       "revId": "d89ecd99f2655d51f6bc4272ea8760971717fbd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42774f10_665771e0",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1537,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-22T07:33:45Z",
+      "side": 1,
+      "message": "Please cast the individual return values of EatsAtLeast, it\u0027s a bit strange to first create a uint32_t underflow and then cast the result to int.\n\nRe: rewrite, you mean `max(0, value)` instead of saturated_cast? That sgtm.\n\nLooking at the CL that introduced this, I think https://chromium-review.googlesource.com/c/v8/v8/+/5332375/29/src/regexp/regexp.cc#881 is also broken.",
+      "parentUuid": "d0316722_b97603bd",
+      "range": {
+        "startLine": 1535,
+        "startChar": 0,
+        "endLine": 1537,
+        "endChar": 80
+      },
+      "revId": "d89ecd99f2655d51f6bc4272ea8760971717fbd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
