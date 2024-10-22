@@ -9,6 +9,30 @@ import os
 from . import base
 
 
+class AndroidDeviceTypeFilterProc(base.TestProcFilter):
+  """Filters tests by the Android device type."""
+
+  # Nexus 5 (hammerhead), Nexus 5X (bullhead)
+  NEXUS_TYPES = {'hammerhead', 'bullhead'}
+
+  def __init__(self, target_os, ctx):
+    super(AndroidDeviceTypeFilterProc, self).__init__()
+    self.target_os = target_os
+    self.ctx = ctx
+
+  def _filter(self, test):
+    if not self.target_os == 'android':
+      return False
+
+    device_type = self.ctx.command.driver.device_type
+    if device_type in NEXUS_TYPES:
+      print('Filtering foobartest: ', test.suite.name, test.name)
+      if test.name.startswith('sandbox/'):
+        return True
+
+    return False
+
+
 class StatusFileFilterProc(base.TestProcFilter):
   """Filters tests by outcomes from status file.
 
