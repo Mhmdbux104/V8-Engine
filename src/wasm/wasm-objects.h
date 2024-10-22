@@ -1044,8 +1044,6 @@ class WasmImportData
   // Dispatched behavior.
   DECL_PRINTER(WasmImportData)
 
-  DECL_CODE_POINTER_ACCESSORS(code)
-
   DECL_PROTECTED_POINTER_ACCESSORS(instance_data, WasmTrustedInstanceData)
 
   static constexpr int kInvalidCallOrigin = 0;
@@ -1071,8 +1069,7 @@ class WasmImportData
 
   using BodyDescriptor =
       StackedBodyDescriptor<FixedBodyDescriptorFor<WasmImportData>,
-                            WithProtectedPointer<kProtectedInstanceDataOffset>,
-                            WithStrongCodePointer<kCodeOffset>>;
+                            WithProtectedPointer<kProtectedInstanceDataOffset>>;
 
   TQ_OBJECT_CONSTRUCTORS(WasmImportData)
 };
@@ -1122,6 +1119,21 @@ class WasmJSFunctionData
     : public TorqueGeneratedWasmJSFunctionData<WasmJSFunctionData,
                                                WasmFunctionData> {
  public:
+  class OffheapData {
+   public:
+    explicit OffheapData() = default;
+    ~OffheapData();
+
+    void set_wrapper(wasm::WasmCode* wrapper);
+
+   private:
+    wasm::WasmCode* wrapper_{nullptr};
+  };
+
+  DECL_PROTECTED_POINTER_ACCESSORS(protected_offheap_data,
+                                   TrustedManaged<OffheapData>)
+  inline OffheapData* offheap_data() const;
+
   Tagged<JSReceiver> GetCallable() const;
   wasm::Suspend GetSuspend() const;
   const wasm::CanonicalSig* GetSignature() const;
