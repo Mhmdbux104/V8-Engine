@@ -328,7 +328,7 @@ bool CanOptimizeFunction(CodeKind target_kind, Handle<JSFunction> function,
 
   if (function->HasAvailableCodeKind(isolate, target_kind) ||
       function->HasAvailableHigherTierCodeThan(isolate, target_kind) ||
-      IsInProgress(function->tiering_state())) {
+      function->tiering_in_progress()) {
     DCHECK(function->HasAttachedOptimizedCode(isolate) ||
            function->ChecksTieringState(isolate));
     return false;
@@ -906,22 +906,25 @@ RUNTIME_FUNCTION(Runtime_GetOptimizationStatus) {
   auto function = Cast<JSFunction>(function_object);
   status |= static_cast<int>(OptimizationStatus::kIsFunction);
 
-  switch (function->tiering_state()) {
-    case TieringState::kRequestTurbofan_Synchronous:
-      status |= static_cast<int>(OptimizationStatus::kMarkedForOptimization);
-      break;
-    case TieringState::kRequestTurbofan_Concurrent:
+  if (function->has_feedback_vector()) {
+    if (function->tiering_in_progress()) {
+      status |= static_cast<int>(OptimizationStatus::kOptimizingConcurrently);
+    } else if (function->IsMaglevCompilationRequested(
+                   ConcurrencyMode::kConcurrent, isolate)) {
+      status |= static_cast<int>(
+          OptimizationStatus::kMarkedForConcurrentMaglevOptimization);
+    } else if (function->IsMaglevCompilationRequested(
+                   ConcurrencyMode::kSynchronous, isolate)) {
+      status |=
+          static_cast<int>(OptimizationStatus::kMarkedForMaglevOptimization);
+    } else if (function->IsTurbofanCompilationRequested(
+                   ConcurrencyMode::kConcurrent, isolate)) {
       status |= static_cast<int>(
           OptimizationStatus::kMarkedForConcurrentOptimization);
-      break;
-    case TieringState::kInProgress:
-      status |= static_cast<int>(OptimizationStatus::kOptimizingConcurrently);
-      break;
-    case TieringState::kNone:
-    case TieringState::kRequestMaglev_Synchronous:
-    case TieringState::kRequestMaglev_Concurrent:
-      // TODO(v8:7700): Maglev support.
-      break;
+    } else if (function->IsTurbofanCompilationRequested(
+                   ConcurrencyMode::kSynchronous, isolate)) {
+      status |= static_cast<int>(OptimizationStatus::kMarkedForOptimization);
+    }
   }
 
   if (function->HasAttachedOptimizedCode(isolate)) {
