@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7a50cec_54b5eeea",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-22T09:18:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b67eea0_e8e50db2",
+      "range": {
+        "startLine": 162,
+        "startChar": 61,
+        "endLine": 162,
+        "endChar": 64
+      },
+      "revId": "795ea8ee6ed13f9dec3a3974d0874ed7c32bb386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ec8df525_af1fd7f4",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-21T11:33:00Z",
       "side": 1,
       "message": "This seems wrong.",
+      "range": {
+        "startLine": 166,
+        "startChar": 44,
+        "endLine": 166,
+        "endChar": 47
+      },
+      "revId": "795ea8ee6ed13f9dec3a3974d0874ed7c32bb386",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6b12fe2_8bc70b6f",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-22T09:18:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ec8df525_af1fd7f4",
       "range": {
         "startLine": 166,
         "startChar": 44,
