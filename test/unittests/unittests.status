@@ -336,4 +336,7 @@
   'LogAllTest.LogAll': [SKIP],
 }],  # 'clang_coverage and mode == debug'
 
-]
+['device_type == "bullhead"', {
+  # https://crbug.com/374624484
+  'SandboxTest.*': [SKIP],
+}],  # 'device_type == "bullhead"'
