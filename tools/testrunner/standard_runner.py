@@ -22,7 +22,11 @@ import testrunner.base_runner as base_runner
 from testrunner.local.variants import ALL_VARIANTS
 from testrunner.objects import predictable
 from testrunner.testproc.execution import ExecutionProc
-from testrunner.testproc.filter import StatusFileFilterProc, NameFilterProc
+from testrunner.testproc.filter import (
+    AndroidDeviceTypeFilterProc,
+    NameFilterProc,
+    StatusFileFilterProc,
+)
 from testrunner.testproc.loader import LoadProc
 from testrunner.testproc.seed import SeedProc
 from testrunner.testproc.sequence import SequenceProc
@@ -294,6 +298,7 @@ class StandardTestRunner(base_runner.BaseTestRunner):
     procs = [
         loader,
         NameFilterProc(args) if args else None,
+        AndroidDeviceTypeFilterProc(self.target_os, ctx),
         VariantProc(self._variants),
         StatusFileFilterProc(self.options.slow_tests,
                              self.options.pass_fail_tests),
