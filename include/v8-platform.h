@@ -181,7 +181,6 @@ class TaskRunner {
   TaskRunner(const TaskRunner&) = delete;
   TaskRunner& operator=(const TaskRunner&) = delete;
 
- protected:
   /**
    * Implementation of above methods with an additional `location` argument.
    */
