@@ -254,10 +254,12 @@ void* ObjectAllocator::AllocateObjectOnSpace(NormalPageSpace& space,
 #endif
   auto* header = new (raw) HeapObjectHeader(size, gcinfo);
 
+#if 0
   // The marker needs to find the object start concurrently.
   NormalPage::From(BasePage::FromPayload(header))
       ->object_start_bitmap()
       .SetBit<AccessMode::kAtomic>(reinterpret_cast<ConstAddress>(header));
+#endif
 
   return header->ObjectStart();
 }

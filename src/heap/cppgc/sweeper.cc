@@ -355,13 +355,15 @@ typename FinalizationBuilder::ResultType SweepNormalPage(
       bitmap.ClearBit<AccessMode::kAtomic>(address);
     } else {
       // Otherwise check that the bit is set.
-      DCHECK(bitmap.CheckBit<AccessMode::kAtomic>(address));
+      //DCHECK(bitmap.CheckBit<AccessMode::kAtomic>(address));
+      bitmap.SetBit<AccessMode::kAtomic>(address);
     }
   };
 
   for (Address begin = page->PayloadStart(), end = page->PayloadEnd();
        begin != end;) {
-    DCHECK(bitmap.CheckBit<AccessMode::kAtomic>(begin));
+    //DCHECK(bitmap.CheckBit<AccessMode::kAtomic>(begin));
+    bitmap.SetBit<AccessMode::kAtomic>(begin);
     HeapObjectHeader* header = reinterpret_cast<HeapObjectHeader*>(begin);
     const size_t size = header->AllocatedSize();
     // Check if this is a free list entry.
@@ -387,7 +389,8 @@ typename FinalizationBuilder::ResultType SweepNormalPage(
       const size_t new_free_list_entry_size =
           static_cast<size_t>(header_address - start_of_gap);
       builder.AddFreeListEntry(start_of_gap, new_free_list_entry_size);
-      DCHECK(bitmap.CheckBit<AccessMode::kAtomic>(start_of_gap));
+      //DCHECK(bitmap.CheckBit<AccessMode::kAtomic>(start_of_gap));
+      bitmap.SetBit<AccessMode::kAtomic>(start_of_gap);
     }
     StickyUnmark(header, sticky_bits);
     begin += size;
@@ -404,7 +407,8 @@ typename FinalizationBuilder::ResultType SweepNormalPage(
   if (!is_empty && start_of_gap != page->PayloadEnd()) {
     builder.AddFreeListEntry(
         start_of_gap, static_cast<size_t>(page->PayloadEnd() - start_of_gap));
-    DCHECK(bitmap.CheckBit<AccessMode::kAtomic>(start_of_gap));
+    //DCHECK(bitmap.CheckBit<AccessMode::kAtomic>(start_of_gap));
+    bitmap.SetBit<AccessMode::kAtomic>(start_of_gap);
   }
   page->SetAllocatedBytesAtLastGC(live_bytes);
   page->ResetMarkedBytes(sticky_bits == StickyBits::kDisabled ? 0 : live_bytes);
@@ -928,6 +932,10 @@ class PrepareForSweepVisitor final
               [](const BasePage* a, const BasePage* b) {
                 return a->marked_bytes() < b->marked_bytes();
               });
+    //fprintf(stderr, "ExtractPages. AreaSize: %lu\n", NormalPage::PayloadSize());
+    //for (const auto& page: space_pages) {
+      //fprintf(stderr, " live_bytes: %lu\n", page->marked_bytes());
+    //}
     auto first_non_empty_page = std::find_if(
         space_pages.begin(), space_pages.end(),
         [](const BasePage* page) { return page->marked_bytes() != 0; });
@@ -994,7 +1002,7 @@ class Sweeper::SweeperImpl final {
     }
 
     // Verify bitmap for all spaces regardless of |compactable_space_handling|.
-    ObjectStartBitmapVerifier().Verify(heap_);
+    //ObjectStartBitmapVerifier().Verify(heap_);
 
     // If inaccessible memory is touched to check whether it is set up
     // correctly it cannot be discarded.

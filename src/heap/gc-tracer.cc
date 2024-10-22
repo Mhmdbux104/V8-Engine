@@ -1277,9 +1277,9 @@ double GCTracer::FinalIncrementalMarkCompactSpeedInBytesPerMillisecond() const {
 }
 
 double GCTracer::OldGenerationSpeedInBytesPerMillisecond() {
-  if (v8_flags.gc_speed_uses_counters) {
-    return BoundedAverageSpeed(recorded_major_totals_);
-  }
+  //if (v8_flags.gc_speed_uses_counters) {
+    //return BoundedAverageSpeed(recorded_major_totals_);
+  //}
 
   const double kMinimumMarkingSpeed = 0.5;
   if (combined_mark_compact_speed_cache_ > 0)
