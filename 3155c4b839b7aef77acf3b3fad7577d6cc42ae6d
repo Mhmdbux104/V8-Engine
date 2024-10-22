@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f42b858_e4652ca3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-22T08:16:47Z",
+      "side": 1,
+      "message": "PTAL, backmerge approved in crbug.com/373703280",
+      "revId": "3155c4b839b7aef77acf3b3fad7577d6cc42ae6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
