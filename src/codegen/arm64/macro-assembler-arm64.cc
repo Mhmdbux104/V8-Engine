@@ -1540,6 +1540,9 @@ void MacroAssembler::GenerateTailCallToReturnedCode(
 // is optimized code or a tiering state that needs to be processed.
 Condition MacroAssembler::LoadFeedbackVectorFlagsAndCheckIfNeedsProcessing(
     Register flags, Register feedback_vector, CodeKind current_code_kind) {
+#ifdef V8_ENABLE_LEAPTIERING
+  UNREACHABLE();
+#else
   ASM_CODE_COMMENT(this);
   DCHECK(!AreAliased(flags, feedback_vector));
   DCHECK(CodeKindCanTierUp(current_code_kind));
@@ -1548,33 +1551,25 @@ Condition MacroAssembler::LoadFeedbackVectorFlagsAndCheckIfNeedsProcessing(
   Ldrh(flags, FieldMemOperand(feedback_vector, FeedbackVector::kFlagsOffset));
   Tst(flags, flag_mask);
   return ne;
+#endif  // V8_ENABLE_LEAPTIERING
 }
 
 void MacroAssembler::LoadFeedbackVectorFlagsAndJumpIfNeedsProcessing(
     Register flags, Register feedback_vector, CodeKind current_code_kind,
     Label* flags_need_processing) {
+#ifndef V8_ENABLE_LEAPTIERING
   ASM_CODE_COMMENT(this);
   B(LoadFeedbackVectorFlagsAndCheckIfNeedsProcessing(flags, feedback_vector,
                                                      current_code_kind),
     flags_need_processing);
+#endif  // !V8_ENABLE_LEAPTIERING
 }
 
 void MacroAssembler::OptimizeCodeOrTailCallOptimizedCodeSlot(
     Register flags, Register feedback_vector) {
+#ifndef V8_ENABLE_LEAPTIERING
   ASM_CODE_COMMENT(this);
   DCHECK(!AreAliased(flags, feedback_vector));
-#ifdef V8_ENABLE_LEAPTIERING
-  // In the leaptiering case, we don't load optimized code from the feedback
-  // vector so only need to call CompileOptimized or FunctionLogNextExecution
-  // here. See also LoadFeedbackVectorFlagsAndCheckIfNeedsProcessing above.
-  Label needs_logging;
-  TestAndBranchIfAllClear(
-      flags, FeedbackVector::kFlagsTieringStateIsAnyRequested, &needs_logging);
-  GenerateTailCallToReturnedCode(Runtime::kCompileOptimized);
-
-  bind(&needs_logging);
-  GenerateTailCallToReturnedCode(Runtime::kFunctionLogNextExecution);
-#else
   Label maybe_has_optimized_code, maybe_needs_logging;
   // Check if optimized code is available.
   TestAndBranchIfAllClear(flags,
@@ -1595,7 +1590,7 @@ void MacroAssembler::OptimizeCodeOrTailCallOptimizedCodeSlot(
                   FieldMemOperand(feedback_vector,
                                   FeedbackVector::kMaybeOptimizedCodeOffset));
   TailCallOptimizedCodeSlot(this, optimized_code_entry, x4);
-#endif  // V8_ENABLE_LEAPTIERING
+#endif  // !V8_ENABLE_LEAPTIERING
 }
 
 Condition MacroAssembler::CheckSmi(Register object) {
