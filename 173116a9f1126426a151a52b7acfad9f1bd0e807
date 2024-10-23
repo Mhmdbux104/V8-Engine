@@ -16,6 +16,24 @@
       "message": "I am somewhat worried about this for two reasons:\n1) performance: we now need to create the mapping wherever we construct a `NativeModuleSerializer`, which we do in particular in `GetSerializedNativeModuleSize` https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wasm-serialization.cc;l\u003d304;drc\u003d08efa89c7d73d72e6ebcddbf053c41a230dc1ba8, e.g., in https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/c-api.cc;drc\u003d08efa89c7d73d72e6ebcddbf053c41a230dc1ba8;bpv\u003d1;bpt\u003d1;l\u003d1265 and then we would create the mapping yet again a couple lines down when calling `SerializeNativeModule`.\n2) correctness (lesser concern): How long does the `NativeModuleSerializer` live? Could it be that the mapping gets outdated between the ctor call and the use in `WriteCode`? (I briefly looked at the use sites of `NativeModuleSerializer` and it seems to be fine right now, but this kind of hidden state seems a bit brittle.)\n\nCould we instead pass the map in as an argument to `WriteCode` and make it a local variable in its callers? (and introduce a `typedef CallIndirectTargetMap \u003d absl::flat_hash_map\u003c...\u003e` for cleaning up the signature)",
       "revId": "173116a9f1126426a151a52b7acfad9f1bd0e807",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "76cbdf04_bd7e32e6",
+        "filename": "src/wasm/wasm-serialization.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 340,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-10-23T12:14:38Z",
+      "side": 1,
+      "message": "Yeah, good idea. Done :)",
+      "parentUuid": "470d9d91_510b4e60",
+      "revId": "173116a9f1126426a151a52b7acfad9f1bd0e807",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
