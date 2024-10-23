@@ -213,10 +213,10 @@ class ObjectVisitor {
 // of the main pointer compression cage and for the code cage.
 class ObjectVisitorWithCageBases : public ObjectVisitor {
  public:
-  inline ObjectVisitorWithCageBases(PtrComprCageBase cage_base,
-                                    PtrComprCageBase code_cage_base);
-  inline explicit ObjectVisitorWithCageBases(Isolate* isolate);
-  inline explicit ObjectVisitorWithCageBases(Heap* heap);
+  ObjectVisitorWithCageBases(PtrComprCageBase cage_base,
+                             PtrComprCageBase code_cage_base);
+  explicit ObjectVisitorWithCageBases(Isolate* isolate);
+  explicit ObjectVisitorWithCageBases(Heap* heap);
 
   // The pointer compression cage base value used for decompression of all
   // tagged values except references to InstructionStream objects.

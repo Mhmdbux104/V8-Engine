@@ -17,6 +17,7 @@
 #include "src/heap/combined-heap.h"
 #include "src/heap/heap-layout-inl.h"
 #include "src/heap/heap.h"
+#include "src/heap/objects-visiting-inl.h"
 #include "src/heap/safepoint.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/allocation-site-inl.h"
@@ -1178,11 +1179,12 @@ int AdjustEmbedderFieldIndex(Tagged<HeapObject> heap_obj, int field_index) {
 }
 }  // namespace
 #endif  // V8_TARGET_BIG_ENDIAN
-class IndexedReferencesExtractor : public ObjectVisitorWithCageBases {
+class IndexedReferencesExtractor
+    : public HeapVisitor<IndexedReferencesExtractor> {
  public:
   IndexedReferencesExtractor(V8HeapExplorer* generator,
                              Tagged<HeapObject> parent_obj, HeapEntry* parent)
-      : ObjectVisitorWithCageBases(generator->isolate()),
+      : HeapVisitor(generator->isolate()),
         generator_(generator),
         parent_obj_(parent_obj),
         parent_start_(parent_obj_->RawMaybeWeakField(0)),
@@ -2488,7 +2490,7 @@ bool V8HeapExplorer::IterateAndExtractReferences(
     // Extract unvisited fields as hidden references and restore tags
     // of visited fields.
     IndexedReferencesExtractor refs_extractor(this, obj, entry);
-    obj->Iterate(cage_base, &refs_extractor);
+    refs_extractor.Visit(obj);
 
 #if DEBUG
     // Ensure visited_fields_ doesn't leak to the next object.

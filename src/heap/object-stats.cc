@@ -17,6 +17,7 @@
 #include "src/heap/heap-layout-inl.h"
 #include "src/heap/mark-compact.h"
 #include "src/heap/marking-state-inl.h"
+#include "src/heap/objects-visiting-inl.h"
 #include "src/logging/counters.h"
 #include "src/objects/compilation-cache-table-inl.h"
 #include "src/objects/heap-object.h"
@@ -35,14 +36,14 @@ namespace internal {
 
 static base::LazyMutex object_stats_mutex = LAZY_MUTEX_INITIALIZER;
 
-class FieldStatsCollector : public ObjectVisitorWithCageBases {
+class FieldStatsCollector : public HeapVisitor<FieldStatsCollector> {
  public:
   FieldStatsCollector(Heap* heap, size_t* tagged_fields_count,
                       size_t* embedder_fields_count,
                       size_t* inobject_smi_fields_count,
                       size_t* boxed_double_fields_count,
                       size_t* string_data_count, size_t* raw_fields_count)
-      : ObjectVisitorWithCageBases(heap),
+      : HeapVisitor(heap->isolate()),
         tagged_fields_count_(tagged_fields_count),
         embedder_fields_count_(embedder_fields_count),
         inobject_smi_fields_count_(inobject_smi_fields_count),
@@ -52,7 +53,7 @@ class FieldStatsCollector : public ObjectVisitorWithCageBases {
 
   void RecordStats(Tagged<HeapObject> host) {
     size_t old_pointer_fields_count = *tagged_fields_count_;
-    host->Iterate(cage_base(), this);
+    Visit(host);
     size_t tagged_fields_count_in_object =
         *tagged_fields_count_ - old_pointer_fields_count;
 
