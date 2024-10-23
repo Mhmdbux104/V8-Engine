@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2972b75_2dfcb24f",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-10-23T10:42:38Z",
+      "side": 1,
+      "message": "I see, makes sense.",
+      "parentUuid": "35a821f5_38516f61",
+      "range": {
+        "startLine": 525,
+        "startChar": 40,
+        "endLine": 525,
+        "endChar": 48
+      },
+      "revId": "792948ccf015a71fa3f71c7daabdf5bd8825a534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aeb8e60f_f5994bb2",
@@ -307,6 +331,30 @@
       "side": 1,
       "message": "That\u0027s what clang-format does, and it\u0027s what many style guides recommend, including Google\u0027s JavaScript style guide:\nhttps://google.github.io/styleguide/jsguide.html#features-strings-use-single-quotes",
       "parentUuid": "7d897f65_a960ccea",
+      "range": {
+        "startLine": 22,
+        "startChar": 15,
+        "endLine": 22,
+        "endChar": 16
+      },
+      "revId": "792948ccf015a71fa3f71c7daabdf5bd8825a534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0cd0f120_7af38f4e",
+        "filename": "test/mjsunit/wasm/type-reflection.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-10-23T10:42:38Z",
+      "side": 1,
+      "message": "Good to know, thanks!",
+      "parentUuid": "a07c6524_1e2cd34c",
       "range": {
         "startLine": 22,
         "startChar": 15,
