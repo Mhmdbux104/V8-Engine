@@ -6,11 +6,14 @@
 
 #include <atomic>
 #include <optional>
+#include <unordered_set>
 
 #include "src/common/globals.h"
+#include "src/execution/isolate.h"
 #include "src/handles/global-handles.h"
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/concurrent-marking.h"
+#include "src/heap/conservative-stack-visitor.h"
 #include "src/heap/ephemeron-remembered-set.h"
 #include "src/heap/gc-tracer-inl.h"
 #include "src/heap/gc-tracer.h"
@@ -21,6 +24,7 @@
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/mark-compact.h"
 #include "src/heap/memory-chunk-layout.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-metadata-inl.h"
 #include "src/heap/mutable-page-metadata.h"
 #include "src/heap/objects-visiting-inl.h"
@@ -372,6 +376,79 @@ class V8_NODISCARD ScopedFullHeapCrashKey {
   Isolate* isolate_ = nullptr;
 };
 
+namespace {
+
+class ScavengerPinningVisitor final : public RootVisitor {
+ public:
+  ScavengerPinningVisitor(Isolate* isolate)
+      : RootVisitor(), isolate_(isolate) {}
+  ~ScavengerPinningVisitor() final {
+    PrintIsolate(isolate_, "Pages with pinned objects: %zu\n",
+                 pages_with_pinned_objects_.size());
+  }
+
+  void VisitRootPointer(Root root, const char* description,
+                        FullObjectSlot p) final {
+    PinPointer(p);
+  }
+
+  void VisitRootPointers(Root root, const char* description,
+                         FullObjectSlot start, FullObjectSlot end) final {
+    // Copy all HeapObject pointers in [start, end)
+    for (FullObjectSlot p = start; p < end; ++p) {
+      PinPointer(p);
+    }
+  }
+
+ private:
+  void PinPointer(FullObjectSlot p) {
+    Tagged<Object> object = *p;
+    DCHECK(!HasWeakHeapObjectTag(object));
+    DCHECK(!MapWord::IsPacked(object.ptr()));
+    if (!HeapLayout::InYoungGeneration(object)) return;
+    if (!Heap::InFromPage(object)) return;
+    const MemoryChunk* chunk =
+        MemoryChunk::FromHeapObject(Cast<HeapObject>(object));
+    if (chunk->IsLargePage()) return;
+    pinned_objects_.insert(object.ptr());
+    pages_with_pinned_objects_.insert(chunk);
+  }
+
+  Isolate* const isolate_;
+  std::unordered_set<Address> pinned_objects_;
+  std::unordered_set<const MemoryChunk*, base::hash<const MemoryChunk*>>
+      pages_with_pinned_objects_;
+};
+
+class ScavengerPinningWrapperVisitor final : public RootVisitor {
+ public:
+  ScavengerPinningWrapperVisitor(Isolate* isolate, ConservativeStackVisitor* v)
+      : RootVisitor(), stack_visitor_(v) {}
+
+  void VisitRootPointer(Root root, const char* description,
+                        FullObjectSlot p) final {
+    HandlePointer(p);
+  }
+
+  void VisitRootPointers(Root root, const char* description,
+                         FullObjectSlot start, FullObjectSlot end) final {
+    // Copy all HeapObject pointers in [start, end)
+    for (FullObjectSlot p = start; p < end; ++p) {
+      HandlePointer(p);
+    }
+  }
+
+ private:
+  void HandlePointer(FullObjectSlot p) {
+    Tagged<Object> object = *p;
+    stack_visitor_->VisitPointer(reinterpret_cast<void*>(object.ptr()));
+  }
+
+  ConservativeStackVisitor* const stack_visitor_;
+};
+
+}  // namespace
+
 void ScavengerCollector::CollectGarbage() {
   ScopedFullHeapCrashKey collect_full_heap_dump_if_crash(isolate_);
 
@@ -392,6 +469,15 @@ void ScavengerCollector::CollectGarbage() {
   Scavenger::CopiedList copied_list;
   Scavenger::PromotionList promotion_list;
   EphemeronRememberedSet::TableList ephemeron_table_list;
+
+  if (heap_->IsGCWithMainThreadStack()) {
+    ScavengerPinningVisitor pinning_visitor(isolate_);
+    ConservativeStackVisitor stack_visitor(isolate_, &pinning_visitor);
+    // Marker is already set by Heap::CollectGarbage.
+    heap_->stack().IteratePointersUntilMarker(&stack_visitor);
+    ScavengerPinningWrapperVisitor wrapper_visitor(isolate_, &stack_visitor);
+    isolate_->handle_scope_implementer()->Iterate(&pinning_visitor);
+  }
 
   const int num_scavenge_tasks = NumberOfScavengeTasks();
   std::vector<std::unique_ptr<Scavenger>> scavengers;
