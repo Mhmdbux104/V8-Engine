@@ -1,0 +1,180 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b231ebb4_709e49b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-23T15:02:42Z",
+      "side": 1,
+      "message": "I am still a bit confused about the exact interplay between WasmFuncRef, WasmExternalFunction, WasmInternalFunction. Left a few comments, will take another look tomorrow.",
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19d72893_c5bf2965",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-23T15:02:42Z",
+      "side": 1,
+      "message": "nit: `constexpr`",
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f6618b5_19052833",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-23T15:02:42Z",
+      "side": 1,
+      "message": "This looks dangerous: The default is `kJSFunctionArityMatch`. Is that OK? Or should the default be the safe `kUseCallBuiltin`?\n\nIndependent of that, we should *not* assign anything here, and assign something in every arm of the nested ifs below. The compiler would warn us if there\u0027s a path which does not assign anything then.",
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "054e6cde_9d269651",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-23T15:02:42Z",
+      "side": 1,
+      "message": "I think we should add a TODO to drop the `NativeModule*` argument on this method. Wrappers are not module specific any more. We only use this to get the `CompilationEnv`, and to figure out if we need code logging. The latter is wrong anyway: We would need to log this in all NativeModules which have code logging enabled. And the `CompilationEnv` should just be computed from flags, or maybe even an empty / default env. I don\u0027t even know what we use it for when compiling wrappers.",
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a70d8e6_ff0a049d",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-23T15:02:42Z",
+      "side": 1,
+      "message": "Do we always have an external function for a funcref? If not, do we really want to create it here?",
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "599e4358_5fbd6c3e",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-23T15:02:42Z",
+      "side": 1,
+      "message": "Nit: should be `const`.",
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "206ef3d0_7c32ec88",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2782,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-23T15:02:42Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e347e49_68fec4a0",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2807,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-23T15:02:42Z",
+      "side": 1,
+      "message": "Aha, so we use it for more than I was thinking?",
+      "range": {
+        "startLine": 2806,
+        "startChar": 0,
+        "endLine": 2807,
+        "endChar": 64
+      },
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e48cbb03_8fb37f0b",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2836,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-23T15:02:42Z",
+      "side": 1,
+      "message": "Should we make `wrapper_` a `SetOncePointer`? Or just have a `DCHECK` here that it\u0027s not set already?",
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "517bcaad_8654c2ff",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-23T15:02:42Z",
+      "side": 1,
+      "message": "Please add a short comment that describes the purpose of this class.",
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
