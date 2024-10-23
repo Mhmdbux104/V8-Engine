@@ -178,7 +178,8 @@ class TaggedField : public AllStatic {
                 "T must be strong or weak tagged type or MapWord");
 
   // True for Smi fields.
-  static constexpr bool kIsSmi = std::is_same<Smi, T>::value;
+  static constexpr bool kIsSmi =
+      std::is_same<Smi, T>::value || std::is_same<ZeroSmi, T>::value;
 
   // True for HeapObject and MapWord fields. The latter may look like a Smi
   // if it contains forwarding pointer but still requires tagged pointer
