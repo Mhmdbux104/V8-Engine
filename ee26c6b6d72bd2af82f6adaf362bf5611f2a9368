@@ -64,6 +64,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b3e5611_f9fc4fcb",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-23T16:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2592dcf9_982f3acb",
+      "range": {
+        "startLine": 23,
+        "startChar": 5,
+        "endLine": 23,
+        "endChar": 6
+      },
+      "revId": "ee26c6b6d72bd2af82f6adaf362bf5611f2a9368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e32e2bf_0f4c747a",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-23T16:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4ef9f04_01127244",
+      "range": {
+        "startLine": 23,
+        "startChar": 21,
+        "endLine": 23,
+        "endChar": 22
+      },
+      "revId": "ee26c6b6d72bd2af82f6adaf362bf5611f2a9368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1070d329_4551f322",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-10-23T14:23:51Z",
       "side": 1,
       "message": "const",
+      "range": {
+        "startLine": 31,
+        "startChar": 21,
+        "endLine": 31,
+        "endChar": 22
+      },
+      "revId": "ee26c6b6d72bd2af82f6adaf362bf5611f2a9368",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c46f7c78_68ad8270",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-23T16:41:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1070d329_4551f322",
       "range": {
         "startLine": 31,
         "startChar": 21,
