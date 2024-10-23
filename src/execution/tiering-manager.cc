@@ -144,7 +144,7 @@ void TieringManager::Optimize(Tagged<JSFunction> function,
                               OptimizationDecision d) {
   DCHECK(d.should_optimize());
   TraceRecompile(isolate_, function, d);
-  function->MarkForOptimization(isolate_, d.code_kind, d.concurrency_mode);
+  function->RequestOptimization(isolate_, d.code_kind, d.concurrency_mode);
 }
 
 void TieringManager::MarkForTurboFanOptimization(Tagged<JSFunction> function) {
@@ -168,15 +168,6 @@ bool FirstTimeTierUpToSparkplug(Isolate* isolate, Tagged<JSFunction> function) {
               CachedTieringDecision::kPending);
 }
 
-bool TieringOrTieredUpToOptimizedTier(Tagged<FeedbackVector> vector) {
-  return !IsNone(vector->tiering_state()) ||
-#ifndef V8_ENABLE_LEAPTIERING
-         vector->maybe_has_maglev_code() || vector->maybe_has_turbofan_code() ||
-#endif  // !V8_ENABLE_LEAPTIERING
-         vector->maybe_has_maglev_osr_code() ||
-         vector->maybe_has_turbofan_osr_code();
-}
-
 bool TiersUpToMaglev(CodeKind code_kind) {
   return V8_LIKELY(maglev::IsMaglevEnabled()) &&
          CodeKindIsUnoptimizedJSFunction(code_kind);
@@ -186,21 +177,23 @@ bool TiersUpToMaglev(std::optional<CodeKind> code_kind) {
   return code_kind.has_value() && TiersUpToMaglev(code_kind.value());
 }
 
-int InterruptBudgetFor(std::optional<CodeKind> code_kind,
-                       TieringState tiering_state,
+int InterruptBudgetFor(Isolate* isolate, std::optional<CodeKind> code_kind,
+                       Tagged<JSFunction> function,
                        CachedTieringDecision cached_tiering_decision,
                        int bytecode_length) {
-  if (IsRequestTurbofan(tiering_state) ||
+  if (function->IsOptimizationRequested(isolate) ||
       (code_kind.has_value() && code_kind.value() == CodeKind::TURBOFAN_JS)) {
+    // Using maybe_has_optimized_osr_code as a proxy to guess if we are OSR'ing
+    // from or to maglev. This will be wrong on the second OSR if we have two
+    // OSR entries in the same function.
+    if (maglev::IsMaglevOsrEnabled() &&
+        !function->feedback_vector()->maybe_has_optimized_osr_code()) {
+      return v8_flags.invocation_count_for_maglev_osr * bytecode_length;
+    }
     return v8_flags.invocation_count_for_osr * bytecode_length;
   }
-  // TODO(olivf) In case we are currently executing below Maglev and have
-  // CodeKind::MAGLEV waiting we should also OSR. But currently we cannot know
-  // if this helper is called from Maglev code or below.
-  if (maglev::IsMaglevOsrEnabled() && IsRequestMaglev(tiering_state)) {
-    return v8_flags.invocation_count_for_maglev_osr * bytecode_length;
-  }
-  if (TiersUpToMaglev(code_kind) && tiering_state == TieringState::kNone) {
+  if (TiersUpToMaglev(code_kind) &&
+      !function->TieringRequestedOrInProgress(isolate)) {
     if (v8_flags.profile_guided_optimization) {
       switch (cached_tiering_decision) {
         case CachedTieringDecision::kDelayMaglev:
@@ -245,10 +238,10 @@ int TieringManager::InterruptBudgetFor(
     return INT_MAX / 2;
   }
   return ::i::InterruptBudgetFor(
+      isolate,
       override_active_tier ? override_active_tier
                            : function->GetActiveTier(isolate),
-      function->tiering_state(), function->shared()->cached_tiering_decision(),
-      bytecode_length);
+      function, function->shared()->cached_tiering_decision(), bytecode_length);
 }
 
 namespace {
@@ -294,16 +287,16 @@ void TieringManager::RequestOsrAtNextOpportunity(Tagged<JSFunction> function) {
 
 void TieringManager::MaybeOptimizeFrame(Tagged<JSFunction> function,
                                         CodeKind current_code_kind) {
-  const TieringState tiering_state =
-      function->feedback_vector()->tiering_state();
+  const bool tiering_in_progress = function->tiering_in_progress();
   const bool osr_in_progress =
       function->feedback_vector()->osr_tiering_in_progress();
   // Attenzione! Update this constant in case the condition below changes.
   static_assert(kTieringStateInProgressBlocksTierup);
-  if (V8_UNLIKELY(IsInProgress(tiering_state)) ||
-      V8_UNLIKELY(osr_in_progress)) {
+  if (V8_UNLIKELY(tiering_in_progress) || V8_UNLIKELY(osr_in_progress)) {
     if (v8_flags.concurrent_recompilation_front_running &&
-        IsRequestTurbofan(tiering_state)) {
+        ((tiering_in_progress && function->ActiveTierIsMaglev(isolate_)) ||
+         (osr_in_progress &&
+          function->feedback_vector()->maybe_has_optimized_osr_code()))) {
       // TODO(olivf): In the case of Maglev we tried a queue with two
       // priorities, but it seems not actually beneficial. More
       // investigation is needed.
@@ -334,8 +327,9 @@ void TieringManager::MaybeOptimizeFrame(Tagged<JSFunction> function,
   const bool maglev_osr = maglev::IsMaglevOsrEnabled();
   // Baseline OSR uses a separate mechanism and must not be considered here,
   // therefore we limit to kOptimizedJSFunctionCodeKindsMask.
-  if (IsRequestTurbofan(tiering_state) ||
-      (maglev_osr && IsRequestMaglev(tiering_state)) ||
+  if (function->IsOptimizationRequested(isolate_, CodeKind::TURBOFAN_JS) ||
+      (maglev_osr &&
+       function->IsOptimizationRequested(isolate_, CodeKind::MAGLEV)) ||
       (current_code_kind < CodeKind::TURBOFAN_JS &&
        function->HasAvailableCodeKind(isolate_, CodeKind::TURBOFAN_JS)) ||
       (maglev_osr && current_code_kind < CodeKind::MAGLEV &&
@@ -356,7 +350,7 @@ void TieringManager::MaybeOptimizeFrame(Tagged<JSFunction> function,
     return;
   }
 
-  DCHECK(!IsRequestTurbofan(tiering_state));
+  DCHECK(!function->IsOptimizationRequested(isolate_, CodeKind::TURBOFAN_JS));
   DCHECK(!function->HasAvailableCodeKind(isolate_, CodeKind::TURBOFAN_JS));
   OptimizationDecision d =
       ShouldOptimize(function->feedback_vector(), current_code_kind);
@@ -366,7 +360,7 @@ void TieringManager::MaybeOptimizeFrame(Tagged<JSFunction> function,
   if (!isolate_->EfficiencyModeEnabledForTiering() && !maglev_osr &&
       d.should_optimize() && d.code_kind == CodeKind::MAGLEV) {
     bool is_marked_for_maglev_optimization =
-        IsRequestMaglev(tiering_state) ||
+        function->IsOptimizationRequested(isolate_, CodeKind::MAGLEV) ||
         function->HasAvailableCodeKind(isolate_, CodeKind::MAGLEV);
     if (is_marked_for_maglev_optimization) {
       d = ShouldOptimize(function->feedback_vector(), CodeKind::MAGLEV);
@@ -472,9 +466,10 @@ void TieringManager::NotifyICChanged(Tagged<FeedbackVector> vector) {
     if (v8_flags.profile_guided_optimization &&
         shared->cached_tiering_decision() <=
             CachedTieringDecision::kEarlySparkplug) {
-      if (TieringOrTieredUpToOptimizedTier(vector)) {
-        shared->set_cached_tiering_decision(CachedTieringDecision::kNormal);
-      } else {
+      DCHECK_LT(v8_flags.invocation_count_for_early_optimization,
+                FeedbackVector::kInvocationCountBeforeStableDeoptSentinel);
+      if (vector->invocation_count_before_stable() <
+          v8_flags.invocation_count_for_early_optimization) {
         // Record how many invocation count were consumed before the last IC
         // change.
         int new_invocation_count_before_stable;
@@ -497,15 +492,17 @@ void TieringManager::NotifyICChanged(Tagged<FeedbackVector> vector) {
           new_invocation_count_before_stable =
               std::ceil(static_cast<float>(total_consumed_budget) / bytecodes);
         }
-        DCHECK_LT(v8_flags.invocation_count_for_early_optimization,
-                  FeedbackVector::kInvocationCountBeforeStableDeoptSentinel);
-        if (new_invocation_count_before_stable >
+        if (new_invocation_count_before_stable >=
             v8_flags.invocation_count_for_early_optimization) {
+          vector->set_invocation_count_before_stable(
+              v8_flags.invocation_count_for_early_optimization, kRelaxedStore);
           shared->set_cached_tiering_decision(CachedTieringDecision::kNormal);
         } else {
           vector->set_invocation_count_before_stable(
               new_invocation_count_before_stable, kRelaxedStore);
         }
+      } else {
+        shared->set_cached_tiering_decision(CachedTieringDecision::kNormal);
       }
     }
     if (!v8_flags.profile_guided_optimization ||
