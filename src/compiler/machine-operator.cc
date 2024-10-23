@@ -137,6 +137,10 @@ std::ostream& operator<<(std::ostream& os, LoadTransformation rep) {
       return os << "kS256Load32Splat";
     case LoadTransformation::kS256Load64Splat:
       return os << "kS256Load64Splat";
+    case LoadTransformation::kS256Load8x8S:
+      return os << "kS256Load8x8S";
+    case LoadTransformation::kS256Load8x8U:
+      return os << "kS256Load8x8U";
     case LoadTransformation::kS256Load8x16S:
       return os << "kS256Load8x16S";
     case LoadTransformation::kS256Load8x16U:

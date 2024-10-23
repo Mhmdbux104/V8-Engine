@@ -1618,6 +1618,12 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitSimd256LoadTransform(
       this->Get(node).Cast<Simd256LoadTransformOp>();
   ArchOpcode opcode;
   switch (op.transform_kind) {
+    case Simd256LoadTransformOp::TransformKind::k8x8S:
+      opcode = kX64S256Load8x8S;
+      break;
+    case Simd256LoadTransformOp::TransformKind::k8x8U:
+      opcode = kX64S256Load8x8U;
+      break;
     case Simd256LoadTransformOp::TransformKind::k8x16S:
       opcode = kX64S256Load8x16S;
       break;

@@ -346,6 +346,33 @@ class ShufflePackNode : public PackNode {
   SpecificInfo info_;
 };
 
+class BundlePackNode : public PackNode {
+ public:
+  BundlePackNode(Zone* zone, const NodeGroup& node_group, OpIndex load_index,
+                 int8_t offset, uint8_t lane_size, bool is_sign_extract,
+                 bool is_sign_convert)
+      : PackNode(zone, node_group) {
+    load_index_ = load_index;
+    offset_ = offset;
+    lane_size_ = lane_size;
+    is_sign_extract_ = is_sign_extract;
+    is_sign_convert_ = is_sign_convert;
+  }
+
+  OpIndex load_index() { return load_index_; }
+  uint8_t offset() { return offset_; }
+  uint8_t lane_size() { return lane_size_; }
+  bool is_sign_extract() { return is_sign_extract_; }
+  bool is_sign_convert() { return is_sign_convert_; }
+
+ private:
+  OpIndex load_index_;
+  uint8_t offset_;
+  uint8_t lane_size_;
+  bool is_sign_extract_;
+  bool is_sign_convert_;
+};
+
 class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
  public:
   explicit SLPTree(Graph& graph, Zone* zone)
@@ -353,6 +380,24 @@ class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
         phase_zone_(zone),
         root_(nullptr),
         node_to_packnode_(zone) {}
+
+  // Load extend information for i8x16/i16x8 to f32x4
+  struct LoadExtendIntToF32x4Info {
+    OpIndex extend_from;
+    uint8_t start_lane;
+    uint8_t lane_size;     // 1(i8) or 2(i16)
+    bool is_sign_extract;  // extract_lane_s or extract_lane_u
+    bool is_sign_convert;  // f32x4.convert_i32x4_s or f32x4.convert_i32x4_u
+  };
+
+  // Extend i8x16/i16x8 to f32x4 Information for each lane
+  struct LaneExtendInfo {
+    OpIndex extract_from;
+    Simd128ExtractLaneOp::Kind extract_kind;
+    int extract_lane_index;
+    ChangeOp::Kind change_kind;
+    int replace_lane_index;
+  };
 
   PackNode* BuildTree(const NodeGroup& roots);
   void DeleteTree();
@@ -373,6 +418,10 @@ class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
 
   PackNode* NewForcePackNode(const NodeGroup& node_group,
                              PackNode::ForcePackType type, const Graph& graph);
+  BundlePackNode* NewBundlePackNode(const NodeGroup& node_group,
+                                    OpIndex load_index, int8_t offset,
+                                    uint8_t lane_size, bool is_sign_extract,
+                                    bool is_sign_convert);
 
   // Recursion: create a new PackNode and call BuildTreeRec recursively
   PackNode* NewPackNodeAndRecurs(const NodeGroup& node_group, int start_index,
@@ -403,6 +452,10 @@ class SLPTree : public NON_EXPORTED_BASE(ZoneObject) {
                                          const uint8_t* shuffle0,
                                          const uint8_t* shuffle1);
 #endif  // V8_TARGET_ARCH_X64
+
+  bool TryMatchLoadExtendIntToF32x4(const NodeGroup& node_group,
+                                    LoadExtendIntToF32x4Info& info);
+  LoadExtendIntToF32x4Info TryGetLoadExtendIntToF32x4Info(OpIndex index);
 
   bool IsSideEffectFree(OpIndex first, OpIndex second);
   bool CanBePacked(const NodeGroup& node_group);
@@ -898,6 +951,66 @@ class WasmRevecReducer : public UniformReducerAdapter<WasmRevecReducer, Next> {
     }
 
     return Adapter::ReduceInputGraphSimd128Shuffle(ig_index, op);
+  }
+
+  OpIndex REDUCE_INPUT_GRAPH(Simd128ReplaceLane)(
+      OpIndex ig_index, const Simd128ReplaceLaneOp& replace) {
+    if (!ShouldSkipOptimizationStep()) {
+      PackNode* pnode = analyzer_.GetPackNode(ig_index);
+      if (pnode && !pnode->is_force_pack()) {
+        OpIndex og_index = pnode->RevectorizedNode();
+        // Don't reduce revectorized node.
+        if (!og_index.valid()) {
+          auto bundle_pnode = static_cast<BundlePackNode*>(pnode);
+          DCHECK(bundle_pnode);
+          const LoadOp* load = __ input_graph()
+                                   .Get(bundle_pnode -> load_index())
+                                   .template TryCast<LoadOp>();
+          DCHECK(load);
+
+          const int offset =
+              load->offset + bundle_pnode->offset() * bundle_pnode->lane_size();
+          V<WordPtr> base = __ WordPtrAdd(__ MapToNewGraph(load->base()),
+                                          __ IntPtrConstant(offset));
+
+          V<WordPtr> index = load->index().has_value()
+                                 ? __ MapToNewGraph(load->index().value())
+                                 : __ IntPtrConstant(0);
+          DCHECK(index.valid());
+
+          Simd256LoadTransformOp::TransformKind transform_kind;
+          if (bundle_pnode->lane_size() == 1) {
+            transform_kind = bundle_pnode->is_sign_extract()
+                                 ? Simd256LoadTransformOp::TransformKind::k8x8S
+                                 : Simd256LoadTransformOp::TransformKind::k8x8U;
+          } else {
+            DCHECK_EQ(bundle_pnode->lane_size(), 2);
+            transform_kind =
+                bundle_pnode->is_sign_extract()
+                    ? Simd256LoadTransformOp::TransformKind::k16x8S
+                    : Simd256LoadTransformOp::TransformKind::k16x8U;
+          }
+
+          og_index = __ Simd256LoadTransform(base, index, load->kind,
+                                             transform_kind, 0);
+
+          if (bundle_pnode->is_sign_convert()) {
+            og_index =
+                __ Simd256Unary(V<Simd256>::Cast(og_index),
+                                Simd256UnaryOp::Kind::kF32x8SConvertI32x8);
+          } else {
+            og_index =
+                __ Simd256Unary(V<Simd256>::Cast(og_index),
+                                Simd256UnaryOp::Kind::kF32x8UConvertI32x8);
+          }
+
+          pnode->SetRevectorizedNode(og_index);
+        }
+        return GetExtractOpIfNeeded(pnode, ig_index, og_index);
+      }
+    }
+    // no_change
+    return Adapter::ReduceInputGraphSimd128ReplaceLane(ig_index, replace);
   }
 
   void ReduceInputsOfOp(OpIndex cur_index, OpIndex op_index) {

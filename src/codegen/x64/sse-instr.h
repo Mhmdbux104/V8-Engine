@@ -187,6 +187,7 @@
 
 #define SSE4_UNOP_INSTRUCTION_LIST_PMOV(V) \
   V(pmovsxbw, 66, 0F, 38, 20)              \
+  V(pmovsxbd, 66, 0F, 38, 21)              \
   V(pmovsxwd, 66, 0F, 38, 23)              \
   V(pmovsxdq, 66, 0F, 38, 25)              \
   V(pmovzxbw, 66, 0F, 38, 30)              \
