@@ -6,6 +6,7 @@
 #define V8_HEAP_EVACUATION_VERIFIER_H_
 
 #include "src/heap/new-spaces.h"
+#include "src/heap/objects-visiting.h"
 #include "src/heap/paged-spaces.h"
 #include "src/objects/map.h"
 #include "src/objects/visitors.h"
@@ -15,7 +16,7 @@ namespace internal {
 
 #ifdef VERIFY_HEAP
 
-class EvacuationVerifier final : public ObjectVisitorWithCageBases,
+class EvacuationVerifier final : public HeapVisitor<EvacuationVerifier>,
                                  public RootVisitor {
  public:
   explicit EvacuationVerifier(Heap* heap);

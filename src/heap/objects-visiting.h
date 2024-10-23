@@ -20,7 +20,9 @@
 namespace v8 {
 namespace internal {
 
-class MaybeObjectSize {
+// This class is used as argument to the HeapVisitor::Visit() method as a
+// cheaper alternative to std::optional<size_t>.
+class MaybeObjectSize final {
  public:
   explicit MaybeObjectSize(size_t size) : raw_size_(size) {
     DCHECK_GT(size, 0);
@@ -28,7 +30,7 @@ class MaybeObjectSize {
 
   MaybeObjectSize() : raw_size_(0) {}
 
-  size_t AssumeSize() {
+  size_t AssumeSize() const {
     DCHECK_GT(raw_size_, 0);
     return raw_size_;
   }
@@ -188,19 +190,19 @@ TRUSTED_VISITOR_ID_LIST(FORWARD_DECLARE)
 template <typename ConcreteVisitor>
 class HeapVisitor : public ObjectVisitorWithCageBases {
  public:
-  inline HeapVisitor(PtrComprCageBase cage_base,
-                     PtrComprCageBase code_cage_base);
-  inline explicit HeapVisitor(Isolate* isolate);
-  inline explicit HeapVisitor(Heap* heap);
+  HeapVisitor(PtrComprCageBase cage_base, PtrComprCageBase code_cage_base)
+      : ObjectVisitorWithCageBases(cage_base, code_cage_base) {}
+  explicit HeapVisitor(Isolate* isolate)
+      : ObjectVisitorWithCageBases(isolate) {}
+  explicit HeapVisitor(Heap* heap) : ObjectVisitorWithCageBases(heap) {}
 
-  V8_INLINE size_t Visit(Tagged<HeapObject> object)
+  size_t Visit(Tagged<HeapObject> object)
     requires(!ConcreteVisitor::UsePrecomputedObjectSize());
 
-  V8_INLINE size_t Visit(Tagged<Map> map, Tagged<HeapObject> object)
+  size_t Visit(Tagged<Map> map, Tagged<HeapObject> object)
     requires(!ConcreteVisitor::UsePrecomputedObjectSize());
 
-  V8_INLINE size_t Visit(Tagged<Map> map, Tagged<HeapObject> object,
-                         int object_size)
+  size_t Visit(Tagged<Map> map, Tagged<HeapObject> object, int object_size)
     requires(ConcreteVisitor::UsePrecomputedObjectSize());
 
  protected:
