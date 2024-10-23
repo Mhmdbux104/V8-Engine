@@ -396,7 +396,7 @@ class GCedWithMultipleMember final
   static size_t TraceCount() { return GCType::TraceCount(); }
 
   void Trace(Visitor* visitor) const {
-    visitor->TraceMultiple(fields, kNumElements);
+    visitor->TraceMultiple(MemorySpan<const MemberType<GCType>>(fields));
   }
 
   MemberType<GCType> fields[kNumElements];
@@ -443,7 +443,7 @@ class GCedWithMultipleComposite final
   static size_t TraceCount() { return Composite::TraceCount(); }
 
   void Trace(Visitor* visitor) const {
-    visitor->TraceMultiple(fields, kNumElements);
+    visitor->TraceMultiple(MemorySpan<const Composite>(fields));
   }
 
   Composite fields[kNumElements];
@@ -465,7 +465,7 @@ class GCedWithMultipleCompositeUninitializedVtable final
   }
 
   void Trace(Visitor* visitor) const {
-    visitor->TraceMultiple(fields, kNumElements);
+    visitor->TraceMultiple(MemorySpan<const CompositeWithVtable>(fields));
   }
 
   CompositeWithVtable fields[kNumElements];

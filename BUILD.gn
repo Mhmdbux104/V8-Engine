@@ -3183,6 +3183,7 @@ v8_header_set("v8_config_headers") {
   configs = [ ":internal_config" ]
 
   sources = [
+    "include/v8-memory-span.h",
     "include/v8-platform.h",
     "include/v8-source-location.h",
     "include/v8config.h",
