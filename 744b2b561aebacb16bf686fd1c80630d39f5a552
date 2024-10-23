@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90efbd5c_ec44a5cc",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-23T15:19:47Z",
+      "side": 0,
+      "message": "Note: This assignment was actually wrong. Why would we assign the origin to the defining_instance? Please double-check.",
+      "revId": "744b2b561aebacb16bf686fd1c80630d39f5a552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b180ff8_3791983d",
+        "filename": "test/mjsunit/regress/wasm/regress-371565065.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-23T15:19:47Z",
+      "side": 0,
+      "message": "This assertion had to be removed, because we execute this test with and without the generic wrapper.",
+      "revId": "744b2b561aebacb16bf686fd1c80630d39f5a552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

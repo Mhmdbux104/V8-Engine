@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a4fccd9_c7b48379",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-23T15:19:47Z",
+      "side": 1,
+      "message": "Andreas and Jakob, PTAL. This code is a bit subtle, so better to have two reviewers :)",
+      "revId": "6305b9c5394b7d76f3431afbdcdb3c2d1201bf55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
