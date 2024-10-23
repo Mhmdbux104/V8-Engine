@@ -16,6 +16,23 @@
       "message": "lgtm",
       "revId": "4449b415d05b331a56f49964023ecad69f164c21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3ad6f10_8278dccc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-10-23T10:58:48Z",
+      "side": 1,
+      "message": "Alex triggered a CI for this CL. I\u0027ll wait for it to finish before submitting.\n\nPatchset 1:\nhttps://ci.chromium.org/ui/p/v8/builders/try/v8_win_arm64_compile_dbg/b8733292517090712209/overview\nPatchset 4:\nhttps://ci.chromium.org/ui/p/v8/builders/try/v8_win_arm64_compile_dbg/b8733292488749028657",
+      "revId": "4449b415d05b331a56f49964023ecad69f164c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
