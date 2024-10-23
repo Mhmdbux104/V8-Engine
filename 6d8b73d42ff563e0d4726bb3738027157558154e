@@ -34,6 +34,24 @@
       "parentUuid": "cb02109b_b13ef093",
       "revId": "6d8b73d42ff563e0d4726bb3738027157558154e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e63e390_c05d0dd6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3242306
+      },
+      "writtenOn": "2024-10-23T16:24:31Z",
+      "side": 1,
+      "message": "Thanks,\n\nMy tests run with c++20 (both GCC and Clang), and the libv8 builds run with gnu++2a.\n\nThe GitHub runner uses Ubuntu 22.04, and GitHub claims clang 13.0.1, 14.0.0, and 15.0.7 are [installed there](https://github.com/actions/runner-images/blob/ubuntu22/20241015.1/images/ubuntu/Ubuntu2204-Readme.md). Likely Clang 15 is being used.\n\nI recently tried Ubuntu 24.04 (clang 18) and [tests passed](https://github.com/tommie/v8go/actions/runs/11357146039/job/31594027493) there, so you might be right this is about new Clang being more accepting. (GitHub tried replacing their `ubuntu-latest` runners with 24.04, but had to revert back to 22.04 for various reasons.)",
+      "parentUuid": "a3af7956_2202035a",
+      "revId": "6d8b73d42ff563e0d4726bb3738027157558154e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
