@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec6f578f_fb48573b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-23T13:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d94a14e_7b144321",
+      "range": {
+        "startLine": 7,
+        "startChar": 59,
+        "endLine": 7,
+        "endChar": 66
+      },
+      "revId": "62add6ec47921782f694af3628100597936f30bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1a77451_77debefa",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a67681f_75361785",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-23T13:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c1a77451_77debefa",
+      "range": {
+        "startLine": 14,
+        "startChar": 9,
+        "endLine": 14,
+        "endChar": 13
+      },
+      "revId": "62add6ec47921782f694af3628100597936f30bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91b7a35e_623d5f16",
@@ -60,6 +108,30 @@
       "writtenOn": "2024-10-22T18:38:43Z",
       "side": 1,
       "message": "Scavenger",
+      "range": {
+        "startLine": 18,
+        "startChar": 11,
+        "endLine": 18,
+        "endChar": 20
+      },
+      "revId": "62add6ec47921782f694af3628100597936f30bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5afefaa_94b86b2c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 14
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-23T13:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91b7a35e_623d5f16",
       "range": {
         "startLine": 18,
         "startChar": 11,
@@ -127,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a5ac639_ab8836fd",
+        "filename": "src/heap/objects-visiting-inl.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-23T13:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5b152769_99efceb7",
+      "range": {
+        "startLine": 92,
+        "startChar": 0,
+        "endLine": 102,
+        "endChar": 0
+      },
+      "revId": "62add6ec47921782f694af3628100597936f30bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5213ff8_1655838d",
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e907c242_68f1f829",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-23T13:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5213ff8_1655838d",
+      "range": {
+        "startLine": 29,
+        "startChar": 2,
+        "endLine": 29,
+        "endChar": 10
+      },
+      "revId": "62add6ec47921782f694af3628100597936f30bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "36137c38_b87e3cf4",
@@ -163,6 +283,30 @@
       "writtenOn": "2024-10-22T18:38:43Z",
       "side": 1,
       "message": "Why is this a `kConstant` and the others are getters?",
+      "range": {
+        "startLine": 226,
+        "startChar": 24,
+        "endLine": 226,
+        "endChar": 45
+      },
+      "revId": "62add6ec47921782f694af3628100597936f30bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28422f1a_8642c8dd",
+        "filename": "src/heap/objects-visiting.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-23T13:04:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36137c38_b87e3cf4",
       "range": {
         "startLine": 226,
         "startChar": 24,
