@@ -123,8 +123,6 @@ class ContextSidePropertyCell
     return static_cast<Property>(value);
   }
 
-  static inline bool IsNotConst(Tagged<Object> object);
-
   inline Property context_side_property() const;
 
   // [context_side_property_raw]: details of the context slot property.
