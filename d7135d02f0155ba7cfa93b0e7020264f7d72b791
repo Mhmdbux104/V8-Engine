@@ -16,6 +16,24 @@
       "message": "The failing Wasm-C-API tests are fixed by:\n\n```\ndiff --git a/src/wasm/wrappers.cc b/src/wasm/wrappers.cc\nindex 49b6330e304..cceed4c164c 100644\n--- a/src/wasm/wrappers.cc\n+++ b/src/wasm/wrappers.cc\n@@ -744,8 +744,8 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {\n       const TSCallDescriptor* ts_call_descriptor \u003d TSCallDescriptor::Create(\n           call_descriptor, compiler::CanThrow::kYes,\n           compiler::LazyDeoptOnThrow::kNo, __ graph_zone());\n-      OpIndex call_target \u003d __ RelocatableWasmBuiltinCallTarget(\n-          Builtin::kWasmRethrowExplicitContext);\n+      OpIndex call_target \u003d\n+          GetTargetForBuiltinCall(Builtin::kWasmRethrowExplicitContext);\n       V\u003cContext\u003e context \u003d\n           __ Load(incoming_params[0], LoadOp::Kind::TaggedBase(),\n                   MemoryRepresentation::TaggedPointer(),\n```",
       "revId": "d7135d02f0155ba7cfa93b0e7020264f7d72b791",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa3eaa43_04c640ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-23T10:02:38Z",
+      "side": 1,
+      "message": "Nice, thanks! I\u0027ll upload both fixes as one CL and then rebase this one on that. Let\u0027s see if this fixes all test failures.",
+      "parentUuid": "2b0c9c8a_ae257db2",
+      "revId": "d7135d02f0155ba7cfa93b0e7020264f7d72b791",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
