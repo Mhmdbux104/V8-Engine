@@ -80,6 +80,30 @@
       },
       "revId": "9fd01f745f81ebd53f47d36d59ab6a66b6bebaaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "318ee4e7_4fca0be6",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-10-23T13:39:35Z",
+      "side": 1,
+      "message": "I\u0027ve removed it now, and replaced it with a dcheck against wasm null. I think it\u0027s not possible for a wasm null to appear here because:\n- Rethrow does not take an explicit exnref param but a catch label immediate, so it can only rethrow a value that has been caught\n- We never throw a wasm null: `throw` creates a WA.Exception, `throw_ref` explicitly checks for wasm null as of this commit, and JS cannot access wasm null",
+      "parentUuid": "dc09a52e_6206a4e2",
+      "range": {
+        "startLine": 440,
+        "startChar": 2,
+        "endLine": 440,
+        "endChar": 57
+      },
+      "revId": "9fd01f745f81ebd53f47d36d59ab6a66b6bebaaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
