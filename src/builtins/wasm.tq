@@ -441,6 +441,11 @@ builtin WasmRethrow(exception: Object): JSAny {
   tail runtime::WasmReThrow(LoadContextFromFrame(), exception);
 }
 
+builtin WasmThrowRef(exception: Object): JSAny {
+  if (exception == kWasmNull) tail ThrowWasmTrapRethrowNull();
+  tail runtime::WasmReThrow(LoadContextFromFrame(), exception);
+}
+
 // We need this for frames that do not have the instance in the parameters.
 // Currently, this is CapiCallWrapper frames.
 builtin WasmRethrowExplicitContext(
