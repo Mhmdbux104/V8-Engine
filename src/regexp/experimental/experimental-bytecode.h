@@ -38,6 +38,11 @@
 //   contained in a non-empty closed interval [min, max] specified in the
 //   instruction payload.  Abort this thread if false, otherwise advance the
 //   input position by 1 and continue with the next instruction.
+// - RANGE_LIST: Check that the current character can be accepted by any of the
+//   next n CONSUME_RANGE instructions, where n is specified in the instruction
+//   payload. Abort this thread if none of these ranges match. Otherwise,
+//   advance the input position by 1 and continue with the next instruction
+//   after the n ranges.
 // - ACCEPT: Stop this thread and signify the end of a match at the current
 //   input position.
 // - FORK: If executed by a thread t, spawn a new thread t0 whose register
@@ -98,6 +103,7 @@ struct RegExpInstruction {
     ASSERTION,
     CLEAR_REGISTER,
     CONSUME_RANGE,
+    RANGE_LIST,
     FORK,
     JMP,
     SET_REGISTER_TO_CP,
@@ -148,6 +154,13 @@ struct RegExpInstruction {
     // This is encoded as the empty CONSUME_RANGE of characters 0xFFFF <= c <=
     // 0x0000.
     return ConsumeRange(0xFFFF, 0x0000);
+  }
+
+  static RegExpInstruction RangeList(int32_t nbranges) {
+    RegExpInstruction result;
+    result.opcode = RANGE_LIST;
+    result.payload.nbranges = nbranges;
+    return result;
   }
 
   static RegExpInstruction Fork(int32_t alt_index) {
@@ -259,6 +272,8 @@ struct RegExpInstruction {
   union {
     // Payload of CONSUME_RANGE:
     Uc16Range consume_range;
+    // Payload of RANGE_LIST
+    int32_t nbranges;
     // Payload of FORK, JMP and FILTER_CHILD, the next/forked program counter
     // (pc):
     int32_t pc;
