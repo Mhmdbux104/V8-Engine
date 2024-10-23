@@ -34,6 +34,24 @@
       "parentUuid": "b5ab0083_987f1433",
       "revId": "911b04da1a4349f4f79fad8f49c6c42369a40219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89d9e0ad_0ed085ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-23T12:08:57Z",
+      "side": 1,
+      "message": "Ah, no, actually PS1 and PS4 are correct. PS2 and PS3 contain unrelated changes. So PS4 is good to go.",
+      "parentUuid": "ffa452fa_95e98513",
+      "revId": "911b04da1a4349f4f79fad8f49c6c42369a40219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
