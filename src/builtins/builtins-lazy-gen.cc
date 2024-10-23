@@ -37,6 +37,8 @@ void LazyBuiltinsAssembler::GenerateTailCallToReturnedCode(
   GenerateTailCallToJSCode(code, function);
 }
 
+#ifndef V8_ENABLE_LEAPTIERING
+
 void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
     TNode<JSFunction> function, TNode<FeedbackVector> feedback_vector) {
   Label fallthrough(this), may_have_optimized_code(this),
@@ -58,21 +60,12 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
 
   BIND(&maybe_needs_logging);
   {
-#ifdef V8_ENABLE_LEAPTIERING
-    // In the leaptiering case, we don't tier up to optimized code through the
-    // feedback vector (but instead through the dispatch table), so we can only
-    // get here if kFlagsLogNextExecution is set.
-    CSA_DCHECK(this,
-               IsSetWord32(flags, FeedbackVector::kFlagsLogNextExecution));
-#else
     GotoIfNot(IsSetWord32(flags, FeedbackVector::kFlagsLogNextExecution),
               &may_have_optimized_code);
-#endif
     GenerateTailCallToReturnedCode(Runtime::kFunctionLogNextExecution,
                                    function);
   }
 
-#ifndef V8_ENABLE_LEAPTIERING
   BIND(&may_have_optimized_code);
   {
     Label heal_optimized_code_slot(this);
@@ -102,12 +95,13 @@ void LazyBuiltinsAssembler::MaybeTailCallOptimizedCodeSlot(
     BIND(&heal_optimized_code_slot);
     GenerateTailCallToReturnedCode(Runtime::kHealOptimizedCodeSlot, function);
   }
-#endif  // V8_ENABLE_LEAPTIERING
 
   // Fall-through if the optimized code cell is clear and the tiering state is
   // kNone.
   BIND(&fallthrough);
 }
+
+#endif  // V8_ENABLE_LEAPTIERING
 
 void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
   // First lookup code, maybe we don't need to compile!
@@ -144,8 +138,10 @@ void LazyBuiltinsAssembler::CompileLazy(TNode<JSFunction> function) {
   // If it isn't undefined or fixed array it must be a feedback vector.
   CSA_DCHECK(this, IsFeedbackVector(feedback_cell_value));
 
+#ifndef V8_ENABLE_LEAPTIERING
   // Is there a tiering state or optimized code in the feedback vector?
   MaybeTailCallOptimizedCodeSlot(function, CAST(feedback_cell_value));
+#endif  // !V8_ENABLE_LEAPTIERING
   Goto(&maybe_use_sfi_code);
 
   // At this point we have a candidate InstructionStream object. It's *not* a
@@ -204,6 +200,35 @@ TF_BUILTIN(CompileLazyDeoptimizedCode, LazyBuiltinsAssembler) {
 #endif  // V8_ENABLE_LEAPTIERING
   GenerateTailCallToJSCode(code, function);
 }
+
+#ifdef V8_ENABLE_LEAPTIERING
+
+TF_BUILTIN(FunctionLogNextExecution, LazyBuiltinsAssembler) {
+  auto function = Parameter<JSFunction>(Descriptor::kTarget);
+  GenerateTailCallToReturnedCode(Runtime::kFunctionLogNextExecution, function);
+}
+
+TF_BUILTIN(StartMaglevCompileJob, LazyBuiltinsAssembler) {
+  auto function = Parameter<JSFunction>(Descriptor::kTarget);
+  GenerateTailCallToReturnedCode(Runtime::kStartMaglevCompileJob, function);
+}
+
+TF_BUILTIN(StartTurbofanCompileJob, LazyBuiltinsAssembler) {
+  auto function = Parameter<JSFunction>(Descriptor::kTarget);
+  GenerateTailCallToReturnedCode(Runtime::kStartTurbofanCompileJob, function);
+}
+
+TF_BUILTIN(CompileMaglevEager, LazyBuiltinsAssembler) {
+  auto function = Parameter<JSFunction>(Descriptor::kTarget);
+  GenerateTailCallToReturnedCode(Runtime::kCompileMaglevEager, function);
+}
+
+TF_BUILTIN(CompileTurbofanEager, LazyBuiltinsAssembler) {
+  auto function = Parameter<JSFunction>(Descriptor::kTarget);
+  GenerateTailCallToReturnedCode(Runtime::kCompileTurbofanEager, function);
+}
+
+#endif  // !V8_ENABLE_LEAPTIERING
 
 #include "src/codegen/undef-code-stub-assembler-macros.inc"
 
