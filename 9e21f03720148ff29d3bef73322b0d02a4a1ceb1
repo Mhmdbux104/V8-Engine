@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "dc82caf3_d6bf5d05",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-23T09:19:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0246bdeb_1d67ceff",
+      "range": {
+        "startLine": 336,
+        "startChar": 30,
+        "endLine": 336,
+        "endChar": 36
+      },
+      "revId": "9e21f03720148ff29d3bef73322b0d02a4a1ceb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "3c965d87_260ddace",
         "filename": "src/logging/log.cc",
         "patchSetId": 3
