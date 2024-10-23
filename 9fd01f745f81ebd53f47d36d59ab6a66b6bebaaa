@@ -104,6 +104,30 @@
       },
       "revId": "9fd01f745f81ebd53f47d36d59ab6a66b6bebaaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d01428f0_f3ffc6ea",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 440,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-23T14:04:38Z",
+      "side": 1,
+      "message": "Ack, sounds good.",
+      "parentUuid": "318ee4e7_4fca0be6",
+      "range": {
+        "startLine": 440,
+        "startChar": 2,
+        "endLine": 440,
+        "endChar": 57
+      },
+      "revId": "9fd01f745f81ebd53f47d36d59ab6a66b6bebaaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
