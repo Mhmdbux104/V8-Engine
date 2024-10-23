@@ -246,27 +246,46 @@ class TestCase(object):
               "tools/testrunner/local/variants.py expected a flag " +
               "contradiction error with " + incompatible_flag + ".")
 
+    def remove_flags_after(flags, flag):
+      try:
+        pos = flags.index(normalize_flag(flag))
+      except:
+        pass
+      else:
+        flags = flags[0:pos + 1]
+      return flags
+
+    # Flags can be ignored with respect to contradictions by passing
+    # --fuzzing or --no-abort-on-contradictory-flags, which ignores all
+    # following flags; or by passing --allow-overwriting-for-next-flag,
+    # which ignores just the next flag. Remove these flags from the list.
+    # See Flag::ShouldCheckFlagContradictions.
+    def remove_ignored_flags(flags):
+      flags = remove_flags_after(flags, "--fuzzing")
+      flags = remove_flags_after(flags, "--no-abort-on-contradictory-flags")
+      flag_aofnf = normalize_flag("--allow-overwriting-for-next-flag")
+      while flag_aofnf in flags:
+        pos = flags.index(flag_aofnf)
+        flags.pop(pos)
+        flags.pop(pos)
+      return flags
+
     if not self._checked_flag_contradictions:
       self._checked_flag_contradictions = True
 
-      file_specific_flags = normalize_flags(self._get_source_flags() +
-                                            self._get_suite_flags() +
-                                            self._get_statusfile_flags())
-      extra_flags = normalize_flags(self._get_extra_flags())
+      test_flags = remove_ignored_flags(normalize_flags(self.get_flags()))
 
       # Contradiction: flags contains both a flag --foo and its negation
       # --no-foo.
       if self.variant in ALL_VARIANT_FLAGS:
         for flags in ALL_VARIANT_FLAGS[self.variant]:
-          all_flags = (file_specific_flags + extra_flags
-                       + normalize_flags(flags))
+          all_flags = (test_flags + normalize_flags(flags))
           check_flags(negate_flags(all_flags), all_flags, "Flag negations")
 
       # Contradiction: flags specified through the "Flags:" annotation are
       # incompatible with the variant.
       if self.variant in INCOMPATIBLE_FLAGS_PER_VARIANT:
-        check_flags(INCOMPATIBLE_FLAGS_PER_VARIANT[self.variant],
-                    file_specific_flags,
+        check_flags(INCOMPATIBLE_FLAGS_PER_VARIANT[self.variant], test_flags,
                     "INCOMPATIBLE_FLAGS_PER_VARIANT[\"" + self.variant + "\"]")
 
       # Contradiction: flags specified through the "Flags:" annotation are
@@ -276,20 +295,20 @@ class TestCase(object):
           # `variable` is negated, apply the rule if the build variable is NOT set.
           if not self.suite.statusfile.variables[variable[1:]]:
             check_flags(
-                incompatible_flags, file_specific_flags,
+                incompatible_flags, test_flags,
                 "INCOMPATIBLE_FLAGS_PER_BUILD_VARIABLE[\"" + variable + "\"]")
         else:
           if self.suite.statusfile.variables[variable]:
             check_flags(
-                incompatible_flags, file_specific_flags,
+                incompatible_flags, test_flags,
                 "INCOMPATIBLE_FLAGS_PER_BUILD_VARIABLE[\"" + variable + "\"]")
 
       # Contradiction: flags passed through --extra-flags are incompatible.
       for extra_flag, incompatible_flags in INCOMPATIBLE_FLAGS_PER_EXTRA_FLAG.items():
-        flag = find_flag(extra_flag, extra_flags)
+        flag = find_flag(extra_flag, test_flags)
         if not flag:
           continue
-        check_flags(incompatible_flags, file_specific_flags,
+        check_flags(incompatible_flags, test_flags,
                     "INCOMPATIBLE_FLAGS_PER_EXTRA_FLAG[\"" + extra_flag + "\"]",
                     flag)
     return self._expected_outcomes
