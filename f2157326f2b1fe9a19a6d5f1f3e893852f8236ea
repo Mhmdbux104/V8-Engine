@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8deb9b86_1ed57318",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-10-23T10:05:15Z",
+      "side": 1,
+      "message": "PTAL at the fix in PS2: the new test had to be disabled with single_generation builds, and the old test can be re-enabled since it does not use the incompatible %SimulateNewspaceFull runtime call anymore.",
+      "revId": "f2157326f2b1fe9a19a6d5f1f3e893852f8236ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
