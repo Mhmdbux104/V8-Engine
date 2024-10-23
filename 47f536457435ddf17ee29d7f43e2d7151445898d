@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9352dc63_50302fa3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-23T10:50:52Z",
+      "side": 1,
+      "message": "PTAL.\n\nReviewers\u0027 guidance: I recommend starting with `src/wasm/wasm-objects*\u0027 to see the new infrastructure.",
+      "revId": "47f536457435ddf17ee29d7f43e2d7151445898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a0ac36c_fbef62c3",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1321,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-23T10:50:52Z",
+      "side": 1,
+      "message": "This annotation has the concrete benefit of making VSCode show the result value in its hover info at call sites of this function. I found that helpful for debugging the rest of this CL.",
+      "range": {
+        "startLine": 1321,
+        "startChar": 9,
+        "endLine": 1321,
+        "endChar": 18
+      },
+      "revId": "47f536457435ddf17ee29d7f43e2d7151445898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94af3679_98eb87db",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-23T10:50:52Z",
+      "side": 1,
+      "message": "This addition fixes the newly added test. (It was broken before this CL.)",
+      "range": {
+        "startLine": 643,
+        "startChar": 4,
+        "endLine": 644,
+        "endChar": 51
+      },
+      "revId": "47f536457435ddf17ee29d7f43e2d7151445898d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c020e1c_869187bc",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 736,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-23T10:50:52Z",
+      "side": 0,
+      "message": "This is still needed; it\u0027s pulled up to line 629.",
+      "range": {
+        "startLine": 736,
+        "startChar": 2,
+        "endLine": 736,
+        "endChar": 40
+      },
+      "revId": "7398fac0f6d8d4853c839282b9fe8d73ad76d12c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b05e8b27_93c46bfb",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2784,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-23T10:50:52Z",
+      "side": 0,
+      "message": "This check had two issues: (1) it ignored any wrappers we already have in the cache, which is needlessly inefficient; (2) it used the `kDefaultImportCallKind`, which is incorrect when `!IsJSFunction(*callable)`.\nIssue (1) is fixed by dropping this early check in favor of its later repetition (line 2808 in the old code below) after checking the cache first (line 2807 in the new code). Issue (2) is fixed by line 2801 in the new code.",
+      "range": {
+        "startLine": 2784,
+        "startChar": 13,
+        "endLine": 2784,
+        "endChar": 68
+      },
+      "revId": "7398fac0f6d8d4853c839282b9fe8d73ad76d12c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
