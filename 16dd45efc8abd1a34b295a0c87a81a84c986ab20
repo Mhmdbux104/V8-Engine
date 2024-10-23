@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "75946677_967683e0",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-10-23T23:18:38Z",
+      "side": 1,
+      "message": "Ah, I got it now. Thanks for explanation.",
+      "parentUuid": "103528e3_6f05e1b9",
+      "revId": "16dd45efc8abd1a34b295a0c87a81a84c986ab20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab10c33f_8adca35c",
