@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ea2a48d_ba29bfc4",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5901,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-10-23T00:00:41Z",
+      "side": 0,
+      "message": "Out of curiosity, we had also chatted about that the rehashing algorithm itself is kind of silly. Is fixing that left as follow-up work?",
+      "revId": "f794a1777c8624e625dd992527b133fd0cd6f1d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
