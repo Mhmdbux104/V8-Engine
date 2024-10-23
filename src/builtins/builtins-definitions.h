@@ -6,6 +6,7 @@
 #define V8_BUILTINS_BUILTINS_DEFINITIONS_H_
 
 #include "builtins-generated/bytecodes-builtins-list.h"
+#include "src/common/globals.h"
 
 // include generated header
 #include "torque-generated/builtin-definitions.h"
@@ -67,6 +68,22 @@ namespace internal {
   /* size unmodified to avoid unexpected performance implications. */       \
   /* It should be removed. */                                               \
   CPP(DummyBuiltin, kDontAdaptArgumentsSentinel)
+
+#if V8_ENABLE_LEAPTIERING
+
+#define BUILTIN_LIST_BASE_TIERING(TFC)        \
+  /* Tiering related */                       \
+  TFC(FunctionLogNextExecution, JSTrampoline) \
+  TFC(StartMaglevCompileJob, JSTrampoline)    \
+  TFC(StartTurbofanCompileJob, JSTrampoline)  \
+  TFC(CompileMaglevEager, JSTrampoline)       \
+  TFC(CompileTurbofanEager, JSTrampoline)
+
+#else
+
+#define BUILTIN_LIST_BASE_TIERING(TFC)
+
+#endif
 
 #define BUILTIN_LIST_BASE_TIER1(CPP, TSJ, TFJ, TSC, TFC, TFS, TFH, ASM)        \
   /* GC write barriers */                                                      \
@@ -246,6 +263,8 @@ namespace internal {
   TFC(CompileLazyDeoptimizedCode, JSTrampoline)                                \
   TFC(InstantiateAsmJs, JSTrampoline)                                          \
   ASM(NotifyDeoptimized, Void)                                                 \
+                                                                               \
+  BUILTIN_LIST_BASE_TIERING(TFC)                                               \
                                                                                \
   /* Trampolines called when returning from a deoptimization that expects   */ \
   /* to continue in a JavaScript builtin to finish the functionality of a   */ \
