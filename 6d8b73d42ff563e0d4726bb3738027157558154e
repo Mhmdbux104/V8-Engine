@@ -52,6 +52,24 @@
       "parentUuid": "a3af7956_2202035a",
       "revId": "6d8b73d42ff563e0d4726bb3738027157558154e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e158e92c_c1bd08c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-10-23T16:44:58Z",
+      "side": 1,
+      "message": "Thanks for clarifying. I\u0027ll update the description of the CL I just sent.\n\nI can\u0027t find if V8 documents a minimum supported Clang version. :(",
+      "parentUuid": "0e63e390_c05d0dd6",
+      "revId": "6d8b73d42ff563e0d4726bb3738027157558154e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
