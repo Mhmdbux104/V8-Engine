@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "855f1aa3_4aaef049",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-23T07:30:13Z",
+      "side": 1,
+      "message": "ptal, I think this is neutral on S3 but fixes a few things.\n\nI want to experiment with concurrently freeing LO objects directly if there\u0027s no finalizer involved.",
+      "revId": "345012de88559ff0afb852c307e79752536cee37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
