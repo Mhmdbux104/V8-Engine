@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "207ac15b_d3bbf04b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-23T10:40:17Z",
+      "side": 1,
+      "message": "This didn\u0027t work for me locally, are you planning to update the CL?",
+      "revId": "118aee2109943eaefc3580af1e141f08aac4cd88",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
