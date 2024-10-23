@@ -215,6 +215,16 @@ struct ImmediateInitializer<Tagged<Smi>> {
 };
 
 template <>
+struct ImmediateInitializer<Tagged<ZeroSmi>> {
+  static inline RelocInfo::Mode rmode_for(Tagged<ZeroSmi> t) {
+    return RelocInfo::NO_INFO;
+  }
+  static inline int64_t immediate_for(Tagged<ZeroSmi> t) {
+    return static_cast<int64_t>(t.ptr());
+  }
+};
+
+template <>
 struct ImmediateInitializer<ExternalReference> {
   static inline RelocInfo::Mode rmode_for(ExternalReference t) {
     return RelocInfo::EXTERNAL_REFERENCE;

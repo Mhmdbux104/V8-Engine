@@ -24,6 +24,7 @@ class TrustedObjectLayout;
 class Object;
 class TaggedIndex;
 class Smi;
+class ZeroSmi;
 
 // Tagged<T> represents an uncompressed V8 tagged pointer.
 //
@@ -87,6 +88,9 @@ template <typename T>
 struct is_maybe_weak : public std::false_type {};
 template <typename T>
 struct is_maybe_weak<MaybeWeak<T>> : public std::true_type {};
+template <typename... T>
+struct is_maybe_weak<Union<T...>>
+    : public std::disjunction<is_maybe_weak<T>...> {};
 template <typename T>
 static constexpr bool is_maybe_weak_v = is_maybe_weak<T>::value;
 
@@ -166,6 +170,10 @@ template <>
 struct is_simple_subtype<Object, Object> : public std::true_type {};
 template <>
 struct is_simple_subtype<Smi, Object> : public std::true_type {};
+template <>
+struct is_simple_subtype<ZeroSmi, Object> : public std::true_type {};
+template <>
+struct is_simple_subtype<ZeroSmi, Smi> : public std::true_type {};
 template <>
 struct is_simple_subtype<TaggedIndex, Object> : public std::true_type {};
 template <>
@@ -331,8 +339,8 @@ template <typename... T>
 struct BaseForTagged<Union<T...>> {
   template <typename U>
   using is_non_heap_object =
-      std::disjunction<std::is_same<U, Smi>, std::is_same<U, Object>,
-                       std::is_same<U, TaggedIndex>,
+      std::disjunction<detail::is_simple_subtype<U, Smi>,
+                       std::is_same<U, Object>, std::is_same<U, TaggedIndex>,
                        std::is_same<U, FieldType>>;
 
   using type = std::conditional_t<
@@ -397,6 +405,20 @@ class Tagged<Smi> : public StrongTaggedBase {
     return Internals::SmiValue(ptr());
   }
 };
+
+template <>
+class Tagged<ZeroSmi> : public Tagged<Smi> {
+ public:
+  V8_INLINE constexpr Tagged() = default;
+
+  // No implicit conversions from other tagged pointers.
+
+  V8_INLINE constexpr int32_t value() const {
+    DCHECK_EQ(Internals::SmiValue(ptr()), 0);
+    return 0;
+  }
+};
+static_assert(Internals::SmiValue(Tagged<ZeroSmi>{}.ptr()) == 0);
 
 // Specialization for TaggedIndex disallowing any implicit creation or access
 // via ->, but offering instead a cast from Object and an intptr_t value()
