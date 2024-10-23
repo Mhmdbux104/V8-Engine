@@ -65,7 +65,10 @@ if (v8_snapshot_toolchain == "") {
     # therefore snapshots will need to be built using native mksnapshot
     # in combination with qemu
     v8_snapshot_toolchain = current_toolchain
-  } else if (host_cpu == current_cpu) {
+  } else if (host_cpu == current_cpu ||
+             (host_os == "mac" && host_cpu == "arm64" &&
+              current_cpu == "arm")) {
+    # Cross-build to ARM on a mac/arm64 host.
     # Cross-build from same ISA on one OS to another. For example:
     # * targeting win/x64 on a linux/x64 host
     # * targeting win/arm64 on a mac/arm64 host
