@@ -834,7 +834,27 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   Handle<JSDecoratorAccessObject> NewJSDecoratorAccessObject(
       DirectHandle<Name> name);
 
+  Handle<JSDecoratorMethodOrGetterAccessObject>
+  NewJSDecoratorPublicMethodAccessObject(DirectHandle<Name> name);
+
+  Handle<JSDecoratorSetterAccessObject> NewJSDecoratorPublicSetterAccessObject(
+      DirectHandle<Name> name);
+
+  Handle<JSDecoratorMethodOrGetterAccessObject>
+  NewJSDecoratorPrivateMethodAccessObject(Handle<Object> brand_or_receiver,
+                                          Handle<Object> method);
+
+  Handle<JSDecoratorMethodOrGetterAccessObject>
+  NewJSDecoratorPrivateGetterAccessObject(Handle<Object> brand_or_receiver,
+                                          Handle<Object> method);
+
+  Handle<JSDecoratorSetterAccessObject> NewJSDecoratorPrivateSetterAccessObject(
+      Handle<Object> brand_or_receiver, Handle<Object> setter);
+
   Handle<JSFunction> NewDecoratorAddInitializerFunction(
+      Isolate* isolate, DirectHandle<ArrayList> extra_class_initializers);
+
+  Handle<JSFunction> NewDecoratorRunExtraInitializersFunction(
       Isolate* isolate, DirectHandle<ArrayList> extra_class_initializers);
 
   Handle<JSClassDecoratorContextObject> NewJSClassDecoratorContextObject(
@@ -842,8 +862,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 
   Handle<JSClassElementDecoratorContextObject>
   NewJSClassElementDecoratorContextObject(
-      DirectHandle<String> kind,
-      Handle<JSDecoratorAccessObject> decorator_access_object,
+      DirectHandle<String> kind, Handle<JSObject> decorator_access_object,
       DirectHandle<Boolean> is_static, DirectHandle<Boolean> is_private,
       DirectHandle<String> name, Handle<JSFunction> add_initializer_function);
 
