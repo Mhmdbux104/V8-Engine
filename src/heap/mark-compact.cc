@@ -1531,8 +1531,8 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
       DCHECK_CODEOBJECT_SIZE(size);
       {
         WritableJitAllocation writable_allocation =
-            ThreadIsolation::RegisterInstructionStreamAllocation(dst_addr, size,
-                                                                 true);
+            ThreadIsolation::RegisterInstructionStreamAllocation(dst_addr,
+                                                                 size);
         DCHECK_GT(size, InstructionStream::kHeaderSize);
         writable_allocation.CopyData(0, reinterpret_cast<uint8_t*>(src_addr),
                                      InstructionStream::kHeaderSize);
