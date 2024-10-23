@@ -19,6 +19,7 @@
 #include "cppgc/source-location.h"
 #include "cppgc/trace-trait.h"
 #include "cppgc/type-traits.h"
+#include "v8-memory-span.h"  // NOLINT(build/include_directory)
 
 namespace cppgc {
 
@@ -34,6 +35,8 @@ class VisitorBase;
 class VisitorFactory;
 }  // namespace internal
 
+template <typename T>
+using MemorySpan = v8::MemorySpan<T>;
 using WeakCallback = void (*)(const LivenessBroker&, const void*);
 
 /**
@@ -117,6 +120,7 @@ class V8_EXPORT Visitor {
 #endif  // defined(CPPGC_POINTER_COMPRESSION)
 
   template <typename T>
+  V8_DEPRECATED("Use span version.")
   void TraceMultiple(const subtle::UncompressedMember<T>* start, size_t len) {
     static_assert(sizeof(T), "Pointee type must be fully defined.");
     static_assert(internal::IsGarbageCollectedOrMixinType<T>::value,
@@ -125,9 +129,22 @@ class V8_EXPORT Visitor {
                                     &TraceTrait<T>::GetTraceDescriptor);
   }
 
+  template <typename T>
+  void TraceMultiple(MemorySpan<const subtle::UncompressedMember<T>> members) {
+    static_assert(sizeof(T), "Pointee type must be fully defined.");
+    static_assert(internal::IsGarbageCollectedOrMixinType<T>::value,
+                  "T must be GarbageCollected or GarbageCollectedMixin type");
+    if (members.size() == 0) {
+      return;
+    }
+    VisitMultipleUncompressedMember(members.data(), members.size(),
+                                    &TraceTrait<T>::GetTraceDescriptor);
+  }
+
   template <typename T,
             std::enable_if_t<!std::is_same_v<
                 Member<T>, subtle::UncompressedMember<T>>>* = nullptr>
+  V8_DEPRECATED("Use span version.")
   void TraceMultiple(const Member<T>* start, size_t len) {
     static_assert(sizeof(T), "Pointee type must be fully defined.");
     static_assert(internal::IsGarbageCollectedOrMixinType<T>::value,
@@ -136,6 +153,24 @@ class V8_EXPORT Visitor {
     static_assert(std::is_same_v<Member<T>, subtle::CompressedMember<T>>,
                   "Member and CompressedMember must be the same.");
     VisitMultipleCompressedMember(start, len,
+                                  &TraceTrait<T>::GetTraceDescriptor);
+#endif  // defined(CPPGC_POINTER_COMPRESSION)
+  }
+
+  template <typename T,
+            std::enable_if_t<!std::is_same_v<
+                Member<T>, subtle::UncompressedMember<T>>>* = nullptr>
+  void TraceMultiple(MemorySpan<const Member<T>> members) {
+    static_assert(sizeof(T), "Pointee type must be fully defined.");
+    static_assert(internal::IsGarbageCollectedOrMixinType<T>::value,
+                  "T must be GarbageCollected or GarbageCollectedMixin type");
+#if defined(CPPGC_POINTER_COMPRESSION)
+    static_assert(std::is_same_v<Member<T>, subtle::CompressedMember<T>>,
+                  "Member and CompressedMember must be the same.");
+    if (members.size() == 0) {
+      return;
+    }
+    VisitMultipleCompressedMember(members.data(), members.size(),
                                   &TraceTrait<T>::GetTraceDescriptor);
 #endif  // defined(CPPGC_POINTER_COMPRESSION)
   }
@@ -159,6 +194,7 @@ class V8_EXPORT Visitor {
   }
 
   template <typename T>
+  V8_DEPRECATED("Use span version.")
   void TraceMultiple(const T* start, size_t len) {
 #if V8_ENABLE_CHECKS
     // This object is embedded in potentially multiple nested objects. The
@@ -168,6 +204,30 @@ class V8_EXPORT Visitor {
     CheckObjectNotInConstruction(start);
 #endif  // V8_ENABLE_CHECKS
     for (size_t i = 0; i < len; ++i) {
+      const T* object = &start[i];
+      if constexpr (std::is_polymorphic_v<T>) {
+        // The object's vtable may be uninitialized in which case the object is
+        // not traced.
+        if (*reinterpret_cast<const uintptr_t*>(object) == 0) continue;
+      }
+      TraceTrait<T>::Trace(this, object);
+    }
+  }
+
+  template <typename T>
+  void TraceMultiple(MemorySpan<const T> fields) {
+    if (fields.size() == 0) {
+      return;
+    }
+    const T* start = fields.data();
+#if V8_ENABLE_CHECKS
+    // This object is embedded in potentially multiple nested objects. The
+    // outermost object must not be in construction as such objects are (a) not
+    // processed immediately, and (b) only processed conservatively if not
+    // otherwise possible.
+    CheckObjectNotInConstruction(start);
+#endif  // V8_ENABLE_CHECKS
+    for (size_t i = 0; i < fields.size(); ++i) {
       const T* object = &start[i];
       if constexpr (std::is_polymorphic_v<T>) {
         // The object's vtable may be uninitialized in which case the object is
@@ -370,8 +430,9 @@ class V8_EXPORT Visitor {
     for (; it < end; it += internal::kSizeOfUncompressedMember) {
       const auto* current = reinterpret_cast<const internal::RawPointer*>(it);
       const void* object = current->LoadAtomic();
-      if (!object) continue;
-
+      if (!object) {
+        continue;
+      }
       Visit(object, get_trace_descriptor(object));
     }
   }
@@ -387,8 +448,9 @@ class V8_EXPORT Visitor {
       const auto* current =
           reinterpret_cast<const internal::CompressedPointer*>(it);
       const void* object = current->LoadAtomic();
-      if (!object) continue;
-
+      if (!object) {
+        continue;
+      }
       Visit(object, get_trace_descriptor(object));
     }
   }
