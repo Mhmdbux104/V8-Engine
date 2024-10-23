@@ -2743,7 +2743,10 @@ class ClassLiteral final : public Expression {
   Expression* extends() const { return extends_; }
   FunctionLiteral* constructor() const { return constructor_; }
   ZonePtrList<Property>* public_members() const { return public_members_; }
-  ZonePtrList<Property>* private_members() const { return private_members_; }
+  ZonePtrList<Property>* private_fields() const { return private_fields_; }
+  ZonePtrList<Property>* private_non_field_members() const {
+    return private_non_field_members_;
+  }
   int start_position() const { return position(); }
   int end_position() const { return end_position_; }
   bool has_static_computed_names() const {
@@ -2792,7 +2795,8 @@ class ClassLiteral final : public Expression {
   ClassLiteral(ClassScope* scope, Expression* extends,
                FunctionLiteral* constructor,
                ZonePtrList<Property>* public_members,
-               ZonePtrList<Property>* private_members,
+               ZonePtrList<Property>* private_fields,
+               ZonePtrList<Property>* private_non_field_members,
                FunctionLiteral* static_initializer,
                FunctionLiteral* instance_members_initializer_function,
                ZonePtrList<Expression>* decorator_list, int start_position,
@@ -2805,7 +2809,8 @@ class ClassLiteral final : public Expression {
         extends_(extends),
         constructor_(constructor),
         public_members_(public_members),
-        private_members_(private_members),
+        private_fields_(private_fields),
+        private_non_field_members_(private_non_field_members),
         static_initializer_(static_initializer),
         instance_members_initializer_function_(
             instance_members_initializer_function),
@@ -2821,7 +2826,8 @@ class ClassLiteral final : public Expression {
   Expression* extends_;
   FunctionLiteral* constructor_;
   ZonePtrList<Property>* public_members_;
-  ZonePtrList<Property>* private_members_;
+  ZonePtrList<Property>* private_fields_;
+  ZonePtrList<Property>* private_non_field_members_;
   FunctionLiteral* static_initializer_;
   FunctionLiteral* instance_members_initializer_function_;
   ZonePtrList<Expression>* decorator_list_;
@@ -3594,17 +3600,19 @@ class AstNodeFactory final {
   ClassLiteral* NewClassLiteral(
       ClassScope* scope, Expression* extends, FunctionLiteral* constructor,
       ZonePtrList<ClassLiteral::Property>* public_members,
-      ZonePtrList<ClassLiteral::Property>* private_members,
+      ZonePtrList<ClassLiteral::Property>* private_fields,
+      ZonePtrList<ClassLiteral::Property>* private_non_field_members,
       FunctionLiteral* static_initializer,
       FunctionLiteral* instance_members_initializer_function,
       ZonePtrList<Expression>* decorator_list, int start_position,
       int end_position, bool has_static_computed_names, bool is_anonymous,
       Variable* home_object, Variable* static_home_object) {
     return zone_->New<ClassLiteral>(
-        scope, extends, constructor, public_members, private_members,
-        static_initializer, instance_members_initializer_function,
-        decorator_list, start_position, end_position, has_static_computed_names,
-        is_anonymous, home_object, static_home_object);
+        scope, extends, constructor, public_members, private_fields,
+        private_non_field_members, static_initializer,
+        instance_members_initializer_function, decorator_list, start_position,
+        end_position, has_static_computed_names, is_anonymous, home_object,
+        static_home_object);
   }
 
   NativeFunctionLiteral* NewNativeFunctionLiteral(const AstRawString* name,

@@ -52,19 +52,20 @@ void AstFunctionLiteralIdReindexer::VisitClassLiteral(ClassLiteral* expr) {
   if (expr->instance_members_initializer_function() != nullptr) {
     Visit(expr->instance_members_initializer_function());
   }
-  ZonePtrList<ClassLiteral::Property>* private_members =
-      expr->private_members();
-  for (int i = 0; i < private_members->length(); ++i) {
-    ClassLiteralProperty* prop = private_members->at(i);
+  ZonePtrList<ClassLiteral::Property>* private_fields = expr->private_fields();
+  for (int i = 0; i < private_fields->length(); ++i) {
+    ClassLiteralProperty* prop = private_fields->at(i);
 
     // Private fields have their key and value present in
     // instance_members_initializer_function, so they will
     // already have been visited.
-    if (prop->kind() == ClassLiteralProperty::Kind::FIELD) {
-      CheckVisited(prop->value());
-    } else {
-      Visit(prop->value());
-    }
+    CheckVisited(prop->value());
+  }
+  ZonePtrList<ClassLiteral::Property>* private_non_field_members =
+      expr->private_non_field_members();
+  for (int i = 0; i < private_non_field_members->length(); ++i) {
+    ClassLiteralProperty* prop = private_non_field_members->at(i);
+    Visit(prop->value());
   }
   ZonePtrList<ClassLiteral::Property>* props = expr->public_members();
   for (int i = 0; i < props->length(); ++i) {

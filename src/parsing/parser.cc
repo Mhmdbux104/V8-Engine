@@ -3234,7 +3234,11 @@ void Parser::DeclarePrivateClassMember(ClassScope* scope,
       kind == ClassLiteralProperty::Kind::AUTO_ACCESSOR) {
     AddInstanceFieldOrStaticElement(property, class_info, is_static);
   }
-  class_info->private_members->Add(property, zone());
+  if (kind == ClassLiteralProperty::Kind::FIELD) {
+    class_info->private_fields->Add(property, zone());
+  } else {
+    class_info->private_non_field_members->Add(property, zone());
+  }
 
   VariableProxy* proxy;
   if (scope->is_reparsed()) {
@@ -3369,10 +3373,10 @@ Expression* Parser::RewriteClassLiteral(ClassScope* block_scope,
   }
   ClassLiteral* class_literal = factory()->NewClassLiteral(
       block_scope, class_info->extends, class_info->constructor,
-      class_info->public_members, class_info->private_members,
-      static_initializer, instance_members_initializer_function,
-      class_info->decorator_list, pos, end_pos,
-      class_info->has_static_computed_names, class_info->is_anonymous,
+      class_info->public_members, class_info->private_fields,
+      class_info->private_non_field_members, static_initializer,
+      instance_members_initializer_function, class_info->decorator_list, pos,
+      end_pos, class_info->has_static_computed_names, class_info->is_anonymous,
       class_info->home_object_variable,
       class_info->static_home_object_variable);
 

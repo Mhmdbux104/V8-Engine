@@ -230,8 +230,11 @@ void CallPrinter::VisitClassLiteral(ClassLiteral* node) {
   for (int i = 0; i < node->public_members()->length(); i++) {
     Find(node->public_members()->at(i)->value());
   }
-  for (int i = 0; i < node->private_members()->length(); i++) {
-    Find(node->private_members()->at(i)->value());
+  for (int i = 0; i < node->private_fields()->length(); i++) {
+    Find(node->private_fields()->at(i)->value());
+  }
+  for (int i = 0; i < node->private_non_field_members()->length(); i++) {
+    Find(node->private_non_field_members()->at(i)->value());
   }
 }
 
@@ -1126,7 +1129,8 @@ void AstPrinter::VisitClassLiteral(ClassLiteral* node) {
     PrintIndentedVisit("INSTANCE MEMBERS INITIALIZER",
                        node->instance_members_initializer_function());
   }
-  PrintClassProperties(node->private_members());
+  PrintClassProperties(node->private_fields());
+  PrintClassProperties(node->private_non_field_members());
   PrintClassProperties(node->public_members());
 }
 
