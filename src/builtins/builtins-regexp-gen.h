@@ -51,10 +51,24 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
                          TVariable<RawPtrT>* var_string_start,
                          TVariable<RawPtrT>* var_string_end);
 
+  TNode<RawPtrT> RegExpStackClaimInt32Slots(TNode<Smi> count);
+  void RegExpStackDropInt32Slots(TNode<Smi> count);
+
+  TNode<RegExpMatchInfo> InitializeMatchInfoFromRegisters(
+      TNode<Context> context, TNode<RegExpMatchInfo> match_info,
+      TNode<Smi> register_count, TNode<String> subject,
+      TNode<RawPtrT> result_offsets_vector, TNode<IntPtrT> match_offset);
+
   // Low level logic around the actual call into pattern matching code.
   TNode<HeapObject> RegExpExecInternal(
       TNode<Context> context, TNode<JSRegExp> regexp, TNode<String> string,
       TNode<Number> last_index, TNode<RegExpMatchInfo> match_info,
+      RegExp::ExecQuirks exec_quirks = RegExp::ExecQuirks::kNone);
+  // Returns the number of matches. Callers must handle the RegExpMatchInfo.
+  TNode<UintPtrT> RegExpExecInternal2(
+      TNode<Context> context, TNode<JSRegExp> regexp, TNode<String> string,
+      TNode<Number> last_index, TNode<RawPtrT> result_offsets_vector,
+      TNode<Int32T> result_offsets_vector_length,
       RegExp::ExecQuirks exec_quirks = RegExp::ExecQuirks::kNone);
 
   TNode<JSRegExpResult> ConstructNewResultFromMatchInfo(
@@ -168,6 +182,25 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
                                           TNode<JSRegExp> regexp,
                                           const TNode<String> string,
                                           const TNode<Smi> limit);
+
+  using OncePerBatchFunction = std::function<void(TNode<IntPtrT>)>;
+  using OncePerMatchFunction =
+      std::function<void(TNode<RawPtrT>, TNode<Int32T>, TNode<Int32T>)>;
+  TNode<IntPtrT> RegExpExecInternal_Batched(
+      TNode<Context> context, TNode<JSRegExp> regexp, TNode<String> subject,
+      TNode<RegExpData> data, const VariableList& merge_vars,
+      OncePerBatchFunction once_per_batch, OncePerMatchFunction once_per_match);
+  TNode<HeapObject> RegExpMatchGlobalIrregexp(TNode<Context> context,
+                                              TNode<JSRegExp> regexp,
+                                              TNode<String> subject,
+                                              TNode<RegExpData> data);
+  TNode<String> AppendStringSlice(TNode<Context> context,
+                                  TNode<String> to_string,
+                                  TNode<String> from_string,
+                                  TNode<Smi> slice_start, TNode<Smi> slice_end);
+  TNode<String> RegExpReplaceGlobalSimpleStringIrregexp(
+      TNode<Context> context, TNode<JSRegExp> regexp, TNode<String> subject,
+      TNode<RegExpData> data, TNode<String> replace_string);
 };
 
 class RegExpMatchAllAssembler : public RegExpBuiltinsAssembler {
