@@ -467,10 +467,10 @@ RegExpMacroAssembler::IrregexpImplementation
   return assembler_->Implementation();
 }
 
-
-Handle<HeapObject> RegExpMacroAssemblerTracer::GetCode(Handle<String> source) {
+Handle<HeapObject> RegExpMacroAssemblerTracer::GetCode(Handle<String> source,
+                                                       RegExpFlags flags) {
   PrintF(" GetCode(%s);\n", source->ToCString().get());
-  return assembler_->GetCode(source);
+  return assembler_->GetCode(source, flags);
 }
 
 }  // namespace internal
