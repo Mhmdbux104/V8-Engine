@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "854324eb_b06319e4",
+        "filename": "src/builtins/iterator.tq",
+        "patchSetId": 12
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-10-23T21:20:20Z",
+      "side": 1,
+      "message": "But this branch is for the cases where returnMethod *is not* undefined so I think the location of it is correct. Does that make sense?",
+      "parentUuid": "f95f1e1e_e446fa25",
+      "revId": "16dd45efc8abd1a34b295a0c87a81a84c986ab20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ab10c33f_8adca35c",
         "filename": "test/test262/test262.status",
         "patchSetId": 12
@@ -89,6 +107,30 @@
       "side": 1,
       "message": "As discussed in person these failures are because the conditional installation of Symbol.dispose and Symbol.asyncDispose are in functions that are being run during mksnapshot, so the --js-explicit-resource-management flag isn\u0027t passed. They need to be moved to `InitializeGlobal_js_explicit_resource_management()`.",
       "parentUuid": "ab10c33f_8adca35c",
+      "range": {
+        "startLine": 1255,
+        "startChar": 2,
+        "endLine": 1260,
+        "endChar": 66
+      },
+      "revId": "16dd45efc8abd1a34b295a0c87a81a84c986ab20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aaeb1d6_c38b1469",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 12
+      },
+      "lineNbr": 1260,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-10-23T21:20:20Z",
+      "side": 1,
+      "message": "True. Thanks for the explanation.",
+      "parentUuid": "23725e1b_7e1f0988",
       "range": {
         "startLine": 1255,
         "startChar": 2,

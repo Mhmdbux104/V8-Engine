@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7944d870_729fb29d",
+        "filename": "src/builtins/builtins-iterator-gen.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-10-23T21:20:20Z",
+      "side": 1,
+      "message": "Yeah this works. Thanks for the suggestion.",
+      "parentUuid": "d39d8411_118b0a0c",
+      "revId": "106da9a111cf7ec41a85e41a0ea670880445ad24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f720182a_1f91945d",
