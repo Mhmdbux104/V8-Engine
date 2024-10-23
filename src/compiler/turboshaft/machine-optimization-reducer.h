@@ -2822,7 +2822,7 @@ class MachineOptimizationReducer : public Next {
   }
 
   JSHeapBroker* broker = __ data() -> broker();
-  const OperationMatcher& matcher = __ matcher();
+  const OperationMatcher& matcher = __ assembler_t::matcher();
 #if V8_ENABLE_WEBASSEMBLY
   const bool signalling_nan_possible = __ data() -> is_wasm();
 #else

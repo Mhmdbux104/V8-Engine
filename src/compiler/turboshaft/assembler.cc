@@ -9,6 +9,8 @@
 
 namespace v8::internal::compiler::turboshaft {
 
+IAssemblerOpInterface::~IAssemblerOpInterface() {}
+
 Handle<Code> BuiltinCodeHandle(Builtin builtin, Isolate* isolate) {
   return isolate->builtins()->code_handle(builtin);
 }

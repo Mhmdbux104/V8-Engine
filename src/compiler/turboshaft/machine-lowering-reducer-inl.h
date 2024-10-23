@@ -41,12 +41,2342 @@ namespace v8::internal::compiler::turboshaft {
 
 #include "src/compiler/turboshaft/define-assembler-macros.inc"
 
+#if V8_TARGET_ARCH_64_BIT
+static_assert(Is64());
+#else
+static_assert(!Is64());
+#endif
+
+class AssemblerBase {
+ public:
+  explicit AssemblerBase(IAssemblerOpInterface* interface)
+      : interface_(interface) {}
+
+#ifdef DEBUG
+  int& intermediate_tracing_depth() {
+    return interface_->intermediate_tracing_depth();
+  }
+#endif
+
+  PipelineData* data() const { return interface_->data(); }
+  Isolate* isolate() const { return data()->isolate(); }
+  TurboshaftPipelineKind pipeline_kind() const {
+    return data()->pipeline_kind();
+  }
+  Zone* graph_zone() { return Asm().output_graph().graph_zone(); }
+  const OperationMatcher& matcher() const { return interface_->matcher(); }
+
+  Block* NewBlock() { return interface_->NewBlock(); }
+  Block* NewLoopHeader() { return interface_->NewLoopHeader(); }
+
+  template <typename Rep>
+  V<Rep> resolve(const V<Rep>& v) {
+    return v;
+  }
+  V<Word32> resolve(const ConstOrV<Word32>& v) {
+    return v.is_constant() ? Word32Constant(v.constant_value()) : v.value();
+  }
+  V<Word64> resolve(const ConstOrV<Word64>& v) {
+    return v.is_constant() ? Word64Constant(v.constant_value()) : v.value();
+  }
+  V<Float32> resolve(const ConstOrV<Float32>& v) {
+    return v.is_constant() ? Float32Constant(v.constant_value()) : v.value();
+  }
+  V<Float64> resolve(const ConstOrV<Float64>& v) {
+    return v.is_constant() ? Float64Constant(v.constant_value()) : v.value();
+  }
+
+  V<Word32> Word32Constant(uint32_t value) {
+    return interface_->ReduceIfReachableConstant(ConstantOp::Kind::kWord32,
+                                                 uint64_t{value});
+  }
+
+  V<Word64> Word64Constant(uint64_t value) {
+    return interface_->ReduceIfReachableConstant(ConstantOp::Kind::kWord64,
+                                                 value);
+  }
+
+  V<Float32> Float32Constant(float value) {
+    return interface_->ReduceIfReachableConstant(ConstantOp::Kind::kFloat32,
+                                                 value);
+  }
+
+  V<Float64> Float64Constant(double value) {
+    return interface_->ReduceIfReachableConstant(ConstantOp::Kind::kFloat64,
+                                                 value);
+  }
+
+  V<WordPtr> WordPtrConstant(uintptr_t value) {
+    return V<WordPtr>::Cast(WordConstant(value, WordRepresentation::WordPtr()));
+  }
+  V<Word> WordConstant(uint64_t value, WordRepresentation rep) {
+    switch (rep.value()) {
+      case WordRepresentation::Word32():
+        return Word32Constant(static_cast<uint32_t>(value));
+      case WordRepresentation::Word64():
+        return Word64Constant(value);
+    }
+  }
+  V<WordPtr> IntPtrConstant(intptr_t value) {
+    return UintPtrConstant(static_cast<uintptr_t>(value));
+  }
+  V<WordPtr> UintPtrConstant(uintptr_t value) { return WordPtrConstant(value); }
+  V<Smi> SmiConstant(intptr_t value) {
+    return SmiConstant(i::Tagged<Smi>(value));
+  }
+  V<Smi> SmiConstant(i::Tagged<Smi> value) {
+    return V<Smi>::Cast(
+        interface_->ReduceIfReachableConstant(ConstantOp::Kind::kSmi, value));
+  }
+  V<Context> NoContextConstant() {
+    return V<Context>::Cast(TagSmi(Context::kNoContext));
+  }
+
+  template <typename T,
+            typename = std::enable_if_t<is_subtype_v<T, HeapObject>>>
+  V<T> HeapConstant(Handle<T> value) {
+    return interface_->ReduceIfReachableConstant(ConstantOp::Kind::kHeapObject,
+                                                 ConstantOp::Storage{value});
+  }
+  template <typename T,
+            typename = std::enable_if_t<is_subtype_v<T, HeapObject>>>
+  V<T> HeapConstantMaybeHole(Handle<T> value) {
+    return HeapConstant(value);
+  }
+  template <typename T,
+            typename = std::enable_if_t<is_subtype_v<T, HeapObject>>>
+  V<T> HeapConstantNoHole(Handle<T> value) {
+    CHECK(!IsAnyHole(*value));
+    return HeapConstant(value);
+  }
+  V<HeapObject> HeapConstantHole(Handle<HeapObject> value) {
+    DCHECK(IsAnyHole(*value));
+    return HeapConstant(value);
+  }
+  V<Code> BuiltinCode(Builtin builtin, Isolate* isolate) {
+    return HeapConstant(BuiltinCodeHandle(builtin, isolate));
+  }
+  OpIndex CompressedHeapConstant(Handle<HeapObject> value) {
+    return interface_->ReduceIfReachableConstant(ConstantOp::Kind::kHeapObject,
+                                                 value);
+  }
+  OpIndex TrustedHeapConstant(Handle<HeapObject> value) {
+    DCHECK(IsTrustedObject(*value));
+    return interface_->ReduceIfReachableConstant(
+        ConstantOp::Kind::kTrustedHeapObject, value);
+  }
+  OpIndex ExternalConstant(ExternalReference value) {
+    return interface_->ReduceIfReachableConstant(ConstantOp::Kind::kExternal,
+                                                 value);
+  }
+  OpIndex IsolateField(IsolateFieldId id) {
+    return ExternalConstant(ExternalReference::Create(id));
+  }
+
+  void Deoptimize(V<turboshaft::FrameState> frame_state,
+                  const DeoptimizeParameters* parameters) {
+    interface_->ReduceIfReachableDeoptimize(frame_state, parameters);
+  }
+  void Deoptimize(V<turboshaft::FrameState> frame_state,
+                  DeoptimizeReason reason, const FeedbackSource& feedback) {
+    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) {
+      return;
+    }
+    Zone* zone = Asm().output_graph().graph_zone();
+    const DeoptimizeParameters* params =
+        zone->New<DeoptimizeParameters>(reason, feedback);
+    Deoptimize(frame_state, params);
+  }
+
+  void DeoptimizeIf(V<Word32> condition, V<turboshaft::FrameState> frame_state,
+                    const DeoptimizeParameters* parameters) {
+    interface_->ReduceIfReachableDeoptimizeIf(condition, frame_state, false,
+                                              parameters);
+  }
+  void DeoptimizeIfNot(V<Word32> condition,
+                       V<turboshaft::FrameState> frame_state,
+                       const DeoptimizeParameters* parameters) {
+    interface_->ReduceIfReachableDeoptimizeIf(condition, frame_state, true,
+                                              parameters);
+  }
+  void DeoptimizeIf(V<Word32> condition, V<turboshaft::FrameState> frame_state,
+                    DeoptimizeReason reason, const FeedbackSource& feedback) {
+    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) {
+      return;
+    }
+    Zone* zone = Asm().output_graph().graph_zone();
+    const DeoptimizeParameters* params =
+        zone->New<DeoptimizeParameters>(reason, feedback);
+    DeoptimizeIf(condition, frame_state, params);
+  }
+  void DeoptimizeIfNot(V<Word32> condition,
+                       V<turboshaft::FrameState> frame_state,
+                       DeoptimizeReason reason,
+                       const FeedbackSource& feedback) {
+    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) {
+      return;
+    }
+    Zone* zone = Asm().output_graph().graph_zone();
+    const DeoptimizeParameters* params =
+        zone->New<DeoptimizeParameters>(reason, feedback);
+    DeoptimizeIfNot(condition, frame_state, params);
+  }
+
+#define DECL_MULTI_REP_BINOP(name, operation, rep_type, kind)               \
+  OpIndex name(OpIndex left, OpIndex right, rep_type rep) {                 \
+    return interface_->operation(left, right, operation##Op::Kind::k##kind, \
+                                 rep);                                      \
+  }
+
+#define DECL_MULTI_REP_BINOP_V(name, operation, kind, tag)              \
+  V<tag> name(V<tag> left, V<tag> right, v_traits<tag>::rep_type rep) { \
+    return interface_->ReduceIfReachable##operation(                    \
+        left, right, operation##Op::Kind::k##kind, rep);                \
+  }
+
+#define DECL_SINGLE_REP_BINOP_V(name, operation, kind, tag)          \
+  V<tag> name(ConstOrV<tag> left, ConstOrV<tag> right) {             \
+    return interface_->ReduceIfReachable##operation(                 \
+        resolve(left), resolve(right), operation##Op::Kind::k##kind, \
+        V<tag>::rep);                                                \
+  }
+  DECL_MULTI_REP_BINOP_V(WordAdd, WordBinop, Add, Word)
+  DECL_SINGLE_REP_BINOP_V(Word32Add, WordBinop, Add, Word32)
+  DECL_SINGLE_REP_BINOP_V(Word64Add, WordBinop, Add, Word64)
+  DECL_SINGLE_REP_BINOP_V(WordPtrAdd, WordBinop, Add, WordPtr)
+
+  DECL_MULTI_REP_BINOP_V(WordMul, WordBinop, Mul, Word)
+  DECL_SINGLE_REP_BINOP_V(Word32Mul, WordBinop, Mul, Word32)
+  DECL_SINGLE_REP_BINOP_V(Word64Mul, WordBinop, Mul, Word64)
+  DECL_SINGLE_REP_BINOP_V(WordPtrMul, WordBinop, Mul, WordPtr)
+
+  DECL_MULTI_REP_BINOP_V(WordBitwiseAnd, WordBinop, BitwiseAnd, Word)
+  DECL_SINGLE_REP_BINOP_V(Word32BitwiseAnd, WordBinop, BitwiseAnd, Word32)
+  DECL_SINGLE_REP_BINOP_V(Word64BitwiseAnd, WordBinop, BitwiseAnd, Word64)
+  DECL_SINGLE_REP_BINOP_V(WordPtrBitwiseAnd, WordBinop, BitwiseAnd, WordPtr)
+
+  DECL_MULTI_REP_BINOP_V(WordBitwiseOr, WordBinop, BitwiseOr, Word)
+  DECL_SINGLE_REP_BINOP_V(Word32BitwiseOr, WordBinop, BitwiseOr, Word32)
+  DECL_SINGLE_REP_BINOP_V(Word64BitwiseOr, WordBinop, BitwiseOr, Word64)
+  DECL_SINGLE_REP_BINOP_V(WordPtrBitwiseOr, WordBinop, BitwiseOr, WordPtr)
+
+  DECL_MULTI_REP_BINOP_V(WordBitwiseXor, WordBinop, BitwiseXor, Word)
+  DECL_SINGLE_REP_BINOP_V(Word32BitwiseXor, WordBinop, BitwiseXor, Word32)
+  DECL_SINGLE_REP_BINOP_V(Word64BitwiseXor, WordBinop, BitwiseXor, Word64)
+
+  DECL_MULTI_REP_BINOP_V(WordSub, WordBinop, Sub, Word)
+  DECL_SINGLE_REP_BINOP_V(Word32Sub, WordBinop, Sub, Word32)
+  DECL_SINGLE_REP_BINOP_V(Word64Sub, WordBinop, Sub, Word64)
+  DECL_SINGLE_REP_BINOP_V(WordPtrSub, WordBinop, Sub, WordPtr)
+
+  DECL_MULTI_REP_BINOP_V(IntDiv, WordBinop, SignedDiv, Word)
+  DECL_SINGLE_REP_BINOP_V(Int32Div, WordBinop, SignedDiv, Word32)
+  DECL_SINGLE_REP_BINOP_V(Int64Div, WordBinop, SignedDiv, Word64)
+  DECL_MULTI_REP_BINOP_V(UintDiv, WordBinop, UnsignedDiv, Word)
+  DECL_SINGLE_REP_BINOP_V(Uint32Div, WordBinop, UnsignedDiv, Word32)
+  DECL_SINGLE_REP_BINOP_V(Uint64Div, WordBinop, UnsignedDiv, Word64)
+  DECL_MULTI_REP_BINOP_V(IntMod, WordBinop, SignedMod, Word)
+  DECL_SINGLE_REP_BINOP_V(Int32Mod, WordBinop, SignedMod, Word32)
+  DECL_SINGLE_REP_BINOP_V(Int64Mod, WordBinop, SignedMod, Word64)
+  DECL_MULTI_REP_BINOP_V(UintMod, WordBinop, UnsignedMod, Word)
+  DECL_SINGLE_REP_BINOP_V(Uint32Mod, WordBinop, UnsignedMod, Word32)
+  DECL_SINGLE_REP_BINOP_V(Uint64Mod, WordBinop, UnsignedMod, Word64)
+  DECL_MULTI_REP_BINOP_V(IntMulOverflownBits, WordBinop, SignedMulOverflownBits,
+                         Word)
+  DECL_SINGLE_REP_BINOP_V(Int32MulOverflownBits, WordBinop,
+                          SignedMulOverflownBits, Word32)
+  DECL_SINGLE_REP_BINOP_V(Int64MulOverflownBits, WordBinop,
+                          SignedMulOverflownBits, Word64)
+  DECL_MULTI_REP_BINOP_V(UintMulOverflownBits, WordBinop,
+                         UnsignedMulOverflownBits, Word)
+  DECL_SINGLE_REP_BINOP_V(Uint32MulOverflownBits, WordBinop,
+                          UnsignedMulOverflownBits, Word32)
+  DECL_SINGLE_REP_BINOP_V(Uint64MulOverflownBits, WordBinop,
+                          UnsignedMulOverflownBits, Word64)
+
+  V<Word> WordBinop(V<Word> left, V<Word> right, WordBinopOp::Kind kind,
+                    WordRepresentation rep) {
+    return interface_->ReduceIfReachableWordBinop(left, right, kind, rep);
+  }
+
+  V<turboshaft::Tuple<Word, Word32>> OverflowCheckedBinop(
+      V<Word> left, V<Word> right, OverflowCheckedBinopOp::Kind kind,
+      WordRepresentation rep) {
+    return interface_->ReduceIfReachableOverflowCheckedBinop(left, right, kind,
+                                                             rep);
+  }
+
+#define DECL_MULTI_REP_CHECK_BINOP_V(name, operation, kind, tag)        \
+  V<turboshaft::Tuple<tag, Word32>> name(V<tag> left, V<tag> right,     \
+                                         v_traits<tag>::rep_type rep) { \
+    return interface_->ReduceIfReachable##operation(                    \
+        left, right, operation##Op::Kind::k##kind, rep);                \
+  }
+#define DECL_SINGLE_REP_CHECK_BINOP_V(name, operation, kind, tag)    \
+  V<turboshaft::Tuple<tag, Word32>> name(ConstOrV<tag> left,         \
+                                         ConstOrV<tag> right) {      \
+    return interface_->ReduceIfReachable##operation(                 \
+        resolve(left), resolve(right), operation##Op::Kind::k##kind, \
+        V<tag>::rep);                                                \
+  }
+  DECL_MULTI_REP_CHECK_BINOP_V(IntAddCheckOverflow, OverflowCheckedBinop,
+                               SignedAdd, Word)
+  DECL_SINGLE_REP_CHECK_BINOP_V(Int32AddCheckOverflow, OverflowCheckedBinop,
+                                SignedAdd, Word32)
+  DECL_SINGLE_REP_CHECK_BINOP_V(Int64AddCheckOverflow, OverflowCheckedBinop,
+                                SignedAdd, Word64)
+  DECL_MULTI_REP_CHECK_BINOP_V(IntSubCheckOverflow, OverflowCheckedBinop,
+                               SignedSub, Word)
+  DECL_SINGLE_REP_CHECK_BINOP_V(Int32SubCheckOverflow, OverflowCheckedBinop,
+                                SignedSub, Word32)
+  DECL_SINGLE_REP_CHECK_BINOP_V(Int64SubCheckOverflow, OverflowCheckedBinop,
+                                SignedSub, Word64)
+  DECL_MULTI_REP_CHECK_BINOP_V(IntMulCheckOverflow, OverflowCheckedBinop,
+                               SignedMul, Word)
+  DECL_SINGLE_REP_CHECK_BINOP_V(Int32MulCheckOverflow, OverflowCheckedBinop,
+                                SignedMul, Word32)
+  DECL_SINGLE_REP_CHECK_BINOP_V(Int64MulCheckOverflow, OverflowCheckedBinop,
+                                SignedMul, Word64)
+#undef DECL_MULTI_REP_CHECK_BINOP_V
+#undef DECL_SINGLE_REP_CHECK_BINOP_V
+
+#define DECL_SINGLE_REP_EQUAL_V(name, tag)                      \
+  V<Word32> name(ConstOrV<tag> left, ConstOrV<tag> right) {     \
+    return Comparison(resolve(left), resolve(right),            \
+                      ComparisonOp::Kind::kEqual, V<tag>::rep); \
+  }
+  DECL_SINGLE_REP_EQUAL_V(Word32Equal, Word32)
+  DECL_SINGLE_REP_EQUAL_V(Word64Equal, Word64)
+  DECL_SINGLE_REP_EQUAL_V(WordPtrEqual, WordPtr)
+  DECL_SINGLE_REP_EQUAL_V(Float32Equal, Float32)
+  DECL_SINGLE_REP_EQUAL_V(Float64Equal, Float64)
+#undef DECL_SINGLE_REP_EQUAL_V
+
+#define DECL_SINGLE_REP_COMPARISON_V(name, kind, tag)            \
+  V<Word32> name(ConstOrV<tag> left, ConstOrV<tag> right) {      \
+    return Comparison(resolve(left), resolve(right),             \
+                      ComparisonOp::Kind::k##kind, V<tag>::rep); \
+  }
+
+  DECL_MULTI_REP_BINOP(IntLessThan, Comparison, RegisterRepresentation,
+                       SignedLessThan)
+  DECL_SINGLE_REP_COMPARISON_V(Int32LessThan, SignedLessThan, Word32)
+  DECL_SINGLE_REP_COMPARISON_V(Int64LessThan, SignedLessThan, Word64)
+  DECL_SINGLE_REP_COMPARISON_V(IntPtrLessThan, SignedLessThan, WordPtr)
+
+  DECL_MULTI_REP_BINOP(UintLessThan, Comparison, RegisterRepresentation,
+                       UnsignedLessThan)
+  DECL_SINGLE_REP_COMPARISON_V(Uint32LessThan, UnsignedLessThan, Word32)
+  DECL_SINGLE_REP_COMPARISON_V(Uint64LessThan, UnsignedLessThan, Word64)
+  DECL_SINGLE_REP_COMPARISON_V(UintPtrLessThan, UnsignedLessThan, WordPtr)
+  DECL_MULTI_REP_BINOP(FloatLessThan, Comparison, RegisterRepresentation,
+                       SignedLessThan)
+  DECL_SINGLE_REP_COMPARISON_V(Float32LessThan, SignedLessThan, Float32)
+  DECL_SINGLE_REP_COMPARISON_V(Float64LessThan, SignedLessThan, Float64)
+
+  DECL_MULTI_REP_BINOP(IntLessThanOrEqual, Comparison, RegisterRepresentation,
+                       SignedLessThanOrEqual)
+  DECL_SINGLE_REP_COMPARISON_V(Int32LessThanOrEqual, SignedLessThanOrEqual,
+                               Word32)
+  DECL_SINGLE_REP_COMPARISON_V(Int64LessThanOrEqual, SignedLessThanOrEqual,
+                               Word64)
+  DECL_MULTI_REP_BINOP(UintLessThanOrEqual, Comparison, RegisterRepresentation,
+                       UnsignedLessThanOrEqual)
+  DECL_SINGLE_REP_COMPARISON_V(Uint32LessThanOrEqual, UnsignedLessThanOrEqual,
+                               Word32)
+  DECL_SINGLE_REP_COMPARISON_V(Uint64LessThanOrEqual, UnsignedLessThanOrEqual,
+                               Word64)
+  DECL_SINGLE_REP_COMPARISON_V(UintPtrLessThanOrEqual, UnsignedLessThanOrEqual,
+                               WordPtr)
+  DECL_MULTI_REP_BINOP(FloatLessThanOrEqual, Comparison, RegisterRepresentation,
+                       SignedLessThanOrEqual)
+  DECL_SINGLE_REP_COMPARISON_V(Float32LessThanOrEqual, SignedLessThanOrEqual,
+                               Float32)
+  DECL_SINGLE_REP_COMPARISON_V(Float64LessThanOrEqual, SignedLessThanOrEqual,
+                               Float64)
+#undef DECL_SINGLE_REP_COMPARISON_V
+
+  OpIndex Comparison(OpIndex left, OpIndex right, ComparisonOp::Kind kind,
+                     RegisterRepresentation rep) {
+    return interface_->Comparison(left, right, kind, rep);
+  }
+
+  V<Word32> Equal(V<Any> left, V<Any> right, RegisterRepresentation rep) {
+    return Comparison(left, right, ComparisonOp::Kind::kEqual, rep);
+  }
+
+  V<Word32> TaggedEqual(V<Object> left, V<Object> right) {
+    return Equal(left, right, RegisterRepresentation::Tagged());
+  }
+
+  V<Word32> RootEqual(V<Object> input, RootIndex root, Isolate* isolate) {
+    return TaggedEqual(
+        input, HeapConstant(Cast<HeapObject>(isolate->root_handle(root))));
+  }
+
+  DECL_MULTI_REP_BINOP_V(FloatAdd, FloatBinop, Add, Float)
+  DECL_SINGLE_REP_BINOP_V(Float32Add, FloatBinop, Add, Float32)
+  DECL_SINGLE_REP_BINOP_V(Float64Add, FloatBinop, Add, Float64)
+  DECL_MULTI_REP_BINOP_V(FloatMul, FloatBinop, Mul, Float)
+  DECL_SINGLE_REP_BINOP_V(Float32Mul, FloatBinop, Mul, Float32)
+  DECL_SINGLE_REP_BINOP_V(Float64Mul, FloatBinop, Mul, Float64)
+  DECL_MULTI_REP_BINOP_V(FloatSub, FloatBinop, Sub, Float)
+  DECL_SINGLE_REP_BINOP_V(Float32Sub, FloatBinop, Sub, Float32)
+  DECL_SINGLE_REP_BINOP_V(Float64Sub, FloatBinop, Sub, Float64)
+  DECL_MULTI_REP_BINOP_V(FloatDiv, FloatBinop, Div, Float)
+  DECL_SINGLE_REP_BINOP_V(Float32Div, FloatBinop, Div, Float32)
+  DECL_SINGLE_REP_BINOP_V(Float64Div, FloatBinop, Div, Float64)
+  DECL_MULTI_REP_BINOP_V(FloatMin, FloatBinop, Min, Float)
+  DECL_SINGLE_REP_BINOP_V(Float32Min, FloatBinop, Min, Float32)
+  DECL_SINGLE_REP_BINOP_V(Float64Min, FloatBinop, Min, Float64)
+  DECL_MULTI_REP_BINOP_V(FloatMax, FloatBinop, Max, Float)
+  DECL_SINGLE_REP_BINOP_V(Float32Max, FloatBinop, Max, Float32)
+  DECL_SINGLE_REP_BINOP_V(Float64Max, FloatBinop, Max, Float64)
+  DECL_SINGLE_REP_BINOP_V(Float64Mod, FloatBinop, Mod, Float64)
+  DECL_SINGLE_REP_BINOP_V(Float64Power, FloatBinop, Power, Float64)
+  DECL_SINGLE_REP_BINOP_V(Float64Atan2, FloatBinop, Atan2, Float64)
+
+  OpIndex Shift(OpIndex left, OpIndex right, ShiftOp::Kind kind,
+                WordRepresentation rep) {
+    return interface_->ReduceIfReachableShift(left, right, kind, rep);
+  }
+
+#define DECL_SINGLE_REP_SHIFT_V(name, kind, tag)                             \
+  V<tag> name(ConstOrV<tag> left, ConstOrV<Word32> right) {                  \
+    return interface_->ReduceIfReachableShift(                               \
+        resolve(left), resolve(right), ShiftOp::Kind::k##kind, V<tag>::rep); \
+  }
+
+  DECL_MULTI_REP_BINOP(ShiftRightArithmeticShiftOutZeros, Shift,
+                       WordRepresentation, ShiftRightArithmeticShiftOutZeros)
+  DECL_SINGLE_REP_SHIFT_V(Word32ShiftRightArithmeticShiftOutZeros,
+                          ShiftRightArithmeticShiftOutZeros, Word32)
+  DECL_SINGLE_REP_SHIFT_V(Word64ShiftRightArithmeticShiftOutZeros,
+                          ShiftRightArithmeticShiftOutZeros, Word64)
+  DECL_SINGLE_REP_SHIFT_V(WordPtrShiftRightArithmeticShiftOutZeros,
+                          ShiftRightArithmeticShiftOutZeros, WordPtr)
+  DECL_MULTI_REP_BINOP(ShiftRightArithmetic, Shift, WordRepresentation,
+                       ShiftRightArithmetic)
+  DECL_SINGLE_REP_SHIFT_V(Word32ShiftRightArithmetic, ShiftRightArithmetic,
+                          Word32)
+  DECL_SINGLE_REP_SHIFT_V(Word64ShiftRightArithmetic, ShiftRightArithmetic,
+                          Word64)
+  DECL_SINGLE_REP_SHIFT_V(WordPtrShiftRightArithmetic, ShiftRightArithmetic,
+                          WordPtr)
+  DECL_MULTI_REP_BINOP(ShiftRightLogical, Shift, WordRepresentation,
+                       ShiftRightLogical)
+  DECL_SINGLE_REP_SHIFT_V(Word32ShiftRightLogical, ShiftRightLogical, Word32)
+  DECL_SINGLE_REP_SHIFT_V(Word64ShiftRightLogical, ShiftRightLogical, Word64)
+  DECL_SINGLE_REP_SHIFT_V(WordPtrShiftRightLogical, ShiftRightLogical, WordPtr)
+  DECL_MULTI_REP_BINOP(ShiftLeft, Shift, WordRepresentation, ShiftLeft)
+  DECL_SINGLE_REP_SHIFT_V(Word32ShiftLeft, ShiftLeft, Word32)
+  DECL_SINGLE_REP_SHIFT_V(Word64ShiftLeft, ShiftLeft, Word64)
+  DECL_SINGLE_REP_SHIFT_V(WordPtrShiftLeft, ShiftLeft, WordPtr)
+  DECL_MULTI_REP_BINOP(RotateRight, Shift, WordRepresentation, RotateRight)
+  DECL_SINGLE_REP_SHIFT_V(Word32RotateRight, RotateRight, Word32)
+  DECL_SINGLE_REP_SHIFT_V(Word64RotateRight, RotateRight, Word64)
+  DECL_MULTI_REP_BINOP(RotateLeft, Shift, WordRepresentation, RotateLeft)
+  DECL_SINGLE_REP_SHIFT_V(Word32RotateLeft, RotateLeft, Word32)
+  DECL_SINGLE_REP_SHIFT_V(Word64RotateLeft, RotateLeft, Word64)
+
+  OpIndex ShiftRightLogical(OpIndex left, uint32_t right,
+                            WordRepresentation rep) {
+    DCHECK_GE(right, 0);
+    DCHECK_LT(right, rep.bit_width());
+    return ShiftRightLogical(left, this->Word32Constant(right), rep);
+  }
+  OpIndex ShiftRightArithmetic(OpIndex left, uint32_t right,
+                               WordRepresentation rep) {
+    DCHECK_GE(right, 0);
+    DCHECK_LT(right, rep.bit_width());
+    return ShiftRightArithmetic(left, this->Word32Constant(right), rep);
+  }
+  OpIndex ShiftLeft(OpIndex left, uint32_t right, WordRepresentation rep) {
+    DCHECK_LT(right, rep.bit_width());
+    return ShiftLeft(left, this->Word32Constant(right), rep);
+  }
+
+#undef DECL_SINGLE_REP_BINOP_V
+#undef DECL_MULTI_REP_BINOP
+#undef DECL_MULTI_REP_BINOP_V
+
+  V<Float> FloatUnary(V<Float> input, FloatUnaryOp::Kind kind,
+                      FloatRepresentation rep) {
+    return interface_->ReduceIfReachableFloatUnary(input, kind, rep);
+  }
+  V<Float64> Float64Unary(V<Float64> input, FloatUnaryOp::Kind kind) {
+    return interface_->ReduceIfReachableFloatUnary(
+        input, kind, FloatRepresentation::Float64());
+  }
+
+#define DECL_MULTI_REP_UNARY(name, operation, rep_type, kind) \
+  OpIndex name(OpIndex input, rep_type rep) {                 \
+    return interface_->ReduceIfReachable##operation(          \
+        input, operation##Op::Kind::k##kind, rep);            \
+  }
+#define DECL_MULTI_REP_UNARY_V(name, operation, rep_type, kind, tag) \
+  V<tag> name(V<tag> input, rep_type rep) {                          \
+    return interface_->ReduceIfReachable##operation(                 \
+        input, operation##Op::Kind::k##kind, rep);                   \
+  }
+#define DECL_SINGLE_REP_UNARY_V(name, operation, kind, tag)         \
+  V<tag> name(ConstOrV<tag> input) {                                \
+    return interface_->ReduceIfReachable##operation(                \
+        resolve(input), operation##Op::Kind::k##kind, V<tag>::rep); \
+  }
+
+  DECL_MULTI_REP_UNARY_V(FloatAbs, FloatUnary, FloatRepresentation, Abs, Float)
+  DECL_SINGLE_REP_UNARY_V(Float32Abs, FloatUnary, Abs, Float32)
+  DECL_SINGLE_REP_UNARY_V(Float64Abs, FloatUnary, Abs, Float64)
+  DECL_MULTI_REP_UNARY_V(FloatNegate, FloatUnary, FloatRepresentation, Negate,
+                         Float)
+  DECL_SINGLE_REP_UNARY_V(Float32Negate, FloatUnary, Negate, Float32)
+  DECL_SINGLE_REP_UNARY_V(Float64Negate, FloatUnary, Negate, Float64)
+  DECL_SINGLE_REP_UNARY_V(Float64SilenceNaN, FloatUnary, SilenceNaN, Float64)
+  DECL_MULTI_REP_UNARY_V(FloatRoundDown, FloatUnary, FloatRepresentation,
+                         RoundDown, Float)
+  DECL_SINGLE_REP_UNARY_V(Float32RoundDown, FloatUnary, RoundDown, Float32)
+  DECL_SINGLE_REP_UNARY_V(Float64RoundDown, FloatUnary, RoundDown, Float64)
+  DECL_MULTI_REP_UNARY_V(FloatRoundUp, FloatUnary, FloatRepresentation, RoundUp,
+                         Float)
+  DECL_SINGLE_REP_UNARY_V(Float32RoundUp, FloatUnary, RoundUp, Float32)
+  DECL_SINGLE_REP_UNARY_V(Float64RoundUp, FloatUnary, RoundUp, Float64)
+  DECL_MULTI_REP_UNARY_V(FloatRoundToZero, FloatUnary, FloatRepresentation,
+                         RoundToZero, Float)
+  DECL_SINGLE_REP_UNARY_V(Float32RoundToZero, FloatUnary, RoundToZero, Float32)
+  DECL_SINGLE_REP_UNARY_V(Float64RoundToZero, FloatUnary, RoundToZero, Float64)
+  DECL_MULTI_REP_UNARY_V(FloatRoundTiesEven, FloatUnary, FloatRepresentation,
+                         RoundTiesEven, Float)
+  DECL_SINGLE_REP_UNARY_V(Float32RoundTiesEven, FloatUnary, RoundTiesEven,
+                          Float32)
+  DECL_SINGLE_REP_UNARY_V(Float64RoundTiesEven, FloatUnary, RoundTiesEven,
+                          Float64)
+  DECL_SINGLE_REP_UNARY_V(Float64Log, FloatUnary, Log, Float64)
+  DECL_MULTI_REP_UNARY_V(FloatSqrt, FloatUnary, FloatRepresentation, Sqrt,
+                         Float)
+  DECL_SINGLE_REP_UNARY_V(Float32Sqrt, FloatUnary, Sqrt, Float32)
+  DECL_SINGLE_REP_UNARY_V(Float64Sqrt, FloatUnary, Sqrt, Float64)
+  DECL_SINGLE_REP_UNARY_V(Float64Exp, FloatUnary, Exp, Float64)
+  DECL_SINGLE_REP_UNARY_V(Float64Expm1, FloatUnary, Expm1, Float64)
+  DECL_SINGLE_REP_UNARY_V(Float64Sin, FloatUnary, Sin, Float64)
+  DECL_SINGLE_REP_UNARY_V(Float64Cos, FloatUnary, Cos, Float64)
+  DECL_SINGLE_REP_UNARY_V(Float64Sinh, FloatUnary, Sinh, Float64)
+  DECL_SINGLE_REP_UNARY_V(Float64Cosh, FloatUnary, Cosh, Float64)
+  DECL_SINGLE_REP_UNARY_V(Float64Asin, FloatUnary, Asin, Float64)
+  DECL_SINGLE_REP_UNARY_V(Float64Acos, FloatUnary, Acos, Float64)
+  DECL_SINGLE_REP_UNARY_V(Float64Asinh, FloatUnary, Asinh, Float64)
+  DECL_SINGLE_REP_UNARY_V(Float64Acosh, FloatUnary, Acosh, Float64)
+  DECL_SINGLE_REP_UNARY_V(Float64Tan, FloatUnary, Tan, Float64)
+  DECL_SINGLE_REP_UNARY_V(Float64Tanh, FloatUnary, Tanh, Float64)
+  DECL_SINGLE_REP_UNARY_V(Float64Log2, FloatUnary, Log2, Float64)
+  DECL_SINGLE_REP_UNARY_V(Float64Log10, FloatUnary, Log10, Float64)
+  DECL_SINGLE_REP_UNARY_V(Float64Log1p, FloatUnary, Log1p, Float64)
+  DECL_SINGLE_REP_UNARY_V(Float64Atan, FloatUnary, Atan, Float64)
+  DECL_SINGLE_REP_UNARY_V(Float64Atanh, FloatUnary, Atanh, Float64)
+  DECL_SINGLE_REP_UNARY_V(Float64Cbrt, FloatUnary, Cbrt, Float64)
+
+  DECL_MULTI_REP_UNARY_V(WordReverseBytes, WordUnary, WordRepresentation,
+                         ReverseBytes, Word)
+  DECL_SINGLE_REP_UNARY_V(Word32ReverseBytes, WordUnary, ReverseBytes, Word32)
+  DECL_SINGLE_REP_UNARY_V(Word64ReverseBytes, WordUnary, ReverseBytes, Word64)
+  DECL_MULTI_REP_UNARY_V(WordCountLeadingZeros, WordUnary, WordRepresentation,
+                         CountLeadingZeros, Word)
+  DECL_SINGLE_REP_UNARY_V(Word32CountLeadingZeros, WordUnary, CountLeadingZeros,
+                          Word32)
+  DECL_SINGLE_REP_UNARY_V(Word64CountLeadingZeros, WordUnary, CountLeadingZeros,
+                          Word64)
+  DECL_MULTI_REP_UNARY_V(WordCountTrailingZeros, WordUnary, WordRepresentation,
+                         CountTrailingZeros, Word)
+  DECL_SINGLE_REP_UNARY_V(Word32CountTrailingZeros, WordUnary,
+                          CountTrailingZeros, Word32)
+  DECL_SINGLE_REP_UNARY_V(Word64CountTrailingZeros, WordUnary,
+                          CountTrailingZeros, Word64)
+  DECL_MULTI_REP_UNARY_V(WordPopCount, WordUnary, WordRepresentation, PopCount,
+                         Word)
+  DECL_SINGLE_REP_UNARY_V(Word32PopCount, WordUnary, PopCount, Word32)
+  DECL_SINGLE_REP_UNARY_V(Word64PopCount, WordUnary, PopCount, Word64)
+  DECL_MULTI_REP_UNARY_V(WordSignExtend8, WordUnary, WordRepresentation,
+                         SignExtend8, Word)
+  DECL_SINGLE_REP_UNARY_V(Word32SignExtend8, WordUnary, SignExtend8, Word32)
+  DECL_SINGLE_REP_UNARY_V(Word64SignExtend8, WordUnary, SignExtend8, Word64)
+  DECL_MULTI_REP_UNARY_V(WordSignExtend16, WordUnary, WordRepresentation,
+                         SignExtend16, Word)
+  DECL_SINGLE_REP_UNARY_V(Word32SignExtend16, WordUnary, SignExtend16, Word32)
+  DECL_SINGLE_REP_UNARY_V(Word64SignExtend16, WordUnary, SignExtend16, Word64)
+
+  V<turboshaft::Tuple<Word, Word32>> OverflowCheckedUnary(
+      V<Word> input, OverflowCheckedUnaryOp::Kind kind,
+      WordRepresentation rep) {
+    return interface_->ReduceIfReachableOverflowCheckedUnary(input, kind, rep);
+  }
+
+  DECL_MULTI_REP_UNARY_V(IntAbsCheckOverflow, OverflowCheckedUnary,
+                         WordRepresentation, Abs, Word)
+  DECL_SINGLE_REP_UNARY_V(Int32AbsCheckOverflow, OverflowCheckedUnary, Abs,
+                          Word32)
+  DECL_SINGLE_REP_UNARY_V(Int64AbsCheckOverflow, OverflowCheckedUnary, Abs,
+                          Word64)
+
+#undef DECL_SINGLE_REP_UNARY_V
+#undef DECL_MULTI_REP_UNARY
+#undef DECL_MULTI_REP_UNARY_V
+
+#define DECL_CHANGE_V(name, kind, assumption, from, to)              \
+  V<to> name(ConstOrV<from> input) {                                 \
+    return interface_->ReduceIfReachableChange(                      \
+        resolve(input), ChangeOp::Kind::kind,                        \
+        ChangeOp::Assumption::assumption, V<from>::rep, V<to>::rep); \
+  }
+#define DECL_TRY_CHANGE_V(name, kind, from, to)                    \
+  V<turboshaft::Tuple<to, Word32>> name(V<from> input) {           \
+    return interface_->ReduceIfReachableTryChange(                 \
+        input, TryChangeOp::Kind::kind, V<from>::rep, V<to>::rep); \
+  }
+
+  DECL_CHANGE_V(BitcastWord32ToWord64, kBitcast, kNoAssumption, Word32, Word64)
+  DECL_CHANGE_V(BitcastFloat32ToWord32, kBitcast, kNoAssumption, Float32,
+                Word32)
+  DECL_CHANGE_V(BitcastWord32ToFloat32, kBitcast, kNoAssumption, Word32,
+                Float32)
+  DECL_CHANGE_V(BitcastFloat64ToWord64, kBitcast, kNoAssumption, Float64,
+                Word64)
+  DECL_CHANGE_V(BitcastWord64ToFloat64, kBitcast, kNoAssumption, Word64,
+                Float64)
+  DECL_CHANGE_V(ChangeUint32ToUint64, kZeroExtend, kNoAssumption, Word32,
+                Word64)
+  DECL_CHANGE_V(ChangeInt32ToInt64, kSignExtend, kNoAssumption, Word32, Word64)
+  DECL_CHANGE_V(ChangeInt32ToFloat64, kSignedToFloat, kNoAssumption, Word32,
+                Float64)
+  DECL_CHANGE_V(ChangeInt64ToFloat64, kSignedToFloat, kNoAssumption, Word64,
+                Float64)
+  DECL_CHANGE_V(ChangeInt32ToFloat32, kSignedToFloat, kNoAssumption, Word32,
+                Float32)
+  DECL_CHANGE_V(ChangeInt64ToFloat32, kSignedToFloat, kNoAssumption, Word64,
+                Float32)
+  DECL_CHANGE_V(ChangeUint32ToFloat32, kUnsignedToFloat, kNoAssumption, Word32,
+                Float32)
+  DECL_CHANGE_V(ChangeUint64ToFloat32, kUnsignedToFloat, kNoAssumption, Word64,
+                Float32)
+  DECL_CHANGE_V(ReversibleInt64ToFloat64, kSignedToFloat, kReversible, Word64,
+                Float64)
+  DECL_CHANGE_V(ChangeUint64ToFloat64, kUnsignedToFloat, kNoAssumption, Word64,
+                Float64)
+  DECL_CHANGE_V(ReversibleUint64ToFloat64, kUnsignedToFloat, kReversible,
+                Word64, Float64)
+  DECL_CHANGE_V(ChangeUint32ToFloat64, kUnsignedToFloat, kNoAssumption, Word32,
+                Float64)
+  DECL_CHANGE_V(TruncateFloat64ToFloat32, kFloatConversion, kNoAssumption,
+                Float64, Float32)
+  DECL_CHANGE_V(ChangeFloat32ToFloat64, kFloatConversion, kNoAssumption,
+                Float32, Float64)
+  DECL_CHANGE_V(JSTruncateFloat64ToWord32, kJSFloatTruncate, kNoAssumption,
+                Float64, Word32)
+  DECL_CHANGE_V(TruncateWord64ToWord32, kTruncate, kNoAssumption, Word64,
+                Word32)
+  V<Word> ZeroExtendWord32ToRep(V<Word32> value, WordRepresentation rep) {
+    if (rep == WordRepresentation::Word32()) return value;
+    DCHECK_EQ(rep, WordRepresentation::Word64());
+    return ChangeUint32ToUint64(value);
+  }
+  V<Word32> TruncateWordPtrToWord32(ConstOrV<WordPtr> input) {
+    if constexpr (Is64()) {
+      return TruncateWord64ToWord32(input);
+    } else {
+      DCHECK_EQ(WordPtr::bits, Word32::bits);
+      return V<Word32>::Cast(resolve(input));
+    }
+  }
+  V<WordPtr> ChangeInt32ToIntPtr(V<Word32> input) {
+    if constexpr (Is64()) {
+      return ChangeInt32ToInt64(input);
+    } else {
+      DCHECK_EQ(WordPtr::bits, Word32::bits);
+      return V<WordPtr>::Cast(input);
+    }
+  }
+  V<WordPtr> ChangeUint32ToUintPtr(V<Word32> input) {
+    if constexpr (Is64()) {
+      return ChangeUint32ToUint64(input);
+    } else {
+      DCHECK_EQ(WordPtr::bits, Word32::bits);
+      return V<WordPtr>::Cast(input);
+    }
+  }
+
+  V<Word64> ChangeIntPtrToInt64(V<WordPtr> input) {
+#if V8_TARGET_ARCH_64_BIT
+    DCHECK_EQ(WordPtr::bits, Word64::bits);
+    return V<Word64>::Cast(input);
+#else
+    return ChangeInt32ToInt64(input);
+#endif
+  }
+
+  V<Word64> ChangeUintPtrToUint64(V<WordPtr> input) {
+#if V8_TARGET_ARCH_64_BIT
+    DCHECK_EQ(WordPtr::bits, Word64::bits);
+    return V<Word64>::Cast(input);
+#else
+    return ChangeUint32ToUint64(input);
+#endif
+  }
+
+  V<Word32> IsSmi(V<Object> object) {
+#if COMPRESS_POINTERS_BOOL
+    return Word32Equal(Word32BitwiseAnd(V<Word32>::Cast(object), kSmiTagMask),
+                       kSmiTag);
+#else
+    return WordPtrEqual(
+        WordPtrBitwiseAnd(V<WordPtr>::Cast(object), kSmiTagMask), kSmiTag);
+#endif
+  }
+
+#define DECL_SIGNED_FLOAT_TRUNCATE(FloatBits, ResultBits)                    \
+  DECL_CHANGE_V(                                                             \
+      TruncateFloat##FloatBits##ToInt##ResultBits##OverflowUndefined,        \
+      kSignedFloatTruncateOverflowToMin, kNoOverflow, Float##FloatBits,      \
+      Word##ResultBits)                                                      \
+  DECL_TRY_CHANGE_V(TryTruncateFloat##FloatBits##ToInt##ResultBits,          \
+                    kSignedFloatTruncateOverflowUndefined, Float##FloatBits, \
+                    Word##ResultBits)
+
+  DECL_SIGNED_FLOAT_TRUNCATE(64, 64)
+  DECL_SIGNED_FLOAT_TRUNCATE(64, 32)
+  DECL_SIGNED_FLOAT_TRUNCATE(32, 64)
+  DECL_SIGNED_FLOAT_TRUNCATE(32, 32)
+#undef DECL_SIGNED_FLOAT_TRUNCATE
+  DECL_CHANGE_V(TruncateFloat64ToInt64OverflowToMin,
+                kSignedFloatTruncateOverflowToMin, kNoAssumption, Float64,
+                Word64)
+  DECL_CHANGE_V(TruncateFloat32ToInt32OverflowToMin,
+                kSignedFloatTruncateOverflowToMin, kNoAssumption, Float32,
+                Word32)
+
+#define DECL_UNSIGNED_FLOAT_TRUNCATE(FloatBits, ResultBits)                    \
+  DECL_CHANGE_V(                                                               \
+      TruncateFloat##FloatBits##ToUint##ResultBits##OverflowUndefined,         \
+      kUnsignedFloatTruncateOverflowToMin, kNoOverflow, Float##FloatBits,      \
+      Word##ResultBits)                                                        \
+  DECL_CHANGE_V(TruncateFloat##FloatBits##ToUint##ResultBits##OverflowToMin,   \
+                kUnsignedFloatTruncateOverflowToMin, kNoAssumption,            \
+                Float##FloatBits, Word##ResultBits)                            \
+  DECL_TRY_CHANGE_V(TryTruncateFloat##FloatBits##ToUint##ResultBits,           \
+                    kUnsignedFloatTruncateOverflowUndefined, Float##FloatBits, \
+                    Word##ResultBits)
+
+  DECL_UNSIGNED_FLOAT_TRUNCATE(64, 64)
+  DECL_UNSIGNED_FLOAT_TRUNCATE(64, 32)
+  DECL_UNSIGNED_FLOAT_TRUNCATE(32, 64)
+  DECL_UNSIGNED_FLOAT_TRUNCATE(32, 32)
+#undef DECL_UNSIGNED_FLOAT_TRUNCATE
+
+  DECL_CHANGE_V(ReversibleFloat64ToInt32, kSignedFloatTruncateOverflowToMin,
+                kReversible, Float64, Word32)
+  DECL_CHANGE_V(ReversibleFloat64ToUint32, kUnsignedFloatTruncateOverflowToMin,
+                kReversible, Float64, Word32)
+  DECL_CHANGE_V(ReversibleFloat64ToInt64, kSignedFloatTruncateOverflowToMin,
+                kReversible, Float64, Word64)
+  DECL_CHANGE_V(ReversibleFloat64ToUint64, kUnsignedFloatTruncateOverflowToMin,
+                kReversible, Float64, Word64)
+  DECL_CHANGE_V(Float64ExtractLowWord32, kExtractLowHalf, kNoAssumption,
+                Float64, Word32)
+  DECL_CHANGE_V(Float64ExtractHighWord32, kExtractHighHalf, kNoAssumption,
+                Float64, Word32)
+#undef DECL_CHANGE_V
+#undef DECL_TRY_CHANGE_V
+
+  V<Untagged> ChangeOrDeopt(V<Untagged> input,
+                            V<turboshaft::FrameState> frame_state,
+                            ChangeOrDeoptOp::Kind kind,
+                            CheckForMinusZeroMode minus_zero_mode,
+                            const FeedbackSource& feedback) {
+    return interface_->ReduceIfReachableChangeOrDeopt(
+        input, frame_state, kind, minus_zero_mode, feedback);
+  }
+
+  V<Word32> ChangeFloat64ToInt32OrDeopt(V<Float64> input,
+                                        V<turboshaft::FrameState> frame_state,
+                                        CheckForMinusZeroMode minus_zero_mode,
+                                        const FeedbackSource& feedback) {
+    return V<Word32>::Cast(ChangeOrDeopt(input, frame_state,
+                                         ChangeOrDeoptOp::Kind::kFloat64ToInt32,
+                                         minus_zero_mode, feedback));
+  }
+  V<Word32> ChangeFloat64ToUint32OrDeopt(V<Float64> input,
+                                         V<turboshaft::FrameState> frame_state,
+                                         CheckForMinusZeroMode minus_zero_mode,
+                                         const FeedbackSource& feedback) {
+    return V<Word32>::Cast(ChangeOrDeopt(
+        input, frame_state, ChangeOrDeoptOp::Kind::kFloat64ToUint32,
+        minus_zero_mode, feedback));
+  }
+  V<Word64> ChangeFloat64ToInt64OrDeopt(V<Float64> input,
+                                        V<turboshaft::FrameState> frame_state,
+                                        CheckForMinusZeroMode minus_zero_mode,
+                                        const FeedbackSource& feedback) {
+    return V<Word64>::Cast(ChangeOrDeopt(input, frame_state,
+                                         ChangeOrDeoptOp::Kind::kFloat64ToInt64,
+                                         minus_zero_mode, feedback));
+  }
+
+  const Operation& Get(OpIndex op_idx) const { return interface_->Get(op_idx); }
+
+  // Helpers to read the most common fields.
+  // TODO(nicohartmann@): Strengthen this to `V<HeapObject>`.
+  V<Map> LoadMapField(V<Object> object) {
+    return LoadField<Map>(object, AccessBuilder::ForMap());
+  }
+
+  V<Word32> LoadInstanceTypeField(V<Map> map) {
+    return LoadField<Word32>(map, AccessBuilder::ForMapInstanceType());
+  }
+
+  V<Word32> HasInstanceType(V<Object> object, InstanceType instance_type) {
+    return Word32Equal(LoadInstanceTypeField(LoadMapField(object)),
+                       Word32Constant(instance_type));
+  }
+
+  V<Float64> LoadHeapNumberValue(V<HeapNumber> heap_number) {
+    return LoadField<HeapNumber, HeapNumber, Float64>(
+        heap_number, AccessBuilderTS::ForHeapNumberValue());
+  }
+
+  template <typename Type = Object,
+            typename = std::enable_if_t<is_subtype_v<Type, Object>>>
+  V<Type> LoadTaggedField(V<Object> object, int field_offset) {
+    return Load(object, LoadOp::Kind::TaggedBase(),
+                MemoryRepresentation::AnyTagged(), field_offset);
+  }
+
+  template <typename Base>
+  void StoreField(V<Base> object, const FieldAccess& access, V<Any> value) {
+    StoreFieldImpl(object, access, value,
+                   access.maybe_initializing_or_transitioning_store);
+  }
+
+  template <typename Object, typename Class, typename T>
+  void InitializeField(Uninitialized<Object>& object,
+                       const FieldAccessTS<Class, T>& access,
+                       maybe_const_or_v_t<T> value) {
+    static_assert(is_subtype_v<Object, Class>);
+    StoreFieldImpl(object.object(), access, resolve(value), true);
+  }
+
+  // TODO(nicohartmann): Remove `InitializeField` once fully transitioned to
+  // `FieldAccess`.
+  template <typename T>
+  void InitializeField(Uninitialized<T>& object, const FieldAccess& access,
+                       V<Any> value) {
+    StoreFieldImpl(object.object(), access, value, true);
+  }
+
+  template <typename Base>
+  void StoreFieldImpl(V<Base> object, const FieldAccess& access, V<Any> value,
+                      bool maybe_initializing_or_transitioning) {
+    if constexpr (is_taggable_v<Base>) {
+      DCHECK_EQ(access.base_is_tagged, BaseTaggedness::kTaggedBase);
+    } else {
+      static_assert(std::is_same_v<Base, WordPtr>);
+      DCHECK_EQ(access.base_is_tagged, BaseTaggedness::kUntaggedBase);
+    }
+    // External pointer must never be stored by optimized code.
+    DCHECK(!access.type.Is(compiler::Type::ExternalPointer()) ||
+           !V8_ENABLE_SANDBOX_BOOL);
+    // SandboxedPointers are not currently stored by optimized code.
+    DCHECK(!access.type.Is(compiler::Type::SandboxedPointer()));
+
+#ifdef V8_ENABLE_SANDBOX
+    if (access.is_bounded_size_access) {
+      value =
+          ShiftLeft(value, kBoundedSizeShift, WordRepresentation::WordPtr());
+    }
+#endif  // V8_ENABLE_SANDBOX
+
+    StoreOp::Kind kind = StoreOp::Kind::Aligned(access.base_is_tagged);
+    MachineType machine_type = access.machine_type;
+    if (machine_type.IsMapWord()) {
+      machine_type = MachineType::TaggedPointer();
+#ifdef V8_MAP_PACKING
+      UNIMPLEMENTED();
+#endif
+    }
+    MemoryRepresentation rep =
+        MemoryRepresentation::FromMachineType(machine_type);
+    Store(object, value, kind, rep, access.write_barrier_kind, access.offset,
+          maybe_initializing_or_transitioning);
+  }
+
+  template <typename Rep = Any>
+  V<Rep> LoadField(V<Object> object, const compiler::FieldAccess& access) {
+    DCHECK_EQ(access.base_is_tagged, BaseTaggedness::kTaggedBase);
+    return LoadFieldImpl<Rep>(object, access);
+  }
+
+  template <typename Rep = Any>
+  V<Rep> LoadField(V<WordPtr> raw_base, const compiler::FieldAccess& access) {
+    DCHECK_EQ(access.base_is_tagged, BaseTaggedness::kUntaggedBase);
+    return LoadFieldImpl<Rep>(raw_base, access);
+  }
+
+  template <typename Obj, typename Class, typename T,
+            typename = std::enable_if_t<v_traits<
+                Class>::template implicitly_constructible_from<Obj>::value>>
+  V<T> LoadField(V<Obj> object, const FieldAccessTS<Class, T>& field) {
+    return LoadFieldImpl<T>(object, field);
+  }
+
+  template <typename Rep>
+  V<Rep> LoadFieldImpl(OpIndex object, const compiler::FieldAccess& access) {
+    MachineType machine_type = access.machine_type;
+    if (machine_type.IsMapWord()) {
+      machine_type = MachineType::TaggedPointer();
+#ifdef V8_MAP_PACKING
+      UNIMPLEMENTED();
+#endif
+    }
+    MemoryRepresentation rep =
+        MemoryRepresentation::FromMachineType(machine_type);
+#ifdef V8_ENABLE_SANDBOX
+    bool is_sandboxed_external =
+        access.type.Is(compiler::Type::ExternalPointer());
+    if (is_sandboxed_external) {
+      // Fields for sandboxed external pointer contain a 32-bit handle, not a
+      // 64-bit raw pointer.
+      rep = MemoryRepresentation::Uint32();
+    }
+#endif  // V8_ENABLE_SANDBOX
+    LoadOp::Kind kind = LoadOp::Kind::Aligned(access.base_is_tagged);
+    if (access.is_immutable) {
+      kind = kind.Immutable();
+    }
+    V<Rep> value = Load(object, kind, rep, access.offset);
+#ifdef V8_ENABLE_SANDBOX
+    if (is_sandboxed_external) {
+      value = DecodeExternalPointer(value, access.external_pointer_tag);
+    }
+    if (access.is_bounded_size_access) {
+      DCHECK(!is_sandboxed_external);
+      value = ShiftRightLogical(value, kBoundedSizeShift,
+                                WordRepresentation::WordPtr());
+    }
+#endif  // V8_ENABLE_SANDBOX
+    return value;
+  }
+
+  OpIndex Load(OpIndex base, OptionalOpIndex index, LoadOp::Kind kind,
+               MemoryRepresentation loaded_rep,
+               RegisterRepresentation result_rep, int32_t offset = 0,
+               uint8_t element_size_log2 = 0) {
+    return interface_->ReduceIfReachableLoad(
+        base, index, kind, loaded_rep, result_rep, offset, element_size_log2);
+  }
+
+  OpIndex Load(OpIndex base, OptionalOpIndex index, LoadOp::Kind kind,
+               MemoryRepresentation loaded_rep, int32_t offset = 0,
+               uint8_t element_size_log2 = 0) {
+    return Load(base, index, kind, loaded_rep,
+                loaded_rep.ToRegisterRepresentation(), offset,
+                element_size_log2);
+  }
+  OpIndex Load(OpIndex base, LoadOp::Kind kind, MemoryRepresentation loaded_rep,
+               int32_t offset = 0) {
+    return Load(base, OpIndex::Invalid(), kind, loaded_rep, offset);
+  }
+  OpIndex LoadOffHeap(OpIndex address, MemoryRepresentation rep) {
+    return LoadOffHeap(address, 0, rep);
+  }
+  OpIndex LoadOffHeap(OpIndex address, int32_t offset,
+                      MemoryRepresentation rep) {
+    return Load(address, LoadOp::Kind::RawAligned(), rep, offset);
+  }
+  OpIndex LoadOffHeap(OpIndex address, OptionalOpIndex index, int32_t offset,
+                      MemoryRepresentation rep) {
+    return Load(address, index, LoadOp::Kind::RawAligned(), rep, offset,
+                rep.SizeInBytesLog2());
+  }
+
+  void Store(
+      OpIndex base, OptionalOpIndex index, OpIndex value, StoreOp::Kind kind,
+      MemoryRepresentation stored_rep, WriteBarrierKind write_barrier,
+      int32_t offset = 0, uint8_t element_size_log2 = 0,
+      bool maybe_initializing_or_transitioning = false,
+      IndirectPointerTag maybe_indirect_pointer_tag = kIndirectPointerNullTag) {
+    interface_->ReduceIfReachableStore(base, index, value, kind, stored_rep,
+                                       write_barrier, offset, element_size_log2,
+                                       maybe_initializing_or_transitioning,
+                                       maybe_indirect_pointer_tag);
+  }
+  void Store(
+      OpIndex base, OpIndex value, StoreOp::Kind kind,
+      MemoryRepresentation stored_rep, WriteBarrierKind write_barrier,
+      int32_t offset = 0, bool maybe_initializing_or_transitioning = false,
+      IndirectPointerTag maybe_indirect_pointer_tag = kIndirectPointerNullTag) {
+    Store(base, OpIndex::Invalid(), value, kind, stored_rep, write_barrier,
+          offset, 0, maybe_initializing_or_transitioning,
+          maybe_indirect_pointer_tag);
+  }
+
+  template <typename T>
+  void Initialize(Uninitialized<T>& object, OpIndex value,
+                  MemoryRepresentation stored_rep,
+                  WriteBarrierKind write_barrier, int32_t offset = 0) {
+    return Store(object.object(), value,
+                 StoreOp::Kind::Aligned(BaseTaggedness::kTaggedBase),
+                 stored_rep, write_barrier, offset, true);
+  }
+
+  void StoreOffHeap(OpIndex address, OpIndex value, MemoryRepresentation rep,
+                    int32_t offset = 0) {
+    Store(address, value, StoreOp::Kind::RawAligned(), rep,
+          WriteBarrierKind::kNoWriteBarrier, offset);
+  }
+  void StoreOffHeap(OpIndex address, OptionalOpIndex index, OpIndex value,
+                    MemoryRepresentation rep, int32_t offset) {
+    Store(address, index, value, StoreOp::Kind::RawAligned(), rep,
+          WriteBarrierKind::kNoWriteBarrier, offset, rep.SizeInBytesLog2());
+  }
+
+  V<Float64> BitcastWord32PairToFloat64(ConstOrV<Word32> high_word32,
+                                        ConstOrV<Word32> low_word32) {
+    return interface_->ReduceIfReachableBitcastWord32PairToFloat64(
+        resolve(high_word32), resolve(low_word32));
+  }
+
+  OpIndex TaggedBitcast(OpIndex input, RegisterRepresentation from,
+                        RegisterRepresentation to, TaggedBitcastOp::Kind kind) {
+    return interface_->ReduceIfReachableTaggedBitcast(input, from, to, kind);
+  }
+
+#define DECL_TAGGED_BITCAST(FromT, ToT, kind)               \
+  V<ToT> Bitcast##FromT##To##ToT(V<FromT> input) {          \
+    return TaggedBitcast(input, V<FromT>::rep, V<ToT>::rep, \
+                         TaggedBitcastOp::Kind::kind);      \
+  }
+  DECL_TAGGED_BITCAST(Smi, Word32, kSmi)
+  DECL_TAGGED_BITCAST(Word32, Smi, kSmi)
+  DECL_TAGGED_BITCAST(Smi, WordPtr, kSmi)
+  DECL_TAGGED_BITCAST(WordPtr, Smi, kSmi)
+  DECL_TAGGED_BITCAST(WordPtr, HeapObject, kHeapObject)
+  DECL_TAGGED_BITCAST(HeapObject, WordPtr, kHeapObject)
+#undef DECL_TAGGED_BITCAST
+  V<Object> BitcastWordPtrToTagged(V<WordPtr> input) {
+    return TaggedBitcast(input, V<WordPtr>::rep, V<Object>::rep,
+                         TaggedBitcastOp::Kind::kAny);
+  }
+
+  V<WordPtr> BitcastTaggedToWordPtr(V<Object> input) {
+    return TaggedBitcast(input, V<Object>::rep, V<WordPtr>::rep,
+                         TaggedBitcastOp::Kind::kAny);
+  }
+
+  V<WordPtr> BitcastTaggedToWordPtrForTagAndSmiBits(V<Object> input) {
+    return TaggedBitcast(input, RegisterRepresentation::Tagged(),
+                         RegisterRepresentation::WordPtr(),
+                         TaggedBitcastOp::Kind::kTagAndSmiBits);
+  }
+
+  V<Word32> ObjectIs(V<Object> input, ObjectIsOp::Kind kind,
+                     ObjectIsOp::InputAssumptions input_assumptions) {
+    return interface_->ReduceIfReachableObjectIs(input, kind,
+                                                 input_assumptions);
+  }
+#define DECL_OBJECT_IS(kind)                              \
+  V<Word32> ObjectIs##kind(V<Object> object) {            \
+    return ObjectIs(object, ObjectIsOp::Kind::k##kind,    \
+                    ObjectIsOp::InputAssumptions::kNone); \
+  }
+
+  DECL_OBJECT_IS(ArrayBufferView)
+  DECL_OBJECT_IS(BigInt)
+  DECL_OBJECT_IS(BigInt64)
+  DECL_OBJECT_IS(Callable)
+  DECL_OBJECT_IS(Constructor)
+  DECL_OBJECT_IS(DetectableCallable)
+  DECL_OBJECT_IS(InternalizedString)
+  DECL_OBJECT_IS(NonCallable)
+  DECL_OBJECT_IS(Number)
+  DECL_OBJECT_IS(NumberOrBigInt)
+  DECL_OBJECT_IS(Receiver)
+  DECL_OBJECT_IS(ReceiverOrNullOrUndefined)
+  DECL_OBJECT_IS(Smi)
+  DECL_OBJECT_IS(String)
+  DECL_OBJECT_IS(StringOrStringWrapper)
+  DECL_OBJECT_IS(Symbol)
+  DECL_OBJECT_IS(Undetectable)
+#undef DECL_OBJECT_IS
+
+  V<Word32> Float64Is(V<Float64> input, NumericKind kind) {
+    return interface_->ReduceIfReachableFloat64Is(input, kind);
+  }
+  V<Word32> Float64IsNaN(V<Float64> input) {
+    return Float64Is(input, NumericKind::kNaN);
+  }
+  V<Word32> Float64IsHole(V<Float64> input) {
+    return Float64Is(input, NumericKind::kFloat64Hole);
+  }
+  // Float64IsSmi returns true if {input} is an integer in smi range.
+  V<Word32> Float64IsSmi(V<Float64> input) {
+    return Float64Is(input, NumericKind::kSmi);
+  }
+
+  V<Word32> ObjectIsNumericValue(V<Object> input, NumericKind kind,
+                                 FloatRepresentation input_rep) {
+    return interface_->ReduceIfReachableObjectIsNumericValue(input, kind,
+                                                             input_rep);
+  }
+
+  V<Any> Projection(V<Any> tuple, uint16_t index, RegisterRepresentation rep) {
+    return interface_->ReduceIfReachableProjection(tuple, index, rep);
+  }
+  template <uint16_t Index, typename... Ts>
+  auto Projection(V<turboshaft::Tuple<Ts...>> tuple) {
+    using element_t = base::nth_type_t<Index, Ts...>;
+    static_assert(v_traits<element_t>::rep != nullrep,
+                  "Representation for Projection cannot be inferred. Use "
+                  "overload with explicit Representation argument.");
+    return V<element_t>::Cast(Projection(tuple, Index, V<element_t>::rep));
+  }
+  template <uint16_t Index, typename... Ts>
+  auto Projection(V<turboshaft::Tuple<Ts...>> tuple,
+                  RegisterRepresentation rep) {
+    using element_t = base::nth_type_t<Index, Ts...>;
+    DCHECK(V<element_t>::allows_representation(rep));
+    return V<element_t>::Cast(Projection(tuple, Index, rep));
+  }
+
+  inline AssemblerBase& Asm() { return *this; }
+  bool generating_unreachable_operations() {
+    return interface_->generating_unreachable_operations();
+  }
+  Graph& output_graph() { return interface_->output_graph(); }
+
+  template <typename Descriptor>
+  std::enable_if_t<Descriptor::kNeedsFrameState && Descriptor::kNeedsContext,
+                   detail::index_type_for_t<typename Descriptor::results_t>>
+  CallBuiltin(Isolate* isolate, V<turboshaft::FrameState> frame_state,
+              V<Context> context, const typename Descriptor::arguments_t& args,
+              LazyDeoptOnThrow lazy_deopt_on_throw = LazyDeoptOnThrow::kNo) {
+    using result_t = detail::index_type_for_t<typename Descriptor::results_t>;
+    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) {
+      return result_t::Invalid();
+    }
+    DCHECK(frame_state.valid());
+    DCHECK(context.valid());
+    auto arguments = std::apply(
+        [context](auto&&... as) {
+          return base::SmallVector<
+              OpIndex, std::tuple_size_v<typename Descriptor::arguments_t> + 1>{
+              std::forward<decltype(as)>(as)..., context};
+        },
+        args);
+    return result_t::Cast(interface_->CallBuiltinImpl(
+        isolate, Descriptor::kFunction, frame_state, base::VectorOf(arguments),
+        Descriptor::Create(StubCallMode::kCallCodeObject,
+                           Asm().output_graph().graph_zone(),
+                           lazy_deopt_on_throw),
+        Descriptor::kEffects));
+  }
+
+  template <typename Descriptor>
+  std::enable_if_t<!Descriptor::kNeedsFrameState && Descriptor::kNeedsContext,
+                   detail::index_type_for_t<typename Descriptor::results_t>>
+  CallBuiltin(Isolate* isolate, V<Context> context,
+              const typename Descriptor::arguments_t& args) {
+    using result_t = detail::index_type_for_t<typename Descriptor::results_t>;
+    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) {
+      return result_t::Invalid();
+    }
+    DCHECK(context.valid());
+    auto arguments = std::apply(
+        [context](auto&&... as) {
+          return base::SmallVector<
+              OpIndex, std::tuple_size_v<typename Descriptor::arguments_t> + 1>{
+              std::forward<decltype(as)>(as)..., context};
+        },
+        args);
+    return result_t::Cast(interface_->CallBuiltinImpl(
+        isolate, Descriptor::kFunction,
+        OptionalV<turboshaft::FrameState>::Nullopt(), base::VectorOf(arguments),
+        Descriptor::Create(StubCallMode::kCallCodeObject,
+                           Asm().output_graph().graph_zone()),
+        Descriptor::kEffects));
+  }
+  template <typename Descriptor>
+  std::enable_if_t<Descriptor::kNeedsFrameState && !Descriptor::kNeedsContext,
+                   detail::index_type_for_t<typename Descriptor::results_t>>
+  CallBuiltin(Isolate* isolate, V<turboshaft::FrameState> frame_state,
+              const typename Descriptor::arguments_t& args,
+              LazyDeoptOnThrow lazy_deopt_on_throw = LazyDeoptOnThrow::kNo) {
+    using result_t = detail::index_type_for_t<typename Descriptor::results_t>;
+    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) {
+      return result_t::Invalid();
+    }
+    DCHECK(frame_state.valid());
+    auto arguments = std::apply(
+        [](auto&&... as) {
+          return base::SmallVector<OpIndex, std::tuple_size_v<decltype(args)>>{
+              std::forward<decltype(as)>(as)...};
+        },
+        args);
+    return result_t::Cast(interface_->CallBuiltinImpl(
+        isolate, Descriptor::kFunction, frame_state, base::VectorOf(arguments),
+        Descriptor::Create(StubCallMode::kCallCodeObject,
+                           Asm().output_graph().graph_zone(),
+                           lazy_deopt_on_throw),
+        Descriptor::kEffects));
+  }
+  template <typename Descriptor>
+  std::enable_if_t<!Descriptor::kNeedsFrameState && !Descriptor::kNeedsContext,
+                   detail::index_type_for_t<typename Descriptor::results_t>>
+  CallBuiltin(Isolate* isolate, const typename Descriptor::arguments_t& args) {
+    using result_t = detail::index_type_for_t<typename Descriptor::results_t>;
+    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) {
+      return result_t::Invalid();
+    }
+    auto arguments = std::apply(
+        [](auto&&... as) {
+          return base::SmallVector<
+              OpIndex, std::tuple_size_v<typename Descriptor::arguments_t>>{
+              std::forward<decltype(as)>(as)...};
+        },
+        args);
+    return result_t::Cast(interface_->CallBuiltinImpl(
+        isolate, Descriptor::kFunction,
+        OptionalV<turboshaft::FrameState>::Nullopt(), base::VectorOf(arguments),
+        Descriptor::Create(StubCallMode::kCallCodeObject,
+                           Asm().output_graph().graph_zone()),
+        Descriptor::kEffects));
+  }
+
+#define DECL_GENERIC_BINOP_BUILTIN_CALL(Name)                            \
+  V<Object> CallBuiltin_##Name(                                          \
+      Isolate* isolate, V<turboshaft::FrameState> frame_state,           \
+      V<Context> context, V<Object> lhs, V<Object> rhs,                  \
+      LazyDeoptOnThrow lazy_deopt_on_throw) {                            \
+    return CallBuiltin<typename BuiltinCallDescriptor::Name>(            \
+        isolate, frame_state, context, {lhs, rhs}, lazy_deopt_on_throw); \
+  }
+  GENERIC_BINOP_LIST(DECL_GENERIC_BINOP_BUILTIN_CALL)
+#undef DECL_GENERIC_BINOP_BUILTIN_CALL
+
+#define DECL_GENERIC_UNOP_BUILTIN_CALL(Name)                           \
+  V<Object> CallBuiltin_##Name(Isolate* isolate,                       \
+                               V<turboshaft::FrameState> frame_state,  \
+                               V<Context> context, V<Object> input,    \
+                               LazyDeoptOnThrow lazy_deopt_on_throw) { \
+    return CallBuiltin<typename BuiltinCallDescriptor::Name>(          \
+        isolate, frame_state, context, {input}, lazy_deopt_on_throw);  \
+  }
+  GENERIC_UNOP_LIST(DECL_GENERIC_UNOP_BUILTIN_CALL)
+#undef DECL_GENERIC_UNOP_BUILTIN_CALL
+
+  V<Number> CallBuiltin_ToNumber(Isolate* isolate,
+                                 V<turboshaft::FrameState> frame_state,
+                                 V<Context> context, V<Object> input,
+                                 LazyDeoptOnThrow lazy_deopt_on_throw) {
+    return CallBuiltin<typename BuiltinCallDescriptor::ToNumber>(
+        isolate, frame_state, context, {input}, lazy_deopt_on_throw);
+  }
+  V<Numeric> CallBuiltin_ToNumeric(Isolate* isolate,
+                                   V<turboshaft::FrameState> frame_state,
+                                   V<Context> context, V<Object> input,
+                                   LazyDeoptOnThrow lazy_deopt_on_throw) {
+    return CallBuiltin<typename BuiltinCallDescriptor::ToNumeric>(
+        isolate, frame_state, context, {input}, lazy_deopt_on_throw);
+  }
+
+  void CallBuiltin_CheckTurbofanType(Isolate* isolate, V<Context> context,
+                                     V<Object> object,
+                                     V<TurbofanType> allocated_type,
+                                     V<Smi> node_id) {
+    CallBuiltin<typename BuiltinCallDescriptor::CheckTurbofanType>(
+        isolate, context, {object, allocated_type, node_id});
+  }
+  V<Object> CallBuiltin_CopyFastSmiOrObjectElements(Isolate* isolate,
+                                                    V<Object> object) {
+    return CallBuiltin<
+        typename BuiltinCallDescriptor::CopyFastSmiOrObjectElements>(isolate,
+                                                                     {object});
+  }
+  void CallBuiltin_DebugPrintFloat64(Isolate* isolate, V<Context> context,
+                                     V<Float64> value) {
+    CallBuiltin<typename BuiltinCallDescriptor::DebugPrintFloat64>(
+        isolate, context, {value});
+  }
+  void CallBuiltin_DebugPrintWordPtr(Isolate* isolate, V<Context> context,
+                                     V<WordPtr> value) {
+    CallBuiltin<typename BuiltinCallDescriptor::DebugPrintWordPtr>(
+        isolate, context, {value});
+  }
+  V<Smi> CallBuiltin_FindOrderedHashMapEntry(Isolate* isolate,
+                                             V<Context> context,
+                                             V<Object> table, V<Smi> key) {
+    return CallBuiltin<typename BuiltinCallDescriptor::FindOrderedHashMapEntry>(
+        isolate, context, {table, key});
+  }
+  V<Smi> CallBuiltin_FindOrderedHashSetEntry(Isolate* isolate,
+                                             V<Context> context, V<Object> set,
+                                             V<Smi> key) {
+    return CallBuiltin<typename BuiltinCallDescriptor::FindOrderedHashSetEntry>(
+        isolate, context, {set, key});
+  }
+  V<Object> CallBuiltin_GrowFastDoubleElements(Isolate* isolate,
+                                               V<Object> object, V<Smi> size) {
+    return CallBuiltin<typename BuiltinCallDescriptor::GrowFastDoubleElements>(
+        isolate, {object, size});
+  }
+  V<Object> CallBuiltin_GrowFastSmiOrObjectElements(Isolate* isolate,
+                                                    V<Object> object,
+                                                    V<Smi> size) {
+    return CallBuiltin<
+        typename BuiltinCallDescriptor::GrowFastSmiOrObjectElements>(
+        isolate, {object, size});
+  }
+  V<FixedArray> CallBuiltin_NewSloppyArgumentsElements(
+      Isolate* isolate, V<WordPtr> frame, V<WordPtr> formal_parameter_count,
+      V<Smi> arguments_count) {
+    return CallBuiltin<
+        typename BuiltinCallDescriptor::NewSloppyArgumentsElements>(
+        isolate, {frame, formal_parameter_count, arguments_count});
+  }
+  V<FixedArray> CallBuiltin_NewStrictArgumentsElements(
+      Isolate* isolate, V<WordPtr> frame, V<WordPtr> formal_parameter_count,
+      V<Smi> arguments_count) {
+    return CallBuiltin<
+        typename BuiltinCallDescriptor::NewStrictArgumentsElements>(
+        isolate, {frame, formal_parameter_count, arguments_count});
+  }
+  V<FixedArray> CallBuiltin_NewRestArgumentsElements(
+      Isolate* isolate, V<WordPtr> frame, V<WordPtr> formal_parameter_count,
+      V<Smi> arguments_count) {
+    return CallBuiltin<
+        typename BuiltinCallDescriptor::NewRestArgumentsElements>(
+        isolate, {frame, formal_parameter_count, arguments_count});
+  }
+  V<String> CallBuiltin_NumberToString(Isolate* isolate, V<Number> input) {
+    return CallBuiltin<typename BuiltinCallDescriptor::NumberToString>(isolate,
+                                                                       {input});
+  }
+  V<String> CallBuiltin_ToString(Isolate* isolate,
+                                 V<turboshaft::FrameState> frame_state,
+                                 V<Context> context, V<Object> input,
+                                 LazyDeoptOnThrow lazy_deopt_on_throw) {
+    return CallBuiltin<typename BuiltinCallDescriptor::ToString>(
+        isolate, frame_state, context, {input}, lazy_deopt_on_throw);
+  }
+  V<Number> CallBuiltin_PlainPrimitiveToNumber(Isolate* isolate,
+                                               V<PlainPrimitive> input) {
+    return CallBuiltin<typename BuiltinCallDescriptor::PlainPrimitiveToNumber>(
+        isolate, {input});
+  }
+  V<Boolean> CallBuiltin_SameValue(Isolate* isolate, V<Object> left,
+                                   V<Object> right) {
+    return CallBuiltin<typename BuiltinCallDescriptor::SameValue>(
+        isolate, {left, right});
+  }
+  V<Boolean> CallBuiltin_SameValueNumbersOnly(Isolate* isolate, V<Object> left,
+                                              V<Object> right) {
+    return CallBuiltin<typename BuiltinCallDescriptor::SameValueNumbersOnly>(
+        isolate, {left, right});
+  }
+  V<String> CallBuiltin_StringAdd_CheckNone(Isolate* isolate,
+                                            V<Context> context, V<String> left,
+                                            V<String> right) {
+    return CallBuiltin<typename BuiltinCallDescriptor::StringAdd_CheckNone>(
+        isolate, context, {left, right});
+  }
+  V<Boolean> CallBuiltin_StringEqual(Isolate* isolate, V<String> left,
+                                     V<String> right, V<WordPtr> length) {
+    return CallBuiltin<typename BuiltinCallDescriptor::StringEqual>(
+        isolate, {left, right, length});
+  }
+  V<Boolean> CallBuiltin_StringLessThan(Isolate* isolate, V<String> left,
+                                        V<String> right) {
+    return CallBuiltin<typename BuiltinCallDescriptor::StringLessThan>(
+        isolate, {left, right});
+  }
+  V<Boolean> CallBuiltin_StringLessThanOrEqual(Isolate* isolate, V<String> left,
+                                               V<String> right) {
+    return CallBuiltin<typename BuiltinCallDescriptor::StringLessThanOrEqual>(
+        isolate, {left, right});
+  }
+  V<Smi> CallBuiltin_StringIndexOf(Isolate* isolate, V<String> string,
+                                   V<String> search, V<Smi> position) {
+    return CallBuiltin<typename BuiltinCallDescriptor::StringIndexOf>(
+        isolate, {string, search, position});
+  }
+  V<String> CallBuiltin_StringFromCodePointAt(Isolate* isolate,
+                                              V<String> string,
+                                              V<WordPtr> index) {
+    return CallBuiltin<typename BuiltinCallDescriptor::StringFromCodePointAt>(
+        isolate, {string, index});
+  }
+#ifdef V8_INTL_SUPPORT
+  V<String> CallBuiltin_StringToLowerCaseIntl(Isolate* isolate,
+                                              V<Context> context,
+                                              V<String> string) {
+    return CallBuiltin<typename BuiltinCallDescriptor::StringToLowerCaseIntl>(
+        isolate, context, {string});
+  }
+#endif  // V8_INTL_SUPPORT
+  V<Number> CallBuiltin_StringToNumber(Isolate* isolate, V<String> input) {
+    return CallBuiltin<typename BuiltinCallDescriptor::StringToNumber>(isolate,
+                                                                       {input});
+  }
+  V<String> CallBuiltin_StringSubstring(Isolate* isolate, V<String> string,
+                                        V<WordPtr> start, V<WordPtr> end) {
+    return CallBuiltin<typename BuiltinCallDescriptor::StringSubstring>(
+        isolate, {string, start, end});
+  }
+  V<Boolean> CallBuiltin_ToBoolean(Isolate* isolate, V<Object> object) {
+    return CallBuiltin<typename BuiltinCallDescriptor::ToBoolean>(isolate,
+                                                                  {object});
+  }
+  V<JSReceiver> CallBuiltin_ToObject(Isolate* isolate, V<Context> context,
+                                     V<JSPrimitive> object) {
+    return CallBuiltin<typename BuiltinCallDescriptor::ToObject>(
+        isolate, context, {object});
+  }
+  V<Context> CallBuiltin_FastNewFunctionContextFunction(
+      Isolate* isolate, OpIndex frame_state, V<Context> context,
+      V<ScopeInfo> scope_info, ConstOrV<Word32> slot_count,
+      LazyDeoptOnThrow lazy_deopt_on_throw) {
+    return CallBuiltin<
+        typename BuiltinCallDescriptor::FastNewFunctionContextFunction>(
+        isolate, frame_state, context, {scope_info, resolve(slot_count)},
+        lazy_deopt_on_throw);
+  }
+  V<Context> CallBuiltin_FastNewFunctionContextEval(
+      Isolate* isolate, OpIndex frame_state, V<Context> context,
+      V<ScopeInfo> scope_info, ConstOrV<Word32> slot_count,
+      LazyDeoptOnThrow lazy_deopt_on_throw) {
+    return CallBuiltin<
+        typename BuiltinCallDescriptor::FastNewFunctionContextEval>(
+        isolate, frame_state, context, {scope_info, resolve(slot_count)},
+        lazy_deopt_on_throw);
+  }
+  V<JSFunction> CallBuiltin_FastNewClosure(
+      Isolate* isolate, V<turboshaft::FrameState> frame_state,
+      V<Context> context, V<SharedFunctionInfo> shared_function_info,
+      V<FeedbackCell> feedback_cell) {
+    return CallBuiltin<typename BuiltinCallDescriptor::FastNewClosure>(
+        isolate, frame_state, context, {shared_function_info, feedback_cell});
+  }
+  V<String> CallBuiltin_Typeof(Isolate* isolate, V<Object> object) {
+    return CallBuiltin<typename BuiltinCallDescriptor::Typeof>(isolate,
+                                                               {object});
+  }
+
+  template <typename Descriptor>
+  std::enable_if_t<Descriptor::kNeedsFrameState, typename Descriptor::result_t>
+  CallRuntime(Isolate* isolate, V<turboshaft::FrameState> frame_state,
+              V<Context> context, LazyDeoptOnThrow lazy_deopt_on_throw,
+              const typename Descriptor::arguments_t& args) {
+    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) {
+      return OpIndex::Invalid();
+    }
+    DCHECK(frame_state.valid());
+    DCHECK(context.valid());
+    return CallRuntimeImpl<typename Descriptor::result_t>(
+        isolate, Descriptor::kFunction,
+        Descriptor::Create(Asm().output_graph().graph_zone(),
+                           lazy_deopt_on_throw),
+        frame_state, context, args);
+  }
+  template <typename Descriptor>
+  std::enable_if_t<!Descriptor::kNeedsFrameState, typename Descriptor::result_t>
+  CallRuntime(Isolate* isolate, V<Context> context,
+              const typename Descriptor::arguments_t& args) {
+    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) {
+      return OpIndex::Invalid();
+    }
+    DCHECK(context.valid());
+    return CallRuntimeImpl<typename Descriptor::result_t>(
+        isolate, Descriptor::kFunction,
+        Descriptor::Create(Asm().output_graph().graph_zone(),
+                           LazyDeoptOnThrow::kNo),
+        {}, context, args);
+  }
+
+  template <typename Ret, typename Args>
+  Ret CallRuntimeImpl(Isolate* isolate, Runtime::FunctionId function,
+                      const TSCallDescriptor* desc,
+                      V<turboshaft::FrameState> frame_state, V<Context> context,
+                      const Args& args) {
+    const int result_size = Runtime::FunctionForId(function)->result_size;
+    constexpr size_t kMaxNumArgs = 6;
+    const size_t argc = std::tuple_size_v<Args>;
+    static_assert(kMaxNumArgs >= argc);
+    // Convert arguments from `args` tuple into a `SmallVector<OpIndex>`.
+    using vector_t = base::SmallVector<OpIndex, argc + 4>;
+    auto inputs = std::apply(
+        [](auto&&... as) {
+          return vector_t{std::forward<decltype(as)>(as)...};
+        },
+        args);
+    DCHECK(context.valid());
+    inputs.push_back(ExternalConstant(ExternalReference::Create(function)));
+    inputs.push_back(Word32Constant(static_cast<int>(argc)));
+    inputs.push_back(context);
+
+    if constexpr (std::is_same_v<Ret, void>) {
+      Call(CEntryStubConstant(isolate, result_size), frame_state,
+           base::VectorOf(inputs), desc);
+    } else {
+      return Ret::Cast(Call(CEntryStubConstant(isolate, result_size),
+                            frame_state, base::VectorOf(inputs), desc));
+    }
+  }
+
+  // TODO(nicohartmann@): Might want to get rid of the isolate when supporting
+  // Wasm.
+  V<Code> CEntryStubConstant(Isolate* isolate, int result_size,
+                             ArgvMode argv_mode = ArgvMode::kStack,
+                             bool builtin_exit_frame = false) {
+    if (argv_mode != ArgvMode::kStack) {
+      return HeapConstant(CodeFactory::CEntry(isolate, result_size, argv_mode,
+                                              builtin_exit_frame));
+    }
+
+    DCHECK(result_size >= 1 && result_size <= 3);
+    DCHECK_IMPLIES(builtin_exit_frame, result_size == 1);
+    const int index = builtin_exit_frame ? 0 : result_size;
+    if (interface_->cached_centry_stub_constants(index).is_null()) {
+      interface_->cached_centry_stub_constants(index) = CodeFactory::CEntry(
+          isolate, result_size, argv_mode, builtin_exit_frame);
+    }
+    return HeapConstant(
+        interface_->cached_centry_stub_constants(index).ToHandleChecked());
+  }
+
+  void CallRuntime_Abort(Isolate* isolate, V<Context> context, V<Smi> reason) {
+    CallRuntime<typename RuntimeCallDescriptor::Abort>(isolate, context,
+                                                       {reason});
+  }
+  V<Number> CallRuntime_DateCurrentTime(Isolate* isolate, V<Context> context) {
+    return CallRuntime<typename RuntimeCallDescriptor::DateCurrentTime>(
+        isolate, context, {});
+  }
+  void CallRuntime_DebugPrint(Isolate* isolate, V<Object> object) {
+    CallRuntime<typename RuntimeCallDescriptor::DebugPrint>(
+        isolate, NoContextConstant(), {object});
+  }
+  V<Object> CallRuntime_HandleNoHeapWritesInterrupts(
+      Isolate* isolate, V<turboshaft::FrameState> frame_state,
+      V<Context> context) {
+    return CallRuntime<
+        typename RuntimeCallDescriptor::HandleNoHeapWritesInterrupts>(
+        isolate, frame_state, context, LazyDeoptOnThrow::kNo, {});
+  }
+  V<Object> CallRuntime_StackGuard(Isolate* isolate, V<Context> context) {
+    return CallRuntime<typename RuntimeCallDescriptor::StackGuard>(isolate,
+                                                                   context, {});
+  }
+  V<Object> CallRuntime_StackGuardWithGap(Isolate* isolate,
+                                          V<turboshaft::FrameState> frame_state,
+                                          V<Context> context, V<Smi> gap) {
+    return CallRuntime<typename RuntimeCallDescriptor::StackGuardWithGap>(
+        isolate, frame_state, context, LazyDeoptOnThrow::kNo, {gap});
+  }
+  V<Object> CallRuntime_StringCharCodeAt(Isolate* isolate, V<Context> context,
+                                         V<String> string, V<Number> index) {
+    return CallRuntime<typename RuntimeCallDescriptor::StringCharCodeAt>(
+        isolate, context, {string, index});
+  }
+#ifdef V8_INTL_SUPPORT
+  V<String> CallRuntime_StringToUpperCaseIntl(Isolate* isolate,
+                                              V<Context> context,
+                                              V<String> string) {
+    return CallRuntime<typename RuntimeCallDescriptor::StringToUpperCaseIntl>(
+        isolate, context, {string});
+  }
+#endif  // V8_INTL_SUPPORT
+  V<String> CallRuntime_SymbolDescriptiveString(
+      Isolate* isolate, V<turboshaft::FrameState> frame_state,
+      V<Context> context, V<Symbol> symbol,
+      LazyDeoptOnThrow lazy_deopt_on_throw) {
+    return CallRuntime<typename RuntimeCallDescriptor::SymbolDescriptiveString>(
+        isolate, frame_state, context, lazy_deopt_on_throw, {symbol});
+  }
+  V<Object> CallRuntime_TerminateExecution(
+      Isolate* isolate, V<turboshaft::FrameState> frame_state,
+      V<Context> context) {
+    return CallRuntime<typename RuntimeCallDescriptor::TerminateExecution>(
+        isolate, frame_state, context, LazyDeoptOnThrow::kNo, {});
+  }
+  V<Object> CallRuntime_TransitionElementsKind(Isolate* isolate,
+                                               V<Context> context,
+                                               V<HeapObject> object,
+                                               V<Map> target_map) {
+    return CallRuntime<typename RuntimeCallDescriptor::TransitionElementsKind>(
+        isolate, context, {object, target_map});
+  }
+  V<Object> CallRuntime_TryMigrateInstance(Isolate* isolate, V<Context> context,
+                                           V<HeapObject> heap_object) {
+    return CallRuntime<typename RuntimeCallDescriptor::TryMigrateInstance>(
+        isolate, context, {heap_object});
+  }
+  void CallRuntime_ThrowAccessedUninitializedVariable(
+      Isolate* isolate, V<turboshaft::FrameState> frame_state,
+      V<Context> context, LazyDeoptOnThrow lazy_deopt_on_throw,
+      V<Object> object) {
+    CallRuntime<
+        typename RuntimeCallDescriptor::ThrowAccessedUninitializedVariable>(
+        isolate, frame_state, context, lazy_deopt_on_throw, {object});
+  }
+  void CallRuntime_ThrowConstructorReturnedNonObject(
+      Isolate* isolate, V<turboshaft::FrameState> frame_state,
+      V<Context> context, LazyDeoptOnThrow lazy_deopt_on_throw) {
+    CallRuntime<
+        typename RuntimeCallDescriptor::ThrowConstructorReturnedNonObject>(
+        isolate, frame_state, context, lazy_deopt_on_throw, {});
+  }
+  void CallRuntime_ThrowNotSuperConstructor(
+      Isolate* isolate, V<turboshaft::FrameState> frame_state,
+      V<Context> context, LazyDeoptOnThrow lazy_deopt_on_throw,
+      V<Object> constructor, V<Object> function) {
+    CallRuntime<typename RuntimeCallDescriptor::ThrowNotSuperConstructor>(
+        isolate, frame_state, context, lazy_deopt_on_throw,
+        {constructor, function});
+  }
+  void CallRuntime_ThrowSuperAlreadyCalledError(
+      Isolate* isolate, V<turboshaft::FrameState> frame_state,
+      V<Context> context, LazyDeoptOnThrow lazy_deopt_on_throw) {
+    CallRuntime<typename RuntimeCallDescriptor::ThrowSuperAlreadyCalledError>(
+        isolate, frame_state, context, lazy_deopt_on_throw, {});
+  }
+  void CallRuntime_ThrowSuperNotCalled(Isolate* isolate,
+                                       V<turboshaft::FrameState> frame_state,
+                                       V<Context> context,
+                                       LazyDeoptOnThrow lazy_deopt_on_throw) {
+    CallRuntime<typename RuntimeCallDescriptor::ThrowSuperNotCalled>(
+        isolate, frame_state, context, lazy_deopt_on_throw, {});
+  }
+  void CallRuntime_ThrowCalledNonCallable(Isolate* isolate,
+                                          V<turboshaft::FrameState> frame_state,
+                                          V<Context> context,
+                                          LazyDeoptOnThrow lazy_deopt_on_throw,
+                                          V<Object> value) {
+    CallRuntime<typename RuntimeCallDescriptor::ThrowCalledNonCallable>(
+        isolate, frame_state, context, lazy_deopt_on_throw, {value});
+  }
+  void CallRuntime_ThrowInvalidStringLength(
+      Isolate* isolate, V<turboshaft::FrameState> frame_state,
+      V<Context> context, LazyDeoptOnThrow lazy_deopt_on_throw) {
+    CallRuntime<typename RuntimeCallDescriptor::ThrowInvalidStringLength>(
+        isolate, frame_state, context, lazy_deopt_on_throw, {});
+  }
+  V<JSFunction> CallRuntime_NewClosure(
+      Isolate* isolate, V<Context> context,
+      V<SharedFunctionInfo> shared_function_info,
+      V<FeedbackCell> feedback_cell) {
+    return CallRuntime<typename RuntimeCallDescriptor::NewClosure>(
+        isolate, context, {shared_function_info, feedback_cell});
+  }
+  V<JSFunction> CallRuntime_NewClosure_Tenured(
+      Isolate* isolate, V<Context> context,
+      V<SharedFunctionInfo> shared_function_info,
+      V<FeedbackCell> feedback_cell) {
+    return CallRuntime<typename RuntimeCallDescriptor::NewClosure_Tenured>(
+        isolate, context, {shared_function_info, feedback_cell});
+  }
+  V<Boolean> CallRuntime_HasInPrototypeChain(
+      Isolate* isolate, V<turboshaft::FrameState> frame_state,
+      V<Context> context, LazyDeoptOnThrow lazy_deopt_on_throw,
+      V<Object> object, V<HeapObject> prototype) {
+    return CallRuntime<typename RuntimeCallDescriptor::HasInPrototypeChain>(
+        isolate, frame_state, context, lazy_deopt_on_throw,
+        {object, prototype});
+  }
+
+  template <typename R = AnyOrNone>
+  V<R> Call(V<CallTarget> callee, OptionalV<turboshaft::FrameState> frame_state,
+            base::Vector<const OpIndex> arguments,
+            const TSCallDescriptor* descriptor,
+            OpEffects effects = OpEffects().CanCallAnything()) {
+    return interface_->ReduceIfReachableCall(callee, frame_state, arguments,
+                                             descriptor, effects);
+  }
+  template <typename R = AnyOrNone>
+  V<R> Call(V<CallTarget> callee, std::initializer_list<OpIndex> arguments,
+            const TSCallDescriptor* descriptor,
+            OpEffects effects = OpEffects().CanCallAnything()) {
+    return Call<R>(callee, OptionalV<turboshaft::FrameState>::Nullopt(),
+                   base::VectorOf(arguments), descriptor, effects);
+  }
+
+  V<Smi> TagSmi(ConstOrV<Word32> input) {
+    constexpr int kSmiShiftBits = kSmiShiftSize + kSmiTagSize;
+    // Do shift on 32bit values if Smis are stored in the lower word.
+    if constexpr (Is64() && SmiValuesAre31Bits()) {
+      V<Word32> shifted = Word32ShiftLeft(resolve(input), kSmiShiftBits);
+      // In pointer compression, we smi-corrupt. Then, the upper bits are not
+      // important.
+      return BitcastWord32ToSmi(shifted);
+    } else {
+      return BitcastWordPtrToSmi(
+          WordPtrShiftLeft(ChangeInt32ToIntPtr(resolve(input)), kSmiShiftBits));
+    }
+  }
+
+  V<Word32> UntagSmi(V<Smi> input) {
+    constexpr int kSmiShiftBits = kSmiShiftSize + kSmiTagSize;
+    if constexpr (Is64() && SmiValuesAre31Bits()) {
+      return Word32ShiftRightArithmeticShiftOutZeros(BitcastSmiToWord32(input),
+                                                     kSmiShiftBits);
+    }
+    return TruncateWordPtrToWord32(WordPtrShiftRightArithmeticShiftOutZeros(
+        BitcastSmiToWordPtr(input), kSmiShiftBits));
+  }
+
+  V<Object> Convert(V<Object> input, ConvertOp::Kind from, ConvertOp::Kind to) {
+    return interface_->ReduceIfReachableConvert(input, from, to);
+  }
+  V<Number> ConvertPlainPrimitiveToNumber(V<PlainPrimitive> input) {
+    return V<Number>::Cast(Convert(input, ConvertOp::Kind::kPlainPrimitive,
+                                   ConvertOp::Kind::kNumber));
+  }
+  V<Boolean> ConvertToBoolean(V<Object> input) {
+    return V<Boolean>::Cast(
+        Convert(input, ConvertOp::Kind::kObject, ConvertOp::Kind::kBoolean));
+  }
+  V<String> ConvertNumberToString(V<Number> input) {
+    return V<String>::Cast(
+        Convert(input, ConvertOp::Kind::kNumber, ConvertOp::Kind::kString));
+  }
+  V<Number> ConvertStringToNumber(V<String> input) {
+    return V<Number>::Cast(
+        Convert(input, ConvertOp::Kind::kString, ConvertOp::Kind::kNumber));
+  }
+
+  V<JSPrimitive> ConvertUntaggedToJSPrimitive(
+      V<Untagged> input, ConvertUntaggedToJSPrimitiveOp::JSPrimitiveKind kind,
+      RegisterRepresentation input_rep,
+      ConvertUntaggedToJSPrimitiveOp::InputInterpretation input_interpretation,
+      CheckForMinusZeroMode minus_zero_mode) {
+    return interface_->ReduceIfReachableConvertUntaggedToJSPrimitive(
+        input, kind, input_rep, input_interpretation, minus_zero_mode);
+  }
+#define CONVERT_PRIMITIVE_TO_OBJECT(name, kind, input_rep,               \
+                                    input_interpretation)                \
+  V<kind> name(V<input_rep> input) {                                     \
+    return V<kind>::Cast(ConvertUntaggedToJSPrimitive(                   \
+        input, ConvertUntaggedToJSPrimitiveOp::JSPrimitiveKind::k##kind, \
+        RegisterRepresentation::input_rep(),                             \
+        ConvertUntaggedToJSPrimitiveOp::InputInterpretation::            \
+            k##input_interpretation,                                     \
+        CheckForMinusZeroMode::kDontCheckForMinusZero));                 \
+  }
+  CONVERT_PRIMITIVE_TO_OBJECT(ConvertInt32ToNumber, Number, Word32, Signed)
+  CONVERT_PRIMITIVE_TO_OBJECT(ConvertUint32ToNumber, Number, Word32, Unsigned)
+  CONVERT_PRIMITIVE_TO_OBJECT(ConvertWord32ToBoolean, Boolean, Word32, Signed)
+  CONVERT_PRIMITIVE_TO_OBJECT(ConvertCharCodeToString, String, Word32, CharCode)
+#undef CONVERT_PRIMITIVE_TO_OBJECT
+  V<Number> ConvertFloat64ToNumber(V<Float64> input,
+                                   CheckForMinusZeroMode minus_zero_mode) {
+    return V<Number>::Cast(ConvertUntaggedToJSPrimitive(
+        input, ConvertUntaggedToJSPrimitiveOp::JSPrimitiveKind::kNumber,
+        RegisterRepresentation::Float64(),
+        ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kSigned,
+        minus_zero_mode));
+  }
+
+  V<JSPrimitive> ConvertUntaggedToJSPrimitiveOrDeopt(
+      V<Untagged> input, V<turboshaft::FrameState> frame_state,
+      ConvertUntaggedToJSPrimitiveOrDeoptOp::JSPrimitiveKind kind,
+      RegisterRepresentation input_rep,
+      ConvertUntaggedToJSPrimitiveOrDeoptOp::InputInterpretation
+          input_interpretation,
+      const FeedbackSource& feedback) {
+    return interface_->ReduceIfReachableConvertUntaggedToJSPrimitiveOrDeopt(
+        input, frame_state, kind, input_rep, input_interpretation, feedback);
+  }
+
+  V<Untagged> ConvertJSPrimitiveToUntagged(
+      V<JSPrimitive> primitive,
+      ConvertJSPrimitiveToUntaggedOp::UntaggedKind kind,
+      ConvertJSPrimitiveToUntaggedOp::InputAssumptions input_assumptions) {
+    return interface_->ReduceIfReachableConvertJSPrimitiveToUntagged(
+        primitive, kind, input_assumptions);
+  }
+
+  V<Untagged> ConvertJSPrimitiveToUntaggedOrDeopt(
+      V<Object> object, V<turboshaft::FrameState> frame_state,
+      ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind from_kind,
+      ConvertJSPrimitiveToUntaggedOrDeoptOp::UntaggedKind to_kind,
+      CheckForMinusZeroMode minus_zero_mode, const FeedbackSource& feedback) {
+    return interface_->ReduceIfReachableConvertJSPrimitiveToUntaggedOrDeopt(
+        object, frame_state, from_kind, to_kind, minus_zero_mode, feedback);
+  }
+  V<Word32> CheckedSmiUntag(V<Object> object,
+                            V<turboshaft::FrameState> frame_state,
+                            const FeedbackSource& feedback) {
+    return V<Word32>::Cast(ConvertJSPrimitiveToUntaggedOrDeopt(
+        object, frame_state,
+        ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind::kSmi,
+        ConvertJSPrimitiveToUntaggedOrDeoptOp::UntaggedKind::kInt32,
+        CheckForMinusZeroMode::kDontCheckForMinusZero, feedback));
+  }
+
+  V<Word> TruncateJSPrimitiveToUntagged(
+      V<JSPrimitive> object, TruncateJSPrimitiveToUntaggedOp::UntaggedKind kind,
+      TruncateJSPrimitiveToUntaggedOp::InputAssumptions input_assumptions) {
+    return interface_->ReduceIfReachableTruncateJSPrimitiveToUntagged(
+        object, kind, input_assumptions);
+  }
+
+  V<Word32> TruncateNumberToInt32(V<Number> value) {
+    return V<Word32>::Cast(TruncateJSPrimitiveToUntagged(
+        value, TruncateJSPrimitiveToUntaggedOp::UntaggedKind::kInt32,
+        TruncateJSPrimitiveToUntaggedOp::InputAssumptions::kNumberOrOddball));
+  }
+
+  V<Word> TruncateJSPrimitiveToUntaggedOrDeopt(
+      V<JSPrimitive> object, V<turboshaft::FrameState> frame_state,
+      TruncateJSPrimitiveToUntaggedOrDeoptOp::UntaggedKind kind,
+      TruncateJSPrimitiveToUntaggedOrDeoptOp::InputRequirement
+          input_requirement,
+      const FeedbackSource& feedback) {
+    return interface_->ReduceIfReachableTruncateJSPrimitiveToUntaggedOrDeopt(
+        object, frame_state, kind, input_requirement, feedback);
+  }
+
+  V<Object> ConvertJSPrimitiveToObject(V<JSPrimitive> value,
+                                       V<Context> native_context,
+                                       V<JSGlobalProxy> global_proxy,
+                                       ConvertReceiverMode mode) {
+    return interface_->ReduceIfReachableConvertJSPrimitiveToObject(
+        value, native_context, global_proxy, mode);
+  }
+
+  template <typename T = HeapObject>
+  Uninitialized<T> Allocate(ConstOrV<WordPtr> size, AllocationType type) {
+    static_assert(is_subtype_v<T, HeapObject>);
+    DCHECK(!interface_->in_object_initialization());
+    interface_->in_object_initialization() = true;
+    return Uninitialized<T>{
+        interface_->ReduceIfReachableAllocate(resolve(size), type)};
+  }
+
+  template <typename T>
+  V<T> FinishInitialization(Uninitialized<T>&& uninitialized) {
+    DCHECK(interface_->in_object_initialization());
+    interface_->in_object_initialization() = false;
+    return uninitialized.ReleaseObject();
+  }
+
+  V<HeapNumber> AllocateHeapNumberWithValue(V<Float64> value,
+                                            Factory* factory) {
+    auto result = Allocate<HeapNumber>(IntPtrConstant(sizeof(HeapNumber)),
+                                       AllocationType::kYoung);
+    InitializeField(result, AccessBuilder::ForMap(),
+                    HeapConstant(factory->heap_number_map()));
+    InitializeField(result, AccessBuilder::ForHeapNumberValue(), value);
+    return FinishInitialization(std::move(result));
+  }
+
+  OpIndex DecodeExternalPointer(OpIndex handle, ExternalPointerTag tag) {
+    return interface_->ReduceIfReachableDecodeExternalPointer(handle, tag);
+  }
+
+  // LoadArrayBufferElement and LoadNonArrayBufferElement should be called
+  // instead of LoadElement.
+  template <typename T = Any, typename Base>
+  V<T> LoadElement(V<Base> object, const ElementAccess& access,
+                   V<WordPtr> index, bool is_array_buffer) {
+    if constexpr (is_taggable_v<Base>) {
+      DCHECK_EQ(access.base_is_tagged, BaseTaggedness::kTaggedBase);
+    } else {
+      static_assert(std::is_same_v<Base, WordPtr>);
+      DCHECK_EQ(access.base_is_tagged, BaseTaggedness::kUntaggedBase);
+    }
+    LoadOp::Kind kind = LoadOp::Kind::Aligned(access.base_is_tagged);
+    if (is_array_buffer) kind = kind.NotLoadEliminable();
+    MemoryRepresentation rep =
+        MemoryRepresentation::FromMachineType(access.machine_type);
+    return Load(object, index, kind, rep, access.header_size,
+                rep.SizeInBytesLog2());
+  }
+
+  // StoreArrayBufferElement and StoreNonArrayBufferElement should be called
+  // instead of StoreElement.
+  template <typename Base>
+  void StoreElement(V<Base> object, const ElementAccess& access,
+                    ConstOrV<WordPtr> index, V<Any> value,
+                    bool is_array_buffer) {
+    if constexpr (is_taggable_v<Base>) {
+      DCHECK_EQ(access.base_is_tagged, BaseTaggedness::kTaggedBase);
+    } else {
+      static_assert(std::is_same_v<Base, WordPtr>);
+      DCHECK_EQ(access.base_is_tagged, BaseTaggedness::kUntaggedBase);
+    }
+    LoadOp::Kind kind = LoadOp::Kind::Aligned(access.base_is_tagged);
+    if (is_array_buffer) kind = kind.NotLoadEliminable();
+    MemoryRepresentation rep =
+        MemoryRepresentation::FromMachineType(access.machine_type);
+    Store(object, resolve(index), value, kind, rep, access.write_barrier_kind,
+          access.header_size, rep.SizeInBytesLog2());
+  }
+
+  template <typename Class, typename T>
+  V<T> LoadElement(V<Class> object, const ElementAccessTS<Class, T>& access,
+                   V<WordPtr> index) {
+    return LoadElement<T>(object, access, index, access.is_array_buffer_load);
+  }
+
+  // TODO(nicohartmann): Remove `LoadArrayBufferElement` once fully transitioned
+  // to `ElementAccess`.
+  template <typename T = Any, typename Base>
+  V<T> LoadArrayBufferElement(V<Base> object, const ElementAccess& access,
+                              V<WordPtr> index) {
+    return LoadElement<T>(object, access, index, true);
+  }
+  // TODO(nicohartmann): Remove `LoadNonArrayBufferElement` once fully
+  // transitioned to `ElementAccess`.
+  template <typename T = Any, typename Base>
+  V<T> LoadNonArrayBufferElement(V<Base> object, const ElementAccess& access,
+                                 V<WordPtr> index) {
+    return LoadElement<T>(object, access, index, false);
+  }
+
+  template <typename Base>
+  V<WordPtr> GetElementStartPointer(V<Base> object,
+                                    const ElementAccess& access) {
+    return WordPtrAdd(BitcastHeapObjectToWordPtr(object),
+                      access.header_size - access.tag());
+  }
+
+  template <typename Base>
+  void StoreArrayBufferElement(V<Base> object, const ElementAccess& access,
+                               V<WordPtr> index, V<Any> value) {
+    return StoreElement(object, access, index, value, true);
+  }
+  template <typename Base>
+  void StoreNonArrayBufferElement(V<Base> object, const ElementAccess& access,
+                                  V<WordPtr> index, V<Any> value) {
+    return StoreElement(object, access, index, value, false);
+  }
+
+  template <typename Class, typename T>
+  void StoreElement(V<Class> object, const ElementAccessTS<Class, T>& access,
+                    ConstOrV<WordPtr> index, V<T> value) {
+    StoreElement(object, access, index, value, access.is_array_buffer_load);
+  }
+
+  template <typename Class, typename T>
+  void InitializeElement(Uninitialized<Class>& object,
+                         const ElementAccessTS<Class, T>& access,
+                         ConstOrV<WordPtr> index, V<T> value) {
+    StoreElement(object.object(), access, index, value,
+                 access.is_array_buffer_load);
+  }
+
+  // TODO(nicohartmann): Remove `InitializeArrayBufferElement` once fully
+  // transitioned to `ElementAccess`.
+  template <typename Base>
+  void InitializeArrayBufferElement(Uninitialized<Base>& object,
+                                    const ElementAccess& access,
+                                    V<WordPtr> index, V<Any> value) {
+    StoreArrayBufferElement(object.object(), access, index, value);
+  }
+  // TODO(nicohartmann): Remove `InitializeNoneArrayBufferElement` once fully
+  // transitioned to `ElementAccess`.
+  template <typename Base>
+  void InitializeNonArrayBufferElement(Uninitialized<Base>& object,
+                                       const ElementAccess& access,
+                                       V<WordPtr> index, V<Any> value) {
+    StoreNonArrayBufferElement(object.object(), access, index, value);
+  }
+
+  void Retain(V<Object> value) { interface_->ReduceIfReachableRetain(value); }
+
+  void Unreachable() { interface_->ReduceIfReachableUnreachable(); }
+
+  V<WordPtr> FramePointer() {
+    return interface_->ReduceIfReachableFrameConstant(
+        FrameConstantOp::Kind::kFramePointer);
+  }
+  V<WordPtr> ParentFramePointer() {
+    return interface_->ReduceIfReachableFrameConstant(
+        FrameConstantOp::Kind::kParentFramePointer);
+  }
+
+  V<Word32> CompareMaps(V<HeapObject> heap_object,
+                        const ZoneRefSet<Map>& maps) {
+    return interface_->ReduceIfReachableCompareMaps(heap_object, maps);
+  }
+
+  void CheckMaps(V<HeapObject> heap_object,
+                 V<turboshaft::FrameState> frame_state,
+                 const ZoneRefSet<Map>& maps, CheckMapsFlags flags,
+                 const FeedbackSource& feedback) {
+    interface_->ReduceIfReachableCheckMaps(heap_object, frame_state, maps,
+                                           flags, feedback);
+  }
+
+  void AssumeMap(V<HeapObject> heap_object, const ZoneRefSet<Map>& maps) {
+    interface_->ReduceIfReachableAssumeMap(heap_object, maps);
+  }
+
+  V<Object> CheckedClosure(V<Object> input,
+                           V<turboshaft::FrameState> frame_state,
+                           Handle<FeedbackCell> feedback_cell) {
+    return interface_->ReduceIfReachableCheckedClosure(input, frame_state,
+                                                       feedback_cell);
+  }
+
+  V<Word32> StringAt(V<String> string, V<WordPtr> position,
+                     StringAtOp::Kind kind) {
+    return interface_->ReduceIfReachableStringAt(string, position, kind);
+  }
+  V<Word32> StringCharCodeAt(V<String> string, V<WordPtr> position) {
+    return StringAt(string, position, StringAtOp::Kind::kCharCode);
+  }
+  V<Word32> StringCodePointAt(V<String> string, V<WordPtr> position) {
+    return StringAt(string, position, StringAtOp::Kind::kCodePoint);
+  }
+
+  V<Object> LoadRoot(RootIndex root_index) {
+    return interface_->LoadRoot(root_index);
+  }
+
+#define HEAP_CONSTANT_ACCESSOR(rootIndexName, rootAccessorName, name)          \
+  V<RemoveTagged<                                                              \
+      decltype(std::declval<ReadOnlyRoots>().rootAccessorName())>::type>       \
+      name##Constant() {                                                       \
+    const TurboshaftPipelineKind kind = pipeline_kind();                       \
+    if (V8_UNLIKELY(kind == TurboshaftPipelineKind::kCSA ||                    \
+                    kind == TurboshaftPipelineKind::kTSABuiltin)) {            \
+      DCHECK(RootsTable::IsImmortalImmovable(RootIndex::k##rootIndexName));    \
+      return V<RemoveTagged<                                                   \
+          decltype(std::declval<ReadOnlyRoots>().rootAccessorName())>::type>:: \
+          Cast(LoadRoot(RootIndex::k##rootIndexName));                         \
+    } else {                                                                   \
+      DCHECK_NOT_NULL(isolate());                                              \
+      Factory* factory = isolate()->factory();                                 \
+      DCHECK_NOT_NULL(factory);                                                \
+      return HeapConstant(factory->rootAccessorName());                        \
+    }                                                                          \
+  }
+  HEAP_IMMUTABLE_IMMOVABLE_OBJECT_LIST(HEAP_CONSTANT_ACCESSOR)
+#undef HEAP_CONSTANT_ACCESSOR
+
+#define HEAP_CONSTANT_ACCESSOR(rootIndexName, rootAccessorName, name)       \
+  V<RemoveTagged<decltype(std::declval<Heap>().rootAccessorName())>::type>  \
+      name##Constant() {                                                    \
+    const TurboshaftPipelineKind kind = pipeline_kind();                    \
+    if (V8_UNLIKELY(kind == TurboshaftPipelineKind::kCSA ||                 \
+                    kind == TurboshaftPipelineKind::kTSABuiltin)) {         \
+      DCHECK(RootsTable::IsImmortalImmovable(RootIndex::k##rootIndexName)); \
+      return V<                                                             \
+          RemoveTagged<decltype(std::declval<Heap>().rootAccessorName())>:: \
+              type>::Cast(LoadRoot(RootIndex::k##rootIndexName));           \
+    } else {                                                                \
+      DCHECK_NOT_NULL(isolate());                                           \
+      Factory* factory = isolate()->factory();                              \
+      DCHECK_NOT_NULL(factory);                                             \
+      return HeapConstant(factory->rootAccessorName());                     \
+    }                                                                       \
+  }
+  HEAP_MUTABLE_IMMOVABLE_OBJECT_LIST(HEAP_CONSTANT_ACCESSOR)
+#undef HEAP_CONSTANT_ACCESSOR
+
+#define HEAP_CONSTANT_TEST(rootIndexName, rootAccessorName, name) \
+  V<Word32> Is##name(V<Object> value) {                           \
+    return TaggedEqual(value, name##Constant());                  \
+  }
+  HEAP_IMMOVABLE_OBJECT_LIST(HEAP_CONSTANT_TEST)
+#undef HEAP_CONSTANT_TEST
+
+  void Comment(const char* message) {
+    interface_->ReduceIfReachableComment(message);
+  }
+  void Comment(const std::string& message) {
+    size_t length = message.length() + 1;
+    char* zone_buffer =
+        Asm().data()->compilation_zone()->template AllocateArray<char>(length);
+    MemCopy(zone_buffer, message.c_str(), length);
+    Comment(zone_buffer);
+  }
+  using MessageWithSourceLocation = CodeAssembler::MessageWithSourceLocation;
+  template <typename... Args>
+  void CodeComment(MessageWithSourceLocation message, Args&&... args) {
+    if (!v8_flags.code_comments) return;
+    std::ostringstream s;
+    USE(s << message.message, (s << std::forward<Args>(args))...);
+    if (message.loc.FileName()) {
+      s << " - " << message.loc.ToString();
+    }
+    Comment(std::move(s).str());
+  }
+
+  // These methods are used by the assembler macros (BIND, BIND_LOOP, GOTO,
+  // GOTO_IF).
+  template <typename L>
+  auto ControlFlowHelper_Bind(L& label)
+      -> base::prepend_tuple_type<bool, typename L::values_t> {
+    // LoopLabels need to be bound with `BIND_LOOP` instead of `BIND`.
+    static_assert(!L::is_loop);
+    return label.Bind(Asm());
+  }
+
+  template <typename L>
+  auto ControlFlowHelper_BindLoop(L& label)
+      -> base::prepend_tuple_type<bool, typename L::values_t> {
+    // Only LoopLabels can be bound with `BIND_LOOP`. Otherwise use `BIND`.
+    static_assert(L::is_loop);
+    return label.BindLoop(Asm());
+  }
+
+  template <typename L>
+  void ControlFlowHelper_EndLoop(L& label) {
+    static_assert(L::is_loop);
+    label.EndLoop(Asm());
+  }
+
+  template <typename It>
+  auto ControlFlowHelper_Foreach(It iterable) {
+    // We need to take ownership over the `iterable` instance as we need to make
+    // sure that the `ControlFlowHelper_Foreach` and
+    // `ControlFlowHelper_EndForeachLoop` functions operate on the same object.
+    // This can potentially involve copying the `iterable` if it is not moved to
+    // the `FOREACH` macro. `ForeachIterable`s should be cheap to copy and they
+    // MUST NOT emit any code in their constructors/destructors.
+#ifdef DEBUG
+    OpIndex next_index = Asm().output_graph().next_operation_index();
+    {
+      It temp_copy = iterable;
+      USE(temp_copy);
+    }
+    // Make sure we have not emitted any operations.
+    DCHECK_EQ(next_index, Asm().output_graph().next_operation_index());
+#endif
+
+    LoopLabelFor<typename It::iterator_type> loop_header(this);
+    Label<> loop_exit(this);
+
+    typename It::iterator_type begin = iterable.Begin(Asm());
+
+    ControlFlowHelper_Goto(loop_header, {begin});
+
+    auto bound_and_current_iterator = loop_header.BindLoop(Asm());
+    auto [bound] = base::tuple_head<1>(bound_and_current_iterator);
+    auto current_iterator = detail::unwrap_unary_tuple(
+        base::tuple_drop<1>(bound_and_current_iterator));
+    OptionalV<Word32> is_end = iterable.IsEnd(Asm(), current_iterator);
+    if (is_end.has_value()) {
+      ControlFlowHelper_GotoIf(is_end.value(), loop_exit, {});
+    }
+
+    typename It::value_type current_value =
+        iterable.Dereference(Asm(), current_iterator);
+
+    return detail::BuildResultTuple(
+        bound, std::move(iterable), std::move(loop_header),
+        std::move(loop_exit), current_iterator, current_value);
+  }
+
+  template <typename It>
+  void ControlFlowHelper_EndForeachLoop(
+      It iterable, LoopLabelFor<typename It::iterator_type>& header_label,
+      Label<>& exit_label, typename It::iterator_type current_iterator) {
+    typename It::iterator_type next_iterator =
+        iterable.Advance(Asm(), current_iterator);
+    ControlFlowHelper_Goto(header_label, {next_iterator});
+    ControlFlowHelper_EndLoop(header_label);
+    ControlFlowHelper_Bind(exit_label);
+  }
+
+  std::tuple<bool, LoopLabel<>, Label<>> ControlFlowHelper_While(
+      std::function<V<Word32>()> cond_builder) {
+    LoopLabel<> loop_header(this);
+    Label<> loop_exit(this);
+
+    ControlFlowHelper_Goto(loop_header, {});
+
+    auto [bound] = loop_header.BindLoop(Asm());
+    V<Word32> cond = cond_builder();
+    ControlFlowHelper_GotoIfNot(cond, loop_exit, {});
+
+    return std::make_tuple(bound, std::move(loop_header), std::move(loop_exit));
+  }
+
+  template <typename L1, typename L2>
+  void ControlFlowHelper_EndWhileLoop(L1& header_label, L2& exit_label) {
+    static_assert(L1::is_loop);
+    static_assert(!L2::is_loop);
+    ControlFlowHelper_Goto(header_label, {});
+    ControlFlowHelper_EndLoop(header_label);
+    ControlFlowHelper_Bind(exit_label);
+  }
+
+  struct ControlFlowHelper_IfState {
+    Block* else_block;
+    Block* end_block;
+  };
+
+  template <typename L>
+  void ControlFlowHelper_Goto(L& label,
+                              const typename L::const_or_values_t& values) {
+    auto resolved_values = detail::ResolveAll(*this, values);
+    label.Goto(Asm(), resolved_values);
+  }
+
+  template <typename L>
+  void ControlFlowHelper_GotoIf(ConditionWithHint condition, L& label,
+                                const typename L::const_or_values_t& values) {
+    auto resolved_values = detail::ResolveAll(Asm(), values);
+    label.GotoIf(Asm(), condition.condition(), condition.hint(),
+                 resolved_values);
+  }
+
+  template <typename L>
+  void ControlFlowHelper_GotoIfNot(
+      ConditionWithHint condition, L& label,
+      const typename L::const_or_values_t& values) {
+    auto resolved_values = detail::ResolveAll(*this, values);
+    label.GotoIfNot(Asm(), condition.condition(), condition.hint(),
+                    resolved_values);
+  }
+
+  using block_t = Block;
+  void Branch(ConditionWithHint condition, Block* if_true, Block* if_false) {
+    interface_->Branch(condition, if_true, if_false);
+  }
+  bool Bind(Block* block) { return interface_->BindHelper(block); }
+  void Goto(Block* target) { interface_->Goto(target); }
+
+  // Return `true` if the control flow after the conditional jump is reachable.
+  ConditionalGotoStatus GotoIf(V<Word32> condition, Block* if_true,
+                               BranchHint hint = BranchHint::kNone) {
+    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) {
+      // What we return here should not matter.
+      return ConditionalGotoStatus::kBranch;
+    }
+    Block* if_false = Asm().NewBlock();
+    return interface_->BranchAndBind(condition, if_true, if_false, hint,
+                                     if_false);
+  }
+  ConditionalGotoStatus GotoIf(ConditionWithHint condition, Block* if_true) {
+    return GotoIf(condition.condition(), if_true, condition.hint());
+  }
+  // Return `true` if the control flow after the conditional jump is reachable.
+  ConditionalGotoStatus GotoIfNot(V<Word32> condition, Block* if_false,
+                                  BranchHint hint = BranchHint::kNone) {
+    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) {
+      // What we return here should not matter.
+      return ConditionalGotoStatus::kBranch;
+    }
+    Block* if_true = Asm().NewBlock();
+    return interface_->BranchAndBind(condition, if_true, if_false, hint,
+                                     if_true);
+  }
+
+  ConditionalGotoStatus GotoIfNot(ConditionWithHint condition,
+                                  Block* if_false) {
+    return GotoIfNot(condition.condition(), if_false, condition.hint());
+  }
+
+  Block* current_block() const { return interface_->current_block(); }
+
+  bool ControlFlowHelper_BindIf(ConditionWithHint condition,
+                                ControlFlowHelper_IfState* state) {
+    block_t* then_block = Asm().NewBlock();
+    state->else_block = Asm().NewBlock();
+    state->end_block = Asm().NewBlock();
+    Asm().Branch(condition, then_block, state->else_block);
+    return Asm().Bind(then_block);
+  }
+
+  bool ControlFlowHelper_BindIfNot(ConditionWithHint condition,
+                                   ControlFlowHelper_IfState* state) {
+    block_t* then_block = Asm().NewBlock();
+    state->else_block = Asm().NewBlock();
+    state->end_block = Asm().NewBlock();
+    Asm().Branch(condition, state->else_block, then_block);
+    return Asm().Bind(then_block);
+  }
+
+  bool ControlFlowHelper_BindElse(ControlFlowHelper_IfState* state) {
+    block_t* else_block = state->else_block;
+    state->else_block = nullptr;
+    return Asm().Bind(else_block);
+  }
+
+  void ControlFlowHelper_FinishIfBlock(ControlFlowHelper_IfState* state) {
+    if (Asm().current_block() == nullptr) return;
+    Asm().Goto(state->end_block);
+  }
+
+  void ControlFlowHelper_EndIf(ControlFlowHelper_IfState* state) {
+    if (state->else_block) {
+      if (Asm().Bind(state->else_block)) {
+        Asm().Goto(state->end_block);
+      }
+    }
+    Asm().Bind(state->end_block);
+  }
+
+  Variable NewVariable(RegisterRepresentation rep) {
+    return interface_->NewVariableHelper(rep);
+  }
+
+  void SetVariable(Variable var, OpIndex value) {
+    interface_->SetVariableHelper(var, value);
+  }
+
+  OpIndex GetVariable(Variable var) {
+    return interface_->GetVariableHelper(var);
+  }
+
+  OpIndex Phi(base::Vector<const OpIndex> inputs, RegisterRepresentation rep) {
+    return interface_->ReduceIfReachablePhi(inputs, rep);
+  }
+  OpIndex Phi(std::initializer_list<OpIndex> inputs,
+              RegisterRepresentation rep) {
+    return Phi(base::VectorOf(inputs), rep);
+  }
+  template <typename T>
+  V<T> Phi(const base::Vector<V<T>>& inputs) {
+    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) {
+      return OpIndex::Invalid();
+    }
+    // Downcast from typed `V<T>` wrapper to `OpIndex`.
+    OpIndex* inputs_begin = inputs.data();
+    static_assert(sizeof(OpIndex) == sizeof(V<T>));
+    return Phi(base::VectorOf(inputs_begin, inputs.length()), V<T>::rep);
+  }
+  OpIndex PendingLoopPhi(OpIndex first, RegisterRepresentation rep) {
+    return interface_->ReduceIfReachablePendingLoopPhi(first, rep);
+  }
+  template <typename T>
+  V<T> PendingLoopPhi(V<T> first) {
+    return PendingLoopPhi(first, V<T>::rep);
+  }
+
+  void FinalizeLoop(Block* loop_header) {
+    if (loop_header->IsLoop() && loop_header->PredecessorCount() == 1) {
+      this->output_graph().TurnLoopIntoMerge(loop_header);
+    }
+  }
+
+ private:
+  IAssemblerOpInterface* interface_;
+};
+
+class MachineLoweringReducerAssembler : public AssemblerBase {
+ public:
+  explicit MachineLoweringReducerAssembler(IAssemblerOpInterface* interface)
+      : AssemblerBase(interface) {}
+};
+
 // MachineLoweringReducer, formerly known as EffectControlLinearizer, lowers
 // simplified operations to machine operations.
 template <typename Next>
 class MachineLoweringReducer : public Next {
  public:
-  TURBOSHAFT_REDUCER_BOILERPLATE(MachineLowering)
+  TURBOSHAFT_REDUCER_BOILERPLATE_DYNAMIC(MachineLowering,
+                                         MachineLoweringReducerAssembler)
 
   bool NeedsHeapObjectCheck(ObjectIsOp::InputAssumptions input_assumptions) {
     // TODO(nicohartmann@): Consider type information once we have that.
@@ -1490,7 +3820,7 @@ class MachineLoweringReducer : public Next {
         // Check if {value} is already a JSReceiver (or null/undefined).
         Label<> convert_to_object(this);
         GOTO_IF(UNLIKELY(__ ObjectIsSmi(value)), convert_to_object);
-        GOTO_IF_NOT(LIKELY(__ JSAnyIsNotPrimitiveHeapObject(value)),
+        GOTO_IF_NOT(LIKELY(JSAnyIsNotPrimitiveHeapObject(value)),
                     convert_to_object);
         GOTO(done, value);
 

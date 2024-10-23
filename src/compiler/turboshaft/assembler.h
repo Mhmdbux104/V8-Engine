@@ -737,6 +737,9 @@ Handle<Code> BuiltinCodeHandle(Builtin builtin, Isolate* isolate);
 
 template <typename Next>
 class TurboshaftAssemblerOpInterface;
+template <typename Next>
+class VariableReducer;
+class AssemblerBase;
 
 template <typename T>
 class Uninitialized {
@@ -748,6 +751,7 @@ class Uninitialized {
  private:
   template <typename Next>
   friend class TurboshaftAssemblerOpInterface;
+  friend class AssemblerBase;
 
   V<T> object() const {
     DCHECK(object_.has_value());
@@ -869,7 +873,24 @@ class GenericReducerBase;
 #define TURBOSHAFT_REDUCER_BOILERPLATE(Name)   \
   TURBOSHAFT_REDUCER_GENERIC_BOILERPLATE(Name) \
   using node_t = typename Next::node_t;        \
-  using block_t = typename Next::block_t;
+  using block_t = typename Next::block_t;      \
+  using ControlFlowHelper_IfState = typename Next::ControlFlowHelper_IfState;
+
+// This is used instead of the above macro for reducers to experiment with
+// dynamic dispatch to the top of the reducer stack.
+#define TURBOSHAFT_REDUCER_BOILERPLATE_DYNAMIC(Name, Assembler)               \
+  using ReducerList = typename Next::ReducerList;                             \
+  using assembler_t = Assembler;                                              \
+  using node_t = typename Next::node_t;                                       \
+  using block_t = typename Next::block_t;                                     \
+  using ControlFlowHelper_IfState = typename Next::ControlFlowHelper_IfState; \
+  assembler_t assembler_;                                                     \
+  assembler_t& Asm() { return assembler_; }                                   \
+  template <class T>                                                          \
+  using ScopedVar = compiler::turboshaft::ScopedVariable<T, assembler_t>;     \
+  using CatchScope = compiler::turboshaft::CatchScopeImpl<assembler_t>;       \
+  static constexpr auto& ReducerName() { return #Name; }                      \
+  Name##Reducer() : Next(), assembler_(&Next::Asm()) {}
 
 template <class T, class Assembler>
 class ScopedVariable : Variable {
@@ -1013,6 +1034,11 @@ class TSReducerBase : public Next {
   using node_t = OpIndex;
   using block_t = Block;
 
+  struct ControlFlowHelper_IfState {
+    block_t* else_block;
+    block_t* end_block;
+  };
+
   template <class Op, class... Args>
   OpIndex Emit(Args... args) {
     static_assert((std::is_base_of<Operation, Op>::value));
@@ -1125,6 +1151,12 @@ class GenericReducerBase : public ReducerBaseForwarder<Next> {
   using Base = ReducerBaseForwarder<Next>;
 
   void Bind(Block* block) {}
+
+  Variable NewVariable(RegisterRepresentation rep) { UNREACHABLE(); }
+
+  void SetVariable(Variable var, OpIndex value) { UNREACHABLE(); }
+
+  OpIndex GetVariable(Variable var) { UNREACHABLE(); }
 
   // CanAutoInlineBlocksWithSinglePredecessor is used to control whether the
   // CopyingPhase is allowed to automatically inline blocks with a single
@@ -1361,10 +1393,147 @@ auto BuildResultTuple(bool bound, Iterable&& iterable, LoopLabel&& loop_header,
 
 }  // namespace detail
 
+#define TURBOSHAFT_DYNAMIC_DISPATCH_LIST(V0, V1, V2, V3, V4, V5, V6, V7, V8,   \
+                                         V9, V10)                              \
+  V0(Unreachable)                                                              \
+  V2(Allocate, V<WordPtr>, AllocationType)                                     \
+  V2(Deoptimize, V<turboshaft::FrameState>, const DeoptimizeParameters*)       \
+  V2(Constant, ConstantOp::Kind, ConstantOp::Storage)                          \
+  V5(Change, OpIndex, ChangeOp::Kind, ChangeOp::Assumption,                    \
+     RegisterRepresentation, RegisterRepresentation)                           \
+  V4(TryChange, OpIndex, TryChangeOp::Kind, FloatRepresentation,               \
+     WordRepresentation)                                                       \
+  V4(WordBinop, V<Word>, V<Word>, WordBinopOp::Kind, WordRepresentation)       \
+  V7(Load, OpIndex, OptionalOpIndex, LoadOp::Kind, MemoryRepresentation,       \
+     RegisterRepresentation, int32_t, uint8_t)                                 \
+  V10(Store, OpIndex, OptionalOpIndex, OpIndex, StoreOp::Kind,                 \
+      MemoryRepresentation, WriteBarrierKind, int32_t, uint8_t, bool,          \
+      IndirectPointerTag)                                                      \
+  V2(BitcastWord32PairToFloat64, V<Word32>, V<Word32>)                         \
+  V4(TaggedBitcast, OpIndex, RegisterRepresentation, RegisterRepresentation,   \
+     TaggedBitcastOp::Kind)                                                    \
+  V3(ObjectIs, V<Object>, ObjectIsOp::Kind, ObjectIsOp::InputAssumptions)      \
+  V2(Float64Is, V<Float64>, NumericKind)                                       \
+  V3(ObjectIsNumericValue, V<Object>, NumericKind, FloatRepresentation)        \
+  V3(FloatUnary, V<Float>, FloatUnaryOp::Kind, FloatRepresentation)            \
+  V4(FloatBinop, V<Float>, V<Float>, FloatBinopOp::Kind, FloatRepresentation)  \
+  V3(WordUnary, V<Word>, WordUnaryOp::Kind, WordRepresentation)                \
+  V3(OverflowCheckedUnary, V<Word>, OverflowCheckedUnaryOp::Kind,              \
+     WordRepresentation)                                                       \
+  V4(OverflowCheckedBinop, V<Word>, V<Word>, OverflowCheckedBinopOp::Kind,     \
+     WordRepresentation)                                                       \
+  V3(Projection, V<Any>, uint16_t, RegisterRepresentation)                     \
+  V4(Shift, OpIndex, OpIndex, ShiftOp::Kind, WordRepresentation)               \
+  V3(Convert, V<Object>, ConvertOp::Kind, ConvertOp::Kind)                     \
+  V5(ConvertUntaggedToJSPrimitive, V<Untagged>,                                \
+     ConvertUntaggedToJSPrimitiveOp::JSPrimitiveKind, RegisterRepresentation,  \
+     ConvertUntaggedToJSPrimitiveOp::InputInterpretation,                      \
+     CheckForMinusZeroMode)                                                    \
+  V6(ConvertUntaggedToJSPrimitiveOrDeopt, V<Untagged>,                         \
+     V<turboshaft::FrameState>,                                                \
+     ConvertUntaggedToJSPrimitiveOrDeoptOp::JSPrimitiveKind,                   \
+     RegisterRepresentation,                                                   \
+     ConvertUntaggedToJSPrimitiveOrDeoptOp::InputInterpretation,               \
+     const FeedbackSource&)                                                    \
+  V3(ConvertJSPrimitiveToUntagged, V<JSPrimitive>,                             \
+     ConvertJSPrimitiveToUntaggedOp::UntaggedKind,                             \
+     ConvertJSPrimitiveToUntaggedOp::InputAssumptions)                         \
+  V6(ConvertJSPrimitiveToUntaggedOrDeopt, V<Object>,                           \
+     V<turboshaft::FrameState>,                                                \
+     ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind,                   \
+     ConvertJSPrimitiveToUntaggedOrDeoptOp::UntaggedKind,                      \
+     CheckForMinusZeroMode, const FeedbackSource&)                             \
+  V3(TruncateJSPrimitiveToUntagged, V<JSPrimitive>,                            \
+     TruncateJSPrimitiveToUntaggedOp::UntaggedKind,                            \
+     TruncateJSPrimitiveToUntaggedOp::InputAssumptions)                        \
+  V5(TruncateJSPrimitiveToUntaggedOrDeopt, V<JSPrimitive>,                     \
+     V<turboshaft::FrameState>,                                                \
+     TruncateJSPrimitiveToUntaggedOrDeoptOp::UntaggedKind,                     \
+     TruncateJSPrimitiveToUntaggedOrDeoptOp::InputRequirement,                 \
+     const FeedbackSource&)                                                    \
+  V4(ConvertJSPrimitiveToObject, V<JSPrimitive>, V<Context>, V<JSGlobalProxy>, \
+     ConvertReceiverMode)                                                      \
+  V5(ChangeOrDeopt, V<Untagged>, V<turboshaft::FrameState>,                    \
+     ChangeOrDeoptOp::Kind, CheckForMinusZeroMode, const FeedbackSource&)      \
+  V1(FrameConstant, FrameConstantOp::Kind)                                     \
+  V1(Retain, V<Object>)                                                        \
+  V2(CompareMaps, V<HeapObject>, const ZoneRefSet<Map>&)                       \
+  V5(CheckMaps, V<HeapObject>, V<turboshaft::FrameState>,                      \
+     const ZoneRefSet<Map>&, CheckMapsFlags, const FeedbackSource&)            \
+  V2(AssumeMap, V<HeapObject>, const ZoneRefSet<Map>&)                         \
+  V3(CheckedClosure, V<Object>, V<turboshaft::FrameState>,                     \
+     Handle<FeedbackCell>)                                                     \
+  V2(DecodeExternalPointer, OpIndex, ExternalPointerTag)                       \
+  V3(StringAt, V<String>, V<WordPtr>, StringAtOp::Kind)                        \
+  V1(Comment, const char*)                                                     \
+  V4(DeoptimizeIf, V<Word32>, V<turboshaft::FrameState>, bool,                 \
+     const DeoptimizeParameters*)                                              \
+  V5(Call, V<CallTarget>, OptionalV<turboshaft::FrameState>,                   \
+     base::Vector<const OpIndex>, const TSCallDescriptor*, OpEffects)          \
+  V2(Phi, base::Vector<const OpIndex>, RegisterRepresentation)                 \
+  V2(PendingLoopPhi, OpIndex, RegisterRepresentation)
+
+class V8_EXPORT_PRIVATE IAssemblerOpInterface {
+ public:
+  PipelineData* data_;
+
+  explicit IAssemblerOpInterface(PipelineData* data) : data_(data) {}
+
+  virtual ~IAssemblerOpInterface();
+
+  virtual bool generating_unreachable_operations() const = 0;
+  virtual Graph& output_graph() const = 0;
+#ifdef DEBUG
+  virtual int& intermediate_tracing_depth() = 0;
+#endif
+  virtual MaybeHandle<Code>& cached_centry_stub_constants(int) = 0;
+
+  PipelineData* data() const { return data_; }
+  virtual bool& in_object_initialization() = 0;
+  virtual const Operation& Get(OpIndex op_idx) const = 0;
+  // TODO(nicohartmann): Should probably have a matcher in the AssemblerBase.
+  virtual const OperationMatcher& matcher() const = 0;
+  virtual Block* NewBlock() = 0;
+  virtual Block* NewLoopHeader() = 0;
+  virtual bool BindHelper(Block* block) = 0;
+  virtual void Branch(V<Word32> condition, Block* if_true, Block* if_false,
+                      BranchHint hint) = 0;
+  virtual void Branch(ConditionWithHint condition, Block* if_true,
+                      Block* if_false) = 0;
+  virtual ConditionalGotoStatus BranchAndBind(V<Word32> condition,
+                                              Block* if_true, Block* if_false,
+                                              BranchHint hint,
+                                              Block* to_bind) = 0;
+  virtual Block* current_block() const = 0;
+  virtual void Goto(Block* target) = 0;
+  virtual OpIndex GetVariableHelper(Variable var) = 0;
+  virtual void SetVariableHelper(Variable var, OpIndex value) = 0;
+  virtual Variable NewVariableHelper(RegisterRepresentation rep) = 0;
+
+#define OP(Op, ...) virtual OpIndex ReduceIfReachable##Op(__VA_ARGS__) = 0;
+  TURBOSHAFT_DYNAMIC_DISPATCH_LIST(OP, OP, OP, OP, OP, OP, OP, OP, OP, OP, OP)
+#undef OP
+
+  virtual OpIndex Comparison(OpIndex left, OpIndex right,
+                             ComparisonOp::Kind kind,
+                             RegisterRepresentation rep) = 0;
+  virtual V<Any> CallBuiltinImpl(Isolate* isolate, Builtin builtin,
+                                 OptionalV<turboshaft::FrameState> frame_state,
+                                 base::Vector<const OpIndex> arguments,
+                                 const TSCallDescriptor* desc,
+                                 OpEffects effects) = 0;
+  virtual OpIndex Shift(OpIndex left, OpIndex right, ShiftOp::Kind kind,
+                        WordRepresentation rep) = 0;
+  virtual V<Object> LoadRoot(RootIndex root_index) = 0;
+};
+
+#define OVERRIDE_DYNAMIC final
+
 template <class Next>
-class GenericAssemblerOpInterface : public Next {
+class GenericAssemblerOpInterface : public IAssemblerOpInterface, public Next {
  public:
   TURBOSHAFT_REDUCER_BOILERPLATE(GenericAssemblerOpInterface)
+  GenericAssemblerOpInterface() : IAssemblerOpInterface(Asm().data()), Next() {}
 
   // These methods are used by the assembler macros (BIND, BIND_LOOP, GOTO,
   // GOTO_IF).
@@ -1490,11 +1659,6 @@ class GenericAssemblerOpInterface : public Next {
                     resolved_values);
   }
 
-  struct ControlFlowHelper_IfState {
-    block_t* else_block;
-    block_t* end_block;
-  };
-
   bool ControlFlowHelper_BindIf(ConditionWithHint condition,
                                 ControlFlowHelper_IfState* state) {
     block_t* then_block = Asm().NewBlock();
@@ -1532,6 +1696,18 @@ class GenericAssemblerOpInterface : public Next {
     }
     Asm().Bind(state->end_block);
   }
+
+  Variable NewVariableHelper(RegisterRepresentation rep) OVERRIDE_DYNAMIC {
+    return Asm().NewVariable(rep);
+  }
+
+  void SetVariableHelper(Variable var, OpIndex value) OVERRIDE_DYNAMIC {
+    Asm().SetVariable(var, value);
+  }
+
+  OpIndex GetVariableHelper(Variable var) OVERRIDE_DYNAMIC {
+    return Asm().GetVariable(var);
+  }
 };
 
 template <class Next>
@@ -1545,7 +1721,10 @@ class TurboshaftAssemblerOpInterface
       : GenericAssemblerOpInterface<Next>(args...),
         matcher_(Asm().output_graph()) {}
 
-  const OperationMatcher& matcher() const { return matcher_; }
+  bool& in_object_initialization() OVERRIDE_DYNAMIC {
+    return in_object_initialization_;
+  }
+  const OperationMatcher& matcher() const OVERRIDE_DYNAMIC { return matcher_; }
 
   // ReduceProjection eliminates projections to tuples and returns instead the
   // corresponding tuple input. We do this at the top of the stack to avoid
@@ -1800,6 +1979,8 @@ class TurboshaftAssemblerOpInterface
   DECL_SINGLE_REP_SHIFT_V(Word32RotateLeft, RotateLeft, Word32)
   DECL_SINGLE_REP_SHIFT_V(Word64RotateLeft, RotateLeft, Word64)
 
+#undef DECL_SINGLE_REP_SHIFT_V
+
   OpIndex ShiftRightLogical(OpIndex left, uint32_t right,
                             WordRepresentation rep) {
     DCHECK_GE(right, 0);
@@ -1895,6 +2076,7 @@ class TurboshaftAssemblerOpInterface
 
 #undef DECL_SINGLE_REP_BINOP_V
 #undef DECL_MULTI_REP_BINOP
+#undef DECL_MULTI_REP_BINOP_V
 
   V<Float> FloatUnary(V<Float> input, FloatUnaryOp::Kind kind,
                       FloatRepresentation rep) {
@@ -4290,10 +4472,11 @@ class TurboshaftAssemblerOpInterface
     ReduceIfReachableGoto(destination, is_backedge);
   }
   void Branch(V<Word32> condition, Block* if_true, Block* if_false,
-              BranchHint hint = BranchHint::kNone) {
+              BranchHint hint = BranchHint::kNone) OVERRIDE_DYNAMIC {
     ReduceIfReachableBranch(condition, if_true, if_false, hint);
   }
-  void Branch(ConditionWithHint condition, Block* if_true, Block* if_false) {
+  void Branch(ConditionWithHint condition, Block* if_true,
+              Block* if_false) OVERRIDE_DYNAMIC {
     return Branch(condition.condition(), if_true, if_false, condition.hint());
   }
 
@@ -4707,7 +4890,7 @@ class TurboshaftAssemblerOpInterface
                                                    kind);
   }
 
-  V<Object> LoadRoot(RootIndex root_index) {
+  V<Object> LoadRoot(RootIndex root_index) OVERRIDE_DYNAMIC {
     Isolate* isolate = __ data() -> isolate();
     DCHECK_NOT_NULL(isolate);
     if (RootsTable::IsImmortalImmovable(root_index)) {
@@ -5099,8 +5282,258 @@ class TurboshaftAssemblerOpInterface
     return Asm().Reduce##Op(args...);                             \
   }
 #endif
+
+#if 1
+#ifdef DEBUG
+#define REDUCE_OP_IMPL(Op, ...)                                          \
+  OVERRIDE_DYNAMIC {                                                     \
+    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) {        \
+      DCHECK(Asm().conceptually_in_a_block());                           \
+      return OpIndex::Invalid();                                         \
+    }                                                                    \
+    OpIndex result = Asm().Reduce##Op(__VA_ARGS__);                      \
+    if constexpr (!IsBlockTerminator(Opcode::k##Op)) {                   \
+      if (Asm().current_block() == nullptr) {                            \
+        /* The input operation was not a block terminator, but a reducer \
+         * lowered it into a block terminator. */                        \
+        Asm().set_conceptually_in_a_block(true);                         \
+      }                                                                  \
+    }                                                                    \
+    return result;                                                       \
+  }
+#else
+#define REDUCE_OP_IMPL(Op, ...)                                   \
+  OVERRIDE_DYNAMIC {                                              \
+    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) { \
+      DCHECK(Asm().conceptually_in_a_block());                    \
+      return OpIndex::Invalid();                                  \
+    }                                                             \
+    OpIndex result = Asm().Reduce##Op(__VA_ARGS__);               \
+    return result;                                                \
+  }
+#endif
+
+#define REDUCE_OP_0(Op) \
+  V8_INLINE OpIndex ReduceIfReachable##Op() REDUCE_OP_IMPL(Op)
+#define REDUCE_OP_1(Op, Arg1) \
+  V8_INLINE OpIndex ReduceIfReachable##Op(Arg1 arg1) REDUCE_OP_IMPL(Op, arg1)
+#define REDUCE_OP_2(Op, Arg1, Arg2)                             \
+  V8_INLINE OpIndex ReduceIfReachable##Op(Arg1 arg1, Arg2 arg2) \
+      REDUCE_OP_IMPL(Op, arg1, arg2)
+#define REDUCE_OP_3(Op, Arg1, Arg2, Arg3)                                  \
+  V8_INLINE OpIndex ReduceIfReachable##Op(Arg1 arg1, Arg2 arg2, Arg3 arg3) \
+      REDUCE_OP_IMPL(Op, arg1, arg2, arg3)
+#define REDUCE_OP_4(Op, Arg1, Arg2, Arg3, Arg4)                            \
+  V8_INLINE OpIndex ReduceIfReachable##Op(Arg1 arg1, Arg2 arg2, Arg3 arg3, \
+                                          Arg4 arg4)                       \
+      REDUCE_OP_IMPL(Op, arg1, arg2, arg3, arg4)
+#define REDUCE_OP_5(Op, Arg1, Arg2, Arg3, Arg4, Arg5)                      \
+  V8_INLINE OpIndex ReduceIfReachable##Op(Arg1 arg1, Arg2 arg2, Arg3 arg3, \
+                                          Arg4 arg4, Arg5 arg5)            \
+      REDUCE_OP_IMPL(Op, arg1, arg2, arg3, arg4, arg5)
+#define REDUCE_OP_6(Op, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6)                \
+  V8_INLINE OpIndex ReduceIfReachable##Op(Arg1 arg1, Arg2 arg2, Arg3 arg3, \
+                                          Arg4 arg4, Arg5 arg5, Arg6 arg6) \
+      REDUCE_OP_IMPL(Op, arg1, arg2, arg3, arg4, arg5, arg6)
+#define REDUCE_OP_7(Op, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7)       \
+  V8_INLINE OpIndex ReduceIfReachable##Op(                              \
+      Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6, \
+      Arg7 arg7) REDUCE_OP_IMPL(Op, arg1, arg2, arg3, arg4, arg5, arg6, arg7)
+#define REDUCE_OP_8(Op, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8)    \
+  V8_INLINE OpIndex ReduceIfReachable##Op(Arg1 arg1, Arg2 arg2, Arg3 arg3, \
+                                          Arg4 arg4, Arg5 arg5, Arg6 arg6, \
+                                          Arg7 arg7, Arg8 arg8)            \
+      REDUCE_OP_IMPL(Op, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8)
+#define REDUCE_OP_9(Op, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9) \
+  V8_INLINE OpIndex ReduceIfReachable##Op(Arg1 arg1, Arg2 arg2, Arg3 arg3,    \
+                                          Arg4 arg4, Arg5 arg5, Arg6 arg6,    \
+                                          Arg7 arg7, Arg8 arg8, Arg9 arg9)    \
+      REDUCE_OP_IMPL(Op, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9)
+#define REDUCE_OP_10(Op, Arg1, Arg2, Arg3, Arg4, Arg5, Arg6, Arg7, Arg8, Arg9, \
+                     Arg10)                                                    \
+  V8_INLINE OpIndex ReduceIfReachable##Op(                                     \
+      Arg1 arg1, Arg2 arg2, Arg3 arg3, Arg4 arg4, Arg5 arg5, Arg6 arg6,        \
+      Arg7 arg7, Arg8 arg8, Arg9 arg9, Arg10 arg10)                            \
+      REDUCE_OP_IMPL(Op, arg1, arg2, arg3, arg4, arg5, arg6, arg7, arg8, arg9, \
+                     arg10)
+
+  TURBOSHAFT_DYNAMIC_DISPATCH_LIST(REDUCE_OP_0, REDUCE_OP_1, REDUCE_OP_2,
+                                   REDUCE_OP_3, REDUCE_OP_4, REDUCE_OP_5,
+                                   REDUCE_OP_6, REDUCE_OP_7, REDUCE_OP_8,
+                                   REDUCE_OP_9, REDUCE_OP_10)
+
+  REDUCE_OP(CheckException)
+  REDUCE_OP(Goto)
+  REDUCE_OP(TailCall)
+  // REDUCE_OP(Unreachable)
+  REDUCE_OP(Return)
+  REDUCE_OP(Branch)
+  REDUCE_OP(Switch)
+  // REDUCE_OP(Deoptimize)
+  REDUCE_OP(WasmStackCheck)
+  REDUCE_OP(GlobalGet)
+  REDUCE_OP(GlobalSet)
+  REDUCE_OP(Null)
+  REDUCE_OP(IsNull)
+  REDUCE_OP(AssertNotNull)
+  REDUCE_OP(RttCanon)
+  REDUCE_OP(WasmTypeCheck)
+  REDUCE_OP(WasmTypeCast)
+  REDUCE_OP(AnyConvertExtern)
+  REDUCE_OP(ExternConvertAny)
+  REDUCE_OP(WasmTypeAnnotation)
+  REDUCE_OP(StructGet)
+  REDUCE_OP(StructSet)
+  REDUCE_OP(ArrayGet)
+  REDUCE_OP(ArraySet)
+  REDUCE_OP(ArrayLength)
+  REDUCE_OP(WasmAllocateArray)
+  REDUCE_OP(WasmAllocateStruct)
+  REDUCE_OP(WasmRefFunc)
+  REDUCE_OP(StringAsWtf16)
+  REDUCE_OP(StringPrepareForGetCodeUnit)
+  REDUCE_OP(Simd128Constant)
+  REDUCE_OP(Simd128Binop)
+  REDUCE_OP(Simd128Unary)
+  REDUCE_OP(Simd128Reduce)
+  REDUCE_OP(Simd128Shift)
+  REDUCE_OP(Simd128Test)
+  REDUCE_OP(Simd128Splat)
+  REDUCE_OP(Simd128Ternary)
+  REDUCE_OP(Simd128ExtractLane)
+  REDUCE_OP(Simd128ReplaceLane)
+  REDUCE_OP(Simd128LaneMemory)
+  REDUCE_OP(Simd128LoadTransform)
+  REDUCE_OP(Simd128Shuffle)
+  REDUCE_OP(Simd256Constant)
+  REDUCE_OP(Simd256Extract128Lane)
+  REDUCE_OP(Simd256LoadTransform)
+  REDUCE_OP(Simd256Unary)
+  REDUCE_OP(Simd256Binop)
+  REDUCE_OP(Simd256Shift)
+  REDUCE_OP(Simd256Ternary)
+  REDUCE_OP(Simd256Splat)
+  REDUCE_OP(SimdPack128To256)
+  REDUCE_OP(Simd256Shufd)
+  REDUCE_OP(Simd256Shufps)
+  REDUCE_OP(Simd256Unpack)
+  // REDUCE_OP(WordBinop)
+  // REDUCE_OP(FloatBinop)
+  REDUCE_OP(Word32PairBinop)
+  // REDUCE_OP(OverflowCheckedBinop)
+  // REDUCE_OP(WordUnary)
+  // REDUCE_OP(OverflowCheckedUnary)
+  // REDUCE_OP(FloatUnary)
+  // REDUCE_OP(Shift)
+  REDUCE_OP(Comparison)
+  REDUCE_OP(Change)
+  REDUCE_OP(TryChange)
+  // REDUCE_OP(BitcastWord32PairToFloat64)
+  // REDUCE_OP(TaggedBitcast)
+  REDUCE_OP(Select)
+  REDUCE_OP(PendingLoopPhi)
+  REDUCE_OP(Constant)
+  REDUCE_OP(LoadRootRegister)
+  // REDUCE_OP(Load)
+  // REDUCE_OP(Store)
+  // REDUCE_OP(Retain)
+  REDUCE_OP(Parameter)
+  REDUCE_OP(OsrValue)
+  REDUCE_OP(StackPointerGreaterThan)
+  REDUCE_OP(StackSlot)
+  // REDUCE_OP(FrameConstant)
+  // REDUCE_OP(DeoptimizeIf)
+  REDUCE_OP(TrapIf)
+  REDUCE_OP(LoadStackPointer)
+  REDUCE_OP(SetStackPointer)
+  REDUCE_OP(Phi)
+  REDUCE_OP(FrameState)
+  REDUCE_OP(Call)
+  REDUCE_OP(CatchBlockBegin)
+  REDUCE_OP(DidntThrow)
+  REDUCE_OP(Tuple)
+  // REDUCE_OP(Projection)
+  REDUCE_OP(DebugBreak)
+  // REDUCE_OP(AssumeMap)
+  REDUCE_OP(AtomicRMW)
+  REDUCE_OP(AtomicWord32Pair)
+  REDUCE_OP(MemoryBarrier)
+  // REDUCE_OP(Comment)
+  REDUCE_OP(Dead)
+  REDUCE_OP(AbortCSADcheck)
+  REDUCE_OP(StringToCaseIntl)
+  REDUCE_OP(GetContinuationPreservedEmbedderData)
+  REDUCE_OP(SetContinuationPreservedEmbedderData)
+  REDUCE_OP(ArgumentsLength)
+  REDUCE_OP(BigIntBinop)
+  REDUCE_OP(BigIntComparison)
+  REDUCE_OP(BigIntUnary)
+  // REDUCE_OP(CheckedClosure)
+  REDUCE_OP(WordBinopDeoptOnOverflow)
+  REDUCE_OP(CheckEqualsInternalizedString)
+  // REDUCE_OP(CheckMaps)
+  // REDUCE_OP(CompareMaps)
+  // REDUCE_OP(Float64Is)
+  // REDUCE_OP(ObjectIs)
+  // REDUCE_OP(ObjectIsNumericValue)
+  REDUCE_OP(Float64SameValue)
+  REDUCE_OP(SameValue)
+  // REDUCE_OP(ChangeOrDeopt)
+  // REDUCE_OP(Convert)
+  // REDUCE_OP(ConvertJSPrimitiveToObject)
+  // REDUCE_OP(ConvertJSPrimitiveToUntagged)
+  // REDUCE_OP(ConvertJSPrimitiveToUntaggedOrDeopt)
+  // REDUCE_OP(ConvertUntaggedToJSPrimitive)
+  // REDUCE_OP(ConvertUntaggedToJSPrimitiveOrDeopt)
+  // REDUCE_OP(TruncateJSPrimitiveToUntagged)
+  // REDUCE_OP(TruncateJSPrimitiveToUntaggedOrDeopt)
+  REDUCE_OP(DoubleArrayMinMax)
+  REDUCE_OP(EnsureWritableFastElements)
+  REDUCE_OP(FastApiCall)
+  REDUCE_OP(FindOrderedHashEntry)
+  REDUCE_OP(LoadDataViewElement)
+  REDUCE_OP(LoadFieldByIndex)
+  REDUCE_OP(LoadMessage)
+  REDUCE_OP(LoadStackArgument)
+  REDUCE_OP(LoadTypedElement)
+  REDUCE_OP(StoreDataViewElement)
+  REDUCE_OP(StoreMessage)
+  REDUCE_OP(StoreTypedElement)
+  REDUCE_OP(MaybeGrowFastElements)
+  REDUCE_OP(NewArgumentsElements)
+  REDUCE_OP(NewArray)
+  REDUCE_OP(RuntimeAbort)
+  REDUCE_OP(StaticAssert)
+  // REDUCE_OP(StringAt)
+  REDUCE_OP(StringComparison)
+  REDUCE_OP(StringConcat)
+  REDUCE_OP(StringFromCodePointAt)
+  REDUCE_OP(StringIndexOf)
+  REDUCE_OP(StringLength)
+  REDUCE_OP(StringSubstring)
+  REDUCE_OP(NewConsString)
+  REDUCE_OP(TransitionAndStoreArrayElement)
+  REDUCE_OP(TransitionElementsKind)
+  REDUCE_OP(DebugPrint)
+  REDUCE_OP(CheckTurboshaftTypeOf)
+  REDUCE_OP(SpeculativeNumberBinop)
+  REDUCE_OP(GenericBinop)
+  REDUCE_OP(GenericUnop)
+  REDUCE_OP(ToNumberOrNumeric)
+  // REDUCE_OP(Allocate)
+  // REDUCE_OP(DecodeExternalPointer)
+  REDUCE_OP(JSStackCheck)
+
+#undef REDUCE_OP_0
+#undef REDUCE_OP_1
+#undef REDUCE_OP_IMPL
+
+#else
   TURBOSHAFT_OPERATION_LIST(REDUCE_OP)
+#endif
+
 #undef REDUCE_OP
+  // #endif
 
   // LoadArrayBufferElement and LoadNonArrayBufferElement should be called
   // instead of LoadElement.
@@ -5147,7 +5580,7 @@ class TurboshaftAssemblerOpInterface
   // representing whether the destinations of the Branch are reachable or not.
   ConditionalGotoStatus BranchAndBind(V<Word32> condition, Block* if_true,
                                       Block* if_false, BranchHint hint,
-                                      Block* to_bind) {
+                                      Block* to_bind) OVERRIDE_DYNAMIC {
     DCHECK_EQ(to_bind, any_of(if_true, if_false));
     Block* other = to_bind == if_true ? if_false : if_true;
     Block* to_bind_last_pred = to_bind->LastPredecessor();
@@ -5161,6 +5594,10 @@ class TurboshaftAssemblerOpInterface
     DCHECK_EQ(bind_status, to_bind_reachable);
     USE(bind_status);
     return status;
+  }
+
+  MaybeHandle<Code>& cached_centry_stub_constants(int index) OVERRIDE_DYNAMIC {
+    return cached_centry_stub_constants_[index];
   }
 
   base::SmallVector<OpIndex, 16> cached_parameters_;
@@ -5208,7 +5645,9 @@ class Assembler : public AssemblerData,
   PipelineData* data() const { return AssemblerData::data; }
   Zone* phase_zone() { return AssemblerData::phase_zone; }
   const Graph& input_graph() const { return AssemblerData::input_graph; }
-  Graph& output_graph() const { return AssemblerData::output_graph; }
+  Graph& output_graph() const OVERRIDE_DYNAMIC {
+    return AssemblerData::output_graph;
+  }
   Zone* graph_zone() const { return output_graph().graph_zone(); }
 
   // When analyzers detect that an operation is dead, they replace its opcode by
@@ -5237,6 +5676,8 @@ class Assembler : public AssemblerData,
     DCHECK(bound);
     USE(bound);
   }
+
+  bool BindHelper(Block* block) OVERRIDE_DYNAMIC { return this->Bind(block); }
 
   // Every loop should be finalized once, after it is certain that no backedge
   // can be added anymore.
@@ -5275,7 +5716,9 @@ class Assembler : public AssemblerData,
   void set_current_catch_block(Block* block) { current_catch_block_ = block; }
 
 #ifdef DEBUG
-  int& intermediate_tracing_depth() { return intermediate_tracing_depth_; }
+  int& intermediate_tracing_depth() OVERRIDE_DYNAMIC {
+    return intermediate_tracing_depth_;
+  }
 #endif
 
   // Adds {source} to the predecessors of {destination}.
