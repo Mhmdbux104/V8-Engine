@@ -16,6 +16,24 @@
       "message": "Hi. I have Go bindings for V8 that stopped building on LLVM, and I think it\u0027s due to this change.\n\n    ./deps/include/v8-internal.h:1433:28: error: missing \u0027typename\u0027 prior to dependent type name \u0027Iterator::iterator_concept\u0027\n    ./deps/include/v8-internal.h:1446:28: error: missing \u0027typename\u0027 prior to dependent type name \u0027std::iterator_traits\u003cIterator\u003e::iterator_concept\u0027\n\nhttps://github.com/tommie/v8go/actions/runs/11471269269/job/31922440051\n\nIn this repo, leakcheck tests use clang, while other tests use GCC. Only the clang tests fail.",
       "revId": "6d8b73d42ff563e0d4726bb3738027157558154e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3af7956_2202035a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2024-10-23T16:13:14Z",
+      "side": 1,
+      "message": "Interesting. In godbolt, I get a warning like that in -std\u003dc++17 mode, adding that \"implicit typename is a c++20 extension\". This sounds like either you\u0027re building in C++17 mode or your Clang is old. I can send a CL to add `typename`s to these spots, since it\u0027s harmless to do so (still compiles fine in C++20), but you may run into further issues if either of the above is true.",
+      "parentUuid": "cb02109b_b13ef093",
+      "revId": "6d8b73d42ff563e0d4726bb3738027157558154e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
