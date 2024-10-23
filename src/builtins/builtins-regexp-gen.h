@@ -51,10 +51,24 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
                          TVariable<RawPtrT>* var_string_start,
                          TVariable<RawPtrT>* var_string_end);
 
+  TNode<RawPtrT> RegExpStackClaimInt32Slots(TNode<Smi> count);
+  void RegExpStackDropInt32Slots(TNode<Smi> count);
+
+  TNode<RegExpMatchInfo> InitializeMatchInfoFromRegisters(
+      TNode<Context> context, TNode<RegExpMatchInfo> match_info,
+      TNode<Smi> register_count, TNode<String> subject,
+      TNode<RawPtrT> result_offsets_vector, TNode<IntPtrT> match_offset);
+
   // Low level logic around the actual call into pattern matching code.
   TNode<HeapObject> RegExpExecInternal(
       TNode<Context> context, TNode<JSRegExp> regexp, TNode<String> string,
       TNode<Number> last_index, TNode<RegExpMatchInfo> match_info,
+      RegExp::ExecQuirks exec_quirks = RegExp::ExecQuirks::kNone);
+  // Returns the number of matches. Callers must handle the RegExpMatchInfo.
+  TNode<UintPtrT> RegExpExecInternal2(
+      TNode<Context> context, TNode<JSRegExp> regexp, TNode<String> string,
+      TNode<Number> last_index, TNode<RawPtrT> result_offsets_vector,
+      TNode<Int32T> result_offsets_vector_length,
       RegExp::ExecQuirks exec_quirks = RegExp::ExecQuirks::kNone);
 
   TNode<JSRegExpResult> ConstructNewResultFromMatchInfo(
@@ -168,6 +182,11 @@ class RegExpBuiltinsAssembler : public CodeStubAssembler {
                                           TNode<JSRegExp> regexp,
                                           const TNode<String> string,
                                           const TNode<Smi> limit);
+
+  TNode<HeapObject> RegExpMatchGlobalIrregexp(TNode<Context> context,
+                                              TNode<JSRegExp> regexp,
+                                              TNode<String> subject,
+                                              TNode<RegExpData> data);
 };
 
 class RegExpMatchAllAssembler : public RegExpBuiltinsAssembler {

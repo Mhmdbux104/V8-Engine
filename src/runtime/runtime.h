@@ -427,6 +427,9 @@ namespace internal {
   F(RegExpBuildIndices, 3, 1)                                    \
   F(RegExpExec, 4, 1)                                            \
   F(RegExpExecTreatMatchAtEndAsFailure, 4, 1)                    \
+  F(RegExpExecInternal2, 3, 1)                                   \
+  F(RegExpGrowRegExpMatchInfo, 2, 1)                             \
+  F(RegExpStackClaimInt32Slots, 1, 1)                            \
   F(RegExpExperimentalOneshotExec, 4, 1)                         \
   F(RegExpExperimentalOneshotExecTreatMatchAtEndAsFailure, 4, 1) \
   F(RegExpExecMultiple, 3, 1)                                    \
