@@ -16,6 +16,7 @@
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-function-inl.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/property-cell.h"
 
 namespace v8 {
 namespace internal {
@@ -39,10 +40,10 @@ namespace compiler {
   V(PretenureMode)                      \
   V(Protector)                          \
   V(PrototypeProperty)                  \
+  V(ScriptContextSlotProperty)          \
   V(StableMap)                          \
   V(Transition)                         \
-  V(ObjectSlotValue)                    \
-  V(ConstTrackingLet)
+  V(ObjectSlotValue)
 
 CompilationDependencies::CompilationDependencies(JSHeapBroker* broker,
                                                  Zone* zone)
@@ -903,26 +904,31 @@ class GlobalPropertyDependency final : public CompilationDependency {
   const bool read_only_;
 };
 
-class ConstTrackingLetDependency final : public CompilationDependency {
+class ScriptContextSlotPropertyDependency final : public CompilationDependency {
  public:
-  ConstTrackingLetDependency(ContextRef script_context, size_t index)
-      : CompilationDependency(kConstTrackingLet),
+  ScriptContextSlotPropertyDependency(
+      ContextRef script_context, size_t index,
+      ContextSidePropertyCell::Property property)
+      : CompilationDependency(kScriptContextSlotProperty),
         script_context_(script_context),
-        index_(index) {
+        index_(index),
+        property_(property) {
     DCHECK(v8_flags.const_tracking_let);
   }
 
   bool IsValid(JSHeapBroker* broker) const override {
-    return script_context_.object()->ConstTrackingLetSideDataIsConst(index_);
+    return script_context_.object()->GetScriptContextSideProperty(index_) ==
+           property_;
   }
 
   void Install(JSHeapBroker* broker, PendingDependencies* deps) const override {
     SLOW_DCHECK(IsValid(broker));
     Isolate* isolate = broker->isolate();
-    deps->Register(handle(Context::GetOrCreateContextSidePropertyCell(
-                              script_context_.object(), index_, isolate),
-                          isolate),
-                   DependentCode::kConstTrackingLetChangedGroup);
+    deps->Register(
+        handle(Context::GetOrCreateContextSidePropertyCell(
+                   script_context_.object(), index_, property_, isolate),
+               isolate),
+        DependentCode::kScriptContextSlotPropertyChangedGroup);
   }
 
  private:
@@ -932,13 +938,15 @@ class ConstTrackingLetDependency final : public CompilationDependency {
   }
 
   bool Equals(const CompilationDependency* that) const override {
-    const ConstTrackingLetDependency* const zat = that->AsConstTrackingLet();
+    const ScriptContextSlotPropertyDependency* const zat =
+        that->AsScriptContextSlotProperty();
     return script_context_.equals(zat->script_context_) &&
-           index_ == zat->index_;
+           index_ == zat->index_ && property_ == zat->property_;
   }
 
   const ContextRef script_context_;
   size_t index_;
+  ContextSidePropertyCell::Property property_;
 };
 
 class ProtectorDependency final : public CompilationDependency {
@@ -1256,8 +1264,8 @@ bool CompilationDependencies::DependOnConstTrackingLet(
       if ((side_data.IsSmi() &&
            side_data.AsSmi() == ContextSidePropertyCell::kConst) ||
           (!side_data.IsSmi() && !side_data.IsUndefined())) {
-        RecordDependency(
-            zone_->New<ConstTrackingLetDependency>(script_context, index));
+        RecordDependency(zone_->New<ScriptContextSlotPropertyDependency>(
+            script_context, index, ContextSidePropertyCell::kConst));
         return true;
       }
     }
