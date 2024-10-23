@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "9e21f03720148ff29d3bef73322b0d02a4a1ceb1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0246bdeb_1d67ceff",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-23T08:48:59Z",
+      "side": 1,
+      "message": "for brevity this could the also just `src:`\n```suggestion\n  name_buffer_-\u003eAppendBytes(\" src: \u0027\");\n```",
+      "range": {
+        "startLine": 336,
+        "startChar": 30,
+        "endLine": 336,
+        "endChar": 36
+      },
+      "revId": "9e21f03720148ff29d3bef73322b0d02a4a1ceb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c965d87_260ddace",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-23T08:48:59Z",
+      "side": 1,
+      "message": "as discussed offline, might be nice to shorten this to limit accidental truncation in pprof and friends.",
+      "range": {
+        "startLine": 342,
+        "startChar": 0,
+        "endLine": 344,
+        "endChar": 58
+      },
+      "revId": "9e21f03720148ff29d3bef73322b0d02a4a1ceb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
