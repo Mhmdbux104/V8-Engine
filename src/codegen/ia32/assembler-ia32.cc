@@ -3361,7 +3361,7 @@ void Assembler::GrowBuffer() {
           reinterpret_cast<Address>(instructions.begin()), instructions.size(),
           ThreadIsolation::JitAllocationType::kInstructionStream);
   for (WritableRelocIterator it(jit_allocation, instructions, reloc_info, 0,
-                                mode_mask);
+                                mode_mask, true);
        !it.done(); it.next()) {
     it.rinfo()->apply(pc_delta);
   }
