@@ -16,6 +16,23 @@
       "message": "PTAL again (sorry for the delay)",
       "revId": "6e9a672a2989bbba80eeb7720bcf6c140dffb11f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24a078e4_cdf314a3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-24T13:07:53Z",
+      "side": 1,
+      "message": "Thanks! +1 since this fixes the default case, if you want to land this before Tuesday. But as discussed offline, passing any --perf-data-dir will still break JS2 due to the changed cwd.",
+      "revId": "6e9a672a2989bbba80eeb7720bcf6c140dffb11f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
