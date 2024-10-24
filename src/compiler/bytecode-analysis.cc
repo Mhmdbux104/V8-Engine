@@ -7,6 +7,7 @@
 #include <utility>
 
 #include "src/compiler/bytecode-liveness-map.h"
+#include "src/compiler/feedback-source.h"
 #include "src/interpreter/bytecode-array-iterator.h"
 #include "src/interpreter/bytecode-array-random-iterator.h"
 #include "src/interpreter/bytecodes.h"
@@ -459,13 +460,20 @@ class BytecodeAnalysis::BytecodeAnalysisImpl {
   std::ostream& PrintLivenessTo(std::ostream& os) const;
 
   BytecodeAnalysisImpl(BytecodeAnalysis& res,
-                       Handle<BytecodeArray> bytecode_array, Zone* zone)
+                       Handle<BytecodeArray> bytecode_array, Zone* zone,
+                       OptionalFeedbackVectorRef feedback_vector)
       : res_(res),
         zone_(zone),
         bytecode_array_(bytecode_array),
         loop_stack_(zone),
         loop_end_index_queue_(zone),
-        iterator_(bytecode_array, zone) {}
+        iterator_(bytecode_array, zone),
+        feedback_vector_(feedback_vector) {
+    if (feedback_vector_.has_value()) {
+      invocation_count_ =
+          feedback_vector_->object()->invocation_count(kRelaxedLoad);
+    }
+  }
 
   void Analyze();
 
@@ -473,6 +481,9 @@ class BytecodeAnalysis::BytecodeAnalysisImpl {
   template <Bytecode BC>
   inline void AnalyzeBCInLoop(int current_offset, LoopInfo* current_loop_info) {
   }
+
+  template <Bytecode BC>
+  inline void AnalyzeBCOutsideLoop(int current_offset) {}
 
   void PushLoop(int loop_header, int loop_end) {
     DCHECK_LT(loop_header, loop_end);
@@ -512,6 +523,8 @@ class BytecodeAnalysis::BytecodeAnalysisImpl {
   Handle<BytecodeArray> bytecode_array() const { return bytecode_array_; }
   BytecodeLivenessMap& liveness_map() { return *res_.liveness_map_; }
 
+  void CheckCallFeedback(int op);
+
   struct LoopStackEntry {
     int header_offset;
     LoopInfo* loop_info;
@@ -523,6 +536,8 @@ class BytecodeAnalysis::BytecodeAnalysisImpl {
   ZoneStack<LoopStackEntry> loop_stack_;
   ZoneVector<int> loop_end_index_queue_;
   interpreter::BytecodeArrayRandomIterator iterator_;
+  OptionalFeedbackVectorRef feedback_vector_;
+  int invocation_count_ = 0;
 };
 
 template <>
@@ -540,6 +555,84 @@ inline void BytecodeAnalysis::BytecodeAnalysisImpl::AnalyzeBCInLoop<
     Bytecode::kResumeGenerator>(int current_offset,
                                 LoopInfo* current_loop_info) {
   current_loop_info->mark_resumable();
+}
+
+template <>
+inline void BytecodeAnalysis::BytecodeAnalysisImpl::AnalyzeBCOutsideLoop<
+    Bytecode::kSuspendGenerator>(int current_offset) {
+  // If we're not in a loop, we still need to look for suspends.
+  // TODO(leszeks): It would be nice to de-duplicate this with the in-loop
+  // case
+  int suspend_id = iterator_.GetUnsignedImmediateOperand(3);
+  int resume_offset = current_offset + iterator_.current_bytecode_size();
+  res_.resume_jump_targets_.push_back(
+      ResumeJumpTarget::Leaf(suspend_id, resume_offset));
+}
+
+void BytecodeAnalysis::BytecodeAnalysisImpl::CheckCallFeedback(int op) {
+  if (!feedback_vector_.has_value() || invocation_count_ == 0) return;
+  using CallCountField = base::BitField<uint32_t, 2, 30>;
+  FeedbackSlot slot = iterator_.GetSlotOperand(op);
+  DCHECK_EQ(feedback_vector_->object()->GetKind(slot), FeedbackSlotKind::kCall);
+  uint32_t value = static_cast<uint32_t>(
+      Smi::ToInt(feedback_vector_->object()->Get(slot.WithOffset(1)).ToSmi()));
+  double call_count = CallCountField::decode(value);
+  double frequency = call_count / static_cast<double>(invocation_count_);
+  if (frequency > v8_flags.bytecode_analysis_busy_call_threshold) {
+    res_.busy_calls_.insert(iterator_.current_offset());
+  }
+}
+
+template <>
+inline void BytecodeAnalysis::BytecodeAnalysisImpl::AnalyzeBCOutsideLoop<
+    Bytecode::kCallProperty>(int) {
+  CheckCallFeedback(3);
+}
+template <>
+inline void BytecodeAnalysis::BytecodeAnalysisImpl::AnalyzeBCInLoop<
+    Bytecode::kCallProperty>(int, LoopInfo*) {
+  CheckCallFeedback(3);
+}
+template <>
+inline void BytecodeAnalysis::BytecodeAnalysisImpl::AnalyzeBCOutsideLoop<
+    Bytecode::kCallProperty0>(int) {
+  CheckCallFeedback(2);
+}
+template <>
+inline void BytecodeAnalysis::BytecodeAnalysisImpl::AnalyzeBCInLoop<
+    Bytecode::kCallProperty0>(int, LoopInfo*) {
+  CheckCallFeedback(2);
+}
+template <>
+inline void BytecodeAnalysis::BytecodeAnalysisImpl::AnalyzeBCOutsideLoop<
+    Bytecode::kCallProperty1>(int) {
+  CheckCallFeedback(3);
+}
+template <>
+inline void BytecodeAnalysis::BytecodeAnalysisImpl::AnalyzeBCInLoop<
+    Bytecode::kCallProperty1>(int, LoopInfo*) {
+  CheckCallFeedback(3);
+}
+template <>
+inline void BytecodeAnalysis::BytecodeAnalysisImpl::AnalyzeBCOutsideLoop<
+    Bytecode::kCallProperty2>(int) {
+  CheckCallFeedback(4);
+}
+template <>
+inline void BytecodeAnalysis::BytecodeAnalysisImpl::AnalyzeBCInLoop<
+    Bytecode::kCallProperty2>(int, LoopInfo*) {
+  CheckCallFeedback(4);
+}
+template <>
+inline void BytecodeAnalysis::BytecodeAnalysisImpl::AnalyzeBCOutsideLoop<
+    Bytecode::kConstruct>(int) {
+  CheckCallFeedback(3);
+}
+template <>
+inline void
+BytecodeAnalysis::BytecodeAnalysisImpl::AnalyzeBCInLoop<Bytecode::kConstruct>(
+    int, LoopInfo*) {
+  CheckCallFeedback(3);
 }
 
 void BytecodeAnalysis::BytecodeAnalysisImpl::Analyze() {
@@ -659,14 +752,15 @@ void BytecodeAnalysis::BytecodeAnalysisImpl::Analyze() {
           }
         }
       }
-    } else if (bytecode == Bytecode::kSuspendGenerator) {
-      // If we're not in a loop, we still need to look for suspends.
-      // TODO(leszeks): It would be nice to de-duplicate this with the in-loop
-      // case
-      int suspend_id = iterator_.GetUnsignedImmediateOperand(3);
-      int resume_offset = current_offset + iterator_.current_bytecode_size();
-      res_.resume_jump_targets_.push_back(
-          ResumeJumpTarget::Leaf(suspend_id, resume_offset));
+    } else {
+      switch (bytecode) {
+#define CASE(BC, ...)                                      \
+  case Bytecode::k##BC:                                    \
+    AnalyzeBCOutsideLoop<Bytecode::k##BC>(current_offset); \
+    break;
+        BYTECODE_LIST(CASE, CASE)
+#undef CASE
+      }
     }
 
     if (analyze_liveness()) {
@@ -1164,14 +1258,15 @@ bool BytecodeAnalysis::BytecodeAnalysisImpl::LivenessIsValid() {
 
 BytecodeAnalysis::BytecodeAnalysis(Handle<BytecodeArray> bytecode_array,
                                    Zone* zone, BytecodeOffset osr_bailout_id,
-                                   bool analyze_liveness)
+                                   bool analyze_liveness,
+                                   OptionalFeedbackVectorRef feedback_vector)
     : osr_bailout_id_(osr_bailout_id),
       analyze_liveness_(analyze_liveness),
       resume_jump_targets_(zone),
       end_to_header_(zone),
       header_to_info_(zone),
       osr_entry_point_(-1) {
-  BytecodeAnalysisImpl analysis(*this, bytecode_array, zone);
+  BytecodeAnalysisImpl analysis(*this, bytecode_array, zone, feedback_vector);
   analysis.Analyze();
   DCHECK_IMPLIES(analyze_liveness_, liveness_map_.has_value());
   DCHECK_NE(bytecode_count_, -1);
