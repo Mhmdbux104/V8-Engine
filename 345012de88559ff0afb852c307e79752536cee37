@@ -16,6 +16,69 @@
       "message": "ptal, I think this is neutral on S3 but fixes a few things.\n\nI want to experiment with concurrently freeing LO objects directly if there\u0027s no finalizer involved.",
       "revId": "345012de88559ff0afb852c307e79752536cee37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b9bca10_a64a6477",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-24T10:26:47Z",
+      "side": 1,
+      "message": "lgtm % suggestion",
+      "revId": "345012de88559ff0afb852c307e79752536cee37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b8d20a6_bd43a50f",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-24T10:26:47Z",
+      "side": 1,
+      "message": "For marked large pages we 1) unmark them, 2) reset marked bytes on the page, and 3) return them to the space. I don\u0027t think it\u0027s worth adding them to `unswept_pages` and delaying sweeping them. I suspect inlining it here may be overall cheaper then adding it to the worklist.\nAs a bonus, it gives you an invariant that the state for large page space is always empty.",
+      "range": {
+        "startLine": 941,
+        "startChar": 28,
+        "endLine": 941,
+        "endChar": 41
+      },
+      "revId": "345012de88559ff0afb852c307e79752536cee37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be2c1e00_a4d365e8",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1608,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-24T10:26:47Z",
+      "side": 1,
+      "message": "`unused_destroyed_normal_pages_`",
+      "range": {
+        "startLine": 1608,
+        "startChar": 20,
+        "endLine": 1608,
+        "endChar": 43
+      },
+      "revId": "345012de88559ff0afb852c307e79752536cee37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
