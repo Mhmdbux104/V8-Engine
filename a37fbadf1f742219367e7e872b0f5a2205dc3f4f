@@ -141,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ef6dffb_0ccc3d70",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-24T13:32:09Z",
+      "side": 1,
+      "message": "Ack, I\u0027ll see if we can drop the argument. This needs some pre-work to add a fast path to avoid iterating all modules (or isolates) to figure out which ones need logging.",
+      "parentUuid": "d2a620fe_1b187624",
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a70d8e6_ff0a049d",
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "Rewritten to avoid creating the external function if it isn\u0027t already there.",
       "parentUuid": "3a70d8e6_ff0a049d",
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10ba942c_87431a26",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-24T13:32:09Z",
+      "side": 1,
+      "message": "Nice! After all this un-handlification, the next would be to try to get rid of the HandleScope and the few remaining handles. I don\u0027t see any allocation in this method any more, but I might miss something.\nIn anycase something for a follow-up.",
+      "parentUuid": "151c5403_46890e9e",
       "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
