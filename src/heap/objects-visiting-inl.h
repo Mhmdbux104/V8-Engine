@@ -68,19 +68,6 @@ VISITOR_IDS_WITH_READ_ONLY_MAPS_LIST(DEFINE_READ_ONLY_MAP_SPECIALIZATION)
 #undef DEFINE_READ_ONLY_MAP_SPECIALIZATION
 
 template <typename ConcreteVisitor>
-HeapVisitor<ConcreteVisitor>::HeapVisitor(PtrComprCageBase cage_base,
-                                          PtrComprCageBase code_cage_base)
-    : ObjectVisitorWithCageBases(cage_base, code_cage_base) {}
-
-template <typename ConcreteVisitor>
-HeapVisitor<ConcreteVisitor>::HeapVisitor(Isolate* isolate)
-    : ObjectVisitorWithCageBases(isolate) {}
-
-template <typename ConcreteVisitor>
-HeapVisitor<ConcreteVisitor>::HeapVisitor(Heap* heap)
-    : ObjectVisitorWithCageBases(heap) {}
-
-template <typename ConcreteVisitor>
 template <typename T>
 Tagged<T> HeapVisitor<ConcreteVisitor>::Cast(Tagged<HeapObject> object) {
   if constexpr (ConcreteVisitor::ShouldUseUncheckedCast()) {
