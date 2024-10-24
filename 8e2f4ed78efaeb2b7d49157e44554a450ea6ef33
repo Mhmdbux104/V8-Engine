@@ -70,6 +70,24 @@
       "parentUuid": "5a11d051_f52524cf",
       "revId": "8e2f4ed78efaeb2b7d49157e44554a450ea6ef33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31dc094d_69046319",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-10-24T16:05:14Z",
+      "side": 1,
+      "message": "That makes more sense. What about adding a proper public API method that you can call instead of exposing the internal impl... :) My guess is that we\u0027re planning on removing the impl again at some point, so that at least would be a step forward rather than baking it in harder.",
+      "parentUuid": "0ec78a22_0ad93896",
+      "revId": "8e2f4ed78efaeb2b7d49157e44554a450ea6ef33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
