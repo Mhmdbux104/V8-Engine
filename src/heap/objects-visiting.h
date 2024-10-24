@@ -9,6 +9,7 @@
 #include "src/objects/bytecode-array.h"
 #include "src/objects/contexts.h"
 #include "src/objects/fixed-array.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/js-weak-refs.h"
 #include "src/objects/map.h"
 #include "src/objects/object-list-macros.h"
@@ -19,6 +20,15 @@
 
 namespace v8 {
 namespace internal {
+
+void VisitObject(Isolate* isolate, Tagged<HeapObject> object,
+                 ObjectVisitor* vistor);
+void VisitObject(LocalIsolate* isolate, Tagged<HeapObject> object,
+                 ObjectVisitor* vistor);
+void VisitObjectBody(Isolate* isolate, Tagged<HeapObject> object,
+                     ObjectVisitor* vistor);
+void VisitObjectBody(LocalIsolate* isolate, Tagged<HeapObject> object,
+                     ObjectVisitor* vistor);
 
 // This class is used as argument to the HeapVisitor::Visit() method as a
 // cheaper alternative to std::optional<size_t>.
@@ -190,10 +200,10 @@ TRUSTED_VISITOR_ID_LIST(FORWARD_DECLARE)
 template <typename ConcreteVisitor>
 class HeapVisitor : public ObjectVisitorWithCageBases {
  public:
-  inline HeapVisitor(PtrComprCageBase cage_base,
-                     PtrComprCageBase code_cage_base);
-  inline explicit HeapVisitor(Isolate* isolate);
-  inline explicit HeapVisitor(Heap* heap);
+  V8_INLINE HeapVisitor(PtrComprCageBase cage_base,
+                        PtrComprCageBase code_cage_base);
+  V8_INLINE explicit HeapVisitor(Isolate* isolate);
+  V8_INLINE explicit HeapVisitor(Heap* heap);
 
   V8_INLINE size_t Visit(Tagged<HeapObject> object)
     requires(!ConcreteVisitor::UsePrecomputedObjectSize());

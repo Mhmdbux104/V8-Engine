@@ -9,9 +9,11 @@
 #include <vector>
 
 #include "src/common/globals.h"
+#include "src/heap/heap-verifier.h"
 #include "src/heap/heap.h"
 #include "src/heap/marking-state.h"
 #include "src/heap/marking-worklist.h"
+#include "src/heap/objects-visiting.h"
 #include "src/heap/spaces.h"
 #include "src/objects/string-forwarding-table.h"
 #include "src/objects/visitors.h"
@@ -20,23 +22,12 @@ namespace v8 {
 namespace internal {
 
 #ifdef VERIFY_HEAP
-class MarkingVerifierBase : public ObjectVisitorWithCageBases,
+class MarkingVerifierBase : public HeapVisitor<MarkingVerifierBase>,
                             public RootVisitor {
  public:
   virtual void Run() = 0;
 
- protected:
-  explicit MarkingVerifierBase(Heap* heap);
-
-  virtual const MarkingBitmap* bitmap(const MutablePageMetadata* chunk) = 0;
-
-  virtual void VerifyMap(Tagged<Map> map) = 0;
-  virtual void VerifyPointers(ObjectSlot start, ObjectSlot end) = 0;
-  virtual void VerifyPointers(MaybeObjectSlot start, MaybeObjectSlot end) = 0;
-  virtual void VerifyCodePointer(InstructionStreamSlot slot) = 0;
-  virtual void VerifyRootPointers(FullObjectSlot start, FullObjectSlot end) = 0;
-
-  virtual bool IsMarked(Tagged<HeapObject> object) = 0;
+  void VisitMapPointer(Tagged<HeapObject> object) override;
 
   void VisitPointers(Tagged<HeapObject> host, ObjectSlot start,
                      ObjectSlot end) override {
@@ -48,17 +39,29 @@ class MarkingVerifierBase : public ObjectVisitorWithCageBases,
     VerifyPointers(start, end);
   }
 
+  virtual void VerifyCodePointer(InstructionStreamSlot slot) = 0;
+
   void VisitInstructionStreamPointer(Tagged<Code> host,
                                      InstructionStreamSlot slot) override {
     VerifyCodePointer(slot);
   }
 
+ protected:
+  explicit MarkingVerifierBase(Heap* heap);
+
+  virtual const MarkingBitmap* bitmap(const MutablePageMetadata* chunk) = 0;
+
+  virtual void VerifyMap(Tagged<Map> map) = 0;
+  virtual void VerifyPointers(ObjectSlot start, ObjectSlot end) = 0;
+  virtual void VerifyPointers(MaybeObjectSlot start, MaybeObjectSlot end) = 0;
+  virtual void VerifyRootPointers(FullObjectSlot start, FullObjectSlot end) = 0;
+
+  virtual bool IsMarked(Tagged<HeapObject> object) = 0;
+
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) override {
     VerifyRootPointers(start, end);
   }
-
-  void VisitMapPointer(Tagged<HeapObject> object) override;
 
   void VerifyRoots();
   void VerifyMarkingOnPage(const PageMetadata* page, Address start,

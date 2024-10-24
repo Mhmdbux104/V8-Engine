@@ -5,6 +5,7 @@
 #ifndef V8_EXECUTION_LOCAL_ISOLATE_INL_H_
 #define V8_EXECUTION_LOCAL_ISOLATE_INL_H_
 
+#include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/execution/local-isolate.h"
 #include "src/roots/roots-inl.h"

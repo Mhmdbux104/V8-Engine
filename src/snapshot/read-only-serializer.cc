@@ -5,6 +5,7 @@
 #include "src/snapshot/read-only-serializer.h"
 
 #include "src/heap/heap-inl.h"
+#include "src/heap/objects-visiting-inl.h"
 #include "src/heap/read-only-heap.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/slots.h"
@@ -155,11 +156,12 @@ ro::EncodedTagged Encode(Isolate* isolate, Tagged<HeapObject> o) {
 // - encodes all tagged slots s.t. valid pointers can be reconstructed during
 //   deserialization, and
 // - records the location of all tagged slots in a table.
-class EncodeRelocationsVisitor final : public ObjectVisitor {
+class EncodeRelocationsVisitor final
+    : public HeapVisitor<EncodeRelocationsVisitor> {
  public:
   EncodeRelocationsVisitor(Isolate* isolate,
                            ReadOnlySegmentForSerialization* segment)
-      : isolate_(isolate), segment_(segment) {
+      : HeapVisitor(isolate), isolate_(isolate), segment_(segment) {
     DCHECK(!V8_STATIC_ROOTS_BOOL);
   }
 
@@ -269,7 +271,7 @@ void ReadOnlySegmentForSerialization::EncodeTaggedSlots(Isolate* isolate) {
                                 SkipFreeSpaceOrFiller::kNo);
   for (Tagged<HeapObject> o = it.Next(); !o.is_null(); o = it.Next()) {
     if (o.address() >= segment_end) break;
-    o->Iterate(cage_base, &v);
+    v.Visit(o);
   }
 }
 
