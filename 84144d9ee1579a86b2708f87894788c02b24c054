@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "60721691_1decec4d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1192621
+      },
+      "writtenOn": "2024-10-24T12:57:39Z",
+      "side": 1,
+      "message": "Changed, thanks!",
+      "parentUuid": "a81f2ff7_c4d5d405",
+      "revId": "84144d9ee1579a86b2708f87894788c02b24c054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4b9ede86_3500c499",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -48,6 +66,30 @@
       "writtenOn": "2024-10-24T10:23:49Z",
       "side": 1,
       "message": "It looks as if this case already matches above in line 59. But I assume here host_os !\u003d current_os? Maybe add that explicitly to make it more clear?\n\nNow does this actually work? Isn\u0027t the host_toolchain in this case e.g. clang_arm64_v8_arm64 but you want a snapshot for arm? I think if you use clang_arm64_v8_arm64 to build the snapshot then you get an arm64 snapshot.\n\nThe other two cases below mentioned in the existing comments go from x64-\u003ex64 and arm64-\u003earm64 which is fine.",
+      "range": {
+        "startLine": 69,
+        "startChar": 14,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "84144d9ee1579a86b2708f87894788c02b24c054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11c98053_85da173c",
+        "filename": "gni/snapshot_toolchain.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1192621
+      },
+      "writtenOn": "2024-10-24T12:57:39Z",
+      "side": 1,
+      "message": "@machenbach@chromium.org your assumption is correct: `host_os !\u003d current_os` as `host_os` is `mac`, while `current_os` is `android`.\n\nThe case that I wanted to capture is this:\n- `host_cpu \u003d\u003d \"arm64\"`\n- `current_cpu \u003d\u003d \"arm\"`\n- `host_os \u003d\u003d \"mac\"`\n- `current_os \u003d\u003d \"android\"`\n\nUnder these conditions `host_toolchain` is `mac:clang_arm64`.\nAssigning it to `v8_snapshot_toolchain` should cross-build targeting android/arm on a mac/arm64 host.\n\nI\u0027ve been using this configuration for several weeks to build Chrome for Android from a MacBook Pro M1 (ARM64 architecture), and didn\u0027t experience any error.\nIs there anything more accurate that I can do to properly check if the selected snaptshot worked properly?\n\nMore context: I\u0027ve included some logs inside the `if` statement and noticed it\u0027s triggered twice.\n\n```\nhost_toolchain: //build/toolchain/mac:clang_arm64\ncurrent_toolchain: //build/toolchain/android:android_clang_arm64\n\nhost_toolchain: //build/toolchain/mac:clang_arm64\ncurrent_toolchain: //build/toolchain/android:android_clang_arm\n```",
+      "parentUuid": "5c49e499_48fa5dc2",
       "range": {
         "startLine": 69,
         "startChar": 14,
