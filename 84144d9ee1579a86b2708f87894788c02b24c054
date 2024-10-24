@@ -98,6 +98,30 @@
       },
       "revId": "84144d9ee1579a86b2708f87894788c02b24c054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "607d0bb0_31a4d062",
+        "filename": "gni/snapshot_toolchain.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-24T13:21:17Z",
+      "side": 1,
+      "message": "TBH, not sure how this look on Mac. Maybe there are some fundamental differences.\n\nI\u0027ve added some prints in this file looking like:\n```\nprint(\"Toolchains\")\nprint(current_toolchain)\nprint(host_toolchain)\n```\n\nNow I\u0027ve tried an arm build on Linux with these gn args:\n```\narm_float_abi \u003d \"hard\"\ndcheck_always_on \u003d false\nis_component_build \u003d false\nis_debug \u003d false\ntarget_cpu \u003d \"arm\"\nuse_remoteexec \u003d true\nv8_enable_google_benchmark \u003d true\n```\n\nI get this output:\n```\nGenerating files...\nToolchains\n//build/toolchain/linux:clang_arm\n//build/toolchain/linux:clang_x64\nToolchains\n//build/toolchain/linux:clang_x86_v8_arm\n//build/toolchain/linux:clang_x64\n```\n\nGN re-execs all the gni files for each toolchain. E.g. here gn iterates over clang_arm (target) and clang_x86_v8_arm (run on host to create the snapshot).\n\nThe toolchain definitions are from e.g.:\nhttps://source.chromium.org/chromium/chromium/src/+/main:build/toolchain/mac/BUILD.gn\n\nNote that there\u0027s no clang_arm64_v8_arm, but maybe there should be one?\n\nI\u0027d ask V8 experts, e.g. Leszek or Igor (CC\u0027ed): Can we run on Android arm if a toolchain for arm64 was used? Is this different on Mac?\n\nCan we easily test if it works or not? E.g. I\u0027d assume just try to use V8 in the resulting build to do anything?",
+      "parentUuid": "11c98053_85da173c",
+      "range": {
+        "startLine": 69,
+        "startChar": 14,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "84144d9ee1579a86b2708f87894788c02b24c054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
