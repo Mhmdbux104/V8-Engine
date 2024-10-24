@@ -190,10 +190,10 @@ TRUSTED_VISITOR_ID_LIST(FORWARD_DECLARE)
 template <typename ConcreteVisitor>
 class HeapVisitor : public ObjectVisitorWithCageBases {
  public:
-  inline HeapVisitor(PtrComprCageBase cage_base,
-                     PtrComprCageBase code_cage_base);
-  inline explicit HeapVisitor(Isolate* isolate);
-  inline explicit HeapVisitor(Heap* heap);
+  V8_INLINE HeapVisitor(PtrComprCageBase cage_base,
+                        PtrComprCageBase code_cage_base);
+  V8_INLINE explicit HeapVisitor(Isolate* isolate);
+  V8_INLINE explicit HeapVisitor(Heap* heap);
 
   V8_INLINE size_t Visit(Tagged<HeapObject> object)
     requires(!ConcreteVisitor::UsePrecomputedObjectSize());

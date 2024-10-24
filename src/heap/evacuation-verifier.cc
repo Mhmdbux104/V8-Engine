@@ -5,6 +5,7 @@
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/reloc-info.h"
 #include "src/heap/evacuation-verifier-inl.h"
+#include "src/heap/objects-visiting-inl.h"
 #include "src/objects/map-inl.h"
 
 namespace v8 {
@@ -13,7 +14,7 @@ namespace internal {
 #ifdef VERIFY_HEAP
 
 EvacuationVerifier::EvacuationVerifier(Heap* heap)
-    : ObjectVisitorWithCageBases(heap), heap_(heap) {}
+    : HeapVisitor(heap->isolate()), heap_(heap) {}
 
 void EvacuationVerifier::Run() {
   CHECK(!heap_->sweeping_in_progress());
@@ -78,7 +79,7 @@ void EvacuationVerifier::VerifyEvacuationOnPage(Address start, Address end) {
   while (current < end) {
     Tagged<HeapObject> object = HeapObject::FromAddress(current);
     if (!IsFreeSpaceOrFiller(object, cage_base())) {
-      object->Iterate(cage_base(), this);
+      HeapVisitor::Visit(object);
     }
     current += ALIGN_TO_ALLOCATION_ALIGNMENT(object->Size(cage_base()));
   }

@@ -10,6 +10,7 @@
 #include "src/handles/global-handles-inl.h"
 #include "src/heap/heap-inl.h"  // For Space::identity().
 #include "src/heap/mutable-page-metadata-inl.h"
+#include "src/heap/objects-visiting-inl.h"
 #include "src/heap/read-only-heap.h"
 #include "src/objects/code.h"
 #include "src/objects/descriptor-array.h"
@@ -677,7 +678,7 @@ void Serializer::ObjectSerializer::SerializeExternalString() {
   // For external strings with known resources, we replace the resource field
   // with the encoded external reference, which we restore upon deserialize.
   // For the rest we serialize them to look like ordinary sequential strings.
-  auto string = Cast<ExternalString>(object_);
+  auto string = i::Cast<ExternalString>(object_);
   Address resource = string->resource_as_address();
   ExternalReferenceEncoder::Value reference;
   if (serializer_->external_reference_encoder_.TryEncode(resource).To(
@@ -705,7 +706,7 @@ void Serializer::ObjectSerializer::SerializeExternalStringAsSequentialString() {
   ReadOnlyRoots roots(isolate());
   PtrComprCageBase cage_base(isolate());
   DCHECK(IsExternalString(*object_, cage_base));
-  Handle<ExternalString> string = Cast<ExternalString>(object_);
+  Handle<ExternalString> string = i::Cast<ExternalString>(object_);
   uint32_t length = string->length();
   Tagged<Map> map;
   int content_size;
@@ -719,14 +720,14 @@ void Serializer::ObjectSerializer::SerializeExternalStringAsSequentialString() {
     allocation_size = SeqOneByteString::SizeFor(length);
     content_size = length * kCharSize;
     resource = reinterpret_cast<const uint8_t*>(
-        Cast<ExternalOneByteString>(string)->resource()->data());
+        i::Cast<ExternalOneByteString>(string)->resource()->data());
   } else {
     map = internalized ? roots.internalized_two_byte_string_map()
                        : roots.seq_two_byte_string_map();
     allocation_size = SeqTwoByteString::SizeFor(length);
     content_size = length * kShortSize;
     resource = reinterpret_cast<const uint8_t*>(
-        Cast<ExternalTwoByteString>(string)->resource()->data());
+        i::Cast<ExternalTwoByteString>(string)->resource()->data());
   }
 
   SnapshotSpace space = SnapshotSpace::kOld;
@@ -769,7 +770,7 @@ class V8_NODISCARD UnlinkWeakNextScope {
         Cast<AllocationSite>(object)->HasWeakNext()) {
       object_ = object;
       next_ = Cast<AllocationSite>(object)->weak_next();
-      Cast<AllocationSite>(object)->set_weak_next(
+      i::Cast<AllocationSite>(object)->set_weak_next(
           ReadOnlyRoots(isolate).undefined_value());
     }
   }
@@ -839,8 +840,8 @@ void Serializer::ObjectSerializer::Serialize(SlotType slot_type) {
   }
   if (InstanceTypeChecker::IsScript(instance_type)) {
     // Clear cached line ends & compiled lazy function positions.
-    Cast<Script>(object_)->set_line_ends(Smi::zero());
-    Cast<Script>(object_)->set_compiled_lazy_function_positions(
+    i::Cast<Script>(object_)->set_line_ends(Smi::zero());
+    i::Cast<Script>(object_)->set_compiled_lazy_function_positions(
         ReadOnlyRoots(isolate()).undefined_value());
   }
 
@@ -950,7 +951,7 @@ void Serializer::ObjectSerializer::SerializeContent(Tagged<Map> map, int size) {
   Tagged<HeapObject> raw = *object_;
   UnlinkWeakNextScope unlink_weak_next(isolate()->heap(), raw);
   // Iterate references first.
-  raw->IterateBody(map, size, this);
+  HeapVisitor::Visit(raw);
   // Then output data payload, if any.
   OutputRawData(raw.address() + size);
 }
@@ -1205,7 +1206,7 @@ void Serializer::ObjectSerializer::VisitIndirectPointer(
 
   // The slot must be properly initialized at this point, so will always contain
   // a reference to a HeapObject.
-  Handle<HeapObject> slot_value(Cast<HeapObject>(slot.load(isolate())),
+  Handle<HeapObject> slot_value(i::Cast<HeapObject>(slot.load(isolate())),
                                 isolate());
   CHECK(IsHeapObject(*slot_value));
   bytes_processed_so_far_ += kIndirectPointerSize;
@@ -1248,7 +1249,7 @@ void Serializer::ObjectSerializer::VisitProtectedPointer(
   // If necessary, output any raw data preceeding this slot.
   OutputRawData(slot.address());
 
-  Handle<HeapObject> object(Cast<HeapObject>(content), isolate());
+  Handle<HeapObject> object(i::Cast<HeapObject>(content), isolate());
   bytes_processed_so_far_ += kTaggedSize;
 
   // Currently we cannot see pending objects here, but we may need to support
