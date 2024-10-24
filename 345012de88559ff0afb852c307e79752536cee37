@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ad4bcad_e937d2de",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-24T14:16:51Z",
+      "side": 1,
+      "message": "Yeah, I think that\u0027s actually nice. I have left the name `PrepareForSweepVisitor` but adjusted the class comment to explain what\u0027s going on in here.",
+      "parentUuid": "2b8d20a6_bd43a50f",
+      "range": {
+        "startLine": 941,
+        "startChar": 28,
+        "endLine": 941,
+        "endChar": 41
+      },
+      "revId": "345012de88559ff0afb852c307e79752536cee37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be2c1e00_a4d365e8",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-10-24T10:26:47Z",
       "side": 1,
       "message": "`unused_destroyed_normal_pages_`",
+      "range": {
+        "startLine": 1608,
+        "startChar": 20,
+        "endLine": 1608,
+        "endChar": 43
+      },
+      "revId": "345012de88559ff0afb852c307e79752536cee37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f856cb39_3b457b29",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1608,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-24T14:16:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be2c1e00_a4d365e8",
       "range": {
         "startLine": 1608,
         "startChar": 20,
