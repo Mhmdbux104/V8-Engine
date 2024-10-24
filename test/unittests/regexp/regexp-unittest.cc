@@ -669,10 +669,14 @@ static Handle<JSRegExp> CreateJSRegExp(DirectHandle<String> source,
 static ArchRegExpMacroAssembler::Result Execute(
     Tagged<JSRegExp> regexp, Tagged<String> input, int start_offset,
     Address input_start, Address input_end, int* captures) {
+  // For testing, we don't bother to pass in the `captures` size. This is okay
+  // as long as the caller knows what they're doing, and avoids having the
+  // engine write OOB or exiting a global execution loop early.
+  static constexpr int kCapturesSize = 0;
   return static_cast<NativeRegExpMacroAssembler::Result>(
       NativeRegExpMacroAssembler::ExecuteForTesting(
           input, start_offset, reinterpret_cast<uint8_t*>(input_start),
-          reinterpret_cast<uint8_t*>(input_end), captures, 0,
+          reinterpret_cast<uint8_t*>(input_end), captures, kCapturesSize,
           reinterpret_cast<i::Isolate*>(v8::Isolate::GetCurrent()), regexp));
 }
 
