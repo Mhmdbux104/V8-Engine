@@ -164,6 +164,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1115bd1_c9885ff0",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-24T12:25:49Z",
+      "side": 1,
+      "message": "Probably won\u0027t make much of a difference. The profiling showed that we only call this method more than once in less than 1% of the cases.",
+      "parentUuid": "0ad9ae67_47cc1576",
+      "range": {
+        "startLine": 273,
+        "startChar": 4,
+        "endLine": 274,
+        "endChar": 46
+      },
+      "revId": "bbbd5cdcbf24784a965fff2ab8915d88f6bcf1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce91db06_ebb1a344",
