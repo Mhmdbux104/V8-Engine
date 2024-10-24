@@ -257,6 +257,15 @@ class WasmGCTypedOptimizationReducer : public Next {
           return __ Word32Constant(0);
         }
       }
+
+      // If there isn't a type that matches our known input type and the
+      // type_check.config.to type, the type check always fails.
+      wasm::ValueType true_type =
+          wasm::Intersection(type, type_check.config.to, module_, module_).type;
+      if (true_type.is_uninhabited()) {
+        return __ Word32Constant(0);
+      }
+
       // The check cannot be replaced. Still, we can refine the source type, so
       // that the lowering could potentially skip null or smi checks.
       wasm::ValueType from_type =
