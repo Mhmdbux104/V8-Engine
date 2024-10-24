@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04c5efbe_f94b9d8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-24T13:34:55Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "342ee35bdbbab0b76e540a14a282d7e4eda1766a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf51bb6_59cfa145",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-24T13:34:55Z",
+      "side": 1,
+      "message": "Can you help me here: This only ever works with one `UNPAREN()` parameter, right?\n\nIs this documented somewhere?",
+      "range": {
+        "startLine": 334,
+        "startChar": 35,
+        "endLine": 334,
+        "endChar": 42
+      },
+      "revId": "342ee35bdbbab0b76e540a14a282d7e4eda1766a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54cdb2cd_d53a5dbe",
