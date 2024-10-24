@@ -67,6 +67,23 @@
       "message": "Hello Darius, could you please also review it? We need one more vote to be able to submit it",
       "revId": "537234f6f0ff29f15473aef466f6b728237a860c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fc2df3e_210c7c64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516057
+      },
+      "writtenOn": "2024-10-24T14:21:23Z",
+      "side": 1,
+      "message": "Thank you Darius, could you please also submit it? The CL wasn\u0027t created by me so I don\u0027t have the option to do so",
+      "revId": "537234f6f0ff29f15473aef466f6b728237a860c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
