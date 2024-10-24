@@ -2961,7 +2961,7 @@ void MaglevGraphBuilder::VisitLdaConstant() {
 
 bool MaglevGraphBuilder::TrySpecializeLoadContextSlotToFunctionContext(
     ValueNode** context, size_t* depth, int slot_index,
-    ContextSlotMutability slot_mutability) {
+    ContextSlotMode slot_mode) {
   DCHECK(compilation_unit_->info()->specialize_to_function_context());
 
   size_t new_depth = *depth;
@@ -2971,7 +2971,7 @@ bool MaglevGraphBuilder::TrySpecializeLoadContextSlotToFunctionContext(
   if (!maybe_context_ref.has_value()) return false;
 
   compiler::ContextRef context_ref = maybe_context_ref.value();
-  if (slot_mutability == kMutable || new_depth != 0) {
+  if (ContextSlotIsMutable(slot_mode) || new_depth != 0) {
     *depth = new_depth;
     *context = GetConstant(context_ref);
     return false;
@@ -3010,10 +3010,44 @@ bool MaglevGraphBuilder::TrySpecializeLoadContextSlotToFunctionContext(
   return true;
 }
 
+ValueNode* MaglevGraphBuilder::TrySpecializeLoadScriptContextSlot(
+    ValueNode* context_node, int index) {
+  if (!context_node->Is<Constant>()) return {};
+  compiler::ContextRef context =
+      context_node->Cast<Constant>()->ref().AsContext();
+  DCHECK(context.object()->IsScriptContext());
+  auto property = context.object()->GetScriptContextSideProperty(index);
+  switch (property) {
+    case ContextSidePropertyCell::kConst: {
+      broker()->dependencies()->DependOnScriptContextSlotProperty(
+          context, index, property, broker());
+      compiler::OptionalObjectRef constant = context.get(broker(), index);
+      CHECK(constant.has_value());
+      return GetConstant(*constant);
+    }
+    case ContextSidePropertyCell::kSmi: {
+      broker()->dependencies()->DependOnScriptContextSlotProperty(
+          context, index, property, broker());
+      ValueNode* value = BuildLoadTaggedField<LoadTaggedFieldForContextSlot>(
+          context_node, Context::OffsetOfElementAt(index));
+      EnsureType(value, NodeType::kSmi);
+      return value;
+    }
+    case ContextSidePropertyCell::kMutableHeapNumber:
+      broker()->dependencies()->DependOnScriptContextSlotProperty(
+          context, index, property, broker());
+      return AddNewNode<LoadDoubleField>({context_node},
+                                         Context::OffsetOfElementAt(index));
+    case ContextSidePropertyCell::kOther:
+      return nullptr;
+  }
+}
+
 ValueNode* MaglevGraphBuilder::LoadAndCacheContextSlot(
-    ValueNode* context, int offset, ContextSlotMutability slot_mutability) {
+    ValueNode* context, int index, ContextSlotMode slot_mode) {
+  int offset = Context::OffsetOfElementAt(index);
   ValueNode*& cached_value =
-      slot_mutability == ContextSlotMutability::kMutable
+      ContextSlotIsMutable(slot_mode)
           ? known_node_aspects().loaded_context_slots[{context, offset}]
           : known_node_aspects().loaded_context_constants[{context, offset}];
   if (cached_value) {
@@ -3026,6 +3060,13 @@ ValueNode* MaglevGraphBuilder::LoadAndCacheContextSlot(
     return cached_value;
   }
   known_node_aspects().UpdateMayHaveAliasingContexts(context);
+  if (slot_mode == kMutableFromScriptContext) {
+    cached_value = TrySpecializeLoadScriptContextSlot(context, index);
+    if (cached_value) return cached_value;
+    return cached_value =
+               BuildLoadTaggedField<LoadTaggedFieldForScriptContextSlot>(
+                   context, index);
+  }
   return cached_value = BuildLoadTaggedField<LoadTaggedFieldForContextSlot>(
              context, offset);
 }
@@ -3112,21 +3153,20 @@ void MaglevGraphBuilder::StoreAndCacheContextSlot(ValueNode* context,
   }
 }
 
-void MaglevGraphBuilder::BuildLoadContextSlot(
-    ValueNode* context, size_t depth, int slot_index,
-    ContextSlotMutability slot_mutability) {
+void MaglevGraphBuilder::BuildLoadContextSlot(ValueNode* context, size_t depth,
+                                              int slot_index,
+                                              ContextSlotMode slot_mode) {
   MinimizeContextChainDepth(&context, &depth);
 
   if (compilation_unit_->info()->specialize_to_function_context() &&
-      TrySpecializeLoadContextSlotToFunctionContext(
-          &context, &depth, slot_index, slot_mutability)) {
+      TrySpecializeLoadContextSlotToFunctionContext(&context, &depth,
+                                                    slot_index, slot_mode)) {
     return;  // Our work here is done.
   }
 
   for (size_t i = 0; i < depth; ++i) {
-    context = LoadAndCacheContextSlot(
-        context, Context::OffsetOfElementAt(Context::PREVIOUS_INDEX),
-        kImmutable);
+    context =
+        LoadAndCacheContextSlot(context, Context::PREVIOUS_INDEX, kImmutable);
   }
 
   // Always load the slot here as if it were mutable. Immutable slots have a
@@ -3134,7 +3174,7 @@ void MaglevGraphBuilder::BuildLoadContextSlot(
   // initialized, so we can't safely assume that the load can be cached in case
   // it's a load before initialization (e.g. var a = a + 42).
   current_interpreter_frame_.set_accumulator(LoadAndCacheContextSlot(
-      context, Context::OffsetOfElementAt(slot_index), kMutable));
+      context, slot_index, slot_mode == kImmutable ? kMutable : slot_mode));
 }
 
 void MaglevGraphBuilder::BuildStoreContextSlotHelper(
@@ -3152,9 +3192,8 @@ void MaglevGraphBuilder::BuildStoreContextSlotHelper(
   }
 
   for (size_t i = 0; i < depth; ++i) {
-    context = LoadAndCacheContextSlot(
-        context, Context::OffsetOfElementAt(Context::PREVIOUS_INDEX),
-        kImmutable);
+    context =
+        LoadAndCacheContextSlot(context, Context::PREVIOUS_INDEX, kImmutable);
   }
 
   if (update_const_tracking_let_side_data) {
@@ -3192,7 +3231,7 @@ void MaglevGraphBuilder::VisitLdaScriptContextSlot() {
   ValueNode* context = LoadRegister(0);
   int slot_index = iterator_.GetIndexOperand(1);
   size_t depth = iterator_.GetUnsignedImmediateOperand(2);
-  BuildLoadContextSlot(context, depth, slot_index, kMutable);
+  BuildLoadContextSlot(context, depth, slot_index, kMutableFromScriptContext);
 }
 void MaglevGraphBuilder::VisitLdaImmutableContextSlot() {
   ValueNode* context = LoadRegister(0);
@@ -3208,7 +3247,7 @@ void MaglevGraphBuilder::VisitLdaCurrentContextSlot() {
 void MaglevGraphBuilder::VisitLdaCurrentScriptContextSlot() {
   ValueNode* context = GetContext();
   int slot_index = iterator_.GetIndexOperand(0);
-  BuildLoadContextSlot(context, 0, slot_index, kMutable);
+  BuildLoadContextSlot(context, 0, slot_index, kMutableFromScriptContext);
 }
 void MaglevGraphBuilder::VisitLdaImmutableCurrentContextSlot() {
   ValueNode* context = GetContext();
@@ -3570,10 +3609,10 @@ ReduceResult MaglevGraphBuilder::TryBuildScriptContextLoad(
   DCHECK(global_access_feedback.IsScriptContextSlot());
   RETURN_IF_DONE(TryBuildScriptContextConstantLoad(global_access_feedback));
   auto script_context = GetConstant(global_access_feedback.script_context());
-  int offset = Context::OffsetOfElementAt(global_access_feedback.slot_index());
   return LoadAndCacheContextSlot(
-      script_context, offset,
-      global_access_feedback.immutable() ? kImmutable : kMutable);
+      script_context, global_access_feedback.slot_index(),
+      global_access_feedback.immutable() ? kImmutable
+                                         : kMutableFromScriptContext);
 }
 
 ReduceResult MaglevGraphBuilder::TryBuildPropertyCellLoad(
@@ -6681,13 +6720,11 @@ void MaglevGraphBuilder::VisitLdaModuleVariable() {
   }
 
   for (size_t i = 0; i < depth; i++) {
-    context = LoadAndCacheContextSlot(
-        context, Context::OffsetOfElementAt(Context::PREVIOUS_INDEX),
-        kImmutable);
+    context =
+        LoadAndCacheContextSlot(context, Context::PREVIOUS_INDEX, kImmutable);
   }
-  ValueNode* module = LoadAndCacheContextSlot(
-      context, Context::OffsetOfElementAt(Context::EXTENSION_INDEX),
-      kImmutable);
+  ValueNode* module =
+      LoadAndCacheContextSlot(context, Context::EXTENSION_INDEX, kImmutable);
   ValueNode* exports_or_imports;
   if (cell_index > 0) {
     exports_or_imports =
@@ -6730,13 +6767,11 @@ void MaglevGraphBuilder::VisitStaModuleVariable() {
   }
 
   for (size_t i = 0; i < depth; i++) {
-    context = LoadAndCacheContextSlot(
-        context, Context::OffsetOfElementAt(Context::PREVIOUS_INDEX),
-        kImmutable);
+    context =
+        LoadAndCacheContextSlot(context, Context::PREVIOUS_INDEX, kImmutable);
   }
-  ValueNode* module = LoadAndCacheContextSlot(
-      context, Context::OffsetOfElementAt(Context::EXTENSION_INDEX),
-      kImmutable);
+  ValueNode* module =
+      LoadAndCacheContextSlot(context, Context::EXTENSION_INDEX, kImmutable);
   ValueNode* exports =
       BuildLoadTaggedField(module, SourceTextModule::kRegularExportsOffset);
   // The actual array index is (cell_index - 1).
@@ -9981,8 +10016,7 @@ void MaglevGraphBuilder::VisitCallJSRuntime() {
   compiler::NativeContextRef native_context = broker()->target_native_context();
   ValueNode* context = GetConstant(native_context);
   uint32_t slot = iterator_.GetNativeContextIndexOperand(0);
-  ValueNode* callee = LoadAndCacheContextSlot(
-      context, NativeContext::OffsetOfElementAt(slot), kMutable);
+  ValueNode* callee = LoadAndCacheContextSlot(context, slot, kMutable);
   // Call the function.
   interpreter::RegisterList reglist = iterator_.GetRegisterListOperand(1);
   CallArguments args(ConvertReceiverMode::kNullOrUndefined, reglist,
