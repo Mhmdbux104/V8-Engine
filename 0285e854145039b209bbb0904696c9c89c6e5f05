@@ -3,6 +3,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2d742ea5_84583544",
+        "filename": "src/api/api-natives.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-10-24T11:52:38Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 425,
+        "startChar": 13,
+        "endLine": 425,
+        "endChar": 36
+      },
+      "revId": "0285e854145039b209bbb0904696c9c89c6e5f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb736fbb_31bb89e2",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7916,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-10-24T11:52:38Z",
+      "side": 1,
+      "message": "Why not `i::JSPrototype` right away?",
+      "range": {
+        "startLine": 7916,
+        "startChar": 12,
+        "endLine": 7916,
+        "endChar": 46
+      },
+      "revId": "0285e854145039b209bbb0904696c9c89c6e5f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19dacf17_636eb528",
         "filename": "src/objects/object-macros.h",
         "patchSetId": 5

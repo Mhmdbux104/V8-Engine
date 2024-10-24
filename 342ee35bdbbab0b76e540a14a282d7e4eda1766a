@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9223ddd7_4b157bb9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-10-24T11:52:38Z",
+      "side": 1,
+      "message": "very nice! lgtm with nits",
+      "revId": "342ee35bdbbab0b76e540a14a282d7e4eda1766a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54cdb2cd_d53a5dbe",
+        "filename": "src/objects/smi.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-10-24T11:52:38Z",
+      "side": 1,
+      "message": "Nit: this looks a bit controversial to me. For other non-Smi types `Tagged\u003cBlah\u003e()` usually represents \"null\" or some sort of \"uninitialized\" value. How about keeping the old code?",
+      "range": {
+        "startLine": 96,
+        "startChar": 54,
+        "endLine": 96,
+        "endChar": 67
+      },
+      "revId": "342ee35bdbbab0b76e540a14a282d7e4eda1766a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15ba288d_67bd958c",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-10-24T11:52:38Z",
+      "side": 1,
+      "message": "Out of curiosity, are you planning to introduce Smi subtypes?",
+      "range": {
+        "startLine": 337,
+        "startChar": 31,
+        "endLine": 337,
+        "endChar": 48
+      },
+      "revId": "342ee35bdbbab0b76e540a14a282d7e4eda1766a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
