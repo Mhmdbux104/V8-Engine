@@ -9,11 +9,13 @@
 #include "src/common/assert-scope.h"
 #include "src/execution/isolate.h"
 #include "src/handles/global-handles.h"
+#include "src/heap/objects-visiting.h"
 #include "src/logging/log.h"
 #include "src/objects/abstract-code.h"
 #include "src/objects/bytecode-array.h"
 #include "src/objects/instruction-stream.h"
 #include "src/objects/objects.h"
+#include "src/objects/tagged.h"
 #include "src/snapshot/serializer-deserializer.h"
 #include "src/snapshot/snapshot-source-sink.h"
 #include "src/snapshot/snapshot.h"
@@ -449,24 +451,15 @@ class Serializer : public SerializerDeserializer {
 #endif  // DEBUG
 };
 
-class Serializer::ObjectSerializer : public ObjectVisitor {
+class Serializer::ObjectSerializer
+    : public HeapVisitor<Serializer::ObjectSerializer> {
  public:
+  V8_INLINE static constexpr bool ShouldVisitMapPointer() { return false; }
+
   ObjectSerializer(Serializer* serializer, Handle<HeapObject> obj,
-                   SnapshotByteSink* sink)
-      : isolate_(serializer->isolate()),
-        serializer_(serializer),
-        object_(obj),
-        sink_(sink),
-        bytes_processed_so_far_(0) {
-#ifdef DEBUG
-    serializer_->PushStack(obj);
-#endif  // DEBUG
-  }
-  ~ObjectSerializer() override {
-#ifdef DEBUG
-    serializer_->PopStack();
-#endif  // DEBUG
-  }
+                   SnapshotByteSink* sink);
+  ~ObjectSerializer() override;
+
   void Serialize(SlotType slot_type);
   void SerializeObject();
   void SerializeDeferred();

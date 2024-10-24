@@ -15,31 +15,6 @@
 namespace v8 {
 namespace internal {
 
-ObjectVisitorWithCageBases::ObjectVisitorWithCageBases(
-    PtrComprCageBase cage_base, PtrComprCageBase code_cage_base)
-#if V8_COMPRESS_POINTERS
-    : cage_base_(cage_base)
-#ifdef V8_EXTERNAL_CODE_SPACE
-      ,
-      code_cage_base_(code_cage_base)
-#endif  // V8_EXTERNAL_CODE_SPACE
-#endif  // V8_COMPRESS_POINTERS
-{
-}
-
-ObjectVisitorWithCageBases::ObjectVisitorWithCageBases(Isolate* isolate)
-#if V8_COMPRESS_POINTERS
-    : ObjectVisitorWithCageBases(PtrComprCageBase(isolate->cage_base()),
-                                 PtrComprCageBase(isolate->code_cage_base()))
-#else
-    : ObjectVisitorWithCageBases(PtrComprCageBase(), PtrComprCageBase())
-#endif  // V8_COMPRESS_POINTERS
-{
-}
-
-ObjectVisitorWithCageBases::ObjectVisitorWithCageBases(Heap* heap)
-    : ObjectVisitorWithCageBases(Isolate::FromHeap(heap)) {}
-
 template <typename Visitor>
 inline void ClientRootVisitor<Visitor>::VisitRunningCode(
     FullObjectSlot code_slot, FullObjectSlot maybe_istream_slot) {
