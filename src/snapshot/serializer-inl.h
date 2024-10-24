@@ -5,6 +5,7 @@
 #ifndef V8_SNAPSHOT_SERIALIZER_INL_H_
 #define V8_SNAPSHOT_SERIALIZER_INL_H_
 
+#include "src/heap/objects-visiting-inl.h"
 #include "src/roots/roots-inl.h"
 #include "src/snapshot/serializer.h"
 
@@ -27,6 +28,25 @@ bool Serializer::IsNotMappedSymbol(Tagged<HeapObject> obj) const {
     return obj.ptr() == not_mapped_symbol.ptr();
   }
   return obj == not_mapped_symbol;
+}
+
+Serializer::ObjectSerializer::ObjectSerializer(Serializer* serializer,
+                                               Handle<HeapObject> obj,
+                                               SnapshotByteSink* sink)
+    : HeapVisitor(serializer->isolate()),
+      isolate_(serializer->isolate()),
+      serializer_(serializer),
+      object_(obj),
+      sink_(sink),
+      bytes_processed_so_far_(0) {
+#ifdef DEBUG
+  serializer_->PushStack(obj);
+#endif  // DEBUG
+}
+Serializer::ObjectSerializer::~ObjectSerializer() {
+#ifdef DEBUG
+  serializer_->PopStack();
+#endif  // DEBUG
 }
 
 }  // namespace internal

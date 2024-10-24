@@ -69,6 +69,7 @@
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap-layout-inl.h"
 #include "src/heap/heap-write-barrier.h"
+#include "src/heap/objects-visiting-inl.h"
 #include "src/heap/safepoint.h"
 #include "src/init/bootstrapper.h"
 #include "src/init/icu_util.h"
@@ -7045,11 +7046,12 @@ bool IsJSReceiverSafeToFreeze(i::InstanceType obj_type) {
   }
 }
 
-class ObjectVisitorDeepFreezer : i::ObjectVisitor {
+class ObjectVisitorDeepFreezer
+    : public i::HeapVisitor<ObjectVisitorDeepFreezer> {
  public:
   explicit ObjectVisitorDeepFreezer(i::Isolate* isolate,
                                     Context::DeepFreezeDelegate* delegate)
-      : isolate_(isolate), delegate_(delegate) {}
+      : HeapVisitor(isolate), isolate_(isolate), delegate_(delegate) {}
 
   bool DeepFreeze(i::DirectHandle<i::Context> context) {
     bool success = VisitObject(i::Cast<i::HeapObject>(*context));
@@ -7215,7 +7217,7 @@ class ObjectVisitorDeepFreezer : i::ObjectVisitor {
     }
 
     DCHECK(!error_.has_value());
-    obj->Iterate(isolate_, this);
+    HeapVisitor::Visit(obj);
     // Iterate sets error_ on failure. We should propagate errors.
     return !error_.has_value();
   }

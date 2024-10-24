@@ -10,6 +10,7 @@
 #include "src/execution/isolate.h"
 #include "src/heap/heap-layout-inl.h"
 #include "src/heap/heap.h"
+#include "src/heap/objects-visiting-inl.h"
 #include "src/objects/heap-object-inl.h"
 #include "src/sandbox/external-pointer-table.h"
 
@@ -122,8 +123,8 @@ class Committee final {
       return false;
     }
     // Recurse into outgoing pointers.
-    CandidateVisitor v(this, accepted_subgraph, visited, promotees);
-    o->Iterate(isolate_, &v);
+    CandidateVisitor v(isolate_, this, accepted_subgraph, visited, promotees);
+    v.Visit(o);
     if (!v.all_slots_are_promo_candidates()) {
       const auto& [it, inserted] = promo_rejected_.insert(o);
       if (V8_UNLIKELY(v8_flags.trace_read_only_promotion) && inserted) {
@@ -202,11 +203,13 @@ class Committee final {
 
   // Recurses into all tagged slots of an object and tracks whether predicates
   // failed on any part of the subgraph.
-  class CandidateVisitor : public ObjectVisitor {
+  class CandidateVisitor : public HeapVisitor<CandidateVisitor> {
    public:
-    CandidateVisitor(Committee* committee, HeapObjectSet* accepted_subgraph,
-                     HeapObjectSet* visited, HeapObjectList* promotees)
-        : committee_(committee),
+    CandidateVisitor(Isolate* isolate, Committee* committee,
+                     HeapObjectSet* accepted_subgraph, HeapObjectSet* visited,
+                     HeapObjectList* promotees)
+        : HeapVisitor(isolate),
+          committee_(committee),
           accepted_subgraph_(accepted_subgraph),
           visited_(visited),
           promotees_(promotees) {}
@@ -334,12 +337,12 @@ class ReadOnlyPromotionImpl final : public AllStatic {
     // and therefore that no filtering of unreachable objects is required here.
     HeapObjectIterator it(heap, safepoint_scope);
     for (Tagged<HeapObject> o = it.Next(); !o.is_null(); o = it.Next()) {
-      o->Iterate(isolate, &v);
+      v.Visit(o);
     }
 
     // Iterate all objects we just copied into RO space.
     for (auto [src, dst] : moves) {
-      dst->Iterate(isolate, &v);
+      v.Visit(dst);
     }
 
 #ifdef V8_ENABLE_LEAPTIERING
@@ -399,10 +402,11 @@ class ReadOnlyPromotionImpl final : public AllStatic {
   }
 
  private:
-  class UpdatePointersVisitor final : public ObjectVisitor, public RootVisitor {
+  class UpdatePointersVisitor final : public HeapVisitor<UpdatePointersVisitor>,
+                                      public RootVisitor {
    public:
     UpdatePointersVisitor(Isolate* isolate, const HeapObjectMap* moves)
-        : isolate_(isolate), moves_(moves) {
+        : HeapVisitor(isolate), isolate_(isolate), moves_(moves) {
 #ifdef V8_ENABLE_SANDBOX
       for (auto [_src, dst] : *moves_) {
         promoted_objects_.emplace(dst);
@@ -482,7 +486,7 @@ class ReadOnlyPromotionImpl final : public AllStatic {
       for (OffHeapObjectSlot slot = start; slot < end; slot++) {
         Tagged<Object> o = slot.load(isolate_);
         if (!IsHeapObject(o)) continue;
-        CHECK(!Contains(*moves_, Cast<HeapObject>(o)));
+        CHECK(!Contains(*moves_, i::Cast<HeapObject>(o)));
       }
     }
 
@@ -493,7 +497,8 @@ class ReadOnlyPromotionImpl final : public AllStatic {
       if (old_slot_value_obj.ptr() == kTaggedNullAddress) return;
 #endif
       if (!IsHeapObject(old_slot_value_obj)) return;
-      Tagged<HeapObject> old_slot_value = Cast<HeapObject>(old_slot_value_obj);
+      Tagged<HeapObject> old_slot_value =
+          i::Cast<HeapObject>(old_slot_value_obj);
       auto it = moves_->find(old_slot_value);
       if (it == moves_->end()) return;
       Tagged<HeapObject> new_slot_value = it->second;
