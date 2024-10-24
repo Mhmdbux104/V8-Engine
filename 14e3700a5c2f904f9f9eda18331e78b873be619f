@@ -33,6 +33,24 @@
       "message": "We should probably only add the checks if we actually succeed in the end and don\u0027t return false.",
       "revId": "14e3700a5c2f904f9f9eda18331e78b873be619f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb97e771_9c3a381e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3686,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-10-24T10:42:54Z",
+      "side": 1,
+      "message": "Once you have 1 constant you can\u0027t return false anymore, since you\u0027ll know the entire constant context chain at that point.",
+      "parentUuid": "cccb7903_5888d437",
+      "revId": "14e3700a5c2f904f9f9eda18331e78b873be619f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
