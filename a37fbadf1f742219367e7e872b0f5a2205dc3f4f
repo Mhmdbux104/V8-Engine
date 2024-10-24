@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55bf2c5f_86cdff40",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-24T10:42:02Z",
+      "side": 1,
+      "message": "In short:\n`WasmInternalFunction` and `WasmExternalFunction` form a conceptual pair; both halves of this pair are created on demand (when Wasm and JS, respectively, need to be able to call the function).\n`WasmFuncRef` is just an in-sandbox pointer to a trusted `WasmInternalFunction`.",
+      "parentUuid": "b231ebb4_709e49b8",
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19d72893_c5bf2965",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-10-23T15:02:42Z",
       "side": 1,
       "message": "nit: `constexpr`",
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "143bb904_63357c70",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1802,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-24T10:42:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19d72893_c5bf2965",
       "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -52,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a783af19_637375d1",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-24T10:42:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f6618b5_19052833",
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "054e6cde_9d269651",
@@ -65,6 +119,24 @@
       "writtenOn": "2024-10-23T15:02:42Z",
       "side": 1,
       "message": "I think we should add a TODO to drop the `NativeModule*` argument on this method. Wrappers are not module specific any more. We only use this to get the `CompilationEnv`, and to figure out if we need code logging. The latter is wrong anyway: We would need to log this in all NativeModules which have code logging enabled. And the `CompilationEnv` should just be computed from flags, or maybe even an empty / default env. I don\u0027t even know what we use it for when compiling wrappers.",
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2a620fe_1b187624",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 659,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-24T10:42:02Z",
+      "side": 1,
+      "message": "Done. (FWIW, the logging flag is already being passed separately as of this CL, because the module is optional now.)",
+      "parentUuid": "054e6cde_9d269651",
       "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +158,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "151c5403_46890e9e",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 667,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-24T10:42:02Z",
+      "side": 1,
+      "message": "Rewritten to avoid creating the external function if it isn\u0027t already there.",
+      "parentUuid": "3a70d8e6_ff0a049d",
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "599e4358_5fbd6c3e",
@@ -103,6 +193,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b1a1f4c_2e96a65c",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-24T10:42:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "599e4358_5fbd6c3e",
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "206ef3d0_7c32ec88",
@@ -116,6 +224,24 @@
       "writtenOn": "2024-10-23T15:02:42Z",
       "side": 1,
       "message": "Same as above.",
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fedfb9d_ddc51b63",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2782,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-24T10:42:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "206ef3d0_7c32ec88",
       "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +269,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54dbc6e5_cfeed253",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2807,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-24T10:42:02Z",
+      "side": 1,
+      "message": "No, this comment is a rebasing artifact from before the `CanonicalSig` refactoring. Dropped.",
+      "parentUuid": "5e347e49_68fec4a0",
+      "range": {
+        "startLine": 2806,
+        "startChar": 0,
+        "endLine": 2807,
+        "endChar": 64
+      },
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e48cbb03_8fb37f0b",
@@ -160,6 +310,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb36dbeb_603efbf7",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2836,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-24T10:42:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e48cbb03_8fb37f0b",
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "517bcaad_8654c2ff",
@@ -173,6 +341,24 @@
       "writtenOn": "2024-10-23T15:02:42Z",
       "side": 1,
       "message": "Please add a short comment that describes the purpose of this class.",
+      "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98622612_9f38c299",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1122,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-24T10:42:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "517bcaad_8654c2ff",
       "revId": "a37fbadf1f742219367e7e872b0f5a2205dc3f4f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
