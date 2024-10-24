@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a81f2ff7_c4d5d405",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-24T10:23:49Z",
+      "side": 1,
+      "message": "Please reference the bug as a CL footer on all relevant CLs, e.g.:\n\n```\nBug: 41173821\n```",
+      "revId": "84144d9ee1579a86b2708f87894788c02b24c054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b9ede86_3500c499",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-24T10:23:49Z",
+      "side": 1,
+      "message": "Side-note: you are logged in with simon.arpe@gmail.com while working on this CL. This can sometimes lead to strange permission errors, e.g. triggering CQ.",
+      "revId": "84144d9ee1579a86b2708f87894788c02b24c054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c49e499_48fa5dc2",
+        "filename": "gni/snapshot_toolchain.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-24T10:23:49Z",
+      "side": 1,
+      "message": "It looks as if this case already matches above in line 59. But I assume here host_os !\u003d current_os? Maybe add that explicitly to make it more clear?\n\nNow does this actually work? Isn\u0027t the host_toolchain in this case e.g. clang_arm64_v8_arm64 but you want a snapshot for arm? I think if you use clang_arm64_v8_arm64 to build the snapshot then you get an arm64 snapshot.\n\nThe other two cases below mentioned in the existing comments go from x64-\u003ex64 and arm64-\u003earm64 which is fine.",
+      "range": {
+        "startLine": 69,
+        "startChar": 14,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "84144d9ee1579a86b2708f87894788c02b24c054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
