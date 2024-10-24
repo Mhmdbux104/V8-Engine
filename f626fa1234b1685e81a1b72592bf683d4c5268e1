@@ -16,6 +16,23 @@
       "message": "File set changed so I need a re-stamp",
       "revId": "f626fa1234b1685e81a1b72592bf683d4c5268e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c2915f_2471a89f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-10-24T17:35:05Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "f626fa1234b1685e81a1b72592bf683d4c5268e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
