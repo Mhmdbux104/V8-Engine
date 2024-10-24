@@ -50,6 +50,23 @@
       "message": "[LTS sheriff] LGTM, but I don\u0027t have the +1 button for this repo",
       "revId": "537234f6f0ff29f15473aef466f6b728237a860c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3048cfeb_28583ed3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516057
+      },
+      "writtenOn": "2024-10-24T13:58:09Z",
+      "side": 1,
+      "message": "Hello Darius, could you please also review it? We need one more vote to be able to submit it",
+      "revId": "537234f6f0ff29f15473aef466f6b728237a860c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
