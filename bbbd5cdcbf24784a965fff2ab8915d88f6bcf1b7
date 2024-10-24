@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce36f011_24a22023",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-24T07:21:09Z",
+      "side": 1,
+      "message": "btw, I triggered trybot runs of gc_stress and numfuzz. The first uses some extra flags for sure and the second runs a different implementation of the test runner without variants.",
+      "revId": "bbbd5cdcbf24784a965fff2ab8915d88f6bcf1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8129eb21_a51a2313",
