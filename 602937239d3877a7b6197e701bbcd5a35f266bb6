@@ -16,6 +16,23 @@
       "message": "+etienne who I believe introduced this api",
       "revId": "602937239d3877a7b6197e701bbcd5a35f266bb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f56b4f5e_bd0f204c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-10-24T16:43:51Z",
+      "side": 1,
+      "message": "I think what we want to do instead in exposing PostTaskOnWorkerThread() publicly.\nhttps://chromium-review.googlesource.com/c/v8/v8/+/5350692\n\nThe only purpose of PostTaskOnWorkerThreadImpl() is to have default arguments on (conceptually) virtual functions.",
+      "revId": "602937239d3877a7b6197e701bbcd5a35f266bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
