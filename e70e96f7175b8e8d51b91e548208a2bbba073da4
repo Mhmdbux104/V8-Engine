@@ -16,6 +16,23 @@
       "message": "Fixed riscv32 tests.",
       "revId": "e70e96f7175b8e8d51b91e548208a2bbba073da4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e686f7a9_6f4d7b9a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-24T07:20:49Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "e70e96f7175b8e8d51b91e548208a2bbba073da4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
