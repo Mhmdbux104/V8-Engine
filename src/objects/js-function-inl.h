@@ -17,6 +17,7 @@
 #include "src/init/bootstrapper.h"
 #include "src/objects/abstract-code-inl.h"
 #include "src/objects/feedback-cell-inl.h"
+#include "src/objects/feedback-vector-inl.h"
 #include "src/objects/instance-type-inl.h"
 #include "src/objects/map-updater.h"
 #include "src/objects/shared-function-info-inl.h"
@@ -48,11 +49,6 @@ Tagged<ClosureFeedbackCellArray> JSFunction::closure_feedback_cell_array()
     const {
   DCHECK(has_closure_feedback_cell_array());
   return Cast<ClosureFeedbackCellArray>(raw_feedback_cell()->value());
-}
-
-void JSFunction::reset_tiering_state() {
-  DCHECK(has_feedback_vector());
-  feedback_vector()->reset_tiering_state();
 }
 
 bool JSFunction::ChecksTieringState(IsolateForSandbox isolate) {
@@ -111,14 +107,20 @@ void JSFunction::UpdateContextSpecializedCode(Isolate* isolate,
   } else {
     AllocateDispatchHandle(isolate, value->parameter_count(), value, mode);
   }
+
+  if (V8_UNLIKELY(v8_flags.log_function_events)) {
+    GetProcessWideJSDispatchTable()
+        ->SetTieringRequest<Builtin::kFunctionLogNextExecution>(
+            dispatch_handle(), isolate);
+  }
 #else
   WriteCodePointerField(kCodeOffset, value);
   CONDITIONAL_CODE_POINTER_WRITE_BARRIER(*this, kCodeOffset, value, mode);
-#endif  // V8_ENABLE_LEAPTIERING
 
   if (V8_UNLIKELY(v8_flags.log_function_events && has_feedback_vector())) {
     feedback_vector()->set_log_next_execution(true);
   }
+#endif  // V8_ENABLE_LEAPTIERING
 }
 
 void JSFunction::UpdateCode(Tagged<Code> value, WriteBarrierMode mode) {
@@ -147,14 +149,19 @@ void JSFunction::UpdateCode(Tagged<Code> value, WriteBarrierMode mode) {
   }
   UpdateDispatchEntry(value, mode);
 
+  if (V8_UNLIKELY(v8_flags.log_function_events)) {
+    GetProcessWideJSDispatchTable()
+        ->SetTieringRequest<Builtin::kFunctionLogNextExecution>(
+            dispatch_handle(), GetIsolate());
+  }
 #else
   WriteCodePointerField(kCodeOffset, value);
   CONDITIONAL_CODE_POINTER_WRITE_BARRIER(*this, kCodeOffset, value, mode);
-#endif  // V8_ENABLE_LEAPTIERING
 
   if (V8_UNLIKELY(v8_flags.log_function_events && has_feedback_vector())) {
     feedback_vector()->set_log_next_execution(true);
   }
+#endif  // V8_ENABLE_LEAPTIERING
 }
 
 Tagged<Code> JSFunction::code(IsolateForSandbox isolate) const {
@@ -256,6 +263,130 @@ void JSFunction::set_shared(Tagged<SharedFunctionInfo> value,
   CONDITIONAL_WRITE_BARRIER(*this, kSharedFunctionInfoOffset, value, mode);
 }
 
+bool JSFunction::tiering_in_progress() const {
+#ifdef V8_ENABLE_LEAPTIERING
+  DCHECK_IMPLIES(
+      feedback_vector()->tiering_in_progress(),
+      !GetProcessWideJSDispatchTable()->IsAnyTieringOrLoggingRequested(
+          dispatch_handle(), GetIsolate()));
+  return feedback_vector()->tiering_in_progress();
+#else
+  return IsInProgress(tiering_state());
+#endif
+}
+
+bool JSFunction::TieringRequestedOrInProgress(Isolate* isolate) const {
+#ifdef V8_ENABLE_LEAPTIERING
+  if (!has_feedback_vector()) return false;
+  return tiering_in_progress() ||
+         GetProcessWideJSDispatchTable()->IsAnyTieringOrLoggingRequested(
+             dispatch_handle(), isolate);
+#else
+  return tiering_state() != TieringState::kNone;
+#endif
+}
+
+bool JSFunction::IsLoggingRequested(Isolate* isolate) const {
+#ifdef V8_ENABLE_LEAPTIERING
+  return GetProcessWideJSDispatchTable()->IsAnyTieringOrLoggingRequested(
+             dispatch_handle(), isolate) ==
+         BUILTIN_CODE(isolate, FunctionLogNextExecution)->instruction_start();
+#else
+  return feedback_vector()->log_next_execution();
+#endif
+}
+
+bool JSFunction::IsOptimizationRequested(Isolate* isolate) const {
+#ifdef V8_ENABLE_LEAPTIERING
+  Address maybe_tiering =
+      GetProcessWideJSDispatchTable()->IsAnyTieringOrLoggingRequested(
+          dispatch_handle(), isolate);
+  return maybe_tiering &&
+         maybe_tiering != BUILTIN_CODE(isolate, FunctionLogNextExecution)
+                              ->instruction_start();
+#else
+  return IsRequestMaglev(tiering_state()) || IsRequestTurbofan(tiering_state());
+#endif
+}
+
+bool JSFunction::IsOptimizationRequested(Isolate* isolate, CodeKind target,
+                                         ConcurrencyMode mode) const {
+#ifdef V8_ENABLE_LEAPTIERING
+  Address maybe_tiering =
+      GetProcessWideJSDispatchTable()->IsAnyTieringOrLoggingRequested(
+          dispatch_handle(), isolate);
+  if (!maybe_tiering) {
+    return false;
+  }
+#endif
+  switch (mode) {
+    case ConcurrencyMode::kConcurrent:
+      switch (target) {
+        case CodeKind::TURBOFAN_JS:
+#ifdef V8_ENABLE_LEAPTIERING
+          return maybe_tiering ==
+                 BUILTIN_CODE(isolate, StartTurbofanOptimizationJob)
+                     ->instruction_start();
+#else
+          return IsRequestTurbofan_Concurrent(tiering_state());
+#endif
+        case CodeKind::MAGLEV:
+#ifdef V8_ENABLE_LEAPTIERING
+          return maybe_tiering ==
+                 BUILTIN_CODE(isolate, StartMaglevOptimizationJob)
+                     ->instruction_start();
+#else
+          return IsRequestMaglev_Concurrent(tiering_state());
+#endif
+        default:
+          UNREACHABLE();
+      }
+    case ConcurrencyMode::kSynchronous:
+      switch (target) {
+        case CodeKind::TURBOFAN_JS:
+#ifdef V8_ENABLE_LEAPTIERING
+          return maybe_tiering == BUILTIN_CODE(isolate, CompileTurbofanEager)
+                                      ->instruction_start();
+#else
+          return IsRequestTurbofan_Synchronous(tiering_state());
+#endif
+        case CodeKind::MAGLEV:
+#ifdef V8_ENABLE_LEAPTIERING
+          return maybe_tiering ==
+                 BUILTIN_CODE(isolate, CompileMaglevEager)->instruction_start();
+#else
+          return IsRequestMaglev_Synchronous(tiering_state());
+#endif
+        default:
+          UNREACHABLE();
+      }
+  }
+}
+
+void JSFunction::ResetTieringRequests(Isolate* isolate) {
+  DCHECK(has_feedback_vector());
+#ifdef V8_ENABLE_LEAPTIERING
+  feedback_vector()->set_tiering_in_progress(false);
+  GetProcessWideJSDispatchTable()->ResetTieringRequest(dispatch_handle(),
+                                                       isolate);
+#else
+  feedback_vector()->reset_tiering_state();
+#endif  // V8_ENABLE_LEAPTIERING
+}
+
+void JSFunction::SetTieringInProgress(bool in_progress,
+                                      BytecodeOffset osr_offset) {
+  if (osr_offset.IsNone()) {
+#ifdef V8_ENABLE_LEAPTIERING
+    feedback_vector()->set_tiering_in_progress(in_progress);
+#endif  // V8_ENABLE_LEAPTIERING
+  } else {
+    feedback_vector()->set_osr_tiering_in_progress(in_progress);
+  }
+}
+
+#ifndef V8_ENABLE_LEAPTIERING
+
 TieringState JSFunction::tiering_state() const {
   if (!has_feedback_vector()) return TieringState::kNone;
   return feedback_vector()->tiering_state();
@@ -268,14 +399,11 @@ void JSFunction::set_tiering_state(IsolateForSandbox isolate,
   feedback_vector()->set_tiering_state(state);
 }
 
+#endif  // !V8_ENABLE_LEAPTIERING
+
 bool JSFunction::osr_tiering_in_progress() {
   DCHECK(has_feedback_vector());
   return feedback_vector()->osr_tiering_in_progress();
-}
-
-void JSFunction::set_osr_tiering_in_progress(bool osr_in_progress) {
-  DCHECK(has_feedback_vector());
-  feedback_vector()->set_osr_tiering_in_progress(osr_in_progress);
 }
 
 DEF_GETTER(JSFunction, has_feedback_vector, bool) {
