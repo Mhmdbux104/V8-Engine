@@ -43,6 +43,7 @@
 #include "src/heap/heap-inl.h"
 #include "src/heap/local-factory-inl.h"
 #include "src/heap/local-heap-inl.h"
+#include "src/heap/objects-visiting-inl.h"
 #include "src/heap/parked-scope-inl.h"
 #include "src/init/bootstrapper.h"
 #include "src/interpreter/interpreter.h"
@@ -1768,10 +1769,11 @@ namespace {
 // SharedFunctionInfos only at the expected locations. Any failure in this
 // visitor indicates a case that is probably not handled correctly in
 // BackgroundMergeTask.
-class MergeAssumptionChecker final : public ObjectVisitor {
+class MergeAssumptionChecker final
+    : public HeapVisitor<MergeAssumptionChecker> {
  public:
-  explicit MergeAssumptionChecker(PtrComprCageBase cage_base)
-      : cage_base_(cage_base) {}
+  explicit MergeAssumptionChecker(Isolate* isolate) : HeapVisitor(isolate) {}
+  explicit MergeAssumptionChecker(Heap* heap) : HeapVisitor(heap) {}
 
   void IterateObjects(Tagged<HeapObject> start) {
     QueueVisit(start, kNormalObject);
@@ -1785,7 +1787,7 @@ class MergeAssumptionChecker final : public ObjectVisitor {
       // doesn't have enough information to indicate their usage, so we enqueue
       // those objects here rather than during VisitPointers.
       if (IsScript(current)) {
-        Tagged<Script> script = Cast<Script>(current);
+        Tagged<Script> script = i::Cast<Script>(current);
         Tagged<HeapObject> infos = script->infos();
         QueueVisit(infos, kScriptInfosList);
         // Avoid visiting eval_from_shared_or_wrapped_arguments. This field
@@ -1798,11 +1800,11 @@ class MergeAssumptionChecker final : public ObjectVisitor {
         }
       } else if (IsBytecodeArray(current)) {
         Tagged<HeapObject> constants =
-            Cast<BytecodeArray>(current)->constant_pool();
+            i::Cast<BytecodeArray>(current)->constant_pool();
         QueueVisit(constants, kConstantPool);
       }
       current_object_kind_ = pair.second;
-      current->IterateBody(cage_base_, this);
+      HeapVisitor::Visit(current);
       QueueVisit(current->map(), kNormalObject);
     }
   }
@@ -1817,7 +1819,7 @@ class MergeAssumptionChecker final : public ObjectVisitor {
   void VisitPointers(Tagged<HeapObject> host, MaybeObjectSlot start,
                      MaybeObjectSlot end) override {
     for (MaybeObjectSlot current = start; current != end; ++current) {
-      Tagged<MaybeObject> maybe_obj = current.load(cage_base_);
+      Tagged<MaybeObject> maybe_obj = current.load(cage_base());
       Tagged<HeapObject> obj;
       bool is_weak = maybe_obj.IsWeak();
       if (maybe_obj.GetHeapObject(&obj)) {
@@ -1880,7 +1882,6 @@ class MergeAssumptionChecker final : public ObjectVisitor {
 
   DisallowGarbageCollection no_gc_;
 
-  PtrComprCageBase cage_base_;
   std::stack<std::pair<Tagged<HeapObject>, ObjectKind>> to_visit_;
 
   // Objects that are either in to_visit_ or done being visited. It is safe to
@@ -2027,7 +2028,7 @@ void BackgroundCompileTask::Run(
     PrepareException(isolate, &info);
   } else if (v8_flags.enable_slow_asserts) {
 #ifdef ENABLE_SLOW_DCHECKS
-    MergeAssumptionChecker checker(isolate);
+    MergeAssumptionChecker checker(isolate->heap()->heap());
     checker.IterateObjects(*maybe_result.ToHandleChecked());
 #endif
   }
@@ -2712,7 +2713,7 @@ void BackgroundDeserializeTask::Run() {
       CodeSerializer::StartDeserializeOffThread(&isolate, &cached_data_);
   if (v8_flags.enable_slow_asserts && off_thread_data_.HasResult()) {
 #ifdef ENABLE_SLOW_DCHECKS
-    MergeAssumptionChecker checker(&isolate);
+    MergeAssumptionChecker checker(isolate_for_local_isolate_);
     checker.IterateObjects(*off_thread_data_.GetOnlyScript(isolate.heap()));
 #endif
   }
