@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "42996737_368f9c2c",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 693,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-24T09:40:52Z",
+      "side": 0,
+      "message": "I think old and new code result in the same behavior, just with more appropriate variable names.",
+      "parentUuid": "90efbd5c_ec44a5cc",
+      "revId": "744b2b561aebacb16bf686fd1c80630d39f5a552",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7b180ff8_3791983d",
         "filename": "test/mjsunit/regress/wasm/regress-371565065.js",
         "patchSetId": 2

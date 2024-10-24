@@ -16,6 +16,23 @@
       "message": "Andreas and Jakob, PTAL. This code is a bit subtle, so better to have two reviewers :)",
       "revId": "6305b9c5394b7d76f3431afbdcdb3c2d1201bf55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0de3894_5c783d9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-24T09:40:52Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "6305b9c5394b7d76f3431afbdcdb3c2d1201bf55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
