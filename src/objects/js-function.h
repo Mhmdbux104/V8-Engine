@@ -213,17 +213,29 @@ class JSFunction : public TorqueGeneratedJSFunction<
   // kinds, e.g. TURBOFAN, ignore the tiering state).
   inline bool ChecksTieringState(IsolateForSandbox isolate);
 
+#ifndef V8_ENABLE_LEAPTIERING
   inline TieringState tiering_state() const;
-  inline void set_tiering_state(IsolateForSandbox isolate, TieringState state);
-  inline void reset_tiering_state();
+#endif  // !V8_ENABLE_LEAPTIERING
+
+  inline bool tiering_in_progress() const;
+  inline bool TieringRequestedOrInProgress(Isolate* isolate) const;
+  inline bool IsLoggingRequested(Isolate* isolate) const;
+
+  inline bool IsOptimizationRequested(Isolate* isolate) const;
+  V8_INLINE bool IsOptimizationRequested(
+      Isolate* isolate, CodeKind target_kind,
+      ConcurrencyMode mode = ConcurrencyMode::kConcurrent) const;
+
+  inline void SetTieringInProgress(
+      bool in_progress, BytecodeOffset osr_offset = BytecodeOffset::None());
+  inline void ResetTieringRequests(Isolate* isolate);
 
   // Mark this function for lazy recompilation. The function will be recompiled
   // the next time it is executed.
-  void MarkForOptimization(Isolate* isolate, CodeKind target_kind,
-                           ConcurrencyMode mode);
+  void RequestOptimization(Isolate* isolate, CodeKind target_kind,
+                           ConcurrencyMode mode = ConcurrencyMode::kConcurrent);
 
   inline bool osr_tiering_in_progress();
-  inline void set_osr_tiering_in_progress(bool osr_in_progress);
 
   // Sets the interrupt budget based on whether the function has a feedback
   // vector and any optimized code.
@@ -396,6 +408,10 @@ class JSFunction : public TorqueGeneratedJSFunction<
   // JSFunction doesn't have a fixed header size:
   // Hide TorqueGeneratedClass::kHeaderSize to avoid confusion.
   static const int kHeaderSize;
+
+#ifndef V8_ENABLE_LEAPTIERING
+  inline void set_tiering_state(IsolateForSandbox isolate, TieringState state);
+#endif  // !V8_ENABLE_LEAPTIERING
 
   // Hide generated accessors; custom accessors are called "shared".
   DECL_ACCESSORS(shared_function_info, Tagged<SharedFunctionInfo>)
