@@ -16,6 +16,138 @@
       "message": "ptal",
       "revId": "bbbd5cdcbf24784a965fff2ab8915d88f6bcf1b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1df0782b_d84ad680",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-24T07:20:05Z",
+      "side": 1,
+      "message": "I might not have reached a 100% understanding during review, but I assume that:\nIf something is wrong, then a FAIL outcome is missing where there should be one, or there might be one too much, where there should be none. In both cases V8 tests would fail, so I\u0027m somewhat confident...",
+      "revId": "bbbd5cdcbf24784a965fff2ab8915d88f6bcf1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8129eb21_a51a2313",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-24T07:20:05Z",
+      "side": 1,
+      "message": "This whole thing is becoming more and more complex and it probably should have gotten its own unit tests a long time ago in testcase_test.py. You don\u0027t necessarily need to start this now, but it\u0027s becoming harder to understand what all this contradictory flag checking code does.\n\nI can add it also to my TODOs to add some testing here.",
+      "range": {
+        "startLine": 202,
+        "startChar": 6,
+        "endLine": 202,
+        "endChar": 23
+      },
+      "revId": "bbbd5cdcbf24784a965fff2ab8915d88f6bcf1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0dbca88_bdce75fe",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-24T07:20:05Z",
+      "side": 1,
+      "message": "nit: Not sure if repeated calls of this method can change their answer. If they don\u0027t, we could just make this whole thing a @cached_property. If they do, this skip might be wrong sometimes?",
+      "range": {
+        "startLine": 273,
+        "startChar": 4,
+        "endLine": 274,
+        "endChar": 46
+      },
+      "revId": "bbbd5cdcbf24784a965fff2ab8915d88f6bcf1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce91db06_ebb1a344",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-24T07:20:05Z",
+      "side": 1,
+      "message": "nit: Maybe create a get_flags_without_extra() method side-by-side to get_flags() to make it easier to change and maybe share respective code.",
+      "range": {
+        "startLine": 277,
+        "startChar": 6,
+        "endLine": 277,
+        "endChar": 30
+      },
+      "revId": "bbbd5cdcbf24784a965fff2ab8915d88f6bcf1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40094660_43dce0e3",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-24T07:20:05Z",
+      "side": 1,
+      "message": "Now I\u0027m not sure what this does. We explicitly cycle through all variants below and add the respective variant flags. Is it meaningful to add these variant flags up here?\n\nNote that there are two notions of a test-case object. In normal testing a parent testcase has empty variants and then get\u0027s cloned for each variant. During testing only the clones with the variants are used.",
+      "range": {
+        "startLine": 278,
+        "startChar": 51,
+        "endLine": 278,
+        "endChar": 76
+      },
+      "revId": "bbbd5cdcbf24784a965fff2ab8915d88f6bcf1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3c356bb4_773c891d",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-24T07:20:05Z",
+      "side": 1,
+      "message": "This comment fitted to \u0027file_specific_flags\u0027, but not to all flags anymore. Also the comment in the next section.",
+      "range": {
+        "startLine": 291,
+        "startChar": 8,
+        "endLine": 291,
+        "endChar": 59
+      },
+      "revId": "bbbd5cdcbf24784a965fff2ab8915d88f6bcf1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
