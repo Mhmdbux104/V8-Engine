@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caeff137_5a3edf2f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-24T07:55:56Z",
+      "side": 1,
+      "message": "Yes. This CL should fix a bunch of current cases in which the expected_outcome was PASS but actual outcome FAIL (due to flag contradictions).",
+      "parentUuid": "1df0782b_d84ad680",
+      "revId": "bbbd5cdcbf24784a965fff2ab8915d88f6bcf1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8129eb21_a51a2313",
@@ -65,6 +83,30 @@
       "writtenOn": "2024-10-24T07:20:05Z",
       "side": 1,
       "message": "This whole thing is becoming more and more complex and it probably should have gotten its own unit tests a long time ago in testcase_test.py. You don\u0027t necessarily need to start this now, but it\u0027s becoming harder to understand what all this contradictory flag checking code does.\n\nI can add it also to my TODOs to add some testing here.",
+      "range": {
+        "startLine": 202,
+        "startChar": 6,
+        "endLine": 202,
+        "endChar": 23
+      },
+      "revId": "bbbd5cdcbf24784a965fff2ab8915d88f6bcf1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a90c6d86_dfcd04ab",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 202,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-24T07:55:56Z",
+      "side": 1,
+      "message": "I agree. IMO we should eventually replace all this with a C++ binary that does runs the actual contradiction checker code for us, instead of trying to replicate it here. The simplest would be to add a d8 flag that says \u0027just check flag contradictions, then exit\u0027.",
+      "parentUuid": "8129eb21_a51a2313",
       "range": {
         "startLine": 202,
         "startChar": 6,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ad9ae67_47cc1576",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-24T07:55:56Z",
+      "side": 1,
+      "message": "If this instance\u0027s flags don\u0027t change, then the result of this method doesn\u0027t change. Didn\u0027t know about @cached_property, done.",
+      "parentUuid": "c0dbca88_bdce75fe",
+      "range": {
+        "startLine": 273,
+        "startChar": 4,
+        "endLine": 274,
+        "endChar": 46
+      },
+      "revId": "bbbd5cdcbf24784a965fff2ab8915d88f6bcf1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce91db06_ebb1a344",
@@ -111,6 +177,30 @@
       "writtenOn": "2024-10-24T07:20:05Z",
       "side": 1,
       "message": "nit: Maybe create a get_flags_without_extra() method side-by-side to get_flags() to make it easier to change and maybe share respective code.",
+      "range": {
+        "startLine": 277,
+        "startChar": 6,
+        "endLine": 277,
+        "endChar": 30
+      },
+      "revId": "bbbd5cdcbf24784a965fff2ab8915d88f6bcf1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e149b453_ca94776a",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-24T07:55:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce91db06_ebb1a344",
       "range": {
         "startLine": 277,
         "startChar": 6,
@@ -144,6 +234,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecb9952e_99c2b403",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-24T07:55:56Z",
+      "side": 1,
+      "message": "You\u0027re right, we don\u0027t need to add flags from ALL_VARIANT_FLAGS below any more. (But they don\u0027t hurt, either). It was difficult for me to determine if _get_variant_flags() is the same as ALL_VARIANT_FLAGS[variant], but apparently so. Done.",
+      "parentUuid": "40094660_43dce0e3",
+      "range": {
+        "startLine": 278,
+        "startChar": 51,
+        "endLine": 278,
+        "endChar": 76
+      },
+      "revId": "bbbd5cdcbf24784a965fff2ab8915d88f6bcf1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3c356bb4_773c891d",
@@ -157,6 +271,30 @@
       "writtenOn": "2024-10-24T07:20:05Z",
       "side": 1,
       "message": "This comment fitted to \u0027file_specific_flags\u0027, but not to all flags anymore. Also the comment in the next section.",
+      "range": {
+        "startLine": 291,
+        "startChar": 8,
+        "endLine": 291,
+        "endChar": 59
+      },
+      "revId": "bbbd5cdcbf24784a965fff2ab8915d88f6bcf1b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d20b1c68_5db3e1c2",
+        "filename": "tools/testrunner/objects/testcase.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 291,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-24T07:55:56Z",
+      "side": 1,
+      "message": "Note previously it also included a bunch of other stuff (suite_flags, statusfile_flags). Updated the comments.",
+      "parentUuid": "3c356bb4_773c891d",
       "range": {
         "startLine": 291,
         "startChar": 8,
