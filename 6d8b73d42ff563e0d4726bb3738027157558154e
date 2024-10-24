@@ -70,6 +70,24 @@
       "parentUuid": "0e63e390_c05d0dd6",
       "revId": "6d8b73d42ff563e0d4726bb3738027157558154e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3324c90_78a977c0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-24T08:32:48Z",
+      "side": 1,
+      "message": "As far as I\u0027m aware, pretty much anything but the bundled clang version is best-effort (we also recently dropped gcc and msvc support, as of 13.0). Let me get something officially documented.",
+      "parentUuid": "e158e92c_c1bd08c8",
+      "revId": "6d8b73d42ff563e0d4726bb3738027157558154e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
