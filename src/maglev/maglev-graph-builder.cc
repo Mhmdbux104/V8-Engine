@@ -910,7 +910,10 @@ MaglevGraphBuilder::MaglevGraphBuilder(
       parent_(parent),
       graph_(graph),
       bytecode_analysis_(bytecode().object(), zone(),
-                         compilation_unit->osr_offset(), true),
+                         compilation_unit->osr_offset(), true,
+                         v8_flags.maglev_inlining_budget_per_busy_call == 0
+                             ? compiler::OptionalFeedbackVectorRef()
+                             : compilation_unit->feedback()),
       iterator_(bytecode().object()),
       source_position_iterator_(bytecode().SourcePositionTable(broker())),
       allow_loop_peeling_(
@@ -952,6 +955,11 @@ MaglevGraphBuilder::MaglevGraphBuilder(
   // TODO(leszeks): This could be a memset of nullptr to ..._jump_targets_.
   for (int i = 0; i < bytecode().length(); ++i) {
     new (&jump_targets_[i]) BasicBlockRef();
+  }
+
+  reserved_inline_budget_ = bytecode_analysis_.busy_calls_.size();
+  if (parent_) {
+    reserved_inline_budget_ += parent_->reserved_inline_budget_;
   }
 
   if (is_inline()) {
@@ -7318,8 +7326,20 @@ ReduceResult MaglevGraphBuilder::BuildInlined(ValueNode* context,
 bool MaglevGraphBuilder::ShouldInlineCall(
     compiler::SharedFunctionInfoRef shared,
     compiler::OptionalFeedbackVectorRef feedback_vector, float call_frequency) {
-  if (graph()->total_inlined_bytecode_size() >
-      v8_flags.max_maglev_inlined_bytecode_size_cumulative) {
+  int limit = v8_flags.max_maglev_inlined_bytecode_size_cumulative;
+  bool busy_call = false;
+  if (v8_flags.maglev_inlining_budget_per_busy_call > 0.0 &&
+      bytecode_analysis_.busy_calls_.size()) {
+    if (bytecode_analysis_.busy_calls_.count(iterator_.current_offset())) {
+      busy_call = true;
+    } else {
+      limit = limit * exp(-v8_flags.maglev_inlining_budget_per_busy_call *
+                          bytecode_analysis_.busy_calls_.size());
+      DCHECK_LT(limit, v8_flags.maglev_inlining_budget_per_busy_call);
+      DCHECK_GE(limit, 0.0);
+    }
+  }
+  if (graph()->total_inlined_bytecode_size() > limit) {
     compilation_unit_->info()->set_could_not_inline_all_candidates();
     TRACE_CANNOT_INLINE("maximum inlined bytecode size");
     return false;
@@ -7374,7 +7394,7 @@ bool MaglevGraphBuilder::ShouldInlineCall(
                         << v8_flags.max_maglev_inlined_bytecode_size << ")");
     return false;
   }
-  if (inlining_depth() > v8_flags.max_maglev_inline_depth) {
+  if (!busy_call && inlining_depth() > v8_flags.max_maglev_inline_depth) {
     TRACE_CANNOT_INLINE("inlining depth ("
                         << inlining_depth() << ") >= max-depth ("
                         << v8_flags.max_maglev_inline_depth << ")");

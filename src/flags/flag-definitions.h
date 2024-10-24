@@ -573,10 +573,12 @@ DEFINE_BOOL(concurrent_maglev_high_priority_threads, false,
             "use high priority compiler threads for concurrent Maglev")
 
 DEFINE_INT(
-    max_maglev_inline_depth, 1,
+    max_maglev_inline_depth, 3,
     "max depth of functions that Maglev will inline excl. small functions")
+DEFINE_FLOAT(maglev_inlining_budget_per_busy_call, 0.3, "")
+DEFINE_FLOAT(bytecode_analysis_busy_call_threshold, 6.0, "")
 DEFINE_INT(
-    max_maglev_hard_inline_depth, 10,
+    max_maglev_hard_inline_depth, 8,
     "max depth of functions that Maglev will inline incl. small functions")
 DEFINE_INT(max_maglev_inlined_bytecode_size, 460,
            "maximum size of bytecode for a single inlining")

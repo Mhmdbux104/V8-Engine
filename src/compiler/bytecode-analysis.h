@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "src/compiler/bytecode-liveness-map.h"
+#include "src/compiler/heap-refs.h"
 #include "src/handles/handles.h"
 #include "src/interpreter/bytecode-register.h"
 #include "src/utils/bit-vector.h"
@@ -116,7 +117,8 @@ struct V8_EXPORT_PRIVATE LoopInfo {
 class V8_EXPORT_PRIVATE BytecodeAnalysis : public ZoneObject {
  public:
   BytecodeAnalysis(Handle<BytecodeArray> bytecode_array, Zone* zone,
-                   BytecodeOffset osr_bailout_id, bool analyze_liveness);
+                   BytecodeOffset osr_bailout_id, bool analyze_liveness,
+                   OptionalFeedbackVectorRef feedback_vector = {});
   BytecodeAnalysis(const BytecodeAnalysis&) = delete;
   BytecodeAnalysis& operator=(const BytecodeAnalysis&) = delete;
 
@@ -160,6 +162,8 @@ class V8_EXPORT_PRIVATE BytecodeAnalysis : public ZoneObject {
   // Return the number of bytecodes (i.e. the number of bytecode operations, as
   // opposed to the number of bytes in the bytecode).
   int bytecode_count() const { return bytecode_count_; }
+
+  std::unordered_set<int> busy_calls_;
 
  private:
   BytecodeLivenessMap& liveness_map() {
