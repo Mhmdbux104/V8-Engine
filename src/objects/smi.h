@@ -93,7 +93,7 @@ class Smi : public AllStatic {
 
   // Since this is a constexpr, "calling" it is just as efficient
   // as reading a constant.
-  static inline constexpr Tagged<Smi> zero() { return Smi::FromInt(0); }
+  static inline constexpr Tagged<Smi> zero() { return Tagged<Smi>(); }
   static constexpr int kMinValue = kSmiMinValue;
   static constexpr int kMaxValue = kSmiMaxValue;
 

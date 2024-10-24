@@ -87,6 +87,9 @@ template <typename T>
 struct is_maybe_weak : public std::false_type {};
 template <typename T>
 struct is_maybe_weak<MaybeWeak<T>> : public std::true_type {};
+template <typename... T>
+struct is_maybe_weak<Union<T...>>
+    : public std::disjunction<is_maybe_weak<T>...> {};
 template <typename T>
 static constexpr bool is_maybe_weak_v = is_maybe_weak<T>::value;
 
@@ -331,8 +334,8 @@ template <typename... T>
 struct BaseForTagged<Union<T...>> {
   template <typename U>
   using is_non_heap_object =
-      std::disjunction<std::is_same<U, Smi>, std::is_same<U, Object>,
-                       std::is_same<U, TaggedIndex>,
+      std::disjunction<detail::is_simple_subtype<U, Smi>,
+                       std::is_same<U, Object>, std::is_same<U, TaggedIndex>,
                        std::is_same<U, FieldType>>;
 
   using type = std::conditional_t<
