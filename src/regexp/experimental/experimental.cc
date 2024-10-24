@@ -343,4 +343,46 @@ MaybeHandle<Object> ExperimentalRegExp::OneshotExec(
   UNREACHABLE();
 }
 
+MaybeHandle<Object> ExperimentalRegExp::OneshotExec2(
+    Isolate* isolate, DirectHandle<IrRegExpData> regexp_data,
+    DirectHandle<String> subject, int subject_index,
+    int32_t* result_offsets_vector, uint32_t result_offsets_vector_length,
+    RegExp::ExecQuirks exec_quirks) {
+  DCHECK(v8_flags.enable_experimental_regexp_engine_on_excessive_backtracks);
+
+  int capture_count = regexp_data->capture_count();
+  int output_register_count = JSRegExp::RegistersForCaptureCount(capture_count);
+
+  DCHECK_LE(output_register_count, result_offsets_vector_length);
+
+  do {
+    // Note we allow at most one match (since we pass output_register_count
+    // instead even though result_offsets_vector may have more space
+    // available).
+    int num_matches =
+        OneshotExecRaw(isolate, regexp_data, subject, result_offsets_vector,
+                       output_register_count, subject_index);
+
+    if (num_matches > 0) {
+      DCHECK_EQ(num_matches, 1);
+      if (exec_quirks == RegExp::ExecQuirks::kTreatMatchAtEndAsFailure) {
+        if (result_offsets_vector[0] >=
+            static_cast<int32_t>(subject->length())) {
+          num_matches = 0;
+        }
+      }
+    } else if (num_matches < 0) {
+      DCHECK_LT(num_matches, 0);
+      if (num_matches == RegExp::kInternalRegExpRetry) {
+        // Re-run execution.
+        continue;
+      }
+      DCHECK(isolate->has_exception());
+      return MaybeHandle<Object>();
+    }
+    return handle(Smi::FromInt(num_matches), isolate);
+  } while (true);
+  UNREACHABLE();
+}
+
 }  // namespace v8::internal
