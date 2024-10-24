@@ -52,6 +52,24 @@
       "parentUuid": "b8260fc6_eb14fcd7",
       "revId": "8e2f4ed78efaeb2b7d49157e44554a450ea6ef33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0ec78a22_0ad93896",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2024-10-24T10:32:48Z",
+      "side": 1,
+      "message": "Oops, the code review was removing the wrong \u0027protected:\u0027.  Now it actually removes the one in v8::Platform, like the description claims it does.",
+      "parentUuid": "5a11d051_f52524cf",
+      "revId": "8e2f4ed78efaeb2b7d49157e44554a450ea6ef33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
