@@ -2015,11 +2015,11 @@ bool InstanceBuilder::ProcessImportedFunction(
       if (!wasm_code) {
         // This should be a very rare fallback case. We expect that the
         // generic wrapper will be used (see above).
-        NativeModule* native_module = trusted_instance_data->native_module();
-        bool source_positions = is_asmjs_module(native_module->module());
+        bool source_positions =
+            is_asmjs_module(trusted_instance_data->module());
         wasm_code = cache->CompileWasmImportCallWrapper(
-            isolate_, native_module, kind, expected_sig, sig_index,
-            source_positions, expected_arity, resolved.suspend());
+            isolate_, kind, expected_sig, sig_index, source_positions,
+            expected_arity, resolved.suspend());
       }
 
       DCHECK_NOT_NULL(wasm_code);

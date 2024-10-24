@@ -8629,12 +8629,10 @@ wasm::WasmCompilationResult CompileWasmMathIntrinsic(
   SourcePositionTable* source_positions = nullptr;
   MachineGraph* mcgraph = CreateCommonMachineGraph(&zone);
 
-  wasm::CompilationEnv env = wasm::CompilationEnv::NoModuleAllFeatures();
-
-  WasmGraphBuilder builder(&env, mcgraph->zone(), mcgraph,
-                           nullptr /* function_sig */, source_positions,
-                           WasmGraphBuilder::kWasmImportDataMode,
-                           nullptr /* isolate */, env.enabled_features, sig);
+  WasmGraphBuilder builder(
+      nullptr, mcgraph->zone(), mcgraph, nullptr /* function_sig */,
+      source_positions, WasmGraphBuilder::kWasmImportDataMode,
+      nullptr /* isolate */, wasm::WasmEnabledFeatures::All(), sig);
 
   // Set up the graph start.
   builder.Start(static_cast<int>(sig->parameter_count() + 1 + 1));
@@ -8673,9 +8671,8 @@ wasm::WasmCompilationResult CompileWasmMathIntrinsic(
 }  // namespace
 
 wasm::WasmCompilationResult CompileWasmImportCallWrapper(
-    wasm::CompilationEnv* env, wasm::ImportCallKind kind,
-    const wasm::CanonicalSig* sig, bool source_positions, int expected_arity,
-    wasm::Suspend suspend) {
+    wasm::ImportCallKind kind, const wasm::CanonicalSig* sig,
+    bool source_positions, int expected_arity, wasm::Suspend suspend) {
   DCHECK_NE(wasm::ImportCallKind::kLinkError, kind);
   DCHECK_NE(wasm::ImportCallKind::kWasmToWasm, kind);
   DCHECK_NE(wasm::ImportCallKind::kWasmToJSFastApi, kind);
@@ -8727,9 +8724,11 @@ wasm::WasmCompilationResult CompileWasmImportCallWrapper(
     SourcePositionTable* source_position_table =
         source_positions ? zone.New<SourcePositionTable>(graph) : nullptr;
 
+    // Consider all features enabled for wrappers.
+    wasm::WasmEnabledFeatures all_features = wasm::WasmEnabledFeatures::All();
     WasmWrapperGraphBuilder builder(
         &zone, mcgraph, sig, WasmGraphBuilder::kWasmImportDataMode, nullptr,
-        source_position_table, env->enabled_features);
+        source_position_table, all_features);
     builder.BuildWasmToJSWrapper(kind, expected_arity, suspend);
 
     // Schedule and compile to machine code.
