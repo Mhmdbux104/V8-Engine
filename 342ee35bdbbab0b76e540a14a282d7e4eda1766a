@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cafb3988_504c1218",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-24T16:31:05Z",
+      "side": 1,
+      "message": "This doesn\u0027t execute recursively, if that\u0027s what you mean. UNPAREN has a code comment documenting it, I haven\u0027t documented for these macros which ones are allowed to have parens. I\u0027m generally a bit unhappy with the UNPAREN solution, it\u0027s just been the best of a bad bunch -- I\u0027m hoping to remove it entirely by removing the uses of these macros entirely.",
+      "parentUuid": "ddf51bb6_59cfa145",
+      "range": {
+        "startLine": 334,
+        "startChar": 35,
+        "endLine": 334,
+        "endChar": 42
+      },
+      "revId": "342ee35bdbbab0b76e540a14a282d7e4eda1766a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "54cdb2cd_d53a5dbe",
         "filename": "src/objects/smi.h",
         "patchSetId": 7
@@ -71,6 +95,30 @@
       "writtenOn": "2024-10-24T11:52:38Z",
       "side": 1,
       "message": "Nit: this looks a bit controversial to me. For other non-Smi types `Tagged\u003cBlah\u003e()` usually represents \"null\" or some sort of \"uninitialized\" value. How about keeping the old code?",
+      "range": {
+        "startLine": 96,
+        "startChar": 54,
+        "endLine": 96,
+        "endChar": 67
+      },
+      "revId": "342ee35bdbbab0b76e540a14a282d7e4eda1766a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce193ccb_a1158b52",
+        "filename": "src/objects/smi.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 96,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-24T16:31:05Z",
+      "side": 1,
+      "message": "Oops, left over from trying to introduce a ZeroSmi in a previous version of this CL.",
+      "parentUuid": "54cdb2cd_d53a5dbe",
       "range": {
         "startLine": 96,
         "startChar": 54,
@@ -94,6 +142,30 @@
       "writtenOn": "2024-10-24T11:52:38Z",
       "side": 1,
       "message": "Out of curiosity, are you planning to introduce Smi subtypes?",
+      "range": {
+        "startLine": 337,
+        "startChar": 31,
+        "endLine": 337,
+        "endChar": 48
+      },
+      "revId": "342ee35bdbbab0b76e540a14a282d7e4eda1766a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e80d8df1_818c00b6",
+        "filename": "src/objects/tagged.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-24T16:31:05Z",
+      "side": 1,
+      "message": "ZeroSmi again.",
+      "parentUuid": "15ba288d_67bd958c",
       "range": {
         "startLine": 337,
         "startChar": 31,

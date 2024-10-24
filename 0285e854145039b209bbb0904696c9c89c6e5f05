@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "19baf020_b2291284",
+        "filename": "src/api/api-natives.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-24T16:31:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d742ea5_84583544",
+      "range": {
+        "startLine": 425,
+        "startChar": 13,
+        "endLine": 425,
+        "endChar": 36
+      },
+      "revId": "0285e854145039b209bbb0904696c9c89c6e5f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cb736fbb_31bb89e2",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-10-24T11:52:38Z",
       "side": 1,
       "message": "Why not `i::JSPrototype` right away?",
+      "range": {
+        "startLine": 7916,
+        "startChar": 12,
+        "endLine": 7916,
+        "endChar": 46
+      },
+      "revId": "0285e854145039b209bbb0904696c9c89c6e5f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec768183_9b1350f0",
+        "filename": "src/api/api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7916,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-24T16:31:05Z",
+      "side": 1,
+      "message": "because my regex didn\u0027t catch it :)",
+      "parentUuid": "cb736fbb_31bb89e2",
       "range": {
         "startLine": 7916,
         "startChar": 12,
