@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f128e2b6_9493bfab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-24T10:49:27Z",
+      "side": 1,
+      "message": "PTAL. Note there\u0027s one known remaining issue (relocating the result offsets vector), which I\u0027ll fix early next week.",
+      "revId": "db0522f6e05b3823cbdd1690440526b7e2061d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
