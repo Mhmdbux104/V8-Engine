@@ -1913,16 +1913,32 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       ASSEMBLE_IEEE754_UNOP(tanh);
       break;
     case kX64Add32:
-      ASSEMBLE_BINOP(addl);
+      if (ShouldAlignForJCCErratum(instr, FirstMacroFusionInstKind::kAddSub)) {
+        ASSEMBLE_BINOP(aligned_addl);
+      } else {
+        ASSEMBLE_BINOP(addl);
+      }
       break;
     case kX64Add:
-      ASSEMBLE_BINOP(addq);
+      if (ShouldAlignForJCCErratum(instr, FirstMacroFusionInstKind::kAddSub)) {
+        ASSEMBLE_BINOP(aligned_addq);
+      } else {
+        ASSEMBLE_BINOP(addq);
+      }
       break;
     case kX64Sub32:
-      ASSEMBLE_BINOP(subl);
+      if (ShouldAlignForJCCErratum(instr, FirstMacroFusionInstKind::kAddSub)) {
+        ASSEMBLE_BINOP(aligned_subl);
+      } else {
+        ASSEMBLE_BINOP(subl);
+      }
       break;
     case kX64Sub:
-      ASSEMBLE_BINOP(subq);
+      if (ShouldAlignForJCCErratum(instr, FirstMacroFusionInstKind::kAddSub)) {
+        ASSEMBLE_BINOP(aligned_subq);
+      } else {
+        ASSEMBLE_BINOP(subq);
+      }
       break;
     case kX64And32:
       ASSEMBLE_BINOP(andl);

@@ -397,7 +397,9 @@ static_assert(sizeof(Operand) <= 2 * kSystemPointerSize,
   V(xchg)                             \
   V(xor)                              \
   V(aligned_cmp)                      \
-  V(aligned_test)
+  V(aligned_test)                     \
+  V(aligned_add)                      \
+  V(aligned_sub)
 
 // Shift instructions on operands/registers with kInt32Size and kInt64Size.
 #define SHIFT_INSTRUCTION_LIST(V) \
@@ -2756,7 +2758,26 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
     arithmetic_op(0x03, dst, src, size);
   }
 
+  // Used for JCC erratum performance mitigation.
+  void emit_aligned_add(Register dst, Register src, int size) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* add */ 3 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 9;
+    AlignForJCCErratum(kMaxMacroFusionLength);
+    arithmetic_op(0x03, dst, src, size);
+  }
+
   void emit_add(Register dst, Immediate src, int size) {
+    immediate_arithmetic_op(0x0, dst, src, size);
+  }
+
+  // Used for JCC erratum performance mitigation.
+  void emit_aligned_add(Register dst, Immediate src, int size) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* addl */ 7 + /* jcc */ 6
+    // /* addq */ 11 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 9 + size;
+    AlignForJCCErratum(kMaxMacroFusionLength);
     immediate_arithmetic_op(0x0, dst, src, size);
   }
 
@@ -2764,11 +2785,37 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
     arithmetic_op(0x03, dst, src, size);
   }
 
+  // Used for JCC erratum performance mitigation.
+  void emit_aligned_add(Register dst, Operand src, int size) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* add */ 8 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 14;
+    AlignForJCCErratum(kMaxMacroFusionLength);
+    arithmetic_op(0x03, dst, src, size);
+  }
+
   void emit_add(Operand dst, Register src, int size) {
     arithmetic_op(0x1, src, dst, size);
   }
 
+  // Used for JCC erratum performance mitigation.
+  void emit_aligned_add(Operand dst, Register src, int size) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* add */ 8 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 14;
+    AlignForJCCErratum(kMaxMacroFusionLength);
+    arithmetic_op(0x1, src, dst, size);
+  }
+
   void emit_add(Operand dst, Immediate src, int size) {
+    immediate_arithmetic_op(0x0, dst, src, size);
+  }
+
+  // Used for JCC erratum performance mitigation.
+  void emit_aligned_add(Operand dst, Immediate src, int size) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // add can not be fused when adding MEM-IMM, so we would not align this
+    // instruction.
     immediate_arithmetic_op(0x0, dst, src, size);
   }
 
@@ -2933,7 +2980,26 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
     arithmetic_op(0x2B, dst, src, size);
   }
 
+  // Used for JCC erratum performance mitigation.
+  void emit_aligned_sub(Register dst, Register src, int size) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* sub */ 3 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 9;
+    AlignForJCCErratum(kMaxMacroFusionLength);
+    arithmetic_op(0x2B, dst, src, size);
+  }
+
   void emit_sub(Register dst, Immediate src, int size) {
+    immediate_arithmetic_op(0x5, dst, src, size);
+  }
+
+  // Used for JCC erratum performance mitigation.
+  void emit_aligned_sub(Register dst, Immediate src, int size) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* subl */ 7 + /* jcc */ 6
+    // /* subq */ 11 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 9 + size;
+    AlignForJCCErratum(kMaxMacroFusionLength);
     immediate_arithmetic_op(0x5, dst, src, size);
   }
 
@@ -2941,11 +3007,37 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
     arithmetic_op(0x2B, dst, src, size);
   }
 
+  // Used for JCC erratum performance mitigation.
+  void emit_aligned_sub(Register dst, Operand src, int size) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* sub */ 8 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 14;
+    AlignForJCCErratum(kMaxMacroFusionLength);
+    arithmetic_op(0x2B, dst, src, size);
+  }
+
   void emit_sub(Operand dst, Register src, int size) {
     arithmetic_op(0x29, src, dst, size);
   }
 
+  // Used for JCC erratum performance mitigation.
+  void emit_aligned_sub(Operand dst, Register src, int size) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // /* sub */ 8 + /* jcc */ 6
+    const int kMaxMacroFusionLength = 14;
+    AlignForJCCErratum(kMaxMacroFusionLength);
+    arithmetic_op(0x29, src, dst, size);
+  }
+
   void emit_sub(Operand dst, Immediate src, int size) {
+    immediate_arithmetic_op(0x5, dst, src, size);
+  }
+
+  // Used for JCC erratum performance mitigation.
+  void emit_aligned_sub(Operand dst, Immediate src, int size) {
+    DCHECK(CpuFeatures::IsSupported(INTEL_JCC_ERRATUM_MITIGATION));
+    // sub can not be fused when adding MEM-IMM, so we would not align this
+    // instruction.
     immediate_arithmetic_op(0x5, dst, src, size);
   }
 
