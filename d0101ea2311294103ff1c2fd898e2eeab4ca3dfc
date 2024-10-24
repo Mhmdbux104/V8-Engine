@@ -16,6 +16,299 @@
       "message": "Hi Darius and Matthias, PTAL, Thanks!",
       "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd246617_dee9ee0e",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-24T10:24:17Z",
+      "side": 1,
+      "message": "Nit: This should be a `const\u0026`.",
+      "range": {
+        "startLine": 231,
+        "startChar": 13,
+        "endLine": 231,
+        "endChar": 68
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d55266c9_1563197b",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-24T10:24:17Z",
+      "side": 1,
+      "message": "Wasn\u0027t it just checked in line 292 that there isn\u0027t an entry for `op_idx` in `node_to_intersect_packnodes_`? how can the `emplace` return false?",
+      "range": {
+        "startLine": 296,
+        "startChar": 6,
+        "endLine": 296,
+        "endChar": 34
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fd4db76_23b94082",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-24T10:24:17Z",
+      "side": 1,
+      "message": "Nit: I think this was easier to understand if we switched `i` to count from 0 to `count` and then introducing an `int input_index \u003d i + start_index` which is then used in lines 340 and 341 vs. subtracting the offset here.",
+      "range": {
+        "startLine": 345,
+        "startChar": 24,
+        "endLine": 345,
+        "endChar": 39
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aa6717b_c0137e27",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-24T10:24:17Z",
+      "side": 1,
+      "message": "Nit: This should be `const\u0026` (same in line 633). We should almost never perform direct modifications on the graph.",
+      "range": {
+        "startLine": 588,
+        "startChar": 4,
+        "endLine": 588,
+        "endChar": 17
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8c49637_de55c303",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-24T10:24:17Z",
+      "side": 1,
+      "message": "Same as above, this should never happen?",
+      "range": {
+        "startLine": 980,
+        "startChar": 6,
+        "endLine": 980,
+        "endChar": 32
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8a9f960_4ecd7ca0",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-24T10:24:17Z",
+      "side": 1,
+      "message": "Same as below, I\u0027m worried about the memory usage of these nested unordered sets in unordered maps. That sounds like a lot of overhead.",
+      "range": {
+        "startLine": 488,
+        "startChar": 2,
+        "endLine": 489,
+        "endChar": 35
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28f72c33_1fb8fba8",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-24T10:24:17Z",
+      "side": 1,
+      "message": "Nit: `pnode-\u003eGetOperandsSize() \u003d\u003d 0`",
+      "range": {
+        "startLine": 531,
+        "startChar": 8,
+        "endLine": 531,
+        "endChar": 33
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a6c8b49_b490093a",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-24T10:24:17Z",
+      "side": 1,
+      "message": "If the `pnode` could have `OperandsSize()` 0, could we also end up with other cases where the index is out of bounds?",
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fab0ebf_3d8937db",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-24T10:24:17Z",
+      "side": 1,
+      "message": "I\u0027m a bit worried that an `unordered_map` of `unordered_set`s might use huge amounts of memory. Do we ever search in the `unordreed_set`? I could only find cases where we iterate over the whole inner set, so can we make that a zone vector instead?\n\nIs this needed because of the `MergeSLPTrees()`?\n\nAlso: What is an `SLPTree`? Can we add a comment to the class definition?\nEdit: After a google search I figured out that it\u0027s `Superword Level Parallelism` and after searching for that it turns out that we do have such comments in the Turbofan revectorization, maybe we can take them over if they apply in the same way to turboshaft?",
+      "range": {
+        "startLine": 559,
+        "startChar": 2,
+        "endLine": 559,
+        "endChar": 56
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00130005_2182665f",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-24T10:24:17Z",
+      "side": 1,
+      "message": "Nit: I think it\u0027s more readable if it\u0027s moved out of the `if`. (Also in the other cases below)",
+      "range": {
+        "startLine": 629,
+        "startChar": 8,
+        "endLine": 629,
+        "endChar": 53
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a021a9ee_c4c0e9af",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-24T10:24:17Z",
+      "side": 1,
+      "message": "Nit: Looking at the different cases, I\u0027d probably make the `0` argument for the index explicit.",
+      "range": {
+        "startLine": 819,
+        "startChar": 38,
+        "endLine": 819,
+        "endChar": 56
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3390788_6aa77e98",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-24T10:24:17Z",
+      "side": 1,
+      "message": "We only have two callees of `ReduceForceOrIntersectPackNode` and both seem to provide the same lambda function, so could we just embed the implementation into the `ReduceForceOrIntersectPackNode`?",
+      "range": {
+        "startLine": 1070,
+        "startChar": 43,
+        "endLine": 1074,
+        "endChar": 17
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b041eb18_3a004c09",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6362,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-24T10:24:17Z",
+      "side": 1,
+      "message": "So the difference between this test case and the previous one are the order of the two inputs of the `F32x4Add` and the order of the inputs for the `F32x4Add` below.\nWhat\u0027s the impact of this / what difference does this try to cover in the algorithm?\n(Given that I\u0027d assume an add is commutative anyways?)\nTo make these different cases clearer, it could even be worthwhile to make this a parametrized test case (and if it really is about swapping the order, it could be as simple as a bool parameter `inputs_swapped` or something like that as long as it is clear what it changes / tests when swapping these inputs.",
+      "range": {
+        "startLine": 6361,
+        "startChar": 0,
+        "endLine": 6362,
+        "endChar": 58
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
