@@ -1150,19 +1150,19 @@ class MaglevGraphBuilder {
 
   bool ContextMayAlias(ValueNode* context,
                        compiler::OptionalScopeInfoRef scope_info);
-  enum ContextSlotMutability { kImmutable, kMutable };
+  enum ContextSlotMode { kImmutable, kMutable, kMutableFromScriptContext };
   bool TrySpecializeLoadContextSlotToFunctionContext(
-      ValueNode* context, int slot_index,
-      ContextSlotMutability slot_mutability);
+      ValueNode* context, int slot_index, ContextSlotMode slot_mutability);
+  ValueNode* TrySpecializeLoadScriptContextSlot(ValueNode* context, int index);
   ValueNode* LoadAndCacheContextSlot(ValueNode* context, int offset,
-                                     ContextSlotMutability slot_mutability);
+                                     ContextSlotMode slot_mutability);
   void StoreAndCacheContextSlot(ValueNode* context, int offset,
                                 ValueNode* value);
   ValueNode* TryGetParentContext(ValueNode* node);
   void MinimizeContextChainDepth(ValueNode** context, size_t* depth);
   void EscapeContext();
   void BuildLoadContextSlot(ValueNode* context, size_t depth, int slot_index,
-                            ContextSlotMutability slot_mutability);
+                            ContextSlotMode slot_mode);
   void BuildStoreContextSlotHelper(ValueNode* context, size_t depth,
                                    int slot_index, ValueNode* value,
                                    bool update_side_data);
