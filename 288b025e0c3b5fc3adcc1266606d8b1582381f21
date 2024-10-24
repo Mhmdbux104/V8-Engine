@@ -3,6 +3,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b535fac0_d472b94f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-24T16:33:40Z",
+      "side": 1,
+      "message": "To be fair, we were already more consistent than before the recent shared-wrappers refactoring. But of course this CL gets us into an even better state 😊",
+      "range": {
+        "startLine": 11,
+        "startChar": 56,
+        "endLine": 12,
+        "endChar": 23
+      },
+      "revId": "288b025e0c3b5fc3adcc1266606d8b1582381f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "64672c89_ee7420b4",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -14,6 +37,23 @@
       "writtenOn": "2024-10-24T14:38:14Z",
       "side": 1,
       "message": "Second CL in this chain; PTAL.",
+      "revId": "288b025e0c3b5fc3adcc1266606d8b1582381f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d0b24b1_61870dab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-24T16:33:40Z",
+      "side": 1,
+      "message": "LGTM, nice!",
       "revId": "288b025e0c3b5fc3adcc1266606d8b1582381f21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
