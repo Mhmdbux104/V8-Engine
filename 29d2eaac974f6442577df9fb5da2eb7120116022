@@ -22,6 +22,30 @@
       },
       "revId": "29d2eaac974f6442577df9fb5da2eb7120116022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48553da9_274d07a1",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2639,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-10-25T16:02:34Z",
+      "side": 1,
+      "message": "Nah, we\u0027ll still try get actually unwrap the alternative using `TryGetConstant(c)`, and if that\u0027s not a constant either we\u0027ll return {}. And the opposite direction: if the constant ends up being an internalized string, we\u0027ll find, so that\u0027s nice.",
+      "parentUuid": "a9d1a38d_ee443579",
+      "range": {
+        "startLine": 2639,
+        "startChar": 37,
+        "endLine": 2639,
+        "endChar": 50
+      },
+      "revId": "29d2eaac974f6442577df9fb5da2eb7120116022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
