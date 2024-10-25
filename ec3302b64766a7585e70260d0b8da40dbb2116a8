@@ -144,6 +144,30 @@
       },
       "revId": "ec3302b64766a7585e70260d0b8da40dbb2116a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee6f9837_57db0a3b",
+        "filename": "test/mjsunit/regress/wasm/regress-375314963.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-25T15:57:40Z",
+      "side": 1,
+      "message": "Yes, I think we should keep the regression test. But I can\u0027t get it to crash on the faster version. To counter-check: It still crashes when I do a `while (true) Boom();` at the end.\n\nI think what\u0027s missing is a GC while the Turbofan -\u003e wasm-to-js frames are on the stack. But if I do a `gc()` in the imported function that also does not trigger it.\n\nI also tried `--no-wasm-generic-wrapper` and `--wasm-wrapper-tiering-budget\u003d1`, no effect.",
+      "parentUuid": "bb4308ea_c9bc2464",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 61
+      },
+      "revId": "ec3302b64766a7585e70260d0b8da40dbb2116a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
