@@ -168,6 +168,30 @@
       },
       "revId": "ec3302b64766a7585e70260d0b8da40dbb2116a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "399e3125_518199a9",
+        "filename": "test/mjsunit/regress/wasm/regress-375314963.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-25T16:44:07Z",
+      "side": 1,
+      "message": "Within a couple of minutes of trying I can\u0027t get the fast version to crash either. Looking at the stack when it does crash, it seems that the allocation failure (and hence GC) needs to happen at a very particular point in time (presumably while the wrapper is in the middle of boxing parameters as heap numbers). One idea: we could extend `Runtime_SimulateNewspaceFull` to take an argument that specifies how many bytes to leave available; that should allow us to control that e.g. the second HeapNumber allocation will fail. But that\u0027s clearly more than we should add to this patch.\n\nSo I have two alternative suggestions for paths forward:\n(1) land the fix without regression test today, spend the time to come up with a proper fix next week.\n(2) land the CL as is today, and commit to reverting all of it in a couple of days (optionally replaced by a faster test at that time).\n\nWe could argue \"it\u0027s just two seconds\" and \"it\u0027s just one test\", but I don\u0027t think these two seconds are time that\u0027s well spent for every run of the test suite going forward for all eternity; nor do I think it\u0027s a precedent we should set.",
+      "parentUuid": "ee6f9837_57db0a3b",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 61
+      },
+      "revId": "ec3302b64766a7585e70260d0b8da40dbb2116a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
