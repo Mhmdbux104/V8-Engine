@@ -17402,6 +17402,13 @@ TorqueStructArguments CodeStubAssembler::GetFrameArguments(
   return CodeStubArguments(this, argc, frame).GetTorqueArguments();
 }
 
+void CodeStubAssembler::SetMayHavePaddingArguments(
+    TorqueStructArguments args, TNode<JSFunction> callee,
+    TNode<JSDispatchHandleT> dispatch_handle) {
+  return CodeStubArguments(this, args)
+      .SetMayHavePaddingArguments(callee, dispatch_handle);
+}
+
 void CodeStubAssembler::Print(const char* s) {
   PrintToStream(s, fileno(stdout));
 }

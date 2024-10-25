@@ -4178,6 +4178,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       FrameArgumentsArgcType argc_type =
           FrameArgumentsArgcType::kCountExcludesReceiver);
 
+  void SetMayHavePaddingArguments(TorqueStructArguments args,
+                                  TNode<JSFunction> callee,
+                                  TNode<JSDispatchHandleT> dispatch_handle);
+
   inline TNode<Int32T> JSParameterCount(int argc_without_receiver) {
     return Int32Constant(argc_without_receiver + kJSArgcReceiverSlots);
   }
