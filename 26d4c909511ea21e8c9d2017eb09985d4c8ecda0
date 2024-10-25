@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15870e03_1abe617c",
+        "filename": "src/heap/cppgc-js/cross-heap-remembered-set.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-25T09:28:53Z",
+      "side": 1,
+      "message": "This would introduce a few conversions between internal handles and `v8::Local`/`v8::Global`. Let\u0027s leave this for a followup, as suggested, to see if it\u0027s worth it.",
+      "parentUuid": "bed761d9_e9572a5b",
+      "range": {
+        "startLine": 44,
+        "startChar": 40,
+        "endLine": 44,
+        "endChar": 74
+      },
+      "revId": "26d4c909511ea21e8c9d2017eb09985d4c8ecda0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b6aee4db_f07a5794",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-25T08:15:07Z",
       "side": 1,
       "message": "If `v8::PropertyDescriptor` is always held from stack (it\u0027s only usage isn\u0027t currently for no good reason). Then this can be direct as well.\n\nAll internal usages are from stack.\n\nShould we work towards a `STACK_ALLOCATED()` annotation to make this clearer?",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "26d4c909511ea21e8c9d2017eb09985d4c8ecda0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6221993b_ccb4cbc4",
+        "filename": "src/objects/property-descriptor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-25T09:28:53Z",
+      "side": 1,
+      "message": "The only out-of-stack usage that I\u0027ve seen is [this one][1], but it\u0027s not obvious how to get rid of it. I am adding a TODO comment here.\n\nAs for an annotation, some time ago I introduced [this][2], which is so far used only for the direct versions of `v8::Local` and the direct version of `DirectHandle`. We can generalize the use of this in a subsequent CL.\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-objects.cc;drc\u003d664f796e3615c214741c76b169128b836c3d8cea;l\u003d1079\n[2]: https://source.chromium.org/chromium/chromium/src/+/main:v8/include/v8-handle-base.h;drc\u003d664f796e3615c214741c76b169128b836c3d8cea;l\u003d12",
+      "parentUuid": "b6aee4db_f07a5794",
       "range": {
         "startLine": 18,
         "startChar": 6,
