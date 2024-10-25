@@ -16,6 +16,46 @@
       "message": "PTAL, thanks!",
       "revId": "4cb1b114ab07b1471e53330b7442088a4b39d1a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ba76ce_cecf582a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-25T12:58:50Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "4cb1b114ab07b1471e53330b7442088a4b39d1a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8534781b_25985dae",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 254,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-25T12:58:50Z",
+      "side": 1,
+      "message": "nit: DCHECK_LT",
+      "range": {
+        "startLine": 254,
+        "startChar": 8,
+        "endLine": 254,
+        "endChar": 14
+      },
+      "revId": "4cb1b114ab07b1471e53330b7442088a4b39d1a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
