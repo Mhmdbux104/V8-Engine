@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "409cb8aa_4826ccef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-25T08:18:32Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "8bd1c040f426aba72fafd039b306118068abe56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b353f00_5aa35acb",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-25T08:18:32Z",
+      "side": 1,
+      "message": "Should we leave a note here saying that we shouldn\u0027t automate this with `STRUCT_LIST` to force adding the proper visitor id when structs are created?",
+      "range": {
+        "startLine": 367,
+        "startChar": 9,
+        "endLine": 367,
+        "endChar": 47
+      },
+      "revId": "8bd1c040f426aba72fafd039b306118068abe56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
