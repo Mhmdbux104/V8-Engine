@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "204d9201_f2d94f9c",
+        "filename": "src/compiler/turboshaft/phase.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-25T08:28:24Z",
+      "side": 0,
+      "message": "Given that the default is `false`, we should probably set it to `true`?\nThe only usage of this value I could find was in wasm-lowering-reducer.h where we do `!shared_ \u0026\u0026 module_-\u003efunction_is_shared(function_index);` which would also indicate that we should set the flag to true to prevent using the module_ there which would be nullptr. (We don\u0027t seem to be using that reducer during wrapper compilation, yet.)",
+      "range": {
+        "startLine": 425,
+        "startChar": 4,
+        "endLine": 425,
+        "endChar": 25
+      },
+      "revId": "288b025e0c3b5fc3adcc1266606d8b1582381f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
