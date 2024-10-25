@@ -16,6 +16,52 @@
       "message": "lgtm % comment",
       "revId": "26d4c909511ea21e8c9d2017eb09985d4c8ecda0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bed761d9_e9572a5b",
+        "filename": "src/heap/cppgc-js/cross-heap-remembered-set.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-25T08:15:07Z",
+      "side": 1,
+      "message": "This can be a `vector\u003cGlobal\u003cObject\u003e\u003e`. Can you change that in a follow up as well?",
+      "range": {
+        "startLine": 44,
+        "startChar": 40,
+        "endLine": 44,
+        "endChar": 74
+      },
+      "revId": "26d4c909511ea21e8c9d2017eb09985d4c8ecda0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6aee4db_f07a5794",
+        "filename": "src/objects/property-descriptor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-25T08:15:07Z",
+      "side": 1,
+      "message": "If `v8::PropertyDescriptor` is always held from stack (it\u0027s only usage isn\u0027t currently for no good reason). Then this can be direct as well.\n\nAll internal usages are from stack.\n\nShould we work towards a `STACK_ALLOCATED()` annotation to make this clearer?",
+      "range": {
+        "startLine": 18,
+        "startChar": 6,
+        "endLine": 18,
+        "endChar": 24
+      },
+      "revId": "26d4c909511ea21e8c9d2017eb09985d4c8ecda0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
