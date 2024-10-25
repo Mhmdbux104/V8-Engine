@@ -22,6 +22,30 @@
       },
       "revId": "288b025e0c3b5fc3adcc1266606d8b1582381f21",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3215eaad_2869accd",
+        "filename": "src/compiler/turboshaft/phase.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-25T08:36:29Z",
+      "side": 0,
+      "message": "I think it\u0027s fine. The implementation of Shared Everything is clearly incomplete, I suppose we haven\u0027t even formed an opinion yet on whether there will be Shared Wrappers and how they\u0027d be different from non-shared wrappers, but at any rate for now it\u0027s safe to assume that all wrappers are non-shared.\nI don\u0027t think `we should set \u0027shared_\u0027 to \u0027true\u0027 to prevent using the \u0027module_\u0027` is the right way to decide which wrappers should be Shared wrappers 😊",
+      "parentUuid": "204d9201_f2d94f9c",
+      "range": {
+        "startLine": 425,
+        "startChar": 4,
+        "endLine": 425,
+        "endChar": 25
+      },
+      "revId": "288b025e0c3b5fc3adcc1266606d8b1582381f21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
