@@ -39,6 +39,30 @@
       },
       "revId": "8bd1c040f426aba72fafd039b306118068abe56e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b80b7d19_21794485",
+        "filename": "src/objects/map.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-25T08:32:56Z",
+      "side": 1,
+      "message": "Good point!",
+      "parentUuid": "2b353f00_5aa35acb",
+      "range": {
+        "startLine": 367,
+        "startChar": 9,
+        "endLine": 367,
+        "endChar": 47
+      },
+      "revId": "8bd1c040f426aba72fafd039b306118068abe56e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
