@@ -122,6 +122,30 @@
       },
       "revId": "84144d9ee1579a86b2708f87894788c02b24c054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bfbf8c4_896f34a5",
+        "filename": "gni/snapshot_toolchain.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-25T09:05:41Z",
+      "side": 1,
+      "message": "As fair as I understand, we need to build with the same bitness (x86 for arm32) when cross-compiling, because of things like snapshot generation still using the system pointer size.",
+      "parentUuid": "607d0bb0_31a4d062",
+      "range": {
+        "startLine": 69,
+        "startChar": 14,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "84144d9ee1579a86b2708f87894788c02b24c054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
