@@ -56,6 +56,30 @@
       },
       "revId": "c32b4dd8369d144e7c5d85c45c0d4a746e6bbbd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bfeaf89_b28f8cbf",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-10-25T08:07:45Z",
+      "side": 1,
+      "message": "Added a DCHECK. I prefer keeping empty_large_pages_ because of the non-uniform sizes.",
+      "parentUuid": "fd46bc85_e49bff1f",
+      "range": {
+        "startLine": 1611,
+        "startChar": 16,
+        "endLine": 1611,
+        "endChar": 34
+      },
+      "revId": "c32b4dd8369d144e7c5d85c45c0d4a746e6bbbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
