@@ -16,6 +16,46 @@
       "message": "Had to fix a test as well, ptal",
       "revId": "c32b4dd8369d144e7c5d85c45c0d4a746e6bbbd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "477a4e87_ddd6aa14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-25T07:23:02Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c32b4dd8369d144e7c5d85c45c0d4a746e6bbbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd46bc85_e49bff1f",
+        "filename": "src/heap/cppgc/sweeper.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1611,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-25T07:23:02Z",
+      "side": 1,
+      "message": "nit: Since all large pages for sweeping will be empty and the `SweepingState` for `LargePageSpace` is currently unused, I think we can either drop `empty_large_pages_` and use the space\u0027s `SweepingState` instead, or at least DCHECK that the `SweepingState` is empty (for example in `SweepForLargeAllocation`).\nI would actually prefer the DCHECK because I like the verbosity of `empty_large_pages_`.",
+      "range": {
+        "startLine": 1611,
+        "startChar": 16,
+        "endLine": 1611,
+        "endChar": 34
+      },
+      "revId": "c32b4dd8369d144e7c5d85c45c0d4a746e6bbbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
