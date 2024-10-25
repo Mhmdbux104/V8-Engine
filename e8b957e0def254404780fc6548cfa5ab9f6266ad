@@ -33,6 +33,24 @@
       "message": "As discussed offline: LGTM, but please add an equivalent snippet to `RefCast` (unconditional trap for casts that always fail). The two instructions should remain in sync.",
       "revId": "e8b957e0def254404780fc6548cfa5ab9f6266ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0fe53b5_25565f5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-25T09:39:11Z",
+      "side": 1,
+      "message": "Done, though they aren\u0027t really in sync given that the cast and the test have somewhat different semantics. I emitted a `CHECK` now and verified that the issue the `ref.test` had does not work in the same way for the `ref.cast`.",
+      "parentUuid": "7e87b49d_f8f44001",
+      "revId": "e8b957e0def254404780fc6548cfa5ab9f6266ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
