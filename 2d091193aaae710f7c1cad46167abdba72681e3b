@@ -63,6 +63,30 @@
       },
       "revId": "2d091193aaae710f7c1cad46167abdba72681e3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b3891ba_2027a210",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-25T13:52:26Z",
+      "side": 1,
+      "message": "I think this helper function shouldn\u0027t exist.\nInstead, the `CallOp` should know what inputs it expects.\nEach `CallOp` has a `TSCallDescriptor` which has a `CallDescriptor` which has a `Kind`: `Describes the kind of this call, which determines the target.`\nIf with your change there is a new \"kind\" of target for indirect calls, we should add it as a new call target as well. And then you can just ask the `CallDescriptor` inside `CallOp::inputs_rep()` / `TailCallOp::inputs_rep()` and derive the correct register representation from the kind.\n\nEdit: Looking at https://chromium-review.googlesource.com/c/v8/v8/+/5965160/2/src/compiler/backend/instruction-selector.cc, I\u0027m a bit unsure what all that means:\nWe have 3 kinds there that use the new code pointer table:\n- kCallWasmCapiFunction\n- kCallWasmFunction\n- kCallWasmImportWrapper\n\nIn which cases do we perform a `call_indirect` (so the call target is fetched from a table with dynamic values) but we also know that the target is a C API function?\nAFAICT `call_indirect` always uses `kCallWasmFunction` (see `BuildWasmCall` called by `CallIndirect` in `turboshaft-graph-interface.cc`).",
+      "parentUuid": "ec112982_e16e5381",
+      "range": {
+        "startLine": 67,
+        "startChar": 9,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "2d091193aaae710f7c1cad46167abdba72681e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
