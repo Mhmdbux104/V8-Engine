@@ -438,7 +438,7 @@ void MacroAssembler::BindJumpTarget(Label* label) {
 
 void MacroAssembler::CallTarget() {
 #ifdef V8_ENABLE_CONTROL_FLOW_INTEGRITY
-  bti(BranchTargetIdentifier::kBtiCall);
+  nop();
 #endif
 }
 
