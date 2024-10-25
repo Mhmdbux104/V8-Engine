@@ -112,7 +112,7 @@ class Deserializer : public SerializerDeserializer {
   }
   void Rehash();
 
-  Handle<HeapObject> ReadObject();
+  DirectHandle<HeapObject> ReadObject();
 
  private:
   // A circular queue of hot objects. This is added to in the same order as in
@@ -126,12 +126,12 @@ class Deserializer : public SerializerDeserializer {
     HotObjectsList(const HotObjectsList&) = delete;
     HotObjectsList& operator=(const HotObjectsList&) = delete;
 
-    void Add(Handle<HeapObject> object) {
+    void Add(DirectHandle<HeapObject> object) {
       circular_queue_[index_] = object;
       index_ = (index_ + 1) & kSizeMask;
     }
 
-    Handle<HeapObject> Get(int index) {
+    DirectHandle<HeapObject> Get(int index) {
       DCHECK(!circular_queue_[index].is_null());
       return circular_queue_[index];
     }
@@ -140,7 +140,7 @@ class Deserializer : public SerializerDeserializer {
     static const int kSize = kHotObjectCount;
     static const int kSizeMask = kSize - 1;
     static_assert(base::bits::IsPowerOfTwo(kSize));
-    Handle<HeapObject> circular_queue_[kSize];
+    DirectHandle<HeapObject> circular_queue_[kSize];
     int index_ = 0;
   };
 
@@ -162,7 +162,7 @@ class Deserializer : public SerializerDeserializer {
                        WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
   template <typename SlotAccessor>
   int WriteHeapPointer(SlotAccessor slot_accessor,
-                       Handle<HeapObject> heap_object,
+                       DirectHandle<HeapObject> heap_object,
                        ReferenceDescriptor descr,
                        WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
@@ -343,7 +343,7 @@ class Deserializer : public SerializerDeserializer {
   uint32_t num_api_references_;
 
   // Record the previous object allocated for DCHECKs.
-  Handle<HeapObject> previous_allocation_obj_;
+  DirectHandle<HeapObject> previous_allocation_obj_;
   int previous_allocation_size_ = 0;
 #endif  // DEBUG
 };
