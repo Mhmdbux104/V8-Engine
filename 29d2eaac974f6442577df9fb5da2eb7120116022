@@ -70,6 +70,30 @@
       },
       "revId": "29d2eaac974f6442577df9fb5da2eb7120116022",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "071eac4d_b73284ac",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2639,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-25T16:07:32Z",
+      "side": 1,
+      "message": "what if the internalized string ends up having its own constant node? We\u0027d set the wrong one to `constant_node`. Maybe it\u0027s ok if we instead call `TryGetConstant(c, constant_node)` below?",
+      "parentUuid": "48553da9_274d07a1",
+      "range": {
+        "startLine": 2639,
+        "startChar": 37,
+        "endLine": 2639,
+        "endChar": 50
+      },
+      "revId": "29d2eaac974f6442577df9fb5da2eb7120116022",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
