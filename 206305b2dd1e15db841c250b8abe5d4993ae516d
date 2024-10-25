@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31340b1e_af4a3ee5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-25T17:46:36Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "206305b2dd1e15db841c250b8abe5d4993ae516d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb98e22c_2f47b36f",
+        "filename": "src/codegen/arm/macro-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-25T17:46:36Z",
+      "side": 1,
+      "message": "`liftoff-compiler.cc` has `enum TailCall : bool { kTailCall \u003d true, kNoTailCall \u003d false };`, and `test-code-stub-assembler.cc` has `enum CallJumpMode { kCall, kTailCall };`. You could pull out one of these into `globals.h` and reuse it here, it would make call sites more readable than having to figure out what `Call(..., true)` might mean.",
+      "range": {
+        "startLine": 352,
+        "startChar": 44,
+        "endLine": 352,
+        "endChar": 66
+      },
+      "revId": "206305b2dd1e15db841c250b8abe5d4993ae516d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
