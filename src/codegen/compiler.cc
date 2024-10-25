@@ -78,20 +78,13 @@ namespace {
 
 constexpr bool IsOSR(BytecodeOffset osr_offset) { return !osr_offset.IsNone(); }
 
-void SetTieringState(IsolateForSandbox isolate, Tagged<JSFunction> function,
-                     BytecodeOffset osr_offset, TieringState value) {
-  if (IsOSR(osr_offset)) {
-    DCHECK(value == TieringState::kInProgress || value == TieringState::kNone);
-    function->set_osr_tiering_in_progress(IsInProgress(value));
-  } else {
-    function->set_tiering_state(isolate, value);
-  }
-}
-
-void ResetTieringState(IsolateForSandbox isolate, Tagged<JSFunction> function,
+void ResetTieringState(Isolate* isolate, Tagged<JSFunction> function,
                        BytecodeOffset osr_offset) {
   if (function->has_feedback_vector()) {
-    SetTieringState(isolate, function, osr_offset, TieringState::kNone);
+    function->SetTieringInProgress(false, osr_offset);
+    if (!IsOSR(osr_offset)) {
+      function->ResetTieringRequests(isolate);
+    }
   }
 }
 
@@ -1003,7 +996,7 @@ class OptimizedCodeCache : public AllStatic {
 #endif  // V8_ENABLE_LEAPTIERING
     }
 
-    if (code.is_null() || code->kind() != code_kind) return {};
+    if (code.is_null() || code->kind() < code_kind) return {};
 
     DCHECK(!code->marked_for_deoptimization());
     DCHECK(shared->is_compiled());
@@ -1160,8 +1153,7 @@ bool CompileTurbofan_Concurrent(Isolate* isolate,
     PrintF(" for concurrent optimization.\n");
   }
 
-  SetTieringState(isolate, *function, compilation_info->osr_offset(),
-                  TieringState::kInProgress);
+  function->SetTieringInProgress(true, compilation_info->osr_offset());
 
   DCHECK(compilation_info->shared_info()->HasBytecodeArray());
   return true;
@@ -1309,7 +1301,7 @@ MaybeHandle<Code> CompileMaglev(Isolate* isolate, Handle<JSFunction> function,
   isolate->maglev_concurrent_dispatcher()->EnqueueJob(std::move(job));
 
   // Remember that the function is currently being processed.
-  SetTieringState(isolate, *function, osr_offset, TieringState::kInProgress);
+  function->SetTieringInProgress(true, osr_offset);
   function->SetInterruptBudget(isolate, CodeKind::MAGLEV);
 
   return {};
@@ -2964,7 +2956,8 @@ bool Compiler::Compile(Isolate* isolate, Handle<JSFunction> function,
   // We should never reach here if the function is already compiled or
   // optimized.
   DCHECK(!function->is_compiled(isolate));
-  DCHECK_IMPLIES(!IsNone(function->tiering_state()),
+  DCHECK_IMPLIES(function->has_feedback_vector() &&
+                     function->IsTieringRequestedOrInProgress(isolate),
                  function->shared()->is_compiled());
   DCHECK_IMPLIES(function->HasAvailableOptimizedCode(isolate),
                  function->shared()->is_compiled());
@@ -3101,7 +3094,7 @@ bool Compiler::CompileBaseline(Isolate* isolate,
 
   Tagged<Code> baseline_code = shared->baseline_code(kAcquireLoad);
   DCHECK_EQ(baseline_code->kind(), CodeKind::BASELINE);
-  function->UpdateCode(baseline_code);
+  function->UpdateCodeKeepTieringRequests(isolate, baseline_code);
   return true;
 }
 
@@ -3147,6 +3140,8 @@ void Compiler::CompileOptimized(Isolate* isolate, Handle<JSFunction> function,
   if (GetOrCompileOptimized(isolate, function, mode, code_kind)
           .ToHandle(&code)) {
     function->UpdateMaybeContextSpecializedCode(isolate, *code);
+    DCHECK_IMPLIES(v8_flags.log_function_events,
+                   function->IsLoggingRequested(isolate));
   } else {
 #ifdef V8_ENABLE_LEAPTIERING
     // We can get here from CompileLazy when we have requested optimized code
@@ -3163,11 +3158,13 @@ void Compiler::CompileOptimized(Isolate* isolate, Handle<JSFunction> function,
   DCHECK(!isolate->has_exception());
   DCHECK(function->is_compiled(isolate));
   DCHECK(function->shared()->HasBytecodeArray());
-  const TieringState tiering_state = function->tiering_state();
-  DCHECK(IsNone(tiering_state) || IsInProgress(tiering_state));
-  DCHECK_IMPLIES(IsInProgress(tiering_state),
+
+  DCHECK_IMPLIES(function->IsTieringRequestedOrInProgress(isolate) &&
+                     !function->IsLoggingRequested(isolate),
+                 function->tiering_in_progress());
+  DCHECK_IMPLIES(function->tiering_in_progress(),
                  function->ChecksTieringState(isolate));
-  DCHECK_IMPLIES(IsInProgress(tiering_state), IsConcurrent(mode));
+  DCHECK_IMPLIES(function->tiering_in_progress(), IsConcurrent(mode));
 #endif  // DEBUG
 }
 
@@ -4487,7 +4484,7 @@ void Compiler::PostInstantiation(Isolate* isolate,
         !function->HasAvailableOptimizedCode(isolate)) {
       CompilerTracer::TraceMarkForAlwaysOpt(isolate, function);
       JSFunction::EnsureFeedbackVector(isolate, function, is_compiled_scope);
-      function->MarkForOptimization(isolate, CodeKind::TURBOFAN_JS,
+      function->RequestOptimization(isolate, CodeKind::TURBOFAN_JS,
                                     ConcurrencyMode::kSynchronous);
     }
   }

@@ -5718,7 +5718,19 @@ void MarkCompactCollector::UpdatePointersInPointerTables() {
         bool instruction_stream_was_relocated =
             code->instruction_start() != entrypoint_address;
         if (code_object_was_relocated || instruction_stream_was_relocated) {
-          jdt->SetCodeNoWriteBarrier(handle, code);
+          Address old_entrypoint = jdt->GetEntrypoint(handle);
+          Address new_entrypoint = code->instruction_start();
+      // Ensure tiering trampolines are not overwritten here.
+#define CASE(name, ...)                                              \
+  if (old_entrypoint == EmbeddedData::FromBlob(heap_->isolate())     \
+                            .InstructionStartOf(Builtin::k##name)) { \
+    new_entrypoint = old_entrypoint;                                 \
+  }
+          BUILTIN_LIST_BASE_TIERING(CASE)
+#undef CASE
+          jdt->SetCodeAndEntrypointNoWriteBarrier(handle, code, new_entrypoint);
+          DCHECK_IMPLIES(jdt->IsTieringRequested(handle, heap_->isolate()),
+                         old_entrypoint == new_entrypoint);
         }
       });
 #endif  // V8_ENABLE_LEAPTIERING
