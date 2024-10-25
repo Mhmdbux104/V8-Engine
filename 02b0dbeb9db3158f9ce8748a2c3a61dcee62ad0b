@@ -16,6 +16,23 @@
       "message": "Btw, I wouldn\u0027t guarantee that v8_linux_blink_rel has parity with chromium\u0027s linux-blink-rel. E.g. V8\u0027s blink bots in the tree didn\u0027t detect this. Though maybe it\u0027s not even V8\u0027s fault...",
       "revId": "02b0dbeb9db3158f9ce8748a2c3a61dcee62ad0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0b16fd1_35d81923",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-25T12:40:18Z",
+      "side": 1,
+      "message": "Triggered also linux-blink-rel on this change.",
+      "revId": "02b0dbeb9db3158f9ce8748a2c3a61dcee62ad0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
