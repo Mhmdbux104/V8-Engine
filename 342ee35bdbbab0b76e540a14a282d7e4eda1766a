@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42033f39_6e86cecb",
+        "filename": "src/objects/object-macros.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-25T08:30:39Z",
+      "side": 1,
+      "message": "resolving to submit, let me know if you want a followup here.",
+      "parentUuid": "cafb3988_504c1218",
+      "range": {
+        "startLine": 334,
+        "startChar": 35,
+        "endLine": 334,
+        "endChar": 42
+      },
+      "revId": "342ee35bdbbab0b76e540a14a282d7e4eda1766a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54cdb2cd_d53a5dbe",
