@@ -2097,13 +2097,10 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   // ----------- S t a t e -------------
   //  -- rbx     : argArray
   //  -- rdi     : receiver
+  //  -- rcx     : caller
   //  -- rsp[0]  : return address
   //  -- rsp[8]  : thisArg
   // -----------------------------------
-
-  // 2. We don't need to check explicitly for callable receiver here,
-  // since that's the first thing the Call/CallWithArrayLike builtins
-  // will do.
 
   // 3. Tail call with no arguments if argArray is null or undefined.
   Label no_arguments;
@@ -2119,6 +2116,7 @@ void Builtins::Generate_FunctionPrototypeApply(MacroAssembler* masm) {
   __ bind(&no_arguments);
   {
     __ Move(rax, JSParameterCount(0));
+    __ LoadRoot(rbx, RootIndex::kFunction_prototype_apply_string);
     __ TailCallBuiltin(Builtins::Call());
   }
 }
@@ -2140,11 +2138,11 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
     __ movq(rdi, args.GetReceiverOperand());
   }
 
-  // 2. Save the return address and drop the callable.
+  // 3. Save the return address and drop the callable.
   __ PopReturnAddressTo(rbx);
   __ Pop(kScratchRegister);
 
-  // 3. Make sure we have at least one argument.
+  // 4. Make sure we have at least one argument.
   {
     Label done;
     __ cmpq(rax, Immediate(JSParameterCount(0)));
@@ -2154,7 +2152,7 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
     __ bind(&done);
   }
 
-  // 4. Push back the return address one slot down on the stack (overwriting the
+  // 5. Push back the return address one slot down on the stack (overwriting the
   // original callable), making the original first argument the new receiver.
   __ PushReturnAddressFrom(rbx);
   __ decq(rax);  // One fewer argument (first argument is new receiver).
@@ -2162,6 +2160,7 @@ void Builtins::Generate_FunctionPrototypeCall(MacroAssembler* masm) {
   // 5. Call the callable.
   // Since we did not create a frame for Function.prototype.call() yet,
   // we use a normal Call builtin here.
+  __ LoadRoot(rbx, RootIndex::kFunction_prototype_call_string);
   __ TailCallBuiltin(Builtins::Call());
 }
 
@@ -2729,11 +2728,28 @@ void Builtins::Generate_Call(MacroAssembler* masm, ConvertReceiverMode mode) {
       Builtins::CallFunction(ConvertReceiverMode::kNotNullOrUndefined));
 
   // 3. Call to something that is not callable.
+  Label known_caller;
+
   __ bind(&non_callable);
   {
+    __ JumpIfRoot(rbx, RootIndex::kFunction_prototype_apply_string,
+                  &known_caller, Label::kNear);
+
+    __ JumpIfRoot(rbx, RootIndex::kFunction_prototype_call_string,
+                  &known_caller, Label::kNear);
+
     FrameScope scope(masm, StackFrame::INTERNAL);
     __ Push(target);
     __ CallRuntime(Runtime::kThrowCalledNonCallable);
+    __ Trap();  // Unreachable.
+  }
+
+  __ bind(&known_caller);
+  {
+    FrameScope scope(masm, StackFrame::INTERNAL);
+    __ Push(target);
+    __ Push(rbx);
+    __ CallRuntime(Runtime::kThrowTargetNonFunction);
     __ Trap();  // Unreachable.
   }
 
