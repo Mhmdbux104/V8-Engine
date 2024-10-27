@@ -16,6 +16,24 @@
       "message": "Could you run a bunch of pinpoint try jobs aginst speedometer 3 and jetstream2 again?",
       "revId": "e1326247694412473fc9425a47e66ec962e9434e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddd21a7b_e927c183",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-10-27T08:39:39Z",
+      "side": 1,
+      "message": "humm, I\u0027m trying to pass a value to indicate which function was called from.\n\nI\u0027d like to run pinpoint tryjob after ci success.\n\nHowever, the CI error occurs  with register usage thoguh.\nCan I get some help with passing information to Builtins::Call.",
+      "parentUuid": "9409a4f1_e651199e",
+      "revId": "e1326247694412473fc9425a47e66ec962e9434e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
