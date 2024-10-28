@@ -46,6 +46,30 @@
       },
       "revId": "13e1699a981c50e262f69a03215676ba97e8313c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e0c744_30cb7f21",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6337,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-28T16:41:07Z",
+      "side": 1,
+      "message": "Hm, probably no particular reason. Just an oversight. For every `Immutable()` you have to think hard, so in a larger refactoring I probably didn\u0027t want to insert too many. I don\u0027t remember though why I put it here and not in the line above. So feel free to change this!",
+      "parentUuid": "61072c3d_b1739305",
+      "range": {
+        "startLine": 6337,
+        "startChar": 40,
+        "endLine": 6337,
+        "endChar": 53
+      },
+      "revId": "13e1699a981c50e262f69a03215676ba97e8313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
