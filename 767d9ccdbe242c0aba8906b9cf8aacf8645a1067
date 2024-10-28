@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23a9bd0_f0d8f2d8",
+        "filename": "src/execution/stack-guard.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-10-28T10:02:14Z",
+      "side": 1,
+      "message": "As you\u0027ve mentioned before we could also skip this if the previous one fails. But we expect this to be very rare, so I think the additional check would hurt more than it helps.",
+      "revId": "767d9ccdbe242c0aba8906b9cf8aacf8645a1067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
