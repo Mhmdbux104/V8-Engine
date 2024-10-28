@@ -54,6 +54,7 @@
 #include "src/objects/heap-object.h"
 #include "src/objects/js-array-buffer.h"
 #include "src/objects/objects.h"
+#include "src/objects/property-cell.h"
 #include "src/zone/zone-containers.h"
 
 namespace v8::internal::compiler::turboshaft {
@@ -2740,6 +2741,47 @@ class GraphBuildingNodeProcessor {
       maglev_generator_context_node_ = node;
     }
 
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(
+      maglev::LoadTaggedFieldForScriptContextSlot* node,
+      const maglev::ProcessingState& state) {
+    Label<Object> check_property(this);
+    Label<Object> done(this);
+
+    V<Object> side_table = __ LoadTaggedField(
+        Map(node->context()),
+        Context::OffsetOfElementAt(Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
+    V<Object> data = __ LoadTaggedField(
+        side_table, FixedArray::OffsetOfElementAt(
+                        node->index() - Context::MIN_CONTEXT_EXTENDED_SLOTS));
+    V<Object> value = __ LoadTaggedField(Map(node->context()), node->offset());
+
+    GOTO_IF_NOT(
+        __ TaggedEqual(side_table,
+                       __ SmiConstant(ContextSidePropertyCell::Const())),
+        done, value);
+
+    // TODO(victorgomes): Can I defer this block?
+    GOTO_IF(__ RootEqual(data, RootIndex::kUndefinedValue, isolate_), done,
+            value);
+    GOTO_IF(__ IsSmi(data), check_property, data);
+    GOTO(check_property,
+         __ LoadTaggedField(
+             data, ContextSidePropertyCell::kPropertyDetailsRawOffset));
+
+    BIND(check_property, property);
+    GOTO_IF_NOT(
+        __ TaggedEqual(
+            property,
+            __ SmiConstant(ContextSidePropertyCell::MutableHeapNumber())),
+        done, value);
+    V<HeapNumber> number = V<HeapNumber>::Cast(value);
+    GOTO(done, __ AllocateHeapNumberWithValue(__ LoadHeapNumberValue(number),
+                                              isolate_->factory()));
+
+    BIND(done, result);
+    SetMap(node, result);
     return maglev::ProcessResult::kContinue;
   }
   maglev::ProcessResult Process(maglev::LoadDoubleField* node,
