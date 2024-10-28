@@ -22,6 +22,30 @@
       },
       "revId": "13e1699a981c50e262f69a03215676ba97e8313c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61072c3d_b1739305",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6337,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-28T14:44:38Z",
+      "side": 1,
+      "message": "Note: I want to change this if there isn\u0027t any concern from your side. (I\u0027m currently looking into optimizing the inlined wrappers in Turbofan (the sea-of-nodes) where a lot of loads aren\u0027t correctly marked as immutable that\u0027s why I stumbled upon this.",
+      "parentUuid": "5ca85e66_06adfc68",
+      "range": {
+        "startLine": 6337,
+        "startChar": 40,
+        "endLine": 6337,
+        "endChar": 53
+      },
+      "revId": "13e1699a981c50e262f69a03215676ba97e8313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
