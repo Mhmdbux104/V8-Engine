@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccb0e63c_69d0c87a",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2759,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-28T11:26:26Z",
+      "side": 1,
+      "message": "Sorry, that\u0027s wrong. It should be data! 😊\nThanks for spotting it.\n\nData can either be a Smi, a ContextSidePropertyCell or Undefined.\nHere, we check if it is an specific const to avoid doing all other tests...\nOtherwise (in deferred code), we deal correctly by checking if it is undefined, if ContextSidePropertyCell, loading the property from it.",
+      "parentUuid": "4fad4897_68cd3c13",
+      "range": {
+        "startLine": 2757,
+        "startChar": 19,
+        "endLine": 2759,
+        "endChar": 64
+      },
+      "revId": "422b1da052d0147c87d4aaba8bd255c80af6472b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0b32962_a84b6e8a",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-10-28T11:12:20Z",
       "side": 1,
       "message": "nit: `RootEqual(data, RootIndex::kUndefinedValue)` (without the `__` and `isolate_`)\n\n(to be fair, you\u0027ve probably copied this from this file; but this is the old style: I got bored of writing `__` and `isolate_` so I introduced a shorter helper 😄)",
+      "range": {
+        "startLine": 2761,
+        "startChar": 18,
+        "endLine": 2761,
+        "endChar": 75
+      },
+      "revId": "422b1da052d0147c87d4aaba8bd255c80af6472b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13f835b0_87200795",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2761,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-28T11:26:26Z",
+      "side": 1,
+      "message": "Your RootEqual expects a Maglev input, not a V\u003c\u003e value.",
+      "parentUuid": "a0b32962_a84b6e8a",
       "range": {
         "startLine": 2761,
         "startChar": 18,
