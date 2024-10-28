@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca08e868_c51f1ef8",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2765,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-28T10:53:44Z",
+      "side": 1,
+      "message": "Nice! Thanks!",
+      "parentUuid": "e8268acf_f42298a9",
+      "range": {
+        "startLine": 2765,
+        "startChar": 26,
+        "endLine": 2765,
+        "endChar": 49
+      },
+      "revId": "c4cc0bf56869d595b204a9e86404d07eb96eec07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eed4b393_b13c1444",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-28T09:27:26Z",
       "side": 1,
       "message": "I think that this code would be clearer using `IF`/`ELSE` rather than `GOTO_IF`/`GOTO_IF_NOT` (you\u0027ll probably need to use ScopedVar instead of relying on Labels to create Phis; ping me if you need a hand)",
+      "range": {
+        "startLine": 2760,
+        "startChar": 0,
+        "endLine": 2781,
+        "endChar": 68
+      },
+      "revId": "c4cc0bf56869d595b204a9e86404d07eb96eec07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48204fa9_dae850ff",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2781,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-28T10:53:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eed4b393_b13c1444",
       "range": {
         "startLine": 2760,
         "startChar": 0,
