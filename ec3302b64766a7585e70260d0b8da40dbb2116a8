@@ -240,6 +240,30 @@
       },
       "revId": "ec3302b64766a7585e70260d0b8da40dbb2116a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63c64618_2c0a3068",
+        "filename": "test/mjsunit/regress/wasm/regress-375314963.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-28T13:37:12Z",
+      "side": 1,
+      "message": "What I missed what the addition of `--wasm-wrapper-tiering-budget\u003d1`. With that, it reproduces nicely.\n\nThanks for making the test faster!",
+      "parentUuid": "0330fa33_1d759bd1",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 61
+      },
+      "revId": "ec3302b64766a7585e70260d0b8da40dbb2116a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
