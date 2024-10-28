@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f89edcc2_e4dddafb",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-28T15:00:17Z",
+      "side": 1,
+      "message": "Indeed not needed, I\u0027ll update...",
+      "parentUuid": "e996f067_c7fc1ea2",
+      "range": {
+        "startLine": 790,
+        "startChar": 42,
+        "endLine": 790,
+        "endChar": 46
+      },
+      "revId": "333b53af715f6cde022f2b7e58f4052a220b1cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa171771_643941bc",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-28T14:40:41Z",
       "side": 1,
       "message": "what happens with context slots found via dynamic lookup?",
+      "range": {
+        "startLine": 851,
+        "startChar": 6,
+        "endLine": 851,
+        "endChar": 32
+      },
+      "revId": "333b53af715f6cde022f2b7e58f4052a220b1cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c44d1232_c02f788d",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-28T15:00:17Z",
+      "side": 1,
+      "message": "We call the runtime that contains the code that deals with it. Check next CL: https://chromium-review.googlesource.com/c/v8/v8/+/5953225/3\n\nThe current CL only introduces the needed bytecodes. The bytecodes are needed because we cannot always statically know (as far as I know) in Maglev/TF if we are loading from a ScriptContext. If we are, we need to emit some clue/safe code. See CL: https://chromium-review.googlesource.com/c/v8/v8/+/5960657/\n\nLda/StaLookupContext don\u0027t need this because we always end up in the runtime, where we simply check if the context is a ScriptContext.",
+      "parentUuid": "fa171771_643941bc",
       "range": {
         "startLine": 851,
         "startChar": 6,
