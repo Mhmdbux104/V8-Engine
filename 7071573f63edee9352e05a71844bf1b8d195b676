@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb57119d_bb89e3db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-28T15:43:31Z",
+      "side": 1,
+      "message": "@dlehmann@chromium.org: FYI, this is what I\u0027m using for the comparisons.",
+      "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee6a5635_8c17be51",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3146,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-28T15:43:31Z",
+      "side": 1,
+      "message": "Already immutable in Turboshaft: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/turboshaft-graph-interface.cc;l\u003d239;drc\u003d9997fc01395257cffd7231f14bb4d9fa7eaa9665",
+      "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38cce607_c86a0809",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7612,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-28T15:43:31Z",
+      "side": 1,
+      "message": "Already immutable in Turboshaft: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wrappers.cc;l\u003d380;drc\u003d9997fc01395257cffd7231f14bb4d9fa7eaa9665",
+      "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01b5701a_4741ec0a",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7619,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-28T15:43:31Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fec562c7_902b7630",
+        "filename": "src/compiler/wasm-graph-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-28T15:43:31Z",
+      "side": 1,
+      "message": "Not yet immutable in Turboshaft. Any reason why this can\u0027t be immutable?",
+      "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2a9ba3d_2479b955",
+        "filename": "src/compiler/wasm-graph-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-28T15:43:31Z",
+      "side": 1,
+      "message": "Not yet immutable in Turboshaft. Any reason why this can\u0027t be immutable?",
+      "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1219697_cff4b05d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7363,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-28T15:43:31Z",
+      "side": 1,
+      "message": "Unrelated. Still, mutability should not depend on whether we do explicit or implicit null checks.",
+      "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
