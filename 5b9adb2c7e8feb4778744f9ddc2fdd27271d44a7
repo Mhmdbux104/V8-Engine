@@ -71,6 +71,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ae3b2c78_86b0a7eb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-28T13:46:22Z",
+      "side": 1,
+      "message": "Just a word of caution: the pinpoint run didn\u0027t really show +0.8% score since the number isn\u0027t significant (look for the up/down arrows next to the numbers; there is only one next to richards-wasm.Runtime, which means that it\u0027s the only number that is actually statistically significant (these used to be smileys)).\n\nAnyways, 10 runs is usually not enough, so I\u0027ve re-ran a JetStream2 pinpoint with 100 runs; should give clearer results (https://pinpoint-dot-chromeperf.appspot.com/job/15aa1cbc210000)",
+      "parentUuid": "b50b8d4e_2113794c",
+      "revId": "5b9adb2c7e8feb4778744f9ddc2fdd27271d44a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c5fa008_520ac52b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-28T13:46:22Z",
+      "side": 1,
+      "message": "I\u0027m running JetStream2 locally to check if I can observe compile time regressions. I\u0027ll report back here once it\u0027s done.",
+      "parentUuid": "675295c8_6c93cded",
+      "revId": "5b9adb2c7e8feb4778744f9ddc2fdd27271d44a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66b9fcb3_511104d9",
         "filename": "src/codegen/x64/assembler-x64.h",
         "patchSetId": 1
