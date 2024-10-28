@@ -35,6 +35,8 @@ class DeoptimizationLiteralArray : public TrustedWeakFixedArray {
   inline void set(int index, Tagged<Object> value);
 };
 
+using ProtectedDeoptimizationLiteralArray = ProtectedFixedArray;
+
 enum class DeoptimizationLiteralKind {
   kObject,
   kNumber,
@@ -59,7 +61,8 @@ class DeoptimizationLiteral {
  public:
   DeoptimizationLiteral()
       : kind_(DeoptimizationLiteralKind::kInvalid), object_() {}
-  explicit DeoptimizationLiteral(IndirectHandle<Object> object)
+  explicit DeoptimizationLiteral(
+      IndirectHandle<UnionOf<Smi, HeapObject>> object)
       : kind_(DeoptimizationLiteralKind::kObject), object_(object) {
     CHECK(!object_.is_null());
   }
@@ -86,7 +89,7 @@ class DeoptimizationLiteral {
     return literal;
   }
 
-  IndirectHandle<Object> object() const { return object_; }
+  IndirectHandle<UnionOf<Smi, HeapObject>> object() const { return object_; }
 
   bool operator==(const DeoptimizationLiteral& other) const {
     if (kind_ != other.kind_) {
@@ -158,7 +161,7 @@ class DeoptimizationLiteral {
   DeoptimizationLiteralKind kind_;
 
   union {
-    IndirectHandle<Object> object_;
+    IndirectHandle<UnionOf<Smi, HeapObject>> object_;
     double number_;
     Float32 float32_;
     Float64 float64_;
@@ -195,6 +198,7 @@ class DeoptimizationFrameTranslation : public TrustedByteArray {
 #ifdef ENABLE_DISASSEMBLER
   void PrintFrameTranslation(
       std::ostream& os, int index,
+      Tagged<ProtectedDeoptimizationLiteralArray> protected_literal_array,
       Tagged<DeoptimizationLiteralArray> literal_array) const;
 #endif
 };
@@ -264,16 +268,17 @@ class DeoptimizationData : public ProtectedFixedArray {
   // Layout description.  Indices in the array.
   static const int kFrameTranslationIndex = 0;
   static const int kInlinedFunctionCountIndex = 1;
-  static const int kLiteralArrayIndex = 2;
-  static const int kOsrBytecodeOffsetIndex = 3;
-  static const int kOsrPcOffsetIndex = 4;
-  static const int kOptimizationIdIndex = 5;
-  static const int kWrappedSharedFunctionInfoIndex = 6;
-  static const int kInliningPositionsIndex = 7;
-  static const int kDeoptExitStartIndex = 8;
-  static const int kEagerDeoptCountIndex = 9;
-  static const int kLazyDeoptCountIndex = 10;
-  static const int kFirstDeoptEntryIndex = 11;
+  static const int kProtectedLiteralArrayIndex = 2;
+  static const int kLiteralArrayIndex = 3;
+  static const int kOsrBytecodeOffsetIndex = 4;
+  static const int kOsrPcOffsetIndex = 5;
+  static const int kOptimizationIdIndex = 6;
+  static const int kWrappedSharedFunctionInfoIndex = 7;
+  static const int kInliningPositionsIndex = 8;
+  static const int kDeoptExitStartIndex = 9;
+  static const int kEagerDeoptCountIndex = 10;
+  static const int kLazyDeoptCountIndex = 11;
+  static const int kFirstDeoptEntryIndex = 12;
 
   // Offsets of deopt entry elements relative to the start of the entry.
   static const int kBytecodeOffsetRawOffset = 0;
@@ -294,6 +299,8 @@ class DeoptimizationData : public ProtectedFixedArray {
   DECL_ELEMENT_ACCESSORS(FrameTranslation,
                          Tagged<DeoptimizationFrameTranslation>)
   DECL_ELEMENT_ACCESSORS(InlinedFunctionCount, Tagged<Smi>)
+  DECL_ELEMENT_ACCESSORS(ProtectedLiteralArray,
+                         Tagged<ProtectedDeoptimizationLiteralArray>)
   DECL_ELEMENT_ACCESSORS(LiteralArray, Tagged<DeoptimizationLiteralArray>)
   DECL_ELEMENT_ACCESSORS(OsrBytecodeOffset, Tagged<Smi>)
   DECL_ELEMENT_ACCESSORS(OsrPcOffset, Tagged<Smi>)
