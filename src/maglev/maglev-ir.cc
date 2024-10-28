@@ -27,6 +27,7 @@
 #include "src/objects/instance-type.h"
 #include "src/objects/js-array.h"
 #include "src/objects/js-generator.h"
+#include "src/objects/property-cell.h"
 #include "src/roots/static-roots.h"
 #ifdef V8_ENABLE_MAGLEV
 #include "src/maglev/maglev-assembler-inl.h"
@@ -2323,6 +2324,75 @@ void AbstractLoadTaggedField<T>::GenerateCode(MaglevAssembler* masm,
     __ LoadTaggedFieldWithoutDecompressing(ToRegister(result()), object,
                                            offset());
   }
+}
+
+void LoadTaggedFieldForScriptContextSlot::SetValueLocationConstraints() {
+  UseRegister(context());
+  set_temporaries_needed(1);
+  set_double_temporaries_needed(1);
+  DefineAsRegister(this);
+}
+
+void LoadTaggedFieldForScriptContextSlot::GenerateCode(
+    MaglevAssembler* masm, const ProcessingState& state) {
+  MaglevAssembler::TemporaryRegisterScope temps(masm);
+  Register script_context = ToRegister(context());
+  Register scratch = temps.Acquire();
+  ZoneLabelRef done(masm);
+  ZoneLabelRef do_normal_load(masm);
+
+  __ AssertObjectType(script_context, SCRIPT_CONTEXT_TYPE,
+                      AbortReason::kUnexpectedInstanceType);
+  // Load side table.
+  // TODO(victorgomes): Should we hoist the side_table?
+  __ LoadTaggedField(
+      scratch, script_context,
+      Context::OffsetOfElementAt(Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
+  __ LoadTaggedField(scratch, scratch,
+                     FixedArray::OffsetOfElementAt(
+                         index() - Context::MIN_CONTEXT_EXTENDED_SLOTS));
+
+  // Check if we should allocate a new heap number.
+  __ CompareTaggedAndJumpIf(
+      scratch, Smi::FromInt(ContextSidePropertyCell::kOther), kNotEqual,
+      __ MakeDeferredCode(
+          [](MaglevAssembler* masm, Register context, Register property,
+             LoadTaggedFieldForScriptContextSlot* node, ZoneLabelRef done,
+             ZoneLabelRef do_normal_load) {
+            Label check_smi;
+            __ JumpIfRoot(property, RootIndex::kUndefinedValue,
+                          *do_normal_load);
+            __ JumpIfSmi(property, &check_smi);
+            __ AssertObjectType(property, CONTEXT_SIDE_PROPERTY_CELL_TYPE,
+                                AbortReason::kUnexpectedInstanceType);
+            __ LoadTaggedField(
+                property, property,
+                ContextSidePropertyCell::kPropertyDetailsRawOffset);
+            __ bind(&check_smi);
+            __ CompareTaggedAndJumpIf(
+                property,
+                Smi::FromInt(ContextSidePropertyCell::kMutableHeapNumber),
+                kNotEqual, *do_normal_load);
+            MaglevAssembler::TemporaryRegisterScope temps(masm);
+            Register scratch = property;
+            DoubleRegister value = temps.AcquireDouble();
+            __ LoadTaggedField(scratch, context, node->offset());
+            __ LoadHeapNumberValue(value, scratch);
+            __ AllocateHeapNumber(node->register_snapshot(),
+                                  ToRegister(node->result()), value);
+            __ Jump(*done);
+          },
+          script_context, scratch, this, done, do_normal_load));
+
+  // Normal load
+  __ bind(*do_normal_load);
+  if (this->decompresses_tagged_result()) {
+    __ LoadTaggedField(ToRegister(result()), script_context, offset());
+  } else {
+    __ LoadTaggedFieldWithoutDecompressing(ToRegister(result()), script_context,
+                                           offset());
+  }
+  __ bind(*done);
 }
 
 void LoadTaggedFieldByFieldIndex::SetValueLocationConstraints() {
@@ -7103,6 +7173,21 @@ void TruncateNumberOrOddballToInt32::PrintParams(
 
 template <typename T>
 void AbstractLoadTaggedField<T>::PrintParams(
+    std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
+  os << "(0x" << std::hex << offset() << std::dec;
+  // Print compression status only after the result is allocated, since that's
+  // when we do decompression marking.
+  if (!result().operand().IsUnallocated()) {
+    if (decompresses_tagged_result()) {
+      os << ", decompressed";
+    } else {
+      os << ", compressed";
+    }
+  }
+  os << ")";
+}
+
+void LoadTaggedFieldForScriptContextSlot::PrintParams(
     std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
   os << "(0x" << std::hex << offset() << std::dec;
   // Print compression status only after the result is allocated, since that's
