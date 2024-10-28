@@ -648,6 +648,7 @@ class FastApiCallReducerAssembler : public JSCallReducerAssembler {
   }
 
   TNode<Object> ReduceFastApiCall() {
+    CHECK(false);
     JSCallNode n(node_ptr());
 
     // C arguments include the receiver at index 0. Thus C index 1 corresponds
