@@ -16,6 +16,69 @@
       "message": "Thanks Darius, I\u0027ve update it accordingly.",
       "revId": "422b1da052d0147c87d4aaba8bd255c80af6472b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9073e7be_73f0c00a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-28T11:12:20Z",
+      "side": 1,
+      "message": "The Turboshaft part looks better, thanks :)",
+      "revId": "422b1da052d0147c87d4aaba8bd255c80af6472b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fad4897_68cd3c13",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2759,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-28T11:12:20Z",
+      "side": 1,
+      "message": "This looks a little bit weird to me: you\u0027ve already loaded `data` from `side_table`, yet here you\u0027re checking whether `side_table` is a Smi...\n\nCould you maybe add a unit test to test/mjsunit/turboshaft/maglev-frontend?",
+      "range": {
+        "startLine": 2757,
+        "startChar": 19,
+        "endLine": 2759,
+        "endChar": 64
+      },
+      "revId": "422b1da052d0147c87d4aaba8bd255c80af6472b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0b32962_a84b6e8a",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2761,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-28T11:12:20Z",
+      "side": 1,
+      "message": "nit: `RootEqual(data, RootIndex::kUndefinedValue)` (without the `__` and `isolate_`)\n\n(to be fair, you\u0027ve probably copied this from this file; but this is the old style: I got bored of writing `__` and `isolate_` so I introduced a shorter helper 😄)",
+      "range": {
+        "startLine": 2761,
+        "startChar": 18,
+        "endLine": 2761,
+        "endChar": 75
+      },
+      "revId": "422b1da052d0147c87d4aaba8bd255c80af6472b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
