@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40ef00b1_a313950b",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-28T15:05:03Z",
+      "side": 1,
+      "message": "actually I can even simplify to return `i`",
+      "parentUuid": "9588d1e3_9fb35251",
+      "range": {
+        "startLine": 1168,
+        "startChar": 2,
+        "endLine": 1168,
+        "endChar": 75
+      },
+      "revId": "1dbe5b5a1d4d09130fcbbe955d92c070548ce97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e118147f_d383b7de",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "680401bb_b40e6ba2",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-28T15:05:03Z",
+      "side": 1,
+      "message": "Correct, this is behaviour that `shared_info_`/`raw_shared_info_` already dependended on. Having a clearer phase transition here would be nice but would need a larger refactoring, but I added at least a pre/post handlification enum and CHECK it.",
+      "parentUuid": "e118147f_d383b7de",
+      "range": {
+        "startLine": 958,
+        "startChar": 4,
+        "endLine": 958,
+        "endChar": 28
+      },
+      "revId": "1dbe5b5a1d4d09130fcbbe955d92c070548ce97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e906330_8bcc1cc0",
@@ -77,6 +125,24 @@
       "writtenOn": "2024-10-28T14:28:45Z",
       "side": 1,
       "message": "This is really confusing, the `raw_bytecode_array_` is initialized from the `bytecode_array` in the constructor. And the `bytecode_array_` member is then lazily initialized by the `Handlify()`. Can we have some comments here (maybe combined with more obvious naming?)",
+      "revId": "1dbe5b5a1d4d09130fcbbe955d92c070548ce97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d681696_66890cdd",
+        "filename": "src/deoptimizer/translated-state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-28T15:05:03Z",
+      "side": 1,
+      "message": "Changed to a union and added an enum tracking the state.",
+      "parentUuid": "2e906330_8bcc1cc0",
       "revId": "1dbe5b5a1d4d09130fcbbe955d92c070548ce97a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
