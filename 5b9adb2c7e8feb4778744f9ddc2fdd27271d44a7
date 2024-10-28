@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a5b12af_8437254f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-28T14:54:40Z",
+      "side": 1,
+      "message": "Thanks, good point. The 100 run JetStream2 job produced: \n-0.4% total score regression (insignificant),\n3 significant regressions from -1.3 to -2.8%,\nand overall more regressions than improvements (mostly insignificant though).\n\nThat sways me towards not accepting this, even though JetStream 2 is not the be-all and end-all of benchmarking. I started another 100 run job of PSPDFKit, a 10 run job there didn\u0027t provide much insight.",
+      "parentUuid": "ae3b2c78_86b0a7eb",
+      "revId": "5b9adb2c7e8feb4778744f9ddc2fdd27271d44a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66b9fcb3_511104d9",
         "filename": "src/codegen/x64/assembler-x64.h",
         "patchSetId": 1
