@@ -202,6 +202,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91db9752_305569cd",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-28T19:06:51Z",
+      "side": 1,
+      "message": "Acknowledged. As issue 357653515 was resolved without this CL, after all, I suppose we\u0027ll have to wait and see if proves to be useful in the future.",
+      "parentUuid": "7c58d58a_12271f47",
+      "range": {
+        "startLine": 90,
+        "startChar": 6,
+        "endLine": 90,
+        "endChar": 23
+      },
+      "revId": "227844ac7867cfadad3820beeaa2588bed16b404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c77671d_49584e85",
@@ -311,6 +335,30 @@
       "side": 1,
       "message": "Saw this when looking for work on the bug. \n\n+1 to keeping the verifier passes same performance if possible (or actually improving performance if possible). There\u0027s appetite for verifying in more scenarios and we should stay slim if possible. \n\nSo far this looks like it would barely fire (one bug) and so keeping it behind a branch seems the right tradeoff.",
       "parentUuid": "f4a6e868_ca8d403b",
+      "range": {
+        "startLine": 204,
+        "startChar": 12,
+        "endLine": 204,
+        "endChar": 32
+      },
+      "revId": "227844ac7867cfadad3820beeaa2588bed16b404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a3eb100_229029d0",
+        "filename": "src/heap/cppgc/marking-verifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-28T19:06:51Z",
+      "side": 1,
+      "message": "Acknowledged.",
+      "parentUuid": "1154431f_d8bd442c",
       "range": {
         "startLine": 204,
         "startChar": 12,
