@@ -3809,6 +3809,7 @@ Reduction JSCallReducer::ReduceCallWasmFunction(Node* node,
     wasm_module_for_inlining_ = wasm_module;
   }
 
+<<<<<<< HEAD   (f45d95 Version 12.6.228.41)
   wasm::NativeModule* native_module = nullptr;
   if (shared.object()->HasWasmExportedFunctionData()) {
     // TODO(jkummerow): Introduce a pointer from WasmExportedFunctionData
@@ -3818,6 +3819,14 @@ Reduction JSCallReducer::ReduceCallWasmFunction(Node* node,
     if (!IsWasmTrustedInstanceData(ref)) return NoChange();
     native_module = WasmTrustedInstanceData::cast(ref)->native_module();
   }
+=======
+  // Bail out if we are not calling an actual Wasm function.
+  // TODO(375314963): Remove this again.
+  Tagged<TrustedObject> implicit_arg =
+      function_data->internal()->implicit_arg();
+  if (!IsWasmTrustedInstanceData(implicit_arg)) return NoChange();
+
+>>>>>>> CHANGE (6c19fb [wasm] Limit inlining of JS-to-Wasm wrappers)
   // TODO(mliedtke): We should be able to remove module, signature, native
   // module and function index from the SharedFunctionInfoRef. However, for some
   // reason I may dereference the SharedFunctionInfoRef here but not in
