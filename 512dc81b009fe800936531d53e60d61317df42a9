@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "512dc81b009fe800936531d53e60d61317df42a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8e98b5f_d3e3ecd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-28T17:07:53Z",
+      "side": 1,
+      "message": "Really nice, thanks!",
+      "revId": "512dc81b009fe800936531d53e60d61317df42a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e581762_d5b80b47",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-28T17:07:53Z",
+      "side": 1,
+      "message": "Why didn\u0027t we have to handle this previously? Because we were assuming that generator objects couldn\u0027t be varargs or something like that?",
+      "range": {
+        "startLine": 527,
+        "startChar": 0,
+        "endLine": 527,
+        "endChar": 66
+      },
+      "revId": "512dc81b009fe800936531d53e60d61317df42a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6959d69_dd36aa03",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3301,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-28T17:07:53Z",
+      "side": 1,
+      "message": "Ah that\u0027s really nice! Thanks for leaving the TODO here. Yeah then we should just get rid of this at some point since it cannot really be used safely",
+      "range": {
+        "startLine": 3297,
+        "startChar": 0,
+        "endLine": 3301,
+        "endChar": 16
+      },
+      "revId": "512dc81b009fe800936531d53e60d61317df42a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
