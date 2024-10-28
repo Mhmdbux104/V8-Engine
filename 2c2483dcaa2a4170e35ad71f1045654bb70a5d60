@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc21187e_7b5f4731",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2749,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-28T11:41:34Z",
+      "side": 1,
+      "message": "Maybe `FixedArray` instead of `Object`? (Or anything more precise than `Object`, I don\u0027t really know what this is supposed to be 😄)",
+      "range": {
+        "startLine": 2749,
+        "startChar": 6,
+        "endLine": 2749,
+        "endChar": 12
+      },
+      "revId": "2c2483dcaa2a4170e35ad71f1045654bb70a5d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "073b8ad0_a9f8ba92",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2755,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-28T11:41:34Z",
+      "side": 1,
+      "message": "Can `value` be a Smi? If not, then you can use `HeapObject` instead of `Object` here.",
+      "range": {
+        "startLine": 2755,
+        "startChar": 6,
+        "endLine": 2755,
+        "endChar": 12
+      },
+      "revId": "2c2483dcaa2a4170e35ad71f1045654bb70a5d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "678729f8_908c49fe",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2756,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-28T11:41:34Z",
+      "side": 1,
+      "message": "Same thing: `HeapObject`?",
+      "range": {
+        "startLine": 2756,
+        "startChar": 14,
+        "endLine": 2756,
+        "endChar": 20
+      },
+      "revId": "2c2483dcaa2a4170e35ad71f1045654bb70a5d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20b50d39_3a4087ac",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2758,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-28T11:41:34Z",
+      "side": 1,
+      "message": "If I\u0027m not mistaken, you\u0027re using `ContextSidePropertyCell::kOther` in Maglev for this check and `ContextSidePropertyCell::Const()` here. Is this on purpose?",
+      "range": {
+        "startLine": 2758,
+        "startChar": 37,
+        "endLine": 2758,
+        "endChar": 69
+      },
+      "revId": "2c2483dcaa2a4170e35ad71f1045654bb70a5d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7567ab97_94ca901e",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2768,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-28T11:41:34Z",
+      "side": 1,
+      "message": "You used `kMutableHeapNumber` and `MutableHeapNumber()`, but I assume that it\u0027s the same thing. Maybe still use the same everywhere?",
+      "range": {
+        "startLine": 2768,
+        "startChar": 56,
+        "endLine": 2768,
+        "endChar": 73
+      },
+      "revId": "2c2483dcaa2a4170e35ad71f1045654bb70a5d60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
