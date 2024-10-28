@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c24c52a8_d6297c68",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2623,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-28T18:09:59Z",
+      "side": 1,
+      "message": "We should consider these options as well:\n1) Not run the whole `WasmOptimizationPhase` but only the `CsaLoadElimination` (not sure if we might need `ValueNumberingReducer` as well?) to limit risks.\n2) Ship it using a reverse finch experiment as a kill-switch.",
+      "range": {
+        "startLine": 2623,
+        "startChar": 4,
+        "endLine": 2623,
+        "endChar": 28
+      },
+      "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee6a5635_8c17be51",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
