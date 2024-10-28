@@ -16,6 +16,52 @@
       "message": "PTAL!",
       "revId": "c4cc0bf56869d595b204a9e86404d07eb96eec07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8268acf_f42298a9",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2765,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-28T09:27:26Z",
+      "side": 1,
+      "message": "You can put a `LIKELY` or `UNLIKELY` around the \"condition\" argument of `GOTO_IF`.",
+      "range": {
+        "startLine": 2765,
+        "startChar": 26,
+        "endLine": 2765,
+        "endChar": 49
+      },
+      "revId": "c4cc0bf56869d595b204a9e86404d07eb96eec07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eed4b393_b13c1444",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2781,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-28T09:27:26Z",
+      "side": 1,
+      "message": "I think that this code would be clearer using `IF`/`ELSE` rather than `GOTO_IF`/`GOTO_IF_NOT` (you\u0027ll probably need to use ScopedVar instead of relying on Labels to create Phis; ping me if you need a hand)",
+      "range": {
+        "startLine": 2760,
+        "startChar": 0,
+        "endLine": 2781,
+        "endChar": 68
+      },
+      "revId": "c4cc0bf56869d595b204a9e86404d07eb96eec07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
