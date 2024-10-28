@@ -16,6 +16,24 @@
       "message": "As you\u0027ve mentioned before we could also skip this if the previous one fails. But we expect this to be very rare, so I think the additional check would hurt more than it helps.",
       "revId": "767d9ccdbe242c0aba8906b9cf8aacf8645a1067",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d301220_370e5fe1",
+        "filename": "src/execution/stack-guard.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-10-28T10:30:31Z",
+      "side": 1,
+      "message": "However I was thinking about putting the whole climit logic behind `#ifdef USE_SIMULATOR`, AFAIK this is not needed on native builds since it should always be the same as the jslimit, and this would avoid one CAS then (the impact is measurable).",
+      "parentUuid": "b23a9bd0_f0d8f2d8",
+      "revId": "767d9ccdbe242c0aba8906b9cf8aacf8645a1067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
