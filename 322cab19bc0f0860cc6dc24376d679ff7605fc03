@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01f85101_3c28db8f",
+        "filename": "tools/turbolizer/src/phases/turboshaft-graph-phase/turboshaft-graph-operation.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-28T13:52:54Z",
+      "side": 1,
+      "message": "I went for an exclamation mark in front of the condition in case it is negated. It\u0027s a bit shorter than `Not` and also doesn\u0027t rename the instruction which might make it easier to find the instruction in the `operations.h`. WDYT?",
+      "range": {
+        "startLine": 217,
+        "startChar": 43,
+        "endLine": 217,
+        "endChar": 44
+      },
+      "revId": "322cab19bc0f0860cc6dc24376d679ff7605fc03",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
