@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5ca85e66_06adfc68",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 6337,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-28T14:41:43Z",
+      "side": 1,
+      "message": "What\u0027s the reason to only mark it immutable if we don\u0027t use the trap handler? That sounds surprising to me.",
+      "range": {
+        "startLine": 6337,
+        "startChar": 40,
+        "endLine": 6337,
+        "endChar": 53
+      },
+      "revId": "13e1699a981c50e262f69a03215676ba97e8313c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
