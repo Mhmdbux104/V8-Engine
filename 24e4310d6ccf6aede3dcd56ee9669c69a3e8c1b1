@@ -1,0 +1,343 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3608f52_2ff697a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-28T16:56:04Z",
+      "side": 1,
+      "message": "Thanks! I basically just have nit comments.\n\nOne high-level thought: Would it be easier to first change the internal API to return number of results to avoid the code duplication this CL introduces?",
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4680706_c10a2455",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-28T16:56:04Z",
+      "side": 1,
+      "message": "`SmiGreaterThan`?",
+      "range": {
+        "startLine": 415,
+        "startChar": 19,
+        "endLine": 415,
+        "endChar": 30
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3f9ecdd_7ed83af2",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-28T16:56:04Z",
+      "side": 1,
+      "message": "`SmiGreaterThan`",
+      "range": {
+        "startLine": 451,
+        "startChar": 19,
+        "endLine": 451,
+        "endChar": 30
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f9afd00_ed6df2b4",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-28T16:56:04Z",
+      "side": 1,
+      "message": "IIUC, this will be removed/replaced by the current `RegExpExecInternal2` once all call-sites are changed right?\nThere is currently a lot of duplicated code here, so we should get rid of that asap.",
+      "range": {
+        "startLine": 527,
+        "startChar": 43,
+        "endLine": 527,
+        "endChar": 61
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b51cbb7f_2b8ac2a8",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-28T16:56:04Z",
+      "side": 1,
+      "message": "nit: This comment is outdated. I must have overlooked that when I moved the data to trusted space. Maybe you can change it as a drive-by as you are already touching that code?",
+      "range": {
+        "startLine": 875,
+        "startChar": 41,
+        "endLine": 875,
+        "endChar": 69
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71b935d1_641fb9d3",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-28T16:56:04Z",
+      "side": 1,
+      "message": "Isn\u0027t it enough to just call `StringIndexOf` in a loop until it returns `-1` (including updating `last_index`)?",
+      "range": {
+        "startLine": 1318,
+        "startChar": 33,
+        "endLine": 1318,
+        "endChar": 79
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6151a9e5_3bcb0ece",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1320,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-28T16:56:04Z",
+      "side": 1,
+      "message": "Overallocation shouldn\u0027t be a problem, especially since we might want multiple matches in the future, so `SmiLessThanOrEqual`?",
+      "range": {
+        "startLine": 1320,
+        "startChar": 18,
+        "endLine": 1320,
+        "endChar": 26
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2dc11c1_0965d8e8",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2251,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-28T16:56:04Z",
+      "side": 1,
+      "message": "nit: What about `exit_outer_loop`? `outer_loop_out` is a bit confusing when quickly reading over it.",
+      "range": {
+        "startLine": 2251,
+        "startChar": 8,
+        "endLine": 2251,
+        "endChar": 22
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "337dfe43_8a96d5b3",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2264,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-28T16:56:04Z",
+      "side": 1,
+      "message": "Please add a comment why we need to reload the result vector.",
+      "range": {
+        "startLine": 2264,
+        "startChar": 30,
+        "endLine": 2264,
+        "endChar": 45
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0be1da90_ef6359e7",
+        "filename": "src/builtins/builtins-regexp-gen.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-28T16:56:04Z",
+      "side": 1,
+      "message": "nit: Can you find a better name instead of appending `2` to all the methods?",
+      "range": {
+        "startLine": 79,
+        "startChar": 18,
+        "endLine": 79,
+        "endChar": 37
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d604d67_fb9d93a3",
+        "filename": "src/builtins/builtins-regexp-gen.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-28T16:56:04Z",
+      "side": 1,
+      "message": "Can these be template parameters instead? That\u0027s usually a lot faster and there don\u0027t seem to be an absurd amount of different functions.",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 78
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abaf9b2b_20d2e389",
+        "filename": "src/builtins/growable-fixed-array-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-28T16:56:04Z",
+      "side": 1,
+      "message": "Can you move this into the block (and maybe even create another block to indicate what is part of the loop).",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7814550e_37dc58c8",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 13742,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-28T16:56:04Z",
+      "side": 1,
+      "message": "nit: `switch(advance_direction)` (also in other locations).",
+      "range": {
+        "startLine": 13742,
+        "startChar": 4,
+        "endLine": 13742,
+        "endChar": 16
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "052f16a1_0c2e132a",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-28T16:56:04Z",
+      "side": 1,
+      "message": "This could at least be `MaybeHandle\u003cSmi\u003e`, although that itself is also awkward.",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 19
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a83ba7c9_88dd244b",
+        "filename": "src/regexp/regexp-stack.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-28T16:56:04Z",
+      "side": 1,
+      "message": "nit: Move comment below `available_int32_slots()`",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 46
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
