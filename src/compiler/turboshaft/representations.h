@@ -62,6 +62,16 @@ class MaybeRegisterRepresentation {
     }
   }
 
+  static constexpr MaybeRegisterRepresentation WasmCodePointer() {
+    if constexpr (V8_ENABLE_WASM_CODE_POINTER_TABLE_BOOL) {
+      // TODO(sroettger): This should return either Word32 for indirect calls or
+      // WordPtr for direct calls.
+      return None();
+    } else {
+      return WordPtr();
+    }
+  }
+
   static constexpr MaybeRegisterRepresentation Float32() {
     return MaybeRegisterRepresentation(Enum::kFloat32);
   }
