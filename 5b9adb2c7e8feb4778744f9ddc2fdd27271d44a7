@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "9dd983f1_142f41ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-28T13:09:29Z",
+      "side": 1,
+      "message": "Can you please link to https://crbug.com/42204161 and https://crbug.com/370689413, i.e., add `Bug: 42204161, 370689413`?",
+      "revId": "5b9adb2c7e8feb4778744f9ddc2fdd27271d44a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a5823c69_d8331478",
@@ -14,6 +31,46 @@
       "writtenOn": "2024-10-24T09:33:57Z",
       "side": 1,
       "message": "PTAL, thanks!",
+      "revId": "5b9adb2c7e8feb4778744f9ddc2fdd27271d44a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b50b8d4e_2113794c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-28T13:09:29Z",
+      "side": 1,
+      "message": "Two small nits.\n\nAlso while generally the code looks fine, I\u0027m somewhat worried about the additional branch for every add and sub in the assembler, i.e., the cost on compile time (Sorry, I hadn\u0027t though about this downside in https://crbug.com/370689413).\n\nI did another Pinpoint run of Jetstream2 and the runtime benefit seem inconclusive (e.g., +0.8% Score now, whereas it was -0.8% in your earlier run). Since the upside is so small, maybe we shouldn\u0027t land this. I started another Pinpoint job on Wasm PSPDFKit to get some more data besides JetStream 2.",
+      "revId": "5b9adb2c7e8feb4778744f9ddc2fdd27271d44a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66b9fcb3_511104d9",
+        "filename": "src/codegen/x64/assembler-x64.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2779,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-28T13:09:29Z",
+      "side": 1,
+      "message": "Can we add a `DCHECK(kMaxMacroFusionLength \u003d\u003d 15 || kMaxMacroFusionLength \u003d\u003d 17)` just to make a bit more explicit what the result of `9 + size` is, and how it relates to the comments before.",
+      "range": {
+        "startLine": 2779,
+        "startChar": 38,
+        "endLine": 2779,
+        "endChar": 46
+      },
       "revId": "5b9adb2c7e8feb4778744f9ddc2fdd27271d44a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
