@@ -110,6 +110,30 @@
       },
       "revId": "333b53af715f6cde022f2b7e58f4052a220b1cf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5debf5cd_3f6131fa",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-28T15:14:28Z",
+      "side": 1,
+      "message": "LdaLookup ends up in the runtime, LdaLookupContext has a fast path that checks for context extensions and if there aren\u0027t any, skips the runtime call and loads from the context directly.",
+      "parentUuid": "c44d1232_c02f788d",
+      "range": {
+        "startLine": 851,
+        "startChar": 6,
+        "endLine": 851,
+        "endChar": 32
+      },
+      "revId": "333b53af715f6cde022f2b7e58f4052a220b1cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
