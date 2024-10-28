@@ -409,6 +409,7 @@ void MaglevConcurrentDispatcher::Flush(BlockingBehavior behavior) {
   while (!incoming_queue_.IsEmpty()) {
     std::unique_ptr<MaglevCompilationJob> job;
     incoming_queue_.Dequeue(&job);
+    job->function()->SetTieringInProgress(false, job->osr_offset());
   }
   while (!destruction_queue_.IsEmpty()) {
     std::unique_ptr<MaglevCompilationJob> job;
@@ -420,6 +421,7 @@ void MaglevConcurrentDispatcher::Flush(BlockingBehavior behavior) {
   while (!outgoing_queue_.IsEmpty()) {
     std::unique_ptr<MaglevCompilationJob> job;
     outgoing_queue_.Dequeue(&job);
+    job->function()->SetTieringInProgress(false, job->osr_offset());
   }
 }
 
