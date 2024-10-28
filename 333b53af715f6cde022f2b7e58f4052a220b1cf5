@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29ffa63f_13d5d9c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-28T14:40:41Z",
+      "side": 1,
+      "message": "I think this approach is incomplete when you need to do dynamic lookup that is fast-pathed to a context slot, e.g.\n\n```\nlet value \u003d 0.5\nfunction foo() {\n  eval(\"var value \u003d 0\");\n  return function bar() {\n    return value;\n  }\n}\nprint(foo()());\n```",
+      "revId": "333b53af715f6cde022f2b7e58f4052a220b1cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e996f067_c7fc1ea2",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 790,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-28T14:40:41Z",
+      "side": 1,
+      "message": "why check this if you\u0027re already checking for script scope?",
+      "range": {
+        "startLine": 790,
+        "startChar": 42,
+        "endLine": 790,
+        "endChar": 46
+      },
+      "revId": "333b53af715f6cde022f2b7e58f4052a220b1cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa171771_643941bc",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-28T14:40:41Z",
+      "side": 1,
+      "message": "what happens with context slots found via dynamic lookup?",
+      "range": {
+        "startLine": 851,
+        "startChar": 6,
+        "endLine": 851,
+        "endChar": 32
+      },
+      "revId": "333b53af715f6cde022f2b7e58f4052a220b1cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
