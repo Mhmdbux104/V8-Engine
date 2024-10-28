@@ -39,6 +39,30 @@
       },
       "revId": "206305b2dd1e15db841c250b8abe5d4993ae516d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be2c8902_f2d383a6",
+        "filename": "src/codegen/arm/macro-assembler-arm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 352,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-10-28T12:51:21Z",
+      "side": 1,
+      "message": "Done, I moved the CallJumpMode to globals.h and also updated liftoff-compiler.cc to use that one instead. PTAL",
+      "parentUuid": "bb98e22c_2f47b36f",
+      "range": {
+        "startLine": 352,
+        "startChar": 44,
+        "endLine": 352,
+        "endChar": 66
+      },
+      "revId": "206305b2dd1e15db841c250b8abe5d4993ae516d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
