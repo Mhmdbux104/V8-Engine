@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7686e720_425f6dbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-28T11:04:20Z",
+      "side": 1,
+      "message": "Nice, thanks for following up on this!\nLGTM, and I like the idea to make `climit` simulator-dependent, see below.",
+      "revId": "2669443d57ca850e4914e3676136b92f52057c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

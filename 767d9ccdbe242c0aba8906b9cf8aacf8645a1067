@@ -34,6 +34,24 @@
       "parentUuid": "b23a9bd0_f0d8f2d8",
       "revId": "767d9ccdbe242c0aba8906b9cf8aacf8645a1067",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc5489ec_14aa9050",
+        "filename": "src/execution/stack-guard.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-28T11:04:20Z",
+      "side": 1,
+      "message": "Hm, if we want to simplify this (to make non-simulator faster) would it be an option to put the whole `climit_` field behind `#ifdef USE_SIMULATOR`, and use the `jslimit_` field exclusively?\n\nAlso there\u0027s still a comment on the `climit_` and `jslimit_` flags (in `stack-guard.h`) that say that you need the `ExecutionAccess` lock when writing the fields. This is not true any more with the previous change.\nI wonder if we should maybe put a `cas_jslimit` and `cas_climit` method there. That could make it easier in the future to figure out that those fields are atomically updated via CAS.",
+      "parentUuid": "7d301220_370e5fe1",
+      "revId": "767d9ccdbe242c0aba8906b9cf8aacf8645a1067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
