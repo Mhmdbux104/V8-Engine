@@ -1207,19 +1207,22 @@ int BigInt::DigitsByteLengthForBitfield(uint32_t bitfield) {
 
 // The serialization format MUST NOT CHANGE without updating the format
 // version in value-serializer.cc!
-void BigInt::SerializeDigits(uint8_t* storage) {
+size_t BigInt::SerializeDigits(uint8_t* storage, size_t out_length) {
+  DCHECK_EQ(out_length % kDigitSize, 0);
+  size_t num_digits = length();
+  size_t num_digits_to_write = std::min(num_digits, out_length / kDigitSize);
 #if defined(V8_TARGET_LITTLE_ENDIAN)
-  int bytelength = length() * kDigitSize;
-  memcpy(storage, raw_digits(), bytelength);
+  memcpy(storage, raw_digits(), num_digits_to_write * kDigitSize);
 #elif defined(V8_TARGET_BIG_ENDIAN)
   digit_t* digit_storage = reinterpret_cast<digit_t*>(storage);
   const digit_t* digit = reinterpret_cast<const digit_t*>(raw_digits());
-  for (int i = 0; i < length(); i++) {
+  for (int i = 0; i < num_digits; i++) {
     *digit_storage = ByteReverse(*digit);
     digit_storage++;
     digit++;
   }
 #endif  // V8_TARGET_BIG_ENDIAN
+  return num_digits_to_write * kDigitSize;
 }
 
 // The serialization format MUST NOT CHANGE without updating the format

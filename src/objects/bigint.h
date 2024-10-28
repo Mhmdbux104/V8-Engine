@@ -294,9 +294,9 @@ V8_OBJECT class BigInt : public BigIntBase {
   // Special functions for ValueSerializer/ValueDeserializer:
   uint32_t GetBitfieldForSerialization() const;
   static int DigitsByteLengthForBitfield(uint32_t bitfield);
-  // Expects {storage} to have a length of at least
-  // {DigitsByteLengthForBitfield(GetBitfieldForSerialization())}.
-  void SerializeDigits(uint8_t* storage);
+  // Serialize the raw digits into the given buffer.
+  // Returns the actual number of bytes written.
+  size_t SerializeDigits(uint8_t* storage, size_t out_length);
   V8_WARN_UNUSED_RESULT static MaybeHandle<BigInt> FromSerializedDigits(
       Isolate* isolate, uint32_t bitfield,
       base::Vector<const uint8_t> digits_storage);

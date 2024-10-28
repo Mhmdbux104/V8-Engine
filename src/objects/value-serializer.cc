@@ -377,11 +377,11 @@ void ValueSerializer::WriteTwoByteString(base::Vector<const base::uc16> chars) {
 
 void ValueSerializer::WriteBigIntContents(Tagged<BigInt> bigint) {
   uint32_t bitfield = bigint->GetBitfieldForSerialization();
-  int bytelength = BigInt::DigitsByteLengthForBitfield(bitfield);
+  size_t bytelength = BigInt::DigitsByteLengthForBitfield(bitfield);
   WriteVarint<uint32_t>(bitfield);
   uint8_t* dest;
   if (ReserveRawBytes(bytelength).To(&dest)) {
-    bigint->SerializeDigits(dest);
+    DCHECK_EQ(bigint->SerializeDigits(dest, bytelength), bytelength);
   }
 }
 
