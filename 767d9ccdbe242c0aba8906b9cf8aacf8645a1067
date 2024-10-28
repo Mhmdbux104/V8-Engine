@@ -52,6 +52,24 @@
       "parentUuid": "7d301220_370e5fe1",
       "revId": "767d9ccdbe242c0aba8906b9cf8aacf8645a1067",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56a93a78_bc92036c",
+        "filename": "src/execution/stack-guard.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-10-28T11:28:21Z",
+      "side": 1,
+      "message": "Yes, that\u0027s what I had in mind, if we want to skip the climit update here for native builds we would have to use the `jslimit_` everywhere to stay consistent, so the `climit_` field would also move behind the guard.\nI\u0027ve updated the comment. I\u0027m not sure about the additional functions, I\u0027m trying to inline the C call in generated code now which would include the CAS, so the functions would not have any call sites anymore.",
+      "parentUuid": "bc5489ec_14aa9050",
+      "revId": "767d9ccdbe242c0aba8906b9cf8aacf8645a1067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
