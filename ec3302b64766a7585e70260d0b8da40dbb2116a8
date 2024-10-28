@@ -216,6 +216,30 @@
       },
       "revId": "ec3302b64766a7585e70260d0b8da40dbb2116a8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0330fa33_1d759bd1",
+        "filename": "test/mjsunit/regress/wasm/regress-375314963.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-28T09:53:50Z",
+      "side": 1,
+      "message": "This does not reproduce on my side. Let\u0027s take a look together later.\nAlternatively we can reduce the timeout to 200ms. That\u0027s enough to reproduce reliably on my machine.",
+      "parentUuid": "789fde25_54e1ca3d",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 61
+      },
+      "revId": "ec3302b64766a7585e70260d0b8da40dbb2116a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
