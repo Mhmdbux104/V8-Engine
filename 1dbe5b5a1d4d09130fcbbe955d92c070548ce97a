@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a9a787b_261aa55d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-10-28T14:28:45Z",
+      "side": 1,
+      "message": "For every minute I look at deoptimizer code my brain ages by a year ...",
+      "revId": "1dbe5b5a1d4d09130fcbbe955d92c070548ce97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9588d1e3_9fb35251",
+        "filename": "src/compiler/backend/code-generator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1168,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-10-28T14:28:45Z",
+      "side": 1,
+      "message": "nit: move this after the loop",
+      "range": {
+        "startLine": 1168,
+        "startChar": 2,
+        "endLine": 1168,
+        "endChar": 75
+      },
+      "revId": "1dbe5b5a1d4d09130fcbbe955d92c070548ce97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e118147f_d383b7de",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 958,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-10-28T14:28:45Z",
+      "side": 1,
+      "message": "Other functions (e.g. `::GetValueCount()`) access `raw_bytecode_array_` unconditionally, so wiping this here is safe because `Handlify` is called last?\n\nOtherwise we would have to access the `parameter_count` from the `bytecode_array_` after handlification.",
+      "range": {
+        "startLine": 958,
+        "startChar": 4,
+        "endLine": 958,
+        "endChar": 28
+      },
+      "revId": "1dbe5b5a1d4d09130fcbbe955d92c070548ce97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e906330_8bcc1cc0",
+        "filename": "src/deoptimizer/translated-state.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-10-28T14:28:45Z",
+      "side": 1,
+      "message": "This is really confusing, the `raw_bytecode_array_` is initialized from the `bytecode_array` in the constructor. And the `bytecode_array_` member is then lazily initialized by the `Handlify()`. Can we have some comments here (maybe combined with more obvious naming?)",
+      "revId": "1dbe5b5a1d4d09130fcbbe955d92c070548ce97a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
