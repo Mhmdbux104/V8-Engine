@@ -34,6 +34,7 @@ class TranslatedState;
 void DeoptimizationFrameTranslationPrintSingleOpcode(
     std::ostream& os, TranslationOpcode opcode,
     DeoptimizationFrameTranslation::Iterator& iterator,
+    Tagged<ProtectedDeoptimizationLiteralArray> protected_literal_array,
     Tagged<DeoptimizationLiteralArray> literal_array);
 
 // The Translated{Value,Frame,State} class hierarchy are a set of utility
@@ -218,6 +219,7 @@ class TranslatedFrame {
   Kind kind() const { return kind_; }
   BytecodeOffset bytecode_offset() const { return bytecode_offset_; }
   Handle<SharedFunctionInfo> shared_info() const { return shared_info_; }
+  Handle<BytecodeArray> bytecode_array() const { return bytecode_array_; }
 
   // TODO(jgruber): Simplify/clarify the semantics of this field. The name
   // `height` is slightly misleading. Yes, this value is related to stack frame
@@ -232,6 +234,11 @@ class TranslatedFrame {
   Tagged<SharedFunctionInfo> raw_shared_info() const {
     CHECK(!raw_shared_info_.is_null());
     return raw_shared_info_;
+  }
+
+  Tagged<BytecodeArray> raw_bytecode_array() const {
+    CHECK(!raw_bytecode_array_.is_null());
+    return raw_bytecode_array_;
   }
 
   class iterator {
@@ -302,7 +309,8 @@ class TranslatedFrame {
   // Constructor static methods.
   static TranslatedFrame UnoptimizedJSFrame(
       BytecodeOffset bytecode_offset, Tagged<SharedFunctionInfo> shared_info,
-      int height, int return_value_offset, int return_value_count);
+      Tagged<BytecodeArray> bytecode_array, int height, int return_value_offset,
+      int return_value_count);
   static TranslatedFrame AccessorFrame(Kind kind,
                                        Tagged<SharedFunctionInfo> shared_info);
   static TranslatedFrame InlinedExtraArguments(
@@ -336,12 +344,15 @@ class TranslatedFrame {
 
   static void AdvanceIterator(std::deque<TranslatedValue>::iterator* iter);
 
-  explicit TranslatedFrame(
-      Kind kind, Tagged<SharedFunctionInfo> shared_info = SharedFunctionInfo(),
-      int height = 0, int return_value_offset = 0, int return_value_count = 0)
+  explicit TranslatedFrame(Kind kind,
+                           Tagged<SharedFunctionInfo> shared_info = {},
+                           Tagged<BytecodeArray> bytecode_array = {},
+                           int height = 0, int return_value_offset = 0,
+                           int return_value_count = 0)
       : kind_(kind),
         bytecode_offset_(BytecodeOffset::None()),
         raw_shared_info_(shared_info),
+        raw_bytecode_array_(bytecode_array),
         height_(height),
         return_value_offset_(return_value_offset),
         return_value_count_(return_value_count) {}
@@ -354,6 +365,8 @@ class TranslatedFrame {
   BytecodeOffset bytecode_offset_;
   Tagged<SharedFunctionInfo> raw_shared_info_;
   Handle<SharedFunctionInfo> shared_info_;
+  Tagged<BytecodeArray> raw_bytecode_array_;
+  Handle<BytecodeArray> bytecode_array_;
   int height_;
   int return_value_offset_;
   int return_value_count_;
@@ -446,6 +459,7 @@ class TranslatedState {
 
   void Init(Isolate* isolate, Address input_frame_pointer,
             Address stack_frame_pointer, DeoptTranslationIterator* iterator,
+            Tagged<ProtectedDeoptimizationLiteralArray> protected_literal_array,
             const DeoptimizationLiteralProvider& literal_array,
             RegisterValues* registers, FILE* trace_file, int parameter_count,
             int actual_argument_count);
@@ -464,6 +478,7 @@ class TranslatedState {
 
   TranslatedFrame CreateNextTranslatedFrame(
       DeoptTranslationIterator* iterator,
+      Tagged<ProtectedDeoptimizationLiteralArray> protected_literal_array,
       const DeoptimizationLiteralProvider& literal_array, Address fp,
       FILE* trace_file);
   int CreateNextTranslatedValue(
