@@ -169,44 +169,6 @@ class MaglevEarlyLoweringReducer : public Next {
     }
   }
 
-  void CheckConstTrackingLetCellTagged(V<Context> context, V<Object> value,
-                                       int index, V<FrameState> frame_state,
-                                       const FeedbackSource& feedback) {
-    V<Object> old_value =
-        __ LoadTaggedField(context, Context::OffsetOfElementAt(index));
-    IF_NOT (__ TaggedEqual(old_value, value)) {
-      CheckConstTrackingLetCell(context, index, frame_state, feedback);
-    }
-  }
-
-  void CheckConstTrackingLetCell(V<Context> context, int index,
-                                 V<FrameState> frame_state,
-                                 const FeedbackSource& feedback) {
-    Label<Object> if_smi(this);
-
-    // Load the const tracking let side data.
-    V<Object> side_data_table = __ LoadTaggedField(
-        context,
-        Context::OffsetOfElementAt(Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
-    V<Object> data = __ LoadTaggedField(
-        side_data_table, FixedArray::OffsetOfElementAt(
-                             index - Context::MIN_CONTEXT_EXTENDED_SLOTS));
-
-    GOTO_IF(__ IsSmi(data), if_smi, data);
-    __ DeoptimizeIf(__ RootEqual(data, RootIndex::kUndefinedValue, isolate_),
-                    frame_state, DeoptimizeReason::kConstTrackingLet, feedback);
-
-    V<Object> raw_property = __ LoadTaggedField(
-        data, ContextSidePropertyCell::kPropertyDetailsRawOffset);
-    GOTO(if_smi, raw_property);
-
-    BIND(if_smi, property);
-    V<Word32> is_const = __ TaggedEqual(
-        property, __ SmiConstant(ContextSidePropertyCell::Const()));
-    __ DeoptimizeIf(is_const, frame_state, DeoptimizeReason::kConstTrackingLet,
-                    feedback);
-  }
-
   V<Smi> UpdateJSArrayLength(V<Word32> length_raw, V<JSArray> object,
                              V<Word32> index) {
     Label<Smi> done(this);
