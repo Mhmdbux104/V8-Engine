@@ -158,6 +158,30 @@
       },
       "revId": "333b53af715f6cde022f2b7e58f4052a220b1cf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d48a97c_c2795ec1",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-28T15:24:49Z",
+      "side": 1,
+      "message": "It just turned out that ScriptContexts do have context extensions! 😊\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/scope-info.cc;drc\u003da46a1e0d5961d7961bcc8bc2cb10d91d97beb365;l\u003d546\n\nWe maybe need a comment, and we could probably create a fast path for script contexts in LdaLookupContextSlots.\n\nLet me add this as TODO!",
+      "parentUuid": "2fd0dee7_68475611",
+      "range": {
+        "startLine": 851,
+        "startChar": 6,
+        "endLine": 851,
+        "endChar": 32
+      },
+      "revId": "333b53af715f6cde022f2b7e58f4052a220b1cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
