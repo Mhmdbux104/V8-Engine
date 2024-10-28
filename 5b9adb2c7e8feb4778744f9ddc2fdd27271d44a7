@@ -54,6 +54,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "675295c8_6c93cded",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-28T13:11:50Z",
+      "side": 1,
+      "message": "Adding Darius for another perspective: WDYT, should we also align `add/sub+jcc` at the expense of compile time? (We don\u0027t have good numbers yet, unfortunately. JetStream 2 is inconclusive, and the Massive and SciMark 2.1 benchmarks that showed some regressions in https://crbug.com/370689413 cannot be run with Pinpoint...) Shall we just land and watch out for perf regressions?",
+      "revId": "5b9adb2c7e8feb4778744f9ddc2fdd27271d44a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66b9fcb3_511104d9",
         "filename": "src/codegen/x64/assembler-x64.h",
         "patchSetId": 1
