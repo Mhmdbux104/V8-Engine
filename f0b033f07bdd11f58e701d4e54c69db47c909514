@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ee241a1_680cc272",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-28T13:27:56Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "f0b033f07bdd11f58e701d4e54c69db47c909514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "678a386b_2d61ddc7",
+        "filename": "test/wasm-spec-tests/testcfg.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-28T13:27:56Z",
+      "side": 1,
+      "message": "grr, I\u0027ll have to fix the overly long time before submitting. I thought clang-format (or some presubmit check which also reformatted the lines around this) would fix it...",
+      "revId": "f0b033f07bdd11f58e701d4e54c69db47c909514",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
