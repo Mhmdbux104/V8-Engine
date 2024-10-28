@@ -70,6 +70,24 @@
       "parentUuid": "bc5489ec_14aa9050",
       "revId": "767d9ccdbe242c0aba8906b9cf8aacf8645a1067",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8daf2479_4fd2c047",
+        "filename": "src/execution/stack-guard.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-10-28T11:37:12Z",
+      "side": 1,
+      "message": "Ack, makes sense, then just leave the CAS here for now.",
+      "parentUuid": "56a93a78_bc92036c",
+      "revId": "767d9ccdbe242c0aba8906b9cf8aacf8645a1067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
