@@ -16,6 +16,69 @@
       "message": "I added a death test, to verify that the code for printing the debugging information behaves correctly. PTAL.",
       "revId": "f190613411fdc696ef181ff5bc77999b4ef761a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a68f19ec_2c42c25b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-28T20:38:32Z",
+      "side": 1,
+      "message": "code looks good",
+      "revId": "f190613411fdc696ef181ff5bc77999b4ef761a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f65ff473_66937a21",
+        "filename": "test/unittests/heap/cppgc/marking-verifier-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-28T20:38:32Z",
+      "side": 1,
+      "message": "Why 0 here? You marked an object on that page, so shouldn\u0027t marked bytes be higher?",
+      "range": {
+        "startLine": 236,
+        "startChar": 32,
+        "endLine": 236,
+        "endChar": 33
+      },
+      "revId": "f190613411fdc696ef181ff5bc77999b4ef761a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a9d4577_c0d1ee63",
+        "filename": "test/unittests/heap/cppgc/marking-verifier-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-10-28T20:38:32Z",
+      "side": 1,
+      "message": "I think it would better to use `kNoHeapPointers` here. No reason to actually scan the stack afaict.",
+      "range": {
+        "startLine": 243,
+        "startChar": 32,
+        "endLine": 243,
+        "endChar": 55
+      },
+      "revId": "f190613411fdc696ef181ff5bc77999b4ef761a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
