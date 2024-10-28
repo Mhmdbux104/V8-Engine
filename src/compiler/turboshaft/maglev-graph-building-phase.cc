@@ -54,6 +54,7 @@
 #include "src/objects/heap-object.h"
 #include "src/objects/js-array-buffer.h"
 #include "src/objects/objects.h"
+#include "src/objects/property-cell.h"
 #include "src/zone/zone-containers.h"
 
 namespace v8::internal::compiler::turboshaft {
@@ -2740,6 +2741,39 @@ class GraphBuildingNodeProcessor {
       maglev_generator_context_node_ = node;
     }
 
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(
+      maglev::LoadTaggedFieldForScriptContextSlot* node,
+      const maglev::ProcessingState& state) {
+    V<Object> side_table = __ LoadTaggedField(
+        Map(node->context()),
+        Context::OffsetOfElementAt(Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
+    V<Object> data = __ LoadTaggedField(
+        side_table, FixedArray::OffsetOfElementAt(
+                        node->index() - Context::MIN_CONTEXT_EXTENDED_SLOTS));
+    V<Object> value = __ LoadTaggedField(Map(node->context()), node->offset());
+    ScopedVar<Object, AssemblerT> result(this, value);
+    IF_NOT (LIKELY(__ TaggedEqual(
+                side_table,
+                __ SmiConstant(ContextSidePropertyCell::Const())))) {
+      IF_NOT (UNLIKELY(
+                  __ RootEqual(data, RootIndex::kUndefinedValue, isolate_))) {
+        ScopedVar<Object, AssemblerT> property(this, data);
+        IF_NOT (__ IsSmi(data)) {
+          property = __ LoadTaggedField(
+              data, ContextSidePropertyCell::kPropertyDetailsRawOffset);
+        }
+        IF (__ TaggedEqual(
+                property,
+                __ SmiConstant(ContextSidePropertyCell::MutableHeapNumber()))) {
+          V<HeapNumber> number = V<HeapNumber>::Cast(value);
+          result = __ AllocateHeapNumberWithValue(
+              __ LoadHeapNumberValue(number), isolate_->factory());
+        }
+      }
+    }
+    SetMap(node, result);
     return maglev::ProcessResult::kContinue;
   }
   maglev::ProcessResult Process(maglev::LoadDoubleField* node,
