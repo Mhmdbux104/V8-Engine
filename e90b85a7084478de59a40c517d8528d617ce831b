@@ -16,6 +16,46 @@
       "message": "Thanks! New patchset is uploaded, PTAL.",
       "revId": "e90b85a7084478de59a40c517d8528d617ce831b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b0e755a_62857325",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-29T06:31:05Z",
+      "side": 1,
+      "message": "LGTM, thanks for the fixes :)",
+      "revId": "e90b85a7084478de59a40c517d8528d617ce831b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b39033_e4657e83",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-29T06:31:05Z",
+      "side": 1,
+      "message": "You can use Opmasks for Casts/TryCasts. And in general, it\u0027s better to avoid .Is + .Cast and instead use a single .TryCast. Like that:\n\n```\nconst Simd128ReplaceLaneOp* replace_lane \u003d \n  graph_.Get(current).TryCast\u003cturboshaft::Opmask::kSimd128ReplaceLaneF32x4\u003e();\nif (!replace_lane) {\n  TRACE(\"Mismatch in replace lane\\n\");\n  return {};\n}\n```",
+      "range": {
+        "startLine": 431,
+        "startChar": 4,
+        "endLine": 437,
+        "endChar": 57
+      },
+      "revId": "e90b85a7084478de59a40c517d8528d617ce831b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
