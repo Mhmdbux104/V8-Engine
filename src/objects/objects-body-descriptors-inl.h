@@ -421,10 +421,10 @@ class IrRegExpData::BodyDescriptor final : public BodyDescriptorBase {
     IteratePointer(obj, kSourceOffset, v);
     IteratePointer(obj, kWrapperOffset, v);
 
-    IterateCodePointer(obj, kLatin1CodeOffset, v, IndirectPointerMode::kStrong);
-    IterateCodePointer(obj, kUc16CodeOffset, v, IndirectPointerMode::kStrong);
     IterateProtectedPointer(obj, kLatin1BytecodeOffset, v);
     IterateProtectedPointer(obj, kUc16BytecodeOffset, v);
+    IterateCodePointer(obj, kLatin1CodeOffset, v, IndirectPointerMode::kStrong);
+    IterateCodePointer(obj, kUc16CodeOffset, v, IndirectPointerMode::kStrong);
     IteratePointer(obj, kCaptureNameMapOffset, v);
   }
 
