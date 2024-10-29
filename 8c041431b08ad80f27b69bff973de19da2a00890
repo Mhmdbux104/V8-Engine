@@ -22,6 +22,30 @@
       },
       "revId": "8c041431b08ad80f27b69bff973de19da2a00890",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "023e9b31_dd956deb",
+        "filename": "test/unittests/unittests.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-29T14:04:26Z",
+      "side": 1,
+      "message": "I guess it\u0027s fine that this fails the way this fails... I was just relying on the status-file check detecting this and also running when a status file changes... One of these assumptions was wrong. Will investigate.",
+      "parentUuid": "91d68812_cdde55ac",
+      "range": {
+        "startLine": 346,
+        "startChar": 17,
+        "endLine": 346,
+        "endChar": 24
+      },
+      "revId": "8c041431b08ad80f27b69bff973de19da2a00890",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
