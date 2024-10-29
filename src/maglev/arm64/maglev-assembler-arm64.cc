@@ -163,6 +163,13 @@ void MaglevAssembler::Prologue(Graph* graph) {
                                                          CodeKind::MAGLEV);
     TailCallBuiltin(Builtin::kMaglevOptimizeCodeOrTailCallOptimizedCodeSlot,
                     needs_processing);
+    Move(feedback_vector,
+         compilation_info()->toplevel_compilation_unit()->feedback().object());
+    Condition needs_processing =
+        LoadFeedbackVectorFlagsAndCheckIfNeedsProcessing(flags, feedback_vector,
+                                                         CodeKind::MAGLEV);
+    TailCallBuiltin(Builtin::kMaglevOptimizeCodeOrTailCallOptimizedCodeSlot,
+                    needs_processing);
   }
 
   EnterFrame(StackFrame::MAGLEV);
