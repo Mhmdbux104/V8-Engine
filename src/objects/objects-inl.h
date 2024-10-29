@@ -303,7 +303,9 @@ struct CastTraits<JSDecoratorMethodOrGetterAccessObject>
 template <>
 struct CastTraits<JSDecoratorSetterAccessObject> : public CastTraits<JSObject> {
 };
-
+template <>
+struct CastTraits<JSDecoratorAutoAccessorValue> : public CastTraits<JSObject> {
+};
 template <>
 struct CastTraits<DeoptimizationFrameTranslation>
     : public CastTraits<TrustedByteArray> {};

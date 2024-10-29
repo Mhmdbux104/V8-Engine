@@ -96,6 +96,8 @@ namespace internal {
   F(ApplyDecoratorsToClassDefinition, -1, 1)                   \
   F(ApplyDecoratorsToFieldDefinition, -1, 1)                   \
   F(ApplyDecoratorsToPublicMethodOrAccessorDefinition, -1, 1)  \
+  F(ApplyDecoratorsToPrivateAutoAccessorDefinition, -1, 1)     \
+  F(ApplyDecoratorsToPublicAutoAccessorDefinition, -1, 1)      \
   F(ApplyDecoratorsToPrivateMethodOrAccessorDefinition, -1, 1) \
   F(LoadFromSuper, 3, 1)                                       \
   F(LoadKeyedFromSuper, 3, 1)                                  \
