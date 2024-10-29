@@ -16,6 +16,46 @@
       "message": "Thanks again!",
       "revId": "c97566b645fa4b1ee07823c7aa8c38082e40cbf9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edb8a945_fc2efd30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-29T06:38:16Z",
+      "side": 1,
+      "message": "Based on the maglev implementation, the Turboshaft implementation LGTM :)\n(which means that my LGTM is conditional on Leszek\u0027s 😄)",
+      "revId": "c97566b645fa4b1ee07823c7aa8c38082e40cbf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ca701f1_ae098d4a",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2774,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-10-29T06:38:16Z",
+      "side": 1,
+      "message": "Actually, could you move all of this to `\nsrc/compiler/turboshaft/maglev-early-lowering-reducer-inl.h`. So far, I\u0027ve tried to do very few lowerings directly in the graph builder. The idea is that it\u0027s not 100% clear at this point when the lowerings should be done, and long-term, we might want to introduce new TS operations for this somewhat complex nodes, and lower them later.",
+      "range": {
+        "startLine": 2749,
+        "startChar": 0,
+        "endLine": 2774,
+        "endChar": 5
+      },
+      "revId": "c97566b645fa4b1ee07823c7aa8c38082e40cbf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
