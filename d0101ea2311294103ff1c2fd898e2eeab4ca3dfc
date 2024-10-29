@@ -382,6 +382,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c16a5f_667a158a",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-29T15:40:00Z",
+      "side": 1,
+      "message": "Thanks, sounds good!",
+      "parentUuid": "6eac6240_73588096",
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fab0ebf_3d8937db",
@@ -419,6 +437,30 @@
       "side": 1,
       "message": "Yes, we can use the zone vector instead. I was worried it\u0027s possible to have duplicate entries when merge vectors. But I double checked it should not. Considering the memory consumption as you mentioned I chanced to use ZoneVector instead.\nGood catch on the comment of SLPTree, I have updated that for Turboshaft as well. 😊",
       "parentUuid": "5fab0ebf_3d8937db",
+      "range": {
+        "startLine": 559,
+        "startChar": 2,
+        "endLine": 559,
+        "endChar": 56
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b769dbb5_75af1962",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-29T15:40:00Z",
+      "side": 1,
+      "message": "Thanks for adding the comment.\n\nGiven that you think it won\u0027t ever contain duplicates, we might consider adding a `SLOW_DCHECK(std::unique(x.begin(), x.end()) \u003d\u003d x.end());` (or something similar to verify uniqueness in a concise way, we don\u0027t really care much about the performance of a `SLOW_DCHECK` during a turboshaft compilation I\u0027d assume.)",
+      "parentUuid": "acd98721_eb27b1d4",
       "range": {
         "startLine": 559,
         "startChar": 2,
@@ -572,6 +614,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2dc861e1_9ac4de92",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-29T15:40:00Z",
+      "side": 1,
+      "message": "Ah, sorry, I missed that part that this is templatized based on the template in `ReduceInputGraphOperation`.\nSo can we just forward the template argument, i.e. make `ReduceForceOrIntersectPackNode` a template on the `typename Op` rather than the `FunctionType` and then inline the implementation?\n\nMy main concern is that with these callbacks it\u0027s much more difficult to figure out what happens in the `reduce` (while if it\u0027s inlined, the implementation is clear and only the operation type is unknown).\n\nThis isn\u0027t a requirement though for landing this code, only if it works easily.",
+      "parentUuid": "7a549203_473dc13f",
+      "range": {
+        "startLine": 1070,
+        "startChar": 43,
+        "endLine": 1074,
+        "endChar": 17
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b041eb18_3a004c09",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 2
@@ -607,6 +673,30 @@
       "side": 1,
       "message": "Yes, the order of the inputs in F32x4Add will decide how the ForcePackNode and IntersectPackNode are created, while the inputs are always reduced in the same order.\nWhen reduce temp2 in the first test, it is reduced as a ForcePackNode, while in the second test, it will be reduced as an IntersectPackNode and go through slightly different logical path.\nTest cases updated as suggested to reduce the duplicate code.",
       "parentUuid": "b041eb18_3a004c09",
+      "range": {
+        "startLine": 6361,
+        "startChar": 0,
+        "endLine": 6362,
+        "endChar": 58
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b496ba56_44d74c5f",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6362,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-29T15:40:00Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "5633aebe_7ba8b44a",
       "range": {
         "startLine": 6361,
         "startChar": 0,
