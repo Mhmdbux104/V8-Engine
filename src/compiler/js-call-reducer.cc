@@ -4129,6 +4129,7 @@ Reduction JSCallReducer::ReduceCallApiFunction(Node* node,
                                   shared, target, argc, effect);
     Node* fast_call_subgraph = a.ReduceFastApiCall();
 
+    CHECK_NULL(fast_call_subgraph);
     return Replace(fast_call_subgraph);
   }
 
