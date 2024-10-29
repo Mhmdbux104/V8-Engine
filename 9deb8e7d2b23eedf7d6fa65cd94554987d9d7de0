@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46f3fda7_b047daf6",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-29T15:31:36Z",
+      "side": 0,
+      "message": "The setting above is in the ALWAYS block and hence global, which makes this obsolete.",
+      "range": {
+        "startLine": 934,
+        "startChar": 0,
+        "endLine": 934,
+        "endChar": 24
+      },
+      "revId": "9deb8e7d2b23eedf7d6fa65cd94554987d9d7de0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
