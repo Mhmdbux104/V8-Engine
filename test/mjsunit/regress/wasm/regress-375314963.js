@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 // Flags: --allow-natives-syntax --wasm-wrapper-tiering-budget=1
+// Flags: --no-single-generation
 
 d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
 
