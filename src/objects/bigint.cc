@@ -61,11 +61,11 @@ V8_OBJECT class MutableBigInt : public FreshlyAllocatedBigInt {
   // Allocation helpers.
   template <typename IsolateT>
   static MaybeHandle<MutableBigInt> New(
-      IsolateT* isolate, int length,
+      IsolateT* isolate, uint32_t length,
       AllocationType allocation = AllocationType::kYoung);
   static Handle<BigInt> NewFromInt(Isolate* isolate, int value);
   static Handle<BigInt> NewFromDouble(Isolate* isolate, double value);
-  void InitializeDigits(int length, uint8_t value = 0);
+  void InitializeDigits(uint32_t length, uint8_t value = 0);
   static Handle<MutableBigInt> Copy(Isolate* isolate,
                                     DirectHandle<BigIntBase> source);
   template <typename IsolateT>
@@ -114,17 +114,17 @@ V8_OBJECT class MutableBigInt : public FreshlyAllocatedBigInt {
         SignBits::update(bitfield_.load(std::memory_order_relaxed), new_sign),
         std::memory_order_relaxed);
   }
-  inline void set_length(int new_length, ReleaseStoreTag) {
+  inline void set_length(uint32_t new_length, ReleaseStoreTag) {
     bitfield_.store(LengthBits::update(
                         bitfield_.load(std::memory_order_relaxed), new_length),
                     std::memory_order_relaxed);
   }
-  inline void initialize_bitfield(bool sign, int length) {
+  inline void initialize_bitfield(bool sign, uint32_t length) {
     bitfield_.store(LengthBits::encode(length) | SignBits::encode(sign),
                     std::memory_order_relaxed);
   }
-  inline void set_digit(int n, digit_t value) {
-    SLOW_DCHECK(0 <= n && n < length());
+  inline void set_digit(uint32_t n, digit_t value) {
+    SLOW_DCHECK(n < length());
     raw_digits()[n].set_value(value);
   }
 
@@ -167,7 +167,8 @@ MaybeHandle<T> ThrowBigIntTooBig(Isolate* isolate) {
 }
 
 template <typename IsolateT>
-MaybeHandle<MutableBigInt> MutableBigInt::New(IsolateT* isolate, int length,
+MaybeHandle<MutableBigInt> MutableBigInt::New(IsolateT* isolate,
+                                              uint32_t length,
                                               AllocationType allocation) {
   if (length > BigInt::kMaxLength) {
     return ThrowBigIntTooBig<MutableBigInt>(isolate);
@@ -271,14 +272,14 @@ Handle<BigInt> MutableBigInt::NewFromDouble(Isolate* isolate, double value) {
 
 Handle<MutableBigInt> MutableBigInt::Copy(Isolate* isolate,
                                           DirectHandle<BigIntBase> source) {
-  int length = source->length();
+  uint32_t length = source->length();
   // Allocating a BigInt of the same length as an existing BigInt cannot throw.
   Handle<MutableBigInt> result = New(isolate, length).ToHandleChecked();
   memcpy(result->raw_digits(), source->raw_digits(), length * kDigitSize);
   return result;
 }
 
-void MutableBigInt::InitializeDigits(int length, uint8_t value) {
+void MutableBigInt::InitializeDigits(uint32_t length, uint8_t value) {
   memset(raw_digits(), value, length * kDigitSize);
 }
 
@@ -297,15 +298,17 @@ Handle<BigInt> MutableBigInt::MakeImmutable(Handle<MutableBigInt> result) {
 
 void MutableBigInt::Canonicalize(Tagged<MutableBigInt> result) {
   // Check if we need to right-trim any leading zero-digits.
-  int old_length = result->length();
-  int new_length = old_length;
+  uint32_t old_length = result->length();
+  uint32_t new_length = old_length;
   while (new_length > 0 && result->digit(new_length - 1) == 0) new_length--;
-  int to_trim = old_length - new_length;
+  uint32_t to_trim = old_length - new_length;
   if (to_trim != 0) {
     Heap* heap = result->GetHeap();
     if (!heap->IsLargeObject(result)) {
-      int old_size = ALIGN_TO_ALLOCATION_ALIGNMENT(BigInt::SizeFor(old_length));
-      int new_size = ALIGN_TO_ALLOCATION_ALIGNMENT(BigInt::SizeFor(new_length));
+      uint32_t old_size =
+          ALIGN_TO_ALLOCATION_ALIGNMENT(BigInt::SizeFor(old_length));
+      uint32_t new_size =
+          ALIGN_TO_ALLOCATION_ALIGNMENT(BigInt::SizeFor(new_length));
       heap->NotifyObjectSizeChange(result, old_size, new_size,
                                    ClearRecordedSlots::kNo);
     }
@@ -429,7 +432,8 @@ MaybeHandle<BigInt> BigInt::Multiply(Isolate* isolate, Handle<BigInt> x,
                                      Handle<BigInt> y) {
   if (x->is_zero()) return x;
   if (y->is_zero()) return y;
-  int result_length = bigint::MultiplyResultLength(x->digits(), y->digits());
+  uint32_t result_length =
+      bigint::MultiplyResultLength(x->digits(), y->digits());
   Handle<MutableBigInt> result;
   if (!MutableBigInt::New(isolate, result_length).ToHandle(&result)) {
     return MaybeHandle<BigInt>();
@@ -463,7 +467,7 @@ MaybeHandle<BigInt> BigInt::Divide(Isolate* isolate, Handle<BigInt> x,
     return result_sign == x->sign() ? x : UnaryMinus(isolate, x);
   }
   Handle<MutableBigInt> quotient;
-  int result_length = bigint::DivideResultLength(x->digits(), y->digits());
+  uint32_t result_length = bigint::DivideResultLength(x->digits(), y->digits());
   if (!MutableBigInt::New(isolate, result_length).ToHandle(&quotient)) {
     return {};
   }
@@ -490,7 +494,7 @@ MaybeHandle<BigInt> BigInt::Remainder(Isolate* isolate, Handle<BigInt> x,
   if (bigint::Compare(x->digits(), y->digits()) < 0) return x;
   if (y->length() == 1 && y->digit(0) == 1) return Zero(isolate);
   Handle<MutableBigInt> remainder;
-  int result_length = bigint::ModuloResultLength(y->digits());
+  uint32_t result_length = bigint::ModuloResultLength(y->digits());
   if (!MutableBigInt::New(isolate, result_length).ToHandle(&remainder)) {
     return {};
   }
@@ -512,7 +516,7 @@ MaybeHandle<BigInt> BigInt::Add(Isolate* isolate, Handle<BigInt> x,
   if (y->is_zero()) return x;
   bool xsign = x->sign();
   bool ysign = y->sign();
-  int result_length =
+  uint32_t result_length =
       bigint::AddSignedResultLength(x->length(), y->length(), xsign == ysign);
   Handle<MutableBigInt> result;
   if (!MutableBigInt::New(isolate, result_length).ToHandle(&result)) {
@@ -532,7 +536,7 @@ MaybeHandle<BigInt> BigInt::Subtract(Isolate* isolate, Handle<BigInt> x,
   if (x->is_zero()) return UnaryMinus(isolate, y);
   bool xsign = x->sign();
   bool ysign = y->sign();
-  int result_length = bigint::SubtractSignedResultLength(
+  uint32_t result_length = bigint::SubtractSignedResultLength(
       x->length(), y->length(), xsign == ysign);
   Handle<MutableBigInt> result;
   if (!MutableBigInt::New(isolate, result_length).ToHandle(&result)) {
@@ -583,7 +587,7 @@ ComparisonResult BigInt::CompareToBigInt(DirectHandle<BigInt> x,
 bool BigInt::EqualToBigInt(Tagged<BigInt> x, Tagged<BigInt> y) {
   if (x->sign() != y->sign()) return false;
   if (x->length() != y->length()) return false;
-  for (int i = 0; i < x->length(); i++) {
+  for (uint32_t i = 0; i < x->length(); i++) {
     if (x->digit(i) != y->digit(i)) return false;
   }
   return true;
@@ -730,11 +734,11 @@ ComparisonResult BigInt::CompareToDouble(DirectHandle<BigInt> x, double y) {
     DCHECK(!x->is_zero());
     return AbsoluteGreater(x_sign);
   }
-  int x_length = x->length();
+  uint32_t x_length = x->length();
   digit_t x_msd = x->digit(x_length - 1);
-  int msd_leading_zeros = base::bits::CountLeadingZeros(x_msd);
-  int x_bitlength = x_length * kDigitBits - msd_leading_zeros;
-  int y_bitlength = exponent + 1;
+  uint32_t msd_leading_zeros = base::bits::CountLeadingZeros(x_msd);
+  uint32_t x_bitlength = x_length * kDigitBits - msd_leading_zeros;
+  uint32_t y_bitlength = exponent + 1;
   if (x_bitlength < y_bitlength) return AbsoluteLess(x_sign);
   if (x_bitlength > y_bitlength) return AbsoluteGreater(x_sign);
 
@@ -839,11 +843,11 @@ MaybeHandle<String> BigInt::ToString(Isolate* isolate,
     // just inlined and specialized for the preconditions.
     // Microbenchmarks rejoice!
     digit_t digit = bigint->digit(0);
-    int bit_length = kDigitBits - base::bits::CountLeadingZeros(digit);
-    constexpr int kShift = 7;
+    uint32_t bit_length = kDigitBits - base::bits::CountLeadingZeros(digit);
+    constexpr uint32_t kShift = 7;
     // This is Math.log2(10) * (1 << kShift), scaled just far enough to
     // make the computations below always precise (after rounding).
-    constexpr int kShiftedBitsPerChar = 425;
+    constexpr uint32_t kShiftedBitsPerChar = 425;
     chars_allocated = (bit_length << kShift) / kShiftedBitsPerChar + 1 + sign;
     result = isolate->factory()
                  ->NewRawOneByteString(chars_allocated)
@@ -864,7 +868,7 @@ MaybeHandle<String> BigInt::ToString(Isolate* isolate,
       // unavoidable, e.g. a 4-bit BigInt can be as big as "10" or as small as
       // "9", so we must allocate 2 characters for it, and will only later find
       // out whether all characters were used.
-      chars_written = chars_allocated - static_cast<int>(out - start);
+      chars_written = chars_allocated - static_cast<uint32_t>(out - start);
       std::memmove(start, out, chars_written);
       memset(start + chars_written, 0, chars_allocated - chars_written);
     }
@@ -977,7 +981,7 @@ MaybeHandle<BigInt> BigInt::FromObject(Isolate* isolate, Handle<Object> obj) {
         return MaybeHandle<BigInt>();
       } else {
         Handle<String> str = Cast<String>(obj);
-        constexpr int kMaxRenderedLength = 1000;
+        constexpr uint32_t kMaxRenderedLength = 1000;
         if (str->length() > kMaxRenderedLength) {
           Factory* factory = isolate->factory();
           Handle<String> prefix =
@@ -1011,24 +1015,25 @@ Handle<Number> BigInt::ToNumber(Isolate* isolate, DirectHandle<BigInt> x) {
 
 double MutableBigInt::ToDouble(DirectHandle<BigIntBase> x) {
   if (x->is_zero()) return 0.0;
-  int x_length = x->length();
+  uint32_t x_length = x->length();
   digit_t x_msd = x->digit(x_length - 1);
-  int msd_leading_zeros = base::bits::CountLeadingZeros(x_msd);
-  int x_bitlength = x_length * kDigitBits - msd_leading_zeros;
+  uint32_t msd_leading_zeros = base::bits::CountLeadingZeros(x_msd);
+  uint32_t x_bitlength = x_length * kDigitBits - msd_leading_zeros;
   if (x_bitlength > 1024) return x->sign() ? -V8_INFINITY : V8_INFINITY;
   uint64_t exponent = x_bitlength - 1;
   // We need the most significant bit shifted to the position of a double's
   // "hidden bit". We also need to hide that MSB, so we shift it out.
   uint64_t current_digit = x_msd;
-  int digit_index = x_length - 1;
-  int shift = msd_leading_zeros + 1 + (64 - kDigitBits);
+  uint32_t digit_index = x_length - 1;
+  uint32_t shift = msd_leading_zeros + 1 + (64 - kDigitBits);
   DCHECK_LE(1, shift);
   DCHECK_LE(shift, 64);
   uint64_t mantissa = (shift == 64) ? 0 : current_digit << shift;
   mantissa >>= 12;
-  int mantissa_bits_unset = shift - 12;
+  int32_t mantissa_bits_unset = shift - 12;
   // If not all mantissa bits are defined yet, get more digits as needed.
-  if (mantissa_bits_unset >= kDigitBits && digit_index > 0) {
+  if (mantissa_bits_unset >= static_cast<int32_t>(kDigitBits) &&
+      digit_index > 0) {
     digit_index--;
     current_digit = static_cast<uint64_t>(x->digit(digit_index));
     mantissa |= (current_digit << (mantissa_bits_unset - kDigitBits));
@@ -1099,7 +1104,7 @@ MutableBigInt::Rounding MutableBigInt::DecideRounding(
 
 void BigInt::BigIntShortPrint(std::ostream& os) {
   if (sign()) os << "-";
-  int len = length();
+  uint32_t len = length();
   if (len == 0) {
     os << "0";
     return;
@@ -1118,17 +1123,17 @@ void BigInt::BigIntShortPrint(std::ostream& os) {
 MaybeHandle<MutableBigInt> MutableBigInt::AbsoluteAddOne(
     Isolate* isolate, DirectHandle<BigIntBase> x, bool sign,
     Tagged<MutableBigInt> result_storage) {
-  int input_length = x->length();
+  uint32_t input_length = x->length();
   // The addition will overflow into a new digit if all existing digits are
   // at maximum.
   bool will_overflow = true;
-  for (int i = 0; i < input_length; i++) {
+  for (uint32_t i = 0; i < input_length; i++) {
     if (!digit_ismax(x->digit(i))) {
       will_overflow = false;
       break;
     }
   }
-  int result_length = input_length + will_overflow;
+  uint32_t result_length = input_length + will_overflow;
   Handle<MutableBigInt> result(result_storage, isolate);
   if (result_storage.is_null()) {
     if (!New(isolate, result_length).ToHandle(&result)) {
@@ -1152,7 +1157,7 @@ MaybeHandle<MutableBigInt> MutableBigInt::AbsoluteAddOne(
 Handle<MutableBigInt> MutableBigInt::AbsoluteSubOne(
     Isolate* isolate, DirectHandle<BigIntBase> x) {
   DCHECK(!x->is_zero());
-  int length = x->length();
+  uint32_t length = x->length();
   Handle<MutableBigInt> result = New(isolate, length).ToHandleChecked();
   if (length == 1) {
     result->set_digit(0, x->digit(0) - 1);
@@ -1170,7 +1175,7 @@ template <typename IsolateT>
 MaybeHandle<BigInt> BigInt::Allocate(IsolateT* isolate,
                                      bigint::FromStringAccumulator* accumulator,
                                      bool negative, AllocationType allocation) {
-  int digits = accumulator->ResultLength();
+  uint32_t digits = accumulator->ResultLength();
   DCHECK_LE(digits, kMaxLength);
   Handle<MutableBigInt> result =
       MutableBigInt::New(isolate, digits, allocation).ToHandleChecked();
@@ -1197,7 +1202,7 @@ uint32_t BigInt::GetBitfieldForSerialization() const {
   // we convert the length-in-digits to length-in-bytes for serialization.
   // Being able to do this depends on having enough LengthBits:
   static_assert(kMaxLength * kDigitSize <= LengthBits::kMax);
-  int bytelength = length() * kDigitSize;
+  uint32_t bytelength = length() * kDigitSize;
   return SignBits::encode(sign()) | LengthBits::encode(bytelength);
 }
 
@@ -1229,10 +1234,10 @@ void BigInt::SerializeDigits(uint8_t* storage, size_t storage_length) {
 MaybeHandle<BigInt> BigInt::FromSerializedDigits(
     Isolate* isolate, uint32_t bitfield,
     base::Vector<const uint8_t> digits_storage) {
-  int bytelength = LengthBits::decode(bitfield);
-  DCHECK(digits_storage.length() == bytelength);
+  uint32_t bytelength = LengthBits::decode(bitfield);
+  DCHECK_EQ(static_cast<uint32_t>(digits_storage.length()), bytelength);
   bool sign = SignBits::decode(bitfield);
-  int length = (bytelength + kDigitSize - 1) / kDigitSize;  // Round up.
+  uint32_t length = (bytelength + kDigitSize - 1) / kDigitSize;  // Round up.
   // There is no -0n. Reject corrupted serialized data.
   if (length == 0 && sign == true) return {};
   Handle<MutableBigInt> result =
@@ -1248,7 +1253,7 @@ MaybeHandle<BigInt> BigInt::FromSerializedDigits(
   digit_t* digit = reinterpret_cast<digit_t*>(digits);
   const digit_t* digit_storage =
       reinterpret_cast<const digit_t*>(digits_storage.begin());
-  for (int i = 0; i < bytelength / kDigitSize; i++) {
+  for (uint32_t i = 0; i < bytelength / kDigitSize; i++) {
     *digit = ByteReverse(*digit_storage);
     digit_storage++;
     digit++;
@@ -1259,7 +1264,7 @@ MaybeHandle<BigInt> BigInt::FromSerializedDigits(
     digit_byte += sizeof(*digit) - 1;
     const uint8_t* digit_storage_byte =
         reinterpret_cast<const uint8_t*>(digit_storage);
-    for (int i = 0; i < bytelength % kDigitSize; i++) {
+    for (uint32_t i = 0; i < bytelength % kDigitSize; i++) {
       *digit_byte = *digit_storage_byte;
       digit_byte--;
       digit_storage_byte++;
@@ -1310,7 +1315,7 @@ MaybeHandle<BigInt> BigInt::AsUintN(Isolate* isolate, uint64_t n,
 Handle<BigInt> BigInt::FromInt64(Isolate* isolate, int64_t n) {
   if (n == 0) return MutableBigInt::Zero(isolate);
   static_assert(kDigitBits == 64 || kDigitBits == 32);
-  int length = 64 / kDigitBits;
+  uint32_t length = 64 / kDigitBits;
   Handle<MutableBigInt> result =
       Cast<MutableBigInt>(isolate->factory()->NewBigInt(length));
   bool sign = n < 0;
@@ -1332,7 +1337,7 @@ Handle<BigInt> BigInt::FromInt64(Isolate* isolate, int64_t n) {
 Handle<BigInt> BigInt::FromUint64(Isolate* isolate, uint64_t n) {
   if (n == 0) return MutableBigInt::Zero(isolate);
   static_assert(kDigitBits == 64 || kDigitBits == 32);
-  int length = 64 / kDigitBits;
+  uint32_t length = 64 / kDigitBits;
   Handle<MutableBigInt> result =
       Cast<MutableBigInt>(isolate->factory()->NewBigInt(length));
   result->initialize_bitfield(false, length);
@@ -1341,14 +1346,14 @@ Handle<BigInt> BigInt::FromUint64(Isolate* isolate, uint64_t n) {
 }
 
 MaybeHandle<BigInt> BigInt::FromWords64(Isolate* isolate, int sign_bit,
-                                        int words64_count,
+                                        uint32_t words64_count,
                                         const uint64_t* words) {
-  if (words64_count < 0 || words64_count > kMaxLength / (64 / kDigitBits)) {
+  if (words64_count > kMaxLength / (64 / kDigitBits)) {
     return ThrowBigIntTooBig<BigInt>(isolate);
   }
   if (words64_count == 0) return MutableBigInt::Zero(isolate);
   static_assert(kDigitBits == 64 || kDigitBits == 32);
-  int length = (64 / kDigitBits) * words64_count;
+  uint32_t length = (64 / kDigitBits) * words64_count;
   DCHECK_GT(length, 0);
   if (kDigitBits == 32 && words[words64_count - 1] <= (1ULL << 32)) length--;
 
@@ -1359,11 +1364,11 @@ MaybeHandle<BigInt> BigInt::FromWords64(Isolate* isolate, int sign_bit,
 
   result->set_sign(sign_bit);
   if (kDigitBits == 64) {
-    for (int i = 0; i < length; ++i) {
+    for (uint32_t i = 0; i < length; ++i) {
       result->set_digit(i, static_cast<digit_t>(words[i]));
     }
   } else {
-    for (int i = 0; i < length; i += 2) {
+    for (uint32_t i = 0; i < length; i += 2) {
       digit_t lo = static_cast<digit_t>(words[i / 2]);
       digit_t hi = static_cast<digit_t>(words[i / 2] >> 32);
       result->set_digit(i, lo);
@@ -1374,27 +1379,28 @@ MaybeHandle<BigInt> BigInt::FromWords64(Isolate* isolate, int sign_bit,
   return MutableBigInt::MakeImmutable(result);
 }
 
-int BigInt::Words64Count() {
+uint32_t BigInt::Words64Count() {
   static_assert(kDigitBits == 64 || kDigitBits == 32);
   return length() / (64 / kDigitBits) +
          (kDigitBits == 32 && length() % 2 == 1 ? 1 : 0);
 }
 
-void BigInt::ToWordsArray64(int* sign_bit, int* words64_count,
+void BigInt::ToWordsArray64(int* sign_bit, uint32_t* words64_count,
                             uint64_t* words) {
   DCHECK_NE(sign_bit, nullptr);
   DCHECK_NE(words64_count, nullptr);
   *sign_bit = sign();
-  int available_words = *words64_count;
+  uint32_t available_words = *words64_count;
   *words64_count = Words64Count();
   if (available_words == 0) return;
   DCHECK_NE(words, nullptr);
 
-  int len = length();
+  uint32_t len = length();
   if (kDigitBits == 64) {
-    for (int i = 0; i < len && i < available_words; ++i) words[i] = digit(i);
+    for (uint32_t i = 0; i < len && i < available_words; ++i)
+      words[i] = digit(i);
   } else {
-    for (int i = 0; i < len && available_words > 0; i += 2) {
+    for (uint32_t i = 0; i < len && available_words > 0; i += 2) {
       uint64_t lo = digit(i);
       uint64_t hi = (i + 1) < len ? digit(i + 1) : 0;
       words[i / 2] = lo | (hi << 32);
@@ -1406,7 +1412,7 @@ void BigInt::ToWordsArray64(int* sign_bit, int* words64_count,
 uint64_t MutableBigInt::GetRawBits(BigIntBase* x, bool* lossless) {
   if (lossless != nullptr) *lossless = true;
   if (x->is_zero()) return 0;
-  int len = x->length();
+  uint32_t len = x->length();
   static_assert(kDigitBits == 64 || kDigitBits == 32);
   if (lossless != nullptr && len > 64 / kDigitBits) *lossless = false;
   uint64_t raw = static_cast<uint64_t>(x->digit(0));
@@ -1444,12 +1450,12 @@ void MutableBigInt::set_64_bits(uint64_t bits) {
 void BigIntBase::BigIntBasePrint(std::ostream& os) {
   DisallowGarbageCollection no_gc;
   PrintHeader(os, "BigInt");
-  int len = length();
+  uint32_t len = length();
   os << "\n- length: " << len;
   os << "\n- sign: " << sign();
   if (len > 0) {
     os << "\n- digits:";
-    for (int i = 0; i < len; i++) {
+    for (uint32_t i = 0; i < len; i++) {
       os << "\n    0x" << std::hex << digit(i);
     }
   }
@@ -1684,7 +1690,7 @@ uint32_t RightShiftResultLength(Address x_addr, uint32_t x_sign,
                                 intptr_t shift) {
   Tagged<BigInt> x = Cast<BigInt>(Tagged<Object>(x_addr));
   bigint::RightShiftState state;
-  int length =
+  uint32_t length =
       bigint::RightShift_ResultLength(x->digits(), x_sign, shift, &state);
   // {length} should be non-negative and fit in 30 bits.
   DCHECK_EQ(length >> BigInt::kLengthFieldBits, 0);
