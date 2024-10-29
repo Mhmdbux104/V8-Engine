@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f16a08fd_01a842ec",
+        "filename": "test/unittests/heap/cppgc/marking-verifier-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-29T09:36:02Z",
+      "side": 1,
+      "message": "AFAIU, `TryMarkAtomic` [here][1] does not call `BasePage::IncrementMarkedBytes`.  \nE.g., [some other test][2] does that explicitly.  \nWe could increase the page counter in the same way here, but not with the correct amount, otherwise we\u0027d suppress the printing of debug info for that page.\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/cppgc/heap-object-header.h;drc\u003ddbb4b2f7e4fec41b92b627c81416c265677787ce;l\u003d289\n[2]: https://source.chromium.org/chromium/chromium/src/+/main:v8/test/unittests/heap/cppgc/concurrent-sweeper-unittest.cc;drc\u003ddbb4b2f7e4fec41b92b627c81416c265677787ce;l\u003d144",
+      "parentUuid": "f65ff473_66937a21",
+      "range": {
+        "startLine": 236,
+        "startChar": 32,
+        "endLine": 236,
+        "endChar": 33
+      },
+      "revId": "f190613411fdc696ef181ff5bc77999b4ef761a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0a9d4577_c0d1ee63",
         "filename": "test/unittests/heap/cppgc/marking-verifier-unittest.cc",
         "patchSetId": 5
@@ -71,6 +95,30 @@
       "writtenOn": "2024-10-28T20:38:32Z",
       "side": 1,
       "message": "I think it would better to use `kNoHeapPointers` here. No reason to actually scan the stack afaict.",
+      "range": {
+        "startLine": 243,
+        "startChar": 32,
+        "endLine": 243,
+        "endChar": 55
+      },
+      "revId": "f190613411fdc696ef181ff5bc77999b4ef761a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b45a98fe_47cfc581",
+        "filename": "test/unittests/heap/cppgc/marking-verifier-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 243,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-10-29T09:36:02Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a9d4577_c0d1ee63",
       "range": {
         "startLine": 243,
         "startChar": 32,
