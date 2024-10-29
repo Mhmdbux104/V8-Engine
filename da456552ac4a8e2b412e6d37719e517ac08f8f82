@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "da456552ac4a8e2b412e6d37719e517ac08f8f82",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a57549ef_b4fa0af0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-29T12:37:27Z",
+      "side": 1,
+      "message": "Does it make sense to also change e.g. promoting into shared space for in-place internalizable strings [1] to use this flag instead of `--shared-string-table`?\n\n[1] https://crsrc.org/c/v8/src/heap/scavenger-inl.h;drc\u003d3d02dfd186a909a594294cb5f4b218b52ffcdd30;l\u003d351",
+      "revId": "da456552ac4a8e2b412e6d37719e517ac08f8f82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
