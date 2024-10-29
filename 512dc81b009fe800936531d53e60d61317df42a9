@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5c0d00b_a4cb906b",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-10-29T12:18:49Z",
+      "side": 1,
+      "message": "Exactly. I added respective comments and put this code inside leaptiering case.",
+      "parentUuid": "0e581762_d5b80b47",
+      "range": {
+        "startLine": 527,
+        "startChar": 0,
+        "endLine": 527,
+        "endChar": 66
+      },
+      "revId": "512dc81b009fe800936531d53e60d61317df42a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6959d69_dd36aa03",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-10-28T17:07:53Z",
       "side": 1,
       "message": "Ah that\u0027s really nice! Thanks for leaving the TODO here. Yeah then we should just get rid of this at some point since it cannot really be used safely",
+      "range": {
+        "startLine": 3297,
+        "startChar": 0,
+        "endLine": 3301,
+        "endChar": 16
+      },
+      "revId": "512dc81b009fe800936531d53e60d61317df42a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e09adf2_8f7d68bc",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3301,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-10-29T12:18:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c6959d69_dd36aa03",
       "range": {
         "startLine": 3297,
         "startChar": 0,
