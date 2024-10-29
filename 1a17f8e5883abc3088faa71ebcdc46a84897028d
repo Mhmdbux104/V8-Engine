@@ -142,6 +142,30 @@
       },
       "revId": "1a17f8e5883abc3088faa71ebcdc46a84897028d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dac9c02_b65cad87",
+        "filename": "src/diagnostics/etw-isolate-load-script-data-win.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-10-29T18:32:30Z",
+      "side": 1,
+      "message": "I was able to mock differently and avoid creating the new EtwDisallowJavascriptExecutionScope type.  It also eliminated the need to mock the DisallowJavascriptExecution::* methods.\n\nLet me know if that addresses your concerns.",
+      "parentUuid": "d0324c49_4d3d39ec",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "1a17f8e5883abc3088faa71ebcdc46a84897028d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
