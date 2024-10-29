@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aba297a0_8d2e3aff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-29T10:35:58Z",
+      "side": 1,
+      "message": "PTAL, I think you hit this C++ symbol lookup issue as well and taught me to fix it by disabling the python integration, this config makes it work for me with python still enabled.",
+      "revId": "bea9b983ab720843ac8b437bb87cc7a2f320a2b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
