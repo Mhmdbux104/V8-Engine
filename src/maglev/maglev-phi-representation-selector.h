@@ -40,6 +40,9 @@ class MaglevPhiRepresentationSelector {
   }
   void PostProcessGraph(Graph* graph) {
     MergeNewNodesInBlock(current_block_);
+    if (header_to_fix_ != nullptr) {
+      FixLoopPhisBackedge(header_to_fix_);
+    }
 
     if (v8_flags.trace_maglev_phi_untagging) {
       StdoutStream{} << "\n";
@@ -58,17 +61,17 @@ class MaglevPhiRepresentationSelector {
   }
 
   ProcessResult Process(JumpLoop* node, const ProcessingState&) {
-    FixLoopPhisBackedge(node->target());
+    header_to_fix_ = node->target();
     return ProcessResult::kContinue;
   }
 
-  ProcessResult Process(Dead* node, const ProcessingState& state) {
+  ProcessResult Process(Dead* node, const ProcessingState&) {
     return ProcessResult::kRemove;
   }
 
   template <class NodeT>
-  ProcessResult Process(NodeT* node, const ProcessingState& state) {
-    return UpdateNodeInputs(node, state);
+  ProcessResult Process(NodeT* node, const ProcessingState&) {
+    return UpdateNodeInputs(node);
   }
 
  private:
@@ -91,7 +94,7 @@ class MaglevPhiRepresentationSelector {
   // it. UpdateNodeInputs(n) removes such untagging from {n}'s input (and insert
   // new conversions if needed, from Int32 to Float64 for instance).
   template <class NodeT>
-  ProcessResult UpdateNodeInputs(NodeT* n, const ProcessingState& state) {
+  ProcessResult UpdateNodeInputs(NodeT* n) {
     NodeBase* node = static_cast<NodeBase*>(n);
 
     ProcessResult result = ProcessResult::kContinue;
@@ -108,7 +111,7 @@ class MaglevPhiRepresentationSelector {
                              n->template Cast<ValueNode>());
       }
     } else {
-      result = UpdateNonUntaggingNodeInputs(n, state);
+      result = UpdateNonUntaggingNodeInputs(n);
     }
 
     // It's important to check the properties of {node} rather than the static
@@ -124,10 +127,10 @@ class MaglevPhiRepresentationSelector {
 
     return result;
   }
+  ProcessResult GenericUpdateNodeInputs(Node* n);
 
   template <class NodeT>
-  ProcessResult UpdateNonUntaggingNodeInputs(NodeT* n,
-                                             const ProcessingState& state) {
+  ProcessResult UpdateNonUntaggingNodeInputs(NodeT* n) {
     NodeBase* node = static_cast<NodeBase*>(n);
 
     // It would be bad to re-tag the input of an untagging node, so this
@@ -143,7 +146,7 @@ class MaglevPhiRepresentationSelector {
         // If the input is a Phi and it was used without any untagging, then
         // we need to retag it (with some additional checks/changes for some
         // nodes, cf the overload of UpdateNodePhiInput).
-        ProcessResult result = UpdateNodePhiInput(n, phi, i, state);
+        ProcessResult result = UpdateNodePhiInput(n, phi, i);
         if (V8_UNLIKELY(result == ProcessResult::kRemove)) {
           return ProcessResult::kRemove;
         }
@@ -153,21 +156,16 @@ class MaglevPhiRepresentationSelector {
     return ProcessResult::kContinue;
   }
 
-  ProcessResult UpdateNodePhiInput(CheckSmi* node, Phi* phi, int input_index,
-                                   const ProcessingState& state);
-  ProcessResult UpdateNodePhiInput(CheckNumber* node, Phi* phi, int input_index,
-                                   const ProcessingState& state);
+  ProcessResult UpdateNodePhiInput(CheckSmi* node, Phi* phi, int input_index);
+  ProcessResult UpdateNodePhiInput(CheckNumber* node, Phi* phi,
+                                   int input_index);
   ProcessResult UpdateNodePhiInput(StoreTaggedFieldNoWriteBarrier* node,
-                                   Phi* phi, int input_index,
-                                   const ProcessingState& state);
+                                   Phi* phi, int input_index);
   ProcessResult UpdateNodePhiInput(StoreFixedArrayElementNoWriteBarrier* node,
-                                   Phi* phi, int input_index,
-                                   const ProcessingState& state);
+                                   Phi* phi, int input_index);
   ProcessResult UpdateNodePhiInput(BranchIfToBooleanTrue* node, Phi* phi,
-                                   int input_index,
-                                   const ProcessingState& state);
-  ProcessResult UpdateNodePhiInput(NodeBase* node, Phi* phi, int input_index,
-                                   const ProcessingState& state);
+                                   int input_index);
+  ProcessResult UpdateNodePhiInput(NodeBase* node, Phi* phi, int input_index);
 
   void EnsurePhiInputsTagged(Phi* phi);
 
@@ -236,6 +234,22 @@ class MaglevPhiRepresentationSelector {
   // {predecessors_} is used during merging, but we use an instance variable for
   // it, in order to save memory and not reallocate it for each merge.
   ZoneVector<Snapshot> predecessors_;
+
+  // When processing the backedge of a loop (which is always a JumpLoop), we
+  // save the destination in {header_to_fix_}. Then, before starting the next
+  // block, we'll call FixLoopPhisBackedge on this header. (but this can't be
+  // done right when processing the JumpLoop, because this needs to happen after
+  // MergeNewNodesInBlock, since one of the jobs of FixLoopPhisBackedge is to
+  // clean up Identity inputs to Phis, and MergeNewNodesInBlock can introduce
+  // Identity node because it calls GenericUpdateNodeInputs).
+  BasicBlock* header_to_fix_ = nullptr;
+
+  // It's usually unsafe to insert nodes in {current_block_}, because the
+  // MaglevGraphProcessor iterates the list of nodes, and modifying it at the
+  // same time is not allowed. However, after having processed the nodes of
+  // {current_block_}, we do some fixups in PreProcessBlock, and there it's safe
+  // to update {current_block_}.
+  bool can_safely_insert_in_current_block_ = false;
 
 #ifdef DEBUG
   std::unordered_set<NodeBase*> new_nodes_;
