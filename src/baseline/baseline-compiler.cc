@@ -759,6 +759,8 @@ void BaselineCompiler::VisitLdaContextSlot() {
   __ LdaContextSlot(context, index, depth);
 }
 
+void BaselineCompiler::VisitLdaScriptContextSlot() { VisitLdaContextSlot(); }
+
 void BaselineCompiler::VisitLdaImmutableContextSlot() { VisitLdaContextSlot(); }
 
 void BaselineCompiler::VisitLdaCurrentContextSlot() {
@@ -767,6 +769,10 @@ void BaselineCompiler::VisitLdaCurrentContextSlot() {
   __ LoadContext(context);
   __ LoadTaggedField(kInterpreterAccumulatorRegister, context,
                      Context::OffsetOfElementAt(Index(0)));
+}
+
+void BaselineCompiler::VisitLdaCurrentScriptContextSlot() {
+  VisitLdaCurrentContextSlot();
 }
 
 void BaselineCompiler::VisitLdaImmutableCurrentContextSlot() {
