@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda4310f_8741bf60",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-29T16:46:43Z",
+      "side": 1,
+      "message": "typo, did you mean to write \"may now\"? Or maybe I just misunderstood the sentence, reformulate to \"Any program where the sum of locals + stack values + parameters exceeds this limit may not use deoptimization for call_ref / call_indirect, as the FrameState has to capture all these inputs\"?",
+      "range": {
+        "startLine": 11,
+        "startChar": 29,
+        "endLine": 11,
+        "endChar": 32
+      },
+      "revId": "a89a57adfc8afdd0d63d6e5aa3868d7827301ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "56c46731_c2237748",
@@ -14,6 +37,86 @@
       "writtenOn": "2024-10-29T16:19:41Z",
       "side": 1,
       "message": "@dlehmann@chromium.org: PTAL.",
+      "revId": "a89a57adfc8afdd0d63d6e5aa3868d7827301ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8248fa5_c469b77d",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2714,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-29T16:46:43Z",
+      "side": 1,
+      "message": "this needs to be fixed here as well, presumably",
+      "revId": "a89a57adfc8afdd0d63d6e5aa3868d7827301ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc1111a_65eda0de",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2879,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-29T16:46:43Z",
+      "side": 1,
+      "message": "as it does for tail calls",
+      "range": {
+        "startLine": 2879,
+        "startChar": 7,
+        "endLine": 2879,
+        "endChar": 25
+      },
+      "revId": "a89a57adfc8afdd0d63d6e5aa3868d7827301ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa7795b_46e8d883",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3055,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-29T16:46:43Z",
+      "side": 1,
+      "message": "I\u0027m not sure happy about the two boolean variables, mutable state, and encoding control-flow through these flags, but I also didn\u0027t spend enough cycles to come up with something cleaner. In case something nice comes up in your dreams (something something `while (true) { ... break; ... break; ... }`, refactor, otherwise ignore.",
+      "revId": "a89a57adfc8afdd0d63d6e5aa3868d7827301ac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d23e1444_cdf2b5d7",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3117,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-29T16:46:43Z",
+      "side": 1,
+      "message": "and here",
+      "range": {
+        "startLine": 3117,
+        "startChar": 7,
+        "endLine": 3117,
+        "endChar": 20
+      },
       "revId": "a89a57adfc8afdd0d63d6e5aa3868d7827301ac3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
