@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0f8ab04_8d8d2743",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-29T17:15:56Z",
+      "side": 1,
+      "message": "mostly questions, and not feeling very competent reviewing this, will chat with Clemens or other folks for more background.",
+      "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c24c52a8_d6297c68",
@@ -43,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6902f9c2_018e493a",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2623,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-29T17:15:56Z",
+      "side": 1,
+      "message": "Just to make it explicit, these two are orthogonal questions, not alternatives, right?\n\nRegarding 1) What are the code size costs of only running CsaLoadElimination instead of the whole WasmOptimizationPhase? I know we avoid additional phases in Turboshaft, but is it not a consideration for Turbofan? And also to clarify, you are not proposing to run fewer optimizations to improve compile time, but just to limit which subsequent passes can profit from the load elimination here (but also break things, in case we did violate an assumption), right?\n\nRegarding 2) While I understand that the kill switch helps us quickly turn this off in case of issues without requiring a back merge and respin, I\u0027m less sure if this is the right tool for the job. If we are this unsure whether it will break things, should we spend more time writing a test case with an \"adversarial\" mindset? Or maybe only include the \"less risky\" changes here (namely the ones that we already have for Turboshaft)? Otherwise it feels a bit like we are letting users do the testing for us. How do we usually make sure we can turn (mutable) loads into immutable/eliminatable loads?",
+      "parentUuid": "c24c52a8_d6297c68",
+      "range": {
+        "startLine": 2623,
+        "startChar": 4,
+        "endLine": 2623,
+        "endChar": 28
+      },
+      "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee6a5635_8c17be51",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
@@ -54,6 +95,24 @@
       "writtenOn": "2024-10-28T15:43:31Z",
       "side": 1,
       "message": "Already immutable in Turboshaft: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/turboshaft-graph-interface.cc;l\u003d239;drc\u003d9997fc01395257cffd7231f14bb4d9fa7eaa9665",
+      "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80a665f9_3b96eacf",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3146,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-29T17:15:56Z",
+      "side": 1,
+      "message": "ACK. I looked at blame again who/when we made this immutable in Turboshaft and ended up again at Clemens\u0027 CL from below: https://chromium-review.googlesource.com/c/v8/v8/+/5366893\n\nHow does he convince himself that this is safe?",
+      "parentUuid": "ee6a5635_8c17be51",
       "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -111,6 +170,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e8f0fb5c_0c16dc6a",
+        "filename": "src/compiler/wasm-graph-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-29T17:15:56Z",
+      "side": 1,
+      "message": "No idea, frankly. I need to learn more about this before I can properly review this. Will chat with Clemens and maybe Samuel.",
+      "parentUuid": "fec562c7_902b7630",
+      "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2a9ba3d_2479b955",
         "filename": "src/compiler/wasm-graph-assembler.cc",
         "patchSetId": 1
@@ -139,6 +216,24 @@
       "writtenOn": "2024-10-28T15:43:31Z",
       "side": 1,
       "message": "Unrelated. Still, mutability should not depend on whether we do explicit or implicit null checks.",
+      "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b33c749_88dfd5e0",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7363,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-29T17:15:56Z",
+      "side": 1,
+      "message": "I did some code archaeology to see why we have the divergence, found that both paths (`TrapOnNull` and `TaggedBase`) were mutable originally (see https://crrev.com/c/5257718), but then I stumbled over https://chromium-review.googlesource.com/c/v8/v8/+/5366893/comment/5ca85e66_06adfc68/ where you already discussed this with Clemens 😄\n\nThat said, even after reading Clemens\u0027 and your comments, I have almost no confidence whether this is correct or not. How could we convince ourselves that it is? Let\u0027s chat offline, or possibly search for another, more senior reviewer.",
+      "parentUuid": "e1219697_cff4b05d",
       "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
