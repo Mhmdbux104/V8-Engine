@@ -2666,14 +2666,18 @@ void InstructionSelectorT<Adapter>::VisitCall(node_t node, block_t handler) {
 #if V8_ENABLE_WEBASSEMBLY
     case CallDescriptor::kCallWasmCapiFunction:
     case CallDescriptor::kCallWasmFunction:
-    case CallDescriptor::kCallWasmImportWrapper:
-      if (this->IsRelocatableWasmConstant(call.callee())) {
-        opcode = EncodeCallDescriptorFlags(kArchCallWasmFunction, flags);
-      } else {
+    case CallDescriptor::kCallWasmImportWrapper: {
+      bool is_indirect_call = flags & CallDescriptor::kIndirectWasmCall;
+      DCHECK_EQ(is_indirect_call,
+                !this->IsRelocatableWasmConstant(call.callee()));
+      if (is_indirect_call) {
         opcode =
             EncodeCallDescriptorFlags(kArchCallWasmFunctionIndirect, flags);
+      } else {
+        opcode = EncodeCallDescriptorFlags(kArchCallWasmFunction, flags);
       }
       break;
+    }
 #endif  // V8_ENABLE_WEBASSEMBLY
     case CallDescriptor::kCallBuiltinPointer:
       opcode = EncodeCallDescriptorFlags(kArchCallBuiltinPointer, flags);

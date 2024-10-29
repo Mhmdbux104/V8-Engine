@@ -8349,7 +8349,8 @@ class LiftoffCompiler {
       if (!CheckSupportedType(decoder, ret, "return")) return;
     }
 
-    auto call_descriptor = compiler::GetWasmCallDescriptor(zone_, imm.sig);
+    auto call_descriptor =
+        compiler::GetWasmCallDescriptor(zone_, imm.sig, false);
     call_descriptor = GetLoweredCallDescriptor(zone_, call_descriptor);
 
     // One slot would be enough for call_direct, but would make index
@@ -8748,7 +8749,8 @@ class LiftoffCompiler {
         implicit_arg = kReturnRegister1;
       }
 
-      auto call_descriptor = compiler::GetWasmCallDescriptor(zone_, imm.sig);
+      auto call_descriptor =
+          compiler::GetWasmCallDescriptor(zone_, imm.sig, true);
       call_descriptor = GetLoweredCallDescriptor(zone_, call_descriptor);
 
       __ PrepareCall(&sig, call_descriptor, &target, implicit_arg);
@@ -8818,7 +8820,7 @@ class LiftoffCompiler {
       if (!CheckSupportedType(decoder, ret, "return")) return;
     }
     compiler::CallDescriptor* call_descriptor =
-        compiler::GetWasmCallDescriptor(zone_, type_sig);
+        compiler::GetWasmCallDescriptor(zone_, type_sig, true);
     call_descriptor = GetLoweredCallDescriptor(zone_, call_descriptor);
 
     Register target_reg = no_reg;
@@ -9340,7 +9342,8 @@ WasmCompilationResult ExecuteLiftoffCompilation(
                "bodySize", func_body_size);
 
   Zone zone(GetWasmEngine()->allocator(), "LiftoffCompilationZone");
-  auto call_descriptor = compiler::GetWasmCallDescriptor(&zone, func_body.sig);
+  auto call_descriptor =
+      compiler::GetWasmCallDescriptor(&zone, func_body.sig, false);
 
   std::unique_ptr<DebugSideTableBuilder> debug_sidetable_builder;
   if (compiler_options.debug_sidetable) {
@@ -9422,7 +9425,8 @@ std::unique_ptr<DebugSideTable> GenerateLiftoffDebugSideTable(
                          function_bytes.end(), is_shared};
 
   Zone zone(GetWasmEngine()->allocator(), "LiftoffDebugSideTableZone");
-  auto call_descriptor = compiler::GetWasmCallDescriptor(&zone, function->sig);
+  auto call_descriptor =
+      compiler::GetWasmCallDescriptor(&zone, function->sig, false);
   DebugSideTableBuilder debug_sidetable_builder;
   WasmDetectedFeatures detected;
   constexpr int kSteppingBreakpoints[] = {0};

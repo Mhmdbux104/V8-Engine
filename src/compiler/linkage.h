@@ -96,6 +96,8 @@ class V8_EXPORT_PRIVATE CallDescriptor final
     // certain CFunction call (only used for Kind::kCallAddress).
     kNoFunctionDescriptor = 1u << 9,
 
+    kIndirectWasmCall = 1u << 10,
+
     // Flags past here are *not* encoded in InstructionCode and are thus not
     // accessible from the code generator. See also
     // kFlagsBitsEncodedInInstructionCode.
@@ -160,6 +162,8 @@ class V8_EXPORT_PRIVATE CallDescriptor final
 
   // Returns {true} if this descriptor is a call to a Wasm C API function.
   bool IsWasmCapiFunction() const { return kind_ == kCallWasmCapiFunction; }
+
+  bool IsIndirectWasmCall() const { return flags_ & kIndirectWasmCall; }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   bool IsBuiltinPointerCall() const { return kind_ == kCallBuiltinPointer; }

@@ -30,7 +30,7 @@ TEST_F(WasmCallDescriptorTest, TestExternRefIsGrouped) {
   for (size_t count = 1; count <= kMaxCount; ++count) {
     FunctionSig sig(/*return_count=*/0, count, params);
     compiler::CallDescriptor* desc =
-        compiler::GetWasmCallDescriptor(zone(), &sig);
+        compiler::GetWasmCallDescriptor(zone(), &sig, false);
 
     // The WasmInstance is the implicit first parameter.
     EXPECT_EQ(count + 1, desc->ParameterCount());
@@ -86,7 +86,7 @@ TEST_F(WasmCallDescriptorTest, Regress_1174500) {
 
   FunctionSig sig(kReturns, kParams, types);
   compiler::CallDescriptor* desc =
-      compiler::GetWasmCallDescriptor(zone(), &sig);
+      compiler::GetWasmCallDescriptor(zone(), &sig, false);
 
   // Get the location of our stack parameter slot. Skip the implicit Wasm
   // instance parameter.

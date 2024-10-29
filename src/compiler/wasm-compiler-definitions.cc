@@ -51,7 +51,7 @@ base::Vector<const char> GetDebugName(Zone* zone,
 // General code uses the above configuration data.
 template <typename T>
 CallDescriptor* GetWasmCallDescriptor(Zone* zone, const Signature<T>* fsig,
-                                      WasmCallKind call_kind,
+                                      bool indirect, WasmCallKind call_kind,
                                       bool need_frame_state) {
   // The extra here is to accomodate the instance object as first parameter
   // and, when specified, the additional callable.
@@ -83,6 +83,11 @@ CallDescriptor* GetWasmCallDescriptor(Zone* zone, const Signature<T>* fsig,
   CallDescriptor::Flags flags = need_frame_state
                                     ? CallDescriptor::kNeedsFrameState
                                     : CallDescriptor::kNoFlags;
+
+  if (indirect) {
+    flags |= CallDescriptor::kIndirectWasmCall;
+  }
+
   return zone->New<CallDescriptor>(       // --
       descriptor_kind,                    // kind
       kWasmEntrypointTag,                 // tag
@@ -103,9 +108,10 @@ CallDescriptor* GetWasmCallDescriptor(Zone* zone, const Signature<T>* fsig,
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
     CallDescriptor* GetWasmCallDescriptor(Zone*,
                                           const Signature<wasm::ValueType>*,
-                                          WasmCallKind, bool);
+                                          bool, WasmCallKind, bool);
 template CallDescriptor* GetWasmCallDescriptor(
-    Zone*, const Signature<wasm::CanonicalValueType>*, WasmCallKind, bool);
+    Zone*, const Signature<wasm::CanonicalValueType>*, bool, WasmCallKind,
+    bool);
 
 std::ostream& operator<<(std::ostream& os, CheckForNull null_check) {
   return os << (null_check == kWithoutNullCheck ? "no null check"

@@ -91,13 +91,14 @@ enum WasmCallKind { kWasmFunction, kWasmImportWrapper, kWasmCapiFunction };
 
 template <typename T>
 CallDescriptor* GetWasmCallDescriptor(Zone* zone, const Signature<T>* signature,
+                                      bool indirect,
                                       WasmCallKind kind = kWasmFunction,
                                       bool need_frame_state = false);
 
 extern template EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
     CallDescriptor* GetWasmCallDescriptor(Zone*,
                                           const Signature<wasm::ValueType>*,
-                                          WasmCallKind, bool);
+                                          bool, WasmCallKind, bool);
 
 template <typename T>
 LocationSignature* BuildLocations(Zone* zone, const Signature<T>* sig,

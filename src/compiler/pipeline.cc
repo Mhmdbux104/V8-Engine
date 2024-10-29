@@ -2192,7 +2192,7 @@ class WasmTurboshaftWrapperCompilationJob final
         pipeline_(&data_) {
     if (wrapper_info_.code_kind == CodeKind::WASM_TO_JS_FUNCTION) {
       call_descriptor_ = compiler::GetWasmCallDescriptor(
-          &zone_, sig, WasmCallKind::kWasmImportWrapper);
+          &zone_, sig, false, WasmCallKind::kWasmImportWrapper);
       if (!Is64()) {
         call_descriptor_ = GetI32WasmCallDescriptor(&zone_, call_descriptor_);
       }
@@ -3145,7 +3145,7 @@ Pipeline::GenerateCodeForWasmNativeStubFromTurboshaft(
           ? WasmCallKind::kWasmImportWrapper
           : WasmCallKind::kWasmCapiFunction;
   CallDescriptor* call_descriptor =
-      GetWasmCallDescriptor(&zone, sig, call_kind);
+      GetWasmCallDescriptor(&zone, sig, false, call_kind);
   if (!Is64()) {
     call_descriptor = GetI32WasmCallDescriptor(&zone, call_descriptor);
   }

@@ -438,7 +438,7 @@ TEST_F(Int64LoweringTest, CallI64Return) {
   sig_builder.AddReturn(wasm::kWasmI64);
 
   auto call_descriptor =
-      compiler::GetWasmCallDescriptor(zone(), sig_builder.Get());
+      compiler::GetWasmCallDescriptor(zone(), sig_builder.Get(), false);
 
   LowerGraph(
       graph()->NewNode(common()->Call(call_descriptor), Int32Constant(function),
@@ -471,7 +471,7 @@ TEST_F(Int64LoweringTest, CallI64Parameter) {
   sig_builder.AddParam(wasm::kWasmI64);
 
   auto call_descriptor =
-      compiler::GetWasmCallDescriptor(zone(), sig_builder.Get());
+      compiler::GetWasmCallDescriptor(zone(), sig_builder.Get(), false);
 
   LowerGraph(
       graph()->NewNode(common()->Call(call_descriptor), Int32Constant(function),
