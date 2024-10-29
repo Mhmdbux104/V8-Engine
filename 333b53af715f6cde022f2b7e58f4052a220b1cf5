@@ -206,6 +206,30 @@
       },
       "revId": "333b53af715f6cde022f2b7e58f4052a220b1cf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb44140a_9068e295",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-29T15:18:34Z",
+      "side": 1,
+      "message": "From our discussion offline, I\u0027ve added a fast-path for ScriptContext in LdaLookupContextSlot.\n\nLdaLookupGlobalSlot also checks the chain for the extension slot, but this one, the fast path goes to the LdaGlobal IC, which deals with ScriptContexts (in the next CL).",
+      "parentUuid": "1f7cfa1f_a543237c",
+      "range": {
+        "startLine": 851,
+        "startChar": 6,
+        "endLine": 851,
+        "endChar": 32
+      },
+      "revId": "333b53af715f6cde022f2b7e58f4052a220b1cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
