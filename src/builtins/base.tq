@@ -489,6 +489,8 @@ extern enum MessageTemplate {
   kInvalidUsingInForInLoop,
   kIllegalInvocation,
   kInvalidPrivateMemberWrite,
+  kInvalidPrivateBrandInstance,
+  kInvalidPrivateBrandStatic,
   ...
 }
 
