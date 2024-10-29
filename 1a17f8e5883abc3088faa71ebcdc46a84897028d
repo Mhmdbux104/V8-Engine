@@ -119,6 +119,29 @@
       "parentUuid": "bddf6726_65b21577",
       "revId": "1a17f8e5883abc3088faa71ebcdc46a84897028d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0324c49_4d3d39ec",
+        "filename": "src/diagnostics/etw-isolate-load-script-data-win.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-10-29T07:55:19Z",
+      "side": 1,
+      "message": "I\u0027m not sure we really want this.\nIt kind of sets a precedence, beyond the API, nobody is currently calling `DisallowJavascriptExecution::Close`.\n\nWhile you do get some more flexibility with mock testing, I think the V8 approach has been more end-to-end tests. What\u0027s blocking you from just going",
+      "range": {
+        "startLine": 39,
+        "startChar": 0,
+        "endLine": 55,
+        "endChar": 2
+      },
+      "revId": "1a17f8e5883abc3088faa71ebcdc46a84897028d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
