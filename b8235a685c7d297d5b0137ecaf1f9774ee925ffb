@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "497483dc_e54fdd74",
+        "filename": "src/execution/microtask-queue.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1296743
+      },
+      "writtenOn": "2024-10-29T16:54:50Z",
+      "side": 1,
+      "message": "We\u0027re running into a crash because of this.  Your logic seems to only consider adding microtask completed callbacks with a callback, but we add a callback, then remove it when it\u0027s run (it\u0027s a callback that should be called once).\n\nEven for adding items, you don\u0027t seem to merge items, so if I have one item in microtasks_completed_callbacks_ then during a callback add another item, microtasks_completed_callbacks_cow_ will have just the new item, and it\u0027ll then overwrite microtasks_completed_callbacks_ with that, thus dropping the first callback?",
+      "revId": "b8235a685c7d297d5b0137ecaf1f9774ee925ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
