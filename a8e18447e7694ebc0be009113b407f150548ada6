@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "858e010a_1c845ab8",
+        "filename": "src/objects/bigint-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-29T11:16:33Z",
+      "side": 0,
+      "message": "This file is empty currently so I figured I\u0027d delete it, but also happy to keep it around if we expect it to be used again in the future",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 62
+      },
+      "revId": "a8e18447e7694ebc0be009113b407f150548ada6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13252343_e0d7b758",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-29T11:16:33Z",
+      "side": 1,
+      "message": "WDTY? Low priority CL to review at your convenience",
+      "revId": "c5778d543265c74799a80a3b6fba49c7aad558de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71f5b182_2179fe07",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9649,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-29T11:16:33Z",
+      "side": 1,
+      "message": "This is a bit unfortunate. I think ideally we\u0027d at some point migrate the public API to just use size_t\u0027s, but that\u0027s probably a somewhat bigger undertaking. Let me know your preference here.",
+      "range": {
+        "startLine": 9643,
+        "startChar": 0,
+        "endLine": 9649,
+        "endChar": 36
+      },
+      "revId": "c5778d543265c74799a80a3b6fba49c7aad558de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
