@@ -182,6 +182,30 @@
       },
       "revId": "333b53af715f6cde022f2b7e58f4052a220b1cf5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f7cfa1f_a543237c",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 851,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-29T12:06:53Z",
+      "side": 1,
+      "message": "even if they didn\u0027t, you\u0027d need to handle the case that any context _between_ the current context and the script context could have a context extension. This isn\u0027t an optimisation for a TODO, not handling script contexts in LdaLookupContextSlot will mean that mutable heap numbers will broken for scripts with an eval.",
+      "parentUuid": "4d48a97c_c2795ec1",
+      "range": {
+        "startLine": 851,
+        "startChar": 6,
+        "endLine": 851,
+        "endChar": 32
+      },
+      "revId": "333b53af715f6cde022f2b7e58f4052a220b1cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
