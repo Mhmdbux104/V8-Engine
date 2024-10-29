@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2b18628_09d9be87",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-10-29T12:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd246617_dee9ee0e",
+      "range": {
+        "startLine": 231,
+        "startChar": 13,
+        "endLine": 231,
+        "endChar": 68
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d55266c9_1563197b",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-24T10:24:17Z",
       "side": 1,
       "message": "Wasn\u0027t it just checked in line 292 that there isn\u0027t an entry for `op_idx` in `node_to_intersect_packnodes_`? how can the `emplace` return false?",
+      "range": {
+        "startLine": 296,
+        "startChar": 6,
+        "endLine": 296,
+        "endChar": 34
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7552ec87_7b6b168d",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 296,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-10-29T12:25:56Z",
+      "side": 1,
+      "message": "Thanks for the catch. Replaced with a DCHECK(result).",
+      "parentUuid": "d55266c9_1563197b",
       "range": {
         "startLine": 296,
         "startChar": 6,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f484254f_a0499e59",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-10-29T12:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8fd4db76_23b94082",
+      "range": {
+        "startLine": 345,
+        "startChar": 24,
+        "endLine": 345,
+        "endChar": 39
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8aa6717b_c0137e27",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-10-24T10:24:17Z",
       "side": 1,
       "message": "Nit: This should be `const\u0026` (same in line 633). We should almost never perform direct modifications on the graph.",
+      "range": {
+        "startLine": 588,
+        "startChar": 4,
+        "endLine": 588,
+        "endChar": 17
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9838fffb_3e91f9fe",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 588,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-10-29T12:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8aa6717b_c0137e27",
       "range": {
         "startLine": 588,
         "startChar": 4,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e704c91_5e8f16f5",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 980,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-10-29T12:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8c49637_de55c303",
+      "range": {
+        "startLine": 980,
+        "startChar": 6,
+        "endLine": 980,
+        "endChar": 32
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8a9f960_4ecd7ca0",
@@ -146,6 +266,30 @@
       "writtenOn": "2024-10-24T10:24:17Z",
       "side": 1,
       "message": "Same as below, I\u0027m worried about the memory usage of these nested unordered sets in unordered maps. That sounds like a lot of overhead.",
+      "range": {
+        "startLine": 488,
+        "startChar": 2,
+        "endLine": 489,
+        "endChar": 35
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbf77043_e2cdfef7",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 489,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-10-29T12:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8a9f960_4ecd7ca0",
       "range": {
         "startLine": 488,
         "startChar": 2,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b2a6831_02bc9828",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-10-29T12:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28f72c33_1fb8fba8",
+      "range": {
+        "startLine": 531,
+        "startChar": 8,
+        "endLine": 531,
+        "endChar": 33
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a6c8b49_b490093a",
@@ -196,6 +364,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eac6240_73588096",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 532,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-10-29T12:25:56Z",
+      "side": 1,
+      "message": "Consider we will call this when ReducePhi where the index comes from the old_block_id, it might be out of bounds. To be safe, I changed the above check to index \u003e\u003d pnode-\u003eGetOperandsSize(). For invalid OpIndex, it should be guarded in later access. Is this better?",
+      "parentUuid": "4a6c8b49_b490093a",
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fab0ebf_3d8937db",
@@ -209,6 +395,30 @@
       "writtenOn": "2024-10-24T10:24:17Z",
       "side": 1,
       "message": "I\u0027m a bit worried that an `unordered_map` of `unordered_set`s might use huge amounts of memory. Do we ever search in the `unordreed_set`? I could only find cases where we iterate over the whole inner set, so can we make that a zone vector instead?\n\nIs this needed because of the `MergeSLPTrees()`?\n\nAlso: What is an `SLPTree`? Can we add a comment to the class definition?\nEdit: After a google search I figured out that it\u0027s `Superword Level Parallelism` and after searching for that it turns out that we do have such comments in the Turbofan revectorization, maybe we can take them over if they apply in the same way to turboshaft?",
+      "range": {
+        "startLine": 559,
+        "startChar": 2,
+        "endLine": 559,
+        "endChar": 56
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acd98721_eb27b1d4",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-10-29T12:25:56Z",
+      "side": 1,
+      "message": "Yes, we can use the zone vector instead. I was worried it\u0027s possible to have duplicate entries when merge vectors. But I double checked it should not. Considering the memory consumption as you mentioned I chanced to use ZoneVector instead.\nGood catch on the comment of SLPTree, I have updated that for Turboshaft as well. 😊",
+      "parentUuid": "5fab0ebf_3d8937db",
       "range": {
         "startLine": 559,
         "startChar": 2,
@@ -242,6 +452,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f108a73e_d85bc902",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-10-29T12:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "00130005_2182665f",
+      "range": {
+        "startLine": 629,
+        "startChar": 8,
+        "endLine": 629,
+        "endChar": 53
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a021a9ee_c4c0e9af",
@@ -255,6 +489,30 @@
       "writtenOn": "2024-10-24T10:24:17Z",
       "side": 1,
       "message": "Nit: Looking at the different cases, I\u0027d probably make the `0` argument for the index explicit.",
+      "range": {
+        "startLine": 819,
+        "startChar": 38,
+        "endLine": 819,
+        "endChar": 56
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "516bbc98_c704f240",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 819,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-10-29T12:25:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a021a9ee_c4c0e9af",
       "range": {
         "startLine": 819,
         "startChar": 38,
@@ -290,6 +548,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7a549203_473dc13f",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-10-29T12:25:56Z",
+      "side": 1,
+      "message": "The lambda function is required because the Op is a template type and would be instantiated by different Operations. I did not find other way to resolve this.",
+      "parentUuid": "f3390788_6aa77e98",
+      "range": {
+        "startLine": 1070,
+        "startChar": 43,
+        "endLine": 1074,
+        "endChar": 17
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b041eb18_3a004c09",
         "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
         "patchSetId": 2
@@ -301,6 +583,30 @@
       "writtenOn": "2024-10-24T10:24:17Z",
       "side": 1,
       "message": "So the difference between this test case and the previous one are the order of the two inputs of the `F32x4Add` and the order of the inputs for the `F32x4Add` below.\nWhat\u0027s the impact of this / what difference does this try to cover in the algorithm?\n(Given that I\u0027d assume an add is commutative anyways?)\nTo make these different cases clearer, it could even be worthwhile to make this a parametrized test case (and if it really is about swapping the order, it could be as simple as a bool parameter `inputs_swapped` or something like that as long as it is clear what it changes / tests when swapping these inputs.",
+      "range": {
+        "startLine": 6361,
+        "startChar": 0,
+        "endLine": 6362,
+        "endChar": 58
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5633aebe_7ba8b44a",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 6362,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-10-29T12:25:56Z",
+      "side": 1,
+      "message": "Yes, the order of the inputs in F32x4Add will decide how the ForcePackNode and IntersectPackNode are created, while the inputs are always reduced in the same order.\nWhen reduce temp2 in the first test, it is reduced as a ForcePackNode, while in the second test, it will be reduced as an IntersectPackNode and go through slightly different logical path.\nTest cases updated as suggested to reduce the duplicate code.",
+      "parentUuid": "b041eb18_3a004c09",
       "range": {
         "startLine": 6361,
         "startChar": 0,

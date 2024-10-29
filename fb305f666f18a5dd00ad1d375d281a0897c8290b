@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "033386c6_9d85dd45",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-10-29T12:25:56Z",
+      "side": 1,
+      "message": "Hi Matthias, Thanks very much for the comments! Patch is updated accordingly. PTAL, Thanks!",
+      "revId": "fb305f666f18a5dd00ad1d375d281a0897c8290b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
