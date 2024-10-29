@@ -2826,14 +2826,14 @@ Node* WasmGraphBuilder::BuildCallNode(size_t param_count,
 }
 
 template <typename T>
-Node* WasmGraphBuilder::BuildWasmCall(const Signature<T>* sig,
+Node* WasmGraphBuilder::BuildWasmCall(bool indirect, const Signature<T>* sig,
                                       base::Vector<Node*> args,
                                       base::Vector<Node*> rets,
                                       wasm::WasmCodePosition position,
                                       Node* implicit_first_arg,
                                       Node* frame_state) {
   CallDescriptor* call_descriptor = GetWasmCallDescriptor(
-      mcgraph()->zone(), sig, kWasmFunction, frame_state != nullptr);
+      mcgraph()->zone(), sig, indirect, kWasmFunction, frame_state != nullptr);
   const Operator* op = mcgraph()->common()->Call(call_descriptor);
   Node* call = BuildCallNode(sig->parameter_count(), args, position,
                              implicit_first_arg, op, frame_state);
@@ -2862,9 +2862,10 @@ Node* WasmGraphBuilder::BuildWasmCall(const Signature<T>* sig,
 Node* WasmGraphBuilder::BuildWasmReturnCall(const wasm::FunctionSig* sig,
                                             base::Vector<Node*> args,
                                             wasm::WasmCodePosition position,
-                                            Node* implicit_first_arg) {
+                                            Node* implicit_first_arg,
+                                            bool indirect) {
   CallDescriptor* call_descriptor =
-      GetWasmCallDescriptor(mcgraph()->zone(), sig);
+      GetWasmCallDescriptor(mcgraph()->zone(), sig, indirect);
   const Operator* op = mcgraph()->common()->TailCall(call_descriptor);
   Node* call = BuildCallNode(sig->parameter_count(), args, position,
                              implicit_first_arg, op);
@@ -2915,11 +2916,11 @@ Node* WasmGraphBuilder::BuildImportCall(
 
   switch (continuation) {
     case kCallContinues:
-      return BuildWasmCall(sig, args, rets, position, implicit_arg,
+      return BuildWasmCall(true, sig, args, rets, position, implicit_arg,
                            frame_state);
     case kReturnCall:
       DCHECK(rets.empty());
-      return BuildWasmReturnCall(sig, args, position, implicit_arg);
+      return BuildWasmReturnCall(sig, args, position, implicit_arg, true);
   }
 }
 
@@ -2939,7 +2940,7 @@ Node* WasmGraphBuilder::CallDirect(uint32_t index, base::Vector<Node*> args,
   Address code = static_cast<Address>(index);
   args[0] = mcgraph()->RelocatableIntPtrConstant(code, RelocInfo::WASM_CALL);
 
-  return BuildWasmCall(sig, args, rets, position, GetInstanceData());
+  return BuildWasmCall(false, sig, args, rets, position, GetInstanceData());
 }
 
 Node* WasmGraphBuilder::CallIndirect(uint32_t table_index,
@@ -3096,20 +3097,21 @@ Node* WasmGraphBuilder::BuildIndirectCall(uint32_t table_index,
 
   switch (continuation) {
     case kCallContinues:
-      return BuildWasmCall(sig, args, rets, position, implicit_arg);
+      return BuildWasmCall(true, sig, args, rets, position, implicit_arg);
     case kReturnCall:
-      return BuildWasmReturnCall(sig, args, position, implicit_arg);
+      return BuildWasmReturnCall(sig, args, position, implicit_arg, true);
   }
 }
 
 Node* WasmGraphBuilder::BuildLoadCallTargetFromExportedFunctionData(
     Node* function_data) {
-  Node* internal = gasm_->LoadProtectedPointerFromObject(
-      function_data, wasm::ObjectAccess::ToTagged(
-                         WasmExportedFunctionData::kProtectedInternalOffset));
-  return gasm_->LoadFromObject(
-      MachineType::WasmCodePointer(), internal,
-      wasm::ObjectAccess::ToTagged(WasmInternalFunction::kCallTargetOffset));
+  UNREACHABLE();
+  // Node* internal = gasm_->LoadProtectedPointerFromObject(
+  //     function_data, wasm::ObjectAccess::ToTagged(
+  //                        WasmExportedFunctionData::kProtectedInternalOffset));
+  // return gasm_->LoadFromObject(
+  //     MachineType::WasmCodePointer(), internal,
+  //     wasm::ObjectAccess::ToTagged(WasmInternalFunction::kCallTargetOffset));
 }
 
 // TODO(9495): Support CAPI function refs.
@@ -3155,9 +3157,10 @@ Node* WasmGraphBuilder::BuildCallRef(const wasm::FunctionSig* sig,
 
   args[0] = target;
 
-  Node* call = continuation == kCallContinues
-                   ? BuildWasmCall(sig, args, rets, position, implicit_arg)
-                   : BuildWasmReturnCall(sig, args, position, implicit_arg);
+  Node* call =
+      continuation == kCallContinues
+          ? BuildWasmCall(true, sig, args, rets, position, implicit_arg)
+          : BuildWasmReturnCall(sig, args, position, implicit_arg, true);
   return call;
 }
 
@@ -7622,8 +7625,9 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
       Node* implicit_arg = gasm_->LoadProtectedPointerFromObject(
           internal, wasm::ObjectAccess::ToTagged(
                         WasmInternalFunction::kProtectedImplicitArgOffset));
-      BuildWasmCall(wrapper_sig_, base::VectorOf(args), base::VectorOf(rets),
-                    wasm::kNoCodePosition, implicit_arg, frame_state);
+      BuildWasmCall(true, wrapper_sig_, base::VectorOf(args),
+                    base::VectorOf(rets), wasm::kNoCodePosition, implicit_arg,
+                    frame_state);
     }
 
     Node* jsval;
@@ -8225,6 +8229,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
                  isolate_root, Isolate::c_entry_fp_offset(), fp_value);
 
     Node* function = BuildLoadCallTargetFromExportedFunctionData(sfi_data);
+    // TODO(sroettger) deref wasm code pointer
 
     // Parameters: Address host_data_foreign, Address arguments.
     MachineType host_sig_types[] = {
@@ -8455,7 +8460,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
 
     // Call the wasm code.
     auto call_descriptor =
-        GetWasmCallDescriptor(mcgraph()->zone(), wrapper_sig_);
+        GetWasmCallDescriptor(mcgraph()->zone(), wrapper_sig_, true);
 
     DCHECK_EQ(pos, args.size());
     Node* call = gasm_->Call(call_descriptor, pos, args.begin());
@@ -8658,7 +8663,7 @@ wasm::WasmCompilationResult CompileWasmMathIntrinsic(
   builder.Return(node);
 
   // Run the compiler pipeline to generate machine code.
-  auto call_descriptor = GetWasmCallDescriptor(&zone, sig);
+  auto call_descriptor = GetWasmCallDescriptor(&zone, sig, false);
   if (mcgraph->machine()->Is32()) {
     call_descriptor = GetI32WasmCallDescriptor(&zone, call_descriptor);
   }
@@ -8734,8 +8739,8 @@ wasm::WasmCompilationResult CompileWasmImportCallWrapper(
     builder.BuildWasmToJSWrapper(kind, expected_arity, suspend);
 
     // Schedule and compile to machine code.
-    CallDescriptor* incoming =
-        GetWasmCallDescriptor(&zone, sig, WasmCallKind::kWasmImportWrapper);
+    CallDescriptor* incoming = GetWasmCallDescriptor(
+        &zone, sig, false, WasmCallKind::kWasmImportWrapper);
     if (machine->Is32()) {
       incoming = GetI32WasmCallDescriptor(&zone, incoming);
     }
@@ -8784,8 +8789,8 @@ wasm::WasmCompilationResult CompileWasmCapiCallWrapper(
     builder.BuildCapiCallWrapper();
 
     // Run the compiler pipeline to generate machine code.
-    CallDescriptor* call_descriptor =
-        GetWasmCallDescriptor(&zone, sig, WasmCallKind::kWasmCapiFunction);
+    CallDescriptor* call_descriptor = GetWasmCallDescriptor(
+        &zone, sig, false, WasmCallKind::kWasmCapiFunction);
     if (mcgraph->machine()->Is32()) {
       call_descriptor = GetI32WasmCallDescriptor(&zone, call_descriptor);
     }
@@ -8824,8 +8829,8 @@ wasm::WasmCompilationResult CompileWasmJSFastCallWrapper(
   builder.BuildJSFastApiCallWrapper(callable);
 
   // Run the compiler pipeline to generate machine code.
-  CallDescriptor* call_descriptor =
-      GetWasmCallDescriptor(&zone, sig, WasmCallKind::kWasmImportWrapper);
+  CallDescriptor* call_descriptor = GetWasmCallDescriptor(
+      &zone, sig, false, WasmCallKind::kWasmImportWrapper);
   if (mcgraph->machine()->Is32()) {
     call_descriptor = GetI32WasmCallDescriptor(&zone, call_descriptor);
   }
@@ -8961,7 +8966,8 @@ wasm::WasmCompilationResult ExecuteTurbofanWasmCompilation(
   }
 
   // Run the compiler pipeline to generate machine code.
-  auto call_descriptor = GetWasmCallDescriptor(&zone, data.func_body.sig);
+  auto call_descriptor =
+      GetWasmCallDescriptor(&zone, data.func_body.sig, false);
   if (mcgraph->machine()->Is32()) {
     call_descriptor = GetI32WasmCallDescriptor(&zone, call_descriptor);
   }

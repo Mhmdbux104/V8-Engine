@@ -48,7 +48,8 @@ wasm::WasmCompilationResult ExecuteTurboshaftWasmCompilation(
   data.source_positions =
       mcgraph->zone()->New<SourcePositionTable>(mcgraph->graph());
   data.assumptions = new wasm::AssumptionsJournal();
-  auto call_descriptor = GetWasmCallDescriptor(&zone, data.func_body.sig);
+  auto call_descriptor =
+      GetWasmCallDescriptor(&zone, data.func_body.sig, false);
 
   if (!Pipeline::GenerateWasmCodeFromTurboshaftGraph(
           &info, env, data, mcgraph, detected, call_descriptor)) {
