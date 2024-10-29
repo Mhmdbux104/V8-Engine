@@ -22,6 +22,30 @@
       },
       "revId": "a8e18447e7694ebc0be009113b407f150548ada6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52211f1f_790de9b4",
+        "filename": "src/objects/bigint-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-29T16:44:48Z",
+      "side": 0,
+      "message": "Fine to delete, I think.",
+      "parentUuid": "858e010a_1c845ab8",
+      "range": {
+        "startLine": 1,
+        "startChar": 0,
+        "endLine": 1,
+        "endChar": 62
+      },
+      "revId": "a8e18447e7694ebc0be009113b407f150548ada6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

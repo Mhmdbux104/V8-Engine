@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07a83ad2_c8a33c50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-29T16:44:48Z",
+      "side": 1,
+      "message": "LGTM with comments that you may or may not find actionable right now. (If you do decide to update `src/bigint/*`, I\u0027d do that in a follow-up CL. I\u0027m not sure it\u0027s worth the effort.)",
+      "revId": "c5778d543265c74799a80a3b6fba49c7aad558de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "71f5b182_2179fe07",
@@ -36,6 +53,122 @@
         "startChar": 0,
         "endLine": 9649,
         "endChar": 36
+      },
+      "revId": "c5778d543265c74799a80a3b6fba49c7aad558de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bdcb66f1_da5f5117",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 9649,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-29T16:44:48Z",
+      "side": 1,
+      "message": "Yeah, public API changes are a bit annoying; I\u0027m fine with postponing that until there\u0027s a need (we currently limit BigInts to 2*30 bits, and have no plans to raise that limit, so an `int` is perfectly sufficient for the word count).",
+      "parentUuid": "71f5b182_2179fe07",
+      "range": {
+        "startLine": 9643,
+        "startChar": 0,
+        "endLine": 9649,
+        "endChar": 36
+      },
+      "revId": "c5778d543265c74799a80a3b6fba49c7aad558de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7222ba4_301c56bc",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-29T16:44:48Z",
+      "side": 1,
+      "message": "This is an implicit `uint32_t` -\u003e `int` conversion now...",
+      "range": {
+        "startLine": 148,
+        "startChar": 24,
+        "endLine": 148,
+        "endChar": 32
+      },
+      "revId": "c5778d543265c74799a80a3b6fba49c7aad558de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5620eb46_637be814",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-29T16:44:48Z",
+      "side": 1,
+      "message": "...and this assignment performs an implicit `int` -\u003e `uint32_t` conversion. Perhaps it\u0027s not urgent to fix that; I\u0027m just pointing out that this CL only moves the boundary where the implicit conversions happen, without actually avoiding them.",
+      "range": {
+        "startLine": 435,
+        "startChar": 24,
+        "endLine": 435,
+        "endChar": 26
+      },
+      "revId": "c5778d543265c74799a80a3b6fba49c7aad558de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0116a66d_558d51e5",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-29T16:44:48Z",
+      "side": 1,
+      "message": "Re-reading `x-\u003edigits()` here is vulnerable to concurrent value swapping of the `length()` field, but also essential for reading the possibly-updated `raw_digits()` pointer after the allocation on line 438, so we can\u0027t just apply the usual fix of reading things only once.\nBut I think it\u0027s fine because this would at worst spread existing in-sandbox corruption further inside the sandbox?",
+      "range": {
+        "startLine": 443,
+        "startChar": 27,
+        "endLine": 443,
+        "endChar": 38
+      },
+      "revId": "c5778d543265c74799a80a3b6fba49c7aad558de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f426df5_fa4f8878",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-29T16:44:48Z",
+      "side": 1,
+      "message": "This and the `int`s on lines 761, 767, 784 should probably also be updated for consistency.",
+      "range": {
+        "startLine": 759,
+        "startChar": 8,
+        "endLine": 759,
+        "endChar": 11
       },
       "revId": "c5778d543265c74799a80a3b6fba49c7aad558de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
