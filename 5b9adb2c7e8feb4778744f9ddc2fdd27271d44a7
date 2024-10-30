@@ -197,6 +197,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f5dc68c1_cb718e69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1420650
+      },
+      "writtenOn": "2024-10-30T08:16:40Z",
+      "side": 1,
+      "message": "Do we still want this CL? To me I think the benefit is limited because we already align \"add+jcc\" by \"add+nop+jcc\", while this CL can optimized it to \"nop+add+jcc\". So I\u0027m fine with not landing this if there is no significant improvement.",
+      "parentUuid": "94968353_b090c018",
+      "revId": "5b9adb2c7e8feb4778744f9ddc2fdd27271d44a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "66b9fcb3_511104d9",
         "filename": "src/codegen/x64/assembler-x64.h",
         "patchSetId": 1
