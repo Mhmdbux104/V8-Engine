@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "2d9cea3bbcdfd40b7fe9df38dfa4f0b4fa5d73f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88230124_deac418a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-30T06:36:14Z",
+      "side": 1,
+      "message": "Thanks for the quick fix!",
+      "revId": "2d9cea3bbcdfd40b7fe9df38dfa4f0b4fa5d73f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "608c110a_91ffc678",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-30T06:36:14Z",
+      "side": 1,
+      "message": "Not relevant to this CL, but it\u0027s pretty subtle that slots containing only smis can be skipped here and are picked up automatically by the serializer.",
+      "revId": "2d9cea3bbcdfd40b7fe9df38dfa4f0b4fa5d73f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
