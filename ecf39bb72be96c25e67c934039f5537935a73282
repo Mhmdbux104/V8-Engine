@@ -97,6 +97,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2615810_5d4f36ce",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2346,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-30T15:54:53Z",
+      "side": 1,
+      "message": "Than loading the whole side table? Probably yes (doubly so if it\u0027s just a Smi).",
+      "parentUuid": "442601fc_7b42ab16",
+      "range": {
+        "startLine": 2346,
+        "startChar": 2,
+        "endLine": 2346,
+        "endChar": 21
+      },
+      "revId": "ecf39bb72be96c25e67c934039f5537935a73282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9acdb732_26db2d9e",
         "filename": "test/mjsunit/maglev/load_mutable_heap_slot_context_specialized.js",
         "patchSetId": 10
