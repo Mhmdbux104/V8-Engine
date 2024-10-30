@@ -4,10 +4,12 @@
 
 #include "src/compiler/js-context-specialization.h"
 
+#include "src/base/logging.h"
 #include "src/compiler/access-builder.h"
 #include "src/compiler/common-operator.h"
 #include "src/compiler/compilation-dependencies.h"
 #include "src/compiler/const-tracking-let-helpers.h"
+#include "src/compiler/feedback-source.h"
 #include "src/compiler/js-graph.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/js-operator.h"
@@ -108,6 +110,24 @@ Reduction JSContextSpecialization::SimplifyJSStoreContext(Node* node,
 
   const Operator* op =
       jsgraph_->javascript()->StoreContext(new_depth, access.index());
+  NodeProperties::ReplaceContextInput(node, new_context);
+  NodeProperties::ChangeOp(node, op);
+  return Changed(node);
+}
+
+Reduction JSContextSpecialization::SimplifyJSStoreScriptContext(
+    Node* node, Node* new_context, size_t new_depth) {
+  DCHECK_EQ(IrOpcode::kJSStoreScriptContext, node->opcode());
+  const ContextAccess& access = ContextAccessOf(node->op());
+  DCHECK_LE(new_depth, access.depth());
+
+  if (new_depth == access.depth() &&
+      new_context == NodeProperties::GetContextInput(node)) {
+    return NoChange();
+  }
+
+  const Operator* op =
+      jsgraph_->javascript()->StoreScriptContext(new_depth, access.index());
   NodeProperties::ReplaceContextInput(node, new_context);
   NodeProperties::ChangeOp(node, op);
   return Changed(node);
@@ -233,6 +253,8 @@ Reduction JSContextSpecialization::ReduceJSLoadScriptContext(Node* node) {
   size_t depth = access.depth();
 
   // First walk up the context chain in the graph as far as possible.
+  Node* effect = NodeProperties::GetEffectInput(node);
+  Node* control = NodeProperties::GetControlInput(node);
   Node* context = NodeProperties::GetOuterContext(node, &depth);
 
   OptionalContextRef maybe_concrete =
@@ -262,26 +284,22 @@ Reduction JSContextSpecialization::ReduceJSLoadScriptContext(Node* node) {
       OptionalObjectRef maybe_value =
           concrete.get(broker(), static_cast<int>(access.index()));
       Node* constant = jsgraph_->ConstantNoHole(*maybe_value, broker());
-      ReplaceWithValue(node, constant);
-      return Replace(constant);
+      ReplaceWithValue(node, constant, effect, control);
+      return Changed(node);
     }
     case ContextSidePropertyCell::kSmi: {
       broker()->dependencies()->DependOnScriptContextSlotProperty(
           concrete, access.index(), property, broker());
-      Node* effect = NodeProperties::GetEffectInput(node);
-      Node* control = jsgraph_->graph()->start();
       Node* load = effect = jsgraph_->graph()->NewNode(
           jsgraph_->simplified()->LoadField(
               AccessBuilder::ForContextSlotSmi(access.index())),
           jsgraph_->ConstantNoHole(concrete, broker()), effect, control);
-      ReplaceWithValue(node, load, effect);
+      ReplaceWithValue(node, load, effect, control);
       return Changed(node);
     }
     case ContextSidePropertyCell::kMutableHeapNumber: {
       broker()->dependencies()->DependOnScriptContextSlotProperty(
           concrete, access.index(), property, broker());
-      Node* effect = NodeProperties::GetEffectInput(node);
-      Node* control = jsgraph_->graph()->start();
       Node* heap_number = effect = jsgraph_->graph()->NewNode(
           jsgraph_->simplified()->LoadField(
               AccessBuilder::ForContextSlot(access.index())),
@@ -290,16 +308,16 @@ Reduction JSContextSpecialization::ReduceJSLoadScriptContext(Node* node) {
           jsgraph_->graph()->NewNode(jsgraph_->simplified()->LoadField(
                                          AccessBuilder::ForHeapNumberValue()),
                                      heap_number, effect, control);
-      ReplaceWithValue(node, double_load, effect);
+      ReplaceWithValue(node, double_load, effect, control);
       return Changed(node);
     }
     case ContextSidePropertyCell::kOther: {
       // Do a normal context load.
-      const Operator* op =
-          jsgraph_->javascript()->LoadContext(depth, access.index(), false);
-      NodeProperties::ReplaceContextInput(
-          node, jsgraph()->ConstantNoHole(concrete, broker()));
-      NodeProperties::ChangeOp(node, op);
+      Node* load = effect = jsgraph_->graph()->NewNode(
+          jsgraph_->simplified()->LoadField(
+              AccessBuilder::ForContextSlot(access.index())),
+          jsgraph_->ConstantNoHole(concrete, broker()), effect, control);
+      ReplaceWithValue(node, load, effect, control);
       return Changed(node);
     }
   }
@@ -342,46 +360,102 @@ Reduction JSContextSpecialization::ReduceJSStoreScriptContext(Node* node) {
 
   const ContextAccess& access = ContextAccessOf(node->op());
   size_t depth = access.depth();
-  int side_data_index = ConstTrackingLetSideDataIndexForAccess(access.index());
 
   // First walk up the context chain in the graph until we reduce the depth to 0
   // or hit a node that does not have a CreateXYZContext operator.
   Node* context = NodeProperties::GetOuterContext(node, &depth);
-
-  OptionalContextRef maybe_context =
-      GetSpecializationContext(broker(), context, &depth, outer());
-  if (IsConstTrackingLetVariableSurelyNotConstant(maybe_context, depth,
-                                                  side_data_index, broker())) {
-    // The value is not a constant any more, so we don't need to generate
-    // code for invalidating the side data.
-    const Operator* op =
-        jsgraph_->javascript()->StoreContext(access.depth(), access.index());
-    NodeProperties::ChangeOp(node, op);
-    return Changed(node);
-  }
-
-  // The value might be a constant. Generate code which checks the side data and
-  // potentially invalidates the constness.
+  Node* value = NodeProperties::GetValueInput(node, 0);
   Node* effect = NodeProperties::GetEffectInput(node);
   Node* control = NodeProperties::GetControlInput(node);
 
-  // Generate code to walk up the contexts the remaining depth.
-  for (size_t i = 0; i < depth; ++i) {
-    context = effect = jsgraph_->graph()->NewNode(
-        jsgraph_->simplified()->LoadField(
-            AccessBuilder::ForContextSlotKnownPointer(Context::PREVIOUS_INDEX)),
-        context, effect, control);
+  OptionalContextRef maybe_concrete =
+      GetSpecializationContext(broker(), context, &depth, outer());
+  if (!maybe_concrete.has_value()) {
+    // We do not have a concrete context object, so we can only partially reduce
+    // the load by folding-in the outer context node.
+    return SimplifyJSStoreScriptContext(node, context, depth);
   }
 
-  GenerateCheckConstTrackingLetSideData(context, &effect, &control,
-                                        side_data_index, jsgraph_);
-
-  // If we're still here (not deopted) the side data implied that the value was
-  // already not a constant, so we can just store into it.
-  const Operator* op = jsgraph_->javascript()->StoreContext(0, access.index());
-  Node* new_store = jsgraph_->graph()->NewNode(
-      op, NodeProperties::GetValueInput(node, 0), context, effect, control);
-  return Replace(new_store);
+  // Now walk up the concrete context chain for the remaining depth.
+  ContextRef concrete = maybe_concrete.value();
+  concrete = concrete.previous(broker(), &depth);
+  if (depth > 0) {
+    TRACE_BROKER_MISSING(broker(), "previous value for context " << concrete);
+    return SimplifyJSStoreScriptContext(
+        node, jsgraph()->ConstantNoHole(concrete, broker()), depth);
+  }
+  DCHECK(concrete.object()->IsScriptContext());
+  auto property =
+      concrete.object()->GetScriptContextSideProperty(access.index());
+  if (property == ContextSidePropertyCell::kConst) {
+    broker()->dependencies()->DependOnScriptContextSlotProperty(
+        concrete, access.index(), property, broker());
+    compiler::OptionalObjectRef constant =
+        concrete.get(broker(), static_cast<int>(access.index()));
+    CHECK(constant.has_value());
+    Node* check = jsgraph()->graph()->NewNode(
+        jsgraph()->simplified()->CheckIf(DeoptimizeReason::kWrongValue),
+        jsgraph()->graph()->NewNode(
+            jsgraph()->simplified()->ReferenceEqual(),
+            jsgraph()->ConstantNoHole(*constant, broker()), value),
+        effect, control);
+    ReplaceWithValue(node, check, check, control);
+    return Changed(node);
+  }
+  if (v8_flags.script_context_mutable_heap_number) {
+    switch (property) {
+      case ContextSidePropertyCell::kConst:
+        UNREACHABLE();
+      case ContextSidePropertyCell::kSmi: {
+        broker()->dependencies()->DependOnScriptContextSlotProperty(
+            concrete, access.index(), property, broker());
+        Node* smi_value = effect = jsgraph()->graph()->NewNode(
+            jsgraph()->simplified()->CheckSmi(FeedbackSource()), value, effect,
+            control);
+        Node* smi_store = jsgraph()->graph()->NewNode(
+            jsgraph()->simplified()->StoreField(
+                AccessBuilder::ForContextSlotSmi(access.index())),
+            jsgraph()->ConstantNoHole(concrete, broker()), smi_value, effect,
+            control);
+        ReplaceWithValue(node, smi_store, smi_store, control);
+        return Changed(node);
+      }
+      case ContextSidePropertyCell::kMutableHeapNumber: {
+        broker()->dependencies()->DependOnScriptContextSlotProperty(
+            concrete, access.index(), property, broker());
+        Node* mutable_heap_number = effect = jsgraph()->graph()->NewNode(
+            jsgraph()->simplified()->LoadField(
+                AccessBuilder::ForContextSlot(access.index())),
+            jsgraph()->ConstantNoHole(concrete, broker()), effect, control);
+        Node* double_value = effect = jsgraph()->graph()->NewNode(
+            jsgraph()->simplified()->CheckNumber(FeedbackSource()), value,
+            effect, control);
+        Node* double_store = jsgraph()->graph()->NewNode(
+            jsgraph()->simplified()->StoreField(
+                AccessBuilder::ForHeapNumberValue()),
+            mutable_heap_number, double_value, effect, control);
+        ReplaceWithValue(node, double_store, double_store, control);
+        return Changed(node);
+      }
+      case ContextSidePropertyCell::kOther: {
+        // Do a normal context store.
+        Node* store = jsgraph()->graph()->NewNode(
+            jsgraph()->simplified()->StoreField(
+                AccessBuilder::ForContextSlot(access.index())),
+            jsgraph()->ConstantNoHole(concrete, broker()), value, effect,
+            control);
+        ReplaceWithValue(node, store, store, control);
+        return Changed(node);
+      }
+    }
+  }
+  // Do a normal context store.
+  Node* store = jsgraph()->graph()->NewNode(
+      jsgraph()->simplified()->StoreField(
+          AccessBuilder::ForContextSlot(access.index())),
+      jsgraph()->ConstantNoHole(concrete, broker()), value, effect, control);
+  ReplaceWithValue(node, store, store, control);
+  return Changed(node);
 }
 
 OptionalContextRef GetModuleContext(JSHeapBroker* broker, Node* node,
@@ -406,8 +480,8 @@ OptionalContextRef GetModuleContext(JSHeapBroker* broker, Node* node,
       // don't preserve the reason why it is safe to read. Thus we must
       // over-approximate here and assume the existence of a memory fence. In
       // the future, we should consider having the graph store ObjectRefs or
-      // ObjectData pointer instead, which would make new ref construction here
-      // unnecessary.
+      // ObjectData pointer instead, which would make new ref construction
+      // here unnecessary.
       HeapObjectRef object =
           MakeRefAssumeMemoryFence(broker, HeapConstantOf(context->op()));
       if (object.IsContext()) {

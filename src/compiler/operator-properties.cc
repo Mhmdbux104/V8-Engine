@@ -211,7 +211,6 @@ bool OperatorProperties::HasFrameStateInput(const Operator* op) {
     case IrOpcode::kJSDefineNamedOwnProperty:
     case IrOpcode::kJSSetKeyedProperty:
     case IrOpcode::kJSDefineKeyedOwnProperty:
-
     // Conversions
     case IrOpcode::kJSToLength:
     case IrOpcode::kJSToName:
