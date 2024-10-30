@@ -252,10 +252,7 @@ namespace {
 
 AssemblerOptions BaselineAssemblerOptions(Isolate* isolate) {
   AssemblerOptions options = AssemblerOptions::Default(isolate);
-  options.builtin_call_jump_mode =
-      isolate->is_short_builtin_calls_enabled()
-          ? BuiltinCallJumpMode::kPCRelative
-          : kFallbackBuiltinCallJumpModeForBaseline;
+  options.builtin_call_jump_mode = BuiltinCallJumpMode::kIndirect;
   return options;
 }
 
@@ -671,6 +668,21 @@ void BaselineCompiler::CallRuntime(Runtime::FunctionId function, Args... args) {
   __ CallRuntime(function, nargs);
 }
 
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
+template <typename... Args>
+void BaselineCompiler::CallLoadICHandler(Register builtin_index, Args... args) {
+  ASM_CODE_COMMENT(&masm_);
+  detail::MoveArgumentsForBuiltin<Builtin::kLoadICBaseline>(&basm_, args...);
+  __ CallBuiltinByIndex(builtin_index);
+}
+
+void BaselineCompiler::LoadFeedback(Register output, int slot_index) {
+  ASM_CODE_COMMENT(&masm_);
+  LoadFeedbackVector(output);
+  __ LoadFeedback(output, output, slot_index);
+}
+#endif
+
 // Returns into kInterpreterAccumulatorRegister
 void BaselineCompiler::JumpIfToBoolean(bool do_jump_if_true, Label* label,
                                        Label::Distance distance) {
@@ -886,9 +898,18 @@ void BaselineCompiler::VisitMov() {
 }
 
 void BaselineCompiler::VisitGetNamedProperty() {
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
+  BaselineAssembler::ScratchRegisterScope scratch_scope(&basm_);
+  Register scratch = scratch_scope.AcquireScratch();
+  LoadFeedback(scratch, Index(2) + 2);
+  CallLoadICHandler(scratch, RegisterOperand(0), Constant<Name>(1),
+                    IndexAsTagged(2));
+
+#else
   CallBuiltin<Builtin::kLoadICBaseline>(RegisterOperand(0),  // object
                                         Constant<Name>(1),   // name
                                         IndexAsTagged(2));   // slot
+#endif
 }
 
 void BaselineCompiler::VisitGetNamedPropertyFromSuper() {
