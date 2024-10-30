@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eb3b5c1_ffc8a613",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-30T14:31:30Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "847158bcfdc747eb755368bd5ffd96b095b176a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39b61f7f_ca002486",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1096,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-30T14:31:30Z",
+      "side": 1,
+      "message": "nit: Same code is used multiple times. Can you extract it into a helper function?",
+      "range": {
+        "startLine": 1090,
+        "startChar": 0,
+        "endLine": 1096,
+        "endChar": 59
+      },
+      "revId": "847158bcfdc747eb755368bd5ffd96b095b176a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
