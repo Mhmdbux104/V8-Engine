@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc1546a_d13f4cbd",
+        "filename": "src/compiler/const-tracking-let-helpers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-30T15:29:16Z",
+      "side": 1,
+      "message": "No, they are going to be deleted later... slowly. They serve the purpose of passing current tests. I never break the --let-const-tracking.",
+      "parentUuid": "fa3ea5b0_39b98f20",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 42
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3edececa_e39d5b98",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-30T15:23:50Z",
       "side": 1,
       "message": "is this part of the drive-by fix or the mutable heap number part of the CL?",
+      "range": {
+        "startLine": 670,
+        "startChar": 0,
+        "endLine": 671,
+        "endChar": 19
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "debae2ac_bfd57068",
+        "filename": "src/maglev/maglev-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-30T15:29:16Z",
+      "side": 1,
+      "message": "Yes. It is temporarily. I\u0027ll remove them in the maglev CLs. I just wanted to maintain --let-const-tracking working.",
+      "parentUuid": "3edececa_e39d5b98",
       "range": {
         "startLine": 670,
         "startChar": 0,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1aa91dee_099af011",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-30T15:29:16Z",
+      "side": 1,
+      "message": "I guess here nothing. Old name. I\u0027ll rename it.",
+      "parentUuid": "0ce15365_9bb60d81",
+      "range": {
+        "startLine": 508,
+        "startChar": 46,
+        "endLine": 508,
+        "endChar": 55
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "082f15eb_22a712c0",
         "filename": "src/objects/contexts.cc",
         "patchSetId": 4
@@ -100,6 +172,30 @@
       "writtenOn": "2024-10-30T15:23:50Z",
       "side": 1,
       "message": "maybe document these transitions on the enum too.",
+      "range": {
+        "startLine": 585,
+        "startChar": 6,
+        "endLine": 585,
+        "endChar": 62
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "558cd4dc_9ef39cc8",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-30T15:29:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "082f15eb_22a712c0",
       "range": {
         "startLine": 585,
         "startChar": 6,
@@ -227,6 +323,30 @@
           ]
         }
       ],
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12625338_477babc4",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-30T15:29:16Z",
+      "side": 1,
+      "message": "Will do.",
+      "parentUuid": "850b2809_7115f333",
+      "range": {
+        "startLine": 644,
+        "startChar": 6,
+        "endLine": 644,
+        "endChar": 45
+      },
       "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
