@@ -16,6 +16,24 @@
       "message": "Do not submit until Chrome rolls deps to get https://crrev.com/c/5942540?usp\u003ddashboard and removes calls to these functions.",
       "revId": "4237f978c496f4fd266ea7c50f90e13591d46fbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a743cf1_78bb59a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159306
+      },
+      "writtenOn": "2024-10-30T18:25:38Z",
+      "side": 1,
+      "message": "Done. Calls were removed in https://crrev.com/c/5973235.",
+      "parentUuid": "5258cc3a_1d0ad9f4",
+      "revId": "4237f978c496f4fd266ea7c50f90e13591d46fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
