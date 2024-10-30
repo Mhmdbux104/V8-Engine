@@ -669,7 +669,7 @@ DEFINE_BOOL_READONLY(dict_property_const_tracking,
 DEFINE_BOOL(const_tracking_let, true,
             "Use const tracking on top-level `let` variables")
 
-DEFINE_BOOL(script_context_mutable_heap_number, false,
+DEFINE_BOOL(script_context_mutable_heap_number, true,
             "Use mutable heap numbers in script contexts")
 // It relies on const tracking let side table.
 DEFINE_IMPLICATION(script_context_mutable_heap_number, const_tracking_let)
