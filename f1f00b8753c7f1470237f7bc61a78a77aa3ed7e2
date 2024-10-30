@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8322a820_ef450f97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-30T15:24:36Z",
+      "side": 1,
+      "message": "+marja for review since it\u0027s touching let const tracking",
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa3ea5b0_39b98f20",
