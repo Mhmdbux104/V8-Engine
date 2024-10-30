@@ -4557,6 +4557,7 @@ void AccessorAssembler::LookupContext(LazyNode<Object> lazy_name,
                                       LazyNode<TaggedIndex> lazy_slot,
                                       TNode<Context> context,
                                       TypeofMode typeof_mode) {
+  Label normal_load(this);
   Label slowpath(this, Label::kDeferred);
 
   // Check for context extensions to allow the fast path.
@@ -4564,7 +4565,20 @@ void AccessorAssembler::LookupContext(LazyNode<Object> lazy_name,
       context, Unsigned(TruncateWordToInt32(TaggedIndexToIntPtr(depth))),
       &slowpath);
 
+  TNode<NativeContext> native_context = LoadNativeContext(context);
+  TNode<Map> script_context_map = CAST(
+      LoadContextElement(native_context, Context::SCRIPT_CONTEXT_MAP_INDEX));
+  GotoIfNot(TaggedEqual(LoadMap(slot_context), script_context_map),
+            &normal_load);
+
+  // Fast path for script contexts.
+  {
+    auto slot = lazy_slot();
+    Return(LoadScriptContextElement(slot_context, TaggedIndexToIntPtr(slot)));
+  }
+
   // Fast path does a normal load context.
+  BIND(&normal_load);
   {
     auto slot = lazy_slot();
     Return(LoadContextElement(slot_context, TaggedIndexToIntPtr(slot)));
