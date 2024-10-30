@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b249549_51bce5b0",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-30T17:21:26Z",
+      "side": 1,
+      "message": "I\u0027ve decoupled the flags.",
+      "parentUuid": "8af82437_75c7e0ed",
+      "range": {
+        "startLine": 810,
+        "startChar": 73,
+        "endLine": 810,
+        "endChar": 75
+      },
+      "revId": "52a12a4e2fe8610ba204ef21992030eac94e0562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa3d14ad_ac504b5b",
@@ -126,6 +150,30 @@
       "side": 1,
       "message": "Sorry, I misread, I thought you already had. There\u0027s three options here, not sure which is best and you might want to evaluate:\n\n1. Check for script context in LookupContextSlot (this code) -- means we have a fast path for script contexts but slow down the fast path for normal contexts since it adds an extra check\n\n2. Make script context lookup emit a fully generic LdaLookupSlot, and keep this one for just non-script context loads\n\n3. Two more bytecodes, which makes everything optimal but uses up spare bytecode ids and might increase icache pressure or something.",
       "parentUuid": "c90909fd_93a6fa20",
+      "range": {
+        "startLine": 427,
+        "startChar": 0,
+        "endLine": 430,
+        "endChar": 28
+      },
+      "revId": "52a12a4e2fe8610ba204ef21992030eac94e0562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0793aa9e_08493991",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-30T17:21:26Z",
+      "side": 1,
+      "message": "Okay, in that case, I think I\u0027ll go with number 3. It won\u0027t regress any benchmark I guess. It should be easy to add and remove later if we have bytecode number pressure.",
+      "parentUuid": "30adc44e_a88d27d0",
       "range": {
         "startLine": 427,
         "startChar": 0,

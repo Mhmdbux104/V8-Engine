@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8dc89b5_06d13e0d",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 675,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-30T17:21:26Z",
+      "side": 1,
+      "message": "Decoupled the flags.",
+      "parentUuid": "57858e90_ed8d7330",
+      "range": {
+        "startLine": 675,
+        "startChar": 55,
+        "endLine": 675,
+        "endChar": 73
+      },
+      "revId": "333b53af715f6cde022f2b7e58f4052a220b1cf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e996f067_c7fc1ea2",
