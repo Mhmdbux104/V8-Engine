@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cf9fcb8_c74788d5",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-30T09:15:23Z",
+      "side": 1,
+      "message": "In general I like it, but this will not work in the future once we support inheritance hierarchies for trusted objects (see https://crsrc.org/c/v8/src/sandbox/indirect-pointer-tag.h;drc\u003d8ef711c10620a448ff5ea4a2a65c805095d337ab;l\u003d198). I.e. the self indirect pointer then has a different indirect pointer tag from the one in the base class.\nSo I would like to leave it as is.",
+      "parentUuid": "e5f35330_0138cefc",
+      "revId": "2d9cea3bbcdfd40b7fe9df38dfa4f0b4fa5d73f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "608c110a_91ffc678",
