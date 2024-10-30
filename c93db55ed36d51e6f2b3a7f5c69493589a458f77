@@ -46,6 +46,30 @@
       },
       "revId": "c93db55ed36d51e6f2b3a7f5c69493589a458f77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "100b31e9_16c038ee",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1736,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-30T15:45:14Z",
+      "side": 0,
+      "message": "vars aren\u0027t on the script context",
+      "parentUuid": "9e06fad5_9482ab31",
+      "range": {
+        "startLine": 1736,
+        "startChar": 7,
+        "endLine": 1736,
+        "endChar": 51
+      },
+      "revId": "c93db55ed36d51e6f2b3a7f5c69493589a458f77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -110,6 +110,30 @@
       },
       "revId": "52a12a4e2fe8610ba204ef21992030eac94e0562",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30adc44e_a88d27d0",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-30T15:45:14Z",
+      "side": 1,
+      "message": "Sorry, I misread, I thought you already had. There\u0027s three options here, not sure which is best and you might want to evaluate:\n\n1. Check for script context in LookupContextSlot (this code) -- means we have a fast path for script contexts but slow down the fast path for normal contexts since it adds an extra check\n\n2. Make script context lookup emit a fully generic LdaLookupSlot, and keep this one for just non-script context loads\n\n3. Two more bytecodes, which makes everything optimal but uses up spare bytecode ids and might increase icache pressure or something.",
+      "parentUuid": "c90909fd_93a6fa20",
+      "range": {
+        "startLine": 427,
+        "startChar": 0,
+        "endLine": 430,
+        "endChar": 28
+      },
+      "revId": "52a12a4e2fe8610ba204ef21992030eac94e0562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
