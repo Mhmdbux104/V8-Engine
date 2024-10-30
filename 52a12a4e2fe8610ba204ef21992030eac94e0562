@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8af82437_75c7e0ed",
+        "filename": "src/interpreter/bytecode-array-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-30T15:13:39Z",
+      "side": 1,
+      "message": "Same question, why do we do this only for lets?\nCurrently script_context_mutable_heap_number -\u003e const_tracking_let...\n\nI guess I could try to decouple them.",
+      "parentUuid": "6aae141f_c7a46fab",
+      "range": {
+        "startLine": 810,
+        "startChar": 73,
+        "endLine": 810,
+        "endChar": 75
+      },
+      "revId": "52a12a4e2fe8610ba204ef21992030eac94e0562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fa3d14ad_ac504b5b",
         "filename": "src/interpreter/interpreter-generator.cc",
         "patchSetId": 5
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-30T14:59:42Z",
       "side": 1,
       "message": "don\u0027t you statically know this from the caller bytecode?",
+      "range": {
+        "startLine": 427,
+        "startChar": 0,
+        "endLine": 430,
+        "endChar": 28
+      },
+      "revId": "52a12a4e2fe8610ba204ef21992030eac94e0562",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c90909fd_93a6fa20",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-30T15:13:39Z",
+      "side": 1,
+      "message": "I guess we know the scope in\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/interpreter/bytecode-generator.cc;drc\u003df1f6778676f00727329071ec2a16014951d18052;l\u003d4494\n\nMaybe we should add 2 more bytecodes then?\nLdaLookupScriptContextSlot\nLdaLookupScriptContextSlotinsideTypeof",
+      "parentUuid": "fa3d14ad_ac504b5b",
       "range": {
         "startLine": 427,
         "startChar": 0,
