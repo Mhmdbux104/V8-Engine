@@ -146,6 +146,30 @@
       },
       "revId": "84144d9ee1579a86b2708f87894788c02b24c054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c81505c_545fc00e",
+        "filename": "gni/snapshot_toolchain.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1192621
+      },
+      "writtenOn": "2024-10-30T13:34:51Z",
+      "side": 1,
+      "message": "If I understand this correctly I should fall back to the case at line 59 then. I have slightly tweaked the statement as `host_os !\u003d current_os` when compiling from a Mac. \nI haven\u0027t observed any error when compiling so my biggest concern is how to perform a more thorough check and verify the snapshot generation in a reliable way.",
+      "parentUuid": "1bfbf8c4_896f34a5",
+      "range": {
+        "startLine": 69,
+        "startChar": 14,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "84144d9ee1579a86b2708f87894788c02b24c054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
