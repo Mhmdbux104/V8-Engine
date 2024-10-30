@@ -16,6 +16,23 @@
       "message": "Ports are done, ptal again.",
       "revId": "c5c4a3d39075774c8e2dedef12b4ef889cf12865",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff831920_94523313",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-30T12:07:45Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "c5c4a3d39075774c8e2dedef12b4ef889cf12865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
