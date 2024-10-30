@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0238404c_da8ed765",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-30T10:56:16Z",
+      "side": 1,
+      "message": "Thanks for the review!",
+      "revId": "d13bbb3e55a9a5f23d7f625447d59be0e2ac00dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06bfa02c_81069482",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-10-30T09:28:06Z",
       "side": 1,
       "message": "nit: could you init it to follow go/totw/182?",
+      "range": {
+        "startLine": 326,
+        "startChar": 6,
+        "endLine": 326,
+        "endChar": 21
+      },
+      "revId": "d13bbb3e55a9a5f23d7f625447d59be0e2ac00dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "31e58515_fdf0164a",
+        "filename": "src/heap/heap-visitor-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-30T10:56:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06bfa02c_81069482",
       "range": {
         "startLine": 326,
         "startChar": 6,
@@ -118,6 +159,30 @@
           ]
         }
       ],
+      "revId": "d13bbb3e55a9a5f23d7f625447d59be0e2ac00dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2cac172_99df1b95",
+        "filename": "src/heap/visit-object.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-10-30T10:56:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2322b145_fefeb475",
+      "range": {
+        "startLine": 16,
+        "startChar": 32,
+        "endLine": 16,
+        "endChar": 38
+      },
       "revId": "d13bbb3e55a9a5f23d7f625447d59be0e2ac00dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
