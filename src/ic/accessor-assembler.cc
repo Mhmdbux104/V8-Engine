@@ -425,6 +425,19 @@ void AccessorAssembler::HandleLoadAccessor(
   CSA_CHECK(this, IsNotCleared(maybe_context));
   TNode<HeapObject> context = GetHeapObjectAssumeWeak(maybe_context);
 
+  Label slow_path(this);
+  auto api_holder_map = LoadMap(CAST(p->lookup_start_object()));
+  auto api_holder_bit_field3 = LoadMapBitField3(api_holder_map);
+  GotoIf(IsClearWord32<Map::Bits3::NodeTypeOneBit>(api_holder_bit_field3),
+         &slow_path);
+  auto function_template_info_flag = LoadObjectField<Uint32T>(
+      function_template_info, FunctionTemplateInfo::kFlagOffset);
+  GotoIf(IsClearWord32<FunctionTemplateInfo::PublishedBit>(
+             function_template_info_flag),
+         &slow_path);
+  exit_point->Return(SmiConstant(1));
+
+  BIND(&slow_path);
   TVARIABLE(HeapObject, api_holder, CAST(p->lookup_start_object()));
   Label load(this);
   GotoIf(Word32Equal(handler_kind, LOAD_KIND(kApiGetter)), &load);

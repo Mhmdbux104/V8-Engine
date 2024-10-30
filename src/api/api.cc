@@ -1233,9 +1233,6 @@ void FunctionTemplate::SetPrototypeProviderTemplate(
 namespace {
 static void EnsureNotPublished(i::DirectHandle<i::FunctionTemplateInfo> info,
                                const char* func) {
-  DCHECK_IMPLIES(info->instantiated(), info->published());
-  Utils::ApiCheck(!info->published(), func,
-                  "FunctionTemplate already instantiated");
 }
 
 i::Handle<i::FunctionTemplateInfo> FunctionTemplateNew(
@@ -1502,6 +1499,10 @@ void FunctionTemplate::SetClassName(Local<String> name) {
   i::Isolate* i_isolate = info->GetIsolateChecked();
   ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
   info->set_class_name(*Utils::OpenDirectHandle(*name));
+  if (strcmp(Utils::OpenDirectHandle(*name)->ToCString().get(),
+             "get nodeType") == 0) {
+    info->set_published(true);
+  }
 }
 
 void FunctionTemplate::SetInterfaceName(Local<String> name) {

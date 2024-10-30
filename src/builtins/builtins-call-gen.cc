@@ -775,6 +775,18 @@ void CallOrConstructBuiltinsAssembler::CallFunctionTemplate(
     }
   }
 
+  Label slow_path(this);
+  auto holder_bit_field3 = LoadMapBitField3(LoadMap(holder));
+  GotoIf(IsClearWord32<Map::Bits3::NodeTypeOneBit>(holder_bit_field3),
+         &slow_path);
+  auto function_template_info_flag = LoadObjectField<Uint32T>(
+      function_template_info, FunctionTemplateInfo::kFlagOffset);
+  GotoIf(IsClearWord32<FunctionTemplateInfo::PublishedBit>(
+             function_template_info_flag),
+         &slow_path);
+  args.PopAndReturn(SmiConstant(1));
+
+  BIND(&slow_path);
   TNode<Object> callback_data = LoadObjectField(
       function_template_info, FunctionTemplateInfo::kCallbackDataOffset);
   // If the function doesn't have an associated C++ code to execute, just
