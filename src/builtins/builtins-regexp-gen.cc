@@ -1079,10 +1079,29 @@ TNode<UintPtrT> RegExpBuiltinsAssembler::RegExpExecInternal2(
   BIND(&if_success);
   {
     if (exec_quirks == RegExp::ExecQuirks::kTreatMatchAtEndAsFailure) {
-      static constexpr int kMatchStartOffset = 0;
+      // TODO(jgruber): We can remove this ExecQuirk by using this new API in
+      // the caller and checking for the match-at-end scenario there. Once done,
+      // also remove all code that refers to this ExecQuirk.
+
+      // Subtle: The stack may grow (i.e. move) during irregexp execution, and
+      // thus we must reload its location here.
+      result_offsets_vector = LoadRegExpStackStackPointer();
+
+      TNode<Smi> capture_count =
+          LoadObjectField<Smi>(data, IrRegExpData::kCaptureCountOffset);
+      // capture_count is the number of captures without the match itself.
+      // Required registers = (capture_count + 1) * 2.
+      static_assert(Internals::IsValidSmi((JSRegExp::kMaxCaptures + 1) * 2));
+      TNode<Smi> register_count =
+          SmiShl(SmiAdd(capture_count, SmiConstant(1)), 1);
+
+      TNode<IntPtrT> offset_of_start_of_last_match =
+          IntPtrMul(IntPtrSub(UncheckedCast<IntPtrT>(var_result.value()),
+                              IntPtrConstant(1)),
+                    SmiUntag(register_count));
       TNode<IntPtrT> value = ChangeInt32ToIntPtr(UncheckedCast<Int32T>(
           Load(MachineType::Int32(), result_offsets_vector,
-               IntPtrConstant(kMatchStartOffset))));
+               offset_of_start_of_last_match)));
       GotoIf(UintPtrGreaterThanOrEqual(value, int_string_length), &if_failure);
     }
 
