@@ -432,7 +432,8 @@ void CallPrinter::VisitProperty(Property* node) {
 void CallPrinter::VisitCall(Call* node) {
   bool was_found = false;
   if (node->position() == position_) {
-    if (error_in_spread_args_ == SpreadErrorInArgsHint::kErrorInArgs) {
+    if (error_in_spread_args_ == SpreadErrorInArgsHint::kErrorInArgs &&
+        !node->arguments()->is_empty()) {
       found_ = true;
       spread_arg_ = node->arguments()->last()->AsSpread()->expression();
       Find(spread_arg_, true);
@@ -468,7 +469,8 @@ void CallPrinter::VisitCall(Call* node) {
 void CallPrinter::VisitCallNew(CallNew* node) {
   bool was_found = false;
   if (node->position() == position_) {
-    if (error_in_spread_args_ == SpreadErrorInArgsHint::kErrorInArgs) {
+    if (error_in_spread_args_ == SpreadErrorInArgsHint::kErrorInArgs &&
+        !node->arguments()->is_empty()) {
       found_ = true;
       spread_arg_ = node->arguments()->last()->AsSpread()->expression();
       Find(spread_arg_, true);
@@ -524,7 +526,7 @@ void CallPrinter::VisitCountOperation(CountOperation* node) {
   Print("(");
   if (node->is_prefix()) Print(Token::String(node->op()));
   Find(node->expression(), true);
-  if (node->is_postfix()) Print(Token::String(node->op()));
+  if (node->is_postfix()) Print(Token::String(node->og()));
   Print(")");
 }
 
