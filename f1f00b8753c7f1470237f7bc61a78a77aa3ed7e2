@@ -1,0 +1,217 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa3ea5b0_39b98f20",
+        "filename": "src/compiler/const-tracking-let-helpers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-30T15:23:50Z",
+      "side": 1,
+      "message": "are you renaming all of these in later CLs?",
+      "range": {
+        "startLine": 15,
+        "startChar": 4,
+        "endLine": 15,
+        "endChar": 42
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3edececa_e39d5b98",
+        "filename": "src/maglev/maglev-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 671,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-30T15:23:50Z",
+      "side": 1,
+      "message": "is this part of the drive-by fix or the mutable heap number part of the CL?",
+      "range": {
+        "startLine": 670,
+        "startChar": 0,
+        "endLine": 671,
+        "endChar": 19
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ce15365_9bb60d81",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-30T15:23:50Z",
+      "side": 1,
+      "message": "what\u0027s \"new\" about this value?",
+      "range": {
+        "startLine": 508,
+        "startChar": 46,
+        "endLine": 508,
+        "endChar": 55
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "082f15eb_22a712c0",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-30T15:23:50Z",
+      "side": 1,
+      "message": "maybe document these transitions on the enum too.",
+      "range": {
+        "startLine": 585,
+        "startChar": 6,
+        "endLine": 585,
+        "endChar": 62
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "850b2809_7115f333",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-30T15:23:50Z",
+      "side": 1,
+      "message": "maybe this set, as it is in each case, should be after the switch, so that you have a guarantee that all paths eventually set some value.",
+      "range": {
+        "startLine": 644,
+        "startChar": 6,
+        "endLine": 644,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c1133cad_eb40f4e6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/objects/contexts.cc",
+              "range": {
+                "startLine": 555,
+                "startChar": 0,
+                "endLine": 556,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/objects/contexts.cc",
+              "range": {
+                "startLine": 591,
+                "startChar": 0,
+                "endLine": 592,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/objects/contexts.cc",
+              "range": {
+                "startLine": 596,
+                "startChar": 0,
+                "endLine": 597,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/objects/contexts.cc",
+              "range": {
+                "startLine": 601,
+                "startChar": 0,
+                "endLine": 602,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/objects/contexts.cc",
+              "range": {
+                "startLine": 614,
+                "startChar": 0,
+                "endLine": 615,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/objects/contexts.cc",
+              "range": {
+                "startLine": 617,
+                "startChar": 0,
+                "endLine": 618,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/objects/contexts.cc",
+              "range": {
+                "startLine": 637,
+                "startChar": 0,
+                "endLine": 638,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/objects/contexts.cc",
+              "range": {
+                "startLine": 644,
+                "startChar": 0,
+                "endLine": 645,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/objects/contexts.cc",
+              "range": {
+                "startLine": 646,
+                "startChar": 0,
+                "endLine": 646,
+                "endChar": 0
+              },
+              "replacement": "  script_context-\u003eset(index, *new_value);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
