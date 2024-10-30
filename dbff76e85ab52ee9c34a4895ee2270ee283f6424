@@ -16,6 +16,24 @@
       "message": "Hello,\nCould you please clarify if this patch is different from original one? If answer is `yes` then what\u0027s the difference? Thanks.\nP.S. My apologies for introducing a regression in `cctest` by original patch.",
       "revId": "dbff76e85ab52ee9c34a4895ee2270ee283f6424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84744e87_53791a00",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2024-10-30T08:44:44Z",
+      "side": 1,
+      "message": "sorry, I don\u0027t upload a new patch.",
+      "parentUuid": "d73020de_8be72469",
+      "revId": "dbff76e85ab52ee9c34a4895ee2270ee283f6424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
