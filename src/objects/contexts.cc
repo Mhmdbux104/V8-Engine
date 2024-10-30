@@ -12,6 +12,7 @@
 #include "src/init/bootstrapper.h"
 #include "src/objects/dependent-code.h"
 #include "src/objects/module-inl.h"
+#include "src/objects/property-cell.h"
 #include "src/objects/string-set-inl.h"
 
 namespace v8::internal {
@@ -472,9 +473,11 @@ Handle<Object> Context::Lookup(Handle<Context> context, Handle<String> name,
 }
 
 Tagged<ContextSidePropertyCell> Context::GetOrCreateContextSidePropertyCell(
-    DirectHandle<Context> script_context, size_t index, Isolate* isolate) {
+    DirectHandle<Context> script_context, size_t index,
+    ContextSidePropertyCell::Property property, Isolate* isolate) {
   DCHECK(v8_flags.const_tracking_let);
   DCHECK(script_context->IsScriptContext());
+  DCHECK_NE(property, ContextSidePropertyCell::kOther);
   int side_data_index =
       static_cast<int>(index - Context::MIN_CONTEXT_EXTENDED_SLOTS);
   DirectHandle<FixedArray> side_data(
@@ -485,14 +488,14 @@ Tagged<ContextSidePropertyCell> Context::GetOrCreateContextSidePropertyCell(
     // If these CHECKs fail, there's a code path which initializes or assigns a
     // top-level `let` variable but doesn't update the side data.
     CHECK_EQ(object, ContextSidePropertyCell::Const());
-    object = *isolate->factory()->NewContextSidePropertyCell(
-        ContextSidePropertyCell::kConst);
+    object = *isolate->factory()->NewContextSidePropertyCell(property);
     side_data->set(side_data_index, object);
   }
   return Cast<ContextSidePropertyCell>(object);
 }
 
-bool Context::ConstTrackingLetSideDataIsConst(size_t index) const {
+ContextSidePropertyCell::Property Context::GetScriptContextSideProperty(
+    size_t index) const {
   DCHECK(v8_flags.const_tracking_let);
   DCHECK(IsScriptContext());
   int side_data_index =
@@ -500,7 +503,12 @@ bool Context::ConstTrackingLetSideDataIsConst(size_t index) const {
   Tagged<FixedArray> side_data =
       Cast<FixedArray>(get(CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
   Tagged<Object> object = side_data->get(side_data_index);
-  return !ContextSidePropertyCell::IsNotConst(object);
+  if (IsUndefined(object)) return ContextSidePropertyCell::kOther;
+  if (IsContextSidePropertyCell(object)) {
+    return Cast<ContextSidePropertyCell>(object)->context_side_property();
+  }
+  CHECK(IsSmi(object));
+  return ContextSidePropertyCell::FromSmi(object.ToSmi());
 }
 
 namespace {
@@ -580,7 +588,7 @@ void Context::StoreScriptContextAndUpdateSlotProperty(
       if (maybe_cell) {
         DependentCode::DeoptimizeDependencyGroups(
             isolate, maybe_cell.value(),
-            DependentCode::kConstTrackingLetChangedGroup);
+            DependentCode::kScriptContextSlotPropertyChangedGroup);
       }
       // It can transition to Smi, MutableHeapNumber or Other.
       if (IsHeapNumber(*new_value)) {
@@ -603,7 +611,7 @@ void Context::StoreScriptContextAndUpdateSlotProperty(
         if (maybe_cell) {
           DependentCode::DeoptimizeDependencyGroups(
               isolate, maybe_cell.value(),
-              DependentCode::kConstTrackingLetChangedGroup);
+              DependentCode::kScriptContextSlotPropertyChangedGroup);
         }
         // It can transition to a MutableHeapNumber or Other.
         if (IsHeapNumber(*new_value)) {
@@ -630,7 +638,7 @@ void Context::StoreScriptContextAndUpdateSlotProperty(
         if (maybe_cell) {
           DependentCode::DeoptimizeDependencyGroups(
               isolate, maybe_cell.value(),
-              DependentCode::kConstTrackingLetChangedGroup);
+              DependentCode::kScriptContextSlotPropertyChangedGroup);
         }
         // It can only transition to Other.
         side_data->set(side_data_index, ContextSidePropertyCell::Other());
