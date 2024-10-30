@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56b6d628_fb271aa7",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2670,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-10-30T14:19:04Z",
+      "side": 1,
+      "message": "Did you consider my comment here? https://chromium-review.googlesource.com/c/v8/v8/+/5965160/comment/390317cd_9c5da78f/\n\nThis still seems to be un-addressed: What would be an \"kIndirectWasmCall` that is also a `kCallWasmCapiFunction` or a `kCallWasmImportWrapper`?\n\n\u003e  AFAICT `call_indirect` always uses `kCallWasmFunction` (see `BuildWasmCall` called by `CallIndirect` in `turboshaft-graph-interface.cc`).\n\nI still think the CallIndirectWasmFunction could be a new `CallDescriptor::Kind` instead of putting it into the flags?",
+      "range": {
+        "startLine": 2667,
+        "startChar": 0,
+        "endLine": 2670,
+        "endChar": 72
+      },
+      "revId": "d6fd73c82da4e94416b8d0f8ea334d72b8f112a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
