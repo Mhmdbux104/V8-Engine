@@ -72,6 +72,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4a9b3ffa_26633d96",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-30T09:20:36Z",
+      "side": 1,
+      "message": "Ack. But let\u0027s at least add comments in the base body descriptor so we don\u0027t forget to update the subclasses on any changes.",
+      "parentUuid": "8cf9fcb8_c74788d5",
+      "revId": "2d9cea3bbcdfd40b7fe9df38dfa4f0b4fa5d73f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "608c110a_91ffc678",
         "filename": "src/objects/objects-body-descriptors-inl.h",
         "patchSetId": 1
