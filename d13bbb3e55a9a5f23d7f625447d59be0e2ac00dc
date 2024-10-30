@@ -1,0 +1,125 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4796a8b3_56a54e63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-10-30T09:28:06Z",
+      "side": 1,
+      "message": "lgtm\n % stylish nits",
+      "revId": "d13bbb3e55a9a5f23d7f625447d59be0e2ac00dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06bfa02c_81069482",
+        "filename": "src/heap/heap-visitor-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-10-30T09:28:06Z",
+      "side": 1,
+      "message": "nit: could you init it to follow go/totw/182?",
+      "range": {
+        "startLine": 326,
+        "startChar": 6,
+        "endLine": 326,
+        "endChar": 21
+      },
+      "revId": "d13bbb3e55a9a5f23d7f625447d59be0e2ac00dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2322b145_fefeb475",
+        "filename": "src/heap/visit-object.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-10-30T09:28:06Z",
+      "side": 1,
+      "message": "nit: here and below: visitor",
+      "range": {
+        "startLine": 16,
+        "startChar": 32,
+        "endLine": 16,
+        "endChar": 38
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "57f52de7_fd242960",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/heap/visit-object.h",
+              "range": {
+                "startLine": 16,
+                "startChar": 0,
+                "endLine": 17,
+                "endChar": 0
+              },
+              "replacement": "                 ObjectVisitor* visitor);\n"
+            },
+            {
+              "path": "src/heap/visit-object.h",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": "                 ObjectVisitor* visitor);\n"
+            },
+            {
+              "path": "src/heap/visit-object.h",
+              "range": {
+                "startLine": 20,
+                "startChar": 0,
+                "endLine": 21,
+                "endChar": 0
+              },
+              "replacement": "                     ObjectVisitor* visitor);\n"
+            },
+            {
+              "path": "src/heap/visit-object.h",
+              "range": {
+                "startLine": 22,
+                "startChar": 0,
+                "endLine": 23,
+                "endChar": 0
+              },
+              "replacement": "                     Tagged\u003cHeapObject\u003e object, ObjectVisitor* visitor);\n"
+            },
+            {
+              "path": "src/heap/visit-object.h",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "                     ObjectVisitor* visitor);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d13bbb3e55a9a5f23d7f625447d59be0e2ac00dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
