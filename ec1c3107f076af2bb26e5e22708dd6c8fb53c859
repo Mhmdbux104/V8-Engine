@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "166a6080_1d84025d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-10-30T13:20:31Z",
+      "side": 1,
+      "message": "LGTM. (Sorry for the latency; busy week.)",
+      "revId": "ec1c3107f076af2bb26e5e22708dd6c8fb53c859",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
