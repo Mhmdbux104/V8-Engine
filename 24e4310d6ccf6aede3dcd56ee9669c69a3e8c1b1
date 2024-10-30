@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7463b705_bd76d9c5",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-30T07:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4680706_c10a2455",
+      "range": {
+        "startLine": 415,
+        "startChar": 19,
+        "endLine": 415,
+        "endChar": 30
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3f9ecdd_7ed83af2",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-10-28T16:56:04Z",
       "side": 1,
       "message": "`SmiGreaterThan`",
+      "range": {
+        "startLine": 451,
+        "startChar": 19,
+        "endLine": 451,
+        "endChar": 30
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54848b8b_efa6d1bd",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 451,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-30T07:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3f9ecdd_7ed83af2",
       "range": {
         "startLine": 451,
         "startChar": 19,
@@ -87,6 +135,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9681902_0014971f",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 527,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-30T07:53:18Z",
+      "side": 1,
+      "message": "Yes, I fully agree.",
+      "parentUuid": "5f9afd00_ed6df2b4",
+      "range": {
+        "startLine": 527,
+        "startChar": 43,
+        "endLine": 527,
+        "endChar": 61
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b51cbb7f_2b8ac2a8",
@@ -100,6 +172,30 @@
       "writtenOn": "2024-10-28T16:56:04Z",
       "side": 1,
       "message": "nit: This comment is outdated. I must have overlooked that when I moved the data to trusted space. Maybe you can change it as a drive-by as you are already touching that code?",
+      "range": {
+        "startLine": 875,
+        "startChar": 41,
+        "endLine": 875,
+        "endChar": 69
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a5f40f_125fbbb0",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-30T07:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b51cbb7f_2b8ac2a8",
       "range": {
         "startLine": 875,
         "startChar": 41,
@@ -133,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33596114_2a3dbd0e",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1318,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-30T07:53:18Z",
+      "side": 1,
+      "message": "Well, yes; but the string-search.h algorithms will be much faster in many cases, plus they support offloading common overhead using the StringSearch object (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/strings/string-search.h;l\u003d543;drc\u003ddbb4b2f7e4fec41b92b627c81416c265677787ce). So I\u0027d rather avoid implementing the loop and advance logic here, and move straight to string-search instead.",
+      "parentUuid": "71b935d1_641fb9d3",
+      "range": {
+        "startLine": 1318,
+        "startChar": 33,
+        "endLine": 1318,
+        "endChar": 79
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6151a9e5_3bcb0ece",
@@ -146,6 +266,30 @@
       "writtenOn": "2024-10-28T16:56:04Z",
       "side": 1,
       "message": "Overallocation shouldn\u0027t be a problem, especially since we might want multiple matches in the future, so `SmiLessThanOrEqual`?",
+      "range": {
+        "startLine": 1320,
+        "startChar": 18,
+        "endLine": 1320,
+        "endChar": 26
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56dc2960_2916329b",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1320,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-30T07:53:18Z",
+      "side": 1,
+      "message": "Right, this DCHECK belongs to the TODO above and will be removed once it\u0027s addressed.",
+      "parentUuid": "6151a9e5_3bcb0ece",
       "range": {
         "startLine": 1320,
         "startChar": 18,
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f99bcf3_775672eb",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2251,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-30T07:53:18Z",
+      "side": 1,
+      "message": "`out` is a bit of a label naming pattern, but I see what you mean. Done",
+      "parentUuid": "a2dc11c1_0965d8e8",
+      "range": {
+        "startLine": 2251,
+        "startChar": 8,
+        "endLine": 2251,
+        "endChar": 22
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "337dfe43_8a96d5b3",
@@ -192,6 +360,30 @@
       "writtenOn": "2024-10-28T16:56:04Z",
       "side": 1,
       "message": "Please add a comment why we need to reload the result vector.",
+      "range": {
+        "startLine": 2264,
+        "startChar": 30,
+        "endLine": 2264,
+        "endChar": 45
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d02ff180_d3e29d9b",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2264,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-30T07:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "337dfe43_8a96d5b3",
       "range": {
         "startLine": 2264,
         "startChar": 30,
@@ -225,6 +417,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e54e9c0e_7880d834",
+        "filename": "src/builtins/builtins-regexp-gen.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-30T07:53:18Z",
+      "side": 1,
+      "message": "I\u0027d rather stick with the `2` since there\u0027s really no good name for these - they\u0027re temporary porting artifacts and shouldn\u0027t exist longer than a couple of weeks.",
+      "parentUuid": "0be1da90_ef6359e7",
+      "range": {
+        "startLine": 79,
+        "startChar": 18,
+        "endLine": 79,
+        "endChar": 37
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d604d67_fb9d93a3",
@@ -238,6 +454,30 @@
       "writtenOn": "2024-10-28T16:56:04Z",
       "side": 1,
       "message": "Can these be template parameters instead? That\u0027s usually a lot faster and there don\u0027t seem to be an absurd amount of different functions.",
+      "range": {
+        "startLine": 101,
+        "startChar": 6,
+        "endLine": 101,
+        "endChar": 78
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7108861b_997c1ad9",
+        "filename": "src/builtins/builtins-regexp-gen.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-30T07:53:18Z",
+      "side": 1,
+      "message": "These methods only run in mksnapshot so std::function overhead doesn\u0027t really matter.",
+      "parentUuid": "6d604d67_fb9d93a3",
       "range": {
         "startLine": 101,
         "startChar": 6,
@@ -271,6 +511,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "007b0f43_797c2d26",
+        "filename": "src/builtins/growable-fixed-array-gen.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-30T07:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abaf9b2b_20d2e389",
+      "range": {
+        "startLine": 27,
+        "startChar": 2,
+        "endLine": 27,
+        "endChar": 14
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7814550e_37dc58c8",
@@ -284,6 +548,30 @@
       "writtenOn": "2024-10-28T16:56:04Z",
       "side": 1,
       "message": "nit: `switch(advance_direction)` (also in other locations).",
+      "range": {
+        "startLine": 13742,
+        "startChar": 4,
+        "endLine": 13742,
+        "endChar": 16
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90e3bd3d_cf1b2de5",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 13742,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-30T07:53:18Z",
+      "side": 1,
+      "message": "I\u0027ve changed it here but kept the ternary operator places for brevity.",
+      "parentUuid": "7814550e_37dc58c8",
       "range": {
         "startLine": 13742,
         "startChar": 4,
@@ -317,6 +605,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "624486a3_46ef6d64",
+        "filename": "src/regexp/experimental/experimental.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-30T07:53:18Z",
+      "side": 1,
+      "message": "Thanks for the reminder, yes, this is super awkward. I already changed Exec2 to return optional\u003cint\u003e, will do the same here.",
+      "parentUuid": "052f16a1_0c2e132a",
+      "range": {
+        "startLine": 346,
+        "startChar": 0,
+        "endLine": 346,
+        "endChar": 19
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a83ba7c9_88dd244b",
@@ -330,6 +642,30 @@
       "writtenOn": "2024-10-28T16:56:04Z",
       "side": 1,
       "message": "nit: Move comment below `available_int32_slots()`",
+      "range": {
+        "startLine": 80,
+        "startChar": 2,
+        "endLine": 81,
+        "endChar": 46
+      },
+      "revId": "24e4310d6ccf6aede3dcd56ee9669c69a3e8c1b1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c323a4cd_48ed3818",
+        "filename": "src/regexp/regexp-stack.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-30T07:53:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a83ba7c9_88dd244b",
       "range": {
         "startLine": 80,
         "startChar": 2,
