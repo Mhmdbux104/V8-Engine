@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6388040d_3b13dd12",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3168,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-30T15:39:29Z",
+      "side": 1,
+      "message": "maybe we should just have a second parameter for the context mode (script context vs other context), rather than attaching it to mutability and having to add complexity like this or the `ContextSlotIsMutable` predicate",
+      "range": {
+        "startLine": 3168,
+        "startChar": 27,
+        "endLine": 3168,
+        "endChar": 73
+      },
+      "revId": "ecf39bb72be96c25e67c934039f5537935a73282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a8afc49_68c09f9c",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2346,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-30T15:39:29Z",
+      "side": 1,
+      "message": "we only need to do all this for the case where the value is a heap number",
+      "range": {
+        "startLine": 2346,
+        "startChar": 2,
+        "endLine": 2346,
+        "endChar": 21
+      },
+      "revId": "ecf39bb72be96c25e67c934039f5537935a73282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9acdb732_26db2d9e",
+        "filename": "test/mjsunit/maglev/load_mutable_heap_slot_context_specialized.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-30T15:39:29Z",
+      "side": 1,
+      "message": "let\u0027s add a correctness test for that `eval` case I described too.",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "ecf39bb72be96c25e67c934039f5537935a73282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "144cdfbf_7db6faa9",
+        "filename": "test/mjsunit/maglev/load_mutable_heap_slot_context_specialized.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-30T15:39:29Z",
+      "side": 1,
+      "message": "you should include a test where you cache the output of a function reading `x`, mutate `x`, then read that cached value -- to make sure that the cached value is a distinct heap number allocation from the mutable `x`",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "ecf39bb72be96c25e67c934039f5537935a73282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
