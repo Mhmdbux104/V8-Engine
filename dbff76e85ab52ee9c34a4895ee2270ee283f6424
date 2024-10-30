@@ -141,6 +141,24 @@
       "message": "LGTM, but I am not a (R)eviewer.",
       "revId": "dbff76e85ab52ee9c34a4895ee2270ee283f6424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef4f7675_fbe2c9f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2024-10-30T09:05:10Z",
+      "side": 1,
+      "message": "I think you can use \ngit fetch https://chromium.googlesource.com/v8/v8 refs/changes/92/5977492/1 \u0026\u0026 git checkout -b change-5977492 FETCH_HEAD\ndownload code and modify it.",
+      "parentUuid": "3a35c967_3d92763d",
+      "revId": "dbff76e85ab52ee9c34a4895ee2270ee283f6424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
