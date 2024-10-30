@@ -124,6 +124,23 @@
       "parentUuid": "c3bed191_bf460c55",
       "revId": "dbff76e85ab52ee9c34a4895ee2270ee283f6424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acb1b295_6099540a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2024-10-30T08:52:56Z",
+      "side": 1,
+      "message": "LGTM, but I am not a (R)eviewer.",
+      "revId": "dbff76e85ab52ee9c34a4895ee2270ee283f6424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
