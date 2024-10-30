@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "961ca674_95857d2f",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2623,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-30T11:32:27Z",
+      "side": 1,
+      "message": "Recording offline discussion:\n\nThe upside on the total score of JetStream 2 is pretty small (`richards-wasm` started this exploration): We improve the `richards-wasm` runtime by about 6%, so it\u0027s ~3% for the whole line item (since the startup score doesn\u0027t change), which for 64 line items comes out to a total improvement in the noise (\u003c0.05%).\n\nThat said, it makes sense in principle to strengthen load elimination, so we do want to enable this eventually.\n\nBut it\u0027s risky for several reasons, some of which are solved by waiting/serializing this after other projects: (i) We are adding a WasmOptimizationPhase to the JavaScript pipeline, that formerly was only used in the Wasm pipeline. It\u0027s a similar situation to Wasm-in-JS inlining. (ii) We are more confident in our understanding of Turboshaft vs. TurboFan, so we could wait until we have a Turboshaft/Maglev frontend. (iii) We will get better coverage via Fuzzillis Wasm GC support hopefully eventually, right now we only have limited fuzzing.\n\nSo my opinion is to not land this right now, but save for later. Anything to add?",
+      "parentUuid": "6902f9c2_018e493a",
+      "range": {
+        "startLine": 2623,
+        "startChar": 4,
+        "endLine": 2623,
+        "endChar": 28
+      },
+      "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee6a5635_8c17be51",
         "filename": "src/compiler/wasm-compiler.cc",
         "patchSetId": 1
