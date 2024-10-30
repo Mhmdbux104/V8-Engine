@@ -159,6 +159,24 @@
       "parentUuid": "3a35c967_3d92763d",
       "revId": "dbff76e85ab52ee9c34a4895ee2270ee283f6424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac47da10_de87104b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2024-10-30T09:06:30Z",
+      "side": 1,
+      "message": "You can find this cmd in MENU \"Download patch\".",
+      "parentUuid": "ef4f7675_fbe2c9f8",
+      "revId": "dbff76e85ab52ee9c34a4895ee2270ee283f6424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
