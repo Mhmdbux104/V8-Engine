@@ -70,6 +70,24 @@
       "parentUuid": "eded56a8_3e4868fe",
       "revId": "dbff76e85ab52ee9c34a4895ee2270ee283f6424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97f23a09_74c1fbb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2024-10-30T08:46:38Z",
+      "side": 1,
+      "message": "Got it, thanks. Do you expect any activities from my side to fix 2 failed cctest?",
+      "parentUuid": "eded56a8_3e4868fe",
+      "revId": "dbff76e85ab52ee9c34a4895ee2270ee283f6424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
