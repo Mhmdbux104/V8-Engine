@@ -3080,14 +3080,65 @@ bool MaglevGraphBuilder::ContextMayAlias(
   return scope_info->equals(*other);
 }
 
-void MaglevGraphBuilder::StoreAndCacheContextSlot(ValueNode* context,
-                                                  int offset,
-                                                  ValueNode* value) {
+ReduceResult MaglevGraphBuilder::StoreAndCacheContextSlot(
+    ValueNode* context, int index, ValueNode* value,
+    ContextSlotStoreMode mode) {
+  int offset = Context::OffsetOfElementAt(index);
   DCHECK_EQ(
       known_node_aspects().loaded_context_constants.count({context, offset}),
       0);
-  Node* store =
-      BuildStoreTaggedField(context, value, offset, StoreTaggedMode::kDefault);
+
+  Node* store;
+  if (v8_flags.const_tracking_let &&
+      mode == ContextSlotStoreMode::kScriptContext) {
+    if (context->Is<Constant>()) {
+      compiler::ContextRef context_ref =
+          context->Cast<Constant>()->ref().AsContext();
+      DCHECK(context_ref.object()->IsScriptContext());
+      auto property = context_ref.object()->GetScriptContextSideProperty(index);
+      int offset = Context::OffsetOfElementAt(index);
+      if (property == ContextSidePropertyCell::kConst) {
+        broker()->dependencies()->DependOnScriptContextSlotProperty(
+            context_ref, index, property, broker());
+        compiler::OptionalObjectRef constant = context_ref.get(broker(), index);
+        CHECK(constant.has_value());
+        return BuildCheckValue(value, *constant);
+      }
+      if (v8_flags.script_context_mutable_heap_number) {
+        switch (property) {
+          case ContextSidePropertyCell::kConst:
+            UNREACHABLE();
+          case ContextSidePropertyCell::kSmi:
+            broker()->dependencies()->DependOnScriptContextSlotProperty(
+                context_ref, index, property, broker());
+            store = BuildStoreTaggedField(context, value, offset,
+                                          StoreTaggedMode::kDefault);
+            break;
+          case ContextSidePropertyCell::kMutableHeapNumber:
+            broker()->dependencies()->DependOnScriptContextSlotProperty(
+                context_ref, index, property, broker());
+            store = AddNewNode<StoreDoubleField>({context, value}, offset);
+            break;
+          case ContextSidePropertyCell::kOther:
+            store = BuildStoreTaggedField(context, value, offset,
+                                          StoreTaggedMode::kDefault);
+            break;
+        }
+      } else {
+        store = BuildStoreTaggedField(context, value, offset,
+                                      StoreTaggedMode::kDefault);
+      }
+    } else {
+      // Use mutable here in order to not emit a script context slot property
+      // check.
+      ValueNode* old_value = LoadAndCacheContextSlot(context, index, kMutable);
+      store = AddNewNode<StoreScriptContextSlotWithWriteBarrier>(
+          {context, old_value, value}, index);
+    }
+  } else {
+    store = BuildStoreTaggedField(context, value, offset,
+                                  StoreTaggedMode::kDefault);
+  }
 
   if (v8_flags.trace_maglev_graph_building) {
     std::cout << "  * Recording context slot store "
@@ -3148,6 +3199,7 @@ void MaglevGraphBuilder::StoreAndCacheContextSlot(ValueNode* context,
       }
     }
   }
+  return ReduceResult::Done();
 }
 
 void MaglevGraphBuilder::BuildLoadContextSlot(ValueNode* context, size_t depth,
@@ -3168,34 +3220,11 @@ void MaglevGraphBuilder::BuildLoadContextSlot(ValueNode* context, size_t depth,
       context, slot_index, slot_mode == kImmutable ? kMutable : slot_mode));
 }
 
-void MaglevGraphBuilder::BuildStoreContextSlotHelper(
+ReduceResult MaglevGraphBuilder::BuildStoreContextSlot(
     ValueNode* context, size_t depth, int slot_index, ValueNode* value,
-    bool update_const_tracking_let_side_data) {
+    ContextSlotStoreMode mode) {
   context = GetContextAtDepth(context, depth);
-
-  if (update_const_tracking_let_side_data) {
-    BuildCheckConstTrackingLetCell(context, value, slot_index);
-  }
-
-  StoreAndCacheContextSlot(context, Context::OffsetOfElementAt(slot_index),
-                           value);
-}
-
-void MaglevGraphBuilder::BuildStoreContextSlot(ValueNode* context, size_t depth,
-                                               int slot_index,
-                                               ValueNode* value) {
-  constexpr bool kUpdateConstTrackingLetSideData = false;
-  BuildStoreContextSlotHelper(context, depth, slot_index, value,
-                              kUpdateConstTrackingLetSideData);
-}
-
-void MaglevGraphBuilder::BuildStoreScriptContextSlot(ValueNode* context,
-                                                     size_t depth,
-                                                     int slot_index,
-                                                     ValueNode* value) {
-  bool kUpdateConstTrackingLetSideData = v8_flags.const_tracking_let;
-  BuildStoreContextSlotHelper(context, depth, slot_index, value,
-                              kUpdateConstTrackingLetSideData);
+  return StoreAndCacheContextSlot(context, slot_index, value, mode);
 }
 
 void MaglevGraphBuilder::VisitLdaContextSlot() {
@@ -3236,25 +3265,31 @@ void MaglevGraphBuilder::VisitStaContextSlot() {
   ValueNode* context = LoadRegister(0);
   int slot_index = iterator_.GetIndexOperand(1);
   size_t depth = iterator_.GetUnsignedImmediateOperand(2);
-  BuildStoreContextSlot(context, depth, slot_index, GetAccumulator());
+  RETURN_VOID_IF_DONE(
+      BuildStoreContextSlot(context, depth, slot_index, GetAccumulator()));
 }
 void MaglevGraphBuilder::VisitStaCurrentContextSlot() {
   ValueNode* context = GetContext();
   int slot_index = iterator_.GetIndexOperand(0);
-  BuildStoreContextSlot(context, 0, slot_index, GetAccumulator());
+  RETURN_VOID_IF_DONE(
+      BuildStoreContextSlot(context, 0, slot_index, GetAccumulator()));
 }
 
 void MaglevGraphBuilder::VisitStaScriptContextSlot() {
   ValueNode* context = LoadRegister(0);
   int slot_index = iterator_.GetIndexOperand(1);
   size_t depth = iterator_.GetUnsignedImmediateOperand(2);
-  BuildStoreScriptContextSlot(context, depth, slot_index, GetAccumulator());
+  RETURN_VOID_IF_DONE(
+      BuildStoreContextSlot(context, depth, slot_index, GetAccumulator(),
+                            ContextSlotStoreMode::kScriptContext));
 }
 
 void MaglevGraphBuilder::VisitStaCurrentScriptContextSlot() {
   ValueNode* context = GetContext();
   int slot_index = iterator_.GetIndexOperand(0);
-  BuildStoreScriptContextSlot(context, 0, slot_index, GetAccumulator());
+  RETURN_VOID_IF_DONE(
+      BuildStoreContextSlot(context, 0, slot_index, GetAccumulator(),
+                            ContextSlotStoreMode::kScriptContext));
 }
 
 void MaglevGraphBuilder::VisitStar() {
@@ -3477,14 +3512,9 @@ ReduceResult MaglevGraphBuilder::TryBuildScriptContextStore(
     return ReduceResult::Fail();
   }
   auto script_context = GetConstant(global_access_feedback.script_context());
-  int offset = Context::OffsetOfElementAt(global_access_feedback.slot_index());
-  if (v8_flags.const_tracking_let) {
-    BuildCheckConstTrackingLetCell(script_context, GetAccumulator(),
-                                   global_access_feedback.slot_index());
-  }
-
-  StoreAndCacheContextSlot(script_context, offset, GetAccumulator());
-  return ReduceResult::Done();
+  return StoreAndCacheContextSlot(script_context,
+                                  global_access_feedback.slot_index(),
+                                  GetAccumulator(), kScriptContext);
 }
 
 ReduceResult MaglevGraphBuilder::TryBuildPropertyCellStore(
@@ -9548,19 +9578,6 @@ ReduceResult MaglevGraphBuilder::BuildCheckNotHole(ValueNode* node) {
   }
   AddNewNode<CheckNotHole>({node});
   return ReduceResult::Done();
-}
-
-void MaglevGraphBuilder::BuildCheckConstTrackingLetCell(ValueNode* context,
-                                                        ValueNode* value,
-                                                        int index) {
-  switch (value->properties().value_representation()) {
-    case ValueRepresentation::kTagged:
-      AddNewNode<CheckConstTrackingLetCellTagged>({context, value}, index);
-      break;
-    default:
-      AddNewNode<CheckConstTrackingLetCell>({context}, index);
-      break;
-  }
 }
 
 ReduceResult MaglevGraphBuilder::ReduceCallForConstant(

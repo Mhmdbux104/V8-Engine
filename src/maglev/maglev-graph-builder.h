@@ -1151,28 +1151,26 @@ class MaglevGraphBuilder {
   bool ContextMayAlias(ValueNode* context,
                        compiler::OptionalScopeInfoRef scope_info);
   enum ContextSlotLoadMode { kImmutable, kMutable, kMutableFromScriptContext };
+  enum ContextSlotStoreMode { kDefault, kScriptContext };
   static bool ContextSlotIsMutable(ContextSlotLoadMode mode) {
     return mode != kImmutable;
   }
   bool TrySpecializeLoadContextSlotToFunctionContext(
       ValueNode* context, int slot_index, ContextSlotLoadMode slot_mode);
   ValueNode* TrySpecializeLoadScriptContextSlot(ValueNode* context, int index);
-  ValueNode* LoadAndCacheContextSlot(ValueNode* context, int offset,
+  ValueNode* LoadAndCacheContextSlot(ValueNode* context, int index,
                                      ContextSlotLoadMode slot_mode);
-  void StoreAndCacheContextSlot(ValueNode* context, int offset,
-                                ValueNode* value);
+  ReduceResult StoreAndCacheContextSlot(ValueNode* context, int index,
+                                        ValueNode* value,
+                                        ContextSlotStoreMode mode);
   ValueNode* TryGetParentContext(ValueNode* node);
   void MinimizeContextChainDepth(ValueNode** context, size_t* depth);
   void EscapeContext();
   void BuildLoadContextSlot(ValueNode* context, size_t depth, int slot_index,
                             ContextSlotLoadMode slot_mode);
-  void BuildStoreContextSlotHelper(ValueNode* context, size_t depth,
-                                   int slot_index, ValueNode* value,
-                                   bool update_side_data);
-  void BuildStoreContextSlot(ValueNode* context, size_t depth, int slot_index,
-                             ValueNode* value);
-  void BuildStoreScriptContextSlot(ValueNode* context, size_t depth,
-                                   int slot_index, ValueNode* value);
+  ReduceResult BuildStoreContextSlot(ValueNode* context, size_t depth,
+                                     int slot_index, ValueNode* value,
+                                     ContextSlotStoreMode mode = kDefault);
 
   void BuildStoreMap(ValueNode* object, compiler::MapRef map,
                      StoreMap::Kind kind);
@@ -2126,11 +2124,6 @@ class MaglevGraphBuilder {
 
   ValueNode* BuildConvertHoleToUndefined(ValueNode* node);
   ReduceResult BuildCheckNotHole(ValueNode* node);
-
-  // Checks whether we're invalidating the constness of a const tracking let
-  // variable, and if yes, deopts.
-  void BuildCheckConstTrackingLetCell(ValueNode* context, ValueNode* value,
-                                      int index);
 
   template <bool flip = false>
   ValueNode* BuildToBoolean(ValueNode* node);

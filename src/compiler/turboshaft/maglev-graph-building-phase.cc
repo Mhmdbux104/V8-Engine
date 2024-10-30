@@ -2400,24 +2400,6 @@ class GraphBuildingNodeProcessor {
     SetMap(node, Map(node->object_input()));
     return maglev::ProcessResult::kContinue;
   }
-
-  maglev::ProcessResult Process(maglev::CheckConstTrackingLetCellTagged* node,
-                                const maglev::ProcessingState& state) {
-    GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
-    __ CheckConstTrackingLetCellTagged(
-        Map(node->context_input()), Map(node->value_input()), node->index(),
-        frame_state, node->eager_deopt_info()->feedback_to_update());
-    return maglev::ProcessResult::kContinue;
-  }
-  maglev::ProcessResult Process(maglev::CheckConstTrackingLetCell* node,
-                                const maglev::ProcessingState& state) {
-    GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
-    __ CheckConstTrackingLetCell(
-        Map(node->context_input()), node->index(), frame_state,
-        node->eager_deopt_info()->feedback_to_update());
-    return maglev::ProcessResult::kContinue;
-  }
-
   maglev::ProcessResult Process(maglev::CheckInt32Condition* node,
                                 const maglev::ProcessingState& state) {
     GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
@@ -2831,6 +2813,76 @@ class GraphBuildingNodeProcessor {
              StoreOp::Kind::TaggedBase(), MemoryRepresentation::AnyTagged(),
              WriteBarrierKind::kFullWriteBarrier, node->offset(),
              node->initializing_or_transitioning());
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(
+      maglev::StoreScriptContextSlotWithWriteBarrier* node,
+      const maglev::ProcessingState& state) {
+    Label<> done(this);
+    V<Context> context = V<i::Context>::Cast(Map(node->context_input()));
+    V<Object> old_value = Map(node->old_value_input());
+    V<Object> new_value = Map(node->new_value_input());
+    IF_NOT (__ TaggedEqual(old_value, new_value)) {
+      V<FixedArray> side_table = __ LoadTaggedField<FixedArray>(
+          context, Context::OffsetOfElementAt(
+                       Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
+      V<Object> data = __ LoadTaggedField(
+          side_table, FixedArray::OffsetOfElementAt(
+                          node->index() - Context::MIN_CONTEXT_EXTENDED_SLOTS));
+      IF_NOT (UNLIKELY(__ TaggedEqual(
+                  data, __ SmiConstant(ContextSidePropertyCell::Other())))) {
+        GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
+        __ DeoptimizeIf(
+            __ RootEqual(data, RootIndex::kUndefinedValue, isolate_),
+            frame_state, DeoptimizeReason::kWrongValue,
+            node->eager_deopt_info()->feedback_to_update());
+        ScopedVar<Object, AssemblerT> property(this, data);
+        IF_NOT (__ IsSmi(data)) {
+          property = __ LoadTaggedField(
+              data, ContextSidePropertyCell::kPropertyDetailsRawOffset);
+        }
+        // Check for const case.
+        __ DeoptimizeIf(
+            __ TaggedEqual(property,
+                           __ SmiConstant(ContextSidePropertyCell::Const())),
+            frame_state, DeoptimizeReason::kWrongValue,
+            node->eager_deopt_info()->feedback_to_update());
+        if (v8_flags.script_context_mutable_heap_number) {
+          // Check for smi case
+          IF (__ TaggedEqual(
+                  property,
+                  __ SmiConstant(ContextSidePropertyCell::SmiMarker()))) {
+            __ DeoptimizeIfNot(__ IsSmi(new_value), frame_state,
+                               DeoptimizeReason::kWrongValue,
+                               node->eager_deopt_info()->feedback_to_update());
+          } ELSE {
+            // Check mutable heap number case.
+            ScopedVar<Float64, AssemblerT> number_value(this);
+            IF (__ IsSmi(new_value)) {
+              number_value =
+                  __ ChangeInt32ToFloat64(__ UntagSmi(V<Smi>::Cast(new_value)));
+            } ELSE {
+              V<i::Map> map = __ LoadMapField(new_value);
+              __ DeoptimizeIfNot(
+                  __ TaggedEqual(
+                      map, __ HeapConstant(local_factory_->heap_number_map())),
+                  frame_state, DeoptimizeReason::kWrongValue,
+                  node->eager_deopt_info()->feedback_to_update());
+              number_value =
+                  __ LoadHeapNumberValue(V<HeapNumber>::Cast(new_value));
+            }
+            __ StoreField(old_value, AccessBuilder::ForHeapNumberValue(),
+                          number_value);
+            GOTO(done);
+          }
+        }
+      }
+      __ Store(context, new_value, StoreOp::Kind::TaggedBase(),
+               MemoryRepresentation::AnyTagged(),
+               WriteBarrierKind::kFullWriteBarrier, node->offset(), false);
+    }
+    GOTO(done);
+    BIND(done);
     return maglev::ProcessResult::kContinue;
   }
   maglev::ProcessResult Process(maglev::StoreDoubleField* node,
