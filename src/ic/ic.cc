@@ -1733,8 +1733,7 @@ MaybeHandle<Object> StoreGlobalIC::Store(Handle<Name> name,
                             name));
     }
 
-    if (lookup_result.mode == VariableMode::kLet &&
-        v8_flags.const_tracking_let) {
+    if (v8_flags.const_tracking_let) {
       Context::UpdateConstTrackingLetSideData(handle(script_context, isolate()),
                                               lookup_result.slot_index, value,
                                               isolate());

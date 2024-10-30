@@ -266,6 +266,20 @@ IGNITION_HANDLER(LdaContextSlot, InterpreterAssembler) {
   Dispatch();
 }
 
+// LdaScriptContextSlot <context> <slot_index> <depth>
+//
+// Load the object in |slot_index| of the context at |depth| in the context
+// chain starting at |context| into the accumulator.
+IGNITION_HANDLER(LdaScriptContextSlot, InterpreterAssembler) {
+  TNode<Context> context = CAST(LoadRegisterAtOperandIndex(0));
+  TNode<IntPtrT> slot_index = Signed(BytecodeOperandIdx(1));
+  TNode<Uint32T> depth = BytecodeOperandUImm(2);
+  TNode<Context> slot_context = GetContextAtDepth(context, depth);
+  TNode<Object> result = LoadScriptContextElement(slot_context, slot_index);
+  SetAccumulator(result);
+  Dispatch();
+}
+
 // LdaImmutableContextSlot <context> <slot_index> <depth>
 //
 // Load the object in |slot_index| of the context at |depth| in the context
@@ -287,6 +301,17 @@ IGNITION_HANDLER(LdaCurrentContextSlot, InterpreterAssembler) {
   TNode<IntPtrT> slot_index = Signed(BytecodeOperandIdx(0));
   TNode<Context> slot_context = GetContext();
   TNode<Object> result = LoadContextElement(slot_context, slot_index);
+  SetAccumulator(result);
+  Dispatch();
+}
+
+// LdaCurrentScriptContextSlot <slot_index>
+//
+// Load the object in |slot_index| of the current context into the accumulator.
+IGNITION_HANDLER(LdaCurrentScriptContextSlot, InterpreterAssembler) {
+  TNode<IntPtrT> slot_index = Signed(BytecodeOperandIdx(0));
+  TNode<Context> slot_context = GetContext();
+  TNode<Object> result = LoadScriptContextElement(slot_context, slot_index);
   SetAccumulator(result);
   Dispatch();
 }
@@ -391,13 +416,28 @@ class InterpreterLookupContextSlotAssembler : public InterpreterAssembler {
     TNode<IntPtrT> slot_index = Signed(BytecodeOperandIdx(1));
     TNode<Uint32T> depth = BytecodeOperandUImm(2);
 
+    Label normal_load(this);
     Label slowpath(this, Label::kDeferred);
 
     // Check for context extensions to allow the fast path.
     TNode<Context> slot_context =
         GotoIfHasContextExtensionUpToDepth(context, depth, &slowpath);
 
+    TNode<NativeContext> native_context = LoadNativeContext(context);
+    TNode<Map> script_context_map = CAST(
+        LoadContextElement(native_context, Context::SCRIPT_CONTEXT_MAP_INDEX));
+    GotoIfNot(TaggedEqual(LoadMap(slot_context), script_context_map),
+              &normal_load);
+
+    // Fast path for script contexts.
+    {
+      TNode<Object> result = LoadScriptContextElement(slot_context, slot_index);
+      SetAccumulator(result);
+      Dispatch();
+    }
+
     // Fast path does a normal load context.
+    BIND(&normal_load);
     {
       TNode<Object> result = LoadContextElement(slot_context, slot_index);
       SetAccumulator(result);
