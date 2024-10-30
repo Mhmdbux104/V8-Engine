@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "b01fd18e_a2568bbc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-10-30T20:29:34Z",
+      "side": 1,
+      "message": "A high level question about the current state after this CL: so, you\u0027re only handling the heap number slots in unoptimized code, but not in optimized code. Is adding tests not possible in this state?",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "8322a820_ef450f97",
@@ -14,6 +37,23 @@
       "writtenOn": "2024-10-30T15:24:36Z",
       "side": 1,
       "message": "+marja for review since it\u0027s touching let const tracking",
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91431cb8_9ea816c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-10-30T20:29:34Z",
+      "side": 1,
+      "message": "generally lg but some (mildly confused) comments below",
       "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -60,6 +100,52 @@
         "startChar": 4,
         "endLine": 15,
         "endChar": 42
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c65bae9_80ff5471",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-10-30T20:29:34Z",
+      "side": 1,
+      "message": "Nit: this can be two CHECKs now that it\u0027s an \u0026\u0026, not ||.",
+      "range": {
+        "startLine": 919,
+        "startChar": 10,
+        "endLine": 919,
+        "endChar": 15
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "838216d7_0c7529a8",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3066,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-10-30T20:29:34Z",
+      "side": 1,
+      "message": "High-level nit: I think \"slot\" and \"property\" are quite overloaded terms. Would \"slot side data\" or something along those lines describe this feature better? Why \"property\"? Is it \"property\" like in PropertyCell? (I might be missing something wrt why.)",
+      "range": {
+        "startLine": 3066,
+        "startChar": 42,
+        "endLine": 3066,
+        "endChar": 54
       },
       "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -114,6 +200,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3dda91f_f7e990f1",
+        "filename": "src/maglev/maglev-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-10-30T20:29:34Z",
+      "side": 1,
+      "message": "(here and elsewhere) When can it be undefined? Don\u0027t we always initialize? (This could be a comment.)",
+      "range": {
+        "startLine": 673,
+        "startChar": 2,
+        "endLine": 673,
+        "endChar": 55
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0ce15365_9bb60d81",
         "filename": "src/objects/contexts.cc",
         "patchSetId": 4
@@ -155,6 +264,47 @@
         "endLine": 508,
         "endChar": 55
       },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d511958_8136f149",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-10-30T20:29:34Z",
+      "side": 1,
+      "message": "Nit: assigning",
+      "range": {
+        "startLine": 559,
+        "startChar": 15,
+        "endLine": 559,
+        "endChar": 25
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "bb6f7796_3bf046d0",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/objects/contexts.cc",
+              "range": {
+                "startLine": 559,
+                "startChar": 0,
+                "endLine": 560,
+                "endChar": 0
+              },
+              "replacement": "  // If we are assigning the same value, the property won\u0027t change.\n"
+            }
+          ]
+        }
+      ],
       "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -346,6 +496,52 @@
         "startChar": 6,
         "endLine": 644,
         "endChar": 45
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "acc88c19_bb3278a5",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-10-30T20:29:34Z",
+      "side": 1,
+      "message": "Ditto",
+      "range": {
+        "startLine": 305,
+        "startChar": 15,
+        "endLine": 305,
+        "endChar": 25
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66a5132b_42b58de3",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-10-30T20:29:34Z",
+      "side": 1,
+      "message": "Don\u0027t you also need to do something if v8_flags.script_context_mutable_heap_number is on? (Why not?)",
+      "range": {
+        "startLine": 939,
+        "startChar": 4,
+        "endLine": 939,
+        "endChar": 6
       },
       "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
