@@ -129,7 +129,7 @@ vars = {
 
 deps = {
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '8bf2a22d198bb866cdb4712b92d55ac3d83ba97b',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '991d6cf303d1a4ff7c0edc9a0fd1265da1930ace',
   'buildtools':
     Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + 'de2e80e6bcf84e27c67c025c2f828a1a93df5861',
   'buildtools/linux64': {
@@ -235,11 +235,11 @@ deps = {
     'condition': "checkout_centipede_deps",
   },
   'third_party/boringssl/src': {
-    'url': Var('boringssl_url') + '/boringssl.git' + '@' +  '756a322105ed458d3021431ca043eae0e4b83699',
+    'url': Var('boringssl_url') + '/boringssl.git' + '@' +  '18e2504acb5ce91da97bb6d992cd672b4424170c',
     'condition': "checkout_centipede_deps",
   },
   'third_party/catapult': {
-    'url': Var('chromium_url') + '/catapult.git' + '@' + '0a1760c2717bc12cdb0610a1853e0663db7e84b3',
+    'url': Var('chromium_url') + '/catapult.git' + '@' + 'aa51a488e18386c9ae5a14ed70b712343dd24719',
     'condition': 'checkout_android',
   },
   'third_party/clang-format/script':
@@ -495,7 +495,7 @@ deps = {
   'third_party/zlib':
     Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + 'c7678ba8af4577e45023b35ae96b6b71efa0acf7',
   'tools/clang':
-    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '8b2b8d721788acc1cbb2be56b15ab12f17c13aa6',
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '60819b1cb3aae24fc01437c97280f377b51da47b',
   'tools/luci-go': {
       'packages': [
         {
@@ -513,7 +513,7 @@ deps = {
   'tools/protoc_wrapper':
     Var('chromium_url') + '/chromium/src/tools/protoc_wrapper.git' + '@' + 'dbcbea90c20ae1ece442d8ef64e61c7b10e2b013',
   'third_party/abseil-cpp': {
-    'url': Var('chromium_url') + '/chromium/src/third_party/abseil-cpp.git' + '@' + 'c7f4173961ce28bfe1cc5018c23b939514cede60',
+    'url': Var('chromium_url') + '/chromium/src/third_party/abseil-cpp.git' + '@' + '78991980f5e06fae378e8cb5f3228cf8c3bb1df3',
     'condition': 'not build_with_chromium',
   },
   'third_party/zoslib': {
