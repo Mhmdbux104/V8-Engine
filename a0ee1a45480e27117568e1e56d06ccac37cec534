@@ -1,0 +1,119 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed8c8dd7_6c21d70c",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-30T16:08:57Z",
+      "side": 1,
+      "message": "I\u0027m not sure we need to go through this process for the Length accessors. Probably we can just change the return value and fix up the few places that rely on `int` in one go.",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 28
+      },
+      "revId": "a0ee1a45480e27117568e1e56d06ccac37cec534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7cad54d_7b997965",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-30T16:08:57Z",
+      "side": 1,
+      "message": "I switched this around from `NO_NULL_TERMINATION` to `kNullTerminate`. The main reason is that otherwise, code like this would be broken:\n```\nuint32_t len \u003d str-\u003eLength();\nchar* buf \u003d new char[len];\nstr-\u003eWriteOneByte(isolate, buf, len);\n```\n(because we\u0027ll be writing the null terminator out-of-bounds). Judging from V8\u0027s use, it\u0027s roughly equally common to use the flag or not.",
+      "range": {
+        "startLine": 215,
+        "startChar": 6,
+        "endLine": 215,
+        "endChar": 20
+      },
+      "revId": "a0ee1a45480e27117568e1e56d06ccac37cec534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a35f3a6c_16e3340b",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-30T16:08:57Z",
+      "side": 1,
+      "message": "This is maybe a bit awkward? I wanted something like `enum class`, but that doesn\u0027t work well for flags that can be ANDed and ORed together. This way, we get both the simplicity of plain enums (values are just ints) and some namespacing. OTOH, we don\u0027t have any guarantees that the `int flags` really just contain these flags. So definitely open to other ideas here.",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 0
+      },
+      "revId": "a0ee1a45480e27117568e1e56d06ccac37cec534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b70e2d3_a1bc7c15",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-30T16:08:57Z",
+      "side": 1,
+      "message": "I swapped the order of these two fields since `length` is now required. Also happy to keep the old order and make both required though: `uint32_t offset, uint32_t length, int flags)`",
+      "range": {
+        "startLine": 236,
+        "startChar": 60,
+        "endLine": 237,
+        "endChar": 34
+      },
+      "revId": "a0ee1a45480e27117568e1e56d06ccac37cec534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e1c8a65_ac9ca0e4",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-30T16:08:57Z",
+      "side": 1,
+      "message": "`offset`, `length`, and `length+offset` must now be in bounds and we\u0027ll always write exactly `length` characters (plus potentially a null terminator) so there isn\u0027t really a good reason anymore for returning the number of written characters.",
+      "range": {
+        "startLine": 238,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 6
+      },
+      "revId": "a0ee1a45480e27117568e1e56d06ccac37cec534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
