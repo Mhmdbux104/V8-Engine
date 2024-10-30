@@ -46,6 +46,30 @@
       },
       "revId": "0165ffed1c6c88bee9ab2caece36afd003dec36a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4adf8d8_2c736154",
+        "filename": "test/mjsunit/wasm/deopt/deopt-too-many-inputs.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 59,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-30T10:26:19Z",
+      "side": 1,
+      "message": "perfect, thanks",
+      "parentUuid": "1a7d090f_083767c4",
+      "range": {
+        "startLine": 59,
+        "startChar": 2,
+        "endLine": 59,
+        "endChar": 48
+      },
+      "revId": "0165ffed1c6c88bee9ab2caece36afd003dec36a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
