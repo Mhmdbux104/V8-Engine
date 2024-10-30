@@ -838,9 +838,10 @@ void String::WriteToFlat(Tagged<String> source, sinkchar* sink, uint32_t start,
   DisallowGarbageCollection no_gc;
   if (length == 0) return;
   while (true) {
-    DCHECK_LT(0, length);
-    DCHECK_LE(0, start);
+    DCHECK_GT(length, 0);
     DCHECK_LE(length, source->length());
+    DCHECK_LT(start, source->length());
+    DCHECK_LE(start + length, source->length());
     switch (StringShape(source).representation_and_encoding_tag()) {
       case kOneByteStringTag | kExternalStringTag:
         CopyChars(sink, Cast<ExternalOneByteString>(source)->GetChars() + start,
@@ -868,18 +869,23 @@ void String::WriteToFlat(Tagged<String> source, sinkchar* sink, uint32_t start,
       case kTwoByteStringTag | kConsStringTag: {
         Tagged<ConsString> cons_string = Cast<ConsString>(source);
         Tagged<String> first = cons_string->first();
-        int boundary = first->length();
-        int first_length = boundary - start;
-        int second_length = start + length - boundary;
+        uint32_t boundary = first->length();
+        // Here we explicity use signed ints as the values can become negative.
+        int32_t first_length = boundary - start;
+        int32_t second_length = start + length - boundary;
         if (second_length >= first_length) {
           // Right hand side is longer.  Recurse over left.
           if (first_length > 0) {
+            // This ensures that we never write more than |length| characters,
+            // even if cons strings are inconsistent due to heap corruption.
+            SBXCHECK_BOUNDS(first_length, length);
+
             WriteToFlat(first, sink, start, first_length, access_guard);
             if (start == 0 && cons_string->second() == first) {
               CopyChars(sink + boundary, sink, boundary);
               return;
             }
-            sink += boundary - start;
+            sink += first_length;
             start = 0;
             length -= first_length;
           } else {
@@ -889,20 +895,25 @@ void String::WriteToFlat(Tagged<String> source, sinkchar* sink, uint32_t start,
         } else {
           // Left hand side is longer.  Recurse over right.
           if (second_length > 0) {
+            // This ensures that we never write more than |length| characters,
+            // even if cons strings are inconsistent due to heap corruption.
+            SBXCHECK_BOUNDS(second_length, length);
+
+            uint32_t second_start = length - second_length;
             Tagged<String> second = cons_string->second();
             // When repeatedly appending to a string, we get a cons string that
             // is unbalanced to the left, a list, essentially.  We inline the
             // common case of sequential one-byte right child.
             if (second_length == 1) {
-              sink[boundary - start] =
+              sink[second_start] =
                   static_cast<sinkchar>(second->Get(0, access_guard));
             } else if (IsSeqOneByteString(second)) {
               CopyChars(
-                  sink + boundary - start,
+                  sink + second_start,
                   Cast<SeqOneByteString>(second)->GetChars(no_gc, access_guard),
                   second_length);
             } else {
-              WriteToFlat(second, sink + boundary - start, 0, second_length,
+              WriteToFlat(second, sink + second_start, 0, second_length,
                           access_guard);
             }
             length -= second_length;
