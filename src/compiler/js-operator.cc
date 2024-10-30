@@ -1246,8 +1246,8 @@ const Operator* JSOperatorBuilder::LoadScriptContext(size_t depth,
   return zone()->New<Operator1<ContextAccess>>(  // --
       IrOpcode::kJSLoadScriptContext,            // opcode
       Operator::kNoWrite | Operator::kNoThrow,   // flags
-      "JSLoadContext",                           // name
-      0, 1, 0, 1, 1, 0,                          // counts
+      "JSLoadScriptContext",                     // name
+      0, 1, 1, 1, 1, 1,                          // counts
       access);                                   // parameter
 }
 
@@ -1268,7 +1268,7 @@ const Operator* JSOperatorBuilder::StoreScriptContext(size_t depth,
       IrOpcode::kJSStoreScriptContext,           // opcode
       Operator::kNoRead | Operator::kNoThrow,    // flags
       "JSStoreScriptContext",                    // name
-      1, 1, 1, 0, 1, 0,                          // counts
+      1, 1, 1, 0, 1, 1,                          // counts
       access);                                   // parameter
 }
 
