@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d160c94_bc42bb78",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3168,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-31T14:16:01Z",
+      "side": 1,
+      "message": "Using the ContextKind for this now.",
+      "parentUuid": "37bcd35f_3bd2b715",
+      "range": {
+        "startLine": 3168,
+        "startChar": 27,
+        "endLine": 3168,
+        "endChar": 73
+      },
+      "revId": "ecf39bb72be96c25e67c934039f5537935a73282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a8afc49_68c09f9c",
@@ -119,6 +143,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d94567b_3e2a1aee",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2346,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-31T14:16:01Z",
+      "side": 1,
+      "message": "Thanks. It looks nicer this way. Done!",
+      "parentUuid": "a2615810_5d4f36ce",
+      "range": {
+        "startLine": 2346,
+        "startChar": 2,
+        "endLine": 2346,
+        "endChar": 21
+      },
+      "revId": "ecf39bb72be96c25e67c934039f5537935a73282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9acdb732_26db2d9e",
@@ -166,6 +214,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c282d984_b0fda3fd",
+        "filename": "test/mjsunit/maglev/load_mutable_heap_slot_context_specialized.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-31T14:16:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e2b55ed_2bee6e89",
+      "range": {
+        "startLine": 12,
+        "startChar": 2,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "ecf39bb72be96c25e67c934039f5537935a73282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "144cdfbf_7db6faa9",
@@ -203,6 +275,30 @@
       "side": 1,
       "message": "Will do.",
       "parentUuid": "144cdfbf_7db6faa9",
+      "range": {
+        "startLine": 38,
+        "startChar": 15,
+        "endLine": 38,
+        "endChar": 20
+      },
+      "revId": "ecf39bb72be96c25e67c934039f5537935a73282",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20661b40_4540a902",
+        "filename": "test/mjsunit/maglev/load_mutable_heap_slot_context_specialized.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-31T14:16:01Z",
+      "side": 1,
+      "message": "At this point, we don\u0027t have code that can mutate the heap number in place. Next CL will do this. So I\u0027ll add the test there.",
+      "parentUuid": "27e998cf_bffdd6fa",
       "range": {
         "startLine": 38,
         "startChar": 15,
