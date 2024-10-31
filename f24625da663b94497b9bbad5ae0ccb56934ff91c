@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "f24625da663b94497b9bbad5ae0ccb56934ff91c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "012ac3b2_e9fdeda0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-31T07:29:39Z",
+      "side": 1,
+      "message": "Hi Marja, could you please stamp this since Michael is ooo?",
+      "revId": "f24625da663b94497b9bbad5ae0ccb56934ff91c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
