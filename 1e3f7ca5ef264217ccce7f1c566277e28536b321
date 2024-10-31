@@ -34,6 +34,24 @@
       "parentUuid": "d92227b5_ef2ad33e",
       "revId": "1e3f7ca5ef264217ccce7f1c566277e28536b321",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14a2c2a6_b5a2ca6e",
+        "filename": "test/mjsunit/regexp-fallback.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-10-31T12:26:04Z",
+      "side": 1,
+      "message": "Yes I\u0027ll be taking a look at it, thank you.",
+      "parentUuid": "3837775f_adcdab9d",
+      "revId": "1e3f7ca5ef264217ccce7f1c566277e28536b321",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
