@@ -170,6 +170,30 @@
       },
       "revId": "84144d9ee1579a86b2708f87894788c02b24c054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae97c6f8_3fc1d5e0",
+        "filename": "gni/snapshot_toolchain.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-10-31T21:07:36Z",
+      "side": 1,
+      "message": "If your JS code on an Android phone actually executes, that\u0027d already good enough here. What I wonder is if you have an arm and not an arm64 build created previously. Most newer phones would work with arm64.\n\nIf you want to compile arm and if I understand Leszek correctly, the bitness of the host build and the simulator build have to match. Hence it might actually be wrong to use a clang_arm64_v8_arm toolchain for the snapshot as I thought earlier. My guess is you\u0027d need a clang_arm host toolchain with 32 bits for the snapshot, which would execute on the arm64 host without a simulator. That\u0027d create an arm snapshot that can be used on the cross-built clang_arm for Android build.",
+      "parentUuid": "9c81505c_545fc00e",
+      "range": {
+        "startLine": 69,
+        "startChar": 14,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "84144d9ee1579a86b2708f87894788c02b24c054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
