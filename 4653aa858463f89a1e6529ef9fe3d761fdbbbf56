@@ -34,6 +34,110 @@
       "parentUuid": "c1349e35_2b190b1b",
       "revId": "4653aa858463f89a1e6529ef9fe3d761fdbbbf56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a74ae7d_b312fcf4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-31T11:53:48Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "4653aa858463f89a1e6529ef9fe3d761fdbbbf56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "140dc92b_0c6334f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-31T11:53:48Z",
+      "side": 1,
+      "message": "Nice!",
+      "parentUuid": "681c8b28_1c109d86",
+      "revId": "4653aa858463f89a1e6529ef9fe3d761fdbbbf56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "44b1fb56_cf6e2c8d",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2386,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-31T11:53:48Z",
+      "side": 1,
+      "message": "nit: Probably not a clear decision, but should this be a `CSA_SLOW_DCHECK` instead?",
+      "range": {
+        "startLine": 2386,
+        "startChar": 2,
+        "endLine": 2386,
+        "endChar": 12
+      },
+      "revId": "4653aa858463f89a1e6529ef9fe3d761fdbbbf56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97bdd280_7d8f172c",
+        "filename": "src/builtins/regexp-replace.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-31T11:53:48Z",
+      "side": 1,
+      "message": "`lastMatchEnd` is not needed anymore. Can be replaced with `matchEnd` directly below, and with `0` above.",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 17
+      },
+      "revId": "4653aa858463f89a1e6529ef9fe3d761fdbbbf56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ea34aaf_3413ebfa",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 494,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-31T11:53:48Z",
+      "side": 1,
+      "message": "I don\u0027t think this is safe for the sandbox model.\nCan you add a `SBXCHECK(Is\u003cAtomRegExpData\u003e(Tagged\u003cObject\u003e(data_address)))`?",
+      "range": {
+        "startLine": 494,
+        "startChar": 13,
+        "endLine": 494,
+        "endChar": 34
+      },
+      "revId": "4653aa858463f89a1e6529ef9fe3d761fdbbbf56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

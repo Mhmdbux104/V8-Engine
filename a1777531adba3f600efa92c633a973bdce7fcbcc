@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "781a0d54_ce0cb13d",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-31T11:53:48Z",
+      "side": 0,
+      "message": "I think we should keep this `DCHECK`. Why was it removed?\nIf the reason was because it is now checked in the new `AtomExecRaw` function: I think it should still stay here, as otherwise `GetFlatContent` can trigger a GC in the no_gc scope. Making the requirement explicit with this DCHECK is nicer IMO.",
+      "range": {
+        "startLine": 442,
+        "startChar": 2,
+        "endLine": 442,
+        "endChar": 27
+      },
+      "revId": "a1777531adba3f600efa92c633a973bdce7fcbcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
