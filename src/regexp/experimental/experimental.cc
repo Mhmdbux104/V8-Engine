@@ -214,63 +214,8 @@ int32_t ExperimentalRegExp::MatchForCallFromJs(
                  output_registers, output_register_count, start_position);
 }
 
-MaybeHandle<Object> ExperimentalRegExp::Exec(
-    Isolate* isolate, DirectHandle<IrRegExpData> regexp_data,
-    Handle<String> subject, int subject_index,
-    Handle<RegExpMatchInfo> last_match_info) {
-  DCHECK(v8_flags.enable_experimental_regexp_engine);
-  DCHECK_EQ(regexp_data->type_tag(), RegExpData::Type::EXPERIMENTAL);
-#ifdef VERIFY_HEAP
-  if (v8_flags.verify_heap) regexp_data->IrRegExpDataVerify(isolate);
-#endif
-
-  if (!IsCompiled(regexp_data, isolate) && !Compile(isolate, regexp_data)) {
-    DCHECK(isolate->has_exception());
-    return MaybeHandle<Object>();
-  }
-
-  DCHECK(IsCompiled(regexp_data, isolate));
-
-  subject = String::Flatten(isolate, subject);
-
-  int capture_count = regexp_data->capture_count();
-  int output_register_count = JSRegExp::RegistersForCaptureCount(capture_count);
-
-  int32_t* output_registers;
-  std::unique_ptr<int32_t[]> output_registers_release;
-  if (output_register_count <= Isolate::kJSRegexpStaticOffsetsVectorSize) {
-    output_registers = isolate->jsregexp_static_offsets_vector();
-  } else {
-    output_registers = NewArray<int32_t>(output_register_count);
-    output_registers_release.reset(output_registers);
-  }
-
-  do {
-    int num_matches =
-        ExecRaw(isolate, RegExp::kFromRuntime, *regexp_data, *subject,
-                output_registers, output_register_count, subject_index);
-
-    if (num_matches > 0) {
-      DCHECK_EQ(num_matches, 1);
-      return RegExp::SetLastMatchInfo(isolate, last_match_info, subject,
-                                      capture_count, output_registers);
-    } else if (num_matches == 0) {
-      return isolate->factory()->null_value();
-    } else {
-      DCHECK_LT(num_matches, 0);
-      if (num_matches == RegExp::kInternalRegExpRetry) {
-        // Re-run execution.
-        continue;
-      }
-      DCHECK(isolate->has_exception());
-      return MaybeHandle<Object>();
-    }
-  } while (true);
-  UNREACHABLE();
-}
-
 // static
-std::optional<int> ExperimentalRegExp::Exec2(
+std::optional<int> ExperimentalRegExp::Exec(
     Isolate* isolate, DirectHandle<IrRegExpData> regexp_data,
     Handle<String> subject, int index, int32_t* result_offsets_vector,
     uint32_t result_offsets_vector_length) {
@@ -339,49 +284,7 @@ int32_t ExperimentalRegExp::OneshotExecRaw(
                      output_register_count, subject_index);
 }
 
-MaybeHandle<Object> ExperimentalRegExp::OneshotExec(
-    Isolate* isolate, DirectHandle<IrRegExpData> regexp_data,
-    DirectHandle<String> subject, int subject_index,
-    Handle<RegExpMatchInfo> last_match_info) {
-  DCHECK(v8_flags.enable_experimental_regexp_engine_on_excessive_backtracks);
-
-  int capture_count = regexp_data->capture_count();
-  int output_register_count = JSRegExp::RegistersForCaptureCount(capture_count);
-
-  int32_t* output_registers;
-  std::unique_ptr<int32_t[]> output_registers_release;
-  if (output_register_count <= Isolate::kJSRegexpStaticOffsetsVectorSize) {
-    output_registers = isolate->jsregexp_static_offsets_vector();
-  } else {
-    output_registers = NewArray<int32_t>(output_register_count);
-    output_registers_release.reset(output_registers);
-  }
-
-  do {
-    int num_matches =
-        OneshotExecRaw(isolate, regexp_data, subject, output_registers,
-                       output_register_count, subject_index);
-
-    if (num_matches > 0) {
-      DCHECK_EQ(num_matches, 1);
-      return RegExp::SetLastMatchInfo(isolate, last_match_info, subject,
-                                      capture_count, output_registers);
-    } else if (num_matches == 0) {
-      return isolate->factory()->null_value();
-    } else {
-      DCHECK_LT(num_matches, 0);
-      if (num_matches == RegExp::kInternalRegExpRetry) {
-        // Re-run execution.
-        continue;
-      }
-      DCHECK(isolate->has_exception());
-      return MaybeHandle<Object>();
-    }
-  } while (true);
-  UNREACHABLE();
-}
-
-std::optional<int> ExperimentalRegExp::OneshotExec2(
+std::optional<int> ExperimentalRegExp::OneshotExec(
     Isolate* isolate, DirectHandle<IrRegExpData> regexp_data,
     DirectHandle<String> subject, int subject_index,
     int32_t* result_offsets_vector, uint32_t result_offsets_vector_length) {
