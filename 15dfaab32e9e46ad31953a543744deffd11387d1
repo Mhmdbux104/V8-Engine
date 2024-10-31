@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de1c2dd3_845231a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-10-31T09:10:23Z",
+      "side": 1,
+      "message": "Another piece of follow-up works that\u0027s been sitting on my machine. I think making this work properly only requires two additional SBXCHECKs (one per branch when handling cons strings), but feel free to double check :)",
+      "revId": "15dfaab32e9e46ad31953a543744deffd11387d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
