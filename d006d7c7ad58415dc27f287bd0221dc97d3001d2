@@ -56,6 +56,30 @@
       },
       "revId": "d006d7c7ad58415dc27f287bd0221dc97d3001d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5d36b8e_04420834",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-31T16:56:24Z",
+      "side": 1,
+      "message": "Discussed offline - no, this is specific to split. See step 19.d.iii https://tc39.es/ecma262/#sec-regexp.prototype-%symbol.split%.",
+      "parentUuid": "9268fa65_56712d0b",
+      "range": {
+        "startLine": 1887,
+        "startChar": 21,
+        "endLine": 1887,
+        "endChar": 39
+      },
+      "revId": "d006d7c7ad58415dc27f287bd0221dc97d3001d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
