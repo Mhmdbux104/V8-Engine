@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "d006d7c7ad58415dc27f287bd0221dc97d3001d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fab466fc_fbe82bac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-31T14:32:07Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "d006d7c7ad58415dc27f287bd0221dc97d3001d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9268fa65_56712d0b",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1887,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-10-31T14:32:07Z",
+      "side": 1,
+      "message": "Please correct me if I am wrong:\nThe issue here is the special case if a match occured in the middle of a surrogate pair in unicode mode?\nI assume this is a special case for multiple builtins? If so, couldn\u0027t we also add this to the generated code with a dynamic condition to avoid the hops in and out of the engine?\nThis is obviously not blocking this CL, but maybe worth discussing.",
+      "range": {
+        "startLine": 1887,
+        "startChar": 21,
+        "endLine": 1887,
+        "endChar": 39
+      },
+      "revId": "d006d7c7ad58415dc27f287bd0221dc97d3001d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
