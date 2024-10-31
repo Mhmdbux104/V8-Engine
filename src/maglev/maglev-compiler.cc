@@ -103,33 +103,25 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
       }
     }
 
-    if (v8_flags.maglev_licm) {
-      TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
-                   "V8.Maglev.LoopOptimizations");
-
-      GraphProcessor<LoopOptimizationProcessor> loop_optimizations(
-          &graph_builder);
-      loop_optimizations.ProcessGraph(graph);
-
-      if (v8_flags.print_maglev_graphs) {
-        std::cout << "\nAfter loop optimizations" << std::endl;
-        PrintGraph(std::cout, compilation_info, graph);
-      }
-    }
-
+    std::string pass_info = "";
     if (v8_flags.maglev_untagged_phis) {
-      TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"),
-                   "V8.Maglev.PhiUntagging");
-
       GraphProcessor<MaglevPhiRepresentationSelector> representation_selector(
           &graph_builder);
       representation_selector.ProcessGraph(graph);
+      pass_info += "Phi untagging";
+    }
+    if (v8_flags.maglev_licm) {
+      LoopOptimizationProcessor loop_optimizations(&graph_builder);
+      loop_optimizations.ProcessGraph(graph);
+      if (v8_flags.maglev_untagged_phis) pass_info += ",";
+      pass_info += "LICM";
+    }
 
       if (v8_flags.print_maglev_graphs) {
-        std::cout << "\nAfter Phi untagging" << std::endl;
+        std::cout << "\nAfter loop optimizations (" << pass_info << ")"
+                  << std::endl;
         PrintGraph(std::cout, compilation_info, graph);
       }
-    }
   }
 
 #ifdef DEBUG

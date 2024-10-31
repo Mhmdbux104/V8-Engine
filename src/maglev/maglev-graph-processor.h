@@ -54,9 +54,8 @@ enum class ProcessResult {
                // called on the node.
   kRemove,     // Remove the current node from the graph (and do not call the
                // following processors).
-  kHoist,      // Hoist the current instruction to the parent basic block
-               // and reset the current instruction to the beginning of the
-               // block. Parent block must be dominating.
+  kHoist,      // Hoist the current instruction out of the current innermost
+               // loop. The loop must have a single dominator entry block.
   kAbort,      // Stop processing now, do not process subsequent nodes/blocks.
                // Should not be used when processing Constants.
   kSkipBlock,  // Stop processing this block and skip the remaining nodes (no
@@ -127,91 +126,88 @@ class GraphProcessor {
     process_constants(graph->trusted_constants());
 
     for (block_it_ = graph->begin(); block_it_ != graph->end(); ++block_it_) {
-      BasicBlock* block = *block_it_;
+      ProcessBasicBlock(*block_it_);
+    }
 
-      BlockProcessResult preprocess_result =
-          node_processor_.PreProcessBasicBlock(block);
-      switch (preprocess_result) {
-        [[likely]] case BlockProcessResult::kContinue:
-          break;
-        case BlockProcessResult::kSkip:
-          continue;
-      }
+    node_processor_.PostProcessGraph(graph);
+  }
 
-      if (block->has_phi()) {
-        auto& phis = *block->phis();
-        for (auto it = phis.begin(); it != phis.end();) {
-          Phi* phi = *it;
-          ProcessResult result =
-              node_processor_.Process(phi, GetCurrentState());
-          switch (result) {
-            [[likely]] case ProcessResult::kContinue:
-              ++it;
-              break;
-            case ProcessResult::kRemove:
-              it = phis.RemoveAt(it);
-              break;
-            case ProcessResult::kAbort:
-              return;
-            case ProcessResult::kSkipBlock:
-              goto skip_block;
-            case ProcessResult::kHoist:
-              UNREACHABLE();
-          }
-        }
-      }
+  void ProcessBasicBlock(BasicBlock* block) {
+    BlockProcessResult preprocess_result =
+        node_processor_.PreProcessBasicBlock(block);
+    switch (preprocess_result) {
+      [[likely]] case BlockProcessResult::kContinue:
+        break;
+      case BlockProcessResult::kSkip:
+        return;
+    }
 
-      node_processor_.PostPhiProcessing();
-
-      for (node_it_ = block->nodes().begin();
-           node_it_ != block->nodes().end();) {
-        Node* node = *node_it_;
-        ProcessResult result = ProcessNodeBase(node, GetCurrentState());
+    if (block->has_phi()) {
+      auto& phis = *block->phis();
+      for (auto it = phis.begin(); it != phis.end();) {
+        Phi* phi = *it;
+        ProcessResult result = node_processor_.Process(phi, GetCurrentState());
         switch (result) {
           [[likely]] case ProcessResult::kContinue:
-            ++node_it_;
+            ++it;
             break;
           case ProcessResult::kRemove:
-            node_it_ = block->nodes().RemoveAt(node_it_);
+            it = phis.RemoveAt(it);
             break;
-          case ProcessResult::kHoist: {
-            DCHECK(block->predecessor_count() == 1 ||
-                   (block->predecessor_count() == 2 && block->is_loop()));
-            BasicBlock* target = block->predecessor_at(0);
-            DCHECK(target->successors().size() == 1);
-            Node* cur = *node_it_;
-            cur->set_owner(target);
-            block->nodes().RemoveAt(node_it_);
-            target->nodes().Add(cur);
-            node_it_ = block->nodes().begin();
-            break;
-          }
           case ProcessResult::kAbort:
             return;
           case ProcessResult::kSkipBlock:
-            goto skip_block;
-        }
-      }
-
-      {
-        ProcessResult control_result =
-            ProcessNodeBase(block->control_node(), GetCurrentState());
-        switch (control_result) {
-          [[likely]] case ProcessResult::kContinue:
-          case ProcessResult::kSkipBlock:
-            break;
-          case ProcessResult::kAbort:
             return;
-          case ProcessResult::kRemove:
           case ProcessResult::kHoist:
             UNREACHABLE();
         }
       }
-    skip_block:
-      continue;
     }
 
-    node_processor_.PostProcessGraph(graph);
+    node_processor_.PostPhiProcessing();
+
+    for (node_it_ = block->nodes().begin(); node_it_ != block->nodes().end();) {
+      Node* node = *node_it_;
+      ProcessResult result = ProcessNodeBase(node, GetCurrentState());
+      switch (result) {
+        [[likely]] case ProcessResult::kContinue:
+          ++node_it_;
+          break;
+        case ProcessResult::kRemove:
+          node_it_ = block->nodes().RemoveAt(node_it_);
+          break;
+        case ProcessResult::kHoist: {
+          BasicBlock* loop = block->loop_header();
+          BasicBlock* target = loop->predecessor_at(0);
+          DCHECK(target->successors().size() == 1);
+          Node* cur = *node_it_;
+          cur->set_owner(target);
+          DCHECK_NE(target, block);
+          node_it_ = block->nodes().RemoveAt(node_it_);
+          target->nodes().Add(cur);
+          break;
+        }
+        case ProcessResult::kAbort:
+          return;
+        case ProcessResult::kSkipBlock:
+          return;
+      }
+    }
+
+    {
+      ProcessResult control_result =
+          ProcessNodeBase(block->control_node(), GetCurrentState());
+      switch (control_result) {
+        [[likely]] case ProcessResult::kContinue:
+        case ProcessResult::kSkipBlock:
+          break;
+        case ProcessResult::kAbort:
+          return;
+        case ProcessResult::kRemove:
+        case ProcessResult::kHoist:
+          UNREACHABLE();
+      }
+    }
   }
 
   NodeProcessor& node_processor() { return node_processor_; }
@@ -282,6 +278,9 @@ class NodeMultiProcessor<Processor, Processors...>
 
   template <typename Node>
   ProcessResult Process(Node* node, const ProcessingState& state) {
+    if (skip_block_) {
+      return Base::Process(node, state);
+    }
     auto res = processor_.Process(node, state);
     switch (res) {
       [[likely]] case ProcessResult::kContinue:
@@ -289,11 +288,22 @@ class NodeMultiProcessor<Processor, Processors...>
       case ProcessResult::kAbort:
       case ProcessResult::kRemove:
         return res;
-      case ProcessResult::kHoist:
       case ProcessResult::kSkipBlock:
-        // TODO(olivf): How to combine these with multiple processors depends on
-        // the needs of the actual processors. Implement once needed.
-        UNREACHABLE();
+        skip_block_ = true;
+        return Base::Process(node, state);
+      case ProcessResult::kHoist: {
+        ProcessResult base_res = Base::Process(node, state);
+        switch (base_res) {
+          case ProcessResult::kContinue:
+          case ProcessResult::kHoist:
+            return ProcessResult::kHoist;
+          case ProcessResult::kAbort:
+          case ProcessResult::kRemove:
+            return base_res;
+          case ProcessResult::kSkipBlock:
+            UNREACHABLE();
+        }
+      }
     }
   }
   void PreProcessGraph(Graph* graph) {
@@ -306,14 +316,14 @@ class NodeMultiProcessor<Processor, Processors...>
     processor_.PostProcessGraph(graph);
   }
   BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    skip_block_ = false;
     BlockProcessResult res = processor_.PreProcessBasicBlock(block);
     switch (res) {
+      case BlockProcessResult::kSkip:
+        skip_block_ = true;
+        [[fallthrough]];
       [[likely]] case BlockProcessResult::kContinue:
         return Base::PreProcessBasicBlock(block);
-      case BlockProcessResult::kSkip:
-        // TODO(olivf): How to combine this with multiple processors depends on
-        // the needs of the actual processors. Implement once needed.
-        UNREACHABLE();
     }
   }
   void PostPhiProcessing() {
@@ -322,6 +332,7 @@ class NodeMultiProcessor<Processor, Processors...>
   }
 
  private:
+  bool skip_block_ = false;
   Processor processor_;
 };
 

@@ -208,14 +208,14 @@ void FeedbackVector::set_interrupt_budget_reset_by_ic_change(bool value) {
   set_flags(InterruptBudgetResetByIcChangeBit::update(flags(), value));
 }
 
-bool FeedbackVector::was_once_deoptimized() const {
+bool FeedbackVector::deopted_in_hoisted_instruction() const {
   return invocation_count_before_stable(kRelaxedLoad) ==
-         kInvocationCountBeforeStableDeoptSentinel;
+         kInvocationCountBeforeStableDeoptHoistedSentinel;
 }
 
-void FeedbackVector::set_was_once_deoptimized() {
-  set_invocation_count_before_stable(kInvocationCountBeforeStableDeoptSentinel,
-                                     kRelaxedStore);
+void FeedbackVector::set_deopted_in_hoisted_instruction() {
+  set_invocation_count_before_stable(
+      kInvocationCountBeforeStableDeoptHoistedSentinel, kRelaxedStore);
 }
 
 #ifndef V8_ENABLE_LEAPTIERING

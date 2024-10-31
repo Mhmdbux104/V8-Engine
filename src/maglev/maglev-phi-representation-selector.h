@@ -71,6 +71,47 @@ class MaglevPhiRepresentationSelector {
     return UpdateNodeInputs(node, state);
   }
 
+  ProcessResult Process(CheckInt32Condition* node,
+                        const ProcessingState& state) {
+    if (!current_block_->has_state()) {
+      BasicBlock* pred = current_block_->predecessor();
+      if (auto branch = pred->control_node()->TryCast<BranchIfInt32Compare>()) {
+        if (branch->if_true() == current_block_) {
+          auto Get = [](ValueNode* n) {
+            if (n->Is<Identity>() || n->properties().is_conversion())
+              return n->input_node(0);
+            return n;
+          };
+          auto input0 = Get(node->input_node(0));
+          if (Get(branch->input_node(0)) == input0 &&
+              Get(branch->input_node(1)) == Get(node->input_node(1))) {
+            if (branch->operation() == Operation::kLessThan &&
+                node->condition() == AssertCondition::kUnsignedLessThan) {
+              if (auto c = input0->TryCast<Int32Constant>()) {
+                if (c->value() >= 0) {
+                  return ProcessResult::kRemove;
+                }
+              }
+              if (auto phi = input0->TryCast<Phi>()) {
+                if (phi->input_count() == 2) {
+                  if (auto lower =
+                          phi->input_node(0)->TryCast<Int32Constant>()) {
+                    if (lower->value() >= 0 &&
+                        phi->input_node(1)->Is<Int32IncrementWithOverflow>()) {
+                      return ProcessResult::kRemove;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    return UpdateNodeInputs(node, state);
+  }
+
  private:
   enum class HoistType : uint8_t {
     kNone,

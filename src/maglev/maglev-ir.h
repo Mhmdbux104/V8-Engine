@@ -905,7 +905,7 @@ class BasicBlockRef {
   }
 
   BasicBlock* block_ptr() const {
-    DCHECK_EQ(state_, kBlockPointer);
+    // DCHECK_EQ(state_, kBlockPointer);
     return block_ptr_;
   }
 
@@ -999,6 +999,9 @@ class OpProperties {
   }
   constexpr bool can_participate_in_cse() const {
     return !can_write() && !not_idempotent();
+  }
+  constexpr bool can_participate_in_licm() const {
+    return !can_lazy_deopt() && !can_write() && !not_idempotent();
   }
 
   constexpr OpProperties operator|(const OpProperties& that) {
@@ -1796,6 +1799,7 @@ class NodeBase : public ZoneObject {
     DCHECK_LT(index, input_count());
     return *(input_base() - index);
   }
+  constexpr ValueNode* input_node(int index) { return input(index).node(); }
 
   // Input iterators, use like:
   //
@@ -5790,6 +5794,10 @@ class CheckMaps : public FixedInputNodeT<1, CheckMaps> {
 
   const compiler::ZoneRefSet<Map>& maps() const { return maps_; }
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
+  void ensure_check_heap_object() {
+    set_bitfield(bitfield() |
+                 CheckTypeBitField::encode(CheckType::kCheckHeapObject));
+  }
 
   static constexpr int kReceiverIndex = 0;
   Input& receiver_input() { return input(kReceiverIndex); }

@@ -5143,6 +5143,7 @@ if (!v8_enable_maglev) {
     "src/maglev/maglev-interpreter-frame-state.cc",
     "src/maglev/maglev-ir.cc",
     "src/maglev/maglev-phi-representation-selector.cc",
+    "src/maglev/maglev-post-hoc-optimizations-processors.cc",
   ]
 }
 
@@ -5859,6 +5860,7 @@ v8_source_set("v8_base_without_compiler") {
       "src/maglev/maglev-ir.cc",
       "src/maglev/maglev-phi-representation-selector.cc",
       "src/maglev/maglev-pipeline-statistics.cc",
+      "src/maglev/maglev-post-hoc-optimizations-processors.cc",
       "src/maglev/maglev-regalloc.cc",
       "src/maglev/maglev.cc",
     ]

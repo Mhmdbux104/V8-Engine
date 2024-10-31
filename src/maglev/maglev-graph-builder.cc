@@ -913,12 +913,7 @@ MaglevGraphBuilder::MaglevGraphBuilder(
                          compilation_unit->osr_offset(), true),
       iterator_(bytecode().object()),
       source_position_iterator_(bytecode().SourcePositionTable(broker())),
-      allow_loop_peeling_(
-          // For osr we favor compilation speed over everything
-          !compilation_unit->is_osr() &&
-          (is_inline() ? parent_->allow_loop_peeling_
-                       : v8_flags.maglev_loop_peeling)),
-      loop_effects_(is_inline() ? parent_->loop_effects_ : nullptr),
+      allow_loop_peeling_(v8_flags.maglev_loop_peeling),
       loop_effects_stack_(zone()),
       decremented_predecessor_offsets_(zone()),
       loop_headers_to_peel_(bytecode().length(), zone()),
@@ -962,6 +957,10 @@ MaglevGraphBuilder::MaglevGraphBuilder(
     DCHECK_EQ(inline_exit_offset(), bytecode().length());
     merge_states_[inline_exit_offset()] = nullptr;
     new (&jump_targets_[inline_exit_offset()]) BasicBlockRef();
+    if (parent_->loop_effects_) {
+      loop_effects_ = parent->loop_effects_;
+      loop_effects_stack_.push_back(loop_effects_);
+    }
   }
 
   CHECK_IMPLIES(compilation_unit_->is_osr(), graph_->is_osr());
@@ -5996,7 +5995,8 @@ ReduceResult MaglevGraphBuilder::TryBuildElementAccess(
       return ReduceResult::Fail();
     }
 
-    if (!access_info.transition_sources().empty()) {
+    if (!access_info.transition_sources().empty() &&
+        !in_loop_that_was_peeled()) {
       compiler::MapRef transition_target =
           access_info.lookup_start_object_maps().front();
       const ZoneVector<compiler::MapRef>& transition_sources =
@@ -6047,7 +6047,8 @@ ReduceResult MaglevGraphBuilder::TryBuildPolymorphicElementAccess(
   for (int i = 0; i < access_info_count; i++) {
     compiler::ElementAccessInfo const& access_info = access_infos[i];
     std::optional<MaglevSubGraphBuilder::Label> check_next_map;
-    const bool handle_transitions = !access_info.transition_sources().empty();
+    const bool handle_transitions =
+        !access_info.transition_sources().empty() && !in_loop_that_was_peeled();
     ReduceResult map_check_result;
     if (i == access_info_count - 1) {
       if (handle_transitions) {
@@ -12382,8 +12383,6 @@ void MaglevGraphBuilder::BuildLoopForPeeling() {
     return;
   }
 
-  peeled_iteration_count_--;
-
   // After processing the peeled iteration and reaching the `JumpLoop`, we
   // re-process the loop body. For this, we need to reset the graph building
   // state roughly as if we didn't process it yet.
@@ -12432,7 +12431,17 @@ void MaglevGraphBuilder::BuildLoopForPeeling() {
       &bytecode_analysis_.GetLoopInfoFor(loop_header),
       /* has_been_peeled */ true);
 
-  BasicBlock* block = FinishBlock<Jump>({}, &jump_targets_[loop_header]);
+  BasicBlock* block;
+  // TODO(olivf): This hack ensures that finish block does not try to set the
+  // loop_header. REMOVE...
+  peeled_iteration_count_++;
+  if (need_checkpointed_loop_entry()) {
+    block = FinishBlock<CheckpointedJump>({}, &jump_targets_[loop_header]);
+  } else {
+    block = FinishBlock<Jump>({}, &jump_targets_[loop_header]);
+  }
+  peeled_iteration_count_--;
+  peeled_iteration_count_--;
   // If we ever want more peelings, we should ensure that only the last one
   // creates a loop header.
   DCHECK_LE(peeled_iteration_count_, 1);
