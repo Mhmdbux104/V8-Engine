@@ -106,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "08407d70_5572aeb9",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2623,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-31T15:20:16Z",
+      "side": 1,
+      "message": "Recording further discussion: let\u0027s put this behind a flag and continue exploring/stabilizing it once we have more fuzzer coverage and possibly different Maglev/Turboshaft JS pipeline frontend.",
+      "parentUuid": "961ca674_95857d2f",
+      "range": {
+        "startLine": 2623,
+        "startChar": 4,
+        "endLine": 2623,
+        "endChar": 28
+      },
+      "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee6a5635_8c17be51",
@@ -141,6 +165,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d26b0e5b_78ab86e3",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3146,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-31T15:20:16Z",
+      "side": 1,
+      "message": "Making it consistent with TurboFan seems good, marking as resolved.",
+      "parentUuid": "80a665f9_3b96eacf",
+      "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38cce607_c86a0809",
@@ -158,6 +200,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb6a04a5_15bde62c",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7612,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-31T15:20:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "38cce607_c86a0809",
+      "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01b5701a_4741ec0a",
@@ -171,6 +231,24 @@
       "writtenOn": "2024-10-28T15:43:31Z",
       "side": 1,
       "message": "Same as above.",
+      "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7939b5a1_c0542d43",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7619,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-31T15:20:16Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "01b5701a_4741ec0a",
       "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -212,6 +290,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb3113c8_eceba122",
+        "filename": "src/compiler/wasm-graph-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-31T15:20:16Z",
+      "side": 1,
+      "message": "It seems Samuel and Leszek answered your question: Correct, the `shared_function_info` in the `js_function` should be immutable, so this is fine. \n\nNote that this is then one part of the CL that isn\u0027t guarded by a flag (which is fine, just wanted to make it explicit).",
+      "parentUuid": "e8f0fb5c_0c16dc6a",
+      "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a2a9ba3d_2479b955",
         "filename": "src/compiler/wasm-graph-assembler.cc",
         "patchSetId": 1
@@ -223,6 +319,24 @@
       "writtenOn": "2024-10-28T15:43:31Z",
       "side": 1,
       "message": "Not yet immutable in Turboshaft. Any reason why this can\u0027t be immutable?",
+      "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8796039_c53149da",
+        "filename": "src/compiler/wasm-graph-assembler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-31T15:20:16Z",
+      "side": 1,
+      "message": "According to Leszek, this is not immutable due to lazy compilation, right?",
+      "parentUuid": "a2a9ba3d_2479b955",
       "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -258,6 +372,24 @@
       "side": 1,
       "message": "I did some code archaeology to see why we have the divergence, found that both paths (`TrapOnNull` and `TaggedBase`) were mutable originally (see https://crrev.com/c/5257718), but then I stumbled over https://chromium-review.googlesource.com/c/v8/v8/+/5366893/comment/5ca85e66_06adfc68/ where you already discussed this with Clemens 😄\n\nThat said, even after reading Clemens\u0027 and your comments, I have almost no confidence whether this is correct or not. How could we convince ourselves that it is? Let\u0027s chat offline, or possibly search for another, more senior reviewer.",
       "parentUuid": "e1219697_cff4b05d",
+      "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bcd208e_8588f704",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7363,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-10-31T15:20:16Z",
+      "side": 1,
+      "message": "SGTM",
+      "parentUuid": "8b33c749_88dfd5e0",
       "revId": "7071573f63edee9352e05a71844bf1b8d195b676",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
