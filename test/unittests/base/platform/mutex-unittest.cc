@@ -11,6 +11,7 @@
 #include "src/base/platform/condition-variable.h"
 #include "src/base/platform/platform.h"
 #include "src/base/utils/random-number-generator.h"
+#include "test/unittests/fuzztest.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
 namespace v8 {
@@ -261,26 +262,24 @@ TEST(Mutex, SharedMutexThreads) {
   mutex.UnlockExclusive();
 }
 
-TEST(Mutex, SharedMutexThreadsFuzz) {
-  // This test creates a lot of threads, each of which tries to take shared or
-  // exclusive lock on a single SharedMutex.
+void SharedMutexThreadsP(
+    const std::pair<int, std::vector<std::vector<bool>>>& instructions) {
   SharedMutex mutex;
   std::atomic<int> reader_count = 0;
   std::atomic<int> writer_count = 0;
 
-  static constexpr int kThreadCount = 50;
-  static constexpr int kActionPerWorker = 10;
-  static constexpr int kReadToWriteRatio = 5;
+  int kThreadCount = instructions.first;
 
-  SharedMutexTestWorker* workers[kThreadCount];
+  std::vector<SharedMutexTestWorker*> workers;
   for (int i = 0; i < kThreadCount; i++) {
     workers[i] = new SharedMutexTestWorker(mutex, reader_count, writer_count);
   }
 
   base::RandomNumberGenerator rand_gen(GTEST_FLAG_GET(random_seed));
-  for (int i = 0; i < kActionPerWorker; i++) {
-    for (int j = 0; j < kThreadCount; j++) {
-      if (rand_gen.NextInt() % kReadToWriteRatio == 0) {
+  for (const auto& instructions_per_thread : instructions.second) {
+    for (int j = -1; const bool instr : instructions_per_thread) {
+      ++j;
+      if (instr) {
         workers[j]->Do(SharedMutexTestWorker::Action::kLockExclusive);
         workers[j]->Do(SharedMutexTestWorker::Action::kSleep);
         workers[j]->Do(SharedMutexTestWorker::Action::kUnlockExclusive);
@@ -307,5 +306,43 @@ TEST(Mutex, SharedMutexThreadsFuzz) {
   mutex.UnlockExclusive();
 }
 
+TEST(Mutex, SharedMutexThreadsFuzz) {
+  // This test creates a lot of threads, each of which tries to take shared or
+  // exclusive lock on a single SharedMutex.
+  static constexpr int kThreadCount = 50;
+  static constexpr int kActionPerWorker = 10;
+  static constexpr int kReadToWriteRatio = 5;
+
+  std::vector<std::vector<bool>> instructions;
+
+  base::RandomNumberGenerator rand_gen(GTEST_FLAG_GET(random_seed));
+  for (int i = 0; i < kActionPerWorker; i++) {
+    std::vector<bool> instructions_per_thread;
+    for (int j = 0; j < kThreadCount; j++) {
+      instructions_per_thread.push_back(
+          rand_gen.NextInt() % kReadToWriteRatio == 0);
+    }
+    instructions.push_back(std::move(instructions_per_thread));
+  }
+
+  SharedMutexThreadsP(std::make_pair(kThreadCount, instructions));
+}
+
+fuzztest::Domain<std::pair<int, std::vector<std::vector<bool>>>>
+SameSizeVectors() {
+  auto size_with_vector = [](const int& size) {
+    return fuzztest::PairOf(
+        fuzztest::Just(size),
+        fuzztest::VectorOf(
+            fuzztest::VectorOf(fuzztest::Arbitrary<bool>()).WithSize(size))
+            .WithMinSize(2)
+            .WithMaxSize(15));
+  };
+  return fuzztest::FlatMap(size_with_vector, fuzztest::InRange(2, 70));
+}
+
+// V8_FUZZ_TEST(MutexFuzzTest, SharedMutexThreadsP)
+//     .WithDomains(fuzztest::InRegexp());
+// VectorOf(Arbitrary<bool>).WithSize(50)
 }  // namespace base
 }  // namespace v8
