@@ -22,6 +22,30 @@
       },
       "revId": "a1777531adba3f600efa92c633a973bdce7fcbcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecb487a0_dcb27ae5",
+        "filename": "src/regexp/regexp.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 442,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-31T12:07:04Z",
+      "side": 0,
+      "message": "Really? My understanding of GetFlatContent is that it never allocates (that\u0027s why it takes the no-gc scope). In the non-flat case, IsFlat will be `false`.",
+      "parentUuid": "781a0d54_ce0cb13d",
+      "range": {
+        "startLine": 442,
+        "startChar": 2,
+        "endLine": 442,
+        "endChar": 27
+      },
+      "revId": "a1777531adba3f600efa92c633a973bdce7fcbcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
