@@ -16,6 +16,24 @@
       "message": "ptal",
       "revId": "4653aa858463f89a1e6529ef9fe3d761fdbbbf56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "681c8b28_1c109d86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-10-31T10:36:17Z",
+      "side": 1,
+      "message": "Note this seems to improve Basic.Worst by 20% and regexp by 6%, according to the pinpoint run above.",
+      "parentUuid": "c1349e35_2b190b1b",
+      "revId": "4653aa858463f89a1e6529ef9fe3d761fdbbbf56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
