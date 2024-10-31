@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaeb2c3a_0556478d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-31T09:33:05Z",
+      "side": 1,
+      "message": "Let\u0027s leave this disabled-by-default for a bit and let the fuzzers try to break it.",
+      "revId": "1520d93820050036b444823c99479eb156c8b267",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
