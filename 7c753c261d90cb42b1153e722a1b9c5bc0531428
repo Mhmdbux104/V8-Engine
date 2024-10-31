@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efc59907_5b6fec98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-31T11:51:57Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "7c753c261d90cb42b1153e722a1b9c5bc0531428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e412f9e_58fa8de3",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-10-31T11:48:09Z",
       "side": 1,
       "message": "will this be broken for the mutable heap numbers?",
+      "range": {
+        "startLine": 779,
+        "startChar": 2,
+        "endLine": 779,
+        "endChar": 28
+      },
+      "revId": "7c753c261d90cb42b1153e722a1b9c5bc0531428",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5fbdb90_76dc0611",
+        "filename": "src/baseline/baseline-compiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 779,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-31T11:51:57Z",
+      "side": 1,
+      "message": "Yes, It is currently broken. I only noticed this later. That\u0027s why I added the TODO. Will fix in a follow up, before enabling the flag.",
+      "parentUuid": "9e412f9e_58fa8de3",
       "range": {
         "startLine": 779,
         "startChar": 2,
