@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfc5cca3_20efb72f",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-31T12:14:29Z",
+      "side": 1,
+      "message": "The idea is that all values are valid. Expect kOther, which basically means: we are not tracking the slot type/property.",
+      "parentUuid": "c6eeb23e_7c12d846",
+      "range": {
+        "startLine": 480,
+        "startChar": 2,
+        "endLine": 480,
+        "endChar": 11
+      },
+      "revId": "1c96659f58e1bfdd9dfd2166201c8e34f357a90a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a96fa21c_32dcf7c1",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-10-30T17:55:50Z",
       "side": 1,
       "message": "The enum where these values are could use a comment!",
+      "range": {
+        "startLine": 648,
+        "startChar": 34,
+        "endLine": 648,
+        "endChar": 40
+      },
+      "revId": "1c96659f58e1bfdd9dfd2166201c8e34f357a90a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e229db1_60aa3293",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-31T12:14:29Z",
+      "side": 1,
+      "message": "You mean in the enum declaration? Done.",
+      "parentUuid": "a96fa21c_32dcf7c1",
       "range": {
         "startLine": 648,
         "startChar": 34,
