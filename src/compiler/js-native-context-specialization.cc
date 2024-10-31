@@ -1599,9 +1599,10 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
     } else if (!access_builder.TryBuildStringCheck(
                    broker(), access_info.lookup_start_object_maps(), &receiver,
                    &effect, control) &&
-               !access_builder.TryBuildStringWrapperCheck(
-                   broker(), access_info.lookup_start_object_maps(), &receiver,
-                   &effect, control) &&
+               !(access_info.IsStringWrapperLength() &&
+                 access_builder.TryBuildStringWrapperCheck(
+                     broker(), access_info.lookup_start_object_maps(),
+                     &receiver, &effect, control)) &&
                !access_builder.TryBuildNumberCheck(
                    broker(), access_info.lookup_start_object_maps(), &receiver,
                    &effect, control)) {
