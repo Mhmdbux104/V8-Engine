@@ -3066,11 +3066,15 @@ void MaglevGraphBuilder::StoreAndCacheContextSlot(ValueNode* context,
           cache.second = nullptr;
           if (is_loop_effect_tracking()) {
             loop_effects_->context_slot_written.insert(cache.first);
-            loop_effects_->may_have_aliasing_contexts = true;
           }
         }
       }
     }
+  }
+  if (is_loop_effect_tracking() &&
+      known_node_aspects().may_have_aliasing_contexts() !=
+          KnownNodeAspects::ContextSlotLoadsAlias::None) {
+    loop_effects_->may_have_aliasing_contexts = true;
   }
   KnownNodeAspects::LoadedContextSlotsKey key{context, offset};
   auto updated = loaded_context_slots.emplace(key, value);
