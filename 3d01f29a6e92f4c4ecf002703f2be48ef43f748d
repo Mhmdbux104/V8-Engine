@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da5054c7_9c9fb02a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-10-31T08:50:04Z",
+      "side": 1,
+      "message": "Hi Nico,\n\nSome tests become flaky on loong64 due to this change to 32-bit comparison, could you help to revert it?\n\nThanks!",
+      "revId": "3d01f29a6e92f4c4ecf002703f2be48ef43f748d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

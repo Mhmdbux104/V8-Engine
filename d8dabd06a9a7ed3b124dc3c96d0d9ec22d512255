@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43f97c2d_eac7f42d",
+        "filename": "src/compiler/backend/loong64/instruction-selector-loong64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3016,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-10-31T08:50:04Z",
+      "side": 0,
+      "message": "I think the issue is tagged values are treated like word32, but they actually hold uncompressed 64-bit values, so they can\u0027t be compared with real 32-bit values without sign-extension on loong64.\n\nDo you know how to distinguish input operands\u0027 machine representations here?\n\nThanks you very much!",
+      "revId": "d8dabd06a9a7ed3b124dc3c96d0d9ec22d512255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
