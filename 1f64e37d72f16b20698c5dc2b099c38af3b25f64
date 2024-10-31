@@ -16,6 +16,23 @@
       "message": "Thanks. PTAL again!",
       "revId": "1f64e37d72f16b20698c5dc2b099c38af3b25f64",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fafb71ef_9d8eb872",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-10-31T11:49:04Z",
+      "side": 1,
+      "message": "afaiu this doesn\u0027t handle script context loads in baseline code?",
+      "revId": "1f64e37d72f16b20698c5dc2b099c38af3b25f64",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
