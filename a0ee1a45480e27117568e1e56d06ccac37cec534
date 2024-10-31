@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e22ae35d_b79bdd15",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-10-31T10:38:28Z",
+      "side": 1,
+      "message": "Maybe `LengthAsUint` would be a nicer name.",
+      "parentUuid": "ed8c8dd7_6c21d70c",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 28
+      },
+      "revId": "a0ee1a45480e27117568e1e56d06ccac37cec534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a7cad54d_7b997965",
         "filename": "include/v8-primitive.h",
         "patchSetId": 5
@@ -72,6 +96,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7550e32c_39e3f89e",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-10-31T10:38:28Z",
+      "side": 1,
+      "message": "The enum has only 2 values, so could you not just have an enum class that just lists all combinations, i.e. an enum class with 3 values?",
+      "parentUuid": "a35f3a6c_16e3340b",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 0
+      },
+      "revId": "a0ee1a45480e27117568e1e56d06ccac37cec534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b70e2d3_a1bc7c15",
         "filename": "include/v8-primitive.h",
         "patchSetId": 5
@@ -83,6 +131,30 @@
       "writtenOn": "2024-10-30T16:08:57Z",
       "side": 1,
       "message": "I swapped the order of these two fields since `length` is now required. Also happy to keep the old order and make both required though: `uint32_t offset, uint32_t length, int flags)`",
+      "range": {
+        "startLine": 236,
+        "startChar": 60,
+        "endLine": 237,
+        "endChar": 34
+      },
+      "revId": "a0ee1a45480e27117568e1e56d06ccac37cec534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e64c0f4e_9843cbf4",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-10-31T10:38:28Z",
+      "side": 1,
+      "message": "Did you consider passing the buffer as a span? E.g. `v8::MemorySpan\u003cuint64_t\u003e`?",
+      "parentUuid": "0b70e2d3_a1bc7c15",
       "range": {
         "startLine": 236,
         "startChar": 60,

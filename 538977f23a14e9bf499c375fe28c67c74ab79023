@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f4aa04b_0f568878",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-10-31T10:38:28Z",
+      "side": 1,
+      "message": "For ArrayBuffers and other length fields we use `size_t`. Is this enough of a memory issue here that it\u0027s necessary to use `uint32_t` here, and having to deal with potential overflow issues?",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 10
+      },
+      "revId": "538977f23a14e9bf499c375fe28c67c74ab79023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
