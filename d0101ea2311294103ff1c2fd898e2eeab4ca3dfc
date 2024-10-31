@@ -471,6 +471,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "144ed3d5_693e183a",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-10-31T07:19:15Z",
+      "side": 1,
+      "message": "Sounds good. It indeed catches some unexpected duplicate entries. One for not deleting the intersect node map after build tree, one for splat nodes. I\u0027ve fixed them.",
+      "parentUuid": "b769dbb5_75af1962",
+      "range": {
+        "startLine": 559,
+        "startChar": 2,
+        "endLine": 559,
+        "endChar": 56
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00130005_2182665f",
@@ -626,6 +650,30 @@
       "side": 1,
       "message": "Ah, sorry, I missed that part that this is templatized based on the template in `ReduceInputGraphOperation`.\nSo can we just forward the template argument, i.e. make `ReduceForceOrIntersectPackNode` a template on the `typename Op` rather than the `FunctionType` and then inline the implementation?\n\nMy main concern is that with these callbacks it\u0027s much more difficult to figure out what happens in the `reduce` (while if it\u0027s inlined, the implementation is clear and only the operation type is unknown).\n\nThis isn\u0027t a requirement though for landing this code, only if it works easily.",
       "parentUuid": "7a549203_473dc13f",
+      "range": {
+        "startLine": 1070,
+        "startChar": 43,
+        "endLine": 1074,
+        "endChar": 17
+      },
+      "revId": "d0101ea2311294103ff1c2fd898e2eeab4ca3dfc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c795c04c_e0f744ad",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 1074,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-10-31T07:19:15Z",
+      "side": 1,
+      "message": "Thanks for the suggestion! Updated the code to make it clear and simple.",
+      "parentUuid": "2dc861e1_9ac4de92",
       "range": {
         "startLine": 1070,
         "startChar": 43,
