@@ -16,6 +16,24 @@
       "message": "I haven\u0027t looked at the actual CL just yet, but the \"Debug ID\" proposal is still stage 1 in the source map spec process. I feel we should probably wait until it\u0027s not as volatile and made some progress (e.g. stage 3) before we start implementing it in V8.",
       "revId": "d56b28c0174f886650be8ee2e4ce242b105751a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a7135a3_6b4965e8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3692325
+      },
+      "writtenOn": "2024-10-31T18:20:15Z",
+      "side": 1,
+      "message": "Yep, that\u0027s fair.\n\nIt\u0027s worth noting that this PR does not implement the proposed JavaScript API as that is still likely to change. \n\nThis PR only adds debug ids to v8s proprietary `Error.prepareStackTrace` callback via the `CallSite` objects.",
+      "parentUuid": "cf287c72_29ccf3dd",
+      "revId": "d56b28c0174f886650be8ee2e4ce242b105751a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
