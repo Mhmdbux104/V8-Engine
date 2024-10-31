@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7be94b5a_0d0aa3dc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-31T10:40:18Z",
+      "side": 1,
+      "message": "I don\u0027t think I can add any interesting test at this state. There are tests in follow up CLs when we start handling optimized code.",
+      "parentUuid": "b01fd18e_a2568bbc",
+      "range": {
+        "startLine": 7,
+        "startChar": 10,
+        "endLine": 7,
+        "endChar": 16
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "8322a820_ef450f97",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -128,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3038ebbe_5ef573cf",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 919,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-31T10:40:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5c65bae9_80ff5471",
+      "range": {
+        "startLine": 919,
+        "startChar": 10,
+        "endLine": 919,
+        "endChar": 15
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "838216d7_0c7529a8",
@@ -141,6 +189,30 @@
       "writtenOn": "2024-10-30T20:29:34Z",
       "side": 1,
       "message": "High-level nit: I think \"slot\" and \"property\" are quite overloaded terms. Would \"slot side data\" or something along those lines describe this feature better? Why \"property\"? Is it \"property\" like in PropertyCell? (I might be missing something wrt why.)",
+      "range": {
+        "startLine": 3066,
+        "startChar": 42,
+        "endLine": 3066,
+        "endChar": 54
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83d33f8a_02c923c2",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3066,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-31T10:40:18Z",
+      "side": 1,
+      "message": "Naming is hard. If you have a better name, I can change them.\n\nBut property as in the slot has a property, aka, it is either a Const, or a type Smi/MutableHeapNumber or generic/other.\n\nSee ContextSidePropertyCell::Property",
+      "parentUuid": "838216d7_0c7529a8",
       "range": {
         "startLine": 3066,
         "startChar": 42,
@@ -221,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "843b3733_ede695ff",
+        "filename": "src/maglev/maglev-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-31T10:40:18Z",
+      "side": 1,
+      "message": "I was just being careful, since the element in the array can be\nUndefined | Cell | Smi\n\nI was thinking of something like that:\n\n```\nfunction foo() {\n  a \u003d 42;\n}\n\n%PrepareFunctionForOptimization(foo);\n%OptimizeMaglevOnNextCall(foo);\nfoo();\nlet a \u003d 1;\n```\n\nBut now I noticed that we always seem to run\nLdaCurrentContextSlot and LdaCurrentContextSlot\nbeforehand, so we would emit a reference error before the store.\n\nIt is probably safe to remove this check here!\nI guess for LdaCurrentContextSlot, we still need to check.\n\nIn any case, I am not removing it, because ConstTrackingLetCellTagged\ndoes a load from context directly, which can be a Hole\n(like in the above example), then it compares to the new value to be stored\nif false, continues here. We would then read undefined here.\nThe test test/mjsunit/regress/regress-901633.js can fail this way.\n\nThis is fixed in the CLs regarding Maglev.",
+      "parentUuid": "c3dda91f_f7e990f1",
+      "range": {
+        "startLine": 673,
+        "startChar": 2,
+        "endLine": 673,
+        "endChar": 55
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0ce15365_9bb60d81",
@@ -268,6 +364,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5a595aa_73cb81e1",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 508,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-31T10:40:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1aa91dee_099af011",
+      "range": {
+        "startLine": 508,
+        "startChar": 46,
+        "endLine": 508,
+        "endChar": 55
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d511958_8136f149",
@@ -305,6 +425,30 @@
           ]
         }
       ],
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1336ed8f_31a675c4",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 559,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-31T10:40:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d511958_8136f149",
+      "range": {
+        "startLine": 559,
+        "startChar": 15,
+        "endLine": 559,
+        "endChar": 25
+      },
       "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -501,6 +645,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0430a04_35655244",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 644,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-31T10:40:18Z",
+      "side": 1,
+      "message": "Actually, we don\u0027t set value in all paths.\nIf it is a mutable heap number slot, we set the heap number immediately for smis/heapnumbers.\nIf it is a smi slot and we are transitioning to mutable heap number, we need to allocate a new heap number instead and set that one.",
+      "parentUuid": "12625338_477babc4",
+      "range": {
+        "startLine": 644,
+        "startChar": 6,
+        "endLine": 644,
+        "endChar": 45
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "acc88c19_bb3278a5",
@@ -524,6 +692,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63fb3f5a_eaa5baa4",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-31T10:40:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "acc88c19_bb3278a5",
+      "range": {
+        "startLine": 305,
+        "startChar": 15,
+        "endLine": 305,
+        "endChar": 25
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "66a5132b_42b58de3",
@@ -537,6 +729,30 @@
       "writtenOn": "2024-10-30T20:29:34Z",
       "side": 1,
       "message": "Don\u0027t you also need to do something if v8_flags.script_context_mutable_heap_number is on? (Why not?)",
+      "range": {
+        "startLine": 939,
+        "startChar": 4,
+        "endLine": 939,
+        "endChar": 6
+      },
+      "revId": "f1f00b8753c7f1470237f7bc61a78a77aa3ed7e2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b99eed01_c71b0b43",
+        "filename": "src/runtime/runtime-scopes.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 939,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-10-31T10:40:18Z",
+      "side": 1,
+      "message": "We do. I was previously assuming script_context_mutable_heap_number -\u003e const_tracking_let.",
+      "parentUuid": "66a5132b_42b58de3",
       "range": {
         "startLine": 939,
         "startChar": 4,
