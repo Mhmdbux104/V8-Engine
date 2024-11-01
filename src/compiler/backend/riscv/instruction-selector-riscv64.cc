@@ -2198,7 +2198,8 @@ void VisitFullWord32Compare(InstructionSelectorT<Adapter>* selector,
                  g.UseRegister(selector->input_at(node, 1)),
                  g.TempImmediate(32));
 
-  VisitCompare(selector, opcode, leftOp, rightOp, cont);
+  Instruction* instr = VisitCompare(selector, opcode, leftOp, rightOp, cont);
+  selector->UpdateSourcePosition(instr, node);
 }
 
 #ifndef V8_COMPRESS_POINTERS
@@ -2923,8 +2924,9 @@ void InstructionSelectorT<Adapter>::VisitWord32Equal(node_t node) {
           Tagged_t ptr =
               MacroAssemblerBase::ReadOnlyRootPtr(root_index, isolate());
           if (g.CanBeImmediate(ptr, kRiscvCmp32)) {
-            return VisitCompare(this, kRiscvCmp32, g.UseRegister(left),
-                                g.TempImmediate(int32_t(ptr)), &cont);
+            VisitCompare(this, kRiscvCmp32, g.UseRegister(left),
+                         g.TempImmediate(int32_t(ptr)), &cont);
+            return;
           }
         }
       }
@@ -2961,8 +2963,9 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitWord32Equal(node_t node) {
         Tagged_t ptr =
             MacroAssemblerBase::ReadOnlyRootPtr(root_index, isolate());
         if (g.CanBeImmediate(ptr, kRiscvCmp32)) {
-          return VisitCompare(this, kRiscvCmp32, g.UseRegister(left),
-                              g.TempImmediate(int32_t(ptr)), &cont);
+          VisitCompare(this, kRiscvCmp32, g.UseRegister(left),
+                       g.TempImmediate(int32_t(ptr)), &cont);
+          return;
         }
       }
     }
