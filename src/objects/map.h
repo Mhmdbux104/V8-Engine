@@ -340,7 +340,7 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   static_assert(Bits3::NumberOfOwnDescriptorsBits::kMax >=
                 kMaxNumberOfDescriptors);
 
-  static const int kSlackTrackingCounterStart = 7;
+  static const int kSlackTrackingCounterStart = 3;
   static const int kSlackTrackingCounterEnd = 1;
   static const int kNoSlackTracking = 0;
   static_assert(kSlackTrackingCounterStart <=
@@ -409,6 +409,7 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   // An "interesting symbol" is one for which Name::IsInteresting()
   // returns true, i.e. a well-known symbol like @@toStringTag.
   DECL_BOOLEAN_ACCESSORS(may_have_interesting_properties)
+  DECL_BOOLEAN_ACCESSORS(node_type_one)
 
   DECL_BOOLEAN_ACCESSORS(has_prototype_slot)
 

@@ -131,6 +131,7 @@ BIT_FIELD_ACCESSORS2(Map, relaxed_bit_field3, bit_field3, is_extensible,
                      Map::Bits3::IsExtensibleBit)
 BIT_FIELD_ACCESSORS(Map, bit_field3, may_have_interesting_properties,
                     Map::Bits3::MayHaveInterestingPropertiesBit)
+BIT_FIELD_ACCESSORS(Map, bit_field3, node_type_one, Map::Bits3::NodeTypeOneBit)
 BIT_FIELD_ACCESSORS(Map, relaxed_bit_field3, construction_counter,
                     Map::Bits3::ConstructionCounterBits)
 

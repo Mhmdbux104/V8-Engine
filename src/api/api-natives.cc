@@ -453,7 +453,6 @@ MaybeHandle<JSFunction> InstantiateFunction(
         isolate, native_context, data, TemplateInfo::CachingMode::kUnlimited);
     return MaybeHandle<JSFunction>();
   }
-  data->set_published(true);
   return function;
 }
 
@@ -569,8 +568,6 @@ void ApiNatives::AddAccessorProperty(Isolate* isolate,
                                      Handle<FunctionTemplateInfo> getter,
                                      Handle<FunctionTemplateInfo> setter,
                                      PropertyAttributes attributes) {
-  if (!getter.is_null()) getter->set_published(true);
-  if (!setter.is_null()) setter->set_published(true);
   PropertyDetails details(PropertyKind::kAccessor, attributes,
                           PropertyConstness::kMutable);
   auto details_handle = handle(details.AsSmi(), isolate);
@@ -687,6 +684,26 @@ Handle<JSFunction> ApiNatives::CreateApiFunction(
   if (immutable_proto) map->set_is_immutable_proto(true);
 
   JSFunction::SetInitialMap(isolate, result, map, Cast<JSObject>(prototype));
+  if (strcmp(shared->DebugNameCStr().get(), "HTMLElement") == 0 ||
+      strcmp(shared->DebugNameCStr().get(), "HTMLButtonElement") == 0 ||
+      strcmp(shared->DebugNameCStr().get(), "HTMLUListElement") == 0 ||
+      strcmp(shared->DebugNameCStr().get(), "HTMLDivElement") == 0 ||
+      strcmp(shared->DebugNameCStr().get(), "SVGRectElement") == 0 ||
+      strcmp(shared->DebugNameCStr().get(), "HTMLParagraphElement") == 0 ||
+      strcmp(shared->DebugNameCStr().get(), "HTMLQuoteElement") == 0 ||
+      strcmp(shared->DebugNameCStr().get(), "HTMLBRElement") == 0 ||
+      strcmp(shared->DebugNameCStr().get(), "HTMLLIElement") == 0 ||
+      strcmp(shared->DebugNameCStr().get(), "HTMLAnchorElement") == 0 ||
+      strcmp(shared->DebugNameCStr().get(), "HTMLHeadingElement") == 0 ||
+      strcmp(shared->DebugNameCStr().get(), "HTMLSpanElement") == 0 ||
+      strcmp(shared->DebugNameCStr().get(), "HTMLBodyElement") == 0 ||
+      strcmp(shared->DebugNameCStr().get(), "HTMLHtmlElement") == 0 ||
+      strcmp(shared->DebugNameCStr().get(), "HTMLScriptElement") == 0 ||
+      strcmp(shared->DebugNameCStr().get(), "HTMLImageElement") == 0 ||
+      strcmp(shared->DebugNameCStr().get(), "HTMLLabelElement") == 0 ||
+      strcmp(shared->DebugNameCStr().get(), "HTMLInputElement") == 0) {
+    map->set_node_type_one(true);
+  }
   return result;
 }
 

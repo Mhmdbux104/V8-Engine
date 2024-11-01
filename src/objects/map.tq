@@ -31,7 +31,8 @@ bitfield struct MapBitFields3 extends uint32 {
   is_migration_target: bool: 1 bit;
   is_extensible: bool: 1 bit;
   may_have_interesting_properties: bool: 1 bit;
-  construction_counter: int32: 3 bit;
+  node_type_one: bool: 1 bit;
+  construction_counter: int32: 2 bit;
 }
 
 extern class Map extends HeapObject {
