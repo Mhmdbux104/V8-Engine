@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da46230b_8d3ba47d",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2225,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-11-01T14:26:53Z",
+      "side": 1,
+      "message": "Hi Jakob,\n\nPer out conversation under https://crrev.com/c/5974325, this line seems to be causing the problem. On ppc the pointer before this is pointing to the correct values, i.e\n```\n(gdb) x /dw $r25+4\n0x1034072d4:\t101\n```\nAfter this line r25 is overwritten and now points to garbage it seems:\n```\n(gdb) x /dw $r25+4\n0x103457e54:\t0\n\n```\n`101` is the value we want here which  matches on x64. Commenting out this line fixes the issue, it also passes the test on x64. Would you know what this indicates?",
+      "revId": "cd9ba467964a30109b6bd25548c577a362b253f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
