@@ -327,6 +327,12 @@ void MacroAssembler::LoadTaggedRoot(Register destination, RootIndex index) {
   LoadWord(destination,
            MemOperand(kRootRegister, RootRegisterOffsetForRootIndex(index)));
 }
+void MacroAssembler::LoadCompressedTaggedRoot(Register destination,
+                                              RootIndex index) {
+  Lwu(destination,
+      MemOperand(kRootRegister, RootRegisterOffsetForRootIndex(index)));
+}
+
 void MacroAssembler::PushCommonFrame(Register marker_reg) {
   if (marker_reg.is_valid()) {
     Push(ra, fp, marker_reg);
