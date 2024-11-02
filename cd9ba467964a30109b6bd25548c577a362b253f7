@@ -16,6 +16,24 @@
       "message": "Hi Jakob,\n\nPer out conversation under https://crrev.com/c/5974325, this line seems to be causing the problem. On ppc the pointer before this is pointing to the correct values, i.e\n```\n(gdb) x /dw $r25+4\n0x1034072d4:\t101\n```\nAfter this line r25 is overwritten and now points to garbage it seems:\n```\n(gdb) x /dw $r25+4\n0x103457e54:\t0\n\n```\n`101` is the value we want here which  matches on x64. Commenting out this line fixes the issue, it also passes the test on x64. Would you know what this indicates?",
       "revId": "cd9ba467964a30109b6bd25548c577a362b253f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "003c0557_93138765",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2225,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-11-02T15:57:55Z",
+      "side": 1,
+      "message": "Seems like issue originates from our slot size being different:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/regexp/regexp-stack.h;l\u003d46\n\nUsing kInt32Size above as well as changing the size to 32-bit during Push and Pull here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/regexp/ppc/regexp-macro-assembler-ppc.cc;l\u003d1428\npasses the specific added test and we load the correct slot in my previous comment.",
+      "parentUuid": "da46230b_8d3ba47d",
+      "revId": "cd9ba467964a30109b6bd25548c577a362b253f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
