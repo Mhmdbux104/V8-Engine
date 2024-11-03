@@ -195,6 +195,24 @@
       "parentUuid": "ac47da10_de87104b",
       "revId": "dbff76e85ab52ee9c34a4895ee2270ee283f6424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d3ff032_493297ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2024-11-03T10:49:30Z",
+      "side": 1,
+      "message": "The possible fix for the `cctest` failures is as follows:\n```\ndiff --git a/src/codegen/riscv/macro-assembler-riscv.cc b/src/codegen/riscv/macro-assembler-riscv.cc\nindex 4e8f153ec16..12a3b61c4c7 100644\n--- a/src/codegen/riscv/macro-assembler-riscv.cc\n+++ b/src/codegen/riscv/macro-assembler-riscv.cc\n@@ -2048,8 +2048,14 @@ void MacroAssembler::UnalignedFLoadHelper(FPURegister frd,\n     AdjustBaseAndOffset(\u0026source, scratch_base, OffsetAccessType::TWO_ACCESSES,\n                         NBYTES - 1);\n   }\n-  Register scratch_other \u003d scratch_base;\n   Register scratch \u003d temps.Acquire();\n+  Register scratch_other \u003d no_reg;\n+  if (temps.CanAcquire()) {\n+    scratch_other \u003d temps.Acquire();\n+  } else {\n+    push(t2);\n+    scratch_other \u003d t2;\n+  }\n   DCHECK(scratch !\u003d rs.rm() \u0026\u0026 scratch_other !\u003d scratch \u0026\u0026\n          scratch_other !\u003d rs.rm());\n   LoadNBytes\u003cNBYTES, true\u003e(scratch, source, scratch_other);\n@@ -2057,6 +2063,9 @@ void MacroAssembler::UnalignedFLoadHelper(FPURegister frd,\n     fmv_w_x(frd, scratch);\n   else\n     fmv_d_x(frd, scratch);\n+  if (scratch_other \u003d\u003d t2) {\n+    pop(t2);\n+  }\n }\n #elif V8_TARGET_ARCH_RISCV32\n template \u003cint NBYTES\u003e\n@@ -2073,12 +2082,21 @@ void MacroAssembler::UnalignedFLoadHelper(FPURegister frd,\n     AdjustBaseAndOffset(\u0026source, scratch_base, OffsetAccessType::TWO_ACCESSES,\n                         NBYTES - 1);\n   }\n-  Register scratch_other \u003d scratch_base;\n   Register scratch \u003d temps.Acquire();\n+  Register scratch_other \u003d no_reg;\n+  if (temps.CanAcquire()) {\n+    scratch_other \u003d temps.Acquire();\n+  } else {\n+    push(t2);\n+    scratch_other \u003d t2;\n+  }\n   DCHECK(scratch !\u003d rs.rm() \u0026\u0026 scratch_other !\u003d scratch \u0026\u0026\n          scratch_other !\u003d rs.rm());\n   LoadNBytes\u003cNBYTES, true\u003e(scratch, source, scratch_other);\n   fmv_w_x(frd, scratch);\n+  if (scratch_other \u003d\u003d t2) {\n+    pop(t2);\n+  }\n }\n \n void MacroAssembler::UnalignedDoubleHelper(FPURegister frd,\n@@ -2093,8 +2111,14 @@ void MacroAssembler::UnalignedDoubleHelper(FPURegister frd,\n     AdjustBaseAndOffset(\u0026source, scratch_base, OffsetAccessType::TWO_ACCESSES,\n                         8 - 1);\n   }\n-  Register scratch_other \u003d scratch_base;\n   Register scratch \u003d temps.Acquire();\n+  Register scratch_other \u003d no_reg;\n+  if (temps.CanAcquire()) {\n+    scratch_other \u003d temps.Acquire();\n+  } else {\n+    push(t2);\n+    scratch_other \u003d t2;\n+  }\n   DCHECK(scratch !\u003d rs.rm() \u0026\u0026 scratch_other !\u003d scratch \u0026\u0026\n          scratch_other !\u003d rs.rm());\n   LoadNBytes\u003c4, true\u003e(scratch, source, scratch_other);\n@@ -2105,6 +2129,9 @@ void MacroAssembler::UnalignedDoubleHelper(FPURegister frd,\n   Sw(scratch, MemOperand(sp, 4));\n   LoadDouble(frd, MemOperand(sp, 0));\n   AddWord(sp, sp, 8);\n+  if (scratch_other \u003d\u003d t2) {\n+    pop(t2);\n+  }\n }\n #endif\n\n```\n\nI\u0027ve checked that with `gm riscv64.release.check` the `push`/`pop` part is called for the failed 2 cctest only, so hopefully the update should not affect performance much in real JIT-ed code.",
+      "parentUuid": "72ad9a02_ff85c88a",
+      "revId": "dbff76e85ab52ee9c34a4895ee2270ee283f6424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
