@@ -33,6 +33,24 @@
       "message": "Could you please explain, where is this asymmetry coming from? Why only on Loong64?",
       "revId": "1305f30d051a1703d967b91ef5c3a21e7b58cca0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6226e1f2_b55177b2",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1828,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-11-04T12:54:00Z",
+      "side": 1,
+      "message": "Thanks for your review!\n\nLoongArch64 and MIPS64 don\u0027t have some 32-bit operation instructions like 32-bit comparison and 32-bit bitwise and/or/xor. They generally needs all 32-bit values, including the 32-bit compressed values, are sign-extended in 64-bit registers to make the 32-bit operations work.\n\nAs an example, the Int64ToInt32 truncation on LoongArch64 and MIPS64 is actually sign-exetending the lower 32-bits: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/loong64/instruction-selector-loong64.cc;l\u003d2411.(32-bit operations like slli_w will always return a sign-extended 32-bit value).\n\nMIPS64 doesn\u0027t support pointer compression yet, and I don\u0027t think it will support it, so I didn\u0027t add MIPS64 here.",
+      "parentUuid": "8dc73490_6fd6c8e8",
+      "revId": "1305f30d051a1703d967b91ef5c3a21e7b58cca0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
