@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f995f914_84add349",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2354,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-04T09:29:03Z",
+      "side": 1,
+      "message": "left over comment",
+      "range": {
+        "startLine": 2354,
+        "startChar": 8,
+        "endLine": 2354,
+        "endChar": 23
+      },
+      "revId": "b88af0b7cdda559a559109f7c30b4e3993551312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf3e44ea_a82a8540",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 2358,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-04T09:29:03Z",
+      "side": 1,
+      "message": "you always need to decompress because of the map check (I guess you could avoid decompressing for the Smi case)",
+      "range": {
+        "startLine": 2358,
+        "startChar": 7,
+        "endLine": 2358,
+        "endChar": 42
+      },
+      "revId": "b88af0b7cdda559a559109f7c30b4e3993551312",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
