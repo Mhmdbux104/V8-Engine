@@ -16,6 +16,7 @@
 #include "src/codegen/register-configuration.h"
 #include "src/compiler/access-builder.h"
 #include "src/compiler/wasm-compiler.h"
+#include "src/deoptimizer/deoptimizer.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
 #include "src/objects/contexts.h"
@@ -8767,12 +8768,17 @@ class LiftoffCompiler {
     }
   }
 
-  void StoreFrameDescriptionForDeopt(FullDecoder* decoder) {
+  void StoreFrameDescriptionForDeopt(
+      FullDecoder* decoder, uint32_t adapt_shadow_stack_pc_offset = 0) {
     DCHECK(v8_flags.wasm_deopt);
     DCHECK(!frame_description_);
+
     frame_description_ = std::make_unique<LiftoffFrameDescriptionForDeopt>(
         LiftoffFrameDescriptionForDeopt{
             decoder->pc_offset(), static_cast<uint32_t>(__ pc_offset()),
+#ifdef V8_ENABLE_CET_SHADOW_STACK
+            adapt_shadow_stack_pc_offset,
+#endif  // V8_ENABLE_CET_SHADOW_STACK
             std::vector<LiftoffVarState>(__ cache_state()->stack_state.begin(),
                                          __ cache_state()->stack_state.end()),
             __ cache_state()->cached_instance_data});
@@ -8803,7 +8809,13 @@ class LiftoffCompiler {
     Label callref;
     __ emit_jump(&callref);
     __ bind(&deopt_point);
+#ifdef V8_ENABLE_CET_SHADOW_STACK
+    uint32_t adapt_shadow_stack_pc_offset = __ pc_offset();
+    __ CallBuiltin(Builtin::kAdaptShadowStackForDeopt);
+    StoreFrameDescriptionForDeopt(decoder, adapt_shadow_stack_pc_offset);
+#else
     StoreFrameDescriptionForDeopt(decoder);
+#endif  // V8_ENABLE_CET_SHADOW_STACK
     CallBuiltin(Builtin::kWasmLiftoffDeoptFinish, MakeSig(), {},
                 kNoSourcePosition);
     __ MergeStackWith(initial_state, 0, LiftoffAssembler::kForwardJump);
@@ -9070,14 +9082,24 @@ class LiftoffCompiler {
 
   void FinishCall(FullDecoder* decoder, ValueKindSig* sig,
                   compiler::CallDescriptor* call_descriptor) {
+    DefineSafepoint();
+    RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
+
     if (v8_flags.wasm_deopt &&
         env_->deopt_info_bytecode_offset == decoder->pc_offset() &&
         env_->deopt_location_kind == LocationKindForDeopt::kInlinedCall) {
+#ifdef V8_ENABLE_CET_SHADOW_STACK
+      Label deopt_point;
+      __ emit_jump(&deopt_point);
+      uint32_t adapt_shadow_stack_pc_offset = __ pc_offset();
+      __ CallBuiltin(Builtin::kAdaptShadowStackForDeopt);
+      __ bind(&deopt_point);
+      StoreFrameDescriptionForDeopt(decoder, adapt_shadow_stack_pc_offset);
+#else
       StoreFrameDescriptionForDeopt(decoder);
+#endif  // V8_ENABLE_CET_SHADOW_STACK
     }
 
-    DefineSafepoint();
-    RegisterDebugSideTableEntry(decoder, DebugSideTableBuilder::kDidSpill);
     int pc_offset = __ pc_offset();
     MaybeOSR();
     EmitLandingPad(decoder, pc_offset);
