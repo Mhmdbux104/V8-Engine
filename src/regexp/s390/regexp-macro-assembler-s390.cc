@@ -230,9 +230,9 @@ void RegExpMacroAssemblerS390::CheckCharacterLT(base::uc16 limit,
 
 void RegExpMacroAssemblerS390::CheckGreedyLoop(Label* on_equal) {
   Label backtrack_non_equal;
-  __ CmpS64(current_input_offset(), MemOperand(backtrack_stackpointer(), 0));
+  __ CmpS32(current_input_offset(), MemOperand(backtrack_stackpointer(), 0));
   __ bne(&backtrack_non_equal);
-  __ AddS64(backtrack_stackpointer(), Operand(kSystemPointerSize));
+  __ AddS32(backtrack_stackpointer(), Operand(kIntSize));
 
   BranchOrBacktrack(al, on_equal);
   __ bind(&backtrack_non_equal);
@@ -1449,15 +1449,15 @@ void RegExpMacroAssemblerS390::SafeCallTarget(Label* name) {
 void RegExpMacroAssemblerS390::Push(Register source) {
   DCHECK(source != backtrack_stackpointer());
   __ lay(backtrack_stackpointer(),
-         MemOperand(backtrack_stackpointer(), -kSystemPointerSize));
-  __ StoreU64(source, MemOperand(backtrack_stackpointer()));
+         MemOperand(backtrack_stackpointer(), -kIntSize));
+  __ StoreU32(source, MemOperand(backtrack_stackpointer()));
 }
 
 void RegExpMacroAssemblerS390::Pop(Register target) {
   DCHECK(target != backtrack_stackpointer());
-  __ LoadU64(target, MemOperand(backtrack_stackpointer()));
+  __ LoadS32(target, MemOperand(backtrack_stackpointer()));
   __ la(backtrack_stackpointer(),
-        MemOperand(backtrack_stackpointer(), kSystemPointerSize));
+        MemOperand(backtrack_stackpointer(), kIntSize));
 }
 
 void RegExpMacroAssemblerS390::CallCFunctionFromIrregexpCode(
