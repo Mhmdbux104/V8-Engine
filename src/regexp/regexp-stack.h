@@ -42,11 +42,7 @@ class RegExpStack final {
   RegExpStack(const RegExpStack&) = delete;
   RegExpStack& operator=(const RegExpStack&) = delete;
 
-#if defined(V8_TARGET_ARCH_PPC64) || defined(V8_TARGET_ARCH_S390X)
-  static constexpr int kSlotSize = kSystemPointerSize;
-#else
   static constexpr int kSlotSize = kInt32Size;
-#endif
   // Number of allocated locations on the stack below the limit. No sequence of
   // pushes must be longer than this without doing a stack-limit check.
   static constexpr int kStackLimitSlackSlotCount = 32;
