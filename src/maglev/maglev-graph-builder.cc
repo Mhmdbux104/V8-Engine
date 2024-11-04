@@ -12488,7 +12488,16 @@ void MaglevGraphBuilder::BuildLoopForPeeling() {
       &bytecode_analysis_.GetLoopInfoFor(loop_header),
       /* has_been_peeled */ true);
 
-  BasicBlock* block = FinishBlock<Jump>({}, &jump_targets_[loop_header]);
+  DCHECK_NE(iterator_.current_offset(), loop_header);
+  iterator_.SetOffset(loop_header);
+
+  BasicBlock* block;
+  if (need_checkpointed_loop_entry()) {
+    block = FinishBlock<CheckpointedJump>({}, &jump_targets_[loop_header]);
+  } else {
+    block = FinishBlock<Jump>({}, &jump_targets_[loop_header]);
+  }
+
   // If we ever want more peelings, we should ensure that only the last one
   // creates a loop header.
   DCHECK_LE(peeled_iteration_count_, 1);
@@ -12501,8 +12510,6 @@ void MaglevGraphBuilder::BuildLoopForPeeling() {
   if (track_peeled_effects) {
     EndLoopEffects(loop_header);
   }
-  DCHECK_NE(iterator_.current_offset(), loop_header);
-  iterator_.SetOffset(loop_header);
 }
 
 void MaglevGraphBuilder::OsrAnalyzePrequel() {

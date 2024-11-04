@@ -1546,8 +1546,8 @@ void Deoptimizer::DoComputeOutputFrames() {
   // Don't reset the tiering state for OSR code since we might reuse OSR code
   // after deopt, and we still want to tier up to non-OSR code even if OSR code
   // deoptimized.
-  bool osr_early_exit = Deoptimizer::GetDeoptInfo().deopt_reason ==
-                        DeoptimizeReason::kOSREarlyExit;
+  DeoptimizeReason deopt_reason = Deoptimizer::GetDeoptInfo().deopt_reason;
+  bool osr_early_exit = deopt_reason == DeoptimizeReason::kOSREarlyExit;
   // TODO(saelo): We have to use full pointer comparisons here while not all
   // Code objects have been migrated into trusted space.
   static_assert(!kAllCodeObjectsLiveInTrustedSpace);
@@ -1571,7 +1571,10 @@ void Deoptimizer::DoComputeOutputFrames() {
     }
     function_->reset_tiering_state();
     function_->SetInterruptBudget(isolate_, CodeKind::INTERPRETED_FUNCTION);
-    function_->feedback_vector()->set_was_once_deoptimized();
+  }
+
+  if (deopt_reason == DeoptimizeReason::kHoistedCheck) {
+    function_->feedback_vector()->set_deoptimized_in_hoisted_check();
   }
 
   // Print some helpful diagnostic information.
