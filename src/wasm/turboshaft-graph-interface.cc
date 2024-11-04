@@ -999,8 +999,6 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         auto interface_descriptor =
             compiler::GetWasmCallDescriptor(decoder->zone(), decoder->sig_);
         if (interface_descriptor->ReturnSlotCount() > 0) {
-          return_values.resize_no_init(return_count -
-                                       interface_descriptor->ReturnSlotCount());
           OpIndex frame_marker =
               __ Load(__ FramePointer(), LoadOp::Kind::RawAligned(),
                       MemoryRepresentation::Uint32(),
@@ -1040,7 +1038,6 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
                      compiler::kNoWriteBarrier,
                      FrameSlotToFPOffset(loc.GetLocation()));
           }
-          return_count -= interface_descriptor->ReturnSlotCount();
           __ Goto(do_return);
         }
         __ Bind(do_return);
