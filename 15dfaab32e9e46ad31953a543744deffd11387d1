@@ -16,6 +16,138 @@
       "message": "Another piece of follow-up works that\u0027s been sitting on my machine. I think making this work properly only requires two additional SBXCHECKs (one per branch when handling cons strings), but feel free to double check :)",
       "revId": "15dfaab32e9e46ad31953a543744deffd11387d1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05ca9202_caf01668",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-04T11:41:43Z",
+      "side": 1,
+      "message": "This logic is quite the brain teaser. Do my comments make sense, or am I confused?",
+      "revId": "15dfaab32e9e46ad31953a543744deffd11387d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf69223e_c6f98b1f",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 875,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-04T11:41:43Z",
+      "side": 1,
+      "message": "This could be `length - first_length`.",
+      "range": {
+        "startLine": 875,
+        "startChar": 32,
+        "endLine": 875,
+        "endChar": 57
+      },
+      "revId": "15dfaab32e9e46ad31953a543744deffd11387d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f448bc_fdc103b8",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 881,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-04T11:41:43Z",
+      "side": 1,
+      "message": "I _think_ it would be enough to pull this check up into the common path (after line 875) to cover both branches, i.e. obviate the need for the second check (line 900). Since we never look at `cons_string-\u003esecond()-\u003elength()`, but rather compute `second_length \u003d length - first_length`, checking that `first_length \u003d\u003d first-\u003elength() - start` is in range should be enough to make both branches below safe. Do you agree?",
+      "range": {
+        "startLine": 879,
+        "startChar": 12,
+        "endLine": 881,
+        "endChar": 50
+      },
+      "revId": "15dfaab32e9e46ad31953a543744deffd11387d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30ec46df_fb8a4718",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 885,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-04T11:41:43Z",
+      "side": 1,
+      "message": "At first I thought this needed another `SBXCHECK_BOUNDS(boundary * 2, length)`, but on further contemplation I now think it\u0027s safe. Perhaps add\n```\n  // This is guaranteed by the {second_length \u003e\u003d first_length} check above.\n  DCHECK_LE(boundary * 2, length);\n```\nto document that we thought about it?",
+      "range": {
+        "startLine": 885,
+        "startChar": 14,
+        "endLine": 885,
+        "endChar": 57
+      },
+      "revId": "15dfaab32e9e46ad31953a543744deffd11387d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58eeb6c7_a7220d81",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 900,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-04T11:41:43Z",
+      "side": 1,
+      "message": "Are you sure? Shouldn\u0027t this be `second_start + second_length` to cover the `WriteToFlat` call below?\n\nBut since `second_start \u003d\u003d first_length` and `second_length \u003d\u003d length - first_length`, that\u0027s equivalent to `first_length + length - first_length \u003d\u003d length`, which is statically true, except that it casts a different intermediate result to a positive value. Which is what leads me to the suggestion on line 881.",
+      "range": {
+        "startLine": 900,
+        "startChar": 28,
+        "endLine": 900,
+        "endChar": 41
+      },
+      "revId": "15dfaab32e9e46ad31953a543744deffd11387d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d0b5ea6_0a51fe1c",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 902,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-04T11:41:43Z",
+      "side": 1,
+      "message": "Considering how `second_length` is computed, this is the same as `first_length`, right?",
+      "range": {
+        "startLine": 902,
+        "startChar": 36,
+        "endLine": 902,
+        "endChar": 58
+      },
+      "revId": "15dfaab32e9e46ad31953a543744deffd11387d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
