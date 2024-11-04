@@ -188,6 +188,12 @@ class BaselineAssembler {
                                     int32_t index);
 #endif
 
+#if V8_TARGET_ARCH_X64 || V8_TARGET_ARCH_ARM64
+  inline void CallBuiltinByIndex(Register builtin_index);
+  inline void LoadFeedback(Register output, Register feedback_vector,
+                           int slot_index);
+#endif
+
   // Falls through and sets scratch_and_result to 0 on failure, jumps to
   // on_result on success.
   inline void TryLoadOptimizedOsrCode(Register scratch_and_result,

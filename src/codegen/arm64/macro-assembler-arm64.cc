@@ -3614,6 +3614,14 @@ void MacroAssembler::LoadTaggedField(const Register& destination,
   }
 }
 
+void MacroAssembler::LoadFeedback(Register destination,
+                                  Register feedback_vector, int slot_index) {
+  LoadTaggedFieldWithoutDecompressing(
+      destination,
+      FieldMemOperand(feedback_vector,
+                      FeedbackVector::OffsetOfElementAt(slot_index)));
+}
+
 void MacroAssembler::LoadTaggedFieldWithoutDecompressing(
     const Register& destination, const MemOperand& field_operand) {
   if (COMPRESS_POINTERS_BOOL) {
