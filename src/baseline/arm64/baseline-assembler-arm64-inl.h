@@ -446,6 +446,15 @@ void BaselineAssembler::StoreTaggedFieldNoWriteBarrier(Register target,
   __ StoreTaggedField(value, FieldMemOperand(target, offset));
 }
 
+void BaselineAssembler::CallBuiltinByIndex(Register builtin_index) {
+  __ CallBuiltinByIndex(builtin_index, builtin_index);
+}
+
+void BaselineAssembler::LoadFeedback(Register output, Register feedback_vector,
+                                     int slot_index) {
+  __ LoadFeedback(output, feedback_vector, slot_index);
+}
+
 void BaselineAssembler::TryLoadOptimizedOsrCode(Register scratch_and_result,
                                                 Register feedback_vector,
                                                 FeedbackSlot slot,
