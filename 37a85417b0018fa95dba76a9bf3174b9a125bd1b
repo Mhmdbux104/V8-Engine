@@ -16,6 +16,23 @@
       "message": "Matthias: PTAL.\n\nClemens: FYI.",
       "revId": "37a85417b0018fa95dba76a9bf3174b9a125bd1b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e8c9cc2_0f52d17c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-04T18:44:26Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "37a85417b0018fa95dba76a9bf3174b9a125bd1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
