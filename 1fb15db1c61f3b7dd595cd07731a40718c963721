@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa0b51c8_be92f4fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-04T16:02:46Z",
+      "side": 1,
+      "message": "PTAL! As discussed offline, I think this code doesn\u0027t actually need any SBXCHECKs, so instead I\u0027m now adding documentation and regression tests for it :)",
+      "revId": "1fb15db1c61f3b7dd595cd07731a40718c963721",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
