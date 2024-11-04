@@ -1027,10 +1027,11 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           __ Bind(merge_fp);
           V<WordPtr> old_fp =
               __ Phi({fp, call_result}, RegisterRepresentation::WordPtr());
+          size_t last_return_value = 0;
           for (size_t i = 0; i < return_count; i++) {
             LinkageLocation loc = interface_descriptor->GetReturnLocation(i);
             if (!loc.IsCallerFrameSlot()) {
-              return_values[i] = stack_base[i].op;
+              return_values[last_return_value++] = stack_base[i].op;
               continue;
             }
             wasm::ValueType return_type = decoder->sig_->GetReturn(i);
