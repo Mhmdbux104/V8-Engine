@@ -1705,7 +1705,7 @@ class MaglevGraphBuilder {
       // part of emitting the store.
       node->ClearUnstableNodeAspects(known_node_aspects());
       if (is_loop_effect_tracking()) {
-        loop_effects_->unstable_aspects_cleared = true;
+        loop_effects_->NodeClearedUnstableAspects(node);
       }
     }
 
@@ -1832,6 +1832,19 @@ class MaglevGraphBuilder {
     // stores within known_node_aspects. For this we could use a stack of
     // stores, which we push on split and pop on merge.
     unobserved_context_slot_stores_.clear();
+
+    int loop_header =
+        bytecode_analysis_.GetLoopOffsetFor(iterator_.current_offset());
+    BasicBlock* loop_header_block = nullptr;
+    if (loop_header > 0 &&
+        !(in_peeled_iteration() && !in_optimistic_peeling_iteration())) {
+      const auto loop = bytecode_analysis_.GetLoopInfoFor(loop_header);
+      if (iterator_.current_offset() > loop.loop_start() &&
+          entrypoint_ <= loop.loop_start()) {
+        loop_header_block = jump_targets_[loop.loop_start()].block_ptr();
+      }
+    }
+    current_block_->set_loop_header(loop_header_block);
 
     BasicBlock* block = current_block_;
     current_block_ = nullptr;
