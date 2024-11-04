@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bce9aeb3_2778ebed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-11-04T11:47:47Z",
+      "side": 1,
+      "message": "PTAL. I will land this CL only after the next branch cut.",
+      "revId": "0b3be52b1b9a0f79b4fbf6d4182ceeceb0f28536",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
