@@ -3674,25 +3674,23 @@ bool MaglevGraphBuilder::CheckContextExtensions(size_t depth) {
   compiler::OptionalScopeInfoRef maybe_scope_info =
       graph()->TryGetScopeInfo(GetContext(), broker());
   if (!maybe_scope_info.has_value()) return false;
+
   compiler::ScopeInfoRef scope_info = maybe_scope_info.value();
+  // PrintF("=== Maglev: generating context extension checks\n");
   for (uint32_t d = 0; d < depth; d++) {
     CHECK_NE(scope_info.scope_type(), ScopeType::SCRIPT_SCOPE);
     CHECK_NE(scope_info.scope_type(), ScopeType::REPL_MODE_SCOPE);
     if (scope_info.HasContextExtensionSlot()) {
-      ValueNode* context = GetContextAtDepth(GetContext(), d);
-      // Only support known contexts so that we can check that there's no
-      // extension at compile time. Otherwise we could end up in a deopt loop
-      // once we do get an extension.
-      compiler::OptionalHeapObjectRef maybe_ref = TryGetConstant(context);
-      if (!maybe_ref) return false;
-      compiler::ContextRef context_ref = maybe_ref.value().AsContext();
-      if (!context_ref.get(broker(), Context::EXTENSION_INDEX)->IsUndefined()) {
-        return false;
+      if (broker()->dependencies()->DependOnEmptyContextExtension(scope_info)) {
+        // PrintF("=== Maglev: depending on EmptyContextExtension\n");
+      } else {
+        ValueNode* context = GetContextAtDepth(GetContext(), d);
+        ValueNode* extension = LoadAndCacheContextSlot(
+            context, Context::OffsetOfElementAt(Context::EXTENSION_INDEX),
+            kMutable);
+        AddNewNode<CheckValue>({extension}, broker()->undefined_value());
+        // PrintF("=== Maglev: generate dynamic EmptyContextExtension check\n");
       }
-      ValueNode* extension = LoadAndCacheContextSlot(
-          context, Context::OffsetOfElementAt(Context::EXTENSION_INDEX),
-          kMutable);
-      AddNewNode<CheckValue>({extension}, broker()->undefined_value());
     }
     CHECK_IMPLIES(!scope_info.HasOuterScopeInfo(), d + 1 == depth);
     if (scope_info.HasOuterScopeInfo()) {

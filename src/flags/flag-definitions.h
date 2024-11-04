@@ -669,6 +669,10 @@ DEFINE_BOOL_READONLY(dict_property_const_tracking,
 DEFINE_BOOL(const_tracking_let, true,
             "Use const tracking on top-level `let` variables")
 
+DEFINE_BOOL(empty_context_extension_dep, false,
+            "Experimental: Enable usage of compilation dependencies for "
+            "avoiding dynamic checks for non-empty context extensions")
+
 DEFINE_UINT(max_opt, 999,
             "Set the maximal optimisation tier: "
             "> 3 == any, 0 == ignition/interpreter, 1 == sparkplug/baseline, "
