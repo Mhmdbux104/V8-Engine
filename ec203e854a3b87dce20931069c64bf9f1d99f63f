@@ -16,6 +16,138 @@
       "message": "Thanks!",
       "revId": "ec203e854a3b87dce20931069c64bf9f1d99f63f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa526676_c1464f63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-04T10:01:43Z",
+      "side": 1,
+      "message": "LGTM with comments, sorry for the super-long review delay.",
+      "revId": "ec203e854a3b87dce20931069c64bf9f1d99f63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b64f46f_78a0ef62",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-04T10:01:43Z",
+      "side": 1,
+      "message": "All of this seems to be independent of the loop, can we hoist it out of it?",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 449,
+        "endChar": 5
+      },
+      "revId": "ec203e854a3b87dce20931069c64bf9f1d99f63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2d2b4c1_6ee2e730",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-04T10:01:43Z",
+      "side": 1,
+      "message": "Nit:\n```suggestion\n  info.is_sign_extract \u003d lane_extend_info[0].extract_kind \u003d\u003d Simd128ExtractLaneOp::Kind::kI8x16S ||\n    lane_extend_info[0].extract_kind \u003d\u003d Simd128ExtractLaneOp::Kind::kI16x8S;\n  info-is_sign_convert \u003d lane_extend_info[0].change_kind \u003d\u003d ChangeOp::Kind::kSignedToFloat;\n```",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 531,
+        "endChar": 3
+      },
+      "revId": "ec203e854a3b87dce20931069c64bf9f1d99f63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7fa8094d_514e2398",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-04T10:01:43Z",
+      "side": 1,
+      "message": "Nit: `std::optional\u003cExtendIntToF32x4Info\u003e` (same below).",
+      "range": {
+        "startLine": 539,
+        "startChar": 2,
+        "endLine": 539,
+        "endChar": 6
+      },
+      "revId": "ec203e854a3b87dce20931069c64bf9f1d99f63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b018b1c_87b85901",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-04T10:01:43Z",
+      "side": 1,
+      "message": "Nit:\n```suggestion\n  uint32_t min_lane_index \u003d std::min(info0.value().start_lane, info1.value().start_lane);\n```",
+      "range": {
+        "startLine": 552,
+        "startChar": 2,
+        "endLine": 554,
+        "endChar": 59
+      },
+      "revId": "ec203e854a3b87dce20931069c64bf9f1d99f63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43344d05_94ee19eb",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-04T10:01:43Z",
+      "side": 1,
+      "message": "Please add a short comment what a `BundlePackNode` is.",
+      "range": {
+        "startLine": 349,
+        "startChar": 6,
+        "endLine": 349,
+        "endChar": 20
+      },
+      "revId": "ec203e854a3b87dce20931069c64bf9f1d99f63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
