@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50684b79_ffa435da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-11-04T16:14:24Z",
+      "side": 1,
+      "message": "PTAL.\nThere\u0027s an analysis of what this tries to fix in https://crbug.com/375552711",
+      "revId": "bfa17c6ddbf1183eb5976d090f4fcdb5302f276a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
