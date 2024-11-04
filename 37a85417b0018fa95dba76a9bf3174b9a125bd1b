@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f42114d6_eb7a2e41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-04T17:48:05Z",
+      "side": 1,
+      "message": "Matthias: PTAL.\n\nClemens: FYI.",
+      "revId": "37a85417b0018fa95dba76a9bf3174b9a125bd1b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

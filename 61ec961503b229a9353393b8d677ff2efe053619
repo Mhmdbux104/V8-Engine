@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4aee4ec_a76cdfb9",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1296,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-04T17:48:05Z",
+      "side": 0,
+      "message": "I decided that this wasn\u0027t pulling its weight: it had only one call site, which didn\u0027t get significantly simpler by calling this helper.",
+      "range": {
+        "startLine": 1296,
+        "startChar": 28,
+        "endLine": 1296,
+        "endChar": 38
+      },
+      "revId": "61ec961503b229a9353393b8d677ff2efe053619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab8b8697_8efb6747",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2341,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-04T17:48:05Z",
+      "side": 0,
+      "message": "This is still true, but since wrapper refcounts are managed internally by `Set()` now, there\u0027s no need for this note.",
+      "range": {
+        "startLine": 2340,
+        "startChar": 4,
+        "endLine": 2341,
+        "endChar": 13
+      },
+      "revId": "61ec961503b229a9353393b8d677ff2efe053619",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
