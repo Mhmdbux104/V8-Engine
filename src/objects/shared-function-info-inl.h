@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/base/platform/mutex.h"
 #include "src/builtins/builtins.h"
@@ -729,7 +730,7 @@ Tagged<BytecodeArray> SharedFunctionInfo::GetBytecodeArray(
 }
 
 Tagged<BytecodeArray> SharedFunctionInfo::GetActiveBytecodeArray(
-    IsolateForSandbox isolate) const {
+    Isolate* isolate) const {
   Tagged<Object> data = GetTrustedData(isolate);
   if (IsCode(data)) {
     Tagged<Code> baseline_code = Cast<Code>(data);
@@ -737,11 +738,20 @@ Tagged<BytecodeArray> SharedFunctionInfo::GetActiveBytecodeArray(
   }
   if (IsBytecodeArray(data)) {
     return Cast<BytecodeArray>(data);
-  } else {
+  } else if (IsInterpreterData(data)) {
     // We need an explicit check here since we use the
     // kUnknownIndirectPointerTag above and so don't have any type guarantees.
-    SBXCHECK(IsInterpreterData(data));
     return Cast<InterpreterData>(data)->bytecode_array();
+  } else {
+    CHECK(data.IsHeapObject());
+    Tagged<HeapObject> object = data.GetHeapObject();
+    Tagged<Map> map = object->map(isolate);
+    isolate->PushParamsAndDie(
+        reinterpret_cast<void*>(object->ptr()),
+        reinterpret_cast<void*>(map.ptr()),
+        reinterpret_cast<void*>(map->instance_type()),
+        reinterpret_cast<void*>(static_cast<intptr_t>(map->visitor_id())));
+    UNREACHABLE();
   }
 }
 
