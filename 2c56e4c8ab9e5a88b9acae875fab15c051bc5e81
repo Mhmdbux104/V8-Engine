@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "446f342d_f149b709",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-05T13:24:30Z",
+      "side": 1,
+      "message": "Here\u0027s the new approach - stick with the static vector for all common cases (i.e. no reentrancy, no excessive capture counts). Otherwise, dynamically alloc. Wdyt?",
+      "revId": "2c56e4c8ab9e5a88b9acae875fab15c051bc5e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
