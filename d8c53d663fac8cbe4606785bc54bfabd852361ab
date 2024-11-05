@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4b42b11_8dc4421c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-05T10:24:49Z",
+      "side": 1,
+      "message": "I guess this should link to a bug and not a CL?",
+      "range": {
+        "startLine": 12,
+        "startChar": 29,
+        "endLine": 12,
+        "endChar": 49
+      },
+      "revId": "d8c53d663fac8cbe4606785bc54bfabd852361ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9dab4e5f_42c818e9",
@@ -14,6 +37,23 @@
       "writtenOn": "2024-11-05T10:18:17Z",
       "side": 1,
       "message": "@pthier: Can you PTAL?",
+      "revId": "d8c53d663fac8cbe4606785bc54bfabd852361ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d57213c_bbdd2f72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-05T10:24:49Z",
+      "side": 1,
+      "message": "LGTM",
       "revId": "d8c53d663fac8cbe4606785bc54bfabd852361ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
