@@ -199,6 +199,30 @@
       },
       "revId": "af15ee13dfdb642d4e8a7640af3ed0b3f5fb17de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d04140c9_944847bd",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-11-05T14:35:00Z",
+      "side": 1,
+      "message": "Hmm, let me take a closer look at this, because my initial understanding would be that it shouldn\u0027t introduce an additional load.\nThe global_isolate_group_ is a static function local, which should have a constant address. `.get()` will just return the address of the embedded storage:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/init/isolate-group.cc;l\u003d67;drc\u003d0afc9ac9afcaab79fc54299039f4d27abf3a086d\n\nIf the table is embedded, then `-\u003ememory_pointer_table()` should just add an offset and still be a fixed address. So it should all be optimized away by the compiler.\nI\u0027ll check out the compiler generated code to see what\u0027s happening.",
+      "parentUuid": "8d2e224a_c91f55e6",
+      "range": {
+        "startLine": 370,
+        "startChar": 6,
+        "endLine": 370,
+        "endChar": 29
+      },
+      "revId": "af15ee13dfdb642d4e8a7640af3ed0b3f5fb17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
