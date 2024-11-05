@@ -151,6 +151,30 @@
       },
       "revId": "af15ee13dfdb642d4e8a7640af3ed0b3f5fb17de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "448535b2_7a688cd5",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2024-11-05T14:22:53Z",
+      "side": 1,
+      "message": "If we put the table into IsolateGroup then we will access it through IsolateGroup::current()-\u003ememory_pointer_table() so it will add one more load from memory to this hot code and will affect performance. It is how I understand that.",
+      "parentUuid": "a5037f51_d6ee6a61",
+      "range": {
+        "startLine": 370,
+        "startChar": 6,
+        "endLine": 370,
+        "endChar": 29
+      },
+      "revId": "af15ee13dfdb642d4e8a7640af3ed0b3f5fb17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
