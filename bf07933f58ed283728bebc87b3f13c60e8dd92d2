@@ -16,6 +16,24 @@
       "message": "Change lgtm, name bikeshed: wdyt of Float16BitsT instead of Float16RawBitsT?",
       "revId": "bf07933f58ed283728bebc87b3f13c60e8dd92d2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b7cf299_fb5fb753",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-05T23:45:46Z",
+      "side": 1,
+      "message": "That\u0027s what I had it as originally, but reading it out loud, I realized it\u0027s kind of ambiguous because it can be read as \"float, with 16 bits\" instead of \"float 16, as bits\".",
+      "parentUuid": "4256e190_e73a088b",
+      "revId": "bf07933f58ed283728bebc87b3f13c60e8dd92d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
