@@ -79,6 +79,30 @@
       },
       "revId": "af15ee13dfdb642d4e8a7640af3ed0b3f5fb17de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a0f9984_de5e95f3",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2024-11-05T11:32:03Z",
+      "side": 1,
+      "message": "Yes, it could be embedded and yes, it will have a constant address in single-cage mode. Actually, it was done in previous CLs here, but after suggestions from Samuel and Michael about TLS performance I decided left the previous version of code for single-cage. \n\nSamuel: \n\"Does this mean that we now need a TLS access (IsolateGroup::current())\n every time we want the memory chunk metadata? I\u0027m not sure about TLS \nperformance, but I\u0027ve heard before that it is a concern on some \nplatforms. Maybe this is worth measuring, and potentially moving behind a\n compile-time flag?\"\n\n\nMichael:\n\"Android TLS is slow. Since this is not a default configuration we must gate it.\"",
+      "parentUuid": "4ccd66ce_b47d5d85",
+      "range": {
+        "startLine": 370,
+        "startChar": 6,
+        "endLine": 370,
+        "endChar": 29
+      },
+      "revId": "af15ee13dfdb642d4e8a7640af3ed0b3f5fb17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
