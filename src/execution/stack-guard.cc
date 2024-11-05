@@ -70,9 +70,6 @@ void StackGuard::SetStackLimitInternal(const ExecutionAccess& lock,
 }
 
 void StackGuard::SetStackLimitForStackSwitching(uintptr_t limit) {
-  uintptr_t climit = SimulatorStack::ShouldSwitchCStackForWasmStackSwitching()
-                         ? limit
-                         : thread_local_.real_climit_;
   // Try to compare and swap the new jslimit and climit without the
   // ExecutionAccess lock.
   uintptr_t old_jslimit = base::Relaxed_CompareAndSwap(
@@ -80,14 +77,7 @@ void StackGuard::SetStackLimitForStackSwitching(uintptr_t limit) {
   USE(old_jslimit);
   DCHECK_IMPLIES(old_jslimit != thread_local_.real_jslimit_,
                  old_jslimit == kInterruptLimit);
-  uintptr_t old_climit = base::Relaxed_CompareAndSwap(
-      &thread_local_.climit_, thread_local_.real_climit_, climit);
-  USE(old_climit);
-  DCHECK_IMPLIES(old_climit != thread_local_.real_climit_,
-                 old_climit == kInterruptLimit);
-
   // Either way, set the real limits. This does not require synchronization.
-  thread_local_.real_climit_ = climit;
   thread_local_.real_jslimit_ = limit;
 }
 
