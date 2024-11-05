@@ -16,6 +16,46 @@
       "message": "PTAL! As discussed offline, I think this code doesn\u0027t actually need any SBXCHECKs, so instead I\u0027m now adding documentation and regression tests for it :)",
       "revId": "1fb15db1c61f3b7dd595cd07731a40718c963721",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1526f67_b048509b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-05T10:38:52Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "1fb15db1c61f3b7dd595cd07731a40718c963721",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d2d1a02_b05bf4b2",
+        "filename": "test/mjsunit/sandbox/regress/regress-369748453-1.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-05T10:38:52Z",
+      "side": 1,
+      "message": "nit: I would appreciate maintaining 80col discipline in tests, but admittedly it\u0027s not super important.",
+      "range": {
+        "startLine": 16,
+        "startChar": 80,
+        "endLine": 16,
+        "endChar": 83
+      },
+      "revId": "1fb15db1c61f3b7dd595cd07731a40718c963721",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
