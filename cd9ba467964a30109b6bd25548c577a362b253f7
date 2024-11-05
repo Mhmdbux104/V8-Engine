@@ -34,6 +34,24 @@
       "parentUuid": "da46230b_8d3ba47d",
       "revId": "cd9ba467964a30109b6bd25548c577a362b253f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6b908c8c_ded52f5d",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 22
+      },
+      "lineNbr": 2225,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-05T07:19:18Z",
+      "side": 1,
+      "message": "Thanks for the investigation!",
+      "parentUuid": "003c0557_93138765",
+      "revId": "cd9ba467964a30109b6bd25548c577a362b253f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
