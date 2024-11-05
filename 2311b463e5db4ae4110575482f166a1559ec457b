@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d1de9cd_c8b18848",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-05T15:42:30Z",
+      "side": 1,
+      "message": "nit: Can we rename this to `TryLoadStaticRegExpResultVector` to imply this is not a dynamically allocated vector here.",
+      "range": {
+        "startLine": 399,
+        "startChar": 40,
+        "endLine": 399,
+        "endChar": 65
+      },
+      "revId": "2311b463e5db4ae4110575482f166a1559ec457b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "779e93f3_ea9d5082",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-05T15:42:30Z",
+      "side": 1,
+      "message": "Shouldn\u0027t the vector on the isolate be set to null here?",
+      "revId": "2311b463e5db4ae4110575482f166a1559ec457b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "518af6fb_491c0690",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-05T15:42:30Z",
+      "side": 1,
+      "message": "nit: Worth considering re-introducing `LoadCaptureCount()` that was also reverted.",
+      "range": {
+        "startLine": 478,
+        "startChar": 6,
+        "endLine": 478,
+        "endChar": 21
+      },
+      "revId": "2311b463e5db4ae4110575482f166a1559ec457b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d9eaf6d_51249d33",
+        "filename": "src/regexp/regexp-result-vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-05T15:42:30Z",
+      "side": 1,
+      "message": "nit: What about using `std::variant` for these?",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "2311b463e5db4ae4110575482f166a1559ec457b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
