@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa54733b_e4d2abf9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2024-11-05T09:42:54Z",
+      "side": 1,
+      "message": "Thanks Matthias!",
+      "revId": "ec203e854a3b87dce20931069c64bf9f1d99f63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7b64f46f_78a0ef62",
@@ -48,6 +65,30 @@
       "writtenOn": "2024-11-04T10:01:43Z",
       "side": 1,
       "message": "All of this seems to be independent of the loop, can we hoist it out of it?",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 449,
+        "endChar": 5
+      },
+      "revId": "ec203e854a3b87dce20931069c64bf9f1d99f63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1b0c089_b156e019",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2024-11-05T09:42:54Z",
+      "side": 1,
+      "message": "NO, there are three Simd128ReplaceLane operations chained together, In this loop, we traversal the three Simd128ReplaceLane through current \u003d replace_lane-\u003einto(), to make sure all the operations are matched.",
+      "parentUuid": "7b64f46f_78a0ef62",
       "range": {
         "startLine": 431,
         "startChar": 0,
@@ -81,6 +122,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56948d6f_06f166e0",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2024-11-05T09:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2d2b4c1_6ee2e730",
+      "range": {
+        "startLine": 521,
+        "startChar": 0,
+        "endLine": 531,
+        "endChar": 3
+      },
+      "revId": "ec203e854a3b87dce20931069c64bf9f1d99f63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7fa8094d_514e2398",
@@ -94,6 +159,30 @@
       "writtenOn": "2024-11-04T10:01:43Z",
       "side": 1,
       "message": "Nit: `std::optional\u003cExtendIntToF32x4Info\u003e` (same below).",
+      "range": {
+        "startLine": 539,
+        "startChar": 2,
+        "endLine": 539,
+        "endChar": 6
+      },
+      "revId": "ec203e854a3b87dce20931069c64bf9f1d99f63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18d3d218_eff31060",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 539,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2024-11-05T09:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7fa8094d_514e2398",
       "range": {
         "startLine": 539,
         "startChar": 2,
@@ -127,6 +216,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "33176a6e_5158c1d2",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2024-11-05T09:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b018b1c_87b85901",
+      "range": {
+        "startLine": 552,
+        "startChar": 2,
+        "endLine": 554,
+        "endChar": 59
+      },
+      "revId": "ec203e854a3b87dce20931069c64bf9f1d99f63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43344d05_94ee19eb",
@@ -140,6 +253,30 @@
       "writtenOn": "2024-11-04T10:01:43Z",
       "side": 1,
       "message": "Please add a short comment what a `BundlePackNode` is.",
+      "range": {
+        "startLine": 349,
+        "startChar": 6,
+        "endLine": 349,
+        "endChar": 20
+      },
+      "revId": "ec203e854a3b87dce20931069c64bf9f1d99f63f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf262596_feeca747",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1263743
+      },
+      "writtenOn": "2024-11-05T09:42:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "43344d05_94ee19eb",
       "range": {
         "startLine": 349,
         "startChar": 6,
