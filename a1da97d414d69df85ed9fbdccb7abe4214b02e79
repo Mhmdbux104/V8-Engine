@@ -52,6 +52,24 @@
       "parentUuid": "854c3c6a_18452137",
       "revId": "a1da97d414d69df85ed9fbdccb7abe4214b02e79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc2db01a_886dbaca",
+        "filename": "src/regexp/regexp-stack.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-05T13:27:51Z",
+      "side": 0,
+      "message": "It\u0027s okay to abandon this since regexp results will not be allocated on the regexp stack in my new approach.\n\n\u003e please let me know if there are other locations I need to change.\n\nWell, we\u0027d have to update regexp-stack Push/Pops (link above) to be kInt32Size. It\u0027d be somewhat nice to have all platforms agree on the regexp-stack slot size, but given the new approach wrt the result vector, it\u0027s no longer necessary.",
+      "parentUuid": "97e3efdc_b04f62bd",
+      "revId": "a1da97d414d69df85ed9fbdccb7abe4214b02e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
