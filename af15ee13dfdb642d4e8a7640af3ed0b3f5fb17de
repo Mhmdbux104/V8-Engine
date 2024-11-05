@@ -33,6 +33,52 @@
       "message": "Stephen, could you take a look at this CL as you\u0027re more familiar with the metadata pointer table?",
       "revId": "af15ee13dfdb642d4e8a7640af3ed0b3f5fb17de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fbb30b89_89b29ab0",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-11-05T08:33:57Z",
+      "side": 1,
+      "message": "nit: I totally missed the `n` in ifndef and was confused for a second. It would be easier to read for me if this would be #ifdef or #if !defined()",
+      "range": {
+        "startLine": 368,
+        "startChar": 1,
+        "endLine": 368,
+        "endChar": 7
+      },
+      "revId": "af15ee13dfdb642d4e8a7640af3ed0b3f5fb17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ccd66ce_b47d5d85",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-11-05T08:33:57Z",
+      "side": 1,
+      "message": "Could this table just be embedded in the IsolateGroup object? Would that lead to a constant address in single-cage mode?",
+      "range": {
+        "startLine": 370,
+        "startChar": 6,
+        "endLine": 370,
+        "endChar": 29
+      },
+      "revId": "af15ee13dfdb642d4e8a7640af3ed0b3f5fb17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
