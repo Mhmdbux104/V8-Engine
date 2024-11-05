@@ -16,6 +16,24 @@
       "message": "Could you remind me where the bigger kSlotSize causes problems?\n\nThe reason the slot size differs on ppc/s390 is that they actually use kSystemPointer sized backtracking slots, see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/regexp/ppc/regexp-macro-assembler-ppc.cc;l\u003d1428;drc\u003ddf2a043a2294530c2fe80b95e3cd7a5ad3cc1174. We can\u0027t change kSlotSize without updating other parts of the code related to the stack slack. \n\nSee also https://source.chromium.org/chromium/chromium/src/+/main:v8/src/regexp/regexp-compiler.cc;l\u003d498;drc\u003de1eb358f3187f00157f194daabd5f12e25d4d38a, this is the only place where the slack concept is used.",
       "revId": "a1da97d414d69df85ed9fbdccb7abe4214b02e79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "854c3c6a_18452137",
+        "filename": "src/regexp/regexp-stack.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-05T11:09:03Z",
+      "side": 0,
+      "message": "It looks like the results-on-the-regexp-stack design has other problems (because the stack is moveable). I\u0027ll revert the recent regexp changes until we\u0027ve addressed them. Sorry about the late notice, I only became aware of this just now.",
+      "parentUuid": "9cf32b55_46e3df93",
+      "revId": "a1da97d414d69df85ed9fbdccb7abe4214b02e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
