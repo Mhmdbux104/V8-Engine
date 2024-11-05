@@ -2490,34 +2490,34 @@ class HeapStats {
   static const int kStartMarker = 0xDECADE00;
   static const int kEndMarker = 0xDECADE01;
 
-  intptr_t* start_marker;                  //  0
-  size_t* ro_space_size;                   //  1
-  size_t* ro_space_capacity;               //  2
-  size_t* new_space_size;                  //  3
-  size_t* new_space_capacity;              //  4
-  size_t* old_space_size;                  //  5
-  size_t* old_space_capacity;              //  6
-  size_t* code_space_size;                 //  7
-  size_t* code_space_capacity;             //  8
-  size_t* map_space_size;                  //  9
-  size_t* map_space_capacity;              // 10
-  size_t* lo_space_size;                   // 11
-  size_t* code_lo_space_size;              // 12
-  size_t* global_handle_count;             // 13
-  size_t* weak_global_handle_count;        // 14
-  size_t* pending_global_handle_count;     // 15
-  size_t* near_death_global_handle_count;  // 16
-  size_t* free_global_handle_count;        // 17
-  size_t* memory_allocator_size;           // 18
-  size_t* memory_allocator_capacity;       // 19
-  size_t* malloced_memory;                 // 20
-  size_t* malloced_peak_memory;            // 21
-  size_t* objects_per_type;                // 22
-  size_t* size_per_type;                   // 23
-  int* os_error;                           // 24
-  char* last_few_messages;                 // 25
-  char* js_stacktrace;                     // 26
-  intptr_t* end_marker;                    // 27
+  intptr_t* start_marker = nullptr;                  //  0
+  size_t* ro_space_size = nullptr;                   //  1
+  size_t* ro_space_capacity = nullptr;               //  2
+  size_t* new_space_size = nullptr;                  //  3
+  size_t* new_space_capacity = nullptr;              //  4
+  size_t* old_space_size = nullptr;                  //  5
+  size_t* old_space_capacity = nullptr;              //  6
+  size_t* code_space_size = nullptr;                 //  7
+  size_t* code_space_capacity = nullptr;             //  8
+  size_t* map_space_size = nullptr;                  //  9
+  size_t* map_space_capacity = nullptr;              // 10
+  size_t* lo_space_size = nullptr;                   // 11
+  size_t* code_lo_space_size = nullptr;              // 12
+  size_t* global_handle_count = nullptr;             // 13
+  size_t* weak_global_handle_count = nullptr;        // 14
+  size_t* pending_global_handle_count = nullptr;     // 15
+  size_t* near_death_global_handle_count = nullptr;  // 16
+  size_t* free_global_handle_count = nullptr;        // 17
+  size_t* memory_allocator_size = nullptr;           // 18
+  size_t* memory_allocator_capacity = nullptr;       // 19
+  size_t* malloced_memory = nullptr;                 // 20
+  size_t* malloced_peak_memory = nullptr;            // 21
+  size_t* objects_per_type = nullptr;                // 22
+  size_t* size_per_type = nullptr;                   // 23
+  int* os_error = nullptr;                           // 24
+  char* last_few_messages = nullptr;                 // 25
+  char* js_stacktrace = nullptr;                     // 26
+  intptr_t* end_marker = nullptr;                    // 27
 };
 
 // Disables GC for all allocations. It should not be used

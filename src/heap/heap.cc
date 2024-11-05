@@ -5191,29 +5191,51 @@ void Heap::ConfigureHeapDefault() {
 }
 
 void Heap::RecordStats(HeapStats* stats, bool take_snapshot) {
-  *stats->start_marker = HeapStats::kStartMarker;
-  *stats->end_marker = HeapStats::kEndMarker;
-  *stats->ro_space_size = read_only_space_->Size();
-  *stats->ro_space_capacity = read_only_space_->Capacity();
-  *stats->new_space_size = NewSpaceSize();
-  *stats->new_space_capacity = NewSpaceCapacity();
-  *stats->old_space_size = old_space_->SizeOfObjects();
-  *stats->old_space_capacity = old_space_->Capacity();
-  *stats->code_space_size = code_space_->SizeOfObjects();
-  *stats->code_space_capacity = code_space_->Capacity();
-  *stats->map_space_size = 0;
-  *stats->map_space_capacity = 0;
-  *stats->lo_space_size = lo_space_->Size();
-  *stats->code_lo_space_size = code_lo_space_->Size();
+  if (stats->start_marker) *stats->start_marker = HeapStats::kStartMarker;
+  if (stats->end_marker) *stats->end_marker = HeapStats::kEndMarker;
+  if (stats->ro_space_size) *stats->ro_space_size = read_only_space_->Size();
+  if (stats->ro_space_capacity) {
+    *stats->ro_space_capacity = read_only_space_->Capacity();
+  }
+  if (stats->new_space_size) *stats->new_space_size = NewSpaceSize();
+  if (stats->new_space_capacity) {
+    *stats->new_space_capacity = NewSpaceCapacity();
+  }
+  if (stats->old_space_size) {
+    *stats->old_space_size = old_space_->SizeOfObjects();
+  }
+  if (stats->old_space_capacity) {
+    *stats->old_space_capacity = old_space_->Capacity();
+  }
+  if (stats->code_space_size) {
+    *stats->code_space_size = code_space_->SizeOfObjects();
+  }
+  if (stats->code_space_capacity) {
+    *stats->code_space_capacity = code_space_->Capacity();
+  }
+  // TODO(42204940) Record map space size.
+  if (stats->lo_space_size) *stats->lo_space_size = lo_space_->Size();
+  if (stats->code_lo_space_size) {
+    *stats->code_lo_space_size = code_lo_space_->Size();
+  }
   isolate_->global_handles()->RecordStats(stats);
-  *stats->memory_allocator_size = memory_allocator()->Size();
-  *stats->memory_allocator_capacity =
-      memory_allocator()->Size() + memory_allocator()->Available();
-  *stats->os_error = base::OS::GetLastError();
+  if (stats->memory_allocator_size) {
+    *stats->memory_allocator_size = memory_allocator()->Size();
+  }
+  if (stats->memory_allocator_capacity) {
+    *stats->memory_allocator_capacity =
+        memory_allocator()->Size() + memory_allocator()->Available();
+  }
+  if (stats->os_error) *stats->os_error = base::OS::GetLastError();
   // TODO(leszeks): Include the string table in both current and peak usage.
-  *stats->malloced_memory = isolate_->allocator()->GetCurrentMemoryUsage();
-  *stats->malloced_peak_memory = isolate_->allocator()->GetMaxMemoryUsage();
-  if (take_snapshot) {
+  if (stats->malloced_memory) {
+    *stats->malloced_memory = isolate_->allocator()->GetCurrentMemoryUsage();
+  }
+  if (stats->malloced_peak_memory) {
+    *stats->malloced_peak_memory = isolate_->allocator()->GetMaxMemoryUsage();
+  }
+  if (take_snapshot && stats->objects_per_type != nullptr &&
+      stats->size_per_type != nullptr) {
     HeapObjectIterator iterator(this);
     for (Tagged<HeapObject> obj = iterator.Next(); !obj.is_null();
          obj = iterator.Next()) {
@@ -5223,8 +5245,9 @@ void Heap::RecordStats(HeapStats* stats, bool take_snapshot) {
       stats->size_per_type[type] += obj->Size();
     }
   }
-  if (stats->last_few_messages != nullptr)
+  if (stats->last_few_messages != nullptr) {
     GetFromRingBuffer(stats->last_few_messages);
+  }
 }
 
 size_t Heap::OldGenerationSizeOfObjects() const {

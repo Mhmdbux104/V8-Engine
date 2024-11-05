@@ -235,63 +235,13 @@ void i::V8::FatalProcessOutOfMemory(i::Isolate* i_isolate, const char* location,
   memset(last_few_messages, 0, Heap::kTraceRingBufferSize + 1);
   memset(js_stacktrace, 0, Heap::kStacktraceBufferSize + 1);
 
-  intptr_t start_marker;
-  heap_stats.start_marker = &start_marker;
-  size_t ro_space_size;
-  heap_stats.ro_space_size = &ro_space_size;
-  size_t ro_space_capacity;
-  heap_stats.ro_space_capacity = &ro_space_capacity;
-  size_t new_space_size;
-  heap_stats.new_space_size = &new_space_size;
-  size_t new_space_capacity;
-  heap_stats.new_space_capacity = &new_space_capacity;
-  size_t old_space_size;
-  heap_stats.old_space_size = &old_space_size;
-  size_t old_space_capacity;
-  heap_stats.old_space_capacity = &old_space_capacity;
-  size_t code_space_size;
-  heap_stats.code_space_size = &code_space_size;
-  size_t code_space_capacity;
-  heap_stats.code_space_capacity = &code_space_capacity;
-  size_t map_space_size;
-  heap_stats.map_space_size = &map_space_size;
-  size_t map_space_capacity;
-  heap_stats.map_space_capacity = &map_space_capacity;
-  size_t lo_space_size;
-  heap_stats.lo_space_size = &lo_space_size;
-  size_t code_lo_space_size;
-  heap_stats.code_lo_space_size = &code_lo_space_size;
-  size_t global_handle_count;
-  heap_stats.global_handle_count = &global_handle_count;
-  size_t weak_global_handle_count;
-  heap_stats.weak_global_handle_count = &weak_global_handle_count;
-  size_t pending_global_handle_count;
-  heap_stats.pending_global_handle_count = &pending_global_handle_count;
-  size_t near_death_global_handle_count;
-  heap_stats.near_death_global_handle_count = &near_death_global_handle_count;
-  size_t free_global_handle_count;
-  heap_stats.free_global_handle_count = &free_global_handle_count;
-  size_t memory_allocator_size;
-  heap_stats.memory_allocator_size = &memory_allocator_size;
-  size_t memory_allocator_capacity;
-  heap_stats.memory_allocator_capacity = &memory_allocator_capacity;
-  size_t malloced_memory;
-  heap_stats.malloced_memory = &malloced_memory;
-  size_t malloced_peak_memory;
-  heap_stats.malloced_peak_memory = &malloced_peak_memory;
-  size_t objects_per_type[LAST_TYPE + 1] = {0};
-  heap_stats.objects_per_type = objects_per_type;
-  size_t size_per_type[LAST_TYPE + 1] = {0};
-  heap_stats.size_per_type = size_per_type;
-  int os_error;
-  heap_stats.os_error = &os_error;
   heap_stats.last_few_messages = last_few_messages;
   heap_stats.js_stacktrace = js_stacktrace;
   intptr_t end_marker;
   heap_stats.end_marker = &end_marker;
   if (i_isolate->heap()->HasBeenSetUp()) {
-    // BUG(1718): Don't use the take_snapshot since we don't support
-    // HeapObjectIterator here without doing a special GC.
+    // BUG(crbug.com/42204940): Don't use the take_snapshot since we don't
+    // support HeapObjectIterator here without doing a special GC.
     i_isolate->heap()->RecordStats(&heap_stats, false);
     if (!v8_flags.correctness_fuzzer_suppressions) {
       char* first_newline = strchr(last_few_messages, '\n');
