@@ -33,6 +33,24 @@
       "message": "I\u0027m not super happy with this, but something like this seems necessary, otherwise we get lots of UBSan errors: https://ci.chromium.org/ui/p/v8/builders/try/v8_linux64_ubsan_rel/b8732109027040014081/overview\n\nI\u0027m not sure why this is only happening now. From what I can tell, the `v8::ScriptCompiler::ExternalSourceStream` is supposed to return nullptr when no more data is available. I guess previously, we were always using buffered sources for our tests (because we were providing a Utf8 ExternalSourceStream, so needed a buffer to convert to Utf16), and those don\u0027t have this problem as they will set these pointers to their internal buffer. But now we need to deal with the byte stream returning nullptr it seems.",
       "revId": "31d0787b568a982cc2cb7a7678d909bc8bfcf773",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1beea73_d4540217",
+        "filename": "src/parsing/scanner-character-streams.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-05T14:54:21Z",
+      "side": 1,
+      "message": "Yeah let\u0027s investigate this separately.",
+      "parentUuid": "bcbbfbf7_e7c2299d",
+      "revId": "31d0787b568a982cc2cb7a7678d909bc8bfcf773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
