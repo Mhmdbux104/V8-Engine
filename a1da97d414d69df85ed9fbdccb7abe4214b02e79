@@ -34,6 +34,24 @@
       "parentUuid": "9cf32b55_46e3df93",
       "revId": "a1da97d414d69df85ed9fbdccb7abe4214b02e79",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97e3efdc_b04f62bd",
+        "filename": "src/regexp/regexp-stack.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-11-05T13:23:01Z",
+      "side": 0,
+      "message": "Thanks Jakob, the bigger slot was causing a problem after this landed: https://crrev.com/c/5954350 (detail under its comment section).\nSo my this CL does change ppc and s390 specific regexp builtin to load/store/compare 32 bits instead of 64-bits to match kSlotSize, please let me know if there are other locations I need to change.\n\nNow that the original port is reverted should we still go ahead and land this change to make the slot similar to other platforms for us or should I abandon it?",
+      "parentUuid": "854c3c6a_18452137",
+      "revId": "a1da97d414d69df85ed9fbdccb7abe4214b02e79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
