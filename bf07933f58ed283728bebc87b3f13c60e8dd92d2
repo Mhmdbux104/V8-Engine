@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4256e190_e73a088b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2024-11-05T23:21:32Z",
+      "side": 1,
+      "message": "Change lgtm, name bikeshed: wdyt of Float16BitsT instead of Float16RawBitsT?",
+      "revId": "bf07933f58ed283728bebc87b3f13c60e8dd92d2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
