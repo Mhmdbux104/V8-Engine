@@ -17502,9 +17502,6 @@ MaybeHandle<JSTemporalInstant> JSTemporalInstant::Constructor(
 
 namespace {
 
-// The logic in Temporal.Instant.fromEpochSeconds and fromEpochMilliseconds,
-// are the same except a scaling factor, code all of them into the follow
-// function.
 MaybeHandle<JSTemporalInstant> ScaleNumberToNanosecondsVerifyAndMake(
     Isolate* isolate, Handle<BigInt> bigint, uint32_t scale) {
   TEMPORAL_ENTER_FUNC();
@@ -17552,27 +17549,12 @@ MaybeHandle<JSTemporalInstant> ScaleToNanosecondsVerifyAndMake(
 
 }  // namespace
 
-// #sec-temporal.instant.fromepochseconds
-MaybeHandle<JSTemporalInstant> JSTemporalInstant::FromEpochSeconds(
-    Isolate* isolate, Handle<Object> epoch_seconds) {
-  TEMPORAL_ENTER_FUNC();
-  return ScaleNumberToNanosecondsVerifyAndMake(isolate, epoch_seconds,
-                                               1000000000);
-}
-
 // #sec-temporal.instant.fromepochmilliseconds
 MaybeHandle<JSTemporalInstant> JSTemporalInstant::FromEpochMilliseconds(
     Isolate* isolate, Handle<Object> epoch_milliseconds) {
   TEMPORAL_ENTER_FUNC();
   return ScaleNumberToNanosecondsVerifyAndMake(isolate, epoch_milliseconds,
                                                1000000);
-}
-
-// #sec-temporal.instant.fromepochmicroseconds
-MaybeHandle<JSTemporalInstant> JSTemporalInstant::FromEpochMicroseconds(
-    Isolate* isolate, Handle<Object> epoch_microseconds) {
-  TEMPORAL_ENTER_FUNC();
-  return ScaleToNanosecondsVerifyAndMake(isolate, epoch_microseconds, 1000);
 }
 
 // #sec-temporal.instant.fromepochnanoeconds
@@ -17842,60 +17824,6 @@ MaybeHandle<JSTemporalInstant> JSTemporalInstant::From(Isolate* isolate,
   }
   // 2. Return ? ToTemporalInstant(item).
   return ToTemporalInstant(isolate, item, "Temporal.Instant.from");
-}
-
-// #sec-temporal.instant.prototype.tozoneddatetime
-MaybeHandle<JSTemporalZonedDateTime> JSTemporalInstant::ToZonedDateTime(
-    Isolate* isolate, DirectHandle<JSTemporalInstant> handle,
-    Handle<Object> item_obj) {
-  TEMPORAL_ENTER_FUNC();
-  const char* method_name = "Temporal.Instant.prototype.toZonedDateTime";
-  Factory* factory = isolate->factory();
-  // 1. Let instant be the this value.
-  // 2. Perform ? RequireInternalSlot(instant, [[InitializedTemporalInstant]]).
-  // 3. If Type(item) is not Object, then
-  if (!IsJSReceiver(*item_obj)) {
-    // a. Throw a TypeError exception.
-    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR());
-  }
-  Handle<JSReceiver> item = Cast<JSReceiver>(item_obj);
-  // 4. Let calendarLike be ? Get(item, "calendar").
-  Handle<Object> calendar_like;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, calendar_like,
-      JSReceiver::GetProperty(isolate, item, factory->calendar_string()));
-  // 5. If calendarLike is undefined, then
-  if (IsUndefined(*calendar_like)) {
-    // a. Throw a TypeError exception.
-    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR());
-  }
-  // 6. Let calendar be ? ToTemporalCalendar(calendarLike).
-  Handle<JSReceiver> calendar;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, calendar,
-      temporal::ToTemporalCalendar(isolate, calendar_like, method_name));
-
-  // 7. Let temporalTimeZoneLike be ? Get(item, "timeZone").
-  Handle<Object> temporal_time_zone_like;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, temporal_time_zone_like,
-      JSReceiver::GetProperty(isolate, item, factory->timeZone_string()));
-  // 8. If temporalTimeZoneLike is undefined, then
-  if (IsUndefined(*calendar_like)) {
-    // a. Throw a TypeError exception.
-    THROW_NEW_ERROR(isolate, NEW_TEMPORAL_INVALID_ARG_TYPE_ERROR());
-  }
-  // 9. Let timeZone be ? ToTemporalTimeZone(temporalTimeZoneLike).
-  Handle<JSReceiver> time_zone;
-  ASSIGN_RETURN_ON_EXCEPTION(
-      isolate, time_zone,
-      temporal::ToTemporalTimeZone(isolate, temporal_time_zone_like,
-                                   method_name));
-  // 10. Return ? CreateTemporalZonedDateTime(instant.[[Nanoseconds]], timeZone,
-  // calendar).
-  return CreateTemporalZonedDateTime(
-      isolate, Handle<BigInt>(handle->nanoseconds(), isolate), time_zone,
-      calendar);
 }
 
 namespace {

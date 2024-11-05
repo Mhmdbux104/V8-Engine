@@ -262,17 +262,9 @@ class JSTemporalInstant
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalInstant> Now(
       Isolate* isolate);
 
-  // #sec-temporal.instant.fromepochseconds
-  V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalInstant> FromEpochSeconds(
-      Isolate* isolate, Handle<Object> epoch_seconds);
-
   // #sec-temporal.instant.fromepochmilliseconds
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalInstant>
   FromEpochMilliseconds(Isolate* isolate, Handle<Object> epoch_milliseconds);
-
-  // #sec-temporal.instant.fromepochmicroseconds
-  V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalInstant>
-  FromEpochMicroseconds(Isolate* isolate, Handle<Object> epoch_microseconds);
 
   // #sec-temporal.instant.fromepochnanoeconds
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalInstant>
@@ -286,11 +278,6 @@ class JSTemporalInstant
   // #sec-temporal.instant.from
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalInstant> From(
       Isolate* isolate, Handle<Object> item);
-
-  // #sec-temporal.instant.prototype.tozoneddatetime
-  V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalZonedDateTime>
-  ToZonedDateTime(Isolate* isolate, DirectHandle<JSTemporalInstant> instant,
-                  Handle<Object> item);
 
   // #sec-temporal.instant.prototype.tozoneddatetimeiso
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSTemporalZonedDateTime>
