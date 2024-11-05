@@ -175,6 +175,30 @@
       },
       "revId": "af15ee13dfdb642d4e8a7640af3ed0b3f5fb17de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d2e224a_c91f55e6",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2024-11-05T14:25:45Z",
+      "side": 1,
+      "message": "I\u0027ve run into similar issue here for example: https://issues.chromium.org/issues/357931034. There one additional load for IsolateGroup::current()-\u003eshared_read_only_heap() created -13% perf regression.",
+      "parentUuid": "448535b2_7a688cd5",
+      "range": {
+        "startLine": 370,
+        "startChar": 6,
+        "endLine": 370,
+        "endChar": 29
+      },
+      "revId": "af15ee13dfdb642d4e8a7640af3ed0b3f5fb17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
