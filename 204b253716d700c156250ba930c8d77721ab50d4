@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "204b253716d700c156250ba930c8d77721ab50d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99b3529c_1cbc0bc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-05T12:09:03Z",
+      "side": 1,
+      "message": "sorry for the slow review. lgtm",
+      "revId": "204b253716d700c156250ba930c8d77721ab50d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
