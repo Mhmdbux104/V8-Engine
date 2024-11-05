@@ -585,8 +585,8 @@ void Shell::StoreInCodeCache(Isolate* isolate, Local<Value> source,
 class DummySourceStream : public v8::ScriptCompiler::ExternalSourceStream {
  public:
   explicit DummySourceStream(Local<String> source) : done_(false) {
-    source_buffer_ = Utils::OpenDirectHandle(*source)->ToCString(
-        i::ALLOW_NULLS, &source_length_);
+    source_buffer_ =
+        Utils::OpenDirectHandle(*source)->ToCString(&source_length_);
   }
 
   size_t GetMoreData(const uint8_t** src) override {
