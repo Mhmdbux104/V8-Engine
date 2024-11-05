@@ -4313,6 +4313,7 @@ struct UnreachableOp : FixedArityOperationT<0, UnreachableOp> {
 };
 
 struct ReturnOp : OperationT<ReturnOp> {
+  bool caller_frame_slots_copied;
   static constexpr OpEffects effects = OpEffects().CanLeaveCurrentFunction();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
@@ -4330,8 +4331,10 @@ struct ReturnOp : OperationT<ReturnOp> {
     return inputs().SubVector(1, input_count);
   }
 
-  ReturnOp(V<Word32> pop_count, base::Vector<const OpIndex> return_values)
-      : Base(1 + return_values.size()) {
+  ReturnOp(V<Word32> pop_count, base::Vector<const OpIndex> return_values,
+           bool caller_frame_slots_copied = false)
+      : Base(1 + return_values.size()),
+        caller_frame_slots_copied(caller_frame_slots_copied) {
     base::Vector<OpIndex> inputs = this->inputs();
     inputs[0] = pop_count;
     inputs.SubVector(1, inputs.size()).OverwriteWith(return_values);
@@ -4347,8 +4350,10 @@ struct ReturnOp : OperationT<ReturnOp> {
   void Validate(const Graph& graph) const {
   }
   static ReturnOp& New(Graph* graph, V<Word32> pop_count,
-                       base::Vector<const OpIndex> return_values) {
-    return Base::New(graph, 1 + return_values.size(), pop_count, return_values);
+                       base::Vector<const OpIndex> return_values,
+                       bool caller_frame_slots_copied = false) {
+    return Base::New(graph, 1 + return_values.size(), pop_count, return_values,
+                     caller_frame_slots_copied);
   }
   auto options() const { return std::tuple{}; }
 };
