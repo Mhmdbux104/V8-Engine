@@ -100,6 +100,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de5a28ea_89f56837",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-06T15:59:45Z",
+      "side": 1,
+      "message": "Ok yeah I guess it\u0027s just a terminology thing. For me \"verified the signature\" would imply something like this: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/x64/builtins-x64.cc;l\u003d1137;drc\u003d296b30e34af0cf5119362567595e19b026a2ff79 or this: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/x64/macro-assembler-x64.cc;l\u003d3272;drc\u003d0afc9ac9afcaab79fc54299039f4d27abf3a086d where we have an explicit CHECK that caller and callee agree on the signature (which I guess technically we\u0027re now doing!). On our normal function invocation path, we don\u0027t have such an explicit CHECK. Instead, the caller uses a trusted parameter count (\u003d\u003d signature) and therefore no validation is necessary. But yes, I agree, we end up in this tiering builtin through a regular jsfunction call, so everything is consistent.",
+      "parentUuid": "3e308ea1_146f62dd",
+      "range": {
+        "startLine": 222,
+        "startChar": 24,
+        "endLine": 222,
+        "endChar": 76
+      },
+      "revId": "b46475a781bf0f1de17cabd09a3d934be9653cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72163249_a64004c4",

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d06deb0_1ceb9ae4",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 234,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-06T15:59:45Z",
+      "side": 1,
+      "message": "Nit: I wonder if this would be a bit more intuitive as something like\n```\nLabel same_handle;\nGotoIf(Word32Equal(dispatch_handle, new_dispatch_handle), \u0026same_handle);\nCSA_SBXCHECK(Word32Equal(LoadParameterCountFromJSDispatchTable(dispatch_handle), LoadParameterCountFromJSDispatchTable(new_dispatch_handle));\nBIND(\u0026same_handle);\n```\nBut either way is fine!",
+      "range": {
+        "startLine": 225,
+        "startChar": 0,
+        "endLine": 234,
+        "endChar": 14
+      },
+      "revId": "4ad2a88ba393eb978a2780e738523c0143766d6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
