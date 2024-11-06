@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b266e10_aa82f430",
+        "filename": "lib/siso.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-11-06T15:36:42Z",
+      "side": 1,
+      "message": "Using same values as Chromium:\nhttps://source.chromium.org/chromium/chromium/src/+/main:infra/config/generated/builders/ci/linux-wpt-chromium-rel/properties.json;l\u003d56",
+      "revId": "a56d64f9bb6ecf583d4f74418f8ecaf4ffe1450f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
