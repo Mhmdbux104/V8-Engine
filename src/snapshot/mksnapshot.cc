@@ -246,7 +246,8 @@ int main(int argc, char** argv) {
     return result;
   }
 
-  i::CpuFeatures::Probe(true);
+  // TODO(syg): For testing only
+  i::CpuFeatures::Probe(false);
   v8::V8::InitializeICUDefaultLocation(argv[0]);
   std::unique_ptr<v8::Platform> platform = v8::platform::NewDefaultPlatform();
   v8::V8::InitializePlatform(platform.get());
