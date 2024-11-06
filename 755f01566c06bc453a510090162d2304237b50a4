@@ -18,6 +18,86 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe206d60_474f8545",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-06T12:06:48Z",
+      "side": 1,
+      "message": "Thanks for looking into this!",
+      "revId": "755f01566c06bc453a510090162d2304237b50a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d872f4e_8ea3ac56",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-06T12:06:48Z",
+      "side": 1,
+      "message": "Nit: Let\u0027s make it a `CHECK_EQ`. We had a few `DCHECK`s in the past where we regret that they were only debug checks and performance is not an issue here. 😊",
+      "range": {
+        "startLine": 1380,
+        "startChar": 4,
+        "endLine": 1380,
+        "endChar": 13
+      },
+      "revId": "755f01566c06bc453a510090162d2304237b50a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20dc250c_e87dc925",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-06T12:06:48Z",
+      "side": 1,
+      "message": "This should be true, right? `CHECK_EQ(stadow_stack_count_, output_count_);`\nIf yes, let\u0027s add it here.",
+      "range": {
+        "startLine": 1385,
+        "startChar": 4,
+        "endLine": 1385,
+        "endChar": 5
+      },
+      "revId": "755f01566c06bc453a510090162d2304237b50a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64b2698c_685724a8",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 8817,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-06T12:06:48Z",
+      "side": 1,
+      "message": "This looks very risky: `StoreFrameDescriptionForDeopt` takes a snapshot of the current stack and register layout that is used by the deoptimizer to generate the stack and fill register values. Ideally we wouldn\u0027t have any code between the `bind(\u0026deopt_point)` and collecting this information.\n\nDo I understand it correctly, that the deoptimizer fills in all registers based on this frame description, then we jump back to liftoff, then we call `AdaptShadowStackForDeopt` which overwrites some of these registers and then it calls `Generate_RestoreFrameDescriptionRegisters` to write back the registers once again?\n\nHow does the shadow stack work? It seems to be fine to call `AdaptShadowStackForDeopt` without the shadowstack being \"in sync\" yet, so could we do that for `WasmLiftoffDeoptFinish` instead, that that call isn\u0027t backed up by the shadow stack and that we adapt the shadowstack inside that builtin?",
+      "revId": "755f01566c06bc453a510090162d2304237b50a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "441f9f24_ca887c49",
@@ -36,6 +116,29 @@
         "startChar": 8,
         "endLine": 9093,
         "endChar": 13
+      },
+      "revId": "755f01566c06bc453a510090162d2304237b50a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f91ed2b8_c154950c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 9097,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-06T12:06:48Z",
+      "side": 1,
+      "message": "Could you share why we need this?\nAbove I was assuming that `AdaptShadowStackForDeopt` adapts the whole shadow stack based on the `Deoptimizer` shadow stack array and then afterwards we\u0027d not need any further action.\n\nIs that wrong and we\u0027ll need to adapt the \"current\" shadow stack address after each call?\nIf yes, is this strictly required or could we all \"push\" this into the builtin call directly after the actual deopt point?\nIf no, then I\u0027d assume this would only be needed for lazy deopts, which wasm doesn\u0027t support, so ideally we wouldn\u0027t need any of this either.",
+      "range": {
+        "startLine": 9094,
+        "startChar": 0,
+        "endLine": 9097,
+        "endChar": 30
       },
       "revId": "755f01566c06bc453a510090162d2304237b50a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
