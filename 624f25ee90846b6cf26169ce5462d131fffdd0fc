@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04481fa5_ae0e5c86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-11-06T17:19:49Z",
+      "side": 1,
+      "message": "I guess I\u0027ll need a new lgtm 😊\nSeems like dropping !is_toplevel from the condition makes us forget about script-context allocated variables. Looks like we sometimes do have scope_info on script scopes, but NeedsContext doesn\u0027t filter for them, which is a bit annoying. I\u0027ll just keep both conditions for now.",
+      "revId": "624f25ee90846b6cf26169ce5462d131fffdd0fc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
