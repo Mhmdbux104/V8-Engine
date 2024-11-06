@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c1a8c59_73efc377",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516057
+      },
+      "writtenOn": "2024-11-06T19:10:47Z",
+      "side": 1,
+      "message": "Hi Thibaud/Clemens, could you please review/submit this CL? Since it was cherry-picked by Gyouyoung I don\u0027t have permissions to submit it",
+      "revId": "2eb6cffd49cd2d89f61d988e940e7c5f7e174ffe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
