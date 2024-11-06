@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b937187e_7c607799",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-06T14:28:33Z",
+      "side": 1,
+      "message": "LGTM with a minor comment.",
+      "revId": "da76c58d5865f3e0388e16a3abefde6ea1d7b493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21f32254_d4fdc88f",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-06T14:28:33Z",
+      "side": 1,
+      "message": "while you\u0027re here: `kMaxPartLength \u003c\u003d (String::kMaxLength \u003e\u003e 3)` (otherwise this would erroneously not fail if I e.g. set `kMaxPartLength \u003d 0x2000_0000` on a 32-bit platform).",
+      "range": {
+        "startLine": 135,
+        "startChar": 18,
+        "endLine": 135,
+        "endChar": 61
+      },
+      "revId": "da76c58d5865f3e0388e16a3abefde6ea1d7b493",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
