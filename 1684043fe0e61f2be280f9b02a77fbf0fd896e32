@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f146c40e_e09acae5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-06T16:40:07Z",
+      "side": 1,
+      "message": "red bots look like fun, seems like it should be ok in general though.",
+      "revId": "1684043fe0e61f2be280f9b02a77fbf0fd896e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e394b4f_5990c978",
+        "filename": "src/codegen/compilation-cache.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-06T16:40:07Z",
+      "side": 1,
+      "message": "good opportunity for the new-style `if (TryCast\u003cNativeContext\u003e(context, \u0026native_context))`",
+      "range": {
+        "startLine": 335,
+        "startChar": 6,
+        "endLine": 335,
+        "endChar": 21
+      },
+      "revId": "1684043fe0e61f2be280f9b02a77fbf0fd896e32",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
