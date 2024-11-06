@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc2fb71_754ea21b",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-06T07:07:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d1de9cd_c8b18848",
+      "range": {
+        "startLine": 399,
+        "startChar": 40,
+        "endLine": 399,
+        "endChar": 65
+      },
+      "revId": "2311b463e5db4ae4110575482f166a1559ec457b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "779e93f3_ea9d5082",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-11-05T15:42:30Z",
       "side": 1,
       "message": "Shouldn\u0027t the vector on the isolate be set to null here?",
+      "revId": "2311b463e5db4ae4110575482f166a1559ec457b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1216bf78_f44ddf89",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-06T07:07:13Z",
+      "side": 1,
+      "message": "Great catch, thanks. Done.",
+      "parentUuid": "779e93f3_ea9d5082",
       "revId": "2311b463e5db4ae4110575482f166a1559ec457b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -64,6 +106,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "add20660_1df7d49f",
+        "filename": "src/builtins/builtins-regexp-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-06T07:07:13Z",
+      "side": 1,
+      "message": "Yeah I\u0027m going to update this part together with the reland.",
+      "parentUuid": "518af6fb_491c0690",
+      "range": {
+        "startLine": 478,
+        "startChar": 6,
+        "endLine": 478,
+        "endChar": 21
+      },
+      "revId": "2311b463e5db4ae4110575482f166a1559ec457b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d9eaf6d_51249d33",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-11-05T15:42:30Z",
       "side": 1,
       "message": "nit: What about using `std::variant` for these?",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 31,
+        "endChar": 32
+      },
+      "revId": "2311b463e5db4ae4110575482f166a1559ec457b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "619ad64a_333e0569",
+        "filename": "src/regexp/regexp-result-vector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-06T07:07:13Z",
+      "side": 1,
+      "message": "I think I prefer this way because of variable names (i.e. `if_dynamic_` is clearer than `variant.get\u003cstd::unique_ptr\u003cint32_t[]\u003e\u003e()`.",
+      "parentUuid": "9d9eaf6d_51249d33",
       "range": {
         "startLine": 30,
         "startChar": 2,
