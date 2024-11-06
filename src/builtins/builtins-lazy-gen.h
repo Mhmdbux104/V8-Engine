@@ -21,7 +21,10 @@ class LazyBuiltinsAssembler : public CodeStubAssembler {
 
   void GenerateTailCallToReturnedCode(Runtime::FunctionId function_id,
                                       TNode<JSFunction> function);
-#ifndef V8_ENABLE_LEAPTIERING
+#ifdef V8_ENABLE_LEAPTIERING
+  void TieringBuiltinThenCallFunction(Runtime::FunctionId);
+
+#else
   void TailCallRuntimeIfStateEquals(TNode<Uint32T> state,
                                     TieringState expected_state,
                                     Runtime::FunctionId function_id,
