@@ -166,6 +166,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3af799c_c39feb33",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 8817,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-06T18:15:14Z",
+      "side": 1,
+      "message": "Please first read my response to the other unresolved comment because I feel like my missing understanding of that aspect is relevant here.\n\nSo, assuming I got the other comment right, in the example of deoptimizing an optimized function a with an inlined function b, now with the shadowstack, we don\u0027t return to `__ bind(\u0026deopt_point);` above but we return to the `__ bind(\u0026deopt_point);` in line 9097 which then calls `daptShadowStackForDeopt` which will jump to the `deopt_point` in line 8810?\n\nIn that case I agree, the current position of the `StoreFrameDescriptionForDeopt` makes sense (anyways our test coverage should be good enough to detect issues with unrestored parameters assuming that we have a bot that exercises the shadow stack code.",
+      "parentUuid": "61e089eb_a5e79b6d",
+      "revId": "755f01566c06bc453a510090162d2304237b50a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "441f9f24_ca887c49",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 7
@@ -248,6 +266,30 @@
       "side": 1,
       "message": "The only way to add an address to the shadow stack is to execute \"call\" instruction, then CPU adds the return address to the shadow stack. So, AdaptShadowStackForDeopt is called recursively, and each call adds each return address to the shadow stack by CPU.\n\nFor inlined calls (or any non-topmost addresses), it first calls AdaptShadowStackForDeopt instrumented for each of them, so it pushes return addresses of inlined calls to the shadow stack, then finally calls AdaptShadowStackForDeopt for the topmost return address, and then finishes Deopt by calling WasmLiftoffDeoptFinish.\n\nYou can check this slide for simulation.\nhttps://docs.google.com/presentation/d/1maphEn0mDldQkbbYnvv13dxl9BbHNwq0Q6iTXrkd_Iw/edit",
       "parentUuid": "f91ed2b8_c154950c",
+      "range": {
+        "startLine": 9094,
+        "startChar": 0,
+        "endLine": 9097,
+        "endChar": 30
+      },
+      "revId": "755f01566c06bc453a510090162d2304237b50a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37cec54d_bab48589",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 9097,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-06T18:15:14Z",
+      "side": 1,
+      "message": "Thanks for the explanation, I\u0027m still not 100% sure, I got it right, so let\u0027s see:\nWe have an optimized function a that inlines a function b.\nInside that inlined function b we now trigger an (early) deopt.\nThe deoptimization goes to the optimization entry and collects all information.\nPreviously we would now continue execution at the corresponding PC in `b`, just before the emitted `WasmLiftoffDeoptFinish` call.\nIIUC we don\u0027t do that anymore but instead we go to `a` which now has the additional code to call `AdaptShadowStackForDeopt` which, as it performs a call, pushes our current return address to the shadow stack?\nSo, rephrasing it, the deoptimizer doesn\u0027t return back to the inner-most frame of the unoptimized stack (function `b`) but to the outer-most frame (function `a`) and then we step-by-step perform calls \"rebuilding\" the shadow stack thanks to these calls?",
+      "parentUuid": "11e11c2a_39f95763",
       "range": {
         "startLine": 9094,
         "startChar": 0,
