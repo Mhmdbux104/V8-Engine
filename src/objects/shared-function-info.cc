@@ -570,8 +570,10 @@ void SharedFunctionInfo::InitFromFunctionLiteral(IsolateT* isolate,
 
     raw_sfi->set_is_toplevel(is_toplevel);
     DCHECK(IsTheHole(raw_sfi->outer_scope_info()));
-    if (!is_toplevel) {
-      Scope* outer_scope = lit->scope()->GetOuterScopeWithContext();
+    Scope* start = lit->scope();
+    if (is_toplevel) start = start->outer_scope();
+    if (start) {
+      Scope* outer_scope = start->GetOuterScopeWithContext();
       if (outer_scope) {
         raw_sfi->set_outer_scope_info(*outer_scope->scope_info());
         raw_sfi->set_private_name_lookup_skips_outer_class(
