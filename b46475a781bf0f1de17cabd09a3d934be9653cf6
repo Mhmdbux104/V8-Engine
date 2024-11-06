@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6beb69fe_f0d10b2a",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-06T13:41:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f4f3e824_de55c17e",
+      "revId": "b46475a781bf0f1de17cabd09a3d934be9653cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "96eec739_7930f505",
@@ -119,6 +137,30 @@
       "side": 1,
       "message": "good point! it doesn\u0027t... so let me rewrite it. We can load the current dispatch handle from the jsfunction and then verify that they have the same argcount.",
       "parentUuid": "72163249_a64004c4",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 72
+      },
+      "revId": "b46475a781bf0f1de17cabd09a3d934be9653cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fe541c0_65d7a867",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-06T13:41:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "08b04cee_ede3df82",
       "range": {
         "startLine": 223,
         "startChar": 0,
