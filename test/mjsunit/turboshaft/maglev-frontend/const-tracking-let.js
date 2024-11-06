@@ -31,9 +31,10 @@ let glob_b = 3.35;
   assertEquals(3.35, read());
 
   %OptimizeFunctionOnNextCall(write);
+  // Invalidating {glob_b} constness.
   write(0, 2.2);
   assertEquals(3.35, read());
-  assertOptimized(read);
+  assertUnoptimized(read);
 
   // Invalidating {glob_a} constness.
   write(1, 2.2);
