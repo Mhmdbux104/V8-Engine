@@ -16,6 +16,29 @@
       "message": "This way the caller only needs to mention the fields they care about.",
       "revId": "3654a48487c804a16f3830bb73cc0ef39773f6be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2ddc771_9de0652a",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2493,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-06T11:42:11Z",
+      "side": 1,
+      "message": "Where are the pointers initialized? Aren\u0027t they all nullptr at their use site now?\n\nDid you want to make them just regular fields?",
+      "range": {
+        "startLine": 2493,
+        "startChar": 10,
+        "endLine": 2493,
+        "endChar": 11
+      },
+      "revId": "3654a48487c804a16f3830bb73cc0ef39773f6be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
