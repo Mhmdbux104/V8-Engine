@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f151cf3b_cad3bdfd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-06T10:41:47Z",
+      "side": 1,
+      "message": "Nice, thanks!",
+      "revId": "b46475a781bf0f1de17cabd09a3d934be9653cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f4f3e824_de55c17e",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 218,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-06T10:41:47Z",
+      "side": 1,
+      "message": "Nit: maybe move these up to where the other parameters are loaded?",
+      "revId": "b46475a781bf0f1de17cabd09a3d934be9653cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96eec739_7930f505",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-06T10:41:47Z",
+      "side": 1,
+      "message": "Nit: maybe \"matches the signature our caller used\" since I guess technically, no-one has explicitly verified the signature here.",
+      "range": {
+        "startLine": 222,
+        "startChar": 24,
+        "endLine": 222,
+        "endChar": 76
+      },
+      "revId": "b46475a781bf0f1de17cabd09a3d934be9653cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72163249_a64004c4",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-06T10:41:47Z",
+      "side": 1,
+      "message": "Does this work correctly if the function has been context-specialized, or can that not happen here?",
+      "range": {
+        "startLine": 223,
+        "startChar": 0,
+        "endLine": 223,
+        "endChar": 72
+      },
+      "revId": "b46475a781bf0f1de17cabd09a3d934be9653cf6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
