@@ -7668,6 +7668,17 @@ void CodeGenerator::AssembleConstructFrame() {
     // remaining stack slots.
     __ RecordComment("-- OSR entrypoint --");
     osr_pc_offset_ = __ pc_offset();
+    if (V8_ENABLE_SANDBOX_BOOL) {
+      __ movq(kScratchRegister, rbp);
+      __ subq(kScratchRegister, rsp);
+      __ cmpq(kScratchRegister,
+              Immediate(
+                  static_cast<uint32_t>(osr_helper()->UnoptimizedFrameSlots()) *
+                      kSystemPointerSize +
+                  StandardFrameConstants::kFixedFrameSizeFromFp));
+      __ SbxCheck(equal, AbortReason::kOsrUnexpectedStackSize);
+    }
+
     required_slots -= static_cast<int>(osr_helper()->UnoptimizedFrameSlots());
   }
 
