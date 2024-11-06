@@ -63,6 +63,30 @@
       },
       "revId": "3654a48487c804a16f3830bb73cc0ef39773f6be",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4b4cab8_98ecf65a",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2493,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-06T14:13:04Z",
+      "side": 1,
+      "message": "Right, but where is the part in `api.cc` that creates the info on the stack? This is parsed by crash tools to provide some info.",
+      "parentUuid": "54c7460f_366221e5",
+      "range": {
+        "startLine": 2493,
+        "startChar": 10,
+        "endLine": 2493,
+        "endChar": 11
+      },
+      "revId": "3654a48487c804a16f3830bb73cc0ef39773f6be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
