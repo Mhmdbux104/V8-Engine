@@ -254,6 +254,8 @@ class MutablePageMetadata : public MemoryChunkMetadata {
 
   void ClearLiveness();
 
+  bool IsLargePage() { return active_system_pages_ != nullptr; }
+
  protected:
   // Release all memory allocated by the chunk. Should be called when memory
   // chunk is about to be freed.
