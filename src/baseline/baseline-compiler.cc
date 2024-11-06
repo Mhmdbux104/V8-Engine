@@ -791,7 +791,7 @@ void BaselineCompiler::VisitLdaCurrentScriptContextSlot() {
   BaselineAssembler::ScratchRegisterScope scratch_scope(&basm_);
   Register context = scratch_scope.AcquireScratch();
   Label done;
-  uint32_t index = Index(1);
+  uint32_t index = Index(0);
   __ LoadContext(context);
   __ JumpIfSmi(kInterpreterAccumulatorRegister, &done);
   __ LoadTaggedField(kInterpreterAccumulatorRegister, context,
