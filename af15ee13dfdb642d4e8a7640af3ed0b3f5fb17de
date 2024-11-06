@@ -223,6 +223,30 @@
       },
       "revId": "af15ee13dfdb642d4e8a7640af3ed0b3f5fb17de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4939d6b_d1acccdf",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-11-06T09:42:48Z",
+      "side": 1,
+      "message": "Ah, I see. So the problem is that GetProcessWideIsolateGroup() is not inlineable anymore and all access now require a function call, which then also takes a lock for the lazy initialization of the static local.\n\nWe should solve this and make IsolateGroup::current() fast since we will rely on its performance in other places too and we shouldn\u0027t have #ifdefs everywhere.\n\nE.g. what if we just make the isolate group a global:\n```\n#ifndef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES\n  // Unless multiple pointer compression cages are enabled, all isolates in a\n  // process are in the same isolate group and share process-wide resources from\n  // that group.\n  static base::LeakyObject\u003cIsolateGroup\u003e process_wide_isolate_group_;\n  static IsolateGroup* GetProcessWideIsolateGroup() { return process_wide_isolate_group_.get(); }\n#endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES\n```\n\nThe only potential issue I can see is that it might get initialized even in processes where we don\u0027t use it, but we can avoid this if we just call the constructor manually. I.e. build a ManuallyInitializedLeakyObject with an Initialize() method that will trigger the inner constructor.",
+      "parentUuid": "d04140c9_944847bd",
+      "range": {
+        "startLine": 370,
+        "startChar": 6,
+        "endLine": 370,
+        "endChar": 29
+      },
+      "revId": "af15ee13dfdb642d4e8a7640af3ed0b3f5fb17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
