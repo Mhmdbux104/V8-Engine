@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1933aa27_333b56f0",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1380,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-11-06T17:38:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d872f4e_8ea3ac56",
+      "range": {
+        "startLine": 1380,
+        "startChar": 4,
+        "endLine": 1380,
+        "endChar": 13
+      },
+      "revId": "755f01566c06bc453a510090162d2304237b50a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "20dc250c_e87dc925",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-11-06T12:06:48Z",
       "side": 1,
       "message": "This should be true, right? `CHECK_EQ(stadow_stack_count_, output_count_);`\nIf yes, let\u0027s add it here.",
+      "range": {
+        "startLine": 1385,
+        "startChar": 4,
+        "endLine": 1385,
+        "endChar": 5
+      },
+      "revId": "755f01566c06bc453a510090162d2304237b50a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d04ccac_05de229c",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1385,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-11-06T17:38:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20dc250c_e87dc925",
       "range": {
         "startLine": 1385,
         "startChar": 4,
@@ -100,6 +148,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "61e089eb_a5e79b6d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 8817,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-11-06T17:38:34Z",
+      "side": 1,
+      "message": "Does it seem right to keep the LiftoffVarState before generating \"call AdaptShadowStackForDeopt\", and use it for StoreFrameDescriptionForDeopt?\n\nWhen shadow stack is enabled, \"call AdaptShadowStackForDeopt\" is also a part of the deoptimization process. So, even though it jumps back to liftoff code, the registers are not restored yet. The registers are restored only after finishing the chain of AdaptShadowStackForDeopt calls.",
+      "parentUuid": "64b2698c_685724a8",
+      "revId": "755f01566c06bc453a510090162d2304237b50a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "441f9f24_ca887c49",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 7
@@ -111,6 +177,30 @@
       "writtenOn": "2024-11-06T10:40:56Z",
       "side": 1,
       "message": "Can you add a short comment describing what this is doing?",
+      "range": {
+        "startLine": 9093,
+        "startChar": 8,
+        "endLine": 9093,
+        "endChar": 13
+      },
+      "revId": "755f01566c06bc453a510090162d2304237b50a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1660a69_7642d4c9",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 9093,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-11-06T17:38:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "441f9f24_ca887c49",
       "range": {
         "startLine": 9093,
         "startChar": 8,
@@ -134,6 +224,30 @@
       "writtenOn": "2024-11-06T12:06:48Z",
       "side": 1,
       "message": "Could you share why we need this?\nAbove I was assuming that `AdaptShadowStackForDeopt` adapts the whole shadow stack based on the `Deoptimizer` shadow stack array and then afterwards we\u0027d not need any further action.\n\nIs that wrong and we\u0027ll need to adapt the \"current\" shadow stack address after each call?\nIf yes, is this strictly required or could we all \"push\" this into the builtin call directly after the actual deopt point?\nIf no, then I\u0027d assume this would only be needed for lazy deopts, which wasm doesn\u0027t support, so ideally we wouldn\u0027t need any of this either.",
+      "range": {
+        "startLine": 9094,
+        "startChar": 0,
+        "endLine": 9097,
+        "endChar": 30
+      },
+      "revId": "755f01566c06bc453a510090162d2304237b50a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11e11c2a_39f95763",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 9097,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-11-06T17:38:34Z",
+      "side": 1,
+      "message": "The only way to add an address to the shadow stack is to execute \"call\" instruction, then CPU adds the return address to the shadow stack. So, AdaptShadowStackForDeopt is called recursively, and each call adds each return address to the shadow stack by CPU.\n\nFor inlined calls (or any non-topmost addresses), it first calls AdaptShadowStackForDeopt instrumented for each of them, so it pushes return addresses of inlined calls to the shadow stack, then finally calls AdaptShadowStackForDeopt for the topmost return address, and then finishes Deopt by calling WasmLiftoffDeoptFinish.\n\nYou can check this slide for simulation.\nhttps://docs.google.com/presentation/d/1maphEn0mDldQkbbYnvv13dxl9BbHNwq0Q6iTXrkd_Iw/edit",
+      "parentUuid": "f91ed2b8_c154950c",
       "range": {
         "startLine": 9094,
         "startChar": 0,
