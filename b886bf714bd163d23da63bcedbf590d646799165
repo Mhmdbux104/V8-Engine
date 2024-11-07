@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77fd2b25_caad25b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-07T11:28:08Z",
+      "side": 1,
+      "message": "PTAL, thanks",
+      "revId": "b886bf714bd163d23da63bcedbf590d646799165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "583c81d6_0f2f13e2",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-07T11:28:08Z",
+      "side": 1,
+      "message": "I added only a whitespace in the `operator\u003c\u003c` for printing to be more consistent with other outputs.",
+      "revId": "b886bf714bd163d23da63bcedbf590d646799165",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
