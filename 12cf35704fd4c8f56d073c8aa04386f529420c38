@@ -33,6 +33,23 @@
       "message": "@dmercadier@chromium.org: Can you review as well, it\u0027s going to need a second +1.",
       "revId": "12cf35704fd4c8f56d073c8aa04386f529420c38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70971500_6bfe0c72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-07T11:02:19Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "12cf35704fd4c8f56d073c8aa04386f529420c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
