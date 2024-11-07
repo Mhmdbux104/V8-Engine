@@ -46,6 +46,30 @@
       },
       "revId": "d6fd73c82da4e94416b8d0f8ea334d72b8f112a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ece8e8d6_e398e7f2",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2670,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-07T15:48:11Z",
+      "side": 1,
+      "message": "\u003e I somehow never got an email notification about this comment..\n\nI think that\u0027s your fault because the CL is still marked as WIP, I don\u0027t get a mail notification either but it appears on my gerrit dashboard. 😊\n\nLooking at the general solution, I think this looks much better, my main confusion is now how I would review both CLs?\n\nThe original CL where I was \"complaining\" about the representation issue is in the chain *before* this CL and the thing I didn\u0027t like about it (https://chromium-review.googlesource.com/c/v8/v8/+/5965160/comment/390317cd_9c5da78f/) is not removed in this CL either.\nDo you plan on rebasing this CL before the other one, do you plan on merging them or what is the idea?",
+      "parentUuid": "27d6a0e9_1a064c17",
+      "range": {
+        "startLine": 2667,
+        "startChar": 0,
+        "endLine": 2670,
+        "endChar": 72
+      },
+      "revId": "d6fd73c82da4e94416b8d0f8ea334d72b8f112a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
