@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1d52600_2ab4e519",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-11-07T17:02:50Z",
+      "side": 1,
+      "message": "Or Leszek since Jakob is out tomorrow.",
+      "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
