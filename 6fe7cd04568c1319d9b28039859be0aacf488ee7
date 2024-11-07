@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "37968b31_7ddad166",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-11-07T11:03:02Z",
+      "side": 1,
+      "message": "lgtm \u0026 thanks",
+      "revId": "6fe7cd04568c1319d9b28039859be0aacf488ee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "806b0899_90cc0868",
         "filename": "lib/siso.star",
         "patchSetId": 1
