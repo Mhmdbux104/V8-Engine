@@ -63,6 +63,30 @@
       },
       "revId": "9d9f3c150dec70b8b54888290fcb75fb650c051e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f910e15_e0098ed2",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2817,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-07T13:25:13Z",
+      "side": 1,
+      "message": "ok, so it\u0027s still a hard check that the unique ID is actually unique (i.e. two different scopes still can\u0027t alias), but no longer a hard check that scope infos aren\u0027t duplicated",
+      "parentUuid": "b778350c_fd28e14c",
+      "range": {
+        "startLine": 2816,
+        "startChar": 14,
+        "endLine": 2817,
+        "endChar": 80
+      },
+      "revId": "9d9f3c150dec70b8b54888290fcb75fb650c051e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
