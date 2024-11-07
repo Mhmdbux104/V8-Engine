@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec322967_267a04ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-11-07T02:41:24Z",
+      "side": 1,
+      "message": "PTAL thanks!",
+      "revId": "11613818b47cb739bd5ff39f074b67983ca77d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "164332b6_5017c08d",
+        "filename": "test/cctest/wasm/test-run-wasm-simd.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5335,
+      "author": {
+        "id": 1513087
+      },
+      "writtenOn": "2024-11-07T02:41:24Z",
+      "side": 1,
+      "message": "Forgot to add the check in the reverted CL.",
+      "revId": "11613818b47cb739bd5ff39f074b67983ca77d0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
