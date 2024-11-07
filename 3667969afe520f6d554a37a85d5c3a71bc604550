@@ -124,6 +124,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fccf390_e27471d8",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1919,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-07T21:32:14Z",
+      "side": 1,
+      "message": "To make sure I understand here: we can\u0027t do the ideal thing of `Fmov(dst, src.H())` because the assembler lacks support, *but* the `And(..., ..., 0xFFFF)` is still unnecessary?",
+      "parentUuid": "8e8c1687_b8b771a9",
+      "revId": "3667969afe520f6d554a37a85d5c3a71bc604550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "83eb5a09_871399b5",
         "filename": "src/compiler/turboshaft/assembler.h",
         "patchSetId": 5
