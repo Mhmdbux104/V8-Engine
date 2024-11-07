@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "785d0b5b_962de930",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-11-07T12:08:57Z",
+      "side": 1,
+      "message": "Digging a little bit further, given FP16 is used in the builtins with this CL, I don\u0027t think it\u0027s enabled on arm64. Unless I\u0027m missing something, the CPU detection mechanism only detects FP16 support at runtime for jitted code only.\n\nWhen compiling builtins, we should only rely on statically-inferred features rather than what the host environment supports at runtime (`cross_compile` should be true here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm64/assembler-arm64.cc;l\u003d106;drc\u003dedc542f405fcb6d19b4f1cae00ba35c1929b8684).\nThat being said, as per the [ACLE](https://arm-software.github.io/acle/main/acle.html#16-bit-floating-point-data-processing-operations) specification, the `__ARM_FEATURE_FP16_SCALAR_ARITHMETIC` macro should be set if the host compiler allows fp16 operations so `CpuFeaturesFromCompiler()` could infer it",
+      "parentUuid": "dab6a924_8759d3dc",
+      "revId": "3667969afe520f6d554a37a85d5c3a71bc604550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c364b1db_52b71640",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 5
