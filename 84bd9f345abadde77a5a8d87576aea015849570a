@@ -46,6 +46,30 @@
       },
       "revId": "84bd9f345abadde77a5a8d87576aea015849570a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b2d53c4_e87df056",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 2
+      },
+      "lineNbr": 209,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-11-07T18:07:03Z",
+      "side": 0,
+      "message": "I checked it again. It is not deleted, but it is passed now. So I deleted it from status file.",
+      "parentUuid": "74826ee8_8e04f3d4",
+      "range": {
+        "startLine": 208,
+        "startChar": 2,
+        "endLine": 209,
+        "endChar": 49
+      },
+      "revId": "84bd9f345abadde77a5a8d87576aea015849570a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
