@@ -33,6 +33,23 @@
       "message": "+Philip for a second stamp, since I\u0027m not a committer. ptal!",
       "revId": "ba5b239df130372a4db9a567eff8e3a347d61242",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bd08ba5_01dea038",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2024-11-07T08:42:15Z",
+      "side": 1,
+      "message": "LGTM, but to double check: I\u0027m seeing some differences between this roll and the upstream diff at https://chromium.googlesource.com/deps/inspector_protocol/+diff/64cc230..8a411ffb163cfea9fe281186daa15e937bc72109 (typo in frontend_channel, changes in tests). are these to be expected?",
+      "revId": "ba5b239df130372a4db9a567eff8e3a347d61242",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
