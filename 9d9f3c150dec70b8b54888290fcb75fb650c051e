@@ -39,6 +39,30 @@
       },
       "revId": "9d9f3c150dec70b8b54888290fcb75fb650c051e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b778350c_fd28e14c",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2817,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-11-07T12:54:12Z",
+      "side": 1,
+      "message": "Yeah, as the comment says. With this CL I\u0027m also trying to figure out what the reason for duplicate scope infos is, and assuming it\u0027s because we fail to deduplicate somewhere.",
+      "parentUuid": "a165dafb_65742b3c",
+      "range": {
+        "startLine": 2816,
+        "startChar": 14,
+        "endLine": 2817,
+        "endChar": 80
+      },
+      "revId": "9d9f3c150dec70b8b54888290fcb75fb650c051e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
