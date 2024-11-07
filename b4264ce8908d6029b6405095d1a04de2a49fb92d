@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6139c18b_49bb0216",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-11-07T17:19:51Z",
+      "side": 1,
+      "message": "PTAL. First builds currently fail. Normally I let it not close by default, but this time I messed up the defaults.",
+      "revId": "b4264ce8908d6029b6405095d1a04de2a49fb92d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
