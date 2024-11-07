@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cc9e276_38c313e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-11-07T08:42:51Z",
+      "side": 1,
+      "message": "lgtm \u0026 thanks",
+      "revId": "e3420ee32c115181ebc14ab2a069e5df663a5857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "75438dca_1f305b01",
+        "filename": "lib/siso.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-11-07T08:42:51Z",
+      "side": 1,
+      "message": "nit: This might be more explicit if called `CHROMIUM_TRUSTED` and `CHROMIUM_UNTRUSTED`.",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 11
+      },
+      "revId": "e3420ee32c115181ebc14ab2a069e5df663a5857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
