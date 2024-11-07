@@ -48,9 +48,9 @@ PageMetadata* SemiSpace::InitializePage(MutablePageMetadata* mutable_page) {
 bool SemiSpace::EnsureCurrentCapacity() {
   if (IsCommitted()) {
     const int expected_pages =
-        static_cast<int>(target_capacity_ / PageMetadata::kPageSize);
+        static_cast<int>(target_capacity() / PageMetadata::kPageSize);
     // `target_capacity_` is a multiple of `PageMetadata::kPageSize`.
-    DCHECK_EQ(target_capacity_, expected_pages * PageMetadata::kPageSize);
+    DCHECK_EQ(target_capacity(), expected_pages * PageMetadata::kPageSize);
     MutablePageMetadata* current_page = first_page();
     int actual_pages = 0;
 
@@ -110,26 +110,18 @@ bool SemiSpace::EnsureCurrentCapacity() {
 // -----------------------------------------------------------------------------
 // SemiSpace implementation
 
-void SemiSpace::SetUp(size_t initial_capacity, size_t maximum_capacity) {
-  DCHECK_GE(maximum_capacity, static_cast<size_t>(PageMetadata::kPageSize));
-  minimum_capacity_ = RoundDown(initial_capacity, PageMetadata::kPageSize);
-  target_capacity_ = minimum_capacity_;
-  maximum_capacity_ = RoundDown(maximum_capacity, PageMetadata::kPageSize);
-}
-
-void SemiSpace::TearDown() {
+SemiSpace::~SemiSpace() {
   // Properly uncommit memory to keep the allocator counters in sync.
   if (IsCommitted()) {
     Uncommit();
   }
-  target_capacity_ = maximum_capacity_ = 0;
 }
 
 bool SemiSpace::Commit() {
   DCHECK(!IsCommitted());
   DCHECK_EQ(CommittedMemory(), size_t(0));
   const int num_pages =
-      static_cast<int>(target_capacity_ / PageMetadata::kPageSize);
+      static_cast<int>(target_capacity() / PageMetadata::kPageSize);
   DCHECK(num_pages);
   for (int pages_added = 0; pages_added < num_pages; pages_added++) {
     // Pages in the new spaces can be moved to the old space by the full
@@ -142,7 +134,7 @@ bool SemiSpace::Commit() {
     }
   }
   Reset();
-  DCHECK_EQ(target_capacity_, CommittedMemory());
+  DCHECK_EQ(target_capacity(), CommittedMemory());
   if (age_mark_ == kNullAddress) {
     age_mark_ = first_page()->area_start();
   }
@@ -161,7 +153,7 @@ void SemiSpace::Uncommit() {
     heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kPool, chunk);
   }
   current_page_ = nullptr;
-  current_capacity_ = 0;
+  current_capacity_.store(0, std::memory_order_relaxed);
   size_t removed_page_size =
       static_cast<size_t>(actual_pages * PageMetadata::kPageSize);
   DCHECK_EQ(CommittedMemory(), removed_page_size);
@@ -182,8 +174,8 @@ bool SemiSpace::GrowTo(size_t new_capacity) {
   }
   DCHECK(MemoryChunk::IsAligned(new_capacity));
   DCHECK_LE(new_capacity, maximum_capacity_);
-  DCHECK_GT(new_capacity, target_capacity_);
-  const size_t delta = new_capacity - target_capacity_;
+  DCHECK_GT(new_capacity, target_capacity());
+  const size_t delta = new_capacity - target_capacity();
   DCHECK(IsAligned(delta, AllocatePageSize()));
   const int delta_pages = static_cast<int>(delta / PageMetadata::kPageSize);
   DCHECK(last_page());
@@ -193,7 +185,7 @@ bool SemiSpace::GrowTo(size_t new_capacity) {
       return false;
     }
   }
-  target_capacity_ = new_capacity;
+  target_capacity_.store(new_capacity, std::memory_order_relaxed);
   return true;
 }
 
@@ -228,14 +220,14 @@ void SemiSpace::RewindPages(int num_pages) {
 void SemiSpace::ShrinkTo(size_t new_capacity) {
   DCHECK(MemoryChunk::IsAligned(new_capacity));
   DCHECK_GE(new_capacity, minimum_capacity_);
-  DCHECK_LT(new_capacity, target_capacity_);
+  DCHECK_LT(new_capacity, target_capacity());
   if (IsCommitted()) {
-    const size_t delta = target_capacity_ - new_capacity;
+    const size_t delta = target_capacity() - new_capacity;
     DCHECK(IsAligned(delta, PageMetadata::kPageSize));
     int delta_pages = static_cast<int>(delta / PageMetadata::kPageSize);
     RewindPages(delta_pages);
   }
-  target_capacity_ = new_capacity;
+  target_capacity_.store(new_capacity, std::memory_order_relaxed);
 }
 
 void SemiSpace::FixPagesFlags() {
@@ -263,7 +255,7 @@ void SemiSpace::Reset() {
   DCHECK(first_page());
   DCHECK(last_page());
   current_page_ = first_page();
-  current_capacity_ = PageMetadata::kPageSize;
+  current_capacity_.store(PageMetadata::kPageSize, std::memory_order_relaxed);
 }
 
 void SemiSpace::RemovePage(PageMetadata* page) {
@@ -286,7 +278,8 @@ void SemiSpace::PrependPage(PageMetadata* page) {
   page->Chunk()->SetFlagsNonExecutable(current_page()->Chunk()->GetFlags());
   page->set_owner(this);
   memory_chunk_list_.PushFront(page);
-  current_capacity_ += PageMetadata::kPageSize;
+  current_capacity_.fetch_add(PageMetadata::kPageSize,
+                              std::memory_order_relaxed);
   AccountCommitted(PageMetadata::kPageSize);
   IncrementCommittedPhysicalMemory(page->CommittedPhysicalMemory());
   ForAll<ExternalBackingStoreType>(
@@ -307,10 +300,13 @@ void SemiSpace::Swap(SemiSpace* from, SemiSpace* to) {
   // We won't be swapping semispaces without data in them.
   DCHECK(from->first_page());
   DCHECK(to->first_page());
+  DCHECK_EQ(from->maximum_capacity_, to->maximum_capacity_);
+  DCHECK_EQ(from->minimum_capacity_, to->minimum_capacity_);
   // We swap all properties but id_.
-  std::swap(from->target_capacity_, to->target_capacity_);
-  std::swap(from->maximum_capacity_, to->maximum_capacity_);
-  std::swap(from->minimum_capacity_, to->minimum_capacity_);
+  from->target_capacity_.store(
+      to->target_capacity_.exchange(from->target_capacity(),
+                                    std::memory_order_relaxed),
+      std::memory_order_relaxed);
   std::swap(from->age_mark_, to->age_mark_);
   std::swap(from->memory_chunk_list_, to->memory_chunk_list_);
   std::swap(from->current_page_, to->current_page_);
@@ -483,21 +479,17 @@ void NewSpace::PromotePageToOldSpace(PageMetadata* page) {
 SemiSpaceNewSpace::SemiSpaceNewSpace(Heap* heap,
                                      size_t initial_semispace_capacity,
                                      size_t max_semispace_capacity)
-    : NewSpace(heap), to_space_(heap, kToSpace), from_space_(heap, kFromSpace) {
+    : NewSpace(heap),
+      to_space_(heap, kToSpace, initial_semispace_capacity,
+                max_semispace_capacity),
+      from_space_(heap, kFromSpace, initial_semispace_capacity,
+                  max_semispace_capacity) {
   DCHECK(initial_semispace_capacity <= max_semispace_capacity);
-
-  to_space_.SetUp(initial_semispace_capacity, max_semispace_capacity);
-  from_space_.SetUp(initial_semispace_capacity, max_semispace_capacity);
   if (!to_space_.Commit()) {
     V8::FatalProcessOutOfMemory(heap->isolate(), "New space setup");
   }
   DCHECK(!from_space_.IsCommitted());  // No need to use memory yet.
   ResetCurrentSpace();
-}
-
-SemiSpaceNewSpace::~SemiSpaceNewSpace() {
-  to_space_.TearDown();
-  from_space_.TearDown();
 }
 
 void SemiSpaceNewSpace::Grow() {
