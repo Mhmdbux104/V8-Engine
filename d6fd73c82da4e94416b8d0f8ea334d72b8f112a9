@@ -22,6 +22,30 @@
       },
       "revId": "d6fd73c82da4e94416b8d0f8ea334d72b8f112a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27d6a0e9_1a064c17",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2670,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-11-07T14:49:50Z",
+      "side": 1,
+      "message": "I somehow never got an email notification about this comment..\n\nI replaced the flag with a new CallDescriptor::Kind now, PTAL 😊",
+      "parentUuid": "56b6d628_fb271aa7",
+      "range": {
+        "startLine": 2667,
+        "startChar": 0,
+        "endLine": 2670,
+        "endChar": 72
+      },
+      "revId": "d6fd73c82da4e94416b8d0f8ea334d72b8f112a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

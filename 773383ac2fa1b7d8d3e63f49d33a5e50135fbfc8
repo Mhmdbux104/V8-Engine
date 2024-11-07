@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82e0ce4d_013c2d85",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3110,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-11-07T14:49:50Z",
+      "side": 1,
+      "message": "TODO",
+      "range": {
+        "startLine": 3110,
+        "startChar": 2,
+        "endLine": 3110,
+        "endChar": 13
+      },
+      "revId": "773383ac2fa1b7d8d3e63f49d33a5e50135fbfc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e646c137_9ebc99ba",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 8234,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-11-07T14:49:50Z",
+      "side": 1,
+      "message": "TODO",
+      "range": {
+        "startLine": 8234,
+        "startChar": 7,
+        "endLine": 8234,
+        "endChar": 11
+      },
+      "revId": "773383ac2fa1b7d8d3e63f49d33a5e50135fbfc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15920dec_6a1806aa",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1287,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-11-07T14:49:50Z",
+      "side": 1,
+      "message": "TODO",
+      "range": {
+        "startLine": 1287,
+        "startChar": 4,
+        "endLine": 1287,
+        "endChar": 15
+      },
+      "revId": "773383ac2fa1b7d8d3e63f49d33a5e50135fbfc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
