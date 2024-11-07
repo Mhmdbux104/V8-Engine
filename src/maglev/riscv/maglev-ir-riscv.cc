@@ -539,10 +539,12 @@ DEF_BITWISE_BINOP(Int32BitwiseXor, Xor)
       }                                                          \
       __ opcode(out, lhs, Operand(shift));                       \
     } else {                                                     \
+      MaglevAssembler::TemporaryRegisterScope temps(masm);       \
+      Register scratch = temps.AcquireScratch();                 \
       Register rhs = ToRegister(right_input());                  \
-      __ opcode(out, lhs, Operand(rhs));                         \
+      __ And(scratch, rhs, Operand(31));                         \
+      __ opcode(out, lhs, Operand(scratch));                     \
     }                                                            \
-    __ ZeroExtendWord(out, out);                                 \
   }
 DEF_SHIFT_BINOP(Int32ShiftLeft, Sll32)
 DEF_SHIFT_BINOP(Int32ShiftRight, Sra32)
