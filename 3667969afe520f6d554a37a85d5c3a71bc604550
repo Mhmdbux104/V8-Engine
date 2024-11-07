@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dab6a924_8759d3dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-11-07T11:07:24Z",
+      "side": 1,
+      "message": "Hi,\n\nI was passing by and thought I\u0027d take a quick look at the arm64 code-gen, left a quick comment.\n\nThanks,\nPierre",
+      "revId": "3667969afe520f6d554a37a85d5c3a71bc604550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c364b1db_52b71640",
@@ -48,6 +65,23 @@
       "writtenOn": "2024-11-07T01:06:50Z",
       "side": 1,
       "message": "FYI it\u0027s `vmovd` that needs AVX.",
+      "revId": "3667969afe520f6d554a37a85d5c3a71bc604550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e8c1687_b8b771a9",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1919,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-11-07T11:07:24Z",
+      "side": 1,
+      "message": "By default, `fcvt` will clear the top bits of the full vector register so the masking isn\u0027t necessary. However, better yet, you can use `Fmov(..., tmp_dst.H())` here directly to only read the `H`/`f16` part.\n\n(btw, I say \"by default\" because recent CPUs have an option to switch to an \"Alternative Floating Pointer\" behaviour, [FEAT_AFP](https://developer.arm.com/documentation/109697/2024_09/Feature-descriptions/The-Armv8-7-architecture-extension?lang\u003den), which would preserve the top bits, but this should not be enabled by default. In anycase, `fmov` with a `H` register source would work regardless).\n\nEDIT: I just realised V8\u0027s assembler is lacking support for the H version of `fmov`. Right, that might need to be a follow-up :-/",
       "revId": "3667969afe520f6d554a37a85d5c3a71bc604550",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
