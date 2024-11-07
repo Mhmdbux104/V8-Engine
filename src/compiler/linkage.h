@@ -51,7 +51,9 @@ class V8_EXPORT_PRIVATE CallDescriptor final
 #if V8_ENABLE_WEBASSEMBLY    // ↓ WebAssembly only
     kCallWasmCapiFunction,   // target is a Wasm C API function
     kCallWasmFunction,       // target is a wasm function
-    kCallWasmImportWrapper,  // target is a wasm import wrapper
+    kCallWasmFunctionIndirect,  // target is a wasm function that will be called
+                                // indirectly
+    kCallWasmImportWrapper,     // target is a wasm import wrapper
 #endif                       // ↑ WebAssembly only
     kCallBuiltinPointer,     // target is a builtin pointer
   };
@@ -160,6 +162,8 @@ class V8_EXPORT_PRIVATE CallDescriptor final
 
   // Returns {true} if this descriptor is a call to a Wasm C API function.
   bool IsWasmCapiFunction() const { return kind_ == kCallWasmCapiFunction; }
+
+  bool IsIndirectWasmCall() const { return kind_ == kCallWasmFunctionIndirect; }
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   bool IsBuiltinPointerCall() const { return kind_ == kCallBuiltinPointer; }

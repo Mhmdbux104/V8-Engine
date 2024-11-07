@@ -56,6 +56,9 @@ std::ostream& operator<<(std::ostream& os, const CallDescriptor::Kind& k) {
     case CallDescriptor::kCallWasmFunction:
       os << "WasmFunction";
       break;
+    case CallDescriptor::kCallWasmFunctionIndirect:
+      os << "WasmFunctionIndirect";
+      break;
     case CallDescriptor::kCallWasmImportWrapper:
       os << "WasmImportWrapper";
       break;
@@ -215,6 +218,7 @@ int CallDescriptor::CalculateFixedFrameSize(CodeKind code_kind) const {
       return TypedFrameConstants::kFixedSlotCount;
 #if V8_ENABLE_WEBASSEMBLY
     case kCallWasmFunction:
+    case kCallWasmFunctionIndirect:
     case kCallWasmImportWrapper:
       return WasmFrameConstants::kFixedSlotCount;
     case kCallWasmCapiFunction:
@@ -637,7 +641,7 @@ CallDescriptor* Linkage::GetStubCallDescriptor(
 #if V8_ENABLE_WEBASSEMBLY
     case StubCallMode::kCallWasmRuntimeStub:
       kind = CallDescriptor::kCallWasmFunction;
-      target_type = MachineType::WasmCodePointer();
+      target_type = MachineType::Pointer();
       break;
 #endif  // V8_ENABLE_WEBASSEMBLY
     case StubCallMode::kCallBuiltinPointer:
