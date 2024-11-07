@@ -44,17 +44,22 @@ class SemiSpace final : public Space {
 
   static void Swap(SemiSpace* from, SemiSpace* to);
 
-  SemiSpace(Heap* heap, SemiSpaceId semispace)
-      : Space(heap, NEW_SPACE, nullptr), id_(semispace) {}
+  SemiSpace(Heap* heap, SemiSpaceId semispace, size_t initial_capacity,
+            size_t maximum_capacity)
+      : Space(heap, NEW_SPACE, nullptr),
+        maximum_capacity_(RoundDown<PageMetadata::kPageSize>(maximum_capacity)),
+        minimum_capacity_(RoundDown<PageMetadata::kPageSize>(initial_capacity)),
+        target_capacity_(minimum_capacity_),
+        id_(semispace) {
+    DCHECK_GE(maximum_capacity, static_cast<size_t>(PageMetadata::kPageSize));
+  }
+  ~SemiSpace();
 
   inline bool Contains(Tagged<HeapObject> o) const;
   inline bool Contains(Tagged<Object> o) const;
   template <typename T>
   inline bool Contains(Tagged<T> o) const;
   inline bool ContainsSlow(Address a) const;
-
-  void SetUp(size_t initial_capacity, size_t maximum_capacity);
-  void TearDown();
 
   bool Commit();
   void Uncommit();
@@ -90,12 +95,13 @@ class SemiSpace final : public Space {
     // We cannot expand if we reached the target capacity. Note
     // that we need to account for the next page already for this check as we
     // could potentially fill the whole page after advancing.
-    if (next_page == nullptr || ((current_capacity_ == target_capacity_) &&
+    if (next_page == nullptr || ((current_capacity() == target_capacity()) &&
                                  !allow_to_grow_beyond_capacity_)) {
       return false;
     }
     current_page_ = next_page;
-    current_capacity_ += PageMetadata::kPageSize;
+    current_capacity_.fetch_add(PageMetadata::kPageSize,
+                                std::memory_order_relaxed);
     return true;
   }
 
@@ -113,10 +119,14 @@ class SemiSpace final : public Space {
   void set_age_mark(Address mark);
 
   // Returns the current capacity of the semispace.
-  size_t current_capacity() const { return current_capacity_; }
+  size_t current_capacity() const {
+    return current_capacity_.load(std::memory_order_relaxed);
+  }
 
   // Returns the target capacity of the semispace.
-  size_t target_capacity() const { return target_capacity_; }
+  size_t target_capacity() const {
+    return target_capacity_.load(std::memory_order_relaxed);
+  }
 
   // Returns the maximum capacity of the semispace.
   size_t maximum_capacity() const { return maximum_capacity_; }
@@ -191,15 +201,15 @@ class SemiSpace final : public Space {
   void IncrementCommittedPhysicalMemory(size_t increment_value);
   void DecrementCommittedPhysicalMemory(size_t decrement_value);
 
-  // The currently committed space capacity.
-  size_t current_capacity_ = 0;
-  // The targetted committed space capacity.
-  size_t target_capacity_ = 0;
   // The maximum capacity that can be used by this space. A space cannot grow
   // beyond that size.
-  size_t maximum_capacity_ = 0;
+  const size_t maximum_capacity_ = 0;
   // The minimum capacity for the space. A space cannot shrink below this size.
-  size_t minimum_capacity_ = 0;
+  const size_t minimum_capacity_ = 0;
+  // The currently committed space capacity.
+  std::atomic<size_t> current_capacity_{0};
+  // The targetted committed space capacity.
+  std::atomic<size_t> target_capacity_{0};
   // Used to govern object promotion during mark-compact collection.
   Address age_mark_ = kNullAddress;
   size_t committed_physical_memory_ = 0;
@@ -302,7 +312,7 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
   SemiSpaceNewSpace(Heap* heap, size_t initial_semispace_capacity,
                     size_t max_semispace_capacity);
 
-  ~SemiSpaceNewSpace() final;
+  ~SemiSpaceNewSpace() final = default;
 
   bool ContainsSlow(Address a) const final;
 
