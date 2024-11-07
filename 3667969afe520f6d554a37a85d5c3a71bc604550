@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28567981_cb689c8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-07T09:16:32Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "3667969afe520f6d554a37a85d5c3a71bc604550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c364b1db_52b71640",
@@ -31,6 +48,29 @@
       "writtenOn": "2024-11-07T01:06:50Z",
       "side": 1,
       "message": "FYI it\u0027s `vmovd` that needs AVX.",
+      "revId": "3667969afe520f6d554a37a85d5c3a71bc604550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83eb5a09_871399b5",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2476,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-07T09:16:32Z",
+      "side": 1,
+      "message": "Either use a new ChangeOp::Kind for this, or update the comment above the declaration of `kFloatConversion` (it currently says \"convert between different floating-point types\")",
+      "range": {
+        "startLine": 2476,
+        "startChar": 49,
+        "endLine": 2476,
+        "endChar": 65
+      },
       "revId": "3667969afe520f6d554a37a85d5c3a71bc604550",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
