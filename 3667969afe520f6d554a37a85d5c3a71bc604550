@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "396e8599_808c8878",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-07T17:59:43Z",
+      "side": 1,
+      "message": "\u003e Digging a little bit further, given FP16 is used in the builtins with this CL, I don\u0027t think it\u0027s enabled on arm64. Unless I\u0027m missing something, the CPU detection mechanism only detects FP16 support at runtime for jitted code only.\n\nYeah, this is true of ARM and x64 currently, which is less than ideal. The machine operator will be used for JIT code next, and I\u0027m using the builtins as a testing ground for it for now. Plus, I think it\u0027s reasonable for non-Chrome embedders, like Node, to do full CPU probing at mksnapshot time.",
+      "parentUuid": "785d0b5b_962de930",
+      "revId": "3667969afe520f6d554a37a85d5c3a71bc604550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c364b1db_52b71640",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 5
