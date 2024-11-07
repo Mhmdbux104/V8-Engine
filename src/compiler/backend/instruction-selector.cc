@@ -4755,8 +4755,15 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
       switch (change.kind) {
         case ChangeOp::Kind::kFloatConversion:
           if (change.from == Rep::Float64()) {
-            DCHECK_EQ(change.to, Rep::Float32());
-            return VisitTruncateFloat64ToFloat32(node);
+            if (change.to == Rep::Float32()) {
+              return VisitTruncateFloat64ToFloat32(node);
+            } else {
+              // There is no float16 representation. The float64->float16
+              // conversion has an implicit bitcast and outputs the float16 as
+              // raw bits.
+              DCHECK_EQ(change.to, Rep::Word32());
+              return VisitTruncateFloat64ToFloat16RawBits(node);
+            }
           } else {
             DCHECK_EQ(change.from, Rep::Float32());
             DCHECK_EQ(change.to, Rep::Float64());
