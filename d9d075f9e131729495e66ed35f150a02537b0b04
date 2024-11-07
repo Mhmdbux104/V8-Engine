@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ca30ee_c059252e",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1504,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-11-07T15:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "780a624d_0a22086e",
+      "range": {
+        "startLine": 1500,
+        "startChar": 0,
+        "endLine": 1504,
+        "endChar": 68
+      },
+      "revId": "d9d075f9e131729495e66ed35f150a02537b0b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6270b4e2_6b522ceb",
@@ -71,6 +95,24 @@
       "writtenOn": "2024-11-07T15:02:15Z",
       "side": 1,
       "message": "Again, a little helper would help so we can just write `table_address_type(first_index)`.",
+      "revId": "d9d075f9e131729495e66ed35f150a02537b0b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e10d291_fc0c3a80",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-11-07T15:34:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6270b4e2_6b522ceb",
       "revId": "d9d075f9e131729495e66ed35f150a02537b0b04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
