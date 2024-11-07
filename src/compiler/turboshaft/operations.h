@@ -4053,9 +4053,7 @@ struct CallOp : OperationT<CallOp> {
         descriptor->descriptor->IsBuiltinPointerCall()) {
       storage[i++] = MaybeRegisterRepresentation::Tagged();
 #ifdef V8_ENABLE_WEBASSEMBLY
-    } else if (descriptor->descriptor->IsWasmFunctionCall() ||
-               descriptor->descriptor->IsWasmImportWrapper() ||
-               descriptor->descriptor->IsWasmCapiFunction()) {
+    } else if (descriptor->descriptor->IsIndirectWasmFuctionCall()) {
       storage[i++] = MaybeRegisterRepresentation::WasmCodePointer();
 #endif
     } else {
@@ -4264,10 +4262,12 @@ struct TailCallOp : OperationT<TailCallOp> {
     storage.resize(input_count);
     size_t i = 0;
 #ifdef V8_ENABLE_WEBASSEMBLY
-    if (descriptor->descriptor->IsWasmFunctionCall() ||
-        descriptor->descriptor->IsWasmImportWrapper() ||
-        descriptor->descriptor->IsWasmCapiFunction()) {
+    if (descriptor->descriptor->IsIndirectWasmFuctionCall()) {
       storage[i++] = MaybeRegisterRepresentation::WasmCodePointer();
+    } else if (descriptor->descriptor->IsDirectWasmFunctionCall() ||
+               descriptor->descriptor->IsWasmImportWrapper() ||
+               descriptor->descriptor->IsWasmCapiFunction()) {
+      storage[i++] = MaybeRegisterRepresentation::WordPtr();
     } else {
       storage[i++] = MaybeRegisterRepresentation::Tagged();
     }
