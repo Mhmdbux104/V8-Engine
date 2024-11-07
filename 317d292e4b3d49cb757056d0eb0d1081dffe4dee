@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48181dd2_1548724a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-11-07T09:21:09Z",
+      "side": 1,
+      "message": "PTAL! I shadowed the _store_ variable in the refactoring. 😞",
+      "revId": "317d292e4b3d49cb757056d0eb0d1081dffe4dee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
