@@ -16,6 +16,63 @@
       "message": "Hi Clemens, could you take a look, please?",
       "revId": "d9d075f9e131729495e66ed35f150a02537b0b04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "267d3a41_ec49d8e7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-07T15:02:15Z",
+      "side": 1,
+      "message": "Nice, thanks, just two minor comments for readability.",
+      "revId": "d9d075f9e131729495e66ed35f150a02537b0b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "780a624d_0a22086e",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1504,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-07T15:02:15Z",
+      "side": 1,
+      "message": "Should we introduce a little helper so this becomes `auto [table_index, address_type] \u003d select_random_table(data);`?",
+      "range": {
+        "startLine": 1500,
+        "startChar": 0,
+        "endLine": 1504,
+        "endChar": 68
+      },
+      "revId": "d9d075f9e131729495e66ed35f150a02537b0b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6270b4e2_6b522ceb",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-07T15:02:15Z",
+      "side": 1,
+      "message": "Again, a little helper would help so we can just write `table_address_type(first_index)`.",
+      "revId": "d9d075f9e131729495e66ed35f150a02537b0b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
