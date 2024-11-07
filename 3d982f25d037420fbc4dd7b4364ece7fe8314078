@@ -16,6 +16,69 @@
       "message": "PTAL again! I\u0027ve updated it to be equal to the maglev implementation.",
       "revId": "3d982f25d037420fbc4dd7b4364ece7fe8314078",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c0986e2_977a3534",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-07T11:15:41Z",
+      "side": 1,
+      "message": "LGTM % comments. \n\nAnd could you add a bit more testing for the js-typed-lowering.cc code? It contains 6 branches, but I don\u0027t think that your unit mjsunit test is going through all of them.",
+      "revId": "3d982f25d037420fbc4dd7b4364ece7fe8314078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f268a03_4b12bbcb",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 266,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-07T11:15:41Z",
+      "side": 1,
+      "message": "Maybe `CHECK(maybe_value.has_value())` here?",
+      "range": {
+        "startLine": 266,
+        "startChar": 2,
+        "endLine": 266,
+        "endChar": 5
+      },
+      "revId": "3d982f25d037420fbc4dd7b4364ece7fe8314078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b97b398_3f754dff",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-07T11:15:41Z",
+      "side": 1,
+      "message": "That should probably be `.Else`, no? If so, please add a test that goes through this path.",
+      "range": {
+        "startLine": 1654,
+        "startChar": 17,
+        "endLine": 1654,
+        "endChar": 21
+      },
+      "revId": "3d982f25d037420fbc4dd7b4364ece7fe8314078",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
