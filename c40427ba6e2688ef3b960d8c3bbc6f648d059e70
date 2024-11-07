@@ -33,6 +33,23 @@
       "message": "I ran the fuzzer on 150k random inputs without a failure. Now I run it for another 100k. I will submit the CL if there are no failures.",
       "revId": "c40427ba6e2688ef3b960d8c3bbc6f648d059e70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a6e96d0_bb02217f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-07T16:10:11Z",
+      "side": 1,
+      "message": "Still LGTM.",
+      "revId": "c40427ba6e2688ef3b960d8c3bbc6f648d059e70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
