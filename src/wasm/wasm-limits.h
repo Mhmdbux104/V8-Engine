@@ -20,8 +20,9 @@ namespace v8::internal::wasm {
 
 // These constants limit the amount of *declared* memory. At runtime, memory can
 // only grow up to kV8MaxWasmMemory{32,64}Pages.
+// The spec limits are defined in
+// https://webassembly.github.io/spec/js-api/index.html#limits.
 constexpr size_t kSpecMaxMemory32Pages = 65'536;  // 4GB
-// TODO(clemensb): Adapt once the spec defines a limit here. For now, use 16GB.
 constexpr size_t kSpecMaxMemory64Pages = 262'144;  // 16GB
 
 // The following limits are imposed by V8 on WebAssembly modules.
