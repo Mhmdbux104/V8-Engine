@@ -16,6 +16,40 @@
       "message": "Matthias: PTAL.\n\nThibaud: FYI.",
       "revId": "c2819b0c95e35bf6c435896c2b886141bb951b59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d592467_46ad5dc2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-07T17:33:21Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "c2819b0c95e35bf6c435896c2b886141bb951b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c4c3b01_dd7fc67b",
+        "filename": "test/mjsunit/regress/wasm/regress-377620832.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-07T17:33:21Z",
+      "side": 1,
+      "message": "Something needs to be changed here to make the bots happy.",
+      "revId": "c2819b0c95e35bf6c435896c2b886141bb951b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
