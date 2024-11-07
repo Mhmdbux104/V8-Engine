@@ -16,6 +16,24 @@
       "message": "Note, the test fails with debug single generation on beta. But not sure if that feature is relevant at all on beta...",
       "revId": "53ad46b44bd26f634fdedc182485ceaf8b6c1a2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49370932_f2a28960",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-07T16:14:06Z",
+      "side": 1,
+      "message": "Ah, yes, we skipped the test in single_generation in https://crrev.com/c/5973195 and did not merge that to beta. I guess it does not matter; the code is fine, just the test does not work in that variant.",
+      "parentUuid": "9ba45f0d_1d23e951",
+      "revId": "53ad46b44bd26f634fdedc182485ceaf8b6c1a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
