@@ -50,6 +50,41 @@
       "message": "LGTM, but to double check: I\u0027m seeing some differences between this roll and the upstream diff at https://chromium.googlesource.com/deps/inspector_protocol/+diff/64cc230..8a411ffb163cfea9fe281186daa15e937bc72109 (typo in frontend_channel, changes in tests). are these to be expected?",
       "revId": "ba5b239df130372a4db9a567eff8e3a347d61242",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f844fb34_24bfc7b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2024-11-07T17:05:15Z",
+      "side": 1,
+      "message": "Yes -- the changes in tests are downstream and are required due to upstream API changes.\nThe typo, sadly, is verbatim from the upstream source -- it has been incorrectly fixed downstream (https://chromium-review.googlesource.com/c/v8/v8/+/5978303).\nThanks for spotting, I\u0027ll roll this as is now for simplicity and will fix upstream.",
+      "parentUuid": "7bd08ba5_01dea038",
+      "revId": "ba5b239df130372a4db9a567eff8e3a347d61242",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "351228dd_361d37c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2024-11-07T17:05:15Z",
+      "side": 1,
+      "message": "FYI Erik re typo fix, please see comment within.",
+      "revId": "ba5b239df130372a4db9a567eff8e3a347d61242",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
