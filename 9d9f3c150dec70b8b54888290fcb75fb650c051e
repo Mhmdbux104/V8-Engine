@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "9d9f3c150dec70b8b54888290fcb75fb650c051e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a165dafb_65742b3c",
+        "filename": "src/ast/scopes.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2817,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-07T12:34:30Z",
+      "side": 1,
+      "message": "won\u0027t this still crash if we have false sharing of a unique id?",
+      "range": {
+        "startLine": 2816,
+        "startChar": 14,
+        "endLine": 2817,
+        "endChar": 80
+      },
+      "revId": "9d9f3c150dec70b8b54888290fcb75fb650c051e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
