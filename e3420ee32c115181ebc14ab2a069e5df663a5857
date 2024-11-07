@@ -39,6 +39,30 @@
       },
       "revId": "e3420ee32c115181ebc14ab2a069e5df663a5857",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f260c0fa_44a96cba",
+        "filename": "lib/siso.star",
+        "patchSetId": 4
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-11-07T09:12:49Z",
+      "side": 1,
+      "message": "ok. can change in follow up. I copied these names from chrome.",
+      "parentUuid": "75438dca_1f305b01",
+      "range": {
+        "startLine": 20,
+        "startChar": 4,
+        "endLine": 20,
+        "endChar": 11
+      },
+      "revId": "e3420ee32c115181ebc14ab2a069e5df663a5857",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
