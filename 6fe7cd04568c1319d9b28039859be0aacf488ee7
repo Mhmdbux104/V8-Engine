@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c838b60_c60d07ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-11-07T09:58:00Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "6fe7cd04568c1319d9b28039859be0aacf488ee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "806b0899_90cc0868",
+        "filename": "lib/siso.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-11-07T09:58:00Z",
+      "side": 1,
+      "message": "According to https://source.chromium.org/chromium/infra/infra_superproject/+/main:infra/go/src/infra/build/siso/build/limits.go;l\u003d31 we\u0027d end up with 640 jobs for an 8 core bot.",
+      "range": {
+        "startLine": 23,
+        "startChar": 67,
+        "endLine": 23,
+        "endChar": 69
+      },
+      "revId": "6fe7cd04568c1319d9b28039859be0aacf488ee7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
