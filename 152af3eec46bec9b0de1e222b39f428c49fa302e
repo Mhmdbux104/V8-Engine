@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5df478a_a5cdc035",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-08T12:30:58Z",
+      "side": 1,
+      "message": "PTAL! We track V8::IsSandboxConfiguredSecurely in a UMA diagram and that\u0027s been pretty stable for months (https://uma.googleplex.com/p/chrome/timeline_v2?sid\u003dbd00a5064e5636219d2c9da7d66d92d4 - mostly 99-100% for non-Windows and 95% for Windows). So we should be able to fairly easily figure out how well this change works from the same diagram, and reusing that API makes sense to me and is convenient.",
+      "revId": "152af3eec46bec9b0de1e222b39f428c49fa302e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
