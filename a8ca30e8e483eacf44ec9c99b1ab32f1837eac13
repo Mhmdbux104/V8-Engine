@@ -69,6 +69,24 @@
       "parentUuid": "84b1850f_cd53e15c",
       "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6adf5040_4e2ce0f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-11-08T09:49:44Z",
+      "side": 1,
+      "message": "It depends on what toolchain is used. When compiling mksnapshot on an x64 host we set the snapshot toolchain in v8/gni/snapshot_toolchain.gni. E.g. for riscv64 it should be clang_x64_v8_riscv64 with v8_current_cpu \u003d \"riscv64\" using the simulator, see: https://source.chromium.org/chromium/chromium/src/+/main:build/toolchain/linux/BUILD.gn;l\u003d171",
+      "parentUuid": "9a41bc72_2adf9ef0",
+      "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
