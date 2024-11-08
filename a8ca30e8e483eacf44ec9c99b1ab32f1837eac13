@@ -16,6 +16,23 @@
       "message": "Or Leszek since Jakob is out tomorrow.",
       "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d82d4a46_55585ccd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2024-11-08T00:42:13Z",
+      "side": 1,
+      "message": "I had add ZBB/ZBA/ZBS in assembler::SimulatorFeatures. \nAnd __riscv_zbb is a define in riscv-gcc toolchain. \nSo i think we don\u0027t add these defines in v8.",
+      "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
