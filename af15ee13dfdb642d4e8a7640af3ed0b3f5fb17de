@@ -247,6 +247,30 @@
       },
       "revId": "af15ee13dfdb642d4e8a7640af3ed0b3f5fb17de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b35b455_b36b8195",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 370,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2024-11-08T15:06:36Z",
+      "side": 1,
+      "message": "Thanks a lot Stephen, I decided to move changes around allocating of one default isolate group into this CL(https://chromium-review.googlesource.com/c/v8/v8/+/6002816) because anyway I had a patch for introducing one default isolate group so we don\u0027t need to care here about calling ctor manually.",
+      "parentUuid": "e4939d6b_d1acccdf",
+      "range": {
+        "startLine": 370,
+        "startChar": 6,
+        "endLine": 370,
+        "endChar": 29
+      },
+      "revId": "af15ee13dfdb642d4e8a7640af3ed0b3f5fb17de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
