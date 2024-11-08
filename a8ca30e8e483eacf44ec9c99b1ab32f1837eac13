@@ -87,6 +87,24 @@
       "parentUuid": "9a41bc72_2adf9ef0",
       "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "474e21c2_0c49449f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2024-11-08T11:51:18Z",
+      "side": 1,
+      "message": "Hello Michael, it\u0027s known currently one can\u0027t use toolchain (included into v8\u0027s deps) to build for native risc-v target. One has to use custom toolchain to build v8 or whole chromium. This patch is aimed to allow building native targets with support for cpu extensions in BuiltIns",
+      "parentUuid": "6adf5040_4e2ce0f1",
+      "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
