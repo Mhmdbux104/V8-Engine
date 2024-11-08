@@ -201,7 +201,7 @@ void V8::Initialize() {
   CHECK_EQ(kSandboxSize, GetProcessWideSandbox()->size());
 
   IsolateGroup::current()->code_pointer_table()->Initialize();
-  JSDispatchTable::Initialize();
+  IsolateGroup::current()->js_dispatch_table()->Initialize();
 
   // Enable sandbox testing mode if requested.
   //
