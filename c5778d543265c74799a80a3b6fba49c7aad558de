@@ -176,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc52f952_d6839ca9",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-08T11:17:30Z",
+      "side": 1,
+      "message": "Yeah, we should probably update src/bigint/ as well. Eventually :)",
+      "parentUuid": "5bfb1a99_2ab04e26",
+      "range": {
+        "startLine": 435,
+        "startChar": 24,
+        "endLine": 435,
+        "endChar": 26
+      },
+      "revId": "c5778d543265c74799a80a3b6fba49c7aad558de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0116a66d_558d51e5",

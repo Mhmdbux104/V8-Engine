@@ -16,6 +16,46 @@
       "message": "Thanks! PTAL",
       "revId": "3ee196322ebf60041ef49b121673d179cb5d34a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a462f2d_c8fbaf4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-08T11:17:30Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "3ee196322ebf60041ef49b121673d179cb5d34a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f581fb4_6022d3e9",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-08T11:17:30Z",
+      "side": 1,
+      "message": "Fine for now, but please add a `static_assert(BigInt::kMaxLength \u003c kMaxInt)`. Otherwise this is something of a footgun: if we ever want to raise the max BigInt length, and we see all the `uint32_t` around here, we might think that that\u0027s a safe change to make, and this one use of `int32_t` will then be the thing that breaks.",
+      "range": {
+        "startLine": 787,
+        "startChar": 7,
+        "endLine": 787,
+        "endChar": 14
+      },
+      "revId": "3ee196322ebf60041ef49b121673d179cb5d34a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
