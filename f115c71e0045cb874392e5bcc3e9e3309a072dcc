@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6301b000_583b54f5",
+        "filename": "src/heap/read-only-spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-08T16:24:23Z",
+      "side": 0,
+      "message": "These seem completely unused these days...",
+      "range": {
+        "startLine": 287,
+        "startChar": 6,
+        "endLine": 287,
+        "endChar": 29
+      },
+      "revId": "f115c71e0045cb874392e5bcc3e9e3309a072dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

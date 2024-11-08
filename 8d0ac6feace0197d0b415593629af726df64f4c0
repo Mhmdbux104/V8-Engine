@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8474bae7_3c2d9fe8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-08T16:24:23Z",
+      "side": 1,
+      "message": "I think in order to actually make this cleaner we\u0027d need to distinguish between writable RO space and read-only RO space, and keep them as separate types around. I guess this could actually even be beneficial for readability but is a bit of work.",
+      "revId": "8d0ac6feace0197d0b415593629af726df64f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
