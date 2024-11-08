@@ -34,6 +34,24 @@
       "parentUuid": "4b1b387e_c02f31f1",
       "revId": "43365fa2a2425eb4de8709eb62fdf66d7f47c278",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39975904_ffb0c97f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-08T11:54:35Z",
+      "side": 1,
+      "message": "I think we want neither the eager initialization on process startup nor the exit-time destruction. This sounds like a use case for `DEFINE_LAZY_LEAKY_OBJECT_GETTER` (grep for occurrences to see examples), does that work?",
+      "parentUuid": "4b1b387e_c02f31f1",
+      "revId": "43365fa2a2425eb4de8709eb62fdf66d7f47c278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
