@@ -205,6 +205,30 @@
       },
       "revId": "e438281aeb7e20664b976ce973ae1c1dd634c292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6229a2e8_322f6c71",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-08T13:01:00Z",
+      "side": 1,
+      "message": "Landing as is and we can rename in a followup.",
+      "parentUuid": "ff889e68_b938be62",
+      "range": {
+        "startLine": 342,
+        "startChar": 9,
+        "endLine": 342,
+        "endChar": 23
+      },
+      "revId": "e438281aeb7e20664b976ce973ae1c1dd634c292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
