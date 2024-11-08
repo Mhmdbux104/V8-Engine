@@ -157,6 +157,30 @@
       },
       "revId": "e438281aeb7e20664b976ce973ae1c1dd634c292",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6fb3c983_61b72fa9",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-08T11:57:56Z",
+      "side": 1,
+      "message": "This will be very confusing: \"actual\", \"target\", \"current\". There\u0027s no way to know what to use without digging really deep here.\n\n\"Actual\" is not a term we generally use IIRC, so that is already a one-off here.",
+      "parentUuid": "3e62b1a1_f32e2689",
+      "range": {
+        "startLine": 342,
+        "startChar": 9,
+        "endLine": 342,
+        "endChar": 23
+      },
+      "revId": "e438281aeb7e20664b976ce973ae1c1dd634c292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
