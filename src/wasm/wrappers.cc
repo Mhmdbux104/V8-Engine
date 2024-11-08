@@ -341,7 +341,9 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
                                 base::SmallVector<OpIndex, 16> args,
                                 base::SmallVector<OpIndex, 1>& returns) {
     const TSCallDescriptor* descriptor = TSCallDescriptor::Create(
-        compiler::GetWasmCallDescriptor(__ graph_zone(), sig),
+        compiler::GetWasmCallDescriptor(
+            __ graph_zone(), sig,
+            compiler::WasmCallKind::kWasmIndirectFunction),
         compiler::CanThrow::kYes, compiler::LazyDeoptOnThrow::kNo,
         __ graph_zone());
 
@@ -723,8 +725,9 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
              MemoryRepresentation::UintPtr(), compiler::kNoWriteBarrier,
              Isolate::c_entry_fp_offset());
 
-    V<WordPtr> call_target =
+    V<WasmCodePtr> call_target =
         BuildLoadCallTargetFromExportedFunctionData(function_data);
+    // TODO(sroettger): deref code ptr
 
     // Parameters: Address host_data_foreign, Address arguments.
     auto host_sig =
@@ -1279,15 +1282,16 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
     __ Store(base, value, store_kind, rep, compiler::kNoWriteBarrier, offset);
   }
 
-  V<WordPtr> BuildLoadCallTargetFromExportedFunctionData(
+  V<WasmCodePtr> BuildLoadCallTargetFromExportedFunctionData(
       V<WasmFunctionData> function_data) {
-    V<WasmInternalFunction> internal =
-        V<WasmInternalFunction>::Cast(__ LoadProtectedPointerField(
-            function_data, LoadOp::Kind::TaggedBase().Immutable(),
-            WasmFunctionData::kProtectedInternalOffset));
-    return __ Load(internal, LoadOp::Kind::TaggedBase(),
-                   MemoryRepresentation::UintPtr(),
-                   WasmInternalFunction::kCallTargetOffset);
+    UNREACHABLE();
+    // V<WasmInternalFunction> internal =
+    //     V<WasmInternalFunction>::Cast(__ LoadProtectedPointerField(
+    //         function_data, LoadOp::Kind::TaggedBase().Immutable(),
+    //         WasmFunctionData::kProtectedInternalOffset));
+    // return __ Load(internal, LoadOp::Kind::RawUnaligned(),
+    //                MemoryRepresentation::WasmCodePointer(),
+    //                WasmInternalFunction::kCallTargetOffset);
   }
 
   const OpIndex SafeLoad(OpIndex base, int offset, CanonicalValueType type) {
