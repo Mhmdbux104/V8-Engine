@@ -16,6 +16,57 @@
       "message": "Still LGTM, thanks :)",
       "revId": "a47ef377d5dd557b3ea8ad1b5d242eb275c7cfe4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d041229_20982716",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-11-08T18:56:58Z",
+      "side": 1,
+      "message": "Overall LGTM",
+      "revId": "a47ef377d5dd557b3ea8ad1b5d242eb275c7cfe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2c17b6_1a4ca97a",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 1919,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-11-08T18:56:58Z",
+      "side": 1,
+      "message": "Why not `__ Fmov(i.OutputRegister32(), tmp_dst.H());`?",
+      "revId": "a47ef377d5dd557b3ea8ad1b5d242eb275c7cfe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b1abbd2_3a723a7c",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 7777,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-11-08T18:56:58Z",
+      "side": 1,
+      "message": "Is it even possible to have F16C without AVX support?",
+      "revId": "a47ef377d5dd557b3ea8ad1b5d242eb275c7cfe4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
