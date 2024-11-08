@@ -218,6 +218,30 @@
       },
       "revId": "84144d9ee1579a86b2708f87894788c02b24c054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c33ae9a7_0d136e82",
+        "filename": "gni/snapshot_toolchain.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1192621
+      },
+      "writtenOn": "2024-11-08T15:37:02Z",
+      "side": 1,
+      "message": "Sorry for the long radio silence, and thank you for all the precious info. \nI want to provide an update on what I\u0027ve tried so far, and summarize here are my findings.\n\nI\u0027ve switched to the following \n\n```\nelse if (host_os \u003d\u003d \"mac\" \u0026\u0026 host_cpu \u003d\u003d \"arm64\" \u0026\u0026 current_cpu \u003d\u003d \"arm\") {\n    v8_snapshot_toolchain \u003d \"//build/toolchain/${host_os}:clang_arm\"\n  }\n```\n\nand JS code worked fine on Android devices running on Arm64 architecture. This configuration however forced me to modify some build files about `rust_abi_target` and `arm_control_flow_integrity`. Not a big deal, but it will require another Chromium CL.\n\nSo far all the builds from a Mac (Arm64) host were using these parameters to compile Chromium source code --target_os\u003dandroid --target_arch\u003darm64 --target_android_output_format\u003daab .\n\nIdeally, the acid test would be building an Arm32-only AAB from Mac but that seems to be hard to achieve as some resources have the wrong sysroot image hardcoded and point to the wrong Arm64 version. It would require (not entirely sure, not investigated much yet) digging into the sysroot script (https://chromium.googlesource.com/chromium/src/build/+/master/linux/sysroot_scripts/install-sysroot.py), install the right ARM image and make sure all the resource paths point to the right directory.\n \nOn top of that, testing on an Arm32 device would be quite a challenge as the latest Android image based on Arm32-only is Android 9.0 (API 25) and Chromium minimum supported SDK is now 26 (https://source.chromium.org/chromium/chromium/src/+/main:build/config/android/config.gni;l\u003d74?q\u003dbuild%2Fconfig%2Fandroid%2Fconfig.gni).\n\nI\u0027m happy to conduct more tests of course. I\u0027m just trying to not expand the scope too much as the goal of the CL is to offer support for compiling Android (Arm64 only) from MacOS (Arm64) host. I\u0027ve been using the original solution for two months now, and never had an issue with JS code. \nIf the bitness of the host build and the simulator build have to match I suspect this put together a broken snapshot at the beginning. So my question becomes: is that Arm32 snapshot used at all on Arm64 devices?",
+      "parentUuid": "ae97c6f8_3fc1d5e0",
+      "range": {
+        "startLine": 69,
+        "startChar": 14,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "84144d9ee1579a86b2708f87894788c02b24c054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
