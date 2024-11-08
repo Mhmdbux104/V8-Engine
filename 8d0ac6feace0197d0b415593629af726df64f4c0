@@ -16,6 +16,23 @@
       "message": "I think in order to actually make this cleaner we\u0027d need to distinguish between writable RO space and read-only RO space, and keep them as separate types around. I guess this could actually even be beneficial for readability but is a bit of work.",
       "revId": "8d0ac6feace0197d0b415593629af726df64f4c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db43bca6_21041c52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-11-08T19:53:29Z",
+      "side": 1,
+      "message": "LGTM % redness. But that may be fixed with rebase.",
+      "revId": "8d0ac6feace0197d0b415593629af726df64f4c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

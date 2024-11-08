@@ -22,6 +22,30 @@
       },
       "revId": "f115c71e0045cb874392e5bcc3e9e3309a072dcc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e649ed4_96340999",
+        "filename": "src/heap/read-only-spaces.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 287,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-11-08T19:53:29Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "6301b000_583b54f5",
+      "range": {
+        "startLine": 287,
+        "startChar": 6,
+        "endLine": 287,
+        "endChar": 29
+      },
+      "revId": "f115c71e0045cb874392e5bcc3e9e3309a072dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
