@@ -16,6 +16,69 @@
       "message": "Another follow-up change. WDYT? This removes a few casts but also introduces some others. Although in the future we could probably use size_t in some more places to avoid those new casts.",
       "revId": "c95da9b075e5166e63321cbae1c237c712a2c521",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf8d1bc9_65b649fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-08T10:58:37Z",
+      "side": 1,
+      "message": "LGTM. No strong feelings either way.",
+      "revId": "c95da9b075e5166e63321cbae1c237c712a2c521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2903332_3aa4da61",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-08T10:58:37Z",
+      "side": 1,
+      "message": "I don\u0027t mind doing this for consistency, but this code isn\u0027t really in scope for security hardening (as it\u0027s behind a developer-oriented command line flag).",
+      "range": {
+        "startLine": 286,
+        "startChar": 26,
+        "endLine": 286,
+        "endChar": 38
+      },
+      "revId": "c95da9b075e5166e63321cbae1c237c712a2c521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "644ae854_95c677b9",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-08T10:58:37Z",
+      "side": 1,
+      "message": "This class doesn\u0027t really need checked casts (as opposed to plain `static_cast`s) either.",
+      "range": {
+        "startLine": 447,
+        "startChar": 30,
+        "endLine": 447,
+        "endChar": 42
+      },
+      "revId": "c95da9b075e5166e63321cbae1c237c712a2c521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
