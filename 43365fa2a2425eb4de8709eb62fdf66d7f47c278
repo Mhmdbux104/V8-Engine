@@ -16,6 +16,24 @@
       "message": "With respect to the exit-time destructor issue, do you have a suggestion? I\u0027ve used a clang attribute in the patch, but is this okay to begin with?",
       "revId": "43365fa2a2425eb4de8709eb62fdf66d7f47c278",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04835a08_8f149061",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-08T11:33:17Z",
+      "side": 1,
+      "message": "To be honest, I don\u0027t really know.\nBut even with an \"exit time destructor\", what about construction? IIUC we\u0027ll build up this hash_map on every instantiation of a process (e.g. a Chrome renderer) eagerly before being able to do anything?\n\nI think that\u0027s a concern also for some server side use cases of V8. (for things like stateless services)\n\nAs it isn\u0027t used anywhere yet, I really don\u0027t know anything about the usage but could we maybe just live with one of:\n1) A lazily created hash_map inside the ISel on the first SIMD usage for which we need the lookup? Then we\u0027ll need to instantiate it once for every single function that contains SIMD instructions that we try to canonicalize. (Still, this would exclude e.g. everything JavaScript.)\n2) A sorted array using binary search instead. Then this could be `static constexpr` with no startup/destruction issues and it isn\u0027t very clear how the performance would differ vs. a hash_map for these 30 entries.",
+      "parentUuid": "4b1b387e_c02f31f1",
+      "revId": "43365fa2a2425eb4de8709eb62fdf66d7f47c278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
