@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34064617_46fc33e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-08T09:51:13Z",
+      "side": 1,
+      "message": "Another follow-up change. WDYT? This removes a few casts but also introduces some others. Although in the future we could probably use size_t in some more places to avoid those new casts.",
+      "revId": "c95da9b075e5166e63321cbae1c237c712a2c521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
