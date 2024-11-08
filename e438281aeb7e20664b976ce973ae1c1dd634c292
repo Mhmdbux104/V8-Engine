@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f76cb43_9c814a12",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-08T11:56:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb9bf30a_4060fd8d",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 6
+      },
+      "revId": "e438281aeb7e20664b976ce973ae1c1dd634c292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e78edaf3_1cf392be",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3bab3ca_eaf64075",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-08T11:56:37Z",
+      "side": 1,
+      "message": "I think these writes should not be observed as racy by tsan, so we could probably get away with a non-atomic write. We can always add it if tsan is not happy later.",
+      "parentUuid": "e78edaf3_1cf392be",
+      "range": {
+        "startLine": 258,
+        "startChar": 22,
+        "endLine": 258,
+        "endChar": 35
+      },
+      "revId": "e438281aeb7e20664b976ce973ae1c1dd634c292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d408273d_1e0f34c0",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-11-08T11:33:07Z",
       "side": 1,
       "message": "`CurrentCapacitySafe()`?",
+      "range": {
+        "startLine": 342,
+        "startChar": 9,
+        "endLine": 342,
+        "endChar": 23
+      },
+      "revId": "e438281aeb7e20664b976ce973ae1c1dd634c292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e62b1a1_f32e2689",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-08T11:56:37Z",
+      "side": 1,
+      "message": "I intentionally didn\u0027t use that name because it\u0027s not the \"safe\" equivalent of `CurrentCapacity`. The existing `CurrentCapacity` return the max between the target capacity and the actual capacity. For this method I want to always return the actual capacity.",
+      "parentUuid": "d408273d_1e0f34c0",
       "range": {
         "startLine": 342,
         "startChar": 9,
