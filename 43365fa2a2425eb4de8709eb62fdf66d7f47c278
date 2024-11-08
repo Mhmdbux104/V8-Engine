@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b1b387e_c02f31f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-11-08T11:00:33Z",
+      "side": 1,
+      "message": "With respect to the exit-time destructor issue, do you have a suggestion? I\u0027ve used a clang attribute in the patch, but is this okay to begin with?",
+      "revId": "43365fa2a2425eb4de8709eb62fdf66d7f47c278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
