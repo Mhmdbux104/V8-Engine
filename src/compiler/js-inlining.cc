@@ -5,6 +5,7 @@
 #include "src/compiler/js-inlining.h"
 
 #include <optional>
+#include <unordered_set>
 
 #include "src/codegen/optimized-compilation-info.h"
 #include "src/codegen/tick-counter.h"
@@ -809,6 +810,25 @@ Reduction JSInliner::ReduceJSCall(Node* node) {
     // Extract the inlinee start/end nodes.
     start_node = graph()->start();
     end = graph()->end();
+
+    // {
+    //   std::vector<Node*> queue;
+    //   std::unordered_set<Node*> seen;
+    //   int tot = 0;
+    //   queue.push_back(end);
+    //   while (!queue.empty()) {
+    //     Node* curr = queue.back();
+    //     queue.pop_back();
+    //     if (seen.contains(curr)) continue;
+    //     seen.insert(curr);
+    //     tot++;
+    //     for (Node* input : curr->inputs()) {
+    //       queue.push_back(input);
+    //     }
+    //   }
+    //   std::cout << "Subgraph size: " << tot << "\n";
+    //   std::cout << "Graph size 2: " << graph()->NodeCount() << "\n";
+    // }
   }
   StartNode start{start_node};
 
