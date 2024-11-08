@@ -50,6 +50,24 @@
       "message": "Something needs to be changed here to make the bots happy.",
       "revId": "c2819b0c95e35bf6c435896c2b886141bb951b59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afa9a741_1ffe9f45",
+        "filename": "test/mjsunit/regress/wasm/regress-377620832.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-08T13:37:39Z",
+      "side": 1,
+      "message": "Yeah, let\u0027s try without `--nowasm-inlining`, we expect the test to pass in any configuration anyway.",
+      "parentUuid": "6c4c3b01_dd7fc67b",
+      "revId": "c2819b0c95e35bf6c435896c2b886141bb951b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
