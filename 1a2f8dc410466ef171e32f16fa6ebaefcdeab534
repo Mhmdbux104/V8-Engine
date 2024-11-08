@@ -1,6 +1,184 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea38620_d81ffc1b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-08T16:20:25Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "1a2f8dc410466ef171e32f16fa6ebaefcdeab534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a9aec92_0e292115",
+        "filename": "src/compiler/turboshaft/string-escape-analysis-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-08T16:20:25Z",
+      "side": 1,
+      "message": "nit: `inputs`, no?",
+      "range": {
+        "startLine": 30,
+        "startChar": 24,
+        "endLine": 30,
+        "endChar": 28
+      },
+      "revId": "1a2f8dc410466ef171e32f16fa6ebaefcdeab534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc08936e_63038f3c",
+        "filename": "src/compiler/turboshaft/string-escape-analysis-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-08T16:20:25Z",
+      "side": 1,
+      "message": "Why do we add this here, because it could be escaping. What am I missing?\n\nI guess the idea is to collect all StringConcats here and then later remove the ones that are escaping? Maybe add a comment, otherwise reading those four lines here is very misleading.",
+      "range": {
+        "startLine": 35,
+        "startChar": 8,
+        "endLine": 35,
+        "endChar": 68
+      },
+      "revId": "1a2f8dc410466ef171e32f16fa6ebaefcdeab534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e888d19_538ea71f",
+        "filename": "src/compiler/turboshaft/string-escape-analysis-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-08T16:20:25Z",
+      "side": 1,
+      "message": "nit: typo?",
+      "range": {
+        "startLine": 39,
+        "startChar": 22,
+        "endLine": 39,
+        "endChar": 24
+      },
+      "revId": "1a2f8dc410466ef171e32f16fa6ebaefcdeab534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee7c7eda_d710054a",
+        "filename": "src/compiler/turboshaft/string-escape-analysis-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-08T16:20:25Z",
+      "side": 1,
+      "message": "Why do we do this? It looks like we never actually use `non_escaping_string_concats_`.",
+      "range": {
+        "startLine": 82,
+        "startChar": 2,
+        "endLine": 83,
+        "endChar": 72
+      },
+      "revId": "1a2f8dc410466ef171e32f16fa6ebaefcdeab534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc201249_3365828b",
+        "filename": "src/compiler/turboshaft/string-escape-analysis-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-08T16:20:25Z",
+      "side": 1,
+      "message": "I\u0027m surprised that the analysis is that useful already. Do you plan to extend it?",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 15
+      },
+      "revId": "1a2f8dc410466ef171e32f16fa6ebaefcdeab534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7485069_00105731",
+        "filename": "src/compiler/turboshaft/string-escape-analysis-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-08T16:20:25Z",
+      "side": 1,
+      "message": "It\u0027s unfortunate that the length is a `Smi` sometimes and a `Word32` in other places. Do you think it makes sense to store the length inside `StringConcatOp` as a `Word32` right away?",
+      "range": {
+        "startLine": 148,
+        "startChar": 42,
+        "endLine": 148,
+        "endChar": 57
+      },
+      "revId": "1a2f8dc410466ef171e32f16fa6ebaefcdeab534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df2f014c_be01d5e0",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2025,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-08T16:20:25Z",
+      "side": 1,
+      "message": "Could it make sense to allocate a flat string with the concatenation result instead for string of reasonably small lengths?",
+      "range": {
+        "startLine": 2025,
+        "startChar": 12,
+        "endLine": 2025,
+        "endChar": 66
+      },
+      "revId": "1a2f8dc410466ef171e32f16fa6ebaefcdeab534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e63f01f_b640d855",
