@@ -90,6 +90,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c80ced22_5e27badb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-11-08T13:30:22Z",
+      "side": 1,
+      "message": "May I suggest that we enable the FP16 instructions in the builtins if the host compiler supports it by default? It should be just a case of adding the following to `CpuFeaturesFromCompiler()`:\n\n    #if defined(__ARM_FEATURE_FP16_SCALAR_ARITHMETIC)\n      features |\u003d 1u \u003c\u003c FP16;\n    #endif\n\nOtherwise, unless I\u0027m missing something, the FP16 fast path won\u0027t be used at all and won\u0027t be tested with this CL. AFAICT, MacOS\u0027s default clang defines this macro when compiling for Apple Silicon, so I believe it would be enabled on that platform (I didn\u0027t try though!).\n\n\u003e  Plus, I think it\u0027s reasonable for non-Chrome embedders, like Node, to do full CPU probing at mksnapshot time.\n\nI\u0027m not sure I understand. Embedders should never rely on runtime CPU probing to decide what instructions can go in builtins, as the produced binary may run on machines that do not have those features. So `mksnapshot` should stick to the baseline set of features that the C++ compiler already uses, hence why I would suggest to look at the `__ARM_FEATURE_*` defines. Is this what you meant?\n\nFinally, all that being said, the FP16 instructions seems beneficial enough that it would be worth adding a runtime check in builtins when a static check isn\u0027t possible. This way we could use the fast path on Android phones that support FP16. It\u0027s probably not trivial to do that though, let us know if we can help!",
+      "parentUuid": "396e8599_808c8878",
+      "revId": "3667969afe520f6d554a37a85d5c3a71bc604550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c364b1db_52b71640",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 5
@@ -154,6 +172,24 @@
       "side": 1,
       "message": "Done",
       "parentUuid": "1fccf390_e27471d8",
+      "revId": "3667969afe520f6d554a37a85d5c3a71bc604550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5319ba8_c24ff6ad",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1919,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-11-08T13:30:22Z",
+      "side": 1,
+      "message": "That\u0027s right :-)",
+      "parentUuid": "9d928426_a431ab53",
       "revId": "3667969afe520f6d554a37a85d5c3a71bc604550",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
