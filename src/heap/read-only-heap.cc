@@ -77,9 +77,8 @@ void ReadOnlyHeap::SetUp(Isolate* isolate,
       // This path should only be taken in mksnapshot, should only be run once
       // before tearing down the Isolate that holds this ReadOnlyArtifacts and
       // is not thread-safe.
-      ReadOnlyArtifacts* artifacts = group->read_only_artifacts();
-      CHECK(!artifacts);
-      artifacts = group->InitializeReadOnlyArtifacts();
+      CHECK(!group->read_only_artifacts());
+      ReadOnlyArtifacts* artifacts = group->InitializeReadOnlyArtifacts();
       ro_heap = CreateInitialHeapForBootstrapping(isolate, artifacts);
 
       // Ensure the first read-only page ends up first in the cage.
