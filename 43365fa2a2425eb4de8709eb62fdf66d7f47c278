@@ -52,6 +52,24 @@
       "parentUuid": "4b1b387e_c02f31f1",
       "revId": "43365fa2a2425eb4de8709eb62fdf66d7f47c278",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c148f3d_cbe38fee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-08T13:18:02Z",
+      "side": 1,
+      "message": "An additional thought: if we don\u0027t expect the number of recognized cases to grow much, ~30 cases might still be few enough that linear search is faster than anything fancier (such as binary search or hashing). A microbenchmark could decide that :)",
+      "parentUuid": "39975904_ffb0c97f",
+      "revId": "43365fa2a2425eb4de8709eb62fdf66d7f47c278",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
