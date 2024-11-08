@@ -16,6 +16,40 @@
       "message": "Clemens, PTAL",
       "revId": "8aac3b0b56ad653ca44c3d1a7d4cf7a7e64fb2f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e42ca96b_42a14a71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-08T12:10:08Z",
+      "side": 1,
+      "message": "Interesting! How did you find this? And does it make a binary size difference in the end?",
+      "revId": "8aac3b0b56ad653ca44c3d1a7d4cf7a7e64fb2f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3958153_49a4fd3a",
+        "filename": "src/wasm/wasm-opcodes-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-08T12:10:08Z",
+      "side": 1,
+      "message": "Why about this array? Can we declare it `inline` as well?",
+      "revId": "8aac3b0b56ad653ca44c3d1a7d4cf7a7e64fb2f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
