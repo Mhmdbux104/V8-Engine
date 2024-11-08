@@ -16,6 +16,75 @@
       "message": "ptal. Patchset 7 was neutral on benchmarks (last 2 pinpoints jobs).",
       "revId": "413d2e825e687d740899209c911aa61d2e2a43a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28e87d1f_6141b106",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5279,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-08T10:40:41Z",
+      "side": 1,
+      "message": "nit: `{}`",
+      "range": {
+        "startLine": 5279,
+        "startChar": 19,
+        "endLine": 5279,
+        "endChar": 20
+      },
+      "revId": "413d2e825e687d740899209c911aa61d2e2a43a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "446e72df_c4842cb8",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5283,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-08T10:40:41Z",
+      "side": 1,
+      "message": "not need for else",
+      "range": {
+        "startLine": 5283,
+        "startChar": 3,
+        "endLine": 5283,
+        "endChar": 6
+      },
+      "revId": "413d2e825e687d740899209c911aa61d2e2a43a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3803780_ca0cf251",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-08T10:40:41Z",
+      "side": 1,
+      "message": "`current_capacity_` is a value not a ptr.",
+      "range": {
+        "startLine": 156,
+        "startChar": 8,
+        "endLine": 156,
+        "endChar": 19
+      },
+      "revId": "413d2e825e687d740899209c911aa61d2e2a43a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
