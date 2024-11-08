@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd67e9a1_806a3d12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-08T13:24:53Z",
+      "side": 1,
+      "message": "In the previous CL I wanted to avoid the name `CurrentCapacitySafe` because I was under the impression that the existing method was called `CurrentCapacity`. I realized that was wrong and I was confusing the names in `SemiSpace` with the names in `SemiSpaceNewSpace`. Given that, I\u0027m fine with renaming to `CurrentCapacitySafe`.",
+      "revId": "1988c88ff3fbf0086e5469acfaf982b9af05a37c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
