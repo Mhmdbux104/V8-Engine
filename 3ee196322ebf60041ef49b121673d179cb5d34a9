@@ -56,6 +56,30 @@
       },
       "revId": "3ee196322ebf60041ef49b121673d179cb5d34a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38826b7b_272d08d0",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 787,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-08T12:27:18Z",
+      "side": 1,
+      "message": "Ah yes, great!",
+      "parentUuid": "7f581fb4_6022d3e9",
+      "range": {
+        "startLine": 787,
+        "startChar": 7,
+        "endLine": 787,
+        "endChar": 14
+      },
+      "revId": "3ee196322ebf60041ef49b121673d179cb5d34a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
