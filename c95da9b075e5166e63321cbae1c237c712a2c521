@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "149a0764_8ba9df64",
+        "filename": "src/diagnostics/perf-jit.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-08T12:41:47Z",
+      "side": 1,
+      "message": "that\u0027s fair, I guess it also doesn\u0027t really matter if we truncate here, so changed it to a static_cast now.",
+      "parentUuid": "c2903332_3aa4da61",
+      "range": {
+        "startLine": 286,
+        "startChar": 26,
+        "endLine": 286,
+        "endChar": 38
+      },
+      "revId": "c95da9b075e5166e63321cbae1c237c712a2c521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "644ae854_95c677b9",
         "filename": "src/logging/log.cc",
         "patchSetId": 3
@@ -71,6 +95,30 @@
       "writtenOn": "2024-11-08T10:58:37Z",
       "side": 1,
       "message": "This class doesn\u0027t really need checked casts (as opposed to plain `static_cast`s) either.",
+      "range": {
+        "startLine": 447,
+        "startChar": 30,
+        "endLine": 447,
+        "endChar": 42
+      },
+      "revId": "c95da9b075e5166e63321cbae1c237c712a2c521",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81277ebe_2d2244ac",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 447,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-08T12:41:47Z",
+      "side": 1,
+      "message": "Fair!",
+      "parentUuid": "644ae854_95c677b9",
       "range": {
         "startLine": 447,
         "startChar": 30,

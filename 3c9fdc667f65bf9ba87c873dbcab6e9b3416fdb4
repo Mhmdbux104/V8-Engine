@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37b49a2a_40cea93a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-08T12:41:47Z",
+      "side": 1,
+      "message": "Thanks! +Michael for remaining files (in src/profiler and src/snapshot)",
+      "revId": "3c9fdc667f65bf9ba87c873dbcab6e9b3416fdb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
