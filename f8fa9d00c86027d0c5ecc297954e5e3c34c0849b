@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "141abdc7_0914bf1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-11-08T19:02:20Z",
+      "side": 1,
+      "message": "@syg@chromium.org PTAL, Thanks!",
+      "revId": "f8fa9d00c86027d0c5ecc297954e5e3c34c0849b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
