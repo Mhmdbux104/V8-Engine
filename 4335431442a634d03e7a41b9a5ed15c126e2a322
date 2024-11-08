@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0120c2b7_c42f37db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-08T13:31:56Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "4335431442a634d03e7a41b9a5ed15c126e2a322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b83aeafe_ac72cf31",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-11-08T13:28:02Z",
       "side": 1,
       "message": "I assume that this won\u0027t work on any Android 64-bit because ART lives in this address space. Are you okay with the histogram severely going down, or do you want to split off the metrics for this part?",
+      "range": {
+        "startLine": 220,
+        "startChar": 8,
+        "endLine": 220,
+        "endChar": 11
+      },
+      "revId": "4335431442a634d03e7a41b9a5ed15c126e2a322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd10b2f8_be2aebe7",
+        "filename": "include/v8-initialization.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 220,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-08T13:31:56Z",
+      "side": 1,
+      "message": "Thanks! Yeah I think I\u0027m ok with that as I guess it reflects the reality. Once we have solved the issue there, we can change this again.",
+      "parentUuid": "b83aeafe_ac72cf31",
       "range": {
         "startLine": 220,
         "startChar": 8,
