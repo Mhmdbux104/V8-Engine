@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0442df34_64136c49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-08T10:49:34Z",
+      "side": 1,
+      "message": "lgtm % css bot\n\nUnfortuantely, I cannot see anything better right now.",
+      "revId": "de1a0347fb9e1bf84c7482faddfba0abb6157d93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
