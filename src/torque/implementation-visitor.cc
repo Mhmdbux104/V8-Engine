@@ -3901,7 +3901,8 @@ void ImplementationVisitor::GenerateVisitorLists(
 
     header << "#define TORQUE_INSTANCE_TYPE_TO_BODY_DESCRIPTOR_LIST(V)\\\n";
     for (const ClassType* type : TypeOracle::GetClasses()) {
-      if (type->ShouldGenerateBodyDescriptor() && type->OwnInstanceType()) {
+      if (type->ShouldGenerateBodyDescriptor() && type->OwnInstanceType() &&
+          !type->HasNoPointerSlotsExceptMap()) {
         std::string type_name =
             CapifyStringWithUnderscores(type->name()) + "_TYPE";
         header << "V(" << type_name << "," << type->name() << ")\\\n";
@@ -3909,11 +3910,13 @@ void ImplementationVisitor::GenerateVisitorLists(
     }
     header << "\n";
 
-    header << "#define TORQUE_DATA_ONLY_VISITOR_ID_LIST(V)\\\n";
+    header << "#define TORQUE_INSTANCE_TYPE_TO_DATA_ONLY_VISITOR_LIST(V)\\\n";
     for (const ClassType* type : TypeOracle::GetClasses()) {
       if (type->ShouldGenerateBodyDescriptor() &&
           type->HasNoPointerSlotsExceptMap()) {
-        header << "V(" << type->name() << ")\\\n";
+        std::string type_name =
+            CapifyStringWithUnderscores(type->name()) + "_TYPE";
+        header << "V(" << type_name << "," << type->name() << ")\\\n";
       }
     }
     header << "\n";

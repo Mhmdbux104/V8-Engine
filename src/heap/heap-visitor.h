@@ -138,6 +138,7 @@ class MaybeObjectSize final {
   V(Cell)                                                 \
   V(CodeWrapper)                                          \
   V(DataHandler)                                          \
+  V(DataOnlyGeneric)                                      \
   V(DescriptorArray)                                      \
   V(EmbedderDataArray)                                    \
   V(ExternalString)                                       \
@@ -270,6 +271,9 @@ class HeapVisitor : public ObjectVisitorWithCageBases {
                                MaybeObjectSize maybe_object_size);
   V8_INLINE size_t VisitFreeSpace(Tagged<Map> map, Tagged<FreeSpace> object,
                                   MaybeObjectSize maybe_object_size);
+  V8_INLINE size_t VisitDataOnlyGeneric(Tagged<Map> map,
+                                        Tagged<HeapObject> object,
+                                        MaybeObjectSize maybe_object_size);
 
   template <typename T, typename TBodyDescriptor = typename T::BodyDescriptor>
   V8_INLINE size_t VisitJSObjectSubclass(Tagged<Map> map, Tagged<T> object,
