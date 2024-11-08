@@ -112,9 +112,7 @@ enum InstanceType : uint16_t;
   V(WeakCell)                        \
   SIMPLE_HEAP_OBJECT_LIST1(V)
 
-#define TORQUE_VISITOR_ID_LIST(V)     \
-  TORQUE_DATA_ONLY_VISITOR_ID_LIST(V) \
-  TORQUE_POINTER_VISITOR_ID_LIST(V)
+#define TORQUE_VISITOR_ID_LIST(V) TORQUE_POINTER_VISITOR_ID_LIST(V)
 
 #define TRUSTED_VISITOR_ID_LIST(V) CONCRETE_TRUSTED_OBJECT_TYPE_LIST1(V)
 
@@ -125,12 +123,19 @@ enum InstanceType : uint16_t;
 enum VisitorId {
 #define VISITOR_ID_ENUM_DECL(id) kVisit##id,
   // clang-format off
+
+  // Generic visitor id for data-only visitors. Use this version when there's no
+  // overloads required to minimize the number of visitor ids.
+  //
+  // It is assumed that for these types the map is read-only.
+  kVisitDataOnlyGeneric,
   DATA_ONLY_VISITOR_ID_LIST(VISITOR_ID_ENUM_DECL)
-  TORQUE_DATA_ONLY_VISITOR_ID_LIST(VISITOR_ID_ENUM_DECL)
   kDataOnlyVisitorIdCount,
+
   POINTER_VISITOR_ID_LIST(VISITOR_ID_ENUM_DECL)
   TORQUE_POINTER_VISITOR_ID_LIST(VISITOR_ID_ENUM_DECL)
   TRUSTED_VISITOR_ID_LIST(VISITOR_ID_ENUM_DECL)
+
   kVisitorIdCount
 // clang-format on
 #undef VISITOR_ID_ENUM_DECL

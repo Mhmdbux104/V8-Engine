@@ -126,6 +126,8 @@ size_t HeapVisitor<ConcreteVisitor>::Visit(Tagged<Map> map,
 
   ConcreteVisitor* visitor = static_cast<ConcreteVisitor*>(this);
   switch (map->visitor_id()) {
+    case kVisitDataOnlyGeneric:
+      return visitor->VisitDataOnlyGeneric(map, object, maybe_object_size);
 #define CASE(TypeName)                                                        \
   case kVisit##TypeName:                                                      \
     /* If this DCHECK fails, it means that the object type wasn't added       \
@@ -304,6 +306,18 @@ size_t HeapVisitor<ConcreteVisitor>::VisitStruct(
   visitor->template VisitMapPointerIfNeeded<VisitorId::kVisitStruct>(object);
   StructBodyDescriptor::IterateBody(map, object, size, visitor);
   return size;
+}
+
+template <typename ConcreteVisitor>
+size_t HeapVisitor<ConcreteVisitor>::VisitDataOnlyGeneric(
+    Tagged<Map> map, Tagged<HeapObject> object,
+    MaybeObjectSize maybe_object_size) {
+  static_cast<ConcreteVisitor*>(this)
+      ->template VisitMapPointerIfNeeded<VisitorId::kVisitDataOnlyGeneric>(
+          object);
+  return ConcreteVisitor::UsePrecomputedObjectSize()
+             ? maybe_object_size.AssumeSize()
+             : static_cast<size_t>(object->SizeFromMap(map));
 }
 
 template <typename ConcreteVisitor>

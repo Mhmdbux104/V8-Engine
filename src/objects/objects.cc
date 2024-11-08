@@ -1971,6 +1971,7 @@ int HeapObject::SizeFromMap(Tagged<Map> map) const {
     return UncheckedCast<TypeName>(*this)->AllocatedSize(); \
   }
   TORQUE_INSTANCE_TYPE_TO_BODY_DESCRIPTOR_LIST(MAKE_TORQUE_SIZE_FOR)
+  TORQUE_INSTANCE_TYPE_TO_DATA_ONLY_VISITOR_LIST(MAKE_TORQUE_SIZE_FOR)
 #undef MAKE_TORQUE_SIZE_FOR
 
   if (instance_type == INSTRUCTION_STREAM_TYPE) {

@@ -463,6 +463,12 @@ VisitorId Map::GetVisitorId(Tagged<Map> map) {
       return kVisitWasmTypeInfo;
 #endif  // V8_ENABLE_WEBASSEMBLY
 
+#define MAKE_TQ_DATA_ONLY_CASE(TYPE_UPPER_CASE, TypeCamelCase) \
+  case TYPE_UPPER_CASE:                                        \
+    return kVisitDataOnlyGeneric;
+      TORQUE_INSTANCE_TYPE_TO_DATA_ONLY_VISITOR_LIST(MAKE_TQ_DATA_ONLY_CASE)
+#undef MAKE_TQ_DATA_ONLY_CASE
+
 #define MAKE_TQ_CASE(TYPE, Name) \
   case TYPE:                     \
     return kVisit##Name;
