@@ -194,6 +194,30 @@
       },
       "revId": "84144d9ee1579a86b2708f87894788c02b24c054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "faa4c788_28db5a7b",
+        "filename": "gni/snapshot_toolchain.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-08T14:50:25Z",
+      "side": 1,
+      "message": "I recently had to do a bit of a dive into cross compilation for an unrelated issue, the analysis may be helpful here to preempt issues: https://docs.google.com/document/d/1ISmjr6kZU5rgeQyJ2s-Icc8AJhh6enf_ZE8hdUSc-ns/edit?tab\u003dt.0#heading\u003dh.kfz243plrcpc",
+      "parentUuid": "ae97c6f8_3fc1d5e0",
+      "range": {
+        "startLine": 69,
+        "startChar": 14,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "84144d9ee1579a86b2708f87894788c02b24c054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
