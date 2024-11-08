@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26ff4682_4e8da862",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-08T11:33:07Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e438281aeb7e20664b976ce973ae1c1dd634c292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb9bf30a_4060fd8d",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 156,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-08T11:33:07Z",
+      "side": 1,
+      "message": "Same here: Do we expect concurrent calls?",
+      "range": {
+        "startLine": 156,
+        "startChar": 2,
+        "endLine": 156,
+        "endChar": 6
+      },
+      "revId": "e438281aeb7e20664b976ce973ae1c1dd634c292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e78edaf3_1cf392be",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-08T11:33:07Z",
+      "side": 1,
+      "message": "Are there any concurrent calls expected here? We use the concurrent versions only when we expect concurrency to avoid disabling TSAN completely",
+      "range": {
+        "startLine": 258,
+        "startChar": 22,
+        "endLine": 258,
+        "endChar": 35
+      },
+      "revId": "e438281aeb7e20664b976ce973ae1c1dd634c292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d408273d_1e0f34c0",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 342,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-08T11:33:07Z",
+      "side": 1,
+      "message": "`CurrentCapacitySafe()`?",
+      "range": {
+        "startLine": 342,
+        "startChar": 9,
+        "endLine": 342,
+        "endChar": 23
+      },
+      "revId": "e438281aeb7e20664b976ce973ae1c1dd634c292",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
