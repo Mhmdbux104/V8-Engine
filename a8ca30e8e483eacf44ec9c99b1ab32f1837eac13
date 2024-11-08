@@ -51,6 +51,24 @@
       "parentUuid": "d82d4a46_55585ccd",
       "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a41bc72_2adf9ef0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2024-11-08T09:05:21Z",
+      "side": 1,
+      "message": "The defines you mentioned - __riscv_zbb is only available if target platform is risc-v. however the mksnapshot is compiled (mostly) for x86_64 and these defines are never there.\nwhat you have suggested will enable all rv-extensions and not just those needed for target system, so causing sigill later.\n\nThe best case would be to determine zba/zbb/zbs/rvv status from current march/mcpu ( if not using simulator), but it\u0027s not trivial",
+      "parentUuid": "84b1850f_cd53e15c",
+      "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
