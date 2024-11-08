@@ -105,6 +105,24 @@
       "parentUuid": "6adf5040_4e2ce0f1",
       "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5e6c0c4_36ea377c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2024-11-08T14:35:37Z",
+      "side": 1,
+      "message": "Hello Lu Yahan, Michael:\n\nI\u0027ve tried the suggested patch, please see the detail below.\n```\n$ git branch\n* main\n\n$ git log --oneline | head -5\nb8f3bd08a77 Update V8 DEPS (trusted)\nd5831270a56 [sandbox][leaptiering] Sandbox-proof tier-up\n1fd8ff8c22c [json] Use unsigned length values in json serializer\n091a343af90 Reland \"[leaptiering] Leap-tier-up\"\n986612dd4b0 Update V8 DEPS (trusted)\n\n$ for i in riscv64 ; do ( for j in release ; do (echo \"--- ${i} ${j} ---\" ; gm ${i}.${j}  2\u003e\u00261 | tee ${i}.${j}.log ) done ) done\n--- riscv64 release ---\nDone. Made 568 targets from 144 files in 221ms\n# mkdir -p out/riscv64.release\n# echo \u003e out/riscv64.release/args.gn \u003c\u003c EOF\nis_component_build \u003d false\nis_debug \u003d false\ntarget_cpu \u003d \"x64\"\nv8_target_cpu \u003d \"riscv64\"\nv8_enable_backtrace \u003d true\nv8_enable_disassembler \u003d true\nv8_enable_object_print \u003d true\nv8_enable_verify_heap \u003d true\ndcheck_always_on \u003d false\nEOF\n# gn gen out/riscv64.release\n# autoninja -C out/riscv64.release d8\nninja: Entering directory `out/riscv64.release\u0027\n[2201/2201] LINK ./d8\nDone! - V8 compilation finished successfully.\n\n$ cat 32.js \nvar i \u003d 0;\nvar accum \u003d 0;\nfor (i \u003d 0; i \u003c 100000; i++) accum +\u003d Math.clz32(i);\nconsole.log(\"Res \u003d \" + accum);\n\n$ out/riscv64.release/d8 --print-builtin-code --print-code-comments --print-builtin-code-filter\u003d\"MathClz32\" 32.js | grep clz\n\n$ git checkout -b clz-patch\n\n$ git diff\ndiff --git a/src/codegen/riscv/assembler-riscv.cc b/src/codegen/riscv/assembler-riscv.cc\nindex 79950f3bd56..f30ae83f439 100644\n--- a/src/codegen/riscv/assembler-riscv.cc\n+++ b/src/codegen/riscv/assembler-riscv.cc\n@@ -101,7 +101,7 @@ void CpuFeatures::ProbeImpl(bool cross_compile) {\n \n #ifdef USE_SIMULATOR\n   supported_ |\u003d SimulatorFeatures();\n-#else\n+#endif  // USE_SIMULATOR\n   base::CPU cpu;\n   if (cpu.has_fpu()) supported_ |\u003d 1u \u003c\u003c FPU;\n   if (cpu.has_rvv()) supported_ |\u003d 1u \u003c\u003c RISCV_SIMD;\n@@ -117,7 +117,6 @@ void CpuFeatures::ProbeImpl(bool cross_compile) {\n     UNIMPLEMENTED();\n   }\n #endif  // V8_COMPRESS_POINTERS\n-#endif  // USE_SIMULATOR\n   // Set a static value on whether SIMD is supported.\n   // This variable is only used for certain archs to query SupportWasmSimd128()\n   // at runtime in builtins using an extern ref. Other callers should use\n\n$ rm -rf out/riscv64.release\n\n$ for i in riscv64 ; do ( for j in release ; do (echo \"--- ${i} ${j} ---\" ; gm ${i}.${j}  2\u003e\u00261 | tee ${i}.${j}.log ) done ) done\n--- riscv64 release ---\nDone. Made 568 targets from 144 files in 193ms\n# mkdir -p out/riscv64.release\n# echo \u003e out/riscv64.release/args.gn \u003c\u003c EOF\nis_component_build \u003d false\nis_debug \u003d false\ntarget_cpu \u003d \"x64\"\nv8_target_cpu \u003d \"riscv64\"\nv8_enable_backtrace \u003d true\nv8_enable_disassembler \u003d true\nv8_enable_object_print \u003d true\nv8_enable_verify_heap \u003d true\ndcheck_always_on \u003d false\nEOF\n# gn gen out/riscv64.release\n# autoninja -C out/riscv64.release d8\nninja: Entering directory `out/riscv64.release\u0027\n[2201/2201] LINK ./d8\nDone! - V8 compilation finished successfully.\n\n$ out/riscv64.release/d8 --print-builtin-code --print-code-comments --print-builtin-code-filter\u003d\"MathClz32\" 32.js | grep clz\n```\nAs you can see, no `clz` instruction is generated during the execution of 32.js test.\n\nHowever, with my initial patch the `clz` instruction is generated for 32.js test in both cases: (a) simulator build (e.g. made with above commands) and (b) \"native\" build intended for execution on real riscv64 hardware like VisionFive board.\n\nAs Vladimir already mentioned above, the only intention of the patch is to build \"native\" `d8` with Zba/Zbb/Zbs extensions support in d8 `Builtins`, by specifying the appropriate options explicitly in `args.gn`.\n\nPerhaps I am missing something, could you please elaborate?",
+      "parentUuid": "474e21c2_0c49449f",
+      "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
