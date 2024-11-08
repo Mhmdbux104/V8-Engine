@@ -242,6 +242,30 @@
       },
       "revId": "84144d9ee1579a86b2708f87894788c02b24c054",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19fb374b_fc63c4b8",
+        "filename": "gni/snapshot_toolchain.gni",
+        "patchSetId": 1
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1192621
+      },
+      "writtenOn": "2024-11-08T15:41:02Z",
+      "side": 1,
+      "message": "@leszeks@chromium.org Somehow I\u0027ve missed the notification with your latest message. The link is very useful (and nicely complex) I\u0027ll make sure to have a good look at it. Thank you very much!",
+      "parentUuid": "c33ae9a7_0d136e82",
+      "range": {
+        "startLine": 69,
+        "startChar": 14,
+        "endLine": 69,
+        "endChar": 31
+      },
+      "revId": "84144d9ee1579a86b2708f87894788c02b24c054",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
