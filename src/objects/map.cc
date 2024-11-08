@@ -147,7 +147,7 @@ VisitorId Map::GetVisitorId(Tagged<Map> map) {
       return kVisitFeedbackCell;
 
     case FEEDBACK_METADATA_TYPE:
-      return kVisitFeedbackMetadata;
+      return kVisitDataOnlyGeneric;
 
     case ODDBALL_TYPE:
       return kVisitOddball;
@@ -232,7 +232,7 @@ VisitorId Map::GetVisitorId(Tagged<Map> map) {
       return kVisitPreparseData;
 
     case COVERAGE_INFO_TYPE:
-      return kVisitCoverageInfo;
+      return kVisitDataOnlyGeneric;
 
     // Objects that may have embedder fields but otherwise are just a regular
     // JSObject.
@@ -353,13 +353,13 @@ VisitorId Map::GetVisitorId(Tagged<Map> map) {
       return kVisitJSSynchronizationPrimitive;
 
     case HEAP_NUMBER_TYPE:
-      return kVisitHeapNumber;
+      return kVisitDataOnlyGeneric;
 
     case FOREIGN_TYPE:
       return kVisitForeign;
 
     case BIGINT_TYPE:
-      return kVisitBigInt;
+      return kVisitDataOnlyGeneric;
 
     case ALLOCATION_SITE_TYPE:
       return kVisitAllocationSite;
@@ -446,7 +446,7 @@ VisitorId Map::GetVisitorId(Tagged<Map> map) {
     case WASM_MEMORY_OBJECT_TYPE:
       return kVisitWasmMemoryObject;
     case WASM_NULL_TYPE:
-      return kVisitWasmNull;
+      return kVisitDataOnlyGeneric;
     case WASM_RESUME_DATA_TYPE:
       return kVisitWasmResumeData;
     case WASM_STRUCT_TYPE:

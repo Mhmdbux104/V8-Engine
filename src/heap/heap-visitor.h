@@ -46,24 +46,20 @@ class MaybeObjectSize final {
 #define TYPED_VISITOR_ID_LIST(V)     \
   V(AccessorInfo)                    \
   V(AllocationSite)                  \
-  V(BigInt)                          \
   V(BytecodeWrapper)                 \
   V(CallSiteInfo)                    \
   V(Cell)                            \
   V(CodeWrapper)                     \
   V(ConsString)                      \
   V(ContextSidePropertyCell)         \
-  V(CoverageInfo)                    \
   V(DataHandler)                     \
   V(DebugInfo)                       \
   V(EmbedderDataArray)               \
   V(EphemeronHashTable)              \
   V(ExternalString)                  \
   V(FeedbackCell)                    \
-  V(FeedbackMetadata)                \
   V(Foreign)                         \
   V(FunctionTemplateInfo)            \
-  V(HeapNumber)                      \
   V(Hole)                            \
   V(Map)                             \
   V(NativeContext)                   \
@@ -92,7 +88,6 @@ class MaybeObjectSize final {
   IF_WASM(V, WasmArray)              \
   IF_WASM(V, WasmContinuationObject) \
   IF_WASM(V, WasmFuncRef)            \
-  IF_WASM(V, WasmNull)               \
   IF_WASM(V, WasmResumeData)         \
   IF_WASM(V, WasmStruct)             \
   IF_WASM(V, WasmSuspenderObject)    \
@@ -132,7 +127,6 @@ class MaybeObjectSize final {
   CONCRETE_TRUSTED_OBJECT_TYPE_LIST1(V)                   \
   V(AccessorInfo)                                         \
   V(AllocationSite)                                       \
-  V(BigInt)                                               \
   V(BytecodeWrapper)                                      \
   V(ByteArray)                                            \
   V(Cell)                                                 \
@@ -143,14 +137,12 @@ class MaybeObjectSize final {
   V(EmbedderDataArray)                                    \
   V(ExternalString)                                       \
   V(FeedbackCell)                                         \
-  V(FeedbackMetadata)                                     \
   V(FeedbackVector)                                       \
   V(Filler)                                               \
   V(FixedArray)                                           \
   V(FixedDoubleArray)                                     \
   V(FunctionTemplateInfo)                                 \
   V(FreeSpace)                                            \
-  V(HeapNumber)                                           \
   V(PreparseData)                                         \
   V(PropertyArray)                                        \
   V(PropertyCell)                                         \

@@ -30,15 +30,13 @@ class WasmTypeInfo;
 
 enum InstanceType : uint16_t;
 
-#define DATA_ONLY_VISITOR_ID_LIST(V) \
-  V(BigInt)                          \
-  V(CoverageInfo)                    \
-  V(FeedbackMetadata)                \
-  V(Filler)                          \
-  V(HeapNumber)                      \
-  V(SeqOneByteString)                \
-  V(SeqTwoByteString)                \
-  IF_WASM(V, WasmNull)
+// Visitor ids in this list are data only but maintain their distinct id to
+// allow overriding behavior in the visitors. Ideally instance types would just
+// map to kVisitDataOnlyGeneric.
+#define NON_GENERIC_DATA_ONLY_VISITOR_ID_LIST(V) \
+  V(Filler)                                      \
+  V(SeqOneByteString)                            \
+  V(SeqTwoByteString)
 
 #define POINTER_VISITOR_ID_LIST(V)   \
   V(AccessorInfo)                    \
@@ -129,7 +127,7 @@ enum VisitorId {
   //
   // It is assumed that for these types the map is read-only.
   kVisitDataOnlyGeneric,
-  DATA_ONLY_VISITOR_ID_LIST(VISITOR_ID_ENUM_DECL)
+  NON_GENERIC_DATA_ONLY_VISITOR_ID_LIST(VISITOR_ID_ENUM_DECL)
   kDataOnlyVisitorIdCount,
 
   POINTER_VISITOR_ID_LIST(VISITOR_ID_ENUM_DECL)
