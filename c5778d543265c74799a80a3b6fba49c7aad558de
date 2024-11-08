@@ -105,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "80b8de0c_4b7c0441",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-08T10:17:13Z",
+      "side": 1,
+      "message": "Right, see below.",
+      "parentUuid": "d7222ba4_301c56bc",
+      "range": {
+        "startLine": 148,
+        "startChar": 24,
+        "endLine": 148,
+        "endChar": 32
+      },
+      "revId": "c5778d543265c74799a80a3b6fba49c7aad558de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5620eb46_637be814",
@@ -118,6 +142,30 @@
       "writtenOn": "2024-10-29T16:44:48Z",
       "side": 1,
       "message": "...and this assignment performs an implicit `int` -\u003e `uint32_t` conversion. Perhaps it\u0027s not urgent to fix that; I\u0027m just pointing out that this CL only moves the boundary where the implicit conversions happen, without actually avoiding them.",
+      "range": {
+        "startLine": 435,
+        "startChar": 24,
+        "endLine": 435,
+        "endChar": 26
+      },
+      "revId": "c5778d543265c74799a80a3b6fba49c7aad558de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bfb1a99_2ab04e26",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 435,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-08T10:17:13Z",
+      "side": 1,
+      "message": "Right, I guess we\u0027d eventually want to do the same thing also in src/bigint and use uint32_t instead of int there? If you agree that that would make sense, then I think we should go ahead with this change as it\u0027s a step in that direction. FWIW I don\u0027t think any of this is urgent. The uint32_t -\u003e int conversion should I guess mostly just work (at least it doesn\u0027t make things worse). I think only int -\u003e size_t conversions are bad (because they can, for a negative int, end up with a huge size_t).",
+      "parentUuid": "5620eb46_637be814",
       "range": {
         "startLine": 435,
         "startChar": 24,
@@ -151,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "00b0609d_7ca945ed",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 443,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-08T10:17:13Z",
+      "side": 1,
+      "message": "Right yeah I think that\u0027s correct. We don\u0027t care about that here since the result buffer is also inside the sandbox. These issues only matter if we\u0027re reading things from inside the sandbox but writing things outside the sandbox.",
+      "parentUuid": "0116a66d_558d51e5",
+      "range": {
+        "startLine": 443,
+        "startChar": 27,
+        "endLine": 443,
+        "endChar": 38
+      },
+      "revId": "c5778d543265c74799a80a3b6fba49c7aad558de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7f426df5_fa4f8878",
@@ -164,6 +236,30 @@
       "writtenOn": "2024-10-29T16:44:48Z",
       "side": 1,
       "message": "This and the `int`s on lines 761, 767, 784 should probably also be updated for consistency.",
+      "range": {
+        "startLine": 759,
+        "startChar": 8,
+        "endLine": 759,
+        "endChar": 11
+      },
+      "revId": "c5778d543265c74799a80a3b6fba49c7aad558de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22876b2_f58c1a60",
+        "filename": "src/objects/bigint.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 759,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-08T10:17:13Z",
+      "side": 1,
+      "message": "Done! Although the one in 784 needs to be signed (I made it a int32_t now) so the math works out in the loop. Otherwise the construct would get a bit more complicated (e.g. an `if` and a `do-while` loop or something like that).",
+      "parentUuid": "7f426df5_fa4f8878",
       "range": {
         "startLine": 759,
         "startChar": 8,
