@@ -176,6 +176,41 @@
       "message": "Hi Team,\nI have reviewed the recent changes and noticed that the CPU extensions for generating zba/zbb/zbs instructions are being ignored. To resolve this, please ensure that the following options are correctly specified:\nriscv_use_zba\nriscv_use_zbb\nriscv_use_zbs\nThese options should be included in the build configuration to enable the generation of the required instructions. If there are any further issues or questions, please let me know\nYuri Gaevsky much blessings you’re doing a job,Gracias",
       "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "173d2f35_2765c7fd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587452
+      },
+      "writtenOn": "2024-11-10T10:36:11Z",
+      "side": 1,
+      "message": "Michael Achenbach Thanks for the confirmation Promise to stick here the next time you can show up there might have be a little break of  response before but now Its fixed",
+      "parentUuid": "6ec1d6a2_f5633353",
+      "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "634882d1_f8caa247",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1587452
+      },
+      "writtenOn": "2024-11-10T10:36:11Z",
+      "side": 1,
+      "message": "You guys are doing very massively on the this very job appreciate",
+      "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
