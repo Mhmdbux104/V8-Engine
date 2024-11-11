@@ -16,6 +16,23 @@
       "message": "@Matthias, could you do the overall review?\n@Manos, just FYI regarding shared everything + call_ref inlining.",
       "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee53dc00_a0d984e9",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2875,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-11T17:28:29Z",
+      "side": 1,
+      "message": "We can\u0027t just reuse the `FrameState` from the last target check, since it\u0027s definition doesn\u0027t dominate the use here. Alternatively, we could pull it up, but then we would have to rely on DCE/liveness analysis to get rid of it if we end up not using deopts at all.\n\nAlso right now, the \"target check\" deopt uses the signature of the inlinee in the `FrameState`, not the signature from the `call_indirect` instruction, see `TODO(mliedtke)` above. If they are equivalent (also in the presence of subtyping), we could simplify this, but I wasn\u0027t sure.",
+      "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
