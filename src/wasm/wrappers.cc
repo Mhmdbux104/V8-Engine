@@ -341,7 +341,9 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
                                 base::SmallVector<OpIndex, 16> args,
                                 base::SmallVector<OpIndex, 1>& returns) {
     const TSCallDescriptor* descriptor = TSCallDescriptor::Create(
-        compiler::GetWasmCallDescriptor(__ graph_zone(), sig),
+        compiler::GetWasmCallDescriptor(
+            __ graph_zone(), sig,
+            compiler::WasmCallKind::kWasmIndirectFunction),
         compiler::CanThrow::kYes, compiler::LazyDeoptOnThrow::kNo,
         __ graph_zone());
 
@@ -1285,9 +1287,18 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
         V<WasmInternalFunction>::Cast(__ LoadProtectedPointerField(
             function_data, LoadOp::Kind::TaggedBase().Immutable(),
             WasmFunctionData::kProtectedInternalOffset));
-    return __ Load(internal, LoadOp::Kind::TaggedBase(),
-                   MemoryRepresentation::UintPtr(),
-                   WasmInternalFunction::kCallTargetOffset);
+    V<WasmCodePtr> code_pointer =
+        __ Load(internal, LoadOp::Kind::TaggedBase(),
+                MemoryRepresentation::WasmCodePointer(),
+                WasmInternalFunction::kCallTargetOffset);
+#ifdef V8_ENABLE_WASM_CODE_POINTER_TABLE_BOOL
+    return __ Load(
+        __ ExternalConstant(ExternalReference::wasm_code_pointer_table()),
+        __ BitcastWord32ToWord64(code_pointer), LoadOp::Kind::RawAligned(),
+        MemoryRepresentation::UintPtr(), 0, 3);
+#else
+    return code_pointer;
+#endif
   }
 
   const OpIndex SafeLoad(OpIndex base, int offset, CanonicalValueType type) {
