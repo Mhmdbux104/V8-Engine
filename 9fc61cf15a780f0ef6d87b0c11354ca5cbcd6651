@@ -103,6 +103,46 @@
       "message": "Hi Camillo,\n\nWondering if you could take a look at this change?  If you are still busy this week, would you mind if I added someone to help with the code review load?\n\nVery much appreciate your time.\n\nThank you!\nBo",
       "revId": "9fc61cf15a780f0ef6d87b0c11354ca5cbcd6651",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "865d2960_aa57c9d3",
+        "filename": "test/unittests/diagnostics/etw-control-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-11-11T22:24:29Z",
+      "side": 1,
+      "message": "I think we do have an ASSERT_TRUE:\n\n```suggestion\n  ASSERT_TRUE((is_etw_enabled);\n```",
+      "revId": "9fc61cf15a780f0ef6d87b0c11354ca5cbcd6651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0f820f8_e2e4778e",
+        "filename": "test/unittests/diagnostics/etw-control-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-11-11T22:24:29Z",
+      "side": 1,
+      "message": "ASSERT_FALSE",
+      "range": {
+        "startLine": 103,
+        "startChar": 12,
+        "endLine": 103,
+        "endChar": 26
+      },
+      "revId": "9fc61cf15a780f0ef6d87b0c11354ca5cbcd6651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
