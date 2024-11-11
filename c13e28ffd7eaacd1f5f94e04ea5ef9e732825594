@@ -16,6 +16,23 @@
       "message": "LGTM, thanks!",
       "revId": "c13e28ffd7eaacd1f5f94e04ea5ef9e732825594",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e14d0144_ec4b45c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-11T10:34:15Z",
+      "side": 1,
+      "message": "Ah, this needs a second +1.\nClemens, you\u0027ve also dealt with error throwing on the JS API recently.",
+      "revId": "c13e28ffd7eaacd1f5f94e04ea5ef9e732825594",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
