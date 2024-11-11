@@ -124,6 +124,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76714cc8_b66f8513",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-11T23:39:05Z",
+      "side": 1,
+      "message": "Resolving so I can submit this CL. That rule is annoying...",
+      "parentUuid": "a4b91aba_f2b35cb4",
+      "revId": "3667969afe520f6d554a37a85d5c3a71bc604550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c364b1db_52b71640",
