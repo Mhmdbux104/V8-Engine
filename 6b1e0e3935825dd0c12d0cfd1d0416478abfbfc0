@@ -105,6 +105,24 @@
       "parentUuid": "cd664f65_f827c147",
       "revId": "6b1e0e3935825dd0c12d0cfd1d0416478abfbfc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e571377e_27cf6760",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3596,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-11T15:09:36Z",
+      "side": 1,
+      "message": "Right, sign-extending the 32-bit value will produce a huge unsigned value, for which we then return false. But that still produces correct code.",
+      "parentUuid": "3d5aea32_9443c4d9",
+      "revId": "6b1e0e3935825dd0c12d0cfd1d0416478abfbfc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f74a763_b3a0a81f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-11T15:09:36Z",
+      "side": 1,
+      "message": "LGTM with one nit.",
+      "revId": "5a457c3bb057ea7095e663a0e3876f1588fdeca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "598d6d1b_ada78e02",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3602,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-11T15:09:36Z",
+      "side": 1,
+      "message": "nit: One of the two conversions in each arm can be an implicit type conversion because it supports the full value range:\n\n        memory-\u003eis_memory64()\n            ? static_cast\u003cuintptr_t\u003e(intptr_t{index_slot.i32_const()})\n            : uintptr_t{static_cast\u003cuint32_t\u003e(index_slot.i32_const())};",
+      "range": {
+        "startLine": 3598,
+        "startChar": 0,
+        "endLine": 3602,
+        "endChar": 67
+      },
+      "revId": "5a457c3bb057ea7095e663a0e3876f1588fdeca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
