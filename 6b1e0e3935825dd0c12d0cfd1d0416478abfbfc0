@@ -87,6 +87,24 @@
       "parentUuid": "cd664f65_f827c147",
       "revId": "6b1e0e3935825dd0c12d0cfd1d0416478abfbfc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d5aea32_9443c4d9",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3596,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-11T14:58:53Z",
+      "side": 1,
+      "message": "I\u0027ve fixed it now. The test case however doesn\u0027t fail without the newest patch set, it only returns `false` for \"StaticallyInBounds\" even though it is statically in bounds for a huge memory.\nI can\u0027t come up with a scenario where there\u0027d be wrong behavior in the resulting code when sign-extending for 32 bit memories here.",
+      "parentUuid": "cd664f65_f827c147",
+      "revId": "6b1e0e3935825dd0c12d0cfd1d0416478abfbfc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
