@@ -3131,7 +3131,7 @@ MaglevGraphBuilder::TrySpecializeStorScriptContextSlot(ValueNode* context,
     }
     broker()->dependencies()->DependOnScriptContextSlotProperty(
         context_ref, index, property, broker());
-    return std::make_pair(BuildCheckValue(value, *constant), nullptr);
+    return std::make_pair(ReduceResult::Done(), nullptr);
   }
 
   if (!v8_flags.script_context_mutable_heap_number) {
