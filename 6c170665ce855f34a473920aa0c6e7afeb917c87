@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "6c170665ce855f34a473920aa0c6e7afeb917c87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d5f3ada_6c9afa0c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3154,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-11T14:48:38Z",
+      "side": 1,
+      "message": "Don\u0027t you need to check that `value` is a Smi/HeapNumber?",
+      "revId": "6c170665ce855f34a473920aa0c6e7afeb917c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
