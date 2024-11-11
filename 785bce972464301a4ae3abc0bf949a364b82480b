@@ -56,6 +56,24 @@
       "message": "Also visible with `--trace-deopt --trace-wasm-inlining`, the part starting from here looks like this:\n(Most relevant is the third-last line providing the reason why we don\u0027t deopt any more.)\n```\n[bailout (kind: deopt-eager, reason: wrong call target, type: Wasm): begin. deoptimizing main, function index 3, bytecode offset 105, deopt exit 0, FP to SP delta 32, pc 0x0b4ad2b8d1ca]\n[function 3: call #0 inlineable (polymorphic 2)]\n[function 3: expanding topmost caller... budget\u003dmin(60, 7000), size 12-\u003e12 queueing callees]\n[function 3: in function 3, considering call #0, case #0, to function 1 (count\u003d1, size\u003d7, score\u003d-19)... budget\u003dmin(60, 7000), size 12-\u003e19 decided to inline! queueing callees]\n[function 3: in function 3, considering call #0, case #1, to function 2 (count\u003d1, size\u003d7, score\u003d-19)... budget\u003dmin(60, 7000), size 12-\u003e19 decided to inline! queueing callees]\n[function 3: Speculatively inlining call_ref #0, case #0, to function 1]\n[function 3: Not emitting deopt slow-path for call_ref #0 as feedback contains non-inlineable targets]\n[function 3: Speculatively inlining call_ref #0, case #1, to function 2]\n[function 3: emitted 117 nodes]\n```",
       "revId": "785bce972464301a4ae3abc0bf949a364b82480b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0657a53a_db72046c",
+        "filename": "test/mjsunit/wasm/deopt/deopt-multi-instance-different-callee.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-11T18:30:07Z",
+      "side": 1,
+      "message": "It might be important to note here that we still emit the fast paths which I think is a very nice design. (This was implemented in https://crrev.com/c/5656912, though back then it was tested with imported functions, not with cross-instance calls that are more intricate.)",
+      "parentUuid": "2f7bf7fa_0e2f5b3f",
+      "revId": "785bce972464301a4ae3abc0bf949a364b82480b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
