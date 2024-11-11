@@ -108,6 +108,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a4b91aba_f2b35cb4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-11T23:37:48Z",
+      "side": 1,
+      "message": "\u003e May I suggest that we enable the FP16 instructions in the builtins if the host compiler supports it by default?\n\nI agree with this suggestion but it\u0027s a product decision. Someone needs to look at the # of users that this change may exclude. I know that we don\u0027t do this compiler flags thing for x64 because e.g. 1% of x64 Chrome users still don\u0027t have SSE4.\n\nCould you file a separate issue to get FP16 codegen enabled at snapshot time?\n\n\u003e I\u0027m not sure I understand. \n\nI wasn\u0027t clear. What I meant was, if you\u0027re compiling Node for a specific fleet of server machines yourself, it seems reasonable to generate CPU-specific snapshots.\n\n\u003e Finally, all that being said, the FP16 instructions seems beneficial enough that it would be worth adding a runtime check in builtins when a static check isn\u0027t possible. \n\nIn general it\u0027d be nice to ship to different copies of builtins depending on what instructions are available, and choose at snapshot deserialization time. I understand some Intel folks are looking at it, but nothing is done yet. Is that what you had in mind?",
+      "parentUuid": "c80ced22_5e27badb",
+      "revId": "3667969afe520f6d554a37a85d5c3a71bc604550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c364b1db_52b71640",
         "filename": "src/codegen/x64/macro-assembler-x64.cc",
         "patchSetId": 5
