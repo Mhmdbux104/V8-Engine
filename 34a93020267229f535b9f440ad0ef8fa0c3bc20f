@@ -16,6 +16,29 @@
       "message": "Thanks for the review!",
       "revId": "34a93020267229f535b9f440ad0ef8fa0c3bc20f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7f69702_c5fd5b77",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3600,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-11T15:24:39Z",
+      "side": 1,
+      "message": "follow-up nit: there\u0027s a double pair of parentheses around this expression :/",
+      "range": {
+        "startLine": 3600,
+        "startChar": 45,
+        "endLine": 3600,
+        "endChar": 71
+      },
+      "revId": "34a93020267229f535b9f440ad0ef8fa0c3bc20f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
