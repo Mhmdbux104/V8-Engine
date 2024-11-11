@@ -347,6 +347,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e422f4d5_92ec5057",
+        "filename": "src/deoptimizer/translated-state.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2025,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-11T11:30:43Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "17498ea5_15e8a242",
+      "range": {
+        "startLine": 2025,
+        "startChar": 12,
+        "endLine": 2025,
+        "endChar": 66
+      },
+      "revId": "1a2f8dc410466ef171e32f16fa6ebaefcdeab534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e63f01f_b640d855",
@@ -360,6 +384,30 @@
       "writtenOn": "2024-11-07T15:56:50Z",
       "side": 1,
       "message": "TODO: flip to false before landing.",
+      "range": {
+        "startLine": 1430,
+        "startChar": 54,
+        "endLine": 1430,
+        "endChar": 58
+      },
+      "revId": "1a2f8dc410466ef171e32f16fa6ebaefcdeab534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51785588_e692e2c1",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1430,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-11T11:30:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e63f01f_b640d855",
       "range": {
         "startLine": 1430,
         "startChar": 54,
