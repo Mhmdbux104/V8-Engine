@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f7c4857_3849f160",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-11T17:23:22Z",
+      "side": 1,
+      "message": "@Matthias, could you do the overall review?\n@Manos, just FYI regarding shared everything + call_ref inlining.",
+      "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
