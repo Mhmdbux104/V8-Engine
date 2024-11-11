@@ -211,6 +211,23 @@
       "message": "You guys are doing very massively on the this very job appreciate",
       "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21db2d90_b6364d16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2024-11-11T01:51:47Z",
+      "side": 1,
+      "message": "Try this:\nuyahan@plct-c7:~/v8/v8/out/riscv64.release$ git diff\ndiff --git a/src/codegen/riscv/assembler-riscv.cc b/src/codegen/riscv/assembler-riscv.cc\nindex 79950f3bd56..5050d8386c6 100644\n--- a/src/codegen/riscv/assembler-riscv.cc\n+++ b/src/codegen/riscv/assembler-riscv.cc\n@@ -95,13 +95,13 @@ bool CpuFeatures::SupportsWasmSimd128() { return IsSupported(RISCV_SIMD); }\n \n void CpuFeatures::ProbeImpl(bool cross_compile) {\n   supported_ |\u003d CpuFeaturesImpliedByCompiler();\n+#ifdef USE_SIMULATOR\n+  supported_ |\u003d SimulatorFeatures();\n+#endif\n   // Only use statically determined features for cross compile (snapshot).\n   if (cross_compile) return;\n   // Probe for additional features at runtime.\n-\n-#ifdef USE_SIMULATOR\n-  supported_ |\u003d SimulatorFeatures();\n-#else\n+#ifndef USE_SIMULATOR\n   base::CPU cpu;\n   if (cpu.has_fpu()) supported_ |\u003d 1u \u003c\u003c FPU;\n   if (cpu.has_rvv()) supported_ |\u003d 1u \u003c\u003c RISCV_SIMD;\nluyahan@plct-c7:~/v8/v8/out/riscv64.release$ ./mksnapshot --turbo_instruction_scheduling --target_os\u003dlinux --target_arch\u003dx64 --embedded_src gen/embedded.S --target_is_simulator --embedded_variant Default --random-seed 314159265 --startup_blob snapshot_blob.bin --native-code-counters    --print-builtin-code-filter\u003dMathClz32   --print-builtin-code   --code-comments\nkind \u003d BUILTIN\nname \u003d MathClz32\ncompiler \u003d turbofan\naddress \u003d 0x2070b96bc1\n\nInstructions (size \u003d 308)\n                  [ Frame: MANUAL\n                  -- B0 start (construct frame) --\n0xe2c81a4f80     0  fd810113       addi      sp, sp, -40\n0xe2c81a4f84     4  02113023       sd        ra, 32(sp)\n0xe2c81a4f88     8  00813c23       sd        fp, 24(sp)\n0xe2c81a4f8c     c  01713823       sd        s7, 16(sp)\n0xe2c81a4f90    10  00b13423       sd        a1, 8(sp)\n0xe2c81a4f94    14  00a13023       sd        a0, 0(sp)\n0xe2c81a4f98    18  01810413       addi      fp, sp, 24\n0xe2c81a4f9c    1c  ff810113       addi      sp, sp, -8\n0xe2c81a4fa0    20  f20b3603       ld        a2, -224(s6)\n0xe2c81a4fa4    24  00263633       sltu      a2, a2, sp\n0xe2c81a4fa8    28  0c060263       beq       a2, zero_reg, 196 -\u003e 0xe2c81a506c  (MathClz32)\n                  -- B3 start --\n0xe2c81a4fac    2c  01843503       ld        a0, 24(fp)\n0xe2c81a4fb0    30  0005061b       sext.w    a2, a0\n0xe2c81a4fb4    34  00167613       andi      a2, a2, 0x1\n0xe2c81a4fb8    38  0006161b       slliw     a2, a2, 0\n0xe2c81a4fbc    3c  0c061a63       bne       a2, zero_reg, 212 -\u003e 0xe2c81a5090  (MathClz32)\n                  -- B9 start --\n0xe2c81a4fc0    40  0005061b       sext.w    a2, a0\n0xe2c81a4fc4    44  00167613       andi      a2, a2, 0x1\n0xe2c81a4fc8    48  0006161b       slliw     a2, a2, 0\n0xe2c81a4fcc    4c  04061263       bne       a2, zero_reg, 68 -\u003e 0xe2c81a5010  (MathClz32)\n                  -- B10 start (deconstruct frame) --\n0xe2c81a4fd0    50  42055613       srai      a2, a0, 32\n0xe2c81a4fd4    54  0006061b       sext.w    a2, a2\n0xe2c81a4fd8    58  6006161b       clzw      a2, a2\n0xe2c81a4fdc    5c  02061613       slli      a2, a2, 32\n0xe2c81a4fe0    60  00060513       mv        a0, a2\n0xe2c81a4fe4    64  fe843283       ld        t0, -24(fp)",
+      "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
