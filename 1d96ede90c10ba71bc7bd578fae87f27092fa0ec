@@ -20,6 +20,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fa8c0b30_798a90ce",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-11T18:22:54Z",
+      "side": 1,
+      "message": "See my comment on the test below, we might actually need to track this.",
+      "range": {
+        "startLine": 756,
+        "startChar": 2,
+        "endLine": 757,
+        "endChar": 69
+      },
+      "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22ed12ed_4fe12e5f",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2824,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-11T18:22:54Z",
+      "side": 1,
+      "message": "Yes, it\u0027s only used for `return_count` and `parameter_count` both of which are guaranteed to be equal between the `call_indirect` immediate and the actual call target\u0027s signature when the implicit cast succeeds.\n\nFeel free to simplify this in a separate CL.",
+      "range": {
+        "startLine": 2824,
+        "startChar": 12,
+        "endLine": 2824,
+        "endChar": 63
+      },
+      "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee53dc00_a0d984e9",
         "filename": "src/wasm/turboshaft-graph-interface.cc",
         "patchSetId": 1
@@ -31,6 +77,23 @@
       "writtenOn": "2024-11-11T17:28:29Z",
       "side": 1,
       "message": "We can\u0027t just reuse the `FrameState` from the last target check, since it\u0027s definition doesn\u0027t dominate the use here. Alternatively, we could pull it up, but then we would have to rely on DCE/liveness analysis to get rid of it if we end up not using deopts at all.\n\nAlso right now, the \"target check\" deopt uses the signature of the inlinee in the `FrameState`, not the signature from the `call_indirect` instruction, see `TODO(mliedtke)` above. If they are equivalent (also in the presence of subtyping), we could simplify this, but I wasn\u0027t sure.",
+      "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "373542e8_d67572de",
+        "filename": "test/mjsunit/wasm/inlining-multi-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-11T18:22:54Z",
+      "side": 1,
+      "message": "We need one more test case in a separate file to verify that we don\u0027t introduce a de-opt loop (I think it\u0027s likely that we do that right now):\n(Feel free to add better assertions for the expected results.)\n\n```\n// Flags: --wasm-deopt\nlet {instance1, instance2} \u003d setup();\nconst fct1 \u003d instance1.exports.call_indirect;\nconst fct2 \u003d instance2.exports.call_indirect;\nfct1();\n%WasmTierUpFunction(fct1);\nif (%IsWasmTieringPredictable()) {\n  assertTrue(%IsTurboFanFunction(fct));\n}\n// Cross-instance call triggers deopt.\nfct2();\nif (%IsWasmTieringPredictable()) {\n  assertFalse(%IsTurboFanFunction(fct));\n}\n// Re-optimizing after deopting due to non-inlineable target, we may not deopt again.\n%WasmTierUpFunction(fct2);\nfct1();\nfct2();\nif (%IsWasmTieringPredictable()) {\n  assertTrue(%IsTurboFanFunction(fct));\n}\n```\n\nI think the `call_ref` test cases for this aren\u0027t ideal either, so I\u0027ll extend them in a separate CL.\nEdit: https://crrev.com/c/6011091",
       "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
