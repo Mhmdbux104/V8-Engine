@@ -16,6 +16,24 @@
       "message": "I\u0027ll try to use a small memory size and choose a matching larger negative value, so that it needs less memory and hopefully also works on 32 bit platforms.",
       "revId": "4ae350c6c58d93bba653811a23a503f54efb66da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8cbb082_bbd0e17c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-11T14:01:01Z",
+      "side": 1,
+      "message": "... That won\u0027t work I guess, we need to define a huge memory to trigger the bug.\nI\u0027ll exclude that test case for 32 bit platforms.",
+      "parentUuid": "36fc2557_6a91b3e0",
+      "revId": "4ae350c6c58d93bba653811a23a503f54efb66da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
