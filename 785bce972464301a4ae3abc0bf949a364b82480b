@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4b3b73b7_8212c753",
+        "filename": "test/mjsunit/wasm/deopt/deopt-multi-instance-different-callee.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-11T18:26:37Z",
+      "side": 1,
+      "message": "Performing any test that uses the instance data should\u0027ve always been an integral part of our test suite for speculative inlining and deoptimizations but I somehow missed this, probably because I thought \"well, we don\u0027t inline these calls anyways\".",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 10
+      },
+      "revId": "785bce972464301a4ae3abc0bf949a364b82480b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2f7bf7fa_0e2f5b3f",
         "filename": "test/mjsunit/wasm/deopt/deopt-multi-instance-different-callee.js",
         "patchSetId": 3
