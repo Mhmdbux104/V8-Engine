@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7ae8153_cdd79d77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-11T13:31:56Z",
+      "side": 1,
+      "message": "@clemensb@chromium.org: PTAL,\n@evih@chromium.org: FYI, I found this when trying to add table64 to the deopt fuzzer for https://crrev.com/c/6011007 and running the fuzzer locally, but it has nothing to do with my changes / table64.",
+      "revId": "6b1e0e3935825dd0c12d0cfd1d0416478abfbfc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "befa9d9a_5ea2ae08",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3596,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-11T13:31:56Z",
+      "side": 1,
+      "message": "@clemensb@chromium.org: Given that there was an extra comment to zero-extend, any idea why we\u0027d want to zero-extend in other cases (for memory32? Right now we might make `StaticallyInBounds` return false if the offset is 2 and the index is -1?)\n\nI could change this to `zero-extend` for memory32 to implement wrap-around (I guess, that\u0027s how memory operations should behave in wasm?) and sign-extend for memory64 if that\u0027s what we\u0027d want?",
+      "revId": "6b1e0e3935825dd0c12d0cfd1d0416478abfbfc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
