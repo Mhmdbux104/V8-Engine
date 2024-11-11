@@ -39,6 +39,30 @@
       },
       "revId": "5a457c3bb057ea7095e663a0e3876f1588fdeca8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4842cc7_9d7dd82c",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3602,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-11T15:18:56Z",
+      "side": 1,
+      "message": "Done, not sure if I care about the slightly more precise semantics of it but it saves 2 lines and improves readability. 😊",
+      "parentUuid": "598d6d1b_ada78e02",
+      "range": {
+        "startLine": 3598,
+        "startChar": 0,
+        "endLine": 3602,
+        "endChar": 67
+      },
+      "revId": "5a457c3bb057ea7095e663a0e3876f1588fdeca8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
