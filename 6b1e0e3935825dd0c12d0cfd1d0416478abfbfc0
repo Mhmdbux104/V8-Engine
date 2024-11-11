@@ -33,6 +33,24 @@
       "message": "@clemensb@chromium.org: Given that there was an extra comment to zero-extend, any idea why we\u0027d want to zero-extend in other cases (for memory32? Right now we might make `StaticallyInBounds` return false if the offset is 2 and the index is -1?)\n\nI could change this to `zero-extend` for memory32 to implement wrap-around (I guess, that\u0027s how memory operations should behave in wasm?) and sign-extend for memory64 if that\u0027s what we\u0027d want?",
       "revId": "6b1e0e3935825dd0c12d0cfd1d0416478abfbfc0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d751a6ae_7bf01d69",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3596,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-11T13:57:45Z",
+      "side": 1,
+      "message": "Yes, indeed zero-extending for mem32 is correct. Note that memory indexes are interpreted as unsigned values for both memory32 and memory64.\nThe problem here is that we store 64-bit constants which are within *signed* int32 range as a `i32_const` on the stack. The actual value that was pushed though is the *sign-extended* 64-bit value. This is just an artifact of how we store constants.\n\nSo for 64-bit constants we need to *sign-extend* the 32-bit value to get back the actual 64-value. For 32-bit constants this is not the case though, so there zero-extension is the right thing.",
+      "parentUuid": "befa9d9a_5ea2ae08",
+      "revId": "6b1e0e3935825dd0c12d0cfd1d0416478abfbfc0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
