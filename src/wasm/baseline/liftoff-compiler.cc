@@ -3592,8 +3592,8 @@ class LiftoffCompiler {
                                uintptr_t* offset) {
     if (!index_slot.is_const()) return false;
 
-    // Potentially zero extend index (which is a 32-bit constant).
-    const uintptr_t index = static_cast<uint32_t>(index_slot.i32_const());
+    // Potentially sign-extend index (which is a 32 or 64-bit constant).
+    const uintptr_t index = static_cast<intptr_t>(index_slot.i32_const());
     const uintptr_t effective_offset = index + *offset;
 
     if (effective_offset < index  // overflow
