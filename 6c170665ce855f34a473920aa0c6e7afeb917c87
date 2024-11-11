@@ -33,6 +33,24 @@
       "message": "Don\u0027t you need to check that `value` is a Smi/HeapNumber?",
       "revId": "6c170665ce855f34a473920aa0c6e7afeb917c87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5115d9ef_737f28a7",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3154,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-11-11T18:47:31Z",
+      "side": 1,
+      "message": "Not exactly... We always call GetFloat64 with the input node of StoreDoubleField. \nThis ensures that the value is a number, triggering a deoptimization if it’s not.\n\nOn further inspection, we could call BuildCheckNumber here instead. \nThe main difference is that the conversion would then occur with \"Unsafe\" nodes, since we would record that value is a number.\nHowever, this approach feels cleaner.\n\nThe goal was to avoid redundant number checks, but it seems that this is already \nhandled appropriately.",
+      "parentUuid": "3d5f3ada_6c9afa0c",
+      "revId": "6c170665ce855f34a473920aa0c6e7afeb917c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
