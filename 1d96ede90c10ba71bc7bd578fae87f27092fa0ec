@@ -183,6 +183,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b10f7b0e_c862f024",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2875,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-12T14:00:50Z",
+      "side": 1,
+      "message": "Awesome, thanks. Moved the `FrameState` creation to before the feedback cases then, and reused it in the two different deopts (due to wrong instance and due to wrong target.)",
+      "parentUuid": "f88fe92c_7f5afb19",
+      "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "373542e8_d67572de",
@@ -250,6 +268,24 @@
       "side": 1,
       "message": "Trying to clarify it 😊:\n1) My CL is extending the coverage for call_ref to guarantee that we don\u0027t have a bug there and we always use the correct trusted instance data and also don\u0027t deopt any more after having a non-inlineable call target that we detect correctly.\n2) I want to have a similar test case for call_indirect (something like highlighted in the first comment).\n3) While we have some infrastructure in place for call_indirect, I think this infrastructure is only handling imports but I\u0027m not convinced that we don\u0027t have deopt loops for call_indirect in the described test scenario where we have cross-instance calls to call targets for the same native module. (which is why I\u0027d like to have a test case verifying this hypothesis)",
       "parentUuid": "b9b3a79b_7643b65b",
+      "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05dc3b27_d85750ba",
+        "filename": "test/mjsunit/wasm/inlining-multi-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-12T14:00:50Z",
+      "side": 1,
+      "message": "Alright, makes sense: I\u0027ll add one test case for call_indirect deopt loops and then let\u0027s see whether it passes or not. If we need to put additional infrastructure in (let\u0027s hope we don\u0027t), then it will be quite a bit of code for a back merge, so we should in that case probably either A) make the deopt-loop fix a separate CL and as they are so rare, live with it for Beta, or B) accept to Finch only with M133 Beta.",
+      "parentUuid": "dbf4fb14_65cb6e69",
       "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
