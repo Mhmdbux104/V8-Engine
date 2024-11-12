@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ff5d670_b9798cb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-12T09:22:36Z",
+      "side": 1,
+      "message": "lgtm, as discussed offline",
+      "revId": "aff358d9b7530a774fca9b0ff231b5032b7db157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcd48999_2627cc0f",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-12T09:22:36Z",
+      "side": 1,
+      "message": "For the record: This is technically a breaking API change and following our API guidelines strictly we would go through deprecation and alternative APIs. \n\nSince embedders anyways need to adjust their callsites, they may as well adjust the casts and types here.",
+      "range": {
+        "startLine": 561,
+        "startChar": 4,
+        "endLine": 561,
+        "endChar": 10
+      },
+      "revId": "aff358d9b7530a774fca9b0ff231b5032b7db157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
