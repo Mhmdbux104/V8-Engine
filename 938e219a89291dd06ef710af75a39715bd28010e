@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95c50713_a421c756",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-12T13:26:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdeabc00_ca8d3c84",
+      "range": {
+        "startLine": 934,
+        "startChar": 21,
+        "endLine": 934,
+        "endChar": 34
+      },
+      "revId": "938e219a89291dd06ef710af75a39715bd28010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7a5bb8c8_45c9a705",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-11-12T12:59:59Z",
       "side": 1,
       "message": "how about introducing a `capacity_minus_null_byte` outside the loop, and reducing that by `write_null` once on initialization?",
+      "range": {
+        "startLine": 956,
+        "startChar": 49,
+        "endLine": 956,
+        "endChar": 59
+      },
+      "revId": "938e219a89291dd06ef710af75a39715bd28010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d58800ac_50e280f4",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-12T13:26:37Z",
+      "side": 1,
+      "message": "SG! Named it `content_capacity` now since we don\u0027t always need to reserve space for the null byte, but also happy to go with `capacity_minus_null_byte` if you prefer.",
+      "parentUuid": "7a5bb8c8_45c9a705",
       "range": {
         "startLine": 956,
         "startChar": 49,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54133814_ef845d42",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-12T13:26:37Z",
+      "side": 1,
+      "message": "Good point! I added a check for that to the start of the function now. Alternatively, I could also do `sizeof(Char) \u003e 1 \u0026\u0026 replace_invalid_utf8 \u0026\u0026 ...` here.",
+      "parentUuid": "3daa772f_a5b64fe2",
+      "range": {
+        "startLine": 960,
+        "startChar": 10,
+        "endLine": 960,
+        "endChar": 30
+      },
+      "revId": "938e219a89291dd06ef710af75a39715bd28010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "69a73465_2cc3975b",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-11-12T12:59:59Z",
       "side": 1,
       "message": "you could use `EncodeOneByte` when `sizeof(Char) \u003d\u003d 1`",
+      "range": {
+        "startLine": 968,
+        "startChar": 34,
+        "endLine": 968,
+        "endChar": 40
+      },
+      "revId": "938e219a89291dd06ef710af75a39715bd28010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "edae5b88_bb36d6d3",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-12T13:26:37Z",
+      "side": 1,
+      "message": "I was hoping the compiler would do the necessary optimizations, but I guess being explicit doesn\u0027t hurt.",
+      "parentUuid": "69a73465_2cc3975b",
       "range": {
         "startLine": 968,
         "startChar": 34,
