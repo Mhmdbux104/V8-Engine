@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57061d04_fefdfff1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-11-12T23:26:26Z",
+      "side": 1,
+      "message": "@syg@chromium.org Not fully ready for review, but a quick look at the code and the question below would be appreciated. Thansk!",
+      "revId": "81c3d08a3759731ca9c50a224fbb8d00c923a3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b0b628c_e85c3a39",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 3498,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-11-12T23:26:26Z",
+      "side": 1,
+      "message": "Any bytecode here is only emitted when the properties have decorators. But maybe we can optimize further by merging all the runtime calls into a single one.",
+      "range": {
+        "startLine": 3492,
+        "startChar": 5,
+        "endLine": 3498,
+        "endChar": 7
+      },
+      "revId": "81c3d08a3759731ca9c50a224fbb8d00c923a3b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
