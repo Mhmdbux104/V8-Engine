@@ -16,6 +16,23 @@
       "message": "Eva, PTAL.",
       "revId": "a3eb1c804b29350f6f6269dc9c3438a1bd2fe994",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8495293_b522901a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-11-12T11:34:50Z",
+      "side": 1,
+      "message": "Thanks a lot for fixing this, Manos!",
+      "revId": "a3eb1c804b29350f6f6269dc9c3438a1bd2fe994",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
