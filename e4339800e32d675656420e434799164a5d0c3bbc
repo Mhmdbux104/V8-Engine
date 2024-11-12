@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50606810_f3f5da1e",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-12T12:31:36Z",
+      "side": 1,
+      "message": "Why no `enum class WriteFlags : uint8_t` or similar?",
+      "range": {
+        "startLine": 213,
+        "startChar": 9,
+        "endLine": 213,
+        "endChar": 19
+      },
+      "revId": "e4339800e32d675656420e434799164a5d0c3bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
