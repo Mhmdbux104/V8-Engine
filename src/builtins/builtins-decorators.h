@@ -21,6 +21,12 @@ class DecoratorsBuiltins {
     kNameContextSlot = Context::MIN_CONTEXT_SLOTS,
     kDecoratorAccessContextLength,
   };
+
+  enum DecoratorPrivateAccessContextSlots {
+    kPrivateCheckContextSlot = Context::MIN_CONTEXT_SLOTS,
+    kPrivateFunctionContextSlot = Context::MIN_CONTEXT_SLOTS + 1,
+    kDecoratorPrivateAccessContextLength,
+  };
 };
 
 }  // namespace internal
