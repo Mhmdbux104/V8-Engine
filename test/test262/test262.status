@@ -1030,12 +1030,6 @@
   'intl402/DurationFormat/prototype/format/precision-exact-mathematical-values': [FAIL],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=12763
-  'language/statements/class/decorator/syntax/valid/class-element-decorator-call-expr-identifier-reference': [FAIL],
-  'language/statements/class/decorator/syntax/valid/class-element-decorator-member-expr-decorator-member-expr': [FAIL],
-  'language/statements/class/decorator/syntax/valid/class-element-decorator-member-expr-identifier-reference': [FAIL],
-  'language/statements/class/decorator/syntax/valid/class-element-decorator-parenthesized-expr-identifier-reference': [FAIL],
-
-  # https://bugs.chromium.org/p/v8/issues/detail?id=12763
   # TODO: These tests don't match the spec. Decorators are part of the class,
   # hence their local names must be valid in strict mode, yield is not.
   # Update when https://github.com/tc39/test262/issues/4238 is resolved.

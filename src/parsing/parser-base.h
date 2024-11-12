@@ -659,7 +659,7 @@ class ParserBase {
     DeclarationScope* instance_members_scope = nullptr;
     Variable* home_object_variable = nullptr;
     Variable* static_home_object_variable = nullptr;
-    int autoaccessor_count = 0;
+    int synthetic_var_count = 0;
     int static_elements_function_id = -1;
     int instance_members_function_id = -1;
     int computed_field_count = 0;
@@ -813,6 +813,12 @@ class ParserBase {
   const AstRawString* AutoAccessorVariableName(
       AstValueFactory* ast_value_factory, int index) {
     std::string name = ".accessor-storage-" + std::to_string(index);
+    return ast_value_factory->GetOneByteString(name.c_str());
+  }
+
+  const AstRawString* InitializerListsVariableName(
+      AstValueFactory* ast_value_factory, int index) {
+    std::string name = ".decorator-lists-" + std::to_string(index);
     return ast_value_factory->GetOneByteString(name.c_str());
   }
 
@@ -2665,8 +2671,12 @@ ParserBase<Impl>::ParseClassPropertyDefinition(ClassInfo* class_info,
   DCHECK_NOT_NULL(class_info);
   DCHECK_EQ(prop_info->position, PropertyPosition::kClassLiteral);
 
-  int next_info_id = PeekNextInfoId();
+  DecoratorListT decorator_list = impl()->NullDecoratorList();
+  if (v8_flags.js_decorators && peek() == Token::kAt) {
+    decorator_list = ParseDecoratorList();
+  }
 
+  int next_info_id = PeekNextInfoId();
   Token::Value name_token = peek();
   int property_beg_pos = peek_position();
   int name_token_position = property_beg_pos;
@@ -2730,14 +2740,14 @@ ParserBase<Impl>::ParseClassPropertyDefinition(ClassInfo* class_info,
         // have access to the property position in parsing and preparsing.
         result = impl()->NewClassLiteralPropertyWithAccessorInfo(
             scope()->AsClassScope(), class_info, prop_info->name,
-            name_expression, value, prop_info->is_static,
+            name_expression, value, decorator_list, prop_info->is_static,
             prop_info->is_computed_name, prop_info->is_private,
             property_beg_pos);
       } else {
         prop_info->kind = ParsePropertyKind::kClassField;
-        result = factory()->NewClassLiteralProperty(
-            name_expression, value, ClassLiteralProperty::FIELD,
-            prop_info->is_static, prop_info->is_computed_name,
+        result = impl()->NewFieldClassLiteralProperty(
+            scope(), class_info, prop_info->name, name_expression, value,
+            decorator_list, prop_info->is_static, prop_info->is_computed_name,
             prop_info->is_private);
       }
       impl()->SetFunctionNameFromPropertyName(result, prop_info->name);
@@ -2774,7 +2784,7 @@ ParserBase<Impl>::ParseClassPropertyDefinition(ClassInfo* class_info,
           language_mode(), nullptr);
 
       ClassLiteralPropertyT result = factory()->NewClassLiteralProperty(
-          name_expression, value, ClassLiteralProperty::METHOD,
+          name_expression, value, decorator_list, ClassLiteralProperty::METHOD,
           prop_info->is_static, prop_info->is_computed_name,
           prop_info->is_private);
       impl()->SetFunctionNameFromPropertyName(result, prop_info->name);
@@ -2814,8 +2824,9 @@ ParserBase<Impl>::ParseClassPropertyDefinition(ClassInfo* class_info,
       ClassLiteralProperty::Kind property_kind =
           is_get ? ClassLiteralProperty::GETTER : ClassLiteralProperty::SETTER;
       ClassLiteralPropertyT result = factory()->NewClassLiteralProperty(
-          name_expression, value, property_kind, prop_info->is_static,
-          prop_info->is_computed_name, prop_info->is_private);
+          name_expression, value, decorator_list, property_kind,
+          prop_info->is_static, prop_info->is_computed_name,
+          prop_info->is_private);
       const AstRawString* prefix =
           is_get ? ast_value_factory()->get_space_string()
                  : ast_value_factory()->set_space_string();

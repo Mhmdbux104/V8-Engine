@@ -1165,6 +1165,7 @@ class JSClassDecoratorContextObject : public JSObject {
 
   OBJECT_CONSTRUCTORS(JSClassDecoratorContextObject, JSObject);
 };
+
 class JSClassElementDecoratorContextObject : public JSObject {
  public:
   DECL_ACCESSORS(kind, Tagged<Object>)

@@ -149,7 +149,7 @@ AutoAccessorInfo* Parser::NewAutoAccessorInfo(ClassScope* scope,
       CreateSyntheticContextVariableProxy(
           scope, class_info,
           AutoAccessorVariableName(ast_value_factory(),
-                                   class_info->autoaccessor_count++),
+                                   class_info->synthetic_var_count++),
           is_static);
   // The property value position will match the beginning of the "accessor"
   // keyword, which can be the same as the start of the parent class scope, use
@@ -162,14 +162,43 @@ AutoAccessorInfo* Parser::NewAutoAccessorInfo(ClassScope* scope,
                                         accessor_storage_name_proxy);
 }
 
+DecoratorInfo* Parser::NewDecoratorInfo(Scope* scope, ClassInfo* class_info,
+                                        DecoratorListT decorator_list,
+                                        bool is_static) {
+  VariableProxy* decorator_lists_proxy = CreateSyntheticContextVariableProxy(
+      scope->AsClassScope(), class_info,
+      InitializerListsVariableName(ast_value_factory(),
+                                   class_info->synthetic_var_count++),
+      is_static);
+  return factory()->NewDecoratorInfo(decorator_list, decorator_lists_proxy);
+}
+
 ClassLiteralProperty* Parser::NewClassLiteralPropertyWithAccessorInfo(
     ClassScope* scope, ClassInfo* class_info, const AstRawString* name,
-    Expression* key, Expression* value, bool is_static, bool is_computed_name,
-    bool is_private, int pos) {
+    Expression* key, Expression* value, DecoratorListT decorator_list,
+    bool is_static, bool is_computed_name, bool is_private, int pos) {
   AutoAccessorInfo* accessor_info =
       NewAutoAccessorInfo(scope, class_info, name, is_static, pos);
+
+  DecoratorInfo* decorator_info =
+      !decorator_list
+          ? nullptr
+          : NewDecoratorInfo(scope, class_info, decorator_list, is_static);
+  return factory()->NewClassLiteralProperty(key, value, accessor_info,
+                                            decorator_info, is_static,
+                                            is_computed_name, is_private);
+}
+
+ClassLiteralProperty* Parser::NewFieldClassLiteralProperty(
+    Scope* scope, ClassInfo* class_info, const AstRawString* name,
+    Expression* key, Expression* value, DecoratorListT decorator_list,
+    bool is_static, bool is_computed_name, bool is_private) {
+  DecoratorInfo* decorator_info =
+      !decorator_list
+          ? nullptr
+          : NewDecoratorInfo(scope, class_info, decorator_list, is_static);
   return factory()->NewClassLiteralProperty(
-      key, value, accessor_info, is_static, is_computed_name, is_private);
+      key, value, decorator_info, is_static, is_computed_name, is_private);
 }
 
 void Parser::ReportUnexpectedTokenAt(Scanner::Location location,
