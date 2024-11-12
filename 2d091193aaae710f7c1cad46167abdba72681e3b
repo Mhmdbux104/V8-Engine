@@ -87,6 +87,30 @@
       },
       "revId": "2d091193aaae710f7c1cad46167abdba72681e3b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a10c8f5d_659f9952",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-11-12T12:42:39Z",
+      "side": 1,
+      "message": "I introduced a kCallWasmFunctionIndirect kind in the CallDescriptor that will now be used for all indirect calls.\nThe CL got quite big, I\u0027m happy to split it into smaller CLs if that makes reviewing easier. PTAL!",
+      "parentUuid": "0b3891ba_2027a210",
+      "range": {
+        "startLine": 67,
+        "startChar": 9,
+        "endLine": 67,
+        "endChar": 24
+      },
+      "revId": "2d091193aaae710f7c1cad46167abdba72681e3b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
