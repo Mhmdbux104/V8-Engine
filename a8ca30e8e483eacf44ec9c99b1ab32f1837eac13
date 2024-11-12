@@ -282,6 +282,24 @@
       "parentUuid": "e287c185_e23cd6d0",
       "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1d2eba6_2bb98d49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2024-11-12T04:37:30Z",
+      "side": 1,
+      "message": "\u003e, your toolchain should use --march\u003drv64gc_zbb. Then toolchain will define __riscv_zbb. And CpuFeaturesImpliedByCompiler can detect it.\n\nThat is NOT working for mksnapshot. mksnapshot is compiled for host arch, aka x86_64. So march is not rv64gc here, but some x86_64. So __riscv_zbb is never defined for mksnapshot and CpuFeaturesImpliedByCompiler can never detect zbb.",
+      "parentUuid": "3e800d59_9a36e5c3",
+      "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
