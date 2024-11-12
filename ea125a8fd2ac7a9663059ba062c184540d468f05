@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "201cf776_309e57fa",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2803,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-12T14:01:50Z",
+      "side": 1,
+      "message": "See question in comment.",
+      "revId": "ea125a8fd2ac7a9663059ba062c184540d468f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
