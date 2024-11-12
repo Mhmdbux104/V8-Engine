@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4b2efe9_22dbe7cd",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-11-12T16:55:08Z",
+      "side": 1,
+      "message": "nit: Could we add the link to the spec where this is stated, please?:\nhttps://webassembly.github.io/memory64/core/valid/types.html#memory-types\n\nI had some trouble finding this back then when I looked into it. \nAlso, just wanted to link this old comment from you for myself: https://chromium-review.googlesource.com/c/v8/v8/+/5647897/comments/5b31b312_2687768b",
+      "revId": "9a200a4dc1c4336c7c23ac755883cc407e391a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "063147d2_51105c62",
@@ -14,6 +31,46 @@
       "writtenOn": "2024-11-12T14:58:03Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "9a200a4dc1c4336c7c23ac755883cc407e391a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "158cb980_639f936f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-11-12T16:55:08Z",
+      "side": 1,
+      "message": "Thanks for adjusting, lgtm!\nWe could have kept the memory maximum to 32bits for now though, right?",
+      "revId": "9a200a4dc1c4336c7c23ac755883cc407e391a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9962ec1d_d929435f",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-11-12T16:55:08Z",
+      "side": 1,
+      "message": "nit: Should we say something similar to the tables here too?\n```At runtime the actual size is limited to a 32-bit value (kV8MaxWasmMemory{32,64}Pages).```",
+      "range": {
+        "startLine": 140,
+        "startChar": 53,
+        "endLine": 140,
+        "endChar": 54
+      },
       "revId": "9a200a4dc1c4336c7c23ac755883cc407e391a80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
