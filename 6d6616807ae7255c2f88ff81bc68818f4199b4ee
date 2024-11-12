@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67ea1306_a57acba0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-12T12:03:54Z",
+      "side": 1,
+      "message": "Thanks! (Sorry, it seems leaving comments on a WIP CL doesn\u0027t send notifications, so I only saw these comments now)\n\nI think this is now ready for a first (or second, I guess) round of review. Andreas, feel free to make yourself a Reviewer, too, since you already looked at this (thanks for that!).",
+      "revId": "6d6616807ae7255c2f88ff81bc68818f4199b4ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

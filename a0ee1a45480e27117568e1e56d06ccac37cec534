@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84b66cc8_29335e07",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-12T12:03:54Z",
+      "side": 1,
+      "message": "I undid this change again. Maybe some day in the future I\u0027ll look into converting `Length` from `int` to `uint32_t`, but not today :)",
+      "parentUuid": "e22ae35d_b79bdd15",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 138,
+        "endChar": 28
+      },
+      "revId": "a0ee1a45480e27117568e1e56d06ccac37cec534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7cad54d_7b997965",
@@ -120,6 +144,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "13d0e4ee_00cfab16",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-12T12:03:54Z",
+      "side": 1,
+      "message": "Well I guess to some degree the point of the enum is to be able to extend it in the future (otherwise I could also use two Booleans or something like that), so I think that would somewhat defeat the purpose of that.",
+      "parentUuid": "7550e32c_39e3f89e",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 0
+      },
+      "revId": "a0ee1a45480e27117568e1e56d06ccac37cec534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0b70e2d3_a1bc7c15",
         "filename": "include/v8-primitive.h",
         "patchSetId": 5
@@ -155,6 +203,30 @@
       "side": 1,
       "message": "Did you consider passing the buffer as a span? E.g. `v8::MemorySpan\u003cuint64_t\u003e`?",
       "parentUuid": "0b70e2d3_a1bc7c15",
+      "range": {
+        "startLine": 236,
+        "startChar": 60,
+        "endLine": 237,
+        "endChar": 34
+      },
+      "revId": "a0ee1a45480e27117568e1e56d06ccac37cec534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff9bcac9_b8767924",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 237,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-12T12:03:54Z",
+      "side": 1,
+      "message": "Well this is the offset and length into the source buffer (i.e. `this`), so a span probably isn\u0027t the right thing here (we don\u0027t have a buffer pointer).",
+      "parentUuid": "e64c0f4e_9843cbf4",
       "range": {
         "startLine": 236,
         "startChar": 60,

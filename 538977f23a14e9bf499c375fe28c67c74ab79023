@@ -22,6 +22,30 @@
       },
       "revId": "538977f23a14e9bf499c375fe28c67c74ab79023",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2251cf9b_50ce882e",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-12T12:03:54Z",
+      "side": 1,
+      "message": "I\u0027m using size_t now for the new `Utf8Length`, and won\u0027t update the `Length` accessor in this CL. For e.g. WriteV2, I think a uint32_t for the length makes sense:\n* Our internal string length is a uint32_t, so it cannot be bigger, and this makes it explicit\n* If we allowed size_t, we probably should add a CHECK that the size doesn\u0027t go out of the sandbox\n* If for some reason we need to, we could still increase it to size_t later on without an API breaking change I think",
+      "parentUuid": "9f4aa04b_0f568878",
+      "range": {
+        "startLine": 138,
+        "startChar": 2,
+        "endLine": 138,
+        "endChar": 10
+      },
+      "revId": "538977f23a14e9bf499c375fe28c67c74ab79023",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
