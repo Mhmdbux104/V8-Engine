@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac2f71c3_2a913edb",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-11-12T14:44:54Z",
+      "side": 1,
+      "message": "Ah, yes, it seemed I needed to do this with a different version of the code, though I\u0027m not sure why now...",
+      "parentUuid": "7aa9db19_8caeeaf5",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 20,
+        "endChar": 36
+      },
+      "revId": "ccbfd6647216c9059d7e3aab8ce01a45e64a2581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3ea9b2fb_3a4f4970",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-12T12:56:01Z",
       "side": 1,
       "message": "Nit: Use `const [lanes, instruction]\u0026` or something like that to make the next line slightly easier to read?",
+      "range": {
+        "startLine": 78,
+        "startChar": 7,
+        "endLine": 78,
+        "endChar": 12
+      },
+      "revId": "ccbfd6647216c9059d7e3aab8ce01a45e64a2581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69093802_ca213bfc",
+        "filename": "src/wasm/simd-shuffle.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2024-11-12T14:44:54Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ea9b2fb_3a4f4970",
       "range": {
         "startLine": 78,
         "startChar": 7,
