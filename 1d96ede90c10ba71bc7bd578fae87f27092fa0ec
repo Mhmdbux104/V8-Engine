@@ -348,6 +348,24 @@
       "parentUuid": "873f9f51_3d3d6803",
       "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fb24852b_f29982f0",
+        "filename": "test/mjsunit/wasm/inlining-multi-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-12T16:40:36Z",
+      "side": 1,
+      "message": "Sure. Then let\u0027s land this first, and (based on this CL) I work on a fix to track cross-instance calls in the `call_indirect` feedback (as discussed offline). Once we see how large the changes in this followup CL are, we can decide whether we want to backmerge both, or just this one.",
+      "parentUuid": "c1b773d2_4c3d7ea7",
+      "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
