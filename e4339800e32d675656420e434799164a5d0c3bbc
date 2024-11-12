@@ -46,6 +46,29 @@
       },
       "revId": "e4339800e32d675656420e434799164a5d0c3bbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eab8b85_4ac84e38",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-12T13:03:07Z",
+      "side": 1,
+      "message": "Maybe it would be nicer to flip these: `uint16_t* buffer, uint32_t offset, uint32_t length, int flags \u003d WriteFlags::kNone)` otherwise at first sight one might think that {length} is the length of the buffer. The (small) drawback is that all callers then need to provide an offset (typically 0). Thoughts?",
+      "range": {
+        "startLine": 239,
+        "startChar": 51,
+        "endLine": 240,
+        "endChar": 34
+      },
+      "revId": "e4339800e32d675656420e434799164a5d0c3bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
