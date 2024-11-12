@@ -169,6 +169,8 @@ void Serializer::SerializeObject(Handle<HeapObject> obj, SlotType slot_type) {
       // TODO(v8:11429,pthier): Handle Baseline code in cases we want to
       // serialize it.
       obj = handle(code->bytecode_or_interpreter_data(), isolate());
+    } else {
+      CHECK(code->is_builtin());
     }
   }
   SerializeObjectImpl(obj, slot_type);
