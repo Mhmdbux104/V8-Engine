@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "0837089f488c90e03bfb3eb8c4980f6b78b889e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a41291f1_2cfa3ee6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-11-12T10:31:03Z",
+      "side": 1,
+      "message": "PTAL Leszek!",
+      "revId": "0837089f488c90e03bfb3eb8c4980f6b78b889e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
