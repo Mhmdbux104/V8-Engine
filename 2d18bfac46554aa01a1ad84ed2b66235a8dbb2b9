@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37ab2111_b7a90fb8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-11-12T23:39:10Z",
+      "side": 1,
+      "message": "@syg@chromium.org Please take a look, this is mostly in the shape it\u0027s supposed to be, but I still need to make some changes:\n\n1. Incorporate the design doc feedback about the new fields in `ClassBoilerplate`.\n2. Some of the access functions are not throwing when receiving a non-object as an argument.",
+      "revId": "2d18bfac46554aa01a1ad84ed2b66235a8dbb2b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
