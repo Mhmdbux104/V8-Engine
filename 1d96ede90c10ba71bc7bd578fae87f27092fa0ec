@@ -330,6 +330,24 @@
       "parentUuid": "05dc3b27_d85750ba",
       "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1b773d2_4c3d7ea7",
+        "filename": "test/mjsunit/wasm/inlining-multi-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-12T15:37:20Z",
+      "side": 1,
+      "message": "Can we first try to see how complicated the fix is and then either include it in this bug (not this CL) and backmerge it or then decide to only fix on main?\n\nIf the fix has an acceptable complexity, I\u0027d rather\na) Measure the real \"performance overhead\" for collecting feedback in a way that we don\u0027t have this deopt loop.\nb) Measure how many deopts we have without this deopt loop. I\u0027m a bit afraid that if anybody does multi-instance stuff with wasm, this might actually trigger a lot if we are unlucky. (I\u0027m aware that we still have one existing de-opt loop for the case where the tierup is always triggered from the same instance but that isn\u0027t solvable without a stop the world approach or collecting feedback across intances instead of per instance.)\n\nIf the fix is complicated and potentially risky, no concerns of delaying, in the worst case this could mean that we need to finch deopts again only starting on a later mile stone.",
+      "parentUuid": "873f9f51_3d3d6803",
+      "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
