@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a435fdc1_a34d2f97",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-12T10:40:18Z",
+      "side": 1,
+      "message": "WDTY?\nSee the relation chain. The plan is basically to use this as common implementation of Utf8Encoding in V8, both internally and for the (new) public API.",
+      "revId": "00216a11c7eddb50d78eb4cd70d1fbdceeaa257a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
