@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "907027d7_747c54b6",
+        "filename": "src/compiler/backend/riscv/code-generator-riscv.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3737,
+      "author": {
+        "id": 3296408
+      },
+      "writtenOn": "2024-11-12T12:45:17Z",
+      "side": 1,
+      "message": "Where Debug() is defined? Right now I get errors cuz compiler cannot find the symbol",
+      "revId": "7457b73a6439e087c23d2d4ee153c351580cadd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c4056cb_4a3d7716",
+        "filename": "src/compiler/backend/riscv/instruction-selector-riscv64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2297,
+      "author": {
+        "id": 3296408
+      },
+      "writtenOn": "2024-11-12T12:45:17Z",
+      "side": 1,
+      "message": "lhs \u0026 rhs make sense only if USE_SIMULATOR defined, otherwise them produce \"unused variable\" warnings",
+      "revId": "7457b73a6439e087c23d2d4ee153c351580cadd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
