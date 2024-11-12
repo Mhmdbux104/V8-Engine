@@ -167,6 +167,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f88fe92c_7f5afb19",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2875,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-12T13:52:37Z",
+      "side": 1,
+      "message": "Yes, the `FrameState` only needs to dominate the deopt and all its inputs need to dominate the `FrameState` but otherwise, you\u0027re flexible here, so this should not be an issue. A `FrameState` does not emit any code, so other than these dependencies it doesn\u0027t matter \"how close\" to the deopt the `FrameState` instruction is.",
+      "parentUuid": "5147226a_2ac2b37d",
+      "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "373542e8_d67572de",
         "filename": "test/mjsunit/wasm/inlining-multi-instance.js",
         "patchSetId": 1
@@ -214,6 +232,24 @@
       "side": 1,
       "message": "Answering both of my questions: Your test case in https://crrev.com/c/6011091 is the one that you wanted, and we already have infrastructure thanks to https://crrev.com/c/5656912. In other words, this can stay as-is, no action item required. Please mark as resolved, if that\u0027s correct.",
       "parentUuid": "70771f8e_c8621cc4",
+      "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbf4fb14_65cb6e69",
+        "filename": "test/mjsunit/wasm/inlining-multi-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-12T13:52:37Z",
+      "side": 1,
+      "message": "Trying to clarify it 😊:\n1) My CL is extending the coverage for call_ref to guarantee that we don\u0027t have a bug there and we always use the correct trusted instance data and also don\u0027t deopt any more after having a non-inlineable call target that we detect correctly.\n2) I want to have a similar test case for call_indirect (something like highlighted in the first comment).\n3) While we have some infrastructure in place for call_indirect, I think this infrastructure is only handling imports but I\u0027m not convinced that we don\u0027t have deopt loops for call_indirect in the described test scenario where we have cross-instance calls to call targets for the same native module. (which is why I\u0027d like to have a test case verifying this hypothesis)",
+      "parentUuid": "b9b3a79b_7643b65b",
       "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
