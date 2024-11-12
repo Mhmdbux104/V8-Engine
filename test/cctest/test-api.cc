@@ -20327,6 +20327,12 @@ static void MicrotasksCompletedCallback(v8::Isolate* isolate, void*) {
   ++microtasks_completed_callback_count;
 }
 
+static void MicrotasksCompletedCallbackOnce(v8::Isolate *isolate, void *) {
+  ++microtasks_completed_callback_count;
+  isolate->RemoveMicrotasksCompletedCallback(
+      &MicrotasksCompletedCallbackOnce);
+}
+
 static void MicrotasksCompletedCallbackCallScript(v8::Isolate* isolate, void*) {
   CompileRun("1+1;");
 }
@@ -20424,6 +20430,16 @@ TEST(SetAutorunMicrotasks) {
   CHECK_EQ(3, CompileRun("ext1Calls")->Int32Value(env.local()).FromJust());
   CHECK_EQ(4, CompileRun("ext2Calls")->Int32Value(env.local()).FromJust());
   CHECK_EQ(18u, microtasks_completed_callback_count);
+
+  // Should be able to modify the registered callbacks from within a callback.
+  env->GetIsolate()->AddMicrotasksCompletedCallback(
+      &MicrotasksCompletedCallbackOnce);
+  env->GetIsolate()->EnqueueMicrotask(
+      Function::New(env.local(), MicrotaskOne).ToLocalChecked());
+  CompileRun("1+1;");
+  CHECK_EQ(4, CompileRun("ext1Calls")->Int32Value(env.local()).FromJust());
+  CHECK_EQ(4, CompileRun("ext2Calls")->Int32Value(env.local()).FromJust());
+  CHECK_EQ(19u, microtasks_completed_callback_count);
 }
 
 

@@ -247,10 +247,11 @@ void MicrotaskQueue::AddMicrotasksCompletedCallback(
       &microtasks_completed_callbacks_;
   if (is_running_completed_callbacks_) {
     // Use the COW vector if we are iterating the callbacks right now.
-    microtasks_completed_callbacks = &microtasks_completed_callbacks_cow_;
-    if (microtasks_completed_callbacks->empty()) {
-      *microtasks_completed_callbacks = microtasks_completed_callbacks_;
+    if (!microtasks_completed_callbacks_cow_) {
+      microtasks_completed_callbacks_cow_ = microtasks_completed_callbacks_;
     }
+    microtasks_completed_callbacks =
+        &microtasks_completed_callbacks_cow_.value();
   }
 
   CallbackWithData callback_with_data(callback, data);
@@ -269,10 +270,11 @@ void MicrotaskQueue::RemoveMicrotasksCompletedCallback(
       &microtasks_completed_callbacks_;
   if (is_running_completed_callbacks_) {
     // Use the COW vector if we are iterating the callbacks right now.
-    microtasks_completed_callbacks = &microtasks_completed_callbacks_cow_;
-    if (microtasks_completed_callbacks->empty()) {
-      *microtasks_completed_callbacks = microtasks_completed_callbacks_;
+    if (!microtasks_completed_callbacks_cow_) {
+      microtasks_completed_callbacks_cow_ = microtasks_completed_callbacks_;
     }
+    microtasks_completed_callbacks =
+        &microtasks_completed_callbacks_cow_.value();
   }
 
   CallbackWithData callback_with_data(callback, data);
@@ -291,10 +293,10 @@ void MicrotaskQueue::OnCompleted(Isolate* isolate) {
     callback.first(reinterpret_cast<v8::Isolate*>(isolate), callback.second);
   }
   is_running_completed_callbacks_ = false;
-  if (V8_UNLIKELY(!microtasks_completed_callbacks_cow_.empty())) {
+  if (V8_UNLIKELY(microtasks_completed_callbacks_cow_)) {
     microtasks_completed_callbacks_ =
-        std::move(microtasks_completed_callbacks_cow_);
-    microtasks_completed_callbacks_cow_.clear();
+        std::move(microtasks_completed_callbacks_cow_).value();
+    microtasks_completed_callbacks_cow_.reset();
   }
 }
 
