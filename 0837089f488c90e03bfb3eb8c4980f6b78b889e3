@@ -33,6 +33,47 @@
       "message": "PTAL Leszek!",
       "revId": "0837089f488c90e03bfb3eb8c4980f6b78b889e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ec95536_0a6320cd",
+        "filename": "src/baseline/x64/baseline-assembler-x64-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-12T11:42:27Z",
+      "side": 1,
+      "message": "doesn\u0027t LoadTaggedField already decompress? https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/x64/macro-assembler-x64.cc;l\u003d295;drc\u003d71c3653baa506585de54e6ef79d1cd5f6bd9a148",
+      "range": {
+        "startLine": 445,
+        "startChar": 0,
+        "endLine": 448,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "142de33d_811a7912",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/baseline/x64/baseline-assembler-x64-inl.h",
+              "range": {
+                "startLine": 445,
+                "startChar": 0,
+                "endLine": 449,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "0837089f488c90e03bfb3eb8c4980f6b78b889e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
