@@ -264,6 +264,24 @@
       "parentUuid": "caff3165_9bd7f672",
       "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e800d59_9a36e5c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2024-11-12T01:30:46Z",
+      "side": 1,
+      "message": "```\n+#ifdef USE_SIMULATOR\n+  supported_ |\u003d SimulatorFeatures();\n+#endif\n```\nThere had define USE_SIMULATOR, so it only effective on SIMULATOR build.\nIf your hardware support Zbb, your toolchain should use --march\u003drv64gc_zbb. Then toolchain will define __riscv_zbb. And CpuFeaturesImpliedByCompiler can detect it.",
+      "parentUuid": "e287c185_e23cd6d0",
+      "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
