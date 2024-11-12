@@ -390,6 +390,12 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
       ClassLiteral::Property* property);
   void BuildClassProperty(ClassLiteral::Property* property);
   void BuildApplyDecoratorsToClassField(ClassLiteral::Property* property);
+  void BuildApplyDecoratorsToPublicAutoAccessors(
+      ClassLiteral::Property* property, Register getter, Register setter,
+      Register computed_name);
+  void BuildApplyDecoratorsToPrivateAutoAccessors(
+      ClassLiteral::Property* property, Register getter, Register setter,
+      Register class_constructor_or_brand);
   // Expects the property value to be in the accumulator.
   // Stores the result in the accumulator.
   void BuildApplyDecoratorsToPublicClassMethodOrAccessor(
