@@ -300,6 +300,24 @@
       "parentUuid": "3e800d59_9a36e5c3",
       "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb2d5161_9980660f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2024-11-12T06:43:33Z",
+      "side": 1,
+      "message": "Soory. I get your mean. You want cross build for native.\nI always build v8 for native on riscv machine. I ignore the cross build.",
+      "parentUuid": "a1d2eba6_2bb98d49",
+      "revId": "a8ca30e8e483eacf44ec9c99b1ab32f1837eac13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
