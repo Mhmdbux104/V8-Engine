@@ -207,6 +207,10 @@ enum ContextLookupFlags {
   V(JS_DISPOSABLE_STACK_FUNCTION_INDEX, JSFunction,                            \
     js_disposable_stack_function)                                              \
   V(JS_DECORATOR_ACCESS_OBJECT_MAP_INDEX, Map, js_decorator_access_object_map) \
+  V(JS_DECORATOR_METHOD_OR_GETTER_ACCESS_OBJECT_MAP_INDEX, Map,                \
+    js_decorator_method_or_getter_access_object_map)                           \
+  V(JS_DECORATOR_SETTER_ACCESS_OBJECT_MAP_INDEX, Map,                          \
+    js_decorator_setter_access_object_map)                                     \
   V(JS_ASYNC_DISPOSABLE_STACK_FUNCTION_INDEX, JSFunction,                      \
     js_async_disposable_stack_function)                                        \
   V(JS_CLASS_DECORATOR_CONTEXT_OBJECT_MAP_INDEX, Map,                          \

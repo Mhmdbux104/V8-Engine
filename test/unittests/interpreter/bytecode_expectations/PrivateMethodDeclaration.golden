@@ -13,28 +13,29 @@ snippet: "
     }
   }
 "
-frame size: 6
+frame size: 8
 parameter count: 1
-bytecode array length: 45
+bytecode array length: 46
 bytecodes: [
   /*   30 E> */ B(CreateBlockContext), U8(0),
                 B(PushContext), R(1),
                 B(LdaConstant), U8(2),
-                B(Star3),
-                B(CallRuntime), U16(Runtime::kCreatePrivateBrandSymbol), R(3), U8(1),
+                B(Star4),
+                B(CallRuntime), U16(Runtime::kCreatePrivateBrandSymbol), R(4), U8(1),
                 B(StaCurrentContextSlot), U8(3),
+                B(Star4),
                 B(LdaTheHole),
-                B(Star5),
+                B(Star7),
                 B(CreateClosure), U8(3), U8(0), U8(2),
                 B(Star2),
                 B(LdaConstant), U8(1),
-                B(Star3),
+                B(Star5),
                 B(CreateClosure), U8(4), U8(1), U8(2),
                 B(StaCurrentContextSlot), U8(2),
-                B(Mov), R(2), R(4),
-                B(CallRuntime), U16(Runtime::kDefineClass), R(3), U8(3),
+                B(Mov), R(2), R(6),
+                B(CallRuntime), U16(Runtime::kDefineClass), R(5), U8(3),
                 B(PopContext), R(1),
-                B(Mov), R(4), R(0),
+                B(Mov), R(6), R(0),
                 B(LdaUndefined),
   /*   77 S> */ B(Return),
 ]
@@ -59,45 +60,47 @@ snippet: "
     }
   }
 "
-frame size: 7
+frame size: 9
 parameter count: 1
-bytecode array length: 89
+bytecode array length: 91
 bytecodes: [
   /*   30 E> */ B(CreateBlockContext), U8(0),
                 B(PushContext), R(2),
                 B(LdaConstant), U8(2),
-                B(Star4),
-                B(CallRuntime), U16(Runtime::kCreatePrivateBrandSymbol), R(4), U8(1),
+                B(Star5),
+                B(CallRuntime), U16(Runtime::kCreatePrivateBrandSymbol), R(5), U8(1),
                 B(StaCurrentContextSlot), U8(3),
+                B(Star5),
                 B(LdaTheHole),
-                B(Star6),
+                B(Star8),
                 B(CreateClosure), U8(3), U8(0), U8(2),
                 B(Star3),
                 B(LdaConstant), U8(1),
-                B(Star4),
+                B(Star6),
                 B(CreateClosure), U8(4), U8(1), U8(2),
                 B(StaCurrentContextSlot), U8(2),
-                B(Mov), R(3), R(5),
-                B(CallRuntime), U16(Runtime::kDefineClass), R(4), U8(3),
+                B(Mov), R(3), R(7),
+                B(CallRuntime), U16(Runtime::kDefineClass), R(6), U8(3),
                 B(PopContext), R(2),
-                B(Mov), R(5), R(0),
+                B(Mov), R(7), R(0),
   /*   38 E> */ B(CreateBlockContext), U8(5),
                 B(PushContext), R(2),
                 B(LdaConstant), U8(7),
-                B(Star4),
-                B(CallRuntime), U16(Runtime::kCreatePrivateBrandSymbol), R(4), U8(1),
+                B(Star5),
+                B(CallRuntime), U16(Runtime::kCreatePrivateBrandSymbol), R(5), U8(1),
                 B(StaCurrentContextSlot), U8(3),
+                B(Star5),
   /*   93 E> */ B(CreateClosure), U8(8), U8(2), U8(2),
                 B(Star3),
                 B(LdaConstant), U8(6),
-                B(Star4),
+                B(Star6),
                 B(CreateClosure), U8(9), U8(3), U8(2),
                 B(StaCurrentContextSlot), U8(2),
-                B(Mov), R(3), R(5),
-                B(Mov), R(0), R(6),
-                B(CallRuntime), U16(Runtime::kDefineClass), R(4), U8(3),
+                B(Mov), R(3), R(7),
+                B(Mov), R(0), R(8),
+                B(CallRuntime), U16(Runtime::kDefineClass), R(6), U8(3),
                 B(PopContext), R(2),
-                B(Mov), R(5), R(1),
+                B(Mov), R(7), R(1),
                 B(LdaUndefined),
   /*  126 S> */ B(Return),
 ]
@@ -125,41 +128,42 @@ snippet: "
     }
   }
 "
-frame size: 8
+frame size: 10
 parameter count: 1
-bytecode array length: 82
+bytecode array length: 83
 bytecodes: [
   /*   30 E> */ B(CreateBlockContext), U8(0),
                 B(PushContext), R(2),
                 B(LdaTheHole),
-                B(Star6),
+                B(Star8),
                 B(CreateClosure), U8(2), U8(0), U8(2),
                 B(Star3),
                 B(LdaConstant), U8(1),
-                B(Star4),
+                B(Star6),
                 B(CreateClosure), U8(3), U8(1), U8(2),
-                B(Star7),
-                B(Mov), R(3), R(5),
-                B(CallRuntime), U16(Runtime::kDefineClass), R(4), U8(4),
+                B(Star9),
+                B(Mov), R(3), R(7),
+                B(CallRuntime), U16(Runtime::kDefineClass), R(6), U8(4),
                 B(PopContext), R(2),
-                B(Mov), R(5), R(0),
+                B(Mov), R(7), R(0),
   /*   38 E> */ B(CreateBlockContext), U8(4),
                 B(PushContext), R(2),
                 B(LdaConstant), U8(6),
-                B(Star4),
-                B(CallRuntime), U16(Runtime::kCreatePrivateBrandSymbol), R(4), U8(1),
+                B(Star5),
+                B(CallRuntime), U16(Runtime::kCreatePrivateBrandSymbol), R(5), U8(1),
                 B(StaCurrentContextSlot), U8(3),
+                B(Star5),
   /*   77 E> */ B(CreateClosure), U8(7), U8(2), U8(2),
                 B(Star3),
                 B(LdaConstant), U8(5),
-                B(Star4),
+                B(Star6),
                 B(CreateClosure), U8(8), U8(3), U8(2),
                 B(StaCurrentContextSlot), U8(2),
-                B(Mov), R(3), R(5),
-                B(Mov), R(0), R(6),
-                B(CallRuntime), U16(Runtime::kDefineClass), R(4), U8(3),
+                B(Mov), R(3), R(7),
+                B(Mov), R(0), R(8),
+                B(CallRuntime), U16(Runtime::kDefineClass), R(6), U8(3),
                 B(StaCurrentContextSlot), U8(4),
-                B(Ldar), R(5),
+                B(Ldar), R(7),
                 B(StaCurrentContextSlot), U8(5),
                 B(PopContext), R(2),
                 B(Star1),

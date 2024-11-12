@@ -1640,6 +1640,21 @@ void Heap::CreateInitialMutableObjects() {
     set_decorator_access_set_sfi(*info);
     info = CreateSharedFunctionInfo(isolate_, Builtin::kDecoratorAccessHas, 1);
     set_decorator_access_has_sfi(*info);
+    info =
+        CreateSharedFunctionInfo(isolate_, Builtin::kRunExtraInitializers, 0);
+    set_run_extra_initializers_sfi(*info);
+    info = CreateSharedFunctionInfo(
+        isolate_, Builtin::kDecoratorPrivateMethodAccessGet, 1);
+    set_decorator_private_method_access_get_sfi(*info);
+    info = CreateSharedFunctionInfo(
+        isolate_, Builtin::kDecoratorPrivateAccessorAccessGet, 1);
+    set_decorator_private_accessor_access_get_sfi(*info);
+    info = CreateSharedFunctionInfo(
+        isolate_, Builtin::kDecoratorPrivateAccessorAccessSet, 2);
+    set_decorator_private_accessor_access_set_sfi(*info);
+    info = CreateSharedFunctionInfo(isolate_,
+                                    Builtin::kDecoratorPrivateAccessHas, 1);
+    set_decorator_private_access_has_sfi(*info);
   }
 
   // Trusted roots:

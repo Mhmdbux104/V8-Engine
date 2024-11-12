@@ -1213,6 +1213,42 @@ class JSDecoratorAccessObject : public JSObject {
   OBJECT_CONSTRUCTORS(JSDecoratorAccessObject, JSObject);
 };
 
+class JSDecoratorMethodOrGetterAccessObject : public JSObject {
+ public:
+  DECL_ACCESSORS(get, Tagged<Object>)
+  DECL_ACCESSORS(has, Tagged<Object>)
+
+  // Layout description.
+#define JS_DECORATOR_METHOD_OR_GETTER_ACCESS_OBJECT_FIELDS(V) \
+  V(kGetOffset, kTaggedSize)                                  \
+  V(kHasOffset, kTaggedSize)                                  \
+  V(kSize, 0)
+
+  DEFINE_FIELD_OFFSET_CONSTANTS(
+      JSObject::kHeaderSize, JS_DECORATOR_METHOD_OR_GETTER_ACCESS_OBJECT_FIELDS)
+#undef JS_DECORATOR_METHOD_OR_GETTER_ACCESS_OBJECT_FIELDS
+
+  OBJECT_CONSTRUCTORS(JSDecoratorMethodOrGetterAccessObject, JSObject);
+};
+
+class JSDecoratorSetterAccessObject : public JSObject {
+ public:
+  DECL_ACCESSORS(set, Tagged<Object>)
+  DECL_ACCESSORS(has, Tagged<Object>)
+
+  // Layout description.
+#define JS_DECORATOR_SETTER_ACCESS_OBJECT_FIELDS(V) \
+  V(kSetOffset, kTaggedSize)                        \
+  V(kHasOffset, kTaggedSize)                        \
+  V(kSize, 0)
+
+  DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize,
+                                JS_DECORATOR_SETTER_ACCESS_OBJECT_FIELDS)
+#undef JS_DECORATOR_SETTER_ACCESS_OBJECT_FIELDS
+
+  OBJECT_CONSTRUCTORS(JSDecoratorSetterAccessObject, JSObject);
+};
+
 // JSGlobalProxy's prototype must be a JSGlobalObject or null,
 // and the prototype is hidden. JSGlobalProxy always delegates
 // property accesses to its prototype if the prototype is not null.

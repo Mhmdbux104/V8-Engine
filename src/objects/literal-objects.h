@@ -166,6 +166,8 @@ class ClassBoilerplate : public Struct {
   DECL_ACCESSORS(instance_elements_template, Tagged<Object>)
   DECL_ACCESSORS(instance_computed_properties, Tagged<FixedArray>)
   DECL_ACCESSORS(extra_class_initializers, Tagged<ArrayList>)
+  DECL_ACCESSORS(extra_instance_initializers, Tagged<ArrayList>)
+  DECL_ACCESSORS(extra_static_initializers, Tagged<ArrayList>)
 
   template <typename IsolateT, typename Dictionary>
   static void AddToPropertiesTemplate(IsolateT* isolate,
@@ -188,6 +190,8 @@ class ClassBoilerplate : public Struct {
   V(kInstanceElementsTemplateOffset, kTaggedSize)                       \
   V(kInstanceComputedPropertiesOffset, kTaggedSize)                     \
   V(kExtraClassInitializersOffset, kTaggedSize)                         \
+  V(kExtraInstanceInitializersOffset, kTaggedSize)                      \
+  V(kExtraStaticInitializersOffset, kTaggedSize)                        \
   V(kUnalignedHeaderSize, OBJECT_POINTER_PADDING(kUnalignedHeaderSize)) \
   V(kHeaderSize, 0)                                                     \
   V(kSize, 0)

@@ -296,6 +296,12 @@ struct CastTraits<JSClassElementDecoratorContextObject>
     : public CastTraits<JSObject> {};
 template <>
 struct CastTraits<JSDecoratorAccessObject> : public CastTraits<JSObject> {};
+template <>
+struct CastTraits<JSDecoratorMethodOrGetterAccessObject>
+    : public CastTraits<JSObject> {};
+template <>
+struct CastTraits<JSDecoratorSetterAccessObject> : public CastTraits<JSObject> {
+};
 
 template <>
 struct CastTraits<DeoptimizationFrameTranslation>

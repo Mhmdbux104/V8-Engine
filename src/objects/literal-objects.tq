@@ -32,4 +32,6 @@ extern class ClassBoilerplate extends Struct {
   instance_elements_template: Object;
   instance_computed_properties: FixedArray;
   extra_class_initializers: ArrayList;
+  extra_instance_initializers: ArrayList;
+  extra_static_initializers: ArrayList;
 }
