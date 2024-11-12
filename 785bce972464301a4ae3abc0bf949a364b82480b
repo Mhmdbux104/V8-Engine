@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c90d272_520d5e5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-12T13:11:48Z",
+      "side": 1,
+      "message": "LGTM with very optional nit, and clarification questions.",
+      "revId": "785bce972464301a4ae3abc0bf949a364b82480b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b3b73b7_8212c753",
@@ -37,6 +54,64 @@
         "endLine": 13,
         "endChar": 10
       },
+      "revId": "785bce972464301a4ae3abc0bf949a364b82480b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b581d5_b7e3a475",
+        "filename": "test/mjsunit/wasm/deopt/deopt-multi-instance-different-callee.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-12T13:11:48Z",
+      "side": 1,
+      "message": "No worries, thanks a lot for adding this here.",
+      "parentUuid": "4b3b73b7_8212c753",
+      "range": {
+        "startLine": 13,
+        "startChar": 4,
+        "endLine": 13,
+        "endChar": 10
+      },
+      "revId": "785bce972464301a4ae3abc0bf949a364b82480b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34179f92_8e6a3eb8",
+        "filename": "test/mjsunit/wasm/deopt/deopt-multi-instance-different-callee.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-12T13:11:48Z",
+      "side": 1,
+      "message": "totally optional nit: if you wanted to make this simpler, you could have also a) imported the global with a different value via `addImportedGlobal(\u0027m\u0027, \u0027global\u0027, kWasmExternRef, false)`, or b) exported it via `addGlobal(kWasmI32, true)..exportAs(\u0027global\u0027)` and mutated in JS; in both cases we wouldn\u0027t need `setGlobal`.",
+      "revId": "785bce972464301a4ae3abc0bf949a364b82480b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9379b11b_63ab3eb7",
+        "filename": "test/mjsunit/wasm/deopt/deopt-multi-instance-different-callee.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-12T13:11:48Z",
+      "side": 1,
+      "message": "No change requested, just wanted to say this is an excellent test idea! 😊",
       "revId": "785bce972464301a4ae3abc0bf949a364b82480b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -72,6 +147,24 @@
       "side": 1,
       "message": "It might be important to note here that we still emit the fast paths which I think is a very nice design. (This was implemented in https://crrev.com/c/5656912, though back then it was tested with imported functions, not with cross-instance calls that are more intricate.)",
       "parentUuid": "2f7bf7fa_0e2f5b3f",
+      "revId": "785bce972464301a4ae3abc0bf949a364b82480b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6c5b35b_76b2bb32",
+        "filename": "test/mjsunit/wasm/deopt/deopt-multi-instance-different-callee.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-12T13:11:48Z",
+      "side": 1,
+      "message": "Aha, so this answers part of my question in https://chromium-review.googlesource.com/c/v8/v8/+/6011089/comment/373542e8_d67572de/: We do already prevent deopt loops via `InliningTree::has_non_inlineable_targets`! And what your last comment says (in my own words) is that we still inline, but the slowpath is now the generic call instead of a deopt, nice :)",
+      "parentUuid": "0657a53a_db72046c",
       "revId": "785bce972464301a4ae3abc0bf949a364b82480b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
