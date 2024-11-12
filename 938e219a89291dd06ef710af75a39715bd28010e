@@ -16,6 +16,115 @@
       "message": "Generally lgtm; adding Leszek to sanity check this here as there may be some things lingering that I don\u0027t know about",
       "revId": "938e219a89291dd06ef710af75a39715bd28010e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71dc02e1_cd360c7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-12T12:59:59Z",
+      "side": 1,
+      "message": "some nits, overall lgtm",
+      "revId": "938e219a89291dd06ef710af75a39715bd28010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdeabc00_ca8d3c84",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 934,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-12T12:59:59Z",
+      "side": 1,
+      "message": "maybe worth adding a `unibrow::Utf8::LengthOneByte` and also using that in `WriteUtf8Impl` for `sizeof(Char) \u003d\u003d 1`?",
+      "range": {
+        "startLine": 934,
+        "startChar": 21,
+        "endLine": 934,
+        "endChar": 34
+      },
+      "revId": "938e219a89291dd06ef710af75a39715bd28010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a5bb8c8_45c9a705",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 956,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-12T12:59:59Z",
+      "side": 1,
+      "message": "how about introducing a `capacity_minus_null_byte` outside the loop, and reducing that by `write_null` once on initialization?",
+      "range": {
+        "startLine": 956,
+        "startChar": 49,
+        "endLine": 956,
+        "endChar": 59
+      },
+      "revId": "938e219a89291dd06ef710af75a39715bd28010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3daa772f_a5b64fe2",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 960,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-12T12:59:59Z",
+      "side": 1,
+      "message": "I think `replace_invalid_utf8` can be unconditionally set to `false` for `sizeof(Char) \u003d\u003d 1`",
+      "range": {
+        "startLine": 960,
+        "startChar": 10,
+        "endLine": 960,
+        "endChar": 30
+      },
+      "revId": "938e219a89291dd06ef710af75a39715bd28010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69a73465_2cc3975b",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 968,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-12T12:59:59Z",
+      "side": 1,
+      "message": "you could use `EncodeOneByte` when `sizeof(Char) \u003d\u003d 1`",
+      "range": {
+        "startLine": 968,
+        "startChar": 34,
+        "endLine": 968,
+        "endChar": 40
+      },
+      "revId": "938e219a89291dd06ef710af75a39715bd28010e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
