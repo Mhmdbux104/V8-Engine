@@ -51,6 +51,24 @@
       "parentUuid": "3d5f3ada_6c9afa0c",
       "revId": "6c170665ce855f34a473920aa0c6e7afeb917c87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b005c970_23b8714d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3154,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-12T10:07:02Z",
+      "side": 1,
+      "message": "Ah right, I hadn\u0027t realized that SetNodeInputs calls ConvertInputTo on all inputs :o",
+      "parentUuid": "5115d9ef_737f28a7",
+      "revId": "6c170665ce855f34a473920aa0c6e7afeb917c87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
