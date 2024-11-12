@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfd43500_99be36c4",
+        "filename": "src/builtins/decorators.tq",
+        "patchSetId": 8
+      },
+      "lineNbr": 97,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-11-12T23:40:05Z",
+      "side": 1,
+      "message": "Leaving a comment to remember that these functions need to throw when receiving a non-object.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 97,
+        "endChar": 0
+      },
+      "revId": "c6ed6b53f41268833dfc7c77692c0a6898315c08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
