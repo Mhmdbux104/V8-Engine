@@ -216,6 +216,23 @@ void CodeSerializer::SerializeObjectImpl(Handle<HeapObject> obj,
     SerializeGeneric(data, slot_type);
     data->set_job(job);
     return;
+  } else if (InstanceTypeChecker::IsScopeInfo(instance_type)) {
+    Handle<ScopeInfo> scope_info = Cast<ScopeInfo>(obj);
+    if (scope_info->SloppyEvalCanExtendVars()) {
+      // If |scope_info| has a dependent code field, serialize it as an empty
+      // dependent code.
+      DisallowGarbageCollection no_gc;
+      Tagged<DependentCode> empty_dependent_code =
+          DependentCode::empty_dependent_code(ReadOnlyRoots(isolate()));
+      Tagged<DependentCode> dependent_code = scope_info->dependent_code();
+      if (dependent_code != empty_dependent_code) {
+        scope_info->set_dependent_code(empty_dependent_code);
+        SerializeGeneric(scope_info, slot_type);
+        scope_info->set_dependent_code(dependent_code);
+        return;
+      }
+      // Proceed with generic serialization.
+    }
   }
 
   // NOTE(mmarchini): If we try to serialize an InterpreterData our process
