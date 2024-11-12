@@ -198,6 +198,24 @@
       "parentUuid": "373542e8_d67572de",
       "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9b3a79b_7643b65b",
+        "filename": "test/mjsunit/wasm/inlining-multi-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-12T13:19:42Z",
+      "side": 1,
+      "message": "Answering both of my questions: Your test case in https://crrev.com/c/6011091 is the one that you wanted, and we already have infrastructure thanks to https://crrev.com/c/5656912. In other words, this can stay as-is, no action item required. Please mark as resolved, if that\u0027s correct.",
+      "parentUuid": "70771f8e_c8621cc4",
+      "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
