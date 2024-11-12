@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e5cda16_4fc5b781",
+        "filename": "src/ast/ast.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 3555,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-11-12T22:28:00Z",
+      "side": 1,
+      "message": "This constructor iterates the vector, it may be better to add a constructor that iterates in reverse order, rather than reverting afterwards of iterating in reverse every time we evaluate decorators as the current implementation does.",
+      "range": {
+        "startLine": 3555,
+        "startChar": 22,
+        "endLine": 3555,
+        "endChar": 45
+      },
+      "revId": "81b00a0e4dfb9b0b2f59422b63f3f41f320f4cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "84fe2126_ac728b81",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 5275,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-11-12T22:28:00Z",
+      "side": 1,
+      "message": "I\u0027d like you to confirm my understanding here. Syntactically, class decorators are part of the Class definitions, hence the identifiers, and DecoratorParenthesizedExpression must be in strict mode, OTOH, the decorators evaluation is performed outside of the class lexical environment, so it is ok to parse the decorators outside of the class parsing scope as long as we respect the strictness of the language.",
+      "range": {
+        "startLine": 5275,
+        "startChar": 51,
+        "endLine": 5275,
+        "endChar": 74
+      },
+      "revId": "81b00a0e4dfb9b0b2f59422b63f3f41f320f4cde",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
