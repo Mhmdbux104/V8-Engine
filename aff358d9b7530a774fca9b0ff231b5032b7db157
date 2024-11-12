@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48f8bff7_989c1474",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-12T09:32:58Z",
+      "side": 1,
+      "message": "Thanks! Let\u0027s give it a try",
+      "revId": "aff358d9b7530a774fca9b0ff231b5032b7db157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bcd48999_2627cc0f",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-11-12T09:22:36Z",
       "side": 1,
       "message": "For the record: This is technically a breaking API change and following our API guidelines strictly we would go through deprecation and alternative APIs. \n\nSince embedders anyways need to adjust their callsites, they may as well adjust the casts and types here.",
+      "range": {
+        "startLine": 561,
+        "startChar": 4,
+        "endLine": 561,
+        "endChar": 10
+      },
+      "revId": "aff358d9b7530a774fca9b0ff231b5032b7db157",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63479263_69bbc883",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 561,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-12T09:32:58Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bcd48999_2627cc0f",
       "range": {
         "startLine": 561,
         "startChar": 4,
