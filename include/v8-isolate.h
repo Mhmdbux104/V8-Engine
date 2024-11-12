@@ -901,13 +901,36 @@ class V8_EXPORT Isolate {
                       size_t frames_limit, SampleInfo* sample_info);
 
   /**
-   * Adjusts the amount of registered external memory. Used to give V8 an
-   * indication of the amount of externally allocated memory that is kept alive
-   * by JavaScript objects. V8 uses this to decide when to perform global
-   * garbage collections. Registering externally allocated memory will trigger
-   * global garbage collections more often than it would otherwise in an attempt
-   * to garbage collect the JavaScript objects that keep the externally
-   * allocated memory alive.
+   * This class is used V8 an indication of the amount of externally allocated
+   * memory that is kept alive by JavaScript objects. V8 uses this to decide
+   * when to perform global garbage collections. Registering externally
+   * allocated memory will trigger global garbage collections more often than it
+   * would otherwise in an attempt to garbage collect the JavaScript objects
+   * that keep the externally allocated memory alive.
+   */
+  class V8_EXPORT ExternalMemoryAccounter {
+   public:
+    ExternalMemoryAccounter() = default;
+    ~ExternalMemoryAccounter();
+    ExternalMemoryAccounter(ExternalMemoryAccounter&&);
+    ExternalMemoryAccounter& operator=(ExternalMemoryAccounter&&);
+    ExternalMemoryAccounter(const ExternalMemoryAccounter&) = delete;
+    ExternalMemoryAccounter& operator=(const ExternalMemoryAccounter&) = delete;
+
+    void Increase(Isolate* isolate, size_t size);
+    void Update(Isolate* isolate, int64_t delta);
+    void Decrease(Isolate* isolate, size_t size);
+
+   private:
+#ifdef DEBUG
+    size_t amount_of_external_memory_ = 0;
+    v8::Isolate* isolate_ = nullptr;
+#endif
+  };
+
+  /**
+   * Adjusts the amount of registered external memory. Prefer using
+   * ExternalMemoryAccounter instead.
    *
    * \param change_in_bytes the change in externally allocated memory that is
    *   kept alive by JavaScript objects.

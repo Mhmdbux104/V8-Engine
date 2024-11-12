@@ -12298,14 +12298,16 @@ bool V8_EXPORT ValidateCallbackInfo(const PropertyCallbackInfo<void>& info) {
   return ValidatePropertyCallbackInfo(info);
 }
 
-ExternalMemoryAccounterBase::~ExternalMemoryAccounterBase() {
+}  // namespace internal
+
+Isolate::ExternalMemoryAccounter::~ExternalMemoryAccounter() {
 #ifdef DEBUG
   DCHECK_EQ(amount_of_external_memory_, 0U);
 #endif
 }
 
-ExternalMemoryAccounterBase::ExternalMemoryAccounterBase(
-    ExternalMemoryAccounterBase&& other) V8_NOEXCEPT {
+Isolate::ExternalMemoryAccounter::ExternalMemoryAccounter(
+    ExternalMemoryAccounter&& other) {
 #if DEBUG
   amount_of_external_memory_ =
       std::exchange(other.amount_of_external_memory_, 0U);
@@ -12313,8 +12315,8 @@ ExternalMemoryAccounterBase::ExternalMemoryAccounterBase(
 #endif
 }
 
-ExternalMemoryAccounterBase& ExternalMemoryAccounterBase::operator=(
-    ExternalMemoryAccounterBase&& other) V8_NOEXCEPT {
+Isolate::ExternalMemoryAccounter& Isolate::ExternalMemoryAccounter::operator=(
+    ExternalMemoryAccounter&& other) {
 #if DEBUG
   if (this == &other) {
     return *this;
@@ -12327,7 +12329,7 @@ ExternalMemoryAccounterBase& ExternalMemoryAccounterBase::operator=(
   return *this;
 }
 
-void ExternalMemoryAccounterBase::Increase(Isolate* isolate, size_t size) {
+void Isolate::ExternalMemoryAccounter::Increase(Isolate* isolate, size_t size) {
 #ifdef DEBUG
   DCHECK(isolate == isolate_ || isolate_ == nullptr);
   isolate_ = isolate;
@@ -12337,7 +12339,7 @@ void ExternalMemoryAccounterBase::Increase(Isolate* isolate, size_t size) {
       ->AdjustAmountOfExternalAllocatedMemory(static_cast<int64_t>(size));
 }
 
-void ExternalMemoryAccounterBase::Update(Isolate* isolate, int64_t delta) {
+void Isolate::ExternalMemoryAccounter::Update(Isolate* isolate, int64_t delta) {
 #ifdef DEBUG
   DCHECK(isolate == isolate_ || isolate_ == nullptr);
   DCHECK_GE(static_cast<int64_t>(amount_of_external_memory_), -delta);
@@ -12348,8 +12350,8 @@ void ExternalMemoryAccounterBase::Update(Isolate* isolate, int64_t delta) {
       ->AdjustAmountOfExternalAllocatedMemory(delta);
 }
 
-void ExternalMemoryAccounterBase::Decrease(Isolate* isolate, size_t size) {
-  DisallowGarbageCollection no_gc;
+void Isolate::ExternalMemoryAccounter::Decrease(Isolate* isolate, size_t size) {
+  internal::DisallowGarbageCollection no_gc;
   if (size == 0) {
     return;
   }
@@ -12361,8 +12363,6 @@ void ExternalMemoryAccounterBase::Decrease(Isolate* isolate, size_t size) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   i_isolate->heap()->UpdateExternalMemory(-static_cast<int64_t>(size));
 }
-
-}  // namespace internal
 
 template <>
 bool V8_EXPORT V8_WARN_UNUSED_RESULT
