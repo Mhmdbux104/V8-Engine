@@ -22,6 +22,30 @@
       },
       "revId": "e4339800e32d675656420e434799164a5d0c3bbc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23991396_a5b779ea",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 213,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-12T12:49:41Z",
+      "side": 1,
+      "message": "Because you cannot (easily) use `enum class` for bitsets:\n```\nenum class Foo : uint8_t {\n    kOne,\n    kTwo\n};\n\nint main() {\n    Foo f \u003d Foo::kOne | Foo::kTwo;\n}\n// error: invalid operands to binary expression (\u0027Foo\u0027 and \u0027Foo\u0027)\n```\nSo you need additional logic like this here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/base/flags.h;l\u003d25;drc\u003df4426bce95788f0cf140a802afcf528eb982ec04 which we don\u0027t have on the public API. See also https://chromium-review.googlesource.com/c/v8/v8/+/5975682/comment/a35f3a6c_16e3340b/\n\n\"Classic\" enums OTOH are just `ints`, so this just works. But yeah, the `struct` is a bit of a workaround to get \"namespace-like\" behavior. We could also just use an `enum` without surrounding struct, or even just integer constants with no enum at all. Let me know if you have a preference here.",
+      "parentUuid": "50606810_f3f5da1e",
+      "range": {
+        "startLine": 213,
+        "startChar": 9,
+        "endLine": 213,
+        "endChar": 19
+      },
+      "revId": "e4339800e32d675656420e434799164a5d0c3bbc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -282,6 +282,30 @@
       },
       "revId": "a0ee1a45480e27117568e1e56d06ccac37cec534",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed552afe_8d07c026",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-12T12:49:41Z",
+      "side": 1,
+      "message": "So enforcing this means the implementation is quite a bit simpler (compare with https://source.chromium.org/chromium/chromium/src/+/main:v8/src/api/api.cc;l\u003d6090;drc\u003d18bf68f47ff0c2f2cb4041d4bb1ee2c0910bdfb4 which is quite hard to follow), so there\u0027s less chance of messing up and writing OOB somewhere. The vast majority of use cases look something like this:\n```\nuint32_t len \u003d string-\u003eLength();\nuint16_t* buf \u003d new uint16_t[len];\nstring-\u003eWrite(buf, len);\n```\nSo there\u0027s also no need for all these checks and the length is anyway loaded from memory. And even if the caller didn\u0027t load the length and for some reason only wanted the first N characters, we would still load the length in the WriteImpl method, so there\u0027s no difference in terms of number of memory loads.\n\nSo overall this way simplifies the common use cases while requiring just an additional `length \u003d min(string-\u003eLength(), kConstantLength)` in \"exotic\" use cases (of which I couldn\u0027t find any).",
+      "parentUuid": "9ca74fd2_0b3f001b",
+      "range": {
+        "startLine": 238,
+        "startChar": 2,
+        "endLine": 238,
+        "endChar": 6
+      },
+      "revId": "a0ee1a45480e27117568e1e56d06ccac37cec534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
