@@ -730,6 +730,40 @@ RUNTIME_FUNCTION(Runtime_RunExtraInitializers) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
+RUNTIME_FUNCTION(Runtime_RunDecoratorFieldOrAutoAccessorInitializers) {
+  HandleScope scope(isolate);
+  Handle<Object> receiver = args.at<Object>(0);
+  DirectHandle<ArrayList> initializers =
+      Cast<ArrayList>(direct_handle(args.at<Tuple2>(1)->value1(), isolate));
+  Handle<Object> initial_value = args.at<Object>(2);
+  int length = initializers->length();
+  for (int i = 0; i < length; i++) {
+    Handle<Object> initializer(initializers->get(i), isolate);
+    Handle<Object> initializer_args[1] = {initial_value};
+    DCHECK(IsCallable(*initializer));
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, initial_value,
+        Execution::Call(isolate, initializer, receiver, 1, initializer_args));
+  }
+  return *initial_value;
+}
+
+RUNTIME_FUNCTION(Runtime_RunDecoratorFieldOrAutoAccessorExtraInitializers) {
+  HandleScope scope(isolate);
+  Handle<Object> receiver = args.at<Object>(0);
+  DirectHandle<ArrayList> extra_initializers =
+      Cast<ArrayList>(direct_handle(args.at<Tuple2>(1)->value2(), isolate));
+  int length = extra_initializers->length();
+  for (int i = 0; i < length; i++) {
+    Handle<Object> extra_initializer(extra_initializers->get(i), isolate);
+    DCHECK(IsCallable(*extra_initializer));
+    RETURN_FAILURE_ON_EXCEPTION(
+        isolate,
+        Execution::Call(isolate, extra_initializer, receiver, 0, nullptr));
+  }
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
 RUNTIME_FUNCTION(Runtime_ApplyDecoratorsToClassDefinition) {
   HandleScope scope(isolate);
   Factory* factory = isolate->factory();
@@ -764,6 +798,52 @@ RUNTIME_FUNCTION(Runtime_ApplyDecoratorsToClassDefinition) {
 
   class_boilerplate->set_extra_class_initializers(*extra_class_initializers);
   return *constructor;
+}
+
+RUNTIME_FUNCTION(Runtime_ApplyDecoratorsToFieldDefinition) {
+  HandleScope scope(isolate);
+  Factory* factory = isolate->factory();
+  DirectHandle<Name> field_name = args.at<Name>(0);
+  DirectHandle<Boolean> is_static = args.at<Boolean>(1);
+  DirectHandle<Boolean> is_private = args.at<Boolean>(2);
+
+  DirectHandle<String> field_name_string;
+  if (IsTrue(*is_private)) {
+    field_name_string = direct_handle(
+        Cast<String>(Cast<Symbol>(field_name)->description()), isolate);
+  } else {
+    field_name_string = Cast<String>(field_name);
+  }
+
+  Handle<ArrayList> initializers = factory->NewArrayList(0);
+  DirectHandle<ArrayList> extra_initializers = factory->NewArrayList(0);
+  for (int i = 3; i < args.length(); i++) {
+    Handle<JSDecoratorAccessObject> decorator_access_object =
+        factory->NewJSDecoratorAccessObject(field_name);
+    Handle<JSFunction> add_initializer_function =
+        factory->NewDecoratorAddInitializerFunction(isolate,
+                                                    extra_initializers);
+    Handle<JSClassElementDecoratorContextObject> decorator_context_object =
+        factory->NewJSClassElementDecoratorContextObject(
+            factory->field_string(), decorator_access_object, is_static,
+            is_private, field_name_string, add_initializer_function);
+
+    Handle<Object> initializer;
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, initializer,
+        RunNonAutoAccessorDecorator(
+            isolate, args.at<Object>(i), factory->undefined_value(),
+            add_initializer_function, decorator_context_object,
+            &extra_initializers));
+
+    if (IsCallable(*initializer)) {
+      initializers = ArrayList::Add(isolate, initializers, initializer);
+    }
+  }
+
+  DirectHandle<Tuple2> initializer_lists = isolate->factory()->NewTuple2(
+      initializers, extra_initializers, AllocationType::kYoung);
+  return *initializer_lists;
 }
 
 namespace {
