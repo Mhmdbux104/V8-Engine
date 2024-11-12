@@ -122,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "07b047fb_fd862974",
+        "filename": "test/unittests/diagnostics/etw-control-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-11-12T04:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "865d2960_aa57c9d3",
+      "revId": "9fc61cf15a780f0ef6d87b0c11354ca5cbcd6651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a0f820f8_e2e4778e",
@@ -135,6 +153,30 @@
       "writtenOn": "2024-11-11T22:24:29Z",
       "side": 1,
       "message": "ASSERT_FALSE",
+      "range": {
+        "startLine": 103,
+        "startChar": 12,
+        "endLine": 103,
+        "endChar": 26
+      },
+      "revId": "9fc61cf15a780f0ef6d87b0c11354ca5cbcd6651",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b2f1c52_5dc3144e",
+        "filename": "test/unittests/diagnostics/etw-control-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 103,
+      "author": {
+        "id": 1419747
+      },
+      "writtenOn": "2024-11-12T04:50:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a0f820f8_e2e4778e",
       "range": {
         "startLine": 103,
         "startChar": 12,
