@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e6f79fd_91184cb3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-12T14:17:10Z",
+      "side": 1,
+      "message": "LGTM.\nIt might be fine to merge as is and only fix the deopt loop on main if it still exists. We can hope that is not an issue (not sure if that is true for e.g. psweb which uses multiple instantiations? Maybe they don\u0027t interact with each other directly and are all running on different webworkers?)",
+      "revId": "ea125a8fd2ac7a9663059ba062c184540d468f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4475c9d_82034334",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2767,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-12T14:17:10Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be required. (`CreateFrameState` will disable deopts if it can\u0027t construct a `FrameState`.)\n\n```suggestion\n        bool use_deopt_slowpath \u003d deopts_enabled_;\n        DCHECK_IMPLIES(use_deopt_slowpath \u0026\u0026 !__ generating_unreachable_operations(), frame_state.valid());\n```",
+      "range": {
+        "startLine": 2767,
+        "startChar": 51,
+        "endLine": 2767,
+        "endChar": 72
+      },
+      "revId": "ea125a8fd2ac7a9663059ba062c184540d468f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "201cf776_309e57fa",
@@ -14,6 +54,29 @@
       "writtenOn": "2024-11-12T14:01:50Z",
       "side": 1,
       "message": "See question in comment.",
+      "revId": "ea125a8fd2ac7a9663059ba062c184540d468f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d9d0081_71f49e9c",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2806,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-12T14:17:10Z",
+      "side": 1,
+      "message": "No, let\u0027s say we have polymorphic feedback with 3 cases all of them inlineable, we could still end up inlining 2 of them and skipping the third because of the call count being too low or the budget being completely used, the target being too large to be inlined etc.\nSo those are cases where we \"could\" technically inline but decided not to inline based on heuristics.",
+      "range": {
+        "startLine": 2803,
+        "startChar": 0,
+        "endLine": 2806,
+        "endChar": 47
+      },
       "revId": "ea125a8fd2ac7a9663059ba062c184540d468f05",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
