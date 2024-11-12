@@ -16,6 +16,24 @@
       "message": "New PS with merged `FrameState`.",
       "revId": "6cd2c48a68d47ad0a73f6539362105bd3e523e56",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82fa1b45_ac15e263",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-12T14:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "df8a2eac_1a0dcf07",
+      "revId": "6cd2c48a68d47ad0a73f6539362105bd3e523e56",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

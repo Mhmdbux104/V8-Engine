@@ -312,6 +312,24 @@
       "parentUuid": "dbf4fb14_65cb6e69",
       "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "873f9f51_3d3d6803",
+        "filename": "test/mjsunit/wasm/inlining-multi-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-12T14:55:04Z",
+      "side": 1,
+      "message": "Added the test for cross-instance `call_indirect` deopt loop, unfortunately currently fails. Good catch. Opened https://crbug.com/378584789, skipped test here, would say we fix this on main, but not in this CL. WDYT?",
+      "parentUuid": "05dc3b27_d85750ba",
+      "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

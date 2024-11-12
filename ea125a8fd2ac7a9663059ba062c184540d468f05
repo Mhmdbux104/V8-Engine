@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62a4e3b0_be10fa52",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2767,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-12T14:55:04Z",
+      "side": 1,
+      "message": "DONE (although the `generating_unreachable_operations` check is not necessary, because we bail out in that case already earlier).\n\nAlso, I quite dislike passing flags through global state, so if we refactor this later/in a separate CL, I would be for not mutating `deopts_enabled_` in `CreateFrameState` and instead make it const. But that\u0027s a separate discussion/cleanup.)",
+      "parentUuid": "b4475c9d_82034334",
+      "range": {
+        "startLine": 2767,
+        "startChar": 51,
+        "endLine": 2767,
+        "endChar": 72
+      },
+      "revId": "ea125a8fd2ac7a9663059ba062c184540d468f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "201cf776_309e57fa",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af91d4c8_5576f0a1",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2803,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-12T14:55:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "201cf776_309e57fa",
+      "revId": "ea125a8fd2ac7a9663059ba062c184540d468f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d9d0081_71f49e9c",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-11-12T14:17:10Z",
       "side": 1,
       "message": "No, let\u0027s say we have polymorphic feedback with 3 cases all of them inlineable, we could still end up inlining 2 of them and skipping the third because of the call count being too low or the budget being completely used, the target being too large to be inlined etc.\nSo those are cases where we \"could\" technically inline but decided not to inline based on heuristics.",
+      "range": {
+        "startLine": 2803,
+        "startChar": 0,
+        "endLine": 2806,
+        "endChar": 47
+      },
+      "revId": "ea125a8fd2ac7a9663059ba062c184540d468f05",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "329a16c0_9c8134d6",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2806,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-12T14:55:04Z",
+      "side": 1,
+      "message": "Right, thanks for the example.\n\nWhen we clean this up (not here, not now), we should probably move more of that logic into `InliningTree`, I think we have all the information available there, and can a-priori decide whether to not use deopts, namely:\n- when we have `non_inlineable_targets` (to prevent deopt loops from target/instance mismatches)\n- when we could have inlined targets, but didn\u0027t due to budget/call counts (again, to prevent deopt loops, the case you just described)",
+      "parentUuid": "3d9d0081_71f49e9c",
       "range": {
         "startLine": 2803,
         "startChar": 0,
