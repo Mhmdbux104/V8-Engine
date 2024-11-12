@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "03d001f3_0b7751bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-11-12T23:52:16Z",
+      "side": 1,
+      "message": "@syg@chromium.org This is mostly in the shape I want it to be, but it will be affected by the others CLs. Same question in this CL, decorator-related bytecode is only generated for decorated properties, but there is a single runtime call for each decorated property, should we look into merging them into a single one.\n\nAlso, by this point it feels that there is a lot of similar code and I\u0027ve done some work to deduplicate it, but suggestions are appreciated.",
+      "revId": "070bf1d4d3e7f262ff4342565d188f720371d09d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
