@@ -574,10 +574,10 @@ TEST(ArrayBuffer_NewBackingStore_EmptyDeleter) {
       v8::ArrayBuffer::NewBackingStore(buffer, size,
                                        v8::BackingStore::EmptyDeleter, nullptr);
   uint64_t external_memory_before =
-      isolate->AdjustAmountOfExternalAllocatedMemory(0);
+      isolate->GetAmountOfExternalAllocatedMemoryForTesting();
   v8::ArrayBuffer::New(isolate, std::move(backing_store));
   uint64_t external_memory_after =
-      isolate->AdjustAmountOfExternalAllocatedMemory(0);
+      isolate->GetAmountOfExternalAllocatedMemoryForTesting();
   // The ArrayBuffer constructor does not increase the external memory counter.
   // The counter may decrease however if the allocation triggers GC.
   CHECK_GE(external_memory_before, external_memory_after);
@@ -594,10 +594,10 @@ TEST(SharedArrayBuffer_NewBackingStore_EmptyDeleter) {
       v8::SharedArrayBuffer::NewBackingStore(
           buffer, size, v8::BackingStore::EmptyDeleter, nullptr);
   uint64_t external_memory_before =
-      isolate->AdjustAmountOfExternalAllocatedMemory(0);
+      isolate->GetAmountOfExternalAllocatedMemoryForTesting();
   v8::SharedArrayBuffer::New(isolate, std::move(backing_store));
   uint64_t external_memory_after =
-      isolate->AdjustAmountOfExternalAllocatedMemory(0);
+      isolate->GetAmountOfExternalAllocatedMemoryForTesting();
   // The SharedArrayBuffer constructor does not increase the external memory
   // counter. The counter may decrease however if the allocation triggers GC.
   CHECK_GE(external_memory_before, external_memory_after);
