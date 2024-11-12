@@ -190,6 +190,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "380163f7_a9ce168b",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-12T17:15:22Z",
+      "side": 1,
+      "message": "Also chatted with Leszek now, and this seems to be a reasonably good solution, at least there\u0027s no obviously better option it seems. So I think I\u0027ll go with this for now, but we still have some time to change things until this API is stable (by which I guess I mean it\u0027s used by our Embedders).",
+      "parentUuid": "13d0e4ee_00cfab16",
+      "range": {
+        "startLine": 209,
+        "startChar": 0,
+        "endLine": 222,
+        "endChar": 0
+      },
+      "revId": "a0ee1a45480e27117568e1e56d06ccac37cec534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b70e2d3_a1bc7c15",
