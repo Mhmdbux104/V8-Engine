@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "544bb3ad_25808407",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 20
+      },
+      "lineNbr": 3553,
+      "author": {
+        "id": 1506979
+      },
+      "writtenOn": "2024-11-12T22:28:15Z",
+      "side": 1,
+      "message": "This will avoid generating the bytecode for classes without decorators but not for classes with decorators and without extra initializers. We could avoid the runtime call if we use a `JSArray` instead of an `ArrayList` for the initializer list and emit the bytecode to query the length. We\u0027d still emit the bytecode instructions, but we would not execute the runtime call.",
+      "range": {
+        "startLine": 3553,
+        "startChar": 0,
+        "endLine": 3553,
+        "endChar": 44
+      },
+      "revId": "8ea3c6639cbd4c4a0a8917481e40812c69fc8df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
