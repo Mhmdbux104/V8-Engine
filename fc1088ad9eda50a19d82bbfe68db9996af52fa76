@@ -39,6 +39,30 @@
       },
       "revId": "fc1088ad9eda50a19d82bbfe68db9996af52fa76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7aee51e_374330fb",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-13T15:25:46Z",
+      "side": 1,
+      "message": "Yes, when we go from monomorphic to polymorphic, we\u0027ll have 2 known targets but 4 slots, so I\u0027d hope that the two other slots are \"uninitialized\".",
+      "parentUuid": "7bed778e_2358868d",
+      "range": {
+        "startLine": 1526,
+        "startChar": 62,
+        "endLine": 1526,
+        "endChar": 75
+      },
+      "revId": "fc1088ad9eda50a19d82bbfe68db9996af52fa76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
