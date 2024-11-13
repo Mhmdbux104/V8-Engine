@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ddc39d6_45deb59c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-13T14:47:24Z",
+      "side": 1,
+      "message": "LGTM, thanks a lot!",
+      "revId": "df5dcb1cf809c41aaf617ec845d3fb03eddb4398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a30b293e_a2464216",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-13T14:47:24Z",
+      "side": 1,
+      "message": "Nit: most of the code uses west-const afaict. (though I really don\u0027t care 😊)",
+      "revId": "df5dcb1cf809c41aaf617ec845d3fb03eddb4398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b2132e81_640442ae",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-13T14:47:24Z",
+      "side": 1,
+      "message": "Should we extend this sentence to explicitly mention that this implies that the `WasmCrossInstanceCallSymbol` therefore can appear in the polymorphic `FixedArray`?\n(It might not be fully obvious otherwise as the `MegamorphicSymbol` is semantically very different but also a sentinel value.)",
+      "range": {
+        "startLine": 1525,
+        "startChar": 0,
+        "endLine": 1526,
+        "endChar": 43
+      },
+      "revId": "df5dcb1cf809c41aaf617ec845d3fb03eddb4398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
