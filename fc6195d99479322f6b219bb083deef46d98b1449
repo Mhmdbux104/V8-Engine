@@ -1,6 +1,40 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2b9bfed_ea741c5e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-13T15:56:47Z",
+      "side": 1,
+      "message": "nit: this opening parenthesis never closes.",
+      "revId": "fc6195d99479322f6b219bb083deef46d98b1449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "294e0c43_6878c08a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-13T15:56:47Z",
+      "side": 1,
+      "message": "What you describe here is actually a \"trusted pointer\". A \"protected pointer\" points from trusted space to trusted space. It\u0027s compressed like a normal pointer, but uses another cage base on decompression. There are no tables involved.",
+      "revId": "fc6195d99479322f6b219bb083deef46d98b1449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "c82302eb_dffe573c",
@@ -18,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af928547_9f131786",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-13T15:56:47Z",
+      "side": 1,
+      "message": "Thanks, LGTM, but please fix the commit message :)",
+      "revId": "fc6195d99479322f6b219bb083deef46d98b1449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f6e8bf7_82f9532d",
@@ -31,6 +82,24 @@
       "writtenOn": "2024-11-13T14:17:54Z",
       "side": 1,
       "message": "I chose this target name as it doesn\u0027t require people to adapt to any new names, `protected` is still in the name. I also liked `kInvalidAccessWillTrap` and don\u0027t have strong preferences on the name.",
+      "revId": "fc6195d99479322f6b219bb083deef46d98b1449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "850a3b51_7121a74a",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-13T15:56:47Z",
+      "side": 1,
+      "message": "Ack, I like the new name!",
+      "parentUuid": "1f6e8bf7_82f9532d",
       "revId": "fc6195d99479322f6b219bb083deef46d98b1449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
