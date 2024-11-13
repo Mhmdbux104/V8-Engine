@@ -76,6 +76,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6eae41c1_353e46cd",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-13T15:25:00Z",
+      "side": 1,
+      "message": "... 😭\nIt\u0027s not a const isolate but a const pointer. Congrats, Matthias. 😄",
+      "parentUuid": "28d1cff9_3b890e3e",
+      "revId": "df5dcb1cf809c41aaf617ec845d3fb03eddb4398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b2132e81_640442ae",
