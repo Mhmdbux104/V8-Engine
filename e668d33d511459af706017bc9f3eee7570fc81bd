@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d1e4066_82aa28e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1586961
+      },
+      "writtenOn": "2024-11-13T13:14:25Z",
+      "side": 1,
+      "message": "Hi Patrick! I thought you\u0027d like to take a look at this, it did increase performance a lot for charclasses like \\w",
+      "revId": "e668d33d511459af706017bc9f3eee7570fc81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
