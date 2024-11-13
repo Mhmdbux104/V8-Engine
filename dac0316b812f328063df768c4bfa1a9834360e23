@@ -80,6 +80,30 @@
       },
       "revId": "dac0316b812f328063df768c4bfa1a9834360e23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf4cd477_e5d866cc",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-13T10:31:21Z",
+      "side": 1,
+      "message": "I was about to do that but then I realized that `DependentCode` doesn\u0027t have a dedicated instance type, it\u0027s just a `WeakArrayList` and there are other non-`DependentCode` usages. So I went with a simpler approach.",
+      "parentUuid": "f9559407_137e5362",
+      "range": {
+        "startLine": 227,
+        "startChar": 13,
+        "endLine": 227,
+        "endChar": 26
+      },
+      "revId": "dac0316b812f328063df768c4bfa1a9834360e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
