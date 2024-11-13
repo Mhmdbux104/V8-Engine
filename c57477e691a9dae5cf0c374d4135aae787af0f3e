@@ -16,6 +16,23 @@
       "message": "PTAL. As discussed, this revert will only land on the 13.2 branch.",
       "revId": "c57477e691a9dae5cf0c374d4135aae787af0f3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0eccfe8c_505546ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-11-13T15:09:51Z",
+      "side": 1,
+      "message": "There\u0027s a CQ on this branch. You could remove all these CL footers.",
+      "revId": "c57477e691a9dae5cf0c374d4135aae787af0f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
