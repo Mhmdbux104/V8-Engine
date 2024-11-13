@@ -38,17 +38,21 @@ Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
   DCHECK_NE(cons->second()->length(), 0);
   DCHECK(!HeapLayout::InAnySharedSpace(*cons));
 
-  // TurboFan can create cons strings with empty first parts.
-  while (cons->first()->length() == 0) {
-    // We do not want to call this function recursively. Therefore we call
-    // String::Flatten only in those cases where String::SlowFlatten is not
-    // called again.
-    if (IsConsString(cons->second()) && !cons->second()->IsFlat()) {
-      cons = handle(Cast<ConsString>(cons->second()), isolate);
-    } else {
-      return String::Flatten(isolate, handle(cons->second(), isolate),
-                             allocation);
-    }
+  // TurboFan can create cons strings with empty first parts. Canonicalize the
+  // cons string root (`cons`) shape here.
+  if (cons->first()->length() == 0) {
+    DisallowGarbageCollection no_gc;
+    Tagged<ConsString> raw_cons = *cons;
+    Tagged<String> second = raw_cons->second();
+    raw_cons->set_first(second);
+    raw_cons->set_second(ReadOnlyRoots(isolate).empty_string());
+    // This ensures that the root of the cons tree is in-place flattened, i.e.
+    // that `String::Flatten(s); s->IsFlat();` holds.
+    DCHECK(raw_cons->IsFlat());
+    if (StringShape{second}.IsSequential()) return cons;
+    // Note that the remaining subtree may still be non-flat and we thus
+    // need to continue below.
+    cons = handle(second, isolate);
   }
 
   DCHECK(AllowGarbageCollection::IsAllowed());
