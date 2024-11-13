@@ -366,6 +366,24 @@
       "parentUuid": "c1b773d2_4c3d7ea7",
       "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab1f8683_afdb8005",
+        "filename": "test/mjsunit/wasm/inlining-multi-instance.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 93,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-13T09:17:31Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "fb24852b_f29982f0",
+      "revId": "1d96ede90c10ba71bc7bd578fae87f27092fa0ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
