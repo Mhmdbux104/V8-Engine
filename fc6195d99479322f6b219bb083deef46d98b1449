@@ -73,6 +73,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "40dfeadc_83d58e64",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-13T16:10:55Z",
+      "side": 1,
+      "message": "I know that the terms can be confusing. See the glossary for an explanation: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/GLOSSARY.md\n\nMy thinking: A trusted pointer /can be trusted/ because it goes through a table. A protected pointer /is protected from manipulation/ because it\u0027s stored outside the sandbox.",
+      "parentUuid": "adadfeb7_b18e8515",
+      "revId": "fc6195d99479322f6b219bb083deef46d98b1449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c82302eb_dffe573c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
