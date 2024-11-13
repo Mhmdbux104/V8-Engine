@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36edce9d_46ecc3ae",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-13T10:51:19Z",
+      "side": 1,
+      "message": "This logic is lost in your CL, but it is quite useful. E.g. we don\u0027t need to allocate/copy `ThinString`s, but in your version we do.",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "9ffa5bac2e6a18b5224d2ccf8f2a54bd5d23566f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
