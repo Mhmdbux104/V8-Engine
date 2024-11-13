@@ -128,6 +128,30 @@
       },
       "revId": "dac0316b812f328063df768c4bfa1a9834360e23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec0555f5_103de685",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-13T11:23:15Z",
+      "side": 1,
+      "message": "I added a TODO, I\u0027ll do it in a follow-up CL.",
+      "parentUuid": "814b2fd8_380840e1",
+      "range": {
+        "startLine": 227,
+        "startChar": 13,
+        "endLine": 227,
+        "endChar": 26
+      },
+      "revId": "dac0316b812f328063df768c4bfa1a9834360e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
