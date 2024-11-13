@@ -70,6 +70,30 @@
       },
       "revId": "9ffa5bac2e6a18b5224d2ccf8f2a54bd5d23566f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e4f78c85_834293fd",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-13T11:36:28Z",
+      "side": 1,
+      "message": "(I added an early return for the sequential case.)",
+      "parentUuid": "23990c06_bf1c6c5f",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "9ffa5bac2e6a18b5224d2ccf8f2a54bd5d23566f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
