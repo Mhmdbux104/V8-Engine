@@ -33,6 +33,24 @@
       "message": "lgtm, thanks!\n\n(you\u0027ll need to touch some test files to fix the failures, at that point somebody has to lgtm again... oh well)",
       "revId": "3a2efbaa938624325e7bcbcf5973c69cabbd489b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b89688b0_4890fb66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-13T18:53:44Z",
+      "side": 1,
+      "message": "Oops, I knew I was too optimistic in assuming no tests would fail...",
+      "parentUuid": "81c3619d_eba60dab",
+      "revId": "3a2efbaa938624325e7bcbcf5973c69cabbd489b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
