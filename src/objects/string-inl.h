@@ -645,7 +645,11 @@ Handle<String> String::Flatten(Isolate* isolate, Handle<String> string,
     Tagged<ConsString> cons = Cast<ConsString>(s);
     if (!cons->IsFlat()) {
       AllowGarbageCollection yes_gc;
-      return SlowFlatten(isolate, handle(cons, isolate), allocation);
+      DCHECK_EQ(*string, s);
+      Handle<String> result =
+          SlowFlatten(isolate, Cast<ConsString>(string), allocation);
+      DCHECK(result->IsFlat());
+      return result;
     }
     s = cons->first();
     shape = StringShape(s);
@@ -656,6 +660,7 @@ Handle<String> String::Flatten(Isolate* isolate, Handle<String> string,
     DCHECK(!IsConsString(s));
   }
 
+  DCHECK(s->IsFlat());
   return handle(s, isolate);
 }
 
