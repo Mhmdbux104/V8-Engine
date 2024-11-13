@@ -162,10 +162,6 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
   DCHECK_EQ(mode(), kJSOnly);
   if (!IrOpcode::IsInlineeOpcode(node->opcode())) return NoChange();
 
-  if (total_inlined_bytecode_size_ >= max_inlined_bytecode_size_absolute_) {
-    return NoChange();
-  }
-
   // Check if we already saw that {node} before, and if so, just skip it.
   if (seen_.find(node->id()) != seen_.end()) return NoChange();
 
@@ -262,12 +258,25 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
   // JSInliningHeuristic.
   seen_.insert(node->id());
 
+  // if (candidate.num_functions == 1) {
+  //   Node* target = node->InputAt(JSCallOrConstructNode::TargetIndex());
+  //   if (known_inlined_sizes_.contains(target) &&
+  //       known_inlined_sizes_[target] == InliningSize::kAlwaysSmall) {
+  //     //std::cout << "Will force inlining here\n";
+  //     candidate_is_small = true;
+  //   }
+  // }
+
   // Forcibly inline small functions here. In the case of polymorphic inlining
   // candidate_is_small is set only when all functions are small.
   if (candidate_is_small) {
     TRACE("Inlining small function(s) at call site #"
           << node->id() << ":" << node->op()->mnemonic());
     return InlineCandidate(candidate, true);
+  }
+
+  if (total_inlined_bytecode_size_ >= max_inlined_bytecode_size_absolute_) {
+    return NoChange();
   }
 
   // In the general case we remember the candidate for later.
@@ -708,9 +717,21 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
   DCHECK_NE(node->opcode(), IrOpcode::kJSWasmCall);
 #endif  // V8_ENABLE_WEBASSEMBLY
   if (num_calls == 1) {
+    // size_t node_count_before = graph()->NodeCount();
     Reduction const reduction = inliner_.ReduceJSCall(node);
+    // size_t node_count_after = graph()->NodeCount();
+    // size_t added = node_count_after - node_count_before;
     if (reduction.Changed()) {
       total_inlined_bytecode_size_ += candidate.bytecode[0].value().length();
+      //   if (added < 40) {
+      //     DCHECK(IrOpcode::IsInlineeOpcode(node->opcode()));
+      //     Node* target = node->InputAt(JSCallOrConstructNode::TargetIndex());
+      //     if (!known_inlined_sizes_.contains(target)) {
+      //       //std::cout << "Recording AlwaysSmall hint\n";
+      //       //target->Print();
+      //       known_inlined_sizes_[target] = InliningSize::kAlwaysSmall;
+      //     }
+      //   }
     }
     return reduction;
   }
@@ -790,23 +811,44 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
 
 bool JSInliningHeuristic::CandidateCompare::operator()(
     const Candidate& left, const Candidate& right) const {
+  constexpr bool kInlineLeftFirst = true, kInlineRightFirst = false;
   if (right.frequency.IsUnknown()) {
     if (left.frequency.IsUnknown()) {
       // If left and right are both unknown then the ordering is indeterminate,
       // which breaks strict weak ordering requirements, so we fall back to the
       // node id as a tie breaker.
-      return left.node->id() > right.node->id();
+      if (left.total_size < right.total_size) {
+        return kInlineLeftFirst;
+      } else if (left.total_size > right.total_size) {
+        return kInlineRightFirst;
+      } else {
+        return left.node->id() > right.node->id();
+      }
+    } else {
+      return kInlineLeftFirst;
     }
-    return true;
   } else if (left.frequency.IsUnknown()) {
-    return false;
-  } else if (left.frequency.value() > right.frequency.value()) {
-    return true;
-  } else if (left.frequency.value() < right.frequency.value()) {
-    return false;
+    return kInlineRightFirst;
+  }
+
+  int left_score = left.frequency.value() / left.total_size;
+  int right_score = right.frequency.value() / right.total_size;
+
+  if (left_score > right_score) {
+    return kInlineLeftFirst;
+  } else if (left_score < right_score) {
+    return kInlineRightFirst;
   } else {
     return left.node->id() > right.node->id();
   }
+
+  // else if (left.frequency.value() > right.frequency.value()) {
+  //   return true;
+  // } else if (left.frequency.value() < right.frequency.value()) {
+  //   return false;
+  // } else {
+  //   return left.node->id() > right.node->id();
+  // }
 }
 
 void JSInliningHeuristic::PrintCandidates() {
