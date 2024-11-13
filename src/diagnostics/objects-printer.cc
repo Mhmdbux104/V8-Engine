@@ -2005,9 +2005,9 @@ void JSDisposableStackBase::JSDisposableStackBasePrint(std::ostream& os) {
   os << "\n - stack: " << Brief(stack());
   os << "\n - length: " << length();
   os << "\n - state: " << state();
-  os << "\n - needsAwait: " << needsAwait();
-  os << "\n - hasAwaited: " << hasAwaited();
-  os << "\n - suppressedErrorCreated: " << suppressedErrorCreated();
+  os << "\n - needsAwait: " << needs_await();
+  os << "\n - hasAwaited: " << has_awaited();
+  os << "\n - suppressedErrorCreated: " << suppressed_error_created();
   os << "\n - error: " << error();
   os << "\n - error_message: " << error_message();
   JSObjectPrintBody(os, *this);
@@ -2018,9 +2018,9 @@ void JSAsyncDisposableStack::JSAsyncDisposableStackPrint(std::ostream& os) {
   os << "\n - stack: " << Brief(stack());
   os << "\n - length: " << length();
   os << "\n - state: " << state();
-  os << "\n - needsAwait: " << needsAwait();
-  os << "\n - hasAwaited: " << hasAwaited();
-  os << "\n - suppressedErrorCreated: " << suppressedErrorCreated();
+  os << "\n - needsAwait: " << needs_await();
+  os << "\n - hasAwaited: " << has_awaited();
+  os << "\n - suppressedErrorCreated: " << suppressed_error_created();
   os << "\n - error: " << error();
   os << "\n - error_message: " << error_message();
   JSObjectPrintBody(os, *this);
