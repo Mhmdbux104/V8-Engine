@@ -111,6 +111,30 @@
       },
       "revId": "fc1088ad9eda50a19d82bbfe68db9996af52fa76",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30320feb_dc5da73a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1526,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-13T15:30:36Z",
+      "side": 1,
+      "message": "Jakob beat me to it 😄",
+      "parentUuid": "cd3a0531_efcd2cf3",
+      "range": {
+        "startLine": 1526,
+        "startChar": 62,
+        "endLine": 1526,
+        "endChar": 75
+      },
+      "revId": "fc1088ad9eda50a19d82bbfe68db9996af52fa76",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
