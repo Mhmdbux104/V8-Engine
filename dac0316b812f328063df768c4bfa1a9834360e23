@@ -104,6 +104,30 @@
       },
       "revId": "dac0316b812f328063df768c4bfa1a9834360e23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "814b2fd8_380840e1",
+        "filename": "src/snapshot/code-serializer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-13T10:46:01Z",
+      "side": 1,
+      "message": "Sg. But note it\u0027d be easy to add a dedicated instance type based on TaggedArrayBase, see: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/fixed-array.h;l\u003d499;drc\u003d86645dfc93a07bfd0b49b78aa06b292c8149a075",
+      "parentUuid": "bf4cd477_e5d866cc",
+      "range": {
+        "startLine": 227,
+        "startChar": 13,
+        "endLine": 227,
+        "endChar": 26
+      },
+      "revId": "dac0316b812f328063df768c4bfa1a9834360e23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
