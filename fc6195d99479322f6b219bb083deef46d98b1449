@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73658b6b_a140720f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-13T16:06:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a2b9bfed_ea741c5e",
+      "revId": "fc6195d99479322f6b219bb083deef46d98b1449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "294e0c43_6878c08a",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-11-13T15:56:47Z",
       "side": 1,
       "message": "What you describe here is actually a \"trusted pointer\". A \"protected pointer\" points from trusted space to trusted space. It\u0027s compressed like a normal pointer, but uses another cage base on decompression. There are no tables involved.",
+      "revId": "fc6195d99479322f6b219bb083deef46d98b1449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "adadfeb7_b18e8515",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-13T16:06:49Z",
+      "side": 1,
+      "message": "I changed the description. Why is it \"protected\" then? The pointer doesn\u0027t have any protection, the load, doens\u0027t have any protection either, instead we \"trust\" the pointer to be non-modifiable by an attacker and hope for the best?\n\nWhy is the pointer from the sandbox into the trusted space a \"trusted pointer\"? Isn\u0027t it protected via the table as described in my previous message? 😕",
+      "parentUuid": "294e0c43_6878c08a",
       "revId": "fc6195d99479322f6b219bb083deef46d98b1449",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
