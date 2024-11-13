@@ -99,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8630af4c_d1f97917",
+        "filename": "test/mjsunit/wasm/deopt/deopt-multi-instance-different-callee.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-13T09:39:47Z",
+      "side": 1,
+      "message": "I realized the same and then was too lazy after I had already uploaded the test case. 😄 Done now, probably I was just used to having to define all these functions for wasm struct / array accesses in other tests.",
+      "parentUuid": "34179f92_8e6a3eb8",
+      "revId": "785bce972464301a4ae3abc0bf949a364b82480b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9379b11b_63ab3eb7",
@@ -112,6 +130,24 @@
       "writtenOn": "2024-11-12T13:11:48Z",
       "side": 1,
       "message": "No change requested, just wanted to say this is an excellent test idea! 😊",
+      "revId": "785bce972464301a4ae3abc0bf949a364b82480b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af99eddf_264e12b4",
+        "filename": "test/mjsunit/wasm/deopt/deopt-multi-instance-different-callee.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-13T09:39:47Z",
+      "side": 1,
+      "message": "Thanks 😊",
+      "parentUuid": "9379b11b_63ab3eb7",
       "revId": "785bce972464301a4ae3abc0bf949a364b82480b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -165,6 +201,24 @@
       "side": 1,
       "message": "Aha, so this answers part of my question in https://chromium-review.googlesource.com/c/v8/v8/+/6011089/comment/373542e8_d67572de/: We do already prevent deopt loops via `InliningTree::has_non_inlineable_targets`! And what your last comment says (in my own words) is that we still inline, but the slowpath is now the generic call instead of a deopt, nice :)",
       "parentUuid": "0657a53a_db72046c",
+      "revId": "785bce972464301a4ae3abc0bf949a364b82480b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "910be3fe_741853ec",
+        "filename": "test/mjsunit/wasm/deopt/deopt-multi-instance-different-callee.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-13T09:39:47Z",
+      "side": 1,
+      "message": "Yeah, and I guess, in an ideal world we\u0027d also test that we indeed still emit the inlined paths and didn\u0027t go to the megamorphic case here. (One reason why I\u0027d like to look into FileCheck for our message test cases. That\u0027s something for a less busy time though.",
+      "parentUuid": "d6c5b35b_76b2bb32",
       "revId": "785bce972464301a4ae3abc0bf949a364b82480b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
