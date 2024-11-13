@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac05fe1b_2d7eb95e",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-13T15:29:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55a6f12f_4815d2c1",
+      "range": {
+        "startLine": 761,
+        "startChar": 56,
+        "endLine": 761,
+        "endChar": 78
+      },
+      "revId": "df5dcb1cf809c41aaf617ec845d3fb03eddb4398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a30b293e_a2464216",
@@ -90,6 +114,24 @@
       "side": 1,
       "message": "... 😭\nIt\u0027s not a const isolate but a const pointer. Congrats, Matthias. 😄",
       "parentUuid": "28d1cff9_3b890e3e",
+      "revId": "df5dcb1cf809c41aaf617ec845d3fb03eddb4398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84f5690d_0cd67d22",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1486,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-13T15:29:41Z",
+      "side": 1,
+      "message": "Haha, well my bad, should have double checked before \"fixing\" 😄",
+      "parentUuid": "6eae41c1_353e46cd",
       "revId": "df5dcb1cf809c41aaf617ec845d3fb03eddb4398",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
