@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2011c35d_b9d81af8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-11-13T22:51:01Z",
+      "side": 1,
+      "message": "This Cl includes two follow-ups: 1) fix the variable formats in JSDisposableStackBase, 2) and pass the pending message to the runtime call. PTAL. Thanks",
+      "revId": "504eafbc6b6a1191172f9c65f601375a1e760341",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
