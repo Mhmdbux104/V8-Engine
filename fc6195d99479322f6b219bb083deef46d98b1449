@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c82302eb_dffe573c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-13T14:17:54Z",
+      "side": 1,
+      "message": "@clemensb@chromium.org: PTAL.",
+      "revId": "fc6195d99479322f6b219bb083deef46d98b1449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f6e8bf7_82f9532d",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1552,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-13T14:17:54Z",
+      "side": 1,
+      "message": "I chose this target name as it doesn\u0027t require people to adapt to any new names, `protected` is still in the name. I also liked `kInvalidAccessWillTrap` and don\u0027t have strong preferences on the name.",
+      "revId": "fc6195d99479322f6b219bb083deef46d98b1449",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
