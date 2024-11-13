@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b77275c_255ec841",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-13T11:35:56Z",
+      "side": 1,
+      "message": "`cons` is in-place flattened with the sequential result at the end of this function, that needs to happen on the cons tree root. I think it\u0027s better to do an extra dispatch for this special case (I assume it happens rarely), to reduce complexity in the rest of then fn.",
+      "parentUuid": "845120f4_e1c6be8d",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "24bf769aac63d644570047c484b104c6599a9de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "28d9801a_18911d80",
         "filename": "test/mjsunit/regress/regress-377829476.js",
         "patchSetId": 8
@@ -54,6 +78,30 @@
       "writtenOn": "2024-11-13T10:51:19Z",
       "side": 1,
       "message": "Won\u0027t this deopt immediately because we don\u0027t have feedback?",
+      "range": {
+        "startLine": 23,
+        "startChar": 1,
+        "endLine": 23,
+        "endChar": 27
+      },
+      "revId": "24bf769aac63d644570047c484b104c6599a9de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3fe1350_e3fe454f",
+        "filename": "test/mjsunit/regress/regress-377829476.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-13T11:35:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "28d9801a_18911d80",
       "range": {
         "startLine": 23,
         "startChar": 1,

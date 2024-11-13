@@ -46,6 +46,30 @@
       },
       "revId": "9ffa5bac2e6a18b5224d2ccf8f2a54bd5d23566f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23990c06_bf1c6c5f",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-13T11:35:56Z",
+      "side": 1,
+      "message": "\u003e but it is quite useful\n\nI don\u0027t know, is it? Note this only applies to the (assumed) narrow path of TF-flat-cons-strings (TFCS).\n\nI\u0027m a bit wary of treating TFCS differently here than normal-flat-cons-strings (NFCS). Specifically, NFCS have at some point gone through SlowFlatten and the entire cons tree was replaced by a sequential string.\n\nIf we call String::Flatten again on a just-canonicalized TFCS, it\u0027s possible that `cons-\u003efirst()` is nonflat and `DCHECK(s-\u003eIsFlat())` at the end fails, no?\n\nAnother: if the non-empty part of the just-canonicalized TFCS is a SlicedString, it would remain so if we were to call String::Flatten again. Again, that\u0027s not how we treat NFCS.\n\n.. so my feeling is to stick as close as possible to treating just-canonicalized TFCS like the initial flattening of NFCS.",
+      "parentUuid": "6f115ab1_f68e90fb",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 41
+      },
+      "revId": "9ffa5bac2e6a18b5224d2ccf8f2a54bd5d23566f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
