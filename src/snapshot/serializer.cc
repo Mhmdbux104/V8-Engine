@@ -169,6 +169,8 @@ void Serializer::SerializeObject(Handle<HeapObject> obj, SlotType slot_type) {
       // TODO(v8:11429,pthier): Handle Baseline code in cases we want to
       // serialize it.
       obj = handle(code->bytecode_or_interpreter_data(), isolate());
+    } else {
+      CHECK(code->is_builtin());
     }
   }
   SerializeObjectImpl(obj, slot_type);
@@ -844,7 +846,6 @@ void Serializer::ObjectSerializer::Serialize(SlotType slot_type) {
     Cast<Script>(object_)->set_compiled_lazy_function_positions(
         ReadOnlyRoots(isolate()).undefined_value());
   }
-
 #if V8_ENABLE_WEBASSEMBLY
   // The padding for wasm null is a free space filler. We put it into the roots
   // table to be able to skip its payload when serializing the read only heap
