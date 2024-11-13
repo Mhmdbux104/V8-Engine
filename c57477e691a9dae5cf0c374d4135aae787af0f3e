@@ -33,6 +33,24 @@
       "message": "There\u0027s a CQ on this branch. You could remove all these CL footers.",
       "revId": "c57477e691a9dae5cf0c374d4135aae787af0f3e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b6b7f50_0c7febbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-13T15:13:15Z",
+      "side": 1,
+      "message": "Nice! Done.",
+      "parentUuid": "0eccfe8c_505546ad",
+      "revId": "c57477e691a9dae5cf0c374d4135aae787af0f3e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
