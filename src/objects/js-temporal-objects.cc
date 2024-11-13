@@ -25,6 +25,7 @@
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/intl-objects.h"
 #include "src/objects/js-date-time-format.h"
+#include "src/objects/js-duration-format.h"
 #include "src/objects/managed-inl.h"
 #include "unicode/calendar.h"
 #include "unicode/unistr.h"
@@ -8713,6 +8714,21 @@ MaybeHandle<String> JSTemporalDuration::ToJSON(
 MaybeHandle<String> JSTemporalDuration::ToLocaleString(
     Isolate* isolate, DirectHandle<JSTemporalDuration> duration,
     DirectHandle<Object> locales, DirectHandle<Object> options) {
+#ifdef V8_INTL_SUPPORT
+  Handle<JSFunction> constructor(
+      isolate->context()->native_context()->intl_duration_format_function(),
+      isolate);
+  DirectHandle<Map> map =
+      JSFunction::GetDerivedMap(isolate, constructor, constructor)
+          .ToHandleChecked();
+  Handle<JSDurationFormat> df;
+  ASSIGN_RETURN_ON_EXCEPTION(
+    isolate, df,
+    JSDurationFormat::New(isolate, map, indirect_handle(locales),
+                          indirect_handle(options)));
+
+  return JSDurationFormat::Format(isolate, df, indirect_handle(duration));
+#else   //  V8_INTL_SUPPORT
   // 1. Let duration be the this value.
   // 2. Perform ? RequireInternalSlot(duration,
   // [[InitializedTemporalDuration]]).
@@ -8732,8 +8748,8 @@ MaybeHandle<String> JSTemporalDuration::ToLocaleString(
                          Object::NumberValue(duration->microseconds()),
                          Object::NumberValue(duration->nanoseconds())}};
 
-  // TODO(ftang) Implement #sup-temporal.duration.prototype.tolocalestring
   return TemporalDurationToString(isolate, dur, Precision::kAuto);
+#endif  // V8_INTL_SUPPORT
 }
 
 namespace {
