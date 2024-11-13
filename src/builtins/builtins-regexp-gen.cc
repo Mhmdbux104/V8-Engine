@@ -639,7 +639,10 @@ TNode<UintPtrT> RegExpBuiltinsAssembler::RegExpExecInternal2(
 
   GotoIf(UintPtrGreaterThan(int_last_index, int_string_length), &out);
 
-  // Unpack the string if possible.
+  // Unpack the string. Note that due to SlicedString unpacking (which extracts
+  // the parent string and offset), it's not valid to replace `string` with the
+  // result of ToDirect here. Instead, we rely on in-place flattening done by
+  // String::Flatten.
   to_direct.ToDirect();
 
   // Since the RegExp has been compiled, data contains a RegExpData object.
