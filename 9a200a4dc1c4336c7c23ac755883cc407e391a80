@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1d66bc4d_5439a88f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-13T11:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e4b2efe9_22dbe7cd",
+      "revId": "9a200a4dc1c4336c7c23ac755883cc407e391a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "063147d2_51105c62",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 5
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa335927_184179c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-13T11:43:53Z",
+      "side": 1,
+      "message": "Yes, but the shared `consume_resizable_limits` helper now expects a `uint64_t*` for the maximum, so it would have been a hassle to have different types for memories vs tables. I hope that your Github issues gets resolved soon, then we will need to store a 64-bit maximum for memories as well.",
+      "parentUuid": "158cb980_639f936f",
+      "revId": "9a200a4dc1c4336c7c23ac755883cc407e391a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9962ec1d_d929435f",
@@ -65,6 +101,30 @@
       "writtenOn": "2024-11-12T16:55:08Z",
       "side": 1,
       "message": "nit: Should we say something similar to the tables here too?\n```At runtime the actual size is limited to a 32-bit value (kV8MaxWasmMemory{32,64}Pages).```",
+      "range": {
+        "startLine": 140,
+        "startChar": 53,
+        "endLine": 140,
+        "endChar": 54
+      },
+      "revId": "9a200a4dc1c4336c7c23ac755883cc407e391a80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "489a96fc_6646d553",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-13T11:43:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9962ec1d_d929435f",
       "range": {
         "startLine": 140,
         "startChar": 53,
