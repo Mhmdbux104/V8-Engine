@@ -20,6 +20,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "55a6f12f_4815d2c1",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 761,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-13T15:21:49Z",
+      "side": 1,
+      "message": "nit: outdated",
+      "range": {
+        "startLine": 761,
+        "startChar": 56,
+        "endLine": 761,
+        "endChar": 78
+      },
+      "revId": "df5dcb1cf809c41aaf617ec845d3fb03eddb4398",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a30b293e_a2464216",
         "filename": "src/wasm/module-compiler.cc",
         "patchSetId": 2
