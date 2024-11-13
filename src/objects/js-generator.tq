@@ -23,6 +23,9 @@ extern class JSGeneratorObject extends JSObject {
 
   // Saved interpreter register file.
   parameters_and_registers: FixedArray;
+
+  @if(V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA)
+  continuation_preserved_embedder_data: Object|Undefined;
 }
 
 extern class JSAsyncFunctionObject extends JSGeneratorObject {

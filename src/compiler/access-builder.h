@@ -139,6 +139,10 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   // Provides access to JSGeneratorObject::resume_mode() field.
   static FieldAccess ForJSGeneratorObjectResumeMode();
 
+  // Provides access to
+  // JSGeneratorObject::continuation_preserved_embedder_data() field.
+  static FieldAccess ForJSGeneratorObjectContinuationPreservedEmbedderData();
+
   // Provides access to JSAsyncFunctionObject::promise() field.
   static FieldAccess ForJSAsyncFunctionObjectPromise();
 

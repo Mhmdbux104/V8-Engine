@@ -154,8 +154,16 @@ TNode<Object> AsyncBuiltinsAssembler::Await(
   }
   BIND(&if_instrumentation_done);
 
-  return CallBuiltin(Builtin::kPerformPromiseThen, native_context, value,
-                     on_resolve, on_reject, var_throwaway.value());
+  TNode<Object> promise =
+      CallBuiltin(Builtin::kPerformPromiseThen, native_context, value,
+                  on_resolve, on_reject, var_throwaway.value());
+
+#ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+  SetContinuationPreservedEmbedderData(LoadObjectField(
+      generator, JSGeneratorObject::kContinuationPreservedEmbedderDataOffset));
+#endif  // V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+
+  return promise;
 }
 
 TNode<JSFunction> AsyncBuiltinsAssembler::CreateUnwrapClosure(

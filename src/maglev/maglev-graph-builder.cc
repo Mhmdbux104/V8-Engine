@@ -12018,6 +12018,10 @@ VirtualObject* MaglevGraphBuilder::CreateJSGeneratorObject(
                 GetRootConstant(RootIndex::kUndefinedValue));
     object->set(JSAsyncGeneratorObject::kIsAwaitingOffset, GetInt32Constant(0));
   }
+#ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+  object->set(JSGeneratorObject::kContinuationPreservedEmbedderDataOffset,
+              AddNewNode<GetContinuationPreservedEmbedderData>({}));
+#endif  // V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
   return object;
 }
 

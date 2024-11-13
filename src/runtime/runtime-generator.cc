@@ -70,6 +70,10 @@ RUNTIME_FUNCTION(Runtime_CreateJSGeneratorObject) {
   if (IsJSAsyncGeneratorObject(*raw_generator)) {
     Cast<JSAsyncGeneratorObject>(raw_generator)->set_is_awaiting(0);
   }
+#ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+  raw_generator->set_continuation_preserved_embedder_data(
+      isolate->isolate_data()->continuation_preserved_embedder_data());
+#endif  // V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
   return raw_generator;
 }
 

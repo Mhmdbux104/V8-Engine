@@ -386,6 +386,21 @@ FieldAccess AccessBuilder::ForJSGeneratorObjectResumeMode() {
 }
 
 // static
+FieldAccess
+AccessBuilder::ForJSGeneratorObjectContinuationPreservedEmbedderData() {
+  FieldAccess access = {
+      kTaggedBase,
+      JSGeneratorObject::kContinuationPreservedEmbedderDataOffset,
+      Handle<Name>(),
+      OptionalMapRef(),
+      Type::NonInternal(),
+      MachineType::AnyTagged(),
+      kFullWriteBarrier,
+      "JSGeneratorObjectContinuationPreservedEmbedderData"};
+  return access;
+}
+
+// static
 FieldAccess AccessBuilder::ForJSAsyncFunctionObjectPromise() {
   FieldAccess access = {
       kTaggedBase,          JSAsyncFunctionObject::kPromiseOffset,

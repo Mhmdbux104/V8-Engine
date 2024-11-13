@@ -450,6 +450,12 @@ Reduction JSCreateLowering::ReduceJSCreateGeneratorObject(Node* node) {
               jsgraph()->ZeroConstant());
     }
 
+#ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+    a.Store(
+        AccessBuilder::ForJSGeneratorObjectContinuationPreservedEmbedderData(),
+        graph()->NewNode(simplified()->GetContinuationPreservedEmbedderData()));
+#endif  // V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+
     // Handle in-object properties, too.
     for (int i = 0; i < slack_tracking_prediction.inobject_property_count();
          ++i) {
@@ -815,6 +821,11 @@ Reduction JSCreateLowering::ReduceJSCreateAsyncFunctionObject(Node* node) {
   a.Store(AccessBuilder::ForJSGeneratorObjectParametersAndRegisters(),
           parameters_and_registers);
   a.Store(AccessBuilder::ForJSAsyncFunctionObjectPromise(), promise);
+#ifdef V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
+  a.Store(
+      AccessBuilder::ForJSGeneratorObjectContinuationPreservedEmbedderData(),
+      graph()->NewNode(simplified()->GetContinuationPreservedEmbedderData()));
+#endif  // V8_ENABLE_CONTINUATION_PRESERVED_EMBEDDER_DATA
   a.FinishAndChange(node);
   return Changed(node);
 }
