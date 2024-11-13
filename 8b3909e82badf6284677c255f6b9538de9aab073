@@ -39,6 +39,30 @@
       },
       "revId": "8b3909e82badf6284677c255f6b9538de9aab073",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fa816d1_e040269a",
+        "filename": "test/mjsunit/compiler/fast-api-annotations.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-11-13T11:17:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbdd12b2_39b71933",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 29
+      },
+      "revId": "8b3909e82badf6284677c255f6b9538de9aab073",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
