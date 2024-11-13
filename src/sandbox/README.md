@@ -38,17 +38,15 @@ To use a "sandbox testing" configurations, two steps are required:
    object through which memory inside the sandbox can be arbitrarily modified.
    This API effectively emulates common exploit primitives that can be
    constructed from a typical V8 vulnerability.
-2. The sandbox testing mode needs to be enabled at runtime via
+2. The sandbox testing mode needs to be enabled at runtime via either
    `--sandbox-testing` or `--sandbox-fuzzing`. This will expose the memory
    corruption API to JavaScript code and enable the sandbox crash filter, which
    will filter out uninteresting (for the sandbox) crashes such as access
    violations inside the sandbox or other unexploitable crashes.
-   `--sandbox-testing` is generally used for demonstrating and validating
-   sandbox bypasses and effectively defines what constitutes a sandbox bypass
-   (currently an arbitrary write primitive outside of the sandbox).
-   `--sandbox-fuzzing` is used when fuzzing the sandbox and will report any
-   memory corruption outside of the sandbox (a "sandbox violation").
-   The sandbox crash filter is currently only available on Linux and in d8.
+   The two flags mostly behave in the same way, except that --sandbox-fuzzing
+   can only be enabled on builds with the memory corruption API and should
+   therefore be used for fuzzers to ensure they test a compatible build.
+   The sandbox crash filter is currently only available on Linux.
 
 The following example demonstrates these two parts:
 
