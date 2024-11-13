@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a063125_ad1dc992",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-13T12:07:48Z",
+      "side": 1,
+      "message": "Ack. True, I guess we want to avoid `Cons(Cons(\u003cstring\u003e,#), #)`.",
+      "parentUuid": "2b77275c_255ec841",
+      "range": {
+        "startLine": 52,
+        "startChar": 4,
+        "endLine": 52,
+        "endChar": 5
+      },
+      "revId": "24bf769aac63d644570047c484b104c6599a9de8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "28d9801a_18911d80",
