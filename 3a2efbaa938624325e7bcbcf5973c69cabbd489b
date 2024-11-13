@@ -16,6 +16,23 @@
       "message": "Marja, PTAL.",
       "revId": "3a2efbaa938624325e7bcbcf5973c69cabbd489b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81c3619d_eba60dab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-13T08:57:39Z",
+      "side": 1,
+      "message": "lgtm, thanks!\n\n(you\u0027ll need to touch some test files to fix the failures, at that point somebody has to lgtm again... oh well)",
+      "revId": "3a2efbaa938624325e7bcbcf5973c69cabbd489b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
