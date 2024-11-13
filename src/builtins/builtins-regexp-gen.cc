@@ -639,8 +639,8 @@ TNode<UintPtrT> RegExpBuiltinsAssembler::RegExpExecInternal2(
 
   GotoIf(UintPtrGreaterThan(int_last_index, int_string_length), &out);
 
-  // Unpack the string if possible.
-  to_direct.ToDirect();
+  // Unpack the string.
+  string = to_direct.ToDirect();
 
   // Since the RegExp has been compiled, data contains a RegExpData object.
   TNode<RegExpData> data = CAST(LoadTrustedPointerFromObject(
