@@ -301,15 +301,17 @@ StringView V8StackTraceImpl::topFunctionName() const {
   return toStringView(m_frames[0]->functionName());
 }
 
-std::vector<V8StackFrame> V8StackTraceImpl::frames() const {
-  std::vector<V8StackFrame> ret;
+std::vector<V8StackFrameWithScriptId> V8StackTraceImpl::frames() const {
+  std::vector<V8StackFrameWithScriptId> ret;
   ret.reserve(m_frames.size());
 
   for (const auto& frame : m_frames) {
     if (frame) {
-      ret.emplace_back(V8StackFrame{
-          toStringView(frame->sourceURL()), toStringView(frame->functionName()),
-          frame->lineNumber() + 1, frame->columnNumber() + 1});
+      ret.emplace_back(V8StackFrameWithScriptId{
+          {toStringView(frame->sourceURL()),
+           toStringView(frame->functionName()), frame->lineNumber() + 1,
+           frame->columnNumber() + 1},
+          frame->scriptId()});
     }
   }
 
@@ -396,6 +398,7 @@ StackFrame* V8StackTraceImpl::StackFrameIterator::frame() {
 }
 
 // static
+// check this one out too
 std::shared_ptr<AsyncStackTrace> AsyncStackTrace::capture(
     V8Debugger* debugger, const String16& description, bool skipTopFrame) {
   DCHECK(debugger);
@@ -447,6 +450,27 @@ AsyncStackTrace::AsyncStackTrace(
       m_asyncParent(std::move(asyncParent)),
       m_externalParent(externalParent) {}
 
+// This is called when the debugger is called. buildInspectorObjectCommon
+// calls back into this for this task (stack trace) parent, nesting
+// each parent in a parent property and doing this recursively for each parent.
+// I can implement a similar function that goes parent by parent extracting the
+// framees and description and then add it to the trace event when the full
+// stack is requested and profiling is enabled.
+
+// OR I can check AsyncStackTrace::capture ^^^^, since V8StackTraceImpl::capture
+// is the one already used for trace events.
+// V8Debugger::asyncTaskScheduledForStack has the async task names and calls
+// into AsyncStackTrace::capture
+
+// Note this is only called from a task's asyncParent, so the current
+// task stack strace comes to devtools in a separate object
+// callFrames vs asyncStackTrace.
+// But Scratch my last email. I forgot that we disable async stack traces (and
+// in extension also console.createTask) during performance profiling precisely
+// because it is so expensive and would skew the trace. If that's true, then
+// this wouldn;t work. Not sure what he meant by "disable async stack traces"
+// since that would break apps. see the end of V8DebuggerAgentImpl::didPause ->
+// currentAsyncStackTrace()
 std::unique_ptr<protocol::Runtime::StackTrace>
 AsyncStackTrace::buildInspectorObject(V8Debugger* debugger,
                                       int maxAsyncDepth) const {
