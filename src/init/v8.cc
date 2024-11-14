@@ -200,6 +200,7 @@ void V8::Initialize() {
   GetProcessWideSandbox()->Initialize(GetPlatformVirtualAddressSpace());
   CHECK_EQ(kSandboxSize, GetProcessWideSandbox()->size());
 
+  IsolateGroup::InitializeOncePerProcess();
   IsolateGroup::current()->code_pointer_table()->Initialize();
   JSDispatchTable::Initialize();
 
@@ -227,7 +228,6 @@ void V8::Initialize() {
     }
   }
 #endif
-  IsolateGroup::InitializeOncePerProcess();
   Isolate::InitializeOncePerProcess();
 
 #if defined(USE_SIMULATOR)
