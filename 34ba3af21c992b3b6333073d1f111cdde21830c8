@@ -16,6 +16,23 @@
       "message": "Michael, can you please take a look at api.cc?",
       "revId": "34ba3af21c992b3b6333073d1f111cdde21830c8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9facb660_45c04614",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-14T15:06:52Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "34ba3af21c992b3b6333073d1f111cdde21830c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
