@@ -9,6 +9,7 @@
 #include "src/common/code-memory-access-inl.h"
 #include "src/objects/instruction-stream-inl.h"
 #include "src/utils/allocation.h"
+#include "src/wasm/wasm-code-pointer-table-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -691,6 +692,15 @@ WritableJumpTablePair WritableJumpTablePair::ForTesting(
   return WritableJumpTablePair(jump_table_address, jump_table_size,
                                far_jump_table_address, far_jump_table_size,
                                ForTestingTag{});
+}
+
+void WritableJumpTablePair::SetCodePointerTableEntry(uint32_t index,
+                                                     Address target) {
+  std::optional<RwxMemoryWriteScope> write_scope =
+      writable_jump_table_.WriteScopeForApiEnforcement();
+
+  wasm::GetProcessWideWasmCodePointerTable()->SetEntrypointWithRwxWriteScope(
+      index, target, write_scope_);
 }
 
 template <size_t offset>
