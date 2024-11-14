@@ -33,6 +33,24 @@
       "message": "I can\u0027t see the linked bug so +1 assuming the merge is approved.",
       "revId": "91c2b6d991d0adb155086a13d3beeb37bfe4f241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "386f016f_6017f9ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-14T11:15:04Z",
+      "side": 1,
+      "message": "Thanks, I CC\u0027ed you now, but just to confirm: it was approved.",
+      "parentUuid": "8b4ac26c_b998b337",
+      "revId": "91c2b6d991d0adb155086a13d3beeb37bfe4f241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
