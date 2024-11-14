@@ -257,6 +257,7 @@ if (v8_enable_direct_handle == "") {
 v8_path_prefix = get_path_info("../", "abspath")
 
 v8_inspector_js_protocol = v8_path_prefix + "/include/js_protocol.pdl"
+v8_inspector_jinja_dir = "//third_party"
 
 ###############################################################################
 # Templates
