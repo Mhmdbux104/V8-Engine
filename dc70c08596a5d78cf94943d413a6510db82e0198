@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f67fbc34_2afc7eb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-14T10:31:21Z",
+      "side": 1,
+      "message": "Merging to 13.0. Jakob L, can you PTAL? I believe that Jakob K is ooo.",
+      "revId": "dc70c08596a5d78cf94943d413a6510db82e0198",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
