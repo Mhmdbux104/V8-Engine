@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85db6081_afc6936d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-11-14T18:53:18Z",
+      "side": 1,
+      "message": "PTAL.\n\nThis is a large CL but most of the changes are repetitive and easy to review --- not purely `s/Handle/DirectHandle/g` though.\n\nI had to disable the test `inspector/debugger/wasm-jspi-async-stack` for CSS; that\u0027s why I\u0027m cc:ing Thibaud here. It may be that the current implementation of stack switching is again not fully compatible with CSS. I will comment more on the [existing tracking bug][1] for this.\n\n[1]: https://issues.chromium.org/issues/42203436",
+      "revId": "70e4bf073589365c28ebd0f185480e1f75e76b74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
