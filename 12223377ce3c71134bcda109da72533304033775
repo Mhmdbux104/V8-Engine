@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7997d9b8_67c4355d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-14T12:09:55Z",
+      "side": 1,
+      "message": "I extended the commit msg to clarify.",
+      "parentUuid": "b43fe06a_2dcb29df",
+      "range": {
+        "startLine": 20,
+        "startChar": 24,
+        "endLine": 20,
+        "endChar": 53
+      },
+      "revId": "12223377ce3c71134bcda109da72533304033775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "883e6245_6801d382",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 10
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e6506b5_dfbd8720",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-14T12:09:55Z",
+      "side": 1,
+      "message": "Here\u0027s why I did it this way:\n\n- The alternative, changing ToDirectStringAssembler as described in ExecInternal, is messy as well since current users have subtle and different expectations wrt unpacking.\n- The contract change is strictly an improvement, imo. Now we always in-place flatten, instead of almost always. It may even be a performance win in some cases, because such TF-created strings no longer have to repeatedly be flattened.",
+      "parentUuid": "309139ed_6a3ece55",
+      "revId": "12223377ce3c71134bcda109da72533304033775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "395c875b_22b4e04c",
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfe33bcb_65cf1ae4",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-14T12:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "395c875b_22b4e04c",
+      "range": {
+        "startLine": 634,
+        "startChar": 23,
+        "endLine": 634,
+        "endChar": 30
+      },
+      "revId": "12223377ce3c71134bcda109da72533304033775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "090d64ec_b6040a4b",
@@ -94,6 +160,30 @@
       "writtenOn": "2024-11-13T13:57:54Z",
       "side": 1,
       "message": "This property would have held even before this patch, right? The new thing is that now `DCHECK(string-\u003eIsFlat())` also holds. So maybe add that for clarity?",
+      "range": {
+        "startLine": 651,
+        "startChar": 6,
+        "endLine": 651,
+        "endChar": 31
+      },
+      "revId": "12223377ce3c71134bcda109da72533304033775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe6e2252_828157c1",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 651,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-14T12:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "090d64ec_b6040a4b",
       "range": {
         "startLine": 651,
         "startChar": 6,
@@ -150,6 +240,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9da575db_26d974cb",
+        "filename": "test/mjsunit/regress/regress-377829476.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-14T12:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d1cd461_5fc8cb90",
+      "range": {
+        "startLine": 5,
+        "startChar": 33,
+        "endLine": 5,
+        "endChar": 62
+      },
+      "revId": "12223377ce3c71134bcda109da72533304033775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "087d9a42_4c03c3c1",
@@ -163,6 +277,30 @@
       "writtenOn": "2024-11-13T13:57:54Z",
       "side": 1,
       "message": "This flag appears to be the only meaningful difference between this test and `regress-378014586.js`, but we also have a test runner variant that sets it. Am I overlooking a reason for having both tests?",
+      "range": {
+        "startLine": 6,
+        "startChar": 10,
+        "endLine": 6,
+        "endChar": 32
+      },
+      "revId": "12223377ce3c71134bcda109da72533304033775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd17cea4_e124ead6",
+        "filename": "test/mjsunit/regress/regress-377829476.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-14T12:09:55Z",
+      "side": 1,
+      "message": "Yes: this tests the IRREGEXP path, regress-378014586.js tests the ATOM path (since the regexp pattern contains no regexp syntax chars).",
+      "parentUuid": "087d9a42_4c03c3c1",
       "range": {
         "startLine": 6,
         "startChar": 10,
@@ -196,6 +334,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b1013f9_62440225",
+        "filename": "test/mjsunit/regress/regress-378102651.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-14T12:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f73f8582_40446936",
+      "range": {
+        "startLine": 12,
+        "startChar": 5,
+        "endLine": 12,
+        "endChar": 12
+      },
+      "revId": "12223377ce3c71134bcda109da72533304033775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1b5e4ea7_9024e522",
@@ -219,6 +381,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fccfbaa0_be193892",
+        "filename": "test/mjsunit/regress/regress-378102651.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-14T12:09:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b5e4ea7_9024e522",
+      "range": {
+        "startLine": 14,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 12
+      },
+      "revId": "12223377ce3c71134bcda109da72533304033775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a1c9c93_28e869d2",
@@ -232,6 +418,30 @@
       "writtenOn": "2024-11-13T13:57:54Z",
       "side": 1,
       "message": "Aside from using `split` instead of `replace`, this too seems to be practically the same test as the other two.",
+      "range": {
+        "startLine": 34,
+        "startChar": 23,
+        "endLine": 34,
+        "endChar": 28
+      },
+      "revId": "12223377ce3c71134bcda109da72533304033775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fa09289_c3f1202e",
+        "filename": "test/mjsunit/regress/regress-378102651.js",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-14T12:09:55Z",
+      "side": 1,
+      "message": "Right, this tests the `split` path, and the other two test IRREGEXP and ATOM, respectively.",
+      "parentUuid": "3a1c9c93_28e869d2",
       "range": {
         "startLine": 34,
         "startChar": 23,

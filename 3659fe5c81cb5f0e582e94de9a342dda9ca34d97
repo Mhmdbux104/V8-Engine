@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c623272a_6be6206b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-14T12:09:55Z",
+      "side": 1,
+      "message": "Since everyone is OOO today, Oli ptal. Note there are some changes vs. the reviewed version, notably all the performance microoptimizations. They were motivated by the json-parse-inspector regressions seen on pinpoint. I can\u0027t repro these locally on the current version... I *suspect* it may be pgo-related and will solve itself.\n\nPatrick, Jakob. I\u0027ll take care of any potentially remaining comments when you\u0027re back.",
+      "revId": "3659fe5c81cb5f0e582e94de9a342dda9ca34d97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
