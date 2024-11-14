@@ -541,10 +541,10 @@ class WritableJitPage {
 
 class WritableJumpTablePair {
  public:
-  RwxMemoryWriteScope& write_scope() { return write_scope_; }
-
   WritableJitAllocation& jump_table() { return writable_jump_table_; }
   WritableJitAllocation& far_jump_table() { return writable_far_jump_table_; }
+
+  void SetCodePointerTableEntry(uint32_t index, Address target);
 
   WritableJumpTablePair(const WritableJumpTablePair&) = delete;
   WritableJumpTablePair& operator=(const WritableJumpTablePair&) = delete;
