@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a01bc06_aafa0323",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-11-14T19:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b489ae9_bae842d6",
+      "range": {
+        "startLine": 2010,
+        "startChar": 14,
+        "endLine": 2010,
+        "endChar": 36
+      },
+      "revId": "864f1d135b85cf57c364f518207565e555456a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4288d870_7d354597",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-11-14T00:24:57Z",
       "side": 1,
       "message": "Ditto.",
+      "revId": "864f1d135b85cf57c364f518207565e555456a30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "344f7ae8_88208c14",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2023,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-11-14T19:40:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4288d870_7d354597",
       "revId": "864f1d135b85cf57c364f518207565e555456a30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
