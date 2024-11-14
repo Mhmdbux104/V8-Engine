@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "0c7c5ea2f248411676fc5fab6f89ef086fb21c9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a57e4da4_60cd0de3",
+        "filename": "tools/profiling/ll_prof.py",
+        "patchSetId": 3
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-11-14T16:59:21Z",
+      "side": 1,
+      "message": "this is somehow needed to import disam from the parent folder since we\u0027re running ll_prof as the `__main__` script which also prevents relative imports.",
+      "range": {
+        "startLine": 37,
+        "startChar": 46,
+        "endLine": 37,
+        "endChar": 53
+      },
+      "revId": "0c7c5ea2f248411676fc5fab6f89ef086fb21c9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
