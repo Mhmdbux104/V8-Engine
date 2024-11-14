@@ -16,6 +16,29 @@
       "message": "Could you take a look?",
       "revId": "12f39197cf5d1e81641213aea221cc020d132f39",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c2831cad_b85c64e4",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2445,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-11-14T13:09:35Z",
+      "side": 1,
+      "message": "Do I understand this correctly that dummy_frames has to be incremented either if `!is_catchable_by_wasm(exception)` or `(offset \u003c 0)` is true above?\n\nTo me it would be easier to read if we\u0027re just incrementing in that case and not decrementing again.",
+      "range": {
+        "startLine": 2445,
+        "startChar": 38,
+        "endLine": 2445,
+        "endChar": 50
+      },
+      "revId": "12f39197cf5d1e81641213aea221cc020d132f39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
