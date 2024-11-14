@@ -124,6 +124,7 @@ class V8Debugger : public v8::debug::DebugDelegate,
   void asyncTaskCanceled(void* task);
   void asyncTaskStarted(void* task);
   void asyncTaskFinished(void* task);
+  bool asyncTaskTracingEnabled();
   void allAsyncTasksCanceled();
 
   V8StackTraceId storeCurrentStackTrace(const StringView& description);
