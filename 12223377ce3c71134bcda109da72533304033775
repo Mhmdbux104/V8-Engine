@@ -219,6 +219,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8b1a54c7_1cec95bc",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-14T12:21:23Z",
+      "side": 1,
+      "message": "- Correct, this now handles deep cons trees the same for empty-first and (canonical) empty-second strings, namely by recursing into the shorter side and looping over the other (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/string.cc;l\u003d828;drc\u003dbc461b56c036169f465a5a04c0daff8ea32d4f80).\n- Happy to add a test, but I\u0027m not sure what case you meant. That super-deep trees don\u0027t lead to stack overflows? Can do in a followup.\n- I\u0027d prefer not to add code for a case I\u0027m not yet convinced is relevant in practice. I checked JS2 and SP3, and neither benchmark ever flattens an empty-first style string.",
+      "parentUuid": "58c9e23d_016040b4",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 4
+      },
+      "revId": "12223377ce3c71134bcda109da72533304033775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6d1cd461_5fc8cb90",
         "filename": "test/mjsunit/regress/regress-377829476.js",
         "patchSetId": 10
