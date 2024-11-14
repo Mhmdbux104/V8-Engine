@@ -1304,6 +1304,27 @@ class FastCApiObject {
     info.GetReturnValue().Set(BigInt::NewFromUnsigned(isolate, a + b));
   }
 
+  static void AttributeGetterSlowCallback(
+      const FunctionCallbackInfo<Value>& info) {
+    // printf("Slow Getter\n");
+    info.GetReturnValue().Set(
+        v8::String::NewFromUtf8(info.GetIsolate(), "Hello World")
+            .ToLocalChecked());
+  }
+
+  static void AttributeSetterSlowCallback(
+      const FunctionCallbackInfo<Value>& info) {
+    printf("Slow Setter\n");
+  }
+
+  static void AttributeSetterFastCallback(Local<Object> receiver, int32_t value,
+                                          FastApiCallbackOptions& options) {
+    FastCApiObject* self = UnwrapObject(receiver);
+    CHECK_SELF_OR_THROW_FAST_OPTIONS();
+    self->fast_call_count_++;
+    printf("Fast Setter\n");
+  }
+
   static void FastCallCount(const FunctionCallbackInfo<Value>& info) {
     FastCApiObject* self = UnwrapObject(info.This());
     CHECK_SELF_OR_THROW_SLOW();
@@ -1436,6 +1457,20 @@ Local<FunctionTemplate> Shell::CreateTestFastCApiTemplate(Isolate* isolate) {
                               Local<Value>(), signature, 1,
                               ConstructorBehavior::kThrow,
                               SideEffectType::kHasSideEffect, &add_all_c_func));
+
+    CFunction myval_setter =
+        CFunction::Make(FastCApiObject::AttributeSetterFastCallback);
+    api_obj_ctor->PrototypeTemplate()->SetAccessorProperty(
+        String::NewFromUtf8(isolate, "myval").ToLocalChecked(),
+        FunctionTemplate::New(
+            isolate, FastCApiObject::AttributeGetterSlowCallback,
+            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
+            SideEffectType::kHasSideEffect, &add_all_c_func),
+        FunctionTemplate::New(
+            isolate, FastCApiObject::AttributeSetterSlowCallback,
+            Local<Value>(), signature, 1, ConstructorBehavior::kThrow,
+            SideEffectType::kHasSideEffect, &myval_setter),
+        v8::PropertyAttribute::None);
 
     CFunction add_all_seq_c_func = CFunction::Make(
         FastCApiObject::AddAllSequenceFastCallback V8_IF_USE_SIMULATOR(

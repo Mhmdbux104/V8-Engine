@@ -16,6 +16,7 @@
 #include "src/compiler/allocation-builder.h"
 #include "src/compiler/common-operator.h"
 #include "src/compiler/compilation-dependencies.h"
+#include "src/compiler/fast-api-calls.h"
 #include "src/compiler/frame-states.h"
 #include "src/compiler/graph-assembler.h"
 #include "src/compiler/js-graph.h"
@@ -1462,7 +1463,7 @@ Reduction JSNativeContextSpecialization::ReduceMegaDOMPropertyAccess(
 
   value = InlineApiCall(lookup_start_object, lookup_start_object, frame_state,
                         nullptr /*value*/, &effect, &control,
-                        function_template_info);
+                        function_template_info, source);
   ReplaceWithValue(node, value, effect, control);
   return Replace(value);
 }
@@ -2845,7 +2846,8 @@ Node* JSNativeContextSpecialization::InlinePropertyGetterCall(
                                  access_info.api_holder().value(), broker())
                            : receiver;
     value = InlineApiCall(receiver, api_holder, frame_state, nullptr, effect,
-                          control, constant.AsFunctionTemplateInfo());
+                          control, constant.AsFunctionTemplateInfo(),
+                          FeedbackSource());
   }
   // Remember to rewire the IfException edge if this is inside a try-block.
   if (if_exceptions != nullptr) {
@@ -2880,7 +2882,7 @@ void JSNativeContextSpecialization::InlinePropertySetterCall(
                                  access_info.api_holder().value(), broker())
                            : receiver;
     InlineApiCall(receiver, api_holder, frame_state, value, effect, control,
-                  constant.AsFunctionTemplateInfo());
+                  constant.AsFunctionTemplateInfo(), FeedbackSource());
   }
   // Remember to rewire the IfException edge if this is inside a try-block.
   if (if_exceptions != nullptr) {
@@ -2893,10 +2895,65 @@ void JSNativeContextSpecialization::InlinePropertySetterCall(
   }
 }
 
+namespace {
+// Given a FunctionTemplateInfo, checks whether the fast API call can be
+// optimized, applying the initial step of the overload resolution algorithm:
+// Given an overload set function_template_info.c_signatures, and a list of
+// arguments of size arg_count:
+// 1. Remove from the set all entries whose type list is not of length
+//    arg_count.
+// Returns an array with the indexes of the remaining entries in S, which
+// represents the set of "optimizable" function overloads.
+
+FastApiCallFunction GetFastApiCallTarget(
+    JSHeapBroker* broker, FunctionTemplateInfoRef function_template_info,
+    size_t arg_count) {
+  if (!v8_flags.turbo_fast_api_calls) return {0, nullptr};
+
+  static constexpr int kReceiver = 1;
+
+  ZoneVector<Address> functions = function_template_info.c_functions(broker);
+  ZoneVector<const CFunctionInfo*> signatures =
+      function_template_info.c_signatures(broker);
+  const size_t overloads_count = signatures.size();
+
+  // Only considers entries whose type list length matches arg_count.
+  for (size_t i = 0; i < overloads_count; i++) {
+    const CFunctionInfo* c_signature = signatures[i];
+    const size_t len = c_signature->ArgumentCount() - kReceiver;
+    bool optimize_to_fast_call = (len == arg_count);
+
+    optimize_to_fast_call =
+        optimize_to_fast_call &&
+        fast_api_call::CanOptimizeFastSignature(c_signature);
+
+    if (optimize_to_fast_call) {
+      // TODO(nicohartmann@): {Flags::kEnforceRangeBit} is currently only
+      // supported on 64 bit architectures. We should support this on 32 bit
+      // architectures.
+#if defined(V8_TARGET_ARCH_32_BIT)
+      for (unsigned int i = 0; i < c_signature->ArgumentCount(); ++i) {
+        const uint8_t flags =
+            static_cast<uint8_t>(c_signature->ArgumentInfo(i).GetFlags());
+        if (flags & static_cast<uint8_t>(CTypeInfo::Flags::kEnforceRangeBit)) {
+          // Bailout
+          return {0, nullptr};
+        }
+      }
+#endif
+      return {functions[i], c_signature};
+    }
+  }
+
+  return {0, nullptr};
+}
+}  // namespace
+
 Node* JSNativeContextSpecialization::InlineApiCall(
     Node* receiver, Node* api_holder, Node* frame_state, Node* value,
     Node** effect, Node** control,
-    FunctionTemplateInfoRef function_template_info) {
+    FunctionTemplateInfoRef function_template_info,
+    const FeedbackSource& feedback) {
   compiler::OptionalObjectRef maybe_callback_data =
       function_template_info.callback_data(broker());
   // Check if the function has an associated C++ code to execute.
@@ -2910,6 +2967,67 @@ Node* JSNativeContextSpecialization::InlineApiCall(
 
   // Only setters have a value.
   int const argc = value == nullptr ? 0 : 1;
+
+  // Handles overloaded functions.
+  FastApiCallFunction c_function =
+      GetFastApiCallTarget(broker(), function_template_info, argc);
+
+  if (c_function.address) {
+    const int input_count = 14;
+    Node* inputs[input_count];
+
+    int cursor = 0;
+    inputs[cursor++] = receiver;
+    if (value) {
+      inputs[cursor++] = value;
+    }
+    inputs[cursor++] =
+        jsgraph()->ConstantNoHole(maybe_callback_data.value(), broker());
+
+    // The builtin always expects the receiver as the first param on the stack.
+    bool no_profiling =
+        broker()->dependencies()->DependOnNoProfilingProtector();
+    Callable call_api_callback = Builtins::CallableFor(
+        isolate(), no_profiling ? Builtin::kCallApiCallbackOptimizedNoProfiling
+                                : Builtin::kCallApiCallbackOptimized);
+    CallInterfaceDescriptor call_interface_descriptor =
+        call_api_callback.descriptor();
+    auto call_descriptor = Linkage::GetStubCallDescriptor(
+        graph()->zone(), call_interface_descriptor,
+        call_interface_descriptor.GetStackParameterCount() + argc +
+            1 /* implicit receiver */,
+        CallDescriptor::kNeedsFrameState);
+
+    Node* func_templ =
+        jsgraph()->HeapConstantNoHole(function_template_info.object());
+    ApiFunction function(function_template_info.callback(broker()));
+    Node* function_reference =
+        graph()->NewNode(common()->ExternalConstant(ExternalReference::Create(
+            &function, ExternalReference::DIRECT_API_CALL)));
+    Node* code = jsgraph()->HeapConstantNoHole(call_api_callback.code());
+
+    // Add CallApiCallbackStub's register argument as well.
+    Node* context = jsgraph()->ConstantNoHole(native_context(), broker());
+    inputs[cursor++] = code;
+    inputs[cursor++] = function_reference;
+    inputs[cursor++] = jsgraph()->ConstantNoHole(argc);
+    inputs[cursor++] = func_templ;
+    inputs[cursor++] = api_holder;
+    inputs[cursor++] = receiver;
+    if (value) {
+      inputs[cursor++] = value;
+    }
+    inputs[cursor++] = context;
+    inputs[cursor++] = frame_state;
+    inputs[cursor++] = *effect;
+    inputs[cursor++] = *control;
+    DCHECK_EQ(cursor, input_count);
+
+    return *effect = *control = graph()->NewNode(
+               simplified()->FastApiCall(c_function, feedback, call_descriptor),
+               cursor, inputs);
+  }
+
   // The builtin always expects the receiver as the first param on the stack.
   bool no_profiling = broker()->dependencies()->DependOnNoProfilingProtector();
   Callable call_api_callback = Builtins::CallableFor(
