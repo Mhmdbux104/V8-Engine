@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5184ec6d_bac80645",
+        "filename": "src/compiler/js-context-specialization.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-11-14T12:31:17Z",
+      "side": 1,
+      "message": "Sorry, I didn\u0027t clean the files well...that was during investigations! 😊",
+      "parentUuid": "c5dca61d_047c3832",
+      "range": {
+        "startLine": 73,
+        "startChar": 0,
+        "endLine": 74,
+        "endChar": 68
+      },
+      "revId": "c577b8bdd80e5d17cd1fc54e1d4fbe64add406e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d3033dc_c304d3ec",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-11-14T12:26:54Z",
       "side": 1,
       "message": "I don\u0027t think that you\u0027re using this.",
+      "range": {
+        "startLine": 17,
+        "startChar": 4,
+        "endLine": 17,
+        "endChar": 71
+      },
+      "revId": "c577b8bdd80e5d17cd1fc54e1d4fbe64add406e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b94a79_a01af094",
+        "filename": "src/deoptimizer/deoptimize-reason.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-11-14T12:31:17Z",
+      "side": 1,
+      "message": "The same. Done.",
+      "parentUuid": "2d3033dc_c304d3ec",
       "range": {
         "startLine": 17,
         "startChar": 4,
