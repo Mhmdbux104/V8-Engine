@@ -241,6 +241,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f17c78d4_03e83f98",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-14T12:28:43Z",
+      "side": 1,
+      "message": "\u003cResolving for +2 permissions\u003e",
+      "parentUuid": "8b1a54c7_1cec95bc",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 4
+      },
+      "revId": "12223377ce3c71134bcda109da72533304033775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d1cd461_5fc8cb90",
