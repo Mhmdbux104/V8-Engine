@@ -257,8 +257,9 @@
 }],  # 'clang_coverage and mode == debug'
 
 ##############################################################################
-['((arch != x64 and arch != arm64 and arch != ia32 and arch != arm) or (simulator_run and conservative_stack_scanning))', {
+['((arch != x64 and arch != arm64 and arch != ia32 and arch != arm) or conservative_stack_scanning)', {
   # Stack switching is only supported on x64/arm64/ia32/arm.
+  # TODO(42203211, 42203436): Nor is it (fully) supported with conservative stack scanning.
   'debugger/wasm-jspi-async-stack': [SKIP],
 }],  # (arch != x64 and arch != arm64 and arch != ia32 and arch != arm)
 
