@@ -22,6 +22,8 @@
 #include "src/inspector/v8-runtime-agent-impl.h"
 #include "src/inspector/v8-stack-trace-impl.h"
 #include "src/inspector/v8-value-utils.h"
+#include "src/tracing/trace-event.h"
+#include "src/tracing/traced-value.h"
 
 namespace v8_inspector {
 
@@ -1197,9 +1199,20 @@ void V8Debugger::asyncTaskFinished(void* task) {
   asyncTaskFinishedForStack(task);
 }
 
+bool V8Debugger::asyncTaskTracingEnabled() {
+  bool tracing_enabled;
+  TRACE_EVENT_CATEGORY_GROUP_ENABLED(TRACE_DISABLED_BY_DEFAULT("v8.inspector"),
+                                     &tracing_enabled);
+  return tracing_enabled;
+}
 void V8Debugger::asyncTaskScheduledForStack(const StringView& taskName,
                                             void* task, bool recurring,
                                             bool skipTopFrame) {
+  if (asyncTaskTracingEnabled()) {
+    TRACE_EVENT(
+        TRACE_DISABLED_BY_DEFAULT("v8.inspector"), "Async JS Call Scheduled",
+        perfetto::Flow::ProcessScoped(reinterpret_cast<uintptr_t>(task)));
+  }
   if (!m_maxAsyncCallStackDepth) return;
   v8::HandleScope scope(m_isolate);
   std::shared_ptr<AsyncStackTrace> asyncStack =
@@ -1213,12 +1226,22 @@ void V8Debugger::asyncTaskScheduledForStack(const StringView& taskName,
 }
 
 void V8Debugger::asyncTaskCanceledForStack(void* task) {
+  if (asyncTaskTracingEnabled()) {
+    TRACE_EVENT(
+        TRACE_DISABLED_BY_DEFAULT("v8.inspector"), "Async JS Call Canceled",
+        perfetto::Flow::ProcessScoped(reinterpret_cast<uintptr_t>(task)));
+  }
   if (!m_maxAsyncCallStackDepth) return;
   m_asyncTaskStacks.erase(task);
   m_recurringTasks.erase(task);
 }
 
 void V8Debugger::asyncTaskStartedForStack(void* task) {
+  if (asyncTaskTracingEnabled()) {
+    TRACE_EVENT_BEGIN(
+        TRACE_DISABLED_BY_DEFAULT("v8.inspector"), "Async JS Call Run",
+        perfetto::Flow::ProcessScoped(reinterpret_cast<uintptr_t>(task)));
+  }
   if (!m_maxAsyncCallStackDepth) return;
   // Needs to support following order of events:
   // - asyncTaskScheduled
@@ -1239,6 +1262,9 @@ void V8Debugger::asyncTaskStartedForStack(void* task) {
 }
 
 void V8Debugger::asyncTaskFinishedForStack(void* task) {
+  if (asyncTaskTracingEnabled()) {
+    TRACE_EVENT_END(TRACE_DISABLED_BY_DEFAULT("v8.inspector"));
+  }
   if (!m_maxAsyncCallStackDepth) return;
   // We could start instrumenting half way and the stack is empty.
   if (m_currentTasks.empty()) return;
