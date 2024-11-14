@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4afe94e_33d49853",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-11-14T13:40:48Z",
+      "side": 1,
+      "message": "I had to move the WritableJumpTablePair behind an ifdef WASM",
+      "revId": "5a49e11f74672a6a4cbd1ed1aafe264592b5b642",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
