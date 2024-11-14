@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "91c2b6d991d0adb155086a13d3beeb37bfe4f241",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b4ac26c_b998b337",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-14T10:55:10Z",
+      "side": 1,
+      "message": "I can\u0027t see the linked bug so +1 assuming the merge is approved.",
+      "revId": "91c2b6d991d0adb155086a13d3beeb37bfe4f241",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
