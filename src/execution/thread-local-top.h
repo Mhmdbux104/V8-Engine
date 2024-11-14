@@ -167,7 +167,7 @@ class ThreadLocalTop {
   std::atomic<ThreadId> thread_id_;
 
   // TODO(all): Combine into a bitfield.
-  uintptr_t num_frames_above_pending_handler_;
+  uintptr_t num_frames_to_drop_from_shadow_stack_;
   // Wasm Stack Switching: The central stack.
   // If set, then we are currently executing code on the central stack.
   uint8_t is_on_central_stack_flag_;
