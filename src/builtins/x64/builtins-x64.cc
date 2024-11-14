@@ -4443,10 +4443,11 @@ void Builtins::Generate_CEntry(MacroAssembler* masm, int result_size,
 
 #ifdef V8_ENABLE_CET_SHADOW_STACK
   // Drop frames from the shadow stack.
-  ER num_frames_above_pending_handler_address = ER::Create(
-      IsolateAddressId::kNumFramesAbovePendingHandlerAddress, masm->isolate());
+  ER num_frames_to_drop_from_shadow_stack_address =
+      ER::Create(IsolateAddressId::kNumFramesToDropFromShadowStackAddress,
+                 masm->isolate());
   __ movq(rcx, masm->ExternalReferenceAsOperand(
-                   num_frames_above_pending_handler_address));
+                   num_frames_to_drop_from_shadow_stack_address));
   __ IncsspqIfSupported(rcx, kScratchRegister);
 #endif  // V8_ENABLE_CET_SHADOW_STACK
 

@@ -2470,20 +2470,20 @@ enum class AliasingKind {
   kIndependent
 };
 
-#define FOR_EACH_ISOLATE_ADDRESS_NAME(C)                            \
-  C(Handler, handler)                                               \
-  C(CEntryFP, c_entry_fp)                                           \
-  C(CFunction, c_function)                                          \
-  C(Context, context)                                               \
-  C(Exception, exception)                                           \
-  C(TopmostScriptHavingContext, topmost_script_having_context)      \
-  C(PendingHandlerContext, pending_handler_context)                 \
-  C(PendingHandlerEntrypoint, pending_handler_entrypoint)           \
-  C(PendingHandlerConstantPool, pending_handler_constant_pool)      \
-  C(PendingHandlerFP, pending_handler_fp)                           \
-  C(PendingHandlerSP, pending_handler_sp)                           \
-  C(NumFramesAbovePendingHandler, num_frames_above_pending_handler) \
-  C(IsOnCentralStackFlag, is_on_central_stack_flag)                 \
+#define FOR_EACH_ISOLATE_ADDRESS_NAME(C)                                  \
+  C(Handler, handler)                                                     \
+  C(CEntryFP, c_entry_fp)                                                 \
+  C(CFunction, c_function)                                                \
+  C(Context, context)                                                     \
+  C(Exception, exception)                                                 \
+  C(TopmostScriptHavingContext, topmost_script_having_context)            \
+  C(PendingHandlerContext, pending_handler_context)                       \
+  C(PendingHandlerEntrypoint, pending_handler_entrypoint)                 \
+  C(PendingHandlerConstantPool, pending_handler_constant_pool)            \
+  C(PendingHandlerFP, pending_handler_fp)                                 \
+  C(PendingHandlerSP, pending_handler_sp)                                 \
+  C(NumFramesToDropFromShadowStack, num_frames_to_drop_from_shadow_stack) \
+  C(IsOnCentralStackFlag, is_on_central_stack_flag)                       \
   C(JSEntrySP, js_entry_sp)
 
 enum IsolateAddressId {

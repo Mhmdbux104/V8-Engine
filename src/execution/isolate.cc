@@ -2203,7 +2203,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
     thread_local_top()->pending_handler_constant_pool_ = constant_pool_address;
     thread_local_top()->pending_handler_fp_ = handler_fp;
     thread_local_top()->pending_handler_sp_ = handler_sp;
-    thread_local_top()->num_frames_above_pending_handler_ =
+    thread_local_top()->num_frames_to_drop_from_shadow_stack_ =
         num_frames_above_handler;
 
     // Return and clear exception. The contract is that:
@@ -2250,6 +2250,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
   // Compute handler and stack unwinding information by performing a full walk
   // over the stack and dispatching according to the frame type.
   int visited_frames = 0;
+  int dummy_frames = 0;
   for (StackFrameIterator iter(this, thread_local_top(),
                                StackFrameIterator::NoHandles{});
        ; iter.Advance(), visited_frames++) {
@@ -2265,7 +2266,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
         int handler_offset = table.LookupReturn(0);
         return FoundHandler(Context(), instruction_start, handler_offset,
                             kNullAddress, iter.frame()->sp(),
-                            iter.frame()->fp(), visited_frames);
+                            iter.frame()->fp(), visited_frames - dummy_frames);
       } else {
         // We reached the base of the wasm stack. Follow the chain of
         // continuations to find the parent stack and reset the iterator.
@@ -2320,14 +2321,14 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
                             code->stack_slots() * kSystemPointerSize;
         return FoundHandler(Context(), code->instruction_start(), offset,
                             code->constant_pool(), return_sp, frame->fp(),
-                            visited_frames);
+                            visited_frames - dummy_frames);
       }
 
       debug()->clear_restart_frame();
       Tagged<Code> code = *BUILTIN_CODE(this, RestartFrameTrampoline);
       return FoundHandler(Context(), code->instruction_start(), 0,
                           code->constant_pool(), kNullAddress, frame->fp(),
-                          visited_frames);
+                          visited_frames - dummy_frames);
     }
 
     switch (frame->type()) {
@@ -2346,7 +2347,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
                             code->InstructionStart(this, frame->pc()),
                             table.LookupReturn(0), code->constant_pool(),
                             handler->address() + StackHandlerConstants::kSize,
-                            0, visited_frames);
+                            0, visited_frames - dummy_frames);
       }
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -2370,7 +2371,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
           }
           return FoundHandler(Context(), instruction_start, handler_offset,
                               code->constant_pool(), return_sp, frame->fp(),
-                              visited_frames);
+                              visited_frames - dummy_frames);
         }
 #endif  // V8_ENABLE_DRUMBRAKE
 
@@ -2389,7 +2390,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
                             code->stack_slots() * kSystemPointerSize;
         return FoundHandler(Context(), instruction_start, handler_offset,
                             code->constant_pool(), return_sp, frame->fp(),
-                            visited_frames);
+                            visited_frames - dummy_frames);
       }
 
 #if V8_ENABLE_DRUMBRAKE
@@ -2402,13 +2403,22 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
 
       case StackFrame::WASM:
       case StackFrame::WASM_SEGMENT_START: {
-        if (!is_catchable_by_wasm(exception)) break;
-
         WasmFrame* wasm_frame = static_cast<WasmFrame*>(frame);
         wasm::WasmCode* wasm_code =
             wasm::GetWasmCodeManager()->LookupCode(this, frame->pc());
+
+        // If the frame is manually set by WasmTrapHandlerLandingPad, the
+        // return address does not exist in the shadow stack.
+        const bool is_protected_instruction = wasm_code->IsProtectedInstruction(
+            frame->pc() -
+            WasmFrameConstants::kProtectedInstructionReturnAddressOffset);
+
         int offset = wasm_frame->LookupExceptionHandlerInTable();
-        if (offset < 0) break;
+        if (!is_catchable_by_wasm(exception) || offset < 0) {
+          if (is_protected_instruction) dummy_frames++;
+          break;
+        }
+
         // Compute the stack pointer from the frame pointer. This ensures that
         // argument slots on the stack are dropped as returning would.
         // The stack slot count needs to be adjusted for Liftoff frames. It has
@@ -2437,7 +2447,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
         set_thread_in_wasm_flag_scope.Enable();
         return FoundHandler(Context(), wasm_code->instruction_start(), offset,
                             wasm_code->constant_pool(), return_sp, frame->fp(),
-                            visited_frames);
+                            visited_frames - dummy_frames);
       }
 
       case StackFrame::WASM_LIFTOFF_SETUP: {
@@ -2478,9 +2488,10 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
           set_deoptimizer_lazy_throw(true);
         }
 
-        return FoundHandler(
-            Context(), code->InstructionStart(this, frame->pc()), offset,
-            code->constant_pool(), return_sp, frame->fp(), visited_frames);
+        return FoundHandler(Context(),
+                            code->InstructionStart(this, frame->pc()), offset,
+                            code->constant_pool(), return_sp, frame->fp(),
+                            visited_frames - dummy_frames);
       }
 
       case StackFrame::STUB: {
@@ -2510,9 +2521,10 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
                             StandardFrameConstants::kFixedFrameSizeAboveFp -
                             code->stack_slots() * kSystemPointerSize;
 
-        return FoundHandler(
-            Context(), code->InstructionStart(this, frame->pc()), offset,
-            code->constant_pool(), return_sp, frame->fp(), visited_frames);
+        return FoundHandler(Context(),
+                            code->InstructionStart(this, frame->pc()), offset,
+                            code->constant_pool(), return_sp, frame->fp(),
+                            visited_frames - dummy_frames);
       }
 
       case StackFrame::INTERPRETED:
@@ -2552,7 +2564,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
           sp_frame->PatchContext(context);
           return FoundHandler(Context(), code->instruction_start(), pc_offset,
                               code->constant_pool(), return_sp, sp_frame->fp(),
-                              visited_frames);
+                              visited_frames - dummy_frames);
         } else {
           InterpretedFrame::cast(js_frame)->PatchBytecodeOffset(
               static_cast<int>(offset));
@@ -2565,10 +2577,10 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
           // An interpreted frame cannot be the first frame we look at
           // because at a minimum, an exit frame into C++ has to separate
           // it and the context in which this C++ code runs.
-          CHECK_GE(visited_frames, 1);
+          CHECK_GE(visited_frames - dummy_frames, 1);
           return FoundHandler(context, code->instruction_start(), 0,
                               code->constant_pool(), return_sp, frame->fp(),
-                              visited_frames - 1);
+                              visited_frames - dummy_frames - 1);
         }
       }
 
@@ -2592,7 +2604,7 @@ Tagged<Object> Isolate::UnwindAndFindHandler() {
         Tagged<Code> code = js_frame->LookupCode();
         return FoundHandler(Context(), code->instruction_start(), 0,
                             code->constant_pool(), return_sp, frame->fp(),
-                            visited_frames);
+                            visited_frames - dummy_frames);
       }
 
       default:
