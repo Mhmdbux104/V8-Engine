@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ffe15fd6_79f0f5c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-14T13:17:06Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "887a0bd4a9f4293dc4df13f94358f8b2e07a4459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d23266f5_fe061450",
@@ -31,6 +48,24 @@
       "writtenOn": "2024-11-14T13:13:13Z",
       "side": 1,
       "message": "Can\u0027t unobserved_context_slot_stores_ be part of KNA?",
+      "revId": "887a0bd4a9f4293dc4df13f94358f8b2e07a4459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0340f76c_cf67e8fb",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7815,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-14T13:17:06Z",
+      "side": 1,
+      "message": "could be, but don\u0027t has to, since they are currently not preserved across control-flow at all.",
+      "parentUuid": "d23266f5_fe061450",
       "revId": "887a0bd4a9f4293dc4df13f94358f8b2e07a4459",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
