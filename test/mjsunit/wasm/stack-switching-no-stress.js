@@ -46,8 +46,8 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
         }});
   // export1 (promising)
   let wrapper = WebAssembly.promising(instance.exports.export1);
-  assertThrowsAsync(wrapper(), WebAssembly.RuntimeError,
-      /trying to suspend JS frames/);
+  assertThrowsAsync(wrapper(), WebAssembly.SuspendError,
+      /attempting to suspend without/);
 })();
 
 (function TestSwitchingToTheCentralStackForRuntime() {
