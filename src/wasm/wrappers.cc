@@ -1189,7 +1189,7 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
                     MemoryRepresentation::TaggedPointer(),
                     WasmImportData::kNativeContextOffset);
         IF (__ TaggedEqual(suspender, LOAD_ROOT(UndefinedValue))) {
-          CallRuntime(__ phase_zone(), Runtime::kThrowBadSuspenderError, {},
+          CallRuntime(__ phase_zone(), Runtime::kThrowWasmSuspendError, {},
                       native_context);
           __ Unreachable();
         }
@@ -1198,7 +1198,7 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
               __ LoadTaggedField(suspender, WasmSuspenderObject::kResumeOffset),
               LOAD_ROOT(UndefinedValue));
           IF (for_stress_testing) {
-            CallRuntime(__ phase_zone(), Runtime::kThrowBadSuspenderError, {},
+            CallRuntime(__ phase_zone(), Runtime::kThrowWasmSuspendError, {},
                         native_context);
             __ Unreachable();
           }
@@ -1215,9 +1215,7 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
           // convert the return values. This is a special case, it is safe to
           // set it now because the error will unwind this frame.
           BuildModifyThreadInWasmFlag(__ phase_zone(), true);
-          V<Smi> error = __ SmiConstant(Smi::FromInt(
-              static_cast<int32_t>(MessageTemplate::kWasmTrapSuspendJSFrames)));
-          CallRuntime(__ phase_zone(), Runtime::kThrowWasmError, {error},
+          CallRuntime(__ phase_zone(), Runtime::kThrowWasmSuspendError, {},
                       native_context);
           __ Unreachable();
         }

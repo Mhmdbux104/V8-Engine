@@ -7928,7 +7928,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     BuildModifyThreadInWasmFlag(true);
     Node* error = gasm_->SmiConstant(
         Smi::FromInt(
-            static_cast<int32_t>(MessageTemplate::kWasmTrapSuspendJSFrames))
+            static_cast<int32_t>(MessageTemplate::kWasmSuspendJSFrames))
             .value());
     BuildCallToRuntimeWithContext(Runtime::kThrowWasmError, native_context,
                                   &error, 1);
@@ -7955,7 +7955,7 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
     gasm_->Goto(&resume, resolved, *old_sp);
 
     gasm_->Bind(&bad_suspender);
-    BuildCallToRuntimeWithContext(Runtime::kThrowBadSuspenderError,
+    BuildCallToRuntimeWithContext(Runtime::kThrowWasmSuspendError,
                                   native_context, nullptr, 0);
     TerminateThrow(effect(), control());
     gasm_->Bind(&resume);
