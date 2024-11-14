@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a19426e7_49f2afc9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-14T08:21:32Z",
+      "side": 1,
+      "message": "IIUC the reason for introducing `SetValue` rather than replacing `PatchValue` calls with regular assignments (which is what you would want to have with direct handles), is so that you can still call `PatchValue` for the current fake direct handle and *avoid performance regressions*.\nIf that\u0027s the case:\n1) Please add that to the CL description.\n2) Please add a TODO to `SetValue` to eventually drop it and replace calls with assignments.",
+      "range": {
+        "startLine": 17,
+        "startChar": 61,
+        "endLine": 17,
+        "endChar": 69
+      },
+      "revId": "2d484a62d18f1c6e72579e9effeadf50f25bbf9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "023cdb43_29aa9f91",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-14T08:21:32Z",
+      "side": 1,
+      "message": "My one concern here is that calling `PatchValue` under the hood hides issues that would be caused by assuming all direct handles are updated at the same time as indirect handles.\nWe get a bit of coverage for actual direct handles on the css bot, but do we think it\u0027s enough to catch such issues?\nHave you seen such issues so far?",
+      "range": {
+        "startLine": 20,
+        "startChar": 50,
+        "endLine": 20,
+        "endChar": 71
+      },
+      "revId": "2d484a62d18f1c6e72579e9effeadf50f25bbf9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
