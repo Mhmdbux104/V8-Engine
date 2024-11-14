@@ -14,6 +14,7 @@ namespace internal {
   V(ArrayBufferWasDetached, "array buffer was detached")                       \
   V(BigIntTooBig, "BigInt too big")                                            \
   V(ConstTrackingLet, "const tracking let constness invalidated")              \
+  V(ContextSlotPropertyIsUndefined, "context slot property is undefined")      \
   V(CowArrayElementsChanged, "copy-on-write array's elements changed")         \
   V(CouldNotGrowElements, "failed to grow elements store")                     \
   V(PrepareForOnStackReplacement, "prepare for on stack replacement (OSR)")    \

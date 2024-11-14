@@ -70,6 +70,9 @@ class V8_EXPORT_PRIVATE JSContextSpecialization final : public AdvancedReducer {
   Reduction SimplifyJSStoreScriptContext(Node* node, Node* new_context,
                                          size_t new_depth);
 
+  Reduction BuildDeoptForUndefinedScriptSlotProperty(Node* node, Node* effect,
+                                                     Node* control);
+
   Isolate* isolate() const;
   JSGraph* jsgraph() const { return jsgraph_; }
   Maybe<OuterContext> outer() const { return outer_; }
