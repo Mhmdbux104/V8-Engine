@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ba7320e_46469397",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-11-14T13:13:13Z",
+      "side": 1,
+      "message": "LGTM!",
+      "revId": "887a0bd4a9f4293dc4df13f94358f8b2e07a4459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d23266f5_fe061450",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7815,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-11-14T13:13:13Z",
+      "side": 1,
+      "message": "Can\u0027t unobserved_context_slot_stores_ be part of KNA?",
+      "revId": "887a0bd4a9f4293dc4df13f94358f8b2e07a4459",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
