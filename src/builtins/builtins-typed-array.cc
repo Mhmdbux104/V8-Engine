@@ -9,6 +9,7 @@
 #include "src/objects/heap-number-inl.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/objects-inl.h"
+#include "src/third_party/simdutf/simdutf.h"
 
 namespace v8 {
 namespace internal {
@@ -320,6 +321,51 @@ BUILTIN(TypedArrayPrototypeReverse) {
   ElementsAccessor* elements = array->GetElementsAccessor();
   elements->Reverse(*array);
   return *array;
+}
+
+// https://tc39.es/proposal-arraybuffer-base64/spec/#sec-uint8array.frombase64
+BUILTIN(Uint8ArrayFromBase64) {
+  HandleScope scope(isolate);
+
+  const char* method_name = "Uint8Array.fromBase64";
+
+  // 1. If string is not a String, throw a TypeError exception.
+  Handle<Object> string = args.at(1);
+  if (!IsString(*string)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate,
+        NewTypeError(MessageTemplate::kArgumentIsNonString, method_name));
+  }
+
+  // 2. Let opts be ? GetOptionsObject(options).
+  // look at this part as similar:
+  // https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/js-duration-format.cc;l=214?q=GetOptionsObject&ss=chromium%2Fchromium%2Fsrc
+  Handle<JSReceiver> options;
+  ASSIGN_RETURN_ON_EXCEPTION(isolate, options,
+                             GetOptionsObject(isolate, input_options, service),
+                             method_name);
+  // 3. Let alphabet be ? Get(opts, "alphabet").
+  // 4. If alphabet is undefined, set alphabet to "base64".
+  // 5. If alphabet is neither "base64" nor "base64url", throw a TypeError
+  // exception.
+  // 6. Let lastChunkHandling be ? Get(opts, "lastChunkHandling").
+  // 7. If lastChunkHandling is undefined, set lastChunkHandling to "loose".
+  // 8. If lastChunkHandling is not one of "loose", "strict", or
+  // "stop-before-partial", throw a TypeError exception.
+
+  // ::flattenString or flat string reader
+  // GetCharsAddress in string.h
+
+  // 9. Let result be ? FromBase64(string, alphabet, lastChunkHandling).
+  String::FlatContent flatten = string->GetFlat simdutf::result result =
+      simutf::base64_to_binary()
+  // 10. Let resultLength be the length of result.[[Bytes]].
+  // 11. Let ta be ? AllocateTypedArray("Uint8Array", %Uint8Array%,
+  // "%Uint8Array.prototype%", resultLength).
+  // 12. Set the value at each index of
+  // ta.[[ViewedArrayBuffer]].[[ArrayBufferData]] to the value at the
+  // corresponding index of result.[[Bytes]].
+  // 13. Return ta.
 }
 
 }  // namespace internal

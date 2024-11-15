@@ -6005,6 +6005,10 @@ void Genesis::InitializeGlobal_js_source_phase_imports() {
                       Builtin::kAbstractModuleSourceToStringTag, kAdapt);
 }
 
+void Genesis::InitializeGlobal_js_base_64() {
+  if (!v8_flags.js_base_64) return;
+}
+
 void Genesis::InitializeGlobal_regexp_linear_flag() {
   if (!v8_flags.enable_experimental_regexp_engine) return;
 
