@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21dd46d4_ca6986cc",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-15T10:24:52Z",
+      "side": 0,
+      "message": "Now, it must be called after `IsolateGroup::InitializeOncePerProcess();` at line 230. Given that the `CodePointerTable` object lives in `IsolateGroup` I think it should be initialized as a part of default `IsolateGroup` initialization.",
+      "revId": "7a9e78e98f59b7adf79e6ead0459718e4ed249e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
