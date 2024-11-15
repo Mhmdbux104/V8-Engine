@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa0f7c07_3841606c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-11-15T12:42:14Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "01da799e73e2994fb3e0d4568cd183b67ad6b6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97d6135e_b781966f",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-11-15T10:00:53Z",
       "side": 1,
       "message": "metadata",
+      "range": {
+        "startLine": 22,
+        "startChar": 68,
+        "endLine": 22,
+        "endChar": 74
+      },
+      "revId": "01da799e73e2994fb3e0d4568cd183b67ad6b6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a968bdf1_11dbb81f",
+        "filename": "src/heap/marking-progress-tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-11-15T12:42:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97d6135e_b781966f",
       "range": {
         "startLine": 22,
         "startChar": 68,
@@ -64,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "06651339_08943242",
+        "filename": "src/heap/marking-progress-tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-11-15T12:42:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "426cfce8_1794bcac",
+      "range": {
+        "startLine": 25,
+        "startChar": 70,
+        "endLine": 25,
+        "endChar": 71
+      },
+      "revId": "01da799e73e2994fb3e0d4568cd183b67ad6b6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3d07727_df861348",
@@ -77,6 +142,30 @@
       "writtenOn": "2024-11-15T10:00:53Z",
       "side": 1,
       "message": "Nice heuristic :)",
+      "range": {
+        "startLine": 31,
+        "startChar": 39,
+        "endLine": 31,
+        "endChar": 64
+      },
+      "revId": "01da799e73e2994fb3e0d4568cd183b67ad6b6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b76c9c26_bfbb33b1",
+        "filename": "src/heap/marking-progress-tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-11-15T12:42:14Z",
+      "side": 1,
+      "message": "I just stole it from the ProgressBar 😊",
+      "parentUuid": "e3d07727_df861348",
       "range": {
         "startLine": 31,
         "startChar": 39,
@@ -110,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2ffab22_a88d65fb",
+        "filename": "src/heap/marking-progress-tracker.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-11-15T12:42:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aeb96525_09947f64",
+      "range": {
+        "startLine": 41,
+        "startChar": 9,
+        "endLine": 41,
+        "endChar": 26
+      },
+      "revId": "01da799e73e2994fb3e0d4568cd183b67ad6b6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81a853aa_b90eada7",
@@ -123,6 +236,24 @@
       "writtenOn": "2024-11-15T10:00:53Z",
       "side": 1,
       "message": "Let\u0027s add a note that this is probabilistic but good enough for now.",
+      "revId": "01da799e73e2994fb3e0d4568cd183b67ad6b6bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e62217cb_8acdd225",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-11-15T12:42:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81a853aa_b90eada7",
       "revId": "01da799e73e2994fb3e0d4568cd183b67ad6b6bb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
