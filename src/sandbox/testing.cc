@@ -197,6 +197,7 @@ void SandboxIsValidObjectAt(const v8::FunctionCallbackInfo<v8::Value>& info) {
   if (IsLocatedInMappedMemory(obj)) {
     Tagged<Map> map = obj->map();
     if (IsLocatedInMappedMemory(map)) {
+      printf("Map: 0x%lx\n", map->ptr());
       is_valid = IsMap(map);
     }
   }
@@ -457,13 +458,11 @@ void InstallConstructor(Isolate* isolate, Handle<JSObject> holder,
 }
 }  // namespace
 
-void SandboxTesting::InstallMemoryCorruptionApiIfEnabled(Isolate* isolate) {
+void SandboxTesting::InstallMemoryCorruptionApi(Isolate* isolate) {
 #ifndef V8_ENABLE_MEMORY_CORRUPTION_API
 #error "This function should not be available in any shipping build "          \
        "where it could potentially be abused to facilitate exploitation."
 #endif
-
-  if (!IsEnabled()) return;
 
   CHECK(GetProcessWideSandbox()->is_initialized());
 
