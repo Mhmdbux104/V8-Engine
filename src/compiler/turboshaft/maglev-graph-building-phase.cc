@@ -2281,6 +2281,15 @@ class GraphBuildingNodeProcessor {
       BIND(done);
     }
   }
+  void CheckMapsWithAlreadyLoadedMap(V<HeapObject> heap_object_input,
+                                     V<Map> map_input,
+                                     V<FrameState> frame_state,
+                                     const FeedbackSource& feedback,
+                                     const compiler::ZoneRefSet<Map>& maps) {
+    DCHECK(!AnyMapIsHeapNumber(maps));
+    __ CheckMapsWithAlreadyLoadedMap(heap_object_input, map_input, frame_state,
+                                     maps, feedback);
+  }
   maglev::ProcessResult Process(maglev::CheckMaps* node,
                                 const maglev::ProcessingState& state) {
     GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
@@ -2289,6 +2298,15 @@ class GraphBuildingNodeProcessor {
               node->maps().Clone(graph_zone()),
               node->check_type() == maglev::CheckType::kCheckHeapObject,
               /* try_migrate */ false);
+    return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(maglev::CheckMapsWithAlreadyLoadedMap* node,
+                                const maglev::ProcessingState& state) {
+    GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
+    CheckMapsWithAlreadyLoadedMap(
+        Map(node->object_input()), Map(node->map_input()), frame_state,
+        node->eager_deopt_info()->feedback_to_update(),
+        node->maps().Clone(graph_zone()));
     return maglev::ProcessResult::kContinue;
   }
   maglev::ProcessResult Process(maglev::CheckMapsWithMigration* node,
@@ -2491,26 +2509,17 @@ class GraphBuildingNodeProcessor {
   maglev::ProcessResult Process(maglev::TransitionElementsKindOrCheckMap* node,
                                 const maglev::ProcessingState& state) {
     GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
-    bool check_heap_object;
-    switch (node->check_type()) {
-      case maglev::CheckType::kCheckHeapObject:
-        check_heap_object = true;
-        break;
-      case maglev::CheckType::kOmitHeapObjectCheck:
-        check_heap_object = false;
-        break;
-    }
     __ TransitionElementsKindOrCheckMap(
-        Map(node->object_input()), frame_state, check_heap_object,
+        Map(node->object_input()), Map(node->map_input()), frame_state,
         node->transition_sources(), node->transition_target(),
         node->eager_deopt_info()->feedback_to_update());
     return maglev::ProcessResult::kContinue;
   }
   maglev::ProcessResult Process(maglev::TransitionElementsKind* node,
                                 const maglev::ProcessingState& state) {
-    __ TransitionMultipleElementsKind(Map(node->object_input()),
-                                      node->transition_sources(),
-                                      node->transition_target());
+    SetMap(node, __ TransitionMultipleElementsKind(
+                     Map(node->object_input()), Map(node->map_input()),
+                     node->transition_sources(), node->transition_target()));
     return maglev::ProcessResult::kContinue;
   }
 
