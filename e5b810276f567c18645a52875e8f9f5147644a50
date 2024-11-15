@@ -16,6 +16,23 @@
       "message": "Thanks!",
       "revId": "e5b810276f567c18645a52875e8f9f5147644a50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dae9a7b4_1ab430a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-15T17:11:47Z",
+      "side": 1,
+      "message": "Always forgetting about this \"new\" requirement that non-commiters need 2 code-review votes now.\n\nJakob, please also take a look",
+      "revId": "e5b810276f567c18645a52875e8f9f5147644a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
