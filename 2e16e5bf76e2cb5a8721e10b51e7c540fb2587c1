@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2b4ea86_5292a348",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-15T21:32:05Z",
+      "side": 1,
+      "message": "Something really went wrong with the commit message.",
+      "revId": "2e16e5bf76e2cb5a8721e10b51e7c540fb2587c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e08dec5e_1a040e17",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-15T21:32:05Z",
+      "side": 1,
+      "message": "Error message could be improved. \"cannot suspend with JS frames on stack\", maybe?",
+      "revId": "2e16e5bf76e2cb5a8721e10b51e7c540fb2587c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30ec43a8_d0defcfe",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-15T21:32:05Z",
+      "side": 1,
+      "message": "Nit: This is the only caller of `ThrowWasmSuspendError` I see. I\u0027d just inline the function here.",
+      "revId": "2e16e5bf76e2cb5a8721e10b51e7c540fb2587c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e82b7bf_f28c46c8",
+        "filename": "test/mjsunit/wasm/stack-switching-no-stress.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-15T21:32:05Z",
+      "side": 1,
+      "message": "I wouldn\u0027t hardcode the message into the test. Brittleness for little gain.",
+      "revId": "2e16e5bf76e2cb5a8721e10b51e7c540fb2587c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
