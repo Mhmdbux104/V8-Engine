@@ -151,6 +151,7 @@ void IsolateGroup::InitializeOncePerProcess() {
 
 #ifdef V8_ENABLE_SANDBOX
   group->code_pointer_table()->Initialize();
+  group->js_dispatch_table()->Initialize();
 #endif
 }
 
