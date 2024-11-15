@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77af9560_b5b1dd2e",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-15T13:00:06Z",
+      "side": 1,
+      "message": "Actually, I think we need to bound this a bit better because this may enqueue a lot of \"fake\" objects whereas we don\u0027t have this many markers.",
+      "range": {
+        "startLine": 554,
+        "startChar": 0,
+        "endLine": 554,
+        "endChar": 75
+      },
+      "revId": "4a4c1bfb7c547c9ebd2902b433fafda619ccd9eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
