@@ -63,10 +63,7 @@
   /* FP16 proposal. */                                                         \
   /* https://github.com/WebAssembly/half-precision */                          \
   /* V8 side owner: irezvov */                                                 \
-  V(fp16, "fp16", false)                                                       \
-                                                                               \
-  /* V8 side owner: irezvov */                                                 \
-  V(growable_stacks, "growable stacks for jspi", false)
+  V(fp16, "fp16", false)
 
 // #############################################################################
 // Staged features (disabled by default, but enabled via --wasm-staging (also
@@ -108,7 +105,10 @@
   /* JavaScript Promise Integration proposal. */                               \
   /* https://github.com/WebAssembly/js-promise-integration */                  \
   /* V8 side owner: thibaudm, fgm */                                           \
-  V(jspi, "javascript promise integration", false)
+  V(jspi, "javascript promise integration", false)                             \
+                                                                               \
+  /* V8 side owner: irezvov */                                                 \
+  V(growable_stacks, "growable stacks for jspi", false)
 
 // #############################################################################
 // Shipped features (enabled by default). Remove the feature flag once they hit
