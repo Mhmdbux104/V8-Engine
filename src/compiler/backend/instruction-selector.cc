@@ -2788,10 +2788,10 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitReturn(node_t node) {
   const ReturnOp& ret = schedule()->Get(node).Cast<ReturnOp>();
 
   OperandGenerator g(this);
+  const size_t return_count = linkage()->GetIncomingDescriptor()->ReturnCount();
   const int input_count =
-      linkage()->GetIncomingDescriptor()->ReturnCount() == 0
-          ? 1
-          : (1 + static_cast<int>(ret.return_values().size()));
+      return_count == 0 ? 1
+                        : (1 + static_cast<int>(ret.return_values().size()));
   DCHECK_GE(input_count, 1);
 
   auto value_locations =
@@ -2803,9 +2803,14 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitReturn(node_t node) {
   } else {
     value_locations[0] = g.UseRegister(ret.pop_count());
   }
-  for (int i = 0; i < input_count - 1; ++i) {
-    value_locations[i + 1] =
-        g.UseLocation(ret.return_values()[i], linkage()->GetReturnLocation(i));
+  for (size_t i = 0, return_value_idx = 0; i < return_count; ++i) {
+    LinkageLocation loc = linkage()->GetReturnLocation(i);
+    if (loc.IsCallerFrameSlot() && ret.caller_frame_slots_copied) {
+      continue;
+    }
+    value_locations[return_value_idx + 1] =
+        g.UseLocation(ret.return_values()[return_value_idx], loc);
+    return_value_idx++;
   }
   Emit(kArchRet, 0, nullptr, input_count, value_locations);
 }
