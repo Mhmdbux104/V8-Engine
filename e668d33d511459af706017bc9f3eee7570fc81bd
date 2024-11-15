@@ -16,6 +16,115 @@
       "message": "Hi Patrick! I thought you\u0027d like to take a look at this, it did increase performance a lot for charclasses like \\w",
       "revId": "e668d33d511459af706017bc9f3eee7570fc81bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b72f22fe_228bc2b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-15T16:35:46Z",
+      "side": 1,
+      "message": "Thanks Aurèle! Overall LGTM. Just some minor comments",
+      "revId": "e668d33d511459af706017bc9f3eee7570fc81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a532961c_68c35a09",
+        "filename": "src/regexp/experimental/experimental-bytecode.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-15T16:35:46Z",
+      "side": 1,
+      "message": "Please also update this comment. It is now outdated/false.",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 64
+      },
+      "revId": "e668d33d511459af706017bc9f3eee7570fc81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9069896_d8d3673f",
+        "filename": "src/regexp/experimental/experimental-bytecode.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-15T16:35:46Z",
+      "side": 1,
+      "message": "nit: Can you rename all occurences of `nbranges` to e.g. `num_ranges`?",
+      "range": {
+        "startLine": 159,
+        "startChar": 45,
+        "endLine": 159,
+        "endChar": 53
+      },
+      "revId": "e668d33d511459af706017bc9f3eee7570fc81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45f57a10_ecaaf260",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-15T16:35:46Z",
+      "side": 1,
+      "message": "nit: `next_pc`.",
+      "range": {
+        "startLine": 805,
+        "startChar": 10,
+        "endLine": 805,
+        "endChar": 16
+      },
+      "revId": "e668d33d511459af706017bc9f3eee7570fc81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "210b5e00_1b50b35a",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-15T16:35:46Z",
+      "side": 1,
+      "message": "nit: `DCHECK_EQ(inst.opcode, RegExpInstruction::CONSUME_RANGE);`",
+      "range": {
+        "startLine": 810,
+        "startChar": 8,
+        "endLine": 810,
+        "endChar": 9
+      },
+      "revId": "e668d33d511459af706017bc9f3eee7570fc81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
