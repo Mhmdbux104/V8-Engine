@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a17c75a_7e3cf17b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-15T11:12:27Z",
+      "side": 1,
+      "message": "Nit: typo.",
+      "range": {
+        "startLine": 7,
+        "startChar": 24,
+        "endLine": 7,
+        "endChar": 30
+      },
+      "revId": "9794b6eeeed0336757310d150d215111dd820247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9b426722_33eb47a2",
@@ -14,6 +37,23 @@
       "writtenOn": "2024-11-15T11:10:01Z",
       "side": 1,
       "message": "ptal",
+      "revId": "9794b6eeeed0336757310d150d215111dd820247",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd830770_c2d1a200",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-15T11:12:27Z",
+      "side": 1,
+      "message": "lgtm with a nit",
       "revId": "9794b6eeeed0336757310d150d215111dd820247",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
