@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b182dbd_b1c738a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1586961
+      },
+      "writtenOn": "2024-11-15T17:04:37Z",
+      "side": 1,
+      "message": "Thanks for the comments! I submitted a new patch set.",
+      "parentUuid": "b72f22fe_228bc2b4",
+      "revId": "e668d33d511459af706017bc9f3eee7570fc81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a532961c_68c35a09",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-11-15T16:35:46Z",
       "side": 1,
       "message": "Please also update this comment. It is now outdated/false.",
+      "range": {
+        "startLine": 37,
+        "startChar": 5,
+        "endLine": 40,
+        "endChar": 64
+      },
+      "revId": "e668d33d511459af706017bc9f3eee7570fc81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1efef0f0_d9b1d9b5",
+        "filename": "src/regexp/experimental/experimental-bytecode.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1586961
+      },
+      "writtenOn": "2024-11-15T17:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a532961c_68c35a09",
       "range": {
         "startLine": 37,
         "startChar": 5,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e216d5_d22f23aa",
+        "filename": "src/regexp/experimental/experimental-bytecode.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 159,
+      "author": {
+        "id": 1586961
+      },
+      "writtenOn": "2024-11-15T17:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c9069896_d8d3673f",
+      "range": {
+        "startLine": 159,
+        "startChar": 45,
+        "endLine": 159,
+        "endChar": 53
+      },
+      "revId": "e668d33d511459af706017bc9f3eee7570fc81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45f57a10_ecaaf260",
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "71d691ba_cc4c12b4",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1586961
+      },
+      "writtenOn": "2024-11-15T17:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "45f57a10_ecaaf260",
+      "range": {
+        "startLine": 805,
+        "startChar": 10,
+        "endLine": 805,
+        "endChar": 16
+      },
+      "revId": "e668d33d511459af706017bc9f3eee7570fc81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "210b5e00_1b50b35a",
@@ -117,6 +207,30 @@
       "writtenOn": "2024-11-15T16:35:46Z",
       "side": 1,
       "message": "nit: `DCHECK_EQ(inst.opcode, RegExpInstruction::CONSUME_RANGE);`",
+      "range": {
+        "startLine": 810,
+        "startChar": 8,
+        "endLine": 810,
+        "endChar": 9
+      },
+      "revId": "e668d33d511459af706017bc9f3eee7570fc81bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03c2f92a_92686e60",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 810,
+      "author": {
+        "id": 1586961
+      },
+      "writtenOn": "2024-11-15T17:04:37Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "210b5e00_1b50b35a",
       "range": {
         "startLine": 810,
         "startChar": 8,
