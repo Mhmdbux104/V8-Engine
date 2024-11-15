@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ecb8d6f_34eb4029",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3371,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-15T23:24:17Z",
+      "side": 1,
+      "message": "Nico, TSA has progressed further than since this was last reverted. I don\u0027t know how to best refactor this part. The issue is that all bytecode handlers in this CL are generated with a compilation job, which is a `CodeAssembler`-specific. Since TSA is separate from CA, the decision on whether to use TSA or CA has to be moved to the point when the job is created in `setup-builtins-internal.cc`. Thoughts on how to best support TSA with this CL?",
+      "revId": "df455242f392d98c143d16e2330edb5fabc80fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
