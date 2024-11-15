@@ -2544,6 +2544,9 @@ template("run_mksnapshot") {
       # Note this flag is also set implicitly by mksnapshot itself (see
       # mksnapshot.cc). We set it here as well for clarity.
       "--no-use-ic",
+
+      # Use all the cores for concurrent builtin generation.
+      "--concurrent-turbofan-max-threads=0",
     ]
 
     if (v8_verify_deterministic_mksnapshot) {
