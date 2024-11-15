@@ -331,7 +331,7 @@ namespace internal {
   F(GetOwnPropertyKeys, 2, 1)                                          \
   F(GetPrivateMember, 2, 1)                                            \
   F(GetProperty, -1 /* [2, 3] */, 1)                                   \
-  F(HandleExceptionsInDisposeDisposableStack, 2, 1)                    \
+  F(HandleExceptionsInDisposeDisposableStack, 3, 1)                    \
   F(HasFastPackedElements, 1, 1)                                       \
   F(HasInPrototypeChain, 2, 1)                                         \
   F(HasProperty, 2, 1)                                                 \
@@ -654,7 +654,7 @@ namespace internal {
 
 #define FOR_EACH_INTRINSIC_WASM(F, I)         \
   FOR_EACH_INTRINSIC_WASM_DRUMBRAKE(F, I)     \
-  F(ThrowBadSuspenderError, 0, 1)             \
+  F(ThrowWasmSuspendError, 0, 1)              \
   F(ThrowWasmError, 1, 1)                     \
   F(TrapHandlerThrowWasmError, 0, 1)          \
   F(ThrowWasmStackOverflow, 0, 1)             \

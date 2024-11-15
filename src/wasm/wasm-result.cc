@@ -97,6 +97,13 @@ void ErrorThrower::LinkError(const char* format, ...) {
   va_end(arguments);
 }
 
+void ErrorThrower::SuspendError(const char* format, ...) {
+  va_list arguments;
+  va_start(arguments, format);
+  Format(kSuspendError, format, arguments);
+  va_end(arguments);
+}
+
 void ErrorThrower::RuntimeError(const char* format, ...) {
   va_list arguments;
   va_start(arguments, format);
@@ -120,6 +127,9 @@ Handle<Object> ErrorThrower::Reify() {
       break;
     case kLinkError:
       constructor = isolate_->wasm_link_error_function();
+      break;
+    case kSuspendError:
+      constructor = isolate_->wasm_suspend_error_function();
       break;
     case kRuntimeError:
       constructor = isolate_->wasm_runtime_error_function();

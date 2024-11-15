@@ -1813,6 +1813,7 @@ std::ostream& operator<<(std::ostream& os, Object::Conversion kind) {
     case Object::Conversion::kToNumeric:
       return os << "ToNumeric";
   }
+  UNREACHABLE();
 }
 
 std::ostream& operator<<(std::ostream& os, const Brief& v) {
@@ -2043,6 +2044,7 @@ bool HeapObject::NeedsRehashing(InstanceType instance_type) const {
     default:
       return false;
   }
+  UNREACHABLE();
 }
 
 bool HeapObject::CanBeRehashed(PtrComprCageBase cage_base) const {
@@ -2078,6 +2080,7 @@ bool HeapObject::CanBeRehashed(PtrComprCageBase cage_base) const {
     default:
       return false;
   }
+  UNREACHABLE();
 }
 
 template <typename IsolateT>
@@ -4259,7 +4262,14 @@ void Script::InitLineEndsInternal(IsolateT* isolate,
 void Script::SetSource(Isolate* isolate, DirectHandle<Script> script,
                        DirectHandle<String> source) {
   script->set_source(*source);
-  if (isolate->NeedsSourcePositions()) InitLineEnds(isolate, script);
+  if (isolate->NeedsSourcePositions()) {
+    InitLineEnds(isolate, script);
+  } else if (script->line_ends() ==
+             ReadOnlyRoots(isolate).empty_fixed_array()) {
+    DCHECK(script->has_line_ends());
+    script->set_line_ends(Smi::zero());
+    DCHECK(!script->has_line_ends());
+  }
 }
 
 template EXPORT_TEMPLATE_DEFINE(
@@ -6183,9 +6193,9 @@ void JSDisposableStackBase::InitializeJSDisposableStackBase(
     Isolate* isolate, DirectHandle<JSDisposableStackBase> disposable_stack) {
   DirectHandle<FixedArray> array = isolate->factory()->NewFixedArray(0);
   disposable_stack->set_stack(*array);
-  disposable_stack->set_needsAwait(false);
-  disposable_stack->set_hasAwaited(false);
-  disposable_stack->set_suppressedErrorCreated(false);
+  disposable_stack->set_needs_await(false);
+  disposable_stack->set_has_awaited(false);
+  disposable_stack->set_suppressed_error_created(false);
   disposable_stack->set_length(0);
   disposable_stack->set_state(DisposableStackState::kPending);
   disposable_stack->set_error(*(isolate->factory()->uninitialized_value()));
@@ -6267,6 +6277,7 @@ PropertyCellType PropertyCell::UpdatedType(Isolate* isolate,
     case PropertyCellType::kInTransition:
       UNREACHABLE();
   }
+  UNREACHABLE();
 }
 
 Handle<PropertyCell> PropertyCell::PrepareForAndSetValue(
@@ -6362,6 +6373,7 @@ bool PropertyCell::CanTransitionTo(PropertyDetails new_details,
     case PropertyCellType::kInTransition:
       UNREACHABLE();
   }
+  UNREACHABLE();
 }
 #endif  // DEBUG
 
