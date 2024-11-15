@@ -338,7 +338,8 @@ ExternalReference ExternalReference::code_pointer_table_address() {
 }
 
 ExternalReference ExternalReference::memory_chunk_metadata_table_address() {
-  return ExternalReference(MemoryChunk::MetadataTableAddress());
+  return ExternalReference(
+      reinterpret_cast<Address>(MemoryChunk::MetadataTableAddress()));
 }
 
 ExternalReference ExternalReference::js_dispatch_table_address() {
