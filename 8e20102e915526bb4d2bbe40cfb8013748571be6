@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0288f1d_53bced7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-17T14:21:30Z",
+      "side": 1,
+      "message": "lgtm % comment",
+      "revId": "8e20102e915526bb4d2bbe40cfb8013748571be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fba6f4e_b56591b3",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-17T14:21:30Z",
+      "side": 1,
+      "message": "I wonder if this `ShareWork()` here is necessary as the initial seed should distribute this properly already.\n\n(I am very much aware everything in here is anyways opportunistic.)",
+      "range": {
+        "startLine": 577,
+        "startChar": 34,
+        "endLine": 577,
+        "endChar": 43
+      },
+      "revId": "8e20102e915526bb4d2bbe40cfb8013748571be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
