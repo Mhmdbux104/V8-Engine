@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aa3be8b_df37134a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-18T13:04:36Z",
+      "side": 1,
+      "message": "looks like syg@ is already reviewing it - are there any parts I should review? The code owner view is very confusing. E.g., surely syg@ is an owner of src/runtime/ too since it\u0027s owned by COMMON_OWNERS but the view is not showing it.",
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
