@@ -42,8 +42,10 @@ V8_EXPORT_PRIVATE std::unique_ptr<WasmStreaming> StartStreamingForTesting(
   V(WebAssemblyInstanceGetExports)         \
   V(WebAssemblyInstantiate)                \
   V(WebAssemblyMemory)                     \
+  V(WebAssemblyMemoryMapDescriptor)        \
   V(WebAssemblyMemoryGetBuffer)            \
   V(WebAssemblyMemoryGrow)                 \
+  V(WebAssemblyMemoryMap)                  \
   V(WebAssemblyModule)                     \
   V(WebAssemblyModuleCustomSections)       \
   V(WebAssemblyModuleExports)              \
