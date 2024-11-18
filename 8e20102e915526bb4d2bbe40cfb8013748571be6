@@ -63,6 +63,30 @@
       },
       "revId": "8e20102e915526bb4d2bbe40cfb8013748571be6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50c7dfa6_cf751415",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-11-18T13:14:27Z",
+      "side": 1,
+      "message": "Duplicating my offline reply. The removal of the `ShareWork()` call may sequentialize the execution again. It looks like the initial distribution may not be successful (being opportunistic), i.e. the first marker can be fast enough and process all the items from the global worklist and then just repost to its local worklist, making the execution sequential again.",
+      "parentUuid": "d9f74795_6dc4a926",
+      "range": {
+        "startLine": 577,
+        "startChar": 34,
+        "endLine": 577,
+        "endChar": 43
+      },
+      "revId": "8e20102e915526bb4d2bbe40cfb8013748571be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
