@@ -721,6 +721,8 @@ class V8_EXPORT Isolate {
    * This specifies the callback called when an ETW tracing session starts.
    */
   void SetFilterETWSessionByURLCallback(FilterETWSessionByURLCallback callback);
+  void SetFilterETWSessionByURL2Callback(
+      FilterETWSessionByURL2Callback callback);
 #endif  // V8_OS_WIN
 
   /**

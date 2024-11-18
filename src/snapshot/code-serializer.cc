@@ -251,7 +251,7 @@ void CodeSerializer::SerializeObjectImpl(Handle<HeapObject> obj,
   // bytecode array stored within the InterpreterData, which is the important
   // information. On deserialization we'll create our code objects again, if
   // --interpreted-frames-native-stack is on. See v8:9122 for more context
-  if (V8_UNLIKELY(v8_flags.interpreted_frames_native_stack) &&
+  if (V8_UNLIKELY(isolate()->etw_trace_interpreted_frames()) &&
       IsInterpreterData(*obj)) {
     obj = handle(Cast<InterpreterData>(*obj)->bytecode_array(), isolate());
   }
@@ -373,7 +373,11 @@ void FinalizeDeserialization(Isolate* isolate,
 
   const bool log_code_creation = isolate->IsLoggingCodeCreation();
 
-  if (V8_UNLIKELY(v8_flags.interpreted_frames_native_stack)) {
+  if (V8_UNLIKELY(isolate->etw_trace_interpreted_frames()
+#if V8_OS_WIN && V8_ENABLE_ETW_STACK_WALKING
+                  && isolate->IsETWTracingEnabled()
+#endif  // V8_OS_WIN && V8_ENABLE_ETW_STACK_WALKING
+                      )) {
     CreateInterpreterDataForDeserializedCode(isolate, result,
                                              log_code_creation);
   }

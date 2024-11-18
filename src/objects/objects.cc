@@ -4225,7 +4225,8 @@ int Script::GetEvalPosition(Isolate* isolate, DirectHandle<Script> script) {
 
 String::LineEndsVector Script::GetLineEnds(Isolate* isolate,
                                            DirectHandle<Script> script) {
-  DCHECK(!script->has_line_ends());
+  DCHECK(v8_flags.enable_etw_stack_walking ||
+         v8_flags.enable_etw_by_custom_filter_only || !script->has_line_ends());
   Tagged<Object> src_obj = script->source();
   if (IsString(src_obj)) {
     Handle<String> src(Cast<String>(src_obj), isolate);
