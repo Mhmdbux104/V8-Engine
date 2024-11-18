@@ -166,6 +166,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25810b34_5d01e257",
+        "filename": "test/mjsunit/wasm/stack-switching-notraps.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-18T23:13:01Z",
+      "side": 1,
+      "message": "Nevermind, the try/catch is of course useful to make sure that the error is catchable in wasm...",
+      "parentUuid": "850fc103_93202334",
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "10b12696_ba86e381",
@@ -179,6 +197,24 @@
       "writtenOn": "2024-11-18T14:13:10Z",
       "side": 1,
       "message": "Same here, I\u0027m not sure what the try/catch adds to the test, how about checking the error type in JS?",
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61478199_80fdb511",
+        "filename": "test/mjsunit/wasm/stack-switching-notraps.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-18T23:13:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10b12696_ba86e381",
       "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
