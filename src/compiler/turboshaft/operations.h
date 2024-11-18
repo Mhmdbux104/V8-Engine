@@ -230,6 +230,7 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(WordBinopDeoptOnOverflow)                   \
   V(CheckEqualsInternalizedString)              \
   V(CheckMaps)                                  \
+  V(CheckMapsWithAlreadyLoadedMap)              \
   V(CompareMaps)                                \
   V(Float64Is)                                  \
   V(ObjectIs)                                   \
@@ -6108,6 +6109,44 @@ struct CheckMapsOp : FixedArityOperationT<2, CheckMapsOp> {
   }
 
   auto options() const { return std::tuple{maps, flags, feedback}; }
+  void PrintOptions(std::ostream& os) const;
+};
+
+struct CheckMapsWithAlreadyLoadedMapOp
+    : FixedArityOperationT<3, CheckMapsWithAlreadyLoadedMapOp> {
+  ZoneRefSet<Map> maps;
+  FeedbackSource feedback;
+
+  // TODO(tebbi): Map checks without map transitions have less effects.
+  static constexpr OpEffects effects = OpEffects()
+                                           .CanDependOnChecks()
+                                           .CanDeopt()
+                                           .CanReadHeapMemory()
+                                           .CanWriteHeapMemory();
+  base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<MaybeRegisterRepresentation::Tagged()>();
+  }
+
+  V<HeapObject> heap_object() const { return Base::input<HeapObject>(0); }
+  V<Map> map() const { return Base::input<Map>(1); }
+  V<FrameState> frame_state() const { return Base::input<FrameState>(2); }
+
+  CheckMapsWithAlreadyLoadedMapOp(V<HeapObject> heap_object, V<Map> map,
+                                  V<FrameState> frame_state,
+                                  ZoneRefSet<Map> maps,
+                                  const FeedbackSource& feedback)
+      : Base(heap_object, map, frame_state),
+        maps(std::move(maps)),
+        feedback(feedback) {}
+
+  void Validate(const Graph& graph) const {
+    DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
+  }
+
+  auto options() const { return std::tuple{maps, feedback}; }
   void PrintOptions(std::ostream& os) const;
 };
 
