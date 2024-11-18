@@ -33,6 +33,24 @@
       "message": "Is there a reason to make this a failure instead of just repeating with the next test case? We could probably do the same for the wasm compile fuzzers.",
       "revId": "f5a4df84ecd8e830619a93e0b53f16416703300c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1517213_6947c900",
+        "filename": "test/fuzzer/wasm-deopt.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-18T13:17:51Z",
+      "side": 1,
+      "message": "I don\u0027t know, you were the one introducing this part of it: https://chromium-review.googlesource.com/c/v8/v8/+/3784602 (I guess, back then the main argument was to \"consolidate\" those bugs as ooms vs. getting hard to understand crashes.)\n\nI\u0027ll change it to just return instead.",
+      "parentUuid": "3ed5fc9f_fde57835",
+      "revId": "f5a4df84ecd8e830619a93e0b53f16416703300c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
