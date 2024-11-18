@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6b053dd_d091d2de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-18T14:13:10Z",
+      "side": 1,
+      "message": "The commit message does not match the content of the commit.",
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "0aa3be8b_df37134a",
@@ -14,6 +31,154 @@
       "writtenOn": "2024-11-18T13:04:36Z",
       "side": 1,
       "message": "looks like syg@ is already reviewing it - are there any parts I should review? The code owner view is very confusing. E.g., surely syg@ is an owner of src/runtime/ too since it\u0027s owned by COMMON_OWNERS but the view is not showing it.",
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "613a94bb_84f03a79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-18T14:13:10Z",
+      "side": 1,
+      "message": "Thanks for working on this!",
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ae0586e_6df6164d",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-18T14:13:10Z",
+      "side": 1,
+      "message": "This is unused now, isn\u0027t it?",
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bcd2a3f_f298451f",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 7931,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-18T14:13:10Z",
+      "side": 1,
+      "message": "Something looks wrong, this error is only used in the TurboFan version of the wrappers, and not in the Turboshaft version.\n\nDid you mean to use `SuspendError` here? Which would make `WasmSuspendJSFrames` unused.",
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce7e4364_a028bad7",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-18T14:13:10Z",
+      "side": 1,
+      "message": "If we want to keep the distinction between the two error messages (see comment below), we might want to pass the message template as an argument from the wrapper, or use two different runtime functions.",
+      "range": {
+        "startLine": 344,
+        "startChar": 57,
+        "endLine": 344,
+        "endChar": 74
+      },
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c44198d1_48cbb616",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-18T14:13:10Z",
+      "side": 1,
+      "message": "Note that using this error here and l.1218 erases the distinction between the two cases:\n1. Suspending without a Suspender, i.e. without having first entered a `WebAssembly.promising()`-wrapped export,\n2. Suspending with a suspender whose stack contains JS frames.\n\nI don\u0027t remember that this distinction was explicitly mentioned in the discussions. Are we sure that 1 should be a catchable `SuspendError`? I think we mostly discussed 2. And either way, I think we want a different error message for 1 and 2.",
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd64ca25_7120a046",
+        "filename": "test/mjsunit/wasm/stack-switching-notraps.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-18T14:13:10Z",
+      "side": 1,
+      "message": "You just need `--experimental-wasm-jspi` for this test.",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "850fc103_93202334",
+        "filename": "test/mjsunit/wasm/stack-switching-notraps.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-18T14:13:10Z",
+      "side": 1,
+      "message": "How about removing the try/catch and using `assertThrows(instance.exports.test, WebAssembly.SuspendError)` at the JS call site? The test would be simpler and stronger (currently we don\u0027t check the error type).\nEdit: with the suggested change, this would be exactly the same test as `TestUnwrappedExportError` below, so I think we can just remove this one.",
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10b12696_ba86e381",
+        "filename": "test/mjsunit/wasm/stack-switching-notraps.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 54,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-18T14:13:10Z",
+      "side": 1,
+      "message": "Same here, I\u0027m not sure what the try/catch adds to the test, how about checking the error type in JS?",
       "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
