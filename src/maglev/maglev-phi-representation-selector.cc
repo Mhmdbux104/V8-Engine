@@ -532,17 +532,20 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
               i, AddNodeAtBlockEnd(NodeBase::New<CheckedSmiUntag>(
                                        builder_->zone(), {input_phi}),
                                    phi->predecessor_at(i), deopt_frame));
+        } else if (repr == ValueRepresentation::kFloat64) {
+          phi->change_input(
+              i,
+              AddNodeAtBlockEnd(NodeBase::New<CheckedNumberOrOddballToFloat64>(
+                                    builder_->zone(), {input_phi},
+                                    TaggedToFloat64ConversionType::kOnlyNumber),
+                                phi->predecessor_at(i), deopt_frame));
         } else {
-          DCHECK(repr == ValueRepresentation::kFloat64 ||
-                 repr == ValueRepresentation::kHoleyFloat64);
-          TaggedToFloat64ConversionType convertion_type =
-              repr == ValueRepresentation::kFloat64
-                  ? TaggedToFloat64ConversionType::kOnlyNumber
-                  : TaggedToFloat64ConversionType::kNumberOrOddball;
+          DCHECK_EQ(repr, ValueRepresentation::kHoleyFloat64);
           phi->change_input(
               i, AddNodeAtBlockEnd(
-                     NodeBase::New<CheckedNumberOrOddballToFloat64>(
-                         builder_->zone(), {input_phi}, convertion_type),
+                     NodeBase::New<CheckedNumberOrOddballToHoleyFloat64>(
+                         builder_->zone(), {input_phi},
+                         TaggedToFloat64ConversionType::kNumberOrOddball),
                      phi->predecessor_at(i), deopt_frame));
         }
         TRACE_UNTAGGING(TRACE_INPUT_LABEL
@@ -671,6 +674,7 @@ bool MaglevPhiRepresentationSelector::IsUntagging(Opcode op) {
     case Opcode::kTruncateNumberOrOddballToInt32:
     case Opcode::kCheckedNumberOrOddballToFloat64:
     case Opcode::kUncheckedNumberOrOddballToFloat64:
+    case Opcode::kCheckedNumberOrOddballToHoleyFloat64:
       return true;
     default:
       return false;

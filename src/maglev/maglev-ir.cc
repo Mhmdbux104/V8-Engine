@@ -1756,6 +1756,18 @@ void UncheckedNumberOrOddballToFloat64::GenerateCode(
                           conversion_type(), nullptr);
 }
 
+void CheckedNumberOrOddballToHoleyFloat64::SetValueLocationConstraints() {
+  UseAndClobberRegister(input());
+  DefineAsRegister(this);
+}
+void CheckedNumberOrOddballToHoleyFloat64::GenerateCode(
+    MaglevAssembler* masm, const ProcessingState& state) {
+  Register value = ToRegister(input());
+  TryUnboxNumberOrOddball(masm, ToDoubleRegister(result()), value,
+                          conversion_type(),
+                          __ GetDeoptLabel(this, deoptimize_reason()));
+}
+
 namespace {
 
 void EmitTruncateNumberOrOddballToInt32(
@@ -7300,6 +7312,11 @@ void CheckedNumberOrOddballToFloat64::PrintParams(
 }
 
 void UncheckedNumberOrOddballToFloat64::PrintParams(
+    std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
+  os << "(" << conversion_type() << ")";
+}
+
+void CheckedNumberOrOddballToHoleyFloat64::PrintParams(
     std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
   os << "(" << conversion_type() << ")";
 }
