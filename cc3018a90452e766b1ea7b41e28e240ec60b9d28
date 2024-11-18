@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "112ed037_f573556d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-11-18T10:31:49Z",
+      "side": 1,
+      "message": "PTAL! It is the fix of the duplicated issue you forwarded to me: https://crbug.com/379241442",
+      "revId": "cc3018a90452e766b1ea7b41e28e240ec60b9d28",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
