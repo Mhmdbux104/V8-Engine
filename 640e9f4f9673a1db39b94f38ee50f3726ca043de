@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84e12a3c_6cb2af6b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-18T15:21:08Z",
+      "side": 1,
+      "message": "Removing auto-submit, I\u0027ll take the time to go over a few more cases like globals.",
+      "revId": "640e9f4f9673a1db39b94f38ee50f3726ca043de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
