@@ -270,10 +270,20 @@ int FuzzIt(base::Vector<const uint8_t> data) {
   }
 
   Handle<WasmModuleObject> module_object = compiled.ToHandleChecked();
-  Handle<WasmInstanceObject> instance =
-      GetWasmEngine()
-          ->SyncInstantiate(i_isolate, &thrower, module_object, {}, {})
-          .ToHandleChecked();
+  Handle<WasmInstanceObject> instance;
+  if (!GetWasmEngine()
+           ->SyncInstantiate(i_isolate, &thrower, module_object, {}, {})
+           .ToHandle(&instance)) {
+    DCHECK(thrower.error());
+    // The only reason to fail the second instantiation should be OOM. Make
+    // this a proper OOM crash so that ClusterFuzz categorizes it as such.
+    if (strstr(thrower.error_msg(), "Out of memory")) {
+      V8::FatalProcessOutOfMemory(i_isolate, "Wasm fuzzer second instantiation",
+                                  thrower.error_msg());
+    }
+    FATAL("Second instantiation failed unexpectedly: %s", thrower.error_msg());
+  }
+  DCHECK(!thrower.error());
 
   DirectHandle<WasmExportedFunction> main_function =
       testing::GetExportedFunction(i_isolate, instance, "main")
