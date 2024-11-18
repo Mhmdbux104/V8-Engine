@@ -67,6 +67,24 @@
       "message": "The serializer is still unhappy?",
       "revId": "4356418b212d66f278954ef0a7528bc40175a6a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05778bbf_c3930b9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-18T17:03:28Z",
+      "side": 1,
+      "message": "That is actually an existing bug related to wasm inlining and has nothing to do with this cl. But I am unsure about the \"infra\" failure on the other bot I triggered. I have to investigate tomorrow...",
+      "parentUuid": "2cd97dea_5423aa5f",
+      "revId": "4356418b212d66f278954ef0a7528bc40175a6a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
