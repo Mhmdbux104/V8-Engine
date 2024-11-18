@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b4e2985_bf5788c7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-18T10:04:29Z",
+      "side": 1,
+      "message": "PTAL.\nSeems like the \"random bytes\" `v8_wasm_fuzzer` found a string built-in `builder.addImport(\u0027wasm:js-string\u0027, \u0027test\u0027, $sig0);` and used a wrong signature for it `builder.addType(makeSig([kWasmAnyRef], [kWasmI32]))`. This compiles without the compile-time imports but then doesn\u0027t compile in the reference compilation where we use the imported string built-ins.",
+      "revId": "90ce0fdfc6e5f05a0dacc2e42f39630817e32f63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
