@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "dda0c34959c099d319181182576ebeb173ba7843",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e0ed023_11a8a97e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-11-18T08:25:35Z",
+      "side": 1,
+      "message": "LGTM, but can you add a test?",
+      "revId": "dda0c34959c099d319181182576ebeb173ba7843",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
