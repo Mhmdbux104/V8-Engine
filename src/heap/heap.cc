@@ -2479,10 +2479,12 @@ void Heap::CompleteSweepingYoung() {
   DCHECK(!v8_flags.sticky_mark_bits);
   CompleteArrayBufferSweeping(this);
 
-  // If sweeping is in progress and there are no sweeper tasks running, finish
-  // the sweeping here, to avoid having to pause and resume during the young
-  // generation GC.
-  FinishSweepingIfOutOfWork();
+  if (v8_flags.minor_ms) {
+    // If sweeping is in progress and there are no sweeper tasks running, finish
+    // the sweeping here, to avoid having to pause and resume during the young
+    // generation GC.
+    FinishSweepingIfOutOfWork();
+  }
 
   if (v8_flags.minor_ms) {
     EnsureYoungSweepingCompleted();
