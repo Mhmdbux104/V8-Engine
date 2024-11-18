@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "5f7a7459c8fe39b71b29d5de2aa27a34c1c94d90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8a0c810_d53aca25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-18T13:16:29Z",
+      "side": 1,
+      "message": "LGTM (although some bots seem to disagree 😭)",
+      "revId": "5f7a7459c8fe39b71b29d5de2aa27a34c1c94d90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
