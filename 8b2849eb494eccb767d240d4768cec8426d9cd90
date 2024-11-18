@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ad1e7ea_9b6fe454",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-18T22:02:46Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "8b2849eb494eccb767d240d4768cec8426d9cd90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c6b888a_20cce603",
+        "filename": "test/unittests/api/resource-constraints-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-18T22:02:46Z",
+      "side": 1,
+      "message": "This method is only used for WebView afaict so I think it\u0027s both easier and makes sense to keep using 8MB here (since Android doesn\u0027t get the increased capacity yet).\n\nIn the long run, I think we should try to replace this method with something else.\nAt the moment it using a fixed point computation to find the \"best\" sizes, and it\u0027s hard to predict what it will return. In practice it appears we don\u0027t actually the max young gen capacity we expect to get because of this computation. I think we should bring `ConfigureDefaultsFromHeapSize` closer to `ConfigureDefaults` where young gen gets the max capacity we set for it and old gen gets the rest.",
+      "range": {
+        "startLine": 32,
+        "startChar": 14,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "8b2849eb494eccb767d240d4768cec8426d9cd90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
