@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0116061b_ff31b35e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-11-18T11:32:34Z",
+      "side": 1,
+      "message": "Please take a look",
+      "revId": "a105558c477bbab16ebd33346cb1d722771b2ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7352d795_17942bde",
+        "filename": "test/mjsunit/regress/wasm/regress-379066968.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-11-18T11:32:34Z",
+      "side": 1,
+      "message": "I replaced `_` with `-`, because I had a presubmit error.",
+      "range": {
+        "startLine": 5,
+        "startChar": 26,
+        "endLine": 5,
+        "endChar": 27
+      },
+      "revId": "a105558c477bbab16ebd33346cb1d722771b2ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
