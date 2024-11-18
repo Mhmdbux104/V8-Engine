@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "111005c4_4bde7f23",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2024-11-18T10:41:11Z",
+      "side": 1,
+      "message": "Since the desing doc (https://docs.google.com/document/d/1ja0SUpqpueNDsoYf51ydnUflZlpQknwO3h4Aw4uGAto) is ready and all kind of things are sorted out could you please take a look at this CL?",
+      "revId": "54e10b0620bc8be9ec3273b9af370ccda144ab71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
