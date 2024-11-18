@@ -676,7 +676,7 @@ bool UseAsmWasm(FunctionLiteral* literal, bool asm_wasm_broken) {
 void Compiler::InstallInterpreterTrampolineCopy(
     Isolate* isolate, Handle<SharedFunctionInfo> shared_info,
     LogEventListener::CodeTag log_tag) {
-  DCHECK(v8_flags.interpreted_frames_native_stack);
+  DCHECK(isolate->etw_trace_interpreted_frames());
   if (!IsBytecodeArray(shared_info->GetTrustedData(isolate))) {
     DCHECK(!shared_info->HasInterpreterData(isolate));
     return;
@@ -1498,7 +1498,7 @@ void FinalizeUnoptimizedCompilation(
       log_tag = LogEventListener::CodeTag::kFunction;
     }
     log_tag = V8FileLogger::ToNativeByScript(log_tag, *script);
-    if (v8_flags.interpreted_frames_native_stack &&
+    if (isolate->etw_trace_interpreted_frames() &&
         isolate->logger()->is_listening_to_code_events()) {
       Compiler::InstallInterpreterTrampolineCopy(isolate, shared_info, log_tag);
     }
