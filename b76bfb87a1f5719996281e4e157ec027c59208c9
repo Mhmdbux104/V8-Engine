@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e39c0546_3ed5f3f1",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2353,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-11-18T16:01:48Z",
+      "side": 0,
+      "message": "If `!old_sfi-\u003escope_info()-\u003eIsEmpty()` this will be recorded for forwarding at line 2377. By recording it instead of just setting it here, we\u0027ll also ensure that other inner scope chains held alive by inner code is updated properly.\n\nPreviously often `old_sfi-\u003escope_info()` could be `IsEmpty()` even if there\u0027s existing inner code on the main thread. After this change that can\u0027t happen anymore. This means we\u0027ll either drop old_sfi-\u003escope_info() because there\u0027s no inner code and the function itself has no bytecode (no code cares about it); or we\u0027ll find it here and will inject it into the new script.",
+      "revId": "b76bfb87a1f5719996281e4e157ec027c59208c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
