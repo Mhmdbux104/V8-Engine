@@ -2491,8 +2491,14 @@ Handle<SharedFunctionInfo> BackgroundMergeTask::CompleteMergeInForeground(
       // new_sfi to cached_sfi. The safest way to do so (including a DCHECK that
       // no fields were skipped) is to first copy the script from
       // cached_sfi to new_sfi, and then copy every field using CopyFrom.
-      new_compiled_data.new_sfi->set_script(
-          new_compiled_data.cached_sfi->script(kAcquireLoad), kReleaseStore);
+      new_compiled_data.new_sfi->set_script(sfi->script(kAcquireLoad),
+                                            kReleaseStore);
+      // If the old sfi wasn't compiled, it's possible it was aged but it does
+      // actually have a newly added scope info. Make sure to pick it up.
+      if (!sfi->scope_info()->IsEmpty() &&
+          sfi->scope_info() != new_compiled_data.new_sfi->scope_info()) {
+        forwarder.RecordScopeInfos(sfi);
+      }
       sfi->CopyFrom(*new_compiled_data.new_sfi, isolate);
     }
   }
