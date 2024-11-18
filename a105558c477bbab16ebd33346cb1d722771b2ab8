@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "e754e39f_2f5182b8",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2869,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-11-18T13:27:00Z",
+      "side": 1,
+      "message": "As discussed offline:\nThe instructions that were missing an argument were:\n- `kExprI8x16MaxU`, uses `pmaxub`;\n- `kExprI16x8MaxS`, uses `pmaxsw`.\nBoth `pmaxub` and `pmaxsw` are in the `SSE2_INSTRUCTION_LIST_PI` list, while `pmaxuw` used by `kExprI16x8GtU` is in the `SSE4_INSTRUCTION_LIST`.\n\nI replaced the optional values.",
+      "parentUuid": "c52df8d3_010da31a",
+      "revId": "a105558c477bbab16ebd33346cb1d722771b2ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7352d795_17942bde",
         "filename": "test/mjsunit/regress/wasm/regress-379066968.js",
         "patchSetId": 1
