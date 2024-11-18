@@ -2,6 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <sys/mman.h>
+#include <sys/stat.h>
+#undef MAP_TYPE
+
 #include "src/wasm/wasm-objects.h"
 
 #include <optional>
@@ -1081,6 +1085,75 @@ int32_t WasmMemoryObject::Grow(Isolate* isolate,
   Handle<Symbol> symbol = isolate->factory()->array_buffer_wasm_memory_symbol();
   Object::SetProperty(isolate, new_buffer, symbol, memory_object).Check();
   return static_cast<int32_t>(old_pages);  // success
+}
+
+MaybeHandle<WasmMemoryMapDescriptor> WasmMemoryMapDescriptor::New(
+    Isolate* isolate, size_t length) {
+  CHECK(v8_flags.experimental_wasm_memory_control);
+  Handle<JSFunction> descriptor_ctor(
+      isolate->native_context()->wasm_memory_map_descriptor_constructor(),
+      isolate);
+
+  auto descriptor_object = Cast<WasmMemoryMapDescriptor>(
+      isolate->factory()->NewJSObject(descriptor_ctor, AllocationType::kOld));
+
+  int file_descriptor = memfd_create("Hello World", 0);
+  printf("Create file descriptor: %d\n", file_descriptor);
+  if (file_descriptor == -1) {
+    return {};
+  }
+  int ret_val = ftruncate(file_descriptor, length);
+  if (ret_val == -1) {
+    return {};
+  }
+  descriptor_object->set_file_descriptor(file_descriptor);
+
+  return descriptor_object;
+}
+
+Handle<WasmMemoryMapDescriptor> WasmMemoryMapDescriptor::NewFromFileDescriptor(
+    Isolate* isolate, int file_descriptor) {
+  CHECK(v8_flags.experimental_wasm_memory_control);
+  Handle<JSFunction> descriptor_ctor(
+      isolate->native_context()->wasm_memory_map_descriptor_constructor(),
+      isolate);
+
+  auto descriptor_object = Cast<WasmMemoryMapDescriptor>(
+      isolate->factory()->NewJSObject(descriptor_ctor, AllocationType::kOld));
+
+  descriptor_object->set_file_descriptor(file_descriptor);
+
+  return descriptor_object;
+}
+
+size_t WasmMemoryObject::MapDescriptor(
+    Handle<WasmMemoryMapDescriptor> descriptor, size_t offset) {
+#if V8_TARGET_OS_LINUX
+  CHECK(v8_flags.experimental_wasm_memory_control);
+  uint8_t* target =
+      reinterpret_cast<uint8_t*>(this->array_buffer()->backing_store()) +
+      offset;
+
+  struct stat stat_for_size;
+  if (fstat(descriptor->file_descriptor(), &stat_for_size) == -1) {
+    printf("Could not determine file size: %s\n", strerror(errno));
+    return 0;
+  }
+  size_t size = RoundUp(stat_for_size.st_size, 4096);
+
+  void* ret_val =
+      mmap(target, size, PROT_READ | PROT_WRITE, MAP_FIXED | MAP_SHARED,
+           descriptor->file_descriptor(), 0);
+  if (ret_val == MAP_FAILED) {
+    printf("%s\n", strerror(errno));
+    return 0;
+  }
+  DCHECK_NE(ret_val, MAP_FAILED);
+  DCHECK_EQ(ret_val, target);
+  return size;
+#else
+  return 0;
+#endif
 }
 
 // static

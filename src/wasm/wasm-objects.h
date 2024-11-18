@@ -305,6 +305,21 @@ class WasmTableObject
   TQ_OBJECT_CONSTRUCTORS(WasmTableObject)
 };
 
+class WasmMemoryMapDescriptor
+    : public TorqueGeneratedWasmMemoryMapDescriptor<WasmMemoryMapDescriptor,
+                                                    JSObject> {
+ public:
+  V8_EXPORT_PRIVATE static MaybeHandle<WasmMemoryMapDescriptor> New(
+      Isolate* isolate, size_t length);
+
+  V8_EXPORT_PRIVATE static Handle<WasmMemoryMapDescriptor>
+  NewFromFileDescriptor(Isolate* isolate, int file_descriptor);
+
+  class BodyDescriptor;
+
+  TQ_OBJECT_CONSTRUCTORS(WasmMemoryMapDescriptor)
+};
+
 // Representation of a WebAssembly.Memory JavaScript-level object.
 class WasmMemoryObject
     : public TorqueGeneratedWasmMemoryObject<WasmMemoryObject, JSObject> {
@@ -341,6 +356,9 @@ class WasmMemoryObject
 
   V8_EXPORT_PRIVATE static int32_t Grow(Isolate*, Handle<WasmMemoryObject>,
                                         uint32_t pages);
+
+  V8_EXPORT_PRIVATE size_t
+  MapDescriptor(Handle<WasmMemoryMapDescriptor> descriptor, size_t offset);
 
   static constexpr int kNoMaximum = -1;
 
