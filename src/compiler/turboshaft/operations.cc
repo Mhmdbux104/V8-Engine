@@ -1471,6 +1471,12 @@ void CheckMapsOp::PrintOptions(std::ostream& os) const {
   os << ", " << flags << ", " << feedback << "]";
 }
 
+void CheckMapsWithAlreadyLoadedMapOp::PrintOptions(std::ostream& os) const {
+  os << "[";
+  PrintMapSet(os, maps);
+  os << ", " << feedback << "]";
+}
+
 void AssumeMapOp::PrintOptions(std::ostream& os) const {
   os << "[";
   PrintMapSet(os, maps);
