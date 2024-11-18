@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13c8a667_399d4f75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-11-18T07:33:05Z",
+      "side": 1,
+      "message": "The gcmole builder produced a couple of same CLs. Landing this one now: https://crrev.com/c/6021236",
+      "revId": "ba0a4130efb37780386a6fcac6e3b63c1fe6dde8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
