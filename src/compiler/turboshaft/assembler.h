@@ -4618,6 +4618,14 @@ class TurboshaftAssemblerOpInterface
     ReduceIfReachableCheckMaps(heap_object, frame_state, maps, flags, feedback);
   }
 
+  void CheckMapsWithAlreadyLoadedMap(V<HeapObject> heap_object, V<Map> map,
+                                     V<turboshaft::FrameState> frame_state,
+                                     const ZoneRefSet<Map>& maps,
+                                     const FeedbackSource& feedback) {
+    ReduceIfReachableCheckMapsWithAlreadyLoadedMap(heap_object, map,
+                                                   frame_state, maps, feedback);
+  }
+
   void AssumeMap(V<HeapObject> heap_object, const ZoneRefSet<Map>& maps) {
     ReduceIfReachableAssumeMap(heap_object, maps);
   }

@@ -2723,6 +2723,22 @@ class MachineLoweringReducer : public Next {
     return {};
   }
 
+  V<None> REDUCE(CheckMapsWithAlreadyLoadedMap)(
+      V<HeapObject> heap_object, V<Map> map, V<FrameState> frame_state,
+      const ZoneRefSet<Map>& maps, const FeedbackSource& feedback) {
+    if (maps.is_empty()) {
+      __ Deoptimize(frame_state, DeoptimizeReason::kWrongMap, feedback);
+      return {};
+    }
+
+    __ DeoptimizeIfNot(__ CompareMapAgainstMultipleMaps(map, maps), frame_state,
+                       DeoptimizeReason::kWrongMap, feedback);
+    // Inserting a AssumeMap so that subsequent optimizations know the map of
+    // this object.
+    __ AssumeMap(heap_object, maps);
+    return {};
+  }
+
   V<Float> REDUCE(FloatUnary)(V<Float> input, FloatUnaryOp::Kind kind,
                               FloatRepresentation rep) {
     LABEL_BLOCK(no_change) { return Next::ReduceFloatUnary(input, kind, rep); }
