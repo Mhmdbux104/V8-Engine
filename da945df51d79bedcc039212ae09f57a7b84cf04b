@@ -33,6 +33,23 @@
       "message": "+mlippautz (need to +1s, since I am not a V8 committer)\n\nPTAL, thanks!",
       "revId": "da945df51d79bedcc039212ae09f57a7b84cf04b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "322f95c5_1826f49a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-18T17:22:14Z",
+      "side": 1,
+      "message": "lgtm (sorry for delay, traveling)",
+      "revId": "da945df51d79bedcc039212ae09f57a7b84cf04b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
