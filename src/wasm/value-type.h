@@ -1077,6 +1077,8 @@ class CanonicalValueType : public ValueTypeBase {
   }
 
   constexpr CanonicalTypeIndex ref_index() const {
+    // TODO(379612177): Avoid this crash; see tracking bug for other options.
+    CHECK(!is_canonical_relative());
     return CanonicalTypeIndex{ValueTypeBase::ref_index()};
   }
 
