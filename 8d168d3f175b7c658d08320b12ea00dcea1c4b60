@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "8d168d3f175b7c658d08320b12ea00dcea1c4b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b16626f4_8dfbda75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-11-18T15:00:25Z",
+      "side": 1,
+      "message": "LGTM! Thanks.",
+      "revId": "8d168d3f175b7c658d08320b12ea00dcea1c4b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "987f90eb_2f9c859d",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4025,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-11-18T15:00:25Z",
+      "side": 1,
+      "message": "Do we need this? It seems to always be kNumberOrOddball.",
+      "range": {
+        "startLine": 4025,
+        "startChar": 55,
+        "endLine": 4025,
+        "endChar": 70
+      },
+      "revId": "8d168d3f175b7c658d08320b12ea00dcea1c4b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
