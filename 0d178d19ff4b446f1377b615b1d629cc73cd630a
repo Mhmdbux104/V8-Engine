@@ -33,6 +33,391 @@
       "message": "Hi Darius, could you take a look at this CL? Thanks!",
       "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81a801b1_7fa5a211",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-18T11:09:10Z",
+      "side": 1,
+      "message": "LGTM % comments; sorry for the long review time :/",
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59a73598_e38d613f",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-18T11:09:10Z",
+      "side": 1,
+      "message": "An `absl::flat_hash_set` might be better here.",
+      "range": {
+        "startLine": 232,
+        "startChar": 2,
+        "endLine": 232,
+        "endChar": 20
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3c65d8e_87c46bed",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-18T11:09:10Z",
+      "side": 1,
+      "message": "This is just `ZoneVector\u003cPackNode*\u003e` right? Please use this instead of `auto`.",
+      "range": {
+        "startLine": 1322,
+        "startChar": 4,
+        "endLine": 1322,
+        "endChar": 8
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3153141a_6dd25565",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-18T11:09:10Z",
+      "side": 1,
+      "message": "A note for later: I don\u0027t like that `slp_tree_` is a global(ish) variable that gets reset for every seed pair. It\u0027s a bit confusing in functions like MergeSLPTrees: I just looked at it and thought \"waiiit, there is a single global slp_tree? Sounds weird...\" but then I realized that there are of course multiple slp trees but they use the same variable...\n\n(for a subsequent cleanup CL)",
+      "range": {
+        "startLine": 1436,
+        "startChar": 4,
+        "endLine": 1436,
+        "endChar": 13
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0920a40c_dd58e8dc",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-18T11:09:10Z",
+      "side": 1,
+      "message": "Short comments explaining what these are would be useful. I see that `BundlePackNode` has a comment before the class definition, but the other ones don\u0027t.",
+      "range": {
+        "startLine": 252,
+        "startChar": 1,
+        "endLine": 256,
+        "endChar": 23
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d32a280_0f905532",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-18T11:09:10Z",
+      "side": 1,
+      "message": "nitiest nit: remove empty lines.",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 73
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b645e658_bd020f9f",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-18T11:09:10Z",
+      "side": 1,
+      "message": "I\u0027ve checked the use sites of these 3 functions, and 1 of them DCHECK before calling it, and the other 2 have branches before to check that the type is right. This means that none of the caller ever expects these functions to return nullptr.\n\nInstead of the `IsType() ? cast\u003cType\u003e(this) : nullptr` pattern, let\u0027s do `DCHECK(IsType()); return cast\u003cType\u003e(this)` (and cleanup the use sites to not DCHECKing of Type or of the nullptrness of the result).",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 10
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c5838db_bf58fb44",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-18T11:09:10Z",
+      "side": 1,
+      "message": "Move up with the other `IsType` methods.",
+      "range": {
+        "startLine": 295,
+        "startChar": 2,
+        "endLine": 295,
+        "endChar": 79
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e46f181_84ed6792",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-18T11:09:10Z",
+      "side": 1,
+      "message": "As far as I can see, this is now unused.",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 334,
+        "endChar": 75
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c96f8eb5_dbba935d",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-18T11:09:10Z",
+      "side": 1,
+      "message": "Can you rename to `GetReducedInput` ?",
+      "range": {
+        "startLine": 619,
+        "startChar": 16,
+        "endLine": 619,
+        "endChar": 26
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f75e6925_19a5a8b7",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-18T11:09:10Z",
+      "side": 1,
+      "message": "I suggest moving this check to the GetOperand method (if it\u0027s always valid when calling GetOperand, of course).",
+      "range": {
+        "startLine": 624,
+        "startChar": 4,
+        "endLine": 624,
+        "endChar": 37
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b283b75_97dfee05",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-18T11:09:10Z",
+      "side": 1,
+      "message": "`PackNode*`",
+      "range": {
+        "startLine": 724,
+        "startChar": 4,
+        "endLine": 724,
+        "endChar": 8
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5f168f_919ecf99",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-18T11:09:10Z",
+      "side": 1,
+      "message": "Here and in all of the following REDUCE_INPUT_GRAPH methods: I\u0027d suggest doing\n```\nif (!pnode || !pnode-\u003eIsDefaultPackNode()) {\n  return Adapter::ReduceInputGraphXXX(...);\n}\n...\n```\nIn order to reduce indentation level. Maybe do this in a follow up though, in order to keep the diff more readable in this CL.",
+      "range": {
+        "startLine": 725,
+        "startChar": 4,
+        "endLine": 725,
+        "endChar": 46
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "443534f8_2296d5a1",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-18T11:09:10Z",
+      "side": 1,
+      "message": "This can probably be `V\u003cSimd256\u003e`",
+      "range": {
+        "startLine": 799,
+        "startChar": 8,
+        "endLine": 799,
+        "endChar": 15
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b77b396_ba4086b9",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-18T11:09:10Z",
+      "side": 1,
+      "message": "Make this a `*` please (like always: I don\u0027t like modifying scalar values through references, because it hard to see from the caller\u0027s side that the scalar could be changed).",
+      "range": {
+        "startLine": 1190,
+        "startChar": 45,
+        "endLine": 1190,
+        "endChar": 46
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d713da78_73fd5be6",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-18T11:09:10Z",
+      "side": 1,
+      "message": "The additional parenthesis around this expression are useless, right? If so, could you remove them?",
+      "range": {
+        "startLine": 1237,
+        "startChar": 11,
+        "endLine": 1237,
+        "endChar": 38
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "456f372f_41d82228",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-18T11:09:10Z",
+      "side": 1,
+      "message": "Remove since kSplat and kGeneral are now the only types of ForcePackNodes.",
+      "range": {
+        "startLine": 1256,
+        "startChar": 10,
+        "endLine": 1257,
+        "endChar": 26
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
