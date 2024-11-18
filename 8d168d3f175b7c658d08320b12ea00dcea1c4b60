@@ -35,6 +35,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a9251c5_21902c2e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-18T15:37:07Z",
+      "side": 1,
+      "message": "thanks. lgtm % comments",
+      "revId": "8d168d3f175b7c658d08320b12ea00dcea1c4b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "272995d9_dc524c6c",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4019,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-18T15:37:07Z",
+      "side": 1,
+      "message": "Could you have a templated base class here that takes the OpProperties::HoleyFloat64/OpProperties::Float64 as template argument?",
+      "revId": "8d168d3f175b7c658d08320b12ea00dcea1c4b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "987f90eb_2f9c859d",
@@ -54,6 +88,23 @@
         "endLine": 4025,
         "endChar": 70
       },
+      "revId": "8d168d3f175b7c658d08320b12ea00dcea1c4b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e6a8076_02818af9",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-18T15:37:07Z",
+      "side": 1,
+      "message": "nit: this could be a switch",
       "revId": "8d168d3f175b7c658d08320b12ea00dcea1c4b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
