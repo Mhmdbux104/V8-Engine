@@ -33,6 +33,23 @@
       "message": "stamp, didn\u0027t check whether the ids map to the right components",
       "revId": "3f4849873099e5bd25ce2e217b728ab7adf1291d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3534538_655bd0b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2024-11-18T17:44:42Z",
+      "side": 1,
+      "message": "Wasm part looks fine.\n\nI noticed that a few directories have non-ideal components assigned, e.g. we have a lot of Turbofan/Turboshaft stuff assigned to the compiler component when they could go straight to the Turbofan component. Also, the components for Snapshots and Regexp aren\u0027t used and the respective directories go to the Runtime component instead.\n\nThis wasn\u0027t introduced by this CL, it merely adds the component ids, so this might not be the right place to fix it. So I\u0027m fine with leaving it as is.",
+      "revId": "3f4849873099e5bd25ce2e217b728ab7adf1291d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
