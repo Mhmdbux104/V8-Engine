@@ -265,6 +265,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f7da4fd_5bee09f9",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-18T14:48:30Z",
+      "side": 1,
+      "message": "It could be that our test coverage is sufficient as-is, I haven\u0027t checked.\nI meant the case where `first` is empty, and `second` is again a Cons string whose `first` is empty, and whose `second` repeats that pattern for several steps. There are two conceivable variants of such a test: a handful of nestings, just to verify that it\u0027s handled correctly at all; and several thousand nestings, to verify that there is no stack overflow. The latter of course subsumes the former, and perhaps we already have both.\n\nDeciding which cases are relevant in practice is tricky. I have no particular evidence that we need to do more here and won\u0027t insist on it. But for the record, I\u0027m a bit uneasy about saying \"only the most famous benchmarks matter\"; we have a long history of eventually supporting patterns that aren\u0027t exercised by the previous year\u0027s (or decade\u0027s) most popular benchmarks; and as a widely used application platform I\u0027d argue that we indeed *should* support any conceivably-useful pattern regardless of currently-popular benchmarks.",
+      "parentUuid": "f17c78d4_03e83f98",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 4
+      },
+      "revId": "12223377ce3c71134bcda109da72533304033775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d1cd461_5fc8cb90",
