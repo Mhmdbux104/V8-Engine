@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c52df8d3_010da31a",
+        "filename": "src/wasm/baseline/x64/liftoff-assembler-x64-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2869,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-18T11:40:42Z",
+      "side": 1,
+      "message": "Please also fix the other uses of pmax* methods - some of them even have the `SSE4_1` argument already. I count 9 uses, with 3 missing arguments (2 after this fix).\n\nAnd while you are there, you can replace the `std::optional\u003cCpuFeature\u003e(SSE4_1)` with just `SSE4_1`.",
+      "revId": "a105558c477bbab16ebd33346cb1d722771b2ab8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7352d795_17942bde",
