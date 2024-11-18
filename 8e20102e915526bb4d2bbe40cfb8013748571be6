@@ -39,6 +39,30 @@
       },
       "revId": "8e20102e915526bb4d2bbe40cfb8013748571be6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9f74795_6dc4a926",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 577,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-11-18T12:49:06Z",
+      "side": 1,
+      "message": "Good point, removed!",
+      "parentUuid": "2fba6f4e_b56591b3",
+      "range": {
+        "startLine": 577,
+        "startChar": 34,
+        "endLine": 577,
+        "endChar": 43
+      },
+      "revId": "8e20102e915526bb4d2bbe40cfb8013748571be6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
