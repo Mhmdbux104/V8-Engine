@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a06be696_7d66a3be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-18T11:41:32Z",
+      "side": 1,
+      "message": "PTAL, this was introduced by your change for fuzzing for larger memories. (The deopt fuzzer re-uses less code from `wasm-fuzzer-common.cc` unfortunately as it does a few things somewhat different from the compile-* fuzzers.",
+      "revId": "f5a4df84ecd8e830619a93e0b53f16416703300c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
