@@ -16,6 +16,24 @@
       "message": "consider using publicly accessible url shorteners in public CLs (...or just use an unshortened link)",
       "revId": "156d82b0f72537b293341299514c040a47226112",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b823bbd_4d959036",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-11-19T12:42:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e76f594a_713ea7ea",
+      "revId": "156d82b0f72537b293341299514c040a47226112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
