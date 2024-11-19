@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd0f901b_382bbaf4",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-19T17:17:41Z",
+      "side": 1,
+      "message": "I removed the \"hypothetical\" and use \"first_new_canonical_index\" for groups and \"new_canonical_index\" for single types now.",
+      "parentUuid": "05b33842_a075e649",
+      "range": {
+        "startLine": 153,
+        "startChar": 21,
+        "endLine": 153,
+        "endChar": 40
+      },
+      "revId": "1bc0e393b0b448be240ce3e5d15a733a470d82a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80d421fd_34972658",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "54dc56cc_618e3c9f",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-19T17:17:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80d421fd_34972658",
+      "range": {
+        "startLine": 271,
+        "startChar": 32,
+        "endLine": 271,
+        "endChar": 60
+      },
+      "revId": "1bc0e393b0b448be240ce3e5d15a733a470d82a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7dc6cc67_cf8aa918",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-11-19T16:42:18Z",
       "side": 1,
       "message": "Please `- 1` here to be consistent with lines 331/333 (even though it shouldn\u0027t make a difference in practice, as discussed offline, it _looks_ like a bug and might cause confusion in the future).",
+      "range": {
+        "startLine": 339,
+        "startChar": 77,
+        "endLine": 339,
+        "endChar": 78
+      },
+      "revId": "1bc0e393b0b448be240ce3e5d15a733a470d82a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e0fddfa0_0716feb5",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-19T17:17:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7dc6cc67_cf8aa918",
       "range": {
         "startLine": 339,
         "startChar": 77,
