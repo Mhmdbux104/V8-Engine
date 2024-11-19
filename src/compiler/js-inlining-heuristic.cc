@@ -162,10 +162,6 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
   DCHECK_EQ(mode(), kJSOnly);
   if (!IrOpcode::IsInlineeOpcode(node->opcode())) return NoChange();
 
-  if (total_inlined_bytecode_size_ >= max_inlined_bytecode_size_absolute_) {
-    return NoChange();
-  }
-
   // Check if we already saw that {node} before, and if so, just skip it.
   if (seen_.find(node->id()) != seen_.end()) return NoChange();
 
@@ -262,12 +258,26 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
   // JSInliningHeuristic.
   seen_.insert(node->id());
 
+  if (candidate.num_functions == 1) {
+    DCHECK(node->opcode() == IrOpcode::kCall ||
+           node->opcode() == IrOpcode::kJSConstruct);
+    Node* target = node->InputAt(JSCallOrConstructNode::TargetIndex());
+    if (known_inlined_sizes_.contains(target) &&
+        known_inlined_sizes_[target] == InliningSize::kAlwaysSmall) {
+      candidate_is_small = true;
+    }
+  }
+
   // Forcibly inline small functions here. In the case of polymorphic inlining
   // candidate_is_small is set only when all functions are small.
   if (candidate_is_small) {
     TRACE("Inlining small function(s) at call site #"
           << node->id() << ":" << node->op()->mnemonic());
     return InlineCandidate(candidate, true);
+  }
+
+  if (total_inlined_bytecode_size_ >= max_inlined_bytecode_size_absolute_) {
+    return NoChange();
   }
 
   // In the general case we remember the candidate for later.
@@ -708,9 +718,22 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
   DCHECK_NE(node->opcode(), IrOpcode::kJSWasmCall);
 #endif  // V8_ENABLE_WEBASSEMBLY
   if (num_calls == 1) {
+    size_t node_count_before = graph()->NodeCount();
     Reduction const reduction = inliner_.ReduceJSCall(node);
+    size_t node_count_after = graph()->NodeCount();
+    size_t added = node_count_after - node_count_before;
     if (reduction.Changed()) {
-      total_inlined_bytecode_size_ += candidate.bytecode[0].value().length();
+      DCHECK(IrOpcode::IsInlineeOpcode(node->opcode()));
+      Node* target = node->InputAt(JSCallOrConstructNode::TargetIndex());
+
+      if (static_cast<int>(added) <= v8_flags.max_inlined_node_count_free) {
+        if (!known_inlined_sizes_.contains(target)) {
+          known_inlined_sizes_[target] = InliningSize::kAlwaysSmall;
+        }
+      } else {
+        known_inlined_sizes_[target] = InliningSize::kNotAlwaysSmall;
+        total_inlined_bytecode_size_ += candidate.bytecode[0].value().length();
+      }
     }
     return reduction;
   }

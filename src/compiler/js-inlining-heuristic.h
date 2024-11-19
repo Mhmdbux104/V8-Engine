@@ -119,6 +119,9 @@ class JSInliningHeuristic final : public AdvancedReducer {
   SimplifiedOperatorBuilder* simplified() const;
   Mode mode() const { return mode_; }
 
+  enum class InliningSize : uint8_t { kUnknown, kAlwaysSmall, kNotAlwaysSmall };
+  absl::flat_hash_map<Node*, InliningSize> known_inlined_sizes_;
+
   JSInliner inliner_;
   Candidates candidates_;
   ZoneSet<NodeId> seen_;

@@ -1241,6 +1241,9 @@ DEFINE_FLOAT(
     "scale factor of bytecode size used to calculate the inlining budget")
 DEFINE_INT(max_inlined_bytecode_size_small, 27,
            "maximum size of bytecode considered for small function inlining")
+DEFINE_INT(max_inlined_node_count_free, 70,
+           "functions whose body is fewer than this number of nodes after "
+           "inlining do not increase the inlining budget")
 DEFINE_INT(max_optimized_bytecode_size, 60 * KB,
            "maximum bytecode size to "
            "be considered for turbofan optimization; too high values may cause "
