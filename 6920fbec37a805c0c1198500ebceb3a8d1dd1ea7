@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e861d71_adb75784",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-11-19T23:31:36Z",
+      "side": 1,
+      "message": "Added two comments. PTAL. Thanks",
+      "revId": "6920fbec37a805c0c1198500ebceb3a8d1dd1ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0bd53f4_2ebb4bb7",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4437,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-11-19T23:31:36Z",
+      "side": 1,
+      "message": "This was from spec text. I cannot find it anymore, maybe it is removed? (I don\u0027t remember any related discussions in TC39 meetings so that\u0027s strange this is removed). I can remove it if it is not the case anymore.",
+      "range": {
+        "startLine": 4437,
+        "startChar": 40,
+        "endLine": 4437,
+        "endChar": 59
+      },
+      "revId": "6920fbec37a805c0c1198500ebceb3a8d1dd1ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a2a2bcc_72d89cb0",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5718,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-11-19T23:31:36Z",
+      "side": 1,
+      "message": "Looking at the spec text, I think we should keep it.",
+      "range": {
+        "startLine": 5718,
+        "startChar": 10,
+        "endLine": 5718,
+        "endChar": 50
+      },
+      "revId": "6920fbec37a805c0c1198500ebceb3a8d1dd1ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
