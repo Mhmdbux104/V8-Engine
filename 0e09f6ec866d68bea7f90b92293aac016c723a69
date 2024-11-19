@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b42d6eb4_4800e083",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-19T22:54:59Z",
+      "side": 1,
+      "message": "nit: rename to `args` since you no longer have the `argc`/`argv` pair?",
+      "range": {
+        "startLine": 41,
+        "startChar": 47,
+        "endLine": 41,
+        "endChar": 51
+      },
+      "revId": "0e09f6ec866d68bea7f90b92293aac016c723a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8506637e_4891af40",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-19T22:54:59Z",
+      "side": 1,
+      "message": "\"still\" meaning it will be migrated later?\nThe conversion to direct handles and back to indirect handles only makes sense imo if it is merely an intermediate step.",
+      "range": {
+        "startLine": 415,
+        "startChar": 32,
+        "endLine": 415,
+        "endChar": 37
+      },
+      "revId": "0e09f6ec866d68bea7f90b92293aac016c723a69",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

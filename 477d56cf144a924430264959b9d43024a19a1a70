@@ -16,6 +16,24 @@
       "message": "Please advise, if we need a fresh handle scope for copying the arguments and/or if sealing should stay where it was.",
       "revId": "477d56cf144a924430264959b9d43024a19a1a70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e64db9e9_8a0b6107",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-19T22:54:59Z",
+      "side": 1,
+      "message": "I think it would be nice to have dedicated HandleScope for these temporary handles.\nAs for sealing, afaict moving it should be fine as long as it\u0027s before the actual invocation below.",
+      "parentUuid": "fdfe40ca_226ad242",
+      "revId": "477d56cf144a924430264959b9d43024a19a1a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
