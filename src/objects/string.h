@@ -956,7 +956,7 @@ V8_OBJECT class ConsString : public String {
       const SharedStringAccessGuardIfNeeded& access_guard) const;
 
   // Minimum length for a cons string.
-  static const uint32_t kMinLength = 13;
+  static const uint32_t kMinLength = 1;
 
   DECL_VERIFIER(ConsString)
 
