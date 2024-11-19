@@ -71,10 +71,23 @@ TEST_F(WasmSubtypingTest, Subtyping) {
 
   // Set up two identical modules.
   for (WasmModule* module : {module1, module2}) {
+<<<<<<< HEAD   (ad8b9f Version 13.1.201.12)
     /*  0 */ DefineStruct(module, {mut(ref(2)), immut(refNull(2))});
     /*  1 */ DefineStruct(module, {mut(ref(2)), immut(ref(2))}, 0);
     /*  2 */ DefineArray(module, immut(ref(0)));
     /*  3 */ DefineArray(module, immut(ref(1)), 2);
+=======
+    // Three mutually recursive types.
+    /*  0 */ DefineStruct(module, {mut(ref(2)), immut(refNull(2))},
+                          kNoSuperType, false, false, false);
+    /*  1 */ DefineStruct(module, {mut(ref(2)), immut(ref(2))}, Idx{0}, false,
+                          false, false);
+    /*  2 */ DefineArray(module, immut(ref(0)), kNoSuperType, false, false,
+                         false);
+    GetTypeCanonicalizer()->AddRecursiveGroup(module, 3);
+
+    /*  3 */ DefineArray(module, immut(ref(1)), Idx{2});
+>>>>>>> CHANGE (20d9a7 [wasm] Remove relative type indexes from canonical types)
     /*  4 */ DefineStruct(module, {mut(ref(2)), immut(ref(3)), immut(kWasmF64)},
                           1);
     /*  5 */ DefineStruct(module, {mut(refNull(2)), immut(ref(2))});

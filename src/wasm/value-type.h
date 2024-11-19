@@ -70,24 +70,24 @@ struct TypeIndex {
 
 struct ModuleTypeIndex : public TypeIndex {
   // Can't use "=default" because the base class doesn't have operator<=>.
-  bool operator==(const ModuleTypeIndex& other) const {
-    return index == other.index;
-  }
-  auto operator<=>(const ModuleTypeIndex& other) const {
+  bool operator==(ModuleTypeIndex other) const { return index == other.index; }
+  auto operator<=>(ModuleTypeIndex other) const {
     return index <=> other.index;
   }
 };
+ASSERT_TRIVIALLY_COPYABLE(ModuleTypeIndex);
 
 struct CanonicalTypeIndex : public TypeIndex {
   inline static CanonicalTypeIndex Invalid();
 
-  bool operator==(const CanonicalTypeIndex& other) const {
+  bool operator==(CanonicalTypeIndex other) const {
     return index == other.index;
   }
-  auto operator<=>(const CanonicalTypeIndex& other) const {
+  auto operator<=>(CanonicalTypeIndex other) const {
     return index <=> other.index;
   }
 };
+ASSERT_TRIVIALLY_COPYABLE(CanonicalTypeIndex);
 
 CanonicalTypeIndex CanonicalTypeIndex::Invalid() {
   return CanonicalTypeIndex{CanonicalTypeIndex::kInvalid};
@@ -628,6 +628,7 @@ constexpr bool is_defaultable(ValueKind kind) {
 
 // A ValueType is encoded by two components: a ValueKind and a heap
 // representation (for reference types/rtts). Those are encoded into 32 bits
+<<<<<<< HEAD   (ad8b9f Version 13.1.201.12)
 // using base::BitField. The underlying ValueKind enumeration includes four
 // elements which do not strictly correspond to value types: the two packed
 // types i8 and i16, the void type (for control structures), and a bottom value
@@ -635,6 +636,13 @@ constexpr bool is_defaultable(ValueKind kind) {
 // ValueType encoding includes an additional bit marking the index of a type as
 // relative. This should only be used during type canonicalization.
 class ValueType {
+=======
+// using base::BitField.
+// {ValueTypeBase} shouldn't be used directly; code should be using one of
+// the subclasses. To enforce this, the public interface is limited to
+// type index agnostic getters.
+class ValueTypeBase {
+>>>>>>> CHANGE (20d9a7 [wasm] Remove relative type indexes from canonical types)
  public:
   /******************************* Constructors *******************************/
   constexpr ValueType() : bit_field_(KindField::encode(kVoid)) {}
@@ -963,6 +971,10 @@ class ValueType {
   static constexpr int kLastUsedBit = 25;
   static constexpr int kKindBits = 5;
   static constexpr int kHeapTypeBits = 20;
+<<<<<<< HEAD   (ad8b9f Version 13.1.201.12)
+=======
+  static constexpr int kLastUsedBit = 24;
+>>>>>>> CHANGE (20d9a7 [wasm] Remove relative type indexes from canonical types)
 
   static const intptr_t kBitFieldOffset;
 
@@ -973,17 +985,12 @@ class ValueType {
 
   using KindField = base::BitField<ValueKind, 0, kKindBits>;
   using HeapTypeField = KindField::Next<uint32_t, kHeapTypeBits>;
-  // Marks a type as a canonical type which uses an index relative to its
-  // recursive group start. Used only during type canonicalization.
-  using CanonicalRelativeField = HeapTypeField::Next<bool, 1>;
 
   static_assert(kV8MaxWasmTypes < (1u << kHeapTypeBits),
                 "Type indices fit in kHeapTypeBits");
   // This is implemented defensively against field order changes.
-  static_assert(kLastUsedBit ==
-                    std::max(KindField::kLastUsedBit,
-                             std::max(HeapTypeField::kLastUsedBit,
-                                      CanonicalRelativeField::kLastUsedBit)),
+  static_assert(kLastUsedBit == std::max(KindField::kLastUsedBit,
+                                         HeapTypeField::kLastUsedBit),
                 "kLastUsedBit is consistent");
 
   constexpr explicit ValueType(uint32_t bit_field) : bit_field_(bit_field) {}
@@ -1088,19 +1095,27 @@ class CanonicalValueType : public ValueType {
     return CanonicalValueType{ValueType::FromIndex(kind, index.index)};
   }
 
+<<<<<<< HEAD   (ad8b9f Version 13.1.201.12)
   static constexpr CanonicalValueType WithRelativeIndex(ValueKind kind,
                                                         uint32_t index) {
     return CanonicalValueType{ValueType(KindField::encode(kind) |
                                         HeapTypeField::encode(index) |
                                         CanonicalRelativeField::encode(true))};
+=======
+  static constexpr CanonicalValueType FromRawBitField(uint32_t bit_field) {
+    return CanonicalValueType{ValueTypeBase::FromRawBitField(bit_field)};
+  }
+
+  constexpr bool operator==(CanonicalValueType other) const {
+    return bit_field_ == other.bit_field_;
+  }
+  constexpr bool operator!=(CanonicalValueType other) const {
+    return bit_field_ != other.bit_field_;
+>>>>>>> CHANGE (20d9a7 [wasm] Remove relative type indexes from canonical types)
   }
 
   constexpr CanonicalTypeIndex ref_index() const {
     return CanonicalTypeIndex{ValueType::ref_index()};
-  }
-
-  constexpr bool is_canonical_relative() const {
-    return has_index() && CanonicalRelativeField::decode(bit_field_);
   }
 };
 ASSERT_TRIVIALLY_COPYABLE(CanonicalValueType);

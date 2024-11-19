@@ -2681,9 +2681,15 @@ Handle<WasmExportedFunction> WasmExportedFunction::New(
 }
 
 bool WasmExportedFunctionData::MatchesSignature(
+<<<<<<< HEAD   (ad8b9f Version 13.1.201.12)
     uint32_t other_canonical_type_index) {
   return wasm::GetWasmEngine()->type_canonicalizer()->IsCanonicalSubtype(
       canonical_type_index(), other_canonical_type_index);
+=======
+    wasm::CanonicalTypeIndex other_canonical_type_index) {
+  return wasm::GetTypeCanonicalizer()->IsCanonicalSubtype(
+      sig_index(), other_canonical_type_index);
+>>>>>>> CHANGE (20d9a7 [wasm] Remove relative type indexes from canonical types)
 }
 
 // static
