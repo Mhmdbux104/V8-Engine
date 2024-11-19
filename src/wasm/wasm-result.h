@@ -132,6 +132,7 @@ class V8_EXPORT_PRIVATE ErrorThrower {
   PRINTF_FORMAT(2, 3) void RangeError(const char* fmt, ...);
   PRINTF_FORMAT(2, 3) void CompileError(const char* fmt, ...);
   PRINTF_FORMAT(2, 3) void LinkError(const char* fmt, ...);
+  PRINTF_FORMAT(2, 3) void SuspendError(const char* fmt, ...);
   PRINTF_FORMAT(2, 3) void RuntimeError(const char* fmt, ...);
 
   void CompileFailed(const WasmError& error) {
@@ -162,6 +163,7 @@ class V8_EXPORT_PRIVATE ErrorThrower {
     // Wasm errors.
     kCompileError,
     kLinkError,
+    kSuspendError,
     kRuntimeError,
 
     // Marker.
