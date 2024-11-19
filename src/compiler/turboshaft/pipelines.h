@@ -13,6 +13,7 @@
 #include "src/compiler/pipeline-statistics.h"
 #include "src/compiler/turbofan-graph-visualizer.h"
 #include "src/compiler/turboshaft/block-instrumentation-phase.h"
+#include "src/compiler/turboshaft/bounds-check-elimination-phase.h"
 #include "src/compiler/turboshaft/build-graph-phase.h"
 #include "src/compiler/turboshaft/code-elimination-and-simplification-phase.h"
 #include "src/compiler/turboshaft/debug-feature-lowering-phase.h"
@@ -176,6 +177,10 @@ class Pipeline {
       Run<turboshaft::WasmInJSInliningPhase>();
     }
 #endif  // !V8_ENABLE_WEBASSEMBLY
+
+    if (v8_flags.turboshaft_bounds_check_elimination) {
+      Run<turboshaft::BoundsCheckEliminationPhase>();
+    }
 
     Run<turboshaft::MachineLoweringPhase>();
 
