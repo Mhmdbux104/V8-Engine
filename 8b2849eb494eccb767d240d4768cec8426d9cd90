@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e12242a_d5bb7b13",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-19T08:39:36Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6270a422_1326e7fc",
+      "range": {
+        "startLine": 813,
+        "startChar": 4,
+        "endLine": 813,
+        "endChar": 11
+      },
+      "revId": "8b2849eb494eccb767d240d4768cec8426d9cd90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c138b39f_d13c0d92",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-11-18T23:52:17Z",
       "side": 1,
       "message": "`#undef DEFAULT_SCAVENGER_MAX_NEW_SPACE_CAPACITY_MB` to make us get the limits dynamically as this limit here may be restricted in other ways.",
+      "range": {
+        "startLine": 822,
+        "startChar": 0,
+        "endLine": 822,
+        "endChar": 12
+      },
+      "revId": "8b2849eb494eccb767d240d4768cec8426d9cd90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a43c76ad_6b322ea2",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 822,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-19T08:39:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c138b39f_d13c0d92",
       "range": {
         "startLine": 822,
         "startChar": 0,
@@ -101,6 +149,30 @@
       "side": 1,
       "message": "I cannot follow this paragraph. \n\nAs long as it\u0027s specified what we use and return we can twist either way.",
       "parentUuid": "6c6b888a_20cce603",
+      "range": {
+        "startLine": 32,
+        "startChar": 14,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "8b2849eb494eccb767d240d4768cec8426d9cd90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35c2ee28_5f64f206",
+        "filename": "test/unittests/api/resource-constraints-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-19T08:39:36Z",
+      "side": 1,
+      "message": "Let me try to explain my rant:\nWe have `ConfigureDefaultsFromHeapSize` that is only used from WebView and uses a fixed point computation, different from what we usually use, to determine generation sizes. This computation is harder to predict and results in a max young gen capacity lower than what we set in the flags (this likely affected the finch experiment on WebView as well). In practice, whenever I tried to tweak the capacities, this test breaks because the results are unexpected.\nI think we should revise `ConfigureDefaultsFromHeapSize` such that (for non--low-end devices) it uses the max capacity from the flags as the young gen max capacity and assigns the rest to the old gen. This will also align it more with `ConfigureDefaults`. A change like that will likely require another finch since it will implicitly increase the max capacity used on WebView.",
+      "parentUuid": "d3deac13_0b799077",
       "range": {
         "startLine": 32,
         "startChar": 14,
