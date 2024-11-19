@@ -16,6 +16,115 @@
       "message": "PTAL :)",
       "revId": "85267feca92af5c967023090a32899a089668589",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "769c165c_203a09e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-19T11:31:13Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "85267feca92af5c967023090a32899a089668589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa476dc7_9fe8bd2b",
+        "filename": "src/compiler/turboshaft/loop-peeling-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-19T11:31:13Z",
+      "side": 1,
+      "message": "I guess it\u0027s consistent with the other turboshaft flags, but the fact that Turbofan is `--trace-turbo-*` and for turboshaft it\u0027s `--turboshaft-trace-*` is a bit confusing. 😊",
+      "range": {
+        "startLine": 24,
+        "startChar": 17,
+        "endLine": 24,
+        "endChar": 41
+      },
+      "revId": "85267feca92af5c967023090a32899a089668589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb8ecb2_8fe6e759",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-19T11:31:13Z",
+      "side": 1,
+      "message": "Nit: this will be fun if anyone thinks that `TRACE(myBool ? \"true\" : \"false\");` would work... I guess, we could add parentheses to the `x` but that would prevent doing `TRACE(\"myVal: \" \u003c\u003c myVal);`.\nThis might be an argument for using `PrintF` instead but this is a minor nit.",
+      "range": {
+        "startLine": 33,
+        "startChar": 63,
+        "endLine": 33,
+        "endChar": 64
+      },
+      "revId": "85267feca92af5c967023090a32899a089668589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6990d4e1_78c3f602",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-19T11:31:13Z",
+      "side": 1,
+      "message": "Minor nit: There is some inconsistency here which traces are terminated with a period and which one aren\u0027t. I think elsewhere we typically don\u0027t use full stops if not doing multi-sentence tracing.",
+      "range": {
+        "startLine": 570,
+        "startChar": 29,
+        "endLine": 570,
+        "endChar": 30
+      },
+      "revId": "85267feca92af5c967023090a32899a089668589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1499d181_cd17924d",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-19T11:31:13Z",
+      "side": 1,
+      "message": "`peeling` 😎",
+      "range": {
+        "startLine": 1508,
+        "startChar": 37,
+        "endLine": 1508,
+        "endChar": 46
+      },
+      "revId": "85267feca92af5c967023090a32899a089668589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
