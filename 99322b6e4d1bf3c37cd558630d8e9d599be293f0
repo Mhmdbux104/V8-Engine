@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac24f8ff_89ee96d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-19T11:32:08Z",
+      "side": 1,
+      "message": "PTAL! Unfortunately, no repro because the repro from the bug loops infinitely, and it\u0027s pretty hard to write one that doesnt\u0027 :/",
+      "revId": "99322b6e4d1bf3c37cd558630d8e9d599be293f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
