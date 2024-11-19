@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "649a2398_67fd3e2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-19T16:44:04Z",
+      "side": 1,
+      "message": "ptal.\nThe bug in the TODO was marked as a duplicate of young gen EPT which was fixed several months ago. I believe the AlwaysAllocateScope is no longer needed.",
+      "revId": "5b946d89e13c1b9ca30565dd0045930d0d500df1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
