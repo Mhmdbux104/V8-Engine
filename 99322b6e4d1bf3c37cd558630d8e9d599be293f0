@@ -16,6 +16,46 @@
       "message": "PTAL! Unfortunately, no repro because the repro from the bug loops infinitely, and it\u0027s pretty hard to write one that doesnt\u0027 :/",
       "revId": "99322b6e4d1bf3c37cd558630d8e9d599be293f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "643f3741_ff4fb6e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-19T11:42:39Z",
+      "side": 1,
+      "message": "LGTM if my assumption is correct. 😊",
+      "revId": "99322b6e4d1bf3c37cd558630d8e9d599be293f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a319064a_74ae9e0f",
+        "filename": "src/compiler/turboshaft/loop-peeling-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-19T11:42:39Z",
+      "side": 1,
+      "message": "So is the fix that this unchanged line now also checks for `IsEmittingUnpeeledBody()`? You aren\u0027t making it easy to review the CL. 😄",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 19
+      },
+      "revId": "99322b6e4d1bf3c37cd558630d8e9d599be293f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
