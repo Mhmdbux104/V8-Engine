@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e292ba36_9f1ea248",
+        "filename": "test/fuzzer/wasm-deopt.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-19T14:05:17Z",
+      "side": 0,
+      "message": "Moved below.",
+      "revId": "1ee714bdfe3045e76790b71f033b90a84d38b738",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

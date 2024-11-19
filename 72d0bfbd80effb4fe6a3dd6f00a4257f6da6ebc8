@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "991c6a19_f9244f24",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-19T14:05:17Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "72d0bfbd80effb4fe6a3dd6f00a4257f6da6ebc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bf5fa44_8d2ac1ae",
+        "filename": "test/fuzzer/wasm-deopt.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 239,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-19T14:05:17Z",
+      "side": 1,
+      "message": "Happy to do this in a week or two, I don\u0027t think I want to get duplicates of any potential issues though. 😊",
+      "revId": "72d0bfbd80effb4fe6a3dd6f00a4257f6da6ebc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e1694f0_378f3880",
+        "filename": "test/fuzzer/wasm-fuzzer-common.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-19T14:05:17Z",
+      "side": 1,
+      "message": "Just trying to slightly reduce the amount of transitive includes.",
+      "revId": "72d0bfbd80effb4fe6a3dd6f00a4257f6da6ebc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
