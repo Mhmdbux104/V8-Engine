@@ -24,6 +24,29 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ce5ee1_12e01cd3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-19T12:52:47Z",
+      "side": 1,
+      "message": "Nit: See also the warning, I think they are going to drop the support for some of the integration soon, so to continue getting automatic updates for merged CLs, you\u0027ll have to switch to `Bug: 42202660` soon.",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 13
+      },
+      "revId": "777bd4d01ada70fb9b2d4ce4c780460f1cff59b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9aa02312_c088987d",
