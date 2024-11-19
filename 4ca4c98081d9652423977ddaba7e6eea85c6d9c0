@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e278987_8d3bf73b",
+        "filename": "src/numbers/ieee754.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-19T14:10:05Z",
+      "side": 1,
+      "message": "do you want to keep this path? your call.",
+      "range": {
+        "startLine": 5,
+        "startChar": 22,
+        "endLine": 5,
+        "endChar": 29
+      },
+      "revId": "4ca4c98081d9652423977ddaba7e6eea85c6d9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7f9db55_4d99e65b",
+        "filename": "src/numbers/ieee754.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-19T14:10:05Z",
+      "side": 1,
+      "message": "nit: we don\u0027t actually use this method.",
+      "range": {
+        "startLine": 20,
+        "startChar": 3,
+        "endLine": 20,
+        "endChar": 9
+      },
+      "revId": "4ca4c98081d9652423977ddaba7e6eea85c6d9c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
