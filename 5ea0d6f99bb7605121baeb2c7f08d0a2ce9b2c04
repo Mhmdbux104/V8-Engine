@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fab7baba_d75384bb",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2909,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-19T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e1516d0_9768513a",
+      "range": {
+        "startLine": 2909,
+        "startChar": 7,
+        "endLine": 2909,
+        "endChar": 32
+      },
+      "revId": "5ea0d6f99bb7605121baeb2c7f08d0a2ce9b2c04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99c18ed8_a90b84d9",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf3a80b0_6a932108",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2914,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-19T11:21:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99c18ed8_a90b84d9",
+      "range": {
+        "startLine": 2914,
+        "startChar": 7,
+        "endLine": 2914,
+        "endChar": 35
+      },
+      "revId": "5ea0d6f99bb7605121baeb2c7f08d0a2ce9b2c04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "172affe5_dad63adb",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-11-19T10:51:23Z",
       "side": 1,
       "message": "Should we check that we didn\u0027t wrap uint32 around?",
+      "range": {
+        "startLine": 2919,
+        "startChar": 0,
+        "endLine": 2919,
+        "endChar": 39
+      },
+      "revId": "5ea0d6f99bb7605121baeb2c7f08d0a2ce9b2c04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5078167c_10620023",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2919,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-19T11:21:22Z",
+      "side": 1,
+      "message": "ah yes, good catch. I somehow managed to loose this check in refactorings.",
+      "parentUuid": "172affe5_dad63adb",
       "range": {
         "startLine": 2919,
         "startChar": 0,
