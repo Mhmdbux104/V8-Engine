@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bd52855_fcb14f14",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 33,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-19T11:49:53Z",
+      "side": 1,
+      "message": "As discussing offline, let\u0027s stick to `\u003c\u003c` despite the downsides, in order to avoid needing PRIu32 formats and the like...",
+      "parentUuid": "8cb8ecb2_8fe6e759",
+      "range": {
+        "startLine": 33,
+        "startChar": 63,
+        "endLine": 33,
+        "endChar": 64
+      },
+      "revId": "85267feca92af5c967023090a32899a089668589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6990d4e1_78c3f602",
@@ -104,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cd5d147_0ef5c919",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-19T11:49:53Z",
+      "side": 1,
+      "message": "Yea good point, I\u0027ve removed all periods.",
+      "parentUuid": "6990d4e1_78c3f602",
+      "range": {
+        "startLine": 570,
+        "startChar": 29,
+        "endLine": 570,
+        "endChar": 30
+      },
+      "revId": "85267feca92af5c967023090a32899a089668589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1499d181_cd17924d",
@@ -117,6 +165,30 @@
       "writtenOn": "2024-11-19T11:31:13Z",
       "side": 1,
       "message": "`peeling` 😎",
+      "range": {
+        "startLine": 1508,
+        "startChar": 37,
+        "endLine": 1508,
+        "endChar": 46
+      },
+      "revId": "85267feca92af5c967023090a32899a089668589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2c2120d_52318d4c",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1508,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-19T11:49:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1499d181_cd17924d",
       "range": {
         "startLine": 1508,
         "startChar": 37,
