@@ -211,7 +211,7 @@ void CodeGenerator::AssembleCode() {
       DCHECK_EQ(parameter_count_,
                 Builtins::GetStackParameterCount(info->builtin()));
     } else if (info->has_bytecode_array()) {
-      DCHECK_EQ(parameter_count_, info->bytecode_array()->parameter_count());
+      CHECK_EQ(parameter_count_, info->bytecode_array()->parameter_count());
     }
 #endif  // DEBUG
   }
