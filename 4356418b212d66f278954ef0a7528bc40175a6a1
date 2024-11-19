@@ -138,6 +138,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "35ba1b7d_2f521e71",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-19T10:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d4cd9a01_7f6c976b",
+      "revId": "4356418b212d66f278954ef0a7528bc40175a6a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "992050da_282f01b6",
@@ -151,6 +169,24 @@
       "writtenOn": "2024-11-19T07:00:52Z",
       "side": 1,
       "message": "nit: parameter_count_checked or so?",
+      "revId": "4356418b212d66f278954ef0a7528bc40175a6a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d5295cc_10eeb431",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-19T10:19:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "992050da_282f01b6",
       "revId": "4356418b212d66f278954ef0a7528bc40175a6a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
