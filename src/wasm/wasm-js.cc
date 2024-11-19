@@ -3387,6 +3387,10 @@ void WasmJs::PrepareForSnapshot(Isolate* isolate) {
         native_context->wasm_link_error_function(), isolate);
     JSObject::AddProperty(isolate, webassembly, f->LinkError_string(),
                           link_error, DONT_ENUM);
+    DirectHandle<JSFunction> suspend_error(
+        native_context->wasm_suspend_error_function(), isolate);
+    JSObject::AddProperty(isolate, webassembly, f->SuspendError_string(),
+                          suspend_error, DONT_ENUM);
     DirectHandle<JSFunction> runtime_error(
         native_context->wasm_runtime_error_function(), isolate);
     JSObject::AddProperty(isolate, webassembly, f->RuntimeError_string(),

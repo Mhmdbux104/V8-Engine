@@ -3561,6 +3561,10 @@ void Genesis::InitializeGlobal(Handle<JSGlobalObject> global_object,
     InstallError(isolate_, dummy, factory->LinkError_string(),
                  Context::WASM_LINK_ERROR_FUNCTION_INDEX);
 
+    // -- S u s p e n d E r r o r
+    InstallError(isolate_, dummy, factory->SuspendError_string(),
+                 Context::WASM_SUSPEND_ERROR_FUNCTION_INDEX);
+
     // -- R u n t i m e E r r o r
     InstallError(isolate_, dummy, factory->RuntimeError_string(),
                  Context::WASM_RUNTIME_ERROR_FUNCTION_INDEX);
