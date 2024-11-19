@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d003c87b_98d8780f",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-19T12:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59a73598_e38d613f",
+      "range": {
+        "startLine": 232,
+        "startChar": 2,
+        "endLine": 232,
+        "endChar": 20
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f3c65d8e_87c46bed",
@@ -88,6 +112,30 @@
       "writtenOn": "2024-11-18T11:09:10Z",
       "side": 1,
       "message": "This is just `ZoneVector\u003cPackNode*\u003e` right? Please use this instead of `auto`.",
+      "range": {
+        "startLine": 1322,
+        "startChar": 4,
+        "endLine": 1322,
+        "endChar": 8
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aead3f83_5a937eb2",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1322,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-19T12:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f3c65d8e_87c46bed",
       "range": {
         "startLine": 1322,
         "startChar": 4,
@@ -121,6 +169,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6141b3f4_b5434a33",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1436,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-19T12:37:04Z",
+      "side": 1,
+      "message": "Noted, Thanks for the insights. I agree and will update in the follow up CL together with previous one.",
+      "parentUuid": "3153141a_6dd25565",
+      "range": {
+        "startLine": 1436,
+        "startChar": 4,
+        "endLine": 1436,
+        "endChar": 13
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0920a40c_dd58e8dc",
@@ -134,6 +206,30 @@
       "writtenOn": "2024-11-18T11:09:10Z",
       "side": 1,
       "message": "Short comments explaining what these are would be useful. I see that `BundlePackNode` has a comment before the class definition, but the other ones don\u0027t.",
+      "range": {
+        "startLine": 252,
+        "startChar": 1,
+        "endLine": 256,
+        "endChar": 23
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bafdab5_cacee3dd",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-19T12:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0920a40c_dd58e8dc",
       "range": {
         "startLine": 252,
         "startChar": 1,
@@ -167,6 +263,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c62f121_1d186224",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-19T12:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d32a280_0f905532",
+      "range": {
+        "startLine": 273,
+        "startChar": 0,
+        "endLine": 279,
+        "endChar": 73
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b645e658_bd020f9f",
@@ -180,6 +300,30 @@
       "writtenOn": "2024-11-18T11:09:10Z",
       "side": 1,
       "message": "I\u0027ve checked the use sites of these 3 functions, and 1 of them DCHECK before calling it, and the other 2 have branches before to check that the type is right. This means that none of the caller ever expects these functions to return nullptr.\n\nInstead of the `IsType() ? cast\u003cType\u003e(this) : nullptr` pattern, let\u0027s do `DCHECK(IsType()); return cast\u003cType\u003e(this)` (and cleanup the use sites to not DCHECKing of Type or of the nullptrness of the result).",
+      "range": {
+        "startLine": 281,
+        "startChar": 0,
+        "endLine": 292,
+        "endChar": 10
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "576f3a3f_d540e0d6",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-19T12:37:04Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. Updated accordingly.",
+      "parentUuid": "b645e658_bd020f9f",
       "range": {
         "startLine": 281,
         "startChar": 0,
@@ -213,6 +357,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5121564_c6a41755",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-19T12:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1c5838db_bf58fb44",
+      "range": {
+        "startLine": 295,
+        "startChar": 2,
+        "endLine": 295,
+        "endChar": 79
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e46f181_84ed6792",
@@ -226,6 +394,30 @@
       "writtenOn": "2024-11-18T11:09:10Z",
       "side": 1,
       "message": "As far as I can see, this is now unused.",
+      "range": {
+        "startLine": 334,
+        "startChar": 0,
+        "endLine": 334,
+        "endChar": 75
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ebf71f4_827b09af",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-19T12:37:04Z",
+      "side": 1,
+      "message": "Yes, removed in the new patch.",
+      "parentUuid": "9e46f181_84ed6792",
       "range": {
         "startLine": 334,
         "startChar": 0,
@@ -259,6 +451,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b0acca_1364ef57",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 619,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-19T12:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c96f8eb5_dbba935d",
+      "range": {
+        "startLine": 619,
+        "startChar": 16,
+        "endLine": 619,
+        "endChar": 26
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f75e6925_19a5a8b7",
@@ -272,6 +488,30 @@
       "writtenOn": "2024-11-18T11:09:10Z",
       "side": 1,
       "message": "I suggest moving this check to the GetOperand method (if it\u0027s always valid when calling GetOperand, of course).",
+      "range": {
+        "startLine": 624,
+        "startChar": 4,
+        "endLine": 624,
+        "endChar": 37
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2846269e_d7faf38e",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-19T12:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f75e6925_19a5a8b7",
       "range": {
         "startLine": 624,
         "startChar": 4,
@@ -305,6 +545,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36012cb2_edba3d0f",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 724,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-19T12:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b283b75_97dfee05",
+      "range": {
+        "startLine": 724,
+        "startChar": 4,
+        "endLine": 724,
+        "endChar": 8
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa5f168f_919ecf99",
@@ -318,6 +582,30 @@
       "writtenOn": "2024-11-18T11:09:10Z",
       "side": 1,
       "message": "Here and in all of the following REDUCE_INPUT_GRAPH methods: I\u0027d suggest doing\n```\nif (!pnode || !pnode-\u003eIsDefaultPackNode()) {\n  return Adapter::ReduceInputGraphXXX(...);\n}\n...\n```\nIn order to reduce indentation level. Maybe do this in a follow up though, in order to keep the diff more readable in this CL.",
+      "range": {
+        "startLine": 725,
+        "startChar": 4,
+        "endLine": 725,
+        "endChar": 46
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6df04a0_b0af02de",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-19T12:37:04Z",
+      "side": 1,
+      "message": "Thanks for the suggestion. Will do this in a follow up CL.",
+      "parentUuid": "aa5f168f_919ecf99",
       "range": {
         "startLine": 725,
         "startChar": 4,
@@ -351,6 +639,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5fc4782_9dd4403d",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 799,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-19T12:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "443534f8_2296d5a1",
+      "range": {
+        "startLine": 799,
+        "startChar": 8,
+        "endLine": 799,
+        "endChar": 15
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b77b396_ba4086b9",
@@ -364,6 +676,30 @@
       "writtenOn": "2024-11-18T11:09:10Z",
       "side": 1,
       "message": "Make this a `*` please (like always: I don\u0027t like modifying scalar values through references, because it hard to see from the caller\u0027s side that the scalar could be changed).",
+      "range": {
+        "startLine": 1190,
+        "startChar": 45,
+        "endLine": 1190,
+        "endChar": 46
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b1e68b5_8b2de42f",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1190,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-19T12:37:04Z",
+      "side": 1,
+      "message": "Got it, Thanks! Patch is updated accordingly.",
+      "parentUuid": "3b77b396_ba4086b9",
       "range": {
         "startLine": 1190,
         "startChar": 45,
@@ -397,6 +733,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "892d4184_722b4856",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1237,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-19T12:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d713da78_73fd5be6",
+      "range": {
+        "startLine": 1237,
+        "startChar": 11,
+        "endLine": 1237,
+        "endChar": 38
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "456f372f_41d82228",
@@ -410,6 +770,30 @@
       "writtenOn": "2024-11-18T11:09:10Z",
       "side": 1,
       "message": "Remove since kSplat and kGeneral are now the only types of ForcePackNodes.",
+      "range": {
+        "startLine": 1256,
+        "startChar": 10,
+        "endLine": 1257,
+        "endChar": 26
+      },
+      "revId": "0d178d19ff4b446f1377b615b1d629cc73cd630a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e09bcd2_abf99b5d",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1257,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-19T12:37:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "456f372f_41d82228",
       "range": {
         "startLine": 1256,
         "startChar": 10,

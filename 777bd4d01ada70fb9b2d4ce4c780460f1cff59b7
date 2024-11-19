@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aa02312_c088987d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-19T12:37:04Z",
+      "side": 1,
+      "message": "Hi Darius, Thanks for the review! New patchset is uploaded to address the comments. Two are left in a follow-up CL.",
+      "revId": "777bd4d01ada70fb9b2d4ce4c780460f1cff59b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
