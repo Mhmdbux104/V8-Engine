@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "663d3f18_cc76e0a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-11-19T18:52:18Z",
+      "side": 1,
+      "message": "This is back-porting to stable branch (13.1)",
+      "revId": "43623e4715efacaa1fcf4cecdb3d46ddeb26a150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
