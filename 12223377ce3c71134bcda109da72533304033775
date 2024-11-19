@@ -289,6 +289,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f06c3db_5333a554",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-19T08:33:29Z",
+      "side": 1,
+      "message": "Well, to be fair I did not say \"only the most famous benchmarks matter\". I\u0027m happy to optimize this case if we see evidence that it matters. \n\nI\u0027m adding a test here: https://chromium-review.googlesource.com/c/v8/v8/+/6034931",
+      "parentUuid": "3f7da4fd_5bee09f9",
+      "range": {
+        "startLine": 43,
+        "startChar": 2,
+        "endLine": 43,
+        "endChar": 4
+      },
+      "revId": "12223377ce3c71134bcda109da72533304033775",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d1cd461_5fc8cb90",
