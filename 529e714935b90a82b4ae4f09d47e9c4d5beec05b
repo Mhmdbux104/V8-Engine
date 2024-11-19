@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a817f35_bd4bf6cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-11-19T07:19:41Z",
+      "side": 1,
+      "message": "PTAL. The bug https://crbug.com/379470438 complains about that field missing and Chrome has applied the same \"fix\" it seems.",
+      "revId": "529e714935b90a82b4ae4f09d47e9c4d5beec05b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
