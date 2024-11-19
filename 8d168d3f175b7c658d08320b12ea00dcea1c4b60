@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a22b9d0f_00883017",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4019,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-19T08:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "272995d9_dc524c6c",
+      "revId": "8d168d3f175b7c658d08320b12ea00dcea1c4b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "987f90eb_2f9c859d",
@@ -92,6 +110,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2161379c_ec2e0c50",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4025,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-19T08:56:08Z",
+      "side": 1,
+      "message": "Now that I\u0027ve merged both classes, it\u0027s easier to always have conversion_type, so I\u0027ll keep it.",
+      "parentUuid": "987f90eb_2f9c859d",
+      "range": {
+        "startLine": 4025,
+        "startChar": 55,
+        "endLine": 4025,
+        "endChar": 70
+      },
+      "revId": "8d168d3f175b7c658d08320b12ea00dcea1c4b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e6a8076_02818af9",
@@ -105,6 +147,24 @@
       "writtenOn": "2024-11-18T15:37:07Z",
       "side": 1,
       "message": "nit: this could be a switch",
+      "revId": "8d168d3f175b7c658d08320b12ea00dcea1c4b60",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc9b7d03_016f5e82",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 530,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-19T08:56:08Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e6a8076_02818af9",
       "revId": "8d168d3f175b7c658d08320b12ea00dcea1c4b60",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
