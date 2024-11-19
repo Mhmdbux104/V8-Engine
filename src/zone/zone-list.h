@@ -80,9 +80,8 @@ class ZoneList final : public ZoneObject {
   // Returns a reference to the element at index i. This reference is not safe
   // to use after operations that can change the list's backing store
   // (e.g. Add).
-  inline T& operator[](int i) const {
-    DCHECK_LE(0, i);
-    DCHECK_GT(static_cast<unsigned>(length_), static_cast<unsigned>(i));
+  inline T& operator[](uint32_t i) const {
+    CHECK_LT(i, length_);
     return data_[i];
   }
   inline T& at(int i) const { return operator[](i); }
