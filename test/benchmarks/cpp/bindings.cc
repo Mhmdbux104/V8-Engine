@@ -4,6 +4,7 @@
 
 #include "include/cppgc/allocation.h"
 #include "include/v8-context.h"
+#include "include/v8-fast-api-calls.h"
 #include "include/v8-internal.h"
 #include "include/v8-local-handle.h"
 #include "include/v8-persistent-handle.h"
@@ -185,6 +186,12 @@ class BindingsBenchmarkBase : public v8::benchmarking::BenchmarkWithIsolate {
     info.GetReturnValue().Set(return_value);
   }
 
+  static void RegularCallback(const v8::FunctionCallbackInfo<v8::Value>& info) {
+  }
+
+  static void FastCallback(v8::Local<v8::Value> receiver,
+                           v8::FastApiCallbackOptions& options) {}
+
   void SetUp(::benchmark::State& state) override {
     auto* isolate = v8_isolate();
     v8::HandleScope handle_scope(isolate);
@@ -199,6 +206,22 @@ class BindingsBenchmarkBase : public v8::benchmarking::BenchmarkWithIsolate {
     object_template->SetAccessorProperty(
         v8_str("accessorReturningSmi"),
         v8::FunctionTemplate::New(isolate, &AccessorReturningSmi));
+
+    v8::CFunction fast_callback = v8::CFunction::Make(
+        BindingsBenchmarkBase<ConcreteBindings>::FastCallback);
+
+    object_template->Set(
+        isolate, "fastApiCall",
+        v8::FunctionTemplate::New(
+            isolate, BindingsBenchmarkBase<ConcreteBindings>::RegularCallback,
+            v8::Local<v8::Value>(), v8::Local<v8::Signature>(), 1,
+            v8::ConstructorBehavior::kThrow, v8::SideEffectType::kHasSideEffect,
+            &fast_callback));
+
+    object_template->Set(
+        isolate, "regularApiCall",
+        v8::FunctionTemplate::New(
+            isolate, BindingsBenchmarkBase<ConcreteBindings>::RegularCallback));
 
     v8::Local<v8::Context> context =
         v8::Context::New(isolate, nullptr, object_template);
@@ -407,6 +430,44 @@ BENCHMARK_F(ManagedBindings, AccessorReturningSmi)(benchmark::State& st) {
   v8::Local<v8::Context> context = v8_context();
   v8::Local<v8::Script> script =
       CompileBenchmarkScript(kScriptInvocingAccessorReturingSmi);
+  v8::HandleScope benchmark_handle_scope(v8_isolate());
+  for (auto _ : st) {
+    USE(_);
+    v8::Local<v8::Value> result = script->Run(context).ToLocalChecked();
+    benchmark::DoNotOptimize(result);
+  }
+}
+
+BENCHMARK_F(ManagedBindings, CallWithFastApi)(benchmark::State& st) {
+  const char* kScript =
+      "function invoke() { globalThis.fastApiCall(); }"
+      "\%PrepareFunctionForOptimization(invoke);"
+      "invoke();"
+      "\%OptimizeFunctionOnNextCall(invoke);"
+      "for (var i =0; i < 1_000_000; i++) invoke();";
+
+  v8::HandleScope handle_scope(v8_isolate());
+  v8::Local<v8::Context> context = v8_context();
+  v8::Local<v8::Script> script = CompileBenchmarkScript(kScript);
+  v8::HandleScope benchmark_handle_scope(v8_isolate());
+  for (auto _ : st) {
+    USE(_);
+    v8::Local<v8::Value> result = script->Run(context).ToLocalChecked();
+    benchmark::DoNotOptimize(result);
+  }
+}
+
+BENCHMARK_F(ManagedBindings, CallWithRegularApi)(benchmark::State& st) {
+  const char* kScript =
+      "function invoke() { globalThis.regularApiCall(); }"
+      "\%PrepareFunctionForOptimization(invoke);"
+      "invoke();"
+      "\%OptimizeFunctionOnNextCall(invoke);"
+      "for (var i =0; i < 1_000_000; i++) invoke();";
+
+  v8::HandleScope handle_scope(v8_isolate());
+  v8::Local<v8::Context> context = v8_context();
+  v8::Local<v8::Script> script = CompileBenchmarkScript(kScript);
   v8::HandleScope benchmark_handle_scope(v8_isolate());
   for (auto _ : st) {
     USE(_);
