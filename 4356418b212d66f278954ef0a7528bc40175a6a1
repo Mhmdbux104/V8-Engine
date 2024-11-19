@@ -102,6 +102,40 @@
       "message": "stamp",
       "revId": "4356418b212d66f278954ef0a7528bc40175a6a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4cd9a01_7f6c976b",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-19T07:00:52Z",
+      "side": 1,
+      "message": "Could you find a better name? 1. it says \u0027builtin\u0027 but then calls runtime, and 2. \u0027TieringBuiltin\u0027 is missing a verb for better understanding. Suggestion: perhaps just TieringBuiltinImpl.",
+      "revId": "4356418b212d66f278954ef0a7528bc40175a6a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "992050da_282f01b6",
+        "filename": "src/builtins/builtins-lazy-gen.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-19T07:00:52Z",
+      "side": 1,
+      "message": "nit: parameter_count_checked or so?",
+      "revId": "4356418b212d66f278954ef0a7528bc40175a6a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
