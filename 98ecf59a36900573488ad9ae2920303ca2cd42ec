@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1fb0104_559cc724",
+        "filename": "src/numbers/ieee754.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-19T13:01:13Z",
+      "side": 1,
+      "message": "Right, why not, done.",
+      "parentUuid": "4b3ebdc3_c2ef31de",
+      "range": {
+        "startLine": 12,
+        "startChar": 24,
+        "endLine": 12,
+        "endChar": 31
+      },
+      "revId": "98ecf59a36900573488ad9ae2920303ca2cd42ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b40ee659_e4cc2c96",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-11-19T12:02:50Z",
       "side": 1,
       "message": "we need to preserve the license for this code, maybe keep the implementation in `base/ieee754` and tail call into that here?",
+      "range": {
+        "startLine": 137,
+        "startChar": 15,
+        "endLine": 137,
+        "endChar": 21
+      },
+      "revId": "98ecf59a36900573488ad9ae2920303ca2cd42ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68735836_719f5d96",
+        "filename": "src/numbers/ieee754.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-19T13:01:13Z",
+      "side": 1,
+      "message": "Ah, good point, I didn\u0027t realize that this wasn\u0027t original V8 code.\n\nAlso, keeping this in base/ieee754 makes the diff smaller and avoid having to duplicate the macros above, so that\u0027s pretty good! Thanks 😊\n\n(and I\u0027ve moved the base::ieee754::pow function to a `legacy` namespace to avoid having uses get accidentally introduced)",
+      "parentUuid": "b40ee659_e4cc2c96",
       "range": {
         "startLine": 137,
         "startChar": 15,
