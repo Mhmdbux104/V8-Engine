@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c61e7ea_43fb06c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-19T12:45:40Z",
+      "side": 1,
+      "message": "Please use `chromium:42202660`. The gitwatcher will stop picking up old v8 bug ids in a few weeks/months.",
+      "range": {
+        "startLine": 18,
+        "startChar": 5,
+        "endLine": 18,
+        "endChar": 13
+      },
+      "revId": "777bd4d01ada70fb9b2d4ce4c780460f1cff59b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9aa02312_c088987d",
@@ -14,6 +37,23 @@
       "writtenOn": "2024-11-19T12:37:04Z",
       "side": 1,
       "message": "Hi Darius, Thanks for the review! New patchset is uploaded to address the comments. Two are left in a follow-up CL.",
+      "revId": "777bd4d01ada70fb9b2d4ce4c780460f1cff59b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15650296_3a13db08",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-19T12:45:40Z",
+      "side": 1,
+      "message": "Still LGTM, thanks :)",
       "revId": "777bd4d01ada70fb9b2d4ce4c780460f1cff59b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
