@@ -84,6 +84,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d555298_d1280c28",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2808,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-19T09:39:06Z",
+      "side": 1,
+      "message": "Acknowledged, thanks for the explanation.\nLet\u0027s also add a short comment above the continue, sth. like\n`// Return values passed via frame slots have already been stored on the stack by the GrowableStacksReducer.`",
+      "parentUuid": "c0ebfed9_34947e4b",
+      "range": {
+        "startLine": 2808,
+        "startChar": 39,
+        "endLine": 2808,
+        "endChar": 63
+      },
+      "revId": "de56db26ace59654bd4f437d1b91489adae58ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3b7a6a3_9fcfd68a",
         "filename": "src/compiler/pipeline.cc",
         "patchSetId": 4
@@ -471,6 +495,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e09ed8e0_9fef3070",
+        "filename": "src/compiler/turboshaft/growable-stacks-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-19T09:39:06Z",
+      "side": 1,
+      "message": "Yeah, not sure how valid my concerns are but I\u0027m a bit worried about the complexity when this interacts with all kinds of different features.\nI guess, we should build make sure to run our wasm fuzzers in some configuration with \"small\" grow steps to trigger these special frames often enough to be sure they work in all corner cases.",
+      "parentUuid": "7678d321_9ad6b0e1",
+      "range": {
+        "startLine": 80,
+        "startChar": 37,
+        "endLine": 80,
+        "endChar": 67
+      },
+      "revId": "de56db26ace59654bd4f437d1b91489adae58ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3d966629_2748394c",
@@ -614,6 +662,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14bc32ea_2ee4e160",
+        "filename": "src/compiler/turboshaft/growable-stacks-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 113,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-19T09:39:06Z",
+      "side": 1,
+      "message": "I\u0027m not so sure. E.g. if we call a built-in, we don\u0027t have to care about the actual calling convention, that\u0027s all abstracted away. However, when calling C functions directly, this abstraction also goes away, so arguably it isn\u0027t consistent whether we have to care about registers vs. stack values in the turboshaft graph.\n\nLet\u0027s put a comment above the `for loop` that explains that we already store the values in their return stack slots and why we do it in the reducer now, so this can also be understood more easily without the context of this CL. 😊",
+      "parentUuid": "caeabaaf_c6f2cfc8",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 113,
+        "endChar": 56
+      },
+      "revId": "de56db26ace59654bd4f437d1b91489adae58ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f0ee949_5781b0e0",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 4
@@ -696,6 +768,30 @@
       "side": 1,
       "message": "My reasoning was:\n1) to have all stack switching related transformations in one place\n2) I need incoming descriptor lowered by Int64 lowering to handle stack check properly. It is already computed here, and in case of `StackCheckLoweringReducer` I would need it to compute it again.",
       "parentUuid": "6b2da896_c69fc0d5",
+      "range": {
+        "startLine": 86,
+        "startChar": 13,
+        "endLine": 86,
+        "endChar": 46
+      },
+      "revId": "de56db26ace59654bd4f437d1b91489adae58ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2d68792_9f89b49e",
+        "filename": "src/compiler/turboshaft/stack-check-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-19T09:39:06Z",
+      "side": 1,
+      "message": "Makes sense.",
+      "parentUuid": "aad34113_c35dee54",
       "range": {
         "startLine": 86,
         "startChar": 13,
