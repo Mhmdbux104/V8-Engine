@@ -33,6 +33,24 @@
       "message": "Are those builtins actually called from Wasm code? If we add them to the `WASM_BUILTIN_LIST`, they will occupy a slot in the far jump table. If we only add them for setting a flag in the assembler options, then I would propose to split that macro list. Maybe in a follow-up.\n\nFeel free to land in the meantime to fix the bug.",
       "revId": "e2283d117abe9e704b104dfb069a85e53f654a81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8c2a9c0_613c4d9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-19T17:02:35Z",
+      "side": 1,
+      "message": "Good point, I don\u0027t think we need a jump table entry for these two builtins. WasmResume is only called from JS and WasmSuspend from export wrappers. Splitting the list sounds like a good idea.",
+      "parentUuid": "df6d2dc4_19f321c6",
+      "revId": "e2283d117abe9e704b104dfb069a85e53f654a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
