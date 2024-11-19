@@ -16,6 +16,23 @@
       "message": "PTAL, Clemens for src/wasm/* and Nikolaos for the drive-by cleanup in src/heap/*.",
       "revId": "e2283d117abe9e704b104dfb069a85e53f654a81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df6d2dc4_19f321c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-19T16:42:48Z",
+      "side": 1,
+      "message": "Are those builtins actually called from Wasm code? If we add them to the `WASM_BUILTIN_LIST`, they will occupy a slot in the far jump table. If we only add them for setting a flag in the assembler options, then I would propose to split that macro list. Maybe in a follow-up.\n\nFeel free to land in the meantime to fix the bug.",
+      "revId": "e2283d117abe9e704b104dfb069a85e53f654a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
