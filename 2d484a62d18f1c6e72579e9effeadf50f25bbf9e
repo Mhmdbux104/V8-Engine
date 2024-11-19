@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "081f5bac_7298ab8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-11-19T10:31:21Z",
+      "side": 1,
+      "message": "Yes, that\u0027s right. To be precise, in the configuration with fake direct handles, we would need to create a new indirect handle with each such assignment. This is not only inefficient, but it also causes CHECK failures and crashes, because of handle scope lifetimes (I tried doing it for debug builds, but it\u0027s not working).\n\nI\u0027m adding (1) and (2). Actually, the sentence \"the new method is also supported for indirect handles\" in the commit message was not correct, as there\u0027s no `Handle::SetValue`, so I rephrased that part.",
+      "parentUuid": "a19426e7_49f2afc9",
+      "range": {
+        "startLine": 17,
+        "startChar": 61,
+        "endLine": 17,
+        "endChar": 69
+      },
+      "revId": "2d484a62d18f1c6e72579e9effeadf50f25bbf9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "023cdb43_29aa9f91",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-14T08:21:32Z",
       "side": 1,
       "message": "My one concern here is that calling `PatchValue` under the hood hides issues that would be caused by assuming all direct handles are updated at the same time as indirect handles.\nWe get a bit of coverage for actual direct handles on the css bot, but do we think it\u0027s enough to catch such issues?\nHave you seen such issues so far?",
+      "range": {
+        "startLine": 20,
+        "startChar": 50,
+        "endLine": 20,
+        "endChar": 71
+      },
+      "revId": "2d484a62d18f1c6e72579e9effeadf50f25bbf9e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3d956c4_20f774da",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-11-19T10:31:21Z",
+      "side": 1,
+      "message": "`DirectHandle::PatchValue` was used until now in a few places. The only time I hit an issue (where we actually relied on all handles being patched) was with the [last round][1] of H-\u003eDH migrations, and that was the reason for this CL. So far, I\u0027ve only seen this once. In the future, with this CL, we should be able to avoid such problems when migrating --- if `PatchValue` is used for a handle that gets migrated, we will see compiler errors and we\u0027ll have to consider whether using `SetValue` instead is what we want.\n\nOn the other hand, not all such problems can be avoided. If we\u0027re patching an indirect handle and rely on the fact that all other indirect handles with the same location are affected, then migrating any one of them to a direct handle may cause errors that will go undetected by the compiler. We should be able to pinpoint them to the CL that did the migration. I expect this type of errors to be much more frequent than those caused by explicitly using `(Patch|Set)Value`.\n\n[1]: https://chromium-review.googlesource.com/c/v8/v8/+/6019983",
+      "parentUuid": "023cdb43_29aa9f91",
       "range": {
         "startLine": 20,
         "startChar": 50,
