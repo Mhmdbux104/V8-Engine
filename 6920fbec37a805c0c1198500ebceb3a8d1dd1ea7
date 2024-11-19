@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3662282_7f9df1ad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-19T23:43:56Z",
+      "side": 1,
+      "message": "Nit: space after ]",
+      "revId": "6920fbec37a805c0c1198500ebceb3a8d1dd1ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9e861d71_adb75784",
@@ -14,6 +31,23 @@
       "writtenOn": "2024-11-19T23:31:36Z",
       "side": 1,
       "message": "Added two comments. PTAL. Thanks",
+      "revId": "6920fbec37a805c0c1198500ebceb3a8d1dd1ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4937094_e3aa66b5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-19T23:43:56Z",
+      "side": 1,
+      "message": "lgtm % comments",
       "revId": "6920fbec37a805c0c1198500ebceb3a8d1dd1ea7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -43,6 +77,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "5a6844db_6fd7eae3",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4437,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-19T23:43:56Z",
+      "side": 1,
+      "message": "Let\u0027s remove it in the comment and the check for `await`. I\u0027m pretty sure this is an out-of-date spec, back when it was being decided whether the async form should be `await using` or `using await`. The `using await` form required the lookahead restriction, but ultimately we went to `await using`.",
+      "parentUuid": "a0bd53f4_2ebb4bb7",
+      "range": {
+        "startLine": 4437,
+        "startChar": 40,
+        "endLine": 4437,
+        "endChar": 59
+      },
+      "revId": "6920fbec37a805c0c1198500ebceb3a8d1dd1ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a2a2bcc_72d89cb0",
         "filename": "src/parsing/parser-base.h",
         "patchSetId": 2
@@ -54,6 +112,30 @@
       "writtenOn": "2024-11-19T23:31:36Z",
       "side": 1,
       "message": "Looking at the spec text, I think we should keep it.",
+      "range": {
+        "startLine": 5718,
+        "startChar": 10,
+        "endLine": 5718,
+        "endChar": 50
+      },
+      "revId": "6920fbec37a805c0c1198500ebceb3a8d1dd1ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dff9a07_c0384bfe",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5718,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-19T23:43:56Z",
+      "side": 1,
+      "message": "Is comment this referring to the `await`? Seems to be at the wrong place.",
+      "parentUuid": "5a2a2bcc_72d89cb0",
       "range": {
         "startLine": 5718,
         "startChar": 10,
