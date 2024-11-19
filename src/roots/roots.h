@@ -29,6 +29,8 @@ class PropertyCell;
 class ReadOnlyHeap;
 class RootVisitor;
 
+// a random change
+
 #define STRONG_READ_ONLY_HEAP_NUMBER_ROOT_LIST(V)         \
   /* Special numbers */                                   \
   V(HeapNumber, nan_value, NanValue)                      \
