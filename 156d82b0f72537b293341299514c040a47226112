@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e76f594a_713ea7ea",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2024-11-19T11:23:26Z",
+      "side": 1,
+      "message": "consider using publicly accessible url shorteners in public CLs (...or just use an unshortened link)",
+      "revId": "156d82b0f72537b293341299514c040a47226112",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
