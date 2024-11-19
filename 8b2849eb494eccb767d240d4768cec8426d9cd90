@@ -253,6 +253,30 @@
       },
       "revId": "8b2849eb494eccb767d240d4768cec8426d9cd90",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4568e46d_fa191f43",
+        "filename": "test/unittests/api/resource-constraints-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-19T19:49:32Z",
+      "side": 1,
+      "message": "This is *not* the general webview rendering code. This is some extra Isolate on the side.",
+      "parentUuid": "5b6d6c44_27520c12",
+      "range": {
+        "startLine": 32,
+        "startChar": 14,
+        "endLine": 32,
+        "endChar": 43
+      },
+      "revId": "8b2849eb494eccb767d240d4768cec8426d9cd90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
