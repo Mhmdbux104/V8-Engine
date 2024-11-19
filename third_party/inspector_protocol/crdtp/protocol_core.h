@@ -72,6 +72,19 @@ struct ProtocolTypeTraits<double> {
   static void Serialize(double value, std::vector<uint8_t>* bytes);
 };
 
+class DeferredMessage : public Serializable {
+ public:
+  static std::unique_ptr<DeferredMessage> FromSerializable(
+      std::unique_ptr<Serializable> serializeable);
+  static std::unique_ptr<DeferredMessage> FromSpan(span<uint8_t> bytes);
+
+  ~DeferredMessage() override = default;
+  virtual DeserializerState MakeDeserializer() const = 0;
+
+ protected:
+  DeferredMessage() = default;
+};
+
 class ContainerSerializer {
  public:
   ContainerSerializer(std::vector<uint8_t>* bytes, uint8_t tag);
@@ -93,11 +106,20 @@ class ContainerSerializer {
   }
 
   template <typename T>
-  void AddField(span<char> field_name, const detail::PtrMaybe<T>& value) {
-    if (!value.has_value()) {
+  void AddField(span<char> field_name, const std::unique_ptr<T>& value) {
+    if (!value) {
       return;
     }
-    AddField(field_name, value.value());
+    AddField(field_name, *value);
+  }
+
+  template <>
+  void AddField(span<char> field_name,
+                const std::unique_ptr<DeferredMessage>& value) {
+    if (!value) {
+      return;
+    }
+    AddField(field_name, value);
   }
 
   void EncodeStop();
@@ -193,19 +215,6 @@ struct ProtocolTypeTraits<std::unique_ptr<std::vector<T>>> {
   }
 };
 
-class DeferredMessage : public Serializable {
- public:
-  static std::unique_ptr<DeferredMessage> FromSerializable(
-      std::unique_ptr<Serializable> serializeable);
-  static std::unique_ptr<DeferredMessage> FromSpan(span<uint8_t> bytes);
-
-  ~DeferredMessage() override = default;
-  virtual DeserializerState MakeDeserializer() const = 0;
-
- protected:
-  DeferredMessage() = default;
-};
-
 template <>
 struct ProtocolTypeTraits<std::unique_ptr<DeferredMessage>> {
   static bool Deserialize(DeserializerState* state,
@@ -225,23 +234,6 @@ struct ProtocolTypeTraits<std::optional<T>> {
   }
 
   static void Serialize(const std::optional<T>& value,
-                        std::vector<uint8_t>* bytes) {
-    ProtocolTypeTraits<T>::Serialize(value.value(), bytes);
-  }
-};
-
-template <typename T>
-struct ProtocolTypeTraits<detail::PtrMaybe<T>> {
-  static bool Deserialize(DeserializerState* state,
-                          detail::PtrMaybe<T>* value) {
-    std::unique_ptr<T> res;
-    if (!ProtocolTypeTraits<std::unique_ptr<T>>::Deserialize(state, &res))
-      return false;
-    *value = std::move(res);
-    return true;
-  }
-
-  static void Serialize(const detail::PtrMaybe<T>& value,
                         std::vector<uint8_t>* bytes) {
     ProtocolTypeTraits<T>::Serialize(value.value(), bytes);
   }
@@ -349,6 +341,26 @@ struct ProtocolTypeTraits<
     ProtocolTypeTraits<T>::Serialize(*value, bytes);
   }
 };
+
+// template <typename T>
+// struct ProtocolTypeTraits<
+//     std::unique_ptr<T>,
+//     typename std::enable_if<
+//         !std::is_base_of<ProtocolObject<T>, T>::value>::type> {
+//   static bool Deserialize(DeserializerState* state, std::unique_ptr<T>*
+//   value) {
+//     std::unique_ptr<T> res;
+//     if (!ProtocolTypeTraits<std::unique_ptr<T>>::Deserialize(state, &res))
+//       return false;
+//     *value = std::move(res);
+//     return true;
+//   }
+
+//   static void Serialize(const std::unique_ptr<T>& value,
+//                         std::vector<uint8_t>* bytes) {
+//     ProtocolTypeTraits<T>::Serialize(*value, bytes);
+//   }
+// };
 
 template <typename T, typename F>
 bool ConvertProtocolValue(const F& from, T* to) {
