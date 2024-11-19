@@ -58,6 +58,7 @@ class MaglevCompilationJob final : public OptimizedCompilationJob {
 
   IndirectHandle<JSFunction> function() const;
   MaybeIndirectHandle<Code> code() const;
+  IndirectHandle<BytecodeArray> bytecode() const;
   BytecodeOffset osr_offset() const;
   bool is_osr() const;
 

@@ -123,6 +123,7 @@ MaglevCompilationInfo::MaglevCompilationInfo(
         MaglevCompilationUnit::New(zone(), this, function);
   }
 
+  toplevel_bytecode_ = toplevel_compilation_unit_->bytecode().object();
   collect_source_positions_ = isolate->NeedsDetailedOptimizedCodeLineInfo();
 }
 

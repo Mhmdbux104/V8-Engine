@@ -24,6 +24,7 @@ namespace internal {
 class Isolate;
 class PersistentHandles;
 class SharedFunctionInfo;
+class BytecodeArray;
 class TranslationArrayBuilder;
 
 namespace compiler {
@@ -72,6 +73,9 @@ class MaglevCompilationInfo final {
   }
   IndirectHandle<JSFunction> toplevel_function() const {
     return toplevel_function_;
+  }
+  IndirectHandle<BytecodeArray> toplevel_bytecode() const {
+    return toplevel_bytecode_;
   }
   BytecodeOffset toplevel_osr_offset() const { return osr_offset_; }
   bool toplevel_is_osr() const { return osr_offset_ != BytecodeOffset::None(); }
@@ -150,6 +154,7 @@ class MaglevCompilationInfo final {
   // Must be initialized late since it requires an initialized heap broker.
   MaglevCompilationUnit* toplevel_compilation_unit_ = nullptr;
   IndirectHandle<JSFunction> toplevel_function_;
+  IndirectHandle<BytecodeArray> toplevel_bytecode_;
   IndirectHandle<Code> code_;
   BytecodeOffset osr_offset_;
 

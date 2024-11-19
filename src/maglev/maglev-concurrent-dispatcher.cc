@@ -188,6 +188,10 @@ MaybeIndirectHandle<Code> MaglevCompilationJob::code() const {
   return info_->get_code();
 }
 
+IndirectHandle<BytecodeArray> MaglevCompilationJob::bytecode() const {
+  return info_->toplevel_bytecode();
+}
+
 IndirectHandle<JSFunction> MaglevCompilationJob::function() const {
   return info_->toplevel_function();
 }

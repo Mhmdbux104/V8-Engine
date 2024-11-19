@@ -1017,8 +1017,8 @@ class OptimizedCodeCache : public AllStatic {
   }
 
   static void Insert(Isolate* isolate, Tagged<JSFunction> function,
-                     BytecodeOffset osr_offset, Tagged<Code> code,
-                     bool is_function_context_specializing) {
+                     Tagged<BytecodeArray> bytecode, BytecodeOffset osr_offset,
+                     Tagged<Code> code, bool is_function_context_specializing) {
     DCHECK_IMPLIES(V8_ENABLE_LEAPTIERING_BOOL, IsOSR(osr_offset));
     const CodeKind kind = code->kind();
     if (!CodeKindIsStoredInOptimizedCodeCache(kind)) return;
@@ -1028,10 +1028,8 @@ class OptimizedCodeCache : public AllStatic {
     if (IsOSR(osr_offset)) {
       DCHECK(CodeKindCanOSR(kind));
       DCHECK(!is_function_context_specializing);
-      Tagged<SharedFunctionInfo> shared = function->shared();
-      Handle<BytecodeArray> bytecode(shared->GetBytecodeArray(isolate),
-                                     isolate);
-      interpreter::BytecodeArrayIterator it(bytecode, osr_offset.ToInt());
+      interpreter::BytecodeArrayIterator it(handle(bytecode, isolate),
+                                            osr_offset.ToInt());
       DCHECK_EQ(it.current_bytecode(), interpreter::Bytecode::kJumpLoop);
       feedback_vector->SetOptimizedOsrCode(isolate, it.GetSlotOperand(2), code);
       return;
@@ -1109,7 +1107,8 @@ bool CompileTurbofan_NotConcurrent(Isolate* isolate,
   DCHECK(!isolate->has_exception());
   if (!V8_ENABLE_LEAPTIERING_BOOL || job->compilation_info()->is_osr()) {
     OptimizedCodeCache::Insert(
-        isolate, *compilation_info->closure(), compilation_info->osr_offset(),
+        isolate, *compilation_info->closure(),
+        *compilation_info->bytecode_array(), compilation_info->osr_offset(),
         *compilation_info->code(),
         compilation_info->function_context_specializing());
   }
@@ -4370,6 +4369,7 @@ void Compiler::FinalizeTurbofanCompilationJob(TurbofanCompilationJob* job,
         if (!V8_ENABLE_LEAPTIERING_BOOL || IsOSR(osr_offset)) {
           OptimizedCodeCache::Insert(
               isolate, *compilation_info->closure(),
+              *compilation_info->bytecode_array(),
               compilation_info->osr_offset(), *compilation_info->code(),
               compilation_info->function_context_specializing());
         }
@@ -4442,7 +4442,8 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
 
     DCHECK(code->is_maglevved());
     if (!V8_ENABLE_LEAPTIERING_BOOL || IsOSR(osr_offset)) {
-      OptimizedCodeCache::Insert(isolate, *function, osr_offset, *code,
+      OptimizedCodeCache::Insert(isolate, *function, *job->bytecode(),
+                                 osr_offset, *code,
                                  job->specialize_to_function_context());
     }
 
