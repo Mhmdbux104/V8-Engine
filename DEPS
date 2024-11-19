@@ -519,6 +519,10 @@ deps = {
   'third_party/zoslib': {
     'url': Var('chromium_url') + '/external/github.com/ibmruntimes/zoslib.git' + '@' + '1e68de6e37efced3738a88536fccb6bbfe2d70b2',
     'condition': 'host_os == "zos"',
+  },
+  'third_party/simdutf': {
+    #'url': Var('chromium_url') + '/external/github.com/simdutf/simdutf.git' + '@' + '5e6261284c05c3c3271db37d0874c6d969e9ee1b',
+    'url': 'https://github.com/simdutf/simdutf.git' + '@' + '5e6261284c05c3c3271db37d0874c6d969e9ee1b',
   }
 }
 
@@ -532,6 +536,7 @@ include_rules = [
   '+third_party/fp16/src/include',
   '+third_party/v8/codegen',
   '+third_party/fuzztest',
+  '+third_party/simdutf',
   # Abseil features are allow-listed. Please use your best judgement when adding
   # to this set -- if in doubt, email v8-dev@. For general guidance, refer to
   # the Chromium guidelines (though note that some requirements in V8 may be
