@@ -51,6 +51,23 @@
       "parentUuid": "df6d2dc4_19f321c6",
       "revId": "e2283d117abe9e704b104dfb069a85e53f654a81",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7927f6b6_3d01647b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-11-19T17:45:01Z",
+      "side": 1,
+      "message": "LGTM.\nThanks Thibaud!",
+      "revId": "e2283d117abe9e704b104dfb069a85e53f654a81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
