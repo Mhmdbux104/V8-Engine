@@ -538,13 +538,36 @@ class ElementsTransition final {
   MapRef const target_;
 };
 
+// FIXME: maybe remove ElementsTransition
+class ElementsTransitionWithMultipleSources final {
+ public:
+  ElementsTransitionWithMultipleSources(ZoneVector<MapRef> sources,
+                                        MapRef target)
+      : sources_(sources.data(), sources.size()), target_(target) {}
+
+  const base::Vector<MapRef>& sources() const { return sources_; }
+  MapRef target() const { return target_; }
+
+ private:
+  base::Vector<MapRef> const sources_;
+  MapRef const target_;
+};
+
 bool operator==(ElementsTransition const&, ElementsTransition const&);
+bool operator==(ElementsTransitionWithMultipleSources const&,
+                ElementsTransitionWithMultipleSources const&);
 
 size_t hash_value(ElementsTransition);
+size_t hash_value(ElementsTransitionWithMultipleSources);
 
 std::ostream& operator<<(std::ostream&, ElementsTransition);
+std::ostream& operator<<(std::ostream&, ElementsTransitionWithMultipleSources);
 
 ElementsTransition const& ElementsTransitionOf(const Operator* op)
+    V8_WARN_UNUSED_RESULT;
+
+ElementsTransitionWithMultipleSources const&
+ElementsTransitionWithMultipleSourcesOf(const Operator* op)
     V8_WARN_UNUSED_RESULT;
 
 // Parameters for TransitionAndStoreElement, or
@@ -1102,6 +1125,8 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
 
   // transition-elements-kind object, from-map, to-map
   const Operator* TransitionElementsKind(ElementsTransition transition);
+  const Operator* TransitionElementsKindOrCheckMap(
+      ElementsTransitionWithMultipleSources transition);
 
   const Operator* Allocate(Type type,
                            AllocationType allocation = AllocationType::kYoung);
