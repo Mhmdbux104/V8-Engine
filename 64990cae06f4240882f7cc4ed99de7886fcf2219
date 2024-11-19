@@ -39,6 +39,30 @@
       },
       "revId": "64990cae06f4240882f7cc4ed99de7886fcf2219",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "722679a0_8a5e46bf",
+        "filename": "src/runtime/runtime-test.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 148,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-19T09:27:05Z",
+      "side": 1,
+      "message": "AFAIK it\u0027s allowlists (https://source.chromium.org/chromium/chromium/src/+/main:v8/tools/clusterfuzz/js_fuzzer/source_helpers.js;l\u003d24;drc\u003dbc461b56c036169f465a5a04c0daff8ea32d4f80).",
+      "parentUuid": "fca8cede_b8e523d6",
+      "range": {
+        "startLine": 148,
+        "startChar": 27,
+        "endLine": 148,
+        "endChar": 46
+      },
+      "revId": "64990cae06f4240882f7cc4ed99de7886fcf2219",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
