@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90a07efb_3eadca0d",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 4319,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-11-19T17:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0b699a4f_be8f08cf",
+      "range": {
+        "startLine": 4319,
+        "startChar": 38,
+        "endLine": 4319,
+        "endChar": 42
+      },
+      "revId": "3af046ed9ec48fb6df81a31de9a74abf000a74a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02a954d0_58547211",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-11-19T09:39:06Z",
       "side": 1,
       "message": "add `the`",
+      "range": {
+        "startLine": 4320,
+        "startChar": 45,
+        "endLine": 4320,
+        "endChar": 46
+      },
+      "revId": "3af046ed9ec48fb6df81a31de9a74abf000a74a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc23fee9_2e1cde73",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 4320,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-11-19T17:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02a954d0_58547211",
       "range": {
         "startLine": 4320,
         "startChar": 45,
@@ -105,6 +153,54 @@
         "startChar": 61,
         "endLine": 4321,
         "endChar": 65
+      },
+      "revId": "3af046ed9ec48fb6df81a31de9a74abf000a74a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1025ae21_8b7d6f9f",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 4321,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-11-19T17:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9c1e80d_b58cb331",
+      "range": {
+        "startLine": 4321,
+        "startChar": 61,
+        "endLine": 4321,
+        "endChar": 65
+      },
+      "revId": "3af046ed9ec48fb6df81a31de9a74abf000a74a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ba24587_ba2eb86a",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 4321,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-11-19T17:01:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61fb952a_185b5e26",
+      "range": {
+        "startLine": 4321,
+        "startChar": 5,
+        "endLine": 4321,
+        "endChar": 13
       },
       "revId": "3af046ed9ec48fb6df81a31de9a74abf000a74a5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
