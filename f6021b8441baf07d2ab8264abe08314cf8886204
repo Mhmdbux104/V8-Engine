@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85a8171e_18a2b637",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-19T16:27:17Z",
+      "side": 1,
+      "message": "src/turboshaft LGTM % comments",
+      "revId": "f6021b8441baf07d2ab8264abe08314cf8886204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d515dabe_93034f67",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2697,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-19T16:27:17Z",
+      "side": 1,
+      "message": "I\u0027d prefer\n```\nif (!map.has_value()) {\n  map \u003d __ LoadMapField(heap_object)\n}\n```\n(so that there is a single call to CompareMapAgainstMultipleMaps)",
+      "range": {
+        "startLine": 2695,
+        "startChar": 4,
+        "endLine": 2697,
+        "endChar": 5
+      },
+      "revId": "f6021b8441baf07d2ab8264abe08314cf8886204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d222572_0fd74273",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 6068,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-19T16:27:17Z",
+      "side": 1,
+      "message": "Please rename to just `map` to be more consistent with other optional inputs in operations. (here and throughout this CL)",
+      "range": {
+        "startLine": 6068,
+        "startChar": 17,
+        "endLine": 6068,
+        "endChar": 24
+      },
+      "revId": "f6021b8441baf07d2ab8264abe08314cf8886204",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
