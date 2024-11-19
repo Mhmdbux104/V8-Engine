@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "1bc0e393b0b448be240ce3e5d15a733a470d82a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "901dd05f_11a40f67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-19T16:42:18Z",
+      "side": 1,
+      "message": "LGTM with nits. Nice!",
+      "revId": "1bc0e393b0b448be240ce3e5d15a733a470d82a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05b33842_a075e649",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-19T16:42:18Z",
+      "side": 1,
+      "message": "nit: this is conceptually the same as `first_canonical_index` in line 48, `hypothetical_first_canonical_index` in line 103, and `hypothetical_new_canonical_index` in line 131, right? How about using the same name for all four of them, preferably one of the shorter ones without \"hypothetical\" in them?",
+      "range": {
+        "startLine": 153,
+        "startChar": 21,
+        "endLine": 153,
+        "endChar": 40
+      },
+      "revId": "1bc0e393b0b448be240ce3e5d15a733a470d82a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80d421fd_34972658",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 271,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-19T16:42:18Z",
+      "side": 1,
+      "message": "nit: `type(module_type_idx)` for conciseness and type safety.",
+      "range": {
+        "startLine": 271,
+        "startChar": 32,
+        "endLine": 271,
+        "endChar": 60
+      },
+      "revId": "1bc0e393b0b448be240ce3e5d15a733a470d82a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dc6cc67_cf8aa918",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-19T16:42:18Z",
+      "side": 1,
+      "message": "Please `- 1` here to be consistent with lines 331/333 (even though it shouldn\u0027t make a difference in practice, as discussed offline, it _looks_ like a bug and might cause confusion in the future).",
+      "range": {
+        "startLine": 339,
+        "startChar": 77,
+        "endLine": 339,
+        "endChar": 78
+      },
+      "revId": "1bc0e393b0b448be240ce3e5d15a733a470d82a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
