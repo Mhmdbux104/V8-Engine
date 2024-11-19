@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e46c33e3_376b0dd8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2024-11-19T08:05:22Z",
+      "side": 1,
+      "message": "6027486: [riscv] Fix build failed for native | https://chromium-review.googlesource.com/c/v8/v8/+/6027486 had fix this.",
+      "revId": "363fb63e691a2e04f4ca60dc13f491089f58b550",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
