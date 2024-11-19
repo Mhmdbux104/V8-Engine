@@ -56,6 +56,30 @@
       },
       "revId": "99322b6e4d1bf3c37cd558630d8e9d599be293f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f53789_8276565f",
+        "filename": "src/compiler/turboshaft/loop-peeling-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 151,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-19T11:43:48Z",
+      "side": 1,
+      "message": "Yes that\u0027s the fix, good job for spotting it 😄",
+      "parentUuid": "a319064a_74ae9e0f",
+      "range": {
+        "startLine": 151,
+        "startChar": 8,
+        "endLine": 151,
+        "endChar": 19
+      },
+      "revId": "99322b6e4d1bf3c37cd558630d8e9d599be293f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
