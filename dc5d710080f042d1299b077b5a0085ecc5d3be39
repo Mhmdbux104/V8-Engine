@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0757d0a2_25041638",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 924,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-19T11:29:20Z",
+      "side": 1,
+      "message": "Switch to false before landing.",
+      "range": {
+        "startLine": 924,
+        "startChar": 30,
+        "endLine": 924,
+        "endChar": 34
+      },
+      "revId": "dc5d710080f042d1299b077b5a0085ecc5d3be39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
