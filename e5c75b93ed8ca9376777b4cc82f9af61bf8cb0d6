@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b640b8e2_5c9c3472",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-11-20T15:50:37Z",
+      "side": 1,
+      "message": "PTAL.\n\nIt seems that it already found a few violations in JSPI (that\u0027s why I\u0027m cc:ing Thibaud).\nWhich probably means it\u0027s a good thing to have...\nI\u0027m not sure how much slower it will make the debug bots, though.",
+      "revId": "e5c75b93ed8ca9376777b4cc82f9af61bf8cb0d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
