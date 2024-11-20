@@ -343,4 +343,10 @@
   'SandboxTest.*': [SKIP],
 }],  # 'device_type == bullhead'
 
+##############################################################################
+
+['variant == pinning_scavenger', {
+  'ExperimentalFlagImplicationTest.TestExperimentalNotEnabled': [FAIL],
+}],  # variant == pinning_scavenger
+
 ]
