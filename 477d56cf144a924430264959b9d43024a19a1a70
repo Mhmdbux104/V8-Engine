@@ -34,6 +34,24 @@
       "parentUuid": "fdfe40ca_226ad242",
       "revId": "477d56cf144a924430264959b9d43024a19a1a70",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5f6ca62_e378a684",
+        "filename": "src/execution/execution.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-11-20T11:21:50Z",
+      "side": 1,
+      "message": "I\u0027m introducing a fresh handle scope for the temporaries, leaving the sealing just before the actual invocation (so that with `V8_ENABLE_DIRECT_HANDLE` it\u0027s the fresh handle scope that is sealed).",
+      "parentUuid": "e64db9e9_8a0b6107",
+      "revId": "477d56cf144a924430264959b9d43024a19a1a70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
