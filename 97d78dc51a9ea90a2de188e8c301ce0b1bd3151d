@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c219cfc_9eea98f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-20T11:33:47Z",
+      "side": 1,
+      "message": "PTAL.\n\nQuoting myself from April \u002724:\n\u003e  I\u0027ll add this as a TODO for now (and hopefully I\u0027ll not keep it as that for years... 😊)",
+      "revId": "97d78dc51a9ea90a2de188e8c301ce0b1bd3151d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
