@@ -76,11 +76,15 @@ class MutablePageMetadata : public MemoryChunkMetadata {
   V8_INLINE static MutablePageMetadata* FromHeapObject(Tagged<HeapObject> o);
 
   static MutablePageMetadata* cast(MemoryChunkMetadata* metadata) {
+    // Hardening: make sure we don't see ReadOnlyPageMetadata here.
+    SBXCHECK_NE(metadata->owner(), nullptr);
     SLOW_DCHECK(!metadata || !metadata->Chunk()->InReadOnlySpace());
     return static_cast<MutablePageMetadata*>(metadata);
   }
 
   static const MutablePageMetadata* cast(const MemoryChunkMetadata* metadata) {
+    // Hardening: make sure we don't see ReadOnlyPageMetadata here.
+    SBXCHECK_NE(metadata->owner(), nullptr);
     SLOW_DCHECK(!metadata->Chunk()->InReadOnlySpace());
     return static_cast<const MutablePageMetadata*>(metadata);
   }
