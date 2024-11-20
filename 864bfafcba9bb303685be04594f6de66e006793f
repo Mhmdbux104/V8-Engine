@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "864bfafcba9bb303685be04594f6de66e006793f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de284964_eb47a924",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-20T09:18:49Z",
+      "side": 1,
+      "message": "Hi,\n\nthanks for the patch. I don\u0027t think it makes sense to port this just yet. Currently leaptiering requires the sandbox, which is only supported on x64 and arm64. I am planning to do a non-sandbox version to unify the code base. It will only make sense to port it once I am there.",
+      "revId": "864bfafcba9bb303685be04594f6de66e006793f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
