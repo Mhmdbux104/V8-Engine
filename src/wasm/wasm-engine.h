@@ -200,12 +200,12 @@ class V8_EXPORT_PRIVATE WasmEngine {
 
   // Begin an asynchronous compilation of the given bytes that represent an
   // encoded Wasm module.
-  // The {is_shared} flag indicates if the bytes backing the module could
-  // be shared across threads, i.e. could be concurrently modified.
+  // This will always create a copy of the given wire bytes to avoid concurrent
+  // modification of the wire bytes during compilation.
   void AsyncCompile(Isolate* isolate, WasmEnabledFeatures enabled,
                     CompileTimeImports compile_imports,
                     std::shared_ptr<CompilationResultResolver> resolver,
-                    ModuleWireBytes bytes, bool is_shared,
+                    ModuleWireBytes bytes,
                     const char* api_method_name_for_errors);
 
   // Begin an asynchronous instantiation of the given Wasm module.

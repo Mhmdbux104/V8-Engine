@@ -290,7 +290,7 @@ COMPILE_TEST(TestEventMetrics) {
       isolate, enabled_features, CompileTimeImports{},
       std::make_shared<TestCompileResolver>(&status, &error_message, isolate,
                                             &native_module),
-      ModuleWireBytes(buffer.begin(), buffer.end()), true,
+      ModuleWireBytes(buffer.begin(), buffer.end()),
       "CompileAndInstantiateWasmModuleForTesting");
 
   // Finish compilation tasks.
