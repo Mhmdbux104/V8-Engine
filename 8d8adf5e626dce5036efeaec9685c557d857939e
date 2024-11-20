@@ -16,6 +16,23 @@
       "message": "PTAL! Repro is big and flaky, so I am not adding it to the CL.",
       "revId": "8d8adf5e626dce5036efeaec9685c557d857939e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8337c234_84df13a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-20T09:03:48Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "8d8adf5e626dce5036efeaec9685c557d857939e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
