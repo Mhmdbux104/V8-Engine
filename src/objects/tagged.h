@@ -493,6 +493,9 @@ class Tagged<HeapObject> : public StrongTaggedBase {
 
   Address address() const { return this->ptr() - kHeapObjectTag; }
 
+  V8_INLINE bool IsSelfForwarded() const;
+  V8_INLINE bool IsSelfForwarded(PtrComprCageBase cage_base) const;
+
  protected:
   V8_INLINE constexpr explicit Tagged(Address ptr) : Base(ptr) {}
 

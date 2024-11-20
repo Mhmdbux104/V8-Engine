@@ -12,6 +12,7 @@
 #include "src/heap/marking-worklist.h"
 #include "src/heap/memory-chunk-layout.h"
 #include "src/heap/new-spaces.h"
+#include "src/heap/page-metadata.h"
 #include "src/heap/visit-object.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/string-forwarding-table-inl.h"
@@ -73,6 +74,12 @@ void MarkingVerifierBase::VerifyMarking(NewSpace* space) {
 
   for (PageMetadata* page : *space) {
     VerifyMarkingOnPage(page, page->area_start(), page->area_end());
+  }
+  auto& quarantined_pages = SemiSpaceNewSpace::From(space)->QuarantinedPages();
+  for (MutablePageMetadata* page = quarantined_pages.front(); page;
+       page = page->list_node().next()) {
+    VerifyMarkingOnPage(static_cast<PageMetadata*>(page), page->area_start(),
+                        page->area_end());
   }
 }
 

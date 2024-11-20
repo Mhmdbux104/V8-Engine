@@ -522,6 +522,12 @@ void MarkCompactCollector::VerifyMarkbitsAreClean(NewSpace* space) {
     CHECK(p->marking_bitmap()->IsClean());
     CHECK_EQ(0, p->live_bytes());
   }
+  auto& quarantined_pages = SemiSpaceNewSpace::From(space)->QuarantinedPages();
+  for (MutablePageMetadata* p = quarantined_pages.front(); p;
+       p = p->list_node().next()) {
+    CHECK(p->marking_bitmap()->IsClean());
+    CHECK_EQ(0, p->live_bytes());
+  }
 }
 
 void MarkCompactCollector::VerifyMarkbitsAreClean(LargeObjectSpace* space) {
@@ -1930,6 +1936,17 @@ void MarkCompactCollector::MarkObjectsFromClientHeap(Isolate* client) {
     for (PageMetadata* page : *new_space) {
       for (Tagged<HeapObject> obj : HeapObjectRange(page)) {
         visitor.Visit(obj);
+      }
+    }
+    if (!v8_flags.minor_ms) {
+      auto& quarantined_pages =
+          SemiSpaceNewSpace::From(new_space)->QuarantinedPages();
+      for (MutablePageMetadata* page = quarantined_pages.front(); page;
+           page = page->list_node().next()) {
+        for (Tagged<HeapObject> obj :
+             HeapObjectRange(static_cast<PageMetadata*>(page))) {
+          visitor.Visit(obj);
+        }
       }
     }
   }
@@ -4414,7 +4431,16 @@ void MarkCompactCollector::EvacuatePrologue() {
                  std::back_inserter(new_space_evacuation_pages_),
                  [](PageMetadata* p) { return p->live_bytes() > 0; });
     if (!v8_flags.minor_ms) {
-      SemiSpaceNewSpace::From(new_space)->EvacuatePrologue();
+      SemiSpaceNewSpace* semi_space_new_space =
+          SemiSpaceNewSpace::From(new_space);
+      auto& quarantined_pages = semi_space_new_space->QuarantinedPages();
+      for (MutablePageMetadata* p = quarantined_pages.front(); p;
+           p = p->list_node().next()) {
+        if (p->live_bytes() > 0) {
+          new_space_evacuation_pages_.push_back(static_cast<PageMetadata*>(p));
+        }
+      }
+      semi_space_new_space->EvacuatePrologue();
     }
   }
 
@@ -4546,11 +4572,11 @@ void Evacuator::EvacuatePage(MutablePageMetadata* page) {
   if (v8_flags.trace_evacuation) {
     MemoryChunk* chunk = page->Chunk();
     PrintIsolate(heap_->isolate(),
-                 "evacuation[%p]: page=%p new_space=%d "
+                 "evacuation[%p]: page=%p new_space=%d quaratined=%d "
                  "page_evacuation=%d executable=%d can_promote=%d "
                  "live_bytes=%" V8PRIdPTR " time=%f success=%d\n",
                  static_cast<void*>(this), static_cast<void*>(page),
-                 chunk->InNewSpace(),
+                 chunk->InNewSpace(), chunk->IsQuarantined(),
                  chunk->IsFlagSet(MemoryChunk::PAGE_NEW_OLD_PROMOTION),
                  chunk->IsFlagSet(MemoryChunk::IS_EXECUTABLE),
                  heap_->new_space()->IsPromotionCandidate(page),

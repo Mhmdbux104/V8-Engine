@@ -33,6 +33,15 @@ namespace internal {
 INSTANCE_TYPE_CHECKERS(TYPE_CHECKER)
 #undef TYPE_CHECKER
 
+bool Tagged<HeapObject>::IsSelfForwarded() const {
+  return IsSelfForwarded(GetPtrComprCageBase(**this));
+}
+
+bool Tagged<HeapObject>::IsSelfForwarded(PtrComprCageBase cage_base) const {
+  return (*this)->map_word(cage_base, kRelaxedLoad) ==
+         MapWord::FromForwardingAddress(*this, *this);
+}
+
 }  // namespace internal
 }  // namespace v8
 
