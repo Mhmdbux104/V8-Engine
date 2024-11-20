@@ -1425,6 +1425,8 @@ DEFINE_IMPLICATION(turboshaft_wasm_in_js_inlining, turbo_inline_js_wasm_calls)
 DEFINE_BOOL(turboshaft_instruction_selection, true,
             "run instruction selection on Turboshaft IR directly")
 
+DEFINE_BOOL(turboshaft_bounds_check_elimination, true,
+            "run Turboshaft's bounds check elimination phase")
 DEFINE_BOOL(turboshaft_load_elimination, true,
             "enable Turboshaft's low-level load elimination for JS")
 DEFINE_BOOL(turboshaft_loop_peeling, false, "enable Turboshaft's loop peeling")
@@ -1434,6 +1436,9 @@ DEFINE_BOOL(turboshaft_loop_unrolling, true,
 DEFINE_EXPERIMENTAL_FEATURE(turboshaft_typed_optimizations,
                             "enable an additional Turboshaft phase that "
                             "performs optimizations based on type information")
+DEFINE_EXPERIMENTAL_FEATURE(
+    turbofan_ignore_array_protector,
+    "enable to inline array functions regardless of protector invalidation")
 DEFINE_EXPERIMENTAL_FEATURE(
     turboshaft_wasm_instruction_selection_experimental,
     "run instruction selection on Turboshaft IR directly for wasm, on "
