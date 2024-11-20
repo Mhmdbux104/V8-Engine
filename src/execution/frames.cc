@@ -88,10 +88,11 @@ class StackHandlerIterator {
     // For CWasmEntry frames, the handler was registered by the last C++
     // frame (Execution::CallWasm), so even though its address is already
     // beyond the limit, we know we always want to unwind one handler.
-    if (frame->is_c_wasm_entry()) handler_ = handler_->next();
+    if (frame->is_c_wasm_entry()) {
+      handler_ = handler_->next();
 #if V8_ENABLE_DRUMBRAKE
     // Do the same for GenericWasmToJsInterpreterWrapper frames.
-    else if (v8_flags.wasm_jitless && frame->is_wasm_to_js()) {
+    } else if (v8_flags.wasm_jitless && frame->is_wasm_to_js()) {
       handler_ = handler_->next();
 #ifdef USE_SIMULATOR
       // If we are running in the simulator, the handler_ address here will
@@ -100,8 +101,8 @@ class StackHandlerIterator {
       // any handler.
       limit_ = 0;
 #endif  // USE_SIMULATOR
-    }
 #endif  // V8_ENABLE_DRUMBRAKE
+    }
 #else
     // Make sure the handler has already been unwound to this frame.
     DCHECK_LE(frame->sp(), AddressOf(handler));
@@ -282,7 +283,16 @@ void StackFrameIterator::Reset(ThreadLocalTop* top) {
 #if V8_ENABLE_WEBASSEMBLY
   auto active_continuation = isolate_->root(RootIndex::kActiveContinuation);
   if (!IsUndefined(active_continuation, isolate_)) {
-    auto continuation = Cast<WasmContinuationObject>(active_continuation);
+    // active_continuation must be a WasmContinuationObject but it may already
+    // be pinned if it is reachable from stack.
+    DCHECK_IMPLIES(!Is<WasmContinuationObject>(active_continuation),
+                   isolate_->heap()
+                           ->GetMapWordForPinnedObject(
+                               active_continuation.GetHeapObject()->address())
+                           .ToMap()
+                           ->visitor_id() == kVisitWasmContinuationObject);
+    auto continuation =
+        UncheckedCast<WasmContinuationObject>(active_continuation);
     if (!first_stack_only_) {
       set_continuation(continuation);
     }
@@ -1589,14 +1599,13 @@ void VisitSpillSlot(Isolate* isolate, RootVisitor* v,
         Tagged<HeapObject> forwarded = map_word.IsForwardingAddress()
                                            ? map_word.ToForwardingAddress(raw)
                                            : raw;
-        bool is_self_forwarded =
-            forwarded->map_word(cage_base, kRelaxedLoad) ==
-            MapWord::FromForwardingAddress(forwarded, forwarded);
+        bool is_self_forwarded = forwarded.IsSelfForwarded(cage_base);
         if (is_self_forwarded) {
           // The object might be in a self-forwarding state if it's located
           // in new large object space. GC will fix this at a later stage.
           CHECK(
-              MemoryChunk::FromHeapObject(forwarded)->InNewLargeObjectSpace());
+              MemoryChunk::FromHeapObject(forwarded)->InNewLargeObjectSpace() ||
+              MemoryChunk::FromHeapObject(forwarded)->WillBeQuarantined());
         } else {
           Tagged<HeapObject> forwarded_map = forwarded->map(cage_base);
           // The map might be forwarded as well.

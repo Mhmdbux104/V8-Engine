@@ -19,6 +19,7 @@
 #include "src/heap/allocation-observer.h"
 #include "src/heap/heap-verifier.h"
 #include "src/heap/heap.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/paged-spaces.h"
 #include "src/heap/spaces.h"
 #include "src/objects/heap-object.h"
@@ -64,7 +65,9 @@ class SemiSpace final : public Space {
 
   bool Commit();
   void Uncommit();
-  bool IsCommitted() const { return !memory_chunk_list_.Empty(); }
+  bool IsCommitted() const {
+    return !memory_chunk_list_.Empty() || !quarantine_chunk_list_.Empty();
+  }
 
   // Grow the semispace to the new capacity.  The new capacity requested must
   // be larger than the current capacity and less than the maximum capacity.
@@ -109,6 +112,7 @@ class SemiSpace final : public Space {
   void Reset();
 
   void RemovePage(PageMetadata* page);
+  void RemoveQuarantinedPage(PageMetadata* page);
   void PrependPage(PageMetadata* page);
   void MovePageToTheEnd(PageMetadata* page);
 
@@ -190,16 +194,21 @@ class SemiSpace final : public Space {
 
   void AddRangeToActiveSystemPages(Address start, Address end);
 
+  void QuarantinePage(MemoryChunk* chunk);
+  void FreeEmptyQuarantinedPages();
+
  private:
   bool AllocateFreshPage();
 
-  void RewindPages(int num_pages);
+  void RewindPages(size_t num_pages);
 
   // Iterates all pages and properly initializes page flags for this space.
   void FixPagesFlags();
 
   void IncrementCommittedPhysicalMemory(size_t increment_value);
   void DecrementCommittedPhysicalMemory(size_t decrement_value);
+
+  void RemovePageImpl(PageMetadata* page);
 
   // The maximum capacity that can be used by this space. A space cannot grow
   // beyond that size.
@@ -217,6 +226,11 @@ class SemiSpace final : public Space {
   PageMetadata* current_page_ = nullptr;
 
   bool allow_to_grow_beyond_capacity_ = false;
+
+  // TODO(379788114): Detemplatize `heap::List` such that it only operates on
+  // `MutablePageMetadata` (only type currently used in the list) and provides
+  // an iterator. This will simplify all iterations over the quaratined list.
+  heap::List<MutablePageMetadata> quarantine_chunk_list_;
 
   friend class SemiSpaceNewSpace;
   friend class SemiSpaceObjectIterator;
@@ -326,7 +340,7 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
   // Return the allocated bytes in the active semispace.
   size_t Size() const final;
 
-  size_t SizeOfObjects() const final { return Size(); }
+  size_t SizeOfObjects() const final { return Size() + QuarantinedSize(); }
 
   // Return the allocatable capacity of a semispace.
   size_t Capacity() const final {
@@ -471,6 +485,13 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
 
   int GetSpaceRemainingOnCurrentPageForTesting();
   void FillCurrentPageForTesting();
+
+  heap::List<MutablePageMetadata>& QuarantinedPages() {
+    return to_space_.quarantine_chunk_list_;
+  }
+  void QuarantinePage(MemoryChunk* chunk);
+  void FreeEmptyQuarantinedPages();
+  size_t QuarantinedSize() const;
 
  private:
   bool IsFromSpaceCommitted() const { return from_space_.IsCommitted(); }
