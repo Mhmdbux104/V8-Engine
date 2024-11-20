@@ -16,6 +16,46 @@
       "message": "Thanks!",
       "revId": "311ec6b5b754d3b36e7258ff21225c352d5e112d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b800a8f5_8dbb85cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-20T09:42:28Z",
+      "side": 1,
+      "message": "Thanks :)",
+      "revId": "311ec6b5b754d3b36e7258ff21225c352d5e112d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3497a110_1df51cc0",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2211,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-20T09:42:28Z",
+      "side": 1,
+      "message": "Could you also add a test to trigger the deopt here?",
+      "range": {
+        "startLine": 2204,
+        "startChar": 0,
+        "endLine": 2211,
+        "endChar": 3
+      },
+      "revId": "311ec6b5b754d3b36e7258ff21225c352d5e112d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
