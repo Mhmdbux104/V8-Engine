@@ -89,6 +89,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "64f32d49_e22815a8",
+        "filename": "src/regexp/experimental/experimental-bytecode.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-20T14:07:42Z",
+      "side": 1,
+      "message": "No strong preferences. RANGE_COUNT sounds clearer to me since that\u0027s in fact what this bytecode is - an encoded count of the following CONSUME_RANGE bytecodes.",
+      "parentUuid": "fbea1d9f_81b53c6f",
+      "revId": "e5b810276f567c18645a52875e8f9f5147644a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09c8fe76_bc5d3f42",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 2
