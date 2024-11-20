@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a19591ee_892ab3e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-20T17:05:03Z",
+      "side": 1,
+      "message": "ptal.\nI left some todos for things that need to be improved, but the implementation is already correct afaict.",
+      "revId": "5302ff7269b318785a657f5981406fa8d4c9d30d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
