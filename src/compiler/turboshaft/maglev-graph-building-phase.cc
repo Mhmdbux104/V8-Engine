@@ -2201,6 +2201,13 @@ class GraphBuildingNodeProcessor {
                          node->eager_deopt_info()->feedback_to_update());
     return maglev::ProcessResult::kContinue;
   }
+  maglev::ProcessResult Process(maglev::CheckUint32IsSmi* node,
+                                const maglev::ProcessingState& state) {
+    GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
+    DeoptIfUint32IsNotSmi(node->input(), frame_state,
+                          node->eager_deopt_info()->feedback_to_update());
+    return maglev::ProcessResult::kContinue;
+  }
   maglev::ProcessResult Process(maglev::CheckHoleyFloat64IsSmi* node,
                                 const maglev::ProcessingState& state) {
     GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
@@ -4426,10 +4433,6 @@ class GraphBuildingNodeProcessor {
                                 const maglev::ProcessingState&) {
     UNREACHABLE();
   }
-  maglev::ProcessResult Process(maglev::CheckUint32IsSmi*,
-                                const maglev::ProcessingState&) {
-    UNREACHABLE();
-  }
   maglev::ProcessResult Process(maglev::CallCPPBuiltin*,
                                 const maglev::ProcessingState&) {
     UNREACHABLE();
@@ -5165,6 +5168,18 @@ class GraphBuildingNodeProcessor {
     V<Tuple<Word32, Word32>> add = __ Int32AddCheckOverflow(input, input);
     V<Word32> check = __ template Projection<1>(add);
     __ DeoptimizeIf(check, frame_state, DeoptimizeReason::kNotASmi, feedback);
+  }
+
+  void DeoptIfUint32IsNotSmi(maglev::Input maglev_input,
+                             V<FrameState> frame_state,
+                             const compiler::FeedbackSource& feedback) {
+    return DeoptIfUint32IsNotSmi(Map<Word32>(maglev_input), frame_state,
+                                 feedback);
+  }
+  void DeoptIfUint32IsNotSmi(V<Word32> input, V<FrameState> frame_state,
+                             const compiler::FeedbackSource& feedback) {
+    __ DeoptimizeIfNot(__ Uint32LessThan(input, Smi::kMaxValue), frame_state,
+                       DeoptimizeReason::kNotASmi, feedback);
   }
 
   std::pair<V<WordPtr>, V<Object>> GetTypedArrayDataAndBasePointers(
