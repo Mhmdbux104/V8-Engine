@@ -33,6 +33,23 @@
       "message": "lgtm",
       "revId": "e1aa7836f8d92ddffeba5a4d53cd57dc4479476b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b94cbc56_857bebf8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-20T09:22:08Z",
+      "side": 1,
+      "message": "Stamping as src/compiler owner :)",
+      "revId": "e1aa7836f8d92ddffeba5a4d53cd57dc4479476b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
