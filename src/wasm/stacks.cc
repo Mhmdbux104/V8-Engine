@@ -32,7 +32,9 @@ StackMemory::StackMemory() : owned_(true) {
   static std::atomic<int> next_id(1);
   id_ = next_id.fetch_add(1);
   size_t kJsStackSizeKB = v8_flags.wasm_stack_switching_stack_size;
-  first_segment_ = new StackSegment((kJsStackSizeKB + kJSLimitOffsetKB) * KB);
+  size_t initial_size =
+      std::min<size_t>(v8_flags.stack_size, kJsStackSizeKB + kJSLimitOffsetKB);
+  first_segment_ = new StackSegment(initial_size * KB);
   active_segment_ = first_segment_;
   size_ = first_segment_->size_;
   limit_ = first_segment_->limit_;
@@ -50,7 +52,7 @@ StackMemory::StackMemory(uint8_t* limit, size_t size)
 
 StackMemory::StackSegment::StackSegment(size_t size) {
   PageAllocator* allocator = GetPlatformPageAllocator();
-  size_ = RoundUp(size, allocator->AllocatePageSize());
+  size_ = RoundDown(size, allocator->AllocatePageSize());
   limit_ = static_cast<uint8_t*>(
       allocator->AllocatePages(nullptr, size_, allocator->AllocatePageSize(),
                                PageAllocator::kReadWrite));
@@ -71,6 +73,7 @@ bool StackMemory::Grow(Address current_fp) {
     const size_t size_limit = v8_flags.stack_size * KB;
     PageAllocator* allocator = GetPlatformPageAllocator();
     auto page_size = allocator->AllocatePageSize();
+    DCHECK_GE(size_limit, size_);
     size_t room_to_grow = RoundDown(size_limit - size_, page_size);
     size_t new_size = std::min(2 * active_segment_->size_, room_to_grow);
     if (new_size < page_size) {
