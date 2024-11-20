@@ -225,11 +225,12 @@ HeapGraphEdge::HeapGraphEdge(Type type, int index, HeapEntry* from,
 
 HeapEntry::HeapEntry(HeapSnapshot* snapshot, int index, Type type,
                      const char* name, SnapshotObjectId id, size_t self_size,
-                     unsigned trace_node_id)
+                     unsigned trace_node_id, bool is_young)
     : type_(static_cast<unsigned>(type)),
       index_(index),
       children_count_(0),
       self_size_(self_size),
+      is_young_(is_young),
       snapshot_(snapshot),
       name_(name),
       id_(id),
@@ -453,7 +454,7 @@ void HeapSnapshot::AddRootEntry() {
   DCHECK_NULL(root_entry_);
   DCHECK(entries_.empty());  // Root entry must be the first one.
   root_entry_ = AddEntry(HeapEntry::kSynthetic, "",
-                         HeapObjectsMap::kInternalRootObjectId, 0, 0);
+                         HeapObjectsMap::kInternalRootObjectId, 0, 0, false);
   DCHECK_EQ(1u, entries_.size());
   DCHECK_EQ(root_entry_, &entries_.front());
 }
@@ -461,13 +462,13 @@ void HeapSnapshot::AddRootEntry() {
 void HeapSnapshot::AddGcRootsEntry() {
   DCHECK_NULL(gc_roots_entry_);
   gc_roots_entry_ = AddEntry(HeapEntry::kSynthetic, "(GC roots)",
-                             HeapObjectsMap::kGcRootsObjectId, 0, 0);
+                             HeapObjectsMap::kGcRootsObjectId, 0, 0, false);
 }
 
 void HeapSnapshot::AddGcSubrootEntry(Root root, SnapshotObjectId id) {
   DCHECK_NULL(gc_subroot_entries_[static_cast<int>(root)]);
-  gc_subroot_entries_[static_cast<int>(root)] =
-      AddEntry(HeapEntry::kSynthetic, RootVisitor::RootName(root), id, 0, 0);
+  gc_subroot_entries_[static_cast<int>(root)] = AddEntry(
+      HeapEntry::kSynthetic, RootVisitor::RootName(root), id, 0, 0, false);
 }
 
 void HeapSnapshot::AddLocation(HeapEntry* entry, int scriptId, int line,
@@ -477,10 +478,10 @@ void HeapSnapshot::AddLocation(HeapEntry* entry, int scriptId, int line,
 
 HeapEntry* HeapSnapshot::AddEntry(HeapEntry::Type type, const char* name,
                                   SnapshotObjectId id, size_t size,
-                                  unsigned trace_node_id) {
+                                  unsigned trace_node_id, bool is_young) {
   DCHECK(!is_complete());
   entries_.emplace_back(this, static_cast<int>(entries_.size()), type, name, id,
-                        size, trace_node_id);
+                        size, trace_node_id, is_young);
   return &entries_.back();
 }
 
@@ -798,8 +799,8 @@ HeapEntry* V8HeapExplorer::AllocateEntry(HeapThing ptr) {
 
 HeapEntry* V8HeapExplorer::AllocateEntry(Tagged<Smi> smi) {
   SnapshotObjectId id = heap_object_map_->get_next_id();
-  HeapEntry* entry =
-      snapshot_->AddEntry(HeapEntry::kHeapNumber, "smi number", id, 0, 0);
+  HeapEntry* entry = snapshot_->AddEntry(HeapEntry::kHeapNumber, "smi number",
+                                         id, 0, 0, false);
   // XXX: Smis do not appear in CombinedHeapObjectIterator, so we need to
   // extract the references here
   ExtractNumberReference(entry, smi);
@@ -1033,7 +1034,10 @@ HeapEntry* V8HeapExplorer::AddEntry(Address address, HeapEntry::Type type,
     trace_node_id =
         allocation_tracker->address_to_trace()->GetTraceNodeId(address);
   }
-  return snapshot_->AddEntry(type, name, object_id, size, trace_node_id);
+  return snapshot_->AddEntry(
+      type, name, object_id, size, trace_node_id,
+      MemoryChunkMetadata::FromAddress(address)->owner()->identity() ==
+          NEW_SPACE);
 }
 
 const char* V8HeapExplorer::GetSystemEntryName(Tagged<HeapObject> object) {
@@ -1981,8 +1985,8 @@ void V8HeapExplorer::ExtractNumberReference(HeapEntry* entry,
   const char* name = names_->GetCopy(string);
 
   SnapshotObjectId id = heap_object_map_->get_next_id();
-  HeapEntry* child_entry =
-      snapshot_->AddEntry(HeapEntry::kString, name, id, 0, 0);
+  HeapEntry* child_entry = snapshot_->AddEntry(HeapEntry::kString, name, id, 0,
+                                               0, entry->is_young());
   entry->SetNamedReference(HeapGraphEdge::kInternal, "value", child_entry,
                            generator_);
 }
@@ -2231,7 +2235,10 @@ void V8HeapExplorer::ExtractWasmStructReferences(Tagged<WasmStruct> obj,
         const char* value_name = names_->GetCopy(value_string.c_str());
         SnapshotObjectId id = heap_object_map_->get_next_id();
         HeapEntry* child_entry =
-            snapshot_->AddEntry(HeapEntry::kString, value_name, id, 0, 0);
+            snapshot_->AddEntry(HeapEntry::kString, value_name, id, 0, 0,
+                                MemoryChunkMetadata::FromAddress(obj->address())
+                                        ->owner()
+                                        ->identity() == NEW_SPACE);
         entry->SetNamedReference(HeapGraphEdge::kInternal, field_name,
                                  child_entry, generator_);
         break;
@@ -3003,9 +3010,12 @@ HeapEntry* EmbedderGraphEntriesAllocator::AllocateEntry(HeapThing ptr) {
   }
   SnapshotObjectId id = heap_object_map_->FindOrAddEntry(
       lookup_address, 0, accessed, is_native_object);
-  auto* heap_entry = snapshot_->AddEntry(EmbedderGraphNodeType(node),
-                                         EmbedderGraphNodeName(names_, node),
-                                         id, static_cast<int>(size), 0);
+  auto* heap_entry = snapshot_->AddEntry(
+      EmbedderGraphNodeType(node), EmbedderGraphNodeName(names_, node), id,
+      static_cast<int>(size), 0,
+      MemoryChunkMetadata::FromAddress(reinterpret_cast<Address>(ptr))
+              ->owner()
+              ->identity() == NEW_SPACE);
   heap_entry->set_detachedness(node->GetDetachedness());
   return heap_entry;
 }
@@ -3407,11 +3417,11 @@ void HeapSnapshotJSONSerializer::SerializeEdges() {
 
 void HeapSnapshotJSONSerializer::SerializeNode(const HeapEntry* entry) {
   // The buffer needs space for 5 unsigned ints, 1 size_t, 1 uint8_t, 7 commas,
-  // \n and \0
+  // \n and \0, and 6 characters for is_young
   static const int kBufferSize =
       5 * MaxDecimalDigitsIn<sizeof(unsigned)>::kUnsigned +
       MaxDecimalDigitsIn<sizeof(size_t)>::kUnsigned +
-      MaxDecimalDigitsIn<sizeof(uint8_t)>::kUnsigned + 7 + 1 + 1;
+      MaxDecimalDigitsIn<sizeof(uint8_t)>::kUnsigned + +7 + 1 + 1 + 4;
   base::EmbeddedVector<char, kBufferSize> buffer;
   int buffer_pos = 0;
   if (to_node_index(entry) != 0) {
@@ -3433,6 +3443,18 @@ void HeapSnapshotJSONSerializer::SerializeNode(const HeapEntry* entry) {
   } else {
     CHECK_EQ(0, entry->trace_node_id());
   }
+  if (entry->is_young()) {
+    buffer[buffer_pos++] = 'y';
+    buffer[buffer_pos++] = 'o';
+    buffer[buffer_pos++] = 'u';
+    buffer[buffer_pos++] = 'n';
+    buffer[buffer_pos++] = 'g';
+  } else {
+    buffer[buffer_pos++] = 'o';
+    buffer[buffer_pos++] = 'l';
+    buffer[buffer_pos++] = 'd';
+  }
+  buffer[buffer_pos++] = ',';
   buffer_pos = utoa(entry->detachedness(), buffer, buffer_pos);
   buffer[buffer_pos++] = '\n';
   buffer[buffer_pos++] = '\0';

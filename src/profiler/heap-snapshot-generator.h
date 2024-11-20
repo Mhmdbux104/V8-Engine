@@ -125,7 +125,8 @@ class HeapEntry {
   };
 
   HeapEntry(HeapSnapshot* snapshot, int index, Type type, const char* name,
-            SnapshotObjectId id, size_t self_size, unsigned trace_node_id);
+            SnapshotObjectId id, size_t self_size, unsigned trace_node_id,
+            bool is_young);
 
   HeapSnapshot* snapshot() { return snapshot_; }
   Type type() const { return static_cast<Type>(type_); }
@@ -147,6 +148,8 @@ class HeapEntry {
     detachedness_ = static_cast<uint8_t>(value);
   }
   uint8_t detachedness() const { return detachedness_; }
+
+  V8_INLINE bool is_young() const { return is_young_; }
 
   enum ReferenceVerification {
     // Verify that the reference can be found via marking, if verification is
@@ -205,6 +208,7 @@ class HeapEntry {
 #else   // !V8_TARGET_ARCH_64_BIT
   size_t self_size_;
 #endif  // !V8_TARGET_ARCH_64_BIT
+  bool is_young_;
   uint8_t detachedness_ = 0;
   HeapSnapshot* snapshot_;
   const char* name_;
@@ -256,11 +260,9 @@ class HeapSnapshot {
   }
 
   void AddLocation(HeapEntry* entry, int scriptId, int line, int col);
-  HeapEntry* AddEntry(HeapEntry::Type type,
-                      const char* name,
-                      SnapshotObjectId id,
-                      size_t size,
-                      unsigned trace_node_id);
+  HeapEntry* AddEntry(HeapEntry::Type type, const char* name,
+                      SnapshotObjectId id, size_t size, unsigned trace_node_id,
+                      bool is_young);
   void AddSyntheticRootEntries();
   HeapEntry* GetEntryById(SnapshotObjectId id);
   void FillChildren();
