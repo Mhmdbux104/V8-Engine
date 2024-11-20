@@ -161,7 +161,7 @@ Handle<WasmInstanceObject> CompileAndInstantiateAsync(
   GetWasmEngine()->AsyncCompile(
       isolate->isolate(), enabled_features, CompileTimeImports{},
       std::make_unique<MockCompilationResolver>(isolate, &maybe_instance),
-      ModuleWireBytes(buffer->begin(), buffer->end()), true, kAPIMethodName);
+      ModuleWireBytes(buffer->begin(), buffer->end()), kAPIMethodName);
   while (!IsWasmInstanceObject(*maybe_instance)) PumpMessageLoop(isolate);
   Handle<WasmInstanceObject> instance =
       Cast<WasmInstanceObject>(maybe_instance);

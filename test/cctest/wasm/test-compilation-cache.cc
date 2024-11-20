@@ -140,15 +140,15 @@ TEST(TestAsyncCache) {
   GetWasmEngine()->AsyncCompile(CcTest::i_isolate(), WasmEnabledFeatures::All(),
                                 CompileTimeImports{}, resolverA1,
                                 ModuleWireBytes(bufferA.begin(), bufferA.end()),
-                                true, "WebAssembly.compile");
+                                "WebAssembly.compile");
   GetWasmEngine()->AsyncCompile(CcTest::i_isolate(), WasmEnabledFeatures::All(),
                                 CompileTimeImports{}, resolverA2,
                                 ModuleWireBytes(bufferA.begin(), bufferA.end()),
-                                true, "WebAssembly.compile");
+                                "WebAssembly.compile");
   GetWasmEngine()->AsyncCompile(CcTest::i_isolate(), WasmEnabledFeatures::All(),
                                 CompileTimeImports{}, resolverB,
                                 ModuleWireBytes(bufferB.begin(), bufferB.end()),
-                                true, "WebAssembly.compile");
+                                "WebAssembly.compile");
 
   while (pending > 0) {
     v8::platform::PumpMessageLoop(i::V8::GetCurrentPlatform(),

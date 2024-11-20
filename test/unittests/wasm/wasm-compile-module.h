@@ -33,7 +33,7 @@ class WasmCompileHelper : public AllStatic {
 
     GetWasmEngine()->AsyncCompile(
         isolate, WasmEnabledFeatures::All(), CompileTimeImports{}, resolver,
-        ModuleWireBytes(bytes), false, "WasmCompileHelper::AsyncCompile");
+        ModuleWireBytes(bytes), "WasmCompileHelper::AsyncCompile");
     while (resolver->pending()) {
       v8::platform::PumpMessageLoop(i::V8::GetCurrentPlatform(),
                                     reinterpret_cast<v8::Isolate*>(isolate));

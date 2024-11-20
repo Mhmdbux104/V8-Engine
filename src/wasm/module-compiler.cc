@@ -2353,6 +2353,9 @@ std::shared_ptr<NativeModule> GetOrCompileNewNativeModule(
     ErrorThrower* thrower, std::shared_ptr<const WasmModule> module,
     ModuleWireBytes wire_bytes, int compilation_id,
     v8::metrics::Recorder::ContextId context_id, ProfileInformation* pgo_info) {
+  // TODO(saelo): most of the time, the wire_bytes should already be a copy at
+  // this point, so we could potentially avoid doing another copy here in that
+  // case if we can transfer ownerhip of the vector somehow.
   base::OwnedVector<uint8_t> wire_bytes_copy =
       base::OwnedVector<uint8_t>::Of(wire_bytes.module_bytes());
   // Prefer {wire_bytes_copy} to {wire_bytes.module_bytes()} for the temporary
