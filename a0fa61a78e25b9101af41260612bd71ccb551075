@@ -22,6 +22,30 @@
       },
       "revId": "a0fa61a78e25b9101af41260612bd71ccb551075",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80e6c6a4_1fa823db",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/regress-379207983.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-11-20T09:57:15Z",
+      "side": 1,
+      "message": "ooeps...",
+      "parentUuid": "3c78b7ef_423d053d",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 22,
+        "endChar": 13
+      },
+      "revId": "a0fa61a78e25b9101af41260612bd71ccb551075",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
