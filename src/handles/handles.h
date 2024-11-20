@@ -29,9 +29,9 @@ namespace internal {
 // Forward declarations.
 #ifdef V8_ENABLE_DIRECT_HANDLE
 class DirectHandleBase;
+#endif
 template <typename T>
 class DirectHandleUnchecked;
-#endif
 class HandleScopeImplementer;
 class Isolate;
 class LocalHeap;
@@ -377,6 +377,7 @@ template <typename T>
 static constexpr bool is_direct_handle_v = is_direct_handle<T>::value;
 
 #ifdef V8_ENABLE_DIRECT_HANDLE
+
 // Direct handles should not be used without conservative stack scanning,
 // as this would break the correctness of the GC.
 static_assert(V8_ENABLE_CONSERVATIVE_STACK_SCANNING_BOOL);
@@ -507,9 +508,6 @@ class DirectHandle : public DirectHandleBase {
   V8_INLINE DirectHandle(Tagged<T> object, LocalHeap* local_heap)
       : DirectHandle(object) {}
 
-  V8_INLINE explicit DirectHandle(Address* address)
-      : DirectHandle(address == nullptr ? kTaggedNullAddress : *address) {}
-
   V8_INLINE static DirectHandle<T> New(Tagged<T> object, Isolate* isolate) {
     return DirectHandle<T>(object);
   }
@@ -620,6 +618,114 @@ IndirectHandle<T> indirect_handle(DirectHandle<T> handle,
       HandleBase::indirect_handle(handle.address(), local_heap));
 }
 
+#else  // !V8_ENABLE_DIRECT_HANDLE
+
+// ----------------------------------------------------------------------------
+// When conservative stack scanning is disabled, DirectHandle is a wrapper
+// around IndirectHandle (i.e. Handle). To preserve conservative stack scanning
+// semantics, DirectHandle be implicitly created from an IndirectHandle, but
+// does not implicitly convert to an IndirectHandle.
+template <typename T>
+class V8_TRIVIAL_ABI DirectHandle :
+#ifdef DEBUG
+    public api_internal::StackAllocated<true>
+#else
+    public api_internal::StackAllocated<false>
+#endif
+{
+ public:
+  V8_INLINE static const DirectHandle null() {
+    return DirectHandle(Handle<T>::null());
+  }
+  V8_INLINE static DirectHandle<T> New(Tagged<T> object, Isolate* isolate) {
+    return DirectHandle(Handle<T>::New(object, isolate));
+  }
+
+  V8_INLINE DirectHandle() = default;
+
+  V8_INLINE DirectHandle(Tagged<T> object, Isolate* isolate)
+      : handle_(object, isolate) {}
+  V8_INLINE DirectHandle(Tagged<T> object, LocalIsolate* isolate)
+      : handle_(object, isolate) {}
+  V8_INLINE DirectHandle(Tagged<T> object, LocalHeap* local_heap)
+      : handle_(object, local_heap) {}
+
+  template <typename S, typename = std::enable_if_t<is_subtype_v<S, T>>>
+  V8_INLINE DirectHandle(DirectHandle<S> handle) : handle_(handle.handle_) {}
+
+  template <typename S, typename = std::enable_if_t<is_subtype_v<S, T>>>
+  V8_INLINE DirectHandle(IndirectHandle<S> handle) : handle_(handle) {}
+
+  V8_INLINE IndirectHandle<T> operator->() const { return handle_; }
+  V8_INLINE Tagged<T> operator*() const { return *handle_; }
+  V8_INLINE bool is_null() const { return handle_.is_null(); }
+  V8_INLINE Address* location() const { return handle_.location(); }
+  V8_INLINE void PatchValue(Tagged<T> new_value) {
+    handle_.PatchValue(new_value);
+  }
+  V8_INLINE bool equals(DirectHandle<T> other) const {
+    return handle_.equals(other.handle_);
+  }
+  V8_INLINE bool is_identical_to(DirectHandle<T> other) const {
+    return handle_.is_identical_to(other.handle_);
+  }
+
+ private:
+  // DirectHandles of different classes are allowed to access each other's
+  // handle_.
+  template <typename>
+  friend class DirectHandle;
+  // MaybeDirectHandle is allowed to access handle_.
+  template <typename>
+  friend class MaybeDirectHandle;
+  friend class DirectHandleUnchecked<T>;
+  // Casts are allowed to access handle_.
+  template <typename To, typename From>
+  friend inline DirectHandle<To> UncheckedCast(DirectHandle<From> value);
+  template <typename U>
+  friend inline IndirectHandle<U> indirect_handle(DirectHandle<U>);
+  template <typename U>
+  friend inline IndirectHandle<U> indirect_handle(DirectHandle<U>, Isolate*);
+  template <typename U>
+  friend inline IndirectHandle<U> indirect_handle(DirectHandle<U>,
+                                                  LocalIsolate*);
+  template <typename U>
+  friend inline IndirectHandle<U> indirect_handle(DirectHandle<U>, LocalHeap*);
+
+  explicit DirectHandle(no_checking_tag do_not_check)
+      : StackAllocated(do_not_check), handle_() {}
+  explicit DirectHandle(const DirectHandle<T>& other,
+                        no_checking_tag do_not_check)
+      : StackAllocated(do_not_check), handle_(other.handle_) {}
+
+  IndirectHandle<T> handle_;
+};
+
+template <typename T>
+V8_INLINE IndirectHandle<T> indirect_handle(DirectHandle<T> handle) {
+  return handle.handle_;
+}
+
+template <typename T>
+V8_INLINE IndirectHandle<T> indirect_handle(DirectHandle<T> handle,
+                                            Isolate* isolate) {
+  return handle.handle_;
+}
+
+template <typename T>
+V8_INLINE IndirectHandle<T> indirect_handle(DirectHandle<T> handle,
+                                            LocalIsolate* isolate) {
+  return handle.handle_;
+}
+
+template <typename T>
+V8_INLINE IndirectHandle<T> indirect_handle(DirectHandle<T> handle,
+                                            LocalHeap* local_heap) {
+  return handle.handle_;
+}
+
+#endif  // V8_ENABLE_DIRECT_HANDLE
+
 // A variant of DirectHandle that is suitable for off-stack allocation.
 // Used internally by DirectHandleVector<T>. Not to be used directly!
 template <typename T>
@@ -636,11 +742,16 @@ class V8_TRIVIAL_ABI DirectHandleUnchecked final : public DirectHandle<T> {
       V8_NOEXCEPT = default;
 #endif
 
-  // Implicit conversion from DirectHandle.
-  DirectHandleUnchecked(const DirectHandle<T>& other)
-      V8_NOEXCEPT  // NOLINT(runtime/explicit)
+  // Implicit conversion from handles.
+  // NOLINTNEXTLINE(runtime/explicit)
+  DirectHandleUnchecked(const DirectHandle<T>& other) V8_NOEXCEPT
+      : DirectHandle<T>(other, DirectHandle<T>::do_not_check) {}
+  // NOLINTNEXTLINE(runtime/explicit)
+  DirectHandleUnchecked(const Handle<T>& other) V8_NOEXCEPT
       : DirectHandle<T>(other, DirectHandle<T>::do_not_check) {}
 };
+
+#if V8_ENABLE_DIRECT_HANDLE
 
 // Off-stack allocated direct handles must be registered as strong roots.
 // For off-stack indirect handles, this is not necessary.
@@ -667,11 +778,14 @@ class StrongRootAllocator<DirectHandleUnchecked<T>>
   }
 };
 
+#endif  // V8_ENABLE_DIRECT_HANDLE
+
 template <typename T>
 class DirectHandleVector {
  private:
   using element_type = internal::DirectHandleUnchecked<T>;
 
+#ifdef V8_ENABLE_DIRECT_HANDLE
   using allocator_type = internal::StrongRootAllocator<element_type>;
 
   template <typename IsolateT>
@@ -680,6 +794,9 @@ class DirectHandleVector {
   }
 
   using vector_type = std::vector<element_type, allocator_type>;
+#else
+  using vector_type = std::vector<element_type>;
+#endif
 
  public:
   using value_type = DirectHandle<T>;
@@ -687,12 +804,13 @@ class DirectHandleVector {
   using const_reference = const value_type&;
   using size_type = size_t;
   using difference_type = ptrdiff_t;
-  using iterator = internal::WrappedIterator<typename vector_type::iterator,
-                                             DirectHandle<T>>;
+  using iterator =
+      internal::WrappedIterator<typename vector_type::iterator, value_type>;
   using const_iterator =
       internal::WrappedIterator<typename vector_type::const_iterator,
-                                const DirectHandle<T>>;
+                                const value_type>;
 
+#ifdef V8_ENABLE_DIRECT_HANDLE
   template <typename IsolateT>
   explicit DirectHandleVector(IsolateT* isolate)
       : backing_(make_allocator(isolate)) {}
@@ -700,13 +818,25 @@ class DirectHandleVector {
   DirectHandleVector(IsolateT* isolate, size_t n)
       : backing_(n, make_allocator(isolate)) {}
   template <typename IsolateT>
-  DirectHandleVector(IsolateT* isolate,
-                     std::initializer_list<DirectHandle<T>> init)
+  DirectHandleVector(IsolateT* isolate, std::initializer_list<value_type> init)
       : backing_(make_allocator(isolate)) {
     if (init.size() == 0) return;
     backing_.reserve(init.size());
     backing_.insert(backing_.end(), init.begin(), init.end());
   }
+#else
+  template <typename IsolateT>
+  explicit DirectHandleVector(IsolateT* isolate) : backing_() {}
+  template <typename IsolateT>
+  DirectHandleVector(IsolateT* isolate, size_t n) : backing_(n) {}
+  template <typename IsolateT>
+  DirectHandleVector(IsolateT* isolate, std::initializer_list<value_type> init)
+      : backing_() {
+    if (init.size() == 0) return;
+    backing_.reserve(init.size());
+    backing_.insert(backing_.end(), init.begin(), init.end());
+  }
+#endif
 
   iterator begin() noexcept { return iterator(backing_.begin()); }
   const_iterator begin() const noexcept {
@@ -748,8 +878,7 @@ class DirectHandleVector {
     return iterator(backing_.insert(pos.base(), init.begin(), init.end()));
   }
 
-  DirectHandleVector<T>& operator=(
-      std::initializer_list<DirectHandle<T>> init) {
+  DirectHandleVector<T>& operator=(std::initializer_list<value_type> init) {
     backing_.clear();
     backing_.reserve(init.size());
     backing_.insert(backing_.end(), init.begin(), init.end());
@@ -796,114 +925,6 @@ class DirectHandleVector {
  private:
   vector_type backing_;
 };
-#else   // !V8_ENABLE_DIRECT_HANDLE
-
-// ----------------------------------------------------------------------------
-// When conservative stack scanning is disabled, DirectHandle is a wrapper
-// around IndirectHandle (i.e. Handle). To preserve conservative stack scanning
-// semantics, DirectHandle be implicitly created from an IndirectHandle, but
-// does not implicitly convert to an IndirectHandle.
-template <typename T>
-class DirectHandle {
- public:
-  V8_INLINE static const DirectHandle null() {
-    return DirectHandle(Handle<T>::null());
-  }
-  V8_INLINE static DirectHandle<T> New(Tagged<T> object, Isolate* isolate) {
-    return DirectHandle(Handle<T>::New(object, isolate));
-  }
-
-  V8_INLINE DirectHandle() = default;
-
-  V8_INLINE DirectHandle(Tagged<T> object, Isolate* isolate)
-      : handle_(object, isolate) {}
-  V8_INLINE DirectHandle(Tagged<T> object, LocalIsolate* isolate)
-      : handle_(object, isolate) {}
-  V8_INLINE DirectHandle(Tagged<T> object, LocalHeap* local_heap)
-      : handle_(object, local_heap) {}
-
-  template <typename S, typename = std::enable_if_t<is_subtype_v<S, T>>>
-  V8_INLINE DirectHandle(DirectHandle<S> handle) : handle_(handle.handle_) {}
-
-  template <typename S, typename = std::enable_if_t<is_subtype_v<S, T>>>
-  V8_INLINE DirectHandle(IndirectHandle<S> handle) : handle_(handle) {}
-
-  V8_INLINE IndirectHandle<T> operator->() const { return handle_; }
-  V8_INLINE Tagged<T> operator*() const { return *handle_; }
-  V8_INLINE bool is_null() const { return handle_.is_null(); }
-  V8_INLINE Address* location() const { return handle_.location(); }
-  V8_INLINE void PatchValue(Tagged<T> new_value) {
-    handle_.PatchValue(new_value);
-  }
-  V8_INLINE bool equals(DirectHandle<T> other) const {
-    return handle_.equals(other.handle_);
-  }
-  V8_INLINE bool is_identical_to(DirectHandle<T> other) const {
-    return handle_.is_identical_to(other.handle_);
-  }
-
- private:
-  // DirectHandles of different classes are allowed to access each other's
-  // handle_.
-  template <typename>
-  friend class DirectHandle;
-  // MaybeDirectHandle is allowed to access handle_.
-  template <typename>
-  friend class MaybeDirectHandle;
-  // Casts are allowed to access handle_.
-  template <typename To, typename From>
-  friend inline DirectHandle<To> UncheckedCast(DirectHandle<From> value);
-  template <typename U>
-  friend inline IndirectHandle<U> indirect_handle(DirectHandle<U>);
-  template <typename U>
-  friend inline IndirectHandle<U> indirect_handle(DirectHandle<U>, Isolate*);
-  template <typename U>
-  friend inline IndirectHandle<U> indirect_handle(DirectHandle<U>,
-                                                  LocalIsolate*);
-  template <typename U>
-  friend inline IndirectHandle<U> indirect_handle(DirectHandle<U>, LocalHeap*);
-
-  IndirectHandle<T> handle_;
-};
-
-template <typename T>
-V8_INLINE IndirectHandle<T> indirect_handle(DirectHandle<T> handle) {
-  return handle.handle_;
-}
-
-template <typename T>
-V8_INLINE IndirectHandle<T> indirect_handle(DirectHandle<T> handle,
-                                            Isolate* isolate) {
-  return handle.handle_;
-}
-
-template <typename T>
-V8_INLINE IndirectHandle<T> indirect_handle(DirectHandle<T> handle,
-                                            LocalIsolate* isolate) {
-  return handle.handle_;
-}
-
-template <typename T>
-V8_INLINE IndirectHandle<T> indirect_handle(DirectHandle<T> handle,
-                                            LocalHeap* local_heap) {
-  return handle.handle_;
-}
-
-template <typename T>
-class DirectHandleVector : public std::vector<DirectHandle<T>> {
- public:
-  template <typename IsolateT>
-  explicit DirectHandleVector(IsolateT* isolate)
-      : std::vector<DirectHandle<T>>() {}
-  template <typename IsolateT>
-  DirectHandleVector(IsolateT* isolate, size_t n)
-      : std::vector<DirectHandle<T>>(n) {}
-  template <typename IsolateT>
-  DirectHandleVector(IsolateT* isolate,
-                     std::initializer_list<DirectHandle<T>> init)
-      : std::vector<DirectHandle<T>>(init) {}
-};
-#endif  // V8_ENABLE_DIRECT_HANDLE
 
 template <typename T>
 std::ostream& operator<<(std::ostream& os, DirectHandle<T> handle);
