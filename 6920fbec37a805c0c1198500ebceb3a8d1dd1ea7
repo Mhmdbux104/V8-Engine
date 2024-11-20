@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "dd4283d5_8bd7ca34",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-11-20T01:18:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e3662282_7f9df1ad",
+      "revId": "6920fbec37a805c0c1198500ebceb3a8d1dd1ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "9e861d71_adb75784",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -99,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d7c0c5f_54b232f8",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4437,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-11-20T01:18:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a6844db_6fd7eae3",
+      "range": {
+        "startLine": 4437,
+        "startChar": 40,
+        "endLine": 4437,
+        "endChar": 59
+      },
+      "revId": "6920fbec37a805c0c1198500ebceb3a8d1dd1ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a2a2bcc_72d89cb0",
@@ -136,6 +178,30 @@
       "side": 1,
       "message": "Is comment this referring to the `await`? Seems to be at the wrong place.",
       "parentUuid": "5a2a2bcc_72d89cb0",
+      "range": {
+        "startLine": 5718,
+        "startChar": 10,
+        "endLine": 5718,
+        "endChar": 50
+      },
+      "revId": "6920fbec37a805c0c1198500ebceb3a8d1dd1ea7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b3b04ed_2db63bd5",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5718,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-11-20T01:18:21Z",
+      "side": 1,
+      "message": "No, I meant `IsAnyIdentifier` check here. I may misunderstood you before. I thought you want me to delete this check here.",
+      "parentUuid": "8dff9a07_c0384bfe",
       "range": {
         "startLine": 5718,
         "startChar": 10,
