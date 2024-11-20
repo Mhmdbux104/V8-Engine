@@ -33,6 +33,24 @@
       "message": "The comment mentions that (obviously) all indrect handles that point to a location are updated. `SetValue()` is only semantically equivalent for `DirectHandle` and `IndirectHandle` if there\u0027s a single handle involved, right? \n\nAll al the callsites safe in this regard?",
       "revId": "4109a3914f46c9de57bbac7924a62d345d2256de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75724131_36aaa1b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-11-20T15:39:44Z",
+      "side": 1,
+      "message": "Yes, they are semantically equivalent if there\u0027s just one indirect handle with a given location.\n\n`SetValue` exists just for direct handles and `PatchValue` just for indirect handles. The only callsites for `SetValue` that exist ATM are the ones that were introduced in this CL: in the string builder and one test. They used to invoke `PatchValue` but there was just one handle involved. So they are safe, in this regard.",
+      "parentUuid": "b877be6c_154019af",
+      "revId": "4109a3914f46c9de57bbac7924a62d345d2256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
