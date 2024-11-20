@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "800a73a7_baa80f4e",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-11-20T20:33:57Z",
+      "side": 0,
+      "message": "this should stay for non-windows platforms.",
+      "range": {
+        "startLine": 805,
+        "startChar": 0,
+        "endLine": 805,
+        "endChar": 51
+      },
+      "revId": "a256cc74cdba5005d3083054d86342ac7dc33a93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -34,6 +34,46 @@
       "parentUuid": "8e109ac5_a0c58c9d",
       "revId": "f6b2c7d9581dea1b033e1e7e5ebc39113c852523",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32c74643_bcee9b72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-11-20T20:33:57Z",
+      "side": 1,
+      "message": "general feedback so far: etw_trace_interpreted_frames has to keep on working as is on non-windows platforms (especially on linux where we use it heavily with the linux-perf)",
+      "revId": "f6b2c7d9581dea1b033e1e7e5ebc39113c852523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fbd355a_0677d06e",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-11-20T20:33:57Z",
+      "side": 1,
+      "message": "interpreted_frames_native_stack is also used on other platforms than etw.",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 56
+      },
+      "revId": "f6b2c7d9581dea1b033e1e7e5ebc39113c852523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
