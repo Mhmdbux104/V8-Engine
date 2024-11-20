@@ -159,6 +159,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "84011c4b_14e81474",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313365
+      },
+      "writtenOn": "2024-11-20T14:39:23Z",
+      "side": 1,
+      "message": "We discussed skipping maglev in the case of earlyTurbofan in https://chromium-review.googlesource.com/c/v8/v8/+/4805332/comment/8ca526f0_264dab50/, there was test result in 6 of https://chromium-review.googlesource.com/c/v8/v8/+/4805332/comments/ba179977_22c72452/, but the test result was based on the intermediate version.",
+      "parentUuid": "138dbf6e_0417c3ad",
+      "revId": "1ded5b5dbbeb24e01bd3d274410f57f732411c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f4ca516_0f43575f",
