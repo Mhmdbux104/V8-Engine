@@ -67,6 +67,30 @@
       ],
       "revId": "6d62e78f6c441eab96b6452d5aa1c6a02e210f9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c8be89e_b943f8c5",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/float-arith.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-20T15:17:18Z",
+      "side": 1,
+      "message": "Of course, done.",
+      "parentUuid": "896f17b4_10f62bec",
+      "range": {
+        "startLine": 18,
+        "startChar": 14,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "revId": "6d62e78f6c441eab96b6452d5aa1c6a02e210f9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
