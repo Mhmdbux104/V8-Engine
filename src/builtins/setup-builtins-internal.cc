@@ -14,6 +14,7 @@
 #include "src/codegen/reloc-info-inl.h"
 #include "src/common/globals.h"
 #include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
+#include "src/compiler/code-assembler-compilation-job.h"
 #include "src/compiler/code-assembler.h"
 #include "src/compiler/pipeline.h"
 #include "src/compiler/turboshaft/builtin-compiler.h"
@@ -226,7 +227,7 @@ void CompileJSLinkageCodeStubBuiltin(Isolate* isolate, Builtin builtin,
   // TODO(nicohartmann): Remove this once `BuildWithTurboshaftAssemblerJS` has
   // an actual use.
   USE(&BuildWithTurboshaftAssemblerJS);
-  std::unique_ptr<TurbofanCompilationJob> job(
+  std::unique_ptr<compiler::CodeAssemblerCompilationJob> job(
       compiler::Pipeline::NewJSLinkageCodeStubBuiltinCompilationJob(
           isolate, builtin, generator, installer,
           BuiltinAssemblerOptions(isolate, builtin), argc, name,
@@ -265,7 +266,7 @@ void CompileCSLinkageCodeStubBuiltin(Isolate* isolate, Builtin builtin,
   // TODO(nicohartmann): Remove this once `BuildWithTurboshaftAssemblerCS` has
   // an actual use.
   USE(&BuildWithTurboshaftAssemblerCS);
-  std::unique_ptr<TurbofanCompilationJob> job(
+  std::unique_ptr<compiler::CodeAssemblerCompilationJob> job(
       compiler::Pipeline::NewCSLinkageCodeStubBuiltinCompilationJob(
           isolate, builtin, generator, installer,
           BuiltinAssemblerOptions(isolate, builtin), interface_descriptor, name,
@@ -285,7 +286,7 @@ void CompileBytecodeHandler(
                     operand_scale](compiler::CodeAssemblerState* state) {
     interpreter::GenerateBytecodeHandler(state, bytecode, operand_scale);
   };
-  std::unique_ptr<TurbofanCompilationJob> job(
+  std::unique_ptr<compiler::CodeAssemblerCompilationJob> job(
       compiler::Pipeline::NewBytecodeHandlerCompilationJob(
           isolate, builtin, generator, installer,
           BuiltinAssemblerOptions(isolate, builtin), name,

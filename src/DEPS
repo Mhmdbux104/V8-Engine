@@ -127,6 +127,7 @@ specific_include_rules = {
     "+src/heap/local-factory.h",
   ],
   "setup-builtins-internal\.cc": [
+    "+src/compiler/code-assembler-compilation-job.h",
     "+src/compiler/pipeline.h",
   ],
   "snapshot\.cc": [

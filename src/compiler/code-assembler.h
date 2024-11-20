@@ -75,7 +75,6 @@ class PromiseFulfillReactionJobTask;
 class PromiseReaction;
 class PromiseReactionJobTask;
 class PromiseRejectReactionJobTask;
-class TurbofanCompilationJob;
 class Zone;
 #define MAKE_FORWARD_DECLARATION(Name) class Name;
 TORQUE_DEFINED_CLASS_LIST(MAKE_FORWARD_DECLARATION)
@@ -194,6 +193,7 @@ class CodeAssemblerLabel;
 class CodeAssemblerVariable;
 template <class T>
 class TypedCodeAssemblerVariable;
+class CodeAssemblerCompilationJob;
 class CodeAssemblerState;
 class JSGraph;
 class Node;
@@ -422,7 +422,7 @@ class V8_EXPORT_PRIVATE CodeAssembler {
                                    const ProfileDataFromFile* profile_data);
 
   static void CompileCode(Isolate* isolate,
-                          std::unique_ptr<TurbofanCompilationJob> job,
+                          std::unique_ptr<CodeAssemblerCompilationJob> job,
                           int& builtins_installed_count);
 
   bool Is64() const;

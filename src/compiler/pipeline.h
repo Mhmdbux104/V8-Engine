@@ -44,6 +44,7 @@ class TurboshaftCompilationJob;
 
 namespace compiler {
 
+class CodeAssemblerCompilationJob;
 class CodeAssemblerState;
 class CallDescriptor;
 class Graph;
@@ -77,7 +78,7 @@ class Pipeline : public AllStatic {
   using CodeAssemblerInstaller =
       std::function<void(Builtin builtin, Handle<Code> code)>;
 
-  static std::unique_ptr<TurbofanCompilationJob>
+  static std::unique_ptr<CodeAssemblerCompilationJob>
   NewCSLinkageCodeStubBuiltinCompilationJob(
       Isolate* isolate, Builtin builtin, CodeAssemblerGenerator generator,
       CodeAssemblerInstaller installer,
@@ -85,14 +86,14 @@ class Pipeline : public AllStatic {
       CallDescriptors::Key interface_descriptor, const char* name,
       const ProfileDataFromFile* profile_data, int finalize_order);
 
-  static std::unique_ptr<TurbofanCompilationJob>
+  static std::unique_ptr<CodeAssemblerCompilationJob>
   NewJSLinkageCodeStubBuiltinCompilationJob(
       Isolate* isolate, Builtin builtin, CodeAssemblerGenerator generator,
       CodeAssemblerInstaller installer,
       const AssemblerOptions& assembler_options, int argc, const char* name,
       const ProfileDataFromFile* profile_data, int finalize_order);
 
-  static std::unique_ptr<TurbofanCompilationJob>
+  static std::unique_ptr<CodeAssemblerCompilationJob>
   NewBytecodeHandlerCompilationJob(Isolate* isolate, Builtin builtin,
                                    CodeAssemblerGenerator generator,
                                    CodeAssemblerInstaller installer,

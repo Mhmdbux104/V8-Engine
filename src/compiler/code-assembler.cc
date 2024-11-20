@@ -15,6 +15,7 @@
 #include "src/codegen/tnode.h"
 #include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
 #include "src/compiler/backend/instruction-selector.h"
+#include "src/compiler/code-assembler-compilation-job.h"
 #include "src/compiler/js-graph.h"
 #include "src/compiler/linkage.h"
 #include "src/compiler/node-matchers.h"
@@ -189,9 +190,9 @@ Handle<Code> CodeAssembler::GenerateCode(
 }
 
 // static
-void CodeAssembler::CompileCode(Isolate* isolate,
-                                std::unique_ptr<TurbofanCompilationJob> job,
-                                int& builtins_installed_count) {
+void CodeAssembler::CompileCode(
+    Isolate* isolate, std::unique_ptr<CodeAssemblerCompilationJob> job,
+    int& builtins_installed_count) {
 #ifdef V8_USE_ADDRESS_SANITIZER
   constexpr size_t kTotalZoneSizeLimit = 512UL * MB;
 #else   // !V8_USE_ADDRESS_SANITIZER
