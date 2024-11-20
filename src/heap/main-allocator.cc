@@ -294,6 +294,8 @@ void MainAllocator::MoveOriginalTopForward() {
 void MainAllocator::ResetLab(Address start, Address end, Address extended_end) {
   DCHECK_LE(start, end);
   DCHECK_LE(end, extended_end);
+  DCHECK_IMPLIES(start != kNullAddress,
+                 !MemoryChunk::FromAddress(start)->IsQuarantined());
 
   if (IsLabValid()) {
     MemoryChunkMetadata::UpdateHighWaterMark(top());
