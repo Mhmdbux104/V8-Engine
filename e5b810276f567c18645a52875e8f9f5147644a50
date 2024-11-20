@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fbea1d9f_81b53c6f",
+        "filename": "src/regexp/experimental/experimental-bytecode.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 107,
+      "author": {
+        "id": 1586961
+      },
+      "writtenOn": "2024-11-20T14:01:43Z",
+      "side": 1,
+      "message": "Thanks for the comments! I find RANGE_LIST to be more informative, but if you prefer RANGE_COUNT, I can quickly change it too.",
+      "parentUuid": "6ffb2be7_d18c26e5",
+      "revId": "e5b810276f567c18645a52875e8f9f5147644a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "09c8fe76_bc5d3f42",
         "filename": "src/regexp/experimental/experimental-compiler.cc",
         "patchSetId": 2
@@ -82,6 +100,24 @@
       "writtenOn": "2024-11-19T07:13:24Z",
       "side": 1,
       "message": "nit: since this is the branch for multiple ranges, please either rephrase the comment so it doesn\u0027t refer to the \u0027other branch\u0027, or actually add the other branch and put just the comment there.",
+      "revId": "e5b810276f567c18645a52875e8f9f5147644a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91afdf9e_56f4a2b4",
+        "filename": "src/regexp/experimental/experimental-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 687,
+      "author": {
+        "id": 1586961
+      },
+      "writtenOn": "2024-11-20T14:01:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09c8fe76_bc5d3f42",
       "revId": "e5b810276f567c18645a52875e8f9f5147644a50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -99,6 +135,24 @@
       "writtenOn": "2024-11-19T07:13:24Z",
       "side": 1,
       "message": "nit: perhaps add this to the CONSUME_RANGE case above to clarify it\u0027s the same.",
+      "revId": "e5b810276f567c18645a52875e8f9f5147644a50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36e79d1d_d27b8f3b",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1586961
+      },
+      "writtenOn": "2024-11-20T14:01:43Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f46806b2_b918d958",
       "revId": "e5b810276f567c18645a52875e8f9f5147644a50",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
