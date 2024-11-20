@@ -106,6 +106,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b0e4af9_75c6f249",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-20T09:16:07Z",
+      "side": 1,
+      "message": "On the M1 I see pretty significant speedometer 3 regressions.\n\nI am not convinced of this idea of skipping maglev.\n\nBut I have a suspicion what the actual problem is. If we mark a function as earlyTurbofan we use the early budget for maglev and turbofan compilation. This means that after only 30 maglev executions we will already trigger a turbofan compile job. That leaves no time for the maglev code to actually be worth compiling. earlyTurbofan should have a low maglev budget. But it should have a significantly higher turbofan budget.",
+      "revId": "1ded5b5dbbeb24e01bd3d274410f57f732411c4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f4ca516_0f43575f",
