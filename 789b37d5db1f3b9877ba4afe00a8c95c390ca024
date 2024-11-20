@@ -46,6 +46,30 @@
       },
       "revId": "789b37d5db1f3b9877ba4afe00a8c95c390ca024",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c004fb3_e3700ff9",
+        "filename": "test/unittests/parser/decls-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1076,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-11-20T17:51:45Z",
+      "side": 0,
+      "message": "That is a very interesting point. I thought these code snippets are evaluated separately. Reordering the tests resolved the problem. Thanks for the hint.",
+      "parentUuid": "d70cee45_5d839fce",
+      "range": {
+        "startLine": 1076,
+        "startChar": 4,
+        "endLine": 1076,
+        "endChar": 58
+      },
+      "revId": "789b37d5db1f3b9877ba4afe00a8c95c390ca024",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
