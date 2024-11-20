@@ -74,6 +74,7 @@ include_rules = [
   "+src/regexp/regexp-result-vector.h",
   "+src/regexp/regexp-stack.h",
   "+src/regexp/regexp-utils.h",
+  "+src/third_party/simdutf",
   "+src/tracing/trace-event-no-perfetto.h",
   "-src/trap-handler",
   "+src/trap-handler/handler-inside-posix.h",
