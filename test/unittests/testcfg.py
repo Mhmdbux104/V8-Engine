@@ -11,10 +11,8 @@ from testrunner.objects import testcase
 
 
 ADDITIONAL_VARIANTS = set([
-    "maglev",
-    "no_memory_protection_keys",
-    "minor_ms",
-    "stress_maglev",
+    "maglev", "no_memory_protection_keys", "minor_ms", "stress_maglev",
+    "pinning_scavenger"
 ])
 SHELL = "v8_unittests"
 
