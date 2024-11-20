@@ -33,6 +33,24 @@
       "message": "Hi,\n\nthanks for the patch. I don\u0027t think it makes sense to port this just yet. Currently leaptiering requires the sandbox, which is only supported on x64 and arm64. I am planning to do a non-sandbox version to unify the code base. It will only make sense to port it once I am there.",
       "revId": "864bfafcba9bb303685be04594f6de66e006793f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51c3a26c_dc65eec1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2024-11-20T10:05:01Z",
+      "side": 1,
+      "message": "Hi, thanks for your reply.\n\nI believe that the loong64 port has already enable sandbox feature by default after https://chromium-review.googlesource.com/c/v8/v8/+/5922615.\nAnd this CL is intended to fix build error caused by the ported CL：https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux%20-%20loong64%20-%20sim%20-%20builder/20161/overview.",
+      "parentUuid": "de284964_eb47a924",
+      "revId": "864bfafcba9bb303685be04594f6de66e006793f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
