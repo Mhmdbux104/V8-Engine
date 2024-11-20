@@ -10,6 +10,7 @@
 #include "src/codegen/optimized-compilation-info.h"
 #include "src/compiler/code-assembler.h"
 #include "src/compiler/node-origin-table.h"
+#include "src/compiler/pipeline-statistics.h"
 #include "src/compiler/zone-stats.h"
 
 namespace v8 {
@@ -19,7 +20,6 @@ namespace compiler {
 class Graph;
 class PipelineImpl;
 class TFPipelineData;
-class TurbofanPipelineStatistics;
 
 class CodeAssemblerCompilationJob : public TurbofanCompilationJob {
  public:
@@ -47,8 +47,14 @@ class CodeAssemblerCompilationJob : public TurbofanCompilationJob {
   }
 
  protected:
-  friend class CodeAssemblerTester;
   struct TFDataAndPipeline;
+
+  friend class CodeAssemblerTester;
+  static std::unique_ptr<CodeAssemblerCompilationJob> NewJobForTesting(
+      Isolate* isolate, Builtin builtin, CodeAssemblerGenerator generator,
+      CodeAssemblerInstaller installer,
+      std::function<compiler::CallDescriptor*(Zone*)> get_call_descriptor,
+      CodeKind code_kind, const char* name);
 
   static bool ShouldOptimizeJumps(Isolate* isolate);
 
@@ -58,16 +64,12 @@ class CodeAssemblerCompilationJob : public TurbofanCompilationJob {
   JSGraph* jsgraph() { return code_assembler_state_.jsgraph_; }
 
   Status PrepareJobImpl(Isolate* isolate) final;
-  // ExecuteJobImpl is implemented in subclasses.
+  // ExecuteJobImpl is implemented in subclasses, as pipelines differ between
+  // using Turbofan and Turboshaft.
   Status FinalizeJobImpl(Isolate* isolate) final;
 
   virtual PipelineImpl* EmplacePipeline(Isolate* isolate) = 0;
   virtual Handle<Code> FinalizeCode(Isolate* isolate) = 0;
-
-  void PreparePipeline(Isolate* isolate,
-                       std::function<PipelineImpl*(Isolate*)> emplace_pipeline);
-  void FinalizeAndInstallCode(
-      Isolate* isolate, std::function<Handle<Code>(Isolate*)> finalize_code);
 
   CodeAssemblerGenerator generator_;
   CodeAssemblerInstaller installer_;
