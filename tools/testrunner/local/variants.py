@@ -67,6 +67,9 @@ ALL_VARIANT_FLAGS = {
     "nooptimization": [[
         "--disable-optimizing-compilers", "--no-wasm-lazy-compilation"
     ]],
+    "pinning_scavenger": [[
+        "--scavenger-pinning-objects", "--stress-scavenger-pinning-objects"
+    ]],
     "rehash_snapshot": [["--rehash-snapshot"]],
     "slow_path": [["--force-slow-path"]],
     "stress": [[
