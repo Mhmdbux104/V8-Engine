@@ -93,6 +93,30 @@
       },
       "revId": "d7c1b01334dbfb92d44d840ae6a6a16cc1bdf376",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bffb2f5e_ad3ef13b",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-20T19:27:35Z",
+      "side": 1,
+      "message": "I wonder if those tests are really useful if we are using the accounter anyways?\n\nThe tests I looked at are also not robust in general, we should take the initial value, then allocate, then expect a delta. \n\nThoughts?",
+      "parentUuid": "699126b3_5f281d73",
+      "range": {
+        "startLine": 916,
+        "startChar": 10,
+        "endLine": 916,
+        "endChar": 54
+      },
+      "revId": "d7c1b01334dbfb92d44d840ae6a6a16cc1bdf376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
