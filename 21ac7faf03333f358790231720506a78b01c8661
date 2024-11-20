@@ -33,6 +33,24 @@
       "message": "I\u0027m almost certain you\u0027ll have to fix some test expectations, but otherwise lgtm",
       "revId": "21ac7faf03333f358790231720506a78b01c8661",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b964a4a1_5ae085a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-20T10:58:56Z",
+      "side": 1,
+      "message": "Ah indeed, I forgot about this failing test. Only one failing test btw. I guess we\u0027re usually smart enough to not check equality of doubles... except me: I wrote the failing test 😄",
+      "parentUuid": "1464524b_819bfde8",
+      "revId": "21ac7faf03333f358790231720506a78b01c8661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
