@@ -56,6 +56,30 @@
       },
       "revId": "651342a08ec33cffb250c836236d1db71f6f5d36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f9c773e8_a79b8f3e",
+        "filename": "src/heap/mutable-page-metadata.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-20T12:58:10Z",
+      "side": 1,
+      "message": "Ah yeah I wasn\u0027t sure if SBXCHECK was available here, but looks like it works fine if I just include the right header. I also made the check a bit more descriptive now and removed the SLOW_DCHECK which I guess tests the same thing? But let me know if you\u0027d like to keep it",
+      "parentUuid": "6c4c623e_11bf969d",
+      "range": {
+        "startLine": 80,
+        "startChar": 4,
+        "endLine": 80,
+        "endChar": 12
+      },
+      "revId": "651342a08ec33cffb250c836236d1db71f6f5d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
