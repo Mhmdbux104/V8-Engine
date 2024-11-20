@@ -2320,35 +2320,24 @@ Reduction JSNativeContextSpecialization::ReduceElementAccess(
   // Check for the monomorphic case.
   PropertyAccessBuilder access_builder(jsgraph(), broker());
   if (access_infos.size() == 1) {
+    Node* frame_state = NodeProperties::GetFrameStateInput(node);
+
     ElementAccessInfo access_info = access_infos.front();
 
-    // Perform possible elements kind transitions.
-    MapRef transition_target = access_info.lookup_start_object_maps().front();
-    for (MapRef transition_source : access_info.transition_sources()) {
-      DCHECK_EQ(access_info.lookup_start_object_maps().size(), 1);
-      effect = graph()->NewNode(
-          simplified()->TransitionElementsKind(ElementsTransition(
-              IsSimpleMapChangeTransition(transition_source.elements_kind(),
-                                          transition_target.elements_kind())
-                  ? ElementsTransition::kFastTransition
-                  : ElementsTransition::kSlowTransition,
-              transition_source, transition_target)),
-          receiver, effect, control);
-    }
-
-    // TODO(turbofan): The effect/control linearization will not find a
-    // FrameState after the StoreField or Call that is generated for the
-    // elements kind transition above. This is because those operators
-    // don't have the kNoWrite flag on it, even though they are not
-    // observable by JavaScript.
-    Node* frame_state =
-        NodeProperties::FindFrameStateBefore(node, jsgraph()->Dead());
     effect =
         graph()->NewNode(common()->Checkpoint(), frame_state, effect, control);
 
-    // Perform map check on the {receiver}.
-    access_builder.BuildCheckMaps(receiver, &effect, control,
-                                  access_info.lookup_start_object_maps());
+    // Perform possible elements kind transitions.
+    // FIXME 2: do we end up doing an unnecessary map load here too?
+    MapRef transition_target = access_info.lookup_start_object_maps().front();
+    ZoneRefSet<Map> sources(access_info.transition_sources().begin(),
+                            access_info.transition_sources().end(),
+                            graph()->zone());
+
+    effect = graph()->NewNode(
+        simplified()->TransitionElementsKindOrCheckMap(
+            ElementsTransitionWithMultipleSources(sources, transition_target)),
+        receiver, effect, control);
 
     // Access the actual element.
     ValueEffectControl continuation =

@@ -3156,6 +3156,49 @@ class MachineLoweringReducer : public Next {
     return OpIndex::Invalid();
   }
 
+  OpIndex REDUCE(TransitionElementsKindOrCheckMap)(
+      V<HeapObject> object, V<FrameState> frame_state,
+      const ElementsTransitionWithMultipleSources& transition) {
+    Label<> done(this);
+
+    V<Map> map = __ LoadMapField(object);
+    V<Map> target_map = __ HeapConstant(transition.target().object());
+
+    IF (__ TaggedEqual(map, target_map)) {
+      GOTO(done);
+    }
+
+    const ZoneRefSet<Map>& transition_sources = transition.sources();
+    for (const compiler::MapRef transition_source : transition_sources) {
+      bool is_simple = false; // FIXME
+      IF (UNLIKELY(__ TaggedEqual(
+              map, __ HeapConstant(transition_source.object())))) {
+        if (is_simple) {
+          // In-place migration of {object}, just store the {target_map}.
+          __ StoreField(object, AccessBuilder::ForMap(), target_map);
+        } else {
+          // Instance migration, call out to the runtime for {object}.
+          __ CallRuntime_TransitionElementsKind(
+              isolate_, __ NoContextConstant(), V<HeapObject>::Cast(object),
+              target_map);
+        }
+        GOTO(done);
+      }
+    }
+    // Successful transitions jumped to `done` If we didn't jump, we know the
+    // map is not the target map.
+    __ Deoptimize(frame_state, DeoptimizeReason::kWrongMap,
+                  transition.feedback());
+
+    BIND(done);
+
+    // Inserting a AssumeMap so that subsequent optimizations know the map of
+    // this object.
+    //__ AssumeMap(object, {target_map}); // FIXME: how?
+
+    return OpIndex::Invalid();
+  }
+
   OpIndex REDUCE(FindOrderedHashEntry)(V<Object> data_structure, OpIndex key,
                                        FindOrderedHashEntryOp::Kind kind) {
     switch (kind) {
