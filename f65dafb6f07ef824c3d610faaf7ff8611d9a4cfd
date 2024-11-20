@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10fea6c6_a895f1f8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-20T14:42:21Z",
+      "side": 1,
+      "message": "`RANGE_COUNT`",
+      "range": {
+        "startLine": 11,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 10
+      },
+      "revId": "f65dafb6f07ef824c3d610faaf7ff8611d9a4cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bff5f675_7dc55f35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-20T14:42:21Z",
+      "side": 1,
+      "message": "One last comment. Landing after it is resolved (unless you tell me otherwise).",
+      "revId": "f65dafb6f07ef824c3d610faaf7ff8611d9a4cfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
