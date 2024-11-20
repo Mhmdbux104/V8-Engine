@@ -411,8 +411,14 @@ SlotCallbackResult Scavenger::ScavengeObject(THeapObjectSlot p,
   if (first_word.IsForwardingAddress()) {
     Tagged<HeapObject> dest = first_word.ToForwardingAddress(object);
     UpdateHeapObjectReferenceSlot(p, dest);
+    // A forwarded object in new space is either in the second (to) semi space,
+    // a large object, or a pinned object (forwarding address points back to the
+    // same object).
     DCHECK_IMPLIES(HeapLayout::InYoungGeneration(dest),
-                   Heap::InToPage(dest) || Heap::IsLargeObject(dest));
+                   Heap::InToPage(dest) || Heap::IsLargeObject(dest) ||
+                       dest.IsSelfForwarded());
+    DCHECK_IMPLIES(dest.IsSelfForwarded() && !Heap::IsLargeObject(dest),
+                   MemoryChunk::FromHeapObject(dest)->WillBeQuarantined());
 
     // This load forces us to have memory ordering for the map load above. We
     // need to have the page header properly initialized.

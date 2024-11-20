@@ -118,23 +118,26 @@ SemiSpace::~SemiSpace() {
 }
 
 bool SemiSpace::Commit() {
-  DCHECK(!IsCommitted());
-  DCHECK_EQ(CommittedMemory(), size_t(0));
-  const int num_pages =
-      static_cast<int>(target_capacity_ / PageMetadata::kPageSize);
-  DCHECK(num_pages);
-  for (int pages_added = 0; pages_added < num_pages; pages_added++) {
+  DCHECK_IMPLIES(!IsCommitted(), CommittedMemory() == 0);
+  const size_t target_num_pages = target_capacity_ / PageMetadata::kPageSize;
+  DCHECK_GT(target_num_pages, 0);
+  size_t num_pages = memory_chunk_list_.size();
+  size_t pages_added = 0;
+  for (; num_pages < target_num_pages; num_pages++) {
     // Pages in the new spaces can be moved to the old space by the full
     // collector. Therefore, they must be initialized with the same FreeList as
     // old pages.
     if (!AllocateFreshPage()) {
       if (pages_added) RewindPages(pages_added);
-      DCHECK(!IsCommitted());
+      DCHECK(memory_chunk_list_.Empty());
       return false;
     }
+    pages_added++;
   }
   Reset();
-  DCHECK_EQ(target_capacity_, CommittedMemory());
+  DCHECK_EQ(target_capacity_,
+            CommittedMemory() -
+                (quarantine_chunk_list_.size() * PageMetadata::kPageSize));
   if (age_mark_ == kNullAddress) {
     age_mark_ = first_page()->area_start();
   }
@@ -145,13 +148,19 @@ bool SemiSpace::Commit() {
 void SemiSpace::Uncommit() {
   DCHECK(IsCommitted());
   int actual_pages = 0;
-  while (!memory_chunk_list_.Empty()) {
-    actual_pages++;
-    MutablePageMetadata* chunk = memory_chunk_list_.front();
-    DecrementCommittedPhysicalMemory(chunk->CommittedPhysicalMemory());
-    memory_chunk_list_.Remove(chunk);
-    heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kPool, chunk);
-  }
+  const auto count_and_free_pages =
+      [this, &actual_pages](heap::List<MutablePageMetadata>& chunk_list) {
+        while (!chunk_list.Empty()) {
+          actual_pages++;
+          MutablePageMetadata* chunk = chunk_list.front();
+          DecrementCommittedPhysicalMemory(chunk->CommittedPhysicalMemory());
+          chunk_list.Remove(chunk);
+          heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kPool,
+                                           chunk);
+        }
+      };
+  count_and_free_pages(memory_chunk_list_);
+  count_and_free_pages(quarantine_chunk_list_);
   current_page_ = nullptr;
   current_capacity_ = 0;
   size_t removed_page_size =
@@ -177,9 +186,9 @@ bool SemiSpace::GrowTo(size_t new_capacity) {
   DCHECK_GT(new_capacity, target_capacity_);
   const size_t delta = new_capacity - target_capacity_;
   DCHECK(IsAligned(delta, AllocatePageSize()));
-  const int delta_pages = static_cast<int>(delta / PageMetadata::kPageSize);
+  const size_t delta_pages = delta / PageMetadata::kPageSize;
   DCHECK(last_page());
-  for (int pages_added = 0; pages_added < delta_pages; pages_added++) {
+  for (size_t pages_added = 0; pages_added < delta_pages; pages_added++) {
     if (!AllocateFreshPage()) {
       if (pages_added) RewindPages(pages_added);
       return false;
@@ -204,7 +213,7 @@ bool SemiSpace::AllocateFreshPage() {
   return true;
 }
 
-void SemiSpace::RewindPages(int num_pages) {
+void SemiSpace::RewindPages(size_t num_pages) {
   DCHECK_GT(num_pages, 0);
   DCHECK(last_page());
   while (num_pages > 0) {
@@ -224,7 +233,7 @@ void SemiSpace::ShrinkTo(size_t new_capacity) {
   if (IsCommitted()) {
     const size_t delta = target_capacity_ - new_capacity;
     DCHECK(IsAligned(delta, PageMetadata::kPageSize));
-    int delta_pages = static_cast<int>(delta / PageMetadata::kPageSize);
+    size_t delta_pages = delta / PageMetadata::kPageSize;
     RewindPages(delta_pages);
   }
   target_capacity_ = new_capacity;
@@ -249,6 +258,18 @@ void SemiSpace::FixPagesFlags() {
     }
     DCHECK(chunk->InYoungGeneration());
   }
+  DCHECK_IMPLIES(id_ == kToSpace, quarantine_chunk_list_.Empty());
+  for (MutablePageMetadata* page = quarantine_chunk_list_.front(); page;
+       page = page->list_node().next()) {
+    DCHECK_EQ(id_, kFromSpace);
+    MemoryChunk* chunk = page->Chunk();
+    DCHECK(chunk->IsQuarantined());
+    DCHECK(chunk->IsFlagSet(MemoryChunk::TO_PAGE));
+    DCHECK(!chunk->IsFlagSet(MemoryChunk::FROM_PAGE));
+    page->set_owner(this);
+    chunk->SetFlagNonExecutable(MemoryChunk::FROM_PAGE);
+    chunk->ClearFlagNonExecutable(MemoryChunk::TO_PAGE);
+  }
 }
 
 void SemiSpace::Reset() {
@@ -259,12 +280,24 @@ void SemiSpace::Reset() {
 }
 
 void SemiSpace::RemovePage(PageMetadata* page) {
+  DCHECK(memory_chunk_list_.Contains(page));
   if (current_page_ == page) {
     if (page->prev_page()) {
       current_page_ = page->prev_page();
     }
   }
   memory_chunk_list_.Remove(page);
+  RemovePageImpl(page);
+}
+
+void SemiSpace::RemoveQuarantinedPage(PageMetadata* page) {
+  DCHECK(quarantine_chunk_list_.Contains(page));
+  DCHECK_NE(current_page_, page);
+  quarantine_chunk_list_.Remove(page);
+  RemovePageImpl(page);
+}
+
+void SemiSpace::RemovePageImpl(PageMetadata* page) {
   AccountUncommitted(PageMetadata::kPageSize);
   DecrementCommittedPhysicalMemory(page->CommittedPhysicalMemory());
   ForAll<ExternalBackingStoreType>(
@@ -306,6 +339,7 @@ void SemiSpace::Swap(SemiSpace* from, SemiSpace* to) {
   std::swap(from->target_capacity_, to->target_capacity_);
   std::swap(from->age_mark_, to->age_mark_);
   std::swap(from->memory_chunk_list_, to->memory_chunk_list_);
+  std::swap(from->quarantine_chunk_list_, to->quarantine_chunk_list_);
   std::swap(from->current_page_, to->current_page_);
   ForAll<ExternalBackingStoreType>(
       [from, to](ExternalBackingStoreType type, int index) {
@@ -365,6 +399,11 @@ void SemiSpace::set_age_mark(Address mark) {
   PageMetadata* age_mark_page = PageMetadata::FromAllocationAreaAddress(mark);
   DCHECK_EQ(age_mark_page->owner(), this);
   // Mark all pages up to the one containing mark.
+  for (MutablePageMetadata* p = quarantine_chunk_list_.front(); p;
+       p = p->list_node().next()) {
+    p->Chunk()->SetFlagNonExecutable(MemoryChunk::NEW_SPACE_BELOW_AGE_MARK);
+    DCHECK_NE(p, age_mark_page);
+  }
   for (PageMetadata* p : *this) {
     p->Chunk()->SetFlagNonExecutable(MemoryChunk::NEW_SPACE_BELOW_AGE_MARK);
     if (p == age_mark_page) break;
@@ -381,49 +420,74 @@ void SemiSpace::Print() {}
 #endif
 
 #ifdef VERIFY_HEAP
+
+namespace {
+V8_INLINE void VerifyEachPageMetadata(
+    const SemiSpace* space, bool is_from_space,
+    size_t* external_backing_store_bytes,
+    size_t& computed_committed_physical_memory,
+    const MutablePageMetadata* page) {
+  const MemoryChunk* chunk = page->Chunk();
+  CHECK_EQ(page->owner(), space);
+  CHECK(chunk->InNewSpace());
+  CHECK(chunk->IsFlagSet(is_from_space ? MemoryChunk::FROM_PAGE
+                                       : MemoryChunk::TO_PAGE));
+  CHECK(!chunk->IsFlagSet(is_from_space ? MemoryChunk::TO_PAGE
+                                        : MemoryChunk::FROM_PAGE));
+  CHECK(!chunk->WillBeQuarantined());
+  CHECK(chunk->IsFlagSet(MemoryChunk::POINTERS_TO_HERE_ARE_INTERESTING));
+  if (!is_from_space) {
+    // The pointers-from-here-are-interesting flag isn't updated dynamically
+    // on from-space pages, so it might be out of sync with the marking state.
+    if (page->heap()->incremental_marking()->IsMarking()) {
+      CHECK(page->heap()->incremental_marking()->IsMajorMarking());
+      CHECK(chunk->IsFlagSet(MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING));
+    } else {
+      CHECK(!chunk->IsFlagSet(MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING));
+    }
+  }
+  ForAll<ExternalBackingStoreType>(
+      [&external_backing_store_bytes, page](ExternalBackingStoreType type,
+                                            int index) {
+        external_backing_store_bytes[index] +=
+            page->ExternalBackingStoreBytes(type);
+      });
+
+  computed_committed_physical_memory += page->CommittedPhysicalMemory();
+
+  CHECK_IMPLIES(page->list_node().prev(),
+                page->list_node().prev()->list_node().next() == page);
+}
+}  // namespace
+
 void SemiSpace::VerifyPageMetadata() const {
   bool is_from_space = (id_ == kFromSpace);
   size_t external_backing_store_bytes[static_cast<int>(
       ExternalBackingStoreType::kNumValues)] = {0};
 
-  int actual_pages = 0;
   size_t computed_committed_physical_memory = 0;
 
+  int actual_pages = 0;
   for (const PageMetadata* page : *this) {
-    const MemoryChunk* chunk = page->Chunk();
-    CHECK_EQ(page->owner(), this);
-    CHECK(chunk->InNewSpace());
-    CHECK(chunk->IsFlagSet(is_from_space ? MemoryChunk::FROM_PAGE
-                                         : MemoryChunk::TO_PAGE));
-    CHECK(!chunk->IsFlagSet(is_from_space ? MemoryChunk::TO_PAGE
-                                          : MemoryChunk::FROM_PAGE));
-    CHECK(chunk->IsFlagSet(MemoryChunk::POINTERS_TO_HERE_ARE_INTERESTING));
-    if (!is_from_space) {
-      // The pointers-from-here-are-interesting flag isn't updated dynamically
-      // on from-space pages, so it might be out of sync with the marking state.
-      if (page->heap()->incremental_marking()->IsMarking()) {
-        CHECK(page->heap()->incremental_marking()->IsMajorMarking());
-        CHECK(
-            chunk->IsFlagSet(MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING));
-      } else {
-        CHECK(
-            !chunk->IsFlagSet(MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING));
-      }
-    }
-    ForAll<ExternalBackingStoreType>(
-        [&external_backing_store_bytes, page](ExternalBackingStoreType type,
-                                              int index) {
-          external_backing_store_bytes[index] +=
-              page->ExternalBackingStoreBytes(type);
-        });
-
-    computed_committed_physical_memory += page->CommittedPhysicalMemory();
-
-    CHECK_IMPLIES(page->list_node().prev(),
-                  page->list_node().prev()->list_node().next() == page);
+    CHECK(!quarantine_chunk_list_.Contains(page));
+    CHECK(!page->Chunk()->IsQuarantined());
+    VerifyEachPageMetadata(this, is_from_space, external_backing_store_bytes,
+                           computed_committed_physical_memory, page);
     actual_pages++;
   }
-  CHECK_EQ(actual_pages * size_t(PageMetadata::kPageSize), CommittedMemory());
+
+  int quarantined_pages = 0;
+  for (const MutablePageMetadata* page = quarantine_chunk_list_.front(); page;
+       page = page->list_node().next()) {
+    CHECK(!memory_chunk_list_.Contains(page));
+    CHECK(page->Chunk()->IsQuarantined());
+    VerifyEachPageMetadata(this, is_from_space, external_backing_store_bytes,
+                           computed_committed_physical_memory, page);
+    quarantined_pages++;
+  }
+  CHECK_IMPLIES(is_from_space, quarantined_pages == 0);
+  CHECK_EQ((actual_pages + quarantined_pages) * size_t(PageMetadata::kPageSize),
+           CommittedMemory());
   CHECK_EQ(computed_committed_physical_memory, CommittedPhysicalMemory());
   ForAll<ExternalBackingStoreType>(
       [this, external_backing_store_bytes](ExternalBackingStoreType type,
@@ -454,6 +518,38 @@ void SemiSpace::AssertValidRange(Address start, Address end) {
   }
 }
 #endif
+
+void SemiSpace::QuarantinePage(MemoryChunk* chunk) {
+  DCHECK_EQ(kToSpace, id_);
+  DCHECK(chunk->WillBeQuarantined());
+  DCHECK(chunk->IsFromPage());
+  PageMetadata* page = PageMetadata::cast(chunk->Metadata());
+  SemiSpace& from_space = heap_->semi_space_new_space()->from_space();
+  DCHECK_EQ(&from_space, page->owner());
+  DCHECK_NE(&from_space, this);
+  if (chunk->IsQuarantined()) {
+    from_space.RemoveQuarantinedPage(page);
+  } else {
+    from_space.RemovePage(page);
+  }
+  chunk->ClearFlagNonExecutable(MemoryChunk::TO_BE_QUARANTINED);
+  chunk->ClearFlagNonExecutable(MemoryChunk::FROM_PAGE);
+  chunk->SetFlagNonExecutable(MemoryChunk::TO_PAGE);
+  chunk->SetFlagNonExecutable(MemoryChunk::IS_QUARANTINED);
+  page->set_owner(this);
+  AccountCommitted(PageMetadata::kPageSize);
+  IncrementCommittedPhysicalMemory(page->CommittedPhysicalMemory());
+  quarantine_chunk_list_.PushBack(page);
+}
+
+void SemiSpace::FreeEmptyQuarantinedPages() {
+  DCHECK_EQ(kFromSpace, id_);
+  while (MutablePageMetadata* page = quarantine_chunk_list_.back()) {
+    RemoveQuarantinedPage(PageMetadata::cast(page));
+    heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kPool, page);
+  }
+  DCHECK(quarantine_chunk_list_.Empty());
+}
 
 // -----------------------------------------------------------------------------
 // NewSpace implementation
@@ -625,6 +721,37 @@ void SemiSpaceNewSpace::Verify(Isolate* isolate,
   to_space_.VerifyPageMetadata();
 }
 
+namespace {
+V8_INLINE void VerifyEachPage(SpaceVerificationVisitor* visitor,
+                              PtrComprCageBase cage_base,
+                              size_t* external_space_bytes,
+                              const MutablePageMetadata* page) {
+  visitor->VerifyPage(page);
+
+  Address current_address = page->area_start();
+
+  while (!PageMetadata::IsAlignedToPageSize(current_address)) {
+    Tagged<HeapObject> object = HeapObject::FromAddress(current_address);
+
+    // The first word should be a map, and we expect all map pointers to
+    // be in map space or read-only space.
+    int size = object->Size(cage_base);
+
+    visitor->VerifyObject(object);
+
+    if (IsExternalString(object, cage_base)) {
+      Tagged<ExternalString> external_string = Cast<ExternalString>(object);
+      size_t string_size = external_string->ExternalPayloadSize();
+      external_space_bytes[static_cast<int>(
+          ExternalBackingStoreType::kExternalString)] += string_size;
+    }
+
+    current_address += ALIGN_TO_ALLOCATION_ALIGNMENT(size);
+  }
+
+  visitor->VerifyPageDone(page);
+}
+}  // namespace
 // We do not use the SemiSpaceObjectIterator because verification doesn't assume
 // that it works (it depends on the invariants we are checking).
 void SemiSpaceNewSpace::VerifyObjects(Isolate* isolate,
@@ -632,32 +759,18 @@ void SemiSpaceNewSpace::VerifyObjects(Isolate* isolate,
   size_t external_space_bytes[static_cast<int>(
       ExternalBackingStoreType::kNumValues)] = {0};
   PtrComprCageBase cage_base(isolate);
+
   for (const PageMetadata* page = to_space_.first_page(); page;
        page = page->next_page()) {
-    visitor->VerifyPage(page);
+    CHECK(!page->Chunk()->IsQuarantined());
+    VerifyEachPage(visitor, cage_base, external_space_bytes, page);
+  }
 
-    Address current_address = page->area_start();
-
-    while (!PageMetadata::IsAlignedToPageSize(current_address)) {
-      Tagged<HeapObject> object = HeapObject::FromAddress(current_address);
-
-      // The first word should be a map, and we expect all map pointers to
-      // be in map space or read-only space.
-      int size = object->Size(cage_base);
-
-      visitor->VerifyObject(object);
-
-      if (IsExternalString(object, cage_base)) {
-        Tagged<ExternalString> external_string = Cast<ExternalString>(object);
-        size_t string_size = external_string->ExternalPayloadSize();
-        external_space_bytes[static_cast<int>(
-            ExternalBackingStoreType::kExternalString)] += string_size;
-      }
-
-      current_address += ALIGN_TO_ALLOCATION_ALIGNMENT(size);
-    }
-
-    visitor->VerifyPageDone(page);
+  for (const MutablePageMetadata* page =
+           to_space_.quarantine_chunk_list_.front();
+       page; page = page->list_node().next()) {
+    CHECK(page->Chunk()->IsQuarantined());
+    VerifyEachPage(visitor, cage_base, external_space_bytes, page);
   }
 
   ForAll<ExternalBackingStoreType>(
@@ -727,6 +840,16 @@ size_t SemiSpaceNewSpace::Size() const {
          static_cast<size_t>(top - to_space_.page_low());
 }
 
+size_t SemiSpaceNewSpace::QuarantinedSize() const {
+  size_t quarantined_size = 0;
+  for (const MutablePageMetadata* page =
+           to_space_.quarantine_chunk_list_.front();
+       page; page = page->list_node().next()) {
+    quarantined_size += page->allocated_bytes();
+  }
+  return quarantined_size;
+}
+
 size_t SemiSpaceNewSpace::AllocatedSinceLastGC() const {
   const Address age_mark = to_space_.age_mark();
   DCHECK_NE(age_mark, kNullAddress);
@@ -764,7 +887,7 @@ void SemiSpaceNewSpace::GarbageCollectionPrologue() {
   // pages later on in the GC. We need to commit before sweeping starts to avoid
   // empty pages being reused for commiting from space and thus ending up with
   // remembered set entries that point to from space instead of freed memory.
-  if (!from_space_.IsCommitted() && !from_space_.Commit()) {
+  if (!from_space_.Commit()) {
     heap_->FatalProcessOutOfMemory("Committing semi space failed.");
   }
 }
@@ -778,6 +901,8 @@ void SemiSpaceNewSpace::EvacuatePrologue() {
 }
 
 void SemiSpaceNewSpace::GarbageCollectionEpilogue() {
+  FreeEmptyQuarantinedPages();
+
   DCHECK(!heap()->allocator()->new_space_allocator()->IsLabValid());
   set_age_mark_to_top();
 
@@ -797,12 +922,17 @@ void SemiSpaceNewSpace::ZapUnusedMemory() {
                    page->HighWaterMark() - page->area_start(),
                    heap::ZapValue());
   }
+  DCHECK(from_space().quarantine_chunk_list_.Empty());
 }
 
 void SemiSpaceNewSpace::RemovePage(PageMetadata* page) {
   DCHECK(!page->Chunk()->IsToPage());
   DCHECK(page->Chunk()->IsFromPage());
-  from_space().RemovePage(page);
+  if (page->Chunk()->IsQuarantined()) {
+    from_space().RemoveQuarantinedPage(page);
+  } else {
+    from_space().RemovePage(page);
+  }
 }
 
 bool SemiSpaceNewSpace::IsPromotionCandidate(
@@ -870,6 +1000,20 @@ void SemiSpaceNewSpace::Free(Address start, Address end) {
 AllocatorPolicy* SemiSpaceNewSpace::CreateAllocatorPolicy(
     MainAllocator* allocator) {
   return new SemiSpaceNewSpaceAllocatorPolicy(this, allocator);
+}
+
+void SemiSpaceNewSpace::QuarantinePage(MemoryChunk* chunk) {
+  to_space_.QuarantinePage(chunk);
+}
+
+void SemiSpaceNewSpace::FreeEmptyQuarantinedPages() {
+  from_space_.FreeEmptyQuarantinedPages();
+#if DEBUG
+  for (MutablePageMetadata* page = to_space_.quarantine_chunk_list_.front();
+       page; page = page->list_node().next()) {
+    DCHECK_GT(page->allocated_bytes(), 0);
+  }
+#endif  // DEBUG
 }
 
 // -----------------------------------------------------------------------------

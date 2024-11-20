@@ -21,6 +21,7 @@
 #include "src/heap/marking-worklist.h"
 #include "src/heap/minor-mark-sweep.h"
 #include "src/heap/mutable-page-metadata.h"
+#include "src/heap/new-spaces.h"
 #include "src/heap/safepoint.h"
 #include "src/objects/descriptor-array.h"
 #include "src/objects/heap-object.h"
@@ -240,6 +241,14 @@ void SetGenerationPageFlags(Space* space, MarkingMode marking_mode) {
   } else if constexpr (std::is_same_v<Space, NewSpace>) {
     for (auto* p : *space) {
       p->SetYoungGenerationPageFlags(marking_mode);
+    }
+    if (!v8_flags.minor_ms) {
+      auto& quarantined_pages =
+          SemiSpaceNewSpace::From(space)->QuarantinedPages();
+      for (MutablePageMetadata* p = quarantined_pages.front(); p;
+           p = p->list_node().next()) {
+        p->SetYoungGenerationPageFlags(marking_mode);
+      }
     }
   } else {
     static_assert(std::is_same_v<Space, NewLargeObjectSpace>);
