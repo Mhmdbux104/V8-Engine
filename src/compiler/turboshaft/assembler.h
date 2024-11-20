@@ -4685,6 +4685,13 @@ class TurboshaftAssemblerOpInterface
                               const ElementsTransition& transition) {
     ReduceIfReachableTransitionElementsKind(object, transition);
   }
+  void TransitionElementsKindOrCheckMap(
+      V<HeapObject> object, V<turboshaft::FrameState> frame_state,
+      const ElementsTransitionWithMultipleSources&
+          transition) {  // FIXME: change params!
+    ReduceIfReachableTransitionElementsKindOrCheckMap(object, frame_state,
+                                                      transition);
+  }
 
   OpIndex FindOrderedHashEntry(V<Object> data_structure, OpIndex key,
                                FindOrderedHashEntryOp::Kind kind) {

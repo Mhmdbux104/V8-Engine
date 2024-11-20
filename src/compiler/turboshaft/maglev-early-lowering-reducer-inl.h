@@ -263,7 +263,7 @@ class MaglevEarlyLoweringReducer : public Next {
     return length_tagged;
   }
 
-  void TransitionElementsKindOrCheckMap(
+  void TransitionElementsKindOrCheckMapFoo(
       V<Object> object, V<Map> map, V<FrameState> frame_state,
       const ZoneVector<compiler::MapRef>& transition_sources,
       const MapRef transition_target, const FeedbackSource& feedback) {

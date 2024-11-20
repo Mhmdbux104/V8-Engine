@@ -2500,7 +2500,7 @@ class GraphBuildingNodeProcessor {
   maglev::ProcessResult Process(maglev::TransitionElementsKindOrCheckMap* node,
                                 const maglev::ProcessingState& state) {
     GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
-    __ TransitionElementsKindOrCheckMap(
+    __ TransitionElementsKindOrCheckMapFoo(  // FIXME: unify this
         Map(node->object_input()), Map(node->map_input()), frame_state,
         node->transition_sources(), node->transition_target(),
         node->eager_deopt_info()->feedback_to_update());

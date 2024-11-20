@@ -2230,6 +2230,24 @@ OpIndex GraphBuilder::Process(
       __ TransitionElementsKind(Map(node->InputAt(0)),
                                 ElementsTransitionOf(node->op()));
       return OpIndex::Invalid();
+    case IrOpcode::kTransitionElementsKindOrCheckMap:  // FIXME: this is
+                                                       // probably wrong
+      /*__ TransitionElementsKindOrCheckMap(
+          Map(node->InputAt(0)),
+          Map(node->InputAt(1)),
+          ElementsTransitionWithMultipleSourcesOf(node->op()));*/
+      // FIXME: this might need passing the frame state? maybe?
+      // Q: do i need the frame state in the TS reduction? I guess yes?
+
+      DCHECK(dominating_frame_state.valid());
+      /*const auto& p =
+      TransitionElementsKindOrCheckMapsParametersOf(node->op());
+      __ TransitionElementsKindOrCheckMap(Map(node->InputAt(0)),
+      dominating_frame_state, p.sources(), p.target(), p.feedback());*/
+      __ TransitionElementsKindOrCheckMap(
+          Map(node->InputAt(0)), dominating_frame_state,
+          ElementsTransitionWithMultipleSourcesOf(node->op()));
+      return OpIndex::Invalid();
 
     case IrOpcode::kAssertType: {
       compiler::Type type = OpParameter<compiler::Type>(node->op());
