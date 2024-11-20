@@ -16,6 +16,23 @@
       "message": "lgtm",
       "revId": "4109a3914f46c9de57bbac7924a62d345d2256de",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b877be6c_154019af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-20T15:28:18Z",
+      "side": 1,
+      "message": "The comment mentions that (obviously) all indrect handles that point to a location are updated. `SetValue()` is only semantically equivalent for `DirectHandle` and `IndirectHandle` if there\u0027s a single handle involved, right? \n\nAll al the callsites safe in this regard?",
+      "revId": "4109a3914f46c9de57bbac7924a62d345d2256de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
