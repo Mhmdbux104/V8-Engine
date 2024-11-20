@@ -78,7 +78,7 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   GetWasmEngine()->AsyncCompile(
       i_isolate, enabled_features, CompileTimeImportsForFuzzing(),
       std::make_shared<AsyncFuzzerResolver>(i_isolate, &done),
-      ModuleWireBytes(data, data + size), false, kAPIMethodName);
+      ModuleWireBytes(data, data + size), kAPIMethodName);
 
   // Wait for the promise to resolve.
   while (!done) {
