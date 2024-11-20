@@ -16,6 +16,57 @@
       "message": "I\u0027ll need a new +1 please",
       "revId": "6d62e78f6c441eab96b6452d5aa1c6a02e210f9a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "896f17b4_10f62bec",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/float-arith.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-20T11:38:31Z",
+      "side": 1,
+      "message": "Maybe you should save the value from the first run and use that as the expected value of subsequent runs?",
+      "range": {
+        "startLine": 18,
+        "startChar": 14,
+        "endLine": 18,
+        "endChar": 31
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2ded4833_42e3625d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "test/mjsunit/turboshaft/maglev-frontend/float-arith.js",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 20,
+                "endChar": 0
+              },
+              "replacement": "let expected \u003d math_float(4.21, 3.56);\nassertEquals(expected, math_float(4.21, 3.56));\nassertEquals(expected, math_float(4.21, 3.56));\n"
+            },
+            {
+              "path": "test/mjsunit/turboshaft/maglev-frontend/float-arith.js",
+              "range": {
+                "startLine": 21,
+                "startChar": 0,
+                "endLine": 22,
+                "endChar": 0
+              },
+              "replacement": "assertEquals(expected, math_float(4.21, 3.56));\n"
+            }
+          ]
+        }
+      ],
+      "revId": "6d62e78f6c441eab96b6452d5aa1c6a02e210f9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
