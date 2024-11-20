@@ -205,7 +205,7 @@ static constexpr i::wasm::ModuleWireBytes kNoWireBytes{nullptr, nullptr};
 
 i::wasm::ModuleWireBytes GetFirstArgumentAsBytes(
     const v8::FunctionCallbackInfo<v8::Value>& info, size_t max_length,
-    ErrorThrower* thrower, bool* is_shared) {
+    ErrorThrower* thrower) {
   const uint8_t* start = nullptr;
   size_t length = 0;
   v8::Local<v8::Value> source = info[0];
@@ -216,7 +216,6 @@ i::wasm::ModuleWireBytes GetFirstArgumentAsBytes(
 
     start = reinterpret_cast<const uint8_t*>(backing_store->Data());
     length = backing_store->ByteLength();
-    *is_shared = buffer->IsSharedArrayBuffer();
   } else if (source->IsTypedArray()) {
     // A TypedArray was passed.
     Local<TypedArray> array = Local<TypedArray>::Cast(source);
@@ -227,7 +226,6 @@ i::wasm::ModuleWireBytes GetFirstArgumentAsBytes(
     start = reinterpret_cast<const uint8_t*>(backing_store->Data()) +
             array->ByteOffset();
     length = array->ByteLength();
-    *is_shared = buffer->IsSharedArrayBuffer();
   } else {
     thrower->TypeError("Argument 0 must be a buffer source");
     return kNoWireBytes;
@@ -720,9 +718,8 @@ void WebAssemblyCompileImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
     return;
   }
 
-  bool is_shared = false;
-  auto bytes = GetFirstArgumentAsBytes(info, i::wasm::max_module_size(),
-                                       &thrower, &is_shared);
+  auto bytes =
+      GetFirstArgumentAsBytes(info, i::wasm::max_module_size(), &thrower);
   if (bytes == kNoWireBytes) {
     resolver->OnCompilationFailed(thrower.Reify());
     return;
@@ -736,10 +733,10 @@ void WebAssemblyCompileImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
     i_isolate->clear_exception();
     return;
   }
-  // Asynchronous compilation handles copying wire bytes if necessary.
+  // Asynchronous compilation handles copying wire bytes.
   i::wasm::GetWasmEngine()->AsyncCompile(
       i_isolate, enabled_features, std::move(compile_imports),
-      std::move(resolver), bytes, is_shared, js_api_scope.api_name());
+      std::move(resolver), bytes, js_api_scope.api_name());
 }
 
 void WasmStreamingCallbackForTesting(
@@ -750,12 +747,11 @@ void WasmStreamingCallbackForTesting(
   std::shared_ptr<v8::WasmStreaming> streaming =
       v8::WasmStreaming::Unpack(info.GetIsolate(), info.Data());
 
-  bool is_shared = false;
   // We don't check the buffer length up front, to allow d8 to test that the
   // streaming decoder implementation handles overly large inputs correctly.
   size_t unlimited = std::numeric_limits<size_t>::max();
   i::wasm::ModuleWireBytes bytes =
-      GetFirstArgumentAsBytes(info, unlimited, &thrower, &is_shared);
+      GetFirstArgumentAsBytes(info, unlimited, &thrower);
   if (bytes == kNoWireBytes) {
     streaming->Abort(Utils::ToLocal(thrower.Reify()));
     return;
@@ -850,9 +846,8 @@ void WebAssemblyValidateImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
   auto [isolate, i_isolate, thrower] = js_api_scope.isolates_and_thrower();
   v8::ReturnValue<v8::Value> return_value = info.GetReturnValue();
 
-  bool is_shared = false;
-  auto bytes = GetFirstArgumentAsBytes(info, i::wasm::max_module_size(),
-                                       &thrower, &is_shared);
+  auto bytes =
+      GetFirstArgumentAsBytes(info, i::wasm::max_module_size(), &thrower);
   if (bytes == kNoWireBytes) {
     js_api_scope.AssertException();
     // Propagate anything except wasm exceptions.
@@ -872,20 +867,14 @@ void WebAssemblyValidateImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
     return_value.Set(v8::False(isolate));
     return;
   }
+
+  // Make a copy of the wire bytes to avoid concurrent modification.
+  std::unique_ptr<uint8_t[]> copy(new uint8_t[bytes.length()]);
+  memcpy(copy.get(), bytes.start(), bytes.length());
+  i::wasm::ModuleWireBytes bytes_copy(copy.get(), copy.get() + bytes.length());
   bool validated = false;
-  if (is_shared) {
-    // Make a copy of the wire bytes to avoid concurrent modification.
-    std::unique_ptr<uint8_t[]> copy(new uint8_t[bytes.length()]);
-    memcpy(copy.get(), bytes.start(), bytes.length());
-    i::wasm::ModuleWireBytes bytes_copy(copy.get(),
-                                        copy.get() + bytes.length());
-    validated = i::wasm::GetWasmEngine()->SyncValidate(
-        i_isolate, enabled_features, std::move(compile_imports), bytes_copy);
-  } else {
-    // The wire bytes are not shared, OK to use them directly.
-    validated = i::wasm::GetWasmEngine()->SyncValidate(
-        i_isolate, enabled_features, std::move(compile_imports), bytes);
-  }
+  validated = i::wasm::GetWasmEngine()->SyncValidate(
+      i_isolate, enabled_features, std::move(compile_imports), bytes_copy);
 
   return_value.Set(validated);
 }
@@ -928,9 +917,8 @@ void WebAssemblyModuleImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
     return;
   }
 
-  bool is_shared = false;
-  auto bytes = GetFirstArgumentAsBytes(info, i::wasm::max_module_size(),
-                                       &thrower, &is_shared);
+  auto bytes =
+      GetFirstArgumentAsBytes(info, i::wasm::max_module_size(), &thrower);
 
   if (bytes == kNoWireBytes) return js_api_scope.AssertException();
 
@@ -942,25 +930,17 @@ void WebAssemblyModuleImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
     return;
   }
   i::MaybeHandle<i::WasmModuleObject> maybe_module_obj;
-  if (is_shared) {
-    // Make a copy of the wire bytes to avoid concurrent modification.
-    std::unique_ptr<uint8_t[]> copy(new uint8_t[bytes.length()]);
-    // Use relaxed reads (and writes, which is unnecessary here) to avoid TSan
-    // reports on concurrent modifications of the SAB.
-    base::Relaxed_Memcpy(reinterpret_cast<base::Atomic8*>(copy.get()),
-                         reinterpret_cast<const base::Atomic8*>(bytes.start()),
-                         bytes.length());
-    i::wasm::ModuleWireBytes bytes_copy(copy.get(),
-                                        copy.get() + bytes.length());
-    maybe_module_obj = i::wasm::GetWasmEngine()->SyncCompile(
-        i_isolate, enabled_features, std::move(compile_imports), &thrower,
-        bytes_copy);
-  } else {
-    // The wire bytes are not shared, OK to use them directly.
-    maybe_module_obj = i::wasm::GetWasmEngine()->SyncCompile(
-        i_isolate, enabled_features, std::move(compile_imports), &thrower,
-        bytes);
-  }
+  // Make a copy of the wire bytes to avoid concurrent modification.
+  std::unique_ptr<uint8_t[]> copy(new uint8_t[bytes.length()]);
+  // Use relaxed reads (and writes, which is unnecessary here) to avoid TSan
+  // reports on concurrent modifications of the SAB.
+  base::Relaxed_Memcpy(reinterpret_cast<base::Atomic8*>(copy.get()),
+                       reinterpret_cast<const base::Atomic8*>(bytes.start()),
+                       bytes.length());
+  i::wasm::ModuleWireBytes bytes_copy(copy.get(), copy.get() + bytes.length());
+  maybe_module_obj = i::wasm::GetWasmEngine()->SyncCompile(
+      i_isolate, enabled_features, std::move(compile_imports), &thrower,
+      bytes_copy);
 
   i::Handle<i::WasmModuleObject> module_obj;
   if (!maybe_module_obj.ToHandle(&module_obj)) return;
@@ -1231,9 +1211,8 @@ void WebAssemblyInstantiateImpl(
     return;
   }
 
-  bool is_shared = false;
-  auto bytes = GetFirstArgumentAsBytes(info, i::wasm::max_module_size(),
-                                       &thrower, &is_shared);
+  auto bytes =
+      GetFirstArgumentAsBytes(info, i::wasm::max_module_size(), &thrower);
   if (bytes == kNoWireBytes) {
     resolver->OnInstantiationFailed(thrower.Reify());
     return;
@@ -1269,11 +1248,10 @@ void WebAssemblyInstantiateImpl(
     return;
   }
 
-  // Asynchronous compilation handles copying wire bytes if necessary.
-  i::wasm::GetWasmEngine()->AsyncCompile(i_isolate, enabled_features,
-                                         std::move(compile_imports),
-                                         std::move(compilation_resolver), bytes,
-                                         is_shared, js_api_scope.api_name());
+  // Asynchronous compilation handles copying wire bytes.
+  i::wasm::GetWasmEngine()->AsyncCompile(
+      i_isolate, enabled_features, std::move(compile_imports),
+      std::move(compilation_resolver), bytes, js_api_scope.api_name());
 }
 
 namespace {
