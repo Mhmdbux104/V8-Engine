@@ -16,6 +16,24 @@
       "message": "Just using this order (even though table64 is going to ship soon and shared-everything is a very early experiment) because we have the same order e.g. for memories as well.\n\nI\u0027m still not sold on these huge unnamed argument lists but that would be a larger refactoring.",
       "revId": "5aea1ff9e8a9469f82a5c6b6389d66d562016d00",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10b527fc_7a5ef0cb",
+        "filename": "test/mjsunit/wasm/table64-import.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1411293
+      },
+      "writtenOn": "2024-11-20T11:12:34Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6a1ebf3b_4355a140",
+      "revId": "5aea1ff9e8a9469f82a5c6b6389d66d562016d00",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
