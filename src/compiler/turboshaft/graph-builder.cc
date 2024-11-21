@@ -2230,6 +2230,12 @@ OpIndex GraphBuilder::Process(
       __ TransitionElementsKind(Map(node->InputAt(0)),
                                 ElementsTransitionOf(node->op()));
       return OpIndex::Invalid();
+    case IrOpcode::kTransitionElementsKindOrCheckMap:
+      DCHECK(dominating_frame_state.valid());
+      __ TransitionElementsKindOrCheckMap(
+          Map(node->InputAt(0)), Map(node->InputAt(1)), dominating_frame_state,
+          ElementsTransitionWithMultipleSourcesOf(node->op()));
+      return OpIndex::Invalid();
 
     case IrOpcode::kAssertType: {
       compiler::Type type = OpParameter<compiler::Type>(node->op());
