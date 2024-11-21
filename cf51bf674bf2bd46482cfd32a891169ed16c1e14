@@ -140,6 +140,24 @@
       "parentUuid": "a49e37f7_47f4a105",
       "revId": "cf51bf674bf2bd46482cfd32a891169ed16c1e14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f0a780b_93355cdc",
+        "filename": "src/base/vector.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-21T16:49:14Z",
+      "side": 1,
+      "message": "I don\u0027t think this is worth more people\u0027s time :) \n\nLet\u0027s stick with `OwnedCopyOf` then, but remove the duplication in `NewByCopying`. Since `NewByCopying` has the least appealing name, it should be the low-level implementation IMO, so it should receive `T*, size_t` arguments and the free-floating `OwnedCopyOf` functions should just call it (or call the other implementation of `OwnedCopyOf` as it already does). Is that a good compromise?",
+      "parentUuid": "4dd174d1_0134061f",
+      "revId": "cf51bf674bf2bd46482cfd32a891169ed16c1e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
