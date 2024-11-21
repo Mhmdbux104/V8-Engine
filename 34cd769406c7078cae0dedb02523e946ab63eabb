@@ -16,6 +16,148 @@
       "message": "+igor for baseline/ and interpreter/",
       "revId": "34cd769406c7078cae0dedb02523e946ab63eabb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f3496e8_1cd289dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-21T17:00:34Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "34cd769406c7078cae0dedb02523e946ab63eabb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b74e09d0_7c5fe23c",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2289,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-21T17:00:34Z",
+      "side": 1,
+      "message": "Just `DCHECK(!AreAliased(maybe_target_code, expected_param_count, scratch));`",
+      "revId": "34cd769406c7078cae0dedb02523e946ab63eabb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59076db1_40a1ea24",
+        "filename": "src/builtins/arm64/builtins-arm64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2337,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-21T17:00:34Z",
+      "side": 1,
+      "message": "How about `Register entry_address \u003d maybe_target_code;` and using it below?",
+      "revId": "34cd769406c7078cae0dedb02523e946ab63eabb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc39fc56_b13e8920",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3009,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-21T17:00:34Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "34cd769406c7078cae0dedb02523e946ab63eabb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d482539_4c938e51",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 3057,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-21T17:00:34Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "34cd769406c7078cae0dedb02523e946ab63eabb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "845d663b_097b5508",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7674,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-21T17:00:34Z",
+      "side": 1,
+      "message": "With just two instructions:\n```\n  leaq(scratch, Operand(rsp, this const));\n  cmpq(scratch, rbp);\n```",
+      "revId": "34cd769406c7078cae0dedb02523e946ab63eabb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78050d86_1c7ea8e8",
+        "filename": "src/compiler/backend/x64/code-generator-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 7676,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-21T17:00:34Z",
+      "side": 1,
+      "message": "Could you please define a variable for this and use it below too to make this code a bit nicer.",
+      "range": {
+        "startLine": 7676,
+        "startChar": 18,
+        "endLine": 7676,
+        "endChar": 78
+      },
+      "revId": "34cd769406c7078cae0dedb02523e946ab63eabb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ff0acd6_47659d72",
+        "filename": "src/maglev/x64/maglev-assembler-x64.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 479,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-21T17:00:34Z",
+      "side": 1,
+      "message": "Ditto: leaq+cmpq.",
+      "revId": "34cd769406c7078cae0dedb02523e946ab63eabb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
