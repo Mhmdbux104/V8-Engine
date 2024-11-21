@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "33387e8d_46fd2897",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-21T13:07:23Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "3e2cf3371be79a46f0efa0990185ed06aafab529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "d77645f1_21f63792",
         "filename": "tools/clusterfuzz/foozzie/v8_mock_archs.js",
         "patchSetId": 7
@@ -72,6 +89,30 @@
           ]
         }
       ],
+      "revId": "3e2cf3371be79a46f0efa0990185ed06aafab529",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "090cac1f_e135adae",
+        "filename": "tools/clusterfuzz/foozzie/v8_mock_archs.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-21T13:07:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c81c8dad_acb934eb",
+      "range": {
+        "startLine": 21,
+        "startChar": 53,
+        "endLine": 21,
+        "endChar": 62
+      },
       "revId": "3e2cf3371be79a46f0efa0990185ed06aafab529",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
