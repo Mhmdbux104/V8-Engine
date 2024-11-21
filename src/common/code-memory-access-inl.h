@@ -37,7 +37,7 @@ RwxMemoryWriteScope::~RwxMemoryWriteScope() {
 
 WritableJitAllocation::~WritableJitAllocation() {
 #ifdef DEBUG
-  if (enforce_write_api_ && page_ref_.has_value()) {
+  if (page_ref_.has_value()) {
     // We disabled RWX write access for debugging. But we'll need it in the
     // destructor again to release the jit page reference.
     write_scope_.emplace("~WritableJitAllocation");
@@ -47,7 +47,7 @@ WritableJitAllocation::~WritableJitAllocation() {
 
 WritableJitAllocation::WritableJitAllocation(
     Address addr, size_t size, ThreadIsolation::JitAllocationType type,
-    JitAllocationSource source, bool enforce_write_api)
+    JitAllocationSource source)
     : address_(addr),
       // The order of these is important. We need to create the write scope
       // before we lookup the Jit page, since the latter will take a mutex in
@@ -56,36 +56,29 @@ WritableJitAllocation::WritableJitAllocation(
       page_ref_(ThreadIsolation::LookupJitPage(addr, size)),
       allocation_(source == JitAllocationSource::kRegister
                       ? page_ref_->RegisterAllocation(addr, size, type)
-                      : page_ref_->LookupAllocation(addr, size, type)),
-      enforce_write_api_(enforce_write_api) {
+                      : page_ref_->LookupAllocation(addr, size, type)) {
 #ifdef DEBUG
-  if (enforce_write_api_) {
-    // Reset the write scope for debugging. We'll create fine-grained scopes in
-    // all Write functions of this class instead.
-    write_scope_.reset();
-  }
+  // Reset the write scope for debugging. We'll create fine-grained scopes in
+  // all Write functions of this class instead.
+  write_scope_.reset();
 #endif
 }
 
 WritableJitAllocation::WritableJitAllocation(
-    Address addr, size_t size, ThreadIsolation::JitAllocationType type,
-    bool enforce_write_api)
-    : address_(addr),
-      allocation_(size, type),
-      enforce_write_api_(enforce_write_api) {}
+    Address addr, size_t size, ThreadIsolation::JitAllocationType type)
+    : address_(addr), allocation_(size, type) {}
 
 // static
 WritableJitAllocation WritableJitAllocation::ForNonExecutableMemory(
     Address addr, size_t size, ThreadIsolation::JitAllocationType type) {
-  return WritableJitAllocation(addr, size, type, false);
+  return WritableJitAllocation(addr, size, type);
 }
 
+// static
 std::optional<RwxMemoryWriteScope>
-WritableJitAllocation::WriteScopeForApiEnforcement() const {
+WritableJitAllocation::WriteScopeForApiEnforcement() {
 #ifdef DEBUG
-  if (enforce_write_api_) {
-    return std::optional<RwxMemoryWriteScope>("WriteScopeForApiEnforcement");
-  }
+  return std::optional<RwxMemoryWriteScope>("WriteScopeForApiEnforcement");
 #endif
   return {};
 }
@@ -97,11 +90,10 @@ WritableJumpTablePair::WritableJumpTablePair(Address jump_table_address,
                                              Address far_jump_table_address,
                                              size_t far_jump_table_size)
     : writable_jump_table_(jump_table_address, jump_table_size,
-                           ThreadIsolation::JitAllocationType::kWasmJumpTable,
-                           true),
+                           ThreadIsolation::JitAllocationType::kWasmJumpTable),
       writable_far_jump_table_(
           far_jump_table_address, far_jump_table_size,
-          ThreadIsolation::JitAllocationType::kWasmFarJumpTable, true),
+          ThreadIsolation::JitAllocationType::kWasmFarJumpTable),
       write_scope_("WritableJumpTablePair"),
       // Always split the pages since we are not guaranteed that the jump table
       // and far jump table are on the same JitPage.
@@ -257,17 +249,25 @@ void WritableJitAllocation::ClearBytes(size_t offset, size_t len) {
   memset(reinterpret_cast<void*>(address_ + offset), 0, len);
 }
 
-WritableJitPage::~WritableJitPage() = default;
+WritableJitPage::~WritableJitPage() {
+#ifdef DEBUG
+  write_scope_.SetWritable();
+#endif
+}
 
 WritableJitPage::WritableJitPage(Address addr, size_t size)
     : write_scope_("WritableJitPage"),
-      page_ref_(ThreadIsolation::LookupJitPage(addr, size)) {}
+      page_ref_(ThreadIsolation::LookupJitPage(addr, size)) {
+#ifdef DEBUG
+  write_scope_.SetExecutable();
+#endif
+}
 
 WritableJitAllocation WritableJitPage::LookupAllocationContaining(
     Address addr) {
   auto pair = page_ref_.AllocationContaining(addr);
   return WritableJitAllocation(pair.first, pair.second.Size(),
-                               pair.second.Type(), false);
+                               pair.second.Type());
 }
 
 V8_INLINE WritableFreeSpace WritableJitPage::FreeRange(Address addr,
@@ -291,6 +291,7 @@ V8_INLINE WritableFreeSpace::WritableFreeSpace(base::Address addr, size_t size,
 template <typename T, size_t offset>
 void WritableFreeSpace::WriteHeaderSlot(Tagged<T> value,
                                         RelaxedStoreTag) const {
+  auto write_scope = WritableJitAllocation::WriteScopeForApiEnforcement();
   Tagged<HeapObject> object = HeapObject::FromAddress(address_);
   // TODO(v8:13355): add validation before the write.
   if constexpr (offset == HeapObject::kMapOffset) {
