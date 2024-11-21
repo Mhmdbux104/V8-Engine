@@ -52,6 +52,24 @@
       "parentUuid": "efec1af6_25d143cc",
       "revId": "ffb363154204825302ef20218d9998e76c7b07c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fff1aa49_adbec008",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-21T16:37:35Z",
+      "side": 1,
+      "message": "Thanks for getting the numbers! So for the deopt fuzzer at least it does not seem to make a big difference.\nI am still not fully convinced, we explicitly add canonical types from multiple tests already. If you want to use production code, the cheapest would probably be to *validate* a module, and then `CHECK` that it indeed registered new canonical types. That\u0027s both fast and robust, and does not allocate on the heap (AFAIK), so shouldn\u0027t affect any later code.",
+      "parentUuid": "31b7b33e_c6bf0c2a",
+      "revId": "ffb363154204825302ef20218d9998e76c7b07c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
