@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e22c2ed8_e2527ccf",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2837,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-11-21T14:40:02Z",
+      "side": 1,
+      "message": "Doesn\u0027t this implication mean that if `cet_compatible` is enabled, then `sparkplug` gets disabled? Is this really what you want? Does the code in `variants.py` not say the opposite?",
+      "range": {
+        "startLine": 2837,
+        "startChar": 0,
+        "endLine": 2837,
+        "endChar": 22
+      },
+      "revId": "ba56b4efbd07dcc1a9db1aa8df21b54635ad8b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
