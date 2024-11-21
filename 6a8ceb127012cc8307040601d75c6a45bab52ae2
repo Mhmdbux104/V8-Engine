@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5690f856_37f32f51",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 9033,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T16:22:06Z",
+      "side": 1,
+      "message": "Sounds good!",
+      "parentUuid": "7051e32c_765691ad",
+      "range": {
+        "startLine": 9033,
+        "startChar": 2,
+        "endLine": 9033,
+        "endChar": 6
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c6abbdf8_10b5adf4",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "057594f0_98e3cf11",
+        "filename": "src/base/vector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T16:22:06Z",
+      "side": 1,
+      "message": "Fair! This was probably just copy-paste from `VectorOf`",
+      "parentUuid": "c6abbdf8_10b5adf4",
+      "range": {
+        "startLine": 404,
+        "startChar": 33,
+        "endLine": 404,
+        "endChar": 35
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "57c5a6a5_5edece9b",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-11-21T14:39:18Z",
       "side": 1,
       "message": "same here: please spell out the crucial types.",
+      "range": {
+        "startLine": 720,
+        "startChar": 2,
+        "endLine": 720,
+        "endChar": 6
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d00e0c1_48a79c76",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T16:22:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "57c5a6a5_5edece9b",
       "range": {
         "startLine": 720,
         "startChar": 2,
@@ -112,6 +184,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "df5027d2_cd5f85e4",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T16:22:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9f2138e2_5f6d63dd",
+      "range": {
+        "startLine": 1179,
+        "startChar": 2,
+        "endLine": 1179,
+        "endChar": 6
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7fc6fe8f_90093506",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 11
@@ -123,6 +219,30 @@
       "writtenOn": "2024-11-21T14:39:18Z",
       "side": 1,
       "message": "I\u0027m not a fan of this existing use of `auto` either.",
+      "range": {
+        "startLine": 725,
+        "startChar": 2,
+        "endLine": 725,
+        "endChar": 6
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0621e2b5_3bcf94e6",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T16:22:06Z",
+      "side": 1,
+      "message": "Changed these now to be explicit",
+      "parentUuid": "7fc6fe8f_90093506",
       "range": {
         "startLine": 725,
         "startChar": 2,
@@ -146,6 +266,30 @@
       "writtenOn": "2024-11-21T14:39:18Z",
       "side": 1,
       "message": "Please spell out the type.",
+      "range": {
+        "startLine": 757,
+        "startChar": 2,
+        "endLine": 757,
+        "endChar": 6
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62daf5f5_64c7c744",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T16:22:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa4b3a17_8848ae97",
       "range": {
         "startLine": 757,
         "startChar": 2,
@@ -202,6 +346,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf2aa2ce_f1492bc3",
+        "filename": "test/cctest/wasm/test-wasm-metrics.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T16:22:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3fbdba5_0143a91d",
+      "range": {
+        "startLine": 289,
+        "startChar": 2,
+        "endLine": 289,
+        "endChar": 6
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27453ca7_47f5e9b0",
@@ -215,6 +383,30 @@
       "writtenOn": "2024-11-21T14:39:18Z",
       "side": 1,
       "message": "Please spell out the type.",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 6
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c33d4ac_d5e394bb",
+        "filename": "test/fuzzer/wasm-async.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T16:22:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "27453ca7_47f5e9b0",
       "range": {
         "startLine": 78,
         "startChar": 2,
@@ -248,6 +440,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "646a183b_a4ef5ba8",
+        "filename": "test/unittests/objects/value-serializer-unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3280,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T16:22:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6f4cdece_7dde46a0",
+      "range": {
+        "startLine": 3280,
+        "startChar": 4,
+        "endLine": 3280,
+        "endChar": 8
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4b5758a_8e05b209",
@@ -271,6 +487,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecc82788_43474a13",
+        "filename": "test/unittests/wasm/memory-protection-unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T16:22:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b4b5758a_8e05b209",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 8
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d73c9dab_5aa9181b",
@@ -284,6 +524,30 @@
       "writtenOn": "2024-11-21T14:39:18Z",
       "side": 1,
       "message": "Please spell out the type.",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 8
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8e31d23_cc969f6a",
+        "filename": "test/unittests/wasm/wasm-usecounters.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T16:22:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d73c9dab_5aa9181b",
       "range": {
         "startLine": 40,
         "startChar": 4,

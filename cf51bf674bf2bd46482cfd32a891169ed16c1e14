@@ -68,6 +68,24 @@
       "parentUuid": "512bd3bb_e3c1a617",
       "revId": "cf51bf674bf2bd46482cfd32a891169ed16c1e14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079af5e4_98840d51",
+        "filename": "src/base/vector.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T16:22:06Z",
+      "side": 1,
+      "message": "Well the thing is that `::Of` also makes a copy, but isn\u0027t really explicit about it. I think a better name would be `OwnedVector\u003cT\u003e::NewByCopying(...)`. The reason I made a helper function is so that the compiler can infer `T` itself without us having to spell it out (and I guess that\u0027s also the reason why `base::VectorOf` exists). I\u0027ve migrated most other users to the new function now and renamed `::Of` to `NewByCopying`. This function can still be useful as it can for example also be used to convert from uint8_t to uint16_t (see log-unittest.cc) or stuff like that. Let me know what you think.",
+      "parentUuid": "57bc52f7_7402d33e",
+      "revId": "cf51bf674bf2bd46482cfd32a891169ed16c1e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
