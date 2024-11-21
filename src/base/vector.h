@@ -306,7 +306,7 @@ class OwnedVector {
   template <typename U, typename Iterator = typename std::common_type<
                             decltype(std::begin(std::declval<const U&>())),
                             decltype(std::end(std::declval<const U&>()))>::type>
-  static OwnedVector<T> Of(const U& collection) {
+  static OwnedVector<T> NewByCopying(const U& collection) {
     Iterator begin = std::begin(collection);
     Iterator end = std::end(collection);
     using non_const_t = typename std::remove_const<T>::type;
@@ -385,6 +385,26 @@ inline constexpr auto VectorOf(Container&& c)
 template <typename T>
 inline constexpr Vector<const T> VectorOf(std::initializer_list<T> list) {
   return VectorOf(list.begin(), list.size());
+}
+
+// Construct an OwnedVector from a start pointer and a size.
+// The data will be copied.
+template <typename T>
+inline OwnedVector<typename std::remove_const<T>::type> OwnedCopyOf(
+    T* start, size_t size) {
+  using non_const_t = typename std::remove_const<T>::type;
+  auto vec = OwnedVector<non_const_t>::NewForOverwrite(size);
+  std::copy(start, start + size, vec.begin());
+  return vec;
+}
+
+// Construct an OwnedVector from anything compatible with std::data and
+// std::size (e.g. an array, or a container providing a {data()} and {size()}
+// accessor). The data will be copied.
+template <typename Container>
+inline auto OwnedCopyOf(const Container& c)
+    -> decltype(OwnedCopyOf(std::data(c), std::size(c))) {
+  return OwnedCopyOf(std::data(c), std::size(c));
 }
 
 template <typename T, size_t kSize>
