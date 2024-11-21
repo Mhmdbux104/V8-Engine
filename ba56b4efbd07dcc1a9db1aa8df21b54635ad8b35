@@ -46,6 +46,30 @@
       },
       "revId": "ba56b4efbd07dcc1a9db1aa8df21b54635ad8b35",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49d8e341_8c52ca43",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2837,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-11-21T16:28:00Z",
+      "side": 1,
+      "message": "yes, I wanted to disable sparkplug when cet_compatible is enabled because it\u0027s not supported yet (was waiting for leap-tiering). The code `variants.py` was for conflicting errors. Some tests require to force sparkplug, but those flags conflict with this implication and causing confliction errors. So, I wanted to ignore all those tests forcing sparkplug.",
+      "parentUuid": "ba22fd18_69cd9bf3",
+      "range": {
+        "startLine": 2837,
+        "startChar": 0,
+        "endLine": 2837,
+        "endChar": 22
+      },
+      "revId": "ba56b4efbd07dcc1a9db1aa8df21b54635ad8b35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
