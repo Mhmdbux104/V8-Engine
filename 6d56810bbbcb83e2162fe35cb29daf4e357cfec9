@@ -22,6 +22,30 @@
       },
       "revId": "6d56810bbbcb83e2162fe35cb29daf4e357cfec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c93b178_08c5349e",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-11-21T18:18:45Z",
+      "side": 0,
+      "message": "Isn\u0027t that a restriction we already have? Full GC uses the same code path for updating pointers on the stack after evacuation as well. This is why GcSafeCode [0] exists. But then I don\u0027t know why this Cast hasn\u0027t triggered a DCHECK already there.\n\n0: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/code.h;l\u003d499;drc\u003d708f6fa5ffb64832bcbcd6fd69b3013524fbe58d",
+      "parentUuid": "1dd93e73_de8c7e8a",
+      "range": {
+        "startLine": 285,
+        "startChar": 24,
+        "endLine": 285,
+        "endChar": 28
+      },
+      "revId": "6d56810bbbcb83e2162fe35cb29daf4e357cfec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
