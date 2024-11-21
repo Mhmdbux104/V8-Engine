@@ -122,6 +122,24 @@
       "parentUuid": "28d0bce1_91ec6e20",
       "revId": "cf51bf674bf2bd46482cfd32a891169ed16c1e14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dd174d1_0134061f",
+        "filename": "src/base/vector.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T16:41:33Z",
+      "side": 1,
+      "message": "I\u0027m not sure that the `owned` part always makes it clear to me that a copy is being made. What about code like\n```\nauto buf \u003d base::OwnedVectorOf(buffer, len);\n```\nI think this could also (at least initially) be interpreted as the vector taking ownership of the given buffer. With `base::OwnedCopyOf(buffer, len);` it\u0027s pretty obvious on the other hand.\n\nI don\u0027t feel strongly about this though, we can also go with `base::OwnedVectorOf()` and `base::OwnedVector::Of`, or we could get some more opinions about what other users of base data structures would prefer.",
+      "parentUuid": "a49e37f7_47f4a105",
+      "revId": "cf51bf674bf2bd46482cfd32a891169ed16c1e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
