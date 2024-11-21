@@ -1,0 +1,297 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2eedaca6_b6b9eb12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-21T14:39:18Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7051e32c_765691ad",
+        "filename": "src/api/api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 9033,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-21T14:39:18Z",
+      "side": 1,
+      "message": "nit: I strongly prefer spelling out types. The whole point of this CL is that this type changes to being owning, so we shouldn\u0027t hide that fact behind `auto`.",
+      "range": {
+        "startLine": 9033,
+        "startChar": 2,
+        "endLine": 9033,
+        "endChar": 6
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6abbdf8_10b5adf4",
+        "filename": "src/base/vector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-21T14:39:18Z",
+      "side": 1,
+      "message": "Why is this an rvalue reference? We\u0027re making a copy anyway, so I\u0027d think `const Container\u0026` is more appropriate?",
+      "range": {
+        "startLine": 404,
+        "startChar": 33,
+        "endLine": 404,
+        "endChar": 35
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57c5a6a5_5edece9b",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 720,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-21T14:39:18Z",
+      "side": 1,
+      "message": "same here: please spell out the crucial types.",
+      "range": {
+        "startLine": 720,
+        "startChar": 2,
+        "endLine": 720,
+        "endChar": 6
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f2138e2_5f6d63dd",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1179,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-21T14:39:18Z",
+      "side": 1,
+      "message": "same, again below",
+      "range": {
+        "startLine": 1179,
+        "startChar": 2,
+        "endLine": 1179,
+        "endChar": 6
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fc6fe8f_90093506",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 725,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-21T14:39:18Z",
+      "side": 1,
+      "message": "I\u0027m not a fan of this existing use of `auto` either.",
+      "range": {
+        "startLine": 725,
+        "startChar": 2,
+        "endLine": 725,
+        "endChar": 6
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa4b3a17_8848ae97",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 757,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-21T14:39:18Z",
+      "side": 1,
+      "message": "Please spell out the type.",
+      "range": {
+        "startLine": 757,
+        "startChar": 2,
+        "endLine": 757,
+        "endChar": 6
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "413c86c7_220ba9c3",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-21T14:39:18Z",
+      "side": 1,
+      "message": "Making a copy here is a bit unfortunate. Let\u0027s hope it isn\u0027t performance-relevant in practice; probably most uses of `validate()` are for feature detection using tiny modules, not for \"real\"/large modules.",
+      "range": {
+        "startLine": 853,
+        "startChar": 6,
+        "endLine": 853,
+        "endChar": 29
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3fbdba5_0143a91d",
+        "filename": "test/cctest/wasm/test-wasm-metrics.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-21T14:39:18Z",
+      "side": 1,
+      "message": "Please spell out the type.",
+      "range": {
+        "startLine": 289,
+        "startChar": 2,
+        "endLine": 289,
+        "endChar": 6
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27453ca7_47f5e9b0",
+        "filename": "test/fuzzer/wasm-async.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-21T14:39:18Z",
+      "side": 1,
+      "message": "Please spell out the type.",
+      "range": {
+        "startLine": 78,
+        "startChar": 2,
+        "endLine": 78,
+        "endChar": 6
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f4cdece_7dde46a0",
+        "filename": "test/unittests/objects/value-serializer-unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 3280,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-21T14:39:18Z",
+      "side": 1,
+      "message": "Please spell out the type.",
+      "range": {
+        "startLine": 3280,
+        "startChar": 4,
+        "endLine": 3280,
+        "endChar": 8
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4b5758a_8e05b209",
+        "filename": "test/unittests/wasm/memory-protection-unittest.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-21T14:39:18Z",
+      "side": 1,
+      "message": "Please spell out the type.",
+      "range": {
+        "startLine": 84,
+        "startChar": 4,
+        "endLine": 84,
+        "endChar": 8
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d73c9dab_5aa9181b",
+        "filename": "test/unittests/wasm/wasm-usecounters.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-21T14:39:18Z",
+      "side": 1,
+      "message": "Please spell out the type.",
+      "range": {
+        "startLine": 40,
+        "startChar": 4,
+        "endLine": 40,
+        "endChar": 8
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -50,6 +50,24 @@
       "message": "Not particularly attached to this name, but it seemed nice to me to make it clear that data is being copied here. If you like this, I can also change the existing users of `OwnedVector\u003cT\u003e::Of(...)` to use `OwnedCopyOf` instead (and delete ::Of)",
       "revId": "cf51bf674bf2bd46482cfd32a891169ed16c1e14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57bc52f7_7402d33e",
+        "filename": "src/base/vector.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-21T14:39:18Z",
+      "side": 1,
+      "message": "No strong opinion. What you have seems fine. Making this another static function in the `OwnedVector` class (perhaps just an overload of `::Of`, or with name `::CopyOf`) would also be fine.",
+      "parentUuid": "512bd3bb_e3c1a617",
+      "revId": "cf51bf674bf2bd46482cfd32a891169ed16c1e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
