@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "11e7b1e8_1aa9415e",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-21T23:09:03Z",
+      "side": 1,
+      "message": "Done. I had to NOLINT it though.",
+      "parentUuid": "d74609f8_4e800b15",
+      "revId": "e06c0bd193a0fc8edde57b6d347bbeaa832a255d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abf1b6b2_f543bdfa",
@@ -82,6 +100,24 @@
       "writtenOn": "2024-11-21T18:13:15Z",
       "side": 1,
       "message": "It might be easer to land the whole machinery first and then enable it in a follow-up CL.",
+      "revId": "e06c0bd193a0fc8edde57b6d347bbeaa832a255d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a524f9bf_3d392909",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-21T23:09:03Z",
+      "side": 1,
+      "message": "Good idea, I\u0027ll default to off for now and added a `v8_enable_concurrent_mksnapshot` GN arg (also defaulted to `false`).",
+      "parentUuid": "abf1b6b2_f543bdfa",
       "revId": "e06c0bd193a0fc8edde57b6d347bbeaa832a255d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
