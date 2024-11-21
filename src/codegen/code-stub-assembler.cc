@@ -6563,6 +6563,12 @@ TNode<Smi> CodeStubAssembler::TryFloat32ToSmi(TNode<Float32T> value,
   }
 }
 
+TNode<BoolT> CodeStubAssembler::Float64FitsInt64(TNode<Float64T> number) {
+  TNode<Int64T> value_int64 = ChangeFloat64ToInt64(number);
+  TNode<Float64T> value_float64 = ChangeInt64ToFloat64(value_int64);
+  return Float64Equal(number, value_float64);
+}
+
 TNode<Smi> CodeStubAssembler::TryFloat64ToSmi(TNode<Float64T> value,
                                               Label* not_smi) {
   TNode<Int32T> value32 = RoundFloat64ToInt32(value);

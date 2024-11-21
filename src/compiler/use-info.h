@@ -292,6 +292,10 @@ class UseInfo {
                    Truncation::Any(identify_zeros), TypeCheckKind::kNumber,
                    feedback);
   }
+  static UseInfo CheckedNumberAsWord64(const FeedbackSource& feedback) {
+    return UseInfo(MachineRepresentation::kWord64, Truncation::Word64(),
+                   TypeCheckKind::kNumber, feedback);
+  }
   static UseInfo CheckedNumberAsWord32(const FeedbackSource& feedback) {
     return UseInfo(MachineRepresentation::kWord32, Truncation::Word32(),
                    TypeCheckKind::kNumber, feedback);
