@@ -2534,9 +2534,9 @@ void TranslatedState::InitializeJSObjectAt(
     // should be fully initialized by now).
     int offset = i * kTaggedSize;
     uint8_t marker = object_storage->ReadField<uint8_t>(offset);
-#ifdef V8_ENABLE_SANDBOX
-#ifdef V8_ENABLE_LEAPTIERING
-    if (InstanceTypeChecker::IsJSFunction(map->instance_type()) &&
+    InstanceType instance_type = map->instance_type();
+    if (V8_ENABLE_LEAPTIERING_BOOL &&
+        InstanceTypeChecker::IsJSFunction(instance_type) &&
         offset == JSFunction::kDispatchHandleOffset) {
       // The JSDispatchHandle will be materialized as a number, but we need
       // the raw value here. TODO(saelo): can we implement "proper" support
@@ -2546,22 +2546,8 @@ void TranslatedState::InitializeJSObjectAt(
       JSDispatchHandle handle = Object::NumberValue(Cast<Number>(*field_value));
       object_storage->WriteField<JSDispatchHandle>(
           JSFunction::kDispatchHandleOffset, handle);
-#else
-    if (InstanceTypeChecker::IsJSFunction(map->instance_type()) &&
-        offset == JSFunction::kCodeOffset) {
-      // We're materializing a JSFunction's reference to a Code object. This is
-      // an indirect pointer, so need special handling. TODO(saelo) generalize
-      // this, for example by introducing a new kStoreIndirectPointer marker
-      // value.
-      DirectHandle<HeapObject> field_value = slot->storage();
-      CHECK(IsCode(*field_value));
-      Tagged<Code> value = Cast<Code>(*field_value);
-      object_storage->RawIndirectPointerField(offset, kCodeIndirectPointerTag)
-          .Relaxed_Store(value);
-      INDIRECT_POINTER_WRITE_BARRIER(*object_storage, offset,
-                                     kCodeIndirectPointerTag, value);
-#endif  // V8_ENABLE_LEAPTIERING
-    } else if (InstanceTypeChecker::IsJSRegExp(map->instance_type()) &&
+    } else if (V8_ENABLE_SANDBOX_BOOL &&
+               InstanceTypeChecker::IsJSRegExp(instance_type) &&
                offset == JSRegExp::kDataOffset) {
       DirectHandle<HeapObject> field_value = slot->storage();
       // If the value comes from the DeoptimizationLiteralArray, it is a
@@ -2580,9 +2566,6 @@ void TranslatedState::InitializeJSObjectAt(
       INDIRECT_POINTER_WRITE_BARRIER(*object_storage, offset,
                                      kRegExpDataIndirectPointerTag, value);
     } else if (marker == kStoreHeapObject) {
-#else
-    if (marker == kStoreHeapObject) {
-#endif  // V8_ENABLE_SANDBOX
       DirectHandle<HeapObject> field_value = slot->storage();
       WRITE_FIELD(*object_storage, offset, *field_value);
       WRITE_BARRIER(*object_storage, offset, *field_value);

@@ -1283,6 +1283,12 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return builtin_dispatch_handle(
         JSBuiltinDispatchHandleRoot::to_idx(builtin));
   }
+
+  JSDispatchTable::Space* GetJSDispatchTableSpaceFor(Address owning_slot) {
+    DCHECK(!ReadOnlyHeap::Contains(owning_slot));
+    return heap()->js_dispatch_table_space();
+  }
+
 #endif
   V8_INLINE Address* builtin_table() { return isolate_data_.builtin_table(); }
   V8_INLINE Address* builtin_tier0_table() {

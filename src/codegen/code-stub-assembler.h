@@ -987,8 +987,6 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<RawPtrT> LoadCodeEntryFromIndirectPointerHandle(
       TNode<IndirectPointerHandleT> handle, CodeEntrypointTag tag);
 
-  TNode<UintPtrT> ComputeJSDispatchTableEntryOffset(
-      TNode<JSDispatchHandleT> handle);
 #endif
 
   TNode<JSDispatchHandleT> InvalidDispatchHandleConstant();
@@ -4108,6 +4106,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // Load the parameter count of a JSDispatchTable entry.
   TNode<Uint16T> LoadParameterCountFromJSDispatchTable(
       TNode<JSDispatchHandleT> dispatch_handle);
+
+  TNode<UintPtrT> ComputeJSDispatchTableEntryOffset(
+      TNode<JSDispatchHandleT> handle);
 #endif
 
   // Indicate that this code must support a dynamic parameter count.
