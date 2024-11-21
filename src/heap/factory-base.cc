@@ -1007,6 +1007,9 @@ Handle<String> FactoryBase<Impl>::NumberToString(DirectHandle<Object> number,
   if (IsSmi(*number)) return SmiToString(Cast<Smi>(*number), mode);
 
   double double_value = Cast<HeapNumber>(number)->value();
+  if (double_value > 30) {
+    mode = NumberCacheMode::kIgnore;
+  }
   // Try to canonicalize doubles.
   int smi_value;
   if (DoubleToSmiInteger(double_value, &smi_value)) {

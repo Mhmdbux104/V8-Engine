@@ -60,8 +60,9 @@ RUNTIME_FUNCTION(Runtime_StringParseFloat) {
 RUNTIME_FUNCTION(Runtime_NumberToStringSlow) {
   HandleScope scope(isolate);
   DCHECK_EQ(1, args.length());
-  return *isolate->factory()->NumberToString(args.at(0),
-                                             NumberCacheMode::kSetOnly);
+  return *isolate->factory()->NumberToString(
+      args.at(0),
+      IsSmi(args[0]) ? NumberCacheMode::kSetOnly : NumberCacheMode::kIgnore);
 }
 
 RUNTIME_FUNCTION(Runtime_MaxSmi) {
