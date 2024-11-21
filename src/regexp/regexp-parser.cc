@@ -1320,7 +1320,15 @@ RegExpParserState* RegExpParserImpl<CharT>::ParseOpenParenthesis(
           }
           Advance();
           parsing_modifiers = true;
-          RegExpFlag flag = TryRegExpFlagFromChar(current()).value();
+          std::optional<RegExpFlag> maybe_flag =
+              TryRegExpFlagFromChar(current());
+          if (V8_UNLIKELY(!maybe_flag)) {
+            // This can only happen if the Advance() right before reading the
+            // flag triggered a stack overflow.
+            DCHECK(failed_);
+            return nullptr;
+          }
+          RegExpFlag flag = *maybe_flag;
           if ((modifiers & flag) != 0) {
             ReportError(RegExpError::kRepeatedFlag);
             return nullptr;
