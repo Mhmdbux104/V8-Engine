@@ -339,7 +339,7 @@ void Serializer::PutRepeatRoot(int repeat_count, RootIndex root_index) {
     sink_.PutUint30(VariableRepeatRootCount::Encode(repeat_count),
                     "repeat count");
   }
-  DCHECK_LE(static_cast<uint32_t>(root_index), UINT8_MAX);
+  CHECK_LE(static_cast<uint32_t>(root_index), UINT8_MAX);
   sink_.Put(static_cast<uint8_t>(root_index), "root index");
 }
 
