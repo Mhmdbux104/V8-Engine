@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "399c29f5_4cc5e18a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-11-21T14:41:06Z",
+      "side": 1,
+      "message": "This looks indeed very nice now. There is one issue I don\u0027t understand, otherwise lgtm.",
+      "revId": "1e8aa2d81c81b9b0309e703aff892762562b86ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
