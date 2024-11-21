@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3ccc7a20_5e5d4f85",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2356,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-21T09:39:38Z",
+      "side": 1,
+      "message": "Ack, let\u0027s do this. I guess this would mean passing the `OwnedVector` by value?",
+      "revId": "0c2e171a96c034f8f3df78e1c1806a97a9114dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca4a36d1_aca09d1c",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-21T09:39:38Z",
+      "side": 1,
+      "message": "This needs curly braces now :/",
+      "revId": "0c2e171a96c034f8f3df78e1c1806a97a9114dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7588ab6a_cf31f67e",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-21T09:39:38Z",
+      "side": 1,
+      "message": "Here we should pass the `OwnedVector` by value instead of passing this view onto it. I would propose to always accept an `OwnedVector` in the `WasmEngine` instead of this weird `ModuleWireBytes` wrapper. That can always be created where needed.",
+      "revId": "0c2e171a96c034f8f3df78e1c1806a97a9114dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
