@@ -50,6 +50,24 @@
       "message": "nit: If you want newlines, please add the newline *before* the `#if`, not afterwards. Same at the `#endif`.\nReason: They form a logical block, like an `if (...)`.",
       "revId": "ef8f8f8619fb2b8143d8f1b7864c1ebe85806af6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "238670bc_f90cca86",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4271,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-11-21T16:12:28Z",
+      "side": 1,
+      "message": "Thanks! I removed the newline.",
+      "parentUuid": "6f7cea4c_c01ea8ea",
+      "revId": "ef8f8f8619fb2b8143d8f1b7864c1ebe85806af6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

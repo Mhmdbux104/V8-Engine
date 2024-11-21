@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39a7711a_b480e639",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-11-21T16:12:28Z",
+      "side": 1,
+      "message": "Leszek, could you take a look at heap.cc, please?",
+      "revId": "3d2d966c117dd6f49dcbaa0c6b9d7451f5913d78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
