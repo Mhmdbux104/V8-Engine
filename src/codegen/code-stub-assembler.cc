@@ -8299,13 +8299,17 @@ TNode<BoolT> CodeStubAssembler::IsSafeInteger(TNode<Object> number) {
 TNode<BoolT> CodeStubAssembler::IsSafeInteger(TNode<HeapNumber> number) {
   // Load the actual value of {number}.
   TNode<Float64T> number_value = LoadHeapNumberValue(number);
+  return IsSafeInteger(number_value);
+}
+
+TNode<BoolT> CodeStubAssembler::IsSafeInteger(TNode<Float64T> number) {
   // Truncate the value of {number} to an integer (or an infinity).
-  TNode<Float64T> integer = Float64Trunc(number_value);
+  TNode<Float64T> integer = Float64Trunc(number);
 
   return Select<BoolT>(
       // Check if {number}s value matches the integer (ruling out the
       // infinities).
-      Float64Equal(Float64Sub(number_value, integer), Float64Constant(0.0)),
+      Float64Equal(Float64Sub(number, integer), Float64Constant(0.0)),
       [=, this] {
         // Check if the {integer} value is in safe integer range.
         return Float64LessThanOrEqual(Float64Abs(integer),

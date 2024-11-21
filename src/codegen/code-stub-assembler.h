@@ -2885,6 +2885,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // True iff abs({number}) <= 2**53 -1
   TNode<BoolT> IsSafeInteger(TNode<Object> number);
   TNode<BoolT> IsSafeInteger(TNode<HeapNumber> number);
+  TNode<BoolT> IsSafeInteger(TNode<Float64T> number);
 
   // True iff {number} represents a valid uint32t value.
   TNode<BoolT> IsHeapNumberUint32(TNode<HeapNumber> number);
