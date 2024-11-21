@@ -2211,7 +2211,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     BIND(value_out_of_range);
     auto [target, implicit_arg] =
         BuildImportedFunctionTargetAndImplicitArg(decoder, imm.index);
-    BuildWasmCall(decoder, imm.sig, target, implicit_arg, args, returns);
+    BuildWasmCall(decoder, imm.sig, target, implicit_arg, args, returns, true);
     __ Unreachable();
     BIND(done);
     if (sig->return_count()) {
@@ -2610,7 +2610,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       }
       auto [target, implicit_arg] =
           BuildImportedFunctionTargetAndImplicitArg(decoder, imm.index);
-      BuildWasmCall(decoder, imm.sig, target, implicit_arg, args, returns);
+      BuildWasmCall(decoder, imm.sig, target, implicit_arg, args, returns,
+                    true);
     } else {
       // Locally defined function.
       if (should_inline(decoder, feedback_slot_,
@@ -2627,7 +2628,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         BuildWasmCall(decoder, imm.sig, callee,
                       trusted_instance_data(
                           decoder->module_->function_is_shared(imm.index)),
-                      args, returns);
+                      args, returns, false);
       }
     }
   }
@@ -2638,7 +2639,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     if (imm.index < decoder->module_->num_imported_functions) {
       auto [target, implicit_arg] =
           BuildImportedFunctionTargetAndImplicitArg(decoder, imm.index);
-      BuildWasmMaybeReturnCall(decoder, imm.sig, target, implicit_arg, args);
+      BuildWasmMaybeReturnCall(decoder, imm.sig, target, implicit_arg, args,
+                               true);
     } else {
       // Locally defined function.
       if (should_inline(decoder, feedback_slot_,
@@ -2656,7 +2658,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
             __ RelocatableConstant(imm.index, RelocInfo::WASM_CALL),
             trusted_instance_data(
                 decoder->module_->function_is_shared(imm.index)),
-            args);
+            args, false);
       }
     }
   }
@@ -2821,7 +2823,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           SmallZoneVector<Value, 4> indirect_returns(return_count,
                                                      decoder->zone_);
           BuildWasmCall(decoder, imm.sig, target, implicit_arg, args,
-                        indirect_returns.data());
+                        indirect_returns.data(), true);
           for (size_t ret = 0; ret < indirect_returns.size(); ret++) {
             case_returns[ret].push_back(indirect_returns[ret].op);
           }
@@ -2843,7 +2845,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         imm.table_imm.table->address_type, index.op);
     auto [target, implicit_arg] =
         BuildIndirectCallTargetAndImplicitArg(decoder, index_wordptr, imm);
-    BuildWasmCall(decoder, imm.sig, target, implicit_arg, args, returns);
+    BuildWasmCall(decoder, imm.sig, target, implicit_arg, args, returns, true);
   }
 
   void ReturnCallIndirect(FullDecoder* decoder, const Value& index,
@@ -2954,7 +2956,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         imm.table_imm.table->address_type, index.op);
     auto [target, implicit_arg] =
         BuildIndirectCallTargetAndImplicitArg(decoder, index_wordptr, imm);
-    BuildWasmMaybeReturnCall(decoder, imm.sig, target, implicit_arg, args);
+    BuildWasmMaybeReturnCall(decoder, imm.sig, target, implicit_arg, args,
+                             true);
   }
 
   void CallRef(FullDecoder* decoder, const Value& func_ref,
@@ -3080,7 +3083,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
                 func_ref.op, func_ref.type, signature_hash);
         SmallZoneVector<Value, 4> ref_returns(return_count, decoder->zone_);
         BuildWasmCall(decoder, sig, target, implicit_arg, args,
-                      ref_returns.data());
+                      ref_returns.data(), true);
         for (size_t ret = 0; ret < ref_returns.size(); ret++) {
           case_returns[ret].push_back(ref_returns[ret].op);
         }
@@ -3095,7 +3098,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     } else {
       auto [target, implicit_arg] = BuildFunctionReferenceTargetAndImplicitArg(
           func_ref.op, func_ref.type, signature_hash);
-      BuildWasmCall(decoder, sig, target, implicit_arg, args, returns);
+      BuildWasmCall(decoder, sig, target, implicit_arg, args, returns, true);
     }
   }
 
@@ -3166,7 +3169,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     }
     auto [target, implicit_arg] = BuildFunctionReferenceTargetAndImplicitArg(
         func_ref.op, func_ref.type, signature_hash);
-    BuildWasmMaybeReturnCall(decoder, sig, target, implicit_arg, args);
+    BuildWasmMaybeReturnCall(decoder, sig, target, implicit_arg, args, true);
   }
 
   void BrOnNull(FullDecoder* decoder, const Value& ref_object, uint32_t depth,
@@ -7372,11 +7375,14 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
   void BuildWasmCall(FullDecoder* decoder, const FunctionSig* sig,
                      V<CallTarget> callee, V<HeapObject> ref,
-                     const Value args[], Value returns[],
+                     const Value args[], Value returns[], bool indirect,
                      CheckForException check_for_exception =
                          CheckForException::kCatchInThisFrame) {
+    compiler::WasmCallKind call_kind =
+        indirect ? compiler::WasmCallKind::kWasmIndirectFunction
+                 : compiler::WasmCallKind::kWasmFunction;
     const TSCallDescriptor* descriptor = TSCallDescriptor::Create(
-        compiler::GetWasmCallDescriptor(__ graph_zone(), sig),
+        compiler::GetWasmCallDescriptor(__ graph_zone(), sig, call_kind),
         compiler::CanThrow::kYes, compiler::LazyDeoptOnThrow::kNo,
         __ graph_zone());
 
@@ -7407,10 +7413,13 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
  private:
   void BuildWasmMaybeReturnCall(FullDecoder* decoder, const FunctionSig* sig,
                                 V<CallTarget> callee, V<HeapObject> ref,
-                                const Value args[]) {
+                                const Value args[], bool indirect) {
     if (mode_ == kRegular || mode_ == kInlinedTailCall) {
+      compiler::WasmCallKind call_kind =
+          indirect ? compiler::WasmCallKind::kWasmIndirectFunction
+                   : compiler::WasmCallKind::kWasmFunction;
       const TSCallDescriptor* descriptor = TSCallDescriptor::Create(
-          compiler::GetWasmCallDescriptor(__ graph_zone(), sig),
+          compiler::GetWasmCallDescriptor(__ graph_zone(), sig, call_kind),
           compiler::CanThrow::kYes, compiler::LazyDeoptOnThrow::kNo,
           __ graph_zone());
 
@@ -7431,7 +7440,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       // Since an exception in a tail call cannot be caught in this frame, we
       // should only catch exceptions in the generated call if this is a
       // recursively inlined function, and the parent frame provides a handler.
-      BuildWasmCall(decoder, sig, callee, ref, args, returns.data(),
+      BuildWasmCall(decoder, sig, callee, ref, args, returns.data(), indirect,
                     CheckForException::kCatchInParentFrame);
       for (size_t i = 0; i < return_count; i++) {
         return_phis_->AddInputForPhi(i, returns[i].op);
@@ -8116,12 +8125,12 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
               decoder, sig, callee,
               trusted_instance_data(
                   decoder->module_->function_is_shared(func_index)),
-              args);
+              args, false);
         } else {
           BuildWasmCall(decoder, sig, callee,
                         trusted_instance_data(
                             decoder->module_->function_is_shared(func_index)),
-                        args, returns);
+                        args, returns, false);
         }
         return;
       }
