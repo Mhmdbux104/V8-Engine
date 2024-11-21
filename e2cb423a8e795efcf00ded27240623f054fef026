@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1474d130_0f8ed40b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-21T10:58:40Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "e2cb423a8e795efcf00ded27240623f054fef026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54dfe6f1_558b3254",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2251,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-21T10:58:40Z",
+      "side": 1,
+      "message": "Move one line above and add a `kExpectedParameterCount` comment. Or remove altogether; there are 2 parameters defined the line above, so not sure we really need this kind of comments.",
+      "range": {
+        "startLine": 2251,
+        "startChar": 58,
+        "endLine": 2251,
+        "endChar": 74
+      },
+      "revId": "e2cb423a8e795efcf00ded27240623f054fef026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
