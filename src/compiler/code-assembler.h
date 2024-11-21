@@ -355,11 +355,13 @@ TNode<Float64T> Float64Add(TNode<Float64T> a, TNode<Float64T> b);
   V(TruncateInt64ToInt32, Int32T, Int64T)                       \
   V(ChangeFloat32ToFloat64, Float64T, Float32T)                 \
   V(ChangeFloat64ToUint32, Uint32T, Float64T)                   \
+  V(ChangeFloat64ToInt64, Int64T, Float64T)                     \
   V(ChangeFloat64ToUint64, Uint64T, Float64T)                   \
   V(ChangeInt32ToFloat64, Float64T, Int32T)                     \
   V(ChangeInt32ToInt64, Int64T, Int32T)                         \
   V(ChangeUint32ToFloat64, Float64T, Word32T)                   \
   V(ChangeUint32ToUint64, Uint64T, Word32T)                     \
+  V(ChangeInt64ToFloat64, Float64T, Int64T)                     \
   V(BitcastInt32ToFloat32, Float32T, Word32T)                   \
   V(BitcastFloat32ToInt32, Uint32T, Float32T)                   \
   V(BitcastFloat64ToInt64, Int64T, Float64T)                    \

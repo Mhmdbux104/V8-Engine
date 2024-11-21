@@ -6563,6 +6563,13 @@ TNode<Smi> CodeStubAssembler::TryFloat32ToSmi(TNode<Float32T> value,
   }
 }
 
+TNode<BoolT> CodeStubAssembler::Float64FitsInt64(TNode<Float64T> number) {
+  DebugBreak();
+  TNode<Int64T> value_int64 = ChangeFloat64ToInt64(number);
+  TNode<Float64T> value_float64 = ChangeInt64ToFloat64(value_int64);
+  return Float64Equal(number, value_float64);
+}
+
 TNode<Smi> CodeStubAssembler::TryFloat64ToSmi(TNode<Float64T> value,
                                               Label* not_smi) {
   TNode<Int32T> value32 = RoundFloat64ToInt32(value);
@@ -8299,13 +8306,17 @@ TNode<BoolT> CodeStubAssembler::IsSafeInteger(TNode<Object> number) {
 TNode<BoolT> CodeStubAssembler::IsSafeInteger(TNode<HeapNumber> number) {
   // Load the actual value of {number}.
   TNode<Float64T> number_value = LoadHeapNumberValue(number);
+  return IsSafeInteger(number_value);
+}
+
+TNode<BoolT> CodeStubAssembler::IsSafeInteger(TNode<Float64T> number) {
   // Truncate the value of {number} to an integer (or an infinity).
-  TNode<Float64T> integer = Float64Trunc(number_value);
+  TNode<Float64T> integer = Float64Trunc(number);
 
   return Select<BoolT>(
       // Check if {number}s value matches the integer (ruling out the
       // infinities).
-      Float64Equal(Float64Sub(number_value, integer), Float64Constant(0.0)),
+      Float64Equal(Float64Sub(number, integer), Float64Constant(0.0)),
       [=, this] {
         // Check if the {integer} value is in safe integer range.
         return Float64LessThanOrEqual(Float64Abs(integer),

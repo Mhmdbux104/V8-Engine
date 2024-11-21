@@ -2567,6 +2567,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Smi> TryHeapNumberToSmi(TNode<HeapNumber> number, Label* not_smi);
   TNode<Smi> TryFloat32ToSmi(TNode<Float32T> number, Label* not_smi);
   TNode<Smi> TryFloat64ToSmi(TNode<Float64T> number, Label* not_smi);
+  TNode<BoolT> Float64FitsInt64(TNode<Float64T> number);
 
   TNode<Uint32T> BitcastFloat16ToUint32(TNode<Float16RawBitsT> value);
   TNode<Float16RawBitsT> BitcastUint32ToFloat16(TNode<Uint32T> value);
@@ -2885,6 +2886,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // True iff abs({number}) <= 2**53 -1
   TNode<BoolT> IsSafeInteger(TNode<Object> number);
   TNode<BoolT> IsSafeInteger(TNode<HeapNumber> number);
+  TNode<BoolT> IsSafeInteger(TNode<Float64T> number);
 
   // True iff {number} represents a valid uint32t value.
   TNode<BoolT> IsHeapNumberUint32(TNode<HeapNumber> number);
