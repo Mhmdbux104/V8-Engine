@@ -160,6 +160,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ced76de7_9cea41ce",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-11-21T15:31:43Z",
+      "side": 1,
+      "message": "Agreed, 1) should be relatively easy. I am not sure 2) is necessary right now, since your measurements showed that so few pages get quarantined. In any case 2) still seems simpler than maintaining separate lists to me. It should affect fewer functions and really only calculations which need to be changed for the separate-lists-approach as well.",
+      "parentUuid": "cd403c95_14e5d917",
+      "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7959c0c_3ba1392e",
         "filename": "src/heap/scavenger-inl.h",
         "patchSetId": 5
@@ -259,6 +277,24 @@
       "side": 1,
       "message": "\u003e Nit: Maybe we should have these methods as method on MapWord instead. Here we make those methods quite public and auto-complete will list it for all `Tagged\u003cHeapObject\u003e` which is much more common.\n\nI don\u0027t think that\u0027s possible. `FromForwardingAdress` needs the host, which the `MapWord` does not know. We can pass the host when we call the method, but at that point I think it makes more sense to have in `Tagged\u003cHeapObject\u003e`.\n\nYes, it is visible whenever you use `Tagged\u003cHeapObject\u003e` but I think of it more like a shortcut. `map_word` and the other methods are also visible and you could already implement the same everywhere if you wanted.\n\n\u003e \n\u003e Ideally it would be a standalone function for the scavenger but unfortunately that\u0027s not possible because of frames.cc.\n\nThat would be nice but, as you\u0027ve mentioned, I\u0027d like to reuse it in `frames.cc` as well.",
       "parentUuid": "e54a3c2d_3cc1e1ce",
+      "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b00147d4_a6f67a5f",
+        "filename": "src/objects/heap-object-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-11-21T15:31:43Z",
+      "side": 1,
+      "message": "Ah right, alternatively we could also put it into `HeapLayout` since this lives in src/heap as well and can be used from frames.cc as well iirc. (Note that this is just a nit/suggestion from my side, it\u0027s obviously up to you to decide as I am fine totally find either way).",
+      "parentUuid": "119aed6a_5a591a5d",
       "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
