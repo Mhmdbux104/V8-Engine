@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ea1217c_4cdb6885",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4575,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-11-21T09:53:34Z",
+      "side": 1,
+      "message": "Nit: quarantined",
+      "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b1860547_7ff1631c",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-11-21T09:53:34Z",
+      "side": 1,
+      "message": "Nit: ever ne",
+      "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a5613b1_0b51bb85",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-11-21T09:53:34Z",
+      "side": 1,
+      "message": "Nit: contains at lest one object?",
+      "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b13fafa_6197feed",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-11-21T09:53:34Z",
+      "side": 1,
+      "message": "Do we really need to track quarantined pages in a separate list? This forces us to introduce a lot of extra handling for quarantined pages in quite a few locations in this CL. E.g. `CanPromoteYoungAndExpandOldGeneration`, `SizeOfObjects`, `MarkObjectsFromClientHeap`, `Commit`, `Uncommit`, page iteration or all verification methods. It is also not easy to say whether we found all spots to update.  I suppose without that extra list those methods could stay mostly as-is.\n\nIt feels like after scavenging is done, at least conceptually it doesn\u0027t really matter anymore whether a page was quarantined or not. Both page kinds are iterable with live objects on it.",
+      "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7959c0c_3ba1392e",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-11-21T09:53:34Z",
+      "side": 1,
+      "message": "Would `InToPage(..) || IsSelfForwarded()` suffice here?",
+      "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e63b005_8d3ead52",
+        "filename": "src/heap/scavenger.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-11-21T09:53:34Z",
+      "side": 1,
+      "message": "Can we rename this to e.g. `PromoteIfLargeObject()`? I was a bit confused because we don\u0027t really scavenge that object conservatively here.",
+      "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e54a3c2d_3cc1e1ce",
+        "filename": "src/objects/heap-object-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-11-21T09:53:34Z",
+      "side": 1,
+      "message": "Nit: Maybe we should have these methods as method on MapWord instead. Here we make those methods quite public and auto-complete will list it for all `Tagged\u003cHeapObject\u003e` which is much more common.\n\nIdeally it would be a standalone function for the scavenger but unfortunately that\u0027s not possible because of frames.cc.",
+      "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
