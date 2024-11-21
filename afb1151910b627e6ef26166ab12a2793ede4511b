@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a5c29c0_d4c4ba04",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4575,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-21T14:43:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ea1217c_4cdb6885",
+      "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b1860547_7ff1631c",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c42bcc9_8e8b9da2",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 131,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-21T14:43:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b1860547_7ff1631c",
+      "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a5613b1_0b51bb85",
@@ -65,6 +101,24 @@
       "writtenOn": "2024-11-21T09:53:34Z",
       "side": 1,
       "message": "Nit: contains at lest one object?",
+      "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2764c85a_c8f9f715",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-21T14:43:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a5613b1_0b51bb85",
       "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +142,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd403c95_14e5d917",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-21T14:43:46Z",
+      "side": 1,
+      "message": "There\u0027s 2 things I\u0027m trying to achieve:\n1) quarantined pages are not used for allocations to avoid mixing generations on the same page.\n2) quarantined pages are likely mostly empty so I don\u0027t want them to count against the capacity of the space.\n\nFor 1) you could mark the pages as below the age mark and prepend them to the start of `memory_chunk_list_`. For 2) you would need to maintain a separate counter for quarantined capacity and account for it everywhere.\n\nI think the separate list is simpler and easier to reason about, but I\u0027m open to trying the alternative if you prefer.",
+      "parentUuid": "3b13fafa_6197feed",
+      "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7959c0c_3ba1392e",
         "filename": "src/heap/scavenger-inl.h",
         "patchSetId": 5
@@ -99,6 +171,24 @@
       "writtenOn": "2024-11-21T09:53:34Z",
       "side": 1,
       "message": "Would `InToPage(..) || IsSelfForwarded()` suffice here?",
+      "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2010e1ac_032a27c2",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 417,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-21T14:43:46Z",
+      "side": 1,
+      "message": "I think it should. Done",
+      "parentUuid": "d7959c0c_3ba1392e",
       "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -120,6 +210,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "231664e1_24bdc1f0",
+        "filename": "src/heap/scavenger.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-21T14:43:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e63b005_8d3ead52",
+      "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e54a3c2d_3cc1e1ce",
@@ -133,6 +241,24 @@
       "writtenOn": "2024-11-21T09:53:34Z",
       "side": 1,
       "message": "Nit: Maybe we should have these methods as method on MapWord instead. Here we make those methods quite public and auto-complete will list it for all `Tagged\u003cHeapObject\u003e` which is much more common.\n\nIdeally it would be a standalone function for the scavenger but unfortunately that\u0027s not possible because of frames.cc.",
+      "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "119aed6a_5a591a5d",
+        "filename": "src/objects/heap-object-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-21T14:43:46Z",
+      "side": 1,
+      "message": "\u003e Nit: Maybe we should have these methods as method on MapWord instead. Here we make those methods quite public and auto-complete will list it for all `Tagged\u003cHeapObject\u003e` which is much more common.\n\nI don\u0027t think that\u0027s possible. `FromForwardingAdress` needs the host, which the `MapWord` does not know. We can pass the host when we call the method, but at that point I think it makes more sense to have in `Tagged\u003cHeapObject\u003e`.\n\nYes, it is visible whenever you use `Tagged\u003cHeapObject\u003e` but I think of it more like a shortcut. `map_word` and the other methods are also visible and you could already implement the same everywhere if you wanted.\n\n\u003e \n\u003e Ideally it would be a standalone function for the scavenger but unfortunately that\u0027s not possible because of frames.cc.\n\nThat would be nice but, as you\u0027ve mentioned, I\u0027d like to reuse it in `frames.cc` as well.",
+      "parentUuid": "e54a3c2d_3cc1e1ce",
       "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
