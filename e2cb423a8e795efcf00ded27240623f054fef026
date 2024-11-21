@@ -39,6 +39,30 @@
       },
       "revId": "e2cb423a8e795efcf00ded27240623f054fef026",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "177e0dc3_a818ffb6",
+        "filename": "src/codegen/interface-descriptors.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2251,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-21T12:33:21Z",
+      "side": 1,
+      "message": "while I agree, keeping the comment for consistency with the rest of the function.",
+      "parentUuid": "54dfe6f1_558b3254",
+      "range": {
+        "startLine": 2251,
+        "startChar": 58,
+        "endLine": 2251,
+        "endChar": 74
+      },
+      "revId": "e2cb423a8e795efcf00ded27240623f054fef026",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
