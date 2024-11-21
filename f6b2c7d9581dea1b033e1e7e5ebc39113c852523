@@ -98,6 +98,30 @@
       },
       "revId": "f6b2c7d9581dea1b033e1e7e5ebc39113c852523",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48e06c89_7d9b872e",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-11-21T14:04:45Z",
+      "side": 1,
+      "message": "It\u0027s better to rename `etw_trace_interpreted_frames` as `interpreted_frames_native_stack` because it is not ETW specific. Now `Isolate::interpreted_frames_native_stack()` always returns true when the flag is set.",
+      "parentUuid": "a23ec1ee_fb366b4a",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 56
+      },
+      "revId": "f6b2c7d9581dea1b033e1e7e5ebc39113c852523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
