@@ -20,6 +20,7 @@
 #include "src/objects/smi.h"
 #include "src/objects/tagged.h"
 #include "src/strings/string-builder-inl.h"
+#include "third_party/highway/src/hwy/highway.h"
 
 namespace v8 {
 namespace internal {
@@ -1897,7 +1898,21 @@ class FastJsonStringifier {
 
   V8_INLINE FastJsonStringifierResult
   AppendStringChecked(Tagged<String> string);
+
   template <typename SrcChar>
+    requires(sizeof(SrcChar) == sizeof(uint8_t))
+  V8_INLINE FastJsonStringifierResult
+  AppendStringChecked(Tagged<String> string, const SrcChar* chars,
+                      uint32_t length, const DisallowGarbageCollection& no_gc);
+
+  template <typename SrcChar>
+    requires(sizeof(SrcChar) == sizeof(uint8_t))
+  V8_INLINE FastJsonStringifierResult AppendStringCheckedSIMD(
+      Tagged<String> string, const SrcChar* chars, uint32_t length,
+      const DisallowGarbageCollection& no_gc);
+
+  template <typename SrcChar>
+    requires(sizeof(SrcChar) == sizeof(base::uc16))
   V8_INLINE FastJsonStringifierResult
   AppendStringChecked(Tagged<String> string, const SrcChar* chars,
                       uint32_t length, const DisallowGarbageCollection& no_gc);
@@ -2552,6 +2567,117 @@ FastJsonStringifierResult FastJsonStringifier<Char>::AppendStringChecked(
 
 template <typename Char>
 template <typename SrcChar>
+  requires(sizeof(SrcChar) == sizeof(uint8_t))
+FastJsonStringifierResult FastJsonStringifier<Char>::AppendStringChecked(
+    Tagged<String> string, const SrcChar* chars, uint32_t length,
+    const DisallowGarbageCollection& no_gc) {
+  constexpr int kUseSimdLengthThreshold = 32;
+  if (length >= kUseSimdLengthThreshold) {
+    return AppendStringCheckedSIMD(string, chars, length, no_gc);
+  }
+  int escape_char_idx = -1;
+  for (uint32_t i = 0; i < length; i++) {
+    SrcChar c = chars[i];
+    if (V8_LIKELY(DoNotEscape(c))) continue;
+    buffer_.Append(chars + escape_char_idx + 1, i - (escape_char_idx + 1));
+    AppendCString(&JsonEscapeTable[c * kJsonEscapeTableEntrySize]);
+    escape_char_idx = i;
+  }
+  if (static_cast<uint32_t>(escape_char_idx + 1) < length) {
+    buffer_.Append(chars + escape_char_idx + 1, length - (escape_char_idx + 1));
+  }
+  return SUCCESS;
+}
+
+template <typename Char>
+template <typename SrcChar>
+  requires(sizeof(SrcChar) == sizeof(uint8_t))
+FastJsonStringifierResult FastJsonStringifier<Char>::AppendStringCheckedSIMD(
+    Tagged<String> string, const SrcChar* chars, uint32_t length,
+    const DisallowGarbageCollection& no_gc) {
+  namespace hw = hwy::HWY_NAMESPACE;
+
+  int escape_char_idx = -1;
+  const SrcChar* block = chars;
+  const SrcChar* end = chars + length;
+  hw::FixedTag<SrcChar, 16> tag;
+  static int stride = hw::Lanes(tag);
+
+#define USE_TABLE 0
+#define USE_TABLE2 0
+
+#if USE_TABLE
+  const auto do_escape_table = hw::Dup128VecFromValues(
+      tag, 0x03, 0x03, 0x07, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03, 0x03,
+      0x03, 0x23, 0x03, 0x03, 0x03);
+  const auto hi_nibble_lookup_mask =
+      hw::Dup128VecFromValues(tag, 0x01, 0x02, 0x04, 0x08, 0x10, 0x20, 0x40,
+                              0x80, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0);
+  const auto nibble_mask = hw::Set(tag, 0x0f);
+#elif USE_TABLE2
+  const auto do_escape_table =
+      hw::Dup128VecFromValues(tag, 0x0, 0x0, 0x22, 0x0, 0x0, 0x0, 0x0, 0x0, 0x0,
+                              0x0, 0x0, 0x0, 0x5c, 0x0, 0x0, 0x0);
+  const auto nibble_mask = hw::Set(tag, 0x0f);
+  const auto low_mask = hw::Set(tag, 0x20);
+#else
+  const auto lo_mask = hw::Set(tag, 0x20);
+  const auto mask_22 = hw::Set(tag, 0x22);
+  const auto mask_5c = hw::Set(tag, 0x5c);
+#endif
+
+  for (; block + (stride - 1) < end; block += stride) {
+    const auto input = hw::LoadU(tag, block);
+#if USE_TABLE
+    const auto lo_nibbles = input & nibble_mask;
+    const auto hi_nibbles = hw::ShiftRight<4>(input) & nibble_mask;
+    const auto row = hw::TableLookupBytes(do_escape_table, lo_nibbles);
+    const auto bitmask =
+        hw::TableLookupBytes(hi_nibble_lookup_mask, hi_nibbles);
+    const auto result = row & bitmask;
+    auto result_mask = result == bitmask;
+#elif USE_TABLE2
+    const auto low = input < low_mask;
+    const auto lo_nibbles = input & nibble_mask;
+    const auto result = hw::TableLookupBytes(do_escape_table, lo_nibbles);
+    auto result_mask = hw::Or(low, result == input);
+#else
+    const auto lo = input < lo_mask;
+    const auto f22 = input == mask_22;
+    const auto f5c = input == mask_5c;
+    const auto result_mask = hw::Or(hw::Or(lo, f22), f5c);
+#endif
+    if (!hw::AllFalse(tag, result_mask)) {
+      size_t index = hw::FindKnownFirstTrue(tag, result_mask);
+      Char found_char = hw::ExtractLane(input, index);
+      const int char_index =
+          static_cast<int>(block - chars) + static_cast<int>(index);
+      const int copy_length = char_index - (escape_char_idx + 1);
+      buffer_.Append(chars + escape_char_idx + 1, copy_length);
+      AppendCString(&JsonEscapeTable[found_char * kJsonEscapeTableEntrySize]);
+      escape_char_idx = char_index;
+      block += index + 1 - stride;
+      continue;
+    }
+  }
+  for (; block < end; block++) {
+    Char c = *block;
+    if (DoNotEscape(c)) continue;
+    const int char_index = static_cast<int>(block - chars);
+    buffer_.Append(chars + escape_char_idx + 1,
+                   char_index - (escape_char_idx + 1));
+    AppendCString(&JsonEscapeTable[c * kJsonEscapeTableEntrySize]);
+    escape_char_idx = char_index;
+  }
+  if (static_cast<uint32_t>(escape_char_idx + 1) < length) {
+    buffer_.Append(chars + escape_char_idx + 1, length - (escape_char_idx + 1));
+  }
+  return SUCCESS;
+}
+
+template <typename Char>
+template <typename SrcChar>
+  requires(sizeof(SrcChar) == sizeof(base::uc16))
 FastJsonStringifierResult FastJsonStringifier<Char>::AppendStringChecked(
     Tagged<String> string, const SrcChar* chars, uint32_t length,
     const DisallowGarbageCollection& no_gc) {
@@ -2560,59 +2686,52 @@ FastJsonStringifierResult FastJsonStringifier<Char>::AppendStringChecked(
   for (uint32_t i = 0; i < length; i++) {
     SrcChar c = chars[i];
     if (V8_LIKELY(DoNotEscape(c))) continue;
-    if constexpr (!is_one_byte) {
-      if (sizeof(SrcChar) != 1 &&
-          base::IsInRange(c, static_cast<SrcChar>(0xD800),
-                          static_cast<SrcChar>(0xDFFF))) {
-        // The current character is a surrogate.
-        buffer_.Append(chars + escape_char_idx + 1, i - (escape_char_idx + 1));
-        if (c <= 0xDBFF) {
-          // The current character is a leading surrogate.
-          if (i + 1 < length) {
-            // There is a next character.
-            SrcChar next = chars[i + 1];
-            if (base::IsInRange(next, static_cast<SrcChar>(0xDC00),
-                                static_cast<SrcChar>(0xDFFF))) {
-              // The next character is a trailing surrogate, meaning this is a
-              // surrogate pair.
-              AppendCharacter(c);
-              AppendCharacter(next);
-              i++;
-            } else {
-              // The next character is not a trailing surrogate. Thus, the
-              // current character is a lone leading surrogate.
-              AppendCStringLiteral("\\u");
-              char* const hex = DoubleToRadixCString(c, 16);
-              AppendCString(hex);
-              DeleteArray(hex);
-            }
+    if (sizeof(SrcChar) != 1 && base::IsInRange(c, static_cast<SrcChar>(0xD800),
+                                                static_cast<SrcChar>(0xDFFF))) {
+      // The current character is a surrogate.
+      buffer_.Append(chars + escape_char_idx + 1, i - (escape_char_idx + 1));
+      if (c <= 0xDBFF) {
+        // The current character is a leading surrogate.
+        if (i + 1 < length) {
+          // There is a next character.
+          SrcChar next = chars[i + 1];
+          if (base::IsInRange(next, static_cast<SrcChar>(0xDC00),
+                              static_cast<SrcChar>(0xDFFF))) {
+            // The next character is a trailing surrogate, meaning this is a
+            // surrogate pair.
+            AppendCharacter(c);
+            AppendCharacter(next);
+            i++;
           } else {
-            // There is no next character. Thus, the current character is a lone
-            // leading surrogate.
+            // The next character is not a trailing surrogate. Thus, the
+            // current character is a lone leading surrogate.
             AppendCStringLiteral("\\u");
             char* const hex = DoubleToRadixCString(c, 16);
             AppendCString(hex);
             DeleteArray(hex);
           }
         } else {
-          // The current character is a lone trailing surrogate. (If it had been
-          // preceded by a leading surrogate, we would've ended up in the other
-          // branch earlier on, and the current character would've been handled
-          // as part of the surrogate pair already.)
+          // There is no next character. Thus, the current character is a lone
+          // leading surrogate.
           AppendCStringLiteral("\\u");
           char* const hex = DoubleToRadixCString(c, 16);
           AppendCString(hex);
           DeleteArray(hex);
         }
-        escape_char_idx = i;
       } else {
-        buffer_.Append(chars + escape_char_idx + 1, i - (escape_char_idx + 1));
-        DCHECK_LT(c, 0x60);
-        AppendCString(&JsonEscapeTable[c * kJsonEscapeTableEntrySize]);
-        escape_char_idx = i;
+        // The current character is a lone trailing surrogate. (If it had been
+        // preceded by a leading surrogate, we would've ended up in the other
+        // branch earlier on, and the current character would've been handled
+        // as part of the surrogate pair already.)
+        AppendCStringLiteral("\\u");
+        char* const hex = DoubleToRadixCString(c, 16);
+        AppendCString(hex);
+        DeleteArray(hex);
       }
+      escape_char_idx = i;
     } else {
       buffer_.Append(chars + escape_char_idx + 1, i - (escape_char_idx + 1));
+      DCHECK_LT(c, 0x60);
       AppendCString(&JsonEscapeTable[c * kJsonEscapeTableEntrySize]);
       escape_char_idx = i;
     }
