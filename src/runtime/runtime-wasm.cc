@@ -450,6 +450,7 @@ Tagged<FixedArray> AllocateFeedbackVector(
     DirectHandle<WasmTrustedInstanceData> trusted_instance_data,
     int declared_func_index) {
   DCHECK(isolate->context().is_null());
+  DCHECK(isolate->IsOnCentralStack());
   isolate->set_context(trusted_instance_data->native_context());
   const wasm::WasmModule* module =
       trusted_instance_data->native_module()->module();
