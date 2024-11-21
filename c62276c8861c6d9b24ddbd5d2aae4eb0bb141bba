@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff2ee898_db7a5369",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-21T17:42:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "696f7a85_ffaac50d",
+      "revId": "c62276c8861c6d9b24ddbd5d2aae4eb0bb141bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f65ad19e_b7d91f0b",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-11-21T17:36:30Z",
       "side": 1,
       "message": "Here we were creating a copy of the string but also expanding it from char* to uint16_t*. So now it\u0027s an explicit `std::copy` for that reason",
+      "revId": "c62276c8861c6d9b24ddbd5d2aae4eb0bb141bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8866b134_2b328d21",
+        "filename": "test/unittests/logging/log-unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-21T17:42:41Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f65ad19e_b7d91f0b",
       "revId": "c62276c8861c6d9b24ddbd5d2aae4eb0bb141bba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
