@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62ecd8e3_5d6d5bd1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-21T16:22:42Z",
+      "side": 1,
+      "message": "LGTM, with nits and concerns about `OwnedCopyOf`.\n\nAnd I want to mention that I don\u0027t share Jakob\u0027s aversion to `auto`, but I don\u0027t mind spelling it out.",
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7051e32c_765691ad",
@@ -67,6 +84,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ea25ae7f_5eb6ad98",
+        "filename": "src/base/vector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 395,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-21T16:22:42Z",
+      "side": 1,
+      "message": "You could implement this whole function via `OwnedVector\u003cT\u003e::Of(VectorOf(start, size))`, so I would really prefer to share more code here. WDYT about just adding another variant of `OwnedVector\u003cT\u003e::Of` that takes start and size? Similar to the `VectorOf` machinery?",
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c6abbdf8_10b5adf4",
         "filename": "src/base/vector.h",
         "patchSetId": 11
@@ -101,6 +135,30 @@
       "writtenOn": "2024-11-21T16:22:06Z",
       "side": 1,
       "message": "Fair! This was probably just copy-paste from `VectorOf`",
+      "parentUuid": "c6abbdf8_10b5adf4",
+      "range": {
+        "startLine": 404,
+        "startChar": 33,
+        "endLine": 404,
+        "endChar": 35
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "254eb8f8_26bf37f5",
+        "filename": "src/base/vector.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 404,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-21T16:22:42Z",
+      "side": 1,
+      "message": "+1",
       "parentUuid": "c6abbdf8_10b5adf4",
       "range": {
         "startLine": 404,
@@ -202,6 +260,23 @@
         "endLine": 1179,
         "endChar": 6
       },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68a72c7b_078f8f21",
+        "filename": "src/wasm/sync-streaming-decoder.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-21T16:22:42Z",
+      "side": 1,
+      "message": "nit: `NewForOverwrite`, to skip the default-initialization.",
       "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -313,6 +388,30 @@
       "writtenOn": "2024-11-21T14:39:18Z",
       "side": 1,
       "message": "Making a copy here is a bit unfortunate. Let\u0027s hope it isn\u0027t performance-relevant in practice; probably most uses of `validate()` are for feature detection using tiny modules, not for \"real\"/large modules.",
+      "range": {
+        "startLine": 853,
+        "startChar": 6,
+        "endLine": 853,
+        "endChar": 29
+      },
+      "revId": "6a8ceb127012cc8307040601d75c6a45bab52ae2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9e80b28_b496a879",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 853,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-21T16:22:42Z",
+      "side": 1,
+      "message": "Ack, I had the same train of thoughts :) \nSince we only return a boolean value from validation I would think that this method is less vulnerable to concurrent modifications, but then again we don\u0027t expect to explicitly validate huge modules.",
+      "parentUuid": "413c86c7_220ba9c3",
       "range": {
         "startLine": 853,
         "startChar": 6,

@@ -86,6 +86,24 @@
       "parentUuid": "57bc52f7_7402d33e",
       "revId": "cf51bf674bf2bd46482cfd32a891169ed16c1e14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28d0bce1_91ec6e20",
+        "filename": "src/base/vector.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-21T16:22:42Z",
+      "side": 1,
+      "message": "Ack, the `owned` was already part of the type name before, so I could also have lived with `OwnedVector\u003cT\u003e::Of`, or renamed to `CopyOf`.",
+      "parentUuid": "57bc52f7_7402d33e",
+      "revId": "cf51bf674bf2bd46482cfd32a891169ed16c1e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
