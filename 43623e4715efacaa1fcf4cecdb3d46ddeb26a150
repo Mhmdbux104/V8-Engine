@@ -50,6 +50,23 @@
       "message": "Sorry, hold on. We need to sync with release managers.",
       "revId": "43623e4715efacaa1fcf4cecdb3d46ddeb26a150",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b5792b1_fb758d8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-21T16:42:44Z",
+      "side": 1,
+      "message": "Merge was approved: http://crbug.com/371227640#comment13\nlgtm",
+      "revId": "43623e4715efacaa1fcf4cecdb3d46ddeb26a150",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
