@@ -33,6 +33,57 @@
       "message": "Wouldn\u0027t hurt from having a second pair of eyes since it\u0027s a pretty big change. Igor, PTAL as well",
       "revId": "e06c0bd193a0fc8edde57b6d347bbeaa832a255d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d623ffad_832c4360",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-21T18:13:15Z",
+      "side": 1,
+      "message": "lgtm with nits. looking forward to see it working!",
+      "revId": "e06c0bd193a0fc8edde57b6d347bbeaa832a255d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d74609f8_4e800b15",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-21T18:13:15Z",
+      "side": 1,
+      "message": "It shouldn\u0027t hurt to `std::this_thread::yield();` here.",
+      "revId": "e06c0bd193a0fc8edde57b6d347bbeaa832a255d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abf1b6b2_f543bdfa",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-21T18:13:15Z",
+      "side": 1,
+      "message": "It might be easer to land the whole machinery first and then enable it in a follow-up CL.",
+      "revId": "e06c0bd193a0fc8edde57b6d347bbeaa832a255d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
