@@ -34,6 +34,24 @@
       "parentUuid": "29431e0c_d29893de",
       "revId": "ffb363154204825302ef20218d9998e76c7b07c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31b7b33e_c6bf0c2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-21T14:10:13Z",
+      "side": 1,
+      "message": "1 run with a optdebug build and an explicit input file passed: `InstantiateDummyModule`: 0.3%\n500 runs with instrumented build and libfuzzer feature frequency stuff: `InstantiateDummyModule`: 0.13%\nSo I think it\u0027s perfectly fine to instantiate a module.",
+      "parentUuid": "efec1af6_25d143cc",
+      "revId": "ffb363154204825302ef20218d9998e76c7b07c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
