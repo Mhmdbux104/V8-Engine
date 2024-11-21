@@ -25,6 +25,9 @@ double pow(double x, double y) {
       //   b. If abs(ℝ(base)) = 1, return NaN.
       return std::numeric_limits<double>::quiet_NaN();
     }
+    if (x == 1) return 1;
+    // TODO(dmercadier): consider manually performing integer exponentation
+    // through repeated squaring.
     return std::pow(x, y);
   }
   return base::ieee754::legacy::pow(x, y);
