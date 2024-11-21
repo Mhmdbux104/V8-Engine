@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "30bde706_24005f3b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2356,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T12:56:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3ccc7a20_5e5d4f85",
+      "revId": "0c2e171a96c034f8f3df78e1c1806a97a9114dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca4a36d1_aca09d1c",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "76f71256_3ae89e60",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 813,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T12:56:01Z",
+      "side": 1,
+      "message": "No longer now, but also happy to add braces if you prefer.",
+      "parentUuid": "ca4a36d1_aca09d1c",
+      "revId": "0c2e171a96c034f8f3df78e1c1806a97a9114dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7588ab6a_cf31f67e",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-11-21T09:39:38Z",
       "side": 1,
       "message": "Here we should pass the `OwnedVector` by value instead of passing this view onto it. I would propose to always accept an `OwnedVector` in the `WasmEngine` instead of this weird `ModuleWireBytes` wrapper. That can always be created where needed.",
+      "revId": "0c2e171a96c034f8f3df78e1c1806a97a9114dfb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5024a0fb_2689d2f4",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 941,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T12:56:01Z",
+      "side": 1,
+      "message": "Gave it a shot, PTAL!",
+      "parentUuid": "7588ab6a_cf31f67e",
       "revId": "0c2e171a96c034f8f3df78e1c1806a97a9114dfb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

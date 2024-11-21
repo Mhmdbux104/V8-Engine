@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3aa1c3d5_8fd24204",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T12:56:01Z",
+      "side": 1,
+      "message": "PTAL!",
+      "revId": "cf51bf674bf2bd46482cfd32a891169ed16c1e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b704a26a_ad4be5ce",
+        "filename": "include/v8-memory-span.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T12:56:01Z",
+      "side": 1,
+      "message": "I guess this never worked before but also wasn\u0027t used anywhere. Now this is used when creating an OwnedVector in api.cc",
+      "revId": "cf51bf674bf2bd46482cfd32a891169ed16c1e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "512bd3bb_e3c1a617",
+        "filename": "src/base/vector.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T12:56:01Z",
+      "side": 1,
+      "message": "Not particularly attached to this name, but it seemed nice to me to make it clear that data is being copied here. If you like this, I can also change the existing users of `OwnedVector\u003cT\u003e::Of(...)` to use `OwnedCopyOf` instead (and delete ::Of)",
+      "revId": "cf51bf674bf2bd46482cfd32a891169ed16c1e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
