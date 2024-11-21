@@ -104,6 +104,24 @@
       "parentUuid": "57bc52f7_7402d33e",
       "revId": "cf51bf674bf2bd46482cfd32a891169ed16c1e14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a49e37f7_47f4a105",
+        "filename": "src/base/vector.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-21T16:28:33Z",
+      "side": 1,
+      "message": "Oh, right, not having to repeat the name is a good point that I missed before.\nIn that case, should we have `OwnedVectorOf`, in parallel to `VectorOf`?\nFor me, the copying is still captured by the `owned` part, and I don\u0027t like the overly long `NewByCopying`.",
+      "parentUuid": "28d0bce1_91ec6e20",
+      "revId": "cf51bf674bf2bd46482cfd32a891169ed16c1e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
