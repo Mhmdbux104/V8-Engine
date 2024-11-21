@@ -16,6 +16,184 @@
       "message": "ptal",
       "revId": "183f983531268f003efc3c4bb269035886e5946d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40105bdc_1380a50f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-21T13:55:05Z",
+      "side": 1,
+      "message": "Mostly LGTM with some comments ;)",
+      "revId": "183f983531268f003efc3c4bb269035886e5946d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d25acb9_41a16a14",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2338,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-21T13:55:05Z",
+      "side": 1,
+      "message": "Do you need this? I don\u0027t think that the old code was checking that the receiver is indeed a heap object, so I assume that this should have been checked before.",
+      "range": {
+        "startLine": 2337,
+        "startChar": 6,
+        "endLine": 2338,
+        "endChar": 70
+      },
+      "revId": "183f983531268f003efc3c4bb269035886e5946d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ddcc65d_2f973365",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2341,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-21T13:55:05Z",
+      "side": 1,
+      "message": "Any specific reason to load the map here rather than when lowering TransitionElementsKindOrCheckMap ?",
+      "range": {
+        "startLine": 2339,
+        "startChar": 6,
+        "endLine": 2341,
+        "endChar": 54
+      },
+      "revId": "183f983531268f003efc3c4bb269035886e5946d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0674f9b_e8698c68",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 3159,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-21T13:55:05Z",
+      "side": 1,
+      "message": "If it compiles, use `V\u003cNone\u003e` instead of `OpIndex` here",
+      "range": {
+        "startLine": 3159,
+        "startChar": 2,
+        "endLine": 3159,
+        "endChar": 9
+      },
+      "revId": "183f983531268f003efc3c4bb269035886e5946d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30fb5ea2_d2bfc373",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 3172,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-21T13:55:05Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be needed, since it doesn\u0027t look like you\u0027re dereferencing any handles",
+      "range": {
+        "startLine": 3171,
+        "startChar": 0,
+        "endLine": 3172,
+        "endChar": 39
+      },
+      "revId": "183f983531268f003efc3c4bb269035886e5946d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04ceb50e_cb6e40ae",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 3187,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-21T13:55:05Z",
+      "side": 1,
+      "message": "`object` is already a `V\u003cHeapObject\u003e`, you don\u0027t need the cast",
+      "range": {
+        "startLine": 3187,
+        "startChar": 48,
+        "endLine": 3187,
+        "endChar": 67
+      },
+      "revId": "183f983531268f003efc3c4bb269035886e5946d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0017d8a_1facaa09",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 3196,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-21T13:55:05Z",
+      "side": 1,
+      "message": "I think that this should be a `CheckMaps` rather than a `Deoptimize`",
+      "range": {
+        "startLine": 3195,
+        "startChar": 0,
+        "endLine": 3196,
+        "endChar": 41
+      },
+      "revId": "183f983531268f003efc3c4bb269035886e5946d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7182373_1b8d3f68",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 3205,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-21T13:55:05Z",
+      "side": 1,
+      "message": "If it compiles, then `V\u003cNone\u003e::Invalid()`",
+      "range": {
+        "startLine": 3205,
+        "startChar": 10,
+        "endLine": 3205,
+        "endChar": 29
+      },
+      "revId": "183f983531268f003efc3c4bb269035886e5946d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
