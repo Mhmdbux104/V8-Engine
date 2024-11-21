@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29431e0c_d29893de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-21T12:50:47Z",
+      "side": 1,
+      "message": "I am confused: Why do we need to instantiate a module for this? Type canonicalization happens during module decoding, so module creating should be enough. But even simpler (and a lot more efficient!) would be to just add a type via `wasm::GetTypeCanonizalizer()-\u003eAddRecursiveGroup(\u003csome function signature\u003e)`.",
+      "revId": "ffb363154204825302ef20218d9998e76c7b07c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
