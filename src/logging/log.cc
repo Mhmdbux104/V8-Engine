@@ -134,10 +134,12 @@ const char* ComputeMarker(Tagged<SharedFunctionInfo> shared,
   CodeKind kind = code->kind(cage_base);
   // We record interpreter trampoline builtin copies as having the
   // "interpreted" marker.
-  if (v8_flags.interpreted_frames_native_stack && kind == CodeKind::BUILTIN &&
-      code->has_instruction_stream(cage_base)) {
-    DCHECK_EQ(code->builtin_id(cage_base),
-              Builtin::kInterpreterEntryTrampoline);
+  if (
+#if !defined(V8_OS_WIN) || !defined(V8_ENABLE_ETW_STACK_WALKING)
+      v8_flags.interpreted_frames_native_stack &&
+#endif  // !V8_OS_WIN || !V8_ENABLE_ETW_STACK_WALKING
+      kind == CodeKind::BUILTIN && code->has_instruction_stream(cage_base) &&
+      code->builtin_id(cage_base) == Builtin::kInterpreterEntryTrampoline) {
     kind = CodeKind::INTERPRETED_FUNCTION;
   }
   if (shared->optimization_disabled() &&
@@ -2356,7 +2358,8 @@ void V8FileLogger::LateSetup(Isolate* isolate) {
 
 #if defined(V8_OS_WIN) && defined(V8_ENABLE_ETW_STACK_WALKING)
 void V8FileLogger::SetEtwCodeEventHandler(uint32_t options) {
-  DCHECK(v8_flags.enable_etw_stack_walking);
+  DCHECK(v8_flags.enable_etw_stack_walking ||
+         v8_flags.enable_etw_by_custom_filter_only);
   isolate_->UpdateLogObjectRelocation();
 #if V8_ENABLE_WEBASSEMBLY
   wasm::GetWasmEngine()->EnableCodeLogging(isolate_);
@@ -2381,14 +2384,15 @@ void V8FileLogger::SetEtwCodeEventHandler(uint32_t options) {
     LogBuiltins();
     LogCodeObjects();
     LogCompiledFunctions(false);
-    if (v8_flags.interpreted_frames_native_stack) {
+    if (isolate_->etw_trace_interpreted_frames()) {
       LogInterpretedFunctions();
     }
   }
 }
 
 void V8FileLogger::ResetEtwCodeEventHandler() {
-  DCHECK(v8_flags.enable_etw_stack_walking);
+  DCHECK(v8_flags.enable_etw_stack_walking ||
+         v8_flags.enable_etw_by_custom_filter_only);
   if (etw_jit_logger_) {
     CHECK(logger()->RemoveListener(etw_jit_logger_.get()));
     etw_jit_logger_.reset();

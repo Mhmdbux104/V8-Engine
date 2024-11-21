@@ -554,6 +554,7 @@ class LogInterpretedFramesNativeStackTest : public LogTest {
 TEST_F(LogInterpretedFramesNativeStackTest, LogInterpretedFramesNativeStack) {
   {
     ScopedLoggerInitializer logger(isolate());
+    i_isolate()->set_etw_trace_interpreted_frames();
 
     const char* source_text =
         "function testLogInterpretedFramesNativeStack(a,b) { return a + b };"
@@ -814,6 +815,7 @@ TEST_F(LogExternalInterpretedFramesNativeStackTest,
   {
     v8::HandleScope scope(isolate());
     v8::Isolate::Scope isolate_scope(isolate());
+    i_isolate()->set_etw_trace_interpreted_frames();
     v8::Local<v8::Context> context = v8::Context::New(isolate());
     context->Enter();
 

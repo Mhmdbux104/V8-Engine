@@ -4748,6 +4748,7 @@ TEST_F(InterpreterTest, InterpreterWithNativeStack) {
 
   i::FakeCodeEventLogger code_event_logger(i_isolate());
   i::v8_flags.interpreted_frames_native_stack = true;
+  i_isolate()->set_etw_trace_interpreted_frames();
   CHECK(i_isolate()->logger()->AddListener(&code_event_logger));
 
   const char* source_text =

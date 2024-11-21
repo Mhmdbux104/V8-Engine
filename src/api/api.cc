@@ -2136,7 +2136,8 @@ MaybeLocal<Value> Script::Run(Local<Context> context,
   //
   // To avoid this, on running scripts check first if JIT code log is
   // pending and generate immediately.
-  if (i::v8_flags.enable_etw_stack_walking) {
+  if (i::v8_flags.enable_etw_stack_walking ||
+      i::v8_flags.enable_etw_by_custom_filter_only) {
     i::ETWJITInterface::MaybeSetHandlerNow(i_isolate);
   }
 #endif
@@ -10977,6 +10978,12 @@ void Isolate::SetFilterETWSessionByURLCallback(
     FilterETWSessionByURLCallback callback) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(this);
   i_isolate->SetFilterETWSessionByURLCallback(callback);
+}
+
+void Isolate::SetFilterETWSessionByURL2Callback(
+    FilterETWSessionByURL2Callback callback) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(this);
+  i_isolate->SetFilterETWSessionByURL2Callback(callback);
 }
 #endif  // V8_OS_WIN && V8_ENABLE_ETW_STACK_WALKING
 

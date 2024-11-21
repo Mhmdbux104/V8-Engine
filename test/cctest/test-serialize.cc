@@ -1865,6 +1865,7 @@ TEST(CodeSerializerOnePlusOne) { TestCodeSerializerOnePlusOneImpl(); }
 // See bug v8:9122
 TEST(CodeSerializerOnePlusOneWithInterpretedFramesNativeStack) {
   v8_flags.interpreted_frames_native_stack = true;
+  CcTest::isolate()->set_etw_trace_interpreted_frames();
   // We pass false because this test will create IET copies (which are
   // builtins).
   TestCodeSerializerOnePlusOneImpl(false);
