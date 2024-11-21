@@ -74,6 +74,30 @@
       },
       "revId": "f6b2c7d9581dea1b033e1e7e5ebc39113c852523",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a23ec1ee_fb366b4a",
+        "filename": "src/tracing/perfetto-logger.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-11-21T13:04:21Z",
+      "side": 1,
+      "message": "It should be ok: `Isolate::etw_trace_interpreted_frames_ is initialized` as v8_flags.interpreted_frames_native_stack, and it only changes values on Windows/ETW, the only call to `isolate-\u003eset_etw_trace_interpreted_frames(...)` is in from ETW code (C:\\dev\\v8\\src\\diagnostics\\etw-isolate-load-script-data-win.cc).",
+      "parentUuid": "2fbd355a_0677d06e",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 167,
+        "endChar": 56
+      },
+      "revId": "f6b2c7d9581dea1b033e1e7e5ebc39113c852523",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
