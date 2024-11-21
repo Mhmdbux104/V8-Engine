@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a17f3e1_9ba6b44e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T17:36:30Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "c62276c8861c6d9b24ddbd5d2aae4eb0bb141bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "696f7a85_ffaac50d",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T17:36:30Z",
+      "side": 1,
+      "message": "Here we were previously creating a copy of the set to get a flat vector, but I guess that\u0027s unnecessary, we can just pass a reference to the set into ReportLiveCodeForGC",
+      "revId": "c62276c8861c6d9b24ddbd5d2aae4eb0bb141bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f65ad19e_b7d91f0b",
+        "filename": "test/unittests/logging/log-unittest.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-21T17:36:30Z",
+      "side": 1,
+      "message": "Here we were creating a copy of the string but also expanding it from char* to uint16_t*. So now it\u0027s an explicit `std::copy` for that reason",
+      "revId": "c62276c8861c6d9b24ddbd5d2aae4eb0bb141bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
