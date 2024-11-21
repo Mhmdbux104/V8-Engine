@@ -1036,7 +1036,7 @@ Handle<String> FactoryBase<Impl>::HeapNumberToString(
     char arr[kNumberToStringBufferSize];
     base::Vector<char> buffer(arr, arraysize(arr));
     const char* string = DoubleToCString(value, buffer);
-    result = CharToString(this, string, mode);
+    result = CharToString(this, string, NumberCacheMode::kSetOnly);
   }
   if (mode != NumberCacheMode::kIgnore) {
     impl()->NumberToStringCacheSet(number, hash, result);
