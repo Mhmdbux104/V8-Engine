@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfc55ee4_bd3eeec9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1329477
+      },
+      "writtenOn": "2024-11-21T19:21:01Z",
+      "side": 1,
+      "message": "If this is going to change, we should change the comment on Debugger.scriptParsed.hash https://source.chromium.org/chromium/chromium/src/+/main:v8/include/js_protocol.pdl;l\u003d682 -- otherwise if you intend to adopt my suggestions, we should change the enum type in DebugSymbols https://source.chromium.org/chromium/chromium/src/+/main:v8/include/js_protocol.pdl;l\u003d618",
+      "revId": "96d032752423d06bad761d56a71779732c3b8987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd3116c8_286b41d5",
         "filename": "src/debug/debug-interface.cc",
         "patchSetId": 2
