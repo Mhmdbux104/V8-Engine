@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dd93e73_de8c7e8a",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-21T16:31:02Z",
+      "side": 0,
+      "message": "Wouldnt\u0027 this mean that the stack frame iterator cannot use any `Cast\u003c\u003e` anymore? You hit this one object here but all objects may be affected?\n\nCan we move pinning to a later stage so that the frame walker is unaffected?",
+      "range": {
+        "startLine": 285,
+        "startChar": 24,
+        "endLine": 285,
+        "endChar": 28
+      },
+      "revId": "6d56810bbbcb83e2162fe35cb29daf4e357cfec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
