@@ -16,6 +16,46 @@
       "message": "PTAL; does this make it more clear that it\u0027s inclusive indexes?",
       "revId": "893bab35516b6186f58e942975cfc01a300b63ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4ec16a9_945b6547",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-21T17:49:18Z",
+      "side": 1,
+      "message": "Good idea! LGTM with a comment.",
+      "revId": "893bab35516b6186f58e942975cfc01a300b63ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "203e9867_0ade7c0e",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-21T17:49:18Z",
+      "side": 1,
+      "message": "For consistency, consider changing this too, as well as lines 324, 333, 340, 351.",
+      "range": {
+        "startLine": 331,
+        "startChar": 25,
+        "endLine": 331,
+        "endChar": 28
+      },
+      "revId": "893bab35516b6186f58e942975cfc01a300b63ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
