@@ -16,6 +16,24 @@
       "message": "I am confused: Why do we need to instantiate a module for this? Type canonicalization happens during module decoding, so module creating should be enough. But even simpler (and a lot more efficient!) would be to just add a type via `wasm::GetTypeCanonizalizer()-\u003eAddRecursiveGroup(\u003csome function signature\u003e)`.",
       "revId": "ffb363154204825302ef20218d9998e76c7b07c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efec1af6_25d143cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-21T13:30:24Z",
+      "side": 1,
+      "message": "Well, this was the simplest way to be sure to\n1) Add extra types. (We\u0027ve had discussions on lazy validation, so there might not be a guarantee that we\u0027ll canonicalize types on module creation?)\n2) Not do anything that is not equivalent to what would happen in real-world cases (like manually adding things to the canonicalizer).\n\nI\u0027ve already spent probably more than 2 days on investigating issues with the `ClearWasmCanonicalTypesForTesting` stuff, e.g. when we had reset the rtts but forgot to also delete the compiled wrappers using these types, so I don\u0027t want to spend more time on any issues that could arise when using the TypeCanonicalizer in a non-production style use case.\nIf you think this is too expensive for the compile fuzzers, we don\u0027t need to do the same there but I\u0027m pretty sure that the cost is negligible with the deopt fuzzer that recompiles functions multiple times both with liftoff and Turbofan in a single run.",
+      "parentUuid": "29431e0c_d29893de",
+      "revId": "ffb363154204825302ef20218d9998e76c7b07c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
