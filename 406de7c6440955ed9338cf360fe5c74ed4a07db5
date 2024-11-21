@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8892c757_fb2741e9",
+        "filename": "src/compiler/backend/arm/code-generator-arm.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-11-21T15:08:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f0f9b83_ca6187b8",
+      "range": {
+        "startLine": 691,
+        "startChar": 8,
+        "endLine": 691,
+        "endChar": 10
+      },
+      "revId": "406de7c6440955ed9338cf360fe5c74ed4a07db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15553316_e6f6725b",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-11-13T13:30:10Z",
       "side": 1,
       "message": "Nit (easier to read):\n```suggestion\n    return V8_ENABLE_WASM_CODE_POINTER_TABLE_BOOL ? Word32() : WordPtr();\n```",
+      "range": {
+        "startLine": 66,
+        "startChar": 0,
+        "endLine": 70,
+        "endChar": 5
+      },
+      "revId": "406de7c6440955ed9338cf360fe5c74ed4a07db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3312fea_8bcd7abd",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-11-21T15:08:58Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "15553316_e6f6725b",
       "range": {
         "startLine": 66,
         "startChar": 0,
@@ -81,6 +129,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c978d4_a719c29d",
+        "filename": "src/compiler/wasm-graph-assembler.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-11-21T15:08:58Z",
+      "side": 1,
+      "message": "\u003e I\u0027m not very familiar with how these tables work. What happens if the code_pointer (which is technically just a table index, correct?), is modified by an attacker to be oob? Is there a full 4GB protected space for every single table kind we have?\n\nThere will be bounds check in a future CL. I still want to experiment with the fastest approach, i.e. shifting vs masking.\n\n\u003e And otherwise, just to clarify for me: If the attacker changes the code pointer to a different wasm function, that\u0027s fine because we still have the extra signature protection in place, so it can only be a \"stack-compatible\" signature (i.e. one that has the same interpretation of parameter and return stack slots) and we also prevent an attacker to call into the \"middle\" of a function?\n\nYeah, from the CFI pov we just try to guarantee that it\u0027s a valid entry point, since any mismatch in parameter count etc would just lead to memory corruption (which we assume the attacker has at this point already).",
+      "parentUuid": "ee048d11_8b7bc729",
+      "revId": "406de7c6440955ed9338cf360fe5c74ed4a07db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2e7cae6b_dd4c4860",
@@ -94,6 +160,30 @@
       "writtenOn": "2024-11-13T13:30:10Z",
       "side": 1,
       "message": "I think these constants are fine for the turbofan part as we don\u0027t want to spend much time on that code base any more, but we should have a better solution in Turboshaft.\n\nOptions:\n1) Pass the `compiler::WasmCallKind` directly.\n2) Introduce two separate functions `BuildWasmCallViaCodePointer` (or something similar) and `BuildWasmDirectCall` (and put the shared code in some \"internal\" helper function).",
+      "range": {
+        "startLine": 2264,
+        "startChar": 73,
+        "endLine": 2264,
+        "endChar": 77
+      },
+      "revId": "406de7c6440955ed9338cf360fe5c74ed4a07db5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b85e2012_6a48e911",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 2264,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-11-21T15:08:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e7cae6b_dd4c4860",
       "range": {
         "startLine": 2264,
         "startChar": 73,
