@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "167a1b01_72bb7323",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-11-21T14:31:38Z",
+      "side": 1,
+      "message": "yeah, this approach looks much cleaner. I updated the code. Thanks for the suggestion.",
+      "parentUuid": "463582ca_a1a2456f",
+      "revId": "5192dab564f5ec5536f917b41be2f03412a54afa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa8cfe6e_85db05d9",
