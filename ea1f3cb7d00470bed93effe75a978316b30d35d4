@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "add43074_8f45eaca",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-22T13:44:48Z",
+      "side": 1,
+      "message": "TODO: change. I will land it disabled, but want to see if tests would pass.",
+      "revId": "ea1f3cb7d00470bed93effe75a978316b30d35d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
