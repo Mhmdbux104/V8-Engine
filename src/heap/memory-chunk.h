@@ -125,6 +125,17 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
     // enabled, the trusted space is located outside of the sandbox and so its
     // content cannot be corrupted by an attacker.
     IS_TRUSTED = 1u << 22,
+
+    // A page that contains objects reachable from stack during a scavenge. The
+    // page will be move to quarantine at the end of the GC. This flag is used
+    // for checks and should only ever be set during a scavenge cycle.
+    TO_BE_QUARANTINED = 1u << 23,
+
+    // A page in quarantine contains at least one object that could not be moved
+    // by the last scavenge due to on-stack conservative references. Quarantined
+    // pages are not used for allocations (to make it easier to keep track of
+    // the intermediate generation).
+    IS_QUARANTINED = 1u << 24,
   };
 
   using MainThreadFlags = base::Flags<Flag, uintptr_t>;
@@ -298,6 +309,9 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
   bool IsOnlyOldOrMajorMarkingOn() const {
     return GetFlags() & kIsOnlyOldOrMajorGCInProgressMask;
   }
+
+  bool WillBeQuarantined() const { return IsFlagSet(TO_BE_QUARANTINED); }
+  bool IsQuarantined() const { return IsFlagSet(IS_QUARANTINED); }
 
   V8_INLINE static constexpr bool IsAligned(Address address) {
     return (address & kAlignmentMask) == 0;
