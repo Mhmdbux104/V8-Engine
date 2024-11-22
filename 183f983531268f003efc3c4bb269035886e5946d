@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e37e2494_9d0d868d",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2338,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-22T17:13:28Z",
+      "side": 1,
+      "message": "You\u0027re right, the lowering of the TransitionElementsKind already just loads the map, so it must be a HeapObject.",
+      "parentUuid": "1d25acb9_41a16a14",
+      "range": {
+        "startLine": 2337,
+        "startChar": 6,
+        "endLine": 2338,
+        "endChar": 70
+      },
+      "revId": "183f983531268f003efc3c4bb269035886e5946d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ddcc65d_2f973365",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-11-21T13:55:05Z",
       "side": 1,
       "message": "Any specific reason to load the map here rather than when lowering TransitionElementsKindOrCheckMap ?",
+      "range": {
+        "startLine": 2339,
+        "startChar": 6,
+        "endLine": 2341,
+        "endChar": 54
+      },
+      "revId": "183f983531268f003efc3c4bb269035886e5946d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fa35ea6_723aae73",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2341,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-22T17:13:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2ddcc65d_2f973365",
       "range": {
         "startLine": 2339,
         "startChar": 6,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc09d64d_1164c7d3",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 3159,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-22T17:13:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0674f9b_e8698c68",
+      "range": {
+        "startLine": 3159,
+        "startChar": 2,
+        "endLine": 3159,
+        "endChar": 9
+      },
+      "revId": "183f983531268f003efc3c4bb269035886e5946d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30fb5ea2_d2bfc373",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-11-21T13:55:05Z",
       "side": 1,
       "message": "This shouldn\u0027t be needed, since it doesn\u0027t look like you\u0027re dereferencing any handles",
+      "range": {
+        "startLine": 3171,
+        "startChar": 0,
+        "endLine": 3172,
+        "endChar": 39
+      },
+      "revId": "183f983531268f003efc3c4bb269035886e5946d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d7e6d1e_e98674c3",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 3172,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-22T17:13:28Z",
+      "side": 1,
+      "message": "element_kind() does; made the elements_kind accessor this BIMODAL_ thingy.",
+      "parentUuid": "30fb5ea2_d2bfc373",
       "range": {
         "startLine": 3171,
         "startChar": 0,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f51fe95_01bdd787",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 3187,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-22T17:13:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04ceb50e_cb6e40ae",
+      "range": {
+        "startLine": 3187,
+        "startChar": 48,
+        "endLine": 3187,
+        "endChar": 67
+      },
+      "revId": "183f983531268f003efc3c4bb269035886e5946d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0017d8a_1facaa09",
@@ -173,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f7e35ac_122ccaa4",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 3196,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-22T17:13:28Z",
+      "side": 1,
+      "message": "As discussed offline, Deoptimize is correct here",
+      "parentUuid": "d0017d8a_1facaa09",
+      "range": {
+        "startLine": 3195,
+        "startChar": 0,
+        "endLine": 3196,
+        "endChar": 41
+      },
+      "revId": "183f983531268f003efc3c4bb269035886e5946d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7182373_1b8d3f68",
@@ -186,6 +330,30 @@
       "writtenOn": "2024-11-21T13:55:05Z",
       "side": 1,
       "message": "If it compiles, then `V\u003cNone\u003e::Invalid()`",
+      "range": {
+        "startLine": 3205,
+        "startChar": 10,
+        "endLine": 3205,
+        "endChar": 29
+      },
+      "revId": "183f983531268f003efc3c4bb269035886e5946d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d0bbd3_2a6dbb50",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 3205,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-22T17:13:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b7182373_1b8d3f68",
       "range": {
         "startLine": 3205,
         "startChar": 10,
