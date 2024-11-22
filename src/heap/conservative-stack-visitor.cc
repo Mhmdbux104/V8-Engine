@@ -4,6 +4,7 @@
 
 #include "src/heap/conservative-stack-visitor.h"
 
+#include "src/common/globals.h"
 #include "src/execution/isolate-inl.h"
 #include "src/heap/marking-inl.h"
 #include "src/heap/memory-chunk-metadata.h"
@@ -17,13 +18,9 @@
 namespace v8 {
 namespace internal {
 
-ConservativeStackVisitor::ConservativeStackVisitor(Isolate* isolate,
-                                                   RootVisitor* delegate)
-    : ConservativeStackVisitor(isolate, delegate, delegate->collector()) {}
-
-ConservativeStackVisitor::ConservativeStackVisitor(Isolate* isolate,
-                                                   RootVisitor* delegate,
-                                                   GarbageCollector collector)
+ConservativeStackVisitor::ConservativeStackVisitor(
+    Isolate* isolate, RootVisitor* delegate, GarbageCollector collector,
+    UseMarkingBitmap use_marking_bitmap)
     : cage_base_(isolate),
 #ifdef V8_EXTERNAL_CODE_SPACE
       code_cage_base_(isolate->code_cage_base()),
@@ -34,7 +31,8 @@ ConservativeStackVisitor::ConservativeStackVisitor(Isolate* isolate,
 #endif
       delegate_(delegate),
       allocator_(isolate->heap()->memory_allocator()),
-      collector_(collector) {
+      collector_(collector),
+      use_marking_bitmap_(use_marking_bitmap) {
 }
 
 #ifdef V8_COMPRESS_POINTERS
@@ -63,16 +61,7 @@ Address ConservativeStackVisitor::FindBasePtr(
   if (chunk == nullptr) return kNullAddress;
   const MemoryChunkMetadata* chunk_metadata = chunk->Metadata();
   DCHECK(chunk_metadata->Contains(maybe_inner_ptr));
-  // If it is contained in a large page, we want to mark the only object on it.
-  if (chunk->IsLargePage()) {
-    // This could be simplified if we could guarantee that there are no free
-    // space or filler objects in large pages. A few cctests violate this now.
-    Tagged<HeapObject> obj(
-        static_cast<const LargePageMetadata*>(chunk_metadata)->GetObject());
-    return IsFreeSpaceOrFiller(obj, cage_base) ? kNullAddress : obj.address();
-  }
-  // Otherwise, we have a pointer inside a normal page.
-  const PageMetadata* page = static_cast<const PageMetadata*>(chunk_metadata);
+
   // If it is not in the young generation and we're only interested in young
   // generation pointers, we must ignore it.
   if (v8_flags.sticky_mark_bits) {
@@ -81,17 +70,39 @@ Address ConservativeStackVisitor::FindBasePtr(
       return kNullAddress;
   } else {
     if (Heap::IsYoungGenerationCollector(collector_) &&
-        !chunk->InYoungGeneration())
+        !chunk->InYoungGeneration()) {
       return kNullAddress;
+    }
 
-    // If it is in the young generation "from" semispace, it is not used and we
-    // must ignore it, as its markbits may not be clean.
-    if (chunk->IsFromPage()) return kNullAddress;
+    if (collector_ == GarbageCollector::SCAVENGER) {
+      // Scavenger already swapped the semi spaces, so all real objects should
+      // be found in to space.
+      if (chunk->IsToPage()) return kNullAddress;
+    } else {
+      // If it is in the young generation "from" semispace, it is not used and
+      // we must ignore it, as its markbits may not be clean.
+      if (chunk->IsFromPage()) return kNullAddress;
+    }
   }
 
+  // If it is contained in a large page, we want to mark the only object on it.
+  if (chunk->IsLargePage()) {
+    // This could be simplified if we could guarantee that there are no free
+    // space or filler objects in large pages. A few cctests violate this now.
+    Tagged<HeapObject> obj(
+        static_cast<const LargePageMetadata*>(chunk_metadata)->GetObject());
+    return IsFreeSpaceOrFiller(obj, cage_base) ? kNullAddress : obj.address();
+  }
+
+  // Otherwise, we have a pointer inside a normal page.
+  const PageMetadata* page = static_cast<const PageMetadata*>(chunk_metadata);
   // Try to find the address of a previous valid object on this page.
+  // TODO(379788114): Create a temporary bitmap for repeated visits to the same
+  // page during CSS from Scavenger.
   Address base_ptr =
-      MarkingBitmap::FindPreviousValidObject(page, maybe_inner_ptr);
+      use_marking_bitmap_ == UseMarkingBitmap::kEnabled
+          ? MarkingBitmap::FindPreviousValidObject(page, maybe_inner_ptr)
+          : page->area_start();
   // Iterate through the objects in the page forwards, until we find the object
   // containing maybe_inner_ptr.
   DCHECK_LE(base_ptr, maybe_inner_ptr);
@@ -135,12 +146,11 @@ void ConservativeStackVisitor::VisitConservativelyIfPointer(Address address) {
   if (V8HeapCompressionScheme::GetPtrComprCageBaseAddress(address) ==
       cage_base_.address()) {
     VisitConservativelyIfPointer(address, cage_base_);
-  }
 #ifdef V8_EXTERNAL_CODE_SPACE
-  else if (code_address_region_.contains(address)) {
+  } else if (code_address_region_.contains(address)) {
     VisitConservativelyIfPointer(address, code_cage_base_);
-  }
 #endif  // V8_EXTERNAL_CODE_SPACE
+  }
 #else   // !V8_COMPRESS_POINTERS
   VisitConservativelyIfPointer(address, cage_base_);
 #endif  // V8_COMPRESS_POINTERS

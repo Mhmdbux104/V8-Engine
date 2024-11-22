@@ -1633,6 +1633,10 @@ class Heap final {
     return new_space() || v8_flags.sticky_mark_bits;
   }
 
+#if DEBUG
+  MapWord& GetMapWordForPinnedObject(Address object);
+#endif  // DEBUG
+
  private:
   class AllocationTrackerForDebugging;
 
