@@ -1542,6 +1542,11 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                                TNode<IntPtrT> index,
                                                int additional_offset = 0);
 
+  TNode<MaybeObject> StoreWeakFixedArrayElement(TNode<WeakFixedArray> object,
+                                                TNode<IntPtrT> index,
+                                                TNode<Object> value,
+                                                int additional_offset = 0);
+
   // Load an array element from a FixedDoubleArray.
   TNode<Float64T> LoadFixedDoubleArrayElement(
       TNode<FixedDoubleArray> object, TNode<IntPtrT> index,
@@ -4665,8 +4670,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 
   template <typename TIndex>
   void StoreFixedArrayOrPropertyArrayElement(
-      TNode<UnionOf<FixedArray, PropertyArray>> array, TNode<TIndex> index,
-      TNode<Object> value, WriteBarrierMode barrier_mode = UPDATE_WRITE_BARRIER,
+      TNode<UnionOf<UnionOf<FixedArray, WeakFixedArray>, PropertyArray>> array,
+      TNode<TIndex> index, TNode<Object> value,
+      WriteBarrierMode barrier_mode = UPDATE_WRITE_BARRIER,
       int additional_offset = 0);
 
   template <typename TIndex>

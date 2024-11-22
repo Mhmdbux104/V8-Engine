@@ -1328,7 +1328,7 @@ void Heap::CreateInitialMutableObjects() {
   set_api_symbol_table(roots.empty_symbol_table());
   set_api_private_symbol_table(roots.empty_symbol_table());
 
-  set_number_string_cache(*factory->NewFixedArray(
+  set_number_string_cache(*factory->NewWeakFixedArray(
       kInitialNumberStringCacheSize * 2, AllocationType::kOld));
 
   // Unchecked to skip failing checks since required roots are uninitialized.

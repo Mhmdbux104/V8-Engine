@@ -3806,8 +3806,9 @@ void CodeStubAssembler::StoreObjectFieldRoot(TNode<HeapObject> object,
 
 template <typename TIndex>
 void CodeStubAssembler::StoreFixedArrayOrPropertyArrayElement(
-    TNode<UnionOf<FixedArray, PropertyArray>> object, TNode<TIndex> index_node,
-    TNode<Object> value, WriteBarrierMode barrier_mode, int additional_offset) {
+    TNode<UnionOf<UnionOf<FixedArray, WeakFixedArray>, PropertyArray>> object,
+    TNode<TIndex> index_node, TNode<Object> value,
+    WriteBarrierMode barrier_mode, int additional_offset) {
   // TODO(v8:9708): Do we want to keep both IntPtrT and UintPtrT variants?
   static_assert(std::is_same<TIndex, Smi>::value ||
                     std::is_same<TIndex, UintPtrT>::value ||
@@ -3820,6 +3821,8 @@ void CodeStubAssembler::StoreFixedArrayOrPropertyArrayElement(
   DCHECK(IsAligned(additional_offset, kTaggedSize));
   static_assert(static_cast<int>(OFFSET_OF_DATA_START(FixedArray)) ==
                 static_cast<int>(PropertyArray::kHeaderSize));
+  static_assert(OFFSET_OF_DATA_START(FixedArray) ==
+                OFFSET_OF_DATA_START(WeakFixedArray));
   int header_size =
       OFFSET_OF_DATA_START(FixedArray) + additional_offset - kHeapObjectTag;
   TNode<IntPtrT> offset =
@@ -3863,18 +3866,18 @@ void CodeStubAssembler::StoreFixedArrayOrPropertyArrayElement(
 
 template V8_EXPORT_PRIVATE void
 CodeStubAssembler::StoreFixedArrayOrPropertyArrayElement<Smi>(
-    TNode<UnionOf<FixedArray, PropertyArray>>, TNode<Smi>, TNode<Object>,
-    WriteBarrierMode, int);
+    TNode<UnionOf<UnionOf<FixedArray, WeakFixedArray>, PropertyArray>>,
+    TNode<Smi>, TNode<Object>, WriteBarrierMode, int);
 
 template V8_EXPORT_PRIVATE void
 CodeStubAssembler::StoreFixedArrayOrPropertyArrayElement<IntPtrT>(
-    TNode<UnionOf<FixedArray, PropertyArray>>, TNode<IntPtrT>, TNode<Object>,
-    WriteBarrierMode, int);
+    TNode<UnionOf<UnionOf<FixedArray, WeakFixedArray>, PropertyArray>>,
+    TNode<IntPtrT>, TNode<Object>, WriteBarrierMode, int);
 
 template V8_EXPORT_PRIVATE void
 CodeStubAssembler::StoreFixedArrayOrPropertyArrayElement<UintPtrT>(
-    TNode<UnionOf<FixedArray, PropertyArray>>, TNode<UintPtrT>, TNode<Object>,
-    WriteBarrierMode, int);
+    TNode<UnionOf<UnionOf<FixedArray, WeakFixedArray>, PropertyArray>>,
+    TNode<UintPtrT>, TNode<Object>, WriteBarrierMode, int);
 
 template <typename TIndex>
 void CodeStubAssembler::StoreFixedDoubleArrayElement(
@@ -8727,17 +8730,17 @@ TNode<Number> CodeStubAssembler::StringToNumber(TNode<String> input) {
 
 TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
                                                 Label* bailout) {
-  TVARIABLE(String, result);
+  TVARIABLE(Object, result);
   TVARIABLE(Smi, smi_input);
   Label if_smi(this), not_smi(this), if_heap_number(this), done(this, &result);
 
   // Load the number string cache.
-  TNode<FixedArray> number_string_cache = NumberStringCacheConstant();
+  TNode<WeakFixedArray> number_string_cache = NumberStringCacheConstant();
 
   // Make the hash mask from the length of the number string cache. It
   // contains two elements (number and string) for each cache entry.
   TNode<Uint32T> number_string_cache_length =
-      LoadAndUntagFixedArrayBaseLengthAsUint32(number_string_cache);
+      LoadAndUntagWeakFixedArrayLengthAsUint32(number_string_cache);
   TNode<Int32T> one = Int32Constant(1);
   TNode<Word32T> mask =
       Int32Sub(Word32Shr(number_string_cache_length, one), one);
@@ -8761,15 +8764,23 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
     TNode<Word32T> hash = Word32And(SmiToInt32(smi_input.value()), mask);
     TNode<IntPtrT> entry_index =
         Signed(ChangeUint32ToWord(Int32Add(hash, hash)));
-    TNode<Object> smi_key =
-        UnsafeLoadFixedArrayElement(number_string_cache, entry_index);
+    TNode<MaybeObject> maybe_key =
+        LoadWeakFixedArrayElement(number_string_cache, entry_index);
+    GotoIfNot(TaggedIsSmi(maybe_key), bailout);
     Label if_smi_cache_missed(this);
-    GotoIf(TaggedNotEqual(smi_key, smi_input.value()), &if_smi_cache_missed);
+    GotoIf(TaggedNotEqual(maybe_key, smi_input.value()), &if_smi_cache_missed);
 
     // Smi match, return value from cache entry.
-    result = CAST(UnsafeLoadFixedArrayElement(number_string_cache, entry_index,
-                                              kTaggedSize));
-    Goto(&done);
+    TNode<MaybeObject> maybe_result = LoadWeakFixedArrayElement(
+        number_string_cache, entry_index, kTaggedSize);
+    Label result_is_weak(this);
+    DispatchMaybeObject(maybe_result, bailout, bailout, &result_is_weak, &done,
+                        &result);
+    BIND(&result_is_weak);
+    {
+      result = GetHeapObjectAssumeWeak(maybe_result);
+      Goto(&done);
+    }
 
     BIND(&if_smi_cache_missed);
     {
@@ -8788,11 +8799,11 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
         result = IntToDecimalString(SmiToInt32(smi_input.value()));
 
         // Store string into cache.
-        StoreFixedArrayElement(number_string_cache, entry_index,
-                               smi_input.value());
-        StoreFixedArrayElement(number_string_cache,
-                               IntPtrAdd(entry_index, IntPtrConstant(1)),
-                               result.value());
+        StoreFixedArrayOrPropertyArrayElement(number_string_cache, entry_index,
+                                              smi_input.value());
+        StoreFixedArrayOrPropertyArrayElement(
+            number_string_cache, IntPtrAdd(entry_index, IntPtrConstant(1)),
+            result.value());
         Goto(&done);
       }
     }
@@ -8809,28 +8820,49 @@ TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input,
     TNode<IntPtrT> entry_index =
         Signed(ChangeUint32ToWord(Int32Add(hash, hash)));
 
-    // Cache entry's key must be a heap number
-    TNode<Object> number_key =
-        UnsafeLoadFixedArrayElement(number_string_cache, entry_index);
-    GotoIf(TaggedIsSmi(number_key), bailout);
-    TNode<HeapObject> number_key_heap_object = CAST(number_key);
-    GotoIfNot(IsHeapNumber(number_key_heap_object), bailout);
+    TNode<MaybeObject> maybe_key =
+        LoadWeakFixedArrayElement(number_string_cache, entry_index);
+    TVARIABLE(Object, number_key);
 
-    // Cache entry's key must match the heap number value we're looking for.
-    TNode<Int32T> low_compare = LoadObjectField<Int32T>(
-        number_key_heap_object, offsetof(HeapNumber, value_));
-    TNode<Int32T> high_compare = LoadObjectField<Int32T>(
-        number_key_heap_object, offsetof(HeapNumber, value_) + kIntSize);
-    GotoIfNot(Word32Equal(low, low_compare), bailout);
-    GotoIfNot(Word32Equal(high, high_compare), bailout);
+    Label key_is_weak(this);
+    Label key_is_strong(this);
+    DispatchMaybeObject(maybe_key, bailout, bailout, &key_is_weak,
+                        &key_is_strong, &number_key);
 
-    // Heap number match, return value from cache entry.
-    result = CAST(UnsafeLoadFixedArrayElement(number_string_cache, entry_index,
-                                              kTaggedSize));
-    Goto(&done);
+    BIND(&key_is_weak);
+    {
+      number_key = GetHeapObjectAssumeWeak(maybe_key);
+      Goto(&key_is_strong);
+    }
+    BIND(&key_is_strong);
+    {
+      TNode<HeapObject> number_key_heap_object = CAST(number_key.value());
+      // Cache entry's key must be a heap number
+      GotoIfNot(IsHeapNumber(number_key_heap_object), bailout);
+
+      // Cache entry's key must match the heap number value we're looking for.
+      TNode<Int32T> low_compare = LoadObjectField<Int32T>(
+          number_key_heap_object, offsetof(HeapNumber, value_));
+      TNode<Int32T> high_compare = LoadObjectField<Int32T>(
+          number_key_heap_object, offsetof(HeapNumber, value_) + kIntSize);
+      GotoIfNot(Word32Equal(low, low_compare), bailout);
+      GotoIfNot(Word32Equal(high, high_compare), bailout);
+
+      Label result_is_weak(this);
+      // Heap number match, return value from cache entry.
+      TNode<MaybeObject> maybe_result = LoadWeakFixedArrayElement(
+          number_string_cache, entry_index, kTaggedSize);
+      DispatchMaybeObject(maybe_result, bailout, bailout, &result_is_weak,
+                          &done, &result);
+      BIND(&result_is_weak);
+      {
+        result = GetHeapObjectAssumeWeak(maybe_result);
+        Goto(&done);
+      }
+    }
   }
   BIND(&done);
-  return result.value();
+  return CAST(result.value());
 }
 
 TNode<String> CodeStubAssembler::NumberToString(TNode<Number> input) {

@@ -156,18 +156,20 @@ Factory::CodeBuilder& Factory::CodeBuilder::set_interpreter_data(
 
 void Factory::NumberToStringCacheSet(DirectHandle<Object> number, int hash,
                                      DirectHandle<String> js_string) {
-  if (!IsUndefined(number_string_cache()->get(hash * 2), isolate()) &&
+  Tagged<MaybeObject> maybe_key = number_string_cache()->get(hash * 2);
+  if (!maybe_key.IsCleared() &&
+      !IsUndefined(maybe_key.GetHeapObjectOrSmi(), isolate()) &&
       !v8_flags.optimize_for_size) {
     int full_size = isolate()->heap()->MaxNumberToStringCacheSize();
     if (number_string_cache()->length() != full_size) {
-      DirectHandle<FixedArray> new_cache =
-          NewFixedArray(full_size, AllocationType::kOld);
+      DirectHandle<WeakFixedArray> new_cache =
+          NewWeakFixedArray(full_size, AllocationType::kOld);
       isolate()->heap()->set_number_string_cache(*new_cache);
       return;
     }
   }
   DisallowGarbageCollection no_gc;
-  Tagged<FixedArray> cache = *number_string_cache();
+  Tagged<WeakFixedArray> cache = *number_string_cache();
   cache->set(hash * 2, *number);
   cache->set(hash * 2 + 1, *js_string);
 }
@@ -175,8 +177,13 @@ void Factory::NumberToStringCacheSet(DirectHandle<Object> number, int hash,
 Handle<Object> Factory::NumberToStringCacheGet(Tagged<Object> number,
                                                int hash) {
   DisallowGarbageCollection no_gc;
-  Tagged<FixedArray> cache = *number_string_cache();
-  Tagged<Object> key = cache->get(hash * 2);
+  Tagged<WeakFixedArray> cache = *number_string_cache();
+  Tagged<MaybeObject> maybe_key = cache->get(hash * 2);
+  maybe_key.GetHeapObjectOrSmi();
+  if (maybe_key.IsCleared()) {
+    return undefined_value();
+  }
+  Tagged<Object> key = maybe_key.GetHeapObjectOrSmi();
   if (key == number ||
       (IsHeapNumber(key) && IsHeapNumber(number) &&
        Cast<HeapNumber>(key)->value() == Cast<HeapNumber>(number)->value())) {
