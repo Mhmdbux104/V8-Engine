@@ -1511,6 +1511,14 @@ bool HeapObject::release_compare_and_swap_map_word_forwarded(
   return result == static_cast<Tagged_t>(old_map_word.ptr());
 }
 
+bool HeapObject::relaxed_compare_and_swap_map_word_forwarded(
+    MapWord old_map_word, Tagged<HeapObject> new_target_object) {
+  Tagged_t result = MapField::Relaxed_CompareAndSwap(
+      *this, old_map_word,
+      MapWord::FromForwardingAddress(*this, new_target_object));
+  return result == static_cast<Tagged_t>(old_map_word.ptr());
+}
+
 int HeapObjectLayout::Size() const { return Tagged<HeapObject>(this)->Size(); }
 
 // TODO(v8:11880): consider dropping parameterless version.
