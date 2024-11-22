@@ -801,8 +801,11 @@ Tagged<InterpreterData> SharedFunctionInfo::interpreter_data(
 }
 
 void SharedFunctionInfo::set_interpreter_data(
-    Tagged<InterpreterData> interpreter_data, WriteBarrierMode mode) {
-  DCHECK(v8_flags.interpreted_frames_native_stack);
+    Isolate* isolate, Tagged<InterpreterData> interpreter_data,
+    WriteBarrierMode mode) {
+#if !defined(V8_ENABLE_ETW_STACK_WALKING)
+  DCHECK(isolate->interpreted_frames_native_stack());
+#endif  // !V8_ENABLE_ETW_STACK_WALKING
   DCHECK(!HasBaselineCode());
   SetTrustedData(interpreter_data, mode);
 }
