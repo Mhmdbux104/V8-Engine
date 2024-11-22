@@ -194,6 +194,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feaf6195_1137f7b9",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-22T13:53:40Z",
+      "side": 1,
+      "message": "Done. The implementation is indeed simpler.",
+      "parentUuid": "8d9a5b06_ad15e7d0",
+      "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d7959c0c_3ba1392e",

@@ -94,6 +94,30 @@
       },
       "revId": "6d56810bbbcb83e2162fe35cb29daf4e357cfec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2766c6c_9354bb59",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-22T13:53:40Z",
+      "side": 0,
+      "message": "I don\u0027t think that\u0027s the case.\nLooking at frames.cc:292, we\u0027re getting `active_continuation` from a root. This will always be an off-stack handle pointing to an object that is potentially reachable from stack.\nNaively maybe we could say that `active_continuation` should always be reachable from stack, which would make this code obsolete. However, I don\u0027t think that\u0027s the case, since in our benchmark evaluation we see many cases where no objects are pinned.\n\nAdditionally, I\u0027m not sure that all handles covered by `Heap::IterateRoots` will become direct handles. If some remain indirect, we will still need to iterate them separately from css.",
+      "parentUuid": "ac5a7527_7c621cb5",
+      "range": {
+        "startLine": 285,
+        "startChar": 24,
+        "endLine": 285,
+        "endChar": 28
+      },
+      "revId": "6d56810bbbcb83e2162fe35cb29daf4e357cfec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
