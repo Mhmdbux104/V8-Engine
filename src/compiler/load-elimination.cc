@@ -114,6 +114,8 @@ Reduction LoadElimination::Reduce(Node* node) {
       return ReduceMaybeGrowFastElements(node);
     case IrOpcode::kTransitionElementsKind:
       return ReduceTransitionElementsKind(node);
+    case IrOpcode::kTransitionElementsKindOrCheckMap:
+      return ReduceTransitionElementsKindOrCheckMap(node);
     case IrOpcode::kLoadField:
       return ReduceLoadField(node, FieldAccessOf(node->op()));
     case IrOpcode::kStoreField:
@@ -901,6 +903,51 @@ Reduction LoadElimination::ReduceTransitionElementsKind(Node* node) {
   } else {
     AliasStateInfo alias_info(state, object, source_map);
     state = state->KillMaps(alias_info, zone());
+  }
+  return UpdateState(node, state);
+}
+
+Reduction LoadElimination::ReduceTransitionElementsKindOrCheckMap(Node* node) {
+  ElementsTransitionWithMultipleSources transition =
+      ElementsTransitionWithMultipleSourcesOf(node->op());
+  Node* const object = NodeProperties::GetValueInput(node, 0);
+  const ZoneRefSet<Map>& source_maps = transition.sources();
+  MapRef target_map(transition.target());
+  Node* const effect = NodeProperties::GetEffectInput(node);
+  AbstractState const* state = node_states_.Get(effect);
+  if (state == nullptr) return NoChange();
+  for (MapRef source_map : source_maps) {
+    if (!IsSimpleMapChangeTransition(source_map.elements_kind(),
+                                     target_map.elements_kind())) {
+      // Kill the elements as well.
+      AliasStateInfo alias_info(state, object, source_map);
+      state = state->KillField(
+          alias_info, FieldIndexOf(JSObject::kElementsOffset, kTaggedSize),
+          MaybeHandle<Name>(), zone());
+    }
+  }
+
+  ZoneRefSet<Map> object_maps;
+  if (state->LookupMaps(object, &object_maps)) {
+    if (ZoneRefSet<Map>(target_map).contains(object_maps)) {
+      // The {object} already has the {target_map}, so this TransitionElements
+      // {node} is fully redundant (independent of what {source_map} is).
+      return Replace(effect);
+    }
+    for (MapRef source_map : source_maps) {
+      if (object_maps.contains(ZoneRefSet<Map>(source_map))) {
+        object_maps.remove(source_map, zone());
+        object_maps.insert(target_map, zone());
+        AliasStateInfo alias_info(state, object, source_map);
+        state = state->KillMaps(alias_info, zone());
+        state = state->SetMaps(object, object_maps, zone());
+      }
+    }
+  } else {
+    for (MapRef source_map : source_maps) {
+      AliasStateInfo alias_info(state, object, source_map);
+      state = state->KillMaps(alias_info, zone());
+    }
   }
   return UpdateState(node, state);
 }
