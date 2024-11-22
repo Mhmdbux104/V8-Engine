@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7d9ea71e_539882c9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-11-22T08:19:32Z",
+      "side": 1,
+      "message": "Good point! That is in a different repo, I will create a CL if this change is approved.",
+      "parentUuid": "dfc55ee4_bd3eeec9",
+      "revId": "96d032752423d06bad761d56a71779732c3b8987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cd3116c8_286b41d5",
         "filename": "src/debug/debug-interface.cc",
         "patchSetId": 2
