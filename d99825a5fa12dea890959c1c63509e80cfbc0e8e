@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "d99825a5fa12dea890959c1c63509e80cfbc0e8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e9b9c24_4e9cdb87",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-22T16:07:53Z",
+      "side": 1,
+      "message": "Can we just add this to every runtime function (via the `RUNTIME_FUNCTION` macro)?",
+      "revId": "d99825a5fa12dea890959c1c63509e80cfbc0e8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
