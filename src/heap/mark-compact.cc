@@ -5681,7 +5681,7 @@ void MarkCompactCollector::UpdatePointersInClientHeap(Isolate* client) {
 }
 
 void MarkCompactCollector::UpdatePointersInPointerTables() {
-#ifdef V8_ENABLE_SANDBOX
+#if defined(V8_ENABLE_SANDBOX) || defined(V8_ENABLE_LEAPTIERING)
   // Process an entry of a pointer table, returning either the relocated object
   // or a null pointer if the object wasn't relocated.
   auto process_entry = [&](Address content) -> Tagged<ExposedTrustedObject> {
@@ -5693,7 +5693,9 @@ void MarkCompactCollector::UpdatePointersInPointerTables() {
     DCHECK(IsExposedTrustedObject(relocated_object));
     return Cast<ExposedTrustedObject>(relocated_object);
   };
+#endif  // defined(V8_ENABLE_SANDBOX) || defined(V8_ENABLE_LEAPTIERING)
 
+#ifdef V8_ENABLE_SANDBOX
   TrustedPointerTable* const tpt = &heap_->isolate()->trusted_pointer_table();
   tpt->IterateActiveEntriesIn(
       heap_->trusted_pointer_space(),
