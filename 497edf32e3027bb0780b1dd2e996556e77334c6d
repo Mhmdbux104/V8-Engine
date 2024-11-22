@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "497edf32e3027bb0780b1dd2e996556e77334c6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1adbc956_90c01e27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-22T16:01:01Z",
+      "side": 1,
+      "message": "Nice, lgtm!\n\nToon, FYI, this is an unexpected complication of the catch lazy deopt work. We may want to look into making that exception handling behave more like an eager deopt, namely not marking the code for lazy deopt.",
+      "revId": "497edf32e3027bb0780b1dd2e996556e77334c6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83176280_3b7604c5",
+        "filename": "test/mjsunit/turboshaft/maglev-frontend/regress-379776583.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-22T16:01:01Z",
+      "side": 1,
+      "message": "very nicely simplified test.",
+      "range": {
+        "startLine": 24,
+        "startChar": 0,
+        "endLine": 24,
+        "endChar": 2
+      },
+      "revId": "497edf32e3027bb0780b1dd2e996556e77334c6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
