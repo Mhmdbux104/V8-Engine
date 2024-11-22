@@ -798,6 +798,33 @@ void ReduceNode(const Operator* op, EscapeAnalysisTracker::Scope* current,
       current->SetEscaped(checked);
       break;
     }
+    case IrOpcode::kTransitionElementsKindOrCheckMap: {
+      ElementsTransitionWithMultipleSources params =
+          ElementsTransitionWithMultipleSourcesOf(op);
+      Node* checked = current->ValueInput(0);
+      const VirtualObject* vobject = current->GetVirtualObject(checked);
+      Variable map_field;
+      Node* map;
+      if (vobject && !vobject->HasEscaped() &&
+          vobject->FieldAt(HeapObject::kMapOffset).To(&map_field) &&
+          current->Get(map_field).To(&map)) {
+        if (map) {
+          Type const map_type = NodeProperties::GetType(map);
+          if (map_type.IsHeapConstant() &&
+              params.target().equals(
+                  map_type.AsHeapConstant()->Ref().AsMap())) {
+            current->MarkForDeletion();
+            break;
+          }
+        } else {
+          // If the variable has no value, we have not reached the fixed-point
+          // yet.
+          break;
+        }
+      }
+      current->SetEscaped(checked);
+      break;
+    }
     case IrOpcode::kCompareMaps: {
       Node* object = current->ValueInput(0);
       const VirtualObject* vobject = current->GetVirtualObject(object);
