@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec223230_5f8dd24b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-11-22T10:17:21Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "326d32c193b422f8ff4fa1d1ec7c83e0f4d2936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1de6f60_34914b73",
+        "filename": "tools/clusterfuzz/foozzie/v8_mock_archs.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-11-22T10:17:21Z",
+      "side": 1,
+      "message": "FYI, we do this dance, because fuzz test cases can mess with the original built-ins and then affect these suppressions.",
+      "range": {
+        "startLine": 18,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 59
+      },
+      "revId": "326d32c193b422f8ff4fa1d1ec7c83e0f4d2936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
