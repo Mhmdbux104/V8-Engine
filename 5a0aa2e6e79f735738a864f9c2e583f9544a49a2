@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9ab4317_751f0570",
+        "filename": "src/heap/scavenger.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-11-22T14:51:31Z",
+      "side": 0,
+      "message": "I renamed this to use the same name as in `marking-visitor.h`.",
+      "revId": "5a0aa2e6e79f735738a864f9c2e583f9544a49a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
