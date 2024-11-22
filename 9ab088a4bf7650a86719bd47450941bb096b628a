@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2165bb90_a462981f",
+        "filename": "include/v8-callbacks.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-11-22T08:55:11Z",
+      "side": 1,
+      "message": "Please use `V8_DEPRECATE_SOON` here",
+      "range": {
+        "startLine": 496,
+        "startChar": 30,
+        "endLine": 496,
+        "endChar": 31
+      },
+      "revId": "9ab088a4bf7650a86719bd47450941bb096b628a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a11b4e4e_b78866e3",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1996,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-11-22T08:55:11Z",
+      "side": 1,
+      "message": "Maybe for a followup... here and elsewhere, do we need the `defined(V8_OS_WIN)` switch?\nThis would make the code a bit simpler.\n\n```\n#if defined(V8_ENABLE_ETW_STACK_WALKING)\n```",
+      "range": {
+        "startLine": 1996,
+        "startChar": 0,
+        "endLine": 1996,
+        "endChar": 62
+      },
+      "revId": "9ab088a4bf7650a86719bd47450941bb096b628a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cf1257c_b9e417fa",
+        "filename": "src/logging/log.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-11-22T08:55:11Z",
+      "side": 1,
+      "message": "IMO, this is a bit hard to read, maybe we can simplify this. Just relying on `v8_flags.interpreted_frames_native_stack` is probably good enough here.\n\n- If we\u0027re on `V8_OS_WIN` and someone accidentally started with `--interpreted_frames_native_stack`, the original code is still ok\n- For lazyily enabled native interpreter frames un der `V8_ENABLE_ETW_STACK_WALKING` you might have `interpreted_frames_native_stack \u003d\u003d false` by default, which means you don\u0027t hit this code path",
+      "range": {
+        "startLine": 138,
+        "startChar": 0,
+        "endLine": 140,
+        "endChar": 53
+      },
+      "revId": "9ab088a4bf7650a86719bd47450941bb096b628a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4d48c6d_fae7527b",
+        "filename": "src/objects/shared-function-info-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-11-22T08:55:11Z",
+      "side": 1,
+      "message": "There is only one call site, so let\u0027s pass in the isolate here and turn this into a full DCHECK:\n\n`DCHECK(isolate-\u003einterpreted_frames_native_stack());`",
+      "range": {
+        "startLine": 805,
+        "startChar": 0,
+        "endLine": 805,
+        "endChar": 64
+      },
+      "revId": "9ab088a4bf7650a86719bd47450941bb096b628a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "47a0a39e_79e7a5ad",
+        "filename": "test/unittests/interpreter/interpreter-unittest.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 4751,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-11-22T08:55:11Z",
+      "side": 1,
+      "message": "nit: bogus change",
+      "revId": "9ab088a4bf7650a86719bd47450941bb096b628a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
