@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f7a92c88_b3db52fb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-22T10:24:35Z",
+      "side": 1,
+      "message": "LGTM thanks",
+      "revId": "326d32c193b422f8ff4fa1d1ec7c83e0f4d2936d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c1de6f60_34914b73",
         "filename": "tools/clusterfuzz/foozzie/v8_mock_archs.js",
         "patchSetId": 1
