@@ -1458,6 +1458,7 @@ void WebAssemblyTableImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
   Local<Context> context = isolate->GetCurrentContext();
   Local<v8::Object> descriptor = Local<Object>::Cast(info[0]);
   i::wasm::ValueType type;
+  bool is_function_table = false;
   // Parse the 'element' property of the `descriptor`.
   {
     v8::Local<v8::Value> value;
@@ -1474,11 +1475,13 @@ void WebAssemblyTableImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
     // The JS api uses 'anyfunc' instead of 'funcref'.
     if (string->IsEqualTo(base::CStrVector("anyfunc"))) {
       type = i::wasm::kWasmFuncRef;
+      is_function_table = true;
     } else if (enabled_features.has_type_reflection() &&
                string->IsEqualTo(base::CStrVector("funcref"))) {
       // With the type reflection proposal, "funcref" replaces "anyfunc",
       // and anyfunc just becomes an alias for "funcref".
       type = i::wasm::kWasmFuncRef;
+      is_function_table = true;
     } else if (string->IsEqualTo(base::CStrVector("externref"))) {
       type = i::wasm::kWasmExternRef;
     } else if (enabled_features.has_stringref() &&
@@ -1501,6 +1504,10 @@ void WebAssemblyTableImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
     }
     // TODO(14616): Support shared types.
   }
+
+  // If the JS API ever gets a way to refer to specific function types,
+  // this will need to perform a subtype check.
+  DCHECK_EQ(is_function_table, type == i::wasm::kWasmFuncRef);
 
   // Parse the 'address' property of the `descriptor`.
   std::optional<AddressType> maybe_address_type =
@@ -1527,9 +1534,11 @@ void WebAssemblyTableImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
   if (!maybe_maybe_maximum) return js_api_scope.AssertException();
   std::optional<uint64_t> maybe_maximum = *maybe_maybe_maximum;
 
+  DCHECK(!type.has_index());  // The JS API can't express type indices.
+  i::wasm::CanonicalValueType canonical_type{type};
   i::Handle<i::WasmTableObject> table_obj = i::WasmTableObject::New(
-      i_isolate, i::Handle<i::WasmTrustedInstanceData>(), type, initial,
-      maybe_maximum.has_value(),
+      i_isolate, i::Handle<i::WasmTrustedInstanceData>(), type, canonical_type,
+      is_function_table, initial, maybe_maximum.has_value(),
       maybe_maximum.value_or(0) /* note: unused if previous param is false */,
       DefaultReferenceValue(i_isolate, type), address_type);
 
@@ -2244,7 +2253,7 @@ i::Handle<i::JSFunction> NewPromisingWasmExportedFunction(
       i_isolate->factory()->NewWasmFuncRef(internal, rtt);
   internal->set_call_target(trusted_instance_data->GetCallTarget(func_index));
   if (func_index < num_imported_functions) {
-    i::Cast<i::WasmImportData>(implicit_arg)->set_call_origin(*func_ref);
+    i::Cast<i::WasmImportData>(implicit_arg)->set_call_origin(*internal);
   }
 
   i::Handle<i::JSFunction> result = i::WasmExportedFunction::New(

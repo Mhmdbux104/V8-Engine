@@ -131,6 +131,27 @@ void WeakObjects::UpdateWeakReferencesTrivial(
 }
 
 // static
+void WeakObjects::UpdateWeakReferencesTrusted(
+    WeakObjectWorklist<TrustedObjectAndSlot>& weak_references) {
+  weak_references.Update(
+      [](TrustedObjectAndSlot slot_in, TrustedObjectAndSlot* slot_out) -> bool {
+        Tagged<HeapObject> heap_obj = slot_in.heap_object;
+        Tagged<HeapObject> forwarded = ForwardingAddress(heap_obj);
+
+        if (!forwarded.is_null()) {
+          ptrdiff_t distance_to_slot =
+              slot_in.slot.address() - slot_in.heap_object.ptr();
+          Address new_slot = forwarded.ptr() + distance_to_slot;
+          slot_out->heap_object = forwarded;
+          slot_out->slot = ProtectedPointerSlot(new_slot);
+          return true;
+        }
+
+        return false;
+      });
+}
+
+// static
 void WeakObjects::UpdateWeakReferencesNonTrivial(
     WeakObjectWorklist<HeapObjectAndSlot>& weak_references) {
   UpdateWeakReferencesHelper(weak_references);

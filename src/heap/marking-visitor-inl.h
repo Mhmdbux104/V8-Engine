@@ -117,7 +117,10 @@ void MarkingVisitorBase<ConcreteVisitor>::ProcessWeakHeapObject(
     // Distinguish trivial cases (non involving custom weakness) from
     // non-trivial ones. The latter are maps in host objects of type Map,
     // TransitionArray and DescriptorArray.
-    if (V8_LIKELY(IsTrivialWeakReferenceValue(host, heap_object))) {
+    if constexpr (std::is_same_v<THeapObjectSlot, ProtectedPointerSlot>) {
+      local_weak_objects_->weak_references_trusted_local.Push(
+          TrustedObjectAndSlot{host, slot});
+    } else if (V8_LIKELY(IsTrivialWeakReferenceValue(host, heap_object))) {
       local_weak_objects_->weak_references_trivial_local.Push(
           HeapObjectAndSlot{host, slot});
     } else {
