@@ -178,6 +178,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8d9a5b06_ad15e7d0",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 233,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-22T09:02:23Z",
+      "side": 1,
+      "message": "I think 2) is still needed. We only keep around a few pages, but 4 pages are already 1MB and, assuming the quarantined pages are mostly empty, that means we\u0027re \"stealing\" 1MB away from the space which I think we should avoid.\n\nI\u0027m trying the alternative approach and will ping once it\u0027s ready.",
+      "parentUuid": "ced76de7_9cea41ce",
+      "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d7959c0c_3ba1392e",
         "filename": "src/heap/scavenger-inl.h",
         "patchSetId": 5
@@ -295,6 +313,24 @@
       "side": 1,
       "message": "Ah right, alternatively we could also put it into `HeapLayout` since this lives in src/heap as well and can be used from frames.cc as well iirc. (Note that this is just a nit/suggestion from my side, it\u0027s obviously up to you to decide as I am fine totally find either way).",
       "parentUuid": "119aed6a_5a591a5d",
+      "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "774c8698_5cd84b7c",
+        "filename": "src/objects/heap-object-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-22T09:02:23Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b00147d4_a6f67a5f",
       "revId": "afb1151910b627e6ef26166ab12a2793ede4511b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

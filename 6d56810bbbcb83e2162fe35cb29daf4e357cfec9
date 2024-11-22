@@ -46,6 +46,30 @@
       },
       "revId": "6d56810bbbcb83e2162fe35cb29daf4e357cfec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "135d802e_b51adab3",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-22T09:02:23Z",
+      "side": 0,
+      "message": "Yes, all `Casts` during scavenges, and specifically in the stack frame iterator, would need to account for potentially pinned objects.\nIt indeed seems similar to `GcSafeCode`.\nI looked through the `StackFrameIterator` code and found only one other case that I think will be affected (fixed in the latest patchset).\n\nUnfortunately we can\u0027t move pinning to a later stage. Iterating the stack frames would already scavenge objects and move them. Thus pinning must happen first to avoid moving the objects that are also reachable from stack.\n(If objects were immutable we could allow moving them and keeping a pinned copy at the same time, but that\u0027s not the case here afaik.)",
+      "parentUuid": "8c93b178_08c5349e",
+      "range": {
+        "startLine": 285,
+        "startChar": 24,
+        "endLine": 285,
+        "endChar": 28
+      },
+      "revId": "6d56810bbbcb83e2162fe35cb29daf4e357cfec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
