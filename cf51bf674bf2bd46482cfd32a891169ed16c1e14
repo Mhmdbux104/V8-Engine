@@ -194,6 +194,24 @@
       "parentUuid": "3f0a780b_93355cdc",
       "revId": "cf51bf674bf2bd46482cfd32a891169ed16c1e14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb133346_91704d1c",
+        "filename": "src/base/vector.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-22T11:16:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e3d6969_25ada737",
+      "revId": "cf51bf674bf2bd46482cfd32a891169ed16c1e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
