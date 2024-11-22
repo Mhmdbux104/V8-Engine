@@ -274,6 +274,9 @@ class WasmScript : public Script {
 
   uint32_t GetFunctionHash(int function_index);
 
+  bool GetModuleBuildId(std::vector<uint8_t>& build_id) const;
+  std::vector<uint8_t> GetModuleHash() const;
+
   int CodeOffset() const;
   int CodeLength() const;
 };

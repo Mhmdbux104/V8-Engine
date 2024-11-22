@@ -209,9 +209,29 @@ class ActualScript : public V8DebuggerScript {
     return script()->SetInstrumentationBreakpoint(id);
   }
 
-  const String16& hash() const override {
+  String16 hash() const override {
     if (!m_hash.isEmpty()) return m_hash;
     v8::HandleScope scope(m_isolate);
+#if V8_ENABLE_WEBASSEMBLY
+    if (m_language == Language::WebAssembly) {
+      v8::Local<v8::debug::Script> script = this->script();
+      DCHECK(script->IsWasm());
+      auto wasm_script = v8::debug::WasmScript::Cast(*script);
+      std::vector<uint8_t> hash;
+      // Gets the "build_id" custom section, if available.
+      if (!wasm_script->GetModuleBuildId(hash)) {
+        // Otherwise calculate a SHA256 hash from the bytecode.
+        hash = v8::debug::WasmScript::Cast(*script)->GetModuleHash();
+      }
+
+      String16Builder formatted_hash;
+      for (size_t i = 0; i < hash.size(); i++) {
+        formatted_hash.appendUnsignedAsHex(static_cast<uint8_t>(hash[i]));
+      }
+      m_hash = formatted_hash.toString();
+      return m_hash;
+    }
+#endif  // V8_ENABLE_WEBASSEMBLY
     v8::Local<v8::String> v8Source;
     if (!m_scriptSource.Get(m_isolate)->JavaScriptCode().ToLocal(&v8Source)) {
       v8Source = v8::String::Empty(m_isolate);

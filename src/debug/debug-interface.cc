@@ -23,6 +23,8 @@
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/debug/debug-wasm-objects-inl.h"
+#include "src/utils/sha-256.h"
+#include "src/wasm/module-decoder.h"
 #include "src/wasm/wasm-disassembler.h"
 #include "src/wasm/wasm-engine.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -918,6 +920,55 @@ uint32_t WasmScript::GetFunctionHash(int function_index) {
   // TODO(herhut): Maybe also take module, name and signature into account.
   return i::StringHasher::HashSequentialString(function_bytes.begin(),
                                                function_bytes.length(), 0);
+}
+
+bool WasmScript::GetModuleBuildId(std::vector<uint8_t>& build_id) const {
+  i::DisallowGarbageCollection no_gc;
+  auto script = Utils::OpenDirectHandle(this);
+  DCHECK_EQ(i::Script::Type::kWasm, script->type());
+  i::wasm::NativeModule* native_module = script->wasm_native_module();
+  std::vector<i::wasm::CustomSectionOffset> custom_sections =
+      i::wasm::DecodeCustomSections(native_module->wire_bytes());
+
+  // Find "build_id" custom sections.
+  for (auto& section : custom_sections) {
+    std::string section_name(
+        reinterpret_cast<const char*>(native_module->wire_bytes().begin() +
+                                      section.name.offset()),
+        reinterpret_cast<const char*>(native_module->wire_bytes().begin() +
+                                      section.name.offset() +
+                                      section.name.length()));
+    if (section_name != "build_id") continue;
+
+    const uint8_t* section_payload_start =
+        native_module->wire_bytes().begin() + section.payload.offset();
+    const uint8_t* section_payload_end =
+        section_payload_start + section.payload.length();
+
+    // Ignore this section if it does not contain valid data.
+    i::wasm::Decoder decoder(section_payload_start, section_payload_end);
+    uint32_t hash_len = decoder.consume_u32v();
+    if (decoder.failed() || !decoder.checkAvailable(hash_len)) continue;
+
+    build_id = std::vector<uint8_t>(
+        section_payload_start + decoder.position(),
+        section_payload_start + decoder.position() + hash_len);
+    return true;
+  }
+
+  return false;
+}
+
+std::vector<uint8_t> WasmScript::GetModuleHash() const {
+  i::DisallowGarbageCollection no_gc;
+  auto script = Utils::OpenDirectHandle(this);
+  DCHECK_EQ(i::Script::Type::kWasm, script->type());
+  i::wasm::NativeModule* native_module = script->wasm_native_module();
+
+  uint8_t buffer[kSizeOfSha256Digest];
+  i::SHA256_hash(native_module->wire_bytes().begin(),
+                 native_module->wire_bytes().size(), buffer);
+  return std::vector<uint8_t>(buffer, buffer + kSizeOfSha256Digest);
 }
 
 int WasmScript::CodeOffset() const {
