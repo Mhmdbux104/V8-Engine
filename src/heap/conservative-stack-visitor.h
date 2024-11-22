@@ -19,12 +19,13 @@ class RootVisitor;
 class V8_EXPORT_PRIVATE ConservativeStackVisitor
     : public ::heap::base::StackVisitor {
  public:
-  enum class UseMarkingBitmap { kEnabled, kDisabled };
+  enum class HandleMissingObjectsInBitmap { kIgnore, kSet };
 
   ConservativeStackVisitor(
       Isolate* isolate, RootVisitor* delegate,
       GarbageCollector collector = GarbageCollector::MARK_COMPACTOR,
-      UseMarkingBitmap use_marking_bitmap = UseMarkingBitmap::kEnabled);
+      HandleMissingObjectsInBitmap handle_missing_objects =
+          HandleMissingObjectsInBitmap::kIgnore);
 
   void VisitPointer(const void* pointer) final;
 
@@ -41,7 +42,7 @@ class V8_EXPORT_PRIVATE ConservativeStackVisitor
   static ConservativeStackVisitor ForTesting(Isolate* isolate,
                                              GarbageCollector collector) {
     return ConservativeStackVisitor(isolate, nullptr, collector,
-                                    UseMarkingBitmap::kEnabled);
+                                    HandleMissingObjectsInBitmap::kIgnore);
   }
 
  private:
@@ -69,7 +70,7 @@ class V8_EXPORT_PRIVATE ConservativeStackVisitor
   RootVisitor* const delegate_;
   MemoryAllocator* const allocator_;
   const GarbageCollector collector_;
-  const UseMarkingBitmap use_marking_bitmap_;
+  const HandleMissingObjectsInBitmap handle_missing_objects_;
 };
 
 }  // namespace internal
