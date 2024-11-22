@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b685a706_6c3215b7",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-22T06:17:46Z",
+      "side": 1,
+      "message": "this needs to be an _additive_ safe integer, (I think `max safe integer/2`), otherwise you\u0027ll get correctness issues for `(kMaxSafeInteger + 1) | 0`",
+      "range": {
+        "startLine": 69,
+        "startChar": 30,
+        "endLine": 69,
+        "endChar": 43
+      },
+      "revId": "f110b90b108384c1951d5e23c8a31920cfd2dcfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
