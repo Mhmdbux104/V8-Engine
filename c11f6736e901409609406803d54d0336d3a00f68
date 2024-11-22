@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8d7a07c_706c84e4",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-22T12:53:05Z",
+      "side": 1,
+      "message": "This is a little bit unfortunate. I think the reason this is needed is because:\n* Here we create an SFI with kCompileLazy and parameter_count 0 (so far so good): https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/factory-base.cc;l\u003d444;drc\u003dfef5d519bab86dbd712d76bfca5be90a6e03459c\n* Afterwards, here we change the parameter_count: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/shared-function-info.cc;l\u003d549;drc\u003dab5770f121a82ae9b59982d7e23346da7ffb04f6 now we\u0027re inconsistent\n* Most of the time we then change to UncompileData here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/shared-function-info.cc;l\u003d602;drc\u003dab5770f121a82ae9b59982d7e23346da7ffb04f6 but this doesn\u0027t always happen so we may be left in an inconsistent state\n\nI\u0027m not sure if there\u0027s a better way. I briefly tried using kIllegal instead of kCompileLazy, but then all sorts of other stuff fails. Let me know if you have other ideas.",
+      "revId": "c11f6736e901409609406803d54d0336d3a00f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

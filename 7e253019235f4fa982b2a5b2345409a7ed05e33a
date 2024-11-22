@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0eb5edd_fc1b33c7",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-22T12:53:05Z",
+      "side": 1,
+      "message": "@rezvan@chromium.org could you double-check this? I had to change this because otherwise `Builtins::CheckFormalParameterCount` complains here because the SFI reports 2 formal parameters (the one here plus the receiver) while the Code reports only 1 formal parameter (the receiver) as the builtin is defined with not arguments here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/iterator.tq;l\u003d320;drc\u003d785b00ee5b0e355edb4e9264b160eb512a845bef\n\n(I think) the effect of this change is that now `.length` on the function objects using this SFI will report 0 instead of 1. It doesn\u0027t look like anything relies on that as no tests fail, but might be worth double-checking if this is correct.",
+      "revId": "7e253019235f4fa982b2a5b2345409a7ed05e33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
