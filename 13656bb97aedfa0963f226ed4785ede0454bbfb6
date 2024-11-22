@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f12c2f7_fd2897e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-22T10:09:33Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "13656bb97aedfa0963f226ed4785ede0454bbfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ded0e5d_fadd2eb5",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-22T10:09:33Z",
+      "side": 1,
+      "message": "This is only executed on the main thread, right? Maybe add a DCHECK.",
+      "range": {
+        "startLine": 393,
+        "startChar": 4,
+        "endLine": 393,
+        "endChar": 55
+      },
+      "revId": "13656bb97aedfa0963f226ed4785ede0454bbfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "898d663e_2556bece",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-22T10:09:33Z",
+      "side": 1,
+      "message": "Can you please add a dcheck here that we are on the main thread (mostly for documentation purposes).",
+      "revId": "13656bb97aedfa0963f226ed4785ede0454bbfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5461640b_5d4b8a33",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3033,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-22T10:09:33Z",
+      "side": 1,
+      "message": "`--turboshaft-csa` is enabled by default for 3 months now. But I think we should still land it like that (and potentially delete it soon again), so that we have this around in case we need to revert back for some reason.",
+      "range": {
+        "startLine": 3033,
+        "startChar": 38,
+        "endLine": 3033,
+        "endChar": 54
+      },
+      "revId": "13656bb97aedfa0963f226ed4785ede0454bbfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

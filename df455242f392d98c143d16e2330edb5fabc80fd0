@@ -34,6 +34,24 @@
       "parentUuid": "4ecb8d6f_34eb4029",
       "revId": "df455242f392d98c143d16e2330edb5fabc80fd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8033181d_dd9b1747",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3371,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-22T10:09:33Z",
+      "side": 1,
+      "message": "(earlier comment I missed to submit)\nI have to admit I have some difficulties wrapping my head around the entire compilation process and the many different pieces that are involved here (one would think that this wouldn\u0027t be such a hard thing to do). If I understand the problem you describe correctly, it is that spawning background compilation jobs is inherently tied to `CodeAssembler` which is not used for TSA builtins? I need to look into this further. You can go forward with this CL and just ignore TSA builtins for now (they are still behind an experimental gn arg) and I can take a closer look in a follow up on how to migrate those. There is a good chance that I want to clean up all this mess in `pipeline.cc` again soon anyway, in particular now that wasm is shipped on Turboshaft, too, we will be able to delete lots of unused Turbofan stuff soonish.",
+      "parentUuid": "4ecb8d6f_34eb4029",
+      "revId": "df455242f392d98c143d16e2330edb5fabc80fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
