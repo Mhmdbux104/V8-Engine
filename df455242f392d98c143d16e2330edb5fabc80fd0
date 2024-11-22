@@ -52,6 +52,24 @@
       "parentUuid": "4ecb8d6f_34eb4029",
       "revId": "df455242f392d98c143d16e2330edb5fabc80fd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "14604b33_610bdd03",
+        "filename": "src/interpreter/interpreter-generator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3371,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-22T16:47:14Z",
+      "side": 1,
+      "message": "\u003e  If I understand the problem you describe correctly, it is that spawning background compilation jobs is inherently tied to CodeAssembler which is not used for TSA builtins?\n\nThat\u0027s right. In particular, you need to have a `CodeAssemblerState` around for the entire duration of the job.",
+      "parentUuid": "8033181d_dd9b1747",
+      "revId": "df455242f392d98c143d16e2330edb5fabc80fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

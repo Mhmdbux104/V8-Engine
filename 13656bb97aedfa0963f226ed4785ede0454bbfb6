@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9801cd48_bec3205b",
+        "filename": "src/builtins/setup-builtins-internal.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-22T16:47:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0ded0e5d_fadd2eb5",
+      "range": {
+        "startLine": 393,
+        "startChar": 4,
+        "endLine": 393,
+        "endChar": 55
+      },
+      "revId": "13656bb97aedfa0963f226ed4785ede0454bbfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "898d663e_2556bece",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "127ed245_aa949705",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-22T16:47:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "898d663e_2556bece",
+      "revId": "13656bb97aedfa0963f226ed4785ede0454bbfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5461640b_5d4b8a33",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-11-22T10:09:33Z",
       "side": 1,
       "message": "`--turboshaft-csa` is enabled by default for 3 months now. But I think we should still land it like that (and potentially delete it soon again), so that we have this around in case we need to revert back for some reason.",
+      "range": {
+        "startLine": 3033,
+        "startChar": 38,
+        "endLine": 3033,
+        "endChar": 54
+      },
+      "revId": "13656bb97aedfa0963f226ed4785ede0454bbfb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e73eab0_dcc6a8ea",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3033,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-22T16:47:14Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5461640b_5d4b8a33",
       "range": {
         "startLine": 3033,
         "startChar": 38,
