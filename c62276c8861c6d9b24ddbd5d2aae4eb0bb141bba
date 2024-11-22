@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf9799b4_ded23bd6",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 15
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-22T08:44:03Z",
+      "side": 1,
+      "message": "Ack, the copying might make the time within the mutex shorter, but I don\u0027t think that\u0027s worth it.",
+      "parentUuid": "ff2ee898_db7a5369",
+      "revId": "c62276c8861c6d9b24ddbd5d2aae4eb0bb141bba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f65ad19e_b7d91f0b",
