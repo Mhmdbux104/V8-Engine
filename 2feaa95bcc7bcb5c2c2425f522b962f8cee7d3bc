@@ -16,6 +16,40 @@
       "message": "How about we now require leaptiering for the sandbox?",
       "revId": "2feaa95bcc7bcb5c2c2425f522b962f8cee7d3bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37ef7fa0_118f42b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-22T14:03:10Z",
+      "side": 1,
+      "message": "Looks good!",
+      "revId": "2feaa95bcc7bcb5c2c2425f522b962f8cee7d3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a02cacfa_0dde6def",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-22T14:03:10Z",
+      "side": 1,
+      "message": "We have a similar block of code around line 700, but it\u0027s also fine to have it here.",
+      "revId": "2feaa95bcc7bcb5c2c2425f522b962f8cee7d3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
