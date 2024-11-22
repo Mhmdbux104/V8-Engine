@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e45ea69_deeb578b",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-22T15:16:33Z",
+      "side": 1,
+      "message": "It was confusing for me that we need two passes initially. If we leave this as is, I think we need a comment here saying that you need to first collect and pin objects before scanning the rest of the root set which is why you cannot do this in a single pass in `IterateRoots`. \n\nOn the other hand, if we refactor `IterateRoots()` to scan the native stack first, you could actually nicely get away with just using this API.\n\nThoughts?",
+      "range": {
+        "startLine": 614,
+        "startChar": 8,
+        "endLine": 614,
+        "endChar": 9
+      },
+      "revId": "56e519e3195d331ed1e3fcd0d7e571cfde7e09e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
