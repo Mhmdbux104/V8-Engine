@@ -6510,12 +6510,8 @@ Address Smi::LexicographicCompare(Isolate* isolate, Tagged<Smi> x,
 }
 
 void JSFinalizationRegistry::RemoveCellFromUnregisterTokenMap(
-    Isolate* isolate, Address raw_finalization_registry,
-    Address raw_weak_cell) {
+    Isolate* isolate, Tagged<WeakCell> weak_cell) {
   DisallowGarbageCollection no_gc;
-  Tagged<JSFinalizationRegistry> finalization_registry =
-      Cast<JSFinalizationRegistry>(Tagged<Object>(raw_finalization_registry));
-  Tagged<WeakCell> weak_cell = Cast<WeakCell>(Tagged<Object>(raw_weak_cell));
   DCHECK(!IsUndefined(weak_cell->unregister_token(), isolate));
   Tagged<Undefined> undefined = ReadOnlyRoots(isolate).undefined_value();
 
@@ -6525,7 +6521,7 @@ void JSFinalizationRegistry::RemoveCellFromUnregisterTokenMap(
   // caller after looping, or on exception.
   if (IsUndefined(weak_cell->key_list_prev(), isolate)) {
     Tagged<SimpleNumberDictionary> key_map =
-        Cast<SimpleNumberDictionary>(finalization_registry->key_map());
+        Cast<SimpleNumberDictionary>(this->key_map());
     Tagged<HeapObject> unregister_token = weak_cell->unregister_token();
     uint32_t key = Smi::ToInt(Object::GetHash(unregister_token));
     InternalIndex entry = key_map->FindEntry(isolate, key);
@@ -6559,6 +6555,81 @@ void JSFinalizationRegistry::RemoveCellFromUnregisterTokenMap(
   weak_cell->set_unregister_token(undefined);
   weak_cell->set_key_list_prev(undefined);
   weak_cell->set_key_list_next(undefined);
+}
+
+Tagged<WeakCell> JSFinalizationRegistry::PopClearedCell(
+    Isolate* isolate, bool* key_map_may_need_shrink) {
+  DisallowGarbageCollection no_gc;
+  Tagged<Undefined> undefined = ReadOnlyRoots(isolate).undefined_value();
+
+  Tagged<WeakCell> head = Cast<WeakCell>(cleared_cells());
+  DCHECK(IsUndefined(head->prev(), isolate));
+  Tagged<Union<Undefined, WeakCell>> tail = head->next();
+  head->set_next(undefined);
+  if (IsWeakCell(tail)) Cast<WeakCell>(tail)->set_prev(undefined);
+  set_cleared_cells(tail);
+
+  // If the WeakCell has an unregister token, remove the cell from the
+  // unregister token linked lists and and the unregister token from key_map.
+  // This doesn't shrink key_map, which is done manually after the cleanup loop
+  // to avoid a runtime call.
+  if (!IsUndefined(head->unregister_token(), isolate)) {
+    RemoveCellFromUnregisterTokenMap(isolate, head);
+    *key_map_may_need_shrink = true;
+  }
+
+  return head;
+}
+
+void JSFinalizationRegistry::ShrinkKeyMap(
+    Isolate* isolate,
+    DirectHandle<JSFinalizationRegistry> finalization_registry) {
+  if (!IsUndefined(finalization_registry->key_map(), isolate)) {
+    Handle<SimpleNumberDictionary> key_map =
+        handle(Cast<SimpleNumberDictionary>(finalization_registry->key_map()),
+               isolate);
+    key_map = SimpleNumberDictionary::Shrink(isolate, key_map);
+    finalization_registry->set_key_map(*key_map);
+  }
+}
+
+// ES#sec-cleanup-finalization-registry
+// static
+Maybe<bool> JSFinalizationRegistry::Cleanup(
+    Isolate* isolate,
+    DirectHandle<JSFinalizationRegistry> finalization_registry) {
+  // 1. Assert: finalizationRegistry has [[Cells]] and [[CleanupCallback]]
+  // internal slots. (By construction.)
+
+  // 2. Let callback be finalizationRegistry.[[CleanupCallback]].
+  // (Done below.)
+
+  // 3. While finalizationRegistry.[[Cells]] contains a Record cell such that
+  //    cell.[[WeakRefTarget]] is empty, an implementation may perform the
+  //    following steps:
+  bool key_map_may_need_shrink = false;
+  while (finalization_registry->NeedsCleanup()) {
+    // a. Choose any such cell.
+    // b. Remove cell from finalizationRegistry.[[Cells]].
+    DirectHandle<WeakCell> weak_cell(finalization_registry->PopClearedCell(
+                                         isolate, &key_map_may_need_shrink),
+                                     isolate);
+    DirectHandle<Object> callback(finalization_registry->cleanup(), isolate);
+
+    // c. Perform ? HostCallJobCallback(callback, undefined, «
+    // cell.[[HeldValue]] »).
+    DirectHandle<Object> argv[] = {handle(weak_cell->holdings(), isolate)};
+    if (Execution::Call(isolate, callback,
+                        isolate->factory()->undefined_value(),
+                        base::VectorOf(argv))
+            .is_null()) {
+      if (key_map_may_need_shrink) ShrinkKeyMap(isolate, finalization_registry);
+      return Nothing<bool>();
+    }
+  }
+
+  if (key_map_may_need_shrink) ShrinkKeyMap(isolate, finalization_registry);
+  return Just(true);
 }
 
 // static
