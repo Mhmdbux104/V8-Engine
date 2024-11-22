@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b01f486d_cd5e35d7",
+        "filename": "src/debug/debug-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-11-22T09:37:59Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cd3116c8_286b41d5",
+      "revId": "96d032752423d06bad761d56a71779732c3b8987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27094167_cb7c196d",
@@ -66,6 +84,24 @@
       "writtenOn": "2024-11-21T19:18:09Z",
       "side": 1,
       "message": "I know we discussed this offline, but I wonder if this should instead be one of the variations of [Debugger.DebugSymbols](https://chromedevtools.github.io/devtools-protocol/tot/Debugger/#type-DebugSymbols), e.g.:\n\n```json\n{\n  \"type\": \"DWARFBuildId\",\n  \"externalURL\": \"abbc929501a...\"\n}\n```\n\n`Debugger.scriptParsed` is an array of DebugSymbols to this can be purely additive if the build ID is actually defined in the object.",
+      "revId": "96d032752423d06bad761d56a71779732c3b8987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "edf0e90e_f9a5875f",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-11-22T09:37:59Z",
+      "side": 1,
+      "message": "I think this should still be `ExternalDWARF`, the build_id is only a different (and standard) way to identify the external symbols file.",
+      "parentUuid": "27094167_cb7c196d",
       "revId": "96d032752423d06bad761d56a71779732c3b8987",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
