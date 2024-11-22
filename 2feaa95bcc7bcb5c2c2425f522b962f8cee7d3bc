@@ -50,6 +50,24 @@
       "message": "We have a similar block of code around line 700, but it\u0027s also fine to have it here.",
       "revId": "2feaa95bcc7bcb5c2c2425f522b962f8cee7d3bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3c7e639_64fdc57e",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-22T14:22:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a02cacfa_0dde6def",
+      "revId": "2feaa95bcc7bcb5c2c2425f522b962f8cee7d3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
