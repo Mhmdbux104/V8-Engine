@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d422be84_5053367d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-22T13:44:30Z",
+      "side": 1,
+      "message": "How about we now require leaptiering for the sandbox?",
+      "revId": "2feaa95bcc7bcb5c2c2425f522b962f8cee7d3bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
