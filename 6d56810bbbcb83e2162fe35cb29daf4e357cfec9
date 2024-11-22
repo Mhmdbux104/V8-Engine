@@ -70,6 +70,30 @@
       },
       "revId": "6d56810bbbcb83e2162fe35cb29daf4e357cfec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ac5a7527_7c621cb5",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-11-22T09:43:31Z",
+      "side": 0,
+      "message": "Isn\u0027t the issue that we iterate the stack twice here? The first time during the conservative stack scan and the second time during the regular `Heap::IterateRoots` call. If we would use `SkipRoot::kStack` with `v8_flags.scavenger_pinning_objects` (not sure we want this), we shouldn\u0027t reach this code path anymore after we have pinned objects reachable from the stack.",
+      "parentUuid": "135d802e_b51adab3",
+      "range": {
+        "startLine": 285,
+        "startChar": 24,
+        "endLine": 285,
+        "endChar": 28
+      },
+      "revId": "6d56810bbbcb83e2162fe35cb29daf4e357cfec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
