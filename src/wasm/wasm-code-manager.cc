@@ -2212,7 +2212,7 @@ VirtualMemory WasmCodeManager::TryAllocate(size_t size) {
     // Try resetting {next_code_space_hint_}, which might fail if another thread
     // bumped it in the meantime.
     Address bumped_hint = hint + size;
-    next_code_space_hint_.compare_exchange_weak(bumped_hint, hint,
+    next_code_space_hint_.compare_exchange_weak(hint, bumped_hint,
                                                 std::memory_order_relaxed);
     return {};
   }
