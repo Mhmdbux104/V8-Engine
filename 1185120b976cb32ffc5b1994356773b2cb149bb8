@@ -46,6 +46,30 @@
       },
       "revId": "1185120b976cb32ffc5b1994356773b2cb149bb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "547de761_b26c95ce",
+        "filename": "test/intl/locale/locale-und.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3715574
+      },
+      "writtenOn": "2024-11-24T07:12:44Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "83676ac9_da67dddc",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 10,
+        "endChar": 32
+      },
+      "revId": "1185120b976cb32ffc5b1994356773b2cb149bb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
