@@ -220,8 +220,8 @@ Node* RepresentationChanger::GetRepresentationFor(
       DCHECK_EQ(TypeCheckKind::kNone, use_info.type_check());
       return GetTaggedRepresentationFor(node, output_rep, output_type,
                                         use_info.truncation());
-    case MachineRepresentation::kFloat16:
     case MachineRepresentation::kFloat32:
+    case MachineRepresentation::kFloat16:
       DCHECK_EQ(TypeCheckKind::kNone, use_info.type_check());
       return GetFloat32RepresentationFor(node, output_rep, output_type,
                                          use_info.truncation());
@@ -689,6 +689,14 @@ Node* RepresentationChanger::GetFloat32RepresentationFor(
       }
       node = jsgraph()->graph()->NewNode(op, node);
       op = machine()->TruncateFloat64ToFloat32();
+    }
+  } else if (output_rep == MachineRepresentation::kFloat16) {
+    if (output_type.Is(Type::NumberOrOddball())) {
+      // Already build the graph in simplified lowering.
+      // Actually, I guess I should figure out unique float16 path not with
+      // float32 as long as seems weird...
+      op = node->op();
+      node = node->InputAt(0);
     }
   } else if (output_rep == MachineRepresentation::kFloat64) {
     op = machine()->TruncateFloat64ToFloat32();

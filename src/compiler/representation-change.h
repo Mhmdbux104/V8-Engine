@@ -79,6 +79,10 @@ class V8_EXPORT_PRIVATE RepresentationChanger final {
   Node* GetFloat32RepresentationFor(Node* node,
                                     MachineRepresentation output_rep,
                                     Type output_type, Truncation truncation);
+  Node* GetFloat16RawBitsRepresentationFor(Node* node,
+                                           MachineRepresentation output_rep,
+                                           Type output_type,
+                                           Truncation truncation);
   Node* GetFloat64RepresentationFor(Node* node,
                                     MachineRepresentation output_rep,
                                     Type output_type, Node* use_node,
