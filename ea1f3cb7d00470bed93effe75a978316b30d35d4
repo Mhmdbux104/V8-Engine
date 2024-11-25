@@ -16,6 +16,24 @@
       "message": "TODO: change. I will land it disabled, but want to see if tests would pass.",
       "revId": "ea1f3cb7d00470bed93effe75a978316b30d35d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce6c802b_a3ac8aa5",
+        "filename": "BUILD.gn",
+        "patchSetId": 2
+      },
+      "lineNbr": 608,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-25T14:01:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "add43074_8f45eaca",
+      "revId": "ea1f3cb7d00470bed93effe75a978316b30d35d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

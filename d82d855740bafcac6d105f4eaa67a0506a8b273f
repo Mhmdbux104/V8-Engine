@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cacbd8c4_0c23564c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-25T14:01:00Z",
+      "side": 1,
+      "message": "+ michael for owner approval in deoptimizer/*, heap/*, init/* and torque/*",
+      "revId": "d82d855740bafcac6d105f4eaa67a0506a8b273f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
