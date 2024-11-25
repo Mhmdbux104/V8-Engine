@@ -51,6 +51,23 @@
       "parentUuid": "efd93644_e7b556ab",
       "revId": "02e5948cd666f158dda77a81a228156700796b94",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "130650c9_3cbe5676",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-11-25T10:50:29Z",
+      "side": 1,
+      "message": "As expected, 20% improvement in async-fs. 0.3% JS2 overall. A nice around ~2% improvement in ai-star. The rest of improvements have a lower confidence level.\n\nNo significant improvement in SP3. Score unchanged.",
+      "revId": "02e5948cd666f158dda77a81a228156700796b94",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
