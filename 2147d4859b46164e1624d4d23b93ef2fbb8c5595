@@ -16,6 +16,86 @@
       "message": "PTAL",
       "revId": "2147d4859b46164e1624d4d23b93ef2fbb8c5595",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0a75858_80021f2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-25T10:22:54Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "2147d4859b46164e1624d4d23b93ef2fbb8c5595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9e865d5_a15d449f",
+        "filename": "src/compiler/fast-api-calls.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-25T10:22:54Z",
+      "side": 1,
+      "message": "This (and the vector below) is doing a full copy of the content, we don\u0027t need this, do we? You could use `const\u0026` instead.",
+      "range": {
+        "startLine": 389,
+        "startChar": 2,
+        "endLine": 389,
+        "endChar": 31
+      },
+      "revId": "2147d4859b46164e1624d4d23b93ef2fbb8c5595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8779442_e2254d61",
+        "filename": "src/compiler/fast-api-calls.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-25T10:22:54Z",
+      "side": 1,
+      "message": "nit: Maybe merge this into the statement above?",
+      "range": {
+        "startLine": 400,
+        "startChar": 4,
+        "endLine": 402,
+        "endChar": 61
+      },
+      "revId": "2147d4859b46164e1624d4d23b93ef2fbb8c5595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b796e653_02124891",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2991,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-25T10:22:54Z",
+      "side": 1,
+      "message": "nit: Maybe we could add a `DCHECK_EQ(cursor, input_count)` here to verify that this all matches.",
+      "revId": "2147d4859b46164e1624d4d23b93ef2fbb8c5595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
