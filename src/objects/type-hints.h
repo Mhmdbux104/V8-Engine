@@ -17,6 +17,7 @@ enum class BinaryOperationHint : uint8_t {
   kNone,
   kSignedSmall,
   kSignedSmallInputs,
+  kAdditiveSafeIntegerInputs,
   kNumber,
   kNumberOrOddball,
   kString,
