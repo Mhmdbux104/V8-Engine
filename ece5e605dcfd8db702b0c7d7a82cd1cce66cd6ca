@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd1046b5_bca8aef1",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 6651,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-25T14:14:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "950ebb89_b762ff68",
+      "revId": "ece5e605dcfd8db702b0c7d7a82cd1cce66cd6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fd1609a_757f5b2c",
@@ -65,6 +83,30 @@
       "writtenOn": "2024-11-25T14:08:04Z",
       "side": 1,
       "message": "```suggestion\n      V\u003cHeapObject\u003e object, V\u003cMap\u003e map, V\u003cFrameState\u003e frame_state,\n```",
+      "range": {
+        "startLine": 6654,
+        "startChar": 5,
+        "endLine": 6654,
+        "endChar": 55
+      },
+      "revId": "ece5e605dcfd8db702b0c7d7a82cd1cce66cd6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e63224b_01e360ee",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 6654,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-25T14:14:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fd1609a_757f5b2c",
       "range": {
         "startLine": 6654,
         "startChar": 5,
