@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b64d8aa_ecef6586",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-25T14:55:15Z",
+      "side": 1,
+      "message": "Anton: PTAL in general\nSamuel: Security implications",
+      "revId": "6339a9b563416d808994318b354fb2d724a0c2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
