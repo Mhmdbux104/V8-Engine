@@ -16,6 +16,23 @@
       "message": "Anton: PTAL in general\nSamuel: Security implications",
       "revId": "6339a9b563416d808994318b354fb2d724a0c2ff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ad26606_5d4c7767",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-11-25T15:00:08Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "6339a9b563416d808994318b354fb2d724a0c2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

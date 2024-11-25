@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90805142_aaf2e296",
+        "filename": "src/heap/cppgc/page-memory.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-11-25T15:00:08Z",
+      "side": 0,
+      "message": "I like it now that we don\u0027t need it.",
+      "range": {
+        "startLine": 49,
+        "startChar": 0,
+        "endLine": 62,
+        "endChar": 2
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "258bab00_ed22ae03",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/heap/cppgc/page-memory.h",
+              "range": {
+                "startLine": 50,
+                "startChar": 0,
+                "endLine": 51,
+                "endChar": 0
+              },
+              "replacement": "  PageMemoryRegion(PageAllocator\u0026 allocator, MemoryRegion region);\n"
+            },
+            {
+              "path": "src/heap/cppgc/page-memory.h",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 60,
+                "endChar": 0
+              },
+              "replacement": "    return region().Contains(address) ? region().base() : nullptr;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "32cb24508b16528149c704fa0ded1218c06cdefd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
