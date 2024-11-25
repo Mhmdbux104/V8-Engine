@@ -34,6 +34,24 @@
       "parentUuid": "b0eb5edd_fc1b33c7",
       "revId": "7e253019235f4fa982b2a5b2345409a7ed05e33a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0db14dbc_f6066684",
+        "filename": "src/heap/setup-heap-internal.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1480,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-25T15:28:29Z",
+      "side": 1,
+      "message": "Ah great, that sounds correct then. Thanks!",
+      "parentUuid": "f9e6fb03_72858fba",
+      "revId": "7e253019235f4fa982b2a5b2345409a7ed05e33a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

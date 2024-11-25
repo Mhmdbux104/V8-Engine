@@ -34,6 +34,24 @@
       "parentUuid": "c8d7a07c_706c84e4",
       "revId": "c11f6736e901409609406803d54d0336d3a00f68",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "25d64ced_aec4cbe6",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-25T15:28:29Z",
+      "side": 1,
+      "message": "Ok thanks! Yeah I think it\u0027s already working correctly now since we have the signature checks elsewhere in the tiering builtins (I think here: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/builtins/builtins-lazy-gen.cc;l\u003d229;drc\u003d277f4ab48eb85f7441f78aed191c31068ce89814) but it would also be nice to have some mechanism in place to ensure that tail calls cannot cause signature mismatches in the future.",
+      "parentUuid": "c8865786_97236c11",
+      "revId": "c11f6736e901409609406803d54d0336d3a00f68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
