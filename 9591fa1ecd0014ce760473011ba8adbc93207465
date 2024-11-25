@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21160f5c_4fb928a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-25T10:24:48Z",
+      "side": 1,
+      "message": "Just saw this flying by, thanks!",
+      "revId": "9591fa1ecd0014ce760473011ba8adbc93207465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "05a2971f_9a396eba",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6560,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-25T10:24:48Z",
+      "side": 1,
+      "message": "Drive-by: How about putting the registry stuff in `v8/src/objects/js-weak-refs.cc` along side the `.h` and inline header?",
+      "range": {
+        "startLine": 6560,
+        "startChar": 17,
+        "endLine": 6560,
+        "endChar": 39
+      },
+      "revId": "9591fa1ecd0014ce760473011ba8adbc93207465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
