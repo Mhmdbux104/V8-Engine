@@ -1972,6 +1972,8 @@ class Heap final {
 
   size_t GlobalMemoryAvailable();
 
+  void EmitGCTraceCounters() const;
+
   void RecomputeLimits(GarbageCollector collector, base::TimeTicks time);
   void RecomputeLimitsAfterLoadingIfNeeded();
   struct LimitsCompuatationResult {
