@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0878221b_696506d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-25T11:11:48Z",
+      "side": 1,
+      "message": "@jkummerow@chromium.org: PTAL. Note that I\u0027m unsure on how to create a test case for this specific change (I have one from the bug that is too large and too slow) given that it requires very specific gc timings and complicated circumstances on the JS side. I tried to find existing test cases for any of the deoptimization handling for inlined wrappers (https://chromium-review.googlesource.com/c/v8/v8/+/6039170) but we don\u0027t seem to have any test case that triggers any of this in any configuration.",
+      "revId": "008d97e1c7b7f807af13320496a31ff25984d99c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
