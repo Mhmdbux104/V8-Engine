@@ -1264,6 +1264,18 @@ std::optional<double> GCTracer::EmbedderSpeedInBytesPerMillisecond() const {
   return BoundedThroughput(recorded_embedder_marking_);
 }
 
+std::optional<double> GCTracer::GlobalGCSpeedInBytesPerMillisecond() const {
+  constexpr double kMaxSpeedInBytesPerMs = static_cast<double>(GB);
+  if (!recorded_embedder_marking_ && !recorded_major_total_) {
+    return std::nullopt;
+  }
+  return std::min(
+      (recorded_embedder_marking_->bytes + recorded_major_total_->bytes) /
+          (recorded_embedder_marking_->duration.InMillisecondsF() +
+           recorded_major_total_->duration.InMillisecondsF()),
+      kMaxSpeedInBytesPerMs);
+}
+
 std::optional<double> GCTracer::YoungGenerationSpeedInBytesPerMillisecond(
     YoungGenerationSpeedMode mode) const {
   switch (mode) {
