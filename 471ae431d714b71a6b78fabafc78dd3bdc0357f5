@@ -39,6 +39,30 @@
       },
       "revId": "471ae431d714b71a6b78fabafc78dd3bdc0357f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "887a38c6_d3e933b3",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-11-25T15:27:29Z",
+      "side": 1,
+      "message": "I don\u0027t think so. Note that the we\u0027ve already looked at the map and its visitor_id in Scavenger::EvacuateObject [0] - the caller of this method. We also already use UncheckedCast in there already because the map word could be updated concurrently. The only Cast I\u0027ve found was to Cast\u003cHeapObject\u003e [1] and that afaics should only perform a smi check but not look at the map word.\n\nAnother case I can think of now is that an object which gets relocated by thread A but then gets traced for outgoing pointers by another thread B. Here thread B should see all the stores to the object because of synchronization on the worklist.\n\nIf you want we can also go over the code together.\n\n0: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/scavenger-inl.h;l\u003d370;drc\u003d277f4ab48eb85f7441f78aed191c31068ce89814;bpv\u003d1;bpt\u003d1?q\u003dScavenger::EvacuateObject\u0026ss\u003dchromium%2Fchromium%2Fsrc\n1: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/scavenger-inl.h;l\u003d315;drc\u003d277f4ab48eb85f7441f78aed191c31068ce89814;bpv\u003d1;bpt\u003d1?q\u003dScavenger::EvacuateShortcutCandidate\u0026ss\u003dchromium%2Fchromium%2Fsrc",
+      "parentUuid": "97c1cb11_02fb20be",
+      "range": {
+        "startLine": 106,
+        "startChar": 15,
+        "endLine": 106,
+        "endChar": 58
+      },
+      "revId": "471ae431d714b71a6b78fabafc78dd3bdc0357f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
