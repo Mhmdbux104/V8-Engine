@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b939596c_393511a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-25T14:00:00Z",
+      "side": 1,
+      "message": "Done (nah I was just lazy and didn\u0027t yet add it, since it was broken for CheckMaps anyway... but now i did)",
+      "parentUuid": "35aca514_efbbabe4",
+      "revId": "c0013385caee0aa83e6ffd6ce97f76c857aa2623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f2f104c_ee2a859f",
@@ -48,6 +66,30 @@
       "writtenOn": "2024-11-25T09:02:26Z",
       "side": 1,
       "message": "Any chance you could extract this to a helper and call it both for CheckMaps and for TransitionElementsKindOrCheckMap?",
+      "range": {
+        "startLine": 804,
+        "startChar": 0,
+        "endLine": 826,
+        "endChar": 12
+      },
+      "revId": "c0013385caee0aa83e6ffd6ce97f76c857aa2623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f2995a4_cc4749cd",
+        "filename": "src/compiler/escape-analysis.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-25T14:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f2f104c_ee2a859f",
       "range": {
         "startLine": 804,
         "startChar": 0,
@@ -81,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f7182f_3c0b04cc",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2323,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-25T14:00:00Z",
+      "side": 1,
+      "message": "As discussed, removing the checkpoint altogether",
+      "parentUuid": "34d36b38_8a0966f0",
+      "range": {
+        "startLine": 2323,
+        "startChar": 24,
+        "endLine": 2323,
+        "endChar": 65
+      },
+      "revId": "c0013385caee0aa83e6ffd6ce97f76c857aa2623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c817174_336c90e3",
@@ -94,6 +160,30 @@
       "writtenOn": "2024-11-25T09:02:26Z",
       "side": 1,
       "message": "Suggestion: instead of making this `UNLIKELY`, making the `IF (__ TaggedEqual(map, target_map))` above `LIKELY`.",
+      "range": {
+        "startLine": 3176,
+        "startChar": 10,
+        "endLine": 3176,
+        "endChar": 18
+      },
+      "revId": "c0013385caee0aa83e6ffd6ce97f76c857aa2623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39b5f1fd_5238119b",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 3176,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-25T14:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0c817174_336c90e3",
       "range": {
         "startLine": 3176,
         "startChar": 10,
