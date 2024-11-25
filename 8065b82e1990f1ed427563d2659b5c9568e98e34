@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2b15286e_b50a7178",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-25T12:19:30Z",
+      "side": 1,
+      "message": "Please add a correctness unit test for the kMaxSafeInteger+1 (not additive safe) case we discussed, maybe also one for `-0`.",
+      "revId": "8065b82e1990f1ed427563d2659b5c9568e98e34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "d0b9ec0c_208209b9",
         "filename": "src/compiler/simplified-lowering.cc",
         "patchSetId": 6
