@@ -290,7 +290,8 @@ TEST(JumpTablePatchingStress) {
         Address thunk =
             AllocateJumpTableThunk(slot_start + slot_offset, thunk_slot_buffer,
                                    &used_thunk_slots, &thunk_buffers);
-        ZapCode(thunk, kThunkBufferSize);
+        jump_table_pair.jump_table().ClearBytes(thunk - jump_table_address,
+                                                kThunkBufferSize);
         patcher_thunks.push_back(thunk);
         TRACE("  generated jump thunk: " V8PRIxPTR_FMT "\n",
               patcher_thunks.back());
