@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "facdebed_919e482f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-25T14:32:41Z",
+      "side": 1,
+      "message": "That\u0027s a consequence of `kHeapLimitMultiplier` which coincidentaly is 2 (even though it\u0027s actually 1 for Android).\n\nIsn\u0027t the reason to avoid this that we explicitly configure using constraints and thus shouldn\u0027t just randomly double/half the sizes?",
+      "range": {
+        "startLine": 11,
+        "startChar": 60,
+        "endLine": 11,
+        "endChar": 64
+      },
+      "revId": "0ded2700691422ae177dc463ec52b287e49305f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d51f5978_2a974c3f",
