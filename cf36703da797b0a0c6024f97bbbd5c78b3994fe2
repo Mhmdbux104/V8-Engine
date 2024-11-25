@@ -16,6 +16,24 @@
       "message": "Thanks Igor!\nI will address most of your suggestions in follow-ups, if that\u0027s OK for you.",
       "revId": "cf36703da797b0a0c6024f97bbbd5c78b3994fe2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ec94c34_d2ded5cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-25T15:43:14Z",
+      "side": 1,
+      "message": "Yes, sure! Follow-up CL SGTM.",
+      "parentUuid": "c6eae496_f6aa9827",
+      "revId": "cf36703da797b0a0c6024f97bbbd5c78b3994fe2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
