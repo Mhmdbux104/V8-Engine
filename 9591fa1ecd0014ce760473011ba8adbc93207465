@@ -39,6 +39,30 @@
       },
       "revId": "9591fa1ecd0014ce760473011ba8adbc93207465",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b9f2d9a_dd64253d",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 6560,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-25T18:15:04Z",
+      "side": 1,
+      "message": "Done, but need a restamp.",
+      "parentUuid": "05a2971f_9a396eba",
+      "range": {
+        "startLine": 6560,
+        "startChar": 17,
+        "endLine": 6560,
+        "endChar": 39
+      },
+      "revId": "9591fa1ecd0014ce760473011ba8adbc93207465",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
