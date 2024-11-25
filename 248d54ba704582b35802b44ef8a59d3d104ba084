@@ -16,6 +16,24 @@
       "message": "Do not submit until the next branch after https://crrev.com/c/5943043 lands.",
       "revId": "248d54ba704582b35802b44ef8a59d3d104ba084",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07bcdbfa_9c57bc86",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1159306
+      },
+      "writtenOn": "2024-11-25T18:37:01Z",
+      "side": 1,
+      "message": "Landed in 132.0.6820.0, so this can land in M133.",
+      "parentUuid": "5e31cff3_7f411f3c",
+      "revId": "248d54ba704582b35802b44ef8a59d3d104ba084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
