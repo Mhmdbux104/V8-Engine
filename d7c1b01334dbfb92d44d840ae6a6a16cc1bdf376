@@ -117,6 +117,30 @@
       },
       "revId": "d7c1b01334dbfb92d44d840ae6a6a16cc1bdf376",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d32feec_a89cb55d",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-11-25T19:07:14Z",
+      "side": 1,
+      "message": "Some of these tests aren\u0027t robust, but I think the general pattern is/should be:\n\n```\nint64_t initial_size \u003d\n      isolate-\u003eGetAmountOfExternalAllocatedMemoryForTesting();\n      \nauto my_object \u003d CreateExternalObject();\n\nint64_t size_with_object \u003d\n      isolate-\u003eGetAmountOfExternalAllocatedMemoryForTesting();\nASSERT_EQ(initial_size + 42, size_with_object);\n```\n\nExternalMemoryAccounter doesn\u0027t allow us to introspect the reported size (which isn\u0027t stored in release), so I think we need something like GetAmountOfExternalAllocatedMemoryForTesting() for these checks.",
+      "parentUuid": "bffb2f5e_ad3ef13b",
+      "range": {
+        "startLine": 916,
+        "startChar": 10,
+        "endLine": 916,
+        "endChar": 54
+      },
+      "revId": "d7c1b01334dbfb92d44d840ae6a6a16cc1bdf376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
