@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2fc5f38d_1e63c1c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-25T11:01:46Z",
+      "side": 1,
+      "message": "let\u0027s sacrifice some grammar in the name of accounting. PTAL",
+      "revId": "5858902d3fa830066f7064619e5ccd7b7d552b63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
