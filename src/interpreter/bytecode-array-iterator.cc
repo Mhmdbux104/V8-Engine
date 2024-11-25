@@ -19,7 +19,7 @@ BytecodeArrayIterator::BytecodeArrayIterator(
       start_(reinterpret_cast<uint8_t*>(
           bytecode_array_->GetFirstBytecodeAddress())),
       end_(start_ + bytecode_array_->length()),
-      cursor_(start_ + initial_offset),
+      cursor_(start_),
       operand_scale_(OperandScale::kSingle),
       prefix_size_(0),
       local_heap_(LocalHeap::Current()
@@ -27,6 +27,9 @@ BytecodeArrayIterator::BytecodeArrayIterator(
                       : Isolate::Current()->main_thread_local_heap()) {
   local_heap_->AddGCEpilogueCallback(UpdatePointersCallback, this);
   UpdateOperandScale();
+  if (initial_offset != 0) {
+    AdvanceTo(initial_offset);
+  }
 }
 
 BytecodeArrayIterator::BytecodeArrayIterator(
@@ -36,12 +39,15 @@ BytecodeArrayIterator::BytecodeArrayIterator(
       start_(reinterpret_cast<uint8_t*>(
           bytecode_array_->GetFirstBytecodeAddress())),
       end_(start_ + bytecode_array_->length()),
-      cursor_(start_ + initial_offset),
+      cursor_(start_),
       operand_scale_(OperandScale::kSingle),
       prefix_size_(0),
       local_heap_(nullptr) {
   // Don't add a GC callback, since we're in a no_gc scope.
   UpdateOperandScale();
+  if (initial_offset != 0) {
+    AdvanceTo(initial_offset);
+  }
 }
 
 BytecodeArrayIterator::~BytecodeArrayIterator() {
@@ -50,10 +56,36 @@ BytecodeArrayIterator::~BytecodeArrayIterator() {
   }
 }
 
+void BytecodeArrayIterator::AdvanceTo(int offset) {
+  DCHECK_GE(offset, current_offset());
+  // Advance to the given offset instead of just setting cursor_.
+  // This way, we can guarantee that the offset is always valid.
+  while (current_offset() != offset && cursor_ < end_) {
+    Advance();
+  }
+  CHECK_EQ(current_offset(), offset);
+}
+
 void BytecodeArrayIterator::SetOffset(int offset) {
-  if (offset < 0) return;
-  cursor_ = reinterpret_cast<uint8_t*>(
-      bytecode_array()->GetFirstBytecodeAddress() + offset);
+  DCHECK_GE(offset, 0);
+
+  if (offset == 0) {
+    cursor_ = start_;
+    UpdateOperandScale();
+  } else if (offset >= current_offset()) {
+    AdvanceTo(offset);
+  } else {
+    CHECK(IsValidOffset(bytecode_array_, offset));
+    cursor_ = start_ + offset;
+    UpdateOperandScale();
+  }
+  DCHECK_EQ(current_offset(), offset);
+}
+
+// protected
+void BytecodeArrayIterator::SetOffsetUnchecked(int offset) {
+  DCHECK_GE(offset, 0);
+  cursor_ = start_ + offset;
   UpdateOperandScale();
 }
 
@@ -107,6 +139,10 @@ int32_t BytecodeArrayIterator::GetSignedOperand(
                                   current_operand_scale());
   return BytecodeDecoder::DecodeSignedOperand(operand_start, operand_type,
                                               current_operand_scale());
+}
+
+bool BytecodeArrayIterator::CurrentBytecodeIsValidOSREntry() const {
+  return current_bytecode() == interpreter::Bytecode::kJumpLoop;
 }
 
 uint32_t BytecodeArrayIterator::GetFlag8Operand(int operand_index) const {
