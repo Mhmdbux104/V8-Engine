@@ -25,15 +25,6 @@ namespace {
 
 V8_WARN_UNUSED_RESULT bool TryUnprotect(PageAllocator& allocator,
                                         const PageMemory& page_memory) {
-  if (SupportsCommittingGuardPages(allocator)) {
-    return allocator.SetPermissions(page_memory.writeable_region().base(),
-                                    page_memory.writeable_region().size(),
-                                    PageAllocator::Permission::kReadWrite);
-  }
-  // No protection using guard pages in case the allocator cannot commit at
-  // the required granularity. Only protect if the allocator supports
-  // committing at that granularity.
-  //
   // The allocator needs to support committing the overall range.
   CHECK_EQ(0u,
            page_memory.overall_region().size() % allocator.CommitPageSize());
@@ -44,12 +35,6 @@ V8_WARN_UNUSED_RESULT bool TryUnprotect(PageAllocator& allocator,
 
 V8_WARN_UNUSED_RESULT bool TryDiscard(PageAllocator& allocator,
                                       const PageMemory& page_memory) {
-  if (SupportsCommittingGuardPages(allocator)) {
-    // Swap the same region, providing the OS with a chance for fast lookup and
-    // change.
-    return allocator.DiscardSystemPages(page_memory.writeable_region().base(),
-                                        page_memory.writeable_region().size());
-  }
   // See Unprotect().
   CHECK_EQ(0u,
            page_memory.overall_region().size() % allocator.CommitPageSize());
@@ -91,8 +76,7 @@ std::unique_ptr<PageMemoryRegion> CreateNormalPageMemoryRegion(
 std::unique_ptr<PageMemoryRegion> CreateLargePageMemoryRegion(
     PageAllocator& allocator, size_t length) {
   const auto region = ReserveMemoryRegion(
-      allocator,
-      RoundUp(length + 2 * kGuardPageSize, allocator.AllocatePageSize()));
+      allocator, RoundUp(length, allocator.AllocatePageSize()));
   if (!region) return {};
   auto result = std::unique_ptr<PageMemoryRegion>(
       new PageMemoryRegion(allocator, *region));

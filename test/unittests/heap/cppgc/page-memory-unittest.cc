@@ -78,27 +78,6 @@ TEST(PageMemoryDeathTest, ConstructNonContainedRegions) {
 
 #endif  // DEBUG
 
-// See the comment in globals.h when setting |kGuardPageSize| for details.
-#if !(defined(V8_TARGET_ARCH_ARM64) && defined(V8_OS_MACOS))
-TEST(PageMemoryRegionTest, PlatformUsesGuardPages) {
-  // This tests that the testing allocator actually uses protected guard
-  // regions.
-  v8::base::PageAllocator allocator;
-#if defined(V8_HOST_ARCH_PPC64) && !defined(_AIX)
-  EXPECT_FALSE(SupportsCommittingGuardPages(allocator));
-#elif defined(V8_HOST_ARCH_ARM64) || defined(V8_HOST_ARCH_LOONG64)
-  if (allocator.CommitPageSize() == 4096) {
-    EXPECT_TRUE(SupportsCommittingGuardPages(allocator));
-  } else {
-    // Arm64 supports both 16k and 64k OS pages.
-    EXPECT_FALSE(SupportsCommittingGuardPages(allocator));
-  }
-#else  // Regular case.
-  EXPECT_TRUE(SupportsCommittingGuardPages(allocator));
-#endif
-}
-#endif  // !(defined(V8_TARGET_ARCH_ARM64) && defined(V8_OS_MACOS))
-
 namespace {
 
 V8_NOINLINE uint8_t access(volatile const uint8_t& u) { return u; }
@@ -117,29 +96,11 @@ TEST(PageBackendDeathTest, ReservationIsFreed) {
       , "");
 }
 
-TEST(PageBackendDeathTest, FrontGuardPageAccessCrashes) {
-  v8::base::PageAllocator allocator;
-  PageBackend backend(allocator, allocator);
-  auto* base = backend.TryAllocateNormalPageMemory();
-  if (SupportsCommittingGuardPages(allocator)) {
-    EXPECT_DEATH_IF_SUPPORTED(access(base[-kGuardPageSize]), "");
-  }
-}
-
-TEST(PageBackendDeathTest, BackGuardPageAccessCrashes) {
-  v8::base::PageAllocator allocator;
-  PageBackend backend(allocator, allocator);
-  auto* base = backend.TryAllocateNormalPageMemory();
-  if (SupportsCommittingGuardPages(allocator)) {
-    EXPECT_DEATH_IF_SUPPORTED(access(base[kPageSize - 2 * kGuardPageSize]), "");
-  }
-}
-
 TEST(PageBackendTreeTest, AddNormalLookupRemove) {
   v8::base::PageAllocator allocator;
   PageBackend backend(allocator, allocator);
   auto* writable_base = backend.TryAllocateNormalPageMemory();
-  auto* reserved_base = writable_base - kGuardPageSize;
+  auto* reserved_base = writable_base;
   auto& tree = backend.get_page_memory_region_tree_for_testing();
   ASSERT_EQ(
       reserved_base,
@@ -160,10 +121,10 @@ TEST(PageBackendTreeTest, AddLargeLookupRemove) {
   v8::base::PageAllocator allocator;
   constexpr size_t kLargeSize = 5012;
   const size_t allocated_page_size =
-      RoundUp(kLargeSize + 2 * kGuardPageSize, allocator.AllocatePageSize());
+      RoundUp(kLargeSize, allocator.AllocatePageSize());
   PageBackend backend(allocator, allocator);
   auto* writable_base = backend.TryAllocateLargePageMemory(kLargeSize);
-  auto* reserved_base = writable_base - kGuardPageSize;
+  auto* reserved_base = writable_base;
   auto& tree = backend.get_page_memory_region_tree_for_testing();
   ASSERT_EQ(
       reserved_base,
@@ -183,15 +144,15 @@ TEST(PageBackendTreeTest, AddLookupRemoveMultiple) {
   v8::base::PageAllocator allocator;
   constexpr size_t kLargeSize = 3127;
   const size_t allocated_page_size =
-      RoundUp(kLargeSize + 2 * kGuardPageSize, allocator.AllocatePageSize());
+      RoundUp(kLargeSize, allocator.AllocatePageSize());
 
   PageBackend backend(allocator, allocator);
   auto& tree = backend.get_page_memory_region_tree_for_testing();
 
   auto* writable_normal_base = backend.TryAllocateNormalPageMemory();
-  auto* reserved_normal_base = writable_normal_base - kGuardPageSize;
+  auto* reserved_normal_base = writable_normal_base;
   auto* writable_large_base = backend.TryAllocateLargePageMemory(kLargeSize);
-  auto* reserved_large_base = writable_large_base - kGuardPageSize;
+  auto* reserved_large_base = writable_large_base;
 
   ASSERT_EQ(reserved_normal_base, tree.Lookup(reserved_normal_base)
                                       ->GetPageMemory()
@@ -361,19 +322,10 @@ TEST(PageBackendTest, LookupNormal) {
   v8::base::PageAllocator allocator;
   PageBackend backend(allocator, allocator);
   Address writeable_base = backend.TryAllocateNormalPageMemory();
-  if (kGuardPageSize) {
-    EXPECT_EQ(nullptr, backend.Lookup(writeable_base - kGuardPageSize));
-  }
   EXPECT_EQ(nullptr, backend.Lookup(writeable_base - 1));
   EXPECT_EQ(writeable_base, backend.Lookup(writeable_base));
-  EXPECT_EQ(writeable_base, backend.Lookup(writeable_base + kPageSize -
-                                           2 * kGuardPageSize - 1));
-  EXPECT_EQ(nullptr,
-            backend.Lookup(writeable_base + kPageSize - 2 * kGuardPageSize));
-  if (kGuardPageSize) {
-    EXPECT_EQ(nullptr,
-              backend.Lookup(writeable_base - kGuardPageSize + kPageSize - 1));
-  }
+  EXPECT_EQ(writeable_base, backend.Lookup(writeable_base + kPageSize - 1));
+  EXPECT_EQ(nullptr, backend.Lookup(writeable_base + kPageSize));
 }
 
 TEST(PageBackendTest, LookupLarge) {
@@ -381,9 +333,6 @@ TEST(PageBackendTest, LookupLarge) {
   PageBackend backend(allocator, allocator);
   constexpr size_t kSize = 7934;
   Address writeable_base = backend.TryAllocateLargePageMemory(kSize);
-  if (kGuardPageSize) {
-    EXPECT_EQ(nullptr, backend.Lookup(writeable_base - kGuardPageSize));
-  }
   EXPECT_EQ(nullptr, backend.Lookup(writeable_base - 1));
   EXPECT_EQ(writeable_base, backend.Lookup(writeable_base));
   EXPECT_EQ(writeable_base, backend.Lookup(writeable_base + kSize - 1));
