@@ -19,7 +19,12 @@ class RootVisitor;
 class V8_EXPORT_PRIVATE ConservativeStackVisitor
     : public ::heap::base::StackVisitor {
  public:
-  ConservativeStackVisitor(Isolate* isolate, RootVisitor* delegate);
+  enum class UseMarkingBitmap { kEnabled, kDisabled };
+
+  ConservativeStackVisitor(
+      Isolate* isolate, RootVisitor* delegate,
+      GarbageCollector collector = GarbageCollector::MARK_COMPACTOR,
+      UseMarkingBitmap use_marking_bitmap = UseMarkingBitmap::kEnabled);
 
   void VisitPointer(const void* pointer) final;
 
@@ -35,13 +40,11 @@ class V8_EXPORT_PRIVATE ConservativeStackVisitor
 
   static ConservativeStackVisitor ForTesting(Isolate* isolate,
                                              GarbageCollector collector) {
-    return ConservativeStackVisitor(isolate, nullptr, collector);
+    return ConservativeStackVisitor(isolate, nullptr, collector,
+                                    UseMarkingBitmap::kEnabled);
   }
 
  private:
-  ConservativeStackVisitor(Isolate* isolate, RootVisitor* delegate,
-                           GarbageCollector collector);
-
   void VisitConservativelyIfPointer(Address address);
   void VisitConservativelyIfPointer(Address address,
                                     PtrComprCageBase cage_base);
@@ -66,6 +69,7 @@ class V8_EXPORT_PRIVATE ConservativeStackVisitor
   RootVisitor* const delegate_;
   MemoryAllocator* const allocator_;
   const GarbageCollector collector_;
+  const UseMarkingBitmap use_marking_bitmap_;
 };
 
 }  // namespace internal
