@@ -147,6 +147,7 @@ TF_BUILTIN(WasmFloat64ToString, WasmBuiltinsAssembler) {
 }
 
 TF_BUILTIN(JSToWasmLazyDeoptContinuation, WasmBuiltinsAssembler) {
+  Dcheck(Int32Constant(0), "unreachable", __FILE__, __LINE__);
   // Reset thread_in_wasm_flag.
   TNode<ExternalReference> thread_in_wasm_flag_address_address =
       ExternalConstant(
