@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4beff5d1_21b030f2",
+        "filename": "src/compiler/fast-api-calls.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-11-25T12:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b9e865d5_a15d449f",
+      "range": {
+        "startLine": 389,
+        "startChar": 2,
+        "endLine": 389,
+        "endChar": 31
+      },
+      "revId": "2147d4859b46164e1624d4d23b93ef2fbb8c5595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d8779442_e2254d61",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9b48802_7c4d360b",
+        "filename": "src/compiler/fast-api-calls.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-11-25T12:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d8779442_e2254d61",
+      "range": {
+        "startLine": 400,
+        "startChar": 4,
+        "endLine": 402,
+        "endChar": 61
+      },
+      "revId": "2147d4859b46164e1624d4d23b93ef2fbb8c5595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b796e653_02124891",
@@ -94,6 +142,24 @@
       "writtenOn": "2024-11-25T10:22:54Z",
       "side": 1,
       "message": "nit: Maybe we could add a `DCHECK_EQ(cursor, input_count)` here to verify that this all matches.",
+      "revId": "2147d4859b46164e1624d4d23b93ef2fbb8c5595",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "069730c7_e9632d58",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 2991,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-11-25T12:39:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b796e653_02124891",
       "revId": "2147d4859b46164e1624d4d23b93ef2fbb8c5595",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
