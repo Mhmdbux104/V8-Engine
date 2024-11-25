@@ -16,6 +16,24 @@
       "message": "Is this still useful? The issue I found (see src/heap/setup-heap-internal.cc) needed a different fix now. But also happy to keep it around.",
       "revId": "ca90b3b97526bd9fe0d511f631d2071ceacc2c5d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa46d3d5_c7ef5d38",
+        "filename": "src/builtins/builtins.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 192,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-25T15:20:01Z",
+      "side": 0,
+      "message": "SGTM to remove this. We can always get it back from history.",
+      "parentUuid": "0d2aec04_17ea6539",
+      "revId": "ca90b3b97526bd9fe0d511f631d2071ceacc2c5d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
