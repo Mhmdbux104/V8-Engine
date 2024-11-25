@@ -1,0 +1,181 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74221302_c0333f46",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2024-11-25T17:42:48Z",
+      "side": 1,
+      "message": "Thanks, lgtm with comments, don\u0027t have a +1 button here, so deferring actual stamp to Simon.",
+      "revId": "ddaab6cd70b7572e83cab1a6290df52e09216e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b88a7d70_93d51a8d",
+        "filename": "src/inspector/injected-script.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2024-11-25T17:42:48Z",
+      "side": 1,
+      "message": "nit: nullptr",
+      "fixSuggestions": [
+        {
+          "fixId": "d224222d_8d0199a3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/inspector/injected-script.cc",
+              "range": {
+                "startLine": 284,
+                "startChar": 0,
+                "endLine": 287,
+                "endChar": 0
+              },
+              "replacement": "    EvaluateCallback::sendSuccess(m_callback, scope.injectedScript(),\n                                  std::move(wrappedValue), nullptr);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ddaab6cd70b7572e83cab1a6290df52e09216e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2ab28e9_05cc2eec",
+        "filename": "src/inspector/v8-debugger-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1985,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2024-11-25T17:42:48Z",
+      "side": 1,
+      "message": "ditch this and use executionContextAuxData directly",
+      "fixSuggestions": [
+        {
+          "fixId": "d06fd601_19bbe291",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/inspector/v8-debugger-agent-impl.cc",
+              "range": {
+                "startLine": 1985,
+                "startChar": 0,
+                "endLine": 1987,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/inspector/v8-debugger-agent-impl.cc",
+              "range": {
+                "startLine": 2002,
+                "startChar": 0,
+                "endLine": 2003,
+                "endChar": 0
+              },
+              "replacement": "        scriptRef-\u003ehash(), std::move(executionContextAuxData),\n"
+            },
+            {
+              "path": "src/inspector/v8-debugger-agent-impl.cc",
+              "range": {
+                "startLine": 2012,
+                "startChar": 0,
+                "endLine": 2013,
+                "endChar": 0
+              },
+              "replacement": "      scriptRef-\u003ehash(), std::move(executionContextAuxData),\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ddaab6cd70b7572e83cab1a6290df52e09216e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26bbadf3_1a61cf18",
+        "filename": "src/inspector/v8-heap-profiler-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2024-11-25T17:42:48Z",
+      "side": 1,
+      "message": "here and below, just ditch explicit std::optional\u003c\u003es",
+      "fixSuggestions": [
+        {
+          "fixId": "b712f56f_2f2476ef",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/inspector/v8-heap-profiler-agent-impl.cc",
+              "range": {
+                "startLine": 289,
+                "startChar": 0,
+                "endLine": 296,
+                "endChar": 0
+              },
+              "replacement": "        samplingInterval,\n        flags \u0026 v8::HeapProfiler::kSamplingIncludeObjectsCollectedByMajorGC,\n        flags \u0026 v8::HeapProfiler::kSamplingIncludeObjectsCollectedByMinorGC);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ddaab6cd70b7572e83cab1a6290df52e09216e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3510fc86_2293d634",
+        "filename": "src/inspector/v8-runtime-agent-impl.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1115876
+      },
+      "writtenOn": "2024-11-25T17:42:48Z",
+      "side": 1,
+      "message": "`nullptr`",
+      "fixSuggestions": [
+        {
+          "fixId": "ecb25e7e_e84618a6",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/inspector/v8-runtime-agent-impl.cc",
+              "range": {
+                "startLine": 338,
+                "startChar": 0,
+                "endLine": 341,
+                "endChar": 0
+              },
+              "replacement": "      nullptr /* empty serialization options */,\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ddaab6cd70b7572e83cab1a6290df52e09216e43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
