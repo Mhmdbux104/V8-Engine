@@ -1348,6 +1348,16 @@ Local<FunctionTemplate> FunctionTemplate::NewWithCFunctionOverloads(
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   API_RCS_SCOPE(i_isolate, FunctionTemplate, New);
 
+  // Check that all overloads of the fast API callback have different numbers of
+  // parameters. Since the number of overloads is supposed to be small, just
+  // comparing them with each other should be fine.
+  for (size_t i = 0; i < c_function_overloads.size(); ++i) {
+    for (size_t j = i + 1; j < c_function_overloads.size(); ++j) {
+      CHECK_NE(c_function_overloads.data()[i].ArgumentCount(),
+               c_function_overloads.data()[j].ArgumentCount());
+    }
+  }
+
   if (!Utils::ApiCheck(
           c_function_overloads.empty() ||
               behavior == ConstructorBehavior::kThrow,
@@ -5790,7 +5800,9 @@ int Name::GetIdentityHash() {
   return static_cast<int>(Utils::OpenDirectHandle(this)->EnsureHash());
 }
 
-int String::Length() const { return Utils::OpenDirectHandle(this)->length(); }
+int String::Length() const {
+  return static_cast<int>(Utils::OpenDirectHandle(this)->length());
+}
 
 bool String::IsOneByte() const {
   return Utils::OpenDirectHandle(this)->IsOneByteRepresentation();
@@ -5938,6 +5950,11 @@ int String::Utf8Length(Isolate* v8_isolate) const {
     }
   }
   return utf8_length;
+}
+
+size_t String::Utf8LengthV2(Isolate* v8_isolate) const {
+  auto str = Utils::OpenHandle(this);
+  return i::String::Utf8Length(reinterpret_cast<i::Isolate*>(v8_isolate), str);
 }
 
 namespace {
@@ -6117,6 +6134,53 @@ int String::Write(Isolate* v8_isolate, uint16_t* buffer, int start, int length,
                   int options) const {
   return WriteHelper(reinterpret_cast<i::Isolate*>(v8_isolate), this, buffer,
                      start, length, options);
+}
+
+template <typename CharType>
+static inline void WriteHelperV2(i::Isolate* i_isolate, const String* string,
+                                 CharType* buffer, uint32_t offset,
+                                 uint32_t length, int flags) {
+  API_RCS_SCOPE(i_isolate, String, Write);
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+
+  DCHECK_LE(length, string->Length());
+  DCHECK_LE(offset, string->Length() - length);
+
+  auto str = Utils::OpenHandle(string);
+  str = i::String::Flatten(i_isolate, str);
+  i::String::WriteToFlat(*str, buffer, offset, length);
+  if (flags & String::WriteFlags::kNullTerminate) {
+    buffer[length] = '\0';
+  }
+}
+
+void String::WriteV2(Isolate* v8_isolate, uint32_t offset, uint32_t length,
+                     uint16_t* buffer, int flags) const {
+  WriteHelperV2(reinterpret_cast<i::Isolate*>(v8_isolate), this, buffer, offset,
+                length, flags);
+}
+
+void String::WriteOneByteV2(Isolate* v8_isolate, uint32_t offset,
+                            uint32_t length, uint8_t* buffer, int flags) const {
+  DCHECK(IsOneByte());
+  WriteHelperV2(reinterpret_cast<i::Isolate*>(v8_isolate), this, buffer, offset,
+                length, flags);
+}
+
+size_t String::WriteUtf8V2(Isolate* v8_isolate, char* buffer, size_t capacity,
+                           int flags) const {
+  auto str = Utils::OpenHandle(this);
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
+  API_RCS_SCOPE(i_isolate, String, WriteUtf8);
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+  i::String::Utf8EncodingFlags i_flags;
+  if (flags & String::WriteFlags::kNullTerminate) {
+    i_flags |= i::String::Utf8EncodingFlag::kNullTerminate;
+  }
+  if (flags & String::WriteFlags::kReplaceInvalidUtf8) {
+    i_flags |= i::String::Utf8EncodingFlag::kReplaceInvalid;
+  }
+  return i::String::WriteUtf8(i_isolate, str, buffer, capacity, i_flags);
 }
 
 namespace {
@@ -8940,7 +9004,7 @@ CompiledWasmModule WasmModuleObject::GetCompiledModule() {
   auto obj = i::Cast<i::WasmModuleObject>(Utils::OpenDirectHandle(this));
   auto url = i::direct_handle(i::Cast<i::String>(obj->script()->name()),
                               obj->GetIsolate());
-  uint32_t length;
+  size_t length;
   std::unique_ptr<char[]> cstring = url->ToCString(&length);
   return CompiledWasmModule(std::move(obj->shared_native_module()),
                             cstring.get(), length);
@@ -8966,8 +9030,7 @@ MaybeLocal<WasmModuleObject> WasmModuleObject::FromCompiledModule(
 MaybeLocal<WasmModuleObject> WasmModuleObject::Compile(
     Isolate* v8_isolate, MemorySpan<const uint8_t> wire_bytes) {
 #if V8_ENABLE_WEBASSEMBLY
-  const uint8_t* start = wire_bytes.data();
-  size_t length = wire_bytes.size();
+  base::OwnedVector<const uint8_t> bytes = base::OwnedCopyOf(wire_bytes);
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(v8_isolate);
   if (!i::wasm::IsWasmCodegenAllowed(i_isolate, i_isolate->native_context())) {
     return MaybeLocal<WasmModuleObject>();
@@ -8980,7 +9043,7 @@ MaybeLocal<WasmModuleObject> WasmModuleObject::Compile(
     // TODO(14179): Provide an API method that supports compile options.
     maybe_compiled = i::wasm::GetWasmEngine()->SyncCompile(
         i_isolate, enabled_features, i::wasm::CompileTimeImports{}, &thrower,
-        i::wasm::ModuleWireBytes(start, start + length));
+        std::move(bytes));
   }
   CHECK_EQ(maybe_compiled.is_null(), i_isolate->has_exception());
   if (maybe_compiled.is_null()) {
@@ -10221,14 +10284,6 @@ void Isolate::GetHeapStatistics(HeapStatistics* heap_statistics) {
 
   heap_statistics->total_available_size_ = heap->Available();
 
-  if (!i::ReadOnlyHeap::IsReadOnlySpaceShared()) {
-    i::ReadOnlySpace* ro_space = heap->read_only_space();
-    heap_statistics->used_heap_size_ += ro_space->Size();
-    heap_statistics->total_physical_size_ +=
-        ro_space->CommittedPhysicalMemory();
-    heap_statistics->total_heap_size_ += ro_space->CommittedMemory();
-  }
-
   // TODO(dinfuehr): Right now used <= committed physical does not hold. Fix
   // this and add DCHECK.
   DCHECK_LE(heap_statistics->used_heap_size_,
@@ -10283,19 +10338,12 @@ bool Isolate::GetHeapSpaceStatistics(HeapSpaceStatistics* space_statistics,
   space_statistics->space_name_ = i::ToString(allocation_space);
 
   if (allocation_space == i::RO_SPACE) {
-    if (i::ReadOnlyHeap::IsReadOnlySpaceShared()) {
-      // RO_SPACE memory is accounted for elsewhere when ReadOnlyHeap is shared.
-      space_statistics->space_size_ = 0;
-      space_statistics->space_used_size_ = 0;
-      space_statistics->space_available_size_ = 0;
-      space_statistics->physical_space_size_ = 0;
-    } else {
-      i::ReadOnlySpace* space = heap->read_only_space();
-      space_statistics->space_size_ = space->CommittedMemory();
-      space_statistics->space_used_size_ = space->Size();
-      space_statistics->space_available_size_ = 0;
-      space_statistics->physical_space_size_ = space->CommittedPhysicalMemory();
-    }
+    // RO_SPACE memory is shared across all isolates and accounted for
+    // elsewhere.
+    space_statistics->space_size_ = 0;
+    space_statistics->space_used_size_ = 0;
+    space_statistics->space_available_size_ = 0;
+    space_statistics->physical_space_size_ = 0;
   } else {
     i::Space* space = heap->space(static_cast<int>(index));
     space_statistics->space_size_ = space ? space->CommittedMemory() : 0;
@@ -11001,9 +11049,12 @@ String::Utf8Value::Utf8Value(v8::Isolate* v8_isolate, v8::Local<v8::Value> obj,
   TryCatch try_catch(v8_isolate);
   Local<String> str;
   if (!obj->ToString(context).ToLocal(&str)) return;
-  length_ = str->Utf8Length(v8_isolate);
+  length_ = str->Utf8LengthV2(v8_isolate);
   str_ = i::NewArray<char>(length_ + 1);
-  str->WriteUtf8(v8_isolate, str_, -1, nullptr, options);
+  int flags = String::WriteFlags::kNullTerminate;
+  if (options & REPLACE_INVALID_UTF8)
+    flags |= String::WriteFlags::kReplaceInvalidUtf8;
+  str->WriteUtf8V2(v8_isolate, str_, length_ + 1, flags);
 }
 
 String::Utf8Value::~Utf8Value() { i::DeleteArray(str_); }
@@ -11020,7 +11071,8 @@ String::Value::Value(v8::Isolate* v8_isolate, v8::Local<v8::Value> obj)
   if (!obj->ToString(context).ToLocal(&str)) return;
   length_ = str->Length();
   str_ = i::NewArray<uint16_t>(length_ + 1);
-  str->Write(v8_isolate, str_);
+  str->WriteV2(v8_isolate, 0, length_, str_,
+               String::WriteFlags::kNullTerminate);
 }
 
 String::Value::~Value() { i::DeleteArray(str_); }

@@ -954,7 +954,7 @@ void InstructionSelectorT<Adapter>::VisitLoadLane(node_t node) {
     // IA32 supports unaligned loads.
     DCHECK_NE(params.kind, MemoryAccessKind::kUnaligned);
     // Trap handler is not supported on IA32.
-    DCHECK_NE(params.kind, MemoryAccessKind::kProtected);
+    DCHECK_NE(params.kind, MemoryAccessKind::kProtectedByTrapHandler);
   }
 
   IA32OperandGeneratorT<Adapter> g(this);
@@ -1079,7 +1079,7 @@ void InstructionSelectorT<TurbofanAdapter>::VisitLoadTransform(Node* node) {
   // IA32 supports unaligned loads.
   DCHECK_NE(params.kind, MemoryAccessKind::kUnaligned);
   // Trap handler is not supported on IA32.
-  DCHECK_NE(params.kind, MemoryAccessKind::kProtected);
+  DCHECK_NE(params.kind, MemoryAccessKind::kProtectedByTrapHandler);
 
   VisitLoad(node, node, opcode);
 }
@@ -1927,7 +1927,8 @@ FLOAT_UNOP_T_LIST(FLOAT_UNOP_VISITOR)
 #undef FLOAT_UNOP_T_LIST
 
 template <typename Adapter>
-void InstructionSelectorT<Adapter>::VisitTruncateFloat64ToFloat16(node_t node) {
+void InstructionSelectorT<Adapter>::VisitTruncateFloat64ToFloat16RawBits(
+    node_t node) {
   UNIMPLEMENTED();
 }
 
@@ -3508,9 +3509,9 @@ template <typename Adapter>
 void InstructionSelectorT<Adapter>::VisitI64x2Neg(node_t node) {
   IA32OperandGeneratorT<Adapter> g(this);
   // If AVX unsupported, make sure dst != src to avoid a move.
-  InstructionOperand operand0 = IsSupported(AVX)
-                                    ? g.UseRegister(this->input_at(node, 0))
-                                    : g.UseUnique(this->input_at(node, 0));
+  InstructionOperand operand0 =
+      IsSupported(AVX) ? g.UseRegister(this->input_at(node, 0))
+                       : g.UseUniqueRegister(this->input_at(node, 0));
   Emit(kIA32I64x2Neg, g.DefineAsRegister(node), operand0);
 }
 
@@ -4464,7 +4465,8 @@ void InstructionSelectorT<Adapter>::VisitF64x2PromoteLowF32x4(node_t node) {
 
     if (m.Is(LoadTransformation::kS128Load64Zero) && CanCover(node, input)) {
       // Trap handler is not supported on IA32.
-      DCHECK_NE(m.ResolvedValue().kind, MemoryAccessKind::kProtected);
+      DCHECK_NE(m.ResolvedValue().kind,
+                MemoryAccessKind::kProtectedByTrapHandler);
       // LoadTransforms cannot be eliminated, so they are visited even if
       // unused. Mark it as defined so that we don't visit it.
       MarkAsDefined(input);

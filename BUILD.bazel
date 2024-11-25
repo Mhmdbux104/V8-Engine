@@ -542,14 +542,6 @@ v8_config(
         ],
         "//conditions:default": [],
     }) + select({
-        # Shared RO heap is unconfigurable in bazel. However, we
-        # still have to make sure that the flag is disabled when
-        # v8_enable_pointer_compression_shared_cage is set to false.
-        ":is_v8_enable_pointer_compression_shared_cage": [
-            "V8_SHARED_RO_HEAP",
-        ],
-        "//conditions:default": [],
-    }) + select({
         ":is_v8_enable_short_builtin_calls": [
             "V8_SHORT_BUILTIN_CALLS",
         ],
@@ -1739,6 +1731,7 @@ filegroup(
         "src/heap/marking-barrier.cc",
         "src/heap/marking-barrier.h",
         "src/heap/marking-barrier-inl.h",
+        "src/heap/marking-progress-tracker.h",
         "src/heap/marking-state.h",
         "src/heap/marking-state-inl.h",
         "src/heap/marking-visitor.h",
@@ -1786,7 +1779,6 @@ filegroup(
         "src/heap/pretenuring-handler.cc",
         "src/heap/pretenuring-handler.h",
         "src/heap/pretenuring-handler-inl.h",
-        "src/heap/progress-bar.h",
         "src/heap/read-only-heap.cc",
         "src/heap/read-only-heap.h",
         "src/heap/read-only-heap-inl.h",
@@ -1913,6 +1905,8 @@ filegroup(
         "src/numbers/conversions.h",
         "src/numbers/conversions-inl.h",
         "src/numbers/hash-seed-inl.h",
+        "src/numbers/ieee754.cc",
+        "src/numbers/ieee754.h",
         "src/numbers/integer-literal.h",
         "src/numbers/integer-literal-inl.h",
         "src/numbers/math-random.cc",
@@ -3130,6 +3124,7 @@ filegroup(
         "src/compiler/checkpoint-elimination.h",
         "src/compiler/code-assembler.cc",
         "src/compiler/code-assembler.h",
+        "src/compiler/code-assembler-compilation-job.h",
         "src/compiler/common-node-cache.cc",
         "src/compiler/common-node-cache.h",
         "src/compiler/common-operator.cc",
@@ -3142,8 +3137,6 @@ filegroup(
         "src/compiler/compiler-source-position-table.h",
         "src/compiler/constant-folding-reducer.cc",
         "src/compiler/constant-folding-reducer.h",
-        "src/compiler/const-tracking-let-helpers.cc",
-        "src/compiler/const-tracking-let-helpers.h",
         "src/compiler/control-equivalence.cc",
         "src/compiler/control-equivalence.h",
         "src/compiler/control-path-state.h",
@@ -3509,6 +3502,7 @@ filegroup(
         ":is_v8_enable_webassembly": [
             "src/compiler/int64-lowering.cc",
             "src/compiler/int64-lowering.h",
+            "src/compiler/turboshaft/growable-stacks-reducer.h",
             "src/compiler/turboshaft/int64-lowering-phase.cc",
             "src/compiler/turboshaft/int64-lowering-phase.h",
             "src/compiler/turboshaft/int64-lowering-reducer.h",

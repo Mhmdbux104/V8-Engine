@@ -183,6 +183,38 @@ std::vector<ExecutionResult> PerformReferenceRun(
   return results;
 }
 
+void ConfigureFlags(v8::Isolate* isolate) {
+  struct FlagConfiguration {
+    explicit FlagConfiguration(v8::Isolate* isolate) {
+      // Disable the NativeModule cache. Different fuzzer iterations should not
+      // interact with each other. Rerunning a fuzzer input (e.g. with
+      // libfuzzer's "-runs=x" argument) should repeatedly test deoptimizations.
+      // When caching the optimized code, only the first run will execute any
+      // deopts.
+      v8_flags.wasm_native_module_cache = false;
+      // We switch it to synchronous mode to avoid the nondeterminism of
+      // background jobs finishing at random times.
+      v8_flags.wasm_sync_tier_up = true;
+      // Enable the experimental features we want to fuzz. (Note that
+      // EnableExperimentalWasmFeatures only enables staged features.)
+      v8_flags.wasm_deopt = true;
+      v8_flags.wasm_inlining_call_indirect = true;
+      // Make inlining more aggressive.
+      v8_flags.wasm_inlining_ignore_call_counts = true;
+      v8_flags.wasm_inlining_budget = v8_flags.wasm_inlining_budget * 5;
+      v8_flags.wasm_inlining_max_size = v8_flags.wasm_inlining_max_size * 5;
+      v8_flags.wasm_inlining_factor = v8_flags.wasm_inlining_factor * 5;
+      // Force new instruction selection.
+      v8_flags.turboshaft_wasm_instruction_selection_staged = true;
+      // Enable other staged or experimental features and enforce flag
+      // implications.
+      EnableExperimentalWasmFeatures(isolate);
+    }
+  };
+
+  static FlagConfiguration config(isolate);
+}
+
 int FuzzIt(base::Vector<const uint8_t> data) {
   v8_fuzzer::FuzzerSupport* support = v8_fuzzer::FuzzerSupport::Get();
   v8::Isolate* isolate = support->GetIsolate();
@@ -193,58 +225,34 @@ int FuzzIt(base::Vector<const uint8_t> data) {
   Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
   v8::Isolate::Scope isolate_scope(isolate);
 
+  v8::HandleScope handle_scope(isolate);
+  v8::Context::Scope context_scope(support->GetContext());
+
+  ConfigureFlags(isolate);
+
+  v8::TryCatch try_catch(isolate);
+  AccountingAllocator allocator;
+  Zone zone(&allocator, ZONE_NAME);
+
   // Clear recursive groups: The fuzzer creates random types in every run. These
   // are saved as recursive groups as part of the type canonicalizer, but types
   // from previous runs just waste memory.
   GetTypeCanonicalizer()->EmptyStorageForTesting();
   TypeCanonicalizer::ClearWasmCanonicalTypesForTesting(i_isolate);
-
-  v8::HandleScope handle_scope(isolate);
-  v8::Context::Scope context_scope(support->GetContext());
-
-  // Disable the NativeModule cache. Different fuzzer iterations should not
-  // interact with each other. Rerunning a fuzzer input (e.g. with libfuzzer's
-  // "-runs=x" argument) should repeatedly test deoptimizations. When caching
-  // the optimized code, only the first run will execute any deopts.
-  FlagScope<bool> no_module_cache(&v8_flags.wasm_native_module_cache, false);
-  // We switch it to synchronous mode to avoid the nondeterminism of background
-  // jobs finishing at random times.
-  FlagScope<bool> sync_tier_up_scope(&v8_flags.wasm_sync_tier_up, true);
-  // Enable the experimental features we want to fuzz. (Note that
-  // EnableExperimentalWasmFeatures only enables staged features.)
-  FlagScope<bool> deopt_scope(&v8_flags.wasm_deopt, true);
-  FlagScope<bool> inlining_indirect(&v8_flags.wasm_inlining_call_indirect,
-                                    true);
-  // Make inlining more aggressive.
-  FlagScope<bool> ignore_call_counts_scope(
-      &v8_flags.wasm_inlining_ignore_call_counts, true);
-  FlagScope<size_t> inlining_budget(&v8_flags.wasm_inlining_budget,
-                                    v8_flags.wasm_inlining_budget * 5);
-  FlagScope<size_t> inlining_size(&v8_flags.wasm_inlining_max_size,
-                                  v8_flags.wasm_inlining_max_size * 5);
-  FlagScope<size_t> inlining_factor(&v8_flags.wasm_inlining_factor,
-                                    v8_flags.wasm_inlining_factor * 5);
-  // Force new instruction selection.
-  FlagScope<bool> new_isel(
-      &v8_flags.turboshaft_wasm_instruction_selection_staged, true);
-
-  EnableExperimentalWasmFeatures(isolate);
-
-  v8::TryCatch try_catch(isolate);
-  HandleScope scope(i_isolate);
-  AccountingAllocator allocator;
-  Zone zone(&allocator, ZONE_NAME);
+  // TODO(mliedtke): Also do this for all the compile fuzzers?
+  Handle<WasmInstanceObject> dummy = InstantiateDummyModule(i_isolate, &zone);
+  USE(dummy);
 
   std::vector<std::string> callees;
   std::vector<std::string> inlinees;
   base::Vector<const uint8_t> buffer =
       GenerateWasmModuleForDeopt(&zone, data, callees, inlinees);
+  ModuleWireBytes wire_bytes(buffer.begin(), buffer.end());
 
   testing::SetupIsolateForWasmModule(i_isolate);
-  ModuleWireBytes wire_bytes(buffer.begin(), buffer.end());
   auto enabled_features = WasmEnabledFeatures::FromIsolate(i_isolate);
   bool valid = GetWasmEngine()->SyncValidate(
-      i_isolate, enabled_features, CompileTimeImportsForFuzzing(), wire_bytes);
+      i_isolate, enabled_features, CompileTimeImportsForFuzzing(), buffer);
 
   if (v8_flags.wasm_fuzzer_gen_test) {
     GenerateTestCase(i_isolate, wire_bytes, valid);
@@ -253,7 +261,7 @@ int FuzzIt(base::Vector<const uint8_t> data) {
   ErrorThrower thrower(i_isolate, "WasmFuzzerSyncCompile");
   MaybeHandle<WasmModuleObject> compiled = GetWasmEngine()->SyncCompile(
       i_isolate, enabled_features, CompileTimeImportsForFuzzing(), &thrower,
-      wire_bytes);
+      base::OwnedCopyOf(buffer));
   if (!valid) {
     FATAL("Generated module should validate, but got: %s\n",
           thrower.error_msg());
@@ -270,10 +278,20 @@ int FuzzIt(base::Vector<const uint8_t> data) {
   }
 
   Handle<WasmModuleObject> module_object = compiled.ToHandleChecked();
-  Handle<WasmInstanceObject> instance =
-      GetWasmEngine()
-          ->SyncInstantiate(i_isolate, &thrower, module_object, {}, {})
-          .ToHandleChecked();
+  Handle<WasmInstanceObject> instance;
+  if (!GetWasmEngine()
+           ->SyncInstantiate(i_isolate, &thrower, module_object, {}, {})
+           .ToHandle(&instance)) {
+    DCHECK(thrower.error());
+    // The only reason to fail the second instantiation should be OOM. This can
+    // happen e.g. for memories with a very big initial size especially on 32
+    // bit platforms.
+    if (strstr(thrower.error_msg(), "Out of memory")) {
+      return -1;  // Return -1 to not add this case to the corpus.
+    }
+    FATAL("Second instantiation failed unexpectedly: %s", thrower.error_msg());
+  }
+  DCHECK(!thrower.error());
 
   DirectHandle<WasmExportedFunction> main_function =
       testing::GetExportedFunction(i_isolate, instance, "main")

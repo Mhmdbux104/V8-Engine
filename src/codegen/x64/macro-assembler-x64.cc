@@ -1243,6 +1243,8 @@ void MacroAssembler::ReplaceClosureCodeWithOptimizedCode(
 #endif  // V8_ENABLE_LEAPTIERING
 }
 
+#ifndef V8_ENABLE_LEAPTIERING
+
 // Read off the flags in the feedback vector and check if there
 // is optimized code or a tiering state that needs to be processed.
 Condition MacroAssembler::CheckFeedbackVectorFlagsNeedsProcessing(
@@ -1269,20 +1271,6 @@ void MacroAssembler::OptimizeCodeOrTailCallOptimizedCodeSlot(
   ASM_CODE_COMMENT(this);
   DCHECK(!AreAliased(feedback_vector, closure));
 
-#ifdef V8_ENABLE_LEAPTIERING
-  // In the leaptiering case, we don't load optimized code from the feedback
-  // vector so only need to call CompileOptimized or FunctionLogNextExecution
-  // here. See also CheckFeedbackVectorFlagsNeedsProcessing above.
-  Label needs_logging;
-  testw(FieldOperand(feedback_vector, FeedbackVector::kFlagsOffset),
-        Immediate(FeedbackVector::kFlagsTieringStateIsAnyRequested));
-  j(zero, &needs_logging);
-
-  GenerateTailCallToReturnedCode(Runtime::kCompileOptimized, jump_mode);
-
-  bind(&needs_logging);
-  GenerateTailCallToReturnedCode(Runtime::kFunctionLogNextExecution, jump_mode);
-#else
   Label maybe_has_optimized_code, maybe_needs_logging;
   // Check if optimized code is available.
   testw(FieldOperand(feedback_vector, FeedbackVector::kFlagsOffset),
@@ -1305,8 +1293,9 @@ void MacroAssembler::OptimizeCodeOrTailCallOptimizedCodeSlot(
   TailCallOptimizedCodeSlot(this, optimized_code_entry, closure, r9,
                             WriteBarrierDescriptor::SlotAddressRegister(),
                             jump_mode);
-#endif  // V8_ENABLE_LEAPTIERING
 }
+
+#endif  // !V8_ENABLE_LEAPTIERING
 
 int MacroAssembler::RequiredStackSizeForCallerSaved(SaveFPRegsMode fp_mode,
                                                     Register exclusion) const {
@@ -1689,6 +1678,7 @@ void MacroAssembler::Cvttsd2siq(Register dst, Operand src) {
 void MacroAssembler::Cvtpd2ph(XMMRegister dst, XMMRegister src, Register tmp) {
   ASM_CODE_COMMENT(this);
   CpuFeatureScope f16c_scope(this, F16C);
+  CpuFeatureScope avx_scope(this, AVX);
   Register tmp2 = kScratchRegister;
   DCHECK_NE(tmp, tmp2);
   DCHECK_NE(dst, src);
@@ -4573,10 +4563,10 @@ void MacroAssembler::CheckPageFlag(Register object, Register scratch, int mask,
   DCHECK(cc == zero || cc == not_zero);
   MemoryChunkHeaderFromObject(object, scratch);
   if (mask < (1 << kBitsPerByte)) {
-    testb(Operand(scratch, MemoryChunkLayout::kFlagsOffset),
+    testb(Operand(scratch, MemoryChunk::FlagsOffset()),
           Immediate(static_cast<uint8_t>(mask)));
   } else {
-    testl(Operand(scratch, MemoryChunkLayout::kFlagsOffset), Immediate(mask));
+    testl(Operand(scratch, MemoryChunk::FlagsOffset()), Immediate(mask));
   }
   j(cc, condition_met, condition_met_distance);
 }
@@ -4606,25 +4596,25 @@ void MacroAssembler::CheckMarkBit(Register object, Register scratch0,
   // Computing cell.
   MemoryChunkHeaderFromObject(object, scratch0);
 #ifdef V8_ENABLE_SANDBOX
-  movl(scratch0, Operand(scratch0, MemoryChunkLayout::kMetadataIndexOffset));
+  movl(scratch0, Operand(scratch0, MemoryChunk::MetadataIndexOffset()));
   andl(scratch0, Immediate(MemoryChunk::kMetadataPointerTableSizeMask));
   shll(scratch0, Immediate(kSystemPointerSizeLog2));
   LoadAddress(scratch1,
               ExternalReference::memory_chunk_metadata_table_address());
   movq(scratch0, Operand(scratch1, scratch0, times_1, 0));
 #else   // !V8_ENABLE_SANDBOX
-  movq(scratch0, Operand(scratch0, MemoryChunkLayout::kMetadataOffset));
+  movq(scratch0, Operand(scratch0, MemoryChunk::MetadataOffset()));
 #endif  // !V8_ENABLE_SANDBOX
   if (v8_flags.debug_code) {
     Push(object);
-    movq(scratch1, Operand(scratch0, MemoryChunkLayout::kAreaStartOffset));
+    movq(scratch1, Operand(scratch0, MemoryChunkMetadata::AreaStartOffset()));
     MemoryChunkHeaderFromObject(scratch1, scratch1);
     MemoryChunkHeaderFromObject(object, object);
     cmpq(object, scratch1);
     Check(equal, AbortReason::kMetadataAreaStartDoesNotMatch);
     Pop(object);
   }
-  addq(scratch0, Immediate(MemoryChunkLayout::kMarkingBitmapOffset));
+  addq(scratch0, Immediate(MutablePageMetadata::MarkingBitmapOffset()));
 
   movq(scratch1, object);
   andq(scratch1, Immediate(MemoryChunk::GetAlignmentMaskForAssembler()));

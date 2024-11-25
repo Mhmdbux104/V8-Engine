@@ -4268,14 +4268,12 @@ void Heap::MemoryPressureNotification(MemoryPressureLevel level,
 
 void Heap::EagerlyFreeExternalMemoryAndWasmCode() {
 #if V8_ENABLE_WEBASSEMBLY
-  if (v8_flags.flush_liftoff_code) {
-    // Flush Liftoff code and record the flushed code size.
-    auto [code_size, metadata_size] = wasm::GetWasmEngine()->FlushLiftoffCode();
-    isolate_->counters()->wasm_flushed_liftoff_code_size_bytes()->AddSample(
-        static_cast<int>(code_size));
-    isolate_->counters()->wasm_flushed_liftoff_metadata_size_bytes()->AddSample(
-        static_cast<int>(metadata_size));
-  }
+  // Flush Liftoff code and record the flushed code size.
+  auto [code_size, metadata_size] = wasm::GetWasmEngine()->FlushLiftoffCode();
+  isolate_->counters()->wasm_flushed_liftoff_code_size_bytes()->AddSample(
+      static_cast<int>(code_size));
+  isolate_->counters()->wasm_flushed_liftoff_metadata_size_bytes()->AddSample(
+      static_cast<int>(metadata_size));
 #endif  // V8_ENABLE_WEBASSEMBLY
   CompleteArrayBufferSweeping(this);
 }
@@ -4869,13 +4867,12 @@ void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options,
 
     // Iterate over shared heap object cache when the isolate owns this data
     // structure. Isolates which own the shared heap object cache are:
-    //   * Shared isolate
-    //   * Shared space/main isolate
-    //   * All isolates which do not use the shared heap feature.
+    //   * All isolates when not using --shared-string-table.
+    //   * Shared space/main isolate with --shared-string-table.
     //
-    // However, worker/client isolates do not own the shared heap object cache
-    // and should not iterate it.
-    if (isolate_->is_shared_space_isolate() || !isolate_->has_shared_space()) {
+    // Isolates which do not own the shared heap object cache should not iterate
+    // it.
+    if (isolate_->OwnsStringTables()) {
       SerializerDeserializer::IterateSharedHeapObjectCache(isolate_, v);
       v->Synchronize(VisitorSynchronization::kSharedHeapObjectCache);
     }
@@ -5290,10 +5287,10 @@ size_t Heap::YoungGenerationConsumedBytes() const {
   }
   // When using Scavenger, memory is compacted. Thus wasted space is always 0.
   // The diff between `new_space()->SizeOfObjects()` and
-  // `new_space()->ActualCapacity()` is less than one page. Using capacity
+  // `new_space()->CurrentCapacitySafe()` is less than one page. Using capacity
   // here is also easier for concurrency since this method is reachable from
   // background old allocations.
-  return semi_space_new_space()->ActualCapacity() +
+  return semi_space_new_space()->CurrentCapacitySafe() +
          new_lo_space()->SizeOfObjects();
 }
 
@@ -5741,7 +5738,6 @@ void Heap::SetUpFromReadOnlyHeap(ReadOnlyHeap* ro_heap) {
 }
 
 void Heap::ReplaceReadOnlySpace(SharedReadOnlySpace* space) {
-  CHECK(V8_SHARED_RO_HEAP_BOOL);
   if (read_only_space_) {
     read_only_space_->TearDown(memory_allocator());
     delete read_only_space_;

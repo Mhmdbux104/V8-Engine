@@ -154,7 +154,7 @@ void Phi::SetUseRequires31BitValue() {
   set_uses_require_31_bit_value();
   auto inputs =
       is_loop_phi() ? merge_state_->predecessors_so_far() : input_count();
-  for (int i = 0; i < inputs; ++i) {
+  for (uint32_t i = 0; i < inputs; ++i) {
     ValueNode* input_node = input(i).node();
     DCHECK(input_node);
     if (auto phi = input_node->TryCast<Phi>()) {
@@ -1732,13 +1732,20 @@ void TryUnboxNumberOrOddball(MaglevAssembler* masm, DoubleRegister dst,
 }
 
 }  // namespace
-
-void CheckedNumberOrOddballToFloat64::SetValueLocationConstraints() {
+template <typename Derived, ValueRepresentation FloatType>
+  requires(FloatType == ValueRepresentation::kFloat64 ||
+           FloatType == ValueRepresentation::kHoleyFloat64)
+void CheckedNumberOrOddballToFloat64OrHoleyFloat64<
+    Derived, FloatType>::SetValueLocationConstraints() {
   UseAndClobberRegister(input());
   DefineAsRegister(this);
 }
-void CheckedNumberOrOddballToFloat64::GenerateCode(
-    MaglevAssembler* masm, const ProcessingState& state) {
+template <typename Derived, ValueRepresentation FloatType>
+  requires(FloatType == ValueRepresentation::kFloat64 ||
+           FloatType == ValueRepresentation::kHoleyFloat64)
+void CheckedNumberOrOddballToFloat64OrHoleyFloat64<
+    Derived, FloatType>::GenerateCode(MaglevAssembler* masm,
+                                      const ProcessingState& state) {
   Register value = ToRegister(input());
   TryUnboxNumberOrOddball(masm, ToDoubleRegister(result()), value,
                           conversion_type(),
@@ -2028,6 +2035,44 @@ void CheckMapsWithMigration::GenerateCode(MaglevAssembler* masm,
     // last map.
   }  // End of the `has_migration_targets` case.
   __ bind(*done);
+}
+
+void CheckMapsWithAlreadyLoadedMap::SetValueLocationConstraints() {
+  UseRegister(object_input());
+  UseRegister(map_input());
+}
+
+void CheckMapsWithAlreadyLoadedMap::GenerateCode(MaglevAssembler* masm,
+                                                 const ProcessingState& state) {
+  Register map = ToRegister(map_input());
+
+  // We emit an unconditional deopt if we intersect the map sets and the
+  // intersection is empty.
+  DCHECK(!maps().is_empty());
+
+  // CheckMapsWithAlreadyLoadedMap can only be used in contexts where SMIs /
+  // HeapNumbers don't make sense (e.g., if we're loading properties from them).
+  DCHECK(!compiler::AnyMapIsHeapNumber(maps()));
+
+  // Experimentally figured out map limit (with slack) which allows us to use
+  // near jumps in the code below. If --deopt-every-n-times is on, we generate
+  // a bit more code, so disable the near jump optimization.
+  constexpr int kMapCountForNearJumps = kTaggedSize == 4 ? 10 : 5;
+  Label::Distance jump_distance = (maps().size() <= kMapCountForNearJumps &&
+                                   v8_flags.deopt_every_n_times <= 0)
+                                      ? Label::Distance::kNear
+                                      : Label::Distance::kFar;
+
+  Label done;
+  size_t map_count = maps().size();
+  for (size_t i = 0; i < map_count - 1; ++i) {
+    Handle<Map> map_at_i = maps().at(i).object();
+    __ CompareTaggedAndJumpIf(map, map_at_i, kEqual, &done, jump_distance);
+  }
+  Handle<Map> last_map = maps().at(map_count - 1).object();
+  Label* fail = __ GetDeoptLabel(this, DeoptimizeReason::kWrongMap);
+  __ CompareTaggedAndJumpIf(map, last_map, kNotEqual, fail);
+  __ bind(&done);
 }
 
 int MigrateMapIfNeeded::MaxCallStackArgs() const {
@@ -3381,9 +3426,8 @@ int StoreScriptContextSlotWithWriteBarrier::MaxCallStackArgs() const {
 
 void StoreScriptContextSlotWithWriteBarrier::SetValueLocationConstraints() {
   UseFixed(context_input(), WriteBarrierDescriptor::ObjectRegister());
-  UseRegister(old_value_input());
   UseRegister(new_value_input());
-  set_temporaries_needed(1);
+  set_temporaries_needed(2);
   set_double_temporaries_needed(1);
 }
 
@@ -3396,14 +3440,15 @@ void StoreScriptContextSlotWithWriteBarrier::GenerateCode(
   // TODO(leszeks): Consider making this an arbitrary register and push/popping
   // in the deferred path.
   Register context = WriteBarrierDescriptor::ObjectRegister();
-  Register old_value = ToRegister(old_value_input());
   Register new_value = ToRegister(new_value_input());
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register scratch = temps.Acquire();
+  Register old_value = temps.Acquire();
 
   __ AssertObjectType(context, SCRIPT_CONTEXT_TYPE,
                       AbortReason::kUnexpectedInstanceType);
 
+  __ LoadTaggedField(old_value, context, offset());
   __ CompareTaggedAndJumpIf(old_value, new_value, kEqual, *done);
 
   // Load property.
@@ -3455,7 +3500,9 @@ void StoreScriptContextSlotWithWriteBarrier::GenerateCode(
               __ bind(&new_value_should_be_a_number);
               Label new_value_is_not_smi;
               __ JumpIfNotSmi(new_value, &new_value_is_not_smi);
-              __ Int32ToDouble(double_scratch, new_value);
+              Register new_value_int32 = property;
+              __ SmiUntag(new_value_int32, new_value);
+              __ Int32ToDouble(double_scratch, new_value_int32);
               __ StoreFloat64(
                   FieldMemOperand(old_value, offsetof(HeapNumber, value_)),
                   double_scratch);
@@ -6339,7 +6386,8 @@ template <typename NodeT>
 void GenerateTransitionElementsKind(
     MaglevAssembler* masm, NodeT* node, Register object, Register map,
     base::Vector<const compiler::MapRef> transition_sources,
-    const compiler::MapRef transition_target, ZoneLabelRef done) {
+    const compiler::MapRef transition_target, ZoneLabelRef done,
+    std::optional<Register> result_opt) {
   DCHECK(!compiler::AnyMapIsHeapNumber(transition_sources));
   DCHECK(!IsHeapNumberMap(*transition_target.object()));
 
@@ -6355,7 +6403,7 @@ void GenerateTransitionElementsKind(
             [](MaglevAssembler* masm, Register object, Register map,
                RegisterSnapshot register_snapshot,
                compiler::MapRef transition_target, bool is_simple,
-               ZoneLabelRef done) {
+               ZoneLabelRef done, std::optional<Register> result_opt) {
               if (is_simple) {
                 __ MoveTagged(map, transition_target.object());
                 __ StoreTaggedFieldWithWriteBarrier(
@@ -6369,10 +6417,13 @@ void GenerateTransitionElementsKind(
                 __ CallRuntime(Runtime::kTransitionElementsKind);
                 save_state.DefineSafepoint();
               }
+              if (result_opt) {
+                __ MoveTagged(*result_opt, transition_target.object());
+              }
               __ Jump(*done);
             },
             object, map, node->register_snapshot(), transition_target,
-            is_simple, done));
+            is_simple, done, result_opt));
   }
 }
 
@@ -6384,22 +6435,25 @@ int TransitionElementsKind::MaxCallStackArgs() const {
 
 void TransitionElementsKind::SetValueLocationConstraints() {
   UseRegister(object_input());
-  set_temporaries_needed(1);
+  UseRegister(map_input());
+  DefineAsRegister(this);
 }
 
 void TransitionElementsKind::GenerateCode(MaglevAssembler* masm,
                                           const ProcessingState& state) {
-  MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register object = ToRegister(object_input());
-  Register map = temps.Acquire();
+  Register map = ToRegister(map_input());
+  Register result_register = ToRegister(result());
 
   ZoneLabelRef done(masm);
 
-  __ JumpIfSmi(object, *done, Label::kNear);
-  __ LoadMapForCompare(map, object);
+  __ AssertNotSmi(object);
   GenerateTransitionElementsKind(masm, this, object, map,
                                  base::VectorOf(transition_sources_),
-                                 transition_target_, done);
+                                 transition_target_, done, result_register);
+  // No transition happened, return the original map.
+  __ Move(result_register, map);
+  __ Jump(*done);
   __ bind(*done);
 }
 
@@ -6409,31 +6463,23 @@ int TransitionElementsKindOrCheckMap::MaxCallStackArgs() const {
 
 void TransitionElementsKindOrCheckMap::SetValueLocationConstraints() {
   UseRegister(object_input());
-  set_temporaries_needed(1);
+  UseRegister(map_input());
 }
 
 void TransitionElementsKindOrCheckMap::GenerateCode(
     MaglevAssembler* masm, const ProcessingState& state) {
-  MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register object = ToRegister(object_input());
+  Register map = ToRegister(map_input());
 
   ZoneLabelRef done(masm);
 
-  if (check_type() == CheckType::kOmitHeapObjectCheck) {
-    __ AssertNotSmi(object);
-  } else {
-    __ EmitEagerDeoptIfSmi(this, object, DeoptimizeReason::kWrongMap);
-  }
-
-  Register map = temps.Acquire();
-  __ LoadMapForCompare(map, object);
   __ CompareTaggedAndJumpIf(map, transition_target_.object(), kEqual, *done);
 
   GenerateTransitionElementsKind(masm, this, object, map,
                                  base::VectorOf(transition_sources_),
-                                 transition_target_, done);
-  Label* fail = __ GetDeoptLabel(this, DeoptimizeReason::kWrongMap);
-  __ CompareTaggedAndJumpIf(map, transition_target_.object(), kNotEqual, fail);
+                                 transition_target_, done, {});
+  // If we didn't jump to 'done' yet, the transition failed.
+  __ EmitEagerDeopt(this, DeoptimizeReason::kWrongMap);
   __ bind(*done);
 }
 
@@ -7228,6 +7274,21 @@ void CheckMaps::PrintParams(std::ostream& os,
   os << ")";
 }
 
+void CheckMapsWithAlreadyLoadedMap::PrintParams(
+    std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
+  os << "(";
+  bool first = true;
+  for (compiler::MapRef map : maps()) {
+    if (first) {
+      first = false;
+    } else {
+      os << ", ";
+    }
+    os << *map.object();
+  }
+  os << ")";
+}
+
 void TransitionElementsKindOrCheckMap::PrintParams(
     std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
   os << "(" << Node::input(0).node() << ", [";
@@ -7292,8 +7353,11 @@ void StoreScriptContextSlotWithWriteBarrier::PrintParams(
   os << "(" << index_ << ")";
 }
 
-void CheckedNumberOrOddballToFloat64::PrintParams(
-    std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
+template <typename Derived, ValueRepresentation FloatType>
+  requires(FloatType == ValueRepresentation::kFloat64 ||
+           FloatType == ValueRepresentation::kHoleyFloat64)
+void CheckedNumberOrOddballToFloat64OrHoleyFloat64<Derived, FloatType>::
+    PrintParams(std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
   os << "(" << conversion_type() << ")";
 }
 
@@ -7674,6 +7738,11 @@ void MigrateMapIfNeeded::ClearUnstableNodeAspects(
 template class AbstractLoadTaggedField<LoadTaggedField>;
 template class AbstractLoadTaggedField<LoadTaggedFieldForContextSlot>;
 template class AbstractLoadTaggedField<LoadTaggedFieldForProperty>;
+
+template class CheckedNumberOrOddballToFloat64OrHoleyFloat64<
+    CheckedNumberOrOddballToFloat64, ValueRepresentation::kFloat64>;
+template class CheckedNumberOrOddballToFloat64OrHoleyFloat64<
+    CheckedNumberOrOddballToHoleyFloat64, ValueRepresentation::kHoleyFloat64>;
 
 }  // namespace maglev
 }  // namespace internal

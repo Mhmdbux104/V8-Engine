@@ -256,6 +256,7 @@ class ExceptionHandlerInfo;
   V(CheckedSmiTagFloat64)                           \
   V(CheckedNumberOrOddballToFloat64)                \
   V(UncheckedNumberOrOddballToFloat64)              \
+  V(CheckedNumberOrOddballToHoleyFloat64)           \
   V(CheckedHoleyFloat64ToFloat64)                   \
   V(HoleyFloat64ToMaybeNanFloat64)                  \
   V(HoleyFloat64IsHole)                             \
@@ -278,6 +279,7 @@ class ExceptionHandlerInfo;
   V(ToNumberOrNumeric)                              \
   V(ToObject)                                       \
   V(ToString)                                       \
+  V(TransitionElementsKind)                         \
   V(NumberToString)                                 \
   V(UpdateJSArrayLength)                            \
   V(VirtualObject)                                  \
@@ -308,6 +310,7 @@ class ExceptionHandlerInfo;
   V(CheckTypedArrayNotDetached)               \
   V(CheckMaps)                                \
   V(CheckMapsWithMigration)                   \
+  V(CheckMapsWithAlreadyLoadedMap)            \
   V(CheckDetectableCallable)                  \
   V(CheckNotHole)                             \
   V(CheckNumber)                              \
@@ -347,7 +350,6 @@ class ExceptionHandlerInfo;
   V(ThrowSuperAlreadyCalledIfNotHole)         \
   V(ThrowIfNotCallable)                       \
   V(ThrowIfNotSuperConstructor)               \
-  V(TransitionElementsKind)                   \
   V(TransitionElementsKindOrCheckMap)         \
   V(SetContinuationPreservedEmbedderData)     \
   GAP_MOVE_NODE_LIST(V)
@@ -1077,6 +1079,10 @@ class OpProperties {
   static constexpr OpProperties TrustedPointer() {
     return OpProperties(
         kValueRepresentationBits::encode(ValueRepresentation::kTagged));
+  }
+  static constexpr OpProperties ForValueRepresentation(
+      ValueRepresentation repr) {
+    return OpProperties(kValueRepresentationBits::encode(repr));
   }
   static constexpr OpProperties ConversionNode() {
     return OpProperties(kIsConversionBit::encode(true));
@@ -3976,30 +3982,31 @@ DEFINE_TRUNCATE_NODE(UnsafeTruncateFloat64ToInt32, HoleyFloat64,
 
 #undef DEFINE_TRUNCATE_NODE
 
-class CheckedNumberOrOddballToFloat64
-    : public FixedInputValueNodeT<1, CheckedNumberOrOddballToFloat64> {
-  using Base = FixedInputValueNodeT<1, CheckedNumberOrOddballToFloat64>;
+template <typename Derived, ValueRepresentation FloatType>
+  requires(FloatType == ValueRepresentation::kFloat64 ||
+           FloatType == ValueRepresentation::kHoleyFloat64)
+class CheckedNumberOrOddballToFloat64OrHoleyFloat64
+    : public FixedInputValueNodeT<1, Derived> {
+  using Base = FixedInputValueNodeT<1, Derived>;
+  using Base::result;
 
  public:
-  explicit CheckedNumberOrOddballToFloat64(
+  explicit CheckedNumberOrOddballToFloat64OrHoleyFloat64(
       uint64_t bitfield, TaggedToFloat64ConversionType conversion_type)
       : Base(TaggedToFloat64ConversionTypeOffset::update(bitfield,
                                                          conversion_type)) {}
 
-  static constexpr OpProperties kProperties = OpProperties::EagerDeopt() |
-                                              OpProperties::Float64() |
-                                              OpProperties::ConversionNode();
+  static constexpr OpProperties kProperties =
+      OpProperties::EagerDeopt() |
+      OpProperties::ForValueRepresentation(FloatType) |
+      OpProperties::ConversionNode();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
   Input& input() { return Node::input(0); }
 
-  void SetValueLocationConstraints();
-  void GenerateCode(MaglevAssembler*, const ProcessingState&);
-  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
-
   TaggedToFloat64ConversionType conversion_type() const {
-    return TaggedToFloat64ConversionTypeOffset::decode(bitfield());
+    return TaggedToFloat64ConversionTypeOffset::decode(Base::bitfield());
   }
 
   DeoptimizeReason deoptimize_reason() const {
@@ -4008,11 +4015,40 @@ class CheckedNumberOrOddballToFloat64
                : DeoptimizeReason::kNotANumberOrOddball;
   }
 
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
   auto options() const { return std::tuple{conversion_type()}; }
 
  private:
   using TaggedToFloat64ConversionTypeOffset =
-      NextBitField<TaggedToFloat64ConversionType, 2>;
+      Base::template NextBitField<TaggedToFloat64ConversionType, 2>;
+};
+
+class CheckedNumberOrOddballToFloat64
+    : public CheckedNumberOrOddballToFloat64OrHoleyFloat64<
+          CheckedNumberOrOddballToFloat64, ValueRepresentation::kFloat64> {
+  using Base = CheckedNumberOrOddballToFloat64OrHoleyFloat64<
+      CheckedNumberOrOddballToFloat64, ValueRepresentation::kFloat64>;
+
+ public:
+  explicit CheckedNumberOrOddballToFloat64(
+      uint64_t bitfield, TaggedToFloat64ConversionType conversion_type)
+      : Base(bitfield, conversion_type) {}
+};
+
+class CheckedNumberOrOddballToHoleyFloat64
+    : public CheckedNumberOrOddballToFloat64OrHoleyFloat64<
+          CheckedNumberOrOddballToHoleyFloat64,
+          ValueRepresentation::kHoleyFloat64> {
+  using Base = CheckedNumberOrOddballToFloat64OrHoleyFloat64<
+      CheckedNumberOrOddballToHoleyFloat64, ValueRepresentation::kHoleyFloat64>;
+
+ public:
+  explicit CheckedNumberOrOddballToHoleyFloat64(
+      uint64_t bitfield, TaggedToFloat64ConversionType conversion_type)
+      : Base(bitfield, conversion_type) {}
 };
 
 class UncheckedNumberOrOddballToFloat64
@@ -5812,6 +5848,38 @@ class CheckMaps : public FixedInputNodeT<1, CheckMaps> {
 
  private:
   using CheckTypeBitField = NextBitField<CheckType, 1>;
+  const compiler::ZoneRefSet<Map> maps_;
+};
+
+class CheckMapsWithAlreadyLoadedMap
+    : public FixedInputNodeT<2, CheckMapsWithAlreadyLoadedMap> {
+  using Base = FixedInputNodeT<2, CheckMapsWithAlreadyLoadedMap>;
+
+ public:
+  explicit CheckMapsWithAlreadyLoadedMap(uint64_t bitfield,
+                                         const compiler::ZoneRefSet<Map>& maps)
+      : Base(bitfield), maps_(maps) {}
+  explicit CheckMapsWithAlreadyLoadedMap(
+      uint64_t bitfield, base::Vector<const compiler::MapRef> maps, Zone* zone)
+      : Base(bitfield), maps_(maps.begin(), maps.end(), zone) {}
+
+  static constexpr OpProperties kProperties =
+      OpProperties::EagerDeopt() | OpProperties::CanRead();
+  static constexpr typename Base::InputTypes kInputTypes{
+      ValueRepresentation::kTagged, ValueRepresentation::kTagged};
+
+  const compiler::ZoneRefSet<Map>& maps() const { return maps_; }
+
+  Input& object_input() { return input(0); }
+  Input& map_input() { return input(1); }
+
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const;
+
+  auto options() const { return std::tuple{maps_}; }
+
+ private:
   const compiler::ZoneRefSet<Map> maps_;
 };
 
@@ -7687,8 +7755,8 @@ class StoreTaggedFieldWithWriteBarrier
 };
 
 class StoreScriptContextSlotWithWriteBarrier
-    : public FixedInputNodeT<3, StoreScriptContextSlotWithWriteBarrier> {
-  using Base = FixedInputNodeT<3, StoreScriptContextSlotWithWriteBarrier>;
+    : public FixedInputNodeT<2, StoreScriptContextSlotWithWriteBarrier> {
+  using Base = FixedInputNodeT<2, StoreScriptContextSlotWithWriteBarrier>;
 
  public:
   explicit StoreScriptContextSlotWithWriteBarrier(uint64_t bitfield, int index)
@@ -7698,23 +7766,20 @@ class StoreScriptContextSlotWithWriteBarrier
                                               OpProperties::DeferredCall() |
                                               OpProperties::EagerDeopt();
   static constexpr typename Base::InputTypes kInputTypes{
-      ValueRepresentation::kTagged, ValueRepresentation::kTagged,
-      ValueRepresentation::kTagged};
+      ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
   int offset() const { return Context::OffsetOfElementAt(index()); }
   int index() const { return index_; }
 
   static constexpr int kContextIndex = 0;
-  static constexpr int kOldValueIndex = 1;
-  static constexpr int kNewValueIndex = 2;
+  static constexpr int kNewValueIndex = 1;
   Input& context_input() { return input(kContextIndex); }
-  Input& old_value_input() { return input(kOldValueIndex); }
   Input& new_value_input() { return input(kNewValueIndex); }
 
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
+    context_input().node()->SetTaggedResultNeedsDecompress();
     new_value_input().node()->SetTaggedResultNeedsDecompress();
-    // Don't need to decompress value to store it.
   }
 #endif
 
@@ -9533,12 +9598,10 @@ class ThrowIfNotSuperConstructor
 };
 
 class TransitionElementsKind
-    : public FixedInputNodeT<1, TransitionElementsKind> {
-  using Base = FixedInputNodeT<1, TransitionElementsKind>;
+    : public FixedInputValueNodeT<2, TransitionElementsKind> {
+  using Base = FixedInputValueNodeT<2, TransitionElementsKind>;
 
  public:
-  static constexpr int kObjectIndex = 0;
-
   explicit TransitionElementsKind(
       uint64_t bitfield, const ZoneVector<compiler::MapRef>& transition_sources,
       compiler::MapRef transition_target)
@@ -9549,10 +9612,11 @@ class TransitionElementsKind
   // TODO(leszeks): Special case the case where all transitions are fast.
   static constexpr OpProperties kProperties =
       OpProperties::AnySideEffects() | OpProperties::DeferredCall();
-  static constexpr
-      typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
+  static constexpr typename Base::InputTypes kInputTypes{
+      ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
-  Input& object_input() { return input(kObjectIndex); }
+  Input& object_input() { return input(0); }
+  Input& map_input() { return input(1); }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -9572,14 +9636,14 @@ class TransitionElementsKind
 };
 
 class TransitionElementsKindOrCheckMap
-    : public FixedInputNodeT<1, TransitionElementsKindOrCheckMap> {
-  using Base = FixedInputNodeT<1, TransitionElementsKindOrCheckMap>;
+    : public FixedInputNodeT<2, TransitionElementsKindOrCheckMap> {
+  using Base = FixedInputNodeT<2, TransitionElementsKindOrCheckMap>;
 
  public:
   explicit TransitionElementsKindOrCheckMap(
       uint64_t bitfield, const ZoneVector<compiler::MapRef>& transition_sources,
-      compiler::MapRef transition_target, CheckType check_type)
-      : Base(CheckTypeBitField::update(bitfield, check_type)),
+      compiler::MapRef transition_target)
+      : Base(bitfield),
         transition_sources_(transition_sources),
         transition_target_(transition_target) {}
 
@@ -9587,12 +9651,11 @@ class TransitionElementsKindOrCheckMap
   static constexpr OpProperties kProperties = OpProperties::AnySideEffects() |
                                               OpProperties::DeferredCall() |
                                               OpProperties::EagerDeopt();
-  static constexpr
-      typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
-
-  CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
+  static constexpr typename Base::InputTypes kInputTypes{
+      ValueRepresentation::kTagged, ValueRepresentation::kTagged};
 
   Input& object_input() { return Node::input(0); }
+  Input& map_input() { return Node::input(1); }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -9607,8 +9670,6 @@ class TransitionElementsKindOrCheckMap
   }
 
  private:
-  using CheckTypeBitField = NextBitField<CheckType, 1>;
-
   ZoneVector<compiler::MapRef> transition_sources_;
   const compiler::MapRef transition_target_;
 };

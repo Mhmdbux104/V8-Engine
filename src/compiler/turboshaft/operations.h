@@ -1290,37 +1290,37 @@ struct FixedArityOperationT : OperationT<Derived> {
   }
 };
 
-#define SUPPORTED_OPERATIONS_LIST(V)               \
-  V(float32_round_down, Float32RoundDown)          \
-  V(float64_round_down, Float64RoundDown)          \
-  V(float32_round_up, Float32RoundUp)              \
-  V(float64_round_up, Float64RoundUp)              \
-  V(float32_round_to_zero, Float32RoundTruncate)   \
-  V(float64_round_to_zero, Float64RoundTruncate)   \
-  V(float32_round_ties_even, Float32RoundTiesEven) \
-  V(float64_round_ties_even, Float64RoundTiesEven) \
-  V(float64_round_ties_away, Float64RoundTiesAway) \
-  V(int32_div_is_safe, Int32DivIsSafe)             \
-  V(uint32_div_is_safe, Uint32DivIsSafe)           \
-  V(word32_shift_is_safe, Word32ShiftIsSafe)       \
-  V(word32_ctz, Word32Ctz)                         \
-  V(word64_ctz, Word64Ctz)                         \
-  V(word64_ctz_lowerable, Word64CtzLowerable)      \
-  V(word32_popcnt, Word32Popcnt)                   \
-  V(word64_popcnt, Word64Popcnt)                   \
-  V(word32_reverse_bits, Word32ReverseBits)        \
-  V(word64_reverse_bits, Word64ReverseBits)        \
-  V(float32_select, Float32Select)                 \
-  V(float64_select, Float64Select)                 \
-  V(int32_abs_with_overflow, Int32AbsWithOverflow) \
-  V(int64_abs_with_overflow, Int64AbsWithOverflow) \
-  V(word32_rol, Word32Rol)                         \
-  V(word64_rol, Word64Rol)                         \
-  V(word64_rol_lowerable, Word64RolLowerable)      \
-  V(sat_conversion_is_safe, SatConversionIsSafe)   \
-  V(word32_select, Word32Select)                   \
-  V(word64_select, Word64Select)                   \
-  V(float64_to_float16, TruncateFloat64ToFloat16)  \
+#define SUPPORTED_OPERATIONS_LIST(V)                              \
+  V(float32_round_down, Float32RoundDown)                         \
+  V(float64_round_down, Float64RoundDown)                         \
+  V(float32_round_up, Float32RoundUp)                             \
+  V(float64_round_up, Float64RoundUp)                             \
+  V(float32_round_to_zero, Float32RoundTruncate)                  \
+  V(float64_round_to_zero, Float64RoundTruncate)                  \
+  V(float32_round_ties_even, Float32RoundTiesEven)                \
+  V(float64_round_ties_even, Float64RoundTiesEven)                \
+  V(float64_round_ties_away, Float64RoundTiesAway)                \
+  V(int32_div_is_safe, Int32DivIsSafe)                            \
+  V(uint32_div_is_safe, Uint32DivIsSafe)                          \
+  V(word32_shift_is_safe, Word32ShiftIsSafe)                      \
+  V(word32_ctz, Word32Ctz)                                        \
+  V(word64_ctz, Word64Ctz)                                        \
+  V(word64_ctz_lowerable, Word64CtzLowerable)                     \
+  V(word32_popcnt, Word32Popcnt)                                  \
+  V(word64_popcnt, Word64Popcnt)                                  \
+  V(word32_reverse_bits, Word32ReverseBits)                       \
+  V(word64_reverse_bits, Word64ReverseBits)                       \
+  V(float32_select, Float32Select)                                \
+  V(float64_select, Float64Select)                                \
+  V(int32_abs_with_overflow, Int32AbsWithOverflow)                \
+  V(int64_abs_with_overflow, Int64AbsWithOverflow)                \
+  V(word32_rol, Word32Rol)                                        \
+  V(word64_rol, Word64Rol)                                        \
+  V(word64_rol_lowerable, Word64RolLowerable)                     \
+  V(sat_conversion_is_safe, SatConversionIsSafe)                  \
+  V(word32_select, Word32Select)                                  \
+  V(word64_select, Word64Select)                                  \
+  V(float64_to_float16_raw_bits, TruncateFloat64ToFloat16RawBits) \
   V(float16, Float16)
 
 class V8_EXPORT_PRIVATE SupportedOperations {
@@ -2140,6 +2140,9 @@ struct ChangeOp : FixedArityOperationT<1, ChangeOp> {
     // JS semantics float64 to word32 truncation
     // https://tc39.es/ecma262/#sec-touint32
     kJSFloatTruncate,
+    // convert float64 to float16, then bitcast word32. Used for storing into
+    // Float16Array and Math.fround16.
+    kJSFloat16TruncateWithBitcast,
     // convert (un)signed integer to floating-point value
     kSignedToFloat,
     kUnsignedToFloat,
@@ -2193,6 +2196,8 @@ struct ChangeOp : FixedArityOperationT<1, ChangeOp> {
         return assumption == Assumption::kReversible &&
                reverse_kind == Kind::kUnsignedToFloat;
       case Kind::kJSFloatTruncate:
+        return false;
+      case Kind::kJSFloat16TruncateWithBitcast:
         return false;
       case Kind::kSignedToFloat:
         if (from == RegisterRepresentation::Word32() &&
@@ -3078,7 +3083,7 @@ struct AtomicRMWOp : OperationT<AtomicRMWOp> {
   OpEffects Effects() const {
     OpEffects effects =
         OpEffects().CanWriteMemory().CanDependOnChecks().CanReadMemory();
-    if (memory_access_kind == MemoryAccessKind::kProtected) {
+    if (memory_access_kind == MemoryAccessKind::kProtectedByTrapHandler) {
       effects = effects.CanLeaveCurrentFunction();
     }
     return effects;
@@ -3821,12 +3826,10 @@ struct DeoptimizeIfOp : FixedArityOperationT<2, DeoptimizeIfOp> {
 struct WasmStackCheckOp : FixedArityOperationT<0, WasmStackCheckOp> {
   using Kind = JSStackCheckOp::Kind;
   Kind kind;
-  int parameter_slots;
 
   static constexpr OpEffects effects = OpEffects().CanCallAnything();
 
-  explicit WasmStackCheckOp(Kind kind, int parameter_slots)
-      : Base(), kind(kind), parameter_slots(parameter_slots) {}
+  explicit WasmStackCheckOp(Kind kind) : Base(), kind(kind) {}
 
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
@@ -3837,7 +3840,7 @@ struct WasmStackCheckOp : FixedArityOperationT<0, WasmStackCheckOp> {
 
   void Validate(const Graph& graph) const {}
 
-  auto options() const { return std::tuple{kind, parameter_slots}; }
+  auto options() const { return std::tuple{kind}; }
 };
 
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
@@ -4052,6 +4055,10 @@ struct CallOp : OperationT<CallOp> {
         descriptor->descriptor->IsJSFunctionCall() ||
         descriptor->descriptor->IsBuiltinPointerCall()) {
       storage[i++] = MaybeRegisterRepresentation::Tagged();
+#ifdef V8_ENABLE_WEBASSEMBLY
+    } else if (descriptor->descriptor->IsIndirectWasmFuctionCall()) {
+      storage[i++] = MaybeRegisterRepresentation::WasmCodePointer();
+#endif
     } else {
       storage[i++] = MaybeRegisterRepresentation::WordPtr();
     }
@@ -4257,7 +4264,19 @@ struct TailCallOp : OperationT<TailCallOp> {
       ZoneVector<MaybeRegisterRepresentation>& storage) const {
     storage.resize(input_count);
     size_t i = 0;
-    storage[i++] = MaybeRegisterRepresentation::Tagged();  // True for wasm?
+#ifdef V8_ENABLE_WEBASSEMBLY
+    if (descriptor->descriptor->IsIndirectWasmFuctionCall()) {
+      storage[i++] = MaybeRegisterRepresentation::WasmCodePointer();
+    } else if (descriptor->descriptor->IsDirectWasmFunctionCall() ||
+               descriptor->descriptor->IsWasmImportWrapper() ||
+               descriptor->descriptor->IsWasmCapiFunction()) {
+      storage[i++] = MaybeRegisterRepresentation::WordPtr();
+    } else {
+      storage[i++] = MaybeRegisterRepresentation::Tagged();
+    }
+#else
+    storage[i++] = MaybeRegisterRepresentation::Tagged();
+#endif
     for (auto rep : descriptor->in_reps) {
       storage[i++] = rep;
     }
@@ -4313,6 +4332,11 @@ struct UnreachableOp : FixedArityOperationT<0, UnreachableOp> {
 };
 
 struct ReturnOp : OperationT<ReturnOp> {
+  // spill_caller_frame_slots signals that all caller stack located return
+  // values should be spilled before reaching the InstructionSelector.
+  // The growable stacks implementation does extra work to spill these values
+  // and it cannot be performed during InstructionSelector lowering efficiently.
+  bool spill_caller_frame_slots;
   static constexpr OpEffects effects = OpEffects().CanLeaveCurrentFunction();
   base::Vector<const RegisterRepresentation> outputs_rep() const { return {}; }
 
@@ -4330,8 +4354,10 @@ struct ReturnOp : OperationT<ReturnOp> {
     return inputs().SubVector(1, input_count);
   }
 
-  ReturnOp(V<Word32> pop_count, base::Vector<const OpIndex> return_values)
-      : Base(1 + return_values.size()) {
+  ReturnOp(V<Word32> pop_count, base::Vector<const OpIndex> return_values,
+           bool spill_caller_frame_slots)
+      : Base(1 + return_values.size()),
+        spill_caller_frame_slots(spill_caller_frame_slots) {
     base::Vector<OpIndex> inputs = this->inputs();
     inputs[0] = pop_count;
     inputs.SubVector(1, inputs.size()).OverwriteWith(return_values);
@@ -4341,16 +4367,19 @@ struct ReturnOp : OperationT<ReturnOp> {
   V8_INLINE auto Explode(Fn fn, Mapper& mapper) const {
     OpIndex mapped_pop_count = mapper.Map(pop_count());
     auto mapped_return_values = mapper.template Map<4>(return_values());
-    return fn(mapped_pop_count, base::VectorOf(mapped_return_values));
+    return fn(mapped_pop_count, base::VectorOf(mapped_return_values),
+              spill_caller_frame_slots);
   }
 
   void Validate(const Graph& graph) const {
   }
   static ReturnOp& New(Graph* graph, V<Word32> pop_count,
-                       base::Vector<const OpIndex> return_values) {
-    return Base::New(graph, 1 + return_values.size(), pop_count, return_values);
+                       base::Vector<const OpIndex> return_values,
+                       bool spill_caller_frame_slots) {
+    return Base::New(graph, 1 + return_values.size(), pop_count, return_values,
+                     spill_caller_frame_slots);
   }
-  auto options() const { return std::tuple{}; }
+  auto options() const { return std::tuple{spill_caller_frame_slots}; }
 };
 
 struct GotoOp : FixedArityOperationT<0, GotoOp> {
@@ -6053,7 +6082,7 @@ struct TransitionAndStoreArrayElementOp
 V8_EXPORT_PRIVATE std::ostream& operator<<(
     std::ostream& os, TransitionAndStoreArrayElementOp::Kind kind);
 
-struct CompareMapsOp : FixedArityOperationT<1, CompareMapsOp> {
+struct CompareMapsOp : OperationT<CompareMapsOp> {
   ZoneRefSet<Map> maps;
 
   static constexpr OpEffects effects = OpEffects().CanReadHeapMemory();
@@ -6068,16 +6097,36 @@ struct CompareMapsOp : FixedArityOperationT<1, CompareMapsOp> {
 
   V<HeapObject> heap_object() const { return Base::input<HeapObject>(0); }
 
-  CompareMapsOp(V<HeapObject> heap_object, ZoneRefSet<Map> maps)
-      : Base(heap_object), maps(std::move(maps)) {}
+  OptionalV<Map> map() const {
+    return input_count > 1 ? input<Map>(1) : OptionalV<Map>::Nullopt();
+  }
+
+  CompareMapsOp(V<HeapObject> heap_object, OptionalV<Map> map,
+                ZoneRefSet<Map> maps)
+      : Base(1 + map.valid()), maps(std::move(maps)) {
+    input(0) = heap_object;
+    if (map.valid()) {
+      input(1) = map.value();
+    }
+  }
 
   void Validate(const Graph& graph) const {}
 
   auto options() const { return std::tuple{maps}; }
   void PrintOptions(std::ostream& os) const;
+
+  template <typename Fn, typename Mapper>
+  V8_INLINE auto Explode(Fn fn, Mapper& mapper) const {
+    return fn(mapper.Map(heap_object()), mapper.Map(map()), maps);
+  }
+
+  static CompareMapsOp& New(Graph* graph, V<HeapObject> heap_object,
+                            OptionalV<Map> map, ZoneRefSet<Map> maps) {
+    return Base::New(graph, 1 + map.valid(), heap_object, map, maps);
+  }
 };
 
-struct CheckMapsOp : FixedArityOperationT<2, CheckMapsOp> {
+struct CheckMapsOp : OperationT<CheckMapsOp> {
   CheckMapsFlags flags;
   ZoneRefSet<Map> maps;
   FeedbackSource feedback;
@@ -6097,14 +6146,23 @@ struct CheckMapsOp : FixedArityOperationT<2, CheckMapsOp> {
 
   V<HeapObject> heap_object() const { return Base::input<HeapObject>(0); }
   V<FrameState> frame_state() const { return Base::input<FrameState>(1); }
+  OptionalV<Map> map() const {
+    return input_count > 2 ? input<Map>(2) : OptionalV<Map>::Nullopt();
+  }
 
   CheckMapsOp(V<HeapObject> heap_object, V<FrameState> frame_state,
-              ZoneRefSet<Map> maps, CheckMapsFlags flags,
+              OptionalV<Map> map, ZoneRefSet<Map> maps, CheckMapsFlags flags,
               const FeedbackSource& feedback)
-      : Base(heap_object, frame_state),
+      : Base(2 + map.valid()),
         flags(flags),
         maps(std::move(maps)),
-        feedback(feedback) {}
+        feedback(feedback) {
+    input(0) = heap_object;
+    input(1) = frame_state;
+    if (map.valid()) {
+      input(2) = map.value();
+    }
+  }
 
   void Validate(const Graph& graph) const {
     DCHECK(Get(graph, frame_state()).Is<FrameStateOp>());
@@ -6112,6 +6170,20 @@ struct CheckMapsOp : FixedArityOperationT<2, CheckMapsOp> {
 
   auto options() const { return std::tuple{maps, flags, feedback}; }
   void PrintOptions(std::ostream& os) const;
+
+  template <typename Fn, typename Mapper>
+  V8_INLINE auto Explode(Fn fn, Mapper& mapper) const {
+    return fn(mapper.Map(heap_object()), mapper.Map(frame_state()),
+              mapper.Map(map()), maps, flags, feedback);
+  }
+
+  static CheckMapsOp& New(Graph* graph, V<HeapObject> heap_object,
+                          V<FrameState> frame_state, OptionalV<Map> map,
+                          ZoneRefSet<Map> maps, CheckMapsFlags flags,
+                          const FeedbackSource& feedback) {
+    return Base::New(graph, 2 + map.valid(), heap_object, frame_state, map,
+                     maps, flags, feedback);
+  }
 };
 
 // AssumeMaps are inserted after CheckMaps have been lowered, in order to keep
@@ -6313,24 +6385,16 @@ struct Float64SameValueOp : FixedArityOperationT<2, Float64SameValueOp> {
 };
 
 struct FastApiCallParameters : public NON_EXPORTED_BASE(ZoneObject) {
-  const FastApiCallFunctionVector c_functions;
-  fast_api_call::OverloadsResolutionResult resolution_result;
+  FastApiCallFunction c_function;
 
-  const CFunctionInfo* c_signature() const { return c_functions[0].signature; }
+  const CFunctionInfo* c_signature() const { return c_function.signature; }
 
-  FastApiCallParameters(
-      const FastApiCallFunctionVector& c_functions,
-      const fast_api_call::OverloadsResolutionResult& resolution_result)
-      : c_functions(c_functions), resolution_result(resolution_result) {
-    DCHECK_LT(0, c_functions.size());
-  }
+  explicit FastApiCallParameters(FastApiCallFunction c_function)
+      : c_function(c_function) {}
 
-  static const FastApiCallParameters* Create(
-      const FastApiCallFunctionVector& c_functions,
-      const fast_api_call::OverloadsResolutionResult& resolution_result,
-      Zone* graph_zone) {
-    return graph_zone->New<FastApiCallParameters>(std::move(c_functions),
-                                                  resolution_result);
+  static const FastApiCallParameters* Create(FastApiCallFunction c_function,
+                                             Zone* graph_zone) {
+    return graph_zone->New<FastApiCallParameters>(c_function);
   }
 };
 

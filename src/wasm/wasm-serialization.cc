@@ -546,7 +546,7 @@ void NativeModuleSerializer::WriteCode(
         Address orig_target = orig_iter.rinfo()->target_internal_reference();
         Address offset = orig_target - code->instruction_start();
         Assembler::deserialization_set_target_internal_reference_at(
-            iter.rinfo()->pc(), offset, mode);
+            iter.rinfo()->pc(), offset, jit_allocation, mode);
       } break;
       default:
         UNREACHABLE();
@@ -1027,7 +1027,7 @@ void NativeModuleDeserializer::CopyAndRelocate(
         Address offset = iter.rinfo()->target_internal_reference();
         Address target = unit.code->instruction_start() + offset;
         Assembler::deserialization_set_target_internal_reference_at(
-            iter.rinfo()->pc(), target, mode);
+            iter.rinfo()->pc(), target, jit_allocation, mode);
         break;
       }
       default:
@@ -1089,7 +1089,8 @@ MaybeHandle<WasmModuleObject> DeserializeNativeModule(
 
   // Make the copy of the wire bytes early, so we use the same memory for
   // decoding, lookup in the native module cache, and insertion into the cache.
-  auto owned_wire_bytes = base::OwnedVector<uint8_t>::Of(wire_bytes_vec);
+  base::OwnedVector<const uint8_t> owned_wire_bytes =
+      base::OwnedCopyOf(wire_bytes_vec);
 
   WasmDetectedFeatures detected_features;
   ModuleResult decode_result = DecodeWasmModule(

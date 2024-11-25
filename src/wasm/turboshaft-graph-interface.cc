@@ -994,58 +994,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
                   __ NoContextConstant());
     }
     if (mode_ == kRegular || mode_ == kInlinedTailCall) {
-      if (v8_flags.experimental_wasm_growable_stacks) {
-        TSBlock* do_return = __ NewBlock();
-        auto interface_descriptor =
-            compiler::GetWasmCallDescriptor(decoder->zone(), decoder->sig_);
-        if (interface_descriptor->ReturnSlotCount() > 0) {
-          return_values.resize_no_init(return_count -
-                                       interface_descriptor->ReturnSlotCount());
-          OpIndex frame_marker =
-              __ Load(__ FramePointer(), LoadOp::Kind::RawAligned(),
-                      MemoryRepresentation::Uint32(),
-                      WasmFrameConstants::kFrameTypeOffset);
-          auto wasm_segment_start_const = __ Word32Constant(
-              StackFrame::TypeToMarker(StackFrame::WASM_SEGMENT_START));
-          auto cond = __ Equal(frame_marker, wasm_segment_start_const,
-                               RegisterRepresentation::Word32());
-          TSBlock* call_c_block = __ NewBlock();
-          TSBlock* load_fp_block = __ NewBlock();
-          TSBlock* merge_fp = __ NewBlock();
-          __ Branch({cond, BranchHint::kFalse}, call_c_block, load_fp_block);
-          __ Bind(load_fp_block);
-          OpIndex fp = __ FramePointer();
-          __ Goto(merge_fp);
-          __ Bind(call_c_block);
-          auto sig =
-              FixedSizeSignature<MachineType>::Returns(MachineType::Pointer())
-                  .Params(MachineType::Pointer());
-          OpIndex call_result =
-              CallC(&sig, ExternalReference::wasm_load_old_fp(),
-                    __ ExternalConstant(ExternalReference::isolate_address()));
-          __ Goto(merge_fp);
-          __ Bind(merge_fp);
-          V<WordPtr> old_fp =
-              __ Phi({fp, call_result}, RegisterRepresentation::WordPtr());
-          for (size_t i = 0; i < return_count; i++) {
-            LinkageLocation loc = interface_descriptor->GetReturnLocation(i);
-            if (!loc.IsCallerFrameSlot()) {
-              return_values[i] = stack_base[i].op;
-              continue;
-            }
-            wasm::ValueType return_type = decoder->sig_->GetReturn(i);
-            __ Store(old_fp, stack_base[i].op, StoreOp::Kind::RawAligned(),
-                     MemoryRepresentation::FromMachineType(
-                         return_type.machine_type()),
-                     compiler::kNoWriteBarrier,
-                     FrameSlotToFPOffset(loc.GetLocation()));
-          }
-          return_count -= interface_descriptor->ReturnSlotCount();
-          __ Goto(do_return);
-        }
-        __ Bind(do_return);
-      }
-      __ Return(__ Word32Constant(0), base::VectorOf(return_values));
+      __ Return(__ Word32Constant(0), base::VectorOf(return_values),
+                v8_flags.experimental_wasm_growable_stacks);
     } else {
       // Do not add return values if we are in unreachable code.
       if (__ generating_unreachable_operations()) return;
@@ -2261,7 +2211,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     BIND(value_out_of_range);
     auto [target, implicit_arg] =
         BuildImportedFunctionTargetAndImplicitArg(decoder, imm.index);
-    BuildWasmCall(decoder, imm.sig, target, implicit_arg, args, returns);
+    BuildWasmCall(decoder, imm.sig, target, implicit_arg, args, returns,
+                  compiler::kWasmIndirectFunction);
     __ Unreachable();
     BIND(done);
     if (sig->return_count()) {
@@ -2660,7 +2611,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       }
       auto [target, implicit_arg] =
           BuildImportedFunctionTargetAndImplicitArg(decoder, imm.index);
-      BuildWasmCall(decoder, imm.sig, target, implicit_arg, args, returns);
+      BuildWasmCall(decoder, imm.sig, target, implicit_arg, args, returns,
+                    compiler::kWasmIndirectFunction);
     } else {
       // Locally defined function.
       if (should_inline(decoder, feedback_slot_,
@@ -2688,7 +2640,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     if (imm.index < decoder->module_->num_imported_functions) {
       auto [target, implicit_arg] =
           BuildImportedFunctionTargetAndImplicitArg(decoder, imm.index);
-      BuildWasmMaybeReturnCall(decoder, imm.sig, target, implicit_arg, args);
+      BuildWasmMaybeReturnCall(decoder, imm.sig, target, implicit_arg, args,
+                               compiler::kWasmIndirectFunction);
     } else {
       // Locally defined function.
       if (should_inline(decoder, feedback_slot_,
@@ -2725,6 +2678,13 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
                         std::numeric_limits<int>::max())) {
         V<WordPtr> index_wordptr = TableAddressToUintPtrOrOOBTrap(
             imm.table_imm.table->address_type, index.op);
+
+        DCHECK(!shared_);
+        constexpr bool kNotShared = false;
+        // Load the instance here even though it's only used below, in the hope
+        // that load elimination can use it when fetching the target next.
+        V<WasmTrustedInstanceData> instance = trusted_instance_data(kNotShared);
+
         // We are only interested in the target here for comparison against
         // the inlined call target below.
         // In particular, we don't need a dynamic type or null check: If the
@@ -2732,7 +2692,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         // we know already from the static check on the inlinee (see below) that
         // the inlined code has the right signature.
         constexpr bool kNeedsTypeOrNullCheck = false;
-        auto [target, _implicit_arg] = BuildIndirectCallTargetAndImplicitArg(
+        auto [target, implicit_arg] = BuildIndirectCallTargetAndImplicitArg(
             decoder, index_wordptr, imm, kNeedsTypeOrNullCheck);
 
         size_t return_count = imm.sig->return_count();
@@ -2747,10 +2707,44 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         for (size_t i = 0; i < feedback_cases.size() + kSlowpathCase; i++) {
           case_blocks.push_back(__ NewBlock());
         }
+        // Block for the slowpath, i.e., the not-inlined call or deopt.
+        TSBlock* no_inline_block = case_blocks.back();
+        // Block for merging results after the inlined code.
         TSBlock* merge = __ NewBlock();
-        __ Goto(case_blocks[0]);
 
+        // Always create a frame state, but rely on DCE to remove it in case we
+        // end up not using deopts. This allows us to share the frame state
+        // between a deopt due to wrong instance and deopt due to wrong target.
+        V<FrameState> frame_state =
+            CreateFrameState(decoder, imm.sig, &index, args);
         bool use_deopt_slowpath = deopts_enabled_;
+        DCHECK_IMPLIES(use_deopt_slowpath, frame_state.valid());
+        if (use_deopt_slowpath &&
+            inlining_decisions_->has_non_inlineable_targets()[feedback_slot_]) {
+          if (v8_flags.trace_wasm_inlining) {
+            PrintF(
+                "[function %d%s: Not emitting deopt slow-path for "
+                "call_indirect #%d as feedback contains non-inlineable "
+                "targets]\n",
+                func_index_, mode_ == kRegular ? "" : " (inlined)",
+                feedback_slot_);
+          }
+          use_deopt_slowpath = false;
+        }
+
+        // Wasm functions are semantically closures over the instance, but
+        // when we inline a target in the following, we implicitly assume the
+        // inlinee instance is the same as the caller's instance.
+        // Directly jump to the non-inlined slowpath if that's violated.
+        // Note that for `call_ref` this isn't necessary, because the funcref
+        // equality check already captures both code and instance equality.
+        constexpr BranchHint kUnlikelyCrossInstanceCall = BranchHint::kTrue;
+        // Note that the `implicit_arg` can never be a `WasmImportData`,
+        // since we don't inline imported functions right now.
+        __ Branch({__ TaggedEqual(implicit_arg, instance),
+                   kUnlikelyCrossInstanceCall},
+                  case_blocks[0], no_inline_block);
+
         for (size_t i = 0; i < feedback_cases.size(); i++) {
           __ Bind(case_blocks[i]);
           InliningTree* tree = feedback_cases[i];
@@ -2783,34 +2777,9 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
           bool is_last_feedback_case = (i == feedback_cases.size() - 1);
           if (use_deopt_slowpath && is_last_feedback_case) {
-            if (inlining_decisions_
-                    ->has_non_inlineable_targets()[feedback_slot_]) {
-              if (v8_flags.trace_wasm_inlining) {
-                PrintF(
-                    "[function %d%s: Not emitting deopt slow-path for "
-                    "call_indirect #%d as feedback contains non-inlineable "
-                    "targets]\n",
-                    func_index_, mode_ == kRegular ? "" : " (inlined)",
-                    feedback_slot_);
-              }
-              use_deopt_slowpath = false;
-            }
-          }
-          bool emit_deopt = use_deopt_slowpath && is_last_feedback_case;
-          if (emit_deopt) {
-            const FunctionSig* sig =
-                decoder->module_->functions[inlined_index].sig;
-            V<FrameState> frame_state =
-                CreateFrameState(decoder, sig, &index, args);
-            if (frame_state.valid()) {
               DeoptIfNot(decoder, __ WasmCodePtrEqual(target, inlined_target),
                          frame_state);
             } else {
-              emit_deopt = false;
-              use_deopt_slowpath = false;
-            }
-          }
-          if (!emit_deopt) {
             TSBlock* inline_block = __ NewBlock();
             BranchHint hint =
                 is_last_feedback_case ? BranchHint::kTrue : BranchHint::kNone;
@@ -2844,15 +2813,19 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           }
         }
 
-        if (!use_deopt_slowpath) {
-          TSBlock* no_inline_block = case_blocks.back();
-          __ Bind(no_inline_block);
+        __ Bind(no_inline_block);
+        if (use_deopt_slowpath) {
+          // We need this unconditional deopt only for the "instance check",
+          // as the last "target check" already uses a `DeoptIfNot` node.
+          Deopt(decoder, frame_state);
+        } else {
           auto [target, implicit_arg] = BuildIndirectCallTargetAndImplicitArg(
               decoder, index_wordptr, imm);
           SmallZoneVector<Value, 4> indirect_returns(return_count,
                                                      decoder->zone_);
           BuildWasmCall(decoder, imm.sig, target, implicit_arg, args,
-                        indirect_returns.data());
+                        indirect_returns.data(),
+                        compiler::kWasmIndirectFunction);
           for (size_t ret = 0; ret < indirect_returns.size(); ret++) {
             case_returns[ret].push_back(indirect_returns[ret].op);
           }
@@ -2874,7 +2847,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         imm.table_imm.table->address_type, index.op);
     auto [target, implicit_arg] =
         BuildIndirectCallTargetAndImplicitArg(decoder, index_wordptr, imm);
-    BuildWasmCall(decoder, imm.sig, target, implicit_arg, args, returns);
+    BuildWasmCall(decoder, imm.sig, target, implicit_arg, args, returns,
+                  compiler::kWasmIndirectFunction);
   }
 
   void ReturnCallIndirect(FullDecoder* decoder, const Value& index,
@@ -2888,6 +2862,13 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
                         std::numeric_limits<int>::max())) {
         V<WordPtr> index_wordptr = TableAddressToUintPtrOrOOBTrap(
             imm.table_imm.table->address_type, index.op);
+
+        DCHECK(!shared_);
+        constexpr bool kNotShared = false;
+        // Load the instance here even though it's only used below, in the hope
+        // that load elimination can use it when fetching the target next.
+        V<WasmTrustedInstanceData> instance = trusted_instance_data(kNotShared);
+
         // We are only interested in the target here for comparison against
         // the inlined call target below.
         // In particular, we don't need a dynamic type or null check: If the
@@ -2895,7 +2876,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         // we know already from the static check on the inlinee (see below) that
         // the inlined code has the right signature.
         constexpr bool kNeedsTypeOrNullCheck = false;
-        auto [target, _implicit_arg] = BuildIndirectCallTargetAndImplicitArg(
+        auto [target, implicit_arg] = BuildIndirectCallTargetAndImplicitArg(
             decoder, index_wordptr, imm, kNeedsTypeOrNullCheck);
 
         base::Vector<InliningTree*> feedback_cases =
@@ -2906,7 +2887,21 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         for (size_t i = 0; i < feedback_cases.size() + kSlowpathCase; i++) {
           case_blocks.push_back(__ NewBlock());
         }
-        __ Goto(case_blocks[0]);
+        // Block for the slowpath, i.e., the not-inlined call.
+        TSBlock* no_inline_block = case_blocks.back();
+
+        // Wasm functions are semantically closures over the instance, but
+        // when we inline a target in the following, we implicitly assume the
+        // inlinee instance is the same as the caller's instance.
+        // Directly jump to the non-inlined slowpath if that's violated.
+        // Note that for `call_ref` this isn't necessary, because the funcref
+        // equality check already captures both code and instance equality.
+        constexpr BranchHint kUnlikelyCrossInstanceCall = BranchHint::kTrue;
+        // Note that the `implicit_arg` can never be a `WasmImportData`,
+        // since we don't inline imported functions right now.
+        __ Branch({__ TaggedEqual(implicit_arg, instance),
+                   kUnlikelyCrossInstanceCall},
+                  case_blocks[0], no_inline_block);
 
         for (size_t i = 0; i < feedback_cases.size(); i++) {
           __ Bind(case_blocks[i]);
@@ -2955,7 +2950,6 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           DCHECK_NULL(__ current_block());
         }
 
-        TSBlock* no_inline_block = case_blocks.back();
         __ Bind(no_inline_block);
       }  // should_inline
     }    // v8_flags.wasm_inlining_call_indirect
@@ -2965,7 +2959,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         imm.table_imm.table->address_type, index.op);
     auto [target, implicit_arg] =
         BuildIndirectCallTargetAndImplicitArg(decoder, index_wordptr, imm);
-    BuildWasmMaybeReturnCall(decoder, imm.sig, target, implicit_arg, args);
+    BuildWasmMaybeReturnCall(decoder, imm.sig, target, implicit_arg, args,
+                             compiler::kWasmIndirectFunction);
   }
 
   void CallRef(FullDecoder* decoder, const Value& func_ref,
@@ -2986,14 +2981,11 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
     if (should_inline(decoder, feedback_slot_,
                       std::numeric_limits<int>::max())) {
-      // These will be shared if we are in a shared function already, and
-      // non-shared otherwise.
-      V<FixedArray> maybe_shared_func_refs =
-          LOAD_IMMUTABLE_INSTANCE_FIELD(trusted_instance_data(false), FuncRefs,
-                                        MemoryRepresentation::TaggedPointer());
-      V<FixedArray> shared_func_refs =
-          LOAD_IMMUTABLE_INSTANCE_FIELD(trusted_instance_data(true), FuncRefs,
-                                        MemoryRepresentation::TaggedPointer());
+      DCHECK(!shared_);
+      constexpr bool kNotShared = false;
+      V<FixedArray> func_refs = LOAD_IMMUTABLE_INSTANCE_FIELD(
+          trusted_instance_data(kNotShared), FuncRefs,
+          MemoryRepresentation::TaggedPointer());
 
       size_t return_count = sig->return_count();
       base::Vector<InliningTree*> feedback_cases =
@@ -3023,11 +3015,9 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           continue;
         }
         uint32_t inlined_index = tree->function_index();
-        ModuleTypeIndex sig_index =
-            decoder->module_->functions[inlined_index].sig_index;
-        bool shared = decoder->module_->type(sig_index).is_shared;
-        V<Object> inlined_func_ref = __ LoadFixedArrayElement(
-            shared ? shared_func_refs : maybe_shared_func_refs, inlined_index);
+        DCHECK(!decoder->module_->function_is_shared(inlined_index));
+        V<Object> inlined_func_ref =
+            __ LoadFixedArrayElement(func_refs, inlined_index);
 
         bool is_last_feedback_case = (i == feedback_cases.size() - 1);
         if (use_deopt_slowpath && is_last_feedback_case) {
@@ -3096,7 +3086,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
                 func_ref.op, func_ref.type, signature_hash);
         SmallZoneVector<Value, 4> ref_returns(return_count, decoder->zone_);
         BuildWasmCall(decoder, sig, target, implicit_arg, args,
-                      ref_returns.data());
+                      ref_returns.data(), compiler::kWasmIndirectFunction);
         for (size_t ret = 0; ret < ref_returns.size(); ret++) {
           case_returns[ret].push_back(ref_returns[ret].op);
         }
@@ -3111,7 +3101,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     } else {
       auto [target, implicit_arg] = BuildFunctionReferenceTargetAndImplicitArg(
           func_ref.op, func_ref.type, signature_hash);
-      BuildWasmCall(decoder, sig, target, implicit_arg, args, returns);
+      BuildWasmCall(decoder, sig, target, implicit_arg, args, returns,
+                    compiler::kWasmIndirectFunction);
     }
   }
 
@@ -3127,14 +3118,12 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
 
     if (should_inline(decoder, feedback_slot_,
                       std::numeric_limits<int>::max())) {
-      // These will be shared if we are in a shared function already, and
-      // non-shared otherwise.
-      V<FixedArray> maybe_shared_func_refs =
-          LOAD_IMMUTABLE_INSTANCE_FIELD(trusted_instance_data(false), FuncRefs,
-                                        MemoryRepresentation::TaggedPointer());
-      V<FixedArray> shared_func_refs =
-          LOAD_IMMUTABLE_INSTANCE_FIELD(trusted_instance_data(true), FuncRefs,
-                                        MemoryRepresentation::TaggedPointer());
+      DCHECK(!shared_);
+      constexpr bool kNotShared = false;
+      V<FixedArray> func_refs = LOAD_IMMUTABLE_INSTANCE_FIELD(
+          trusted_instance_data(kNotShared), FuncRefs,
+          MemoryRepresentation::TaggedPointer());
+
       base::Vector<InliningTree*> feedback_cases =
           inlining_decisions_->function_calls()[feedback_slot_];
       constexpr int kSlowpathCase = 1;
@@ -3155,11 +3144,9 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           continue;
         }
         uint32_t inlined_index = tree->function_index();
-        ModuleTypeIndex sig_index =
-            decoder->module_->functions[inlined_index].sig_index;
-        bool shared = decoder->module_->type(sig_index).is_shared;
-        V<Object> inlined_func_ref = __ LoadFixedArrayElement(
-            shared ? shared_func_refs : maybe_shared_func_refs, inlined_index);
+        DCHECK(!decoder->module_->function_is_shared(inlined_index));
+        V<Object> inlined_func_ref =
+            __ LoadFixedArrayElement(func_refs, inlined_index);
 
         TSBlock* inline_block = __ NewBlock();
         bool is_last_case = (i == feedback_cases.size() - 1);
@@ -3186,7 +3173,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     }
     auto [target, implicit_arg] = BuildFunctionReferenceTargetAndImplicitArg(
         func_ref.op, func_ref.type, signature_hash);
-    BuildWasmMaybeReturnCall(decoder, sig, target, implicit_arg, args);
+    BuildWasmMaybeReturnCall(decoder, sig, target, implicit_arg, args,
+                             compiler::kWasmIndirectFunction);
   }
 
   void BrOnNull(FullDecoder* decoder, const Value& ref_object, uint32_t depth,
@@ -3337,7 +3325,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
                                    wasm_f16x8_uconvert_i16x8)
       HANDLE_UNARY_OPTIONAL_OPCODE(F16x8DemoteF32x4Zero, float16,
                                    wasm_f16x8_demote_f32x4_zero)
-      HANDLE_UNARY_OPTIONAL_OPCODE(F16x8DemoteF64x2Zero, float64_to_float16,
+      HANDLE_UNARY_OPTIONAL_OPCODE(F16x8DemoteF64x2Zero,
+                                   float64_to_float16_raw_bits,
                                    wasm_f16x8_demote_f64x2_zero)
       HANDLE_UNARY_OPTIONAL_OPCODE(F32x4PromoteLowF16x8, float16,
                                    wasm_f32x4_promote_low_f16x8)
@@ -4085,7 +4074,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     // check.
     MemoryAccessKind access_kind =
         bounds_check_result == compiler::BoundsCheckResult::kTrapHandler
-            ? MemoryAccessKind::kProtected
+            ? MemoryAccessKind::kProtectedByTrapHandler
             : MemoryAccessKind::kNormal;
 
     if (info.op_type == kBinop) {
@@ -4117,7 +4106,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
           value, info.memory_rep.ToMachineType().representation(), wasm_type);
 #endif
       __ Store(MemBuffer(imm.memory->index, imm.offset), index, value,
-               access_kind == MemoryAccessKind::kProtected
+               access_kind == MemoryAccessKind::kProtectedByTrapHandler
                    ? LoadOp::Kind::Protected().Atomic()
                    : LoadOp::Kind::RawAligned().Atomic(),
                info.memory_rep, compiler::kNoWriteBarrier);
@@ -4137,11 +4126,12 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       loaded_value_rep = RegisterRepresentation::Word32();
     }
 #endif
-    result->op = __ Load(MemBuffer(imm.memory->index, imm.offset), index,
-                         access_kind == MemoryAccessKind::kProtected
-                             ? LoadOp::Kind::Protected().Atomic()
-                             : LoadOp::Kind::RawAligned().Atomic(),
-                         info.memory_rep, loaded_value_rep);
+    result->op =
+        __ Load(MemBuffer(imm.memory->index, imm.offset), index,
+                access_kind == MemoryAccessKind::kProtectedByTrapHandler
+                    ? LoadOp::Kind::Protected().Atomic()
+                    : LoadOp::Kind::RawAligned().Atomic(),
+                info.memory_rep, loaded_value_rep);
 
 #ifdef V8_TARGET_BIG_ENDIAN
     // Reverse the value bytes after load.
@@ -5878,7 +5868,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       Value* val = decoder->stack_value(i);
       builder.AddInput(val->type.machine_type(), val->op);
     }
-    // Add the call_ref stack values.
+    // Add the call_ref or call_indirect stack values.
     if (args != nullptr) {
       for (const Value& arg :
            base::VectorOf(args, callee_sig->parameter_count())) {
@@ -5929,9 +5919,17 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   void DeoptIfNot(FullDecoder* decoder, OpIndex deopt_condition,
                   V<FrameState> frame_state) {
     CHECK(deopts_enabled_);
+    DCHECK(frame_state.valid());
     __ DeoptimizeIfNot(deopt_condition, frame_state,
                        DeoptimizeReason::kWrongCallTarget,
                        compiler::FeedbackSource());
+  }
+
+  void Deopt(FullDecoder* decoder, V<FrameState> frame_state) {
+    CHECK(deopts_enabled_);
+    DCHECK(frame_state.valid());
+    __ Deoptimize(frame_state, DeoptimizeReason::kWrongCallTarget,
+                  compiler::FeedbackSource());
   }
 
   uint32_t GetLiftoffFrameSize(const FullDecoder* decoder) {
@@ -7186,11 +7184,8 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   }
 
   void StackCheck(WasmStackCheckOp::Kind kind, FullDecoder* decoder) {
-    int parameter_slots, return_slots;
-    compiler::BuildLocations(decoder->zone(), decoder->sig_, false,
-                             &parameter_slots, &return_slots);
     if (V8_UNLIKELY(!v8_flags.wasm_stack_checks)) return;
-    __ WasmStackCheck(kind, parameter_slots);
+    __ WasmStackCheck(kind);
   }
 
  private:
@@ -7383,13 +7378,14 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
                : result;
   }
 
-  void BuildWasmCall(FullDecoder* decoder, const FunctionSig* sig,
-                     V<CallTarget> callee, V<HeapObject> ref,
-                     const Value args[], Value returns[],
-                     CheckForException check_for_exception =
-                         CheckForException::kCatchInThisFrame) {
+  void BuildWasmCall(
+      FullDecoder* decoder, const FunctionSig* sig, V<CallTarget> callee,
+      V<HeapObject> ref, const Value args[], Value returns[],
+      compiler::WasmCallKind call_kind = compiler::WasmCallKind::kWasmFunction,
+      CheckForException check_for_exception =
+          CheckForException::kCatchInThisFrame) {
     const TSCallDescriptor* descriptor = TSCallDescriptor::Create(
-        compiler::GetWasmCallDescriptor(__ graph_zone(), sig),
+        compiler::GetWasmCallDescriptor(__ graph_zone(), sig, call_kind),
         compiler::CanThrow::kYes, compiler::LazyDeoptOnThrow::kNo,
         __ graph_zone());
 
@@ -7418,12 +7414,13 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
   }
 
  private:
-  void BuildWasmMaybeReturnCall(FullDecoder* decoder, const FunctionSig* sig,
-                                V<CallTarget> callee, V<HeapObject> ref,
-                                const Value args[]) {
+  void BuildWasmMaybeReturnCall(
+      FullDecoder* decoder, const FunctionSig* sig, V<CallTarget> callee,
+      V<HeapObject> ref, const Value args[],
+      compiler::WasmCallKind call_kind = compiler::kWasmFunction) {
     if (mode_ == kRegular || mode_ == kInlinedTailCall) {
       const TSCallDescriptor* descriptor = TSCallDescriptor::Create(
-          compiler::GetWasmCallDescriptor(__ graph_zone(), sig),
+          compiler::GetWasmCallDescriptor(__ graph_zone(), sig, call_kind),
           compiler::CanThrow::kYes, compiler::LazyDeoptOnThrow::kNo,
           __ graph_zone());
 
@@ -7444,7 +7441,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       // Since an exception in a tail call cannot be caught in this frame, we
       // should only catch exceptions in the generated call if this is a
       // recursively inlined function, and the parent frame provides a handler.
-      BuildWasmCall(decoder, sig, callee, ref, args, returns.data(),
+      BuildWasmCall(decoder, sig, callee, ref, args, returns.data(), call_kind,
                     CheckForException::kCatchInParentFrame);
       for (size_t i = 0; i < return_count; i++) {
         return_phis_->AddInputForPhi(i, returns[i].op);
@@ -8333,6 +8330,9 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
  private:
   bool should_inline(FullDecoder* decoder, int feedback_slot, int size) {
     if (!v8_flags.wasm_inlining) return false;
+    // TODO(42204563,41480394,335082212): Do not inline if the current function
+    // is shared (which also implies the target cannot be shared either).
+    if (shared_) return false;
 
     // Configuration without Liftoff and feedback, e.g., for testing.
     if (!v8_flags.liftoff) {
@@ -8353,7 +8353,10 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       // to be inlined.
       for (InliningTree* tree :
            inlining_decisions_->function_calls()[feedback_slot]) {
-        if (tree && tree->is_inlined()) return true;
+        if (tree && tree->is_inlined()) {
+          DCHECK(!decoder->module_->function_is_shared(tree->function_index()));
+          return true;
+        }
       }
       return false;
     }

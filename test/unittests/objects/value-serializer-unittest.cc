@@ -3277,11 +3277,12 @@ class ValueSerializerTestWithWasm : public ValueSerializerTest {
     i::wasm::ErrorThrower thrower(i_isolate(), "MakeWasm");
     auto enabled_features =
         i::wasm::WasmEnabledFeatures::FromIsolate(i_isolate());
+    base::OwnedVector<const uint8_t> wire_bytes =
+        base::OwnedCopyOf(kIncrementerWasm);
     i::MaybeHandle<i::JSObject> compiled =
-        i::wasm::GetWasmEngine()->SyncCompile(
-            i_isolate(), enabled_features, i::wasm::CompileTimeImports{},
-            &thrower,
-            i::wasm::ModuleWireBytes(base::ArrayVector(kIncrementerWasm)));
+        i::wasm::GetWasmEngine()->SyncCompile(i_isolate(), enabled_features,
+                                              i::wasm::CompileTimeImports{},
+                                              &thrower, std::move(wire_bytes));
     CHECK(!thrower.error());
     return Local<WasmModuleObject>::Cast(
         Utils::ToLocal(compiled.ToHandleChecked()));
@@ -3365,10 +3366,11 @@ const char* ValueSerializerTestWithWasm::kUnsupportedSerialization =
 TEST_F(ValueSerializerTestWithWasm, DefaultSerializationDelegate) {
   EnableThrowingSerializer();
   Local<Message> message = InvalidEncodeTest(MakeWasm());
-  size_t msg_len = static_cast<size_t>(message->Get()->Length());
+  uint32_t msg_len = message->Get()->Length();
   std::unique_ptr<char[]> buff(new char[msg_len + 1]);
-  message->Get()->WriteOneByte(isolate(),
-                               reinterpret_cast<uint8_t*>(buff.get()));
+  message->Get()->WriteOneByteV2(isolate(), 0, msg_len,
+                                 reinterpret_cast<uint8_t*>(buff.get()),
+                                 String::WriteFlags::kNullTerminate);
   // the message ends with the custom error string
   size_t custom_msg_len = strlen(kUnsupportedSerialization);
   ASSERT_GE(msg_len, custom_msg_len);

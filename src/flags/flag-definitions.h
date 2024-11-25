@@ -290,7 +290,6 @@ DEFINE_BOOL(js_shipping, true, "enable all shipped JavaScript features")
 // Features that are complete (but still behind the --harmony flag).
 #define HARMONY_STAGED_BASE(V)
 #define JAVASCRIPT_STAGED_FEATURES_BASE(V)                           \
-  V(js_atomics_pause, "Atomics.pause")                               \
   V(js_explicit_resource_management, "explicit resource management") \
   V(js_float16array,                                                 \
     "Float16Array, Math.f16round, DataView.getFloat16, DataView.setFloat16")
@@ -315,7 +314,8 @@ DEFINE_BOOL(js_shipping, true, "enable all shipped JavaScript features")
 #define JAVASCRIPT_SHIPPING_FEATURES_BASE(V)                           \
   V(js_regexp_duplicate_named_groups, "RegExp duplicate named groups") \
   V(js_regexp_modifiers, "RegExp modifiers")                           \
-  V(js_promise_try, "Promise.try")
+  V(js_promise_try, "Promise.try")                                     \
+  V(js_atomics_pause, "Atomics.pause")
 
 #ifdef V8_INTL_SUPPORT
 #define HARMONY_SHIPPING(V) HARMONY_SHIPPING_BASE(V)
@@ -383,12 +383,6 @@ DEFINE_BOOL(icu_timezone_data, true, "get information about timezones from ICU")
 #define V8_LAZY_SOURCE_POSITIONS_BOOL true
 #else
 #define V8_LAZY_SOURCE_POSITIONS_BOOL false
-#endif
-
-#ifdef V8_SHARED_RO_HEAP
-#define V8_SHARED_RO_HEAP_BOOL true
-#else
-#define V8_SHARED_RO_HEAP_BOOL false
 #endif
 
 DEFINE_BOOL(stress_snapshot, false,
@@ -672,10 +666,10 @@ DEFINE_BOOL_READONLY(dict_property_const_tracking,
 DEFINE_BOOL(const_tracking_let, true,
             "Use const tracking on top-level `let` variables")
 
-DEFINE_EXPERIMENTAL_FEATURE(script_context_mutable_heap_number,
-                            "Use mutable heap numbers in script contexts")
+DEFINE_BOOL(script_context_mutable_heap_number, true,
+            "Use mutable heap numbers in script contexts")
 
-DEFINE_BOOL(empty_context_extension_dep, false,
+DEFINE_BOOL(empty_context_extension_dep, true,
             "Use compilation dependency to avoid dynamic checks for "
             "non-empty context extensions")
 
@@ -772,10 +766,12 @@ DEFINE_BOOL(assert_types, false,
             "generate runtime type assertions to test the typer")
 // TODO(tebbi): Support allocating types from background thread.
 DEFINE_NEG_IMPLICATION(assert_types, concurrent_recompilation)
+DEFINE_NEG_IMPLICATION(assert_types, concurrent_builtin_generation)
 DEFINE_EXPERIMENTAL_FEATURE(
     turboshaft_assert_types,
     "generate runtime type assertions to test the turboshaft type system")
 DEFINE_NEG_IMPLICATION(turboshaft_assert_types, concurrent_recompilation)
+DEFINE_NEG_IMPLICATION(turboshaft_assert_types, concurrent_builtin_generation)
 
 // Enable verification of SimplifiedLowering in debug builds.
 DEFINE_BOOL(verify_simplified_lowering, DEBUG_BOOL,
@@ -814,9 +810,18 @@ DEFINE_UINT(minor_ms_max_page_age, 4,
 DEFINE_UINT(minor_ms_max_new_space_capacity_mb, 72,
             "max new space capacity in MBs when using MinorMS. When pointer "
             "compression is disabled, twice the capacity is used.")
-DEFINE_UINT(scavenger_max_new_space_capacity_mb, 8,
+
+#if defined(ANDROID)
+#define DEFAULT_SCAVENGER_MAX_NEW_SPACE_CAPACITY_MB 8
+#else
+#define DEFAULT_SCAVENGER_MAX_NEW_SPACE_CAPACITY_MB 32
+#endif
+DEFINE_UINT(scavenger_max_new_space_capacity_mb,
+            DEFAULT_SCAVENGER_MAX_NEW_SPACE_CAPACITY_MB,
             "max new space capacity in MBs when using Scavenger. When pointer "
             "compression is disabled, twice the capacity is used.")
+#undef DEFAULT_SCAVENGER_MAX_NEW_SPACE_CAPACITY_MB
+
 DEFINE_BOOL(trace_page_promotions, false, "trace page promotion decisions")
 DEFINE_BOOL(trace_pretenuring, false,
             "trace pretenuring decisions of HAllocate instructions")
@@ -919,6 +924,9 @@ DEFINE_VALUE_IMPLICATION(jit_fuzzing, wasm_wrapper_tiering_budget, 1)
 DEFINE_VALUE_IMPLICATION(jit_fuzzing, wasm_tiering_budget, 1)
 DEFINE_IMPLICATION(jit_fuzzing, wasm_inlining_ignore_call_counts)
 #endif  // V8_ENABLE_WEBASSEMBLY
+
+DEFINE_BOOL(use_std_math_pow, true,
+            "use std::pow instead of our custom implementation")
 
 // Flags for inline caching and feedback vectors.
 DEFINE_BOOL(use_ic, true, "use inline caching")
@@ -1031,9 +1039,10 @@ DEFINE_WEAK_IMPLICATION(trace_baseline, trace_baseline_batch_compilation)
 DEFINE_BOOL(shared_string_table, false, "internalize strings into shared table")
 DEFINE_IMPLICATION(harmony_struct, shared_string_table)
 DEFINE_IMPLICATION(shared_string_table, shared_heap)
-DEFINE_EXPERIMENTAL_FEATURE(
-    always_use_string_forwarding_table,
-    "use string forwarding table instead of thin strings for all strings")
+DEFINE_BOOL_READONLY(always_use_string_forwarding_table, false,
+                     "use string forwarding table instead of thin strings for "
+                     "all strings (experimental)")
+DEFINE_IMPLICATION(always_use_string_forwarding_table, experimental)
 // With --always-use-string-forwarding-table, we can have young generation
 // string entries in the forwarding table, requiring table updates when these
 // strings get promoted to old space. Parallel GCs in client isolates
@@ -1051,6 +1060,9 @@ DEFINE_SIZE_T(
     max_shared_heap_size, 0,
     "max size of the shared heap (in Mbytes); "
     "other heap size flags (e.g. max_shared_heap_size) take precedence")
+
+DEFINE_BOOL(concurrent_builtin_generation, false,
+            "generate builtins concurrently on separate threads in mksnapshot")
 
 // Flags for concurrent recompilation.
 DEFINE_BOOL(concurrent_recompilation, true,
@@ -1128,11 +1140,13 @@ DEFINE_BOOL(turbo_wasm_address_reassociation, true,
 
 DEFINE_STRING(turbo_filter, "*", "optimization filter for TurboFan compiler")
 DEFINE_BOOL(trace_turbo, false, "trace generated TurboFan IR")
+DEFINE_NEG_IMPLICATION(trace_turbo, concurrent_builtin_generation)
 DEFINE_STRING(trace_turbo_path, nullptr,
               "directory to dump generated TurboFan IR to")
 DEFINE_STRING(trace_turbo_filter, "*",
               "filter for tracing turbofan compilation")
 DEFINE_BOOL(trace_turbo_graph, false, "trace generated TurboFan graphs")
+DEFINE_NEG_IMPLICATION(trace_turbo_graph, concurrent_builtin_generation)
 DEFINE_BOOL(trace_turbo_scheduled, false, "trace TurboFan IR with schedule")
 DEFINE_IMPLICATION(trace_turbo_scheduled, trace_turbo_graph)
 DEFINE_STRING(trace_turbo_file_prefix, "turbo",
@@ -1295,6 +1309,7 @@ DEFINE_BOOL(turbo_load_elimination, true, "enable load elimination in TurboFan")
 DEFINE_BOOL(trace_turbo_load_elimination, false,
             "trace TurboFan load elimination")
 DEFINE_BOOL(turbo_profiling, false, "enable basic block profiling in TurboFan")
+DEFINE_NEG_IMPLICATION(turbo_profiling, concurrent_builtin_generation)
 DEFINE_BOOL(turbo_profiling_verbose, false,
             "enable basic block profiling in TurboFan, and include each "
             "function's schedule and disassembly in the output")
@@ -1305,6 +1320,7 @@ DEFINE_STRING(
     "(requires that V8 was built with v8_enable_builtins_profiling=true)")
 DEFINE_BOOL(reorder_builtins, false,
             "enable builtin reordering when run mksnapshot.")
+DEFINE_NEG_IMPLICATION(reorder_builtins, concurrent_builtin_generation)
 
 DEFINE_BOOL(abort_on_bad_builtin_profile_data, false,
             "flag for mksnapshot, abort if builtins profile can't be applied")
@@ -1432,6 +1448,7 @@ DEFINE_BOOL(turboshaft_loop_unrolling, true,
             "enable Turboshaft's loop unrolling")
 DEFINE_BOOL(turboshaft_string_concat_escape_analysis, false,
             "enable Turboshaft's escape analysis for string concatenation")
+DEFINE_WEAK_IMPLICATION(future, turboshaft_string_concat_escape_analysis)
 
 DEFINE_EXPERIMENTAL_FEATURE(turboshaft_typed_optimizations,
                             "enable an additional Turboshaft phase that "
@@ -1499,6 +1516,10 @@ DEFINE_BOOL(turboshaft_trace_emitted, false,
             "trace emitted Turboshaft instructions")
 DEFINE_WEAK_IMPLICATION(turboshaft_trace_intermediate_reductions,
                         turboshaft_trace_reduction)
+DEFINE_BOOL(turboshaft_trace_unrolling, false,
+            "trace Turboshaft's loop unrolling reducer")
+DEFINE_BOOL(turboshaft_trace_peeling, false,
+            "trace Turboshaft's loop peeling reducer")
 #else
 DEFINE_BOOL_READONLY(turboshaft_trace_reduction, false,
                      "trace individual Turboshaft reduction steps")
@@ -1786,8 +1807,6 @@ DEFINE_INT(wasm_max_initial_code_space_reservation, 0,
            "maximum size of the initial wasm code space reservation (in MB)")
 DEFINE_BOOL(stress_wasm_memory_moving, false,
             "always move non-shared bounds-checked Wasm memory on grow")
-DEFINE_BOOL(flush_liftoff_code, true,
-            "enable flushing liftoff code on memory pressure signal")
 
 DEFINE_SIZE_T(wasm_max_module_size, wasm::kV8MaxWasmModuleSize,
               "maximum allowed size of wasm modules")
@@ -2310,7 +2329,6 @@ DEFINE_BOOL(
     "After deserializing code cache data on a background thread, merge it into "
     "an existing Script if one is found in the Isolate compilation cache")
 DEFINE_BOOL(verify_code_merge, false, "Verify scope infos after merge")
-DEFINE_BOOL(verify_scope_info_reuse, false, "Verify scope info reuse")
 
 // Fix https://issues.chromium.org/u/1/issues/366783806 before enabling.
 DEFINE_BOOL(
@@ -2544,7 +2562,7 @@ DEFINE_BOOL(log_maps, false, "Log map creation")
 DEFINE_BOOL(log_maps_details, true, "Also log map details")
 DEFINE_IMPLICATION(log_maps, log_code)
 DEFINE_BOOL_READONLY(
-    move_prototype_transitions_first, false,
+    move_prototype_transitions_first, true,
     "Always move prototype transitions to the front of the tree")
 
 // parser.cc
@@ -2785,36 +2803,49 @@ DEFINE_BOOL(
 //
 #ifdef V8_ENABLE_SANDBOX
 DEFINE_BOOL(sandbox_testing, false,
-            "Enable sandbox testing mode. Useful for demonstrating and "
-            "validating sandbox bypasses. This exposes the memory corruption "
-            "API and enables the sandbox crash filter to filter out crashes "
-            "that do not represent a sandbox bypass")
+            "Enable sandbox testing mode. This exposes the memory corruption "
+            "API (if available) and enables the sandbox crash filter to "
+            "terminate the process (with status zero) if a crash that does not "
+            "represent a sandbox violation is detected.")
 #else
 DEFINE_BOOL_READONLY(
     sandbox_testing, false,
-    "Enable sandbox testing mode. Useful for demonstrating and validating "
-    "sandbox bypasses. This exposes the memory corruption API and enables the "
-    "sandbox crash filter to filter out crashes that do not represent a "
-    "sandbox bypass")
+    "Enable sandbox testing mode. This exposes the memory corruption API (if "
+    "available) and enables the sandbox crash filter to terminate the process "
+    "(with status zero) if a crash that does not represent a sandbox violation "
+    "is detected.")
 #endif
 
 #ifdef V8_ENABLE_MEMORY_CORRUPTION_API
 // Sandbox fuzzing mode requires the memory corruption API.
 DEFINE_BOOL(sandbox_fuzzing, false,
             "Enable sandbox fuzzing mode. This exposes the memory corruption "
-            "API and enables the sandbox crash filter, causing all crashes "
-            "that are not sandbox violations to be ignored.")
+            "API and enables the sandbox crash filter to terminate the process "
+            "(with non-zero status) if a crash that does not represent a "
+            "sandbox violation is detected.")
 #else
-DEFINE_BOOL_READONLY(
-    sandbox_fuzzing, false,
-    "Enable sandbox fuzzing mode. This exposes the memory corruption API and "
-    "enables the sandbox crash filter, causing all crashes that are not "
-    "sandbox violations to be ignored.")
+DEFINE_BOOL_READONLY(sandbox_fuzzing, false,
+                     "Enable sandbox fuzzing mode. This exposes the memory "
+                     "corruption API and enables the sandbox crash filter to "
+                     "terminate the process (with non-zero status) if a crash "
+                     "that does not represent a sandbox violation is detected.")
 #endif
 
 // Only one of these can be enabled.
 DEFINE_NEG_IMPLICATION(sandbox_fuzzing, sandbox_testing)
 DEFINE_NEG_IMPLICATION(sandbox_testing, sandbox_fuzzing)
+
+#ifdef V8_ENABLE_MEMORY_CORRUPTION_API
+DEFINE_BOOL(expose_memory_corruption_api, false,
+            "Exposes the memory corruption API. Set automatically by "
+            "--sandbox-testing and --sandbox-fuzzing.")
+DEFINE_IMPLICATION(sandbox_fuzzing, expose_memory_corruption_api)
+DEFINE_IMPLICATION(sandbox_testing, expose_memory_corruption_api)
+#else
+DEFINE_BOOL_READONLY(expose_memory_corruption_api, false,
+                     "Exposes the memory corruption API. Set automatically by "
+                     "--sandbox-testing and --sandbox-fuzzing.")
+#endif
 
 #if defined(V8_OS_AIX) && defined(COMPONENT_BUILD)
 // FreezeFlags relies on mprotect() method, which does not work by default on
@@ -2833,6 +2864,8 @@ DEFINE_BOOL(freeze_flags_after_init, true,
 #endif
 DEFINE_BOOL(cet_compatible, V8_CET_SHADOW_STACK_BOOL,
             "Generate Intel CET compatible code")
+DEFINE_NEG_IMPLICATION(cet_compatible, compact_code_space_with_stack)
+DEFINE_NEG_IMPLICATION(cet_compatible, sparkplug)
 
 // mksnapshot.cc
 DEFINE_STRING(embedded_src, nullptr,
@@ -3264,6 +3297,7 @@ DEFINE_NEG_IMPLICATION(predictable_gc_schedule, memory_reducer)
 DEFINE_BOOL(single_threaded, false, "disable the use of background tasks")
 DEFINE_IMPLICATION(single_threaded, single_threaded_gc)
 DEFINE_NEG_IMPLICATION(single_threaded, concurrent_recompilation)
+DEFINE_NEG_IMPLICATION(single_threaded, concurrent_builtin_generation)
 DEFINE_NEG_IMPLICATION(single_threaded, stress_concurrent_inlining)
 DEFINE_NEG_IMPLICATION(single_threaded, lazy_compile_dispatcher)
 DEFINE_NEG_IMPLICATION(single_threaded,

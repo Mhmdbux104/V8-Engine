@@ -81,11 +81,6 @@
   # BUG(chromium:1497251): Probably some data race in the interpreter.
   'regress/regress-1497251': [SKIP],
 
-  # https://crbug.com/332914927: temporarily disable tests requiring read-only
-  # flag --move-prototype-transitions-first to be enabled.
-  'regress/proto-transition-regress': [SKIP],
-  'regress/regress-357651585': [SKIP],
-
   ##############################################################################
   # Tests where variants make no sense.
   'd8/enable-tracing': [PASS, NO_VARIANTS],
@@ -237,6 +232,9 @@
 
   # TODO(v8:12783): Turboshaft instruction selection not ported to these platforms yet.
   'wasm/turboshaft/instruction-selection': [PASS, ['arch in [riscv32]', SKIP]],
+
+  # Disabled since v8_flags.always_use_string_forwarding_table is now READONLY.
+  'string-forwarding-table': [SKIP],
 }],  # ALWAYS
 
 ################################################################################
@@ -1588,6 +1586,7 @@
   'regress/regress-1353555': [SKIP],
   'regress/regress-crbug-1237153': [SKIP],
   'regress/wasm/regress-1067621': [SKIP],
+  'regress/wasm/regress-377942344': [SKIP],
 
   # BUG(v8:9975).
   'es6/typedarray-copywithin': [SKIP],
@@ -2098,6 +2097,10 @@
   'regress/wasm/regress-353913485': [SKIP],
   'regress/wasm/regress-360052650': [SKIP],
   'regress/wasm/regress-369652650': [SKIP],
+  'regress/wasm/regress-378014602': [SKIP],
+  'regress/wasm/regress-379066968': [SKIP],
+  'regress/wasm/regress-379414135': [SKIP],
+  'regress/wasm/regress-379811148': [SKIP],
   'regress/wasm/regress-crbug-1338980': [SKIP],
   'regress/wasm/regress-crbug-1355070': [SKIP],
   'regress/wasm/regress-crbug-1356718': [SKIP],
@@ -2184,8 +2187,8 @@
 }], # conservative_stack_scanning
 
 ##############################################################################
-['arch != x64 and arch != arm64 and arch != ia32 and arch != arm and arch != riscv64 and arch != loong64', {
-  # Stack switching is only supported on x64/arm64/ia32/arm/riscv64/loong64.
+['arch != x64 and arch != arm64 and arch != ia32 and arch != arm and arch != riscv64 and arch != loong64 and arch != ppc64', {
+  # Stack switching is not supported on all platforms.
   'wasm/stack-switching': [SKIP],
   'wasm/stack-switching-conditional': [SKIP],
   'wasm/stack-switching-export': [SKIP],
@@ -2199,7 +2202,7 @@
   'regress/wasm/regress-364667545': [SKIP],
   'regress/wasm/regress-361123483': [SKIP],
   'regress/wasm/regress-361717714': [SKIP]
-}],  # (arch != x64 and arch != arm64 and arch != ia32 and arch != arm and arch != riscv64 and arch != loong64)
+}],  # (arch != x64 and arch != arm64 and arch != ia32 and arch != arm and arch != riscv64 and arch != loong64 and arch != ppc64)
 
 ##############################################################################
 ['arch != arm64 and arch != x64 and arch != arm and arch != ia32 and arch != loong64', {
@@ -2417,6 +2420,21 @@
 ['variant == stress_wasm_stack_switching and mode == debug', {
   # Very slow.
   'wasm/turboshaft/reduction-shuffle': [SKIP]
-}]
+}],
+
+##############################################################################
+['cet_shadow_stack', {
+  # It does not support multiple stacks yet.
+  'wasm/stack-switching*': [SKIP],
+  'wasm/growable-stacks': [SKIP],
+  'regress/wasm/regress-v8-14471': [SKIP],
+  'regress/wasm/regress-336852356': [SKIP],
+  'regress/wasm/regress-336358915': [SKIP],
+  'regress/wasm/regress-342522151': [SKIP],
+  'regress/wasm/regress-349640002': [SKIP],
+  'regress/wasm/regress-364667545': [SKIP],
+  'regress/wasm/regress-361123483': [SKIP],
+  'regress/wasm/regress-361717714': [SKIP]
+}]  # cet_shadow_stack
 
 ]

@@ -3983,22 +3983,16 @@ class TracingAccountingAllocator : public AccountingAllocator {
 std::atomic<size_t> Isolate::non_disposed_isolates_;
 #endif  // DEBUG
 
-namespace {
-IsolateGroup* AcquireGroupForNewIsolate() {
-  IsolateGroup* group = IsolateGroup::AcquireGlobal();
-  if (group) return group;
-  return IsolateGroup::New();
-}
-}  // namespace
+// static
+Isolate* Isolate::New() { return New(IsolateGroup::AcquireDefault()); }
 
 // static
-Isolate* Isolate::New() { return Allocate(); }
+Isolate* Isolate::New(IsolateGroup* group) { return Allocate(group); }
 
 // static
-Isolate* Isolate::Allocate() {
+Isolate* Isolate::Allocate(IsolateGroup* group) {
   // v8::V8::Initialize() must be called before creating any isolates.
   DCHECK_NOT_NULL(V8::GetCurrentPlatform());
-  IsolateGroup* group = AcquireGroupForNewIsolate();
   // Allocate Isolate itself on C++ heap, ensuring page alignment.
   void* isolate_ptr = base::AlignedAlloc(sizeof(Isolate), kMinimumOSPageSize);
   // IsolateAllocator manages the virtual memory resources for the Isolate.
@@ -4045,12 +4039,8 @@ void Isolate::Delete(Isolate* isolate) {
 
 void Isolate::SetUpFromReadOnlyArtifacts(ReadOnlyArtifacts* artifacts,
                                          ReadOnlyHeap* ro_heap) {
-  if (ReadOnlyHeap::IsReadOnlySpaceShared()) {
-    DCHECK_NOT_NULL(artifacts);
-    InitializeNextUniqueSfiId(artifacts->initial_next_unique_sfi_id());
-  } else {
-    DCHECK_NULL(artifacts);
-  }
+  DCHECK_NOT_NULL(artifacts);
+  InitializeNextUniqueSfiId(artifacts->initial_next_unique_sfi_id());
   DCHECK_NOT_NULL(ro_heap);
   DCHECK_IMPLIES(read_only_heap_ != nullptr, read_only_heap_ == ro_heap);
   read_only_heap_ = ro_heap;
@@ -5224,9 +5214,6 @@ VirtualMemoryCage* Isolate::GetPtrComprCodeCageForTesting() {
 
 void Isolate::VerifyStaticRoots() {
 #if V8_STATIC_ROOTS_BOOL
-  static_assert(ReadOnlyHeap::IsReadOnlySpaceShared(),
-                "Static read only roots are only supported when there is one "
-                "shared read only space per cage");
 #define STATIC_ROOTS_FAILED_MSG                                            \
   "Read-only heap layout changed. Run `tools/dev/gen-static-roots.py` to " \
   "update static-roots.h."
@@ -5392,7 +5379,8 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   define_own_stub_cache_ = new StubCache(this);
   materialized_object_store_ = new MaterializedObjectStore(this);
   regexp_stack_ = new RegExpStack();
-  regexp_static_result_offsets_vector_ = jsregexp_static_offsets_vector();
+  isolate_data()->set_regexp_static_result_offsets_vector(
+      jsregexp_static_offsets_vector());
   date_cache_ = new DateCache();
   heap_profiler_ = new HeapProfiler(heap());
   interpreter_ = new interpreter::Interpreter(this);
@@ -5631,7 +5619,17 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
   if (create_heap_objects) {
     builtins_constants_table_builder_ = new BuiltinsConstantsTableBuilder(this);
 
+    if (v8_flags.concurrent_builtin_generation) {
+      optimizing_compile_dispatcher_ = new OptimizingCompileDispatcher(this);
+      optimizing_compile_dispatcher_->set_finalize(false);
+    }
+
     setup_delegate_->SetupBuiltins(this, true);
+
+    if (v8_flags.concurrent_builtin_generation) {
+      delete optimizing_compile_dispatcher_;
+      optimizing_compile_dispatcher_ = nullptr;
+    }
 
     builtins_constants_table_builder_->Finalize();
     delete builtins_constants_table_builder_;

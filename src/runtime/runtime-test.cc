@@ -142,6 +142,13 @@ RUNTIME_FUNCTION(Runtime_ConstructDouble) {
   return *isolate->factory()->NewNumber(base::uint64_to_double(result));
 }
 
+RUNTIME_FUNCTION(Runtime_StringIsFlat) {
+  HandleScope scope(isolate);
+  DCHECK_EQ(args.length(), 1);
+  DirectHandle<String> s = args.at<String>(0);
+  return isolate->heap()->ToBoolean(s->IsFlat());
+}
+
 RUNTIME_FUNCTION(Runtime_ConstructConsString) {
   HandleScope scope(isolate);
   // This isn't exposed to fuzzers so doesn't need to handle invalid arguments.
@@ -329,7 +336,7 @@ bool CanOptimizeFunction(CodeKind target_kind, Handle<JSFunction> function,
 
   if (function->HasAvailableCodeKind(isolate, target_kind) ||
       function->HasAvailableHigherTierCodeThan(isolate, target_kind) ||
-      IsInProgress(function->tiering_state())) {
+      function->tiering_in_progress()) {
     DCHECK(function->HasAttachedOptimizedCode(isolate) ||
            function->ChecksTieringState(isolate));
     return false;
@@ -380,7 +387,7 @@ Tagged<Object> OptimizeFunctionOnNextCall(RuntimeArguments& args,
 
   TraceManualRecompile(*function, target_kind, concurrency_mode);
   JSFunction::EnsureFeedbackVector(isolate, function, &is_compiled_scope);
-  function->MarkForOptimization(isolate, target_kind, concurrency_mode);
+  function->RequestOptimization(isolate, target_kind, concurrency_mode);
 
   return ReadOnlyRoots(isolate).undefined_value();
 }
@@ -907,22 +914,28 @@ RUNTIME_FUNCTION(Runtime_GetOptimizationStatus) {
   auto function = Cast<JSFunction>(function_object);
   status |= static_cast<int>(OptimizationStatus::kIsFunction);
 
-  switch (function->tiering_state()) {
-    case TieringState::kRequestTurbofan_Synchronous:
-      status |= static_cast<int>(OptimizationStatus::kMarkedForOptimization);
-      break;
-    case TieringState::kRequestTurbofan_Concurrent:
+  if (function->has_feedback_vector()) {
+    if (function->tiering_in_progress()) {
+      status |= static_cast<int>(OptimizationStatus::kOptimizingConcurrently);
+    } else if (function->GetRequestedOptimizationIfAny(
+                   isolate, ConcurrencyMode::kConcurrent) == CodeKind::MAGLEV) {
+      status |= static_cast<int>(
+          OptimizationStatus::kMarkedForConcurrentMaglevOptimization);
+    } else if (function->GetRequestedOptimizationIfAny(
+                   isolate, ConcurrencyMode::kSynchronous) ==
+               CodeKind::MAGLEV) {
+      status |=
+          static_cast<int>(OptimizationStatus::kMarkedForMaglevOptimization);
+    } else if (function->GetRequestedOptimizationIfAny(
+                   isolate, ConcurrencyMode::kConcurrent) ==
+               CodeKind::TURBOFAN_JS) {
       status |= static_cast<int>(
           OptimizationStatus::kMarkedForConcurrentOptimization);
-      break;
-    case TieringState::kInProgress:
-      status |= static_cast<int>(OptimizationStatus::kOptimizingConcurrently);
-      break;
-    case TieringState::kNone:
-    case TieringState::kRequestMaglev_Synchronous:
-    case TieringState::kRequestMaglev_Concurrent:
-      // TODO(v8:7700): Maglev support.
-      break;
+    } else if (function->GetRequestedOptimizationIfAny(
+                   isolate, ConcurrencyMode::kSynchronous) ==
+               CodeKind::TURBOFAN_JS) {
+      status |= static_cast<int>(OptimizationStatus::kMarkedForOptimization);
+    }
   }
 
   if (function->HasAttachedOptimizedCode(isolate)) {
@@ -2077,7 +2090,7 @@ RUNTIME_FUNCTION(Runtime_StringToCString) {
   }
   Handle<String> string = args.at<String>(0);
 
-  uint32_t output_length;
+  size_t output_length;
   auto bytes = string->ToCString(&output_length);
 
   Handle<JSArrayBuffer> result =
@@ -2086,6 +2099,25 @@ RUNTIME_FUNCTION(Runtime_StringToCString) {
                                             InitializedFlag::kUninitialized)
           .ToHandleChecked();
   memcpy(result->backing_store(), bytes.get(), output_length);
+  return *result;
+}
+
+RUNTIME_FUNCTION(Runtime_StringUtf8Value) {
+  HandleScope scope(isolate);
+  if (args.length() != 1 || !IsString(args[0])) {
+    return CrashUnlessFuzzing(isolate);
+  }
+  Handle<String> string = args.at<String>(0);
+
+  v8::Isolate* v8_isolate = reinterpret_cast<v8::Isolate*>(isolate);
+  v8::String::Utf8Value value(v8_isolate, v8::Utils::ToLocal(string));
+
+  Handle<JSArrayBuffer> result =
+      isolate->factory()
+          ->NewJSArrayBufferAndBackingStore(value.length(),
+                                            InitializedFlag::kUninitialized)
+          .ToHandleChecked();
+  memcpy(result->backing_store(), *value, value.length());
   return *result;
 }
 

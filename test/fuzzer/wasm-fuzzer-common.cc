@@ -99,7 +99,7 @@ Handle<WasmModuleObject> CompileReferenceModule(
   native_module = GetWasmEngine()->NewNativeModule(
       isolate, enabled_features, detected_features,
       CompileTimeImportsForFuzzing(), module, 0);
-  native_module->SetWireBytes(base::OwnedVector<uint8_t>::Of(wire_bytes));
+  native_module->SetWireBytes(base::OwnedCopyOf(wire_bytes));
   // The module is known to be valid as this point (it was compiled by the
   // caller before).
   module->set_all_functions_validated();
@@ -233,11 +233,12 @@ void ExecuteAgainstReference(Isolate* isolate,
                                {})  // no imports & memory
              .ToHandle(&instance)) {
       DCHECK(thrower.error());
-      // The only reason to fail the second instantiation should be OOM. Make
-      // this a proper OOM crash so that ClusterFuzz categorizes it as such.
+      // The only reason to fail the second instantiation should be OOM.
       if (strstr(thrower.error_msg(), "Out of memory")) {
-        V8::FatalProcessOutOfMemory(isolate, "Wasm fuzzer second instantiation",
-                                    thrower.error_msg());
+        // The initial memory size might be too large for instantiation
+        // (especially on 32 bit systems), therefore do not treat it as a fuzzer
+        // failure.
+        return;
       }
       FATAL("Second instantiation failed unexpectedly: %s",
             thrower.error_msg());
@@ -291,6 +292,52 @@ void GenerateTestCase(Isolate* isolate, ModuleWireBytes wire_bytes,
   StdoutStream os;
   out.WriteTo(os, offsets);
   os.flush();
+}
+
+namespace {
+std::vector<uint8_t> CreateDummyModuleWireBytes(Zone* zone) {
+  // Build a simple module with a few types to pre-populate the type
+  // canonicalizer.
+  WasmModuleBuilder builder(zone);
+  const bool is_final = true;
+  builder.AddRecursiveTypeGroup(0, 2);
+  builder.AddArrayType(zone->New<ArrayType>(kWasmF32, true), is_final);
+  StructType::Builder struct_builder(zone, 2);
+  struct_builder.AddField(kWasmI64, false);
+  struct_builder.AddField(kWasmExternRef, false);
+  builder.AddStructType(struct_builder.Build(), !is_final);
+  FunctionSig::Builder sig_builder(zone, 1, 0);
+  sig_builder.AddReturn(kWasmI32);
+  builder.AddSignature(sig_builder.Get(), is_final);
+  ZoneBuffer buffer{zone};
+  builder.WriteTo(&buffer);
+  return std::vector<uint8_t>(buffer.begin(), buffer.end());
+}
+}  // namespace
+
+Handle<WasmInstanceObject> InstantiateDummyModule(Isolate* isolate,
+                                                  Zone* zone) {
+  testing::SetupIsolateForWasmModule(isolate);
+
+  // Cache (and leak) the wire bytes, so they don't need to be rebuilt on each
+  // run.
+  static const std::vector<uint8_t> wire_bytes =
+      CreateDummyModuleWireBytes(zone);
+
+  ErrorThrower thrower(isolate, "WasmFuzzerCompileDummyModule");
+  Handle<WasmModuleObject> module_object =
+      GetWasmEngine()
+          ->SyncCompile(isolate, WasmEnabledFeatures(),
+                        CompileTimeImportsForFuzzing(), &thrower,
+                        base::OwnedCopyOf(wire_bytes))
+          .ToHandleChecked();
+
+  Handle<WasmInstanceObject> instance =
+      GetWasmEngine()
+          ->SyncInstantiate(isolate, &thrower, module_object, {}, {})
+          .ToHandleChecked();
+  CHECK_WITH_MSG(!thrower.error(), thrower.error_msg());
+  return instance;
 }
 
 void EnableExperimentalWasmFeatures(v8::Isolate* isolate) {
@@ -369,7 +416,7 @@ void WasmExecutionFuzzer::FuzzWasmModule(base::Vector<const uint8_t> data,
   ZoneBuffer buffer(&zone);
 
   // The first byte specifies some internal configuration, like which function
-  // is compiled with with compiler, and other flags.
+  // is compiled with which compiler, and other flags.
   uint8_t configuration_byte = data.empty() ? 0 : data[0];
   if (!data.empty()) data += 1;
 
@@ -401,8 +448,9 @@ void WasmExecutionFuzzer::FuzzWasmModule(base::Vector<const uint8_t> data,
 
   auto enabled_features = WasmEnabledFeatures::FromIsolate(i_isolate);
 
-  bool valid = GetWasmEngine()->SyncValidate(
-      i_isolate, enabled_features, CompileTimeImportsForFuzzing(), wire_bytes);
+  bool valid = GetWasmEngine()->SyncValidate(i_isolate, enabled_features,
+                                             CompileTimeImportsForFuzzing(),
+                                             wire_bytes.module_bytes());
 
   if (v8_flags.wasm_fuzzer_gen_test) {
     GenerateTestCase(i_isolate, wire_bytes, valid);
@@ -427,7 +475,7 @@ void WasmExecutionFuzzer::FuzzWasmModule(base::Vector<const uint8_t> data,
   ErrorThrower thrower(i_isolate, "WasmFuzzerSyncCompile");
   MaybeHandle<WasmModuleObject> compiled_module = GetWasmEngine()->SyncCompile(
       i_isolate, enabled_features, CompileTimeImportsForFuzzing(), &thrower,
-      wire_bytes);
+      base::OwnedCopyOf(buffer));
   CHECK_EQ(valid, !compiled_module.is_null());
   CHECK_EQ(!valid, thrower.error());
   if (require_valid && !valid) {

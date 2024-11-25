@@ -482,8 +482,6 @@ V8_EXPORT_PRIVATE void FreeCurrentEmbeddedBlob();
 #ifdef DEBUG
 
 #define ISOLATE_INIT_DEBUG_ARRAY_LIST(V)               \
-  V(CommentStatistic, paged_space_comments_statistics, \
-    CommentStatistic::kMaxComments + 1)                \
   V(int, code_kind_statistics, kCodeKindCount)
 #else
 
@@ -644,6 +642,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // Creates Isolate object. Must be used instead of constructing Isolate with
   // new operator.
   static Isolate* New();
+  static Isolate* New(IsolateGroup* isolate_group);
 
   // Deletes Isolate object. Must be used instead of delete operator.
   // Destroys the non-default isolates.
@@ -764,7 +763,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   ReadOnlyArtifacts* read_only_artifacts() const {
     ReadOnlyArtifacts* artifacts = isolate_group()->read_only_artifacts();
-    DCHECK_IMPLIES(ReadOnlyHeap::IsReadOnlySpaceShared(), artifacts != nullptr);
+    DCHECK_NOT_NULL(artifacts);
     return artifacts;
   }
 
@@ -1272,8 +1271,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // only possible if we have just one sole read only heap. In case we extend
   // support to other build configurations we need a table of dispatch entries
   // per isolate. See https://crrev.com/c/5783686 on how to do that.
-  static constexpr bool kBuiltinDispatchHandlesAreStatic =
-      ReadOnlyHeap::IsReadOnlySpaceShared();
+  static constexpr bool kBuiltinDispatchHandlesAreStatic = true;
 
   static V8_INLINE JSDispatchHandle
   builtin_dispatch_handle(JSBuiltinDispatchHandleRoot::Idx idx) {
@@ -1419,15 +1417,15 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // Either points to jsregexp_static_offsets_vector, or nullptr if the static
   // vector is in use.
   int32_t* regexp_static_result_offsets_vector() const {
-    return regexp_static_result_offsets_vector_;
+    return isolate_data()->regexp_static_result_offsets_vector();
   }
   void set_regexp_static_result_offsets_vector(int32_t* value) {
     DCHECK_EQ(value == nullptr,
-              regexp_static_result_offsets_vector_ != nullptr);
-    regexp_static_result_offsets_vector_ = value;
+              regexp_static_result_offsets_vector() != nullptr);
+    isolate_data()->set_regexp_static_result_offsets_vector(value);
   }
   Address address_of_regexp_static_result_offsets_vector() const {
-    return reinterpret_cast<Address>(&regexp_static_result_offsets_vector_);
+    return isolate_data()->regexp_static_result_offsets_vector_address();
   }
 
   // This data structure is only used for an optimization in StringSplit.
@@ -2323,7 +2321,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   explicit Isolate(IsolateGroup* isolate_group);
   ~Isolate();
 
-  static Isolate* Allocate();
+  static Isolate* Allocate(IsolateGroup* isolate_group);
 
   bool Init(SnapshotData* startup_snapshot_data,
             SnapshotData* read_only_snapshot_data,
@@ -2498,7 +2496,6 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
       regexp_macro_assembler_canonicalize_;
 #endif  // !V8_INTL_SUPPORT
   RegExpStack* regexp_stack_ = nullptr;
-  int32_t* regexp_static_result_offsets_vector_ = nullptr;
   std::vector<int> regexp_indices_;
   DateCache* date_cache_ = nullptr;
   base::RandomNumberGenerator* random_number_generator_ = nullptr;

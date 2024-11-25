@@ -11,6 +11,7 @@
 #include "src/execution/isolate-inl.h"
 #include "src/init/bootstrapper.h"
 #include "src/objects/dependent-code.h"
+#include "src/objects/heap-number.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/property-cell.h"
 #include "src/objects/string-set-inl.h"
@@ -494,8 +495,8 @@ Tagged<ContextSidePropertyCell> Context::GetOrCreateContextSidePropertyCell(
   return Cast<ContextSidePropertyCell>(object);
 }
 
-ContextSidePropertyCell::Property Context::GetScriptContextSideProperty(
-    size_t index) const {
+std::optional<ContextSidePropertyCell::Property>
+Context::GetScriptContextSideProperty(size_t index) const {
   DCHECK(v8_flags.script_context_mutable_heap_number ||
          v8_flags.const_tracking_let);
   DCHECK(IsScriptContext());
@@ -504,7 +505,7 @@ ContextSidePropertyCell::Property Context::GetScriptContextSideProperty(
   Tagged<FixedArray> side_data =
       Cast<FixedArray>(get(CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
   Tagged<Object> object = side_data->get(side_data_index);
-  if (IsUndefined(object)) return ContextSidePropertyCell::kOther;
+  if (IsUndefined(object)) return {};
   if (IsContextSidePropertyCell(object)) {
     return Cast<ContextSidePropertyCell>(object)->context_side_property();
   }
@@ -566,6 +567,13 @@ void Context::StoreScriptContextAndUpdateSlotProperty(
 
   // If we are assigning the same value, the property won't change.
   if (*old_value == *new_value) {
+    return;
+  }
+  // If both values are HeapNumbers with the same double value, the property
+  // won't change either.
+  if (Is<HeapNumber>(*old_value) && Is<HeapNumber>(*new_value) &&
+      Cast<HeapNumber>(*old_value)->value() ==
+          Cast<HeapNumber>(*new_value)->value()) {
     return;
   }
 

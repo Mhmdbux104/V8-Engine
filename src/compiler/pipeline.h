@@ -9,6 +9,7 @@
 
 // Clients of this interface shouldn't depend on lots of compiler internals.
 // Do not include anything from src/compiler here!
+#include "src/codegen/interface-descriptors.h"
 #include "src/common/globals.h"
 #include "src/objects/code.h"
 #include "src/zone/zone-containers.h"
@@ -43,6 +44,7 @@ class TurboshaftCompilationJob;
 
 namespace compiler {
 
+class CodeAssemblerState;
 class CallDescriptor;
 class Graph;
 class InstructionSequence;
@@ -69,6 +71,35 @@ class Pipeline : public AllStatic {
   NewCompilationJob(Isolate* isolate, Handle<JSFunction> function,
                     CodeKind code_kind, bool has_script,
                     BytecodeOffset osr_offset = BytecodeOffset::None());
+
+  using CodeAssemblerGenerator =
+      std::function<void(compiler::CodeAssemblerState*)>;
+  using CodeAssemblerInstaller =
+      std::function<void(Builtin builtin, Handle<Code> code)>;
+
+  static std::unique_ptr<TurbofanCompilationJob>
+  NewCSLinkageCodeStubBuiltinCompilationJob(
+      Isolate* isolate, Builtin builtin, CodeAssemblerGenerator generator,
+      CodeAssemblerInstaller installer,
+      const AssemblerOptions& assembler_options,
+      CallDescriptors::Key interface_descriptor, const char* name,
+      const ProfileDataFromFile* profile_data, int finalize_order);
+
+  static std::unique_ptr<TurbofanCompilationJob>
+  NewJSLinkageCodeStubBuiltinCompilationJob(
+      Isolate* isolate, Builtin builtin, CodeAssemblerGenerator generator,
+      CodeAssemblerInstaller installer,
+      const AssemblerOptions& assembler_options, int argc, const char* name,
+      const ProfileDataFromFile* profile_data, int finalize_order);
+
+  static std::unique_ptr<TurbofanCompilationJob>
+  NewBytecodeHandlerCompilationJob(Isolate* isolate, Builtin builtin,
+                                   CodeAssemblerGenerator generator,
+                                   CodeAssemblerInstaller installer,
+                                   const AssemblerOptions& assembler_options,
+                                   const char* name,
+                                   const ProfileDataFromFile* profile_data,
+                                   int finalize_order);
 
 #if V8_ENABLE_WEBASSEMBLY
   // Run the pipeline for the WebAssembly compilation info.
@@ -110,13 +141,6 @@ class Pipeline : public AllStatic {
       wasm::WrapperCompilationInfo wrapper_info,
       std::unique_ptr<char[]> debug_name, const AssemblerOptions& options);
 #endif
-
-  // Run the pipeline on a machine graph and generate code.
-  static MaybeHandle<Code> GenerateCodeForCodeStub(
-      Isolate* isolate, CallDescriptor* call_descriptor, Graph* graph,
-      JSGraph* jsgraph, SourcePositionTable* source_positions, CodeKind kind,
-      const char* debug_name, Builtin builtin, const AssemblerOptions& options,
-      const ProfileDataFromFile* profile_data);
 
   static MaybeHandle<Code> GenerateCodeForTurboshaftBuiltin(
       turboshaft::PipelineData* turboshaft_data,

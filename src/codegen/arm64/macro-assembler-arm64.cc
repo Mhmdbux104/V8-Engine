@@ -1543,6 +1543,8 @@ void MacroAssembler::GenerateTailCallToReturnedCode(
   JumpCodeObject(x2, kJSEntrypointTag);
 }
 
+#ifndef V8_ENABLE_LEAPTIERING
+
 // Read off the flags in the feedback vector and check if there
 // is optimized code or a tiering state that needs to be processed.
 Condition MacroAssembler::LoadFeedbackVectorFlagsAndCheckIfNeedsProcessing(
@@ -1570,18 +1572,6 @@ void MacroAssembler::OptimizeCodeOrTailCallOptimizedCodeSlot(
     Register flags, Register feedback_vector) {
   ASM_CODE_COMMENT(this);
   DCHECK(!AreAliased(flags, feedback_vector));
-#ifdef V8_ENABLE_LEAPTIERING
-  // In the leaptiering case, we don't load optimized code from the feedback
-  // vector so only need to call CompileOptimized or FunctionLogNextExecution
-  // here. See also LoadFeedbackVectorFlagsAndCheckIfNeedsProcessing above.
-  Label needs_logging;
-  TestAndBranchIfAllClear(
-      flags, FeedbackVector::kFlagsTieringStateIsAnyRequested, &needs_logging);
-  GenerateTailCallToReturnedCode(Runtime::kCompileOptimized);
-
-  bind(&needs_logging);
-  GenerateTailCallToReturnedCode(Runtime::kFunctionLogNextExecution);
-#else
   Label maybe_has_optimized_code, maybe_needs_logging;
   // Check if optimized code is available.
   TestAndBranchIfAllClear(flags,
@@ -1602,8 +1592,9 @@ void MacroAssembler::OptimizeCodeOrTailCallOptimizedCodeSlot(
                   FieldMemOperand(feedback_vector,
                                   FeedbackVector::kMaybeOptimizedCodeOffset));
   TailCallOptimizedCodeSlot(this, optimized_code_entry, x4);
-#endif  // V8_ENABLE_LEAPTIERING
 }
+
+#endif  // !V8_ENABLE_LEAPTIERING
 
 Condition MacroAssembler::CheckSmi(Register object) {
   static_assert(kSmiTag == 0);
@@ -2280,6 +2271,7 @@ void MacroAssembler::JumpHelper(int64_t offset, RelocInfo::Mode rmode,
 // * the 'target' input unmodified if this is a Wasm call, or
 // * the offset of the target from the current PC, in instructions, for any
 //   other type of call.
+// static
 int64_t MacroAssembler::CalculateTargetOffset(Address target,
                                               RelocInfo::Mode rmode,
                                               uint8_t* pc) {
@@ -3751,7 +3743,7 @@ void MacroAssembler::CheckPageFlag(const Register& object, int mask,
   UseScratchRegisterScope temps(this);
   Register scratch = temps.AcquireX();
   And(scratch, object, ~MemoryChunk::GetAlignmentMaskForAssembler());
-  Ldr(scratch, MemOperand(scratch, MemoryChunkLayout::kFlagsOffset));
+  Ldr(scratch, MemOperand(scratch, MemoryChunk::FlagsOffset()));
   if (cc == ne) {
     TestAndBranchIfAnySet(scratch, mask, condition_met);
   } else {

@@ -493,18 +493,22 @@ void WasmCode::Disassemble(const char* name, std::ostream& os,
   }
 
   if (deopt_data_size_ > 0) {
-    // TODO(mliedtke): It'd be more readable to format this as a table.
     WasmDeoptView view(deopt_data());
     const WasmDeoptData data = view.GetDeoptData();
     os << "Deopt exits (entries = " << data.entry_count
        << ", byte size = " << deopt_data_size_ << ")\n";
-    uint32_t deopt_offset = data.deopt_exit_start_offset;
+    constexpr char pc_offset[] = "pc-offset";
+    constexpr char source_offset[] = " source-offset";
+    constexpr char translation_index[] = " translation-index";
+    os << pc_offset << source_offset << translation_index << '\n';
+    uint32_t code_offset = data.deopt_exit_start_offset;
     for (uint32_t i = 0; i < data.entry_count; ++i) {
       WasmDeoptEntry entry = view.GetDeoptEntry(i);
-      os << std::hex << deopt_offset << std::dec
-         << ": function offset = " << entry.bytecode_offset
-         << ", translation = " << entry.translation_index << '\n';
-      deopt_offset += Deoptimizer::kEagerDeoptExitSize;
+      os << std::setw(sizeof pc_offset - 1) << std::hex << code_offset
+         << std::dec << std::setw(sizeof source_offset - 1)
+         << entry.bytecode_offset << std::setw(sizeof translation_index - 1)
+         << entry.translation_index << '\n';
+      code_offset += Deoptimizer::kEagerDeoptExitSize;
     }
     os << '\n';
   }
@@ -1061,18 +1065,13 @@ void NativeModule::LogWasmCodes(Isolate* isolate, Tagged<Script> script) {
 
 WasmCode* NativeModule::AddCodeForTesting(DirectHandle<Code> code) {
   const size_t relocation_size = code->relocation_size();
-  base::OwnedVector<uint8_t> reloc_info;
-  if (relocation_size > 0) {
-    reloc_info = base::OwnedVector<uint8_t>::Of(
-        base::Vector<uint8_t>{code->relocation_start(), relocation_size});
-  }
+  base::OwnedVector<uint8_t> reloc_info =
+      base::OwnedCopyOf(code->relocation_start(), relocation_size);
   DirectHandle<TrustedByteArray> source_pos_table(
       code->source_position_table(), code->instruction_stream()->GetIsolate());
   int source_pos_len = source_pos_table->length();
-  auto source_pos = base::OwnedVector<uint8_t>::NewForOverwrite(source_pos_len);
-  if (source_pos_len > 0) {
-    MemCopy(source_pos.begin(), source_pos_table->begin(), source_pos_len);
-  }
+  base::OwnedVector<uint8_t> source_pos =
+      base::OwnedCopyOf(source_pos_table->begin(), source_pos_len);
 
   static_assert(InstructionStream::kOnHeapBodyIsContiguous);
   base::Vector<const uint8_t> instructions(
@@ -1189,12 +1188,10 @@ void NativeModule::InitializeJumpTableForLazyCompilation(
           BuiltinLookup::JumptableIndexForBuiltin(Builtin::kWasmCompileLazy));
 
   JumpTableAssembler::GenerateLazyCompileTable(
-      GetWasmEngine()->allocator(), lazy_compile_table_->instruction_start(),
-      num_wasm_functions, module_->num_imported_functions,
-      compile_lazy_address);
+      lazy_compile_table_->instruction_start(), num_wasm_functions,
+      module_->num_imported_functions, compile_lazy_address);
 
   JumpTableAssembler::InitializeJumpsToLazyCompileTable(
-      GetWasmEngine()->allocator(),
       code_space_data.jump_table->instruction_start(), num_wasm_functions,
       lazy_compile_table_->instruction_start());
 
@@ -1206,8 +1203,8 @@ void NativeModule::InitializeJumpTableForLazyCompilation(
   for (uint32_t i = 0; i < num_wasm_functions; i++) {
     code_pointer_table->SetEntrypointWithWriteScope(
         code_pointer_handles_[i],
-        lazy_compile_table_->instruction_start() +
-            JumpTableAssembler::LazyCompileSlotIndexToOffset(i),
+        code_space_data.jump_table->instruction_start() +
+            JumpTableAssembler::JumpSlotIndexToOffset(i),
         write_scope);
   }
 }
@@ -1225,10 +1222,14 @@ void NativeModule::UseLazyStubLocked(uint32_t func_index) {
   // Add jump table entry for jump to the lazy compile stub.
   uint32_t slot_index = declared_function_index(module(), func_index);
   DCHECK_NULL(code_table_[slot_index]);
+
+  Address jump_table_target =
+      main_jump_table_->instruction_start() +
+      JumpTableAssembler::JumpSlotIndexToOffset(slot_index);
   Address lazy_compile_target =
       lazy_compile_table_->instruction_start() +
       JumpTableAssembler::LazyCompileSlotIndexToOffset(slot_index);
-  PatchJumpTablesLocked(slot_index, lazy_compile_target);
+  PatchJumpTablesLocked(slot_index, lazy_compile_target, jump_table_target);
 }
 
 std::unique_ptr<WasmCode> NativeModule::AddCode(
@@ -1497,7 +1498,8 @@ WasmCode* NativeModule::PublishCodeLocked(
       prior_code->DecRefOnLiveCode();
     }
 
-    PatchJumpTablesLocked(slot_idx, code->instruction_start());
+    PatchJumpTablesLocked(slot_idx, code->instruction_start(),
+                          code->instruction_start());
   } else {
     // The code tables does not hold a reference to the code, hence decrement
     // the initial ref count of 1. The code was added to the
@@ -1561,7 +1563,8 @@ void NativeModule::ReinstallDebugCode(WasmCode* code) {
   code_table_[slot_idx] = code;
   code->IncRef();
 
-  PatchJumpTablesLocked(slot_idx, code->instruction_start());
+  PatchJumpTablesLocked(slot_idx, code->instruction_start(),
+                        code->instruction_start());
 }
 
 std::pair<base::Vector<uint8_t>, NativeModule::JumpTablesRef>
@@ -1718,11 +1721,12 @@ void NativeModule::UpdateCodeSize(size_t size, ExecutionTier tier,
   if (tier != ExecutionTier::kLiftoff) turbofan_code_size_.fetch_add(size);
 }
 
-void NativeModule::PatchJumpTablesLocked(uint32_t slot_index, Address target) {
+void NativeModule::PatchJumpTablesLocked(uint32_t slot_index, Address target,
+                                         Address code_pointer_table_target) {
   allocation_mutex_.AssertHeld();
 
   GetProcessWideWasmCodePointerTable()->SetEntrypoint(
-      code_pointer_handles_[slot_index], target);
+      code_pointer_handles_[slot_index], code_pointer_table_target);
 
   for (auto& code_space_data : code_space_data_) {
     // TODO(sroettger): need to unlock both jump tables together
@@ -1734,14 +1738,14 @@ void NativeModule::PatchJumpTablesLocked(uint32_t slot_index, Address target) {
             code_space_data.jump_table->instructions_size_,
             code_space_data.far_jump_table->instruction_start(),
             code_space_data.far_jump_table->instructions_size_);
-    PatchJumpTableLocked(code_space_data, slot_index, target,
-                         writable_jump_tables.write_scope());
+    PatchJumpTableLocked(writable_jump_tables, code_space_data, slot_index,
+                         target);
   }
 }
 
-void NativeModule::PatchJumpTableLocked(const CodeSpaceData& code_space_data,
-                                        uint32_t slot_index, Address target,
-                                        RwxMemoryWriteScope& write_scope) {
+void NativeModule::PatchJumpTableLocked(WritableJumpTablePair& jump_table_pair,
+                                        const CodeSpaceData& code_space_data,
+                                        uint32_t slot_index, Address target) {
   allocation_mutex_.AssertHeld();
 
   DCHECK_NOT_NULL(code_space_data.jump_table);
@@ -1763,12 +1767,9 @@ void NativeModule::PatchJumpTableLocked(const CodeSpaceData& code_space_data,
   Address far_jump_table_slot =
       has_far_jump_slot ? far_jump_table_start + far_jump_table_offset
                         : kNullAddress;
-  JumpTableAssembler::PatchJumpTableSlot(GetWasmEngine()->allocator(),
-                                         jump_table_slot, far_jump_table_slot,
-                                         target);
+  JumpTableAssembler::PatchJumpTableSlot(jump_table_pair, jump_table_slot,
+                                         far_jump_table_slot, target);
   DCHECK_LT(slot_index, code_pointer_handles_size_);
-  GetProcessWideWasmCodePointerTable()->SetEntrypointWithRwxWriteScope(
-      code_pointer_handles_[slot_index], target, write_scope);
 }
 
 void NativeModule::AddCodeSpaceLocked(base::AddressRegion region) {
@@ -1824,9 +1825,10 @@ void NativeModule::AddCodeSpaceLocked(base::AddressRegion region) {
     WritableJitAllocation jit_allocation = ThreadIsolation::LookupJitAllocation(
         far_jump_table->instruction_start(), far_jump_table->instructions_size_,
         ThreadIsolation::JitAllocationType::kWasmFarJumpTable);
+
     JumpTableAssembler::GenerateFarJumpTable(
-        GetWasmEngine()->allocator(), far_jump_table->instruction_start(),
-        builtin_addresses, BuiltinLookup::BuiltinCount(), num_function_slots);
+        jit_allocation, far_jump_table->instruction_start(), builtin_addresses,
+        BuiltinLookup::BuiltinCount(), num_function_slots);
   }
 
   if (is_first_code_space) {
@@ -1860,18 +1862,17 @@ void NativeModule::AddCodeSpaceLocked(base::AddressRegion region) {
     for (uint32_t slot_index = 0; slot_index < num_wasm_functions;
          ++slot_index) {
       if (code_table_[slot_index]) {
-        PatchJumpTableLocked(new_code_space_data, slot_index,
-                             code_table_[slot_index]->instruction_start(),
-                             writable_jump_tables.write_scope());
+        PatchJumpTableLocked(writable_jump_tables, new_code_space_data,
+                             slot_index,
+                             code_table_[slot_index]->instruction_start());
       } else if (lazy_compile_table_) {
         // Use the main jump table as the target so that we don't have to add a
         // landing pad instruction to the lazy compile table entries.
         Address main_jump_table_target =
             main_jump_table_->instruction_start() +
             JumpTableAssembler::JumpSlotIndexToOffset(slot_index);
-        PatchJumpTableLocked(new_code_space_data, slot_index,
-                             main_jump_table_target,
-                             writable_jump_tables.write_scope());
+        PatchJumpTableLocked(writable_jump_tables, new_code_space_data,
+                             slot_index, main_jump_table_target);
       }
     }
   }
@@ -2435,15 +2436,12 @@ std::shared_ptr<NativeModule> WasmCodeManager::NewNativeModule(
   if (total_committed_code_space_.load() >
       critical_committed_code_space_.load()) {
     // Flush Liftoff code and record the flushed code size.
-    if (v8_flags.flush_liftoff_code) {
-      auto [code_size, metadata_size] =
-          wasm::GetWasmEngine()->FlushLiftoffCode();
-      isolate->counters()->wasm_flushed_liftoff_code_size_bytes()->AddSample(
-          static_cast<int>(code_size));
-      isolate->counters()
-          ->wasm_flushed_liftoff_metadata_size_bytes()
-          ->AddSample(static_cast<int>(metadata_size));
-    }
+    auto [code_size, metadata_size] = wasm::GetWasmEngine()->FlushLiftoffCode();
+    isolate->counters()->wasm_flushed_liftoff_code_size_bytes()->AddSample(
+        static_cast<int>(code_size));
+    isolate->counters()->wasm_flushed_liftoff_metadata_size_bytes()->AddSample(
+        static_cast<int>(metadata_size));
+
     (reinterpret_cast<v8::Isolate*>(isolate))
         ->MemoryPressureNotification(MemoryPressureLevel::kCritical);
     size_t committed = total_committed_code_space_.load();

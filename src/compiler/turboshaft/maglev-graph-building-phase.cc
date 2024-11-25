@@ -2201,6 +2201,14 @@ class GraphBuildingNodeProcessor {
                          node->eager_deopt_info()->feedback_to_update());
     return maglev::ProcessResult::kContinue;
   }
+  maglev::ProcessResult Process(maglev::CheckUint32IsSmi* node,
+                                const maglev::ProcessingState& state) {
+    GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
+    __ DeoptimizeIfNot(__ Uint32LessThan(Map(node->input()), Smi::kMaxValue),
+                       frame_state, DeoptimizeReason::kNotASmi,
+                       node->eager_deopt_info()->feedback_to_update());
+    return maglev::ProcessResult::kContinue;
+  }
   maglev::ProcessResult Process(maglev::CheckHoleyFloat64IsSmi* node,
                                 const maglev::ProcessingState& state) {
     GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
@@ -2246,7 +2254,7 @@ class GraphBuildingNodeProcessor {
     return maglev::ProcessResult::kContinue;
   }
   void CheckMaps(V<Object> receiver_input, V<FrameState> frame_state,
-                 const FeedbackSource& feedback,
+                 OptionalV<Map> map, const FeedbackSource& feedback,
                  const compiler::ZoneRefSet<Map>& maps, bool check_heap_object,
                  bool try_migrate) {
     Label<> done(this);
@@ -2271,7 +2279,7 @@ class GraphBuildingNodeProcessor {
       }
     }
 
-    __ CheckMaps(V<HeapObject>::Cast(receiver_input), frame_state, maps,
+    __ CheckMaps(V<HeapObject>::Cast(receiver_input), frame_state, map, maps,
                  has_migration_targets ? CheckMapsFlag::kTryMigrateInstance
                                        : CheckMapsFlag::kNone,
                  feedback);
@@ -2284,17 +2292,26 @@ class GraphBuildingNodeProcessor {
   maglev::ProcessResult Process(maglev::CheckMaps* node,
                                 const maglev::ProcessingState& state) {
     GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
-    CheckMaps(Map(node->receiver_input()), frame_state,
+    CheckMaps(Map(node->receiver_input()), frame_state, {},
               node->eager_deopt_info()->feedback_to_update(),
               node->maps().Clone(graph_zone()),
               node->check_type() == maglev::CheckType::kCheckHeapObject,
               /* try_migrate */ false);
     return maglev::ProcessResult::kContinue;
   }
+  maglev::ProcessResult Process(maglev::CheckMapsWithAlreadyLoadedMap* node,
+                                const maglev::ProcessingState& state) {
+    GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
+    CheckMaps(Map(node->object_input()), frame_state, Map(node->map_input()),
+              node->eager_deopt_info()->feedback_to_update(),
+              node->maps().Clone(graph_zone()), /*check_heap_object*/ false,
+              /* try_migrate */ false);
+    return maglev::ProcessResult::kContinue;
+  }
   maglev::ProcessResult Process(maglev::CheckMapsWithMigration* node,
                                 const maglev::ProcessingState& state) {
     GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
-    CheckMaps(Map(node->receiver_input()), frame_state,
+    CheckMaps(Map(node->receiver_input()), frame_state, {},
               node->eager_deopt_info()->feedback_to_update(),
               node->maps().Clone(graph_zone()),
               node->check_type() == maglev::CheckType::kCheckHeapObject,
@@ -2491,26 +2508,17 @@ class GraphBuildingNodeProcessor {
   maglev::ProcessResult Process(maglev::TransitionElementsKindOrCheckMap* node,
                                 const maglev::ProcessingState& state) {
     GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
-    bool check_heap_object;
-    switch (node->check_type()) {
-      case maglev::CheckType::kCheckHeapObject:
-        check_heap_object = true;
-        break;
-      case maglev::CheckType::kOmitHeapObjectCheck:
-        check_heap_object = false;
-        break;
-    }
     __ TransitionElementsKindOrCheckMap(
-        Map(node->object_input()), frame_state, check_heap_object,
+        Map(node->object_input()), Map(node->map_input()), frame_state,
         node->transition_sources(), node->transition_target(),
         node->eager_deopt_info()->feedback_to_update());
     return maglev::ProcessResult::kContinue;
   }
   maglev::ProcessResult Process(maglev::TransitionElementsKind* node,
                                 const maglev::ProcessingState& state) {
-    __ TransitionMultipleElementsKind(Map(node->object_input()),
-                                      node->transition_sources(),
-                                      node->transition_target());
+    SetMap(node, __ TransitionMultipleElementsKind(
+                     Map(node->object_input()), Map(node->map_input()),
+                     node->transition_sources(), node->transition_target()));
     return maglev::ProcessResult::kContinue;
   }
 
@@ -2848,14 +2856,14 @@ class GraphBuildingNodeProcessor {
       const maglev::ProcessingState& state) {
     Label<> done(this);
     V<Context> context = V<i::Context>::Cast(Map(node->context_input()));
-    V<Object> old_value = Map(node->old_value_input());
     V<Object> new_value = Map(node->new_value_input());
+    V<Object> old_value = __ LoadTaggedField(context, node->offset());
     IF_NOT (__ TaggedEqual(old_value, new_value)) {
       V<Object> side_data =
           __ LoadScriptContextSideData(context, node->index());
       IF_NOT (UNLIKELY(__ TaggedEqual(
                   side_data,
-                  __ SmiConstant(ContextSidePropertyCell::kOther)))) {
+                  __ SmiConstant(ContextSidePropertyCell::Other())))) {
         GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
         __ StoreScriptContextSlowPath(
             context, old_value, new_value, side_data, frame_state,
@@ -3923,7 +3931,12 @@ class GraphBuildingNodeProcessor {
     return maglev::ProcessResult::kContinue;
   }
 
-  maglev::ProcessResult Process(maglev::CheckedNumberOrOddballToFloat64* node,
+  template <typename NumberToFloat64Op>
+    requires(std::is_same_v<NumberToFloat64Op,
+                            maglev::CheckedNumberOrOddballToFloat64> ||
+             std::is_same_v<NumberToFloat64Op,
+                            maglev::CheckedNumberOrOddballToHoleyFloat64>)
+  maglev::ProcessResult Process(NumberToFloat64Op* node,
                                 const maglev::ProcessingState& state) {
     GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
     ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind kind;
@@ -4418,10 +4431,6 @@ class GraphBuildingNodeProcessor {
 
   // Nodes unused by maglev but still existing.
   maglev::ProcessResult Process(maglev::ExternalConstant*,
-                                const maglev::ProcessingState&) {
-    UNREACHABLE();
-  }
-  maglev::ProcessResult Process(maglev::CheckUint32IsSmi*,
                                 const maglev::ProcessingState&) {
     UNREACHABLE();
   }
@@ -4984,9 +4993,11 @@ class GraphBuildingNodeProcessor {
     int local_count = 0;
     Handle<SharedFunctionInfo> shared_info =
         maglev_frame.unit().shared_function_info().object();
+    Handle<BytecodeArray> bytecode_array =
+        maglev_frame.unit().bytecode().object();
     FrameStateFunctionInfo* info = graph_zone()->New<FrameStateFunctionInfo>(
         type, parameter_count, max_arguments, local_count, shared_info,
-        kNullMaybeHandle);
+        bytecode_array);
 
     return graph_zone()->New<FrameStateInfo>(maglev_frame.bytecode_position(),
                                              OutputFrameStateCombine::Ignore(),
@@ -4998,12 +5009,14 @@ class GraphBuildingNodeProcessor {
     FrameStateType type = FrameStateType::kConstructInvokeStub;
     Handle<SharedFunctionInfo> shared_info =
         maglev_frame.unit().shared_function_info().object();
+    Handle<BytecodeArray> bytecode_array =
+        maglev_frame.unit().bytecode().object();
     constexpr uint16_t kParameterCount = 1;  // Only 1 parameter: the receiver.
     constexpr uint16_t kMaxArguments = 0;
     constexpr int kLocalCount = 0;
     FrameStateFunctionInfo* info = graph_zone()->New<FrameStateFunctionInfo>(
         type, kParameterCount, kMaxArguments, kLocalCount, shared_info,
-        kNullMaybeHandle);
+        bytecode_array);
 
     return graph_zone()->New<FrameStateInfo>(
         BytecodeOffset::None(), OutputFrameStateCombine::Ignore(), info);
@@ -5767,7 +5780,8 @@ void RunMaglevOptimizations(PipelineData* data,
 }
 
 std::optional<BailoutReason> MaglevGraphBuildingPhase::Run(PipelineData* data,
-                                                           Zone* temp_zone) {
+                                                           Zone* temp_zone,
+                                                           Linkage* linkage) {
   JSHeapBroker* broker = data->broker();
   UnparkedScopeIfNeeded unparked_scope(broker);
 
@@ -5776,6 +5790,13 @@ std::optional<BailoutReason> MaglevGraphBuildingPhase::Run(PipelineData* data,
           data->isolate(), broker, data->info()->closure(),
           data->info()->osr_offset(),
           data->info()->function_context_specializing());
+
+  // We need to be certain that the parameter count reported by our output
+  // Code object matches what the code we compile expects. Otherwise, this
+  // may lead to effectively signature mismatches during function calls. This
+  // CHECK is a defense-in-depth measure to ensure this doesn't happen.
+  SBXCHECK_EQ(compilation_info->toplevel_compilation_unit()->parameter_count(),
+              linkage->GetIncomingDescriptor()->ParameterSlotCount());
 
   if (V8_UNLIKELY(data->info()->trace_turbo_graph())) {
     PrintBytecode(*data, compilation_info.get());

@@ -324,18 +324,19 @@ RUNTIME_FUNCTION(Runtime_DisposeDisposableStack) {
 
 RUNTIME_FUNCTION(Runtime_HandleExceptionsInDisposeDisposableStack) {
   HandleScope scope(isolate);
-  DCHECK_EQ(2, args.length());
+  DCHECK_EQ(3, args.length());
 
   DirectHandle<JSDisposableStackBase> disposable_stack =
       args.at<JSDisposableStackBase>(0);
   Handle<Object> exception = args.at<Object>(1);
+  Handle<Object> message = args.at<Object>(2);
 
   if (!isolate->is_catchable_by_javascript(*exception)) {
     return isolate->Throw(*exception);
   }
 
   JSDisposableStackBase::HandleErrorInDisposal(isolate, disposable_stack,
-                                               exception);
+                                               exception, message);
   return *disposable_stack;
 }
 

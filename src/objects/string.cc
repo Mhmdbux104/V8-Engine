@@ -33,74 +33,6 @@
 namespace v8 {
 namespace internal {
 
-Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
-                                   AllocationType allocation) {
-  DCHECK_NE(cons->second()->length(), 0);
-  DCHECK(!HeapLayout::InAnySharedSpace(*cons));
-
-  // TurboFan can create cons strings with empty first parts.
-  while (cons->first()->length() == 0) {
-    // We do not want to call this function recursively. Therefore we call
-    // String::Flatten only in those cases where String::SlowFlatten is not
-    // called again.
-    if (IsConsString(cons->second()) && !cons->second()->IsFlat()) {
-      cons = handle(Cast<ConsString>(cons->second()), isolate);
-    } else {
-      return String::Flatten(isolate, handle(cons->second(), isolate),
-                             allocation);
-    }
-  }
-
-  DCHECK(AllowGarbageCollection::IsAllowed());
-  uint32_t length = cons->length();
-  if (allocation != AllocationType::kSharedOld) {
-    allocation = HeapLayout::InYoungGeneration(*cons) ? allocation
-                                                      : AllocationType::kOld;
-  }
-  Handle<SeqString> result;
-  if (cons->IsOneByteRepresentation()) {
-    Handle<SeqOneByteString> flat =
-        isolate->factory()
-            ->NewRawOneByteString(length, allocation)
-            .ToHandleChecked();
-    // When the ConsString had a forwarding index, it is possible that it was
-    // transitioned to a ThinString (and eventually shortcutted to
-    // InternalizedString) during GC.
-    if (V8_UNLIKELY(v8_flags.always_use_string_forwarding_table &&
-                    !IsConsString(*cons))) {
-      DCHECK(IsInternalizedString(*cons) || IsThinString(*cons));
-      return String::Flatten(isolate, cons, allocation);
-    }
-    DisallowGarbageCollection no_gc;
-    WriteToFlat(*cons, flat->GetChars(no_gc), 0, length);
-    result = flat;
-  } else {
-    Handle<SeqTwoByteString> flat =
-        isolate->factory()
-            ->NewRawTwoByteString(length, allocation)
-            .ToHandleChecked();
-    // When the ConsString had a forwarding index, it is possible that it was
-    // transitioned to a ThinString (and eventually shortcutted to
-    // InternalizedString) during GC.
-    if (V8_UNLIKELY(v8_flags.always_use_string_forwarding_table &&
-                    !IsConsString(*cons))) {
-      DCHECK(IsInternalizedString(*cons) || IsThinString(*cons));
-      return String::Flatten(isolate, cons, allocation);
-    }
-    DisallowGarbageCollection no_gc;
-    WriteToFlat(*cons, flat->GetChars(no_gc), 0, length);
-    result = flat;
-  }
-  {
-    DisallowGarbageCollection no_gc;
-    Tagged<ConsString> raw_cons = *cons;
-    raw_cons->set_first(*result);
-    raw_cons->set_second(ReadOnlyRoots(isolate).empty_string());
-  }
-  DCHECK(result->IsFlat());
-  return result;
-}
-
 Handle<String> String::SlowShare(Isolate* isolate, Handle<String> source) {
   DCHECK(v8_flags.shared_string_table);
   Handle<String> flat = Flatten(isolate, source, AllocationType::kSharedOld);
@@ -756,7 +688,7 @@ String::FlatContent String::SlowGetFlatContent(
 }
 
 std::unique_ptr<char[]> String::ToCString(uint32_t offset, uint32_t length,
-                                          uint32_t* length_return) {
+                                          size_t* length_return) {
   DCHECK_LE(length, this->length());
   DCHECK_LE(offset, this->length() - length);
 
@@ -771,10 +703,8 @@ std::unique_ptr<char[]> String::ToCString(uint32_t offset, uint32_t length,
     utf8_bytes += unibrow::Utf8::Length(character, last);
     last = character;
   }
-
-  // TODO(saelo): migrate this API to use size_t for length_return.
   if (length_return) {
-    *length_return = base::checked_cast<uint32_t>(utf8_bytes);
+    *length_return = utf8_bytes;
   }
 
   // Second, allocate the output buffer.
@@ -812,7 +742,7 @@ std::unique_ptr<char[]> String::ToCString(uint32_t offset, uint32_t length,
   return std::unique_ptr<char[]>(result);
 }
 
-std::unique_ptr<char[]> String::ToCString(uint32_t* length_return) {
+std::unique_ptr<char[]> String::ToCString(size_t* length_return) {
   return ToCString(0, length(), length_return);
 }
 
@@ -940,6 +870,87 @@ void String::WriteToFlat(Tagged<String> source, sinkchar* sink, uint32_t start,
     UNREACHABLE();
   }
   UNREACHABLE();
+}
+
+namespace {
+
+template <typename Char>
+size_t WriteUtf8Impl(base::Vector<const Char> string, char* buffer,
+                     size_t capacity, bool write_null,
+                     bool replace_invalid_utf8) {
+  constexpr bool kSourceIsOneByte = sizeof(Char) == 1;
+
+  if constexpr (kSourceIsOneByte) {
+    // Only 16-bit characters can contain invalid unicode.
+    replace_invalid_utf8 = false;
+  }
+
+  size_t write_index = 0;
+  const Char* characters = string.begin();
+  size_t content_capacity = capacity - write_null;
+  uint16_t last = unibrow::Utf16::kNoPreviousCharacter;
+  for (size_t read_index = 0; read_index < string.size(); read_index++) {
+    Char character = characters[read_index];
+
+    size_t required_capacity;
+    if constexpr (kSourceIsOneByte) {
+      required_capacity = unibrow::Utf8::LengthOneByte(character);
+    } else {
+      required_capacity = unibrow::Utf8::Length(character, last);
+    }
+    size_t remaining_capacity = content_capacity - write_index;
+    if (remaining_capacity < required_capacity) {
+      // Not enough space left, so stop here.
+      if (replace_invalid_utf8 && unibrow::Utf16::IsLeadSurrogate(last)) {
+        DCHECK_GE(write_index, unibrow::Utf8::kSizeOfUnmatchedSurrogate);
+        // We're in the middle of a surrogate pair. Delete the first part again.
+        write_index -= unibrow::Utf8::kSizeOfUnmatchedSurrogate;
+      }
+      break;
+    }
+
+    if constexpr (kSourceIsOneByte) {
+      write_index +=
+          unibrow::Utf8::EncodeOneByte(buffer + write_index, character);
+    } else {
+      write_index += unibrow::Utf8::Encode(buffer + write_index, character,
+                                           last, replace_invalid_utf8);
+    }
+
+    last = character;
+  }
+  DCHECK_LE(write_index, capacity);
+
+  if (write_null) {
+    DCHECK_LT(write_index, capacity);
+    buffer[write_index++] = '\0';
+  }
+
+  return write_index;
+}
+
+}  // namespace
+
+// static
+size_t String::WriteUtf8(Isolate* isolate, Handle<String> string, char* buffer,
+                         size_t capacity, Utf8EncodingFlags flags) {
+  DCHECK_IMPLIES(flags & Utf8EncodingFlag::kNullTerminate, capacity > 0);
+  DCHECK_IMPLIES(capacity > 0, buffer != nullptr);
+
+  string = Flatten(isolate, string);
+
+  DisallowGarbageCollection no_gc;
+  FlatContent content = string->GetFlatContent(no_gc);
+  DCHECK(content.IsFlat());
+  if (content.IsOneByte()) {
+    return WriteUtf8Impl<uint8_t>(content.ToOneByteVector(), buffer, capacity,
+                                  flags & Utf8EncodingFlag::kNullTerminate,
+                                  flags & Utf8EncodingFlag::kReplaceInvalid);
+  } else {
+    return WriteUtf8Impl<uint16_t>(content.ToUC16Vector(), buffer, capacity,
+                                   flags & Utf8EncodingFlag::kNullTerminate,
+                                   flags & Utf8EncodingFlag::kReplaceInvalid);
+  }
 }
 
 template <typename SourceChar>

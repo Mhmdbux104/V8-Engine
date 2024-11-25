@@ -235,18 +235,9 @@ V8_OBJECT class String : public Name {
   inline void set_length(uint32_t hash);
   inline void set_length(uint32_t hash, ReleaseStoreTag);
 
-  // Returns whether this string has only one-byte chars, i.e. all of them can
-  // be one-byte encoded.  This might be the case even if the string is
-  // two-byte.  Such strings may appear when the embedder prefers
-  // two-byte external representations even for one-byte data.
+  // Returns whether this string is stored with one-byte chars.
   inline bool IsOneByteRepresentation() const;
   inline bool IsTwoByteRepresentation() const;
-
-  // Cons and slices have an encoding flag that may not represent the actual
-  // encoding of the underlying string.  This is taken into account here.
-  // This function is static because that helps it get inlined.
-  // Requires: string.IsFlat()
-  static inline bool IsOneByteRepresentationUnderneath(Tagged<String> string);
 
   // Get and set individual two byte chars in the string.
   inline void Set(uint32_t index, uint16_t value);
@@ -268,14 +259,18 @@ V8_OBJECT class String : public Name {
   static Handle<Number> ToNumber(Isolate* isolate, Handle<String> subject);
 
   // Flattens the string.  Checks first inline to see if it is
-  // necessary.  Does nothing if the string is not a cons string.
-  // Flattening allocates a sequential string with the same data as
-  // the given string and mutates the cons string to a degenerate
-  // form, where the first component is the new sequential string and
-  // the second component is the empty string.  If allocation fails,
-  // this function returns a failure.  If flattening succeeds, this
-  // function returns the sequential string that is now the first
-  // component of the cons string.
+  // necessary. The given `string` is in-place flattened, i.e. both
+  //
+  //   `t = String::Flatten(s); s->IsFlat()` and
+  //   `t = String::Flatten(s); t->IsFlat()`
+  //
+  // hold. `t` may be an unwrapped but semantically equivalent component of `s`.
+  //
+  // Non-flat ConsStrings are physically flattened by allocating a sequential
+  // string with the same data as the given string. The input `string` is
+  // mutated to a degenerate form, where the first component is the new
+  // sequential string and the second component is the empty string.  This form
+  // is considered flat, i.e. the string is in-place flattened.
   //
   // Degenerate cons strings are handled specially by the garbage
   // collector (see IsShortcutCandidate).
@@ -414,10 +409,10 @@ V8_OBJECT class String : public Name {
   // should be nearly flat, otherwise the performance of this method may be
   // very slow (quadratic in the length).
   std::unique_ptr<char[]> ToCString(uint32_t offset, uint32_t length,
-                                    uint32_t* length_output = nullptr);
+                                    size_t* length_output = nullptr);
 
   V8_EXPORT_PRIVATE std::unique_ptr<char[]> ToCString(
-      uint32_t* length_output = nullptr);
+      size_t* length_output = nullptr);
 
   // Externalization.
   template <typename T>
@@ -509,6 +504,31 @@ V8_OBJECT class String : public Name {
   template <typename sinkchar>
   static void WriteToFlat(Tagged<String> source, sinkchar* sink, uint32_t from,
                           uint32_t to, const SharedStringAccessGuardIfNeeded&);
+
+  // Computes the number of bytes required for the Utf8 encoding of the string.
+  //
+  // Note: if the given string is not already flat, it will be flattened by
+  // this operation to improve the performance of utf8 encoding.
+  static inline size_t Utf8Length(Isolate* isolate, Handle<String> string);
+
+  // Encodes the given string as Utf8 into the provided buffer.
+  //
+  // This operation will write at most {capacity} bytes into the output buffer
+  // but may write fewer bytes. The number of bytes written is returned. If the
+  // result should be null terminated, a null terminator will always be
+  // written, even if not the entire string could be encoded. As such, when
+  // null termination is requested, the capacity must be larger than zero.
+  //
+  // Note: if the given string is not already flat, it will be flattened by
+  // this operation to improve the performance of utf8 encoding.
+  enum class Utf8EncodingFlag {
+    kNoFlags = 0,
+    kNullTerminate = 1u << 0,
+    kReplaceInvalid = 1u << 1,
+  };
+  using Utf8EncodingFlags = base::Flags<Utf8EncodingFlag>;
+  static size_t WriteUtf8(Isolate* isolate, Handle<String> string, char* buffer,
+                          size_t capacity, Utf8EncodingFlags flags);
 
   // Returns true if this string has no unpaired surrogates and false otherwise.
   static inline bool IsWellFormedUnicode(Isolate* isolate,
@@ -634,7 +654,7 @@ V8_OBJECT class String : public Name {
       Tagged<ConsString> string, base::Vector<const Char> str,
       const SharedStringAccessGuardIfNeeded& access_guard);
 
-  V8_EXPORT_PRIVATE static Handle<String> SlowFlatten(
+  V8_EXPORT_PRIVATE inline static Handle<String> SlowFlatten(
       Isolate* isolate, Handle<ConsString> cons, AllocationType allocation);
 
   V8_EXPORT_PRIVATE V8_INLINE static std::optional<FlatContent>

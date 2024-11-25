@@ -1339,9 +1339,13 @@ class TransitiveTypeFeedbackProcessor {
   std::set<int> queue_;
 };
 
+bool IsCrossInstanceCall(Tagged<Object> obj, Isolate* const isolate) {
+  return obj == ReadOnlyRoots{isolate}.wasm_cross_instance_call_symbol();
+}
+
 class FeedbackMaker {
  public:
-  FeedbackMaker(IsolateForSandbox isolate,
+  FeedbackMaker(Isolate* const isolate,
                 Tagged<WasmTrustedInstanceData> trusted_instance_data,
                 int func_index, int num_calls)
       : isolate_(isolate),
@@ -1355,7 +1359,7 @@ class FeedbackMaker {
   void AddCallRefCandidate(Tagged<WasmFuncRef> funcref, int count) {
     Tagged<WasmInternalFunction> internal_function =
         Cast<WasmFuncRef>(funcref)->internal(isolate_);
-    // Only consider wasm function declared in this instance.
+    // Discard cross-instance calls, as we can only inline same-instance code.
     if (internal_function->implicit_arg() != instance_data_) {
       has_non_inlineable_targets_ = true;
       return;
@@ -1368,7 +1372,15 @@ class FeedbackMaker {
     AddCall(internal_function->function_index(), count);
   }
 
-  void AddCallIndirectCandidate(Tagged<Smi> target_truncated_smi, int count) {
+  void AddCallIndirectCandidate(Tagged<Object> target_truncated_obj,
+                                int count) {
+    // Discard cross-instance calls, as we can only inline same-instance code.
+    if (IsCrossInstanceCall(target_truncated_obj, isolate_)) {
+      has_non_inlineable_targets_ = true;
+      return;
+    }
+    Tagged<Smi> target_truncated_smi = Cast<Smi>(target_truncated_obj);
+
     // We need to map a truncated call target back to a function index.
     // Generally there may be multiple jump tables if code spaces are far apart
     // (to ensure that direct calls can always use a near call to the closest
@@ -1471,7 +1483,7 @@ class FeedbackMaker {
   std::vector<CallSiteFeedback>&& GetResult() && { return std::move(result_); }
 
  private:
-  const IsolateForSandbox isolate_;
+  Isolate* const isolate_;
   const Tagged<WasmTrustedInstanceData> instance_data_;
   std::vector<CallSiteFeedback> result_;
   const int num_imported_functions_;
@@ -1494,23 +1506,25 @@ void TransitiveTypeFeedbackProcessor::ProcessFunction(int func_index) {
 
   // For each entry in {call_targets}, there are two {Object} slots in the
   // {feedback} vector:
-  // +-------------------------+-----------------------+-------------------+
-  // |        Call Type        |   Feedback: Entry 1   |      Entry 2      |
-  // +-------------------------+-----------------------+-------------------+
-  // | direct                  | Smi(count)            | Smi(0), unused    |
-  // +-------------------------+-----------------------+-------------------+
-  // | ref, uninitialized      | Smi(0)                | Smi(0)            |
-  // | ref, monomorphic        | WasmFuncRef(target)   | Smi(count>0)      |
-  // | ref, polymorphic        | FixedArray            | Undefined         |
-  // | ref, megamorphic        | MegamorphicSymbol     | Undefined         |
-  // +-------------------------+-----------------------+-------------------+
-  // | indirect, uninitialized | Smi(0)                | Smi(0)            |
-  // | indirect, monomorphic   | Smi(truncated_target) | Smi(count>0)      |
-  // | indirect, polymorphic   | FixedArray            | Undefined         |
-  // | indirect, megamorphic   | MegamorphicSymbol     | Undefined         |
-  // +-------------------------+-----------------------+-------------------+
+  // +--------------------------+-----------------------------+----------------+
+  // |        Call Type         |      Feedback: Entry 1      |    Entry 2     |
+  // +-------------------------+------------------------------+----------------+
+  // | direct                   | Smi(count)                  | Smi(0), unused |
+  // +--------------------------+-----------------------------+----------------+
+  // | ref, uninitialized       | Smi(0)                      | Smi(0)         |
+  // | ref, monomorphic         | WasmFuncRef(target)         | Smi(count>0)   |
+  // | ref, polymorphic         | FixedArray                  | Undefined      |
+  // | ref, megamorphic         | MegamorphicSymbol           | Undefined      |
+  // +--------------------------+-----------------------------+----------------+
+  // | indirect, uninitialized  | Smi(0)                      | Smi(0)         |
+  // | indirect, monomorphic    | Smi(truncated_target)       | Smi(count>0)   |
+  // | indirect, wrong instance | WasmCrossInstanceCallSymbol | Smi(count>0)   |
+  // | indirect, polymorphic    | FixedArray                  | Undefined      |
+  // | indirect, megamorphic    | MegamorphicSymbol           | Undefined      |
+  // +--------------------------+-----------------------------+----------------+
   // The FixedArray entries for the polymorphic cases look like the monomorphic
-  // entries in the feedback vector itself.
+  // entries in the feedback vector itself, i.e., they can a (truncated) target,
+  // or the wrong instance sentinel (for cross-instance call_indirect).
   // See {UpdateCallRefOrIndirectIC} in {wasm.tq} for how this is written.
   // Since this is combining untrusted data ({feedback} vector on the JS heap)
   // with trusted data ({call_targets}), make sure to avoid an OOB access.
@@ -1543,11 +1557,11 @@ void TransitiveTypeFeedbackProcessor::ProcessFunction(int func_index) {
       DCHECK_EQ(sentinel_or_target, FunctionTypeFeedback::kCallRef);
       int count = Smi::ToInt(second_slot);
       fm.AddCallRefCandidate(Cast<WasmFuncRef>(first_slot), count);
-    } else if (IsSmi(first_slot)) {
+    } else if (IsSmi(first_slot) || IsCrossInstanceCall(first_slot, isolate_)) {
       // Monomorphic call_indirect.
       DCHECK_EQ(sentinel_or_target, FunctionTypeFeedback::kCallIndirect);
       int count = Smi::ToInt(second_slot);
-      fm.AddCallIndirectCandidate(Cast<Smi>(first_slot), count);
+      fm.AddCallIndirectCandidate(first_slot, count);
     } else if (IsFixedArray(first_slot)) {
       // Polymorphic call_ref or call_indirect.
       Tagged<FixedArray> polymorphic = Cast<FixedArray>(first_slot);
@@ -1563,7 +1577,7 @@ void TransitiveTypeFeedbackProcessor::ProcessFunction(int func_index) {
       } else {
         DCHECK_EQ(sentinel_or_target, FunctionTypeFeedback::kCallIndirect);
         for (int j = 0; j < checked_polymorphic_length; j += 2) {
-          Tagged<Smi> target = Cast<Smi>(polymorphic->get(j));
+          Tagged<Object> target = polymorphic->get(j);
           int count = Smi::ToInt(polymorphic->get(j + 1));
           fm.AddCallIndirectCandidate(target, count);
         }
@@ -2337,18 +2351,11 @@ std::shared_ptr<NativeModule> GetOrCompileNewNativeModule(
     Isolate* isolate, WasmEnabledFeatures enabled_features,
     WasmDetectedFeatures detected_features, CompileTimeImports compile_imports,
     ErrorThrower* thrower, std::shared_ptr<const WasmModule> module,
-    ModuleWireBytes wire_bytes, int compilation_id,
+    base::OwnedVector<const uint8_t> wire_bytes, int compilation_id,
     v8::metrics::Recorder::ContextId context_id, ProfileInformation* pgo_info) {
-  base::OwnedVector<uint8_t> wire_bytes_copy =
-      base::OwnedVector<uint8_t>::Of(wire_bytes.module_bytes());
-  // Prefer {wire_bytes_copy} to {wire_bytes.module_bytes()} for the temporary
-  // cache key. When we eventually install the module in the cache, the wire
-  // bytes of the temporary key and the new key have the same base pointer and
-  // we can skip the full bytes comparison.
   std::shared_ptr<NativeModule> native_module =
-      GetWasmEngine()->MaybeGetNativeModule(module->origin,
-                                            wire_bytes_copy.as_vector(),
-                                            compile_imports, isolate);
+      GetWasmEngine()->MaybeGetNativeModule(
+          module->origin, wire_bytes.as_vector(), compile_imports, isolate);
   if (native_module) return native_module;
 
   // Otherwise compile a new NativeModule.
@@ -2367,7 +2374,7 @@ std::shared_ptr<NativeModule> GetOrCompileNewNativeModule(
   native_module = GetWasmEngine()->NewNativeModule(
       isolate, enabled_features, detected_features, std::move(compile_imports),
       module, code_size_estimate);
-  native_module->SetWireBytes(std::move(wire_bytes_copy));
+  native_module->SetWireBytes(std::move(wire_bytes));
   native_module->compilation_state()->set_compilation_id(compilation_id);
 
   if (!v8_flags.wasm_jitless) {
@@ -2393,11 +2400,12 @@ std::shared_ptr<NativeModule> CompileToNativeModule(
     Isolate* isolate, WasmEnabledFeatures enabled_features,
     WasmDetectedFeatures detected_features, CompileTimeImports compile_imports,
     ErrorThrower* thrower, std::shared_ptr<const WasmModule> module,
-    ModuleWireBytes wire_bytes, int compilation_id,
+    base::OwnedVector<const uint8_t> wire_bytes, int compilation_id,
     v8::metrics::Recorder::ContextId context_id, ProfileInformation* pgo_info) {
   std::shared_ptr<NativeModule> native_module = GetOrCompileNewNativeModule(
       isolate, enabled_features, detected_features, std::move(compile_imports),
-      thrower, module, wire_bytes, compilation_id, context_id, pgo_info);
+      thrower, module, std::move(wire_bytes), compilation_id, context_id,
+      pgo_info);
   if (!native_module) return {};
 
   // Ensure that the code objects are logged before returning.

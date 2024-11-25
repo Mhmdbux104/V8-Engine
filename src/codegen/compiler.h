@@ -140,6 +140,10 @@ class V8_EXPORT_PRIVATE Compiler : public AllStatic {
   static void FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
                                            Isolate* isolate);
 
+  // Dispose a Maglev compile job.
+  static void DisposeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
+                                          Isolate* isolate);
+
   // Give the compiler a chance to perform low-latency initialization tasks of
   // the given {function} on its instantiation. Note that only the runtime will
   // offer this chance, optimized closure instantiation will not call this.
@@ -479,6 +483,10 @@ class TurbofanCompilationJob : public OptimizedCompilationJob {
   void RecordCompilationStats(ConcurrencyMode mode, Isolate* isolate) const;
   void RecordFunctionCompilation(LogEventListener::CodeTag code_type,
                                  Isolate* isolate) const;
+
+  // Only used for concurrent builtin generation, which needs to be
+  // deterministic and reproducible.
+  virtual int FinalizeOrder() const { UNREACHABLE(); }
 
   // Intended for use as a globally unique id in trace events.
   uint64_t trace_id() const;

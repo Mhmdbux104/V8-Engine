@@ -117,10 +117,8 @@ namespace internal {
   F(LogOrTraceOptimizedOSREntry, 0, 1)            \
   F(CompileLazy, 1, 1)                            \
   F(CompileBaseline, 1, 1)                        \
-  F(CompileOptimized, 1, 1)                       \
   F(InstallBaselineCode, 1, 1)                    \
   F(InstallSFICode, 1, 1)                         \
-  F(FunctionLogNextExecution, 1, 1)               \
   F(InstantiateAsmJs, 4, 1)                       \
   F(NotifyDeoptimized, 0, 1)                      \
   F(ObserveNode, 1, 1)                            \
@@ -129,12 +127,28 @@ namespace internal {
   F(CheckTurboshaftTypeOf, 2, 1)
 
 #ifdef V8_ENABLE_LEAPTIERING
-#define FOR_EACH_INTRINSIC_COMPILER(F, I) \
-  FOR_EACH_INTRINSIC_COMPILER_GENERIC(F, I)
+
+#define FOR_EACH_INTRINSIC_TIERING(F, I) \
+  F(FunctionLogNextExecution, 1, 1)      \
+  F(OptimizeMaglevEager, 1, 1)           \
+  F(StartMaglevOptimizeJob, 1, 1)        \
+  F(OptimizeTurbofanEager, 1, 1)         \
+  F(StartTurbofanOptimizeJob, 1, 1)
+
+#define FOR_EACH_INTRINSIC_COMPILER(F, I)   \
+  FOR_EACH_INTRINSIC_COMPILER_GENERIC(F, I) \
+  FOR_EACH_INTRINSIC_TIERING(F, I)
+
 #else
+
+#define FOR_EACH_INTRINSIC_TIERING(F, I)
+
 #define FOR_EACH_INTRINSIC_COMPILER(F, I) \
+  F(FunctionLogNextExecution, 1, 1)       \
   F(HealOptimizedCodeSlot, 1, 1)          \
+  F(CompileOptimized, 1, 1)               \
   FOR_EACH_INTRINSIC_COMPILER_GENERIC(F, I)
+
 #endif  // V8_ENABLE_LEAPTIERING
 
 #define FOR_EACH_INTRINSIC_DATE(F, I) F(DateCurrentTime, 0, 1)
@@ -331,7 +345,7 @@ namespace internal {
   F(GetOwnPropertyKeys, 2, 1)                                          \
   F(GetPrivateMember, 2, 1)                                            \
   F(GetProperty, -1 /* [2, 3] */, 1)                                   \
-  F(HandleExceptionsInDisposeDisposableStack, 2, 1)                    \
+  F(HandleExceptionsInDisposeDisposableStack, 3, 1)                    \
   F(HasFastPackedElements, 1, 1)                                       \
   F(HasInPrototypeChain, 2, 1)                                         \
   F(HasProperty, 2, 1)                                                 \
@@ -423,21 +437,19 @@ namespace internal {
   F(JSProxyGetTarget, 1, 1)            \
   F(SetPropertyWithReceiver, 4, 1)
 
-#define FOR_EACH_INTRINSIC_REGEXP(F, I)                              \
-  F(RegExpBuildIndices, 3, 1)                                        \
-  F(RegExpGrowRegExpMatchInfo, 2, 1)                                 \
-  F(RegExpExecMultiple, 3, 1)                                        \
-  F(RegExpInitializeAndCompile, 3, 1)                                \
-  F(RegExpMatchGlobalAtom, 3, 1)                                     \
-  F(RegExpReplaceRT, 3, 1)                                           \
-  F(RegExpSplit, 3, 1)                                               \
-  F(RegExpStringFromFlags, 1, 1)                                     \
-  F(StringReplaceNonGlobalRegExpWithFunction, 3, 1)                  \
-  F(StringSplit, 3, 1)                                               \
-  /* TODO(jgruber): Once all callers are ported, rename all these */ \
-  /* Foo2 functions to Foo and remove the old versions. */           \
-  F(RegExpExec2, 4, 1)                                               \
-  F(RegExpExperimentalOneshotExec2, 4, 1)
+#define FOR_EACH_INTRINSIC_REGEXP(F, I)             \
+  F(RegExpBuildIndices, 3, 1)                       \
+  F(RegExpGrowRegExpMatchInfo, 2, 1)                \
+  F(RegExpExecMultiple, 3, 1)                       \
+  F(RegExpInitializeAndCompile, 3, 1)               \
+  F(RegExpMatchGlobalAtom, 3, 1)                    \
+  F(RegExpReplaceRT, 3, 1)                          \
+  F(RegExpSplit, 3, 1)                              \
+  F(RegExpStringFromFlags, 1, 1)                    \
+  F(StringReplaceNonGlobalRegExpWithFunction, 3, 1) \
+  F(StringSplit, 3, 1)                              \
+  F(RegExpExec, 4, 1)                               \
+  F(RegExpExperimentalOneshotExec, 4, 1)
 
 #define FOR_EACH_THROWING_INTRINSIC_SCOPES(F, I) \
   F(ThrowConstAssignError, 0, 1)                 \
@@ -589,6 +601,7 @@ namespace internal {
   F(IsInPlaceInternalizableString, 1, 1)      \
   F(IsInternalizedString, 1, 1)               \
   F(StringToCString, 1, 1)                    \
+  F(StringUtf8Value, 1, 1)                    \
   F(IsMaglevEnabled, 0, 1)                    \
   F(IsSameHeapObject, 2, 1)                   \
   F(IsSharedString, 1, 1)                     \
@@ -626,6 +639,7 @@ namespace internal {
   F(SharedGC, 0, 1)                           \
   F(ShareObject, 1, 1)                        \
   F(SimulateNewspaceFull, 0, 1)               \
+  F(StringIsFlat, 1, 1)                       \
   F(StringIteratorProtector, 0, 1)            \
   F(StringWrapperToPrimitiveProtector, 0, 1)  \
   F(SystemBreak, 0, 1)                        \
@@ -1070,6 +1084,8 @@ enum class OptimizationStatus {
   kIsLazy = 1 << 18,
   kTopmostFrameIsMaglev = 1 << 19,
   kOptimizeOnNextCallOptimizesToMaglev = 1 << 20,
+  kMarkedForMaglevOptimization = 1 << 21,
+  kMarkedForConcurrentMaglevOptimization = 1 << 22,
 };
 
 // The number of isolates used for testing in d8.

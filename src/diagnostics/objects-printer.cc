@@ -1584,8 +1584,10 @@ void FeedbackVector::FeedbackVectorPrint(std::ostream& os) {
   }
 
   os << "\n - shared function info: " << Brief(shared_function_info());
+#ifdef V8_ENABLE_LEAPTIERING
+  os << "\n - tiering_in_progress: " << tiering_in_progress();
+#else
   os << "\n - tiering state: " << tiering_state();
-#ifndef V8_ENABLE_LEAPTIERING
   if (has_optimized_code()) {
     os << "\n - optimized code: "
        << Brief(optimized_code(GetIsolateForSandbox(*this)));
@@ -1595,6 +1597,7 @@ void FeedbackVector::FeedbackVectorPrint(std::ostream& os) {
   os << "\n - maybe has maglev code: " << maybe_has_maglev_code();
   os << "\n - maybe has turbofan code: " << maybe_has_turbofan_code();
 #endif  // !V8_ENABLE_LEAPTIERING
+  os << "\n - osr_tiering_in_progress: " << osr_tiering_in_progress();
   os << "\n - invocation count: " << invocation_count();
   os << "\n - closure feedback cell array: ";
   closure_feedback_cell_array()->ClosureFeedbackCellArrayPrint(os);
@@ -2005,9 +2008,11 @@ void JSDisposableStackBase::JSDisposableStackBasePrint(std::ostream& os) {
   os << "\n - stack: " << Brief(stack());
   os << "\n - length: " << length();
   os << "\n - state: " << state();
-  os << "\n - needsAwait: " << needsAwait();
-  os << "\n - hasAwaited: " << hasAwaited();
+  os << "\n - needs_await: " << needs_await();
+  os << "\n - has_awaited: " << has_awaited();
+  os << "\n - suppressed_error_created: " << suppressed_error_created();
   os << "\n - error: " << error();
+  os << "\n - error_message: " << error_message();
   JSObjectPrintBody(os, *this);
 }
 
@@ -2016,9 +2021,11 @@ void JSAsyncDisposableStack::JSAsyncDisposableStackPrint(std::ostream& os) {
   os << "\n - stack: " << Brief(stack());
   os << "\n - length: " << length();
   os << "\n - state: " << state();
-  os << "\n - needsAwait: " << needsAwait();
-  os << "\n - hasAwaited: " << hasAwaited();
+  os << "\n - needs_await: " << needs_await();
+  os << "\n - has_awaited: " << has_awaited();
+  os << "\n - suppressed_error_created: " << suppressed_error_created();
   os << "\n - error: " << error();
+  os << "\n - error_message: " << error_message();
   JSObjectPrintBody(os, *this);
 }
 
@@ -2200,6 +2207,15 @@ void JSFunction::JSFunctionPrint(std::ostream& os) {
     os << "\n - canonical feedback cell dispatch_handle: 0x" << std::hex
        << raw_feedback_cell()->dispatch_handle() << std::dec;
   }
+  if (IsTieringRequestedOrInProgress(GetIsolate())) {
+    os << "\n - tiering request ";
+    if (tiering_in_progress()) {
+      os << "in_progress ";
+    }
+    GetProcessWideJSDispatchTable()->PrintCurrentTieringRequest(
+        dispatch_handle(), GetIsolate(), os);
+  }
+
 #endif  // V8_ENABLE_LEAPTIERING
   if (code(isolate)->kind() == CodeKind::FOR_TESTING) {
     os << "\n - FOR_TESTING";
@@ -2282,8 +2298,12 @@ void SharedFunctionInfo::SharedFunctionInfoPrint(std::ostream& os) {
   os << "\n - expected_nof_properties: "
      << static_cast<int>(expected_nof_properties());
   os << "\n - language_mode: " << language_mode();
-  os << "\n - trusted_function_data: "
-     << Brief(GetTrustedData(GetIsolateForSandbox(*this)));
+  if (HasTrustedData()) {
+    os << "\n - trusted_function_data: "
+       << Brief(GetTrustedData(GetIsolateForSandbox(*this)));
+  } else {
+    os << "\n - trusted_function_data: <empty>";
+  }
   os << "\n - untrusted_function_data: " << Brief(GetUntrustedData());
   os << "\n - code (from function_data): ";
   Isolate* isolate;
@@ -3201,7 +3221,10 @@ void ScopeInfo::ScopeInfoPrint(std::ostream& os) {
   }
 
   os << "\n - scope type: " << scope_type();
-  if (SloppyEvalCanExtendVars()) os << "\n - sloppy eval";
+  if (SloppyEvalCanExtendVars()) {
+    os << "\n - sloppy eval";
+    os << "\n - dependent code: " << Brief(dependent_code());
+  }
   os << "\n - language mode: " << language_mode();
   if (is_declaration_scope()) os << "\n - declaration scope";
   if (HasReceiver()) {

@@ -206,14 +206,12 @@ void CodeGenerator::AssembleCode() {
   // ultimately set the parameter count on the resulting Code object.
   if (call_descriptor->IsJSFunctionCall()) {
     parameter_count_ = call_descriptor->ParameterSlotCount();
-#ifdef DEBUG
     if (Builtins::IsBuiltinId(info->builtin())) {
-      DCHECK_EQ(parameter_count_,
-                Builtins::GetStackParameterCount(info->builtin()));
+      CHECK_EQ(parameter_count_,
+               Builtins::GetStackParameterCount(info->builtin()));
     } else if (info->has_bytecode_array()) {
-      DCHECK_EQ(parameter_count_, info->bytecode_array()->parameter_count());
+      CHECK_EQ(parameter_count_, info->bytecode_array()->parameter_count());
     }
-#endif  // DEBUG
   }
 
   // Open a frame scope to indicate that there is a frame on the stack.  The
@@ -495,7 +493,7 @@ base::OwnedVector<uint8_t> CodeGenerator::GetSourcePositionTable() {
 
 base::OwnedVector<uint8_t> CodeGenerator::GetProtectedInstructionsData() {
 #if V8_ENABLE_WEBASSEMBLY
-  return base::OwnedVector<uint8_t>::Of(
+  return base::OwnedCopyOf(
       base::Vector<uint8_t>::cast(base::VectorOf(protected_instructions_)));
 #else
   return {};
@@ -1292,7 +1290,9 @@ void CodeGenerator::BuildTranslationForFrameStateDescriptor(
       break;
     }
     case FrameStateType::kInlinedExtraArguments:
-      translations_.BeginInlinedExtraArguments(shared_info_id, height);
+      translations_.BeginInlinedExtraArguments(
+          shared_info_id, height,
+          descriptor->bytecode_array().ToHandleChecked()->parameter_count());
       break;
     case FrameStateType::kConstructCreateStub:
       translations_.BeginConstructCreateStubFrame(shared_info_id, height);

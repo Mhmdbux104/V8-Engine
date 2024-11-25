@@ -44,6 +44,7 @@
 #include "src/maglev/maglev-ir-inl.h"
 #include "src/maglev/maglev-ir.h"
 #include "src/numbers/conversions.h"
+#include "src/numbers/ieee754.h"
 #include "src/objects/arguments.h"
 #include "src/objects/elements-kind.h"
 #include "src/objects/feedback-vector.h"
@@ -917,6 +918,9 @@ MaglevGraphBuilder::MaglevGraphBuilder(
       loop_effects_stack_(zone()),
       decremented_predecessor_offsets_(zone()),
       loop_headers_to_peel_(bytecode().length(), zone()),
+      current_source_position_(SourcePosition(
+          compilation_unit_->shared_function_info().StartPosition(),
+          inlining_id)),
       call_frequency_(call_frequency),
       // Add an extra jump_target slot for the inline exit if needed.
       jump_targets_(zone()->AllocateArray<BasicBlockRef>(
@@ -961,6 +965,7 @@ MaglevGraphBuilder::MaglevGraphBuilder(
       loop_effects_ = parent->loop_effects_;
       loop_effects_stack_.push_back(loop_effects_);
     }
+    unobserved_context_slot_stores_ = parent_->unobserved_context_slot_stores_;
   }
 
   CHECK_IMPLIES(compilation_unit_->is_osr(), graph_->is_osr());
@@ -1099,7 +1104,7 @@ void MaglevGraphBuilder::BuildMergeStates() {
     }
     merge_states_[offset] = MergePointInterpreterFrameState::NewForLoop(
         current_interpreter_frame_, *compilation_unit_, offset,
-        NumPredecessors(offset), liveness, &loop_info);
+        predecessor_count(offset), liveness, &loop_info);
   }
 
   if (bytecode().handler_table_size() > 0) {
@@ -1110,7 +1115,7 @@ void MaglevGraphBuilder::BuildMergeStates() {
       const interpreter::Register context_reg(table.GetRangeData(i));
       const compiler::BytecodeLivenessState* liveness =
           GetInLivenessFor(offset);
-      DCHECK_EQ(NumPredecessors(offset), 0);
+      DCHECK_EQ(predecessor_count(offset), 0);
       DCHECK_NULL(merge_states_[offset]);
       if (v8_flags.trace_maglev_graph_building) {
         std::cout << "- Creating exception merge state at @" << offset
@@ -2383,7 +2388,7 @@ ReduceResult MaglevGraphBuilder::TryFoldFloat64BinaryOperationForToNumber(
       // TODO(v8:7700): Constant fold mod.
       return ReduceResult::Fail();
     case Operation::kExponentiate:
-      return GetNumberConstant(base::ieee754::pow(cst_left.value(), cst_right));
+      return GetNumberConstant(math::pow(cst_left.value(), cst_right));
     default:
       UNREACHABLE();
   }
@@ -3026,14 +3031,19 @@ ValueNode* MaglevGraphBuilder::TrySpecializeLoadScriptContextSlot(
   compiler::ContextRef context =
       context_node->Cast<Constant>()->ref().AsContext();
   DCHECK(context.object()->IsScriptContext());
-  auto property = context.object()->GetScriptContextSideProperty(index);
+  auto maybe_property = context.object()->GetScriptContextSideProperty(index);
+  auto property =
+      maybe_property ? maybe_property.value() : ContextSidePropertyCell::kOther;
   int offset = Context::OffsetOfElementAt(index);
   switch (property) {
     case ContextSidePropertyCell::kConst: {
+      compiler::OptionalObjectRef constant = context.get(broker(), index);
+      if (!constant.has_value()) {
+        return BuildLoadTaggedField<LoadTaggedFieldForContextSlot>(context_node,
+                                                                   offset);
+      }
       broker()->dependencies()->DependOnScriptContextSlotProperty(
           context, index, property, broker());
-      compiler::OptionalObjectRef constant = context.get(broker(), index);
-      CHECK(constant.has_value());
       return GetConstant(*constant);
     }
     case ContextSidePropertyCell::kSmi: {
@@ -3085,6 +3095,9 @@ ValueNode* MaglevGraphBuilder::LoadAndCacheContextSlot(
 
 bool MaglevGraphBuilder::ContextMayAlias(
     ValueNode* context, compiler::OptionalScopeInfoRef scope_info) {
+  // Distinguishing contexts by their scope info only works if scope infos are
+  // guaranteed to be unique.
+  if (!v8_flags.reuse_scope_infos) return true;
   if (!scope_info.has_value()) {
     return true;
   }
@@ -3095,72 +3108,70 @@ bool MaglevGraphBuilder::ContextMayAlias(
   return scope_info->equals(*other);
 }
 
-Node* MaglevGraphBuilder::BuildNonSpecializedStoreScriptContextSlot(
-    ValueNode* context, int index, ValueNode* value) {
-  // Use kDefault here in order to not emit a script context slot property
-  // check.
-  ValueNode* old_value =
-      LoadAndCacheContextSlot(context, index, kMutable, ContextKind::kDefault);
-  return AddNewNode<StoreScriptContextSlotWithWriteBarrier>(
-      {context, old_value, value}, index);
-}
-
-std::pair<ReduceResult, Node*>
-MaglevGraphBuilder::TrySpecializeStorScriptContextSlot(ValueNode* context,
-                                                       int index,
-                                                       ValueNode* value) {
+ReduceResult MaglevGraphBuilder::TrySpecializeStoreScriptContextSlot(
+    ValueNode* context, int index, ValueNode* value, Node** store) {
+  DCHECK_NOT_NULL(store);
   DCHECK(v8_flags.script_context_mutable_heap_number ||
          v8_flags.const_tracking_let);
   if (!context->Is<Constant>()) {
-    return std::make_pair(
-        ReduceResult::Done(),
-        BuildNonSpecializedStoreScriptContextSlot(context, index, value));
+    *store = AddNewNode<StoreScriptContextSlotWithWriteBarrier>(
+        {context, value}, index);
+    return ReduceResult::Done();
   }
 
   compiler::ContextRef context_ref =
       context->Cast<Constant>()->ref().AsContext();
   DCHECK(context_ref.object()->IsScriptContext());
-  auto property = context_ref.object()->GetScriptContextSideProperty(index);
+  auto maybe_property =
+      context_ref.object()->GetScriptContextSideProperty(index);
+  if (!maybe_property) {
+    *store = AddNewNode<StoreScriptContextSlotWithWriteBarrier>(
+        {context, value}, index);
+    return ReduceResult::Done();
+  }
+  auto property = maybe_property.value();
   int offset = Context::OffsetOfElementAt(index);
   if (property == ContextSidePropertyCell::kConst) {
     compiler::OptionalObjectRef constant = context_ref.get(broker(), index);
     if (!constant.has_value() ||
         (constant->IsString() && !constant->IsInternalizedString())) {
-      return std::make_pair(
-          ReduceResult::Done(),
-          BuildNonSpecializedStoreScriptContextSlot(context, index, value));
+      *store = AddNewNode<StoreScriptContextSlotWithWriteBarrier>(
+          {context, value}, index);
+      return ReduceResult::Done();
     }
     broker()->dependencies()->DependOnScriptContextSlotProperty(
         context_ref, index, property, broker());
-    return std::make_pair(BuildCheckValue(value, *constant), nullptr);
+    return BuildCheckValue(value, *constant);
   }
 
   if (!v8_flags.script_context_mutable_heap_number) {
-    return std::make_pair(ReduceResult::Done(),
-                          BuildStoreTaggedField(context, value, offset,
-                                                StoreTaggedMode::kDefault));
+    *store = BuildStoreTaggedField(context, value, offset,
+                                   StoreTaggedMode::kDefault);
+    return ReduceResult::Done();
   }
 
   switch (property) {
     case ContextSidePropertyCell::kConst:
       UNREACHABLE();
     case ContextSidePropertyCell::kSmi:
+      RETURN_IF_ABORT(BuildCheckSmi(value));
       broker()->dependencies()->DependOnScriptContextSlotProperty(
           context_ref, index, property, broker());
-      return std::make_pair(ReduceResult::Done(),
-                            BuildStoreTaggedField(context, value, offset,
-                                                  StoreTaggedMode::kDefault));
+      *store = BuildStoreTaggedField(context, value, offset,
+                                     StoreTaggedMode::kDefault);
+      break;
     case ContextSidePropertyCell::kMutableHeapNumber:
+      BuildCheckNumber(value);
       broker()->dependencies()->DependOnScriptContextSlotProperty(
           context_ref, index, property, broker());
-      return std::make_pair(
-          ReduceResult::Done(),
-          AddNewNode<StoreDoubleField>({context, value}, offset));
+      *store = AddNewNode<StoreDoubleField>({context, value}, offset);
+      break;
     case ContextSidePropertyCell::kOther:
-      return std::make_pair(ReduceResult::Done(),
-                            BuildStoreTaggedField(context, value, offset,
-                                                  StoreTaggedMode::kDefault));
+      *store = BuildStoreTaggedField(context, value, offset,
+                                     StoreTaggedMode::kDefault);
+      break;
   }
+  return ReduceResult::Done();
 }
 
 ReduceResult MaglevGraphBuilder::StoreAndCacheContextSlot(
@@ -3170,15 +3181,18 @@ ReduceResult MaglevGraphBuilder::StoreAndCacheContextSlot(
       known_node_aspects().loaded_context_constants.count({context, offset}),
       0);
 
-  Node* store;
+  Node* store = nullptr;
   if ((v8_flags.script_context_mutable_heap_number ||
        v8_flags.const_tracking_let) &&
       context_kind == ContextKind::kScriptContext) {
-    auto result_store =
-        TrySpecializeStorScriptContextSlot(context, index, value);
-    if (!result_store.second) return result_store.first;
-    DCHECK(result_store.first.IsDone());
-    store = result_store.second;
+    ReduceResult result =
+        TrySpecializeStoreScriptContextSlot(context, index, value, &store);
+    RETURN_IF_ABORT(result);
+    if (!store) {
+      // If we didn't need to emit any store, there is nothing to cache.
+      DCHECK(result.IsDone());
+      return result;
+    }
   } else {
     store = BuildStoreTaggedField(context, value, offset,
                                   StoreTaggedMode::kDefault);
@@ -4052,6 +4066,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
       NON_VALUE_NODE_LIST(GENERATE_CASE)
 #undef GENERATE_CASE
       UNREACHABLE();
+    case Opcode::kTransitionElementsKind:
     // Unsorted value nodes. TODO(maglev): See which of these should return
     // something else than kUnknown.
     case Opcode::kIdentity:
@@ -4141,6 +4156,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kFloat64ToHeapNumberForField:
     case Opcode::kCheckedNumberOrOddballToFloat64:
     case Opcode::kUncheckedNumberOrOddballToFloat64:
+    case Opcode::kCheckedNumberOrOddballToHoleyFloat64:
     case Opcode::kCheckedHoleyFloat64ToFloat64:
     case Opcode::kHoleyFloat64ToMaybeNanFloat64:
     case Opcode::kHoleyFloat64IsHole:
@@ -4367,7 +4383,25 @@ ReduceResult MaglevGraphBuilder::BuildCheckSmi(ValueNode* object,
     return EmitUnconditionalDeopt(DeoptimizeReason::kNotASmi);
   }
   if (EnsureType(object, NodeType::kSmi) && elidable) return object;
-  AddNewNode<CheckSmi>({object});
+  switch (object->value_representation()) {
+    case ValueRepresentation::kInt32:
+      if (!SmiValuesAre32Bits()) {
+        AddNewNode<CheckInt32IsSmi>({object});
+      }
+      break;
+    case ValueRepresentation::kUint32:
+      AddNewNode<CheckUint32IsSmi>({object});
+      break;
+    case ValueRepresentation::kFloat64:
+    case ValueRepresentation::kHoleyFloat64:
+      AddNewNode<CheckHoleyFloat64IsSmi>({object});
+      break;
+    case ValueRepresentation::kTagged:
+      AddNewNode<CheckSmi>({object});
+      break;
+    case ValueRepresentation::kIntPtr:
+      UNREACHABLE();
+  }
   return object;
 }
 
@@ -4534,7 +4568,8 @@ class KnownMapsMerger {
 }  // namespace
 
 ReduceResult MaglevGraphBuilder::BuildCheckMaps(
-    ValueNode* object, base::Vector<const compiler::MapRef> maps) {
+    ValueNode* object, base::Vector<const compiler::MapRef> maps,
+    std::optional<ValueNode*> map) {
   // TODO(verwaest): Support other objects with possible known stable maps as
   // well.
   if (compiler::OptionalHeapObjectRef constant = TryGetConstant(object)) {
@@ -4594,6 +4629,9 @@ ReduceResult MaglevGraphBuilder::BuildCheckMaps(
   if (merger.emit_check_with_migration()) {
     AddNewNode<CheckMapsWithMigration>({object}, merger.intersect_set(),
                                        GetCheckType(known_info->type()));
+  } else if (map) {
+    AddNewNode<CheckMapsWithAlreadyLoadedMap>({object, *map},
+                                              merger.intersect_set());
   } else {
     AddNewNode<CheckMaps>({object}, merger.intersect_set(),
                           GetCheckType(known_info->type()));
@@ -4604,7 +4642,8 @@ ReduceResult MaglevGraphBuilder::BuildCheckMaps(
 }
 
 ReduceResult MaglevGraphBuilder::BuildTransitionElementsKindOrCheckMap(
-    ValueNode* object, const ZoneVector<compiler::MapRef>& transition_sources,
+    ValueNode* heap_object, ValueNode* object_map,
+    const ZoneVector<compiler::MapRef>& transition_sources,
     compiler::MapRef transition_target) {
   // TODO(marja): Optimizations based on what we know about the intersection of
   // known maps and transition sources or transition target.
@@ -4616,12 +4655,12 @@ ReduceResult MaglevGraphBuilder::BuildTransitionElementsKindOrCheckMap(
     CHECK(!transition_source.is_migration_target());
   }
 
-  NodeInfo* known_info = GetOrCreateInfoFor(object);
+  NodeInfo* known_info = GetOrCreateInfoFor(heap_object);
 
   AddNewNode<TransitionElementsKindOrCheckMap>(
-      {object}, transition_sources, transition_target,
-      GetCheckType(known_info->type()));
-  // After this operation, object's map is transition_target (or we deopted).
+      {heap_object, object_map}, transition_sources, transition_target);
+  // After this operation, heap_object's map is transition_target (or we
+  // deopted).
   known_info->SetPossibleMaps(
       PossibleMaps{transition_target}, !transition_target.is_stable(),
       StaticTypeForMap(transition_target, broker()), broker());
@@ -4635,7 +4674,7 @@ ReduceResult MaglevGraphBuilder::BuildTransitionElementsKindOrCheckMap(
 }
 
 ReduceResult MaglevGraphBuilder::BuildCompareMaps(
-    ValueNode* heap_object, std::optional<ValueNode*> object_map_opt,
+    ValueNode* heap_object, ValueNode* object_map,
     base::Vector<const compiler::MapRef> maps, MaglevSubGraphBuilder* sub_graph,
     std::optional<MaglevSubGraphBuilder::Label>& if_not_matched) {
   GetOrCreateInfoFor(heap_object);
@@ -4645,14 +4684,6 @@ ReduceResult MaglevGraphBuilder::BuildCompareMaps(
   if (merger.intersect_set().is_empty()) {
     return ReduceResult::DoneWithAbort();
   }
-
-  // TODO(pthier): Avoid relaoding the map. This also applies to CheckMaps,
-  // TransitionElementsKind, etc. We could change those nodes to optionally
-  // take a map as input and returning the map.
-  ValueNode* object_map =
-      object_map_opt.has_value()
-          ? object_map_opt.value()
-          : BuildLoadTaggedField(heap_object, HeapObject::kMapOffset);
 
   // TODO(pthier): Support map packing.
   DCHECK(!V8_MAP_PACKING_BOOL);
@@ -4680,7 +4711,7 @@ ReduceResult MaglevGraphBuilder::BuildCompareMaps(
 }
 
 ReduceResult MaglevGraphBuilder::BuildTransitionElementsKindAndCompareMaps(
-    ValueNode* heap_object,
+    ValueNode* heap_object, ValueNode* object_map,
     const ZoneVector<compiler::MapRef>& transition_sources,
     compiler::MapRef transition_target, MaglevSubGraphBuilder* sub_graph,
     std::optional<MaglevSubGraphBuilder::Label>& if_not_matched) {
@@ -4691,16 +4722,14 @@ ReduceResult MaglevGraphBuilder::BuildTransitionElementsKindAndCompareMaps(
   // TODO(pthier): Calculate and use the intersection of known maps with
   // (transition_sources union transition_target).
 
-  AddNewNode<TransitionElementsKind>({heap_object}, transition_sources,
-                                     transition_target);
-  ValueNode* object_map =
-      BuildLoadTaggedField(heap_object, HeapObject::kMapOffset);
+  ValueNode* new_map = AddNewNode<TransitionElementsKind>(
+      {heap_object, object_map}, transition_sources, transition_target);
 
   // TODO(pthier): Support map packing.
   DCHECK(!V8_MAP_PACKING_BOOL);
   if_not_matched.emplace(sub_graph, 1);
   sub_graph->GotoIfFalse<BranchIfReferenceEqual>(
-      &*if_not_matched, {object_map, GetConstant(transition_target)});
+      &*if_not_matched, {new_map, GetConstant(transition_target)});
   // After the branch, object's map is transition_target.
   DCHECK(transition_target.IsJSReceiverMap());
   known_info->SetPossibleMaps(
@@ -6326,8 +6355,24 @@ ReduceResult MaglevGraphBuilder::TryBuildElementAccess(
           access_info.lookup_start_object_maps().front();
       const ZoneVector<compiler::MapRef>& transition_sources =
           access_info.transition_sources();
+
+      // There are no transitions in heap number maps. If `object` is a SMI, we
+      // would anyway fail the transition and deopt later.
+      DCHECK_NE(transition_target.instance_type(),
+                InstanceType::HEAP_NUMBER_TYPE);
+#ifdef DEBUG
+      for (auto& transition_source : transition_sources) {
+        DCHECK_NE(transition_source.instance_type(),
+                  InstanceType::HEAP_NUMBER_TYPE);
+      }
+#endif  // DEBUG
+
+      BuildCheckHeapObject(object);
+      ValueNode* object_map =
+          BuildLoadTaggedField(object, HeapObject::kMapOffset);
+
       RETURN_IF_ABORT(BuildTransitionElementsKindOrCheckMap(
-          object, transition_sources, transition_target));
+          object, object_map, transition_sources, transition_target));
     } else {
       RETURN_IF_ABORT(BuildCheckMaps(
           object, base::VectorOf(access_info.lookup_start_object_maps())));
@@ -6365,6 +6410,7 @@ ReduceResult MaglevGraphBuilder::TryBuildPolymorphicElementAccess(
   std::optional<MaglevSubGraphBuilder::Label> generic_access;
 
   BuildCheckHeapObject(object);
+  ValueNode* object_map = BuildLoadTaggedField(object, HeapObject::kMapOffset);
 
   // TODO(pthier): We could do better here than just emitting code for each map,
   // as many different maps can produce the exact samce code (e.g. TypedArray
@@ -6379,22 +6425,25 @@ ReduceResult MaglevGraphBuilder::TryBuildPolymorphicElementAccess(
         compiler::MapRef transition_target =
             access_info.lookup_start_object_maps().front();
         map_check_result = BuildTransitionElementsKindOrCheckMap(
-            object, access_info.transition_sources(), transition_target);
+            object, object_map, access_info.transition_sources(),
+            transition_target);
       } else {
         map_check_result = BuildCheckMaps(
-            object, base::VectorOf(access_info.lookup_start_object_maps()));
+            object, base::VectorOf(access_info.lookup_start_object_maps()),
+            object_map);
       }
     } else {
       if (handle_transitions) {
         compiler::MapRef transition_target =
             access_info.lookup_start_object_maps().front();
         map_check_result = BuildTransitionElementsKindAndCompareMaps(
-            object, access_info.transition_sources(), transition_target,
-            &sub_graph, check_next_map);
+            object, object_map, access_info.transition_sources(),
+            transition_target, &sub_graph, check_next_map);
       } else {
         map_check_result = BuildCompareMaps(
-            object, {}, base::VectorOf(access_info.lookup_start_object_maps()),
-            &sub_graph, check_next_map);
+            object, object_map,
+            base::VectorOf(access_info.lookup_start_object_maps()), &sub_graph,
+            check_next_map);
       }
     }
     if (map_check_result.IsDoneWithAbort()) {
@@ -7817,6 +7866,8 @@ ReduceResult MaglevGraphBuilder::TryBuildInlinedCall(
   // Propagate KnownNodeAspects back to the caller.
   current_interpreter_frame_.set_known_node_aspects(
       inner_graph_builder.current_interpreter_frame_.known_node_aspects());
+  unobserved_context_slot_stores_ =
+      inner_graph_builder.unobserved_context_slot_stores_;
 
   // Propagate virtual object lists back to the caller.
   current_interpreter_frame_.set_virtual_objects(
@@ -12058,7 +12109,7 @@ VirtualObject* MaglevGraphBuilder::CreateJSStringIterator(compiler::MapRef map,
 
 InlinedAllocation* MaglevGraphBuilder::ExtendOrReallocateCurrentAllocationBlock(
     AllocationType allocation_type, VirtualObject* vobject) {
-  DCHECK_LT(vobject->size(), kMaxRegularHeapObjectSize);
+  DCHECK_LE(vobject->size(), kMaxRegularHeapObjectSize);
   if (!current_allocation_block_ ||
       current_allocation_block_->allocation_type() != allocation_type ||
       !v8_flags.inline_new ||
@@ -12670,6 +12721,10 @@ void MaglevGraphBuilder::BuildLoopForPeeling() {
     BeginLoopEffects(loop_header);
   }
 
+#ifdef DEBUG
+  bool was_in_peeled_iteration = in_peeled_iteration();
+#endif  // DEBUG
+
   while (iterator_.current_bytecode() != interpreter::Bytecode::kJumpLoop) {
     local_isolate_->heap()->Safepoint();
     VisitSingleBytecode();
@@ -12677,6 +12732,11 @@ void MaglevGraphBuilder::BuildLoopForPeeling() {
   }
 
   VisitSingleBytecode();  // VisitJumpLoop
+
+  DCHECK_EQ(was_in_peeled_iteration, in_peeled_iteration());
+  if (!in_peeled_iteration()) {
+    return;
+  }
 
   // In case the peeled iteration was mergeable (see TryMergeLoop) or the
   // JumpLoop was dead, we are done.
@@ -12690,24 +12750,11 @@ void MaglevGraphBuilder::BuildLoopForPeeling() {
     return;
   }
 
-  if (!in_peeled_iteration()) {
-    return;
-  }
-
   peeled_iteration_count_--;
 
   // After processing the peeled iteration and reaching the `JumpLoop`, we
   // re-process the loop body. For this, we need to reset the graph building
   // state roughly as if we didn't process it yet.
-
-  // Reset predecessors as if the loop body had not been visited.
-  while (!decremented_predecessor_offsets_.empty()) {
-    DCHECK_GE(decremented_predecessor_offsets_.back(), loop_header);
-    if (decremented_predecessor_offsets_.back() <= iterator_.current_offset()) {
-      predecessors_[decremented_predecessor_offsets_.back()]++;
-    }
-    decremented_predecessor_offsets_.pop_back();
-  }
 
   // Reset position in exception handler table to before the loop.
   HandlerTable table(*bytecode().object());
@@ -12735,9 +12782,19 @@ void MaglevGraphBuilder::BuildLoopForPeeling() {
     new (&jump_targets_[offset]) BasicBlockRef();
   }
 
+  // Reset predecessors as if the loop body had not been visited.
+  for (int offset : decremented_predecessor_offsets_) {
+    DCHECK_GE(offset, loop_header);
+    if (offset <= iterator_.current_offset()) {
+      UpdatePredecessorCount(offset, 1);
+    }
+  }
+  decremented_predecessor_offsets_.clear();
+
   DCHECK(current_block_);
   // After resetting, the actual loop header always has exactly 2
   // predecessors: the two copies of `JumpLoop`.
+  InitializePredecessorCount(loop_header, 2);
   merge_states_[loop_header] = MergePointInterpreterFrameState::NewForLoop(
       current_interpreter_frame_, *compilation_unit_, loop_header, 2,
       GetInLivenessFor(loop_header),
@@ -12889,19 +12946,18 @@ void MaglevGraphBuilder::VisitJumpIfToBooleanFalseConstant() {
 void MaglevGraphBuilder::MergeIntoFrameState(BasicBlock* predecessor,
                                              int target) {
   if (merge_states_[target] == nullptr) {
-    DCHECK(!bytecode_analysis().IsLoopHeader(target) ||
-           loop_headers_to_peel_.Contains(target));
     bool jumping_to_peeled_iteration = bytecode_analysis().IsLoopHeader(target);
+    DCHECK_EQ(jumping_to_peeled_iteration,
+              loop_headers_to_peel_.Contains(target));
     const compiler::BytecodeLivenessState* liveness = GetInLivenessFor(target);
-    int num_of_predecessors = NumPredecessors(target);
     if (jumping_to_peeled_iteration) {
       // The peeled iteration is missing the backedge.
-      num_of_predecessors--;
+      DecrementDeadPredecessorAndAccountForPeeling(target);
     }
     // If there's no target frame state, allocate a new one.
     merge_states_[target] = MergePointInterpreterFrameState::New(
         *compilation_unit_, current_interpreter_frame_, target,
-        num_of_predecessors, predecessor, liveness);
+        predecessor_count(target), predecessor, liveness);
   } else {
     // If there already is a frame state, merge.
     merge_states_[target]->Merge(this, current_interpreter_frame_, predecessor);
@@ -12909,14 +12965,10 @@ void MaglevGraphBuilder::MergeIntoFrameState(BasicBlock* predecessor,
 }
 
 void MaglevGraphBuilder::MergeDeadIntoFrameState(int target) {
-  // If there is no merge state yet, don't create one, but just reduce the
-  // number of possible predecessors to zero.
-  predecessors_[target]--;
-  if (V8_UNLIKELY(in_peeled_iteration())) {
-    decremented_predecessor_offsets_.push_back(target);
-  }
+  // If there already is a frame state, merge.
   if (merge_states_[target]) {
-    // If there already is a frame state, merge.
+    DCHECK_EQ(merge_states_[target]->predecessor_count(),
+              predecessor_count(target));
     merge_states_[target]->MergeDead(*compilation_unit_);
     // If this merge is the last one which kills a loop merge, remove that
     // merge state.
@@ -12927,29 +12979,30 @@ void MaglevGraphBuilder::MergeDeadIntoFrameState(int target) {
       merge_states_[target] = nullptr;
     }
   }
+  // If there is no merge state yet, don't create one, but just reduce the
+  // number of possible predecessors to zero.
+  DecrementDeadPredecessorAndAccountForPeeling(target);
 }
 
 void MaglevGraphBuilder::MergeDeadLoopIntoFrameState(int target) {
-  // Check if the Loop entry is dead (e.g. an outer loop from OSR).
-  if (V8_UNLIKELY(!merge_states_[target])) {
+  // Check if the Loop entry is dead already (e.g. an outer loop from OSR).
+  if (V8_UNLIKELY(!merge_states_[target]) && predecessor_count(target) == 0) {
     static_assert(kLoopsMustBeEnteredThroughHeader);
     return;
   }
-  // If there is no merge state yet, don't create one, but just reduce the
-  // number of possible predecessors to zero.
-  predecessors_[target]--;
-  if (V8_UNLIKELY(in_peeled_iteration())) {
-    decremented_predecessor_offsets_.push_back(target);
-  }
-  if (merge_states_[target]->is_unreachable_loop()) {
-    static_assert(MaglevGraphBuilder::kLoopsMustBeEnteredThroughHeader);
-  } else {
-    // If there already is a frame state, merge.
-    merge_states_[target]->MergeDeadLoop(*compilation_unit_);
-    if (is_loop_effect_tracking_enabled()) {
+  // If there already is a frame state, merge.
+  if (V8_LIKELY(merge_states_[target])) {
+    DCHECK_EQ(merge_states_[target]->predecessor_count(),
+              predecessor_count(target));
+    if (is_loop_effect_tracking_enabled() &&
+        !merge_states_[target]->is_unreachable_loop()) {
       EndLoopEffects(target);
     }
+    merge_states_[target]->MergeDeadLoop(*compilation_unit_);
   }
+  // If there is no merge state yet, don't create one, but just reduce the
+  // number of possible predecessors to zero.
+  DecrementDeadPredecessorAndAccountForPeeling(target);
 }
 
 void MaglevGraphBuilder::MergeIntoInlinedReturnFrameState(
@@ -12965,7 +13018,7 @@ void MaglevGraphBuilder::MergeIntoInlinedReturnFrameState(
     // If there's no target frame state, allocate a new one.
     merge_states_[target] = MergePointInterpreterFrameState::New(
         *compilation_unit_, current_interpreter_frame_, target,
-        NumPredecessors(target), predecessor, liveness);
+        predecessor_count(target), predecessor, liveness);
   } else {
     // Again, all returns should have the same liveness, so double check this.
     DCHECK(GetInLiveness()->Equals(
@@ -13570,7 +13623,7 @@ void MaglevGraphBuilder::VisitReturn() {
   // execution of the caller. If there is only one return, at the end of the
   // function, we can elide this jump and just continue in the same basic block.
   if (iterator_.next_offset() != inline_exit_offset() ||
-      NumPredecessors(inline_exit_offset()) > 1) {
+      predecessor_count(inline_exit_offset()) > 1) {
     BasicBlock* block =
         FinishBlock<Jump>({}, &jump_targets_[inline_exit_offset()]);
     // The context is dead by now, set it to optimized out to avoid creating

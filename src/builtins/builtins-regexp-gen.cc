@@ -561,7 +561,7 @@ RegExpBuiltinsAssembler::InitializeMatchInfoFromRegisters(
 
 TNode<HeapObject> RegExpBuiltinsAssembler::RegExpExecInternal_Single(
     TNode<Context> context, TNode<JSRegExp> regexp, TNode<String> string,
-    TNode<Number> last_index, TNode<RegExpMatchInfo> match_info) {
+    TNode<Number> last_index) {
   Label out(this);
   TVARIABLE(HeapObject, var_result, NullConstant());
   TNode<RegExpData> data = CAST(LoadTrustedPointerFromObject(
@@ -583,7 +583,7 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpExecInternal_Single(
     compiler::ScopedExceptionHandler handler(this, &if_exception,
                                              &var_exception);
 
-    TNode<UintPtrT> num_matches = RegExpExecInternal2(
+    TNode<UintPtrT> num_matches = RegExpExecInternal(
         context, regexp, string, last_index, result_offsets_vector,
         SmiToInt32(result_offsets_vector_length));
 
@@ -611,7 +611,7 @@ TNode<HeapObject> RegExpBuiltinsAssembler::RegExpExecInternal_Single(
   return var_result.value();  // RegExpMatchInfo | Null.
 }
 
-TNode<UintPtrT> RegExpBuiltinsAssembler::RegExpExecInternal2(
+TNode<UintPtrT> RegExpBuiltinsAssembler::RegExpExecInternal(
     TNode<Context> context, TNode<JSRegExp> regexp, TNode<String> string,
     TNode<Number> last_index, TNode<RawPtrT> result_offsets_vector,
     TNode<Int32T> result_offsets_vector_length) {
@@ -639,7 +639,14 @@ TNode<UintPtrT> RegExpBuiltinsAssembler::RegExpExecInternal2(
 
   GotoIf(UintPtrGreaterThan(int_last_index, int_string_length), &out);
 
-  // Unpack the string if possible.
+  // Unpack the string. Note that due to SlicedString unpacking (which extracts
+  // the parent string and offset), it's not valid to replace `string` with the
+  // result of ToDirect here. Instead, we rely on in-place flattening done by
+  // String::Flatten.
+  // TODO(jgruber): Consider changing ToDirectStringAssembler behavior here
+  // since this aspect is surprising. The result of `ToDirect` could always
+  // equal the input in length and contents. SlicedString unpacking could
+  // happen in `TryToSequential`.
   to_direct.ToDirect();
 
   // Since the RegExp has been compiled, data contains a RegExpData object.
@@ -808,12 +815,11 @@ TNode<UintPtrT> RegExpBuiltinsAssembler::RegExpExecInternal2(
     // Check the result.
     TNode<IntPtrT> int_result = ChangeInt32ToIntPtr(result);
     var_result = UncheckedCast<UintPtrT>(int_result);
+    static_assert(RegExp::kInternalRegExpSuccess == 1);
+    static_assert(RegExp::kInternalRegExpFailure == 0);
     GotoIf(IntPtrGreaterThanOrEqual(
-               int_result, IntPtrConstant(RegExp::kInternalRegExpSuccess)),
+               int_result, IntPtrConstant(RegExp::kInternalRegExpFailure)),
            &out);
-    GotoIf(
-        IntPtrEqual(int_result, IntPtrConstant(RegExp::kInternalRegExpFailure)),
-        &out);
     GotoIf(IntPtrEqual(int_result,
                        IntPtrConstant(RegExp::kInternalRegExpException)),
            &if_exception);
@@ -851,7 +857,7 @@ TNode<UintPtrT> RegExpBuiltinsAssembler::RegExpExecInternal2(
     static_assert(
         Internals::IsValidSmi(Isolate::kJSRegexpStaticOffsetsVectorSize));
     TNode<Smi> result_as_smi = CAST(CallRuntime(
-        Runtime::kRegExpExperimentalOneshotExec2, context, regexp, string,
+        Runtime::kRegExpExperimentalOneshotExec, context, regexp, string,
         last_index, SmiFromInt32(result_offsets_vector_length)));
     var_result = UncheckedCast<UintPtrT>(SmiUntag(result_as_smi));
 #ifdef DEBUG
@@ -871,7 +877,7 @@ TNode<UintPtrT> RegExpBuiltinsAssembler::RegExpExecInternal2(
     static_assert(
         Internals::IsValidSmi(Isolate::kJSRegexpStaticOffsetsVectorSize));
     TNode<Smi> result_as_smi = CAST(
-        CallRuntime(Runtime::kRegExpExec2, context, regexp, string, last_index,
+        CallRuntime(Runtime::kRegExpExec, context, regexp, string, last_index,
                     SmiFromInt32(result_offsets_vector_length)));
     var_result = UncheckedCast<UintPtrT>(SmiUntag(result_as_smi));
 #ifdef DEBUG
@@ -884,8 +890,8 @@ TNode<UintPtrT> RegExpBuiltinsAssembler::RegExpExecInternal2(
   BIND(&atom);
   {
     var_result =
-        RegExpExecAtom2(context, CAST(data), string, CAST(last_index),
-                        result_offsets_vector, result_offsets_vector_length);
+        RegExpExecAtom(context, CAST(data), string, CAST(last_index),
+                       result_offsets_vector, result_offsets_vector_length);
     Goto(&out);
   }
 
@@ -1044,7 +1050,7 @@ void RegExpBuiltinsAssembler::BranchIfRegExpResult(const TNode<Context> context,
   }
 }
 
-TNode<UintPtrT> RegExpBuiltinsAssembler::RegExpExecAtom2(
+TNode<UintPtrT> RegExpBuiltinsAssembler::RegExpExecAtom(
     TNode<Context> context, TNode<AtomRegExpData> data,
     TNode<String> subject_string, TNode<Smi> last_index,
     TNode<RawPtrT> result_offsets_vector,
@@ -1687,7 +1693,7 @@ TNode<JSArray> RegExpBuiltinsAssembler::RegExpPrototypeSplitBody(
 
       BIND(&if_stringisempty);
       {
-        TNode<IntPtrT> num_matches = UncheckedCast<IntPtrT>(RegExpExecInternal2(
+        TNode<IntPtrT> num_matches = UncheckedCast<IntPtrT>(RegExpExecInternal(
             context, regexp, string, SmiZero(), result_offsets_vector,
             result_offsets_vector_length));
 
@@ -1753,7 +1759,7 @@ TNode<JSArray> RegExpBuiltinsAssembler::RegExpPrototypeSplitBody(
 
       // Search for the given {regexp}.
 
-      TNode<IntPtrT> num_matches = UncheckedCast<IntPtrT>(RegExpExecInternal2(
+      TNode<IntPtrT> num_matches = UncheckedCast<IntPtrT>(RegExpExecInternal(
           context, regexp, string, next_search_from, result_offsets_vector,
           result_offsets_vector_length));
 
@@ -1982,7 +1988,7 @@ TNode<IntPtrT> RegExpBuiltinsAssembler::RegExpExecInternal_Batched(
     compiler::ScopedExceptionHandler handler(this, &if_exception,
                                              &var_exception);
 
-    var_num_matches_in_batch = UncheckedCast<IntPtrT>(RegExpExecInternal2(
+    var_num_matches_in_batch = UncheckedCast<IntPtrT>(RegExpExecInternal(
         context, regexp, subject, SmiFromInt32(var_last_index.value()),
         result_offsets_vector, SmiToInt32(result_offsets_vector_length)));
 

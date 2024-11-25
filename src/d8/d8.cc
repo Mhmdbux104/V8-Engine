@@ -587,7 +587,7 @@ class DummySourceStream : public v8::ScriptCompiler::ExternalSourceStream {
   DummySourceStream(Isolate* isolate, Local<String> source) : done_(false) {
     source_length_ = source->Length();
     source_buffer_ = std::make_unique<uint16_t[]>(source_length_);
-    source->Write(isolate, source_buffer_.get(), 0, source_length_);
+    source->WriteV2(isolate, 0, source_length_, source_buffer_.get());
   }
 
   size_t GetMoreData(const uint8_t** src) override {
@@ -1194,7 +1194,7 @@ MaybeLocal<Object> Shell::FetchModuleSource(Local<Module> referrer,
       // GetModuleSource() must always return a throw completion whose [[Value]]
       // is a ReferenceError.
       ThrowException(
-          isolate, v8::Exception::ReferenceError(String::NewFromUtf8Literal(
+          isolate, v8::Exception::SyntaxError(String::NewFromUtf8Literal(
                        isolate, "Module source can not be imported for type")));
       return MaybeLocal<Object>();
   }
@@ -2823,7 +2823,7 @@ void WriteToFile(FILE* file, const v8::FunctionCallbackInfo<v8::Value>& info,
     }
 
     v8::String::Utf8Value str(info.GetIsolate(), str_obj);
-    int n = static_cast<int>(fwrite(*str, sizeof(**str), str.length(), file));
+    size_t n = fwrite(*str, sizeof(**str), str.length(), file);
     if (n != str.length()) {
       printf("Error in fwrite\n");
       base::OS::ExitProcess(1);
@@ -4786,9 +4786,9 @@ class InspectorClient : public v8_inspector::V8InspectorClient {
     Local<String> message = info[0]->ToString(context).ToLocalChecked();
     v8_inspector::V8InspectorSession* session =
         InspectorClient::GetSession(context);
-    int length = message->Length();
+    uint32_t length = message->Length();
     std::unique_ptr<uint16_t[]> buffer(new uint16_t[length]);
-    message->Write(isolate, buffer.get(), 0, length);
+    message->WriteV2(isolate, 0, length, buffer.get());
     v8_inspector::StringView message_view(buffer.get(), length);
     {
       v8::SealHandleScope seal_handle_scope(isolate);

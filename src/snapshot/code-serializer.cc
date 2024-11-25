@@ -75,7 +75,10 @@ ScriptCompiler::CachedData* CodeSerializer::Serialize(
   CodeSerializer cs(isolate, SerializedCodeData::SourceHash(
                                  source, script->origin_options()));
   DisallowGarbageCollection no_gc;
+
+#ifndef DEBUG
   cs.reference_map()->AddAttachedReference(*source);
+#endif
   AlignedCachedData* cached_data = cs.SerializeSharedFunctionInfo(info);
 
   if (v8_flags.profile_deserialization) {
@@ -215,6 +218,31 @@ void CodeSerializer::SerializeObjectImpl(Handle<HeapObject> obj,
     data->set_job(kNullAddress);
     SerializeGeneric(data, slot_type);
     data->set_job(job);
+    return;
+  } else if (InstanceTypeChecker::IsScopeInfo(instance_type)) {
+    // TODO(ishell): define a dedicated instance type for DependentCode and
+    // serialize DependentCode objects as an empty_dependent_code instead
+    // of customizing ScopeInfo serialization.
+    static_assert(DEPENDENT_CODE_TYPE == WEAK_ARRAY_LIST_TYPE);
+    Handle<ScopeInfo> scope_info = Cast<ScopeInfo>(obj);
+    Handle<DependentCode> dependent_code;
+    bool restore_dependent_code = false;
+    if (scope_info->SloppyEvalCanExtendVars()) {
+      // If |scope_info| has a dependent code field, serialize it as an empty
+      // dependent code in order to avoid accidental serialization of optimized
+      // code.
+      Tagged<DependentCode> empty_dependent_code =
+          DependentCode::empty_dependent_code(ReadOnlyRoots(isolate()));
+      if (scope_info->dependent_code() != empty_dependent_code) {
+        dependent_code = handle(scope_info->dependent_code(), isolate());
+        restore_dependent_code = true;
+        scope_info->set_dependent_code(empty_dependent_code);
+      }
+    }
+    SerializeGeneric(scope_info, slot_type);
+    if (restore_dependent_code) {
+      scope_info->set_dependent_code(*dependent_code);
+    }
     return;
   }
 
@@ -633,11 +661,20 @@ MaybeHandle<SharedFunctionInfo> CodeSerializer::FinishOffThreadDeserialize(
   } else {
     DirectHandle<Script> script(Cast<Script>(result->script()), isolate);
     // Fix up the source on the script. This should be the only deserialized
-    // script, and the off-thread deserializer should have set its source to
-    // the empty string.
+    // script, and the off-thread deserializer should have set its source to the
+    // empty string. In debug mode the code cache does contain the original
+    // source.
     DCHECK_EQ(data.scripts.size(), 1);
     DCHECK_EQ(*script, *data.scripts[0]);
-    DCHECK_EQ(script->source(), ReadOnlyRoots(isolate).empty_string());
+#ifdef DEBUG
+    if (!Cast<String>(script->source())->Equals(*source)) {
+      isolate->PushStackTraceAndDie(
+          reinterpret_cast<void*>(script->source().ptr()),
+          reinterpret_cast<void*>(source->ptr()));
+    }
+#else
+    CHECK_EQ(script->source(), ReadOnlyRoots(isolate).empty_string());
+#endif
     Script::SetSource(isolate, script, source);
 
     // Fix up the script list to include the newly deserialized script.

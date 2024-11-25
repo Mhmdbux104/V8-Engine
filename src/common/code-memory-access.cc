@@ -9,6 +9,9 @@
 #include "src/common/code-memory-access-inl.h"
 #include "src/objects/instruction-stream-inl.h"
 #include "src/utils/allocation.h"
+#ifdef V8_ENABLE_WEBASSEMBLY
+#include "src/wasm/wasm-code-pointer-table-inl.h"
+#endif
 
 namespace v8 {
 namespace internal {
@@ -324,6 +327,14 @@ ThreadIsolation::JitPageReference::LookupAllocation(base::Address addr,
   return it->second;
 }
 
+bool ThreadIsolation::JitPageReference::Contains(base::Address addr,
+                                                 size_t size,
+                                                 JitAllocationType type) const {
+  auto it = jit_page_->allocations_.find(addr);
+  return it != jit_page_->allocations_.end() && it->second.Size() == size &&
+         it->second.Type() == type;
+}
+
 void ThreadIsolation::JitPageReference::UnregisterAllocation(
     base::Address addr) {
   // TODO(sroettger): check that the memory is not in use (scan shadow stacks).
@@ -480,14 +491,6 @@ WritableJitAllocation ThreadIsolation::LookupJitAllocation(
   return WritableJitAllocation(
       addr, size, type, WritableJitAllocation::JitAllocationSource::kLookup,
       enforce_write_api);
-}
-
-// static
-WritableJumpTablePair ThreadIsolation::LookupJumpTableAllocations(
-    Address jump_table_address, size_t jump_table_size,
-    Address far_jump_table_address, size_t far_jump_table_size) {
-  return WritableJumpTablePair(jump_table_address, jump_table_size,
-                               far_jump_table_address, far_jump_table_size);
 }
 
 // static
@@ -663,6 +666,58 @@ WritableJitAllocation WritableJitAllocation::ForInstructionStream(
       ThreadIsolation::JitAllocationType::kInstructionStream,
       JitAllocationSource::kLookup);
 }
+
+#ifdef V8_ENABLE_WEBASSEMBLY
+
+// static
+WritableJumpTablePair ThreadIsolation::LookupJumpTableAllocations(
+    Address jump_table_address, size_t jump_table_size,
+    Address far_jump_table_address, size_t far_jump_table_size) {
+  return WritableJumpTablePair(jump_table_address, jump_table_size,
+                               far_jump_table_address, far_jump_table_size);
+}
+
+WritableJumpTablePair::~WritableJumpTablePair() {
+#ifdef DEBUG
+  if (jump_table_pages_.has_value()) {
+    // We disabled RWX write access for debugging. But we'll need it in the
+    // destructor again to release the jit page reference.
+    write_scope_.SetWritable();
+  }
+#endif
+}
+
+WritableJumpTablePair::WritableJumpTablePair(
+    Address jump_table_address, size_t jump_table_size,
+    Address far_jump_table_address, size_t far_jump_table_size,
+    WritableJumpTablePair::ForTestingTag)
+    : writable_jump_table_(WritableJitAllocation::ForNonExecutableMemory(
+          jump_table_address, jump_table_size,
+          ThreadIsolation::JitAllocationType::kWasmJumpTable)),
+      writable_far_jump_table_(WritableJitAllocation::ForNonExecutableMemory(
+          far_jump_table_address, far_jump_table_size,
+          ThreadIsolation::JitAllocationType::kWasmFarJumpTable)),
+      write_scope_("for testing") {}
+
+// static
+WritableJumpTablePair WritableJumpTablePair::ForTesting(
+    Address jump_table_address, size_t jump_table_size,
+    Address far_jump_table_address, size_t far_jump_table_size) {
+  return WritableJumpTablePair(jump_table_address, jump_table_size,
+                               far_jump_table_address, far_jump_table_size,
+                               ForTestingTag{});
+}
+
+void WritableJumpTablePair::SetCodePointerTableEntry(uint32_t index,
+                                                     Address target) {
+  std::optional<RwxMemoryWriteScope> write_scope =
+      writable_jump_table_.WriteScopeForApiEnforcement();
+
+  wasm::GetProcessWideWasmCodePointerTable()->SetEntrypointWithRwxWriteScope(
+      index, target, write_scope_);
+}
+
+#endif
 
 template <size_t offset>
 void WritableFreeSpace::ClearTagged(size_t count) const {
