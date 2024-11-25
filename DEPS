@@ -129,9 +129,9 @@ vars = {
 
 deps = {
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'c18b4cb60dc1dfe2021f5b30c9a50504da557ac6',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '1cef4b61e5a87f26f87c5dcec3c4d3a78d1bce9e',
   'buildtools':
-    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '616e80b90c555cd68cec017bfc270194aa585d80',
+    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '9bd3d4d9fa18f30a2f4ee7deb34d1979245a460f',
   'buildtools/linux64': {
     'packages': [
       {
@@ -305,13 +305,13 @@ deps = {
   'third_party/jsoncpp/source':
     Var('chromium_url') + '/external/github.com/open-source-parsers/jsoncpp.git'+ '@' + '42e892d96e47b1f6e29844cc705e148ec4856448',
   'third_party/libc++/src':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + 'e9288ebce451f6203b72e159aa30109206ca5fdc',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + '2f906ff5d31e12fb610a1ca24f1b9c68768378d8',
   'third_party/libc++abi/src':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxxabi.git' + '@' + '6c4fa00e4becc30085cbc8b44c2764ef307daae2',
   'third_party/libunwind/src':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/libunwind.git' + '@' + '5b01ea4a6f3b666b7d190e7cb7c31db2ed4d94ce',
   'third_party/llvm-libc/src':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libc.git' + '@' + 'e2cafc7ab52d3cec1d0311bc83588868a62a83f0',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libc.git' + '@' + 'c53be8c83a237e77deb079d015bce29d64b2d8d0',
   'third_party/llvm-build/Release+Asserts': {
     'dep_type': 'gcs',
     'bucket': 'chromium-browser-clang',
