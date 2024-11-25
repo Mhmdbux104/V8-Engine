@@ -16,6 +16,92 @@
       "message": "PTAL!\nNico for src/compiler\nLeszek for the rest...",
       "revId": "16247d8153fd7abb0480f88c5971d12b66b6226c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a484ea6b_a0618485",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-25T10:59:28Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "16247d8153fd7abb0480f88c5971d12b66b6226c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "622cf837_dc4cfde6",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8317,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-25T10:59:28Z",
+      "side": 1,
+      "message": "Do we handle `-0.0` correctly here?",
+      "range": {
+        "startLine": 8317,
+        "startChar": 32,
+        "endLine": 8317,
+        "endChar": 53
+      },
+      "revId": "16247d8153fd7abb0480f88c5971d12b66b6226c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e6082a2_fcda46b1",
+        "filename": "src/common/globals.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2147,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-25T10:59:28Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `0x1FF`?",
+      "range": {
+        "startLine": 2147,
+        "startChar": 13,
+        "endLine": 2147,
+        "endChar": 16
+      },
+      "revId": "16247d8153fd7abb0480f88c5971d12b66b6226c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1e2e40fc_0682df2d",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1737,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-25T10:59:28Z",
+      "side": 1,
+      "message": "I think in the case where we statically know that both inputs are `kAdditiveSafeIntegerOrMinusZero` and the `hint` also reflects that, we now use a `CheckedNumberAsWord32` info although that shouldn\u0027t be necessary. I think it is better to split that into two branches.",
+      "range": {
+        "startLine": 1737,
+        "startChar": 19,
+        "endLine": 1737,
+        "endChar": 75
+      },
+      "revId": "16247d8153fd7abb0480f88c5971d12b66b6226c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
