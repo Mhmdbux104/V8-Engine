@@ -19,6 +19,8 @@ std::ostream& operator<<(std::ostream& os, BinaryOperationHint hint) {
       return os << "SignedSmall";
     case BinaryOperationHint::kSignedSmallInputs:
       return os << "SignedSmallInputs";
+    case BinaryOperationHint::kAdditiveSafeIntegerOrMinusZeroInputs:
+      return os << "AdditiveSafeIntegerOrMinusZeroInputs";
     case BinaryOperationHint::kNumber:
       return os << "Number";
     case BinaryOperationHint::kNumberOrOddball:
