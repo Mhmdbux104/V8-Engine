@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa293dc1_983820e7",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-25T19:57:32Z",
+      "side": 1,
+      "message": "I\u0027m not sure this is correct because I don\u0027t think we have real float16 representation on all architectures. This should be Word16 (i.e. the \"raw bits\"), I think.",
+      "revId": "f8f4fbb4221247fe375648125901cc8a1a6fa2d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
