@@ -459,7 +459,7 @@ class RegExpCompiler {
   int AllocateRegister() {
     if (next_register_ >= RegExpMacroAssembler::kMaxRegister) {
       reg_exp_too_big_ = true;
-      return next_register_;
+      return RegExpMacroAssembler::kMaxRegister;
     }
     return next_register_++;
   }
