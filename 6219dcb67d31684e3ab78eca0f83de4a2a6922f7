@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b81cd4f_c0cfccc0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-25T14:02:30Z",
+      "side": 1,
+      "message": "Is this about:\na) Wrapping our hashes into `std::hash` specializations? (which is allowed by `std`)\nb) Using the default `std::hash` more?\n\nI think a) can work and avoid specializing the hash arg for data structures. b) will likely not work as Leszek mentioned for perf reasons.\n\nEither way, a tracking bug and possibly some discussion is needed.",
+      "parentUuid": "7c12c0c2_71382185",
+      "range": {
+        "startLine": 9,
+        "startChar": 28,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "6219dcb67d31684e3ab78eca0f83de4a2a6922f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "40b25c58_dcce0dc8",
