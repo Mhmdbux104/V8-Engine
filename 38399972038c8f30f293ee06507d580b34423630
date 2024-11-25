@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "380b6777_629eccda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-25T07:42:51Z",
+      "side": 1,
+      "message": "Looks like you have the needed approvals, but please wait for ftang@ or some other Intl expert to review before landing this. (Moving myself to cc.)",
+      "revId": "38399972038c8f30f293ee06507d580b34423630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
