@@ -16,6 +16,63 @@
       "message": "thanks!",
       "revId": "ece5e605dcfd8db702b0c7d7a82cd1cce66cd6ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df2d29ec_9041d4a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 20
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-25T14:08:04Z",
+      "side": 1,
+      "message": "LGTM, thanks! :)",
+      "revId": "ece5e605dcfd8db702b0c7d7a82cd1cce66cd6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "950ebb89_b762ff68",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 6651,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-25T14:08:04Z",
+      "side": 1,
+      "message": "```suggestion\n  V\u003cHeapObject\u003e object() const { return Base::input\u003cHeapObject\u003e(0); }\n```",
+      "revId": "ece5e605dcfd8db702b0c7d7a82cd1cce66cd6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4fd1609a_757f5b2c",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 20
+      },
+      "lineNbr": 6654,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-25T14:08:04Z",
+      "side": 1,
+      "message": "```suggestion\n      V\u003cHeapObject\u003e object, V\u003cMap\u003e map, V\u003cFrameState\u003e frame_state,\n```",
+      "range": {
+        "startLine": 6654,
+        "startChar": 5,
+        "endLine": 6654,
+        "endChar": 55
+      },
+      "revId": "ece5e605dcfd8db702b0c7d7a82cd1cce66cd6ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
