@@ -16,6 +16,92 @@
       "message": "thanks!",
       "revId": "c0013385caee0aa83e6ffd6ce97f76c857aa2623",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35aca514_efbbabe4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-25T09:02:26Z",
+      "side": 1,
+      "message": "You might also need add a reduction for your new node in TypedOptimization (cf `TypedOptimization::ReduceCheckMaps`; I know you\u0027ve looked at this before, but I don\u0027t recall a specific reason not to do the same for your new node).",
+      "revId": "c0013385caee0aa83e6ffd6ce97f76c857aa2623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f2f104c_ee2a859f",
+        "filename": "src/compiler/escape-analysis.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 826,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-25T09:02:26Z",
+      "side": 1,
+      "message": "Any chance you could extract this to a helper and call it both for CheckMaps and for TransitionElementsKindOrCheckMap?",
+      "range": {
+        "startLine": 804,
+        "startChar": 0,
+        "endLine": 826,
+        "endChar": 12
+      },
+      "revId": "c0013385caee0aa83e6ffd6ce97f76c857aa2623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34d36b38_8a0966f0",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2323,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-25T09:02:26Z",
+      "side": 1,
+      "message": "Is there a particular reason for using GetFrameStateInput instead of FindFrameStateBefore? These 2 don\u0027t return the same FrameState, and I\u0027m a bit worried that GetFrameStateInput is returning the wrong one here.",
+      "range": {
+        "startLine": 2323,
+        "startChar": 24,
+        "endLine": 2323,
+        "endChar": 65
+      },
+      "revId": "c0013385caee0aa83e6ffd6ce97f76c857aa2623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c817174_336c90e3",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 3176,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-25T09:02:26Z",
+      "side": 1,
+      "message": "Suggestion: instead of making this `UNLIKELY`, making the `IF (__ TaggedEqual(map, target_map))` above `LIKELY`.",
+      "range": {
+        "startLine": 3176,
+        "startChar": 10,
+        "endLine": 3176,
+        "endChar": 18
+      },
+      "revId": "c0013385caee0aa83e6ffd6ce97f76c857aa2623",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
