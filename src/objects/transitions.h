@@ -265,11 +265,13 @@ class V8_EXPORT_PRIVATE TransitionsAccessor {
 
   static inline Tagged<Map> GetTargetFromRaw(Tagged<MaybeObject> raw);
 
-  static void EnsureHasFullTransitionArray(Isolate* isolate,
-                                           DirectHandle<Map> map);
+  static void EnsureHasFullTransitionArray(
+      Isolate* isolate, DirectHandle<Map> map,
+      base::SharedMutex* full_transition_array_access = nullptr);
   static void SetPrototypeTransitions(
       Isolate* isolate, DirectHandle<Map> map,
-      DirectHandle<WeakFixedArray> proto_transitions);
+      DirectHandle<WeakFixedArray> proto_transitions,
+      base::SharedMutex* full_transition_array_access);
   static Tagged<WeakFixedArray> GetPrototypeTransitions(Isolate* isolate,
                                                         Tagged<Map> map);
 

@@ -419,27 +419,34 @@ bool TransitionsAccessor::PutPrototypeTransition(Isolate* isolate,
   base::SharedMutex* transition_array_mutex =
       isolate->full_transition_array_access();
 
+  // We shouldn't GC while holding the lock, since background threads could be
+  // waiting for the shared lock (outside of a safe point).
+  DisallowGarbageCollection no_gc;
   transition_array_mutex->LockExclusive();
+
   if (transitions > capacity) {
     // Grow the array if compacting it doesn't free space.
     if (!TransitionArray::CompactPrototypeTransitionArray(isolate, *cache)) {
-      transition_array_mutex->UnlockExclusive();
-      if (capacity == TransitionArray::kMaxCachedPrototypeTransitions)
-        return false;
+      {
+        transition_array_mutex->UnlockExclusive();
+        AllowGarbageCollection allow_gc;
+        if (capacity == TransitionArray::kMaxCachedPrototypeTransitions)
+          return false;
 
-      // GrowPrototypeTransitionArray can allocate, so it shouldn't hold the
-      // exclusive lock on {full_transition_array_access} mutex, since
-      // background threads could be waiting for the shared lock (outside of a
-      // safe point). This is not an issue, because GrowPrototypeTransitionArray
-      // doesn't actually modify in place the array, but instead return a new
-      // array.
-      transition_array_mutex->LockShared();
-      cache = TransitionArray::GrowPrototypeTransitionArray(
-          cache, 2 * transitions, isolate);
-      transition_array_mutex->UnlockShared();
+        // GrowPrototypeTransitionArray can allocate, so it shouldn't hold the
+        // exclusive lock on {full_transition_array_access} mutex, since
+        // background threads could be waiting for the shared lock (outside of a
+        // safe point). This is not an issue, because
+        // GrowPrototypeTransitionArray doesn't actually modify in place the
+        // array, but instead return a new array.
+        transition_array_mutex->LockShared();
+        cache = TransitionArray::GrowPrototypeTransitionArray(
+            cache, 2 * transitions, isolate);
+        transition_array_mutex->UnlockShared();
 
-      transition_array_mutex->LockExclusive();
-      SetPrototypeTransitions(isolate, map, cache);
+        transition_array_mutex->LockExclusive();
+      }
+      SetPrototypeTransitions(isolate, map, cache, transition_array_mutex);
     }
   }
 
@@ -574,22 +581,34 @@ void TransitionsAccessor::ReplaceTransitions(
 // static
 void TransitionsAccessor::SetPrototypeTransitions(
     Isolate* isolate, DirectHandle<Map> map,
-    DirectHandle<WeakFixedArray> proto_transitions) {
-  EnsureHasFullTransitionArray(isolate, map);
+    DirectHandle<WeakFixedArray> proto_transitions,
+    base::SharedMutex* full_transition_array_access) {
+  EnsureHasFullTransitionArray(isolate, map, full_transition_array_access);
   GetTransitionArray(isolate, map->raw_transitions(isolate, kAcquireLoad))
       ->SetPrototypeTransitions(*proto_transitions);
 }
 
 // static
-void TransitionsAccessor::EnsureHasFullTransitionArray(Isolate* isolate,
-                                                       DirectHandle<Map> map) {
+void TransitionsAccessor::EnsureHasFullTransitionArray(
+    Isolate* isolate, DirectHandle<Map> map,
+    base::SharedMutex* full_transition_array_access) {
   Encoding encoding =
       GetEncoding(isolate, map->raw_transitions(isolate, kAcquireLoad));
   if (encoding == kFullTransitionArray) return;
   int nof =
       (encoding == kUninitialized || encoding == kMigrationTarget) ? 0 : 1;
-  DirectHandle<TransitionArray> result =
-      isolate->factory()->NewTransitionArray(nof);
+
+  DirectHandle<TransitionArray> result;
+  if (full_transition_array_access) {
+    // Release the lock before potentially causing a GC.
+    full_transition_array_access->UnlockExclusive();
+    AllowGarbageCollection allow_gc;
+    result = isolate->factory()->NewTransitionArray(nof);
+    full_transition_array_access->LockExclusive();
+  } else {
+    result = isolate->factory()->NewTransitionArray(nof);
+  }
+
   // Reload encoding after possible GC.
   encoding = GetEncoding(isolate, map->raw_transitions(isolate, kAcquireLoad));
   if (nof == 1) {
