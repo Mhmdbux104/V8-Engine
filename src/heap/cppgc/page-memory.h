@@ -71,8 +71,7 @@ class V8_EXPORT_PRIVATE PageMemoryRegion final {
   const PageMemory GetPageMemory() const {
     return PageMemory(
         MemoryRegion(reserved_region().base(), reserved_region().size()),
-        MemoryRegion(reserved_region().base() + kGuardPageSize,
-                     reserved_region().size() - 2 * kGuardPageSize));
+        MemoryRegion(reserved_region().base(), reserved_region().size()));
   }
 
   // Lookup writeable base for an |address| that's contained in
@@ -216,13 +215,6 @@ class V8_EXPORT_PRIVATE PageBackend final {
   std::unordered_map<PageMemoryRegion*, std::unique_ptr<PageMemoryRegion>>
       large_page_memory_regions_;
 };
-
-// Returns true if the provided allocator supports committing at the required
-// granularity.
-inline bool SupportsCommittingGuardPages(PageAllocator& allocator) {
-  return kGuardPageSize != 0 &&
-         kGuardPageSize % allocator.CommitPageSize() == 0;
-}
 
 PageMemoryRegion* PageMemoryRegionTree::Lookup(ConstAddress address) const {
   auto it = set_.upper_bound(address);
