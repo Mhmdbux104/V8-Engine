@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a748be9f_354e372a",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-11-25T14:06:12Z",
+      "side": 1,
+      "message": "here and below for all methods with status results: let\u0027s add `V8_WARN_UNUSED_RESULT`",
+      "range": {
+        "startLine": 580,
+        "startChar": 0,
+        "endLine": 580,
+        "endChar": 29
+      },
+      "revId": "6f6330c6388b3cdc77f8f94ba1b46c07aa887cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
