@@ -22,6 +22,30 @@
       },
       "revId": "f110b90b108384c1951d5e23c8a31920cfd2dcfe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15e65412_9e6682d9",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-11-25T10:45:20Z",
+      "side": 1,
+      "message": "You\u0027re right! I\u0027ve changed the CL accordingly.",
+      "parentUuid": "b685a706_6c3215b7",
+      "range": {
+        "startLine": 69,
+        "startChar": 30,
+        "endLine": 69,
+        "endChar": 43
+      },
+      "revId": "f110b90b108384c1951d5e23c8a31920cfd2dcfe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
