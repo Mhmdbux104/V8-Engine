@@ -16,6 +16,29 @@
       "message": "Thanks! Leszek, PTAL!",
       "revId": "8065b82e1990f1ed427563d2659b5c9568e98e34",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0b9ec0c_208209b9",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-11-25T11:58:32Z",
+      "side": 1,
+      "message": "Actually thinking about that ... I don\u0027t think this is enough to check here. If we now see non-integer inputs, we will compute incorrect results, no?\n\nExample:\nWe have turned `(x + y) | 0` into `Word32Add(TruncateToWord32(CheckNumber(x)), TruncateToWord32(CheckNumber(y)))` which will compute `4` instead of `5` when we call this with `x \u003d y \u003d 2.6`, no? This will pass the `Number` check, but we now also need to deopt if we see something other than a `AdditiveSafeInteger`.",
+      "range": {
+        "startLine": 1741,
+        "startChar": 37,
+        "endLine": 1741,
+        "endChar": 77
+      },
+      "revId": "8065b82e1990f1ed427563d2659b5c9568e98e34",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
