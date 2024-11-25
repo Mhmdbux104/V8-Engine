@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c12c0c2_71382185",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-25T13:55:14Z",
+      "side": 1,
+      "message": "high level comment -- are we sure we want to do this? Our performance is pretty sensitive to our hashing implementation, and using `std::hash` we lose control over the hash algorithm. In chromium, I believe they\u0027ve moved to rapidhash, which we tried but got performance regressions with it (cc mlippautz); std::hash can\u0027t promise to be better.",
+      "range": {
+        "startLine": 9,
+        "startChar": 28,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "6219dcb67d31684e3ab78eca0f83de4a2a6922f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "40b25c58_dcce0dc8",
@@ -14,6 +37,24 @@
       "writtenOn": "2024-11-25T12:57:45Z",
       "side": 1,
       "message": "PTAL; also WDYT about renaming `src/base/functional.h` to `src/base/hashing.h`?",
+      "revId": "6219dcb67d31684e3ab78eca0f83de4a2a6922f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59178229_c91b6669",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-25T13:55:14Z",
+      "side": 1,
+      "message": "Yeah very much yes please, sticking to stdlib naming here doesn\u0027t make any sense IMO.",
+      "parentUuid": "40b25c58_dcce0dc8",
       "revId": "6219dcb67d31684e3ab78eca0f83de4a2a6922f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
