@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7706595e_35d23d4f",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1738,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-25T15:41:10Z",
+      "side": 1,
+      "message": "I wanted to experiment a bit with different growing strategies for the buffer in a follow-up.\nVariable length segments is one of the options I want to try.",
+      "parentUuid": "f3eb22c6_d33785f6",
+      "revId": "fa00a55a622d170ef076f6225b58622184898ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b61ec934_b928e63b",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-11-25T14:33:22Z",
       "side": 1,
       "message": "I wonder, what\u0027s faster, the above code or `AppendCStringLiteral(\"\\\":\");`?\nWe could also consider appending the prefix `\",\\\"\"` in one go.\n\nHere and in other similar places: given that outputting object names looks like a common case, it might be worth reshuffling the code to check whether the output buffer requires extending just once (for short enough strings).",
+      "revId": "fa00a55a622d170ef076f6225b58622184898ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb84e0c9_411a9d14",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2050,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-25T15:41:10Z",
+      "side": 1,
+      "message": "\u003e I wonder, what\u0027s faster, the above code or `AppendCStringLiteral(\"\\\":\");`?\n\nThe current version seems to be a little bit faster.\n\n\u003e Here and in other similar places: given that outputting object names looks like a common case, it might be worth reshuffling the code to check whether the output buffer requires extending just once (for short enough strings).\n\nGood point. I actually thought about something like `EnsureSpace()`, which would grow the buffer if needed, before but that doesn\u0027t work quite nicely. Avoiding the checks in the common case that the buffer is large enough sounds like a good idea though. Will try in a follow-up.",
+      "parentUuid": "b61ec934_b928e63b",
       "revId": "fa00a55a622d170ef076f6225b58622184898ef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62737fa4_b2b6bff4",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2295,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-25T15:41:10Z",
+      "side": 1,
+      "message": "Will look into it in a follow-up.",
+      "parentUuid": "3787b27a_2cf2dd0e",
+      "revId": "fa00a55a622d170ef076f6225b58622184898ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5a45210_e201b5ad",
@@ -99,6 +153,24 @@
       "writtenOn": "2024-11-25T14:33:22Z",
       "side": 1,
       "message": "I wonder if it makes sense to support JSPrimitiveWrapper objects here too to avoid unnecessary fallbacks to slow path...",
+      "revId": "fa00a55a622d170ef076f6225b58622184898ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38d2dd99_057bd84c",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2493,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-25T15:41:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5a45210_e201b5ad",
       "revId": "fa00a55a622d170ef076f6225b58622184898ef8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -126,6 +198,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "62edf308_0c82beb4",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2510,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-25T15:41:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "44b0dc01_67f5b3b6",
+      "range": {
+        "startLine": 2510,
+        "startChar": 53,
+        "endLine": 2510,
+        "endChar": 70
+      },
+      "revId": "fa00a55a622d170ef076f6225b58622184898ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2342bd52_b0633ec7",
@@ -139,6 +235,30 @@
       "writtenOn": "2024-11-25T14:33:22Z",
       "side": 1,
       "message": "Here and below: it\u0027s probably a rare case but  \n1) the fast implementation allows us to reuse these buffers across stringify call,\n2) why do we have to convert integer values to hex via doubles?",
+      "range": {
+        "startLine": 2585,
+        "startChar": 14,
+        "endLine": 2585,
+        "endChar": 31
+      },
+      "revId": "fa00a55a622d170ef076f6225b58622184898ef8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1876855_c02eefe6",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 2585,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-25T15:41:10Z",
+      "side": 1,
+      "message": "Yeah I don\u0027t know why we convert integer hex values via doubles.\nThis is one of the things that I will also look into as part of improving `DoubleToCString` (if we use a bigger library like `fmt` in the end, we can also use their implementation for creating hex strings).",
+      "parentUuid": "2342bd52_b0633ec7",
       "range": {
         "startLine": 2585,
         "startChar": 14,
