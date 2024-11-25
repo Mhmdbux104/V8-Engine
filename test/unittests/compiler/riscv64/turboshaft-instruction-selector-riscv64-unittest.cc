@@ -160,12 +160,12 @@ const MachInst2 kAddSubInstructions[] = {
 // IntArithTest instructions, one node.
 // ----------------------------------------------------------------------------
 
-const MachInst1 kAddSubOneInstructions[] = {
-    // {TSBinop::kInt32Neg, "Int32Neg", kRiscvSub32,
-    //  MachineType::Int32()},
-    // {TSBinop::kInt64Neg, "Int64Neg", kRiscvSub64,
-    //  MachineType::Int64()}
-};
+// const MachInst1 kAddSubOneInstructions[] = {
+//     {TSBinop::kInt32Neg, "Int32Neg", kRiscvSub32,
+//      MachineType::Int32()},
+//     {TSBinop::kInt64Neg, "Int64Neg", kRiscvSub64,
+//      MachineType::Int64()}
+// };
 
 // ----------------------------------------------------------------------------
 // Arithmetic compare instructions.
