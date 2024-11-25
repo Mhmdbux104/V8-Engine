@@ -2489,6 +2489,7 @@ Builtin Deoptimizer::TrampolineForBuiltinContinuation(
 TranslatedValue Deoptimizer::TranslatedValueForWasmReturnKind(
     std::optional<wasm::ValueKind> wasm_call_return_kind) {
   if (wasm_call_return_kind) {
+    if ((true)) UNREACHABLE();
     switch (wasm_call_return_kind.value()) {
       case wasm::kI32:
         return TranslatedValue::NewInt32(
