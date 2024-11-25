@@ -92,6 +92,7 @@ Address AllocateJumpTableThunk(
 }
 
 void CompileJumpTableThunk(Address thunk, Address jump_target) {
+  RwxMemoryWriteScopeForTesting write_scope;
   MacroAssembler masm(CcTest::i_isolate()->allocator(), AssemblerOptions{},
                       CodeObjectRequired::kNo,
                       ExternalAssemblerBuffer(reinterpret_cast<void*>(thunk),
@@ -290,7 +291,10 @@ TEST(JumpTablePatchingStress) {
         Address thunk =
             AllocateJumpTableThunk(slot_start + slot_offset, thunk_slot_buffer,
                                    &used_thunk_slots, &thunk_buffers);
-        ZapCode(thunk, kThunkBufferSize);
+        {
+          RwxMemoryWriteScopeForTesting write_scope;
+          ZapCode(thunk, kThunkBufferSize);
+        }
         patcher_thunks.push_back(thunk);
         TRACE("  generated jump thunk: " V8PRIxPTR_FMT "\n",
               patcher_thunks.back());
