@@ -42,7 +42,7 @@ declare_args() {
 
   # Turns on all V8 debug features. Enables running V8 in a pseudo debug mode
   # within a release Chrome.
-  v8_enable_debugging_features = is_debug
+  v8_enable_debugging_features = is_debug || dcheck_always_on
 
   # Enable ECMAScript Internationalization API. Enabling this feature will
   # add a dependency on the ICU library.
