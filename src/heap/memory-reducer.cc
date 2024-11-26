@@ -70,7 +70,7 @@ void MemoryReducer::TimerTask::RunInternal() {
 void MemoryReducer::NotifyTimer(const Event& event) {
   if (state_.id() != kWait) return;
   DCHECK_EQ(kTimer, event.type);
-  state_ = Step(state_, event);
+  state_ = Step(state_, event, heap_);
   if (state_.id() == kRun) {
     DCHECK(heap()->incremental_marking()->IsStopped());
     DCHECK(v8_flags.incremental_marking);
@@ -111,7 +111,7 @@ void MemoryReducer::NotifyMarkCompact(size_t committed_memory_before) {
       false,
       false};
   const State old_state = state_;
-  state_ = Step(state_, event);
+  state_ = Step(state_, event, heap_);
   if (old_state.id() != kWait && state_.id() == kWait) {
     // If we are transitioning to the WAIT state, start the timer.
     ScheduleTimer(state_.next_gc_start_ms() - event.time_ms);
@@ -132,7 +132,7 @@ void MemoryReducer::NotifyPossibleGarbage() {
                                    false,
                                    false};
   const Id old_action = state_.id();
-  state_ = Step(state_, event);
+  state_ = Step(state_, event, heap_);
   if (old_action != kWait && state_.id() == kWait) {
     // If we are transitioning to the WAIT state, start the timer.
     ScheduleTimer(state_.next_gc_start_ms() - event.time_ms);
@@ -146,8 +146,8 @@ bool MemoryReducer::WatchdogGC(const State& state, const Event& event) {
 
 
 // For specification of this function see the comment for MemoryReducer class.
-MemoryReducer::State MemoryReducer::Step(const State& state,
-                                         const Event& event) {
+MemoryReducer::State MemoryReducer::Step(const State& state, const Event& event,
+                                         const Heap* heap) {
   DCHECK(v8_flags.memory_reducer);
   DCHECK(v8_flags.incremental_marking);
 
@@ -202,7 +202,8 @@ MemoryReducer::State MemoryReducer::Step(const State& state,
     case kRun:
       CHECK_LE(state.started_gcs(), MaxNumberOfGCs());
       if (event.type == kMarkCompact) {
-        if (state.started_gcs() < MaxNumberOfGCs() &&
+        if (!heap->isolate()->IsFrozen() &&
+            state.started_gcs() < MaxNumberOfGCs() &&
             (event.next_gc_likely_to_collect_more ||
              state.started_gcs() == 1)) {
           return State::CreateWait(state.started_gcs(),
