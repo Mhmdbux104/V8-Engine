@@ -6,10 +6,13 @@
 
 #include "src/common/globals.h"
 #include "src/execution/isolate-inl.h"
+#include "src/heap/heap-layout.h"
 #include "src/heap/marking-inl.h"
 #include "src/heap/memory-chunk-metadata.h"
 #include "src/heap/memory-chunk.h"
+#include "src/objects/objects.h"
 #include "src/objects/visitors.h"
+#include "v8-internal.h"
 
 #ifdef V8_COMPRESS_POINTERS
 #include "src/common/ptr-compr-inl.h"
@@ -20,7 +23,7 @@ namespace internal {
 
 ConservativeStackVisitor::ConservativeStackVisitor(
     Isolate* isolate, RootVisitor* delegate, GarbageCollector collector,
-    UseMarkingBitmap use_marking_bitmap)
+    HandleMissingObjectsInBitmap handle_missing_objects)
     : cage_base_(isolate),
 #ifdef V8_EXTERNAL_CODE_SPACE
       code_cage_base_(isolate->code_cage_base()),
@@ -32,7 +35,7 @@ ConservativeStackVisitor::ConservativeStackVisitor(
       delegate_(delegate),
       allocator_(isolate->heap()->memory_allocator()),
       collector_(collector),
-      use_marking_bitmap_(use_marking_bitmap) {
+      handle_missing_objects_(handle_missing_objects) {
 }
 
 #ifdef V8_COMPRESS_POINTERS
@@ -91,6 +94,12 @@ Address ConservativeStackVisitor::FindBasePtr(
     // space or filler objects in large pages. A few cctests violate this now.
     Tagged<HeapObject> obj(
         static_cast<const LargePageMetadata*>(chunk_metadata)->GetObject());
+    if (HeapLayout::IsSelfForwarded(obj)) {
+      DCHECK_EQ(collector_, GarbageCollector::SCAVENGER);
+      DCHECK(v8_flags.scavenger_pinning_objects);
+      // Object was already found and scavenged during the current stack scan.
+      return kNullAddress;
+    }
     return IsFreeSpaceOrFiller(obj, cage_base) ? kNullAddress : obj.address();
   }
 
@@ -100,18 +109,37 @@ Address ConservativeStackVisitor::FindBasePtr(
   // TODO(379788114): Create a temporary bitmap for repeated visits to the same
   // page during CSS from Scavenger.
   Address base_ptr =
-      use_marking_bitmap_ == UseMarkingBitmap::kEnabled
-          ? MarkingBitmap::FindPreviousValidObject(page, maybe_inner_ptr)
-          : page->area_start();
+      MarkingBitmap::FindPreviousValidObject(page, maybe_inner_ptr);
   // Iterate through the objects in the page forwards, until we find the object
   // containing maybe_inner_ptr.
   DCHECK_LE(base_ptr, maybe_inner_ptr);
   while (true) {
     Tagged<HeapObject> obj(HeapObject::FromAddress(base_ptr));
-    const int size = obj->Size(cage_base);
+    MapWord map_word = obj->map_word(cage_base, kRelaxedLoad);
+    if (map_word.IsForwardingAddress()) {
+      DCHECK(HeapLayout::IsSelfForwarded(obj));
+      DCHECK_EQ(collector_, GarbageCollector::SCAVENGER);
+      DCHECK(v8_flags.scavenger_pinning_objects);
+      DCHECK(page->marking_bitmap()->MarkBitFromAddress(base_ptr).Get());
+      return kNullAddress;
+    }
+    if (handle_missing_objects_ == HandleMissingObjectsInBitmap::kSet) {
+      page->marking_bitmap()
+          ->MarkBitFromAddress(base_ptr)
+          .Set<AccessMode::NON_ATOMIC>();
+    }
+    const int size = obj->SizeFromMap(map_word.ToMap());
     DCHECK_LT(0, size);
-    if (maybe_inner_ptr < base_ptr + size)
+    if (maybe_inner_ptr < base_ptr + size) {
+      if (handle_missing_objects_ == HandleMissingObjectsInBitmap::kSet) {
+        if (base_ptr + size < page->area_end()) {
+          page->marking_bitmap()
+              ->MarkBitFromAddress(base_ptr + size)
+              .Set<AccessMode::NON_ATOMIC>();
+        }
+      }
       return IsFreeSpaceOrFiller(obj, cage_base) ? kNullAddress : base_ptr;
+    }
     base_ptr += size;
     DCHECK_LT(base_ptr, page->area_end());
   }
