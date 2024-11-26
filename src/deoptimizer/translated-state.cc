@@ -2006,6 +2006,10 @@ TranslatedValue* TranslatedState::GetValueByObjectIndex(int object_index) {
 Handle<HeapObject> TranslatedState::ResolveStringConcat(TranslatedValue* slot) {
   CHECK_EQ(TranslatedValue::kUninitialized, slot->materialization_state());
 
+  if (slot->materialization_state() == TranslatedValue::kFinished) {
+    return slot->storage();
+  }
+
   int index = slot->string_concat_index();
   TranslatedState::ObjectPosition pos = string_concat_positions_[index];
   int value_index = pos.value_index_;
