@@ -118,6 +118,30 @@
       },
       "revId": "6d56810bbbcb83e2162fe35cb29daf4e357cfec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1d7df35_907478b6",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-11-26T08:52:14Z",
+      "side": 0,
+      "message": "I suspect we can\u0027t use `SkipRoot::kStack` anyways because of stack switching and in the future maybe generator objects with a stack frame. For those use-cases we seem to require full stack frame iteration.\n\nWhat do you think about simply DCHECKing here: `IsWasmContinuationObject() || IsForwarded()`. That way we wouldn\u0027t need `GetMapWordForPinnedObject`. It would also work with the Full GC and \"regular\" forwared objects.",
+      "parentUuid": "e2766c6c_9354bb59",
+      "range": {
+        "startLine": 285,
+        "startChar": 24,
+        "endLine": 285,
+        "endChar": 28
+      },
+      "revId": "6d56810bbbcb83e2162fe35cb29daf4e357cfec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

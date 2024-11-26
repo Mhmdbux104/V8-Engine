@@ -16,6 +16,40 @@
       "message": "ping",
       "revId": "8977a16a429bb90399c48552ee1ebe18d987f90e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "351a24ad_7a0ca11e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-11-26T08:52:14Z",
+      "side": 1,
+      "message": "Very cool, great work! Thanks for the refactoring, LGTM",
+      "revId": "8977a16a429bb90399c48552ee1ebe18d987f90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2151c5fa_a7440299",
+        "filename": "src/heap/heap-verifier.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-11-26T08:52:14Z",
+      "side": 1,
+      "message": "Awesome, I almost wanted to ask for it ;)",
+      "revId": "8977a16a429bb90399c48552ee1ebe18d987f90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
