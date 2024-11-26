@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3782028_7b6eca2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-11-26T14:00:07Z",
+      "side": 1,
+      "message": "Adding an owner for review of changes in code-serializer/ and execution/.",
+      "revId": "10980e5e9f14da27cca48532398a91a8cb0d45c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
