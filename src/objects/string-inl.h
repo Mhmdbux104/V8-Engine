@@ -369,7 +369,7 @@ class SequentialStringKey final : public StringTableKey {
     }
   }
 
-  Handle<String> GetHandleForInsertion(Isolate* isolate) {
+  DirectHandle<String> GetHandleForInsertion(Isolate* isolate) {
     DCHECK(!internalized_string_.is_null());
     return internalized_string_;
   }
@@ -377,7 +377,7 @@ class SequentialStringKey final : public StringTableKey {
  private:
   base::Vector<const Char> chars_;
   bool convert_;
-  Handle<String> internalized_string_;
+  DirectHandle<String> internalized_string_;
 };
 
 using OneByteStringKey = SequentialStringKey<uint8_t>;
@@ -395,8 +395,8 @@ class SeqSubStringKey final : public StringTableKey {
 #pragma warning(push)
 #pragma warning(disable : 4789)
 #endif
-  SeqSubStringKey(Isolate* isolate, Handle<SeqString> string, int from, int len,
-                  bool convert = false)
+  SeqSubStringKey(Isolate* isolate, DirectHandle<SeqString> string, int from,
+                  int len, bool convert = false)
       : StringTableKey(0, len),
         string_(string),
         from_(from),
@@ -427,7 +427,7 @@ class SeqSubStringKey final : public StringTableKey {
 
   void PrepareForInsertion(Isolate* isolate) {
     if (sizeof(Char) == 1 || (sizeof(Char) == 2 && convert_)) {
-      Handle<SeqOneByteString> result =
+      DirectHandle<SeqOneByteString> result =
           isolate->factory()->AllocateRawOneByteInternalizedString(
               length(), raw_hash_field());
       DisallowGarbageCollection no_gc;
@@ -435,7 +435,7 @@ class SeqSubStringKey final : public StringTableKey {
                 length());
       internalized_string_ = result;
     } else {
-      Handle<SeqTwoByteString> result =
+      DirectHandle<SeqTwoByteString> result =
           isolate->factory()->AllocateRawTwoByteInternalizedString(
               length(), raw_hash_field());
       DisallowGarbageCollection no_gc;
@@ -445,16 +445,16 @@ class SeqSubStringKey final : public StringTableKey {
     }
   }
 
-  Handle<String> GetHandleForInsertion(Isolate* isolate) {
+  DirectHandle<String> GetHandleForInsertion(Isolate* isolate) {
     DCHECK(!internalized_string_.is_null());
     return internalized_string_;
   }
 
  private:
-  Handle<typename CharTraits<Char>::String> string_;
+  DirectHandle<typename CharTraits<Char>::String> string_;
   int from_;
   bool convert_;
-  Handle<String> internalized_string_;
+  DirectHandle<String> internalized_string_;
 };
 
 using SeqOneByteSubStringKey = SeqSubStringKey<SeqOneByteString>;
@@ -469,7 +469,8 @@ bool String::Equals(Tagged<String> other) const {
 }
 
 // static
-bool String::Equals(Isolate* isolate, Handle<String> one, Handle<String> two) {
+bool String::Equals(Isolate* isolate, DirectHandle<String> one,
+                    DirectHandle<String> two) {
   if (one.is_identical_to(two)) return true;
   if (IsInternalizedString(*one) && IsInternalizedString(*two)) {
     return false;
@@ -1022,7 +1023,7 @@ Tagged<ConsString> String::VisitFlat(
 }
 
 // static
-size_t String::Utf8Length(Isolate* isolate, Handle<String> string) {
+size_t String::Utf8Length(Isolate* isolate, DirectHandle<String> string) {
   string = Flatten(isolate, string);
 
   DisallowGarbageCollection no_gc;
@@ -1043,7 +1044,8 @@ size_t String::Utf8Length(Isolate* isolate, Handle<String> string) {
   return utf8_length;
 }
 
-bool String::IsWellFormedUnicode(Isolate* isolate, Handle<String> string) {
+bool String::IsWellFormedUnicode(Isolate* isolate,
+                                 DirectHandle<String> string) {
   // One-byte strings are definitionally well formed and cannot have unpaired
   // surrogates.
   if (string->IsOneByteRepresentation()) return true;

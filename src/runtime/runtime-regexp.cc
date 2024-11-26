@@ -1073,7 +1073,7 @@ class MatchInfoBackedMatch : public String::Match {
                              : isolate_->factory()->empty_string();
   }
 
-  MaybeHandle<String> GetNamedCapture(Handle<String> name,
+  MaybeHandle<String> GetNamedCapture(DirectHandle<String> name,
                                       CaptureState* state) override {
     DCHECK(has_named_captures_);
     int capture_index = 0;
@@ -1159,7 +1159,7 @@ class VectorBackedMatch : public String::Match {
     return Object::ToString(isolate_, capture_obj);
   }
 
-  MaybeHandle<String> GetNamedCapture(Handle<String> name,
+  MaybeHandle<String> GetNamedCapture(DirectHandle<String> name,
                                       CaptureState* state) override {
     DCHECK(has_named_captures_);
 

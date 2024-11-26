@@ -218,11 +218,11 @@ V8_OBJECT class BigInt : public BigIntBase {
   bool IsNegative() const { return sign(); }
 
   static Maybe<bool> EqualToString(Isolate* isolate, DirectHandle<BigInt> x,
-                                   Handle<String> y);
-  static bool EqualToNumber(DirectHandle<BigInt> x, Handle<Object> y);
+                                   DirectHandle<String> y);
+  static bool EqualToNumber(DirectHandle<BigInt> x, DirectHandle<Object> y);
   static Maybe<ComparisonResult> CompareToString(Isolate* isolate,
                                                  DirectHandle<BigInt> x,
-                                                 Handle<String> y);
+                                                 DirectHandle<String> y);
   static ComparisonResult CompareToNumber(DirectHandle<BigInt> x,
                                           DirectHandle<Object> y);
   // Exposed for tests, do not call directly. Use CompareToNumber() instead.

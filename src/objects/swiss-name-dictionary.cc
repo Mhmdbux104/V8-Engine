@@ -109,8 +109,8 @@ bool SwissNameDictionary::EqualsForTesting(Tagged<SwissNameDictionary> other) {
 }
 
 // static
-Handle<SwissNameDictionary> SwissNameDictionary::ShallowCopy(
-    Isolate* isolate, Handle<SwissNameDictionary> table) {
+DirectHandle<SwissNameDictionary> SwissNameDictionary::ShallowCopy(
+    Isolate* isolate, DirectHandle<SwissNameDictionary> table) {
   // TODO(v8:11388) Consider doing some cleanup during copying: For example, we
   // could turn kDeleted into kEmpty in certain situations. But this would
   // require tidying up the enumeration table in a similar fashion as would be
@@ -123,7 +123,7 @@ Handle<SwissNameDictionary> SwissNameDictionary::ShallowCopy(
   int capacity = table->Capacity();
   int used_capacity = table->UsedCapacity();
 
-  Handle<SwissNameDictionary> new_table =
+  DirectHandle<SwissNameDictionary> new_table =
       isolate->factory()->NewSwissNameDictionaryWithCapacity(
           capacity, HeapLayout::InYoungGeneration(*table)
                         ? AllocationType::kYoung

@@ -29,8 +29,8 @@ class AlwaysSharedSpaceJSObject
       DirectHandle<DescriptorArray> descriptors, int enum_length);
 
   V8_WARN_UNUSED_RESULT static Maybe<bool> DefineOwnProperty(
-      Isolate* isolate, Handle<AlwaysSharedSpaceJSObject> shared_obj,
-      Handle<Object> key, PropertyDescriptor* desc,
+      Isolate* isolate, DirectHandle<AlwaysSharedSpaceJSObject> shared_obj,
+      DirectHandle<Object> key, PropertyDescriptor* desc,
       Maybe<ShouldThrow> should_throw);
 
   // This is a generic `HasInstance` that checks the constructor's initial map
@@ -38,7 +38,7 @@ class AlwaysSharedSpaceJSObject
   // kind of instanceof resolution resolution is used only for shared objects.
   static Maybe<bool> HasInstance(Isolate* isolate,
                                  DirectHandle<JSFunction> constructor,
-                                 Handle<Object> object);
+                                 DirectHandle<Object> object);
 
   static_assert(kHeaderSize == JSObject::kHeaderSize);
   TQ_OBJECT_CONSTRUCTORS(AlwaysSharedSpaceJSObject)

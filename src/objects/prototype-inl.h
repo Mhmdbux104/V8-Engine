@@ -15,7 +15,7 @@ namespace v8 {
 namespace internal {
 
 PrototypeIterator::PrototypeIterator(Isolate* isolate,
-                                     Handle<JSReceiver> receiver,
+                                     DirectHandle<JSReceiver> receiver,
                                      WhereToStart where_to_start,
                                      WhereToEnd where_to_end)
     : isolate_(isolate),
@@ -133,7 +133,7 @@ PrototypeIterator::AdvanceFollowingProxiesIgnoringAccessChecks() {
     isolate_->StackOverflow();
     return false;
   }
-  MaybeHandle<JSPrototype> proto =
+  MaybeDirectHandle<JSPrototype> proto =
       JSProxy::GetPrototype(Cast<JSProxy>(handle_));
   if (!proto.ToHandle(&handle_)) return false;
   is_at_end_ = where_to_end_ == END_AT_NON_HIDDEN || IsNull(*handle_, isolate_);

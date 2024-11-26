@@ -112,7 +112,7 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) Dictionary
                            PropertyDetails details);
 
   static Handle<Derived> ShallowCopy(
-      Isolate* isolate, Handle<Derived> dictionary,
+      Isolate* isolate, DirectHandle<Derived> dictionary,
       AllocationType allocation = AllocationType::kYoung);
 
  protected:
@@ -145,17 +145,18 @@ class BaseDictionaryShape : public BaseShape<Key> {
                                   PropertyDetails value);
 };
 
-class BaseNameDictionaryShape : public BaseDictionaryShape<Handle<Name>> {
+class BaseNameDictionaryShape : public BaseDictionaryShape<DirectHandle<Name>> {
  public:
   static inline bool IsMatch(DirectHandle<Name> key, Tagged<Object> other);
   static inline uint32_t Hash(ReadOnlyRoots roots, DirectHandle<Name> key);
   static inline uint32_t HashForObject(ReadOnlyRoots roots,
                                        Tagged<Object> object);
   template <AllocationType allocation = AllocationType::kYoung>
-  static inline Handle<Object> AsHandle(Isolate* isolate, Handle<Name> key);
+  static inline DirectHandle<Object> AsHandle(Isolate* isolate,
+                                              DirectHandle<Name> key);
   template <AllocationType allocation = AllocationType::kOld>
-  static inline Handle<Object> AsHandle(LocalIsolate* isolate,
-                                        Handle<Name> key);
+  static inline DirectHandle<Object> AsHandle(LocalIsolate* isolate,
+                                              DirectHandle<Name> key);
   static const int kEntryValueIndex = 1;
 };
 
@@ -189,14 +190,15 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) BaseNameDictionary
 
   // Allocate the next enumeration index. Possibly updates all enumeration
   // indices in the table.
-  static int NextEnumerationIndex(Isolate* isolate, Handle<Derived> dictionary);
+  static int NextEnumerationIndex(Isolate* isolate,
+                                  DirectHandle<Derived> dictionary);
   // Accessors for next enumeration index.
   inline int next_enumeration_index();
   inline void set_next_enumeration_index(int index);
 
   // Return the key indices sorted by its enumeration index.
-  static Handle<FixedArray> IterationIndices(Isolate* isolate,
-                                             Handle<Derived> dictionary);
+  static DirectHandle<FixedArray> IterationIndices(
+      Isolate* isolate, DirectHandle<Derived> dictionary);
 
   template <typename IsolateT>
   V8_WARN_UNUSED_RESULT static Handle<Derived> AddNoUpdateNextEnumerationIndex(
@@ -309,9 +311,10 @@ class NumberDictionaryBaseShape : public BaseDictionaryShape<uint32_t> {
  public:
   static inline bool IsMatch(uint32_t key, Tagged<Object> other);
   template <AllocationType allocation = AllocationType::kYoung>
-  static inline Handle<Object> AsHandle(Isolate* isolate, uint32_t key);
+  static inline DirectHandle<Object> AsHandle(Isolate* isolate, uint32_t key);
   template <AllocationType allocation = AllocationType::kOld>
-  static inline Handle<Object> AsHandle(LocalIsolate* isolate, uint32_t key);
+  static inline DirectHandle<Object> AsHandle(LocalIsolate* isolate,
+                                              uint32_t key);
 
   static inline uint32_t Hash(ReadOnlyRoots roots, uint32_t key);
   static inline uint32_t HashForObject(ReadOnlyRoots roots,
@@ -384,11 +387,12 @@ class NumberDictionary
   // |SetInitialNumberOfElements| and |UpdateMaxNumberKey| to update the number
   // in one go.
   static void UncheckedSet(Isolate* isolate,
-                           Handle<NumberDictionary> dictionary, uint32_t key,
-                           Handle<Object> value);
+                           DirectHandle<NumberDictionary> dictionary,
+                           uint32_t key, DirectHandle<Object> value);
 
   static const int kMaxNumberKeyIndex = kPrefixStartIndex;
-  void UpdateMaxNumberKey(uint32_t key, Handle<JSObject> dictionary_holder);
+  void UpdateMaxNumberKey(uint32_t key,
+                          DirectHandle<JSObject> dictionary_holder);
 
   // Sorting support
   void CopyValuesTo(Tagged<FixedArray> elements);

@@ -27,7 +27,7 @@ class PrototypeIterator {
  public:
   enum WhereToEnd { END_AT_NULL, END_AT_NON_HIDDEN };
 
-  inline PrototypeIterator(Isolate* isolate, Handle<JSReceiver> receiver,
+  inline PrototypeIterator(Isolate* isolate, DirectHandle<JSReceiver> receiver,
                            WhereToStart where_to_start = kStartAtPrototype,
                            WhereToEnd where_to_end = END_AT_NULL);
 
@@ -55,7 +55,7 @@ class PrototypeIterator {
   }
 
   template <typename T = JSPrototype>
-  static Handle<T> GetCurrent(const PrototypeIterator& iterator) {
+  static DirectHandle<T> GetCurrent(const PrototypeIterator& iterator) {
     DCHECK(!iterator.handle_.is_null());
     DCHECK_EQ(iterator.object_, Tagged<HeapObject>());
     return Cast<T>(iterator.handle_);

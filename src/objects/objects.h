@@ -134,7 +134,7 @@ class Object : public AllStatic {
 
   // ES6, #sec-isarray.  NOT to be confused with %_IsArray.
   V8_INLINE
-  V8_WARN_UNUSED_RESULT static Maybe<bool> IsArray(Handle<Object> object);
+  V8_WARN_UNUSED_RESULT static Maybe<bool> IsArray(DirectHandle<Object> object);
 
   // Extract the double value of a Number (Smi or HeapNumber).
   static inline double NumberValue(Tagged<Number> obj);
@@ -183,11 +183,11 @@ class Object : public AllStatic {
 
   // ES6 section 7.2.11 Abstract Relational Comparison
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static Maybe<ComparisonResult>
-  Compare(Isolate* isolate, Handle<Object> x, Handle<Object> y);
+  Compare(Isolate* isolate, DirectHandle<Object> x, DirectHandle<Object> y);
 
   // ES6 section 7.2.12 Abstract Equality Comparison
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static Maybe<bool> Equals(
-      Isolate* isolate, Handle<Object> x, Handle<Object> y);
+      Isolate* isolate, DirectHandle<Object> x, DirectHandle<Object> y);
 
   // ES6 section 7.2.13 Strict Equality Comparison
   V8_EXPORT_PRIVATE static bool StrictEquals(Tagged<Object> obj,
@@ -208,8 +208,8 @@ class Object : public AllStatic {
       const char* method_name = nullptr);
 
   // ES6 section 9.2.1.2, OrdinaryCallBindThis for sloppy callee.
-  V8_WARN_UNUSED_RESULT static MaybeHandle<JSReceiver> ConvertReceiver(
-      Isolate* isolate, Handle<Object> object);
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<JSReceiver> ConvertReceiver(
+      Isolate* isolate, DirectHandle<Object> object);
 
   // ES6 section 7.1.14 ToPropertyKey
   V8_WARN_UNUSED_RESULT static inline MaybeHandle<Name> ToName(
@@ -269,7 +269,7 @@ class Object : public AllStatic {
 
   // ES6 section 7.1.15 ToLength
   V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> ToLength(
-      Isolate* isolate, Handle<Object> input);
+      Isolate* isolate, DirectHandle<Object> input);
 
   // ES6 section 7.1.17 ToIndex
   V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> ToIndex(
@@ -277,15 +277,17 @@ class Object : public AllStatic {
 
   // ES6 section 7.3.9 GetMethod
   V8_WARN_UNUSED_RESULT static MaybeHandle<Object> GetMethod(
-      Isolate* isolate, Handle<JSReceiver> receiver, Handle<Name> name);
+      Isolate* isolate, DirectHandle<JSReceiver> receiver,
+      DirectHandle<Name> name);
 
   // ES6 section 7.3.17 CreateListFromArrayLike
   V8_WARN_UNUSED_RESULT static MaybeHandle<FixedArray> CreateListFromArrayLike(
-      Isolate* isolate, Handle<Object> object, ElementTypes element_types);
+      Isolate* isolate, DirectHandle<Object> object,
+      ElementTypes element_types);
 
   // Get length property and apply ToLength.
   V8_WARN_UNUSED_RESULT static MaybeHandle<Object> GetLengthFromArrayLike(
-      Isolate* isolate, Handle<JSReceiver> object);
+      Isolate* isolate, DirectHandle<JSReceiver> object);
 
   // ES6 section 12.5.6 The typeof Operator
   static Handle<String> TypeOf(Isolate* isolate, DirectHandle<Object> object);
@@ -296,24 +298,24 @@ class Object : public AllStatic {
                                                        Handle<Object> rhs);
 
   // ES6 section 12.9 Relational Operators
-  V8_WARN_UNUSED_RESULT static inline Maybe<bool> GreaterThan(Isolate* isolate,
-                                                              Handle<Object> x,
-                                                              Handle<Object> y);
+  V8_WARN_UNUSED_RESULT static inline Maybe<bool> GreaterThan(
+      Isolate* isolate, DirectHandle<Object> x, DirectHandle<Object> y);
   V8_WARN_UNUSED_RESULT static inline Maybe<bool> GreaterThanOrEqual(
-      Isolate* isolate, Handle<Object> x, Handle<Object> y);
-  V8_WARN_UNUSED_RESULT static inline Maybe<bool> LessThan(Isolate* isolate,
-                                                           Handle<Object> x,
-                                                           Handle<Object> y);
+      Isolate* isolate, DirectHandle<Object> x, DirectHandle<Object> y);
+  V8_WARN_UNUSED_RESULT static inline Maybe<bool> LessThan(
+      Isolate* isolate, DirectHandle<Object> x, DirectHandle<Object> y);
   V8_WARN_UNUSED_RESULT static inline Maybe<bool> LessThanOrEqual(
-      Isolate* isolate, Handle<Object> x, Handle<Object> y);
+      Isolate* isolate, DirectHandle<Object> x, DirectHandle<Object> y);
 
   // ES6 section 7.3.19 OrdinaryHasInstance (C, O).
   V8_WARN_UNUSED_RESULT static MaybeHandle<Object> OrdinaryHasInstance(
-      Isolate* isolate, Handle<JSAny> callable, Handle<JSAny> object);
+      Isolate* isolate, DirectHandle<JSAny> callable,
+      DirectHandle<JSAny> object);
 
   // ES6 section 12.10.4 Runtime Semantics: InstanceofOperator(O, C)
   V8_WARN_UNUSED_RESULT static MaybeHandle<Object> InstanceOf(
-      Isolate* isolate, Handle<JSAny> object, Handle<JSAny> callable);
+      Isolate* isolate, DirectHandle<JSAny> object,
+      DirectHandle<JSAny> callable);
 
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static MaybeHandle<Object>
   GetProperty(LookupIterator* it, bool is_global_reference = false);
@@ -326,37 +328,37 @@ class Object : public AllStatic {
   // argument.  These cases are either in accordance with the spec or not
   // covered by it (eg., concerning API callbacks).
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static Maybe<bool> SetProperty(
-      LookupIterator* it, Handle<Object> value, StoreOrigin store_origin,
+      LookupIterator* it, DirectHandle<Object> value, StoreOrigin store_origin,
       Maybe<ShouldThrow> should_throw = Nothing<ShouldThrow>());
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static MaybeHandle<Object>
-  SetProperty(Isolate* isolate, Handle<JSAny> object, Handle<Name> name,
-              Handle<Object> value,
+  SetProperty(Isolate* isolate, DirectHandle<JSAny> object,
+              DirectHandle<Name> name, DirectHandle<Object> value,
               StoreOrigin store_origin = StoreOrigin::kMaybeKeyed,
               Maybe<ShouldThrow> should_throw = Nothing<ShouldThrow>());
   V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> SetPropertyOrElement(
-      Isolate* isolate, Handle<JSAny> object, Handle<Name> name,
-      Handle<Object> value,
+      Isolate* isolate, DirectHandle<JSAny> object, DirectHandle<Name> name,
+      DirectHandle<Object> value,
       Maybe<ShouldThrow> should_throw = Nothing<ShouldThrow>(),
       StoreOrigin store_origin = StoreOrigin::kMaybeKeyed);
 
   V8_WARN_UNUSED_RESULT static Maybe<bool> SetSuperProperty(
-      LookupIterator* it, Handle<Object> value, StoreOrigin store_origin,
+      LookupIterator* it, DirectHandle<Object> value, StoreOrigin store_origin,
       Maybe<ShouldThrow> should_throw = Nothing<ShouldThrow>());
 
   V8_WARN_UNUSED_RESULT static Maybe<bool> CannotCreateProperty(
-      Isolate* isolate, Handle<JSAny> receiver, Handle<Object> name,
+      Isolate* isolate, DirectHandle<JSAny> receiver, DirectHandle<Object> name,
       DirectHandle<Object> value, Maybe<ShouldThrow> should_throw);
   V8_WARN_UNUSED_RESULT static Maybe<bool> WriteToReadOnlyProperty(
       LookupIterator* it, DirectHandle<Object> value,
       Maybe<ShouldThrow> should_throw);
   V8_WARN_UNUSED_RESULT static Maybe<bool> WriteToReadOnlyProperty(
-      Isolate* isolate, Handle<JSAny> receiver, Handle<Object> name,
+      Isolate* isolate, DirectHandle<JSAny> receiver, DirectHandle<Object> name,
       DirectHandle<Object> value, ShouldThrow should_throw);
   V8_WARN_UNUSED_RESULT static Maybe<bool> RedefineIncompatibleProperty(
-      Isolate* isolate, Handle<Object> name, DirectHandle<Object> value,
+      Isolate* isolate, DirectHandle<Object> name, DirectHandle<Object> value,
       Maybe<ShouldThrow> should_throw);
   V8_WARN_UNUSED_RESULT static Maybe<bool> SetDataProperty(
-      LookupIterator* it, Handle<Object> value);
+      LookupIterator* it, DirectHandle<Object> value);
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static Maybe<bool> AddDataProperty(
       LookupIterator* it, DirectHandle<Object> value,
       PropertyAttributes attributes, Maybe<ShouldThrow> should_throw,
@@ -369,29 +371,30 @@ class Object : public AllStatic {
       StoreOrigin store_origin);
 
   V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> GetPropertyOrElement(
-      Isolate* isolate, Handle<JSAny> object, Handle<Name> name);
+      Isolate* isolate, DirectHandle<JSAny> object, DirectHandle<Name> name);
   V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> GetPropertyOrElement(
-      Handle<JSAny> receiver, Handle<Name> name, Handle<JSReceiver> holder);
+      DirectHandle<JSAny> receiver, DirectHandle<Name> name,
+      DirectHandle<JSReceiver> holder);
   V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> GetProperty(
-      Isolate* isolate, Handle<JSAny> object, Handle<Name> name);
+      Isolate* isolate, DirectHandle<JSAny> object, DirectHandle<Name> name);
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSAny> GetPropertyWithAccessor(
       LookupIterator* it);
   V8_WARN_UNUSED_RESULT static Maybe<bool> SetPropertyWithAccessor(
-      LookupIterator* it, Handle<Object> value,
+      LookupIterator* it, DirectHandle<Object> value,
       Maybe<ShouldThrow> should_throw);
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<JSAny> GetPropertyWithDefinedGetter(
-      Handle<JSAny> receiver, Handle<JSReceiver> getter);
+      DirectHandle<JSAny> receiver, DirectHandle<JSReceiver> getter);
   V8_WARN_UNUSED_RESULT static Maybe<bool> SetPropertyWithDefinedSetter(
-      Handle<JSAny> receiver, Handle<JSReceiver> setter, Handle<Object> value,
-      Maybe<ShouldThrow> should_throw);
+      DirectHandle<JSAny> receiver, DirectHandle<JSReceiver> setter,
+      DirectHandle<Object> value, Maybe<ShouldThrow> should_throw);
 
   V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> GetElement(
-      Isolate* isolate, Handle<JSAny> object, uint32_t index);
+      Isolate* isolate, DirectHandle<JSAny> object, uint32_t index);
 
   V8_WARN_UNUSED_RESULT static inline MaybeHandle<Object> SetElement(
-      Isolate* isolate, Handle<JSAny> object, uint32_t index,
+      Isolate* isolate, DirectHandle<JSAny> object, uint32_t index,
       Handle<Object> value, ShouldThrow should_throw);
 
   // Returns the permanent hash code associated with this object. May return
@@ -422,11 +425,11 @@ class Object : public AllStatic {
 
   // ES6 section 9.4.2.3 ArraySpeciesCreate (part of it)
   V8_WARN_UNUSED_RESULT static MaybeHandle<Object> ArraySpeciesConstructor(
-      Isolate* isolate, Handle<JSAny> original_array);
+      Isolate* isolate, DirectHandle<JSAny> original_array);
 
   // ES6 section 7.3.20 SpeciesConstructor ( O, defaultConstructor )
   V8_WARN_UNUSED_RESULT static MaybeHandle<Object> SpeciesConstructor(
-      Isolate* isolate, Handle<JSReceiver> recv,
+      Isolate* isolate, DirectHandle<JSReceiver> recv,
       Handle<JSFunction> default_ctor);
 
   // Tries to convert an object to an array length. Returns true and sets the
@@ -549,8 +552,8 @@ class Object : public AllStatic {
   // Helper for SetProperty and SetSuperProperty.
   // Return value is only meaningful if [found] is set to true on return.
   V8_WARN_UNUSED_RESULT static Maybe<bool> SetPropertyInternal(
-      LookupIterator* it, Handle<Object> value, Maybe<ShouldThrow> should_throw,
-      StoreOrigin store_origin, bool* found);
+      LookupIterator* it, DirectHandle<Object> value,
+      Maybe<ShouldThrow> should_throw, StoreOrigin store_origin, bool* found);
 
   V8_WARN_UNUSED_RESULT static MaybeHandle<Name> ConvertToName(
       Isolate* isolate, Handle<Object> input);
@@ -569,7 +572,7 @@ class Object : public AllStatic {
   V8_WARN_UNUSED_RESULT static MaybeHandle<Number> ConvertToUint32(
       Isolate* isolate, Handle<Object> input);
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static MaybeHandle<Number>
-  ConvertToLength(Isolate* isolate, Handle<Object> input);
+  ConvertToLength(Isolate* isolate, DirectHandle<Object> input);
   V8_EXPORT_PRIVATE V8_WARN_UNUSED_RESULT static MaybeHandle<Number>
   ConvertToIndex(Isolate* isolate, Handle<Object> input,
                  MessageTemplate error_index);

@@ -61,8 +61,8 @@ void AlwaysSharedSpaceJSObject::PrepareMapWithEnumerableProperties(
 
 // static
 Maybe<bool> AlwaysSharedSpaceJSObject::DefineOwnProperty(
-    Isolate* isolate, Handle<AlwaysSharedSpaceJSObject> shared_obj,
-    Handle<Object> key, PropertyDescriptor* desc,
+    Isolate* isolate, DirectHandle<AlwaysSharedSpaceJSObject> shared_obj,
+    DirectHandle<Object> key, PropertyDescriptor* desc,
     Maybe<ShouldThrow> should_throw) {
   // Shared objects are designed to have fixed layout, i.e. their maps are
   // effectively immutable. They are constructed seal, but the semantics of
@@ -95,16 +95,17 @@ Maybe<bool> AlwaysSharedSpaceJSObject::DefineOwnProperty(
 
 Maybe<bool> AlwaysSharedSpaceJSObject::HasInstance(
     Isolate* isolate, DirectHandle<JSFunction> constructor,
-    Handle<Object> object) {
+    DirectHandle<Object> object) {
   if (!constructor->has_prototype_slot() || !constructor->has_initial_map() ||
       !IsJSReceiver(*object)) {
     return Just(false);
   }
-  Handle<Map> constructor_map(constructor->initial_map(), isolate);
+  DirectHandle<Map> constructor_map(constructor->initial_map(), isolate);
   PrototypeIterator iter(isolate, Cast<JSReceiver>(object), kStartAtReceiver);
-  Handle<Map> current_map;
+  DirectHandle<Map> current_map;
   while (true) {
-    current_map = handle(PrototypeIterator::GetCurrent(iter)->map(), isolate);
+    current_map =
+        direct_handle(PrototypeIterator::GetCurrent(iter)->map(), isolate);
     if (current_map.is_identical_to(constructor_map)) {
       return Just(true);
     }

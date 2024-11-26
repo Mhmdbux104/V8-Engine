@@ -582,7 +582,7 @@ void SwissNameDictionary::Initialize(IsolateT* isolate,
 }
 
 SwissNameDictionary::IndexIterator::IndexIterator(
-    Handle<SwissNameDictionary> dict, int start)
+    DirectHandle<SwissNameDictionary> dict, int start)
     : enum_index_{start}, dict_{dict} {
   if (dict.is_null()) {
     used_capacity_ = 0;
@@ -621,7 +621,7 @@ InternalIndex SwissNameDictionary::IndexIterator::operator*() {
 }
 
 SwissNameDictionary::IndexIterable::IndexIterable(
-    Handle<SwissNameDictionary> dict)
+    DirectHandle<SwissNameDictionary> dict)
     : dict_{dict} {}
 
 SwissNameDictionary::IndexIterator SwissNameDictionary::IndexIterable::begin() {
@@ -646,13 +646,13 @@ SwissNameDictionary::IterateEntriesOrdered() {
   // in the condition once this function gets Isolate as a parameter in order to
   // avoid empty dict checks.
   if (Capacity() == 0) {
-    return IndexIterable(Handle<SwissNameDictionary>::null());
+    return IndexIterable(DirectHandle<SwissNameDictionary>::null());
   }
 
   Isolate* isolate;
   GetIsolateFromHeapObject(*this, &isolate);
   DCHECK_NE(isolate, nullptr);
-  return IndexIterable(handle(*this, isolate));
+  return IndexIterable(direct_handle(*this, isolate));
 }
 
 SwissNameDictionary::IndexIterable SwissNameDictionary::IterateEntries() {

@@ -121,8 +121,8 @@ class V8_EXPORT_PRIVATE SwissNameDictionary : public HeapObject {
   inline bool may_have_interesting_properties() { UNREACHABLE(); }
   inline void set_may_have_interesting_properties(bool value) { UNREACHABLE(); }
 
-  static Handle<SwissNameDictionary> ShallowCopy(
-      Isolate* isolate, Handle<SwissNameDictionary> table);
+  static DirectHandle<SwissNameDictionary> ShallowCopy(
+      Isolate* isolate, DirectHandle<SwissNameDictionary> table);
 
   // Strict in the sense that it checks that all used/initialized memory in
   // |this| and |other| is the same. The only exceptions are the meta table
@@ -148,7 +148,7 @@ class V8_EXPORT_PRIVATE SwissNameDictionary : public HeapObject {
 
   class IndexIterator {
    public:
-    inline IndexIterator(Handle<SwissNameDictionary> dict, int start);
+    inline IndexIterator(DirectHandle<SwissNameDictionary> dict, int start);
 
     inline IndexIterator& operator++();
 
@@ -163,12 +163,12 @@ class V8_EXPORT_PRIVATE SwissNameDictionary : public HeapObject {
 
     // This may be an empty handle, but only if the capacity of the table is
     // 0 and pointer compression is disabled.
-    Handle<SwissNameDictionary> dict_;
+    DirectHandle<SwissNameDictionary> dict_;
   };
 
   class IndexIterable {
    public:
-    inline explicit IndexIterable(Handle<SwissNameDictionary> dict);
+    inline explicit IndexIterable(DirectHandle<SwissNameDictionary> dict);
 
     inline IndexIterator begin();
     inline IndexIterator end();
@@ -176,7 +176,7 @@ class V8_EXPORT_PRIVATE SwissNameDictionary : public HeapObject {
    private:
     // This may be an empty handle, but only if the capacity of the table is
     // 0 and pointer compression is disabled.
-    Handle<SwissNameDictionary> dict_;
+    DirectHandle<SwissNameDictionary> dict_;
   };
 
   inline IndexIterable IterateEntriesOrdered();

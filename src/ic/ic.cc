@@ -350,12 +350,12 @@ bool IC::ConfigureVectorState(IC::State new_state, DirectHandle<Object> key) {
   return changed;
 }
 
-void IC::ConfigureVectorState(Handle<Name> name, DirectHandle<Map> map,
+void IC::ConfigureVectorState(DirectHandle<Name> name, DirectHandle<Map> map,
                               Handle<Object> handler) {
   ConfigureVectorState(name, map, MaybeObjectHandle(handler));
 }
 
-void IC::ConfigureVectorState(Handle<Name> name, DirectHandle<Map> map,
+void IC::ConfigureVectorState(DirectHandle<Name> name, DirectHandle<Map> map,
                               const MaybeObjectHandle& handler) {
   if (IsGlobalIC()) {
     nexus()->ConfigureHandlerMode(handler);
@@ -368,7 +368,7 @@ void IC::ConfigureVectorState(Handle<Name> name, DirectHandle<Map> map,
   OnFeedbackChanged(IsLoadGlobalIC() ? "LoadGlobal" : "Monomorphic");
 }
 
-void IC::ConfigureVectorState(Handle<Name> name, MapHandlesSpan maps,
+void IC::ConfigureVectorState(DirectHandle<Name> name, MapHandlesSpan maps,
                               MaybeObjectHandles* handlers) {
   DCHECK(!IsGlobalIC());
   std::vector<MapAndHandler> maps_and_handlers;
@@ -381,7 +381,8 @@ void IC::ConfigureVectorState(Handle<Name> name, MapHandlesSpan maps,
 }
 
 void IC::ConfigureVectorState(
-    Handle<Name> name, std::vector<MapAndHandler> const& maps_and_handlers) {
+    DirectHandle<Name> name,
+    std::vector<MapAndHandler> const& maps_and_handlers) {
   DCHECK(!IsGlobalIC());
   // Non-keyed ICs don't track the name explicitly.
   if (!is_keyed()) name = Handle<Name>::null();
@@ -629,7 +630,7 @@ bool IC::UpdateMegaDOMIC(const MaybeObjectHandle& handler,
   return true;
 }
 
-bool IC::UpdatePolymorphicIC(Handle<Name> name,
+bool IC::UpdatePolymorphicIC(DirectHandle<Name> name,
                              const MaybeObjectHandle& handler) {
   DCHECK(IsHandler(*handler));
   if (is_keyed() && state() != RECOMPUTE_HANDLER) {
@@ -717,7 +718,7 @@ bool IC::UpdatePolymorphicIC(Handle<Name> name,
 }
 
 void IC::UpdateMonomorphicIC(const MaybeObjectHandle& handler,
-                             Handle<Name> name) {
+                             DirectHandle<Name> name) {
   DCHECK(IsHandler(*handler));
   ConfigureVectorState(name, lookup_start_object_map(), handler);
 }
@@ -747,11 +748,11 @@ bool IC::IsTransitionOfMonomorphicTarget(Tagged<Map> source_map,
   return transitioned_map == target_map;
 }
 
-void IC::SetCache(Handle<Name> name, Handle<Object> handler) {
+void IC::SetCache(DirectHandle<Name> name, Handle<Object> handler) {
   SetCache(name, MaybeObjectHandle(handler));
 }
 
-void IC::SetCache(Handle<Name> name, const MaybeObjectHandle& handler) {
+void IC::SetCache(DirectHandle<Name> name, const MaybeObjectHandle& handler) {
   DCHECK(IsHandler(*handler));
   // Currently only load and store ICs support non-code handlers.
   DCHECK(IsAnyLoad() || IsAnyStore() || IsAnyHas());
@@ -859,7 +860,7 @@ MaybeObjectHandle LoadIC::ComputeHandler(LookupIterator* lookup) {
   DirectHandle<Object> receiver = lookup->GetReceiver();
   ReadOnlyRoots roots(isolate());
 
-  Handle<Object> lookup_start_object = lookup->lookup_start_object();
+  DirectHandle<Object> lookup_start_object = lookup->lookup_start_object();
   // `in` cannot be called on strings, and will always return true for string
   // wrapper length and function prototypes. The latter two cases are given
   // LoadHandler::LoadNativeDataProperty below.
@@ -948,9 +949,10 @@ MaybeObjectHandle LoadIC::ComputeHandler(LookupIterator* lookup) {
             isolate(), map, holder, *smi_handler));
       }
 
-      Handle<Object> accessors = lookup->GetAccessors();
+      DirectHandle<Object> accessors = lookup->GetAccessors();
       if (IsAccessorPair(*accessors)) {
-        Handle<AccessorPair> accessor_pair = Cast<AccessorPair>(accessors);
+        DirectHandle<AccessorPair> accessor_pair =
+            Cast<AccessorPair>(accessors);
         if (lookup->TryLookupCachedProperty(accessor_pair)) {
           DCHECK_EQ(LookupIterator::DATA, lookup->state());
           return MaybeObjectHandle(ComputeHandler(lookup));
@@ -1609,10 +1611,10 @@ MaybeHandle<Object> KeyedLoadIC::Load(Handle<JSAny> object,
 bool StoreIC::LookupForWrite(LookupIterator* it, DirectHandle<Object> value,
                              StoreOrigin store_origin) {
   // Disable ICs for non-JSObjects for now.
-  Handle<Object> object = it->GetReceiver();
+  DirectHandle<Object> object = it->GetReceiver();
   if (IsJSProxy(*object)) return true;
   if (!IsJSObject(*object)) return false;
-  Handle<JSObject> receiver = Cast<JSObject>(object);
+  DirectHandle<JSObject> receiver = Cast<JSObject>(object);
   DCHECK(!receiver->map()->is_deprecated());
 
   for (;; it->Next()) {
@@ -1647,7 +1649,7 @@ bool StoreIC::LookupForWrite(LookupIterator* it, DirectHandle<Object> value,
           // so just bail out to the slow handler.
           return false;
         }
-        Handle<JSObject> holder = it->GetHolder<JSObject>();
+        DirectHandle<JSObject> holder = it->GetHolder<JSObject>();
         if (receiver.is_identical_to(holder)) {
           it->PrepareForDataProperty(value);
           // The previous receiver map might just have been deprecated,
@@ -2066,7 +2068,7 @@ MaybeObjectHandle StoreIC::ComputeHandler(LookupIterator* lookup) {
             MaybeObjectHandle(StoreHandler::StoreSlow(isolate()));
         return handler;
       }
-      Handle<Object> accessors = lookup->GetAccessors();
+      DirectHandle<Object> accessors = lookup->GetAccessors();
       if (IsAccessorInfo(*accessors)) {
         DirectHandle<AccessorInfo> info = Cast<AccessorInfo>(accessors);
         if (!info->has_setter(isolate())) {
@@ -2092,7 +2094,8 @@ MaybeObjectHandle StoreIC::ComputeHandler(LookupIterator* lookup) {
             isolate(), lookup_start_object_map(), holder, *smi_handler));
 
       } else if (IsAccessorPair(*accessors)) {
-        Handle<AccessorPair> accessor_pair = Cast<AccessorPair>(accessors);
+        DirectHandle<AccessorPair> accessor_pair =
+            Cast<AccessorPair>(accessors);
         Handle<Object> setter(accessor_pair->setter(), isolate());
         if (!IsCallableJSFunction(*setter) &&
             !IsFunctionTemplateInfo(*setter)) {
@@ -3955,10 +3958,10 @@ RUNTIME_FUNCTION(Runtime_LoadPropertyWithInterceptor) {
   HandleScope scope(isolate);
   DCHECK_EQ(5, args.length());
   Handle<Name> name = args.at<Name>(0);
-  Handle<Object> receiver_arg = args.at(1);
+  DirectHandle<Object> receiver_arg = args.at(1);
   Handle<JSObject> holder = args.at<JSObject>(2);
 
-  Handle<JSReceiver> receiver;
+  DirectHandle<JSReceiver> receiver;
   if (!TryCast<JSReceiver>(receiver_arg, &receiver)) {
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
         isolate, receiver, Object::ConvertReceiver(isolate, receiver_arg));
