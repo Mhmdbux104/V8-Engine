@@ -10,12 +10,14 @@
 #include "src/common/globals.h"
 #include "src/execution/vm-state-inl.h"
 #include "src/execution/vm-state.h"
+#include "src/flags/flags.h"
 #include "src/heap/concurrent-marking.h"
 #include "src/heap/free-list-inl.h"
 #include "src/heap/gc-tracer-inl.h"
 #include "src/heap/heap.h"
 #include "src/heap/incremental-marking.h"
 #include "src/heap/main-allocator-inl.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/new-spaces.h"
 #include "src/heap/page-metadata-inl.h"
 #include "src/heap/paged-spaces.h"
@@ -294,6 +296,9 @@ void MainAllocator::MoveOriginalTopForward() {
 void MainAllocator::ResetLab(Address start, Address end, Address extended_end) {
   DCHECK_LE(start, end);
   DCHECK_LE(end, extended_end);
+  DCHECK_IMPLIES(
+      start != kNullAddress && !v8_flags.minor_ms,
+      !space_heap()->semi_space_new_space()->IsAllocationBelowAgeMark(start));
 
   if (IsLabValid()) {
     MemoryChunkMetadata::UpdateHighWaterMark(top());
