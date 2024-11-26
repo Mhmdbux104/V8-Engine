@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "bbd390721601a5329fb797179d62a3fbefa40db8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6145fdf3_c1d09ee2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-26T10:25:31Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "bbd390721601a5329fb797179d62a3fbefa40db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c4e2700_972dca7c",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8029,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-26T10:25:31Z",
+      "side": 1,
+      "message": "```suggestion\n  return IsSequentialStringMap(LoadMap(object));\n```\n\nThis avoids a load in the static roots config.",
+      "range": {
+        "startLine": 8029,
+        "startChar": 0,
+        "endLine": 8029,
+        "endChar": 66
+      },
+      "revId": "bbd390721601a5329fb797179d62a3fbefa40db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
