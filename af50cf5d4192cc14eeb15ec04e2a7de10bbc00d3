@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46ccf796_bca84224",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-26T12:22:57Z",
+      "side": 1,
+      "message": "nit: +once",
+      "range": {
+        "startLine": 7,
+        "startChar": 51,
+        "endLine": 7,
+        "endChar": 52
+      },
+      "revId": "af50cf5d4192cc14eeb15ec04e2a7de10bbc00d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a09e31aa_a50d87c8",
+        "filename": "src/objects/string-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 653,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-26T12:22:57Z",
+      "side": 1,
+      "message": "What about `StringSlowFlatten` in `string.tq`? That one has the same issue right?",
+      "range": {
+        "startLine": 652,
+        "startChar": 6,
+        "endLine": 653,
+        "endChar": 36
+      },
+      "revId": "af50cf5d4192cc14eeb15ec04e2a7de10bbc00d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
