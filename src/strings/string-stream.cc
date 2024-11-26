@@ -299,10 +299,9 @@ void StringStream::PrintName(Tagged<Object> name) {
   }
 }
 
-void StringStream::PrintUsingMap(Tagged<JSObject> js_object) {
+void StringStream::PrintUsingMap(Tagged<JSObject> js_object, Isolate* isolate) {
   Tagged<Map> map = js_object->map();
-  Tagged<DescriptorArray> descs =
-      map->instance_descriptors(js_object->GetIsolate());
+  Tagged<DescriptorArray> descs = map->instance_descriptors(isolate);
   for (InternalIndex i : map->IterateOwnDescriptors()) {
     PropertyDetails details = descs->GetDetails(i);
     if (details.location() == PropertyLocation::kField) {
@@ -381,7 +380,7 @@ void StringStream::PrintMentionedObjectCache(Isolate* isolate) {
         Add("           value(): %o\n",
             Cast<JSPrimitiveWrapper>(printee)->value());
       }
-      PrintUsingMap(Cast<JSObject>(printee));
+      PrintUsingMap(Cast<JSObject>(printee), isolate);
       if (IsJSArray(printee)) {
         Tagged<JSArray> array = Cast<JSArray>(printee);
         if (array->HasObjectElements()) {
@@ -401,9 +400,9 @@ void StringStream::PrintMentionedObjectCache(Isolate* isolate) {
   }
 }
 
-void StringStream::PrintSecurityTokenIfChanged(Tagged<JSFunction> fun) {
+void StringStream::PrintSecurityTokenIfChanged(Tagged<JSFunction> fun,
+                                               Isolate* isolate) {
   Tagged<Object> token = fun->native_context()->security_token();
-  Isolate* isolate = fun->GetIsolate();
   // Use SafeEquals because the cached token might be a stale pointer.
   if (token.SafeEquals(isolate->string_stream_current_security_token())) {
     Add("Security context: %o\n", token);
@@ -412,15 +411,14 @@ void StringStream::PrintSecurityTokenIfChanged(Tagged<JSFunction> fun) {
 }
 
 void StringStream::PrintFunction(Tagged<JSFunction> fun,
-                                 Tagged<Object> receiver) {
-  PrintPrototype(fun, receiver);
+                                 Tagged<Object> receiver, Isolate* isolate) {
+  PrintPrototype(fun, receiver, isolate);
 }
 
 void StringStream::PrintPrototype(Tagged<JSFunction> fun,
-                                  Tagged<Object> receiver) {
+                                  Tagged<Object> receiver, Isolate* isolate) {
   Tagged<Object> name = fun->shared()->Name();
   bool print_name = false;
-  Isolate* isolate = fun->GetIsolate();
   if (IsNullOrUndefined(receiver, isolate) || IsTheHole(receiver, isolate) ||
       IsJSProxy(receiver) || IsWasmObject(receiver)) {
     print_name = true;

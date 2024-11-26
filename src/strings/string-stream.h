@@ -181,10 +181,13 @@ class StringStream final {
   void PrintName(Tagged<Object> o);
   void PrintFixedArray(Tagged<FixedArray> array, unsigned int limit);
   void PrintByteArray(Tagged<ByteArray> ba);
-  void PrintUsingMap(Tagged<JSObject> js_object);
-  void PrintPrototype(Tagged<JSFunction> fun, Tagged<Object> receiver);
-  void PrintSecurityTokenIfChanged(Tagged<JSFunction> function);
-  void PrintFunction(Tagged<JSFunction> function, Tagged<Object> receiver);
+  void PrintUsingMap(Tagged<JSObject> js_object, Isolate* isolate);
+  void PrintPrototype(Tagged<JSFunction> fun, Tagged<Object> receiver,
+                      Isolate* isolate);
+  void PrintSecurityTokenIfChanged(Tagged<JSFunction> function,
+                                   Isolate* isolate);
+  void PrintFunction(Tagged<JSFunction> function, Tagged<Object> receiver,
+                     Isolate* isolate);
 
   // Reset the stream.
   void Reset() {
