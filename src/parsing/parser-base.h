@@ -1247,9 +1247,9 @@ class ParserBase {
   // Returns the receiver variable that we're referencing.
   V8_INLINE void UseThis() {
     Scope* scope = this->scope();
-    if (scope->is_reparsed()) return;
     DeclarationScope* closure_scope = scope->GetClosureScope();
     DeclarationScope* receiver_scope = closure_scope->GetReceiverScope();
+    if (receiver_scope->is_reparsed()) return;
     Variable* var = receiver_scope->receiver();
     var->set_is_used();
     if (closure_scope == receiver_scope) {
