@@ -141,6 +141,30 @@
       },
       "revId": "d7c1b01334dbfb92d44d840ae6a6a16cc1bdf376",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "563f2fe5_1b2df4cc",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 916,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T15:09:26Z",
+      "side": 1,
+      "message": "Can we only expose the testing API on the `ExternalMemoryAccounter`? It\u0027s fine if this uses the same internals but I think it would be better encapsulated, no?",
+      "parentUuid": "6d32feec_a89cb55d",
+      "range": {
+        "startLine": 916,
+        "startChar": 10,
+        "endLine": 916,
+        "endChar": 54
+      },
+      "revId": "d7c1b01334dbfb92d44d840ae6a6a16cc1bdf376",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
