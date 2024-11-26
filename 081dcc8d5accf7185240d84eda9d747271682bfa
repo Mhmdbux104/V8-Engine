@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efacf313_2011a984",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2024-11-26T01:00:04Z",
+      "side": 1,
+      "message": "https://chromium-review.googlesource.com/c/v8/v8/+/6026705 was landed with a bug. Instruction selector uses wrong limit to iterate a function signature.",
+      "revId": "081dcc8d5accf7185240d84eda9d747271682bfa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
