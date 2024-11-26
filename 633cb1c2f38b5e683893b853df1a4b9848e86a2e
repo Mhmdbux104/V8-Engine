@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6d7c65c_5f586dfb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-26T15:29:48Z",
+      "side": 1,
+      "message": "PTAL! See the linked bug and comments for context (or ask me :)",
+      "revId": "633cb1c2f38b5e683893b853df1a4b9848e86a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7807a5f8_d8edc0f7",
+        "filename": "src/compiler/heap-refs.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-26T15:29:48Z",
+      "side": 1,
+      "message": "This is a bit unfortunate (dropping the const). I\u0027m not sure if there\u0027s a way to avoid that (some const_cast thingy) and if that\u0027d be worth it.",
+      "revId": "633cb1c2f38b5e683893b853df1a4b9848e86a2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
