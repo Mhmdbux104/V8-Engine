@@ -30,6 +30,8 @@ struct HeapObjectAndSlotPOD {
 }  // namespace detail
 
 using HeapObjectAndSlot = detail::HeapObjectAndSlotPOD<HeapObjectSlot>;
+using TrustedObjectAndSlot =
+    detail::HeapObjectAndSlotPOD<ProtectedMaybeObjectSlot>;
 
 struct HeapObjectAndCode {
   Tagged<HeapObject> heap_object;
@@ -73,6 +75,7 @@ class TransitionArray;
   F(HeapObjectAndSlot, weak_references_non_trivial, WeakReferencesNonTrivial) \
   F(HeapObjectAndSlot, weak_references_non_trivial_unmarked,                  \
     WeakReferencesNonTrivialUnmarked)                                         \
+  F(TrustedObjectAndSlot, weak_references_trusted, WeakReferencesTrusted)     \
   F(HeapObjectAndCode, weak_objects_in_code, WeakObjectsInCode)               \
   F(Tagged<JSWeakRef>, js_weak_refs, JSWeakRefs)                              \
   F(Tagged<WeakCell>, weak_cells, WeakCells)                                  \

@@ -1102,6 +1102,8 @@ using TrustedSpaceCompressionScheme = V8HeapCompressionScheme;
 class ExternalCodeCompressionScheme;
 template <typename CompressionScheme>
 class OffHeapCompressedObjectSlot;
+template <typename CompressionScheme>
+class OffHeapCompressedMaybeObjectSlot;
 class FullObjectSlot;
 class FullMaybeObjectSlot;
 class FullHeapObjectSlot;
@@ -1183,8 +1185,11 @@ struct SlotTraits {
 #ifdef V8_ENABLE_SANDBOX
   using TProtectedPointerSlot =
       OffHeapCompressedObjectSlot<TrustedSpaceCompressionScheme>;
+  using TProtectedMaybeObjectSlot =
+      OffHeapCompressedMaybeObjectSlot<TrustedSpaceCompressionScheme>;
 #else
   using TProtectedPointerSlot = TObjectSlot;
+  using TProtectedMaybeObjectSlot = TMaybeObjectSlot;
 #endif  // V8_ENABLE_SANDBOX
 };
 
@@ -1220,6 +1225,8 @@ using InstructionStreamSlot = SlotTraits::TInstructionStreamSlot;
 // TrustedObject to another TrustedObject as (only) trusted objects cannot
 // directly be manipulated by an attacker.
 using ProtectedPointerSlot = SlotTraits::TProtectedPointerSlot;
+// Same as a ProtectedPointerSlot, but can be weak.
+using ProtectedMaybeObjectSlot = SlotTraits::TProtectedMaybeObjectSlot;
 
 using WeakSlotCallback = bool (*)(FullObjectSlot pointer);
 
