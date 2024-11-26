@@ -1116,39 +1116,11 @@ class Platform {
    * Embedders should override PostTaskOnWorkerThreadImpl() instead of
    * CallOnWorkerThread().
    */
+  V8_DEPRECATE_SOON("Use PostTaskOnWorkerThread instead.")
   void CallOnWorkerThread(
       std::unique_ptr<Task> task,
       const SourceLocation& location = SourceLocation::Current()) {
     PostTaskOnWorkerThreadImpl(TaskPriority::kUserVisible, std::move(task),
-                               location);
-  }
-
-  /**
-   * Schedules a task that blocks the main thread to be invoked with
-   * high-priority on a worker thread.
-   * Embedders should override PostTaskOnWorkerThreadImpl() instead of
-   * CallBlockingTaskOnWorkerThread().
-   */
-  void CallBlockingTaskOnWorkerThread(
-      std::unique_ptr<Task> task,
-      const SourceLocation& location = SourceLocation::Current()) {
-    // Embedders may optionally override this to process these tasks in a high
-    // priority pool.
-    PostTaskOnWorkerThreadImpl(TaskPriority::kUserBlocking, std::move(task),
-                               location);
-  }
-
-  /**
-   * Schedules a task to be invoked with low-priority on a worker thread.
-   * Embedders should override PostTaskOnWorkerThreadImpl() instead of
-   * CallLowPriorityTaskOnWorkerThread().
-   */
-  void CallLowPriorityTaskOnWorkerThread(
-      std::unique_ptr<Task> task,
-      const SourceLocation& location = SourceLocation::Current()) {
-    // Embedders may optionally override this to process these tasks in a low
-    // priority pool.
-    PostTaskOnWorkerThreadImpl(TaskPriority::kBestEffort, std::move(task),
                                location);
   }
 
@@ -1158,12 +1130,38 @@ class Platform {
    * Embedders should override PostDelayedTaskOnWorkerThreadImpl() instead of
    * CallDelayedOnWorkerThread().
    */
+  V8_DEPRECATE_SOON("Use PostDelayedTaskOnWorkerThread instead.")
   void CallDelayedOnWorkerThread(
       std::unique_ptr<Task> task, double delay_in_seconds,
       const SourceLocation& location = SourceLocation::Current()) {
     PostDelayedTaskOnWorkerThreadImpl(TaskPriority::kUserVisible,
                                       std::move(task), delay_in_seconds,
                                       location);
+  }
+
+  /**
+   * Schedules a task to be invoked on a worker thread.
+   * Embedders should override PostTaskOnWorkerThreadImpl() instead of
+   * PostTaskOnWorkerThread().
+   */
+  void PostTaskOnWorkerThread(
+      TaskPriority priority, std::unique_ptr<Task> task,
+      const SourceLocation& location = SourceLocation::Current()) {
+    PostTaskOnWorkerThreadImpl(priority, std::move(task), location);
+  }
+
+  /**
+   * Schedules a task to be invoked on a worker thread after |delay_in_seconds|
+   * expires.
+   * Embedders should override PostDelayedTaskOnWorkerThreadImpl() instead of
+   * PostDelayedTaskOnWorkerThread().
+   */
+  void PostDelayedTaskOnWorkerThread(
+      TaskPriority priority, std::unique_ptr<Task> task,
+      double delay_in_seconds,
+      const SourceLocation& location = SourceLocation::Current()) {
+    PostDelayedTaskOnWorkerThreadImpl(priority, std::move(task),
+                                      delay_in_seconds, location);
   }
 
   /**
