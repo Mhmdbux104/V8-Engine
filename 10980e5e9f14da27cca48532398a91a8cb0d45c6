@@ -51,6 +51,24 @@
       "parentUuid": "4f9cbbf1_6afc08b9",
       "revId": "10980e5e9f14da27cca48532398a91a8cb0d45c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc762f8e_c32f9e6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-11-26T14:42:15Z",
+      "side": 1,
+      "message": "I will create a separate CL with the changes required in third_party/blink/renderer/bindings/core/v8/v8_initializer.cc and v8_initializer_win.cc to call the new API.",
+      "parentUuid": "4a2baf49_99c80e1c",
+      "revId": "10980e5e9f14da27cca48532398a91a8cb0d45c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
