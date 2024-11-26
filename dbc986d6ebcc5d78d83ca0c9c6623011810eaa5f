@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a66c0353_4d08455d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5370,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T09:48:36Z",
+      "side": 1,
+      "message": "`load_start_time !\u003d kLoadTimeNotLoading`",
+      "range": {
+        "startLine": 5370,
+        "startChar": 9,
+        "endLine": 5370,
+        "endChar": 24
+      },
+      "revId": "dbc986d6ebcc5d78d83ca0c9c6623011810eaa5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0762f93_13611645",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2389,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T09:48:36Z",
+      "side": 1,
+      "message": "Let\u0027s add a constant `kLoadTimeNotLoading`",
+      "range": {
+        "startLine": 2389,
+        "startChar": 7,
+        "endLine": 2389,
+        "endChar": 13
+      },
+      "revId": "dbc986d6ebcc5d78d83ca0c9c6623011810eaa5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
