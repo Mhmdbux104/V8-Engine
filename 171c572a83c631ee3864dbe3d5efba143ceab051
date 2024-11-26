@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a54b70a_2a387e50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-11-26T09:36:44Z",
+      "side": 1,
+      "message": "This is a simple reland, no changes.  \nThe original CL was reverted because it was dependent on another reverted CL.  \nThat one will reland as https://crrev.com/c/6043525  \nFWIW, I\u0027m adding running the `mac-official` trybot here too.",
+      "revId": "171c572a83c631ee3864dbe3d5efba143ceab051",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
