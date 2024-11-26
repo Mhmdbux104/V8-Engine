@@ -190,6 +190,30 @@
       },
       "revId": "6d56810bbbcb83e2162fe35cb29daf4e357cfec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8e67240_b19ce7de",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-26T15:20:39Z",
+      "side": 0,
+      "message": "As discussed offline, I added a new `GCSafeCast` that can check casts during a GC even when evacuating/pinning object. I used it for the 2 problematic casts in `StackFrameIterator`. We can add it to more places if the need arises.",
+      "parentUuid": "07ecb720_13323532",
+      "range": {
+        "startLine": 285,
+        "startChar": 24,
+        "endLine": 285,
+        "endChar": 28
+      },
+      "revId": "6d56810bbbcb83e2162fe35cb29daf4e357cfec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
