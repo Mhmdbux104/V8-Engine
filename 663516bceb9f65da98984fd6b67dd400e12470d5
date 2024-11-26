@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "663516bceb9f65da98984fd6b67dd400e12470d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a80df20_4b7e424a",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T08:06:42Z",
+      "side": 1,
+      "message": "Why do we need to clear liveness here? Any page that we get from the allocator should be in a fresh state and not require additional setup.\n\nI\u0027d imagine that we clear liveness somehwere on the allocator paths.",
+      "range": {
+        "startLine": 200,
+        "startChar": 14,
+        "endLine": 200,
+        "endChar": 27
+      },
+      "revId": "663516bceb9f65da98984fd6b67dd400e12470d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
