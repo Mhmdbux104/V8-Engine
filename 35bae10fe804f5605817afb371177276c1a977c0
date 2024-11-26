@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "585949fe_70eb5792",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-26T09:54:43Z",
+      "side": 1,
+      "message": "Hey Leszek, could I get some thoughts on this?\n\nInitially, our fuzzers mostly just complained about some OOB accesses if bytecode arrays are swapped (in which case the OSR offset is wrong, in various places, basically see the various added CHECKs). But I realized this may be more of a problem if the offset is crafted so as to point into the middle of some bytecode, at which point we\u0027d effectively compile attacker-controlled bytecode. I now went for a rather thorough fix which guarantees that BytecodeArrayIterator can never end up at an invalid offset. I ran some quick benchmarks, and that seems roughly ok. If you\u0027re worried about performance though (or if we see regressions after landing it), I guess we could either switch some callers to SetOffsetUnsafe or revert the changes to SetOffset and make AdvanceTo the \"safe\" API, and SetOffset the \"unsafe\" one. WDYT?",
+      "revId": "35bae10fe804f5605817afb371177276c1a977c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
