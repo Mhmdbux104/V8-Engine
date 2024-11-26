@@ -1,0 +1,410 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "539b8cfa_9d0777dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-26T15:55:45Z",
+      "side": 1,
+      "message": "First round of comments. I am not an OWNER of several files, we will need additional reviewers for those.",
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49f6e22a_f4bd06b8",
+        "filename": "include/v8-wasm.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-26T15:55:45Z",
+      "side": 1,
+      "message": "nit: Should this be `int32_t` to be consistent with `WasmMemoryMapDescriptor.file_descriptor` field in Torque?",
+      "range": {
+        "startLine": 216,
+        "startChar": 29,
+        "endLine": 216,
+        "endChar": 32
+      },
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43a875ae_0ab71720",
+        "filename": "src/api/api.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 9073,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-26T15:55:45Z",
+      "side": 1,
+      "message": "Should we add a `CHECK(v8_flags.experimental_wasm_memory_control)` here, to make sure we don\u0027t accidentally expose it?",
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a3cc00_58630db5",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2927,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-26T15:55:45Z",
+      "side": 1,
+      "message": "Should we add a `CHECK(v8_flags.experimental_wasm_memory_control)` here, to make sure we don\u0027t accidentally expose it?",
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f82cb428_fd8d74ac",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2934,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-26T15:55:45Z",
+      "side": 1,
+      "message": "This should eventually use `base::OS::MemoryMappedFile::open`, right?",
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b222493c_7ea91356",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2934,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-26T15:55:45Z",
+      "side": 1,
+      "message": "Semantically, this should be `WasmMemoryMapDescriptor::WasmFileDescriptor` (even though right now it\u0027s typedef\u0027d to an `int`, but it should probably be an `int32_t` and then require a `CHECK` + cast here).",
+      "range": {
+        "startLine": 2934,
+        "startChar": 2,
+        "endLine": 2934,
+        "endChar": 5
+      },
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a7bdccf_c264cf6b",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3950,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-26T15:55:45Z",
+      "side": 1,
+      "message": "Only add if `v8_flags.experimental_wasm_memory_control` is set.",
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bf59484a_fdb00dfa",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-26T15:55:45Z",
+      "side": 1,
+      "message": "copy-paste error?",
+      "range": {
+        "startLine": 1036,
+        "startChar": 11,
+        "endLine": 1036,
+        "endChar": 32
+      },
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71bd95b6_28271bed",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1095,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-26T15:55:45Z",
+      "side": 1,
+      "message": "Optional bikeshed: for added clarity, name something like `NewFromAnonymous`?",
+      "range": {
+        "startLine": 1095,
+        "startChar": 62,
+        "endLine": 1095,
+        "endChar": 65
+      },
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ee8710f_99b39daf",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1106,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-26T15:55:45Z",
+      "side": 1,
+      "message": "Possibly add `MFD_CLOEXEC` for hardening, see https://releases.llvm.org/11.0.0/tools/clang/tools/extra/docs/clang-tidy/checks/android-cloexec-memfd-create.html",
+      "range": {
+        "startLine": 1106,
+        "startChar": 67,
+        "endLine": 1106,
+        "endChar": 68
+      },
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "066be24b_83ef51a2",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-26T15:55:45Z",
+      "side": 1,
+      "message": "CHECK + cast to appropriate type `WasmMemoryMapDescriptor::WasmFileDescriptor` here.",
+      "range": {
+        "startLine": 1115,
+        "startChar": 41,
+        "endLine": 1115,
+        "endChar": 56
+      },
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f96f0b4a_d4292f84",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-26T15:55:45Z",
+      "side": 1,
+      "message": "`CHECK` some consistency/preconditions on `file_descriptor`, e.g., that it is non-negative? https://pubs.opengroup.org/onlinepubs/9699919799/basedefs/V1_chap03.html#tag_03_166",
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe533a79_fbdacbc8",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-26T15:55:45Z",
+      "side": 1,
+      "message": "Nit: give this constant a name, is this the page size? Where does it come from? Instead of this magic constant, can we derive it from somewhere? Is it correct for, say, Linux with huge pages enabled?",
+      "range": {
+        "startLine": 1151,
+        "startChar": 47,
+        "endLine": 1151,
+        "endChar": 51
+      },
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "434edb0b_5e40d0d2",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-26T15:55:45Z",
+      "side": 1,
+      "message": "Add a `CHECK` that size is smaller than the size of the (partially) mapped-over `ArrayBuffer`? Otherwise one could use a large file descriptor to remap pages following after the smaller buffer, right?",
+      "range": {
+        "startLine": 1154,
+        "startChar": 19,
+        "endLine": 1154,
+        "endChar": 23
+      },
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24ffac8c_bd10a66f",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-26T15:55:45Z",
+      "side": 1,
+      "message": "See `Using MAP_FIXED safely` in https://man7.org/linux/man-pages/man2/mmap.2.html: Can this be used to corrupt our own address space in multi-threaded environments? Should we somehow have a critical section from getting the target in 1142 until passing it to mmap in 1154 to avoid an interleaving thread from de-allocating the `array_buffer` and possibly allocating something else in its place in the meantime?",
+      "range": {
+        "startLine": 1154,
+        "startChar": 49,
+        "endLine": 1154,
+        "endChar": 58
+      },
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "702de939_128dab3d",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1160,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-26T15:55:45Z",
+      "side": 1,
+      "message": "superfluous `DCHECK`?",
+      "range": {
+        "startLine": 1160,
+        "startChar": 2,
+        "endLine": 1160,
+        "endChar": 33
+      },
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24876556_eaeeaec3",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-26T15:55:45Z",
+      "side": 1,
+      "message": "Nit: add a `static_assert` that the type of `file_descriptor` is consistent with `WasmMemoryMapDescriptor::WasmFileDescriptor`.",
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69e922ea_e167e4a5",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 316,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-26T15:55:45Z",
+      "side": 1,
+      "message": "Semantically, this should be `WasmMemoryMapDescriptor::WasmFileDescriptor` (even though right now it\u0027s typedef\u0027d to an `int` anyway, but it should probably be an `int32_t`).",
+      "range": {
+        "startLine": 316,
+        "startChar": 42,
+        "endLine": 316,
+        "endChar": 45
+      },
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0bd1c3a_ed97d0af",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-26T15:55:45Z",
+      "side": 1,
+      "message": "Nit: Document/comment what the return value is.",
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b085031c_192a647e",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 249,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-26T15:55:45Z",
+      "side": 1,
+      "message": "In other words: Have a trusted pointer here and store the file descriptor in (some form of) `TrustedPointerTable`, right?",
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
