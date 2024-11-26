@@ -50,6 +50,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "adf1977b_9ef15d37",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-26T12:32:21Z",
+      "side": 1,
+      "message": "Yes, sorry, this sentence was not thought through. In fact I only want `std::hash` to be defined for our own data types which already support hashing via `base::hash`. I didn\u0027t want to switch away from our custom hashes. Maybe we could, but I currently don\u0027t see why we should do that.\n\nI created a tracking bug: https://crbug.com/380896845",
+      "parentUuid": "2b81cd4f_c0cfccc0",
+      "range": {
+        "startLine": 9,
+        "startChar": 28,
+        "endLine": 9,
+        "endChar": 52
+      },
+      "revId": "6219dcb67d31684e3ab78eca0f83de4a2a6922f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "40b25c58_dcce0dc8",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
