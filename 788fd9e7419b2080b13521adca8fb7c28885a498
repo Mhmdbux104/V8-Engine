@@ -16,6 +16,40 @@
       "message": "Hey Shu, would you mind taking a look at this? Thank you!",
       "revId": "788fd9e7419b2080b13521adca8fb7c28885a498",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be3d86da_250bd5b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-26T21:15:46Z",
+      "side": 1,
+      "message": "Thank you for the fix!",
+      "revId": "788fd9e7419b2080b13521adca8fb7c28885a498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cbd71960_5bd7a00c",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 4036,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-11-26T21:15:46Z",
+      "side": 1,
+      "message": "This seems like the wrong error message.",
+      "revId": "788fd9e7419b2080b13521adca8fb7c28885a498",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
