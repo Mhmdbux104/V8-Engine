@@ -16,6 +16,24 @@
       "message": "PTAL.\n\nIt seems that it already found a few violations in JSPI (that\u0027s why I\u0027m cc:ing Thibaud).\nWhich probably means it\u0027s a good thing to have...\nI\u0027m not sure how much slower it will make the debug bots, though.",
       "revId": "e5c75b93ed8ca9376777b4cc82f9af61bf8cb0d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3f217c3_734f160d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-11-26T12:31:23Z",
+      "side": 1,
+      "message": "Locally the `DCHECK` does not add much to the total time for running V8 tests. Running `optdebug.check` takes 3-4 seconds more (total time is a few minutes) both on my desktop and my cloudtop.\n\nOn the trybots with `DCHECK`s enabled, there is no visible regression in the total time for completion, compared to other CLs on the same bot. However, completion times vary a lot, in general.\n\nIf we decide to land this, maybe it would be better to make this a `SLOW_DCHECK`, as we\u0027ll get enough coverage in the debug bots used in CQ/CI without exposing it to, say, users of canary with `DCHECK`s.",
+      "parentUuid": "b640b8e2_5c9c3472",
+      "revId": "e5c75b93ed8ca9376777b4cc82f9af61bf8cb0d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
