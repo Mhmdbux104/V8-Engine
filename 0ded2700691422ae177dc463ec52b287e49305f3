@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "777c130e_337b0288",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-26T16:38:27Z",
+      "side": 1,
+      "message": "Yes, that is another reason to fix this.\nThe change to `heap.cc` is doing exactly that (dropping `kHeapLimitMultiplier` from the computation) such that it doesn\u0027t rnandomly double/half the sizes.",
+      "parentUuid": "facdebed_919e482f",
+      "range": {
+        "startLine": 11,
+        "startChar": 60,
+        "endLine": 11,
+        "endChar": 64
+      },
+      "revId": "0ded2700691422ae177dc463ec52b287e49305f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d51f5978_2a974c3f",
