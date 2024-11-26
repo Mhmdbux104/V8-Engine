@@ -56,6 +56,30 @@
       },
       "revId": "bbd390721601a5329fb797179d62a3fbefa40db8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "83a529f2_daaa3621",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 8029,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-26T11:24:22Z",
+      "side": 1,
+      "message": "Done, also for IsSeqOneByteString.",
+      "parentUuid": "1c4e2700_972dca7c",
+      "range": {
+        "startLine": 8029,
+        "startChar": 0,
+        "endLine": 8029,
+        "endChar": 66
+      },
+      "revId": "bbd390721601a5329fb797179d62a3fbefa40db8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
