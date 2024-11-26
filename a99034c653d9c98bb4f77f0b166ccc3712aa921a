@@ -33,6 +33,41 @@
       "message": "lgtm but we might want to allow 0 -\u003e 0 and not invalidate",
       "revId": "a99034c653d9c98bb4f77f0b166ccc3712aa921a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abc6d704_d411edb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-11-26T10:31:17Z",
+      "side": 1,
+      "message": "let\u0027s do this in a follow up, dealing with -0 is a definitely a pain.",
+      "parentUuid": "8ac21d21_940f755e",
+      "revId": "a99034c653d9c98bb4f77f0b166ccc3712aa921a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "953e106c_8b8fe090",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-11-26T10:31:17Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "a99034c653d9c98bb4f77f0b166ccc3712aa921a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
