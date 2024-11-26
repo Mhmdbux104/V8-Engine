@@ -11,7 +11,7 @@
 
 d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
 
-(function TestSuspendJSFramesTraps() {
+(function TestSuspendJSFramesThrows() {
   // The call stack of this test looks like:
   // export1 -> import1 -> export2 -> import2
   // Where export1 is "promising" and import2 is "suspending". Returning a
@@ -46,7 +46,7 @@ d8.file.execute("test/mjsunit/wasm/wasm-module-builder.js");
         }});
   // export1 (promising)
   let wrapper = WebAssembly.promising(instance.exports.export1);
-  assertThrowsAsync(wrapper(), WebAssembly.RuntimeError,
+  assertThrowsAsync(wrapper(), WebAssembly.SuspendError,
       /trying to suspend JS frames/);
 })();
 
