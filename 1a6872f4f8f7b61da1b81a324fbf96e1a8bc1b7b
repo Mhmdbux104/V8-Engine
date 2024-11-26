@@ -34,6 +34,24 @@
       "parentUuid": "cd5ee596_e6fb3b06",
       "revId": "1a6872f4f8f7b61da1b81a324fbf96e1a8bc1b7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de99e294_599f47d2",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-26T12:46:10Z",
+      "side": 1,
+      "message": "Fair, I changed it now to copy the bytes again if the backing buffer is shared.",
+      "parentUuid": "4c2cf1d4_e5e27d99",
+      "revId": "1a6872f4f8f7b61da1b81a324fbf96e1a8bc1b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

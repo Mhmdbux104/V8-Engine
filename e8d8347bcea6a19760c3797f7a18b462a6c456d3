@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ccbd3a7_045d8822",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-26T12:46:10Z",
+      "side": 1,
+      "message": "PTAL! I couldn\u0027t really come up with anything better than (again) passing a `bool*` into GetFirstArgumentAsBytes...",
+      "revId": "e8d8347bcea6a19760c3797f7a18b462a6c456d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
