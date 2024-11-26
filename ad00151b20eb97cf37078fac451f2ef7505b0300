@@ -35,6 +35,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "852a7cfc_8782d490",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T18:01:56Z",
+      "side": 1,
+      "message": "Looks good already. Thanks a lot",
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf8681e4_3a079b69",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 998,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T18:01:56Z",
+      "side": 1,
+      "message": "I once had to change this as well and I won\u0027t admit how long it took me to find this macro 😊",
+      "range": {
+        "startLine": 998,
+        "startChar": 18,
+        "endLine": 998,
+        "endChar": 23
+      },
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c123f7ff_093124da",
@@ -48,6 +88,30 @@
       "writtenOn": "2024-11-26T13:14:51Z",
       "side": 1,
       "message": "I have a suspicion that this can\u0027t happen (there\u0027s a DCHECK elsewhere), but I\u0027m not really sure what it means. Should I drop this part of the check?",
+      "range": {
+        "startLine": 854,
+        "startChar": 42,
+        "endLine": 854,
+        "endChar": 68
+      },
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26fcaa3a_f486b186",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T18:01:56Z",
+      "side": 1,
+      "message": "Map word packing has been disabled for a long time. I think we need to discuss whether we want to remove it. Either way, I think you should not worry about it here and can remove this part, yes.",
+      "parentUuid": "c123f7ff_093124da",
       "range": {
         "startLine": 854,
         "startChar": 42,
@@ -81,6 +145,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae4ccdf6_cb54c7d8",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3444,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T18:01:56Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "dbb48409_825ec3c9",
+      "range": {
+        "startLine": 3444,
+        "startChar": 9,
+        "endLine": 3444,
+        "endChar": 33
+      },
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51a2eb25_1157f71a",
@@ -94,6 +182,24 @@
       "writtenOn": "2024-11-26T13:59:10Z",
       "side": 1,
       "message": "Also a potential candidate for templatization and merging with `ClearTrivialWeakReferences`.",
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "18e0594f_09c1c015",
+        "filename": "src/heap/mark-compact.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3891,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T18:01:56Z",
+      "side": 1,
+      "message": "+1. This will run concurrently to other weakness processing which should be fine. We currently only use 1 job for this task and won\u0027t parallelize further.",
+      "parentUuid": "51a2eb25_1157f71a",
       "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -147,6 +253,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a6a2cce2_b15224af",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T18:01:56Z",
+      "side": 1,
+      "message": "Maybe it would help to have `IsSlotInMainCageV\u003cSlotType\u003e` and `IsSlotInTrustedCageV\u003cSlotType\u003e` instead?",
+      "parentUuid": "f9ed353d_91ed99cd",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 76
+      },
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "38fb2e55_0a9ab7f8",
         "filename": "src/heap/marking-visitor-inl.h",
         "patchSetId": 3
@@ -158,6 +288,24 @@
       "writtenOn": "2024-11-26T13:59:10Z",
       "side": 1,
       "message": "It seems like we might have a similar issue here with `ProtectedPointerSlot`.\n\nBTW, I think we should do something about trusted RO space at some point because now we have a situation that empty `Protected[Weak]FixedArray` live in the main cage. This might hit us if we try to read length without first checking if it\u0027s a canonical empty array.",
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8368774b_6e254bec",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T18:01:56Z",
+      "side": 1,
+      "message": "With the traits from above this could be \n\n```\nif constexpr (IsSlotInTrustedCageV\u003cTSlot\u003e) {\n  // The fast check doesn\u0027t support the trusted cage, so skip it.\n  object \u003d slot.load();\n} else {\n  static_asserT(IsSlotInMainCageV\u003cTSlot\u003e);\n  // ...\n}\n```",
+      "parentUuid": "38fb2e55_0a9ab7f8",
       "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -209,6 +357,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a930c8ec_153e5ad3",
+        "filename": "src/heap/weak-object-worklists.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T18:01:56Z",
+      "side": 1,
+      "message": "+1 to template",
+      "parentUuid": "0540d439_669d6bbe",
+      "range": {
+        "startLine": 146,
+        "startChar": 27,
+        "endLine": 146,
+        "endChar": 51
+      },
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "306c0aa3_03007c89",
@@ -222,6 +394,30 @@
       "writtenOn": "2024-11-26T13:14:51Z",
       "side": 1,
       "message": "Adding this for easy compatibility of no-sandbox builds.",
+      "range": {
+        "startLine": 104,
+        "startChar": 29,
+        "endLine": 104,
+        "endChar": 33
+      },
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4077b61a_a04ae8eb",
+        "filename": "src/objects/compressed-slots.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T18:01:56Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "306c0aa3_03007c89",
       "range": {
         "startLine": 104,
         "startChar": 29,
@@ -255,6 +451,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf1ac729_5077d88a",
+        "filename": "src/objects/compressed-slots.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T18:01:56Z",
+      "side": 1,
+      "message": "ack",
+      "parentUuid": "6d187931_73a3780e",
+      "range": {
+        "startLine": 154,
+        "startChar": 6,
+        "endLine": 154,
+        "endChar": 37
+      },
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd7b1a2a_7f37d5d2",
+        "filename": "src/objects/fixed-array-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T18:01:56Z",
+      "side": 1,
+      "message": "This use case was certainly new to me....",
+      "range": {
+        "startLine": 641,
+        "startChar": 7,
+        "endLine": 641,
+        "endChar": 15
+      },
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c04b3913_d2bcdb67",
@@ -273,6 +516,29 @@
         "startChar": 19,
         "endLine": 51,
         "endChar": 36
+      },
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2745228_562ca643",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1592,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T18:01:56Z",
+      "side": 1,
+      "message": "I guess we should hoist this out to help debug builds a bit.",
+      "range": {
+        "startLine": 1592,
+        "startChar": 6,
+        "endLine": 1592,
+        "endChar": 12
       },
       "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
