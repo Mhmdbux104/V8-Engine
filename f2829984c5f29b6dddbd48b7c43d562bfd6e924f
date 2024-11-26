@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07e990d_fc533164",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T11:04:56Z",
+      "side": 1,
+      "message": "lgtm % comments",
+      "revId": "f2829984c5f29b6dddbd48b7c43d562bfd6e924f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "41866358_364efa99",
+        "filename": "src/heap/mutable-page-metadata.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T11:04:56Z",
+      "side": 1,
+      "message": "Can we cross-check that live bytes is 0 when the bitmap is clean as well?",
+      "range": {
+        "startLine": 226,
+        "startChar": 27,
+        "endLine": 226,
+        "endChar": 34
+      },
+      "revId": "f2829984c5f29b6dddbd48b7c43d562bfd6e924f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e256c4b8_47b474dd",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T11:04:56Z",
+      "side": 1,
+      "message": "Let\u0027s make this and the other one a CHECK for now.",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 8
+      },
+      "revId": "f2829984c5f29b6dddbd48b7c43d562bfd6e924f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
