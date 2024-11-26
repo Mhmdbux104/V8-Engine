@@ -65,6 +65,7 @@ class FrameTranslationBuilder {
   void AddUpdateFeedback(int vector_literal, int slot);
   void DuplicateObject(int object_index);
   void StringConcat();
+  void DuplicateStringConcat(int object_index);
   void StoreRegister(TranslationOpcode opcode, Register reg);
   void StoreRegister(Register reg);
   void StoreInt32Register(Register reg);

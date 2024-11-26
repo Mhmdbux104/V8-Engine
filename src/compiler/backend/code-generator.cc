@@ -1221,6 +1221,8 @@ void CodeGenerator::TranslateStateValueDescriptor(
     for (auto field : *nested) {
       TranslateStateValueDescriptor(field.desc, field.nested, iter);
     }
+  } else if (desc->IsDuplicateStringConcat()) {
+    translations_.DuplicateStringConcat(static_cast<int>(desc->id()));
   } else {
     DCHECK(desc->IsOptimizedOut());
     translations_.StoreOptimizedOut();

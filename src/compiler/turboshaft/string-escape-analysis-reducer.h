@@ -93,6 +93,16 @@ class StringEscapeAnalysisReducer : public Next {
       return data.ig_index;
     }
 
+    bool operator==(const ElidedStringPart& other) const {
+      if (kind != other.kind) return false;
+      switch (kind) {
+        case Kind::kElided:
+          return ig_index() == other.ig_index();
+        case Kind::kNotElided:
+          return og_index() == other.og_index();
+      }
+    }
+
    private:
     ElidedStringPart(Kind kind, V<String> index) : data(index), kind(kind) {}
   };
@@ -163,6 +173,7 @@ class StringEscapeAnalysisReducer : public Next {
 
     const FrameStateInfo& info = input_frame_state.data->frame_state_info;
 
+    deduplicator.Reset();
     FrameStateData::Builder builder;
     auto it =
         input_frame_state.data->iterator(input_frame_state.state_values());
@@ -248,19 +259,52 @@ class StringEscapeAnalysisReducer : public Next {
         builder->AddUnusedRegister();
         break;
       case FrameStateData::Instr::kDematerializedStringConcat:
+      case FrameStateData::Instr::kDematerializedStringConcatReference:
         // StringConcat should not have been escaped before this point.
         UNREACHABLE();
     }
   }
 
+  class Deduplicator {
+   public:
+    struct DuplicatedId {
+      uint32_t id;
+      bool duplicated;
+    };
+    DuplicatedId GetDuplicatedId(ElidedStringPart index) {
+      // TODO(dmercadier): do better than a linear search here.
+      for (uint32_t id = 0; id < object_ids_.size(); id++) {
+        if (object_ids_[id] == index) {
+          return {id, true};
+        }
+      }
+      object_ids_.push_back(index);
+      return {next_id_++, false};
+    }
+
+    void Reset() {
+      object_ids_.clear();
+      next_id_ = 0;
+    }
+
+   private:
+    std::vector<ElidedStringPart> object_ids_;
+    uint32_t next_id_ = 0;
+  };
+
   void BuildMaybeElidedString(FrameStateData::Builder* builder,
                               ElidedStringPart maybe_elided) {
     if (maybe_elided.is_elided()) {
-      // TODO(dmercadier): de-duplicate repeated StringConcat inputs. This is
-      // just an optimization to avoid allocating identical strings, but has no
-      // impact on correcntess (unlike for elided objects, where deduplication
-      // is important for correctness).
-      builder->AddDematerializedStringConcat();
+      typename Deduplicator::DuplicatedId dup_id =
+          deduplicator.GetDuplicatedId(maybe_elided);
+      if (dup_id.duplicated) {
+        // For performance reasons, we de-duplicate repeated StringConcat inputs
+        // in the FrameState. Unlike for elided objects, deduplication has no
+        // impact on correctness.
+        builder->AddDematerializedStringConcatReference(dup_id.id);
+        return;
+      }
+      builder->AddDematerializedStringConcat(dup_id.id);
       std::pair<ElidedStringPart, ElidedStringPart> inputs =
           elided_strings_.at(maybe_elided.ig_index());
       BuildMaybeElidedString(builder, inputs.first);
@@ -284,6 +328,8 @@ class StringEscapeAnalysisReducer : public Next {
   // that are their left and right sides of the concatenation.
   ZoneAbslFlatHashMap<V<String>, std::pair<ElidedStringPart, ElidedStringPart>>
       elided_strings_{Asm().phase_zone()};
+
+  Deduplicator deduplicator;
 };
 
 #include "src/compiler/turboshaft/undef-assembler-macros.inc"

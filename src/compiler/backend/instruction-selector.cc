@@ -12,6 +12,7 @@
 #include "src/codegen/machine-type.h"
 #include "src/codegen/tick-counter.h"
 #include "src/common/globals.h"
+#include "src/compiler/backend/instruction-selector-adapter.h"
 #include "src/compiler/backend/instruction-selector-impl.h"
 #include "src/compiler/backend/instruction.h"
 #include "src/compiler/common-operator.h"
@@ -882,7 +883,8 @@ class TurbofanStateObjectDeduplicator {
 
 class TurboshaftStateObjectDeduplicator {
  public:
-  explicit TurboshaftStateObjectDeduplicator(Zone* zone) : object_ids_(zone) {}
+  explicit TurboshaftStateObjectDeduplicator(Zone* zone)
+      : object_ids_(zone), string_concat_ids_(zone) {}
   static constexpr uint32_t kArgumentsElementsDummy =
       std::numeric_limits<uint32_t>::max();
   static constexpr size_t kNotDuplicated = std::numeric_limits<size_t>::max();
@@ -899,14 +901,25 @@ class TurboshaftStateObjectDeduplicator {
     return object_ids_.size() - 1;
   }
 
+  size_t GetStringConcatId(uint32_t string_id) {
+    for (size_t i = 0; i < string_concat_ids_.size(); ++i) {
+      if (string_concat_ids_[i] == string_id) return i;
+    }
+    return kNotDuplicated;
+  }
+
+  size_t InsertStringConcat(uint32_t string_id) {
+    string_concat_ids_.push_back(string_id);
+    return string_concat_ids_.size() - 1;
+  }
+
   void InsertDummyForArgumentsElements() {
     object_ids_.push_back(kArgumentsElementsDummy);
   }
 
-  size_t size() const { return object_ids_.size(); }
-
  private:
   ZoneVector<uint32_t> object_ids_;
+  ZoneVector<uint32_t> string_concat_ids_;
 };
 
 // Returns the number of instruction operands added to inputs.
@@ -992,8 +1005,8 @@ struct InstructionSelectorT<Adapter>::CachedStateValues : public ZoneObject {
   StateValueList::Slice values_;
 };
 
-template <typename Adapter>
-class InstructionSelectorT<Adapter>::CachedStateValuesBuilder {
+template <>
+class InstructionSelectorT<TurbofanAdapter>::CachedStateValuesBuilder {
  public:
   explicit CachedStateValuesBuilder(StateValueList* values,
                                     InstructionOperandVector* inputs,
@@ -1010,10 +1023,10 @@ class InstructionSelectorT<Adapter>::CachedStateValuesBuilder {
   // any of the ids in the deduplicator.
   bool CanCache() const { return deduplicator_->size() == deduplicator_start_; }
 
-  InstructionSelectorT<Adapter>::CachedStateValues* Build(Zone* zone) {
+  InstructionSelectorT<TurbofanAdapter>::CachedStateValues* Build(Zone* zone) {
     DCHECK(CanCache());
     DCHECK(values_->nested_count() == nested_start_);
-    return zone->New<InstructionSelectorT<Adapter>::CachedStateValues>(
+    return zone->New<InstructionSelectorT<TurbofanAdapter>::CachedStateValues>(
         zone, values_, values_start_, inputs_, inputs_start_);
   }
 
@@ -1137,16 +1150,39 @@ size_t AddOperandToStateValueDescriptor(
     }
     case FrameStateData::Instr::kDematerializedStringConcat: {
       DCHECK(v8_flags.turboshaft_string_concat_escape_analysis);
-      it->ConsumeDematerializedStringConcat();
-      StateValueList* nested = values->PushStringConcat(zone);
-      static constexpr int kLeft = 1, kRight = 1;
-      static constexpr int kInputCount = kLeft + kRight;
-      size_t entries = 0;
-      for (uint32_t i = 0; i < kInputCount; i++) {
-        entries += AddOperandToStateValueDescriptor(
-            selector, nested, inputs, g, deduplicator, it, kind, zone);
+      uint32_t string_id;
+      it->ConsumeDematerializedStringConcat(&string_id);
+      size_t id = deduplicator->GetStringConcatId(string_id);
+      if (id == TurboshaftStateObjectDeduplicator::kNotDuplicated) {
+        id = deduplicator->InsertStringConcat(string_id);
+        StateValueList* nested = values->PushStringConcat(zone, id);
+        static constexpr int kLeft = 1, kRight = 1;
+        static constexpr int kInputCount = kLeft + kRight;
+        size_t entries = 0;
+        for (uint32_t i = 0; i < kInputCount; i++) {
+          entries += AddOperandToStateValueDescriptor(
+              selector, nested, inputs, g, deduplicator, it, kind, zone);
+        }
+        return entries;
+      } else {
+        // Deoptimizer counts duplicate objects for the running id, so we have
+        // to push the input again.
+        deduplicator->InsertStringConcat(string_id);
+        values->PushDuplicateStringConcat(id);
+        return 0;
       }
-      return entries;
+    }
+    case FrameStateData::Instr::kDematerializedStringConcatReference: {
+      DCHECK(v8_flags.turboshaft_string_concat_escape_analysis);
+      uint32_t string_id;
+      it->ConsumeDematerializedStringConcatReference(&string_id);
+      size_t id = deduplicator->GetStringConcatId(string_id);
+      DCHECK_NE(id, TurboshaftStateObjectDeduplicator::kNotDuplicated);
+      // Deoptimizer counts duplicate objects for the running id, so we have
+      // to push the input again.
+      deduplicator->InsertStringConcat(string_id);
+      values->PushDuplicateStringConcat(id);
+      return 0;
     }
     case FrameStateData::Instr::kArgumentsElements: {
       CreateArgumentsType type;

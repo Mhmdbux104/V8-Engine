@@ -395,6 +395,11 @@ void FrameTranslationBuilder::StringConcat() {
   Add(opcode);
 }
 
+void FrameTranslationBuilder::DuplicateStringConcat(int string_index) {
+  auto opcode = TranslationOpcode::DUPLICATED_STRING_CONCAT;
+  Add(opcode, SignedOperand(string_index));
+}
+
 void FrameTranslationBuilder::StoreRegister(TranslationOpcode opcode,
                                             Register reg) {
   static_assert(Register::kNumRegisters - 1 <= base::kDataMask);

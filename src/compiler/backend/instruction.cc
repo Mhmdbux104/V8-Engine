@@ -1364,6 +1364,8 @@ std::ostream& operator<<(std::ostream& os, StateValueKind kind) {
       return os << "Duplicate";
     case StateValueKind::kStringConcat:
       return os << "StringConcat";
+    case StateValueKind::kDuplicateStringConcat:
+      return os << "DuplicateStringConcat";
   }
 }
 

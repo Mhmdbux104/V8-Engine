@@ -93,7 +93,8 @@ class TranslatedValue {
                         // (the values of the nested objects follow
                         // this value in the depth-first order.)
     kDuplicatedObject,  // Duplicated object of a deferred object.
-    kCapturedStringConcat
+    kCapturedStringConcat,
+    kDuplicatedStringConcat
   };
 
   enum MaterializationState : uint8_t {
@@ -117,6 +118,8 @@ class TranslatedValue {
                                            int length, int object_index);
   static TranslatedValue NewDuplicateObject(TranslatedState* container, int id);
   static TranslatedValue NewStringConcat(TranslatedState* container, int id);
+  static TranslatedValue NewDuplicatedStringConcat(TranslatedState* container,
+                                                   int id);
   static TranslatedValue NewFloat(TranslatedState* container, Float32 value);
   static TranslatedValue NewDouble(TranslatedState* container, Float64 value);
   static TranslatedValue NewHoleyDouble(TranslatedState* container,
@@ -556,6 +559,8 @@ class TranslatedState {
 
   TranslatedValue* ResolveCapturedObject(TranslatedValue* slot);
   TranslatedValue* GetValueByObjectIndex(int object_index);
+  TranslatedValue* ResolveCapturedStringConcat(TranslatedValue* slot);
+  TranslatedValue* GetValueByStringConcatIndex(int string_concat_index);
   Handle<Object> GetValueAndAdvance(TranslatedFrame* frame, int* value_index);
   TranslatedValue* GetResolvedSlot(TranslatedFrame* frame, int value_index);
   TranslatedValue* GetResolvedSlotAndAdvance(TranslatedFrame* frame,

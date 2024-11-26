@@ -361,6 +361,13 @@ void DeoptimizationFrameTranslationPrintSingleOpcode(
       break;
     }
 
+    case TranslationOpcode::DUPLICATED_STRING_CONCAT: {
+      DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 1);
+      int string_index = iterator.NextOperand();
+      os << "{string_concat_index=" << string_index << "}";
+      break;
+    }
+
     case TranslationOpcode::UPDATE_FEEDBACK: {
       DCHECK_EQ(TranslationOpcodeOperandCount(opcode), 2);
       int literal_index = iterator.NextOperand();
@@ -394,6 +401,14 @@ TranslatedValue TranslatedValue::NewDuplicateObject(TranslatedState* container,
 TranslatedValue TranslatedValue::NewStringConcat(TranslatedState* container,
                                                  int id) {
   TranslatedValue slot(container, kCapturedStringConcat);
+  slot.materialization_info_ = {id, -1};
+  return slot;
+}
+
+// static
+TranslatedValue TranslatedValue::NewDuplicatedStringConcat(
+    TranslatedState* container, int id) {
+  TranslatedValue slot(container, kDuplicatedStringConcat);
   slot.materialization_info_ = {id, -1};
   return slot;
 }
@@ -737,7 +752,8 @@ Handle<Object> TranslatedValue::GetValue() {
     return container_->InitializeObjectAt(this);
   }
 
-  if (kind() == TranslatedValue::kCapturedStringConcat) {
+  if (kind() == TranslatedValue::kCapturedStringConcat ||
+      kind() == TranslatedValue::kDuplicatedStringConcat) {
     // We need to materialize the string concatenation.
     return container_->ResolveStringConcat(this);
   }
@@ -1220,6 +1236,7 @@ TranslatedFrame TranslatedState::CreateNextTranslatedFrame(
     case TranslationOpcode::REST_LENGTH:
     case TranslationOpcode::CAPTURED_OBJECT:
     case TranslationOpcode::STRING_CONCAT:
+    case TranslationOpcode::DUPLICATED_STRING_CONCAT:
     case TranslationOpcode::REGISTER:
     case TranslationOpcode::INT32_REGISTER:
     case TranslationOpcode::INT64_REGISTER:
@@ -1424,6 +1441,19 @@ int TranslatedState::CreateNextTranslatedValue(
       string_concat_positions_.push_back({frame_index, value_index});
       TranslatedValue translated_value =
           TranslatedValue::NewStringConcat(this, string_concat_index);
+      frame.Add(translated_value);
+      return translated_value.GetChildrenCount();
+    }
+
+    case TranslationOpcode::DUPLICATED_STRING_CONCAT: {
+      int string_id = iterator->NextOperand();
+      if (trace_file != nullptr) {
+        PrintF(trace_file, "duplicated string concatenation #%d", string_id);
+      }
+
+      string_concat_positions_.push_back(string_concat_positions_[string_id]);
+      TranslatedValue translated_value =
+          TranslatedValue::NewDuplicatedStringConcat(this, string_id);
       frame.Add(translated_value);
       return translated_value.GetChildrenCount();
     }
@@ -2003,8 +2033,22 @@ TranslatedValue* TranslatedState::GetValueByObjectIndex(int object_index) {
   return &(frames_[pos.frame_index_].values_[pos.value_index_]);
 }
 
+TranslatedValue* TranslatedState::GetValueByStringConcatIndex(
+    int string_concat_index) {
+  CHECK_LT(static_cast<size_t>(string_concat_index),
+           string_concat_positions_.size());
+  TranslatedState::ObjectPosition pos =
+      string_concat_positions_[string_concat_index];
+  return &(frames_[pos.frame_index_].values_[pos.value_index_]);
+}
+
 Handle<HeapObject> TranslatedState::ResolveStringConcat(TranslatedValue* slot) {
   CHECK_EQ(TranslatedValue::kUninitialized, slot->materialization_state());
+
+  slot = ResolveCapturedStringConcat(slot);
+  if (slot->materialization_state() == TranslatedValue::kFinished) {
+    return slot->storage();
+  }
 
   int index = slot->string_concat_index();
   TranslatedState::ObjectPosition pos = string_concat_positions_[index];
@@ -2647,6 +2691,15 @@ TranslatedValue* TranslatedState::ResolveCapturedObject(TranslatedValue* slot) {
     slot = GetValueByObjectIndex(slot->object_index());
   }
   CHECK_EQ(TranslatedValue::kCapturedObject, slot->kind());
+  return slot;
+}
+
+TranslatedValue* TranslatedState::ResolveCapturedStringConcat(
+    TranslatedValue* slot) {
+  while (slot->kind() == TranslatedValue::kDuplicatedStringConcat) {
+    slot = GetValueByStringConcatIndex(slot->object_index());
+  }
+  CHECK_EQ(TranslatedValue::kCapturedStringConcat, slot->kind());
   return slot;
 }
 
