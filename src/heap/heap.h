@@ -1956,6 +1956,8 @@ class Heap final {
 
   size_t GlobalMemoryAvailable();
 
+  void EmitGCTraceCounters();
+
   void RecomputeLimits(GarbageCollector collector, base::TimeTicks time);
   void RecomputeLimitsAfterLoadingIfNeeded();
   struct LimitsCompuatationResult {
@@ -1963,6 +1965,7 @@ class Heap final {
     size_t global_allocation_limit;
   };
   static LimitsCompuatationResult ComputeNewAllocationLimits(Heap* heap);
+  static LimitsCompuatationResult ComputeSqrtAllocationLimits(Heap* heap);
 
   // ===========================================================================
   // GC Tasks. =================================================================
