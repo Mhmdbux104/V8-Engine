@@ -39,6 +39,30 @@
       },
       "revId": "663516bceb9f65da98984fd6b67dd400e12470d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "22c19771_1cf3d4db",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 200,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-26T10:44:53Z",
+      "side": 1,
+      "message": "Good point. It doesn\u0027t appear to be needed. It was already there so I didn\u0027t question it. I replaced it now with a DCHECK.",
+      "parentUuid": "0a80df20_4b7e424a",
+      "range": {
+        "startLine": 200,
+        "startChar": 14,
+        "endLine": 200,
+        "endChar": 27
+      },
+      "revId": "663516bceb9f65da98984fd6b67dd400e12470d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
