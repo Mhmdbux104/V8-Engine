@@ -334,6 +334,8 @@ class MarkCompactCollector final {
   // weakness clearing.
   void ClearTrivialWeakReferences();
   class ClearTrivialWeakRefJobItem;
+  // Same, but for trusted space.
+  void ClearTrustedWeakReferences();
 
   // Goes through the list of encountered non-trivial weak references and
   // filters out those whose values are still alive. This is performed in a
