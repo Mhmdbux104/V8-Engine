@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dffd3ad6_e3e1455e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-26T13:14:51Z",
+      "side": 1,
+      "message": "PTAL. It\u0027s not quite as big as it looks, as most of the changes are in `static-roots.h`, which is of course auto-generated.\n\nAlso, the new class `ProtectedWeakFixedArray` is very much inspired by the existing `ProtectedFixedArray` and `WeakFixedArray`, and in many cases reuses one or the other\u0027s implementation, or a hybrid of the two. There\u0027s very little code in this CL that\u0027s actually new.\n\nYou can see how this is going to be used in the linked dependent CL.",
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c123f7ff_093124da",
+        "filename": "src/diagnostics/objects-debug.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 854,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-26T13:14:51Z",
+      "side": 1,
+      "message": "I have a suspicion that this can\u0027t happen (there\u0027s a DCHECK elsewhere), but I\u0027m not really sure what it means. Should I drop this part of the check?",
+      "range": {
+        "startLine": 854,
+        "startChar": 42,
+        "endLine": 854,
+        "endChar": 68
+      },
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbb48409_825ec3c9",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3444,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-26T13:14:51Z",
+      "side": 1,
+      "message": "These other printers were missing, so I\u0027ve added them while I was here.",
+      "range": {
+        "startLine": 3444,
+        "startChar": 9,
+        "endLine": 3444,
+        "endChar": 33
+      },
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f9792d6_97350053",
+        "filename": "src/heap/marking-visitor-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-26T13:14:51Z",
+      "side": 1,
+      "message": "This is admittedly not super pretty, but I didn\u0027t have a better idea. Do you?",
+      "range": {
+        "startLine": 120,
+        "startChar": 4,
+        "endLine": 120,
+        "endChar": 76
+      },
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba32e4b4_6b05714f",
+        "filename": "src/heap/weak-object-worklists.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 146,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-26T13:14:51Z",
+      "side": 1,
+      "message": "Except for this class name and the argument types (line 137), this is a copy of `UpdateWeakReferencesHelper` (line 106). Would you prefer templatization?",
+      "range": {
+        "startLine": 146,
+        "startChar": 27,
+        "endLine": 146,
+        "endChar": 51
+      },
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "306c0aa3_03007c89",
+        "filename": "src/objects/compressed-slots.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-26T13:14:51Z",
+      "side": 1,
+      "message": "Adding this for easy compatibility of no-sandbox builds.",
+      "range": {
+        "startLine": 104,
+        "startChar": 29,
+        "endLine": 104,
+        "endChar": 33
+      },
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d187931_73a3780e",
+        "filename": "src/objects/compressed-slots.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-26T13:14:51Z",
+      "side": 1,
+      "message": "I started by making `class OffHeapCompressedMaybeObjectSlot` a modified copy of `class OffHeapCompressedObjectSlot`, then saw how similar they ended up being and decided to pull out their commonalities as a templatized base class. That caused the changes to the `-inl.h` file to be very simple; but I can of course do this differently if you prefer.",
+      "range": {
+        "startLine": 154,
+        "startChar": 6,
+        "endLine": 154,
+        "endChar": 37
+      },
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "68d1e2f5_3f4f1534",
+        "filename": "src/objects/slots.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-26T13:14:51Z",
+      "side": 1,
+      "message": "Adding this for easy compatibility of no-ptrcompr builds.",
+      "range": {
+        "startLine": 178,
+        "startChar": 29,
+        "endLine": 178,
+        "endChar": 33
+      },
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
