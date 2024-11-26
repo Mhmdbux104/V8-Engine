@@ -16,6 +16,75 @@
       "message": "PTAnL?",
       "revId": "84f3c8e31f6f742d8aecab930595ee41b15484b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b127a98b_84cc4ea8",
+        "filename": "include/v8-external-memory-accounter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T16:45:10Z",
+      "side": 1,
+      "message": "Let\u0027s drop \"global\" because that is not really a thing (I know it was there before)",
+      "range": {
+        "startLine": 17,
+        "startChar": 26,
+        "endLine": 17,
+        "endChar": 32
+      },
+      "revId": "84f3c8e31f6f742d8aecab930595ee41b15484b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3bf7065_c6f14317",
+        "filename": "include/v8-external-memory-accounter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T16:45:10Z",
+      "side": 1,
+      "message": "nit: static to the top",
+      "range": {
+        "startLine": 49,
+        "startChar": 2,
+        "endLine": 49,
+        "endChar": 8
+      },
+      "revId": "84f3c8e31f6f742d8aecab930595ee41b15484b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffe1c73b_59e3a058",
+        "filename": "include/v8-external-memory-accounter.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T16:45:10Z",
+      "side": 1,
+      "message": "Ugh, only realized this now: We cannot use `DEBUG` on the API level:\n- V8 will define `-DDEBUG`\n- Compiling through Blink will add `-D_DEBUG`\n\nThe way to fix this is to define a new GN arg that is implicitly set on the `is_debug` gn arg.",
+      "range": {
+        "startLine": 53,
+        "startChar": 7,
+        "endLine": 53,
+        "endChar": 12
+      },
+      "revId": "84f3c8e31f6f742d8aecab930595ee41b15484b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
