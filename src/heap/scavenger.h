@@ -108,8 +108,14 @@ class Scavenger {
 
   void AddEphemeronHashTable(Tagged<EphemeronHashTable> table);
 
+  void VisitPinnedObject(ScavengeVisitor& visitor, Tagged<HeapObject> object,
+                         MapWord map_word);
+
   size_t bytes_copied() const { return copied_size_; }
   size_t bytes_promoted() const { return promoted_size_; }
+
+  V8_INLINE bool HandleLargeObject(Tagged<Map> map, Tagged<HeapObject> object,
+                                   int object_size, ObjectFields object_fields);
 
  private:
   enum PromotionHeapChoice { kPromoteIntoLocalHeap, kPromoteIntoSharedHeap };
@@ -170,9 +176,6 @@ class Scavenger {
   V8_INLINE SlotCallbackResult EvacuateObject(THeapObjectSlot slot,
                                               Tagged<Map> map,
                                               Tagged<HeapObject> source);
-
-  V8_INLINE bool HandleLargeObject(Tagged<Map> map, Tagged<HeapObject> object,
-                                   int object_size, ObjectFields object_fields);
 
   // Different cases for object evacuation.
   template <typename THeapObjectSlot,
@@ -254,6 +257,13 @@ class ScavengerCollector {
 
   void CollectGarbage();
 
+#if DEBUG
+  MapWord& GetMapWordForPinnedObject(Address object) {
+    DCHECK(pinned_objects_.contains(object));
+    return pinned_objects_.at(object);
+  }
+#endif  // DEBUG
+
  private:
   class JobTask : public v8::JobTask {
    public:
@@ -316,6 +326,7 @@ class ScavengerCollector {
   Heap* const heap_;
   SurvivingNewLargeObjectsMap surviving_new_large_objects_;
   std::atomic<size_t> estimate_concurrency_{0};
+  std::unordered_map<Address, MapWord> pinned_objects_;
 
   friend class Scavenger;
 };

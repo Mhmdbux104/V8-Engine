@@ -215,6 +215,7 @@ bool Scavenger::HandleLargeObject(Tagged<Map> map, Tagged<HeapObject> object,
   if (NEW_LO_SPACE ==
       MutablePageMetadata::FromHeapObject(object)->owner_identity()) {
     DCHECK(MemoryChunk::FromHeapObject(object)->InNewLargeObjectSpace());
+    DCHECK(!HeapLayout::IsSelfForwarded(object));
     if (object->release_compare_and_swap_map_word_forwarded(
             MapWord::FromMap(map), object)) {
       local_surviving_new_large_objects_.insert({object, map});
@@ -411,8 +412,14 @@ SlotCallbackResult Scavenger::ScavengeObject(THeapObjectSlot p,
   if (first_word.IsForwardingAddress()) {
     Tagged<HeapObject> dest = first_word.ToForwardingAddress(object);
     UpdateHeapObjectReferenceSlot(p, dest);
+    // A forwarded object in new space is either in the second (to) semi space,
+    // a large object, or a pinned object (forwarding address points back to the
+    // same object).
     DCHECK_IMPLIES(HeapLayout::InYoungGeneration(dest),
-                   Heap::InToPage(dest) || Heap::IsLargeObject(dest));
+                   Heap::InToPage(dest) || HeapLayout::IsSelfForwarded(dest));
+    DCHECK_IMPLIES(
+        HeapLayout::IsSelfForwarded(dest) && !Heap::IsLargeObject(dest),
+        MemoryChunk::FromHeapObject(dest)->IsQuarantined());
 
     // This load forces us to have memory ordering for the map load above. We
     // need to have the page header properly initialized.
