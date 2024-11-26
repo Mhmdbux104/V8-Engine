@@ -16,6 +16,69 @@
       "message": "Hey Leszek, could I get some thoughts on this?\n\nInitially, our fuzzers mostly just complained about some OOB accesses if bytecode arrays are swapped (in which case the OSR offset is wrong, in various places, basically see the various added CHECKs). But I realized this may be more of a problem if the offset is crafted so as to point into the middle of some bytecode, at which point we\u0027d effectively compile attacker-controlled bytecode. I now went for a rather thorough fix which guarantees that BytecodeArrayIterator can never end up at an invalid offset. I ran some quick benchmarks, and that seems roughly ok. If you\u0027re worried about performance though (or if we see regressions after landing it), I guess we could either switch some callers to SetOffsetUnsafe or revert the changes to SetOffset and make AdvanceTo the \"safe\" API, and SetOffset the \"unsafe\" one. WDYT?",
       "revId": "35bae10fe804f5605817afb371177276c1a977c0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4a7561e_2a84f940",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-26T10:02:21Z",
+      "side": 1,
+      "message": "Would be good to run a pinpoint, just in case.",
+      "revId": "35bae10fe804f5605817afb371177276c1a977c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "721c7d1e_d0066e1d",
+        "filename": "src/interpreter/bytecode-array-iterator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-26T10:02:21Z",
+      "side": 1,
+      "message": "don\u0027t you want to got to zero and AdvanceTo?",
+      "range": {
+        "startLine": 80,
+        "startChar": 24,
+        "endLine": 80,
+        "endChar": 25
+      },
+      "revId": "35bae10fe804f5605817afb371177276c1a977c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f00da078_e1167c3f",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2743,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-26T10:02:21Z",
+      "side": 1,
+      "message": "is this necessary if we\u0027ve already verified the entrypoint? Or have we not yet?",
+      "range": {
+        "startLine": 2743,
+        "startChar": 18,
+        "endLine": 2743,
+        "endChar": 27
+      },
+      "revId": "35bae10fe804f5605817afb371177276c1a977c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
