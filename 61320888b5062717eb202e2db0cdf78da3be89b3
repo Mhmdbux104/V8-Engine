@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "03bdf4df_b8e8efbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-26T10:34:36Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "61320888b5062717eb202e2db0cdf78da3be89b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d354d49a_191bb6a9",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-11-26T10:23:55Z",
       "side": 1,
       "message": "worth an early bailout if offset \u003d\u003d 0? Your call.",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 11
+      },
+      "revId": "61320888b5062717eb202e2db0cdf78da3be89b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b430dd2_c70cc777",
+        "filename": "src/interpreter/bytecode-array-iterator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-26T10:34:36Z",
+      "side": 1,
+      "message": "Not sure. Reset() now no longer calls this, so that\u0027s probably the most common case of `offset \u003d\u003d 0`. And then I guess it\u0027s a tradeoff between a bit less arithmetic on the `offset \u003d\u003d 0` case (to evaluate `current_offset() !\u003d offset` in the while loop in AdvanceTo) vs. one additional compare-branch on the `offset !\u003d 0` case I guess. I think I\u0027ll just leave it like this.",
+      "parentUuid": "d354d49a_191bb6a9",
       "range": {
         "startLine": 75,
         "startChar": 2,
