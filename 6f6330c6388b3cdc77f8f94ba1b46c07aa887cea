@@ -46,6 +46,30 @@
       },
       "revId": "6f6330c6388b3cdc77f8f94ba1b46c07aa887cea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "554ab281_8b5e6330",
+        "filename": "src/regexp/experimental/experimental-interpreter.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 580,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-11-26T11:24:57Z",
+      "side": 1,
+      "message": "probably nice to have in all places we have an error status. (feel free to use a separate CL though)",
+      "parentUuid": "c4f31bdf_e7b398e1",
+      "range": {
+        "startLine": 580,
+        "startChar": 0,
+        "endLine": 580,
+        "endChar": 29
+      },
+      "revId": "6f6330c6388b3cdc77f8f94ba1b46c07aa887cea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
