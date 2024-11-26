@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0800d9b_5de0e41d",
+        "filename": "src/heap/mutable-page-metadata.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-26T15:38:09Z",
+      "side": 1,
+      "message": "ptal https://chromium-review.googlesource.com/c/v8/v8/+/6048781/3..4/src/heap/mutable-page-metadata.cc\nIs that what you meant?",
+      "parentUuid": "41866358_364efa99",
+      "range": {
+        "startLine": 226,
+        "startChar": 27,
+        "endLine": 226,
+        "endChar": 34
+      },
+      "revId": "f2829984c5f29b6dddbd48b7c43d562bfd6e924f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e256c4b8_47b474dd",
         "filename": "src/heap/new-spaces.cc",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2024-11-26T11:04:56Z",
       "side": 1,
       "message": "Let\u0027s make this and the other one a CHECK for now.",
+      "range": {
+        "startLine": 197,
+        "startChar": 2,
+        "endLine": 197,
+        "endChar": 8
+      },
+      "revId": "f2829984c5f29b6dddbd48b7c43d562bfd6e924f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6b95da9_044c8a22",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-26T15:38:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e256c4b8_47b474dd",
       "range": {
         "startLine": 197,
         "startChar": 2,
