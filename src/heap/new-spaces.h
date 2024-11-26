@@ -101,7 +101,8 @@ class SemiSpace final : public Space {
       return false;
     }
     current_page_ = next_page;
-    current_capacity_ += PageMetadata::kPageSize;
+    base::AsAtomicWord::Relaxed_Store(
+        &current_capacity_, current_capacity_ + PageMetadata::kPageSize);
     return true;
   }
 
@@ -191,7 +192,7 @@ class SemiSpace final : public Space {
   void AddRangeToActiveSystemPages(Address start, Address end);
 
  private:
-  bool AllocateFreshPage();
+  bool AllocateFreshPage(AccessMode mode);
 
   void RewindPages(int num_pages);
 

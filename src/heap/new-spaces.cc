@@ -38,9 +38,7 @@ PageMetadata* SemiSpace::InitializePage(MutablePageMetadata* mutable_page) {
                                           : MemoryChunk::FROM_PAGE);
   PageMetadata* page = PageMetadata::cast(mutable_page);
   page->list_node().Initialize();
-  if (v8_flags.minor_ms) {
-    page->ClearLiveness();
-  }
+  DCHECK(page->IsLivenessClear());
   chunk->InitializationMemoryFence();
   return page;
 }
@@ -95,7 +93,7 @@ bool SemiSpace::EnsureCurrentCapacity() {
       AccountCommitted(PageMetadata::kPageSize);
       IncrementCommittedPhysicalMemory(current_page->CommittedPhysicalMemory());
       memory_chunk_list_.PushBack(current_page);
-      current_page->ClearLiveness();
+      DCHECK(current_page->IsLivenessClear());
       current_page->Chunk()->SetFlagsNonExecutable(
           first_page()->Chunk()->GetFlags());
       heap()->CreateFillerObjectAt(current_page->area_start(),
@@ -127,7 +125,7 @@ bool SemiSpace::Commit() {
     // Pages in the new spaces can be moved to the old space by the full
     // collector. Therefore, they must be initialized with the same FreeList as
     // old pages.
-    if (!AllocateFreshPage()) {
+    if (!AllocateFreshPage(AccessMode::NON_ATOMIC)) {
       if (pages_added) RewindPages(pages_added);
       DCHECK(!IsCommitted());
       return false;
@@ -180,7 +178,7 @@ bool SemiSpace::GrowTo(size_t new_capacity) {
   const int delta_pages = static_cast<int>(delta / PageMetadata::kPageSize);
   DCHECK(last_page());
   for (int pages_added = 0; pages_added < delta_pages; pages_added++) {
-    if (!AllocateFreshPage()) {
+    if (!AllocateFreshPage(AccessMode::NON_ATOMIC)) {
       if (pages_added) RewindPages(pages_added);
       return false;
     }
@@ -189,14 +187,14 @@ bool SemiSpace::GrowTo(size_t new_capacity) {
   return true;
 }
 
-bool SemiSpace::AllocateFreshPage() {
+bool SemiSpace::AllocateFreshPage(AccessMode mode) {
   PageMetadata* new_page = heap()->memory_allocator()->AllocatePage(
       MemoryAllocator::AllocationMode::kUsePool, this, NOT_EXECUTABLE);
   if (new_page == nullptr) {
     return false;
   }
   memory_chunk_list_.PushBack(new_page);
-  new_page->ClearLiveness();
+  DCHECK(new_page->IsLivenessClear());
   IncrementCommittedPhysicalMemory(new_page->CommittedPhysicalMemory());
   AccountCommitted(PageMetadata::kPageSize);
   heap()->CreateFillerObjectAt(new_page->area_start(),
@@ -569,7 +567,7 @@ SemiSpaceNewSpace::AllocateOnNewPageBeyondCapacity(
   DCHECK(heap_->ShouldExpandYoungGenerationOnSlowAllocation(
       PageMetadata::kPageSize));
   to_space_.allow_to_grow_beyond_capacity_ = true;
-  if (!to_space_.AllocateFreshPage()) return std::nullopt;
+  if (!to_space_.AllocateFreshPage(AccessMode::ATOMIC)) return std::nullopt;
   return Allocate(size_in_bytes, alignment);
 }
 
