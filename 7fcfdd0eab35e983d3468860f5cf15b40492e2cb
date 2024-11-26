@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "594c25ab_9d1f4e7f",
+        "filename": "include/v8-platform.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1132,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-26T17:36:54Z",
+      "side": 0,
+      "message": "This may be called by embedders, not just Chrome. We\u0027d need the same deprecation cycle as with the other methods here.",
+      "range": {
+        "startLine": 1132,
+        "startChar": 7,
+        "endLine": 1132,
+        "endChar": 37
+      },
+      "revId": "7fcfdd0eab35e983d3468860f5cf15b40492e2cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
