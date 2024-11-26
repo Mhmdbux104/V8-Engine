@@ -33,6 +33,40 @@
       "message": "lgtm",
       "revId": "45d061756adcbfcaf24a338aadf9bfdf4f0e8b9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b05ec0ae_fbf1f8df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-26T10:43:12Z",
+      "side": 1,
+      "message": "Thanks, LGTM.",
+      "revId": "45d061756adcbfcaf24a338aadf9bfdf4f0e8b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b975e52_f74b7c5c",
+        "filename": "src/execution/stack-guard.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-26T10:43:12Z",
+      "side": 1,
+      "message": "nit: you could have used a more descriptive name, like `padding_for_missing_real_climit_`. But not worth a new patchset.",
+      "revId": "45d061756adcbfcaf24a338aadf9bfdf4f0e8b9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
