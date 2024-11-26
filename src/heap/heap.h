@@ -1963,6 +1963,7 @@ class Heap final {
     size_t global_allocation_limit;
   };
   static LimitsCompuatationResult ComputeNewAllocationLimits(Heap* heap);
+  static LimitsCompuatationResult ComputeSqrtAllocationLimits(Heap* heap);
 
   // ===========================================================================
   // GC Tasks. =================================================================
