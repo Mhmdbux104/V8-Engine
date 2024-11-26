@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "654dba72_2e401e90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-26T13:29:27Z",
+      "side": 1,
+      "message": "PTAL.\nThis is a bit bigger than I\u0027d like it to be, but on the bright side it removes more lines than it adds 😊\n\nI recommend starting with `wasm-objects.tq` and `.h` to get an overview.",
+      "revId": "ea279244ee80ba63b474e24fb49a34c8038d856c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
