@@ -652,6 +652,18 @@ void GCTracer::SampleAllocation(base::TimeTicks current,
   embedder_generation_allocations_.Update(
       BytesAndDuration(embedder_allocated_bytes, allocation_duration));
 
+#if defined(V8_USE_PERFETTO)
+  TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+                "OldGenerationAllocationThroughput",
+                OldGenerationAllocationThroughputInBytesPerMillisecond());
+  TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+                "EmbedderAllocationThroughput",
+                EmbedderAllocationThroughputInBytesPerMillisecond());
+  TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+                "NewSpaceAllocationThroughput",
+                NewSpaceAllocationThroughputInBytesPerMillisecond());
+#endif
+
   if (v8_flags.memory_balancer) {
     heap_->mb_->UpdateAllocationRate(old_generation_allocated_bytes,
                                      allocation_duration);
@@ -1264,6 +1276,18 @@ std::optional<double> GCTracer::EmbedderSpeedInBytesPerMillisecond() const {
   return BoundedThroughput(recorded_embedder_marking_);
 }
 
+std::optional<double> GCTracer::GlobalGCSpeedInBytesPerMillisecond() const {
+  constexpr double kMaxSpeedInBytesPerMs = static_cast<double>(GB);
+  if (!recorded_embedder_marking_ && !recorded_major_total_) {
+    return std::nullopt;
+  }
+  return std::min(
+      (recorded_embedder_marking_->bytes + recorded_major_total_->bytes) /
+          (recorded_embedder_marking_->duration.InMillisecondsF() +
+           recorded_major_total_->duration.InMillisecondsF()),
+      kMaxSpeedInBytesPerMs);
+}
+
 std::optional<double> GCTracer::YoungGenerationSpeedInBytesPerMillisecond(
     YoungGenerationSpeedMode mode) const {
   switch (mode) {
@@ -1442,8 +1466,9 @@ void GCTracer::RecordGCSumCounters() {
       "background_duration", marking_background_duration.InMillisecondsF());
   TRACE_EVENT_INSTANT2(TRACE_DISABLED_BY_DEFAULT("v8.gc"), "V8.GCSpeedSummary",
                        TRACE_EVENT_SCOPE_THREAD, "old_generation_speed",
-                       OldGenerationSpeedInBytesPerMillisecond(),
-                       "embedder_speed", EmbedderSpeedInBytesPerMillisecond());
+                       OldGenerationSpeedInBytesPerMillisecond().value_or(0),
+                       "embedder_speed",
+                       EmbedderSpeedInBytesPerMillisecond().value_or(0));
 }
 
 void GCTracer::RecordGCSizeCounters() const {

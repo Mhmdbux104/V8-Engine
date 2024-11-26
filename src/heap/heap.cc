@@ -1630,6 +1630,10 @@ void Heap::SetOldGenerationAndGlobalAllocationLimit(
 }
 
 void Heap::ResetOldGenerationAndGlobalAllocationLimit() {
+  if (v8_flags.sqrt_allocation_limits) {
+    set_using_initial_limit(false);
+    return;
+  }
   SetOldGenerationAndGlobalAllocationLimit(
       initial_old_generation_size_,
       GlobalMemorySizeFromV8Size(initial_old_generation_size_));
@@ -2521,8 +2525,35 @@ void Heap::EnsureSweepingCompletedForObject(Tagged<HeapObject> object) {
 }
 
 // static
+Heap::LimitsCompuatationResult Heap::ComputeSqrtAllocationLimits(Heap* heap) {
+  double allocation_throughput =
+      heap->tracer()->OldGenerationAllocationThroughputInBytesPerMillisecond() +
+      heap->tracer()->EmbedderAllocationThroughputInBytesPerMillisecond();
+  std::optional<double> gc_speed =
+      heap->tracer()->GlobalGCSpeedInBytesPerMillisecond();
+
+  size_t baseline = heap->using_initial_limit()
+                        ? heap->GlobalConsumedBytesAtLastGC()
+                        : heap->GlobalConsumedBytes();
+  constexpr double kConservativeGcSpeedInBytesPerMillisecond = 100000;
+  double allocation_limit =
+      heap->GlobalConsumedBytesAtLastGC() +
+      v8_flags.sqrt_allocation_limits_k_value *
+          sqrt(baseline * allocation_throughput /
+               gc_speed.value_or(kConservativeGcSpeedInBytesPerMillisecond));
+  size_t new_space_capacity = heap->NewSpaceTargetCapacity();
+  size_t bounded_allocation_limit =
+      MemoryController<GlobalMemoryTrait>::BoundAllocationLimit(
+          heap, heap->GlobalConsumedBytesAtLastGC(), allocation_limit,
+          heap->min_global_memory_size_, heap->max_global_memory_size_,
+          new_space_capacity, heap->CurrentHeapGrowingMode());
+  return {bounded_allocation_limit, bounded_allocation_limit};
+}
+
+// static
 Heap::LimitsCompuatationResult Heap::ComputeNewAllocationLimits(Heap* heap) {
   DCHECK(!heap->using_initial_limit());
+  DCHECK(!v8_flags.sqrt_allocation_limits);
   heap->tracer()->RecordGCSizeCounters();
   const HeapGrowingMode mode = heap->CurrentHeapGrowingMode();
   std::optional<double> v8_gc_speed =
@@ -2566,6 +2597,9 @@ Heap::LimitsCompuatationResult Heap::ComputeNewAllocationLimits(Heap* heap) {
 }
 
 void Heap::RecomputeLimits(GarbageCollector collector, base::TimeTicks time) {
+  if (v8_flags.sqrt_allocation_limits) {
+    return;
+  }
   if (IsYoungGenerationCollector(collector) &&
       !HasLowYoungGenerationAllocationRate()) {
     return;
@@ -2613,6 +2647,9 @@ void Heap::RecomputeLimits(GarbageCollector collector, base::TimeTicks time) {
 void Heap::RecomputeLimitsAfterLoadingIfNeeded() {
   if (!v8_flags.update_allocation_limits_after_loading) {
     DCHECK(!update_allocation_limits_after_loading_);
+    return;
+  }
+  if (v8_flags.sqrt_allocation_limits) {
     return;
   }
 
@@ -5564,7 +5601,19 @@ Heap::IncrementalMarkingLimit Heap::IncrementalMarkingLimitReached() {
     return IncrementalMarkingLimit::kNoLimit;
   }
 
+  if (v8_flags.dynamic_allocation_samples) {
+    tracer()->SampleAllocation(
+        base::TimeTicks::Now(), NewSpaceAllocationCounter(),
+        OldGenerationAllocationCounter(), EmbedderAllocationCounter());
+  }
   tracer()->RecordGCSizeCounters();
+  if (v8_flags.sqrt_allocation_limits) {
+    auto new_limits = ComputeSqrtAllocationLimits(this);
+    SetOldGenerationAndGlobalAllocationLimit(
+        new_limits.old_generation_allocation_limit,
+        new_limits.global_allocation_limit);
+  }
+
   size_t old_generation_space_available = OldGenerationSpaceAvailable();
   size_t global_memory_available = GlobalMemoryAvailable();
 
@@ -7400,7 +7449,7 @@ void Heap::EnsureSweepingCompleted(SweepingForcedFinalizationMode mode) {
       !tracer()->IsSweepingInProgress());
 
   if (v8_flags.external_memory_accounted_in_global_limit) {
-    if (!using_initial_limit()) {
+    if (!using_initial_limit() && !v8_flags.sqrt_allocation_limits) {
       auto new_limits = ComputeNewAllocationLimits(this);
       SetOldGenerationAndGlobalAllocationLimit(
           new_limits.old_generation_allocation_limit,
