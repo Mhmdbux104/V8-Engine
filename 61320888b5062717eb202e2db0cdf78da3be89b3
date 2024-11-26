@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e53a0c8_a0fd09a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-26T10:23:55Z",
+      "side": 1,
+      "message": "Still +1",
+      "revId": "61320888b5062717eb202e2db0cdf78da3be89b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d354d49a_191bb6a9",
+        "filename": "src/interpreter/bytecode-array-iterator.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-26T10:23:55Z",
+      "side": 1,
+      "message": "worth an early bailout if offset \u003d\u003d 0? Your call.",
+      "range": {
+        "startLine": 75,
+        "startChar": 2,
+        "endLine": 75,
+        "endChar": 11
+      },
+      "revId": "61320888b5062717eb202e2db0cdf78da3be89b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
