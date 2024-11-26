@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da36e08_538f2934",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2830,
+      "author": {
+        "id": 1437399
+      },
+      "writtenOn": "2024-11-26T05:33:34Z",
+      "side": 1,
+      "message": "Also add a public setter for this.",
+      "range": {
+        "startLine": 2830,
+        "startChar": 2,
+        "endLine": 2830,
+        "endChar": 26
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9c4ad268_3fc12bed",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/execution/isolate.h",
+              "range": {
+                "startLine": 2323,
+                "startChar": 0,
+                "endLine": 2324,
+                "endChar": 0
+              },
+              "replacement": "  bool IsFrozen() { return v8_flags.freeze_isolate \u0026\u0026 frozen_; }\n"
+            },
+            {
+              "path": "src/execution/isolate.h",
+              "range": {
+                "startLine": 2830,
+                "startChar": 0,
+                "endLine": 2831,
+                "endChar": 0
+              },
+              "replacement": "  bool frozen_ \u003d false;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dd60ca717c535f333bc405d7033a6091c64ffc90",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
