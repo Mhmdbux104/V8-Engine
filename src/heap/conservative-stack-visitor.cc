@@ -94,6 +94,12 @@ Address ConservativeStackVisitor::FindBasePtr(
     // space or filler objects in large pages. A few cctests violate this now.
     Tagged<HeapObject> obj(
         static_cast<const LargePageMetadata*>(chunk_metadata)->GetObject());
+    if (HeapLayout::IsSelfForwarded(obj)) {
+      DCHECK_EQ(collector_, GarbageCollector::SCAVENGER);
+      DCHECK(v8_flags.scavenger_pinning_objects);
+      // Object was already found and scavenged during the current stack scan.
+      return kNullAddress;
+    }
     return IsFreeSpaceOrFiller(obj, cage_base) ? kNullAddress : obj.address();
   }
 
@@ -112,6 +118,8 @@ Address ConservativeStackVisitor::FindBasePtr(
     MapWord map_word = obj->map_word(cage_base, kRelaxedLoad);
     if (map_word.IsForwardingAddress()) {
       DCHECK(HeapLayout::IsSelfForwarded(obj));
+      DCHECK_EQ(collector_, GarbageCollector::SCAVENGER);
+      DCHECK(v8_flags.scavenger_pinning_objects);
       DCHECK(page->marking_bitmap()->MarkBitFromAddress(base_ptr).Get());
       return kNullAddress;
     }

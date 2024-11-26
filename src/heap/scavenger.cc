@@ -410,26 +410,32 @@ class ObjectPinningVisitor final : public RootVisitor {
   }
 
  private:
+  V8_INLINE bool RequiresPinning(Tagged<HeapObject> object, MapWord map_word) {
+    if (map_word == MapWord::FromForwardingAddress(object, object)) {
+      // Object is either already pinned or a large objects (large objects are
+      // not moved and thus don't require pinning).
+      return false;
+    }
+    Tagged<Map> map = map_word.ToMap();
+    return !scavenger_.HandleLargeObject(
+        map, object, object->SizeFromMap(map),
+        Map::ObjectFieldsFrom(map->visitor_id()));
+  }
+
   void HandlePointer(FullObjectSlot p) {
     Tagged<HeapObject> object = Cast<HeapObject>(*p);
     DCHECK(!HasWeakHeapObjectTag(object));
     DCHECK(!MapWord::IsPacked(object.ptr()));
-    if (scavenger_.PromoteIfLargeObject(object)) {
-      // Large objects are not moved and thus don't require pinning. Instead,
-      // we scavenge large pages eagerly to keep them from being reclaimed (if
-      // the page is only reachable from stack).
+    MapWord map_word = object->map_word(kRelaxedLoad);
+    if (!RequiresPinning(object, map_word)) {
       return;
     }
+    DCHECK(!map_word.IsForwardingAddress());
     DCHECK(!MemoryChunk::FromHeapObject(object)->IsLargePage());
     DCHECK(HeapLayout::InYoungGeneration(object));
     DCHECK(Heap::InFromPage(object));
     Address object_address = object.address();
-    if (pinned_objects_.contains(object_address)) {
-      // Object was already pinned.
-      return;
-    }
-    MapWord map_word = object->map_word(kRelaxedLoad);
-    DCHECK(!map_word.IsForwardingAddress());
+    DCHECK(!pinned_objects_.contains(object_address));
     pinned_objects_.emplace(object_address, map_word);
     // Pin the object in place.
     object->set_map_word_forwarded(object, kRelaxedStore);
@@ -1201,12 +1207,6 @@ void Scavenger::CheckOldToNewSlotForSharedTyped(
     RememberedSet<OLD_TO_SHARED>::InsertTyped(page, slot_type,
                                               static_cast<uint32_t>(offset));
   }
-}
-
-bool Scavenger::PromoteIfLargeObject(Tagged<HeapObject> object) {
-  Tagged<Map> map = object->map();
-  return HandleLargeObject(map, object, object->SizeFromMap(map),
-                           Map::ObjectFieldsFrom(map->visitor_id()));
 }
 
 void Scavenger::VisitPinnedObject(ScavengeVisitor& visitor,
