@@ -662,6 +662,14 @@ class V8_EXPORT_PRIVATE BytecodeArrayBuilder final {
     return &handler_table_builder_;
   }
 
+  bool IsSparkplugTopTier() const {
+    return !v8_flags.turbofan && !v8_flags.maglev && v8_flags.sparkplug;
+  }
+
+  bool IsScriptContextMutableHeapNumberEnabled() const {
+    return v8_flags.script_context_mutable_heap_number && !IsSparkplugTopTier();
+  }
+
   Zone* zone_;
   FeedbackVectorSpec* feedback_vector_spec_;
   bool bytecode_generated_;

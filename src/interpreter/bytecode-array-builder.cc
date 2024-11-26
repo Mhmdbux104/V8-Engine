@@ -785,7 +785,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::LoadContextSlot(
     }
   } else {
     DCHECK_EQ(kMutableSlot, mutability);
-    if (v8_flags.script_context_mutable_heap_number &&
+    if (IsScriptContextMutableHeapNumberEnabled() &&
         variable->scope()->is_script_scope()) {
       if (context.is_current_context() && depth == 0) {
         OutputLdaCurrentScriptContextSlot(slot_index);
@@ -807,7 +807,7 @@ BytecodeArrayBuilder& BytecodeArrayBuilder::StoreContextSlot(Register context,
                                                              Variable* variable,
                                                              int depth) {
   int slot_index = variable->index();
-  if ((v8_flags.script_context_mutable_heap_number ||
+  if ((IsScriptContextMutableHeapNumberEnabled() ||
        (v8_flags.const_tracking_let &&
         variable->mode() == VariableMode::kLet)) &&
       variable->scope()->is_script_scope()) {
