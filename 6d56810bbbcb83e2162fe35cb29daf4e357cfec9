@@ -166,6 +166,30 @@
       },
       "revId": "6d56810bbbcb83e2162fe35cb29daf4e357cfec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07ecb720_13323532",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-11-26T10:14:55Z",
+      "side": 0,
+      "message": "Full GC is relocating objects as well, which afaiu should also make the Cast fail here because of the forwarding ptr, shouldn\u0027t it?\n\nMaybe the reason Full GC isn\u0027t crashing here is because we fix-up isolate roots before the stack in Heap::IterateRoots in UpdatePointersAfterEvacuation. But that still doesn\u0027t explain why the regular scavenge doesn\u0027t trigger this..",
+      "parentUuid": "241094e6_bc04aa9a",
+      "range": {
+        "startLine": 285,
+        "startChar": 24,
+        "endLine": 285,
+        "endChar": 28
+      },
+      "revId": "6d56810bbbcb83e2162fe35cb29daf4e357cfec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
