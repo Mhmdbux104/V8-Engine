@@ -46,6 +46,12 @@ extern class TrustedWeakFixedArray extends TrustedObject {
 }
 
 @cppObjectLayoutDefinition
+extern class ProtectedWeakFixedArray extends TrustedObject {
+  const length: Smi;
+  objects[length]: TrustedObject|Smi;
+}
+
+@cppObjectLayoutDefinition
 extern class ByteArray extends FixedArrayBase {
   values[length]: uint8;
 }
