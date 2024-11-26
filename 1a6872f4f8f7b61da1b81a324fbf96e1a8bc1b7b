@@ -16,6 +16,24 @@
       "message": "Do we want/need to copy the bytes if they are backed by a SharedArrayBuffer? We used to do that (see https://chromium-review.googlesource.com/c/v8/v8/+/6037693/16/src/wasm/wasm-js.cc) but not sure it\u0027s necessary if we think that it doesn\u0027t matter for validation.",
       "revId": "1a6872f4f8f7b61da1b81a324fbf96e1a8bc1b7b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c2cf1d4_e5e27d99",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 889,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-26T12:17:20Z",
+      "side": 1,
+      "message": "I could imagine that we get TSan reports if we don\u0027t copy. C++ uses non-atomic reads when reading the wire bytes, so if another thread modifies the bytes in a way that is observable by TSan (i.e. via C++), then TSan will complain.\n\nAn alternative fix would be to use relaxed atomic reads everywhere in the decoder, and to make sure that we read every byte only once (to ensure consistency), but that\u0027s much harder to pull off :)",
+      "parentUuid": "cd5ee596_e6fb3b06",
+      "revId": "1a6872f4f8f7b61da1b81a324fbf96e1a8bc1b7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
