@@ -171,7 +171,7 @@ class AsAtomicImpl {
       if ((old_value & mask) == bits) return false;
       new_value = (old_value & ~mask) | bits;
       old_value_before_cas = old_value;
-      old_value = Release_CompareAndSwap(addr, old_value, new_value);
+      old_value = Relaxed_CompareAndSwap(addr, old_value, new_value);
     } while (old_value != old_value_before_cas);
     return true;
   }
