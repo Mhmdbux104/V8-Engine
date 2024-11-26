@@ -201,7 +201,7 @@ GET_FIRST_ARGUMENT_AS(Tag)
 
 #undef GET_FIRST_ARGUMENT_AS
 
-base::OwnedVector<const uint8_t> GetFirstArgumentAsBytes(
+base::Vector<const uint8_t> GetFirstArgumentAsBytes(
     const v8::FunctionCallbackInfo<v8::Value>& info, size_t max_length,
     ErrorThrower* thrower) {
   const uint8_t* start = nullptr;
@@ -238,6 +238,18 @@ base::OwnedVector<const uint8_t> GetFirstArgumentAsBytes(
     // https://webassembly.github.io/spec/js-api/index.html#limits.
     thrower->CompileError("buffer source exceeds maximum size of %zu (is %zu)",
                           max_length, length);
+    return {};
+  }
+
+  return base::VectorOf(start, length);
+}
+
+base::OwnedVector<const uint8_t> GetAndCopyFirstArgumentAsBytes(
+    const v8::FunctionCallbackInfo<v8::Value>& info, size_t max_length,
+    ErrorThrower* thrower) {
+  base::Vector<const uint8_t> bytes =
+      GetFirstArgumentAsBytes(info, max_length, thrower);
+  if (bytes.empty()) {
     return {};
   }
 
@@ -722,8 +734,8 @@ void WebAssemblyCompileImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
     return;
   }
 
-  base::OwnedVector<const uint8_t> bytes =
-      GetFirstArgumentAsBytes(info, i::wasm::max_module_size(), &thrower);
+  base::OwnedVector<const uint8_t> bytes = GetAndCopyFirstArgumentAsBytes(
+      info, i::wasm::max_module_size(), &thrower);
   if (bytes.empty()) {
     resolver->OnCompilationFailed(thrower.Reify());
     return;
@@ -755,7 +767,7 @@ void WasmStreamingCallbackForTesting(
   // streaming decoder implementation handles overly large inputs correctly.
   size_t unlimited = std::numeric_limits<size_t>::max();
   base::OwnedVector<const uint8_t> bytes =
-      GetFirstArgumentAsBytes(info, unlimited, &thrower);
+      GetAndCopyFirstArgumentAsBytes(info, unlimited, &thrower);
   if (bytes.empty()) {
     streaming->Abort(Utils::ToLocal(thrower.Reify()));
     return;
@@ -850,7 +862,7 @@ void WebAssemblyValidateImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
   auto [isolate, i_isolate, thrower] = js_api_scope.isolates_and_thrower();
   v8::ReturnValue<v8::Value> return_value = info.GetReturnValue();
 
-  base::OwnedVector<const uint8_t> bytes =
+  base::Vector<const uint8_t> bytes =
       GetFirstArgumentAsBytes(info, i::wasm::max_module_size(), &thrower);
   if (bytes.empty()) {
     js_api_scope.AssertException();
@@ -918,8 +930,8 @@ void WebAssemblyModuleImpl(const v8::FunctionCallbackInfo<v8::Value>& info) {
     return;
   }
 
-  base::OwnedVector<const uint8_t> bytes =
-      GetFirstArgumentAsBytes(info, i::wasm::max_module_size(), &thrower);
+  base::OwnedVector<const uint8_t> bytes = GetAndCopyFirstArgumentAsBytes(
+      info, i::wasm::max_module_size(), &thrower);
 
   if (bytes.empty()) return js_api_scope.AssertException();
 
@@ -1205,8 +1217,8 @@ void WebAssemblyInstantiateImpl(
     return;
   }
 
-  base::OwnedVector<const uint8_t> bytes =
-      GetFirstArgumentAsBytes(info, i::wasm::max_module_size(), &thrower);
+  base::OwnedVector<const uint8_t> bytes = GetAndCopyFirstArgumentAsBytes(
+      info, i::wasm::max_module_size(), &thrower);
   if (bytes.empty()) {
     resolver->OnInstantiationFailed(thrower.Reify());
     return;
