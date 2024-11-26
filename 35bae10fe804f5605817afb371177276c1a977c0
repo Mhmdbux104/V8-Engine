@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5040f8d0_197db2b1",
+        "filename": "src/interpreter/bytecode-array-iterator.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-26T10:19:02Z",
+      "side": 1,
+      "message": "Ah yeah that\u0027s actually a nice idea. I can just Rest() (if offset \u003c current_offset()) and AdvanceTo().",
+      "parentUuid": "721c7d1e_d0066e1d",
+      "range": {
+        "startLine": 80,
+        "startChar": 24,
+        "endLine": 80,
+        "endChar": 25
+      },
+      "revId": "35bae10fe804f5605817afb371177276c1a977c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f00da078_e1167c3f",
@@ -89,6 +113,30 @@
       "writtenOn": "2024-11-26T10:02:21Z",
       "side": 1,
       "message": "is this necessary if we\u0027ve already verified the entrypoint? Or have we not yet?",
+      "range": {
+        "startLine": 2743,
+        "startChar": 18,
+        "endLine": 2743,
+        "endChar": 27
+      },
+      "revId": "35bae10fe804f5605817afb371177276c1a977c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8810af2_31c5c8d3",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 2743,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-26T10:19:02Z",
+      "side": 1,
+      "message": "Yeah well this is now just a micro-optimization. SetOffset will internally call AdvanceTo. I can check some other places where we know that the new offset will always be greater than the current offset and use AdvanceTo there as well.\nBut yeah, here the new validation probably isn\u0027t necessary and so we have some overhead from the additional iteration in AdvanceTo. The question is whether this overhead matters in practice and so if it\u0027s worth the added robustness guarantees (you now basically cannot use BytecodeArrayIterator in an unsafe way. It doesn\u0027t matter where your offset comes from).",
+      "parentUuid": "f00da078_e1167c3f",
       "range": {
         "startLine": 2743,
         "startChar": 18,
