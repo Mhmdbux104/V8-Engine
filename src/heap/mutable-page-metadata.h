@@ -267,6 +267,7 @@ class MutablePageMetadata : public MemoryChunkMetadata {
     live_byte_count_.fetch_add(diff, std::memory_order_relaxed);
   }
 
+  template <AccessMode mode = AccessMode::NON_ATOMIC>
   void ClearLiveness();
 
   bool IsLargePage() {
