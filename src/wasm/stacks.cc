@@ -71,7 +71,8 @@ bool StackMemory::Grow(Address current_fp) {
     const size_t size_limit = v8_flags.stack_size * KB;
     PageAllocator* allocator = GetPlatformPageAllocator();
     auto page_size = allocator->AllocatePageSize();
-    size_t room_to_grow = RoundDown(size_limit - size_, page_size);
+    size_t room_to_grow =
+        RoundDown(size_limit >= size_ ? size_limit - size_ : 0, page_size);
     size_t new_size = std::min(2 * active_segment_->size_, room_to_grow);
     if (new_size < page_size) {
       // We cannot grow less than page size.
