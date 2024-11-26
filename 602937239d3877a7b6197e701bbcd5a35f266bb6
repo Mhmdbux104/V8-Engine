@@ -51,6 +51,23 @@
       "parentUuid": "f56b4f5e_bd0f204c",
       "revId": "602937239d3877a7b6197e701bbcd5a35f266bb6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1983ec10_775a17af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-11-26T19:00:52Z",
+      "side": 1,
+      "message": "I landed https://chromium-review.googlesource.com/c/v8/v8/+/5350692\nso this shouldn\u0027t be needed anymore.",
+      "revId": "602937239d3877a7b6197e701bbcd5a35f266bb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
