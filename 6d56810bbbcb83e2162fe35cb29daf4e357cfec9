@@ -142,6 +142,30 @@
       },
       "revId": "6d56810bbbcb83e2162fe35cb29daf4e357cfec9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "241094e6_bc04aa9a",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-26T09:37:20Z",
+      "side": 0,
+      "message": "\u003e I suspect we can\u0027t use `SkipRoot::kStack` anyways because of stack switching and in the future maybe generator objects with a stack frame. For those use-cases we seem to require full stack frame iteration.\n\nI was looking at it and I\u0027m also not sure it\u0027s worth it because the visitors need to handle pointers differently. Regardless, we can/should re-examine whether it makes sense when the other blockers are resolved.\n\n\u003e \n\u003e What do you think about simply DCHECKing here: `IsWasmContinuationObject() || IsForwarded()`. That way we wouldn\u0027t need `GetMapWordForPinnedObject`. It would also work with the Full GC and \"regular\" forwared objects.\n\nWe could do that but, at least for now, I\u0027d like to have the more precise DCHECK.\nWhy wouldn\u0027t it work with the full GC? The full GC is not pinning objects and `IsWasmContinuationObject()` should be true (and if it isn\u0027t then the DCHECK will fail).",
+      "parentUuid": "a1d7df35_907478b6",
+      "range": {
+        "startLine": 285,
+        "startChar": 24,
+        "endLine": 285,
+        "endChar": 28
+      },
+      "revId": "6d56810bbbcb83e2162fe35cb29daf4e357cfec9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

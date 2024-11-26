@@ -50,6 +50,24 @@
       "message": "Awesome, I almost wanted to ask for it ;)",
       "revId": "8977a16a429bb90399c48552ee1ebe18d987f90e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87d4f29f_e64a2c7a",
+        "filename": "src/heap/heap-verifier.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-26T09:37:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2151c5fa_a7440299",
+      "revId": "8977a16a429bb90399c48552ee1ebe18d987f90e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
