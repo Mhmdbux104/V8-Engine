@@ -162,7 +162,7 @@ class V8_EXPORT_PRIVATE MemoryReducer {
   void NotifyPossibleGarbage();
   // The step function that computes the next state from the current state and
   // the incoming event.
-  static State Step(const State& state, const Event& event);
+  static State Step(const State& state, const Event& event, const Heap* heap);
   // Posts a timer task that will call NotifyTimer after the given delay.
   void ScheduleTimer(double delay_ms);
   void TearDown();
@@ -181,6 +181,8 @@ class V8_EXPORT_PRIVATE MemoryReducer {
   bool ShouldGrowHeapSlowly() { return state_.id() == kDone; }
 
   static int MaxNumberOfGCs();
+
+  static bool IsFrozen(const Heap* heap);
 
  private:
   class TimerTask : public v8::internal::CancelableTask {
