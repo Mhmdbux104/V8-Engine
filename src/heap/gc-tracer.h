@@ -383,6 +383,8 @@ class V8_EXPORT_PRIVATE GCTracer {
   // Returns a conservative value if no events have been recorded.
   std::optional<double> EmbedderSpeedInBytesPerMillisecond() const;
 
+  std::optional<double> GlobalGCSpeedInBytesPerMillisecond() const;
+
   // Allocation throughput in the new space in bytes/millisecond.
   // Returns 0 if no allocation events have been recorded.
   double NewSpaceAllocationThroughputInBytesPerMillisecond() const;
