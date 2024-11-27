@@ -17,6 +17,7 @@
 #include "src/heap/combined-heap.h"
 #include "src/heap/heap-layout-inl.h"
 #include "src/heap/heap.h"
+#include "src/heap/low-level-heap-snapshot.h"
 #include "src/heap/safepoint.h"
 #include "src/heap/visit-object.h"
 #include "src/numbers/conversions.h"
@@ -3152,7 +3153,7 @@ bool HeapSnapshotGenerator::GenerateSnapshot() {
   v8::base::ElapsedTimer timer;
   timer.Start();
 
-  IsolateSafepointScope scope(heap_);
+  SafepointScope scope(heap_->isolate(), SafepointKind::kIsolate);
 
   Isolate* isolate = heap_->isolate();
   auto temporary_global_object_tags =
@@ -3161,6 +3162,10 @@ bool HeapSnapshotGenerator::GenerateSnapshot() {
   EmbedderStackStateScope stack_scope(
       heap_, EmbedderStackStateOrigin::kImplicitThroughTask, stack_state_);
   heap_->CollectAllAvailableGarbage(GarbageCollectionReason::kHeapProfiler);
+
+  if (v8_flags.low_level_heap_snapshot_on_snapshot) {
+    GenerateLowLevelHeapSnapshot(heap_, scope);
+  }
 
   // No allocation that could trigger GC from here onwards. We cannot use a
   // DisallowGarbageCollection scope as the HeapObjectIterator used during
