@@ -448,6 +448,10 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   void UpdateCurrentEventPriority(Priority priority);
 
+#if defined(V8_USE_PERFETTO)
+  perfetto::Track counter_parent_track() const { return counter_parent_track_; }
+#endif
+
  private:
   using BytesAndDurationBuffer = ::heap::base::BytesAndDurationBuffer;
   using SmoothedBytesAndDuration = ::heap::base::SmoothedBytesAndDuration;
@@ -594,6 +598,10 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   mutable base::Mutex background_scopes_mutex_;
   base::TimeDelta background_scopes_[Scope::NUMBER_OF_SCOPES];
+
+#if defined(V8_USE_PERFETTO)
+  perfetto::Track counter_parent_track_;
+#endif
 
   FRIEND_TEST(GCTracerTest, AllocationThroughput);
   FRIEND_TEST(GCTracerTest, BackgroundScavengerScope);
