@@ -1407,16 +1407,17 @@ class V8_EXPORT_PRIVATE CodeAssembler {
 
   // A specialized version of TailCallBuiltin for builtins with JS linkage.
   // The JS arguments (including receiver) must already be on the stack.
-  void TailCallJSBuiltin(Builtin id, TNode<Object> context,
-                         TNode<Object> function, TNode<Object> new_target,
-                         TNode<Int32T> arg_count,
-                         TNode<JSDispatchHandleT> dispatch_handle) {
+  void TailCallJSBuiltin(
+      Builtin id, TNode<Object> context, TNode<Object> function,
+      TNode<Object> new_target, TNode<Int32T> arg_count,
+      std::optional<TNode<JSDispatchHandleT>> dispatch_handle) {
     DCHECK(Builtins::HasJSLinkage(id));
     Callable callable = Builtins::CallableFor(isolate(), id);
     TNode<Code> target = HeapConstantNoHole(callable.code());
-#ifdef V8_ENABLE_LEAPTIERING
+#ifdef V8_JS_LINKAGE_INCLUDES_DISPATCH_HANDLE
+    DCHECK(dispatch_handle.has_value());
     TailCallStub(callable.descriptor(), target, context, function, new_target,
-                 arg_count, dispatch_handle);
+                 arg_count, *dispatch_handle);
 #else
     TailCallStub(callable.descriptor(), target, context, function, new_target,
                  arg_count);
