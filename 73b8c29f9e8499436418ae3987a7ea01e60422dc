@@ -50,6 +50,24 @@
       "message": "How do you feel about landing this CL behind a disabled flag and enable it in a next CL to avoid revert/relanding of the whole CL in case there are more issues?",
       "revId": "73b8c29f9e8499436418ae3987a7ea01e60422dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c0aaf73_02a74e98",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2716,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-27T09:08:05Z",
+      "side": 1,
+      "message": "👍 Done",
+      "parentUuid": "3fc531a6_c13051fd",
+      "revId": "73b8c29f9e8499436418ae3987a7ea01e60422dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

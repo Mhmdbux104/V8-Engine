@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d861b7e_002c1b0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-11-27T09:08:05Z",
+      "side": 1,
+      "message": "Lost your +1 by modifying another file. PTAL again",
+      "revId": "de9c19964a2c98a6b5c89f7558379f8f248b4911",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
