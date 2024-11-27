@@ -26,6 +26,29 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "accedb2d_140a88ef",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1310,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-27T15:38:51Z",
+      "side": 0,
+      "message": "This was unnecessary: we set the dispatch_table0 again after processing imports anyway; doing it once is enough.",
+      "range": {
+        "startLine": 1307,
+        "startChar": 4,
+        "endLine": 1310,
+        "endChar": 5
+      },
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0a163494_06f02569",
         "filename": "src/wasm/wasm-objects.cc",
         "patchSetId": 5
@@ -37,6 +60,29 @@
       "writtenOn": "2024-11-26T13:29:27Z",
       "side": 0,
       "message": "I inlined this function; this was its only call site.",
+      "range": {
+        "startLine": 604,
+        "startChar": 29,
+        "endLine": 604,
+        "endChar": 58
+      },
+      "revId": "ad00151b20eb97cf37078fac451f2ef7505b0300",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e953719_505cf993",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-27T15:38:51Z",
+      "side": 0,
+      "message": "I inlined this function (see deleted copy below); this was its only call site.",
       "range": {
         "startLine": 604,
         "startChar": 29,
