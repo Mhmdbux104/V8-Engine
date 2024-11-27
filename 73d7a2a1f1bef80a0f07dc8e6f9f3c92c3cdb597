@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "05e9cdd6_db963c7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-27T10:33:20Z",
+      "side": 1,
+      "message": "Merge to 13.1; PTAL.\nAs discussed, this had a few merge conflicts mostly because CanonicalValueType was not used that widely on 13.1 yet. Resolving them was pretty machanical though.",
+      "revId": "73d7a2a1f1bef80a0f07dc8e6f9f3c92c3cdb597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "360ec36e_b4018c93",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-27T10:33:20Z",
+      "side": 1,
+      "message": "Huh, looks like I missed a \"hypothetical\". I\u0027ll remove that in ToT.",
+      "revId": "73d7a2a1f1bef80a0f07dc8e6f9f3c92c3cdb597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1808fff5_6404b450",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 295,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-27T10:33:20Z",
+      "side": 1,
+      "message": "FYI, we have to accept `ValueType` as parameters here, because that\u0027s what `StructType::fields()` returns in this branch.",
+      "revId": "73d7a2a1f1bef80a0f07dc8e6f9f3c92c3cdb597",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
