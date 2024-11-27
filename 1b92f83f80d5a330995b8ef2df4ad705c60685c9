@@ -16,6 +16,57 @@
       "message": "I\u0027ll wait for Samuel\u0027s overall review",
       "revId": "1b92f83f80d5a330995b8ef2df4ad705c60685c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5e8f58d_d509538d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-27T11:31:34Z",
+      "side": 1,
+      "message": "Nice! LGTM",
+      "revId": "1b92f83f80d5a330995b8ef2df4ad705c60685c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21fc0164_e4e7d5a0",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-27T11:31:34Z",
+      "side": 1,
+      "message": "So this would be where we could just load the dispatch handle from the target JSFunction (`function`) in the future? Might be worth leaving a comment, but up to you",
+      "revId": "1b92f83f80d5a330995b8ef2df4ad705c60685c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d46f655_9a831a64",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2032,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-27T11:31:34Z",
+      "side": 1,
+      "message": "And maybe a TODO here that we should remove the #else part entirely once we use leaptiering everywhere?",
+      "revId": "1b92f83f80d5a330995b8ef2df4ad705c60685c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
