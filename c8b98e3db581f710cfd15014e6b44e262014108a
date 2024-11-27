@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0e676cd_1f29a305",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-27T09:27:17Z",
+      "side": 1,
+      "message": "Hi Jakob, this just got unblocked now so I rebased it. PTAL at PS7 which addresses the nit and fixes a merge conflict.\nAlso note that gerrit seems confused about the rebase, the diff since initial upload shows a lot of changes that are not actually part of the commit. At least I can confirm that they are not part of it in my local branch.\nWeirdly these changes show up between PS5-7, but neither between PS5-6 nor PS6-7. So anyway, what should be reviewed now is the diff between 6 and 7.",
+      "revId": "c8b98e3db581f710cfd15014e6b44e262014108a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
