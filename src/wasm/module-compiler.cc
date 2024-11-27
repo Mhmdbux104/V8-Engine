@@ -3867,9 +3867,9 @@ void CompilationStateImpl::InitializeCompilationProgressAfterDeserialization(
     // Initialize the compilation progress as if everything was
     // TurboFan-compiled.
     constexpr uint8_t kProgressAfterTurbofanDeserialization =
-        RequiredBaselineTierField::encode(ExecutionTier::kTurbofan) |
-        RequiredTopTierField::encode(ExecutionTier::kTurbofan) |
-        ReachedTierField::encode(ExecutionTier::kTurbofan);
+        RequiredBaselineTierField::encode(ExecutionTier::kLiftoff) |
+        RequiredTopTierField::encode(ExecutionTier::kLiftoff) |
+        ReachedTierField::encode(ExecutionTier::kLiftoff);
     compilation_progress_.assign(module->num_declared_functions,
                                  kProgressAfterTurbofanDeserialization);
 
