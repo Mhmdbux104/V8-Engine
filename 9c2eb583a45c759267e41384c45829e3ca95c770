@@ -16,6 +16,69 @@
       "message": "@clemensb@chromium.org: PTAL.\n@dlehmann@chromium.org: FYI.",
       "revId": "9c2eb583a45c759267e41384c45829e3ca95c770",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0936f600_70177343",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-27T10:15:05Z",
+      "side": 1,
+      "message": "LGTM with one request and a typo nit.",
+      "revId": "9c2eb583a45c759267e41384c45829e3ca95c770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4384e0b7_7f877c97",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4061,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-27T10:15:05Z",
+      "side": 1,
+      "message": "Can we add a DCHECK before this line to check that the required baseline tier is \u003e\u003d Liftoff? Add a comment like `// Setting the reached tier below the baseline tier would create an inconsistent state and has actually led to crashes before (see https://crbug.com/379086474)`.",
+      "range": {
+        "startLine": 4060,
+        "startChar": 0,
+        "endLine": 4061,
+        "endChar": 72
+      },
+      "revId": "9c2eb583a45c759267e41384c45829e3ca95c770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae045b98_725d7fae",
+        "filename": "test/mjsunit/wasm/deopt/deopt-serialized-module.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-27T10:15:05Z",
+      "side": 1,
+      "message": "nit: typo",
+      "range": {
+        "startLine": 14,
+        "startChar": 58,
+        "endLine": 14,
+        "endChar": 67
+      },
+      "revId": "9c2eb583a45c759267e41384c45829e3ca95c770",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
