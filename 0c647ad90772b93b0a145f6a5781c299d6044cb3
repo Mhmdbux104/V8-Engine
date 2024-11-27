@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9e9a5c4_f7eef651",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-27T15:46:02Z",
+      "side": 1,
+      "message": "lgtm with a suggestion",
+      "revId": "0c647ad90772b93b0a145f6a5781c299d6044cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82bbd317_5cf07076",
+        "filename": "src/compiler/code-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-27T15:46:02Z",
+      "side": 1,
+      "message": "I think this might be confusing. I understood the `GotoIfNot(.., BranchHint::kTrue)` as in `GotoIf(Not(..), .., BranchHint::kTrue);` but with this implementation it\u0027s the opposite.\n\nMaybe having a new `BranchHint`-like enum with more descriptive constant names for `GotoIfNot` methods would help? \nOr something like `enum GotoHint { kNone, kTaken, kNotTaken };` or `kFallThrough/kLabel` for both `GotoIf` operations.",
+      "range": {
+        "startLine": 1551,
+        "startChar": 46,
+        "endLine": 1551,
+        "endChar": 57
+      },
+      "revId": "0c647ad90772b93b0a145f6a5781c299d6044cb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
