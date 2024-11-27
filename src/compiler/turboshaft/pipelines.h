@@ -178,10 +178,6 @@ class Pipeline {
     }
 #endif  // !V8_ENABLE_WEBASSEMBLY
 
-    if (v8_flags.turboshaft_bounds_check_elimination) {
-      Run<turboshaft::BoundsCheckEliminationPhase>();
-    }
-
     Run<turboshaft::MachineLoweringPhase>();
 
     // TODO(dmercadier): find a way to merge LoopPeeling and LoopUnrolling. It's
@@ -204,6 +200,10 @@ class Pipeline {
 
     if (v8_flags.turbo_store_elimination) {
       Run<turboshaft::StoreStoreEliminationPhase>();
+    }
+
+    if (v8_flags.turboshaft_bounds_check_elimination) {
+      Run<turboshaft::BoundsCheckEliminationPhase>();
     }
 
     Run<turboshaft::OptimizePhase>();

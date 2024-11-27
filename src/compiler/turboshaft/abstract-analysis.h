@@ -59,12 +59,15 @@ class AbstractAnalysis {
     DCHECK_IMPLIES(revisit_loop_header, block.IsLoop());
 
     auto MergeInputSnapshots =
-        [&](table_type::Key,
+        [&](table_type::Key key,
             base::Vector<const domain_type> predecessors) -> domain_type {
       DCHECK_GT(predecessors.size(), 0);
       if (predecessors.size() == 1) return predecessors[0];
-      return domain_type::LeastUpperBound(predecessors[0], predecessors[1],
-                                          zone_);
+      domain_type result = predecessors[0];
+      for (size_t i = 1; i < predecessors.size(); ++i) {
+        result = domain_type::LeastUpperBound(result, predecessors[i], zone_);
+      }
+      return result;
     };
 
     auto op_range = input_graph_.OperationIndices(block);

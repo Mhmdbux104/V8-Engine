@@ -402,6 +402,18 @@ void LateLoadEliminationAnalyzer::ProcessCall(OpIndex op_idx,
     // This is a stack check that cannot write heap memory.
     return;
   }
+
+  if (op.IsRuntimeCall(graph_, broker_, Runtime::kTransitionElementsKind)) {
+    // FIXME: We need to invalidate something.
+    V<JSObject> object = op.arguments()[0];
+    for (const int offset :
+         {JSObject::kMapOffset, JSObject::kPropertiesOrHashOffset,
+          JSObject::kElementsOffset}) {
+      memory_.Invalidate(object, OptionalOpIndex::Nullopt(), offset);
+    }
+    return;
+  }
+
   if (auto builtin_id =
           TryGetBuiltinId(callee.TryCast<ConstantOp>(), broker_)) {
     switch (*builtin_id) {
@@ -473,8 +485,80 @@ void LateLoadEliminationAnalyzer::InvalidateIfAlias(OpIndex op_idx) {
     // TODO(dmercadier): this is more conservative that we'd like, since only a
     // few functions use .arguments. Using a native-context-specific protector
     // for .arguments might allow to avoid invalidating frame states' content.
+#if 0
     for (OpIndex input : frame_state->inputs()) {
       InvalidateIfAlias(input);
+    }
+#else
+    const FrameStateInfo& info = frame_state->data->frame_state_info;
+    auto it = frame_state->data->iterator(frame_state->state_values());
+
+    // Closure
+    InvalidateIfAliasFrameStateInput(&it);
+    // Parameters
+    for (int i = 0; i < info.parameter_count(); ++i) {
+      InvalidateIfAliasFrameStateInput(&it);
+    }
+#if 0
+    // [!]Context
+    InvalidateIfAliasFrameStateInput(&it);
+    // [!]Registers/locals
+    for(int i = 0; i < info.local_count(); ++i) {
+      InvalidateIfAliasFrameStateInput(&it);
+    }
+    // [!]Accumulator
+    for(int i = 0; i < info.stack_count(); ++i) {
+      InvalidateIfAliasFrameStateInput(&it);
+    }
+#endif
+#endif
+  }
+}
+
+void LateLoadEliminationAnalyzer::InvalidateIfAliasFrameStateInput(
+    FrameStateData::Iterator* it) {
+  switch (it->current_instr()) {
+    case FrameStateData::Instr::kInput: {
+      MachineType unused;
+      OpIndex input;
+      it->ConsumeInput(&unused, &input);
+      InvalidateIfAlias(input);
+      break;
+    }
+    case FrameStateData::Instr::kDematerializedObject: {
+      uint32_t unused;
+      uint32_t field_count;
+      it->ConsumeDematerializedObject(&unused, &field_count);
+      for (uint32_t i = 0; i < field_count; ++i) {
+        InvalidateIfAliasFrameStateInput(it);
+      }
+      break;
+    }
+    case FrameStateData::Instr::kDematerializedObjectReference: {
+      uint32_t unused;
+      it->ConsumeDematerializedObjectReference(&unused);
+      break;
+    }
+    case FrameStateData::Instr::kArgumentsElements: {
+      CreateArgumentsType unused;
+      it->ConsumeArgumentsElements(&unused);
+      break;
+    }
+    case FrameStateData::Instr::kArgumentsLength: {
+      it->ConsumeArgumentsLength();
+      break;
+    }
+    case FrameStateData::Instr::kRestLength: {
+      it->ConsumeRestLength();
+      break;
+    }
+    case FrameStateData::Instr::kUnusedRegister: {
+      it->ConsumeUnusedRegister();
+      break;
+    }
+    case FrameStateData::Instr::kDematerializedStringConcat: {
+      it->ConsumeDematerializedStringConcat();
+      break;
     }
   }
 }

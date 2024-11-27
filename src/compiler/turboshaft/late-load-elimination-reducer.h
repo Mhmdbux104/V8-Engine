@@ -694,6 +694,7 @@ class V8_EXPORT_PRIVATE LateLoadEliminationAnalyzer {
 
   void InvalidateAllNonAliasingInputs(const Operation& op);
   void InvalidateIfAlias(OpIndex op_idx);
+  void InvalidateIfAliasFrameStateInput(FrameStateData::Iterator* it);
 
   PipelineData* data_;
   Graph& graph_;

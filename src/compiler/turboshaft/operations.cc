@@ -61,8 +61,29 @@ std::optional<Builtin> TryGetBuiltinId(const ConstantOp* target,
   return std::nullopt;
 }
 
+bool CallOp::IsRuntimeCall(const Graph& graph, JSHeapBroker* broker,
+                           Runtime::FunctionId id) const {
+  auto builtin_id =
+      TryGetBuiltinId(graph.Get(callee()).TryCast<ConstantOp>(), broker);
+  if (!builtin_id.has_value()) return false;
+  if (*builtin_id == Builtin::kCEntry_Return1_ArgvOnStack_NoBuiltinExit ||
+      *builtin_id == Builtin::kCEntry_Return2_ArgvOnStack_NoBuiltinExit) {
+    // Last three inputs are: function (external reference), argc and context.
+    const size_t argument_count = arguments().size();
+    DCHECK_GE(argument_count, 3);
+    const ConstantOp* real_callee =
+        graph.Get(arguments()[argument_count - 3]).TryCast<ConstantOp>();
+    DCHECK_NOT_NULL(real_callee);
+    DCHECK_EQ(real_callee->kind, ConstantOp::Kind::kExternal);
+    return real_callee->external_reference() == ExternalReference::Create(id);
+  }
+  return false;
+}
+
 bool CallOp::IsStackCheck(const Graph& graph, JSHeapBroker* broker,
                           StackCheckKind kind) const {
+  return IsRuntimeCall(graph, broker, GetBuiltinForStackCheckKind(kind));
+#if 0
   auto builtin_id =
       TryGetBuiltinId(graph.Get(callee()).TryCast<ConstantOp>(), broker);
   if (!builtin_id.has_value()) return false;
@@ -86,6 +107,7 @@ bool CallOp::IsStackCheck(const Graph& graph, JSHeapBroker* broker,
   // 3rd or the 4th argument of the CallOp (depending on the stack check kind),
   // so we check both of them.
   return is_this_builtin(2) || is_this_builtin(3);
+#endif
 }
 
 void CallOp::PrintOptions(std::ostream& os) const {

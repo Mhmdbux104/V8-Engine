@@ -61,20 +61,16 @@ class BoundsCheckEliminationReducer : public Next {
     }
   }
 
-#if 0
   V<Word32> REDUCE_INPUT_GRAPH(Comparison)(V<Word32> ig_index,
                                            const ComparisonOp& op) {
-#ifdef DEBUG
-    auto left_range = ranges_.GetAt(op.left(), ig_index);
-    auto right_range = ranges_.GetAt(op.right(), ig_index);
-
-    std::cout << ig_index << " ComparisonOp(" << left_range << ", "
-              << right_range << ")\n";
-#endif  // DEBUG
-
+    const auto& comparison_range =
+        ranges_.GetAt(ig_index, __ input_graph().NextIndex(ig_index));
+    if (auto constant_opt = comparison_range.TryGetNumericConstant()) {
+      DCHECK(*constant_opt == 0 || *constant_opt == 1);
+      return __ Word32Constant(*constant_opt);
+    }
     return Next::ReduceInputGraphComparison(ig_index, op);
   }
-#endif
 
   V<None> REDUCE_INPUT_GRAPH(DeoptimizeIf)(V<None> ig_index,
                                            const DeoptimizeIfOp& op) {

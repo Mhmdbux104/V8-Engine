@@ -2412,6 +2412,8 @@ class TurboshaftAssemblerOpInterface
   V<Code> CEntryStubConstant(Isolate* isolate, int result_size,
                              ArgvMode argv_mode = ArgvMode::kStack,
                              bool builtin_exit_frame = false) {
+    DCHECK_EQ(argv_mode, ArgvMode::kStack);
+    DCHECK(!builtin_exit_frame);
     if (argv_mode != ArgvMode::kStack) {
       return HeapConstant(CodeFactory::CEntry(isolate, result_size, argv_mode,
                                               builtin_exit_frame));
