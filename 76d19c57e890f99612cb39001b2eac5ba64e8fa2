@@ -16,6 +16,24 @@
       "message": "FYI, this is triggering for us when running Pyodide.  We call v8::Dispose to close down the VM completely in workerd and the freelist is not empty.\nWhat\u0027s the logic of why we expect the freelist to be empty at this point?",
       "revId": "76d19c57e890f99612cb39001b2eac5ba64e8fa2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecc9067a_be76534e",
+        "filename": "src/wasm/wasm-code-pointer-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-27T15:17:33Z",
+      "side": 1,
+      "message": "The `~NativeModule` destructor should call the `~WasmCode` destructors of all module-specific code objects. `WasmEngine::GlobalTearDown()`, via deleting `GlobalWasmState::import_wrapper_cache`, should call the `~WasmCode` destructors of all module-independent wrappers.\n\n(I don\u0027t know the specifics of this freelist here, but from the earlier comment, it sounds like properly destroying all `WasmCode` instances causes the freelist to be empty.)\n\nDoes that help?",
+      "parentUuid": "6c6ba454_8e3df2a6",
+      "revId": "76d19c57e890f99612cb39001b2eac5ba64e8fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
