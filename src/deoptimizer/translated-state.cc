@@ -2011,7 +2011,7 @@ Handle<HeapObject> TranslatedState::ResolveStringConcat(TranslatedValue* slot) {
   int value_index = pos.value_index_;
 
   TranslatedFrame* frame = &(frames_[pos.frame_index_]);
-  DCHECK_EQ(slot, &(frame->values_[value_index]));
+  CHECK_EQ(slot, &(frame->values_[value_index]));
 
   // TODO(dmercadier): try to avoid the recursive GetValue call.
   value_index++;
