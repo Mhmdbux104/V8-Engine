@@ -33,6 +33,24 @@
       "message": "generally lgtm, please wait for Etienne\n\nWe also need PGO bots here because that\u0027s what counts and timing may be different.\n\nWe can certainly revert this CL but that would imply that the GC uses various different kinds of averages with different bounds for no good reason. We really are using a bag of random things all over the place without being consistent. \n\nEtienne: Maybe the window for the decay needs to be adjusted to be less aggressive? The new version seems to be much more short living (100ms half life) compared to the window we use in the past.",
       "revId": "09b008a06400d377f8900fe7446c335ce811e8f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c12260f_a78109f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-27T13:22:25Z",
+      "side": 1,
+      "message": "\u003e generally lgtm, please wait for Etienne\n\nI was planning to anyway :) \n\n\u003e We also need PGO bots here because that\u0027s what counts and timing may be different.\n\nSure, I\u0027m running them now.\n\n\u003e We can certainly revert this CL but that would imply that the GC uses various different kinds of averages with different bounds for no good reason. We really are using a bag of random things all over the place without being consistent. \n\u003e \n\u003e Etienne: Maybe the window for the decay needs to be adjusted to be less aggressive? The new version seems to be much more short living (100ms half life) compared to the window we use in the past.\n\nI agree. It would be great to have one uniform average. If we can avoid the regression and keep this change, that would be preferable.",
+      "parentUuid": "b7be0436_f2dde514",
+      "revId": "09b008a06400d377f8900fe7446c335ce811e8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
