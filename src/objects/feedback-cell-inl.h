@@ -7,6 +7,7 @@
 
 #include <optional>
 
+#include "src/builtins/builtins.h"
 #include "src/execution/tiering-manager.h"
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/objects/feedback-cell.h"
@@ -16,6 +17,8 @@
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
+#include "src/sandbox/js-dispatch-table.h"
+#include "v8-internal.h"
 
 namespace v8::internal {
 
@@ -85,6 +88,17 @@ void FeedbackCell::IncrementClosureCount(Isolate* isolate) {
     set_map(isolate, r.one_closure_cell_map());
   } else if (map() == r.one_closure_cell_map()) {
     set_map(isolate, r.many_closures_cell_map());
+#ifdef V8_ENABLE_LEAPTIERING
+    JSDispatchHandle handle = dispatch_handle();
+    if (handle != kNullJSDispatchHandle) {
+      JSDispatchTable* table = GetProcessWideJSDispatchTable();
+      Tagged<Code> code = table->GetCode(handle);
+      if (code->is_context_specialized()) {
+        table->SetCodeNoWriteBarrier(handle,
+                                     *BUILTIN_CODE(isolate, CompileLazy));
+      }
+    }
+#endif
   } else {
     DCHECK(map() == r.many_closures_cell_map());
   }
