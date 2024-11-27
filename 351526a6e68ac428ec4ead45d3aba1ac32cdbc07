@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "add0294e_8050f347",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-11-27T09:19:41Z",
+      "side": 1,
+      "message": "Please, stamp this again.  \nI had to fix one more test that was failing because of CSS (triggered by unrelated changes).",
+      "revId": "351526a6e68ac428ec4ead45d3aba1ac32cdbc07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
