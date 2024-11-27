@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6db5c39_490e3428",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-27T18:31:38Z",
+      "side": 1,
+      "message": "Thanks for the reviews! Comments addressed, PTAL.",
+      "revId": "b76816fe8dda1b4e0af9faa2a6360c7b503a4a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
