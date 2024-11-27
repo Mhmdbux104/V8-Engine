@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f919a92_ebd33d50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-27T08:44:38Z",
+      "side": 1,
+      "message": "ptal,\nsaelo overall\nishell, leszek for owner approvals",
+      "revId": "b9887ef9a36ef05a2cd9073e1b338e9cc75c6d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
