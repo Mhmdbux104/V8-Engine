@@ -16,6 +16,69 @@
       "message": "Hi Darius and Mathias, PTAL, Thanks!",
       "revId": "0fd24490194c184c1120af5799b1709bf3c5f979",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8958eecd_1bd75add",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-27T09:28:29Z",
+      "side": 1,
+      "message": "LGTM, thanks for the cleanup :)",
+      "revId": "0fd24490194c184c1120af5799b1709bf3c5f979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27284425_89f5b76e",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-27T09:28:29Z",
+      "side": 1,
+      "message": "Is that really useful?",
+      "range": {
+        "startLine": 470,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 3
+      },
+      "revId": "0fd24490194c184c1120af5799b1709bf3c5f979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fa8387d_ce269f04",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-27T09:28:29Z",
+      "side": 1,
+      "message": "Let\u0027s remove the `// no_change` comment. I don\u0027t think that they bring much, and they are not uniformly present in every method.",
+      "range": {
+        "startLine": 707,
+        "startChar": 6,
+        "endLine": 707,
+        "endChar": 18
+      },
+      "revId": "0fd24490194c184c1120af5799b1709bf3c5f979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
