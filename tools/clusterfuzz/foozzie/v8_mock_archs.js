@@ -19,6 +19,6 @@
   const origToExponential = Number.prototype.toExponential;
   Math.pow = function(a, b) {
     let result = origMathPow(a, b);
-    return origNumber(origToExponential.call(result, 12));
+    return origNumber(origToExponential.call(result, 11));
   }
 })();
