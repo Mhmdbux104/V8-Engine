@@ -69,6 +69,24 @@
       "parentUuid": "7c12260f_a78109f8",
       "revId": "09b008a06400d377f8900fe7446c335ce811e8f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2721c5e_01684b32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-11-27T16:01:46Z",
+      "side": 1,
+      "message": "Annoying that previous runs didn\u0027t show as big regressions\nhttps://pinpoint-dot-chromeperf.appspot.com/job/106455bc210000 -0.2% JS2\nhttps://pinpoint-dot-chromeperf.appspot.com/job/10685622210000 -0.1 Sp3\n\nI\u0027m ok with reverting, I can try to reland by adjusting the decay period.",
+      "parentUuid": "1c3a2007_e501ae6d",
+      "revId": "09b008a06400d377f8900fe7446c335ce811e8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
