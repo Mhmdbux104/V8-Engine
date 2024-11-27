@@ -177,7 +177,12 @@ GCTracer::GCTracer(Heap* heap, base::TimeTicks startup_time,
                nullptr, heap_->isolate()->priority()),
       previous_(current_),
       allocation_time_(startup_time),
-      previous_mark_compact_end_time_(startup_time) {
+      previous_mark_compact_end_time_(startup_time)
+#if defined(V8_USE_PERFETTO)
+      ,
+      counter_parent_track_(perfetto::Track::ThreadScoped(this))
+#endif
+{
   // All accesses to incremental_marking_scope assume that incremental marking
   // scopes come first.
   static_assert(0 == Scope::FIRST_INCREMENTAL_SCOPE);
@@ -1437,12 +1442,17 @@ void GCTracer::RecordGCSumCounters() {
 void GCTracer::RecordGCSizeCounters() const {
 #if defined(V8_USE_PERFETTO)
   TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
-                "OldGenerationConsumedBytes",
+                perfetto::CounterTrack("OldGenerationConsumedBytes",
+                                       counter_parent_track_),
                 heap_->OldGenerationConsumedBytes());
-  TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"), "GlobalConsumedBytes",
-                heap_->GlobalConsumedBytes());
-  TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"), "ExternalMemoryBytes",
-                heap_->external_memory());
+  TRACE_COUNTER(
+      TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+      perfetto::CounterTrack("GlobalConsumedBytes", counter_parent_track_),
+      heap_->GlobalConsumedBytes());
+  TRACE_COUNTER(
+      TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+      perfetto::CounterTrack("ExternalMemoryBytes", counter_parent_track_),
+      heap_->external_memory());
 #endif
 }
 
