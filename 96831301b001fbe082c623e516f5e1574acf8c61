@@ -16,6 +16,23 @@
       "message": "WDYT? Locally this manages to trigger the bug within a few attempts, and given the same --random-seed (which our fuzzers and testing infrastructure will supply), the crash is pretty deterministic.",
       "revId": "96831301b001fbe082c623e516f5e1574acf8c61",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dada64e8_70878f80",
+        "filename": "test/mjsunit/sandbox/regress/regress-379774687.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-11-27T15:00:08Z",
+      "side": 1,
+      "message": "lol",
+      "revId": "96831301b001fbe082c623e516f5e1574acf8c61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
