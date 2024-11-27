@@ -4,11 +4,15 @@
 
 #include "src/builtins/builtins-utils-inl.h"
 #include "src/builtins/builtins.h"
+#include "src/handles/handles.h"
 #include "src/logging/counters.h"
 #include "src/objects/elements.h"
 #include "src/objects/heap-number-inl.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
+#include "src/third_party/simdutf/simdutf.h"
 
 namespace v8 {
 namespace internal {
@@ -320,6 +324,134 @@ BUILTIN(TypedArrayPrototypeReverse) {
   ElementsAccessor* elements = array->GetElementsAccessor();
   elements->Reverse(*array);
   return *array;
+}
+
+simdutf::base64_options MapOptAlphabetToSimdAlphabet(
+    Isolate* isolate, Handle<String> alphabet_string) {
+  // alphabet_string = String::Flatten(isolate, alphabet_string);
+
+  // DisallowGarbageCollection no_gc;
+  // String::FlatContent alphabet_content =
+  // alphabet_string->GetFlatContent(no_gc); one byte or two byte two byte
+  // immidiately throw error if one byte content.ToOneByteVector().data()
+  // Strncmp
+  // strncmp(contents.ToOneByteVector().data(), "base64", strlen("base64"))
+  // check contects is long enough
+  // result == 0
+  // https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/option-utils.h;l=49;drc=f20f342a3e275ae6442a53e34869f1c90f0db4a0
+  // https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/option-utils.cc;l=46;drc=e8cccbad183b8113cbdaeb9ee3526ee5462c3d02
+  // https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/option-utils.h;l=125
+  // if (alphabet_content === v8::String::NewFromUtf8(isolate, "base64")) {
+  //   return simdutf::base64_options::base64_default;
+  // } else if (alphabet_content == "base64url") {
+  //   return simdutf::base64_options::base64_url;
+  // }
+
+  // returning anything other than base64 and base64url
+  return simdutf::base64_options::base64_url_with_padding;
+}
+
+simdutf::last_chunk_handling_options MapOptLastChunkHandling(
+    Isolate* isolate, Handle<Object> opt_lastChunkHandling) {
+  return simdutf::last_chunk_handling_options::loose;
+}
+
+Handle<Object> Uint8ArrayFromBase64SlowPath(
+    Handle<String> input, simdutf::base64_options alphabet,
+    simdutf::last_chunk_handling_options lastChunkHandling) {
+  return Handle<Object>();
+}
+
+// https://tc39.es/proposal-arraybuffer-base64/spec/#sec-uint8array.frombase64
+BUILTIN(Uint8ArrayFromBase64) {
+  HandleScope scope(isolate);
+
+  const char* method_name = "Uint8Array.fromBase64";
+
+  // 1. If string is not a String, throw a TypeError exception.
+  Handle<Object> string = args.at(1);
+  if (!IsString(*string)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kArgumentIsNonString,
+                              isolate->factory()->NewStringFromAsciiChecked(
+                                  method_name)));
+  }
+
+  // 2. Let opts be ? GetOptionsObject(options).
+  Handle<Object> options = args.atOrUndefined(isolate, 2);
+
+  // 3. Let alphabet be ? Get(opts, "alphabet").
+  Handle<Object> opt_alphabet;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, opt_alphabet,
+      JSObject::ReadFromOptionsBag(
+          options, isolate->factory()->NewStringFromAsciiChecked("alphabet"),
+          isolate));
+
+  // 4. If alphabet is undefined, set alphabet to "base64".
+  simdutf::base64_options alphabet;
+  if (IsUndefined(*opt_alphabet)) {
+    alphabet = simdutf::base64_options::base64_default;
+  } else {
+    Handle<String> alphabet_string;
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, alphabet_string,
+                                       Object::ToString(isolate, opt_alphabet));
+
+    alphabet = MapOptAlphabetToSimdAlphabet(isolate, alphabet_string);
+  }
+
+  // 5. If alphabet is neither "base64" nor "base64url", throw a TypeError
+  // exception.
+  if (alphabet != simdutf::base64_options::base64_default &&
+      alphabet != simdutf::base64_options::base64_url) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kInvalidAlphabet));
+  }
+
+  // 6. Let lastChunkHandling be ? Get(opts, "lastChunkHandling").
+  Handle<Object> opt_lastChunkHandling;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, opt_lastChunkHandling,
+      JSObject::ReadFromOptionsBag(
+          options,
+          isolate->factory()->NewStringFromAsciiChecked("lastChunkHandling"),
+          isolate));
+
+  // 7. If lastChunkHandling is undefined, set lastChunkHandling to "loose".
+  simdutf::last_chunk_handling_options lastChunkHandling;
+  if (IsUndefined(*opt_lastChunkHandling)) {
+    lastChunkHandling = simdutf::last_chunk_handling_options::loose;
+  } else {
+    lastChunkHandling = MapOptLastChunkHandling(isolate, opt_lastChunkHandling);
+  }
+
+  // 8. If lastChunkHandling is not one of "loose", "strict", or
+  // "stop-before-partial", throw a TypeError exception.
+  if (lastChunkHandling != simdutf::last_chunk_handling_options::loose &&
+      lastChunkHandling != simdutf::last_chunk_handling_options::strict &&
+      lastChunkHandling !=
+          simdutf::last_chunk_handling_options::stop_before_partial) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kInvalidAlphabet));
+  }
+
+  simdutf::result result;
+  // 9. Let result be ? FromBase64(string, alphabet, lastChunkHandling).
+  if (lastChunkHandling == simdutf::last_chunk_handling_options::loose) {
+    result =
+        simdutf::base64_to_binary_safe(string, alphabet, lastChunkHandling);
+  }
+  esle {
+    result = Uint8ArrayFromBase64SlowPath(string, alphabet, lastChunkHandling);
+  }
+
+  // 10. Let resultLength be the length of result.[[Bytes]].
+  // 11. Let ta be ? AllocateTypedArray("Uint8Array", %Uint8Array%,
+  // "%Uint8Array.prototype%", resultLength).
+  // 12. Set the value at each index of
+  // ta.[[ViewedArrayBuffer]].[[ArrayBufferData]] to the value at the
+  // corresponding index of result.[[Bytes]].
+  // 13. Return ta.
 }
 
 }  // namespace internal
