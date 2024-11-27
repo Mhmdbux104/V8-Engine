@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c6ba454_8e3df2a6",
+        "filename": "src/wasm/wasm-code-pointer-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2024-11-27T14:49:46Z",
+      "side": 1,
+      "message": "FYI, this is triggering for us when running Pyodide.  We call v8::Dispose to close down the VM completely in workerd and the freelist is not empty.\nWhat\u0027s the logic of why we expect the freelist to be empty at this point?",
+      "revId": "76d19c57e890f99612cb39001b2eac5ba64e8fa2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
