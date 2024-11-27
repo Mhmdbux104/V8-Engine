@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65ff6021_699f637e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-11-27T09:35:58Z",
+      "side": 1,
+      "message": "PTAL, see http://test/OCL:700603631:BASE:700604234:1732698801844:487d8660",
+      "revId": "8996cab415d2ee965c8d81e850b62d7788428826",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
