@@ -37,6 +37,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f267336c_86652b32",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1309,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-27T11:21:03Z",
+      "side": 1,
+      "message": "This will copy the `std::pair\u003cOpIndex, ZoneVector\u003cPackNode*\u003e\u003e` which we probably don\u0027t want to do? Can we go with `const auto\u0026 entry` here?",
+      "range": {
+        "startLine": 1309,
+        "startChar": 7,
+        "endLine": 1309,
+        "endChar": 11
+      },
+      "revId": "0fd24490194c184c1120af5799b1709bf3c5f979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27284425_89f5b76e",
         "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
         "patchSetId": 1
