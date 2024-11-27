@@ -207,6 +207,39 @@ bool WordType<Bits>::Equals(const WordType<Bits>& other) const {
 }
 
 template <size_t Bits>
+bool WordType<Bits>::LessThanOrEqual(const WordType<Bits>& other) const {
+  if (sub_kind() == SubKind::kSet) {
+    for (int i = 0; i < set_size(); ++i) {
+      if (!other.Contains(set_element(i))) return false;
+    }
+    return true;
+  }
+  DCHECK_EQ(sub_kind(), SubKind::kRange);
+  if (other.sub_kind() == SubKind::kSet) {
+    // Range always contains more elements than sets.
+    return false;
+  }
+  DCHECK_EQ(other.sub_kind(), SubKind::kRange);
+  if (is_wrapping()) {
+    if (other.is_wrapping()) {
+      return other.range_from() <= range_from() &&
+             range_to() <= other.range_to();
+    } else {
+      return other.is_any();
+    }
+  } else {
+    if (other.is_wrapping()) {
+      return range_to() <= other.range_to() ||
+             other.range_from() <= range_from();
+    } else {
+      return other.range_from() <= range_from() &&
+             range_to() <= other.range_to();
+    }
+  }
+  UNREACHABLE();
+}
+
+template <size_t Bits>
 bool WordType<Bits>::IsSubtypeOf(const WordType<Bits>& other) const {
   if (other.is_any()) return true;
   switch (sub_kind()) {

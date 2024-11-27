@@ -474,6 +474,7 @@ class WordType : public Type {
   // Misc
   bool Contains(word_t value) const;
   bool Equals(const WordType& other) const;
+  bool LessThanOrEqual(const WordType& other) const;
   bool IsSubtypeOf(const WordType& other) const;
   static WordType LeastUpperBound(const WordType& lhs, const WordType& rhs,
                                   Zone* zone);

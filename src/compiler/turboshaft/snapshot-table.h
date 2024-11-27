@@ -126,7 +126,8 @@ class SnapshotTable {
     void Set(Snapshot snapshot) { data_ = snapshot.data_; }
 
     MaybeSnapshot() = default;
-    explicit MaybeSnapshot(Snapshot snapshot) : data_(snapshot.data_) {}
+    MaybeSnapshot(Snapshot snapshot)
+        : data_(snapshot.data_) {}  // NOLINT(runtime/explicit)
 
    private:
     SnapshotData* data_ = nullptr;
@@ -326,6 +327,13 @@ class SnapshotTable {
 
   void RecordMergeValue(TableEntry& entry, const Value& value,
                         uint32_t predecessor_index, uint32_t predecessor_count);
+
+ public:
+  template <class ChangeCallback = NoChangeCallback>
+  /*SnapshotData&*/ void MoveCurrentSnapshotTo(
+      Snapshot snapshot, const ChangeCallback& change_callback = {});
+
+ private:
   template <class ChangeCallback>
   SnapshotData& MoveToNewSnapshot(base::Vector<const Snapshot> predecessors,
                                   const ChangeCallback& change_callback);
@@ -403,6 +411,27 @@ void SnapshotTable<Value, KeyData>::RecordMergeValue(
   entry.last_merged_predecessor = predecessor_index;
 }
 
+template <class Value, class KeyData>
+template <class ChangeCallback>
+// typename SnapshotTable<Value, KeyData>::SnapshotData&
+void SnapshotTable<Value, KeyData>::MoveCurrentSnapshotTo(
+    Snapshot snapshot, const ChangeCallback& change_callback) {
+  SnapshotData* go_back_to = snapshot.data_->CommonAncestor(current_snapshot_);
+  while (current_snapshot_ != go_back_to) {
+    RevertCurrentSnapshot(change_callback);
+  }
+  {
+    // Replay to common_ancestor.
+    path_.clear();
+    for (SnapshotData* s = snapshot.data_; s != go_back_to; s = s->parent) {
+      path_.push_back(s);
+    }
+    for (SnapshotData* s : base::Reversed(path_)) {
+      ReplaySnapshot(s, change_callback);
+    }
+  }
+}
+
 // This function prepares the SnapshotTable to start a new snapshot whose
 // predecessors are `predecessors`. To do this, it resets and replay snapshots
 // in between the `current_snapshot_` and the position of the new snapshot. For
@@ -443,6 +472,10 @@ SnapshotTable<Value, KeyData>::MoveToNewSnapshot(
       common_ancestor = common_ancestor->CommonAncestor(s.data_);
     }
   }
+
+  MoveCurrentSnapshotTo(Snapshot{common_ancestor}, change_callback);
+
+#if 0
   SnapshotData* go_back_to = common_ancestor->CommonAncestor(current_snapshot_);
   while (current_snapshot_ != go_back_to) {
     RevertCurrentSnapshot(change_callback);
@@ -457,6 +490,7 @@ SnapshotTable<Value, KeyData>::MoveToNewSnapshot(
       ReplaySnapshot(s, change_callback);
     }
   }
+#endif
 
   DCHECK_EQ(current_snapshot_, common_ancestor);
   SnapshotData& new_snapshot = NewSnapshot(common_ancestor);
