@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b15ba0c_296a89cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-27T13:24:36Z",
+      "side": 1,
+      "message": "ptal again. I resolved the comment by loading from the function already. I also applied the same to torque. I guess we don\u0027t really use that in non-sandboxed builds, but otoh it will make it less surprising if anybody ever does access the handle.",
+      "revId": "b273d06706782b238268d7a76ee5af5a2bc067b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

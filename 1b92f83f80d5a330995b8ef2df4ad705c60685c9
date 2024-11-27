@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "880412b6_db3fd560",
+        "filename": "src/builtins/builtins-internal-gen.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-27T13:24:36Z",
+      "side": 1,
+      "message": "ah, good point. how about we fix it right now.",
+      "parentUuid": "21fc0164_e4e7d5a0",
+      "revId": "1b92f83f80d5a330995b8ef2df4ad705c60685c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d46f655_9a831a64",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-11-27T11:31:34Z",
       "side": 1,
       "message": "And maybe a TODO here that we should remove the #else part entirely once we use leaptiering everywhere?",
+      "revId": "1b92f83f80d5a330995b8ef2df4ad705c60685c9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88a8c4c2_cd2b6a9e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2032,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-27T13:24:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d46f655_9a831a64",
       "revId": "1b92f83f80d5a330995b8ef2df4ad705c60685c9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
