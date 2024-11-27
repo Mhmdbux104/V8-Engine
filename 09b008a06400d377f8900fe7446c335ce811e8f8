@@ -51,6 +51,24 @@
       "parentUuid": "b7be0436_f2dde514",
       "revId": "09b008a06400d377f8900fe7446c335ce811e8f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c3a2007_e501ae6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-27T14:35:57Z",
+      "side": 1,
+      "message": "\u003e \u003e We also need PGO bots here because that\u0027s what counts and timing may be different.\n\u003e \n\u003e Sure, I\u0027m running them now.\n\u003e \n\nOn the pgo build I see -0.1% on JetStream2 and -0.3% on Speedometer3.\nI usually treat anything up to 0.3% as noise, so I would say that with pgo everything is within noise and without pgo JetStream2 is a real improvement.",
+      "parentUuid": "7c12260f_a78109f8",
+      "revId": "09b008a06400d377f8900fe7446c335ce811e8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
