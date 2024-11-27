@@ -33,6 +33,24 @@
       "message": "The diff from patch set 6-\u003e7 LGTM. But I do think that before landing, you need to figure out how to fix the upload so that the delta from \"Base\" to the latest patch set contains only the changes that should be in this CL.",
       "revId": "c8b98e3db581f710cfd15014e6b44e262014108a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d2522a2_0a1ae7ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-27T10:25:52Z",
+      "side": 1,
+      "message": "Done, I\u0027ve rebased it with the correct upstream branch and the diff looks good now after PS8.",
+      "parentUuid": "ddfb51d6_c1867083",
+      "revId": "c8b98e3db581f710cfd15014e6b44e262014108a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
