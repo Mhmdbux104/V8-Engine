@@ -675,7 +675,10 @@ void ImplementationVisitor::Visit(Builtin* builtin) {
         csa_ccfile() << "USE(" << generated_name << ");\n";
         expected_types = {TypeOracle::GetJSFunctionType()};
       } else if (param_name == "dispatchHandle") {
-        if (V8_ENABLE_LEAPTIERING_BOOL) {
+        // So far dispatch handles are only part of the call descriptors for
+        // sandboxed builds. But in the future they might appear in other
+        // locations.
+        if (V8_JS_LINKAGE_INCLUDES_DISPATCH_HANDLE_BOOL) {
           csa_ccfile() << "  TNode<JSDispatchHandleT> " << generated_name
                        << " = "
                           "UncheckedParameter<JSDispatchHandleT>(Descriptor::"
