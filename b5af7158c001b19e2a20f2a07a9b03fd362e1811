@@ -50,6 +50,24 @@
       "message": "Ah great, thanks!",
       "revId": "b5af7158c001b19e2a20f2a07a9b03fd362e1811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bf4cd95_c2e966f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-27T13:23:28Z",
+      "side": 1,
+      "message": "FWIW I think a regression test here will be tricky and probably somewhat fragile (quickly break with future changes). Given that our fuzzers quickly found this and that the issue probably isn\u0027t exploitable (from what I understand), I think it\u0027s also fine to skip the test, but your call :)",
+      "parentUuid": "24c3fe77_99314164",
+      "revId": "b5af7158c001b19e2a20f2a07a9b03fd362e1811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
