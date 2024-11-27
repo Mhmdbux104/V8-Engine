@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "b5af7158c001b19e2a20f2a07a9b03fd362e1811",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24c3fe77_99314164",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-27T13:19:39Z",
+      "side": 1,
+      "message": "LGTM, but can you add a unit test?",
+      "revId": "b5af7158c001b19e2a20f2a07a9b03fd362e1811",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
