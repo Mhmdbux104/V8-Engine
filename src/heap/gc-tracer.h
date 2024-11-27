@@ -553,7 +553,7 @@ class V8_EXPORT_PRIVATE GCTracer {
   BytesAndDurationBuffer recorded_embedder_marking_;
 
   static constexpr base::TimeDelta kSmoothedAllocationSpeedDecayRate =
-      v8::base::TimeDelta::FromMilliseconds(100);
+      v8::base::TimeDelta::FromMilliseconds(500);
 
   SmoothedBytesAndDuration new_generation_allocations_{
       kSmoothedAllocationSpeedDecayRate};
