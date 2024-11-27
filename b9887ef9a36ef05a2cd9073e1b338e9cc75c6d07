@@ -16,6 +16,23 @@
       "message": "ptal,\nsaelo overall\nishell, leszek for owner approvals",
       "revId": "b9887ef9a36ef05a2cd9073e1b338e9cc75c6d07",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09e273cf_a8a9d5b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-27T08:46:01Z",
+      "side": 1,
+      "message": "sorry, got confused with owners. moving ishell to CC",
+      "revId": "b9887ef9a36ef05a2cd9073e1b338e9cc75c6d07",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
