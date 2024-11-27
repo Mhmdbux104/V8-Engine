@@ -87,6 +87,24 @@
       "parentUuid": "1c3a2007_e501ae6d",
       "revId": "09b008a06400d377f8900fe7446c335ce811e8f8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e62a5c6e_2ce2e986",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-11-27T16:40:36Z",
+      "side": 1,
+      "message": "If it\u0027s within noise and/or even negative on the pgo bot it probably doesn\u0027t really make sense to revert. If tweaking the decay period helps beyond that, that might be useful?",
+      "parentUuid": "a2721c5e_01684b32",
+      "revId": "09b008a06400d377f8900fe7446c335ce811e8f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
