@@ -433,7 +433,7 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   void RecordGCSizeCounters() const;
 
-  void RecordEmbedderMarkingSpeed(size_t bytes, base::TimeDelta duration);
+  void RecordEmbedderSpeed(size_t bytes, base::TimeDelta duration);
 
   // Returns the average time between scheduling and invocation of an
   // incremental marking task.
@@ -550,10 +550,10 @@ class V8_EXPORT_PRIVATE GCTracer {
   BytesAndDurationBuffer recorded_incremental_mark_compacts_;
   BytesAndDurationBuffer recorded_mark_compacts_;
   BytesAndDurationBuffer recorded_major_totals_;
-  BytesAndDurationBuffer recorded_embedder_marking_;
+  BytesAndDurationBuffer recorded_embedder_totals_;
 
   static constexpr base::TimeDelta kSmoothedAllocationSpeedDecayRate =
-      v8::base::TimeDelta::FromMilliseconds(100);
+      v8::base::TimeDelta::FromMilliseconds(200);
 
   SmoothedBytesAndDuration new_generation_allocations_{
       kSmoothedAllocationSpeedDecayRate};
