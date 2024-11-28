@@ -87,6 +87,24 @@
       "message": "general lgtm, you may want to run mksnapshot with this flag enabled though",
       "revId": "4f35fcbb850a4601db4eb2b9b88524bbe1129f53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a1e76b5_07fc4d59",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-28T15:57:18Z",
+      "side": 1,
+      "message": "As is, (if I am not wrong) mksnapshot would just respect v8_enable_slow_dchecks. Which means optdebug builds would not have the slow debug_code anymore, but debug builds still would.\n\nWhat would be the benefit of treating mksnapshot differently?",
+      "parentUuid": "d43e2adf_7263dd79",
+      "revId": "4f35fcbb850a4601db4eb2b9b88524bbe1129f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
