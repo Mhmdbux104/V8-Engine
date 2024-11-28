@@ -645,6 +645,21 @@ void GCTracer::SampleAllocation(base::TimeTicks current,
     heap_->mb_->UpdateAllocationRate(old_generation_allocated_bytes,
                                      allocation_duration);
   }
+
+#if defined(V8_USE_PERFETTO)
+  TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+                perfetto::CounterTrack("OldGenerationAllocationThroughput",
+                                       perfetto::ThreadTrack::Current()),
+                OldGenerationAllocationThroughputInBytesPerMillisecond());
+  TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+                perfetto::CounterTrack("EmbedderAllocationThroughput",
+                                       perfetto::ThreadTrack::Current()),
+                EmbedderAllocationThroughputInBytesPerMillisecond());
+  TRACE_COUNTER(TRACE_DISABLED_BY_DEFAULT("v8.gc"),
+                perfetto::CounterTrack("NewSpaceAllocationThroughput",
+                                       perfetto::ThreadTrack::Current()),
+                NewSpaceAllocationThroughputInBytesPerMillisecond());
+#endif
 }
 
 void GCTracer::SampleConcurrencyEsimate(size_t concurrency) {
