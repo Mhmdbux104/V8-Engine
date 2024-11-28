@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "892ed480_5dc8cd77",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-28T14:04:49Z",
+      "side": 1,
+      "message": "leszek PTAL.\n\nmachenbach, wdyt about the 10% overhead for `v8_dcheck_always_on` builds?",
+      "revId": "4af42a7007af568cdc8b7cceb77da4daa727eb9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
