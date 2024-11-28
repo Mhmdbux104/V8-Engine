@@ -20,6 +20,16 @@ void JSDispatchEntry::CheckFieldOffsets() {
                 offsetof(JSDispatchEntry, entrypoint_));
   static_assert(JSDispatchEntry::kCodeObjectOffset ==
                 offsetof(JSDispatchEntry, encoded_word_));
+#ifdef V8_TARGET_ARCH_64_BIT
+  static_assert(JSDispatchEntry::kParameterCountOffset ==
+                offsetof(JSDispatchEntry, encoded_word_));
+  static_assert(kParameterCountMask == 0xffff);
+#else
+#ifdef V8_TARGET_ARCH_32_BIT
+  static_assert(JSDispatchEntry::kParameterCountOffset ==
+                offsetof(JSDispatchEntry, parameter_count_));
+#endif  // V8_TARGET_ARCH_32_BIT
+#endif  // V8_TARGET_ARCH_64_BIT
 }
 
 JSDispatchHandle JSDispatchTable::PreAllocateEntries(
@@ -79,9 +89,10 @@ std::atomic<bool> JSDispatchTable::initialized_ = false;
 void JSDispatchTable::PrintEntry(JSDispatchHandle handle) {
   uint32_t index = HandleToIndex(handle);
   i::PrintF("JSDispatchEntry @ %p\n", &at(index));
-  i::PrintF("* code 0x%lx\n", GetCode(handle).address());
+  i::PrintF("* code %p\n", reinterpret_cast<void*>(GetCode(handle).address()));
   i::PrintF("* params %d\n", at(HandleToIndex(handle)).GetParameterCount());
-  i::PrintF("* entrypoint 0x%lx\n", GetEntrypoint(handle));
+  i::PrintF("* entrypoint %p\n",
+            reinterpret_cast<void*>(GetEntrypoint(handle)));
 }
 
 void JSDispatchTable::PrintCurrentTieringRequest(JSDispatchHandle handle,
