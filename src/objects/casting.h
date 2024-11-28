@@ -111,6 +111,17 @@ inline bool TryCast(MaybeDirectHandle<From> value, MaybeDirectHandle<To>* out) {
 #define INIT_SOURCE_LOCATION_IN_DEBUG v8::SourceLocation()
 #endif
 
+#ifdef DEBUG
+template <typename T>
+bool GCAwareObjectTypeCheck(Tagged<Object> object, const Heap* heap);
+#endif  // DEBUG
+
+template <typename T>
+Tagged<T> GCSafeCast(Tagged<Object> object, const Heap* heap) {
+  DCHECK(GCAwareObjectTypeCheck<T>(object, heap));
+  return UncheckedCast<T>(object);
+}
+
 // `Cast<T>(value)` casts `value` to a tagged object of type `T`, with a debug
 // check that `value` is a tagged object of type `T`.
 template <typename To, typename From>
