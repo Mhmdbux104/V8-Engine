@@ -16,6 +16,75 @@
       "message": "ptal",
       "revId": "70b19dc78b6c19f278ef62b75c5245b85832ae5f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d834ce2c_3df84c7e",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1535,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-28T10:01:00Z",
+      "side": 1,
+      "message": "this will need `malloc`s on every parse -- use a `SmallVector\u003cdouble\u003e`, and perhaps even scope it to the class rather than locally here so that we can reuse the memory for multiple double array parses.",
+      "range": {
+        "startLine": 1535,
+        "startChar": 4,
+        "endLine": 1535,
+        "endChar": 23
+      },
+      "revId": "70b19dc78b6c19f278ef62b75c5245b85832ae5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58cacc3c_c0bf5c1f",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1540,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-28T10:01:00Z",
+      "side": 1,
+      "message": "how about making `ParseJsonNumberAsDouble` note if it saw a known Smi, so that you can avoid this check in those cases?",
+      "range": {
+        "startLine": 1540,
+        "startChar": 26,
+        "endLine": 1540,
+        "endChar": 44
+      },
+      "revId": "70b19dc78b6c19f278ef62b75c5245b85832ae5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee895e7b_b1411d6a",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1572,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-28T10:01:00Z",
+      "side": 1,
+      "message": "this path will result in a lot of back and forth conversions between `int32` and `double`. I\u0027m wondering if we could instead have an `int_elements` array that we populate first, alongside the `double_elements` array, and only start populating the `double_elements` once we see the first `double`. Then the `PACKED_SMI_ELEMENTS` loop could iterate over only the `int_elements` array, and I guess the `PACKED_DOUBLE_ELEMENTS` initialisation would need two loops (one first for the initial `int`s, and another for the remaining `double`s).",
+      "range": {
+        "startLine": 1572,
+        "startChar": 32,
+        "endLine": 1572,
+        "endChar": 39
+      },
+      "revId": "70b19dc78b6c19f278ef62b75c5245b85832ae5f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
