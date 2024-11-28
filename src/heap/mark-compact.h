@@ -122,14 +122,14 @@ class MarkCompactCollector final {
                                               RelocInfo* rinfo,
                                               Tagged<HeapObject> target);
 
-  static void RecordRelocSlot(Tagged<InstructionStream> host, RelocInfo* rinfo,
+  static bool RecordRelocSlot(Tagged<InstructionStream> host, RelocInfo* rinfo,
                               Tagged<HeapObject> target);
   template <typename THeapObjectSlot>
-  V8_INLINE static void RecordSlot(Tagged<HeapObject> object,
+  V8_INLINE static bool RecordSlot(Tagged<HeapObject> object,
                                    THeapObjectSlot slot,
                                    Tagged<HeapObject> target);
   template <typename THeapObjectSlot>
-  V8_INLINE static void RecordSlot(MemoryChunk* source_chunk,
+  V8_INLINE static bool RecordSlot(MemoryChunk* source_chunk,
                                    THeapObjectSlot slot,
                                    Tagged<HeapObject> target);
 
@@ -438,6 +438,12 @@ class MarkCompactCollector final {
   MarkingState* const marking_state_;
   NonAtomicMarkingState* const non_atomic_marking_state_;
   Sweeper* const sweeper_;
+
+  size_t main_thread_objects_marked_ = 0;
+  size_t main_thread_objects_marked_with_slots_ = 0;
+
+  size_t concurrent_thread_objects_marked_ = 0;
+  size_t concurrent_thread_objects_marked_with_slots_ = 0;
 
   // Counts the number of major mark-compact collections. The counter is
   // incremented right after marking. This is used for:

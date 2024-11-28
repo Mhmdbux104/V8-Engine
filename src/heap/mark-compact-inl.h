@@ -39,18 +39,20 @@ void MarkCompactCollector::MarkRootObject(
 
 // static
 template <typename THeapObjectSlot>
-void MarkCompactCollector::RecordSlot(Tagged<HeapObject> object,
+bool MarkCompactCollector::RecordSlot(Tagged<HeapObject> object,
                                       THeapObjectSlot slot,
                                       Tagged<HeapObject> target) {
   MemoryChunk* source_page = MemoryChunk::FromHeapObject(object);
   if (!source_page->ShouldSkipEvacuationSlotRecording()) {
-    RecordSlot(source_page, slot, target);
+    return RecordSlot(source_page, slot, target);
+  } else {
+    return false;
   }
 }
 
 // static
 template <typename THeapObjectSlot>
-void MarkCompactCollector::RecordSlot(MemoryChunk* source_chunk,
+bool MarkCompactCollector::RecordSlot(MemoryChunk* source_chunk,
                                       THeapObjectSlot slot,
                                       Tagged<HeapObject> target) {
   MemoryChunk* target_chunk = MemoryChunk::FromHeapObject(target);
@@ -62,24 +64,30 @@ void MarkCompactCollector::RecordSlot(MemoryChunk* source_chunk,
       SBXCHECK(!InsideSandbox(target_chunk->address()));
       RememberedSet<TRUSTED_TO_CODE>::Insert<AccessMode::ATOMIC>(
           source_page, source_chunk->Offset(slot.address()));
+      return true;
     } else if (source_chunk->IsFlagSet(MemoryChunk::IS_TRUSTED) &&
                target_chunk->IsFlagSet(MemoryChunk::IS_TRUSTED)) {
       // TODO(377724745): currently needed because flags are untrusted.
       SBXCHECK(!InsideSandbox(target_chunk->address()));
       RememberedSet<TRUSTED_TO_TRUSTED>::Insert<AccessMode::ATOMIC>(
           source_page, source_chunk->Offset(slot.address()));
+      return true;
     } else if (V8_LIKELY(!target_chunk->InWritableSharedSpace()) ||
                source_page->heap()->isolate()->is_shared_space_isolate()) {
       DCHECK_EQ(source_page->heap(), target_chunk->GetHeap());
       RememberedSet<OLD_TO_OLD>::Insert<AccessMode::ATOMIC>(
           source_page, source_chunk->Offset(slot.address()));
+      return true;
     } else {
       // DCHECK here that we only don't record in case of local->shared
       // references in a client GC.
       DCHECK(!source_page->heap()->isolate()->is_shared_space_isolate());
       DCHECK(target_chunk->GetHeap()->isolate()->is_shared_space_isolate());
       DCHECK(target_chunk->InWritableSharedSpace());
+      return false;
     }
+  } else {
+    return false;
   }
 }
 
