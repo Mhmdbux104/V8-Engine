@@ -311,7 +311,7 @@ class V8_EXPORT_PRIVATE StatsCollector final {
 
   // Returns the overall duration of the most recent marking phase. Should not
   // be called during marking.
-  v8::base::TimeDelta marking_time() const;
+  v8::base::TimeDelta mark_compact_time() const;
 
   double GetRecentAllocationSpeedInBytesPerMs() const;
 

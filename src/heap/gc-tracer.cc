@@ -1194,9 +1194,8 @@ std::optional<base::TimeDelta> GCTracer::AverageTimeToIncrementalMarkingTask()
   return average_time_to_incremental_marking_task_;
 }
 
-void GCTracer::RecordEmbedderMarkingSpeed(size_t bytes,
-                                          base::TimeDelta duration) {
-  recorded_embedder_marking_.Push(BytesAndDuration(bytes, duration));
+void GCTracer::RecordEmbedderSpeed(size_t bytes, base::TimeDelta duration) {
+  recorded_embedder_totals_.Push(BytesAndDuration(bytes, duration));
 }
 
 void GCTracer::RecordMutatorUtilization(base::TimeTicks mark_compact_end_time,
@@ -1249,7 +1248,7 @@ double GCTracer::IncrementalMarkingSpeedInBytesPerMillisecond() const {
 }
 
 double GCTracer::EmbedderSpeedInBytesPerMillisecond() const {
-  return BoundedAverageSpeed(recorded_embedder_marking_);
+  return BoundedAverageSpeed(recorded_embedder_totals_);
 }
 
 double GCTracer::YoungGenerationSpeedInBytesPerMillisecond(
