@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8119b9d2_574f036a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-28T09:27:06Z",
+      "side": 1,
+      "message": "Thanks for the comments. Patchset is updated accordingly!",
+      "revId": "0fd24490194c184c1120af5799b1709bf3c5f979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f267336c_86652b32",
@@ -106,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01d17857_6b4451fb",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1309,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-28T09:27:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d82400bc_c11690a9",
+      "range": {
+        "startLine": 1309,
+        "startChar": 7,
+        "endLine": 1309,
+        "endChar": 11
+      },
+      "revId": "0fd24490194c184c1120af5799b1709bf3c5f979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27284425_89f5b76e",
@@ -143,6 +184,30 @@
       "side": 1,
       "message": "It looks like no. Good catch!",
       "parentUuid": "27284425_89f5b76e",
+      "range": {
+        "startLine": 470,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 3
+      },
+      "revId": "0fd24490194c184c1120af5799b1709bf3c5f979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f80aae72_4f284e3b",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-28T09:27:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4838602f_eb080253",
       "range": {
         "startLine": 470,
         "startChar": 0,
@@ -214,6 +279,30 @@
       "side": 1,
       "message": "Ah indeed, there is logic behind where the `// no_change` comment is, I missed that. Still, I don\u0027t think that this comment brings much: it\u0027s obvious from the code that nothing changed. So I\u0027d prefer to either remove it, or expand it to say something like \"doesn\u0027t support force-packing and wont be changed by the general reducer\" so that it actually brings meaningful information.",
       "parentUuid": "dc58b369_4bcbc382",
+      "range": {
+        "startLine": 707,
+        "startChar": 6,
+        "endLine": 707,
+        "endChar": 18
+      },
+      "revId": "0fd24490194c184c1120af5799b1709bf3c5f979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2508ff55_9c5825e3",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-28T09:27:06Z",
+      "side": 1,
+      "message": "Acknowledged. I see we already did a pnode check here that makes the meaning obvious. I\u0027ll remove it directly. Thanks!",
+      "parentUuid": "cc3be795_47231f2a",
       "range": {
         "startLine": 707,
         "startChar": 6,
