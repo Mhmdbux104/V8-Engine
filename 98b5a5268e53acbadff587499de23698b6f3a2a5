@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff179f58_26bca0f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-28T08:54:11Z",
+      "side": 1,
+      "message": "Thanks :)",
+      "revId": "98b5a5268e53acbadff587499de23698b6f3a2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c246a585_3f75ba59",
@@ -48,6 +65,30 @@
       "writtenOn": "2024-11-28T08:44:59Z",
       "side": 1,
       "message": "nit: Would it be better to have a global flag that we set in this case and the reducer checks this together with the respective operations?",
+      "range": {
+        "startLine": 92,
+        "startChar": 6,
+        "endLine": 92,
+        "endChar": 41
+      },
+      "revId": "98b5a5268e53acbadff587499de23698b6f3a2a5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf25d0d_332f11db",
+        "filename": "src/compiler/turboshaft/string-escape-analysis-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-28T08:54:11Z",
+      "side": 1,
+      "message": "As discussed offline, I thought about it but decided against it, because this bailout should pretty much never happen, so I thought that it would be sad to check a flag that it always true in the vast majority of cases.",
+      "parentUuid": "c246a585_3f75ba59",
       "range": {
         "startLine": 92,
         "startChar": 6,
