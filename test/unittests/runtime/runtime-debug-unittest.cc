@@ -61,10 +61,11 @@ TEST_F(RuntimeTest, WasmTableWithoutInstance) {
   uint32_t initial = 1u;
   bool has_maximum = false;
   uint32_t maximum = std::numeric_limits<uint32_t>::max();
+  bool is_function_table = false;
   Handle<WasmTableObject> table = WasmTableObject::New(
       i_isolate(), Handle<WasmTrustedInstanceData>(), wasm::kWasmAnyRef,
-      initial, has_maximum, maximum, i_isolate()->factory()->null_value(),
-      wasm::AddressType::kI32);
+      wasm::kCanonicalAnyRef, is_function_table, initial, has_maximum, maximum,
+      i_isolate()->factory()->null_value(), wasm::AddressType::kI32);
   MaybeHandle<JSArray> result =
       Runtime::GetInternalProperties(i_isolate(), table);
   ASSERT_FALSE(result.is_null());
