@@ -33,6 +33,24 @@
       "message": "Nice, thanks. LGTM since this makes it consistent with other blocks, but I wonder now if we really need to randomly generate a block in these two places:\n- The high-level `Generate()` function (which could already pick a try_table or any other block),\n- The leaf `GenerateI64()` call (or any other single type)\nAFAICT we could generate the same patterns with just the first one, and we can tune the probability of generating blocks there.",
       "revId": "3a8187763dcd0c628320427cd480a893158fcb58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95ea0f1a_45e92470",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-28T15:07:26Z",
+      "side": 1,
+      "message": "Yeah, I was wondering the same. The \"single return type\" generation is older, and is used more often than the other one. It\u0027s also used to produce values which are then consumed by other instructions.\nThe second version (via `any_block`) is used in much fewer places. I think it was specifically introduced to emit blocks with multiple returns, and it\u0027s only used in places where we have a dynamic number of values that need to be produced.\n\nThere is probably potential to clean this all up a bit...",
+      "parentUuid": "6ac05df9_98312319",
+      "revId": "3a8187763dcd0c628320427cd480a893158fcb58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
