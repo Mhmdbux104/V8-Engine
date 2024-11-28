@@ -22,6 +22,30 @@
       },
       "revId": "0a1f07dd2baba4d9c3fd9c1a0eeb5a66237a4a6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d294112_1a1f1073",
+        "filename": "src/objects/property.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-11-28T13:04:41Z",
+      "side": 1,
+      "message": "As far as I can see in CS, yes.  \nIf not, the constructor of the migrated direct handle in line 57 will trigger a `DCHECK` failure (because out-of-stack) in CSS debug builds. I haven\u0027t seen this happening.",
+      "parentUuid": "4e64a80b_f2969739",
+      "range": {
+        "startLine": 25,
+        "startChar": 24,
+        "endLine": 25,
+        "endChar": 34
+      },
+      "revId": "0a1f07dd2baba4d9c3fd9c1a0eeb5a66237a4a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

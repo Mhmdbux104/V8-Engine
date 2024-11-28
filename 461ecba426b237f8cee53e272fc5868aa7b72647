@@ -39,6 +39,30 @@
       },
       "revId": "461ecba426b237f8cee53e272fc5868aa7b72647",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a80a4356_1fe5d01c",
+        "filename": "test/unittests/objects/intl-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 437,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-11-28T13:04:41Z",
+      "side": 1,
+      "message": "Because `str` is passed to `BigInt::FromObject` in line 441.\nThis now takes a `HandleType\u003cObject\u003e`, where `HandleType` is a template type parameter, and here it is `HandleType\u003dHandle`.\nPassing a `Handle\u003cString\u003e` does not work anymore, as the type parameter of `HandleType` is expected to be `Object`, not `String`.\n\nChanging the type of `str` was the simplest fix and I did that, as it was only necessary here.\n\nA different fix would be to further templatize `BigInt::FromObject` and make it accept `HandleType\u003cT\u003e`, when `HandleType\u003cT\u003e` is convertible to `DirectHandle\u003cObject\u003e`. In this CL you\u0027ll see this pattern several times, when I could not avoid it.",
+      "parentUuid": "ea5d3a2e_a1badb9b",
+      "range": {
+        "startLine": 437,
+        "startChar": 11,
+        "endLine": 437,
+        "endChar": 17
+      },
+      "revId": "461ecba426b237f8cee53e272fc5868aa7b72647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
