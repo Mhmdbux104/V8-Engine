@@ -546,11 +546,16 @@ class V8_EXPORT_PRIVATE GCTracer {
   base::TimeTicks previous_mark_compact_end_time_;
   base::TimeDelta total_duration_since_last_mark_compact_;
 
-  BytesAndDurationBuffer recorded_compactions_;
-  BytesAndDurationBuffer recorded_incremental_mark_compacts_;
-  BytesAndDurationBuffer recorded_mark_compacts_;
-  BytesAndDurationBuffer recorded_major_totals_;
-  BytesAndDurationBuffer recorded_embedder_marking_;
+  static constexpr base::TimeDelta kSmoothedGCSpeedDecayRate =
+      v8::base::TimeDelta::FromMilliseconds(1000);
+
+  SmoothedBytesAndDuration recorded_compactions_{kSmoothedGCSpeedDecayRate};
+  SmoothedBytesAndDuration recorded_incremental_mark_compacts_{
+      kSmoothedGCSpeedDecayRate};
+  SmoothedBytesAndDuration recorded_mark_compacts_{kSmoothedGCSpeedDecayRate};
+  SmoothedBytesAndDuration recorded_major_totals_{kSmoothedGCSpeedDecayRate};
+  SmoothedBytesAndDuration recorded_embedder_marking_{
+      kSmoothedGCSpeedDecayRate};
 
   static constexpr base::TimeDelta kSmoothedAllocationSpeedDecayRate =
       v8::base::TimeDelta::FromMilliseconds(100);
@@ -564,8 +569,10 @@ class V8_EXPORT_PRIVATE GCTracer {
 
   // Estimate for young generation speed. Based on walltime and concurrency
   // estimates.
-  BytesAndDurationBuffer recorded_minor_gc_per_thread_;
-  BytesAndDurationBuffer recorded_minor_gc_atomic_pause_;
+  SmoothedBytesAndDuration recorded_minor_gc_per_thread_{
+      kSmoothedGCSpeedDecayRate};
+  SmoothedBytesAndDuration recorded_minor_gc_atomic_pause_{
+      kSmoothedGCSpeedDecayRate};
   base::RingBuffer<double> recorded_survival_ratios_;
 
   // A full GC cycle stops only when both v8 and cppgc (if available) GCs have
