@@ -194,6 +194,24 @@
       "parentUuid": "53dc1195_0e214dc7",
       "revId": "96d032752423d06bad761d56a71779732c3b8987",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f343248b_81db1160",
+        "filename": "src/inspector/v8-debugger-script.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2024-11-28T08:48:07Z",
+      "side": 1,
+      "message": "Rather than making this a new type, could we also add a separate new optional buildId field? It seems to me that buildId and the URL are orthogonal properties. buildId and hash also feel orthogonal to me, at least conceptually.",
+      "parentUuid": "cdfb69d0_799950dd",
+      "revId": "96d032752423d06bad761d56a71779732c3b8987",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
