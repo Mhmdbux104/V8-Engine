@@ -23,6 +23,8 @@
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/debug/debug-wasm-objects-inl.h"
+#include "src/utils/sha-256.h"
+#include "src/wasm/module-decoder.h"
 #include "src/wasm/wasm-disassembler.h"
 #include "src/wasm/wasm-engine.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
@@ -834,7 +836,12 @@ std::vector<WasmScript::DebugSymbols> WasmScript::GetDebugSymbols() const {
     i::wasm::WasmName external_url =
         wire_bytes.GetNameOrNull(symbol.external_url);
     MemorySpan<const char> span = {external_url.data(), external_url.size()};
-    debug_symbols.push_back({type.FromJust(), span});
+    Maybe<MemorySpan<const uint8_t>> build_id =
+        (type.FromJust() == WasmScript::DebugSymbols::Type::ExternalDWARF)
+            ? GetModuleBuildId()
+            : Nothing<MemorySpan<const uint8_t>>();
+
+    debug_symbols.push_back({type.FromJust(), span, build_id});
   }
   return debug_symbols;
 }
@@ -918,6 +925,33 @@ uint32_t WasmScript::GetFunctionHash(int function_index) {
   // TODO(herhut): Maybe also take module, name and signature into account.
   return i::StringHasher::HashSequentialString(function_bytes.begin(),
                                                function_bytes.length(), 0);
+}
+
+Maybe<v8::MemorySpan<const uint8_t>> WasmScript::GetModuleBuildId() const {
+  i::DisallowGarbageCollection no_gc;
+  auto script = Utils::OpenDirectHandle(this);
+  DCHECK_EQ(i::Script::Type::kWasm, script->type());
+  i::wasm::NativeModule* native_module = script->wasm_native_module();
+  const i::wasm::WasmModule* wasm_module = native_module->module();
+  const i::wasm::WireBytesRef& build_id = wasm_module->build_id;
+  if (build_id.is_empty()) {
+    return Nothing<MemorySpan<const uint8_t>>();
+  }
+  return Just(MemorySpan<const uint8_t>{
+      native_module->wire_bytes().begin() + build_id.offset(),
+      build_id.length()});
+}
+
+std::vector<uint8_t> WasmScript::GetModuleHash() const {
+  i::DisallowGarbageCollection no_gc;
+  auto script = Utils::OpenDirectHandle(this);
+  DCHECK_EQ(i::Script::Type::kWasm, script->type());
+  i::wasm::NativeModule* native_module = script->wasm_native_module();
+
+  uint8_t buffer[kSizeOfSha256Digest];
+  i::SHA256_hash(native_module->wire_bytes().begin(),
+                 native_module->wire_bytes().size(), buffer);
+  return std::vector<uint8_t>(buffer, buffer + kSizeOfSha256Digest);
 }
 
 int WasmScript::CodeOffset() const {
