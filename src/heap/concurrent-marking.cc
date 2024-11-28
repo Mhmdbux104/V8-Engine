@@ -102,7 +102,9 @@ class ConcurrentMarkingVisitor final
   template <typename TSlot>
   void RecordSlot(Tagged<HeapObject> object, TSlot slot,
                   Tagged<HeapObject> target) {
-    MarkCompactCollector::RecordSlot(object, slot, target);
+    if (MarkCompactCollector::RecordSlot(object, slot, target)) {
+      recorded_slots_++;
+    }
   }
 
   void IncrementLiveBytesCached(MutablePageMetadata* chunk, intptr_t by) {
@@ -110,6 +112,8 @@ class ConcurrentMarkingVisitor final
                    IsAligned(by, kObjectAlignment8GbHeap));
     (*memory_chunk_data_)[chunk].live_bytes += by;
   }
+
+  int recorded_slots_ = 0;
 
  private:
   void RecordRelocSlot(Tagged<InstructionStream> host, RelocInfo* rinfo,
@@ -126,6 +130,7 @@ class ConcurrentMarkingVisitor final
       data.typed_slots.reset(new TypedSlots());
     }
     data.typed_slots->Insert(info.slot_type, info.offset);
+    recorded_slots_++;
   }
 
   MemoryChunkDataMap* memory_chunk_data_;
@@ -284,6 +289,8 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
   NativeContextStats& native_context_stats = task_state->native_context_stats;
   double time_ms;
   size_t marked_bytes = 0;
+  size_t marked_objects = 0;
+  size_t marked_objects_with_slots = 0;
   Isolate* isolate = heap_->isolate();
   if (v8_flags.trace_concurrent_marking) {
     isolate->PrintWithTimestamp("Starting major concurrent marking task %d\n",
@@ -352,7 +359,13 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
               local_marking_worklists.SwitchToContext(context);
             }
           }
+          visitor.recorded_slots_ = 0;
           const auto visited_size = visitor.Visit(map, object);
+          marked_objects++;
+          if (visitor.recorded_slots_ > 0) {
+            marked_objects_with_slots++;
+          }
+
           visitor.IncrementLiveBytesCached(
               MutablePageMetadata::cast(
                   MemoryChunkMetadata::FromHeapObject(object)),
@@ -387,6 +400,8 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
     local_weak_objects.Publish();
     base::AsAtomicWord::Relaxed_Store<size_t>(&task_state->marked_bytes, 0);
     total_marked_bytes_ += marked_bytes;
+    total_marked_objects_ += marked_objects;
+    total_marked_objects_with_slots_ += marked_objects_with_slots;
 
     if (another_ephemeron_iteration) {
       set_another_ephemeron_iteration(true);
@@ -773,6 +788,8 @@ void ConcurrentMarking::FlushMemoryChunkData() {
     task_state_[i]->marked_bytes = 0;
   }
   total_marked_bytes_ = 0;
+  total_marked_objects_ = 0;
+  total_marked_objects_with_slots_ = 0;
 }
 
 void ConcurrentMarking::ClearMemoryChunkData(MutablePageMetadata* chunk) {

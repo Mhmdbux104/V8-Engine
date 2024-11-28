@@ -263,18 +263,24 @@ class MainMarkingVisitor final
             mark_compact_epoch, code_flush_mode, should_keep_ages_unchanged,
             code_flushing_increase) {}
 
+  int recorded_slots_ = 0;
+
  private:
   // Functions required by MarkingVisitorBase.
 
   template <typename TSlot>
   void RecordSlot(Tagged<HeapObject> object, TSlot slot,
                   Tagged<HeapObject> target) {
-    MarkCompactCollector::RecordSlot(object, slot, target);
+    if (MarkCompactCollector::RecordSlot(object, slot, target)) {
+      recorded_slots_++;
+    }
   }
 
   void RecordRelocSlot(Tagged<InstructionStream> host, RelocInfo* rinfo,
                        Tagged<HeapObject> target) {
-    MarkCompactCollector::RecordRelocSlot(host, rinfo, target);
+    if (MarkCompactCollector::RecordRelocSlot(host, rinfo, target)) {
+      recorded_slots_++;
+    }
   }
 
   friend class MarkingVisitorBase<MainMarkingVisitor>;
@@ -437,6 +443,10 @@ void MarkCompactCollector::StartMarking() {
       cpp_heap ? cpp_heap->CreateCppMarkingStateForMutatorThread()
                : MarkingWorklists::Local::kNoCppMarkingState);
   local_weak_objects_ = std::make_unique<WeakObjects::Local>(weak_objects());
+  main_thread_objects_marked_ = 0;
+  main_thread_objects_marked_with_slots_ = 0;
+  concurrent_thread_objects_marked_ = 0;
+  concurrent_thread_objects_marked_with_slots_ = 0;
   marking_visitor_ = std::make_unique<MainMarkingVisitor>(
       local_marking_worklists_.get(), local_weak_objects_.get(), heap_, epoch(),
       code_flush_mode(), heap_->ShouldCurrentGCKeepAgesUnchanged(),
@@ -491,6 +501,30 @@ void MarkCompactCollector::CollectGarbage() {
   RecordObjectStats();
   ClearNonLiveReferences();
   VerifyMarking();
+
+  if (v8_flags.trace_slot_stats) {
+    auto print_slot_stats = [this](const char* name, size_t with_slots,
+                                   size_t total) {
+      CHECK_LE(with_slots, total);
+      PrintIsolate(heap_->isolate(), "slot stats(%s): %.1f (%zu of %zu)\n",
+                   name, static_cast<double>(with_slots) / total * 100,
+                   with_slots, total);
+    };
+
+    print_slot_stats("main", main_thread_objects_marked_with_slots_,
+                     main_thread_objects_marked_);
+    print_slot_stats("concurrent", concurrent_thread_objects_marked_with_slots_,
+                     concurrent_thread_objects_marked_);
+    print_slot_stats(
+        "all",
+        main_thread_objects_marked_with_slots_ +
+            concurrent_thread_objects_marked_with_slots_,
+        main_thread_objects_marked_ + concurrent_thread_objects_marked_);
+    PrintIsolate(heap_->isolate(),
+                 "slot stats: evacuation candidates=%zu is_compacting=%s\n",
+                 evacuation_candidates_.size(),
+                 is_compacting() ? "true" : "false");
+  }
 
   if (auto* cpp_heap = CppHeap::From(heap_->cpp_heap_)) {
     cpp_heap->FinishMarkingAndProcessWeakness();
@@ -787,6 +821,10 @@ void MarkCompactCollector::FinishConcurrentMarking() {
             GarbageCollector::MARK_COMPACTOR);
   if (v8_flags.parallel_marking || v8_flags.concurrent_marking) {
     heap_->concurrent_marking()->Join();
+    concurrent_thread_objects_marked_ =
+        heap_->concurrent_marking()->TotalMarkedObjects();
+    concurrent_thread_objects_marked_with_slots_ =
+        heap_->concurrent_marking()->TotalMarkedObjectsWithSlots();
     heap_->concurrent_marking()->FlushMemoryChunkData();
     heap_->concurrent_marking()->FlushNativeContexts(&native_context_stats_);
   }
@@ -2286,6 +2324,11 @@ std::pair<size_t, size_t> MarkCompactCollector::ProcessMarkingWorklist(
       }
     }
     const auto visited_size = marking_visitor_->Visit(map, object);
+    main_thread_objects_marked_++;
+    if (marking_visitor_->recorded_slots_ > 0) {
+      main_thread_objects_marked_with_slots_++;
+    }
+
     if (visited_size) {
       MutablePageMetadata::FromHeapObject(object)->IncrementLiveBytesAtomically(
           ALIGN_TO_ALLOCATION_ALIGNMENT(visited_size));
@@ -4059,10 +4102,10 @@ MarkCompactCollector::ProcessRelocInfo(Tagged<InstructionStream> host,
 }
 
 // static
-void MarkCompactCollector::RecordRelocSlot(Tagged<InstructionStream> host,
+bool MarkCompactCollector::RecordRelocSlot(Tagged<InstructionStream> host,
                                            RelocInfo* rinfo,
                                            Tagged<HeapObject> target) {
-  if (!ShouldRecordRelocSlot(host, rinfo, target)) return;
+  if (!ShouldRecordRelocSlot(host, rinfo, target)) return false;
   RecordRelocSlotInfo info = ProcessRelocInfo(host, rinfo, target);
 
   // Access to TypeSlots need to be protected, since LocalHeaps might
@@ -4073,6 +4116,7 @@ void MarkCompactCollector::RecordRelocSlot(Tagged<InstructionStream> host,
   }
   RememberedSet<OLD_TO_OLD>::InsertTyped(info.page_metadata, info.slot_type,
                                          info.offset);
+  return true;
 }
 
 namespace {

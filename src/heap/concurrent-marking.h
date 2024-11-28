@@ -104,6 +104,12 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
     return estimate ? estimate : 1;
   }
 
+  size_t TotalMarkedObjects() { return total_marked_objects_; }
+
+  size_t TotalMarkedObjectsWithSlots() {
+    return total_marked_objects_with_slots_;
+  }
+
  private:
   struct TaskState;
   class JobTaskMinor;
@@ -127,6 +133,8 @@ class V8_EXPORT_PRIVATE ConcurrentMarking {
   WeakObjects* const weak_objects_;
   std::vector<std::unique_ptr<TaskState>> task_state_;
   std::atomic<size_t> total_marked_bytes_{0};
+  std::atomic<size_t> total_marked_objects_{0};
+  std::atomic<size_t> total_marked_objects_with_slots_{0};
   std::atomic<bool> another_ephemeron_iteration_{false};
   std::optional<uint64_t> current_job_trace_id_;
   std::unique_ptr<MinorMarkingState> minor_marking_state_;
