@@ -33,6 +33,24 @@
       "message": "Right now this method only depends on the current `state` and the `event` struct to compute the new state. Can `is_frozen` be a field in `Event` as well instead of potentially giving this method access to the whole Heap class?",
       "revId": "098adf91d79f7c97e208202f0addeb5a91b315f9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40925a6c_d100ea15",
+        "filename": "src/heap/memory-reducer.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1437399
+      },
+      "writtenOn": "2024-11-28T05:29:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "708d2e83_fbecf10c",
+      "revId": "098adf91d79f7c97e208202f0addeb5a91b315f9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
