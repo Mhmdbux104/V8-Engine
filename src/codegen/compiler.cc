@@ -3187,8 +3187,10 @@ void Compiler::CompileOptimized(Isolate* isolate, Handle<JSFunction> function,
   DCHECK_IMPLIES(function->IsTieringRequestedOrInProgress(isolate) &&
                      !function->IsLoggingRequested(isolate),
                  function->tiering_in_progress());
-  DCHECK_IMPLIES(!tiering_was_in_progress && function->tiering_in_progress(),
-                 function->ChecksTieringState(isolate));
+  if (!v8_flags.always_turbofan) {
+    DCHECK_IMPLIES(!tiering_was_in_progress && function->tiering_in_progress(),
+                   function->ChecksTieringState(isolate));
+  }
   DCHECK_IMPLIES(!tiering_was_in_progress && function->tiering_in_progress(),
                  IsConcurrent(mode));
 #endif  // DEBUG
