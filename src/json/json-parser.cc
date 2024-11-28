@@ -1524,8 +1524,62 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonArray() {
     return factory()->NewJSArray(0, PACKED_SMI_ELEMENTS);
   }
 
+  // Speculatively avoid allocating HeapNumbers until we really need to.
+  SkipWhitespace();
+  bool saw_double = false;
+  double current;
+  std::vector<double> speculative_elements;
+  bool success = false;
+  while (peek() == JsonToken::NUMBER) {
+    current = ParseJsonNumberAsDouble();
+    int32_t int_value;
+    if (!saw_double && !DoubleToSmiInteger(current, &int_value)) {
+      saw_double = true;
+    }
+    speculative_elements.push_back(current);
+    if (Check(JsonToken::COMMA)) {
+      SkipWhitespace();
+      continue;
+    } else {
+      Expect(JsonToken::RBRACK,
+             MessageTemplate::kJsonParseExpectedCommaOrRBrack);
+      success = true;
+      break;
+    }
+  }
+
   HandleScope handle_scope(isolate_);
+
+  if (success) {
+    // We managed to parse the whole array either as SMIs or doubles.
+    int length = static_cast<int>(speculative_elements.size());
+    Handle<JSArray> array;
+    if (saw_double) {
+      array = factory()->NewJSArray(PACKED_DOUBLE_ELEMENTS, length, length);
+      DisallowGarbageCollection no_gc;
+      Tagged<FixedDoubleArray> elements =
+          Cast<FixedDoubleArray>(array->elements());
+      for (int i = 0; i < length; i++) {
+        elements->set(i, speculative_elements[i]);
+      }
+    } else {
+      array = factory()->NewJSArray(PACKED_SMI_ELEMENTS, length, length);
+      DisallowGarbageCollection no_gc;
+      Tagged<FixedArray> elements = Cast<FixedArray>(array->elements());
+      for (int i = 0; i < length; i++) {
+        elements->set(i, Smi::FromInt(speculative_elements[i]));
+      }
+    }
+    return handle_scope.CloseAndEscape(array);
+  }
+
+  // The speculation didn't work out. Move the speculative_elements to
+  // element_stack_.
   size_t start = element_stack_.size();
+  for (double element : speculative_elements) {
+    element_stack_.emplace_back(factory()->NewNumber(element));
+  }
+
   Handle<Object> value;
   if (V8_UNLIKELY(!ParseJsonValueRecursive().ToHandle(&value))) return {};
   element_stack_.emplace_back(value);
@@ -1839,6 +1893,7 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
           // Break to start producing the subsequent element value.
           if (V8_LIKELY(Check(JsonToken::COMMA))) break;
 
+          // FIXME: when are we here?
           value = BuildJsonArray(cont.index);
           Expect(JsonToken::RBRACK,
                  MessageTemplate::kJsonParseExpectedCommaOrRBrack);
@@ -1887,6 +1942,12 @@ void JsonParser<Char>::AdvanceToNonDecimal() {
 
 template <typename Char>
 Handle<Object> JsonParser<Char>::ParseJsonNumber() {
+  double number = ParseJsonNumberAsDouble();
+  return factory()->NewNumber(number);
+}
+
+template <typename Char>
+double JsonParser<Char>::ParseJsonNumberAsDouble() {
   double number;
   int sign = 1;
 
@@ -1910,10 +1971,10 @@ Handle<Object> JsonParser<Char>::ParseJsonNumber() {
         if (V8_UNLIKELY(IsDecimalDigit(c))) {
           AllowGarbageCollection allow_before_exception;
           ReportUnexpectedToken(JsonToken::NUMBER);
-          return handle(Smi::FromInt(0), isolate_);
+          return 0;
         }
       } else if (sign > 0) {
-        return handle(Smi::FromInt(0), isolate_);
+        return 0;
       }
     } else {
       const Char* smi_start = cursor_;
@@ -1932,7 +1993,7 @@ Handle<Object> JsonParser<Char>::ParseJsonNumber() {
         ReportUnexpectedToken(
             JsonToken::ILLEGAL,
             MessageTemplate::kJsonParseNoNumberAfterMinusSign);
-        return handle(Smi::FromInt(0), isolate_);
+        return 0;
       }
       c = CurrentCharacter();
       if (!base::IsInRange(c, 0,
@@ -1940,7 +2001,7 @@ Handle<Object> JsonParser<Char>::ParseJsonNumber() {
           !IsNumberPart(character_json_scan_flags[c])) {
         // Smi.
         // TODO(verwaest): Cache?
-        return handle(Smi::FromInt(i * sign), isolate_);
+        return i * sign;
       }
       AdvanceToNonDecimal();
     }
@@ -1952,7 +2013,7 @@ Handle<Object> JsonParser<Char>::ParseJsonNumber() {
         ReportUnexpectedToken(
             JsonToken::ILLEGAL,
             MessageTemplate::kJsonParseUnterminatedFractionalNumber);
-        return handle(Smi::FromInt(0), isolate_);
+        return 0;
       }
       AdvanceToNonDecimal();
     }
@@ -1965,7 +2026,7 @@ Handle<Object> JsonParser<Char>::ParseJsonNumber() {
         ReportUnexpectedToken(
             JsonToken::ILLEGAL,
             MessageTemplate::kJsonParseExponentPartMissingNumber);
-        return handle(Smi::FromInt(0), isolate_);
+        return 0;
       }
       AdvanceToNonDecimal();
     }
@@ -1977,9 +2038,10 @@ Handle<Object> JsonParser<Char>::ParseJsonNumber() {
 
     DCHECK(!std::isnan(number));
   }
-
-  return factory()->NewNumber(number);
+  return number;
 }
+
+#undef RETURN_SMI
 
 namespace {
 
