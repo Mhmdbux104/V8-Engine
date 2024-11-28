@@ -26,6 +26,7 @@
 #include "src/execution/vm-state-inl.h"
 #include "src/ic/ic-stats.h"
 #include "src/logging/counters.h"
+#include "src/objects/casting-inl.h"
 #include "src/objects/code.h"
 #include "src/objects/instance-type-checker.h"
 #include "src/objects/slots.h"
@@ -169,27 +170,6 @@ StackFrameIterator::StackFrameIterator(Isolate* isolate, ThreadLocalTop* t,
   Reset(t);
 }
 #endif
-
-namespace {
-template <typename T>
-Tagged<T> GCSafeCast(Tagged<Object> object, const Heap* heap) {
-  // `object` must be of type `T`. One of 4 cases can apply:
-  // 1) `object` is a `T`.
-  // 2) A GC is ongoing, `object` was evacuated, and the new instance is a `T`.
-  // 3) A scavenger is ongoing and `object` is a promoted large object.
-  // 4) A conservative scavenge is ongoing and `object` was pinned by css.
-  Tagged<HeapObject> heap_object = UncheckedCast<HeapObject>(object);
-  DCHECK(Is<T>(object) ||
-         (heap->IsInGC() && Is<T>(heap_object->map_word(kRelaxedLoad)
-                                      .ToForwardingAddress(heap_object))) ||
-         ((heap->gc_state() == Heap::SCAVENGE) &&
-          (MemoryChunk::FromHeapObject(heap_object)->IsLargePage() ||
-           (v8_flags.scavenger_pinning_objects &&
-            HeapLayout::IsSelfForwarded(heap_object)))));
-  USE(heap_object);
-  return UncheckedCast<T>(object);
-}
-}  // namespace
 
 void StackFrameIterator::Advance() {
   DCHECK(!done());
