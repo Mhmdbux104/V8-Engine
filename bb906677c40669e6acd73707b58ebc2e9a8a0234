@@ -16,6 +16,125 @@
       "message": "@dlehmann@chromium.org: PTAL\n@thibaudm@chromium.org: FYI",
       "revId": "bb906677c40669e6acd73707b58ebc2e9a8a0234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fee2a784_9099dc4e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-28T13:04:21Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "bb906677c40669e6acd73707b58ebc2e9a8a0234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82abb150_755cca07",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1454,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-28T13:04:21Z",
+      "side": 1,
+      "message": "Could we add a `DCHECK_LE(cache_usage_, targets_cache_.size())` to make the invariant a bit more explicit?",
+      "revId": "bb906677c40669e6acd73707b58ebc2e9a8a0234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fec365a_5499557e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-28T13:04:21Z",
+      "side": 1,
+      "message": "nit: Add a `DCHECK_LE(cache_usage_, kMaxPolymorphism)`?",
+      "revId": "bb906677c40669e6acd73707b58ebc2e9a8a0234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ad41687_ce46f32a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1481,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-28T13:04:21Z",
+      "side": 1,
+      "message": "Can we make this TODO more concrete/actionable, something like `Have a better representation that merges targets_cache_, counts_cache_, has_non_inlineable_targets_ and is_dynamically_megamorphic_ into one object.`.",
+      "revId": "bb906677c40669e6acd73707b58ebc2e9a8a0234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8469d8ee_81c28d4e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-28T13:04:21Z",
+      "side": 1,
+      "message": "nit/proposition: Add a comment that the following (five) fields are reset after each call site, to clarify that they have a different \"semantic lifetime\" than the other fields of the feedback maker.",
+      "revId": "bb906677c40669e6acd73707b58ebc2e9a8a0234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "917e20af_9d6e7fa9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-28T13:04:21Z",
+      "side": 1,
+      "message": "Just to double check: I am not sure if we need a similar mechanism for `is_dynamically_megamorphic_`. If the old feedback was megamorphic due to multiple instances, it\u0027s `CallSiteFeedback` will be in `uninitialized/unknown` state (which is empty). Adding new targets could cause it to become polymorphic again, and thus flip-flop between megamorphic and polymorphic as well, no?",
+      "revId": "bb906677c40669e6acd73707b58ebc2e9a8a0234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3b7e667_b4d89e7b",
+        "filename": "test/mjsunit/wasm/deopt/deopt-too-much-feedback.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-28T13:04:21Z",
+      "side": 1,
+      "message": "Add comment `// Deopt due to inlined target mismatch.`",
+      "revId": "bb906677c40669e6acd73707b58ebc2e9a8a0234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

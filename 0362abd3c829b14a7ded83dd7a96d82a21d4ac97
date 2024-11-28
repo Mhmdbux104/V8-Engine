@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6273abb_d8580078",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-11-28T13:04:21Z",
+      "side": 0,
+      "message": "Could you update the comment in `wasm-module.h:519` on `CallSiteFeedback()` ctor: It currently reads `// Regular constructor: uninitialized/unknown, ...`, but the default ctor now is `uninitialized/unknown/megamorphic`.",
+      "revId": "0362abd3c829b14a7ded83dd7a96d82a21d4ac97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
