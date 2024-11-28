@@ -1428,6 +1428,12 @@ class FeedbackMaker {
   }
 
   void AddCall(int target, int count) {
+    // If we add too many calls, treat it as megamorphic.
+    if (static_cast<size_t>(cache_usage_) == targets_cache_.size() ||
+        is_dynamically_megamorphic_) {
+      is_dynamically_megamorphic_ = true;
+      return;
+    }
     // Keep the cache sorted (using insertion-sort), highest count first.
     int insertion_index = 0;
     while (insertion_index < cache_usage_ &&
@@ -1445,12 +1451,12 @@ class FeedbackMaker {
   }
 
   bool HasTargetCached(int target) {
-    auto end = targets_cache_ + cache_usage_;
-    return std::find(targets_cache_, end, target) != end;
+    auto end = targets_cache_.begin() + cache_usage_;
+    return std::find(targets_cache_.begin(), end, target) != end;
   }
 
   void FinalizeCall() {
-    if (cache_usage_ == 0) {
+    if (cache_usage_ == 0 || is_dynamically_megamorphic_) {
       result_.emplace_back();
     } else if (cache_usage_ == 1) {
       if (v8_flags.trace_wasm_inlining) {
@@ -1472,7 +1478,9 @@ class FeedbackMaker {
       result_.emplace_back(polymorphic, cache_usage_);
     }
     result_.back().set_has_non_inlineable_targets(has_non_inlineable_targets_);
+    // TODO(mliedtke): We shouldn't manually reset multiple instance members.
     has_non_inlineable_targets_ = false;
+    is_dynamically_megamorphic_ = false;
     cache_usage_ = 0;
   }
 
@@ -1489,9 +1497,12 @@ class FeedbackMaker {
   const int num_imported_functions_;
   const int func_index_;
   int cache_usage_{0};
-  int targets_cache_[kMaxPolymorphism];
-  int counts_cache_[kMaxPolymorphism];
+  std::array<int, kMaxPolymorphism> targets_cache_;
+  std::array<int, kMaxPolymorphism> counts_cache_;
   bool has_non_inlineable_targets_ = false;
+  // If we add more call targets than kMaxPolymorphism while processing the
+  // feedback, treat it as megamorphic.
+  bool is_dynamically_megamorphic_ = false;
 };
 
 void TransitiveTypeFeedbackProcessor::ProcessFunction(int func_index) {
