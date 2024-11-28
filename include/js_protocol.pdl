@@ -621,6 +621,7 @@ domain Debugger
         ExternalDWARF
       # URL of the external symbol source.
       optional string externalURL
+      optional string buildId
 
   # Fired when virtual machine fails to parse the script.
   event scriptFailedToParse
@@ -678,7 +679,8 @@ domain Debugger
       integer endColumn
       # Specifies script creation context.
       Runtime.ExecutionContextId executionContextId
-      # Content hash of the script, SHA-256.
+      # Content hash of the script, SHA-256. For Wasm modules, it is either the content
+      # of the 'build_id' section, if present, or the SHA-256 hash of the Wasm module.
       string hash
       # Embedder-specific auxiliary data likely matching {isDefault: boolean, type: 'default'|'isolated'|'worker', frameId: string}
       optional object executionContextAuxData

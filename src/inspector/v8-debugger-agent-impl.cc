@@ -1921,6 +1921,14 @@ static void getDebugSymbols(
       protocolDebugSymbol->setExternalURL(
           String16(symbol.external_url.data(), symbol.external_url.size()));
     }
+    if (symbol.build_id.IsJust()) {
+      v8::MemorySpan<const uint8_t> buildId = symbol.build_id.FromJust();
+      String16Builder buildIdFormatter;
+      for (size_t i = 0; i < buildId.size(); i++) {
+        buildIdFormatter.appendUnsignedAsHex(static_cast<uint8_t>(buildId[i]));
+      }
+      protocolDebugSymbol->setBuildId(buildIdFormatter.toString());
+    }
     (*debug_symbols)->emplace_back(std::move(protocolDebugSymbol));
   }
 }
