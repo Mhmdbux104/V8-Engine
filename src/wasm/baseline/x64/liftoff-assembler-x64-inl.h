@@ -4875,7 +4875,7 @@ void LiftoffAssembler::CallIndirect(const ValueKindSig* sig,
     popq(kScratchRegister);
     target = kScratchRegister;
   }
-  CallWasmCodePointer(target);
+  CallWasmCodePointer(target, -1);
 }
 
 void LiftoffAssembler::TailCallIndirect(Register target) {
@@ -4883,7 +4883,7 @@ void LiftoffAssembler::TailCallIndirect(Register target) {
     popq(kScratchRegister);
     target = kScratchRegister;
   }
-  CallWasmCodePointer(target, CallJumpMode::kTailCall);
+  CallWasmCodePointer(target, -1, CallJumpMode::kTailCall);
 }
 
 void LiftoffAssembler::CallBuiltin(Builtin builtin) {

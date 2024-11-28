@@ -5765,8 +5765,10 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     // TODO(sroettger): investigate if we can use a global set of handles for
     // these builtins.
     wasm_builtin_code_handles_[i] =
-        wasm_code_pointer_table->AllocateAndInitializeEntry(Builtins::EntryOf(
-            Builtins::kWasmIndirectlyCallableBuiltins[i], this));
+        wasm_code_pointer_table->AllocateAndInitializeEntry(
+            Builtins::EntryOf(Builtins::kWasmIndirectlyCallableBuiltins[i],
+                              this),
+            0);
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
 

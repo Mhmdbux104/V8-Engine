@@ -250,7 +250,8 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   std::shared_ptr<wasm::NativeModule> module =
       AllocateNativeModule(i_isolate, code->instruction_size());
   wasm::WasmCodeRefScope wasm_code_ref_scope;
-  wasm::WasmCode* wasm_code = module->AddCodeForTesting(code);
+  wasm::WasmCode* wasm_code =
+      module->AddCodeForTesting(code, desc->signature_hash());
   WasmCodePointer code_pointer = wasm_code->code_pointer();
   // Generate wrapper.
   int expect = 0;

@@ -2611,6 +2611,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
       }
       auto [target, implicit_arg] =
           BuildImportedFunctionTargetAndImplicitArg(decoder, imm.index);
+      // TODO(sroettger): can call <Builtins_WasmToJsWrapperAsm>
       BuildWasmCall(decoder, imm.sig, target, implicit_arg, args, returns,
                     compiler::kWasmIndirectFunction);
     } else {
@@ -2640,6 +2641,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     if (imm.index < decoder->module_->num_imported_functions) {
       auto [target, implicit_arg] =
           BuildImportedFunctionTargetAndImplicitArg(decoder, imm.index);
+      // TODO(sroettger): can call <Builtins_WasmToJsWrapperAsm>
       BuildWasmMaybeReturnCall(decoder, imm.sig, target, implicit_arg, args,
                                compiler::kWasmIndirectFunction);
     } else {
@@ -2823,6 +2825,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
               decoder, index_wordptr, imm);
           SmallZoneVector<Value, 4> indirect_returns(return_count,
                                                      decoder->zone_);
+          // TODO(sroettger): can call <Builtins_WasmToJsWrapperAsm>
           BuildWasmCall(decoder, imm.sig, target, implicit_arg, args,
                         indirect_returns.data(),
                         compiler::kWasmIndirectFunction);
@@ -2847,6 +2850,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         imm.table_imm.table->address_type, index.op);
     auto [target, implicit_arg] =
         BuildIndirectCallTargetAndImplicitArg(decoder, index_wordptr, imm);
+    // TODO(sroettger): Can point to Builtins_WasmToJsWrapperAsm
     BuildWasmCall(decoder, imm.sig, target, implicit_arg, args, returns,
                   compiler::kWasmIndirectFunction);
   }
@@ -3085,6 +3089,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
             BuildFunctionReferenceTargetAndImplicitArg(
                 func_ref.op, func_ref.type, signature_hash);
         SmallZoneVector<Value, 4> ref_returns(return_count, decoder->zone_);
+        // TODO(sroettger): this one can call Builtins_WasmToJsWrapperAsm
         BuildWasmCall(decoder, sig, target, implicit_arg, args,
                       ref_returns.data(), compiler::kWasmIndirectFunction);
         for (size_t ret = 0; ret < ref_returns.size(); ret++) {
@@ -3101,6 +3106,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     } else {
       auto [target, implicit_arg] = BuildFunctionReferenceTargetAndImplicitArg(
           func_ref.op, func_ref.type, signature_hash);
+      // TODO(sroettger): this one can call Builtins_WasmToJsWrapperAsm
       BuildWasmCall(decoder, sig, target, implicit_arg, args, returns,
                     compiler::kWasmIndirectFunction);
     }

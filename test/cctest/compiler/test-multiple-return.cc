@@ -190,7 +190,8 @@ void TestReturnMultipleValues(MachineType type, int min_count, int max_count) {
       std::shared_ptr<wasm::NativeModule> module = AllocateNativeModule(
           handles.main_isolate(), code->instruction_size());
       wasm::WasmCodeRefScope wasm_code_ref_scope;
-      wasm::WasmCode* wasm_code = module->AddCodeForTesting(code);
+      wasm::WasmCode* wasm_code =
+          module->AddCodeForTesting(code, desc->signature_hash());
       WasmCodePointer code_pointer = wasm_code->code_pointer();
 
       RawMachineAssemblerTester<int32_t> mt(CodeKind::JS_TO_WASM_FUNCTION);
@@ -239,7 +240,9 @@ void TestReturnMultipleValues(MachineType type, int min_count, int max_count) {
 // Create a frame larger than UINT16_MAX to force TF to use an extra register
 // when popping the frame.
 TEST(TestReturnMultipleValuesLargeFrame) {
-  TestReturnMultipleValues<20000, 20000>(MachineType::Int32(), 2, 3);
+  TestReturnMultipleValues<wasm::kV8MaxWasmFunctionParams,
+                           wasm::kV8MaxWasmFunctionParams>(MachineType::Int32(),
+                                                           2, 3);
 }
 
 TEST_MULTI(Int32, MachineType::Int32())
@@ -288,7 +291,8 @@ void ReturnLastValue(MachineType type) {
     std::shared_ptr<wasm::NativeModule> module =
         AllocateNativeModule(handles.main_isolate(), code->instruction_size());
     wasm::WasmCodeRefScope wasm_code_ref_scope;
-    wasm::WasmCode* wasm_code = module->AddCodeForTesting(code);
+    wasm::WasmCode* wasm_code =
+        module->AddCodeForTesting(code, desc->signature_hash());
     WasmCodePointer code_pointer = wasm_code->code_pointer();
 
     // Generate caller.
@@ -353,7 +357,8 @@ void ReturnSumOfReturns(MachineType type) {
     std::shared_ptr<wasm::NativeModule> module =
         AllocateNativeModule(handles.main_isolate(), code->instruction_size());
     wasm::WasmCodeRefScope wasm_code_ref_scope;
-    wasm::WasmCode* wasm_code = module->AddCodeForTesting(code);
+    wasm::WasmCode* wasm_code =
+        module->AddCodeForTesting(code, desc->signature_hash());
     WasmCodePointer code_pointer = wasm_code->code_pointer();
 
     // Generate caller.
