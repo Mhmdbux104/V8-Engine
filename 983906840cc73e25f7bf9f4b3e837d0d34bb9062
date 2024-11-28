@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d2398db_1a44e52b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-28T15:28:24Z",
+      "side": 1,
+      "message": "WDYT? See the linked issue for context. Also CC Marja as you may be looking at implementing the proper fix here in the future :)",
+      "revId": "983906840cc73e25f7bf9f4b3e837d0d34bb9062",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
