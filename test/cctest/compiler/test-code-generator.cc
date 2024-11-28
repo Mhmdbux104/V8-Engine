@@ -1686,7 +1686,8 @@ TEST(Regress_1171759) {
   std::shared_ptr<wasm::NativeModule> module =
       AllocateNativeModule(handles.main_isolate(), code->instruction_size());
   wasm::WasmCodeRefScope wasm_code_ref_scope;
-  wasm::WasmCode* wasm_code = module->AddCodeForTesting(code);
+  wasm::WasmCode* wasm_code =
+      module->AddCodeForTesting(code, desc->signature_hash());
   WasmCodePointer code_pointer = wasm_code->code_pointer();
 
   // Generate a minimal calling function, to push stack arguments.

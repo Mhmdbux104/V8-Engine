@@ -117,6 +117,7 @@ WasmCode* WasmImportWrapperCache::ModificationScope::AddWrapper(
                                 kind,
                                 ExecutionTier::kNone,
                                 wasm::kNotForDebugging,
+                                result.signature_hash,
                                 frame_has_feedback_slot};
   // The refcount of a WasmCode is initialized to 1. For wrappers, we track
   // all refcounts explicitly, i.e. there will be a call to {IncRef()} that

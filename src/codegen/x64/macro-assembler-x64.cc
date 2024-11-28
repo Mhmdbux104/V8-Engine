@@ -3304,19 +3304,37 @@ void MacroAssembler::JumpJSFunction(Register function_object,
 #endif
 }
 
-void MacroAssembler::ResolveWasmCodePointer(Register target) {
+void MacroAssembler::ResolveWasmCodePointer(Register target,
+                                            int64_t signature_hash) {
 #ifdef V8_ENABLE_WASM_CODE_POINTER_TABLE
   ExternalReference global_jump_table =
       ExternalReference::wasm_code_pointer_table();
   Move(kScratchRegister, global_jump_table);
-  static_assert(sizeof(wasm::WasmCodePointerTableEntry) == 8);
-  movq(target, Operand(kScratchRegister, target, ScaleFactor::times_8, 0));
+  static_assert(sizeof(wasm::WasmCodePointerTableEntry) == 16);
+  shlq(target, Immediate(4));
+  // TODO(sroettger): the JSToWasmWrapper doesn't have the signature yet
+  if (signature_hash != -1) {
+    // movq(kScratchRegister,
+    //      Operand(kScratchRegister, target, ScaleFactor::times_1, 8));
+    cmpl(Operand(kScratchRegister, target, ScaleFactor::times_1, 8),
+         Immediate(static_cast<int32_t>(signature_hash)));
+    SbxCheck(Condition::equal, AbortReason::kJSSignatureMismatch);
+    // Cmp(kScratchRegister, static_cast<int32_t>(signature_hash));
+    // movq(target, Operand(kScratchRegister, target, ScaleFactor::times_1, 8));
+    // Move(kScratchRegister, signature_hash);
+    // cmpq(kScratchRegister, target);
+    // SbxCheck(Condition::equal, AbortReason::kJSSignatureMismatch);
+
+    // Move(kScratchRegister, global_jump_table);
+  }
+  movq(target, Operand(kScratchRegister, target, ScaleFactor::times_1, 0));
 #endif
 }
 
 void MacroAssembler::CallWasmCodePointer(Register target,
+                                         int64_t signature_hash,
                                          CallJumpMode call_jump_mode) {
-  ResolveWasmCodePointer(target);
+  ResolveWasmCodePointer(target, signature_hash);
   if (call_jump_mode == CallJumpMode::kTailCall) {
     jmp(target);
   } else {

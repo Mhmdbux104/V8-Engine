@@ -3843,7 +3843,7 @@ void JSToWasmWrapperHelper(MacroAssembler* masm, wasm::Promise mode) {
             0);
   }
 
-  __ CallWasmCodePointer(call_target);
+  __ CallWasmCodePointer(call_target, -1);
 
   __ movq(
       thread_in_wasm_flag_addr,

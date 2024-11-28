@@ -2620,6 +2620,13 @@ void InstructionSelectorT<Adapter>::VisitCall(node_t node, block_t handler) {
   EmitPrepareArguments(&buffer.pushed_nodes, call_descriptor, node);
   UpdateMaxPushedArgumentCount(buffer.pushed_nodes.size());
 
+  InstructionOperandVector temps(zone());
+
+  if (call_descriptor->IsIndirectWasmFuctionCall()) {
+    buffer.instruction_args.push_back(
+        g.UseImmediate64(call_descriptor->signature_hash()));
+  }
+
   if (call_descriptor->RequiresEntrypointTagForCall()) {
     DCHECK(!call_descriptor->IsJSFunctionCall());
     buffer.instruction_args.push_back(
@@ -2764,6 +2771,11 @@ void InstructionSelectorT<Adapter>::VisitTailCall(node_t node) {
   opcode = EncodeCallDescriptorFlags(opcode, callee->flags());
 
   Emit(kArchPrepareTailCall, g.NoOutput());
+
+  if (callee->IsIndirectWasmFuctionCall()) {
+    buffer.instruction_args.push_back(
+        g.UseImmediate64(callee->signature_hash()));
+  }
 
   if (callee->RequiresEntrypointTagForCall()) {
     buffer.instruction_args.push_back(g.TempImmediate(callee->shifted_tag()));
