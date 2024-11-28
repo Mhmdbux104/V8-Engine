@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bbca7d7_100f44d6",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-28T15:14:57Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Commit Message Validation: Did you intend to reference an old bug id? Please ensure this is a valid Buganizer ID and not an external system such as Monorail.\n\nAnalyzer Description: Validates that commit messages conform to a specific format.\nOwner: ayeaye-team@google.com\n\nDid you intend to reference an old bug id? Please ensure this is a valid Buganizer ID and not an external system such as Monorail.",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 13,
+        "endChar": 12
+      },
+      "revId": "eda3484ae778c60568c1276cad7a57da08e1b6cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c30c84a_357501ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-28T15:14:57Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "eda3484ae778c60568c1276cad7a57da08e1b6cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "678e4518_5dcbe349",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-28T15:14:57Z",
+      "side": 1,
+      "message": "How about this overflow?",
+      "revId": "eda3484ae778c60568c1276cad7a57da08e1b6cd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
