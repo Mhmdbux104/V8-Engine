@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d9581da_2abf7bf1",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1753,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-28T10:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10b98d52_6665227b",
+      "range": {
+        "startLine": 1753,
+        "startChar": 27,
+        "endLine": 1753,
+        "endChar": 31
+      },
+      "revId": "221e68e45eab6a56aee733e28dfd2242ade5901e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b151cac0_e5c4ee94",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-11-28T10:24:10Z",
       "side": 1,
       "message": "Extra space.",
+      "range": {
+        "startLine": 1757,
+        "startChar": 20,
+        "endLine": 1757,
+        "endChar": 21
+      },
+      "revId": "221e68e45eab6a56aee733e28dfd2242ade5901e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e2c0bd2_324c233e",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1757,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-11-28T10:37:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b151cac0_e5c4ee94",
       "range": {
         "startLine": 1757,
         "startChar": 20,
