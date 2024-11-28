@@ -110,10 +110,10 @@ TEST(SmoothedBytesAndDuration, Update) {
 
   EXPECT_EQ(smoothed_throughput.GetThroughput(), 0);
 
-  // Smoothed update from the original throughput, with 1ms half-life.
+  // Initial value overrides the state.
   smoothed_throughput.Update(
       BytesAndDuration(10, v8::base::TimeDelta::FromMilliseconds(1)));
-  EXPECT_EQ(smoothed_throughput.GetThroughput(), 5.0);
+  EXPECT_EQ(smoothed_throughput.GetThroughput(), 10.0);
 
   // After long enough, the throughput will converge.
   smoothed_throughput.Update(

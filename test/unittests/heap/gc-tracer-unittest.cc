@@ -99,7 +99,7 @@ TEST_F(GCTracerTest, PerGenerationAllocationThroughput) {
   const size_t counter2 = 2000;
   SampleAllocation(tracer, base::TimeTicks::FromMsTicksForTesting(time2),
                    counter2);
-  const size_t expected_throughput1 = counter2 / time2 * (1.0 - exp2(-2.0));
+  const size_t expected_throughput1 = counter2 / time2;
   EXPECT_EQ(expected_throughput1,
             static_cast<size_t>(
                 tracer->NewSpaceAllocationThroughputInBytesPerMillisecond()));
@@ -115,8 +115,8 @@ TEST_F(GCTracerTest, PerGenerationAllocationThroughput) {
   SampleAllocation(tracer, base::TimeTicks::FromMsTicksForTesting(time3),
                    counter3);
   const size_t expected_throughput2 =
-      (counter3 - counter2) / (time3 - time2) * (1.0 - exp2(-8.0)) +
-      exp2(-8.0) * expected_throughput1;
+      (counter3 - counter2) / (time3 - time2) * (1.0 - exp2(-4.0)) +
+      exp2(-4.0) * expected_throughput1;
   EXPECT_GE(expected_throughput2, expected_throughput1);
   EXPECT_LE(expected_throughput2, (counter3 - counter2) / (time3 - time2));
   EXPECT_EQ(expected_throughput2,
