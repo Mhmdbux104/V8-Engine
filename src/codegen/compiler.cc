@@ -3003,7 +3003,7 @@ bool Compiler::Compile(Isolate* isolate, Handle<JSFunction> function,
 #if V8_ENABLE_WEBASSEMBLY
   if (v8_flags.always_turbofan && !function->shared()->HasAsmWasmData()) {
 #else
-  if (v8_flags.always_turbofan) {
+  if (v8_flags.always_turbofan && !function->tiering_in_progress()) {
 #endif  // V8_ENABLE_WEBASSEMBLY
     CompilerTracer::TraceOptimizeForAlwaysOpt(isolate, function,
                                               CodeKindForTopTier());
