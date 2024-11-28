@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35dfa0ca_d57e8ec0",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-28T14:27:41Z",
+      "side": 0,
+      "message": "Please delete dead code independently :)",
+      "range": {
+        "startLine": 995,
+        "startChar": 5,
+        "endLine": 995,
+        "endChar": 36
+      },
+      "revId": "44f736684dcbc23f234476cdd4778e208de7eedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

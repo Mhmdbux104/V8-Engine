@@ -1,0 +1,366 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72e854bc_15a3cfe3",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-28T14:27:41Z",
+      "side": 1,
+      "message": "That\u0027s the only other `UncheckCast()` in here. I guess we can change it?",
+      "range": {
+        "startLine": 867,
+        "startChar": 6,
+        "endLine": 867,
+        "endChar": 19
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c03fe7a_fa2f4ae4",
+        "filename": "src/heap/conservative-stack-visitor.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-28T14:27:41Z",
+      "side": 1,
+      "message": "nit: Here and elsewhere: `{}`",
+      "range": {
+        "startLine": 80,
+        "startChar": 28,
+        "endLine": 80,
+        "endChar": 29
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "243567be_41675323",
+        "filename": "src/heap/conservative-stack-visitor.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-28T14:27:41Z",
+      "side": 1,
+      "message": "How about `ResolveObjectStart` with `kMarkbitsAndPageWalk` and `kPageWalk` ?",
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1e79711_7fdaf8df",
+        "filename": "src/heap/conservative-stack-visitor.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-28T14:27:41Z",
+      "side": 1,
+      "message": "Can we make the parameters explicit (both) here? They are quite subtle",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 67
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c966e6d6_a5e679bf",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-28T14:27:41Z",
+      "side": 1,
+      "message": "This `DCHECK` violates the layering, I think. There\u0027s `allocator_policy_` which can hide the semi space stuff.",
+      "range": {
+        "startLine": 301,
+        "startChar": 7,
+        "endLine": 301,
+        "endChar": 17
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22abda4b_2f0a9694",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-28T14:27:41Z",
+      "side": 1,
+      "message": "Let\u0027s write \"to space\", or something better than _to to space_ :)",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 75
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b035495_3014320a",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-28T14:27:41Z",
+      "side": 1,
+      "message": "We need to say for which checks or just leave behind the fact that it\u0027s only ever used in the Scavenger.",
+      "range": {
+        "startLine": 132,
+        "startChar": 37,
+        "endLine": 132,
+        "endChar": 49
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0289ed91_b8a6b9ac",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-28T14:27:41Z",
+      "side": 1,
+      "message": "Are we guaranteed that we are never rewiring too many pages? How do we enforce that? (I think it holds but it\u0027s somewhat implicit?)",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 137,
+        "endChar": 15
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "746685a2_b9152ee6",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-28T14:27:41Z",
+      "side": 1,
+      "message": "I guess this needs a comment that we already swapped space (so id is TO space) but are still wired up as FROM space?",
+      "range": {
+        "startLine": 464,
+        "startChar": 16,
+        "endLine": 464,
+        "endChar": 35
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3937ca2f_6b929062",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-28T14:27:41Z",
+      "side": 1,
+      "message": "Is \"Capacity\" really the right term here? We don\u0027t expand/shrink or otherwise limit this directly but it\u0027s a consequence of how many pinned objects we find.",
+      "range": {
+        "startLine": 480,
+        "startChar": 9,
+        "endLine": 480,
+        "endChar": 28
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc086e43_badb4d90",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-28T14:27:41Z",
+      "side": 1,
+      "message": "I wonder if this is not better a vector with the consequence of living with duplicates. Is this a perf trade off or do we rely on deduplication somewhere?",
+      "range": {
+        "startLine": 393,
+        "startChar": 23,
+        "endLine": 393,
+        "endChar": 41
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4581588_da951f4a",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-28T14:27:41Z",
+      "side": 1,
+      "message": "Should we have a helper `SetSelfForward` or similar?",
+      "range": {
+        "startLine": 475,
+        "startChar": 12,
+        "endLine": 475,
+        "endChar": 34
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94f80752_451fa590",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-28T14:27:41Z",
+      "side": 1,
+      "message": "nit: `original_map_word`",
+      "range": {
+        "startLine": 488,
+        "startChar": 12,
+        "endLine": 488,
+        "endChar": 20
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2813b281_ea4f8653",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-28T14:27:41Z",
+      "side": 1,
+      "message": "nit: `original_map_word`",
+      "range": {
+        "startLine": 1210,
+        "startChar": 69,
+        "endLine": 1210,
+        "endChar": 77
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9632b5ce_246df5d7",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-28T14:27:41Z",
+      "side": 1,
+      "message": "Is this actually necessary: Is the visitor really re-reading the map when you pass it in? I think the `original_map` may be enough for the young generation visitor that doesn\u0027t actually have to deal with the map word. \n\nI guess the same applies for the young LO objects?",
+      "range": {
+        "startLine": 1212,
+        "startChar": 10,
+        "endLine": 1212,
+        "endChar": 22
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa91b81a_73804c5a",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-28T14:27:41Z",
+      "side": 1,
+      "message": "We can cache `map_word.ToMap()`",
+      "range": {
+        "startLine": 1212,
+        "startChar": 23,
+        "endLine": 1212,
+        "endChar": 39
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
