@@ -69,15 +69,19 @@ class SmoothedBytesAndDuration {
     }
     const double new_throughput = bytes_and_duration.bytes /
                                   bytes_and_duration.duration.InMillisecondsF();
-    throughput_ = new_throughput + Decay(throughput_ - new_throughput,
+    if (!throughput_) {
+      throughput_ = new_throughput;
+      return;
+    }
+    throughput_ = new_throughput + Decay(*throughput_ - new_throughput,
                                          bytes_and_duration.duration);
   }
   // Return throughput of memory (in bytes) over time (in millis).
-  double GetThroughput() const { return throughput_; }
+  double GetThroughput() const { return throughput_.value_or(0.0); }
 
   // Returns throughput decayed as if `delay` passed.
   double GetThroughput(v8::base::TimeDelta delay) const {
-    return Decay(throughput_, delay);
+    return Decay(throughput_.value_or(0.0), delay);
   }
 
  private:
@@ -86,7 +90,7 @@ class SmoothedBytesAndDuration {
            exp2(-delay.InMillisecondsF() / decay_.InMillisecondsF());
   }
 
-  double throughput_ = 0.0;
+  std::optional<double> throughput_;
   const v8::base::TimeDelta decay_;
 };
 
