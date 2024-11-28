@@ -490,12 +490,16 @@ bool Heap::IsOldGenerationExpansionAllowed(
 }
 
 bool Heap::CanPromoteYoungAndExpandOldGeneration(size_t size) const {
-  size_t new_space_capacity = NewSpaceCapacity();
-  size_t new_lo_space_capacity = new_lo_space_ ? new_lo_space_->Size() : 0;
+  if (!new_space()) {
+    DCHECK_NULL(new_lo_space());
+    return CanExpandOldGeneration(size);
+  }
+  size_t new_space_capacity =
+      NewSpaceCapacity() + new_lo_space()->Size() +
+      (v8_flags.minor_ms ? 0 : semi_space_new_space()->QuarantinedCapacity());
 
   // Over-estimate the new space size using capacity to allow some slack.
-  return CanExpandOldGeneration(size + new_space_capacity +
-                                new_lo_space_capacity);
+  return CanExpandOldGeneration(size + new_space_capacity);
 }
 
 bool Heap::HasBeenSetUp() const {
@@ -990,35 +994,6 @@ void Heap::RemoveHeapObjectAllocationTracker(
   if (allocation_trackers_.empty() && v8_flags.inline_new) {
     EnableInlineAllocation();
   }
-}
-
-void UpdateRetainersMapAfterScavenge(
-    UnorderedHeapObjectMap<Tagged<HeapObject>>* map) {
-  // This is only used for Scavenger.
-  DCHECK(!v8_flags.minor_ms);
-
-  UnorderedHeapObjectMap<Tagged<HeapObject>> updated_map;
-
-  for (auto pair : *map) {
-    Tagged<HeapObject> object = pair.first;
-    Tagged<HeapObject> retainer = pair.second;
-
-    if (Heap::InFromPage(object)) {
-      MapWord map_word = object->map_word(kRelaxedLoad);
-      if (!map_word.IsForwardingAddress()) continue;
-      object = map_word.ToForwardingAddress(object);
-    }
-
-    if (Heap::InFromPage(retainer)) {
-      MapWord map_word = retainer->map_word(kRelaxedLoad);
-      if (!map_word.IsForwardingAddress()) continue;
-      retainer = map_word.ToForwardingAddress(retainer);
-    }
-
-    updated_map[object] = retainer;
-  }
-
-  *map = std::move(updated_map);
 }
 
 void Heap::IncrementDeferredCounts(
