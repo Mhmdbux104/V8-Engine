@@ -4,6 +4,7 @@
 
 #include "src/heap/scavenger.h"
 
+#include <algorithm>
 #include <atomic>
 #include <optional>
 #include <unordered_map>
@@ -12,12 +13,13 @@
 #include "src/handles/global-handles.h"
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/concurrent-marking.h"
-#include "src/heap/conservative-stack-visitor.h"
+#include "src/heap/conservative-stack-visitor-inl.h"
 #include "src/heap/ephemeron-remembered-set.h"
 #include "src/heap/gc-tracer-inl.h"
 #include "src/heap/gc-tracer.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap-layout-inl.h"
+#include "src/heap/heap-layout.h"
 #include "src/heap/heap-visitor-inl.h"
 #include "src/heap/heap.h"
 #include "src/heap/large-page-metadata-inl.h"
@@ -26,6 +28,7 @@
 #include "src/heap/memory-chunk-layout.h"
 #include "src/heap/mutable-page-metadata-inl.h"
 #include "src/heap/mutable-page-metadata.h"
+#include "src/heap/page-metadata.h"
 #include "src/heap/pretenuring-handler.h"
 #include "src/heap/remembered-set-inl.h"
 #include "src/heap/scavenger-inl.h"
@@ -387,6 +390,62 @@ class V8_NODISCARD ScopedFullHeapCrashKey {
 
 namespace {
 
+// A conservative stack scanning visitor implementation that:
+// 1) Filters out non-young objects, and
+// 2) Use the marking bitmap as a temporary object start bitmap.
+class YoungGenerationConservativeStackVisitor
+    : public ConservativeStackVisitorBase<
+          YoungGenerationConservativeStackVisitor> {
+ public:
+  YoungGenerationConservativeStackVisitor(Isolate* isolate,
+                                          RootVisitor* root_visitor)
+      : ConservativeStackVisitorBase(isolate, root_visitor) {
+    DCHECK(v8_flags.scavenger_pinning_objects);
+    DCHECK(!v8_flags.minor_ms);
+    DCHECK(!v8_flags.sticky_mark_bits);
+    DCHECK(std::all_of(isolate->heap()->new_space()->begin(),
+                       isolate->heap()->new_space()->end(),
+                       [](const PageMetadata* page) {
+                         return page->marking_bitmap()->IsClean();
+                       }));
+  }
+
+ private:
+  static bool FilterPage(const MemoryChunk* chunk) {
+    return chunk->IsFromPage();
+  }
+
+  static bool FilterLargeObject(Tagged<HeapObject> object, MapWord map_word) {
+    DCHECK_EQ(map_word, object->map_word(kRelaxedLoad));
+    return map_word == MapWord::FromForwardingAddress(object, object);
+  }
+
+  static bool FilterNormalObject(Tagged<HeapObject> object, MapWord map_word) {
+    DCHECK_EQ(map_word, object->map_word(kRelaxedLoad));
+    if (map_word.IsForwardingAddress()) {
+      DCHECK(HeapLayout::IsSelfForwarded(object));
+      DCHECK(MarkingBitmap::MarkBitFromAddress(object->address()).Get());
+      return false;
+    }
+    MarkingBitmap::MarkBitFromAddress(object->address())
+        .Set<AccessMode::NON_ATOMIC>();
+    return true;
+  }
+
+  static void HandleObjectFound(Tagged<HeapObject> object, size_t object_size) {
+    DCHECK_EQ(object_size, object->Size());
+    Address object_address = object->address();
+    if (object_address + object_size <
+        PageMetadata::FromHeapObject(object)->area_end()) {
+      MarkingBitmap::MarkBitFromAddress(object_address + object_size)
+          .Set<AccessMode::NON_ATOMIC>();
+    }
+  }
+
+  friend class ConservativeStackVisitorBase<
+      YoungGenerationConservativeStackVisitor>;
+};
+
 class ObjectPinningVisitor final : public RootVisitor {
  public:
   ObjectPinningVisitor(Scavenger& scavenger,
@@ -411,6 +470,7 @@ class ObjectPinningVisitor final : public RootVisitor {
     Tagged<HeapObject> object = Cast<HeapObject>(*p);
     DCHECK(!HasWeakHeapObjectTag(object));
     DCHECK(!MapWord::IsPacked(object.ptr()));
+    DCHECK(!HeapLayout::IsSelfForwarded(object));
     if (scavenger_.PromoteIfLargeObject(object)) {
       // Large objects are not moved and thus don't require pinning. Instead,
       // we scavenge large pages eagerly to keep them from being reclaimed (if
@@ -421,13 +481,16 @@ class ObjectPinningVisitor final : public RootVisitor {
     DCHECK(HeapLayout::InYoungGeneration(object));
     DCHECK(Heap::InFromPage(object));
     Address object_address = object.address();
-    if (pinned_objects_.contains(object_address)) {
-      // Object was already pinned.
-      return;
-    }
+    DCHECK(!pinned_objects_.contains(object_address));
     MapWord map_word = object->map_word(kRelaxedLoad);
     DCHECK(!map_word.IsForwardingAddress());
     pinned_objects_.emplace(object_address, map_word);
+    // Pin the object in place.
+    object->set_map_word_forwarded(object, kRelaxedStore);
+    DCHECK(object->map_word(kRelaxedLoad).IsForwardingAddress());
+    DCHECK(HeapLayout::IsSelfForwarded(object));
+    MemoryChunk::FromHeapObject(object)->SetFlagNonExecutable(
+        MemoryChunk::IS_QUARANTINED);
   }
 
   Scavenger& scavenger_;
@@ -438,7 +501,8 @@ class ObjectPinningVisitor final : public RootVisitor {
 // the conservative stack visitor).
 class TreatConservativelyVisitor final : public RootVisitor {
  public:
-  explicit TreatConservativelyVisitor(ConservativeStackVisitor* v)
+  explicit TreatConservativelyVisitor(
+      YoungGenerationConservativeStackVisitor* v)
       : RootVisitor(), stack_visitor_(v) {}
 
   void VisitRootPointer(Root root, const char* description,
@@ -460,27 +524,18 @@ class TreatConservativelyVisitor final : public RootVisitor {
     stack_visitor_->VisitPointer(reinterpret_cast<void*>(object.ptr()));
   }
 
-  ConservativeStackVisitor* const stack_visitor_;
+  YoungGenerationConservativeStackVisitor* const stack_visitor_;
 };
 
-void PinObjects(Scavenger& scavenger,
-                const std::unordered_map<Address, MapWord>& pinned_objects) {
-  // First pin all objects in place. In case a pinned object A is reachable from
-  // another pinned object B, A needs to be pinned before B is visited otherwise
-  // the visitor will try to move it.
-  for (auto it : pinned_objects) {
-    Address object_address = it.first;
-    Tagged<HeapObject> object = HeapObject::FromAddress(object_address);
-    DCHECK(!object->map_word(kRelaxedLoad).IsForwardingAddress());
-    object->set_map_word_forwarded(object, kRelaxedStore);
-    DCHECK(object->map_word(kRelaxedLoad).IsForwardingAddress());
-    DCHECK_EQ(object,
-              object->map_word(kRelaxedLoad).ToForwardingAddress(object));
-    MemoryChunk::FromHeapObject(object)->SetFlagNonExecutable(
-        MemoryChunk::IS_QUARANTINED);
-  }
+void VisitPinnedObjects(
+    Scavenger& scavenger,
+    const std::unordered_map<Address, MapWord>& pinned_objects) {
+  // Visiting pinned objects needs to happen before the parallel phase. We need
+  // to temporarily unpin objects (by restoring their map) while we visit them
+  // and we don't want parallel threads to observe unpinned state.
   // TODO(379788114): Revise visitation to take a map so that visiting pinned
-  // objects can be delayed to parallel phase.
+  // objects can be delayed to parallel phase. Once visitation is parallel,
+  // stack scanning can be part of `Heap::IterateRoots`.
   ScavengeVisitor visitor(&scavenger);
   for (auto it : pinned_objects) {
     Address object_address = it.first;
@@ -506,6 +561,9 @@ void SweepQuarantinedPage(
   if (start != end) {
     heap->CreateFillerObjectAt(start, static_cast<int>(end - start));
   }
+  static_cast<MutablePageMetadata*>(chunk->Metadata())
+      ->marking_bitmap()
+      ->Clear<AccessMode::ATOMIC>();
 }
 
 void RestoreAndQuarantinePinnedObjects(
@@ -621,9 +679,11 @@ void ScavengerCollector::CollectGarbage() {
         {
           ObjectPinningVisitor pinning_visitor(main_thread_scavenger,
                                                pinned_objects);
-          ConservativeStackVisitor stack_visitor(
-              isolate_, &pinning_visitor, GarbageCollector::SCAVENGER,
-              ConservativeStackVisitor::UseMarkingBitmap::kDisabled);
+          // Scavenger reuses the page's marking bitmap as a temporary object
+          // start bitmap. Stack scanning will incrementally build the map as it
+          // searches through pages.
+          YoungGenerationConservativeStackVisitor stack_visitor(
+              isolate_, &pinning_visitor);
           // Marker was already set by Heap::CollectGarbage.
           heap_->stack().IteratePointersUntilMarker(&stack_visitor);
           if (v8_flags.stress_scavenger_pinning_objects) {
@@ -631,14 +691,7 @@ void ScavengerCollector::CollectGarbage() {
             isolate_->handle_scope_implementer()->Iterate(&handles_visitor);
           }
         }
-        // Pinning objects must happen after stack scanning is complete since
-        // stack scanning needs the pages to be iterable, which breaks when
-        // setting forwarding pointers.
-        // TODO(379788114): Revise FindBasePtr such that pinning can be part
-        // of the visitor. Once that's done, we can also revise
-        // `Heap::IterateRoots` to scan the stack first so that we don't need to
-        // scan it explicitly here.
-        PinObjects(main_thread_scavenger, pinned_objects);
+        VisitPinnedObjects(main_thread_scavenger, pinned_objects);
       }
 
       // Scavenger treats all weak roots except for global handles as strong.

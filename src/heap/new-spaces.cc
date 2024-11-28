@@ -714,6 +714,7 @@ void SemiSpaceNewSpace::MakeAllPagesInFromSpaceIterable() {
   for (PageMetadata* page : from_space()) {
     heap()->CreateFillerObjectAt(page->area_start(),
                                  static_cast<int>(page->area_size()));
+    page->marking_bitmap()->Clear<AccessMode::ATOMIC>();
   }
 }
 
