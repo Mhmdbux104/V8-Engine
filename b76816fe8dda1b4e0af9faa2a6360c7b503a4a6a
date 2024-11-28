@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af58d316_e13cb89a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-28T10:51:02Z",
+      "side": 1,
+      "message": "Not needed due to all trusted maps already being added to that list automatically: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap-visitor.h;l\u003d132",
+      "parentUuid": "4d18ed73_00347d19",
+      "revId": "b76816fe8dda1b4e0af9faa2a6360c7b503a4a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1068e4fd_c6c8cdcc",
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c19b0405_0e048916",
+        "filename": "src/objects/fixed-array.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-28T10:51:02Z",
+      "side": 1,
+      "message": "Done.\n(FWIW, it\u0027s used for deopt data.)",
+      "parentUuid": "1068e4fd_c6c8cdcc",
+      "range": {
+        "startLine": 525,
+        "startChar": 3,
+        "endLine": 525,
+        "endChar": 4
+      },
+      "revId": "b76816fe8dda1b4e0af9faa2a6360c7b503a4a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8d86eec3_90065131",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-11-28T08:04:13Z",
       "side": 1,
       "message": "Could we use the regular cleared value. Is the downside here that we have a dependency on the main cage for the trusted cage?",
+      "range": {
+        "startLine": 34,
+        "startChar": 32,
+        "endLine": 34,
+        "endChar": 51
+      },
+      "revId": "b76816fe8dda1b4e0af9faa2a6360c7b503a4a6a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfb0c47c_bb76ae7c",
+        "filename": "src/objects/maybe-object-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-28T10:51:02Z",
+      "side": 1,
+      "message": "The lower 32 bits are the same, so for the actual bits written into memory, we could indeed use the regular `ClearedValue()`. However, that causes DCHECK failures, because on the C++ side we have full uncompressed pointers, and we assert on compression that we\u0027ll only write pointers into the trusted space whose upper half is the trusted cage base.",
+      "parentUuid": "8d86eec3_90065131",
       "range": {
         "startLine": 34,
         "startChar": 32,
