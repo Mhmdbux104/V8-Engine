@@ -16,6 +16,23 @@
       "message": "duytran888997@gmail.com",
       "revId": "10b0e62e7059a29e4c23b3e041c5da87983f22bc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "619815d9_d67f31f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3693716
+      },
+      "writtenOn": "2024-11-28T15:44:49Z",
+      "side": 1,
+      "message": "duytran888997@gmail.com",
+      "revId": "10b0e62e7059a29e4c23b3e041c5da87983f22bc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
