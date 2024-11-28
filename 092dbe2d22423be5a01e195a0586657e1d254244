@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "85f2f059_57821d59",
+        "filename": "test/mjsunit/wasm/wrapper-inlining-lazy-deopt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-28T13:37:59Z",
+      "side": 1,
+      "message": "nit: 80col (could just use `kSig_v_i` to achieve that)",
+      "range": {
+        "startLine": 14,
+        "startChar": 80,
+        "endLine": 14,
+        "endChar": 83
+      },
+      "revId": "092dbe2d22423be5a01e195a0586657e1d254244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3ae0eb5_b1aceb47",
         "filename": "test/mjsunit/wasm/wrapper-inlining-lazy-deopt.js",
         "patchSetId": 1
