@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce2c37da_8bd11433",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-11-28T15:34:05Z",
+      "side": 1,
+      "message": "Note that our fuzzers also run with this configuration (`!is_debug \u0026\u0026 v8_dchecks_always_on`). But 10% is probably fine if there\u0027s a chance that it\u0027ll fine issues quicker this way.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 9
+      },
+      "revId": "4f35fcbb850a4601db4eb2b9b88524bbe1129f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
