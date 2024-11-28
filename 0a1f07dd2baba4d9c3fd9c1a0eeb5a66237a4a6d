@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e64a80b_f2969739",
+        "filename": "src/objects/property.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T12:36:59Z",
+      "side": 1,
+      "message": "Is this class only ever allocated on stack?",
+      "range": {
+        "startLine": 25,
+        "startChar": 24,
+        "endLine": 25,
+        "endChar": 34
+      },
+      "revId": "0a1f07dd2baba4d9c3fd9c1a0eeb5a66237a4a6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
