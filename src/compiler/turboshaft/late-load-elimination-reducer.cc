@@ -25,7 +25,19 @@ namespace v8::internal::compiler::turboshaft {
 #define TRACE(x)
 #endif
 
+<<<<<<< HEAD   (a4e1b9a47f4f04f5e33590049f41c55a4f6edf10 Version 13.2.152.53)
+||||||| BASE   (6f0d604b71c31af88bee675c744a3db6333ec00c [turboshaft] Disable string concat escape analysis)
+=======
+std::ostream& operator<<(std::ostream& os, const MemoryAddress& mem) {
+  return os << "MemoryAddress{base=" << mem.base << ", index=" << mem.index
+            << ", offset=" << mem.offset << ", elem_size_log2="
+            << static_cast<uint32_t>(mem.element_size_log2)
+            << ", size=" << static_cast<uint32_t>(mem.size) << "}";
+}
+
+>>>>>>> CHANGE (cecf94ee74f1d764b2c258ee202f1f487339ad39 [turboshaft] Add tracing to LateLoadElimination)
 void LateLoadEliminationAnalyzer::Run() {
+  TRACE("LateLoadElimination: Starting analysis");
   LoopFinder loop_finder(phase_zone_, &graph_);
   AnalyzerIterator iterator(phase_zone_, graph_, loop_finder);
 
@@ -40,11 +52,13 @@ void LateLoadEliminationAnalyzer::Run() {
     if (const GotoOp* last = block->LastOperation(graph_).TryCast<GotoOp>()) {
       if (last->destination->IsLoop() &&
           last->destination->LastPredecessor() == block) {
+        TRACE("> Considering reprocessing loop header " << last->destination);
         const Block* loop_header = last->destination;
         // {block} is the backedge of a loop. We recompute the loop header's
         // initial snapshots, and if they differ from its original snapshot,
         // then we revisit the loop.
         if (BeginBlock<true>(loop_header)) {
+          TRACE(">> Will need to revisit loop");
           // We set the snapshot of the loop's 1st predecessor to the newly
           // computed snapshot. It's not quite correct, but this predecessor
           // is guaranteed to end with a Goto, and we are now visiting the
@@ -69,6 +83,7 @@ void LateLoadEliminationAnalyzer::Run() {
           iterator.MarkLoopForRevisit();
           compute_start_snapshot = false;
         } else {
+          TRACE(">> No need to revisit loop");
           SealAndDiscard();
         }
       }
@@ -151,6 +166,7 @@ void LateLoadEliminationAnalyzer::Run() {
 
 void LateLoadEliminationAnalyzer::ProcessBlock(const Block& block,
                                                bool compute_start_snapshot) {
+  TRACE("> ProcessBlock(" << block.index() << ")");
   if (compute_start_snapshot) {
     BeginBlock(&block);
   }
@@ -258,6 +274,7 @@ void LateLoadEliminationAnalyzer::ProcessBlock(const Block& block,
         // being that missing such a case would be a security issue, and it
         // should be rare for fresh allocations to be used outside of
         // Call/Store/Load/Change anyways.
+        TRACE("> Process other op (id=" << op_idx << ")");
         InvalidateAllNonAliasingInputs(op);
 
         break;
@@ -300,14 +317,18 @@ bool RepIsCompatible(RegisterRepresentation actual,
 
 void LateLoadEliminationAnalyzer::ProcessLoad(OpIndex op_idx,
                                               const LoadOp& load) {
+  TRACE("> ProcessLoad(" << op_idx << ")");
+
   if (!load.kind.load_eliminable) {
     // We don't optimize Loads/Stores to addresses that could be accessed
     // non-canonically.
+    TRACE(">> Not load-eliminable; skipping");
     return;
   }
   if (load.kind.is_atomic) {
     // Atomic loads cannot be eliminated away, but potential concurrency
     // invalidates known stored values.
+    TRACE(">> Atomic load, invalidating related memory");
     memory_.Invalidate(load.base(), load.index(), load.offset);
     return;
   }
@@ -324,10 +345,14 @@ void LateLoadEliminationAnalyzer::ProcessLoad(OpIndex op_idx,
     // Tagged and the other one Float64).
     DCHECK_EQ(replacement.outputs_rep().size(), 1);
     DCHECK_EQ(load.outputs_rep().size(), 1);
+    TRACE(">> Found potential replacement at offset " << existing);
     if (RepIsCompatible(replacement.outputs_rep()[0], load.outputs_rep()[0],
                         load.loaded_rep)) {
+      TRACE(">>> Confirming replacement");
       replacements_[op_idx] = Replacement::LoadElimination(existing);
       return;
+    } else {
+      TRACE(">>> Replacement has wrong representation");
     }
   }
   // Reset the replacement of {op_idx} to Invalid, in case a previous visit of a
@@ -344,6 +369,7 @@ void LateLoadEliminationAnalyzer::ProcessLoad(OpIndex op_idx,
       base != nullptr && base->kind == ConstantOp::Kind::kExternal) {
     // External constants can be written by other threads, so we don't
     // load-eliminate them, in order to always reload them.
+    TRACE(">> Ignoring load from External constant");
     return;
   }
 
@@ -352,6 +378,7 @@ void LateLoadEliminationAnalyzer::ProcessLoad(OpIndex op_idx,
 
 void LateLoadEliminationAnalyzer::ProcessStore(OpIndex op_idx,
                                                const StoreOp& store) {
+  TRACE("> ProcessStore(" << op_idx << ")");
   // If we have a raw base and we allow those to be inner pointers, we can
   // overwrite arbitrary values and need to invalidate anything that is
   // potentially aliasing.
@@ -359,11 +386,17 @@ void LateLoadEliminationAnalyzer::ProcessStore(OpIndex op_idx,
       !store.kind.tagged_base &&
       raw_base_assumption_ == RawBaseAssumption::kMaybeInnerPointer;
 
-  if (invalidate_maybe_aliasing) memory_.InvalidateMaybeAliasing();
+  if (invalidate_maybe_aliasing) {
+    TRACE(
+        ">> Raw base or maybe inner pointer ==> Invalidating whole "
+        "maybe-aliasing memory");
+    memory_.InvalidateMaybeAliasing();
+  }
 
   if (!store.kind.load_eliminable) {
     // We don't optimize Loads/Stores to addresses that could be accessed
     // non-canonically.
+    TRACE(">> Not load-eliminable; skipping");
     return;
   }
 
@@ -374,11 +407,13 @@ void LateLoadEliminationAnalyzer::ProcessStore(OpIndex op_idx,
   // Updating aliases if the value stored was known as non-aliasing.
   OpIndex value = store.value();
   if (non_aliasing_objects_.HasKeyFor(value)) {
+    TRACE(">> Invalidate non-alias for value=" << value);
     non_aliasing_objects_.Set(value, false);
   }
 
   // If we just stored a map, invalidate all object_maps_.
   if (store.offset == HeapObject::kMapOffset && !store.index().valid()) {
+<<<<<<< HEAD   (a4e1b9a47f4f04f5e33590049f41c55a4f6edf10 Version 13.2.152.53)
     // TODO(dmercadier): can we only do this for objects that are potentially
     // aliasing with the `base` (based on their maps and the maps of `base`)?
     // Also, it might be worth to record a new map if this is actually a map
@@ -388,6 +423,14 @@ void LateLoadEliminationAnalyzer::ProcessStore(OpIndex op_idx,
     TRACE(">> Wiping all maps\n");
     for (auto it : object_maps_) {
       object_maps_.Set(it.second, MapMaskAndOr{});
+||||||| BASE   (6f0d604b71c31af88bee675c744a3db6333ec00c [turboshaft] Disable string concat escape analysis)
+    if (object_maps_.HasKeyFor(store.base())) {
+      object_maps_.Set(store.base(), MapMaskAndOr{});
+=======
+    if (object_maps_.HasKeyFor(store.base())) {
+      TRACE(">> Wiping map\n");
+      object_maps_.Set(store.base(), MapMaskAndOr{});
+>>>>>>> CHANGE (cecf94ee74f1d764b2c258ee202f1f487339ad39 [turboshaft] Add tracing to LateLoadElimination)
     }
   }
 }
@@ -398,6 +441,7 @@ void LateLoadEliminationAnalyzer::ProcessStore(OpIndex op_idx,
 // call if it was an argument of the call.
 void LateLoadEliminationAnalyzer::ProcessCall(OpIndex op_idx,
                                               const CallOp& op) {
+  TRACE("> ProcessCall(" << op_idx << ")");
   const Operation& callee = graph_.Get(op.callee());
 #ifdef DEBUG
   if (const ConstantOp* external_constant =
@@ -412,11 +456,15 @@ void LateLoadEliminationAnalyzer::ProcessCall(OpIndex op_idx,
   // Some builtins do not create aliases and do not invalidate existing
   // memory, and some even return fresh objects. For such cases, we don't
   // invalidate the state, and record the non-alias if any.
-  if (!op.Effects().can_write()) return;
+  if (!op.Effects().can_write()) {
+    TRACE(">> Call doesn't write, skipping");
+    return;
+  }
   // Note: This does not detect wasm stack checks, but those are detected by the
   // check just above.
   if (op.IsStackCheck(graph_, broker_, StackCheckKind::kJSIterationBody)) {
     // This is a stack check that cannot write heap memory.
+    TRACE(">> Call is loop stack check, skipping");
     return;
   }
   if (auto builtin_id =
@@ -427,6 +475,10 @@ void LateLoadEliminationAnalyzer::ProcessCall(OpIndex op_idx,
         // This function just replaces the Elements array of an object.
         // It doesn't invalidate any alias or any other memory than this
         // Elements array.
+        TRACE(
+            ">> Call is CopyFastSmiOrObjectElements, invalidating only "
+            "Elements for "
+            << op.arguments()[0]);
         memory_.Invalidate(op.arguments()[0], OpIndex::Invalid(),
                            JSObject::kElementsOffset);
         return;
@@ -469,6 +521,7 @@ void LateLoadEliminationAnalyzer::DcheckWordBinop(OpIndex op_idx,
 
 void LateLoadEliminationAnalyzer::InvalidateAllNonAliasingInputs(
     const Operation& op) {
+  TRACE(">> InvalidateAllNonAliasingInputs for " << op);
   for (OpIndex input : op.inputs()) {
     InvalidateIfAlias(input);
   }
@@ -480,10 +533,15 @@ void LateLoadEliminationAnalyzer::InvalidateIfAlias(OpIndex op_idx) {
     // An known non-aliasing object was passed as input to the Call; the Call
     // could create aliases, so we have to consider going forward that this
     // object could actually have aliases.
+    TRACE(">> InvalidateIfAlias: invalidating for id=" << op_idx);
     non_aliasing_objects_.Set(*key, false);
   }
   if (const FrameStateOp* frame_state =
           graph_.Get(op_idx).TryCast<FrameStateOp>()) {
+    TRACE(
+        ">> InvalidateIfAlias: recursively invalidating for FrameState inputs "
+        "(FrameState id="
+        << op_idx << ")");
     // We also mark the arguments of FrameState passed on to calls as
     // potentially-aliasing, because they could be accessed by the caller with a
     // function_name.arguments[index].
@@ -498,11 +556,13 @@ void LateLoadEliminationAnalyzer::InvalidateIfAlias(OpIndex op_idx) {
 
 void LateLoadEliminationAnalyzer::ProcessAllocate(OpIndex op_idx,
                                                   const AllocateOp&) {
+  TRACE("> ProcessAllocate(" << op_idx << ") ==> Fresh non-aliasing object");
   non_aliasing_objects_.Set(op_idx, true);
 }
 
 void LateLoadEliminationAnalyzer::ProcessAssumeMap(
     OpIndex op_idx, const AssumeMapOp& assume_map) {
+  TRACE("> ProcessAssumeMap(" << op_idx << ")");
   OpIndex object = assume_map.heap_object();
   object_maps_.Set(object, CombineMinMax(object_maps_.Get(object),
                                          ComputeMinMaxHash(assume_map.maps)));
@@ -536,6 +596,7 @@ bool IsInt32TruncatedLoadPattern(const Graph& graph, OpIndex change_idx,
 
 void LateLoadEliminationAnalyzer::ProcessChange(OpIndex op_idx,
                                                 const ChangeOp& change) {
+  TRACE("> ProcessChange(" << op_idx << ")");
   // We look for this special case:
   // TruncateWord64ToWord32(BitcastTaggedToWordPtrForTagAndSmiBits(Load(x))) =>
   // Load(x)

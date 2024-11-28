@@ -1494,6 +1494,16 @@ DEFINE_BOOL(turboshaft_trace_emitted, false,
             "trace emitted Turboshaft instructions")
 DEFINE_WEAK_IMPLICATION(turboshaft_trace_intermediate_reductions,
                         turboshaft_trace_reduction)
+<<<<<<< HEAD   (a4e1b9a47f4f04f5e33590049f41c55a4f6edf10 Version 13.2.152.53)
+||||||| BASE   (6f0d604b71c31af88bee675c744a3db6333ec00c [turboshaft] Disable string concat escape analysis)
+DEFINE_BOOL(turboshaft_trace_unrolling, false,
+            "trace Turboshaft's loop unrolling reducer")
+=======
+DEFINE_BOOL(turboshaft_trace_unrolling, false,
+            "trace Turboshaft's loop unrolling reducer")
+DEFINE_BOOL(turboshaft_trace_peeling, false,
+            "trace Turboshaft's loop peeling reducer")
+>>>>>>> CHANGE (cecf94ee74f1d764b2c258ee202f1f487339ad39 [turboshaft] Add tracing to LateLoadElimination)
 DEFINE_BOOL(turboshaft_trace_load_elimination, false,
             "trace Turboshaft's late load elimination")
 #else
