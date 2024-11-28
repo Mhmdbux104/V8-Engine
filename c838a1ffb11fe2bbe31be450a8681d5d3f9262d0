@@ -16,6 +16,23 @@
       "message": "Omer, PTAL",
       "revId": "c838a1ffb11fe2bbe31be450a8681d5d3f9262d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24b033d9_4ed2b839",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T10:53:17Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c838a1ffb11fe2bbe31be450a8681d5d3f9262d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
