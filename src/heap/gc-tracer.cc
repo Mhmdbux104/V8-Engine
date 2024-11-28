@@ -52,14 +52,6 @@ CollectionEpoch next_epoch() {
 
 using BytesAndDuration = ::heap::base::BytesAndDuration;
 
-double BoundedAverageSpeed(const base::RingBuffer<BytesAndDuration>& buffer) {
-  constexpr size_t kMinNonEmptySpeedInBytesPerMs = 1;
-  constexpr size_t kMaxSpeedInBytesPerMs = GB;
-  return ::heap::base::AverageSpeed(buffer, BytesAndDuration(), std::nullopt,
-                                    kMinNonEmptySpeedInBytesPerMs,
-                                    kMaxSpeedInBytesPerMs);
-}
-
 double BoundedThroughput(const ::heap::base::SmoothedBytesAndDuration& buffer) {
   constexpr double kMaxSpeedInBytesPerMs = static_cast<double>(GB);
   return std::min(buffer.GetThroughput(), kMaxSpeedInBytesPerMs);
@@ -354,7 +346,7 @@ void GCTracer::StopObservablePause(GarbageCollector collector,
     if (current_.type == Event::Type::INCREMENTAL_MARK_COMPACTOR) {
       RecordIncrementalMarkingSpeed(current_.incremental_marking_bytes,
                                     current_.incremental_marking_duration);
-      recorded_incremental_mark_compacts_.Push(
+      recorded_incremental_mark_compacts_.Update(
           BytesAndDuration(current_.end_object_size, duration));
       for (int i = 0; i < Scope::NUMBER_OF_INCREMENTAL_SCOPES; i++) {
         current_.incremental_scopes[i] = incremental_scopes_[i];
@@ -362,7 +354,7 @@ void GCTracer::StopObservablePause(GarbageCollector collector,
         new (&incremental_scopes_[i]) IncrementalInfos;
       }
     } else {
-      recorded_mark_compacts_.Push(
+      recorded_mark_compacts_.Update(
           BytesAndDuration(current_.end_object_size, duration));
       DCHECK_EQ(0u, current_.incremental_marking_bytes);
       DCHECK(current_.incremental_marking_duration.IsZero());
@@ -696,7 +688,7 @@ uint16_t GCTracer::CodeFlushingIncrease() const {
 
 void GCTracer::AddCompactionEvent(double duration,
                                   size_t live_bytes_compacted) {
-  recorded_compactions_.Push(BytesAndDuration(
+  recorded_compactions_.Update(BytesAndDuration(
       live_bytes_compacted, base::TimeDelta::FromMillisecondsD(duration)));
 }
 
@@ -1196,7 +1188,7 @@ std::optional<base::TimeDelta> GCTracer::AverageTimeToIncrementalMarkingTask()
 
 void GCTracer::RecordEmbedderMarkingSpeed(size_t bytes,
                                           base::TimeDelta duration) {
-  recorded_embedder_marking_.Push(BytesAndDuration(bytes, duration));
+  recorded_embedder_marking_.Update(BytesAndDuration(bytes, duration));
 }
 
 void GCTracer::RecordMutatorUtilization(base::TimeTicks mark_compact_end_time,
@@ -1249,35 +1241,35 @@ double GCTracer::IncrementalMarkingSpeedInBytesPerMillisecond() const {
 }
 
 double GCTracer::EmbedderSpeedInBytesPerMillisecond() const {
-  return BoundedAverageSpeed(recorded_embedder_marking_);
+  return BoundedThroughput(recorded_embedder_marking_);
 }
 
 double GCTracer::YoungGenerationSpeedInBytesPerMillisecond(
     YoungGenerationSpeedMode mode) const {
   switch (mode) {
     case YoungGenerationSpeedMode::kUpToAndIncludingAtomicPause:
-      return BoundedAverageSpeed(recorded_minor_gc_per_thread_);
+      return BoundedThroughput(recorded_minor_gc_per_thread_);
     case YoungGenerationSpeedMode::kOnlyAtomicPause:
-      return BoundedAverageSpeed(recorded_minor_gc_atomic_pause_);
+      return BoundedThroughput(recorded_minor_gc_atomic_pause_);
   }
   UNREACHABLE();
 }
 
 double GCTracer::CompactionSpeedInBytesPerMillisecond() const {
-  return BoundedAverageSpeed(recorded_compactions_);
+  return BoundedThroughput(recorded_compactions_);
 }
 
 double GCTracer::MarkCompactSpeedInBytesPerMillisecond() const {
-  return BoundedAverageSpeed(recorded_mark_compacts_);
+  return BoundedThroughput(recorded_mark_compacts_);
 }
 
 double GCTracer::FinalIncrementalMarkCompactSpeedInBytesPerMillisecond() const {
-  return BoundedAverageSpeed(recorded_incremental_mark_compacts_);
+  return BoundedThroughput(recorded_incremental_mark_compacts_);
 }
 
 double GCTracer::OldGenerationSpeedInBytesPerMillisecond() {
   if (v8_flags.gc_speed_uses_counters) {
-    return BoundedAverageSpeed(recorded_major_totals_);
+    return BoundedThroughput(recorded_major_totals_);
   }
 
   const double kMinimumMarkingSpeed = 0.5;
@@ -1416,7 +1408,7 @@ void GCTracer::RecordGCSumCounters() {
         background_scopes_[Scope::MC_BACKGROUND_MARKING];
   }
 
-  recorded_major_totals_.Push(
+  recorded_major_totals_.Update(
       BytesAndDuration(current_.end_object_size, overall_duration));
 
   // Emit trace event counters.
