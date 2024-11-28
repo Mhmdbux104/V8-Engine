@@ -228,8 +228,13 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
     Goto(&cell_done);
 
     BIND(&one_closure);
+#ifdef V8_ENABLE_LEAPTIERING
+    TailCallRuntime(Runtime::kNewClosure, context, shared_function_info,
+                    feedback_cell);
+#else
     StoreMapNoWriteBarrier(feedback_cell, RootIndex::kManyClosuresCellMap);
     Goto(&cell_done);
+#endif  // V8_ENABLE_LEAPTIERING
 
     BIND(&cell_done);
   }
