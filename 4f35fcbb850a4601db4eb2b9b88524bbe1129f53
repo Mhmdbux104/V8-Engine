@@ -46,6 +46,23 @@
       },
       "revId": "4f35fcbb850a4601db4eb2b9b88524bbe1129f53",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d43e2adf_7263dd79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-28T15:40:32Z",
+      "side": 1,
+      "message": "general lgtm, you may want to run mksnapshot with this flag enabled though",
+      "revId": "4f35fcbb850a4601db4eb2b9b88524bbe1129f53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
