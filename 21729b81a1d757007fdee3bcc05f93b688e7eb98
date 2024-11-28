@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15c4f64c_223e36e9",
+        "filename": "src/objects/lookup-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 261,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-28T09:35:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff42c52f_2b44a1f7",
+      "revId": "21729b81a1d757007fdee3bcc05f93b688e7eb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d1f395e_2812ea51",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-11-27T17:24:52Z",
       "side": 1,
       "message": "I think technically `IsPrivate()` is an overcount and we just want to count `IsPrivateName()`, since we have non-private field private symbols. Dunno if we want to add an extra branch here; the overcount might not matter.",
+      "revId": "21729b81a1d757007fdee3bcc05f93b688e7eb98",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a44fd23a_a4e0f21c",
+        "filename": "src/objects/lookup-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-28T09:35:10Z",
+      "side": 1,
+      "message": "Probably reasonable to add a branch, it\u0027s an exceptional path anyway.",
+      "parentUuid": "6d1f395e_2812ea51",
       "revId": "21729b81a1d757007fdee3bcc05f93b688e7eb98",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
