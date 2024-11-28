@@ -271,6 +271,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a691a29c_0b5f57ac",
+        "filename": "test/mjsunit/wasm/stack-switching-notraps.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-28T15:37:07Z",
+      "side": 1,
+      "message": "You resolved this comment but I still see the extra flags.",
+      "parentUuid": "3ff46769_8c457286",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "850fc103_93202334",
         "filename": "test/mjsunit/wasm/stack-switching-notraps.js",
         "patchSetId": 18

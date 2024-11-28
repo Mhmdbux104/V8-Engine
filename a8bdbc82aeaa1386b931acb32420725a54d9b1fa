@@ -33,6 +33,172 @@
       "message": "Fixed some things. Tests seem to be ok at the moment.",
       "revId": "a8bdbc82aeaa1386b931acb32420725a54d9b1fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44fba9f1_36e00cf1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 30
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-28T15:37:07Z",
+      "side": 1,
+      "message": "Thanks, looking pretty good, still a few comments but mostly minor stuff.",
+      "revId": "a8bdbc82aeaa1386b931acb32420725a54d9b1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4172d3e_aa530e97",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 7934,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-28T15:37:07Z",
+      "side": 1,
+      "message": "Snake case for variables:`frames_error`.",
+      "range": {
+        "startLine": 7934,
+        "startChar": 10,
+        "endLine": 7934,
+        "endChar": 21
+      },
+      "revId": "a8bdbc82aeaa1386b931acb32420725a54d9b1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1796f885_f6949e7f",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-28T15:37:07Z",
+      "side": 1,
+      "message": "This argument is unused.",
+      "range": {
+        "startLine": 167,
+        "startChar": 4,
+        "endLine": 167,
+        "endChar": 57
+      },
+      "revId": "a8bdbc82aeaa1386b931acb32420725a54d9b1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b6c8d83_f849ccea",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-28T15:37:07Z",
+      "side": 1,
+      "message": "nit: FYI the style guide encourages using blank lines sparingly. This one and the one below seem suprefluous.\nhttps://google.github.io/styleguide/cppguide.html#Vertical_Whitespace",
+      "revId": "a8bdbc82aeaa1386b931acb32420725a54d9b1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bc1363e_302aa356",
+        "filename": "src/wasm/wasm-result.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-28T15:37:07Z",
+      "side": 1,
+      "message": "This, and everything else in `wasm-result.h` and `wasm-result.cc`, looks unused.\nThe only place where we create the suspend error is in the runtime function, and we don\u0027t use this helper class there.",
+      "revId": "a8bdbc82aeaa1386b931acb32420725a54d9b1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "39ff9b20_e4ab2a3f",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1262,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-28T15:37:07Z",
+      "side": 1,
+      "message": "This should be `kWasmSuspendError`. It looks like we have a valid suspender, but it was only created for the stress test mode, not by JSPI, so we should behave as if the wrapper was missing.",
+      "range": {
+        "startLine": 1262,
+        "startChar": 54,
+        "endLine": 1262,
+        "endChar": 74
+      },
+      "revId": "a8bdbc82aeaa1386b931acb32420725a54d9b1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71fc9f5d_13caab58",
+        "filename": "test/mjsunit/wasm/stack-switching-no-stress.js",
+        "patchSetId": 30
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-28T15:37:07Z",
+      "side": 1,
+      "message": "`TestSuspendJSFramesThrows`",
+      "range": {
+        "startLine": 14,
+        "startChar": 10,
+        "endLine": 14,
+        "endChar": 34
+      },
+      "revId": "a8bdbc82aeaa1386b931acb32420725a54d9b1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "67b77c77_6cb9c199",
+        "filename": "test/wasm-js/wasm-js.status",
+        "patchSetId": 30
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-28T15:37:07Z",
+      "side": 1,
+      "message": "Maybe mark it as `FAIL`, so that we remember to remove it when the test is updated.",
+      "range": {
+        "startLine": 45,
+        "startChar": 23,
+        "endLine": 45,
+        "endChar": 27
+      },
+      "revId": "a8bdbc82aeaa1386b931acb32420725a54d9b1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
