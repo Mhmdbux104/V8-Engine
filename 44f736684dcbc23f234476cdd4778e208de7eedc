@@ -22,6 +22,30 @@
       },
       "revId": "44f736684dcbc23f234476cdd4778e208de7eedc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f0c016_82581264",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 995,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T20:47:30Z",
+      "side": 0,
+      "message": "Done (crrev.com/c/6055032)",
+      "parentUuid": "35dfa0ca_d57e8ec0",
+      "range": {
+        "startLine": 995,
+        "startChar": 5,
+        "endLine": 995,
+        "endChar": 36
+      },
+      "revId": "44f736684dcbc23f234476cdd4778e208de7eedc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

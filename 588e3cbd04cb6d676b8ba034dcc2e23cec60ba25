@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a3fa4a2_9adb1042",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T20:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72e854bc_15a3cfe3",
+      "range": {
+        "startLine": 867,
+        "startChar": 6,
+        "endLine": 867,
+        "endChar": 19
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c03fe7a_fa2f4ae4",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-11-28T14:27:41Z",
       "side": 1,
       "message": "nit: Here and elsewhere: `{}`",
+      "range": {
+        "startLine": 80,
+        "startChar": 28,
+        "endLine": 80,
+        "endChar": 29
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f9884ed_087992c7",
+        "filename": "src/heap/conservative-stack-visitor.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T20:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c03fe7a_fa2f4ae4",
       "range": {
         "startLine": 80,
         "startChar": 28,
@@ -64,6 +112,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20e261ef_3f06e88c",
+        "filename": "src/heap/conservative-stack-visitor.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T20:47:30Z",
+      "side": 1,
+      "message": "I\u0027m removing it anyway in crrev.com/c/6043883, so no reason to have it at all actually. I removed it.",
+      "parentUuid": "243567be_41675323",
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1e79711_7fdaf8df",
@@ -77,6 +143,30 @@
       "writtenOn": "2024-11-28T14:27:41Z",
       "side": 1,
       "message": "Can we make the parameters explicit (both) here? They are quite subtle",
+      "range": {
+        "startLine": 26,
+        "startChar": 4,
+        "endLine": 26,
+        "endChar": 67
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc4de618_642940fb",
+        "filename": "src/heap/conservative-stack-visitor.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T20:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1e79711_7fdaf8df",
       "range": {
         "startLine": 26,
         "startChar": 4,
@@ -110,6 +200,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "27791ff3_ea151198",
+        "filename": "src/heap/main-allocator.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 301,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T20:47:30Z",
+      "side": 1,
+      "message": "I think we can just drop it.",
+      "parentUuid": "c966e6d6_a5e679bf",
+      "range": {
+        "startLine": 301,
+        "startChar": 7,
+        "endLine": 301,
+        "endChar": 17
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22abda4b_2f0a9694",
@@ -133,6 +247,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d32cbd9e_1e53a529",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T20:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22abda4b_2f0a9694",
+      "range": {
+        "startLine": 130,
+        "startChar": 0,
+        "endLine": 130,
+        "endChar": 75
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b035495_3014320a",
@@ -146,6 +284,30 @@
       "writtenOn": "2024-11-28T14:27:41Z",
       "side": 1,
       "message": "We need to say for which checks or just leave behind the fact that it\u0027s only ever used in the Scavenger.",
+      "range": {
+        "startLine": 132,
+        "startChar": 37,
+        "endLine": 132,
+        "endChar": 49
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c5a67ad_0f386981",
+        "filename": "src/heap/memory-chunk.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 132,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T20:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4b035495_3014320a",
       "range": {
         "startLine": 132,
         "startChar": 37,
@@ -181,6 +343,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "856b56db_88b448fc",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T20:47:30Z",
+      "side": 1,
+      "message": "What do you mean by \"too many pages\"?\nIn the worst case we could rewire the whole semi space.\nRegardless, any rewired pages are accounted for in `memory_chunk_list_.size()` so we\u0027re guaranteed to free the right number of pages to have exactly the target capacity.",
+      "parentUuid": "0289ed91_b8a6b9ac",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 137,
+        "endChar": 15
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "746685a2_b9152ee6",
         "filename": "src/heap/new-spaces.cc",
         "patchSetId": 19
@@ -192,6 +378,30 @@
       "writtenOn": "2024-11-28T14:27:41Z",
       "side": 1,
       "message": "I guess this needs a comment that we already swapped space (so id is TO space) but are still wired up as FROM space?",
+      "range": {
+        "startLine": 464,
+        "startChar": 16,
+        "endLine": 464,
+        "endChar": 35
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b78293ef_0d4d9fe7",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 464,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T20:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "746685a2_b9152ee6",
       "range": {
         "startLine": 464,
         "startChar": 16,
@@ -225,6 +435,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bda4057_c7037417",
+        "filename": "src/heap/new-spaces.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 480,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T20:47:30Z",
+      "side": 1,
+      "message": "Replace with returning just the page count",
+      "parentUuid": "3937ca2f_6b929062",
+      "range": {
+        "startLine": 480,
+        "startChar": 9,
+        "endLine": 480,
+        "endChar": 28
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc086e43_badb4d90",
@@ -238,6 +472,30 @@
       "writtenOn": "2024-11-28T14:27:41Z",
       "side": 1,
       "message": "I wonder if this is not better a vector with the consequence of living with duplicates. Is this a perf trade off or do we rely on deduplication somewhere?",
+      "range": {
+        "startLine": 393,
+        "startChar": 23,
+        "endLine": 393,
+        "endChar": 41
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3893a2af_d9b0658c",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T20:47:30Z",
+      "side": 1,
+      "message": "At the moment it\u0027s mostly a perf thing to avoid handling (pinning, visiting, etc.) the same objects over and over again. I\u0027ve also observed that we sometimes see the same (presumably recently allocated) object many times on the stack.\n\nIn the final state, ideally we will pin the objects directly from this visitor rather than as an extra step later (and I\u0027ve that implemented in crrev.com/c/6043883). At that point, the second time we see an object it is already pinned and then adding it again will not have the right map word for it. At that point we could actually use a vector since it\u0027s easy to know if an object has been pinned already. I\u0027ll add that to the followup CL.",
+      "parentUuid": "fc086e43_badb4d90",
       "range": {
         "startLine": 393,
         "startChar": 23,
@@ -273,6 +531,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7c90febf_1c15aa4b",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T20:47:30Z",
+      "side": 1,
+      "message": "I don\u0027t think it will be needed in the long run. At the moment I\u0027m pinning and unpinning objects several times, but this is only temporary. In the final state we pin once and that\u0027s it.",
+      "parentUuid": "c4581588_da951f4a",
+      "range": {
+        "startLine": 475,
+        "startChar": 12,
+        "endLine": 475,
+        "endChar": 34
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "94f80752_451fa590",
         "filename": "src/heap/scavenger.cc",
         "patchSetId": 19
@@ -284,6 +566,30 @@
       "writtenOn": "2024-11-28T14:27:41Z",
       "side": 1,
       "message": "nit: `original_map_word`",
+      "range": {
+        "startLine": 488,
+        "startChar": 12,
+        "endLine": 488,
+        "endChar": 20
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "290b661c_abef231b",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T20:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94f80752_451fa590",
       "range": {
         "startLine": 488,
         "startChar": 12,
@@ -307,6 +613,30 @@
       "writtenOn": "2024-11-28T14:27:41Z",
       "side": 1,
       "message": "nit: `original_map_word`",
+      "range": {
+        "startLine": 1210,
+        "startChar": 69,
+        "endLine": 1210,
+        "endChar": 77
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b1e5510_c715ae99",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1210,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T20:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2813b281_ea4f8653",
       "range": {
         "startLine": 1210,
         "startChar": 69,
@@ -358,6 +688,54 @@
         "startChar": 23,
         "endLine": 1212,
         "endChar": 39
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eedab6b_98499c2f",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T20:47:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa91b81a_73804c5a",
+      "range": {
+        "startLine": 1212,
+        "startChar": 23,
+        "endLine": 1212,
+        "endChar": 39
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09b2f1f3_b629a7e2",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T20:47:30Z",
+      "side": 1,
+      "message": "Some of the visitation code still uses `Cast`s and therefore crashes if the map is not the actual map. I have it fixed in a followup as I though it will be easier to review separately (crrev.com/c/6055124).\n\nThis issue only applies to `ScavengeVisitor`. LO objects are promoted and uses a different visitor that relies on `UncheckedCast`s.",
+      "parentUuid": "9632b5ce_246df5d7",
+      "range": {
+        "startLine": 1212,
+        "startChar": 10,
+        "endLine": 1212,
+        "endChar": 22
       },
       "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
