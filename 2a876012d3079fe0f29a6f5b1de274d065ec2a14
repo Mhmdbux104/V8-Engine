@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "213a8e6b_afac7200",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T13:22:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "41c5e6b4_1fa009cb",
+      "range": {
+        "startLine": 176,
+        "startChar": 31,
+        "endLine": 176,
+        "endChar": 35
+      },
+      "revId": "2a876012d3079fe0f29a6f5b1de274d065ec2a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80528ecf_e0855cbd",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b60ed994_96216361",
+        "filename": "src/heap/conservative-stack-visitor.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 65,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T13:22:36Z",
+      "side": 1,
+      "message": "I think this can work. I started working on it and will send it out later as a followup.",
+      "parentUuid": "80528ecf_e0855cbd",
+      "revId": "2a876012d3079fe0f29a6f5b1de274d065ec2a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "76bd6e8c_7ccbc979",
@@ -71,6 +113,30 @@
       "writtenOn": "2024-11-27T11:59:35Z",
       "side": 1,
       "message": "The sentence is broken",
+      "range": {
+        "startLine": 57,
+        "startChar": 29,
+        "endLine": 57,
+        "endChar": 44
+      },
+      "revId": "2a876012d3079fe0f29a6f5b1de274d065ec2a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bef93696_4655c4e5",
+        "filename": "src/heap/heap-layout.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 57,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T13:22:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "76bd6e8c_7ccbc979",
       "range": {
         "startLine": 57,
         "startChar": 29,
@@ -104,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2c47fa8_31115b83",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 495,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T13:22:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b9d204d_ec5f02d4",
+      "range": {
+        "startLine": 495,
+        "startChar": 8,
+        "endLine": 495,
+        "endChar": 17
+      },
+      "revId": "2a876012d3079fe0f29a6f5b1de274d065ec2a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f4402eb_3b756530",
@@ -117,6 +207,30 @@
       "writtenOn": "2024-11-27T11:59:35Z",
       "side": 1,
       "message": "For these changes: Maybe separate small CL + some basic tests on size?",
+      "range": {
+        "startLine": 19,
+        "startChar": 2,
+        "endLine": 19,
+        "endChar": 6
+      },
+      "revId": "2a876012d3079fe0f29a6f5b1de274d065ec2a14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c4200a_876d90eb",
+        "filename": "src/heap/list.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-28T13:22:36Z",
+      "side": 1,
+      "message": "Done. crrev.com/c/6055027",
+      "parentUuid": "1f4402eb_3b756530",
       "range": {
         "startLine": 19,
         "startChar": 2,
