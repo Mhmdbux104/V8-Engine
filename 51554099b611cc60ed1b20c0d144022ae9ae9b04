@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ead9851_4bc97dd0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-11-28T13:10:26Z",
+      "side": 1,
+      "message": "PTAL; patchset 1 is the original CL and patchset 2 is the reland change",
+      "revId": "51554099b611cc60ed1b20c0d144022ae9ae9b04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
