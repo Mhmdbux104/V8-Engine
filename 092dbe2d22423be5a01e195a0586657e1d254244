@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3ae0eb5_b1aceb47",
+        "filename": "test/mjsunit/wasm/wrapper-inlining-lazy-deopt.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-11-28T13:15:34Z",
+      "side": 1,
+      "message": "Note that all the duplication below helps to make sure that we trigger a lazy deopt on each of them. the `var` needs to be a different one on each test as otherwise the lazy deopt won\u0027t trigger. Similarly, the `test` function needs to be a new one each time, so that it gets new feedback.",
+      "revId": "092dbe2d22423be5a01e195a0586657e1d254244",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
