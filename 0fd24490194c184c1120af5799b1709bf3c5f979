@@ -60,6 +60,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d82400bc_c11690a9",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1309,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-28T02:48:10Z",
+      "side": 1,
+      "message": "Sure. Thanks!",
+      "parentUuid": "f267336c_86652b32",
+      "range": {
+        "startLine": 1309,
+        "startChar": 7,
+        "endLine": 1309,
+        "endChar": 11
+      },
+      "revId": "0fd24490194c184c1120af5799b1709bf3c5f979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27284425_89f5b76e",
         "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
         "patchSetId": 1
@@ -83,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4838602f_eb080253",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 474,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-28T02:48:10Z",
+      "side": 1,
+      "message": "It looks like no. Good catch!",
+      "parentUuid": "27284425_89f5b76e",
+      "range": {
+        "startLine": 470,
+        "startChar": 0,
+        "endLine": 474,
+        "endChar": 3
+      },
+      "revId": "0fd24490194c184c1120af5799b1709bf3c5f979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3fa8387d_ce269f04",
         "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
         "patchSetId": 1
@@ -94,6 +142,30 @@
       "writtenOn": "2024-11-27T09:28:29Z",
       "side": 1,
       "message": "Let\u0027s remove the `// no_change` comment. I don\u0027t think that they bring much, and they are not uniformly present in every method.",
+      "range": {
+        "startLine": 707,
+        "startChar": 6,
+        "endLine": 707,
+        "endChar": 18
+      },
+      "revId": "0fd24490194c184c1120af5799b1709bf3c5f979",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc58b369_4bcbc382",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 707,
+      "author": {
+        "id": 1310973
+      },
+      "writtenOn": "2024-11-28T02:48:10Z",
+      "side": 1,
+      "message": "Currently not all operations support force-packing. The // no_change comment is added for those dont and wont be changed by the general reducer. Maybe it\u0027s still meaningful?",
+      "parentUuid": "3fa8387d_ce269f04",
       "range": {
         "startLine": 707,
         "startChar": 6,
