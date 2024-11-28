@@ -622,7 +622,7 @@ class OldToNewSlotVerifyingVisitor : public SlotVerifyingVisitor {
     Tagged<Object> k = *key;
     if (!HeapLayout::InYoungGeneration(host) &&
         HeapLayout::InYoungGeneration(k)) {
-      Tagged<EphemeronHashTable> table = Cast<EphemeronHashTable>(host);
+      Tagged<EphemeronHashTable> table = i::Cast<EphemeronHashTable>(host);
       auto it = ephemeron_remembered_set_->find(table);
       CHECK(it != ephemeron_remembered_set_->end());
       int slot_index =
