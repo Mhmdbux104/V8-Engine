@@ -2242,8 +2242,13 @@ DEFINE_BOOL(trace_memory_balancer, false, "print memory balancer behavior.")
 #ifdef V8_ENABLE_DEBUG_CODE
 DEFINE_BOOL(debug_code, DEBUG_BOOL,
             "generate extra code (assertions) for debugging")
+DEFINE_BOOL(slow_debug_code, false,
+            "generate slow extra code (assertions) for debugging")
+DEFINE_WEAK_IMPLICATION(enable_slow_asserts, debug_code)
+DEFINE_WEAK_IMPLICATION(enable_slow_asserts, slow_debug_code)
 #else
 DEFINE_BOOL_READONLY(debug_code, false, "")
+DEFINE_BOOL_READONLY(slow_debug_code, false, "")
 #endif
 #ifdef V8_CODE_COMMENTS
 DEFINE_BOOL(code_comments, false,
