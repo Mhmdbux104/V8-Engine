@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "3a8187763dcd0c628320427cd480a893158fcb58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ac05df9_98312319",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-11-28T13:18:10Z",
+      "side": 1,
+      "message": "Nice, thanks. LGTM since this makes it consistent with other blocks, but I wonder now if we really need to randomly generate a block in these two places:\n- The high-level `Generate()` function (which could already pick a try_table or any other block),\n- The leaf `GenerateI64()` call (or any other single type)\nAFAICT we could generate the same patterns with just the first one, and we can tune the probability of generating blocks there.",
+      "revId": "3a8187763dcd0c628320427cd480a893158fcb58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
