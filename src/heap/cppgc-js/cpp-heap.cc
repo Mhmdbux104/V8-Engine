@@ -873,9 +873,9 @@ void CppHeap::WriteBarrier(void* object) {
 
 namespace {
 
-void RecordEmbedderMarkingSpeed(GCTracer* tracer, base::TimeDelta marking_time,
-                                size_t marked_bytes) {
-  tracer->RecordEmbedderMarkingSpeed(marked_bytes, marking_time);
+void RecordEmbedderSpeed(GCTracer* tracer, base::TimeDelta gc_time,
+                         size_t marked_bytes) {
+  tracer->RecordEmbedderSpeed(marked_bytes, gc_time);
 }
 
 }  // namespace
@@ -910,9 +910,6 @@ void CppHeap::FinishMarkingAndProcessWeakness() {
     // Force a check next time increased memory is reported. This allows for
     // setting limits close to actual heap sizes.
     allocated_size_limit_for_check_ = 0;
-
-    RecordEmbedderMarkingSpeed(isolate_->heap()->tracer(),
-                               stats_collector_->marking_time(), used_size_);
   }
 }
 
@@ -962,6 +959,11 @@ void CppHeap::CompactAndSweep() {
     DCHECK_IMPLIES(!isolate_,
                    SweepingType::kAtomic == sweeping_config.sweeping_type);
     sweeper().Start(sweeping_config);
+  }
+
+  if (isolate_) {
+    RecordEmbedderSpeed(isolate_->heap()->tracer(),
+                        stats_collector_->mark_compact_time(), used_size_);
   }
 
   in_atomic_pause_ = false;

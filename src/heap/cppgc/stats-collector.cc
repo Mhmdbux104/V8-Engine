@@ -311,14 +311,15 @@ size_t StatsCollector::marked_bytes_on_current_cycle() const {
   return current_.marked_bytes;
 }
 
-v8::base::TimeDelta StatsCollector::marking_time() const {
+v8::base::TimeDelta StatsCollector::mark_compact_time() const {
   DCHECK_NE(GarbageCollectionState::kMarking, gc_state_);
   // During sweeping we refer to the current Event as that already holds the
   // correct marking information. In all other phases, the previous event holds
   // the most up-to-date marking information.
   const Event& event =
       gc_state_ == GarbageCollectionState::kSweeping ? current_ : previous_;
-  return event.scope_data[kAtomicMark] + event.scope_data[kIncrementalMark] +
+  return event.scope_data[kAtomicCompact] + event.scope_data[kAtomicWeak] +
+         event.scope_data[kAtomicMark] + event.scope_data[kIncrementalMark] +
          v8::base::TimeDelta::FromMicroseconds(v8::base::Relaxed_Load(
              &event.concurrent_scope_data[kConcurrentMark]));
 }
