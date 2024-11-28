@@ -15,7 +15,13 @@
 
 namespace v8::internal::wasm {
 
-void WasmCodePointerTableEntry::MakeCodePointerEntry(Address entrypoint) {
+void WasmCodePointerTableEntry::MakeCodePointerEntry(Address entrypoint,
+                                                     uint64_t signature_hash) {
+  entrypoint_.store(entrypoint, std::memory_order_relaxed);
+  signature_hash_ = signature_hash;
+}
+
+void WasmCodePointerTableEntry::UpdateCodePointerEntry(Address entrypoint) {
   entrypoint_.store(entrypoint, std::memory_order_relaxed);
 }
 
@@ -37,23 +43,32 @@ Address WasmCodePointerTable::GetEntrypoint(uint32_t index) const {
 
 void WasmCodePointerTable::SetEntrypoint(uint32_t index, Address value) {
   WriteScope write_scope("WasmCodePointerTable write");
-  SetEntrypointWithWriteScope(index, value, write_scope);
+  at(index).UpdateCodePointerEntry(value);
+}
+
+void WasmCodePointerTable::SetEntrypointAndSignature(uint32_t index,
+                                                     Address value,
+                                                     int64_t signature_hash) {
+  WriteScope write_scope("WasmCodePointerTable write");
+  at(index).MakeCodePointerEntry(value, signature_hash);
 }
 
 void WasmCodePointerTable::SetEntrypointWithWriteScope(
-    uint32_t index, Address value, WriteScope& write_scope) {
-  at(index).MakeCodePointerEntry(value);
+    uint32_t index, Address value, int64_t signature_hash,
+    WriteScope& write_scope) {
+  at(index).MakeCodePointerEntry(value, signature_hash);
 }
 
 void WasmCodePointerTable::SetEntrypointWithRwxWriteScope(
     uint32_t index, Address value, RwxMemoryWriteScope& write_scope) {
-  at(index).MakeCodePointerEntry(value);
+  at(index).UpdateCodePointerEntry(value);
 }
 
-uint32_t WasmCodePointerTable::AllocateAndInitializeEntry(Address entrypoint) {
+uint32_t WasmCodePointerTable::AllocateAndInitializeEntry(
+    Address entrypoint, uint64_t signature_hash) {
   uint32_t index = AllocateUninitializedEntry();
   WriteScope write_scope("WasmCodePointerTable write");
-  at(index).MakeCodePointerEntry(entrypoint);
+  at(index).MakeCodePointerEntry(entrypoint, signature_hash);
   return index;
 }
 

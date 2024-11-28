@@ -124,20 +124,6 @@ class Builtins {
       kLastBytecodeHandlerPlusOne == kBuiltinCount;
   static_assert(kBytecodeHandlersAreSortedLast);
 
-#ifdef V8_ENABLE_WEBASSEMBLY
-  // The list of builtins that can be called indirectly from Wasm and need an
-  // entry in the WasmCodePointerTable.
-  static constexpr Builtin kWasmIndirectlyCallableBuiltins[] = {
-      Builtin::kWasmToJsWrapperInvalidSig, Builtin::kWasmToJsWrapperAsm};
-  static constexpr size_t kNumWasmIndirectlyCallableBuiltins =
-      arraysize(kWasmIndirectlyCallableBuiltins);
-  using WasmBuiltinHandleArray =
-      wasm::WasmCodePointerTable::Handle[kNumWasmIndirectlyCallableBuiltins];
-  // TODO(sroettger): this can be consteval, but the gcc bot doesn't support it.
-  template <Builtin builtin>
-  static constexpr size_t WasmBuiltinHandleArrayIndex();
-#endif
-
   static constexpr bool IsBuiltinId(Builtin builtin) {
     return builtin != Builtin::kNoBuiltinId;
   }

@@ -1178,21 +1178,17 @@ Address WasmCodePointerAddress(WasmCodePointer pointer) {
 void ImportedFunctionEntry::SetGenericWasmToJs(
     Isolate* isolate, DirectHandle<JSReceiver> callable, wasm::Suspend suspend,
     const wasm::CanonicalSig* sig) {
-  WasmCodePointer wrapper_entry;
-  if (wasm::IsJSCompatibleSignature(sig)) {
-    DCHECK(
-        UseGenericWasmToJSWrapper(wasm::kDefaultImportCallKind, sig, suspend));
-    wrapper_entry =
-        wasm::GetBuiltinCodePointer<Builtin::kWasmToJsWrapperAsm>(isolate);
-  } else {
-    wrapper_entry =
-        wasm::GetBuiltinCodePointer<Builtin::kWasmToJsWrapperInvalidSig>(
-            isolate);
-  }
+  Address wrapper_entry = Builtins::EntryOf(
+      wasm::IsJSCompatibleSignature(sig) ? Builtin::kWasmToJsWrapperAsm
+                                         : Builtin::kWasmToJsWrapperInvalidSig,
+      isolate);
+  uint64_t signature_hash = wasm::SignatureHasher::Hash(sig);
+  DCHECK_IMPLIES(
+      wasm::IsJSCompatibleSignature(sig),
+      UseGenericWasmToJSWrapper(wasm::kDefaultImportCallKind, sig, suspend));
   TRACE_IFT("Import callable 0x%" PRIxPTR "[%d] = {callable=0x%" PRIxPTR
             ", target=0x%" PRIxPTR "}\n",
-            instance_data_->ptr(), index_, callable->ptr(),
-            WasmCodePointerAddress(wrapper_entry));
+            instance_data_->ptr(), index_, callable->ptr(), wrapper_entry);
   DirectHandle<WasmImportData> import_data =
       isolate->factory()->NewWasmImportData(callable, suspend, instance_data_,
                                             sig);
@@ -1200,8 +1196,11 @@ void ImportedFunctionEntry::SetGenericWasmToJs(
   DisallowGarbageCollection no_gc;
 
   constexpr IsAWrapper kNotACompiledWrapper = IsAWrapper::kNo;
+  WasmCodePointer wrapper =
+      wasm::GetProcessWideWasmCodePointerTable()->AllocateAndInitializeEntry(
+          wrapper_entry, signature_hash);
   instance_data_->dispatch_table_for_imports()->SetForImport(
-      index_, *import_data, wrapper_entry, nullptr, kNotACompiledWrapper);
+      index_, *import_data, wrapper, nullptr, kNotACompiledWrapper);
 #if V8_ENABLE_DRUMBRAKE
   instance_data_->imported_function_indices()->set(index_, -1);
 #endif  // V8_ENABLE_DRUMBRAKE
@@ -1740,21 +1739,23 @@ Handle<WasmFuncRef> WasmTrustedInstanceData::GetOrCreateFuncRef(
 
   if (setup_new_ref_with_generic_wrapper) {
     auto import_data = Cast<WasmImportData>(implicit_arg);
-    WasmCodePointer wrapper_entry;
+    Address wrapper_entry =
+        Builtins::EntryOf(wasm::IsJSCompatibleSignature(sig)
+                              ? Builtin::kWasmToJsWrapperAsm
+                              : Builtin::kWasmToJsWrapperInvalidSig,
+                          isolate);
+    uint64_t signature_hash = wasm::SignatureHasher::Hash(sig);
+    WasmCodePointer wrapper =
+        wasm::GetProcessWideWasmCodePointerTable()->AllocateAndInitializeEntry(
+            wrapper_entry, signature_hash);
     if (wasm::IsJSCompatibleSignature(sig)) {
       DCHECK(UseGenericWasmToJSWrapper(wasm::kDefaultImportCallKind, sig,
                                        wasm::Suspend::kNoSuspend));
       WasmImportData::SetFuncRefAsCallOrigin(import_data, func_ref);
-      wrapper_entry =
-          wasm::GetBuiltinCodePointer<Builtin::kWasmToJsWrapperAsm>(isolate);
-    } else {
-      wrapper_entry =
-          wasm::GetBuiltinCodePointer<Builtin::kWasmToJsWrapperInvalidSig>(
-              isolate);
     }
     // Wrapper code does not move, so we store the call target directly in the
     // internal function.
-    internal_function->set_call_target(wrapper_entry);
+    internal_function->set_call_target(wrapper);
   } else {
     internal_function->set_call_target(
         trusted_instance_data->GetCallTarget(function_index));
@@ -1933,8 +1934,12 @@ void WasmTrustedInstanceData::ImportWasmJSFunctionIntoTable(
   if (wasm_code) {
     call_target = wasm_code->code_pointer();
   } else if (UseGenericWasmToJSWrapper(kind, sig, resolved.suspend())) {
+    Address wrapper_entry =
+        Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate);
+    uint64_t signature_hash = wasm::SignatureHasher::Hash(sig);
     call_target =
-        wasm::GetBuiltinCodePointer<Builtin::kWasmToJsWrapperAsm>(isolate);
+        wasm::GetProcessWideWasmCodePointerTable()->AllocateAndInitializeEntry(
+            wrapper_entry, signature_hash);
   } else {
     constexpr bool kNoSourcePositions = false;
     wasm_code = cache->CompileWasmImportCallWrapper(isolate, kind, sig, sig_id,
@@ -1953,8 +1958,8 @@ void WasmTrustedInstanceData::ImportWasmJSFunctionIntoTable(
       trusted_instance_data->dispatch_table(table_index);
   DCHECK(
       wasm_code ||
-      call_target ==
-          wasm::GetBuiltinCodePointer<Builtin::kWasmToJsWrapperAsm>(isolate));
+      wasm::GetProcessWideWasmCodePointerTable()->GetEntrypoint(call_target) ==
+          Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate));
   table->Set(entry_index, *import_data, call_target, sig_id,
 #if V8_ENABLE_DRUMBRAKE
              WasmDispatchTable::kInvalidFunctionIndex,
@@ -2781,9 +2786,13 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
       function_data->internal(), isolate};
 
   if (!wasm::IsJSCompatibleSignature(canonical_sig)) {
-    internal_function->set_call_target(
-        wasm::GetBuiltinCodePointer<Builtin::kWasmToJsWrapperInvalidSig>(
-            isolate));
+    Address wrapper_entry =
+        Builtins::EntryOf(Builtin::kWasmToJsWrapperInvalidSig, isolate);
+    uint64_t signature_hash = wasm::SignatureHasher::Hash(sig);
+    WasmCodePointer wrapper =
+        wasm::GetProcessWideWasmCodePointerTable()->AllocateAndInitializeEntry(
+            wrapper_entry, signature_hash);
+    internal_function->set_call_target(wrapper);
 #if V8_ENABLE_DRUMBRAKE
   } else if (v8_flags.wasm_jitless) {
     function_data->func_ref()->internal(isolate)->set_call_target(
@@ -2813,8 +2822,13 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
       internal_function->set_call_target(wrapper->code_pointer());
       function_data->offheap_data()->set_wrapper(wrapper);
     } else if (UseGenericWasmToJSWrapper(kind, canonical_sig, suspend)) {
-      internal_function->set_call_target(
-          wasm::GetBuiltinCodePointer<Builtin::kWasmToJsWrapperAsm>(isolate));
+      Address wrapper_entry =
+          Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate);
+      uint64_t signature_hash = wasm::SignatureHasher::Hash(sig);
+      WasmCodePointer wrapper_code_pointer =
+          wasm::GetProcessWideWasmCodePointerTable()
+              ->AllocateAndInitializeEntry(wrapper_entry, signature_hash);
+      internal_function->set_call_target(wrapper_code_pointer);
     } else {
       // Initialize the import wrapper cache if that hasn't happened yet.
       cache->LazyInitialize(isolate);

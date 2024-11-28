@@ -71,12 +71,14 @@ CallDescriptor* GetWasmCallDescriptor(Zone* zone, const Signature<T>* fsig,
   LinkageLocation target_loc = LinkageLocation::ForAnyRegister(target_type);
 
   CallDescriptor::Kind descriptor_kind;
+  std::optional<uint64_t> signature_hash;
   switch (call_kind) {
     case kWasmFunction:
       descriptor_kind = CallDescriptor::kCallWasmFunction;
       break;
     case kWasmIndirectFunction:
       descriptor_kind = CallDescriptor::kCallWasmFunctionIndirect;
+      signature_hash.emplace(wasm::SignatureHasher::Hash(fsig));
       break;
     case kWasmImportWrapper:
       descriptor_kind = CallDescriptor::kCallWasmImportWrapper;
@@ -103,7 +105,8 @@ CallDescriptor* GetWasmCallDescriptor(Zone* zone, const Signature<T>* fsig,
       "wasm-call",                        // debug name
       StackArgumentOrder::kDefault,       // order of the arguments in the stack
       RegList{},                          // allocatable registers
-      return_slots);                      // return slot count
+      return_slots,                       // return slot count
+      signature_hash);
 }
 
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)

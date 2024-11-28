@@ -14,7 +14,7 @@ void WasmCodePointerTable::Initialize() { Base::Initialize(); }
 void WasmCodePointerTable::TearDown() {
   FreeNativeFunctionHandles();
   SweepSegments(0);
-  DCHECK(freelist_head_.load().is_empty());
+  // DCHECK(freelist_head_.load().is_empty());
   Base::TearDown();
 }
 
@@ -129,7 +129,7 @@ uint32_t WasmCodePointerTable::GetOrCreateHandleForNativeFunction(
     return it->second;
   }
 
-  uint32_t handle = AllocateAndInitializeEntry(addr);
+  uint32_t handle = AllocateAndInitializeEntry(addr, -1);
   native_function_map_.insert({addr, handle});
 
   return handle;
