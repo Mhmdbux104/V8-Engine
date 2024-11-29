@@ -128,7 +128,7 @@ class ImportedFunctionEntry {
 
   // Initialize this entry as a Wasm to Wasm call.
   void SetWasmToWasm(Tagged<WasmTrustedInstanceData> target_instance_object,
-                     WasmCodePointer call_target
+                     Address call_target
 #if V8_ENABLE_DRUMBRAKE
                      ,
                      int exported_function_index
@@ -714,6 +714,8 @@ class WasmDispatchTableData {
   WasmDispatchTableData() = default;
   ~WasmDispatchTableData();
 
+  WasmCodePointer WrapperCodePointer(int index);
+
  private:
   friend class WasmDispatchTable;
 
@@ -745,6 +747,7 @@ class WasmDispatchTableData {
     int count = 1;         // irrelevant if this is not a wrapper.
   };
   std::unordered_map<WasmCodePointer, WrapperEntry> wrappers_;
+  std::map<int, WasmCodePointer> wrapper_code_pointers_;
 };
 
 // The dispatch table is referenced from a WasmTableObject and from every
@@ -854,7 +857,7 @@ class WasmDispatchTable : public TrustedObject {
   // {implicit_arg} has to be a WasmImportData or a WasmTrustedInstanceData.
   void V8_EXPORT_PRIVATE SetForImport(int index,
                                       Tagged<TrustedObject> implicit_arg,
-                                      WasmCodePointer call_target,
+                                      Address call_target,
                                       wasm::WasmCode* wrapper_if_known,
                                       IsAWrapper contextual_knowledge);
 
@@ -1131,12 +1134,16 @@ class WasmJSFunctionData
   // garbage-collected.
   class OffheapData {
    public:
-    OffheapData() = default;
+    OffheapData();
     ~OffheapData();
 
     void set_wrapper(wasm::WasmCode* wrapper);
+    WasmCodePointer wrapper_code_pointer() const {
+      return wrapper_code_pointer_;
+    }
 
    private:
+    const WasmCodePointer wrapper_code_pointer_;
     wasm::WasmCode* wrapper_{nullptr};
   };
 

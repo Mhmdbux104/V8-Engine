@@ -662,7 +662,6 @@ RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
     }
     Tagged<WasmInternalFunction> internal =
         Cast<WasmFuncRef>(origin)->internal(isolate);
-    internal->set_call_target(wrapper->code_pointer());
 
     Tagged<JSFunction> existing_external;
     Tagged<WasmTrustedInstanceData> instance_data;
@@ -670,6 +669,10 @@ RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
       Tagged<Object> func_data = existing_external->shared()->GetTrustedData();
       // WasmJSFunctions set their external function at creation.
       if (IsWasmJSFunctionData(func_data)) {
+        WasmCodePointer code_pointer = Cast<WasmJSFunctionData>(func_data)
+                                           ->offheap_data()
+                                           ->wrapper_code_pointer();
+        internal->set_call_target(code_pointer);
         Cast<WasmJSFunctionData>(func_data)->offheap_data()->set_wrapper(
             wrapper);
         return ReadOnlyRoots(isolate).undefined_value();
@@ -692,6 +695,9 @@ RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
     // of the wrapper we just compiled.
     Tagged<WasmDispatchTable> table =
         instance_data->dispatch_table_for_imports();
+    WasmCodePointer code_pointer =
+        table->offheap_data()->WrapperCodePointer(internal->function_index());
+    internal->set_call_target(code_pointer);
     table->InstallCompiledWrapper(internal->function_index(), wrapper);
     return ReadOnlyRoots(isolate).undefined_value();
   }

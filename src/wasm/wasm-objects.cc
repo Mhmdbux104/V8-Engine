@@ -652,9 +652,13 @@ void WasmTableObject::UpdateDispatchTables(
           wasm_code->reloc_info().length());
     }
     Tagged<HeapObject> implicit_arg = func_data->internal()->implicit_arg();
-    WasmCodePointer call_target = wasm_code->code_pointer();
     Tagged<WasmDispatchTable> table =
         trusted_instance_data->dispatch_table(table_index);
+    WasmCodePointer call_target =
+        table->offheap_data()->WrapperCodePointer(entry_index);
+    // TODO(sroettger): should this happen in table->Set?
+    wasm::GetProcessWideWasmCodePointerTable()->SetEntrypoint(
+        call_target, wasm_code->instruction_start());
     table->Set(entry_index, implicit_arg, call_target, sig_index,
 #if V8_ENABLE_DRUMBRAKE
                WasmDispatchTable::kInvalidFunctionIndex,
@@ -1178,21 +1182,18 @@ Address WasmCodePointerAddress(WasmCodePointer pointer) {
 void ImportedFunctionEntry::SetGenericWasmToJs(
     Isolate* isolate, DirectHandle<JSReceiver> callable, wasm::Suspend suspend,
     const wasm::CanonicalSig* sig) {
-  WasmCodePointer wrapper_entry;
+  Address wrapper_entry;
   if (wasm::IsJSCompatibleSignature(sig)) {
     DCHECK(
         UseGenericWasmToJSWrapper(wasm::kDefaultImportCallKind, sig, suspend));
-    wrapper_entry =
-        wasm::GetBuiltinCodePointer<Builtin::kWasmToJsWrapperAsm>(isolate);
+    wrapper_entry = Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate);
   } else {
     wrapper_entry =
-        wasm::GetBuiltinCodePointer<Builtin::kWasmToJsWrapperInvalidSig>(
-            isolate);
+        Builtins::EntryOf(Builtin::kWasmToJsWrapperInvalidSig, isolate);
   }
   TRACE_IFT("Import callable 0x%" PRIxPTR "[%d] = {callable=0x%" PRIxPTR
             ", target=0x%" PRIxPTR "}\n",
-            instance_data_->ptr(), index_, callable->ptr(),
-            WasmCodePointerAddress(wrapper_entry));
+            instance_data_->ptr(), index_, callable->ptr(), wrapper_entry);
   DirectHandle<WasmImportData> import_data =
       isolate->factory()->NewWasmImportData(callable, suspend, instance_data_,
                                             sig);
@@ -1234,7 +1235,7 @@ void ImportedFunctionEntry::SetCompiledWasmToJs(
                                  IsAWrapper::kNo);
   } else {
     dispatch_table->SetForImport(index_, *import_data,
-                                 wasm_to_js_wrapper->code_pointer(),
+                                 wasm_to_js_wrapper->instruction_start(),
                                  wasm_to_js_wrapper, IsAWrapper::kYes);
   }
 
@@ -1244,8 +1245,7 @@ void ImportedFunctionEntry::SetCompiledWasmToJs(
 }
 
 void ImportedFunctionEntry::SetWasmToWasm(
-    Tagged<WasmTrustedInstanceData> target_instance_data,
-    WasmCodePointer call_target
+    Tagged<WasmTrustedInstanceData> target_instance_data, Address call_target
 #if V8_ENABLE_DRUMBRAKE
     ,
     int exported_function_index
@@ -1740,21 +1740,26 @@ Handle<WasmFuncRef> WasmTrustedInstanceData::GetOrCreateFuncRef(
 
   if (setup_new_ref_with_generic_wrapper) {
     auto import_data = Cast<WasmImportData>(implicit_arg);
-    WasmCodePointer wrapper_entry;
+    Address wrapper_entry;
     if (wasm::IsJSCompatibleSignature(sig)) {
       DCHECK(UseGenericWasmToJSWrapper(wasm::kDefaultImportCallKind, sig,
                                        wasm::Suspend::kNoSuspend));
       WasmImportData::SetFuncRefAsCallOrigin(import_data, func_ref);
-      wrapper_entry =
-          wasm::GetBuiltinCodePointer<Builtin::kWasmToJsWrapperAsm>(isolate);
+      wrapper_entry = Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate);
     } else {
       wrapper_entry =
-          wasm::GetBuiltinCodePointer<Builtin::kWasmToJsWrapperInvalidSig>(
-              isolate);
+          Builtins::EntryOf(Builtin::kWasmToJsWrapperInvalidSig, isolate);
     }
+
+    auto dispatch_table =
+        import_data->instance_data()->dispatch_table_for_imports();
+    WasmCodePointer wrapper_code_pointer =
+        dispatch_table->offheap_data()->WrapperCodePointer(function_index);
+    wasm::GetProcessWideWasmCodePointerTable()->SetEntrypoint(
+        wrapper_code_pointer, wrapper_entry);
     // Wrapper code does not move, so we store the call target directly in the
     // internal function.
-    internal_function->set_call_target(wrapper_entry);
+    internal_function->set_call_target(wrapper_code_pointer);
   } else {
     internal_function->set_call_target(
         trusted_instance_data->GetCallTarget(function_index));
@@ -1929,18 +1934,17 @@ void WasmTrustedInstanceData::ImportWasmJSFunctionIntoTable(
   wasm::WasmImportWrapperCache* cache = wasm::GetWasmImportWrapperCache();
   wasm::WasmCode* wasm_code =
       cache->MaybeGet(kind, sig_id, expected_arity, suspend);
-  WasmCodePointer call_target;
+  Address call_target;
   if (wasm_code) {
-    call_target = wasm_code->code_pointer();
+    call_target = wasm_code->instruction_start();
   } else if (UseGenericWasmToJSWrapper(kind, sig, resolved.suspend())) {
-    call_target =
-        wasm::GetBuiltinCodePointer<Builtin::kWasmToJsWrapperAsm>(isolate);
+    call_target = Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate);
   } else {
     constexpr bool kNoSourcePositions = false;
     wasm_code = cache->CompileWasmImportCallWrapper(isolate, kind, sig, sig_id,
                                                     kNoSourcePositions,
                                                     expected_arity, suspend);
-    call_target = wasm_code->code_pointer();
+    call_target = wasm_code->instruction_start();
   }
 
   // Update the dispatch table.
@@ -1951,11 +1955,14 @@ void WasmTrustedInstanceData::ImportWasmJSFunctionIntoTable(
   WasmImportData::SetIndexInTableAsCallOrigin(import_data, entry_index);
   Tagged<WasmDispatchTable> table =
       trusted_instance_data->dispatch_table(table_index);
-  DCHECK(
-      wasm_code ||
-      call_target ==
-          wasm::GetBuiltinCodePointer<Builtin::kWasmToJsWrapperAsm>(isolate));
-  table->Set(entry_index, *import_data, call_target, sig_id,
+  DCHECK(wasm_code ||
+         call_target ==
+             Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate));
+  WasmCodePointer code_pointer =
+      table->offheap_data()->WrapperCodePointer(entry_index);
+  wasm::GetProcessWideWasmCodePointerTable()->SetEntrypoint(code_pointer,
+                                                            call_target);
+  table->Set(entry_index, *import_data, code_pointer, sig_id,
 #if V8_ENABLE_DRUMBRAKE
              WasmDispatchTable::kInvalidFunctionIndex,
 #endif  // V8_ENABLE_DRUMBRAKE
@@ -2120,6 +2127,10 @@ const wasm::CanonicalSig* WasmCapiFunction::sig() const {
 }
 
 WasmDispatchTableData::~WasmDispatchTableData() {
+  for (auto [index, code_pointer] : wrapper_code_pointers_) {
+    wasm::GetProcessWideWasmCodePointerTable()->FreeEntry(code_pointer);
+  }
+
   if (wrappers_.empty()) return;
   std::vector<wasm::WasmCode*> codes;
   for (auto [address, entry] : wrappers_) {
@@ -2127,6 +2138,17 @@ WasmDispatchTableData::~WasmDispatchTableData() {
     if (entry.code) codes.push_back(entry.code);
   }
   wasm::WasmCode::DecrementRefCount(base::VectorOf(codes));
+}
+
+WasmCodePointer WasmDispatchTableData::WrapperCodePointer(int index) {
+  auto it = wrapper_code_pointers_.find(index);
+  if (it != wrapper_code_pointers_.end()) {
+    return it->second;
+  }
+  WasmCodePointer code_pointer =
+      wasm::GetProcessWideWasmCodePointerTable()->AllocateUninitializedEntry();
+  wrapper_code_pointers_.emplace(index, code_pointer);
+  return code_pointer;
 }
 
 void WasmDispatchTableData::Add(WasmCodePointer call_target,
@@ -2250,7 +2272,7 @@ void WasmDispatchTable::Set(int index, Tagged<Object> implicit_arg,
 
 void WasmDispatchTable::SetForImport(int index,
                                      Tagged<TrustedObject> implicit_arg,
-                                     WasmCodePointer call_target,
+                                     Address call_target,
                                      wasm::WasmCode* wrapper_if_known,
                                      IsAWrapper contextual_knowledge) {
   SBXCHECK_BOUNDS(index, length());
@@ -2263,8 +2285,11 @@ void WasmDispatchTable::SetForImport(int index,
   CONDITIONAL_WRITE_BARRIER(*this, offset + kImplicitArgBias, implicit_arg,
                             UPDATE_WRITE_BARRIER);
   if (!v8_flags.wasm_jitless) {
-    offheap_data()->Add(call_target, wrapper_if_known, contextual_knowledge);
-    WriteField<WasmCodePointer>(offset + kTargetBias, call_target);
+    WasmCodePointer code_pointer = offheap_data()->WrapperCodePointer(index);
+    wasm::GetProcessWideWasmCodePointerTable()->SetEntrypoint(code_pointer,
+                                                              call_target);
+    offheap_data()->Add(code_pointer, wrapper_if_known, contextual_knowledge);
+    WriteField<WasmCodePointer>(offset + kTargetBias, code_pointer);
   } else {
     // Ignore call_target, not used in jitless mode.
   }
@@ -2294,7 +2319,9 @@ void WasmDispatchTable::InstallCompiledWrapper(int index,
   SBXCHECK_BOUNDS(index, length());
   if (v8_flags.wasm_jitless) return;  // Nothing to do.
 
-  WasmCodePointer call_target = wrapper->code_pointer();
+  WasmCodePointer call_target = offheap_data()->WrapperCodePointer(index);
+  wasm::GetProcessWideWasmCodePointerTable()->SetEntrypoint(
+      call_target, wrapper->instruction_start());
   offheap_data()->Add(call_target, wrapper, IsAWrapper::kYes);
   const int offset = OffsetOf(index) + kTargetBias;
   WriteField<WasmCodePointer>(offset, call_target);
@@ -2781,9 +2808,13 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
       function_data->internal(), isolate};
 
   if (!wasm::IsJSCompatibleSignature(canonical_sig)) {
-    internal_function->set_call_target(
-        wasm::GetBuiltinCodePointer<Builtin::kWasmToJsWrapperInvalidSig>(
-            isolate));
+    WasmCodePointer wrapper_code_pointer =
+        function_data->offheap_data()->wrapper_code_pointer();
+    Address builtin_entry =
+        Builtins::EntryOf(Builtin::kWasmToJsWrapperInvalidSig, isolate);
+    wasm::GetProcessWideWasmCodePointerTable()->SetEntrypoint(
+        wrapper_code_pointer, builtin_entry);
+    internal_function->set_call_target(wrapper_code_pointer);
 #if V8_ENABLE_DRUMBRAKE
   } else if (v8_flags.wasm_jitless) {
     function_data->func_ref()->internal(isolate)->set_call_target(
@@ -2809,12 +2840,15 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
     wasm::WasmImportWrapperCache* cache = wasm::GetWasmImportWrapperCache();
     wasm::WasmCode* wrapper =
         cache->MaybeGet(kind, sig_id, expected_arity, suspend);
+    WasmCodePointer code_pointer =
+        function_data->offheap_data()->wrapper_code_pointer();
+    internal_function->set_call_target(code_pointer);
+    Address code_entry;
     if (wrapper) {
-      internal_function->set_call_target(wrapper->code_pointer());
       function_data->offheap_data()->set_wrapper(wrapper);
+      code_entry = wrapper->instruction_start();
     } else if (UseGenericWasmToJSWrapper(kind, canonical_sig, suspend)) {
-      internal_function->set_call_target(
-          wasm::GetBuiltinCodePointer<Builtin::kWasmToJsWrapperAsm>(isolate));
+      code_entry = Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate);
     } else {
       // Initialize the import wrapper cache if that hasn't happened yet.
       cache->LazyInitialize(isolate);
@@ -2822,9 +2856,11 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
       wrapper = cache->CompileWasmImportCallWrapper(
           isolate, kind, canonical_sig, sig_id, kNoSourcePositions,
           expected_arity, suspend);
-      internal_function->set_call_target(wrapper->code_pointer());
+      code_entry = wrapper->instruction_start();
       function_data->offheap_data()->set_wrapper(wrapper);
     }
+    wasm::GetProcessWideWasmCodePointerTable()->SetEntrypoint(code_pointer,
+                                                              code_entry);
   }
 
   Handle<String> name = factory->Function_string();
@@ -2848,12 +2884,19 @@ void WasmJSFunctionData::OffheapData::set_wrapper(wasm::WasmCode* wrapper) {
   DCHECK_NULL(wrapper_);  // We shouldn't overwrite existing wrappers.
   wrapper_ = wrapper;
   wrapper->IncRef();
+  wasm::GetProcessWideWasmCodePointerTable()->SetEntrypoint(
+      wrapper_code_pointer_, wrapper->instruction_start());
 }
+
+WasmJSFunctionData::OffheapData::OffheapData()
+    : wrapper_code_pointer_(wasm::GetProcessWideWasmCodePointerTable()
+                                ->AllocateUninitializedEntry()) {}
 
 WasmJSFunctionData::OffheapData::~OffheapData() {
   if (wrapper_) {
     wasm::WasmCode::DecrementRefCount({&wrapper_, 1});
   }
+  wasm::GetProcessWideWasmCodePointerTable()->FreeEntry(wrapper_code_pointer_);
 }
 
 Tagged<JSReceiver> WasmJSFunctionData::GetCallable() const {
