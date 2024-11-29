@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d53c61b_9e324e59",
+        "filename": "src/heap/heap-visitor-inl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-29T08:04:44Z",
+      "side": 1,
+      "message": "This was not the idea of the base visitor. We should always use a CheckedCast here but rather the child visitors should override it (CRTP) where necessary.",
+      "range": {
+        "startLine": 421,
+        "startChar": 12,
+        "endLine": 421,
+        "endChar": 22
+      },
+      "revId": "8600a99a1e5efb947c91d5b1e8ab8a9ea8acdd39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
