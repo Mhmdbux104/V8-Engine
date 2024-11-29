@@ -4015,16 +4015,25 @@ void MacroAssembler::LoadCodeEntrypointViaCodePointer(Register destination,
 #endif  // V8_ENABLE_SANDBOX
 
 #ifdef V8_ENABLE_LEAPTIERING
+void MacroAssembler::LoadJSDispatchTableEntryAddress(Register destination,
+                                                     Register dispatch_handle) {
+  static_assert(kJSDispatchHandleShift > kJSDispatchTableEntrySizeLog2);
+  constexpr int total_shr =
+      kJSDispatchHandleShift - kJSDispatchTableEntrySizeLog2;
+  static_assert(
+      ((0xffff >> kJSDispatchHandleShift) << kJSDispatchTableEntrySizeLog2) ==
+      ((0xffff >> total_shr) & ~JSDispatchEntry::kValidEntryMask));
+  Mov(destination, ExternalReference::js_dispatch_table_address());
+  Add(destination, destination, Operand(dispatch_handle, LSR, total_shr));
+  And(destination, destination, ~JSDispatchEntry::kValidEntryMask);
+}
+
 void MacroAssembler::LoadEntrypointFromJSDispatchTable(Register destination,
                                                        Register dispatch_handle,
                                                        Register scratch) {
   DCHECK(!AreAliased(destination, dispatch_handle, scratch));
   ASM_CODE_COMMENT(this);
-
-  Register index = destination;
-  Mov(scratch, ExternalReference::js_dispatch_table_address());
-  Mov(index, Operand(dispatch_handle, LSR, kJSDispatchHandleShift));
-  Add(scratch, scratch, Operand(index, LSL, kJSDispatchTableEntrySizeLog2));
+  LoadJSDispatchTableEntryAddress(scratch, dispatch_handle);
   Ldr(destination, MemOperand(scratch, JSDispatchEntry::kEntrypointOffset));
 }
 
@@ -4032,13 +4041,10 @@ void MacroAssembler::LoadParameterCountFromJSDispatchTable(
     Register destination, Register dispatch_handle, Register scratch) {
   DCHECK(!AreAliased(destination, dispatch_handle, scratch));
   ASM_CODE_COMMENT(this);
-
-  Register index = destination;
-  Mov(scratch, ExternalReference::js_dispatch_table_address());
-  Mov(index, Operand(dispatch_handle, LSR, kJSDispatchHandleShift));
-  Add(scratch, scratch, Operand(index, LSL, kJSDispatchTableEntrySizeLog2));
-  static_assert(JSDispatchEntry::kParameterCountMask == 0xffff);
-  Ldrh(destination, MemOperand(scratch, JSDispatchEntry::kCodeObjectOffset));
+  LoadJSDispatchTableEntryAddress(scratch, dispatch_handle);
+  static_assert(JSDispatchEntry::kParameterCountSize == 2);
+  Ldrh(destination,
+       MemOperand(scratch, JSDispatchEntry::kParameterCountOffset));
 }
 
 void MacroAssembler::LoadEntrypointAndParameterCountFromJSDispatchTable(
@@ -4046,15 +4052,11 @@ void MacroAssembler::LoadEntrypointAndParameterCountFromJSDispatchTable(
     Register scratch) {
   DCHECK(!AreAliased(entrypoint, parameter_count, dispatch_handle, scratch));
   ASM_CODE_COMMENT(this);
-
-  Register index = parameter_count;
-  Mov(scratch, ExternalReference::js_dispatch_table_address());
-  Mov(index, Operand(dispatch_handle, LSR, kJSDispatchHandleShift));
-  Add(scratch, scratch, Operand(index, LSL, kJSDispatchTableEntrySizeLog2));
-  Ldr(entrypoint, MemOperand(scratch, JSDispatchEntry::kEntrypointOffset));
-  static_assert(JSDispatchEntry::kParameterCountMask == 0xffff);
-  Ldrh(parameter_count,
-       MemOperand(scratch, JSDispatchEntry::kCodeObjectOffset));
+  LoadJSDispatchTableEntryAddress(scratch, dispatch_handle);
+  static_assert(JSDispatchEntry::kParameterCountOffset == kSystemPointerSize);
+  Ldp(entrypoint, parameter_count,
+      MemOperand(scratch, JSDispatchEntry::kEntrypointOffset));
+  And(parameter_count, parameter_count, JSDispatchEntry::kParameterCountMask);
 }
 #endif
 

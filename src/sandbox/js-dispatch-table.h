@@ -75,6 +75,7 @@ struct JSDispatchEntry {
   static constexpr uintptr_t kEntrypointOffset = 0;
   static constexpr uintptr_t kCodeObjectOffset = kSystemPointerSize;
   static constexpr size_t kParameterCountSize = 2;
+  static constexpr Address kValidEntryMask = kJSDispatchTableEntrySize - 1;
 
 #ifdef V8_TARGET_ARCH_64_BIT
   // Freelist entries contain the index of the next free entry in their lower 32
