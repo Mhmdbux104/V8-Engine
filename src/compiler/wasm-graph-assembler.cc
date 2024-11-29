@@ -218,7 +218,8 @@ Node* WasmGraphAssembler::BuildDecodeSandboxedExternalPointer(
                      Internals::kExternalPointerTableBasePointerOffset);
   }
   Node* decoded_ptr = Load(MachineType::Pointer(), table, offset);
-  return WordAnd(decoded_ptr, IntPtrConstant(~tag));
+  // TODO
+  return WordShr(decoded_ptr, IntPtrConstant(kExternalPointerPayloadShift));
 #else
   UNREACHABLE();
 #endif  // V8_ENABLE_SANDBOX
