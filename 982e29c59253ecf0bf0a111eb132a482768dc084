@@ -22,6 +22,30 @@
       },
       "revId": "982e29c59253ecf0bf0a111eb132a482768dc084",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e23cb2a2_1b102ef6",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-11-29T22:23:32Z",
+      "side": 0,
+      "message": "\u003e We do compute the new limits based on GC speed after marking though so we are actually not incorporating the current GC\u0027s speed here which is not really what this was supposed to do.\n\nSo i did a deep dive in this. \nIIUC `CppHeap::CompactAndSweep` is called in `Heap::PerformGarbageCollection` [1] before `RecomputeLimits` [2], but I realize that `RecomputeLimits` is called before `StopObservablePause`; which means that my experiment V8GCSpeedUsesCounters is broken (it doesn\u0027t account for GC_MARK_COMPACTOR).\nI also realize that CppGC.AtomicMark and CppGC.AtomicSweep are already under GC_MARK_COMPACTOR [3] so this would be double accounting.\nIt\u0027s awkward that old gen speed includes cppgc work, but this doesn\u0027t make it any better. Perhaps instead I want to unify speed and use a single value.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.cc;l\u003d2365;drc\u003da04e2f2e67fd2dcaf1d577c9179511420fe16b01;bpv\u003d1;bpt\u003d1\n[2] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/heap.cc;l\u003d2381;drc\u003da04e2f2e67fd2dcaf1d577c9179511420fe16b01;bpv\u003d1;bpt\u003d1\n[3] https://screenshot.googleplex.com/AVYdXmLy8ZhpNxX",
+      "parentUuid": "650b89d4_2df264d0",
+      "range": {
+        "startLine": 883,
+        "startChar": 14,
+        "endLine": 883,
+        "endChar": 45
+      },
+      "revId": "982e29c59253ecf0bf0a111eb132a482768dc084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
