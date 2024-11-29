@@ -1670,6 +1670,9 @@ class V8_EXPORT_PRIVATE MacroAssembler : public MacroAssemblerBase {
 #endif
 
 #ifdef V8_ENABLE_LEAPTIERING
+  void LoadJSDispatchTableEntryAddress(Register destination,
+                                       Register dispatch_handle,
+                                       Register scratch);
   void LoadEntrypointFromJSDispatchTable(Register destination,
                                          Register dispatch_handle,
                                          Register scratch);
