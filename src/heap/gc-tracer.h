@@ -271,8 +271,6 @@ class V8_EXPORT_PRIVATE GCTracer {
     TimedHistogram* type_priority_timer_;
   };
 
-  static constexpr base::TimeDelta kThroughputTimeFrame =
-      base::TimeDelta::FromSeconds(5);
   static constexpr double kConservativeSpeedInBytesPerMillisecond = 128 * KB;
 
 #ifdef V8_RUNTIME_CALL_STATS
@@ -553,7 +551,7 @@ class V8_EXPORT_PRIVATE GCTracer {
   BytesAndDurationBuffer recorded_embedder_marking_;
 
   static constexpr base::TimeDelta kSmoothedAllocationSpeedDecayRate =
-      v8::base::TimeDelta::FromMilliseconds(100);
+      v8::base::TimeDelta::FromSeconds(1);
 
   SmoothedBytesAndDuration new_generation_allocations_{
       kSmoothedAllocationSpeedDecayRate};
