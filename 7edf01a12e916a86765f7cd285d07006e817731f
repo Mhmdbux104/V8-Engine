@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f8fc6ce_197e016d",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-29T18:14:18Z",
+      "side": 1,
+      "message": "Done. (This particular check can be cheap even without additional infrastructure.)",
+      "parentUuid": "9a2a8181_6165372f",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cc1b2e1f_0b43ae7f",
@@ -65,6 +83,30 @@
       "writtenOn": "2024-11-29T14:28:25Z",
       "side": 1,
       "message": "Aha, here it is! (see comment below)\nCan\u0027t we get the same from the canonical type, and do this inside of `WasmTableObject::New`?",
+      "range": {
+        "startLine": 1277,
+        "startChar": 0,
+        "endLine": 1280,
+        "endChar": 31
+      },
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e81e539_212132d9",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-29T18:14:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cc1b2e1f_0b43ae7f",
       "range": {
         "startLine": 1277,
         "startChar": 0,
@@ -98,6 +140,53 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6246037c_74be10de",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1398,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-29T18:14:18Z",
+      "side": 1,
+      "message": "Good point. It\u0027s not a trivial change, because so far this is the place where we first put the dispatch table into the trusted instance data, and the cost of changing that is some code duplication (because we then need to do it separately for imported and non-imported tables); but I agree that it would be safer, so I\u0027ve changed it.",
+      "parentUuid": "fae381a7_8f727202",
+      "range": {
+        "startLine": 1397,
+        "startChar": 0,
+        "endLine": 1398,
+        "endChar": 66
+      },
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c1312c9_dd6ec6f1",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2089,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-29T18:14:18Z",
+      "side": 1,
+      "message": "Turns out this was a misunderstanding, and it\u0027s already fine.",
+      "range": {
+        "startLine": 2089,
+        "startChar": 4,
+        "endLine": 2089,
+        "endChar": 51
+      },
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09ae2f73_1e646d4c",
@@ -115,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "49ce74e4_53bc1306",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-29T18:14:18Z",
+      "side": 1,
+      "message": "Done and done.\n\n(The name \"value\" was copied from the expansion of some ..._ACCESSORS macro, all of which use that parameter name when they generate `void Class::set_field(Typename value)`.)",
+      "parentUuid": "09ae2f73_1e646d4c",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aa313638_85b539f4",
@@ -128,6 +235,24 @@
       "writtenOn": "2024-11-29T14:28:25Z",
       "side": 1,
       "message": "Can we add verification on `WasmTableObject` that the `WasmDispatchTable`\u0027s length matches (if there is one)?",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3aa2ca5_239437ae",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-29T18:14:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa313638_85b539f4",
       "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +280,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "be94470e_9ae33c67",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-29T18:14:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60cd64f8_b920b424",
+      "range": {
+        "startLine": 537,
+        "startChar": 50,
+        "endLine": 538,
+        "endChar": 58
+      },
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fd517d4a_084a31ea",
@@ -168,6 +317,24 @@
       "writtenOn": "2024-11-29T14:28:25Z",
       "side": 1,
       "message": "Does verification of `ProtectedWeakFixedArray` enforce this (either Smi or weak/clared)? Now would be the time to introduce this invariant! Or is there a reason to allow strong references?\n\nWe could also have a more specific verification on the `WasmDispatchTable` to check the shape of the uses list.",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "182018b4_73e6c598",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2160,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-29T18:14:18Z",
+      "side": 1,
+      "message": "Done and done.",
+      "parentUuid": "fd517d4a_084a31ea",
       "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -189,6 +356,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d020d2d_88e99d00",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2175,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-29T18:14:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34226c93_dd9d37af",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf3af8e2_baf6f55d",
@@ -202,6 +387,24 @@
       "writtenOn": "2024-11-29T14:28:25Z",
       "side": 1,
       "message": "Can we have a `DCHECK(uses-\u003eget(i).IsWeakOrCleared());` before this line?",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "311cef92_753690c4",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-29T18:14:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf3af8e2_baf6f55d",
       "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -223,6 +426,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cfb627e_b8ac7f7e",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2310,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-29T18:14:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c0ff31f5_1a2955be",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dddcdf69_e2103c51",
@@ -240,6 +461,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "111fde53_a0c70cb2",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-29T18:14:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dddcdf69_e2103c51",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d2a9e8da_815a72c5",
@@ -253,6 +492,30 @@
       "writtenOn": "2024-11-29T14:28:25Z",
       "side": 1,
       "message": "nit: `TAGGED_SIZE_8_BYTES` is actually a boolean value, so you can write this without `#if`. Or you use `kPaddingSize \u003d kTaggedSize - kUint32Size`.",
+      "range": {
+        "startLine": 754,
+        "startChar": 0,
+        "endLine": 758,
+        "endChar": 6
+      },
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c889938_3d23b428",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-29T18:14:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d2a9e8da_815a72c5",
       "range": {
         "startLine": 754,
         "startChar": 0,
@@ -286,6 +549,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c4c659c_ce26eaef",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-29T18:14:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cea4c13a_30e6d21d",
+      "range": {
+        "startLine": 1071,
+        "startChar": 0,
+        "endLine": 1077,
+        "endChar": 0
+      },
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "45b495c8_7b22241f",
@@ -303,6 +590,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "18b9b82f_11ccc73c",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-29T18:14:18Z",
+      "side": 1,
+      "message": "Done.\n\n(Note that this field isn\u0027t new, just slightly reshuffled. I can actually tweak that a bit.)",
+      "parentUuid": "45b495c8_7b22241f",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7f0df46_adfbcda8",
@@ -316,6 +621,24 @@
       "writtenOn": "2024-11-29T14:28:25Z",
       "side": 1,
       "message": "\"undefined\" is a bit confusing in this context. In C++ code we call this \"empty\" or \"cleared\", see `HeapObject::IsTrustedPointerFieldEmpty` and `HeapObject::ClearTrustedPointerField`.",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca836e03_8969140c",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-11-29T18:14:18Z",
+      "side": 1,
+      "message": "Done. Also updated lines 226 and 249 to keep the phrasing in sync.",
+      "parentUuid": "e7f0df46_adfbcda8",
       "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
