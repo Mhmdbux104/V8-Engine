@@ -391,6 +391,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b66a5432_a8713c3f",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-29T11:31:33Z",
+      "side": 1,
+      "message": "The bound is the current number of pages in the semi space (i.e. target capacity + pages quarantined in the last cycle). The number of quarantined pages is technically unbound. In practice I don\u0027t expect the number of quarantined pages to be large. For handling edge cases, we could set a limit such that we force a full GC if we accumulated too many quarantined pages.",
+      "parentUuid": "c3fe66b3_009380e1",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 137,
+        "endChar": 15
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "746685a2_b9152ee6",
         "filename": "src/heap/new-spaces.cc",
         "patchSetId": 19
@@ -591,6 +615,30 @@
       "side": 1,
       "message": "I think we should fix that part still in this CL if somehow possible. It\u0027s quite confusing and the core of what\u0027s going on here.",
       "parentUuid": "7c90febf_1c15aa4b",
+      "range": {
+        "startLine": 475,
+        "startChar": 12,
+        "endLine": 475,
+        "endChar": 34
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df301927_f9b5e1d1",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-29T11:31:33Z",
+      "side": 1,
+      "message": "Done. Inlined most of crrev.com/c/6055124 into this CL.",
+      "parentUuid": "51990c7f_b19e0bfd",
       "range": {
         "startLine": 475,
         "startChar": 12,
@@ -803,6 +851,30 @@
       "side": 1,
       "message": "How about fixing the casts in this CL (I commented one issue on the other CL) and avoid that dance here?",
       "parentUuid": "09b2f1f3_b629a7e2",
+      "range": {
+        "startLine": 1212,
+        "startChar": 10,
+        "endLine": 1212,
+        "endChar": 22
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48fea9be_8234fa43",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 1212,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-11-29T11:31:33Z",
+      "side": 1,
+      "message": "Done. Inlined most of crrev.com/c/6055124 into this CL.",
+      "parentUuid": "3c657e7d_3c9f5f41",
       "range": {
         "startLine": 1212,
         "startChar": 10,
