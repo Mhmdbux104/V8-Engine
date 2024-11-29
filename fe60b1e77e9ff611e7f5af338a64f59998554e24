@@ -16,6 +16,24 @@
       "message": "The part that increases debug_code coverage with some potentially small performance cost, lg.\n\nI\u0027m worried though that this at the same time also reduces coverage. I\u0027m looking at this path:\n- v8_enable_slow_dchecks is off by default, but turned on on all V8 debug bots (https://source.chromium.org/chromium/chromium/src/+/main:v8/infra/mb/mb_config.pyl;l\u003d875) and a couple of other hand-picked stand-alone V8 bots.\n- The flag enable_slow_asserts is enabled by v8_enable_slow_dchecks\n- In a normal Chromium debug build, V8 has is_debug and sets all debugging features, including V8_ENABLE_DEBUG_CODE\n- In Chromium debug builds enable_slow_asserts is off\n- Previously the things guarded by v8_flags.debug_code when executed through a Chromium debug build would be enabled.\n- Now I think, they are disabled in that scenario, because they are behind slow_debug_code, which would be off in these builds now.\n\nWDYT?",
       "revId": "fe60b1e77e9ff611e7f5af338a64f59998554e24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a341bb18_27fe4a02",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 2247,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-29T10:26:47Z",
+      "side": 1,
+      "message": "yeah, I see. Very good point. I tried to rewrite the build config now, such that we get strictly more checks. All configs which had v8_enable_debug_code in the past now define `V8_ENABLE_SLOW_DEBUG_CODE_BY_DEFAULT`.",
+      "parentUuid": "9dc601d6_8251df8d",
+      "revId": "fe60b1e77e9ff611e7f5af338a64f59998554e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
