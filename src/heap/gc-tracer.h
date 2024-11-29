@@ -451,6 +451,7 @@ class V8_EXPORT_PRIVATE GCTracer {
 
  private:
   using BytesAndDurationBuffer = ::heap::base::BytesAndDurationBuffer;
+  using BytesAndDuration = ::heap::base::BytesAndDuration;
   using SmoothedBytesAndDuration = ::heap::base::SmoothedBytesAndDuration;
 
   struct BackgroundCounter {
