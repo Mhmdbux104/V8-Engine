@@ -996,16 +996,18 @@ HeapEntry* V8HeapExplorer::AddEntry(Tagged<HeapObject> object) {
                         "system / Managed<wasm::NativeModule>", size);
       }
 #endif  // V8_ENABLE_WEBASSEMBLY
-#define MANAGED_TAG(name, ...)                                \
-  if (tag == name) {                                          \
-    static constexpr const char kTagName[] = #name;           \
-    if constexpr (!ManagedName<kTagName>::ignore_me) {        \
-      return AddEntry(object, HeapEntry::kHidden,             \
-                      ManagedName<kTagName>::str_arr.data()); \
-    }                                                         \
-  }
-      PER_ISOLATE_EXTERNAL_POINTER_TAGS(MANAGED_TAG)
-#undef MANAGED_TAG
+      /* TODO
+  #define MANAGED_TAG(name, ...)                                \
+    if (tag == name) {                                          \
+      static constexpr const char kTagName[] = #name;           \
+      if constexpr (!ManagedName<kTagName>::ignore_me) {        \
+        return AddEntry(object, HeapEntry::kHidden,             \
+                        ManagedName<kTagName>::str_arr.data()); \
+      }                                                         \
+    }
+        PER_ISOLATE_EXTERNAL_POINTER_TAGS(MANAGED_TAG)
+  #undef MANAGED_TAG
+      */
     }
   }
 
