@@ -18,6 +18,41 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab723ec_c39bdcd7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-29T13:12:39Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "6ec1415475ab78a3bda2feb924993e158f2c0b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2c9a11d_92dec45a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-29T13:12:39Z",
+      "side": 1,
+      "message": "No, this is such a small part of the benchmark that it won\u0027t show up. The pinpoint I ran on a previous patch set said this is neutral.",
+      "parentUuid": "98e4c533_ce902953",
+      "revId": "6ec1415475ab78a3bda2feb924993e158f2c0b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02c219ea_65b48a39",
@@ -69,6 +104,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "671dfd05_e3419bd3",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1535,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-29T13:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02c219ea_65b48a39",
+      "range": {
+        "startLine": 1533,
+        "startChar": 26,
+        "endLine": 1535,
+        "endChar": 18
+      },
+      "revId": "6ec1415475ab78a3bda2feb924993e158f2c0b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88bc424b_01cf82fc",
@@ -82,6 +141,30 @@
       "writtenOn": "2024-11-29T12:59:03Z",
       "side": 1,
       "message": "also acceptable would be `!double_elements_.empty()`, but your choice on which is more readable.",
+      "range": {
+        "startLine": 1544,
+        "startChar": 10,
+        "endLine": 1544,
+        "endChar": 20
+      },
+      "revId": "6ec1415475ab78a3bda2feb924993e158f2c0b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a3d41d1_061f8a38",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1544,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-29T13:12:39Z",
+      "side": 1,
+      "message": "Acknowledged, keeping this because I think it\u0027s cleaner \u0026 shorter",
+      "parentUuid": "88bc424b_01cf82fc",
       "range": {
         "startLine": 1544,
         "startChar": 10,
@@ -115,6 +198,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "45be74fd_c54f36cf",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1551,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-29T13:12:39Z",
+      "side": 1,
+      "message": "No, because Check calls SkipWhitespace. We need it here only because we\u0027re going to peek() and that doesn\u0027t.",
+      "parentUuid": "fecacdb5_03345928",
+      "range": {
+        "startLine": 1551,
+        "startChar": 6,
+        "endLine": 1551,
+        "endChar": 20
+      },
+      "revId": "6ec1415475ab78a3bda2feb924993e158f2c0b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c773a6b3_c8c6bde8",
@@ -128,6 +235,30 @@
       "writtenOn": "2024-11-29T12:59:03Z",
       "side": 1,
       "message": "I think this could even be NewHeapNumber",
+      "range": {
+        "startLine": 1968,
+        "startChar": 22,
+        "endLine": 1968,
+        "endChar": 31
+      },
+      "revId": "6ec1415475ab78a3bda2feb924993e158f2c0b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c4d1402_6389c433",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1968,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-29T13:12:39Z",
+      "side": 1,
+      "message": "Done; in the other call site too",
+      "parentUuid": "c773a6b3_c8c6bde8",
       "range": {
         "startLine": 1968,
         "startChar": 22,
@@ -175,6 +306,30 @@
           ]
         }
       ],
+      "revId": "6ec1415475ab78a3bda2feb924993e158f2c0b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10162baa_8effff16",
+        "filename": "src/json/json-parser.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-11-29T13:12:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58b9aa31_34fc1753",
+      "range": {
+        "startLine": 325,
+        "startChar": 45,
+        "endLine": 325,
+        "endChar": 48
+      },
       "revId": "6ec1415475ab78a3bda2feb924993e158f2c0b31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
