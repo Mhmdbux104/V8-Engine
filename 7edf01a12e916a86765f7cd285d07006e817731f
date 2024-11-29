@@ -1,0 +1,323 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1db58f38_66f5ea89",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-29T14:28:25Z",
+      "side": 1,
+      "message": "Nice, LGTM generally but I\u0027d like to take another look after the comments were addressed.",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df431819_4e1bac20",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2799,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-29T14:28:25Z",
+      "side": 1,
+      "message": "Nice, thanks for remembering to add this!",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a2a8181_6165372f",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-29T14:28:25Z",
+      "side": 1,
+      "message": "We should `DCHECK` that `sig_index` and `sig` actually belong together. And I still have the TODO on my list to store the index next to the canonical sig, so we can make this check really cheap.",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cc1b2e1f_0b43ae7f",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-29T14:28:25Z",
+      "side": 1,
+      "message": "Aha, here it is! (see comment below)\nCan\u0027t we get the same from the canonical type, and do this inside of `WasmTableObject::New`?",
+      "range": {
+        "startLine": 1277,
+        "startChar": 0,
+        "endLine": 1280,
+        "endChar": 31
+      },
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fae381a7_8f727202",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1398,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-29T14:28:25Z",
+      "side": 1,
+      "message": "Can\u0027t we get the dispatch table from the `WasmTrustedInstanceData` directly instead of going via the untrusted heap again?\nOtherwise I am not sure what would happen if we add a manipulated use here, and then update that when growing the dispatch table. We don\u0027t always do bounds checks on dispatch tables, so this could lead to vulnerabilities.",
+      "range": {
+        "startLine": 1397,
+        "startChar": 0,
+        "endLine": 1398,
+        "endChar": 66
+      },
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09ae2f73_1e646d4c",
+        "filename": "src/wasm/wasm-objects-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-29T14:28:25Z",
+      "side": 1,
+      "message": "DCHECK that `value` (should this better be called `type`?) is a func ref type?",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa313638_85b539f4",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 250,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-29T14:28:25Z",
+      "side": 1,
+      "message": "Can we add verification on `WasmTableObject` that the `WasmDispatchTable`\u0027s length matches (if there is one)?",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "60cd64f8_b920b424",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-29T14:28:25Z",
+      "side": 1,
+      "message": "Not sure if this comment is worth keeping. Doesn\u0027t really make a difference any more.",
+      "range": {
+        "startLine": 537,
+        "startChar": 50,
+        "endLine": 538,
+        "endChar": 58
+      },
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd517d4a_084a31ea",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2160,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-29T14:28:25Z",
+      "side": 1,
+      "message": "Does verification of `ProtectedWeakFixedArray` enforce this (either Smi or weak/clared)? Now would be the time to introduce this invariant! Or is there a reason to allow strong references?\n\nWe could also have a more specific verification on the `WasmDispatchTable` to check the shape of the uses list.",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34226c93_dd9d37af",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2175,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-29T14:28:25Z",
+      "side": 1,
+      "message": "Can we check the type at `src_index` and `src_index+1`, to avoid copying unaligned entries?",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf3af8e2_baf6f55d",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2214,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-29T14:28:25Z",
+      "side": 1,
+      "message": "Can we have a `DCHECK(uses-\u003eget(i).IsWeakOrCleared());` before this line?",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0ff31f5_1a2955be",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2310,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-29T14:28:25Z",
+      "side": 1,
+      "message": "Can we add a consistency DCHECK that the old table there matches `old_table`?",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dddcdf69_e2103c51",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 232,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-29T14:28:25Z",
+      "side": 1,
+      "message": "Can\u0027t we derive `is_function_table` from `canonical_type` (check if it\u0027s a funcref)?\nIf not, is there an implication that we could check in the implementation of the method?",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2a9e8da_815a72c5",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 758,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-29T14:28:25Z",
+      "side": 1,
+      "message": "nit: `TAGGED_SIZE_8_BYTES` is actually a boolean value, so you can write this without `#if`. Or you use `kPaddingSize \u003d kTaggedSize - kUint32Size`.",
+      "range": {
+        "startLine": 754,
+        "startChar": 0,
+        "endLine": 758,
+        "endChar": 6
+      },
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cea4c13a_30e6d21d",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1077,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-29T14:28:25Z",
+      "side": 1,
+      "message": "These could actually be unhandlified, and then they would just be (non-static) member functions.",
+      "range": {
+        "startLine": 1071,
+        "startChar": 0,
+        "endLine": 1077,
+        "endChar": 0
+      },
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45b495c8_7b22241f",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-29T14:28:25Z",
+      "side": 1,
+      "message": "Can you add a comment what this `Smi` encodes?",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7f0df46_adfbcda8",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 223,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-11-29T14:28:25Z",
+      "side": 1,
+      "message": "\"undefined\" is a bit confusing in this context. In C++ code we call this \"empty\" or \"cleared\", see `HeapObject::IsTrustedPointerFieldEmpty` and `HeapObject::ClearTrustedPointerField`.",
+      "revId": "7edf01a12e916a86765f7cd285d07006e817731f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
