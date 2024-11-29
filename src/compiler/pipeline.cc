@@ -3842,7 +3842,7 @@ bool Pipeline::GenerateWasmCodeFromTurboshaftGraph(
     }
 #endif
     if (v8_flags.experimental_wasm_revectorize && cpu_feature_support &&
-        detected->has_simd() && !env->enabled_features.has_memory64()) {
+        detected->has_simd() && !detected->has_memory64()) {
       if (v8_flags.trace_wasm_revectorize) {
         std::cout << "Begin revec function "
                   << data.info()->GetDebugName().get() << std::endl;
