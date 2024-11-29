@@ -16,6 +16,24 @@
       "message": "Note that there are no users of this method and the one below. We could remove them as well.",
       "revId": "f62550078ce228102845a48135d8e1c51de57a37",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0c83df3_f00e9090",
+        "filename": "src/objects/js-objects.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 285,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-11-29T16:15:40Z",
+      "side": 1,
+      "message": "I\u0027d suggest to keep it.",
+      "parentUuid": "592034fd_9b6c6472",
+      "revId": "f62550078ce228102845a48135d8e1c51de57a37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
