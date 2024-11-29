@@ -477,7 +477,9 @@ Reduction MemoryLowering::ReduceLoadExternalPointerField(Node* node) {
                         Internals::kExternalPointerTableBasePointerOffset);
   Node* pointer =
       __ Load(MachineType::Pointer(), table, __ ChangeUint32ToUint64(offset));
-  pointer = __ WordAnd(pointer, __ IntPtrConstant(~tag));
+  // TODO
+  pointer =
+      __ Word64Shr(pointer, __ IntPtrConstant(kExternalPointerPayloadShift));
   return Replace(pointer);
 #else
   NodeProperties::ChangeOp(node, machine()->Load(access.machine_type));

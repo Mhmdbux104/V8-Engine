@@ -440,7 +440,9 @@ class MemoryOptimizationReducer : public Next {
         __ Word32ShiftRightLogical(handle, kExternalPointerIndexShift);
     V<Word64> pointer = __ LoadOffHeap(table, __ ChangeUint32ToUint64(index), 0,
                                        MemoryRepresentation::Uint64());
-    pointer = __ Word64BitwiseAnd(pointer, __ Word64Constant(~tag));
+    // TODO
+    // pointer = __ Word64BitwiseAnd(pointer, __ Word64Constant(~tag));
+    pointer = __ Word64ShiftRightLogical(pointer, kExternalPointerPayloadShift);
     return pointer;
 #else   // V8_ENABLE_SANDBOX
     UNREACHABLE();
