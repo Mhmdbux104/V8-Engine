@@ -16,6 +16,23 @@
       "message": "if this catches issues then lgtm",
       "revId": "61978cf5027f539074e8c550dc1b5e6ed053c4ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f06e2ba_38c0723c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-11-29T11:49:25Z",
+      "side": 1,
+      "message": "After an offline discussion with machenback@, we concluded that it would be better to turn the `DCHECK` for on-stack allocation to a `SLOW_DCHECK`. This is enabled in most of our debug bots, and will give us decent coverage, without being exposed to debug canary users.",
+      "revId": "61978cf5027f539074e8c550dc1b5e6ed053c4ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
