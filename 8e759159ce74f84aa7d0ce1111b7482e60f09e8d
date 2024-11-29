@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14c87429_27656155",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1600,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-11-29T14:57:12Z",
+      "side": 1,
+      "message": "ah, I think changing this other callsite is not actually right, because double_elements_ can still contain valid Smi values.",
+      "range": {
+        "startLine": 1600,
+        "startChar": 43,
+        "endLine": 1600,
+        "endChar": 56
+      },
+      "revId": "8e759159ce74f84aa7d0ce1111b7482e60f09e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
