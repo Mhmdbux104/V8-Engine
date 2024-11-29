@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "650b89d4_2df264d0",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 883,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-11-29T08:16:15Z",
+      "side": 0,
+      "message": "The problem with this CL may be that it records the speed after marking during `CompactAndSweep()`. We do compute the new limits based on GC speed after marking though so we are actually not incorporating the current GC\u0027s speed here which is not really what this was supposed to do.\n\nAt the same time I can see your point with the costs being more than just marking. fwiw, compaction only happens on memory reducing GCs, so I wonder if any of the effects on e.g. S3/JS2 are not just noise.\n\nI don\u0027t think we should break with our current scheme though at this point unless there\u0027s we also change limit computation which has lots of other implications.",
+      "range": {
+        "startLine": 883,
+        "startChar": 14,
+        "endLine": 883,
+        "endChar": 45
+      },
+      "revId": "982e29c59253ecf0bf0a111eb132a482768dc084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
