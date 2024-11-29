@@ -129,9 +129,9 @@ vars = {
 
 deps = {
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + '77bbb5dc9c9429574737aad66ca79245999c577c',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '437d9d924a980b2731e2cf8c8651a9879aefdb08',
   'buildtools':
-    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '38a60f763531d8efe7345d67513d41f52395af1c',
+    Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + '9a87238031745c726cd12a673dcc0cda2d57186e',
   'buildtools/linux64': {
     'packages': [
       {
@@ -235,11 +235,11 @@ deps = {
     'condition': "checkout_centipede_deps",
   },
   'third_party/boringssl/src': {
-    'url': Var('boringssl_url') + '/boringssl.git' + '@' +  '705a80f6955bf1fa63572dbc4e0729e698c1d9db',
+    'url': Var('boringssl_url') + '/boringssl.git' + '@' +  '059585c8dadc7c8170c788f8c89843ee1c5b8f11',
     'condition': "checkout_centipede_deps",
   },
   'third_party/catapult': {
-    'url': Var('chromium_url') + '/catapult.git' + '@' + '497f6b74297887ba9051a40cfa2c6ddbbf0b4e68',
+    'url': Var('chromium_url') + '/catapult.git' + '@' + '6a0960fe97abb929b6768af4137a006e785fd663',
     'condition': 'checkout_android',
   },
   'third_party/clang-format/script':
@@ -253,7 +253,7 @@ deps = {
     'condition': 'checkout_android',
   },
   'third_party/depot_tools':
-    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + '584e8366be0f67311eb5219180a0f400fdbea486',
+    Var('chromium_url') + '/chromium/tools/depot_tools.git' + '@' + 'db017d1ffe7dee96e9d93681d09d6266388efbec',
   'third_party/fp16/src':
     Var('chromium_url') + '/external/github.com/Maratyszcza/FP16.git' + '@' + '0a92994d729ff76a58f692d3028ca1b64b145d91',
   'third_party/fast_float/src':
@@ -305,13 +305,13 @@ deps = {
   'third_party/jsoncpp/source':
     Var('chromium_url') + '/external/github.com/open-source-parsers/jsoncpp.git'+ '@' + '42e892d96e47b1f6e29844cc705e148ec4856448',
   'third_party/libc++/src':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + '291ce60cce00bdf5ada85b61199408d1e2660a76',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxx.git' + '@' + 'cc33f56af94cdb50d32b14f05f8c0b348f024db9',
   'third_party/libc++abi/src':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/libcxxabi.git' + '@' + '6c4fa00e4becc30085cbc8b44c2764ef307daae2',
   'third_party/libunwind/src':
     Var('chromium_url') + '/external/github.com/llvm/llvm-project/libunwind.git' + '@' + '5b01ea4a6f3b666b7d190e7cb7c31db2ed4d94ce',
   'third_party/llvm-libc/src':
-    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libc.git' + '@' + '9aff6762a39856dd2d32f4208627d9668627df43',
+    Var('chromium_url') + '/external/github.com/llvm/llvm-project/libc.git' + '@' + 'e6303c7ffeb8d2ab43da6a18c53b6f980aa1e138',
   'third_party/llvm-build/Release+Asserts': {
     'dep_type': 'gcs',
     'bucket': 'chromium-browser-clang',
@@ -495,7 +495,7 @@ deps = {
   'third_party/zlib':
     Var('chromium_url') + '/chromium/src/third_party/zlib.git'+ '@' + '82a5fecf8aae8f288267cfdb2d29c9ebf7b37e59',
   'tools/clang':
-    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '32d4fd3dd18b118e153f09584cbac07018db0b11',
+    Var('chromium_url') + '/chromium/src/tools/clang.git' + '@' + '5997685561c4faecd3ff4302cb4d10ab28e58afd',
   'tools/luci-go': {
       'packages': [
         {
@@ -513,7 +513,7 @@ deps = {
   'tools/protoc_wrapper':
     Var('chromium_url') + '/chromium/src/tools/protoc_wrapper.git' + '@' + 'dbcbea90c20ae1ece442d8ef64e61c7b10e2b013',
   'third_party/abseil-cpp': {
-    'url': Var('chromium_url') + '/chromium/src/third_party/abseil-cpp.git' + '@' + 'be9e355580d0ebf2a0399fc9ec93f23f267296b2',
+    'url': Var('chromium_url') + '/chromium/src/third_party/abseil-cpp.git' + '@' + '176787dffcd4a0112121289a6fb7bf07ced4f13c',
     'condition': 'not build_with_chromium',
   },
   'third_party/zoslib': {
