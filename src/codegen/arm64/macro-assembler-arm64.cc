@@ -2545,7 +2545,7 @@ void MacroAssembler::CallJSFunction(Register function_object,
                                                      dispatch_handle, scratch);
   // Force a safe crash if the parameter count doesn't match.
   Cmp(parameter_count, Immediate(argument_count));
-  SbxCheck(le, AbortReason::kJSSignatureMismatch);
+  csel(code, code, xzr, le);
   Call(code);
 #elif V8_ENABLE_SANDBOX
   // When the sandbox is enabled, we can directly fetch the entrypoint pointer
