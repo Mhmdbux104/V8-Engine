@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cbafa43_998543be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-29T13:03:13Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "2777f6891be7dda961d10028e622032753fa595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da5f7de_e914be9d",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-11-29T13:03:13Z",
+      "side": 1,
+      "message": "note: disable before landing.",
+      "revId": "2777f6891be7dda961d10028e622032753fa595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
