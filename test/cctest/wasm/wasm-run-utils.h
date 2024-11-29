@@ -534,6 +534,13 @@ class WasmRunner : public WasmRunnerBase {
       return BigInt::FromUint64(builder_.isolate(), t);
     }
     if constexpr (std::is_same_v<T, float>) {
+      // There is not a statement making a guatantee about sign safety for
+      // NaN upon type casting. Particularly for RISC-V both GCC & Clang use
+      // single FCVT.S.D/FCVT.D.S to cast between float and double and both the
+      // instructions produce Canonical NaN with no respect to source sign bit
+      if (std::isnan(t) && (base::bit_cast<uint32_t>(t) & 0x8000'0000)) {
+        return factory->NewNumber(-std::numeric_limits<double>::quiet_NaN());
+      }
       return factory->NewNumber(t);
     }
     if constexpr (std::is_same_v<T, double>) {
@@ -569,6 +576,15 @@ class WasmRunner : public WasmRunnerBase {
                   std::is_unsigned_v<ReturnType>) {
       using signed_t = std::make_signed_t<ReturnType>;
       return static_cast<ReturnType>(static_cast<signed_t>(value));
+    }
+    // There is not a statement making a guatantee about sign safety for
+    // NaN upon type casting. Particularly for RISC-V both GCC & Clang use
+    // single FCVT.S.D/FCVT.D.S to cast between float and double and both the
+    // instructions produce Canonical NaN with no respect to source sign bit
+    if (std::is_same_v<ReturnType, float> &&
+        std::isnan(value) &&
+        (base::bit_cast<uint64_t>(value) & 0x8000'0000'0000'0000)) {
+        return -std::numeric_limits<float>::quiet_NaN();
     }
     return static_cast<ReturnType>(value);
   }
