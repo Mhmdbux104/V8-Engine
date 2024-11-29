@@ -514,12 +514,13 @@ void MacroAssembler::StoreSandboxedPointerField(Operand dst_field_operand,
 }
 
 void MacroAssembler::LoadExternalPointerField(
-    Register destination, Operand field_operand, ExternalPointerTag tag,
-    Register scratch, IsolateRootLocation isolateRootLocation) {
+    Register destination, Operand field_operand,
+    ExternalPointerTagRange tag_range, Register scratch,
+    IsolateRootLocation isolateRootLocation) {
   DCHECK(!AreAliased(destination, scratch));
 #ifdef V8_ENABLE_SANDBOX
-  DCHECK_NE(tag, kExternalPointerNullTag);
-  DCHECK(!IsSharedExternalPointerType(tag));
+  DCHECK(!tag_range.IsEmpty());
+  DCHECK(!IsSharedExternalPointerType(tag_range));
   DCHECK(!field_operand.AddressUsesRegister(scratch));
   if (isolateRootLocation == IsolateRootLocation::kInRootRegister) {
     DCHECK(root_array_available_);
@@ -539,8 +540,8 @@ void MacroAssembler::LoadExternalPointerField(
   shrq(destination, Immediate(kExternalPointerIndexShift));
   static_assert(kExternalPointerTableEntrySize == 8);
   movq(destination, Operand(scratch, destination, times_8, 0));
-  movq(scratch, Immediate64(~tag));
-  andq(destination, scratch);
+  // TODO(saelo): check tag
+  shrq(destination, Immediate(kExternalPointerPayloadShift));
 #else
   movq(destination, field_operand);
 #endif  // V8_ENABLE_SANDBOX

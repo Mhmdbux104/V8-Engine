@@ -320,6 +320,10 @@ constexpr size_t kExternalPointerTableReservationSize = 512 * MB;
 constexpr uint32_t kExternalPointerIndexShift = 6;
 #endif  // V8_TARGET_OS_ANDROID
 
+constexpr uint64_t kExternalPointerMarkBit = 1ULL;
+constexpr uint64_t kExternalPointerTagShift = 1;
+constexpr uint64_t kExternalPointerPayloadShift = 16;
+
 // The maximum number of entries in an external pointer table.
 constexpr int kExternalPointerTableEntrySize = 8;
 constexpr int kExternalPointerTableEntrySizeLog2 = 3;
@@ -474,167 +478,220 @@ constexpr size_t kMaxCppHeapPointers = 0;
 // for this purpose, instead of using the ExternalPointer accessors one needs to
 // use ExternalPointerHandles directly and use them to access the pointers in an
 // ExternalPointerTable.
-constexpr uint64_t kExternalPointerMarkBit = 1ULL << 62;
-constexpr uint64_t kExternalPointerTagMask = 0x40ff000000000000;
-constexpr uint64_t kExternalPointerTagMaskWithoutMarkBit = 0xff000000000000;
-constexpr uint64_t kExternalPointerTagShift = 48;
+//
+// TODO(saelo): merge comments and move into v8-sandbox.h?
+// ExternalPointers use a range-based type checking scheme, where on access
+// to a pointer, the actual type of the pointer is checked to be within a
+// specified range of types. This allows supporting type hierarchies, where a
+// type check for a supertype must succeed for any subtype.
+//
+// The tag is currently in practice limited to 15 bits since it needs to fit
+// together with a marking bit into the unused parts of a pointer.
+enum ExternalPointerTag : uint16_t {
+  kFirstExternalPointerTag = 0,
+  kExternalPointerNullTag = 0,
 
-// All possible 8-bit type tags.
-// These are sorted so that tags can be grouped together and it can efficiently
-// be checked if a tag belongs to a given group. See for example the
-// IsSharedExternalPointerType routine.
-constexpr uint64_t kAllTagsForAndBasedTypeChecking[] = {
-    0b00001111, 0b00010111, 0b00011011, 0b00011101, 0b00011110, 0b00100111,
-    0b00101011, 0b00101101, 0b00101110, 0b00110011, 0b00110101, 0b00110110,
-    0b00111001, 0b00111010, 0b00111100, 0b01000111, 0b01001011, 0b01001101,
-    0b01001110, 0b01010011, 0b01010101, 0b01010110, 0b01011001, 0b01011010,
-    0b01011100, 0b01100011, 0b01100101, 0b01100110, 0b01101001, 0b01101010,
-    0b01101100, 0b01110001, 0b01110010, 0b01110100, 0b01111000, 0b10000111,
-    0b10001011, 0b10001101, 0b10001110, 0b10010011, 0b10010101, 0b10010110,
-    0b10011001, 0b10011010, 0b10011100, 0b10100011, 0b10100101, 0b10100110,
-    0b10101001, 0b10101010, 0b10101100, 0b10110001, 0b10110010, 0b10110100,
-    0b10111000, 0b11000011, 0b11000101, 0b11000110, 0b11001001, 0b11001010,
-    0b11001100, 0b11010001, 0b11010010, 0b11010100, 0b11011000, 0b11100001,
-    0b11100010, 0b11100100, 0b11101000, 0b11110000};
+  /**
+   * TODO
+   * The main requirement is that all (transitive) child classes of a given
+   * parent class have type ids in the same range, and that there are no
+   * unrelated types in that range. For example, given the following type
+   * hierarchy:
+   *
+   *          A     F
+   *         / \
+   *        B   E
+   *       / \
+   *      C   D
+   *
+   * a potential type id assignment that satistifes these requirements is
+   * {C: 0, D: 1, B: 2, A: 3, E: 4, F: 5}. With that, the type check for type A
+   * would check for the range [0, 4], while the check for B would check range
+   * [0, 2], and for F it would simply check [5, 5].
+   *
+   * In addition, there is an option for performance tweaks: if the size of the
+   * type range corresponding to a supertype is a power of two and starts at a
+   * power of two (e.g. [0x100, 0x13f]), then the compiler can often optimize
+   * the type check to use even fewer instructions (essentially replace a AND +
+   * SUB with a single AND).
+   */
 
-#define TAG(i)                                                        \
-  ((kAllTagsForAndBasedTypeChecking[i] << kExternalPointerTagShift) | \
-   kExternalPointerMarkBit)
+  // When adding new tags, please ensure that the code using these tags is
+  // "substitution-safe", i.e. still operate safely if external pointers of the
+  // same type are swapped by an attacker. See comment above for more details.
 
-// clang-format off
+  // Shared external pointers are owned by the shared Isolate and stored in the
+  // shared external pointer table associated with that Isolate, where they can
+  // be accessed from multiple threads at the same time. The objects referenced
+  // in this way must therefore always be thread-safe.
+  kFirstSharedTag,
+  kWaiterQueueNodeTag = kFirstSharedTag,
+  kExternalStringResourceTag,
+  kExternalStringResourceDataTag,
+  kLastSharedTag = kExternalStringResourceDataTag,
 
-// When adding new tags, please ensure that the code using these tags is
-// "substitution-safe", i.e. still operate safely if external pointers of the
-// same type are swapped by an attacker. See comment above for more details.
+  // External pointers using these tags are kept in a per-Isolate external
+  // pointer table and can only be accessed when this Isolate is active.
+  kNativeContextMicrotaskQueueTag,
+  kEmbedderDataSlotPayloadTag,
+  /* This tag essentially stands for a `void*` pointer in the V8 API, and */
+  /* it is the Embedder's responsibility to ensure type safety (against */
+  /* substitution) and lifetime validity of these objects. */
+  kExternalObjectValueTag,
+  kFirstMaybeReadOnlyTag,
+  kFunctionTemplateInfoCallbackTag = kFirstMaybeReadOnlyTag,
+  kAccessorInfoGetterTag,
+  kAccessorInfoSetterTag,
+  kLastMaybeReadOnlyTag = kAccessorInfoSetterTag,
+  kWasmInternalFunctionCallTargetTag,
+  kWasmTypeInfoNativeTypeTag,
+  kWasmExportedFunctionDataSignatureTag,
+  kWasmContinuationJmpbufTag,
+  kWasmStackMemoryTag,
+  kWasmIndirectFunctionTargetTag,
 
-// Shared external pointers are owned by the shared Isolate and stored in the
-// shared external pointer table associated with that Isolate, where they can
-// be accessed from multiple threads at the same time. The objects referenced
-// in this way must therefore always be thread-safe.
-#define SHARED_EXTERNAL_POINTER_TAGS(V)                 \
-  V(kFirstSharedTag,                            TAG(0)) \
-  V(kWaiterQueueNodeTag,                        TAG(0)) \
-  V(kExternalStringResourceTag,                 TAG(1)) \
-  V(kExternalStringResourceDataTag,             TAG(2)) \
-  V(kLastSharedTag,                             TAG(2))
-  // Leave some space in the tag range here for future shared tags.
+  /* Foreigns */
+  kFirstForeignTag,
+  kGenericForeignTag = kFirstForeignTag,
+  kApiNamedPropertyQueryCallbackTag,
+  kApiNamedPropertyGetterCallbackTag,
+  kApiNamedPropertySetterCallbackTag,
+  kApiNamedPropertyDescriptorCallbackTag,
+  kApiNamedPropertyDefinerCallbackTag,
+  kApiNamedPropertyDeleterCallbackTag,
+  kApiIndexedPropertyQueryCallbackTag,
+  kApiIndexedPropertyGetterCallbackTag,
+  kApiIndexedPropertySetterCallbackTag,
+  kApiIndexedPropertyDescriptorCallbackTag,
+  kApiIndexedPropertyDefinerCallbackTag,
+  kApiIndexedPropertyDeleterCallbackTag,
+  kApiIndexedPropertyEnumeratorCallbackTag,
+  kApiAccessCheckCallbackTag,
+  kApiAbortScriptExecutionCallbackTag,
+  kSyntheticModuleTag,
+  kMicrotaskCallbackTag,
+  kMicrotaskCallbackDataTag,
+  kCFunctionTag,
+  kCFunctionInfoTag,
+  kMessageListenerTag,
+  kWaiterQueueForeignTag,
 
-// External pointers using these tags are kept in a per-Isolate external
-// pointer table and can only be accessed when this Isolate is active.
-#define PER_ISOLATE_EXTERNAL_POINTER_TAGS(V)             \
-  V(kNativeContextMicrotaskQueueTag,            TAG(5)) \
-  V(kEmbedderDataSlotPayloadTag,                TAG(6)) \
-/* This tag essentially stands for a `void*` pointer in the V8 API, and */ \
-/* it is the Embedder's responsibility to ensure type safety (against */   \
-/* substitution) and lifetime validity of these objects. */                \
-  V(kExternalObjectValueTag,                    TAG(7)) \
-  V(kFunctionTemplateInfoCallbackTag,           TAG(8)) \
-  V(kAccessorInfoGetterTag,                     TAG(9)) \
-  V(kAccessorInfoSetterTag,                     TAG(10)) \
-  V(kWasmInternalFunctionCallTargetTag,         TAG(11)) \
-  V(kWasmTypeInfoNativeTypeTag,                 TAG(12)) \
-  V(kWasmExportedFunctionDataSignatureTag,      TAG(13)) \
-  V(kWasmContinuationJmpbufTag,                 TAG(14)) \
-  V(kWasmStackMemoryTag,                        TAG(15)) \
-  V(kWasmIndirectFunctionTargetTag,             TAG(16)) \
-  /* Foreigns */ \
-  V(kGenericForeignTag,                         TAG(20)) \
-  V(kApiNamedPropertyQueryCallbackTag,          TAG(21)) \
-  V(kApiNamedPropertyGetterCallbackTag,         TAG(22)) \
-  V(kApiNamedPropertySetterCallbackTag,         TAG(23)) \
-  V(kApiNamedPropertyDescriptorCallbackTag,     TAG(24)) \
-  V(kApiNamedPropertyDefinerCallbackTag,        TAG(25)) \
-  V(kApiNamedPropertyDeleterCallbackTag,        TAG(26)) \
-  V(kApiIndexedPropertyQueryCallbackTag,        TAG(27)) \
-  V(kApiIndexedPropertyGetterCallbackTag,       TAG(28)) \
-  V(kApiIndexedPropertySetterCallbackTag,       TAG(29)) \
-  V(kApiIndexedPropertyDescriptorCallbackTag,   TAG(30)) \
-  V(kApiIndexedPropertyDefinerCallbackTag,      TAG(31)) \
-  V(kApiIndexedPropertyDeleterCallbackTag,      TAG(32)) \
-  V(kApiIndexedPropertyEnumeratorCallbackTag,   TAG(33)) \
-  V(kApiAccessCheckCallbackTag,                 TAG(34)) \
-  V(kApiAbortScriptExecutionCallbackTag,        TAG(35)) \
-  V(kSyntheticModuleTag,                        TAG(36)) \
-  V(kMicrotaskCallbackTag,                      TAG(37)) \
-  V(kMicrotaskCallbackDataTag,                  TAG(38)) \
-  V(kCFunctionTag,                              TAG(39)) \
-  V(kCFunctionInfoTag,                          TAG(40)) \
-  V(kMessageListenerTag,                        TAG(41)) \
-  V(kWaiterQueueForeignTag,                     TAG(42)) \
-  /* Managed */ \
-  V(kFirstManagedResourceTag,                   TAG(50)) \
-  V(kGenericManagedTag,                         TAG(50)) \
-  V(kWasmWasmStreamingTag,                      TAG(51)) \
-  V(kWasmFuncDataTag,                           TAG(52)) \
-  V(kWasmManagedDataTag,                        TAG(53)) \
-  V(kWasmNativeModuleTag,                       TAG(54)) \
-  V(kIcuBreakIteratorTag,                       TAG(55)) \
-  V(kIcuUnicodeStringTag,                       TAG(56)) \
-  V(kIcuListFormatterTag,                       TAG(57)) \
-  V(kIcuLocaleTag,                              TAG(58)) \
-  V(kIcuSimpleDateFormatTag,                    TAG(59)) \
-  V(kIcuDateIntervalFormatTag,                  TAG(60)) \
-  V(kIcuRelativeDateTimeFormatterTag,           TAG(61)) \
-  V(kIcuLocalizedNumberFormatterTag,            TAG(62)) \
-  V(kIcuPluralRulesTag,                         TAG(63)) \
-  V(kIcuCollatorTag,                            TAG(64)) \
-  V(kDisplayNamesInternalTag,                   TAG(65)) \
-  /* External resources whose lifetime is tied to */     \
-  /* their entry in the external pointer table but */    \
-  /* which are not referenced via a Managed */           \
-  V(kArrayBufferExtensionTag,                   TAG(66)) \
-  V(kLastManagedResourceTag,                    TAG(66)) \
+  /* Managed */
+  kFirstManagedResourceTag,
+  kGenericManagedTag = kFirstManagedResourceTag,
+  kWasmWasmStreamingTag,
+  kWasmFuncDataTag,
+  kWasmManagedDataTag,
+  kWasmNativeModuleTag,
+  kIcuBreakIteratorTag,
+  kIcuUnicodeStringTag,
+  kIcuListFormatterTag,
+  kIcuLocaleTag,
+  kIcuSimpleDateFormatTag,
+  kIcuDateIntervalFormatTag,
+  kIcuRelativeDateTimeFormatterTag,
+  kIcuLocalizedNumberFormatterTag,
+  kIcuPluralRulesTag,
+  kIcuCollatorTag,
+  kDisplayNamesInternalTag,
+  kLastForeignTag = kDisplayNamesInternalTag,
+  /* External resources whose lifetime is tied to */
+  /* their entry in the external pointer table but */
+  /* which are not referenced via a Managed */
+  kArrayBufferExtensionTag,
+  kLastManagedResourceTag = kArrayBufferExtensionTag,
 
-// All external pointer tags.
-#define ALL_EXTERNAL_POINTER_TAGS(V) \
-  SHARED_EXTERNAL_POINTER_TAGS(V)    \
-  PER_ISOLATE_EXTERNAL_POINTER_TAGS(V)
-
-#define EXTERNAL_POINTER_TAG_ENUM(Name, Tag) Name = Tag,
-#define MAKE_TAG(HasMarkBit, TypeTag)                             \
-  ((static_cast<uint64_t>(TypeTag) << kExternalPointerTagShift) | \
-  (HasMarkBit ? kExternalPointerMarkBit : 0))
-enum ExternalPointerTag : uint64_t {
-  // Empty tag value. Mostly used as placeholder.
-  kExternalPointerNullTag =            MAKE_TAG(1, 0b00000000),
-  // External pointer tag that will match any external pointer. Use with care!
-  kAnyExternalPointerTag =             MAKE_TAG(1, 0b11111111),
-  // External pointer tag that will match any external pointer in a Foreign.
-  // Use with care! If desired, this could be made more fine-granular.
-  kAnyForeignTag =                     kAnyExternalPointerTag,
-  // The free entry tag has all type bits set so every type check with a
-  // different type fails. It also doesn't have the mark bit set as free
-  // entries are (by definition) not alive.
-  kExternalPointerFreeEntryTag =       MAKE_TAG(0, 0b11111111),
-  // Evacuation entries are used during external pointer table compaction.
-  kExternalPointerEvacuationEntryTag = MAKE_TAG(1, 0b11111110),
-  // Tag for zapped/invalidated entries. Those are considered to no longer be
-  // in use and so have the marking bit cleared.
-  kExternalPointerZappedEntryTag =     MAKE_TAG(0, 0b11111101),
-
-  ALL_EXTERNAL_POINTER_TAGS(EXTERNAL_POINTER_TAG_ENUM)
+  kExternalPointerZappedEntryTag = 0x7ffd,
+  kExternalPointerEvacuationEntryTag = 0x7ffe,
+  kExternalPointerFreeEntryTag = 0x7fff,
+  // The tags are limited to 15 bits, so the last tag is 0x7fff.
+  kLastExternalPointerTag = 0x7fff,
 };
 
-#undef MAKE_TAG
-#undef TAG
-#undef EXTERNAL_POINTER_TAG_ENUM
+// Convenience struct to represent tag ranges. This is used for type checks
+// against supertypes, which cover a range of types (their subtypes).
+//
+// TODO(saelo): avoid code duplication by maybe templatizing with the tag type
+// (the enum) and sharing the code with the CppHeapPointerTagRange etc.
+struct ExternalPointerTagRange {
+  constexpr ExternalPointerTagRange()
+      : first(kExternalPointerNullTag), last(kExternalPointerNullTag) {}
 
-// clang-format on
+  constexpr ExternalPointerTagRange(ExternalPointerTag first,
+                                    ExternalPointerTag last)
+      : first(first), last(last) {}
+
+  constexpr ExternalPointerTagRange(ExternalPointerTag tag)
+      : first(tag), last(tag) {}  // NOLINT(runtime/explicit
+
+  const ExternalPointerTag first;
+  const ExternalPointerTag last;
+
+  // TODO(saelo): Maybe move this into EPT?
+  // Returns true if the check is successful and the tag of the given entry is
+  // within this range, false otherwise.
+  bool CheckTagOf(uint64_t entry) const {
+    // Note: the cast to uint32_t is important here. Otherwise, the uint16_t's
+    // would be promoted to int in the range check below, which would result in
+    // undefined behavior (signed integer undeflow) if the actual value is less
+    // than the lower bound. Then, the compiler would take advantage of the
+    // undefined behavior and turn the range check into a simple
+    // `actual_tag <= last_tag` comparison, which is incorrect.
+    uint32_t actual_tag = static_cast<uint16_t>(entry);
+    // The actual_tag is shifted to the left by one and contains the marking
+    // bit in the LSB. To ignore that during the type check, simply add one to
+    // the (shifted) range.
+    constexpr int kTagShift = kExternalPointerTagShift;
+    uint32_t first_tag = static_cast<uint32_t>(first) << kTagShift;
+    uint32_t last_tag = (static_cast<uint32_t>(last) << kTagShift) + 1;
+    return actual_tag >= first_tag && actual_tag <= last_tag;
+  }
+
+  constexpr bool IsEmpty() const { return first == 0 && last == 0; }
+
+  constexpr size_t Size() const {
+    if (IsEmpty()) {
+      return 0;
+    } else {
+      return last - first + 1;
+    }
+  }
+
+  constexpr bool Contains(ExternalPointerTag tag) const {
+    return tag >= first && tag <= last;
+  }
+
+  constexpr bool operator==(const ExternalPointerTagRange other) const {
+    return first == other.first && last == other.last;
+  }
+};
+
+constexpr ExternalPointerTagRange kAnyExternalPointerTagRange(
+    kFirstExternalPointerTag, kLastExternalPointerTag);
+constexpr ExternalPointerTagRange kAnyForeignTagRange(kFirstForeignTag,
+                                                      kLastForeignTag);
 
 // True if the external pointer must be accessed from the shared isolate's
 // external pointer table.
+// TODO(saelo): create a kAnySharedTagRange for this here
 V8_INLINE static constexpr bool IsSharedExternalPointerType(
     ExternalPointerTag tag) {
   return tag >= kFirstSharedTag && tag <= kLastSharedTag;
+}
+
+V8_INLINE static constexpr bool IsSharedExternalPointerType(
+    ExternalPointerTagRange tag_range) {
+  return tag_range.first >= kFirstSharedTag && tag_range.last <= kLastSharedTag;
 }
 
 // True if the external pointer may live in a read-only object, in which case
 // the table entry will be in the shared read-only segment of the external
 // pointer table.
 V8_INLINE static constexpr bool IsMaybeReadOnlyExternalPointerType(
-    ExternalPointerTag tag) {
-  return tag == kAccessorInfoGetterTag || tag == kAccessorInfoSetterTag ||
-         tag == kFunctionTemplateInfoCallbackTag;
+    ExternalPointerTagRange tag_range) {
+  // TODO(saelo): move into tag range class?
+  return tag_range.first >= kFirstMaybeReadOnlyTag &&
+         tag_range.last <= kLastMaybeReadOnlyTag;
 }
 
 // True if the external pointer references an external object whose lifetime is
@@ -642,26 +699,11 @@ V8_INLINE static constexpr bool IsMaybeReadOnlyExternalPointerType(
 // In this case, the entry in the ExternalPointerTable always points to an
 // object derived from ExternalPointerTable::ManagedResource.
 V8_INLINE static constexpr bool IsManagedExternalPointerType(
-    ExternalPointerTag tag) {
-  return tag >= kFirstManagedResourceTag && tag <= kLastManagedResourceTag;
+    ExternalPointerTagRange tag_range) {
+  return tag_range.first >= kFirstManagedResourceTag &&
+         tag_range.last <= kLastManagedResourceTag;
 }
 
-// Sanity checks.
-#define CHECK_SHARED_EXTERNAL_POINTER_TAGS(Tag, ...) \
-  static_assert(IsSharedExternalPointerType(Tag));
-#define CHECK_NON_SHARED_EXTERNAL_POINTER_TAGS(Tag, ...) \
-  static_assert(!IsSharedExternalPointerType(Tag));
-
-SHARED_EXTERNAL_POINTER_TAGS(CHECK_SHARED_EXTERNAL_POINTER_TAGS)
-PER_ISOLATE_EXTERNAL_POINTER_TAGS(CHECK_NON_SHARED_EXTERNAL_POINTER_TAGS)
-
-#undef CHECK_NON_SHARED_EXTERNAL_POINTER_TAGS
-#undef CHECK_SHARED_EXTERNAL_POINTER_TAGS
-
-#undef SHARED_EXTERNAL_POINTER_TAGS
-#undef EXTERNAL_POINTER_TAGS
-
-//
 // Indirect Pointers.
 //
 // When the sandbox is enabled, indirect pointers are used to reference
@@ -1253,15 +1295,15 @@ class Internals {
 #endif
   }
 
-  template <ExternalPointerTag tag>
+  template <ExternalPointerTagRange tag_range>
   V8_INLINE static Address ReadExternalPointerField(v8::Isolate* isolate,
                                                     Address heap_object_ptr,
                                                     int offset) {
 #ifdef V8_ENABLE_SANDBOX
-    static_assert(tag != kExternalPointerNullTag);
-    // See src/sandbox/external-pointer-table-inl.h. Logic duplicated here so
+    static_assert(!tag_range.IsEmpty());
+    // See src/sandbox/external-pointer-table.h. Logic duplicated here so
     // it can be inlined and doesn't require an additional call.
-    Address* table = IsSharedExternalPointerType(tag)
+    Address* table = IsSharedExternalPointerType(tag_range)
                          ? GetSharedExternalPointerTableBase(isolate)
                          : GetExternalPointerTableBase(isolate);
     internal::ExternalPointerHandle handle =
@@ -1270,7 +1312,12 @@ class Internals {
     std::atomic<Address>* ptr =
         reinterpret_cast<std::atomic<Address>*>(&table[index]);
     Address entry = std::atomic_load_explicit(ptr, std::memory_order_relaxed);
-    return entry & ~tag;
+    if (V8_LIKELY(tag_range.CheckTagOf(entry))) {
+      entry >>= kExternalPointerPayloadShift;
+    } else {
+      entry = 0;
+    }
+    return entry;
 #else
     return ReadRawField<Address>(heap_object_ptr, offset);
 #endif  // V8_ENABLE_SANDBOX
