@@ -16,6 +16,24 @@
       "message": "I\u0027m not sure this is correct because I don\u0027t think we have real float16 representation on all architectures. This should be Word16 (i.e. the \"raw bits\"), I think.",
       "revId": "f8f4fbb4221247fe375648125901cc8a1a6fa2d5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3caafbc2_27a25326",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-12-01T12:51:16Z",
+      "side": 1,
+      "message": "I changed to kWord16!",
+      "parentUuid": "aa293dc1_983820e7",
+      "revId": "f8f4fbb4221247fe375648125901cc8a1a6fa2d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
