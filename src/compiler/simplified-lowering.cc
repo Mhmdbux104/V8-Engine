@@ -99,7 +99,7 @@ MachineRepresentation MachineRepresentationFromArrayType(
     case kExternalBigUint64Array:
       return MachineRepresentation::kWord64;
     case kExternalFloat16Array:
-      UNIMPLEMENTED();
+      return MachineRepresentation::kWord16;
   }
   UNREACHABLE();
 }
@@ -3445,6 +3445,13 @@ class RepresentationSelector {
         }
         return;
       }
+      case IrOpcode::kNumberToFloat16RawBits: {
+        VisitUnop<T>(node, UseInfo::TruncatingFloat16RawBits(),
+                     MachineRepresentation::kWord16);
+
+        if (lower<T>()) lowering->DoNumberToFloat16RawBits(node);
+        return;
+      }
       case IrOpcode::kIntegral32OrMinusZeroToBigInt: {
         VisitUnop<T>(node, UseInfo::Word64(kIdentifyZeros),
                      MachineRepresentation::kWord64);
@@ -5622,6 +5629,17 @@ void SimplifiedLowering::DoIntegerToUint8Clamped(Node* node) {
           max));
   node->AppendInput(graph()->zone(), min);
   ChangeOp(node, common()->Select(MachineRepresentation::kFloat64));
+}
+
+void SimplifiedLowering::DoNumberToFloat16RawBits(Node* node) {
+  Node* const input = node->InputAt(0);
+  // Remove TruncateFloat64ToFloat32 Node. I don't know this is the right
+  // place... As-IS: Float64Add -> TruncateFloat64ToFloat32 ->
+  // NumberToFloat16RawBits -> TruncateFloat64ToFloat16RawBits To-Be: Float64Add
+  // -> TruncateFloat64ToFloat16RawBits
+
+  node->ReplaceInput(0, input->InputAt(0));
+  ChangeOp(node, machine()->TruncateFloat64ToFloat16RawBits().placeholder());
 }
 
 void SimplifiedLowering::DoNumberToUint8Clamped(Node* node) {

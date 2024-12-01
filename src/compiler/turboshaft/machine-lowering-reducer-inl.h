@@ -2442,6 +2442,30 @@ class MachineLoweringReducer : public Next {
     return {};
   }
 
+  OpIndex REDUCE(TruncateFloat64ToFloat16RawBits)(V<Float64> input) {
+    if (SupportedOperations::float64_to_float16_raw_bits()) {
+      OpIndex result = __ TruncateFloat64ToFloat16RawBits(input);
+      return result;
+    } else {
+      MachineSignature::Builder builder(__ graph_zone(), 1, 1);
+      builder.AddReturn(MachineType::Uint32());
+      builder.AddParam(MachineType::Float32());
+      auto desc =
+          Linkage::GetSimplifiedCDescriptor(__ graph_zone(), builder.Get());
+      auto ts_desc = TSCallDescriptor::Create(
+          desc, CanThrow::kNo, LazyDeoptOnThrow::kNo, __ graph_zone());
+
+      OpIndex ieee754_fp32_to_fp16_value =
+          __ ExternalConstant(ExternalReference::ieee754_fp32_to_fp16_value());
+
+      V<Word32> result = V<Word32>::Cast(
+          __ Call(ieee754_fp32_to_fp16_value,
+                  {__ TruncateFloat64ToFloat32(input)}, ts_desc));
+
+      return result;
+    }
+  }
+
   OpIndex REDUCE(TransitionAndStoreArrayElement)(
       V<JSArray> array, V<WordPtr> index, OpIndex value,
       TransitionAndStoreArrayElementOp::Kind kind, MaybeHandle<Map> fast_map,
