@@ -709,11 +709,11 @@ class MemoryRepresentation {
       case Uint16():
       case Int32():
       case Uint32():
+      case Float16():
         return RegisterRepresentation::Word32();
       case Int64():
       case Uint64():
         return RegisterRepresentation::Word64();
-      case Float16():
       case Float32():
         return RegisterRepresentation::Float32();
       case Float64():
