@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3764ccd3_8229fed7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-02T21:07:28Z",
+      "side": 1,
+      "message": "Yeah, I think fewer templates are better :) \nThanks, LGTM!",
+      "revId": "fc48421b2fae0ed374089e5665276a2302141b51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
