@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0dd670c1_befe8574",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-02T12:52:25Z",
+      "side": 1,
+      "message": "I fixed the annoying tests by leaning into deoptimizing previous closures.",
+      "parentUuid": "ffd3f921_253863d4",
+      "revId": "f05c9e857a357dbf721b31513f94bed22354f128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "170965b4_8458f7a1",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "caf27ee9_b5fbad49",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4778,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-02T12:52:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "170965b4_8458f7a1",
+      "revId": "f05c9e857a357dbf721b31513f94bed22354f128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4fa736ee_8b18a9d1",
@@ -48,6 +84,24 @@
       "writtenOn": "2024-12-02T11:54:04Z",
       "side": 1,
       "message": "nit: Please pull out the WriteBarrierMode to a variable above the if and put the comment from them above then-case there, to make sure it is logically attached to both of these `set_dispatch_handle`\u0027s.",
+      "revId": "f05c9e857a357dbf721b31513f94bed22354f128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9a48449_e2e079de",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4785,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-02T12:52:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4fa736ee_8b18a9d1",
       "revId": "f05c9e857a357dbf721b31513f94bed22354f128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +136,24 @@
       "writtenOn": "2024-12-02T11:54:04Z",
       "side": 1,
       "message": "in the else-case we could try and request optimizations, if the code we tried to install is of a higher kind than the currently installed one.",
+      "revId": "f05c9e857a357dbf721b31513f94bed22354f128",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20b5585f_1de16844",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-02T12:52:25Z",
+      "side": 1,
+      "message": "nice idea, let me try in a followup.",
+      "parentUuid": "0f262336_aef9af37",
       "revId": "f05c9e857a357dbf721b31513f94bed22354f128",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
