@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f41f7397_d01523a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 22
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-02T11:14:23Z",
+      "side": 1,
+      "message": "ptal again.\nDominik, there were some changes since you last reviewed it.",
+      "revId": "abb78ab70875c8cc26efd5ef584ebd5bbd948057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
