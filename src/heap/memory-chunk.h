@@ -9,6 +9,10 @@
 #include "src/base/hashing.h"
 #include "src/flags/flags.h"
 
+#ifdef V8_ENABLE_OOP_JIT
+#include "src/sandbox/oop-jit.h"
+#endif  // V8_ENABLE_OOP_JIT
+
 #if V8_ENABLE_STICKY_MARK_BITS_BOOL
 #define UNREACHABLE_WITH_STICKY_MARK_BITS() UNREACHABLE()
 #else
@@ -149,7 +153,8 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
       MainThreadFlags(CONTAINS_ONLY_OLD) |
       MainThreadFlags(IS_MAJOR_GC_IN_PROGRESS);
 
-  MemoryChunk(MainThreadFlags flags, MemoryChunkMetadata* metadata);
+  static MemoryChunk* New(void* addr, MainThreadFlags flags,
+                          MemoryChunkMetadata* metadata, bool executable);
 
   V8_INLINE Address address() const { return reinterpret_cast<Address>(this); }
 
@@ -202,18 +207,69 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
   V8_INLINE MainThreadFlags GetFlags() const { return main_thread_flags_; }
 
   V8_INLINE void SetFlagUnlocked(Flag flag) { main_thread_flags_ |= flag; }
+#ifdef V8_ENABLE_OOP_JIT
+  V8_INLINE void SetFlagUnlocked(JitTransaction* t, Flag flag) {
+    if (t) {
+      static_assert(sizeof(main_thread_flags_) == sizeof(uint64_t));
+      MainThreadFlags new_flag = main_thread_flags_ | flag;
+      t->WriteUint64(reinterpret_cast<Address>(this) +
+                         offsetof(MemoryChunk, main_thread_flags_),
+                     new_flag);
+      return;
+    }
+    SetFlagUnlocked(flag);
+  }
+#endif  // V8_ENABLE_OOP_JIT
   V8_INLINE void ClearFlagUnlocked(Flag flag) {
     main_thread_flags_ = main_thread_flags_.without(flag);
   }
+#ifdef V8_ENABLE_OOP_JIT
+  V8_INLINE void ClearFlagUnlocked(JitTransaction* t, Flag flag) {
+    if (t) {
+      static_assert(sizeof(main_thread_flags_) == sizeof(uint64_t));
+      MainThreadFlags new_flag = main_thread_flags_.without(flag);
+      t->WriteUint64(reinterpret_cast<Address>(this) +
+                         offsetof(MemoryChunk, main_thread_flags_),
+                     new_flag);
+      return;
+    }
+    ClearFlagUnlocked(flag);
+  }
+#endif  // V8_ENABLE_OOP_JIT
   // Set or clear multiple flags at a time. `mask` indicates which flags are
   // should be replaced with new `flags`.
   V8_INLINE void ClearFlagsUnlocked(MainThreadFlags flags) {
     main_thread_flags_ &= ~flags;
   }
+#ifdef V8_ENABLE_OOP_JIT
+  V8_INLINE void ClearFlagsUnlocked(JitTransaction* t, MainThreadFlags flags) {
+    if (t) {
+      static_assert(sizeof(main_thread_flags_) == sizeof(uint64_t));
+      t->WriteUint64(reinterpret_cast<Address>(this) +
+                         offsetof(MemoryChunk, main_thread_flags_),
+                     (main_thread_flags_ & ~flags));
+      return;
+    }
+    ClearFlagsUnlocked(flags);
+  }
+#endif  // V8_ENABLE_OOP_JIT
   V8_INLINE void SetFlagsUnlocked(MainThreadFlags flags,
                                   MainThreadFlags mask = kAllFlagsMask) {
     main_thread_flags_ = (main_thread_flags_ & ~mask) | (flags & mask);
   }
+#ifdef V8_ENABLE_OOP_JIT
+  V8_INLINE void SetFlagsUnlocked(JitTransaction* t, MainThreadFlags flags,
+                                  MainThreadFlags mask = kAllFlagsMask) {
+    if (t) {
+      static_assert(sizeof(main_thread_flags_) == sizeof(uint64_t));
+      t->WriteUint64(reinterpret_cast<Address>(this) +
+                         offsetof(MemoryChunk, main_thread_flags_),
+                     (main_thread_flags_ & ~mask) | (flags & mask));
+      return;
+    }
+    SetFlagsUnlocked(flags, mask);
+  }
+#endif  // V8_ENABLE_OOP_JIT
 
   V8_INLINE void SetFlagNonExecutable(Flag flag) {
     return SetFlagUnlocked(flag);
@@ -309,6 +365,11 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
 
   void SetOldGenerationPageFlags(MarkingMode marking_mode,
                                  AllocationSpace space);
+#ifdef V8_ENABLE_OOP_JIT
+  void SetOldGenerationPageFlags(MarkingMode marking_mode,
+                                 AllocationSpace space,
+                                 JitTransaction* jit_transaction);
+#endif  // V8_ENABLE_OOP_JIT
   void SetYoungGenerationPageFlags(MarkingMode marking_mode);
 
 #ifdef DEBUG
@@ -345,6 +406,9 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
 #endif
 
  private:
+  MemoryChunk(Address addr, MainThreadFlags flags,
+              MemoryChunkMetadata* metadata);
+
   // Keep offsets and masks private to only expose them with matching friend
   // declarations.
   static constexpr intptr_t FlagsOffset() {
