@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc254130_fb77f42f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-12-02T17:11:54Z",
+      "side": 1,
+      "message": "Follow up here: This revert has fixed the failing bot and the roll.",
+      "revId": "702455f055251d358dcba78b7e9967d8427e2637",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
