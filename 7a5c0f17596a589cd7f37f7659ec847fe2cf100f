@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "070cb83f_cbee0792",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-02T12:22:12Z",
+      "side": 1,
+      "message": "PTAL.\nTry jobs would be useless because we already know from the earlier CL that the CQ doesn\u0027t cover sandbox tests.",
+      "revId": "7a5c0f17596a589cd7f37f7659ec847fe2cf100f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
