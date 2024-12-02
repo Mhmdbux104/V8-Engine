@@ -33,6 +33,24 @@
       "message": "Mathias, I think this is effectively the same as `has_memory64 \u003d false`, because we don\u0027t set memory64 as detected per memory access. It\u0027s already detected on module decoding, so for detection of used features per module there\u0027s not really a point in tracking it more fine-grained.\n\nAll tests still seem to pass if we completely remove this condition; should we just do that instead, or leave this here as the basis for follow-up work (potentially tracking memory64 usage per function if necessary)?",
       "revId": "eb3701d5848b530ef81105f544c66903395e2121",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c1b7398_e19c65bc",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3846,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T11:34:02Z",
+      "side": 1,
+      "message": "Looking at the [wasm-revec-reducer](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/wasm-revec-reducer.cc;l\u003d102) I think it should crash if we had sufficient coverage for it. Can we check for the detected features of the module instead or is that information already gone?\n\nI mean, we don\u0027t really care about this condition in the long-run, it should however be obvious that we need to do something for supporting memory64 and with your check IIUC we\u0027d only notice if we manage to run into one of the `DCHECK`s in the revectorization implementation...",
+      "parentUuid": "62555d12_b180fdd6",
+      "revId": "eb3701d5848b530ef81105f544c66903395e2121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
