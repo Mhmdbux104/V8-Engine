@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "566eecb1_5a4ce182",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-12-02T16:21:18Z",
+      "side": 1,
+      "message": "PTAL.\n\nPatchset 6 turns the check into a `SLOW_DCHECK`.",
+      "revId": "91b9a0ff325706cfd6d442c1dc765afc728cf27b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
