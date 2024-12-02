@@ -16,6 +16,23 @@
       "message": "Hey Shu, would you mind taking a look at this? Thank you!",
       "revId": "4254ce615c70705ef7b7365c0aa98b7188ff9a2a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f39892c5_a2b383c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-12-02T17:06:49Z",
+      "side": 1,
+      "message": "lgtm, thanks!",
+      "revId": "4254ce615c70705ef7b7365c0aa98b7188ff9a2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
