@@ -51,6 +51,24 @@
       "parentUuid": "62555d12_b180fdd6",
       "revId": "eb3701d5848b530ef81105f544c66903395e2121",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f989355f_896de441",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3846,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-02T15:13:07Z",
+      "side": 1,
+      "message": "Ack, even after this \"fix\" we would still run into the `DCHECK`.\n\nSince the module-decoding features are stored in the compilation state which is not accessible here, I now just duplicated the check if any declared memory in the module is declared as 64-bit memory. That should really fix it.\n\nAnd I agree that in the long-term we will have to support memory64 and hence remove this check again.",
+      "parentUuid": "4c1b7398_e19c65bc",
+      "revId": "eb3701d5848b530ef81105f544c66903395e2121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
