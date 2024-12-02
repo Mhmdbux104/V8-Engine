@@ -537,8 +537,6 @@ void WasmTableObject::UpdateDispatchTables(
   const WasmModule* target_module = target_instance_data->module();
   wasm::CanonicalTypeIndex sig_id =
       target_module->canonical_sig_id(func->sig_index);
-  IsAWrapper is_a_wrapper =
-      func->imported ? IsAWrapper::kMaybe : IsAWrapper::kNo;
 
   for (int i = 0, len = uses->length(); i < len; i += TableUses::kNumElements) {
     int table_index = Cast<Smi>(uses->get(i + TableUses::kIndexOffset)).value();
@@ -565,6 +563,8 @@ void WasmTableObject::UpdateDispatchTables(
     Tagged<WasmTrustedInstanceData> target_instance_data =
         is_shared ? non_shared_instance_data->shared_part()
                   : non_shared_instance_data;
+    IsAWrapper is_a_wrapper =
+        func->imported ? IsAWrapper::kMaybe : IsAWrapper::kNo;
 #if !V8_ENABLE_DRUMBRAKE
     SBXCHECK(FunctionSigMatchesTable(sig_id, target_instance_data->module(),
                                      table_index));
@@ -2623,10 +2623,12 @@ Handle<WasmExportedFunction> WasmExportedFunction::New(
 
 #if V8_ENABLE_DRUMBRAKE
   if (v8_flags.wasm_jitless) {
-    uint32_t aligned_size =
-        wasm::WasmBytecode::JSToWasmWrapperPackedArraySize(sig);
-    bool hasRefArgs = wasm::WasmBytecode::RefArgsCount(sig) > 0;
-    bool hasRefRets = wasm::WasmBytecode::RefRetsCount(sig) > 0;
+    uint32_t aligned_size = wasm::WasmBytecode::JSToWasmWrapperPackedArraySize(
+        (wasm::FunctionSig*)sig);
+    bool hasRefArgs =
+        wasm::WasmBytecode::RefArgsCount((wasm::FunctionSig*)sig) > 0;
+    bool hasRefRets =
+        wasm::WasmBytecode::RefRetsCount((wasm::FunctionSig*)sig) > 0;
     function_data->set_packed_args_size(
         wasm::WasmInterpreterRuntime::PackedArgsSizeField::encode(
             aligned_size) |

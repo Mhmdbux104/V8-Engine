@@ -2099,13 +2099,13 @@ bool InstanceBuilder::InitializeImportedIndirectFunctionTable(
       implicit_arg = new_import_data;
     }
 
-    CanonicalTypeIndex sig_index =
+    CanonicalTypeIndex canonical_sig_index =
         target_module->canonical_sig_id(function.sig_index);
-    SBXCHECK(FunctionSigMatchesTable(sig_index, trusted_instance_data->module(),
-                                     table_index));
+    SBXCHECK(FunctionSigMatchesTable(
+        canonical_sig_index, trusted_instance_data->module(), table_index));
 
     trusted_instance_data->dispatch_table(table_index)
-        ->Set(i, *implicit_arg, entry.call_target(), sig_index,
+        ->Set(i, *implicit_arg, entry.call_target(), canonical_sig_index,
 #if V8_ENABLE_DRUMBRAKE
               entry.target_func_index(),
 #endif  // V8_ENABLE_DRUMBRAKE

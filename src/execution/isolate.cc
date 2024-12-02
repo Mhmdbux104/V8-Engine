@@ -5774,7 +5774,9 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 
 #if defined(V8_OS_WIN) && defined(V8_ENABLE_ETW_STACK_WALKING)
   if (v8_flags.enable_etw_stack_walking) {
-    ETWJITInterface::MaybeSetHandlerNow(this);
+    if (!create_heap_objects) {  // Do not trace in mksnapshot.
+      ETWJITInterface::MaybeSetHandlerNow(this);
+    }
   }
 #endif  // defined(V8_OS_WIN) && defined(V8_ENABLE_ETW_STACK_WALKING)
 

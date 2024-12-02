@@ -562,6 +562,9 @@ WasmCodePointerTable::Handle WasmCode::MaybeAllocateCodePointerHandle(
     case kWasmFunction:
     case kWasmToCapiWrapper:
     case kWasmToJsWrapper:
+#if V8_ENABLE_DRUMBRAKE
+    case kInterpreterEntry:
+#endif  // V8_ENABLE_DRUMBRAKE
       DCHECK(ShouldAllocateCodePointerHandle(index, kind));
       return GetProcessWideWasmCodePointerTable()->AllocateAndInitializeEntry(
           address);
