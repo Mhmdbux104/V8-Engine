@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7b1c73d_8cb37f4d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-12-02T16:19:14Z",
+      "side": 1,
+      "message": "PTAL.\n\nThese both failed in CSS debug builds (not optdebug) with `NativeModule did not die within 60 seconds`:\n```\n$ out/x64.debug-css/cctest test-wasm-serialization/DeserializeIndirectCallWithDifferentCanonicalId --random-seed\u003d-1239402825 --nohard-abort --verify-heap --enable-slow-asserts --testing-d8-test-runner\n$ out/x64.debug-css/cctest test-wasm-serialization/SerializeDetectedFeatures --random-seed\u003d-1239402825 --nohard-abort --verify-heap --enable-slow-asserts --testing-d8-test-runner\n```",
+      "revId": "d9e24d1c8c0d43a38c3d09f036de4342420136af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
