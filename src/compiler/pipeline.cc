@@ -3841,8 +3841,11 @@ bool Pipeline::GenerateWasmCodeFromTurboshaftGraph(
       cpu_feature_support = true;
     }
 #endif
+    // TODO(381696879): This condition is not really tracked per function. We
+    // should fix this, or remove the condition completely.
+    const bool has_memory64 = detected->has_memory64();
     if (v8_flags.experimental_wasm_revectorize && cpu_feature_support &&
-        detected->has_simd() && !env->enabled_features.has_memory64()) {
+        detected->has_simd() && !has_memory64) {
       if (v8_flags.trace_wasm_revectorize) {
         std::cout << "Begin revec function "
                   << data.info()->GetDebugName().get() << std::endl;
