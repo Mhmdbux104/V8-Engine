@@ -2590,10 +2590,12 @@ Handle<WasmExportedFunction> WasmExportedFunction::New(
 
 #if V8_ENABLE_DRUMBRAKE
   if (v8_flags.wasm_jitless) {
-    uint32_t aligned_size =
-        wasm::WasmBytecode::JSToWasmWrapperPackedArraySize(sig);
-    bool hasRefArgs = wasm::WasmBytecode::RefArgsCount(sig) > 0;
-    bool hasRefRets = wasm::WasmBytecode::RefRetsCount(sig) > 0;
+    uint32_t aligned_size = wasm::WasmBytecode::JSToWasmWrapperPackedArraySize(
+        (wasm::FunctionSig*)sig);
+    bool hasRefArgs =
+        wasm::WasmBytecode::RefArgsCount((wasm::FunctionSig*)sig) > 0;
+    bool hasRefRets =
+        wasm::WasmBytecode::RefRetsCount((wasm::FunctionSig*)sig) > 0;
     function_data->set_packed_args_size(
         wasm::WasmInterpreterRuntime::PackedArgsSizeField::encode(
             aligned_size) |
