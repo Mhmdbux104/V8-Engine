@@ -387,7 +387,7 @@ class MemoryOptimizationReducer : public Next {
   }
 
   OpIndex REDUCE(DecodeExternalPointer)(OpIndex handle,
-                                        ExternalPointerTag tag) {
+                                        ExternalPointerTagRange tag_range) {
 #ifdef V8_ENABLE_SANDBOX
     // Decode loaded external pointer.
     V<WordPtr> table;
@@ -400,7 +400,7 @@ class MemoryOptimizationReducer : public Next {
       // Isolates. It also would break if the code is serialized/deserialized at
       // some point.
       V<WordPtr> table_address =
-          IsSharedExternalPointerType(tag)
+          IsSharedExternalPointerType(tag_range)
               ? __
                 LoadOffHeap(
                     __ ExternalConstant(
@@ -417,7 +417,7 @@ class MemoryOptimizationReducer : public Next {
     } else {
 #if V8_ENABLE_WEBASSEMBLY
       V<WordPtr> isolate_root = __ LoadRootRegister();
-      if (IsSharedExternalPointerType(tag)) {
+      if (IsSharedExternalPointerType(tag_range)) {
         V<WordPtr> table_address =
             __ Load(isolate_root, LoadOp::Kind::RawAligned(),
                     MemoryRepresentation::UintPtr(),
@@ -440,8 +440,7 @@ class MemoryOptimizationReducer : public Next {
         __ Word32ShiftRightLogical(handle, kExternalPointerIndexShift);
     V<Word64> pointer = __ LoadOffHeap(table, __ ChangeUint32ToUint64(index), 0,
                                        MemoryRepresentation::Uint64());
-    pointer = __ Word64BitwiseAnd(pointer, __ Word64Constant(~tag));
-    return pointer;
+    return __ Word64ShiftRightLogical(pointer, kExternalPointerPayloadShift);
 #else   // V8_ENABLE_SANDBOX
     UNREACHABLE();
 #endif  // V8_ENABLE_SANDBOX
