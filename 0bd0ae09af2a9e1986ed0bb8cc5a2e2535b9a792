@@ -16,6 +16,115 @@
       "message": "PTAL :)",
       "revId": "0bd0ae09af2a9e1986ed0bb8cc5a2e2535b9a792",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2ba927f4_4a44424c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T09:55:44Z",
+      "side": 1,
+      "message": "LGTM with comments about the `ShiftOp`.",
+      "revId": "0bd0ae09af2a9e1986ed0bb8cc5a2e2535b9a792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dfb095f8_8612d157",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T09:55:44Z",
+      "side": 1,
+      "message": "Nit: This should be `V\u003cWord32` iirc, there was an extended discussion on this as this was a difference to Turbofan where the rhs was consistent with the lhs while for Turboshaft it is always `Word32`.",
+      "range": {
+        "startLine": 1741,
+        "startChar": 30,
+        "endLine": 1741,
+        "endChar": 37
+      },
+      "revId": "0bd0ae09af2a9e1986ed0bb8cc5a2e2535b9a792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90552d38_e3754cb5",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1606,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T09:55:44Z",
+      "side": 1,
+      "message": "Same as above, should be `Word32`.",
+      "range": {
+        "startLine": 1606,
+        "startChar": 38,
+        "endLine": 1606,
+        "endChar": 45
+      },
+      "revId": "0bd0ae09af2a9e1986ed0bb8cc5a2e2535b9a792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24cd55f0_b030ddf3",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2595,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T09:55:44Z",
+      "side": 1,
+      "message": "Here and below and in the `V` it should also be `Word32`.",
+      "range": {
+        "startLine": 2595,
+        "startChar": 17,
+        "endLine": 2595,
+        "endChar": 29
+      },
+      "revId": "0bd0ae09af2a9e1986ed0bb8cc5a2e2535b9a792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5590a0e4_d9730046",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2027,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T09:55:44Z",
+      "side": 1,
+      "message": "Same as above (also below in the constructor)",
+      "range": {
+        "startLine": 2027,
+        "startChar": 39,
+        "endLine": 2027,
+        "endChar": 43
+      },
+      "revId": "0bd0ae09af2a9e1986ed0bb8cc5a2e2535b9a792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
