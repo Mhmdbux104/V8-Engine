@@ -69,6 +69,24 @@
       "parentUuid": "4c1b7398_e19c65bc",
       "revId": "eb3701d5848b530ef81105f544c66903395e2121",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d168ba2_f24f13c0",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3846,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T15:15:38Z",
+      "side": 1,
+      "message": "Perfect, that sounds like a good work-around until memory64 is supported by the revectorizer.",
+      "parentUuid": "f989355f_896de441",
+      "revId": "eb3701d5848b530ef81105f544c66903395e2121",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
