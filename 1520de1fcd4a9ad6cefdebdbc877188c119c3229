@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0354e78b_de60bf07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3296408
+      },
+      "writtenOn": "2024-12-02T12:03:24Z",
+      "side": 1,
+      "message": "Guys, I\u0027m not permitted to submit yet, could somebody do it? Thank you",
+      "revId": "1520de1fcd4a9ad6cefdebdbc877188c119c3229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
