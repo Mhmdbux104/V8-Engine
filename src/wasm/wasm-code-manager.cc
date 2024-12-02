@@ -1320,6 +1320,7 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
         dst_code_bytes.size(), ThreadIsolation::JitAllocationType::kWasmCode,
         true);
     jit_allocation.CopyCode(0, desc.buffer, desc.instr_size);
+    jit_allocation.Commit();
 
     // Apply the relocation delta by iterating over the RelocInfo.
     intptr_t delta = dst_code_bytes.begin() - desc.buffer;
@@ -2109,8 +2110,8 @@ NativeModule::~NativeModule() {
 WasmCodeManager::WasmCodeManager()
     : max_committed_code_space_(v8_flags.wasm_max_committed_code_mb * MB),
       critical_committed_code_space_(max_committed_code_space_ / 2),
-      next_code_space_hint_(reinterpret_cast<Address>(
-          GetPlatformPageAllocator()->GetRandomMmapAddr())) {
+      next_code_space_hint_(
+          reinterpret_cast<Address>(GetPageAllocator()->GetRandomMmapAddr())) {
   // Check that --wasm-max-code-space-size-mb is not set bigger than the default
   // value. Otherwise we run into DCHECKs or other crashes later.
   CHECK_GE(kDefaultMaxWasmCodeSpaceSizeMb,
@@ -2153,23 +2154,25 @@ void WasmCodeManager::Commit(base::AddressRegion region) {
     }
   }
 
-  TRACE_HEAP("Setting rwx permissions for 0x%" PRIxPTR ":0x%" PRIxPTR "\n",
-             region.begin(), region.end());
-  bool success = GetPlatformPageAllocator()->RecommitPages(
-      reinterpret_cast<void*>(region.begin()), region.size(),
-      PageAllocator::kReadWriteExecute);
+  if (!JitServer::IsEnabled()) {
+    TRACE_HEAP("Setting rwx permissions for 0x%" PRIxPTR ":0x%" PRIxPTR "\n",
+               region.begin(), region.end());
+    bool success = GetPageAllocator()->RecommitPages(
+        reinterpret_cast<void*>(region.begin()), region.size(),
+        PageAllocator::kReadWriteExecute);
 
-  if (V8_UNLIKELY(!success)) {
-    auto oom_detail = base::FormattedString{} << "region size: "
-                                              << region.size();
-    V8::FatalProcessOutOfMemory(nullptr, "Commit wasm code space",
-                                oom_detail.PrintToArray().data());
-    UNREACHABLE();
+    if (V8_UNLIKELY(!success)) {
+      auto oom_detail = base::FormattedString{} << "region size: "
+                                                << region.size();
+      V8::FatalProcessOutOfMemory(nullptr, "Commit wasm code space",
+                                  oom_detail.PrintToArray().data());
+      UNREACHABLE();
+    }
   }
 }
 
 void WasmCodeManager::Decommit(base::AddressRegion region) {
-  PageAllocator* allocator = GetPlatformPageAllocator();
+  PageAllocator* allocator = GetPageAllocator();
   DCHECK(IsAligned(region.begin(), allocator->CommitPageSize()));
   DCHECK(IsAligned(region.size(), allocator->CommitPageSize()));
   [[maybe_unused]] size_t old_committed =
@@ -2195,7 +2198,7 @@ void WasmCodeManager::AssignRange(base::AddressRegion region,
 }
 
 VirtualMemory WasmCodeManager::TryAllocate(size_t size) {
-  v8::PageAllocator* page_allocator = GetPlatformPageAllocator();
+  v8::PageAllocator* page_allocator = GetPageAllocator();
   DCHECK_GT(size, 0);
   size_t allocate_page_size = page_allocator->AllocatePageSize();
   size = RoundUp(size, allocate_page_size);
@@ -2242,7 +2245,7 @@ VirtualMemory WasmCodeManager::TryAllocate(size_t size) {
     UNREACHABLE();
 #endif
   } else {
-    CHECK(SetPermissions(GetPlatformPageAllocator(), mem.address(), mem.size(),
+    CHECK(SetPermissions(page_allocator, mem.address(), mem.size(),
                          PageAllocator::kReadWriteExecute));
   }
   page_allocator->DiscardSystemPages(reinterpret_cast<void*>(mem.address()),

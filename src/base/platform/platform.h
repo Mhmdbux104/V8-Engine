@@ -74,6 +74,12 @@ namespace heap::base {
 class Stack;
 }
 
+#ifdef V8_ENABLE_OOP_JIT
+namespace v8::internal {
+class JitPageAllocator;
+}
+#endif  // V8_ENABLE_OOP_JIT
+
 namespace v8::base {
 
 // ----------------------------------------------------------------------------
@@ -366,6 +372,9 @@ class V8_BASE_EXPORT OS {
   friend class v8::base::PageAllocator;
   friend class v8::base::VirtualAddressSpace;
   friend class v8::base::VirtualAddressSubspace;
+#ifdef V8_ENABLE_OOP_JIT
+  friend class v8::internal::JitPageAllocator;
+#endif  // V8_ENABLE_OOP_JIT
   FRIEND_TEST(OS, RemapPages);
 
   static size_t AllocatePageSize();

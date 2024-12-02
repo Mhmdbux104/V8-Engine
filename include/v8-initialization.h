@@ -55,6 +55,13 @@ using DcheckErrorCallback = void (*)(const char* file, int line,
 using V8FatalErrorCallback = void (*)(const char* file, int line,
                                       const char* message);
 
+#if defined(V8_ENABLE_OOP_JIT)
+using JitServerConnectFn = bool (*)();
+
+using SendJitMessageFn = void (*)(const uint8_t* data, size_t size);
+using ReceiveJitMessageFn = void (*)(uint8_t* data, size_t size);
+#endif  // V8_ENABLE_OOP_JIT
+
 /**
  * Container class for static utility functions.
  */
@@ -252,6 +259,12 @@ class V8_EXPORT V8 {
    */
   static size_t GetSandboxReservationSizeInBytes();
 #endif  // V8_ENABLE_SANDBOX
+
+#if defined(V8_ENABLE_OOP_JIT)
+  static void SetConnectToJitServerFn(JitServerConnectFn fn);
+  static void SetSendJitMessageFn(SendJitMessageFn fn);
+  static void SetReceiveJitMessageFn(ReceiveJitMessageFn fn);
+#endif  // V8_ENABLE_OOP_JIT
 
   /**
    * Activate trap-based bounds checking for WebAssembly.
