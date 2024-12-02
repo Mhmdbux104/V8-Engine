@@ -16,6 +16,23 @@
       "message": "Guys, I\u0027m not permitted to submit yet, could somebody do it? Thank you",
       "revId": "1520de1fcd4a9ad6cefdebdbc877188c119c3229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2b7b684_7178d572",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T13:20:10Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "1520de1fcd4a9ad6cefdebdbc877188c119c3229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
