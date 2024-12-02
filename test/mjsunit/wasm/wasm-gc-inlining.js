@@ -111,6 +111,9 @@ function testOptimized(run, fctToOptimize) {
       assertUnreachable();
     };
     testOptimized(getTry);
+
+    %DeoptimizeFunction(fct);
+    %DeoptimizeFunction(getTry);
   }
 })();
 
@@ -647,7 +650,7 @@ function testStackTrace(error, expected) {
         testStackTrace(e, [
           /RuntimeError: illegal cast/,
           /at getField \(wasm:\/\/wasm\/[0-9a-f]+:wasm-function\[1\]:0x50/,
-          /at getTrap .*\.js:639:19/,
+          /at getTrap .*\.js:642:19/,
         ]);
       }
     };
@@ -672,8 +675,8 @@ function testStackTrace(error, expected) {
       testStackTrace(e, [
         /RuntimeError: illegal cast/,
         /at getField \(wasm:\/\/wasm\/[0-9a-f]+:wasm-function\[1\]:0x50/,
-        /at inlined .*\.js:661:40/,
-        /at getTrapNested .*\.js:660:14/,
+        /at inlined .*\.js:664:40/,
+        /at getTrapNested .*\.js:663:14/,
       ]);
       assertOptimized(getTrapNested);
     }

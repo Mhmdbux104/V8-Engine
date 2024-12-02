@@ -42,9 +42,13 @@ function testThrowsRepeated(fn, ErrorType) {
     for (let i = 0; i < 5; i++) assertThrows(fn, ErrorType);
     %OptimizeFunctionOnNextCall(fn);
     assertThrows(fn, ErrorType);
-    if (isOptimized(fn)) return;
+    if (isOptimized(fn)) {
+      %DeoptimizeFunction(fn);
+      return;
+    }
   }
   assertOptimized(fn);
+  %DeoptimizeFunction(fn);
 }
 
 function repeated(fn) {
@@ -54,9 +58,13 @@ function repeated(fn) {
     for (let i = 0; i < 5; i++) fn();
     %OptimizeFunctionOnNextCall(fn);
     fn();
-    if (isOptimized(fn)) return;
+    if (isOptimized(fn)) {
+      %DeoptimizeFunction(fn);
+      return;
+    }
   }
   assertOptimized(fn);
+  %DeoptimizeFunction(fn);
 }
 
 // Prevent optimization, so that the test functions can not be inlined which

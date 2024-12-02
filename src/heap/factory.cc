@@ -4761,10 +4761,11 @@ Handle<JSFunction> Factory::JSFunctionBuilder::BuildRaw(
     // closures with optimized code installed.
     JSDispatchHandle handle = feedback_cell->dispatch_handle();
     JSDispatchTable* jdt = GetProcessWideJSDispatchTable();
+    Tagged<Code> old_code = jdt->GetCode(handle);
     // TODO(olivf): We should go through the cases where this is still needed
     // and maybe find some alternative to initialize it correctly from the
     // beginning.
-    if (jdt->GetCode(handle)->is_builtin()) {
+    if (old_code->is_builtin()) {
       jdt->SetCodeNoWriteBarrier(handle, *code);
       // Write barrier is needed since the above update can race with marking
       // which could leave the dispatch slot unmarked.
@@ -4774,7 +4775,22 @@ Handle<JSFunction> Factory::JSFunctionBuilder::BuildRaw(
       function->set_dispatch_handle(handle,
                                     WriteBarrierMode::UPDATE_WRITE_BARRIER);
     } else {
-      function->set_dispatch_handle(handle, mode);
+      // One a transition of a feedback cell from one closure to many, make sure
+      // that the code on the feedback cell isn't native context specialized,
+      // and if it was, eagerly re-optimize.
+      if (cell_transition_ == FeedbackCell::kOneToMany &&
+          old_code->is_context_specialized()) {
+        jdt->SetCodeNoWriteBarrier(handle, *code);
+        function->set_dispatch_handle(handle,
+                                      WriteBarrierMode::UPDATE_WRITE_BARRIER);
+        DCHECK(old_code->kind() == CodeKind::MAGLEV ||
+               old_code->kind() == CodeKind::TURBOFAN_JS);
+        if (!old_code->marked_for_deoptimization()) {
+          function->RequestOptimization(isolate, old_code->kind());
+        }
+      } else {
+        function->set_dispatch_handle(handle, mode);
+      }
     }
   }
 #else
@@ -4806,10 +4822,11 @@ void Factory::JSFunctionBuilder::PrepareFeedbackCell() {
   DirectHandle<FeedbackCell> feedback_cell;
   if (maybe_feedback_cell_.ToHandle(&feedback_cell)) {
     // Track the newly-created closure.
-    feedback_cell->IncrementClosureCount(isolate_);
+    cell_transition_ = feedback_cell->IncrementClosureCount(isolate_);
   } else {
     // Fall back to the many_closures_cell.
     maybe_feedback_cell_ = isolate_->factory()->many_closures_cell();
+    cell_transition_ = FeedbackCell::kMany;
   }
 }
 
