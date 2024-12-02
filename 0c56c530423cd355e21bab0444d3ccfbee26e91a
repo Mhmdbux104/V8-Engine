@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4aa8467d_7b9d4642",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T10:15:01Z",
+      "side": 1,
+      "message": "There\u0027s so much smartness in the \"oh, we can encode invalid and monomorphic etc. by just encoding it with magic values in the `index_or_count_` but then on 64 bit platforms I can also just add more booleans in the alignment gaps without needing any smartness...",
+      "range": {
+        "startLine": 522,
+        "startChar": 0,
+        "endLine": 525,
+        "endChar": 38
+      },
+      "revId": "0c56c530423cd355e21bab0444d3ccfbee26e91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6241c73_746606cd",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T10:15:01Z",
+      "side": 1,
+      "message": "I don\u0027t always forget to update copy and move assignments, but when I do I do it multiple times.",
+      "revId": "0c56c530423cd355e21bab0444d3ccfbee26e91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ebcad14_fc5d88c4",
+        "filename": "test/mjsunit/wasm/deopt/deopt-too-much-feedback.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 142,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T10:15:01Z",
+      "side": 1,
+      "message": "This is the test case for the deopt loop you found. 😊",
+      "revId": "0c56c530423cd355e21bab0444d3ccfbee26e91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

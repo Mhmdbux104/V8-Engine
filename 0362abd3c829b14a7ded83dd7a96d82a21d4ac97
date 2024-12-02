@@ -16,6 +16,24 @@
       "message": "Could you update the comment in `wasm-module.h:519` on `CallSiteFeedback()` ctor: It currently reads `// Regular constructor: uninitialized/unknown, ...`, but the default ctor now is `uninitialized/unknown/megamorphic`.",
       "revId": "0362abd3c829b14a7ded83dd7a96d82a21d4ac97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ca29646a_3723e9ce",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T10:15:01Z",
+      "side": 0,
+      "message": "Sure, updated the comment, however, none of that changed with my comment. It was already previously the case that the megamorphic case would be expressed with an empty `CallSiteFeedback` afaict, see `TransitiveTypeFeedbackProcessor::ProcessFunction` where we don\u0027t do anything on a megamorphic feedback.",
+      "parentUuid": "a6273abb_d8580078",
+      "revId": "0362abd3c829b14a7ded83dd7a96d82a21d4ac97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

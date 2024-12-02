@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "65b9e8cb_d817be39",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1454,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T10:15:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82abb150_755cca07",
+      "revId": "bb906677c40669e6acd73707b58ebc2e9a8a0234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fec365a_5499557e",
@@ -82,6 +100,24 @@
       "writtenOn": "2024-11-28T13:04:21Z",
       "side": 1,
       "message": "nit: Add a `DCHECK_LE(cache_usage_, kMaxPolymorphism)`?",
+      "revId": "bb906677c40669e6acd73707b58ebc2e9a8a0234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "246f433a_6b3e0eb9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1472,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T10:15:01Z",
+      "side": 1,
+      "message": "Done, note however that this part of code would be fine with an arbitrary size for the `CallSiteFeedback::PolymorphicCase` array.",
+      "parentUuid": "0fec365a_5499557e",
       "revId": "bb906677c40669e6acd73707b58ebc2e9a8a0234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -103,6 +139,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "15275244_70e6524e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1481,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T10:15:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ad41687_ce46f32a",
+      "revId": "bb906677c40669e6acd73707b58ebc2e9a8a0234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8469d8ee_81c28d4e",
@@ -116,6 +170,47 @@
       "writtenOn": "2024-11-28T13:04:21Z",
       "side": 1,
       "message": "nit/proposition: Add a comment that the following (five) fields are reset after each call site, to clarify that they have a different \"semantic lifetime\" than the other fields of the feedback maker.",
+      "revId": "bb906677c40669e6acd73707b58ebc2e9a8a0234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63553e03_060608c1",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1499,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T10:15:01Z",
+      "side": 1,
+      "message": "Yeah, but we don\u0027t even do that, the array is never reset. The `TODO` above will solve this.",
+      "parentUuid": "8469d8ee_81c28d4e",
+      "revId": "bb906677c40669e6acd73707b58ebc2e9a8a0234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46636978_0eb26fef",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1600,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T10:15:01Z",
+      "side": 1,
+      "message": "Tracing moved, so we also print `megamorphic` when it becomes megamorphic by merking feedback from multiple instances.",
+      "range": {
+        "startLine": 1598,
+        "startChar": 6,
+        "endLine": 1600,
+        "endChar": 7
+      },
       "revId": "bb906677c40669e6acd73707b58ebc2e9a8a0234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -137,6 +232,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1eefc5d1_098e815e",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1616,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T10:15:01Z",
+      "side": 1,
+      "message": "🎉 Great finding! Thanks a lot for your analysis! Addressed with the new patchsets.",
+      "parentUuid": "917e20af_9d6e7fa9",
+      "revId": "bb906677c40669e6acd73707b58ebc2e9a8a0234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c3b7e667_b4d89e7b",
@@ -150,6 +263,24 @@
       "writtenOn": "2024-11-28T13:04:21Z",
       "side": 1,
       "message": "Add comment `// Deopt due to inlined target mismatch.`",
+      "revId": "bb906677c40669e6acd73707b58ebc2e9a8a0234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "57bfdf0c_2e4c38d8",
+        "filename": "test/mjsunit/wasm/deopt/deopt-too-much-feedback.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T10:15:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3b7e667_b4d89e7b",
       "revId": "bb906677c40669e6acd73707b58ebc2e9a8a0234",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
