@@ -33,6 +33,24 @@
       "message": "note: disable before landing.",
       "revId": "2777f6891be7dda961d10028e622032753fa595d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d7380c8_9afebb24",
+        "filename": "BUILD.gn",
+        "patchSetId": 7
+      },
+      "lineNbr": 614,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-02T12:37:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3da5f7de_e914be9d",
+      "revId": "2777f6891be7dda961d10028e622032753fa595d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

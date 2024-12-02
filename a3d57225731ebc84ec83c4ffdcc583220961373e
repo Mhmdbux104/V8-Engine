@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "188b302a_2823605e",
+        "filename": "src/codegen/ia32/register-ia32.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-02T12:37:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e359b09_6f4547c7",
+      "revId": "a3d57225731ebc84ec83c4ffdcc583220961373e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1938bd3e_72bc3bba",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-12-02T08:41:05Z",
       "side": 1,
       "message": "Nit: maybe in external-entity-table.h, could we add a static_assert that V8_ENABLE_SANDBOX_BOOL implies that we use contiguous memory?",
+      "revId": "a3d57225731ebc84ec83c4ffdcc583220961373e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "192df38b_ba814baf",
+        "filename": "src/sandbox/external-entity-table-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-02T12:37:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1938bd3e_72bc3bba",
       "revId": "a3d57225731ebc84ec83c4ffdcc583220961373e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f224ba3_8401d365",
+        "filename": "src/sandbox/js-dispatch-table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-02T12:37:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1251a23d_c8ad6b39",
+      "revId": "a3d57225731ebc84ec83c4ffdcc583220961373e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2a40ca16_33d31fe5",
@@ -82,6 +136,24 @@
       "writtenOn": "2024-12-02T08:41:05Z",
       "side": 1,
       "message": "Nit: maybe `#if defined(V8_TARGET_ARCH_64_BIT)` for consistency with the `elif`? But fine either way",
+      "revId": "a3d57225731ebc84ec83c4ffdcc583220961373e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43ca18e8_34615868",
+        "filename": "src/sandbox/js-dispatch-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-02T12:37:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a40ca16_33d31fe5",
       "revId": "a3d57225731ebc84ec83c4ffdcc583220961373e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +181,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7af1b847_ab65ef70",
+        "filename": "src/sandbox/js-dispatch-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-02T12:37:53Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0a6a6753_bd280c9e",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 15
+      },
+      "revId": "a3d57225731ebc84ec83c4ffdcc583220961373e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bc2f989b_7569615f",
@@ -122,6 +218,24 @@
       "writtenOn": "2024-12-02T08:41:05Z",
       "side": 1,
       "message": "Why do we need an extra `next_free_entry_` field? Can we not e.g. reuse the `entrypoint_` or `encoded_word_` field? Or is that future work?",
+      "revId": "a3d57225731ebc84ec83c4ffdcc583220961373e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d4c5d54_6fd9d140",
+        "filename": "src/sandbox/js-dispatch-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-02T12:37:53Z",
+      "side": 1,
+      "message": "Yeah, we would be able to shrink the entry from 16 to 12 bytes. But, this would create more diverging code for accessing the entries (can\u0027t shift anymore to compute the byte offset). That\u0027s why I left it as a todo for now. And since I had the space available might as well use it to simplify the freelist implementation.",
+      "parentUuid": "bc2f989b_7569615f",
       "revId": "a3d57225731ebc84ec83c4ffdcc583220961373e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
