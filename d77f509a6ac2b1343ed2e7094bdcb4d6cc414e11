@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "23786773_e72cc71c",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 7
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-12-02T19:56:51Z",
+      "side": 1,
+      "message": "I can change this, but currently for `DebugSymbols` we have only these types:\n\n  type DebugSymbols extends object\n    properties\n      # Type of the debug symbols.\n      enum type\n        SourceMap\n        EmbeddedDWARF\n        ExternalDWARF \n```\nThe only alternative to DWARF, currently, are SourceMaps, I don\u0027t think there will be support for a different kind of debug symbols (like PDBs) any time soon. Furthermore, having a `build_id` section is possible but useless when the DWARF symbols are embedded in the same module. This is why I think that it makes sense to tie `build_id` to `ExternalDWARF`.",
+      "parentUuid": "df657943_58b28ada",
+      "revId": "d77f509a6ac2b1343ed2e7094bdcb4d6cc414e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "fd3a8c10_e8db19c7",
         "filename": "src/debug/debug-interface.cc",
         "patchSetId": 7
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-02T12:23:19Z",
       "side": 1,
       "message": "build_id isn\u0027t tied to DWARF. If the section exists V8 should return it unconditionally",
+      "revId": "d77f509a6ac2b1343ed2e7094bdcb4d6cc414e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a4753c5_5abc36f0",
+        "filename": "src/debug/debug-interface.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-12-02T19:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd3a8c10_e8db19c7",
       "revId": "d77f509a6ac2b1343ed2e7094bdcb4d6cc414e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -48,6 +84,24 @@
       "writtenOn": "2024-12-02T12:23:19Z",
       "side": 1,
       "message": "same as above, this shouldn\u0027t depend on DWARF.",
+      "revId": "d77f509a6ac2b1343ed2e7094bdcb4d6cc414e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "455261c7_f615de46",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1402,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-12-02T19:56:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36d50591_471b83ed",
       "revId": "d77f509a6ac2b1343ed2e7094bdcb4d6cc414e11",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
