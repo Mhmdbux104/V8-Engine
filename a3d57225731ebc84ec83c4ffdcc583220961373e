@@ -238,6 +238,24 @@
       "parentUuid": "bc2f989b_7569615f",
       "revId": "a3d57225731ebc84ec83c4ffdcc583220961373e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5384ebfa_446218d2",
+        "filename": "src/sandbox/js-dispatch-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-12-02T13:03:27Z",
+      "side": 1,
+      "message": "Ah ok, yeah that makes sense.",
+      "parentUuid": "9d4c5d54_6fd9d140",
+      "revId": "a3d57225731ebc84ec83c4ffdcc583220961373e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
