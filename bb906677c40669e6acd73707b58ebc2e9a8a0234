@@ -215,6 +215,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "addd230d_919e4213",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1600,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-02T11:02:03Z",
+      "side": 1,
+      "message": "Thanks, it\u0027s great having all the tracing consistently in one place.",
+      "parentUuid": "46636978_0eb26fef",
+      "range": {
+        "startLine": 1598,
+        "startChar": 6,
+        "endLine": 1600,
+        "endChar": 7
+      },
+      "revId": "bb906677c40669e6acd73707b58ebc2e9a8a0234",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "917e20af_9d6e7fa9",

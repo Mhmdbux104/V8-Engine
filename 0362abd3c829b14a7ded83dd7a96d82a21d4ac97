@@ -34,6 +34,24 @@
       "parentUuid": "a6273abb_d8580078",
       "revId": "0362abd3c829b14a7ded83dd7a96d82a21d4ac97",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07c9d9c8_6d7b5603",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-02T11:02:03Z",
+      "side": 0,
+      "message": "Ah right, thanks though for the cleanup!",
+      "parentUuid": "ca29646a_3723e9ce",
+      "revId": "0362abd3c829b14a7ded83dd7a96d82a21d4ac97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

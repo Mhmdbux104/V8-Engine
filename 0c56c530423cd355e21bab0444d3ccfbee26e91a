@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6e9507c_6de58f1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-02T11:02:03Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "0c56c530423cd355e21bab0444d3ccfbee26e91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4aa8467d_7b9d4642",
@@ -26,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d2c14553_ecee6a0b",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 525,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-02T11:02:03Z",
+      "side": 1,
+      "message": "Yeah... good call on adding some `DCHECK`s here 😊. I also like that it\u0027s a named constructor instead of operator overloading.",
+      "parentUuid": "4aa8467d_7b9d4642",
+      "range": {
+        "startLine": 522,
+        "startChar": 0,
+        "endLine": 525,
+        "endChar": 38
+      },
+      "revId": "0c56c530423cd355e21bab0444d3ccfbee26e91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f6241c73_746606cd",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 4
@@ -37,6 +78,81 @@
       "writtenOn": "2024-12-02T10:15:01Z",
       "side": 1,
       "message": "I don\u0027t always forget to update copy and move assignments, but when I do I do it multiple times.",
+      "revId": "0c56c530423cd355e21bab0444d3ccfbee26e91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "313c9b3d_05c92e95",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 557,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-02T11:02:03Z",
+      "side": 1,
+      "message": "😄",
+      "parentUuid": "f6241c73_746606cd",
+      "revId": "0c56c530423cd355e21bab0444d3ccfbee26e91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b09fb4c4_105a9902",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-02T11:02:03Z",
+      "side": 1,
+      "message": "nit: change to\n```suggestion\n    DCHECK(!is_invalid() \u0026\u0026 !is_megamorphic());\n```",
+      "revId": "0c56c530423cd355e21bab0444d3ccfbee26e91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc12745f_b12b2e9b",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-02T11:02:03Z",
+      "side": 1,
+      "message": "Also add the same DCHECK as in `function_index`:\n```suggestion\n  int call_count(int i) const {\n    DCHECK(!is_invalid() \u0026\u0026 !is_megamorphic());\n```",
+      "revId": "0c56c530423cd355e21bab0444d3ccfbee26e91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "372a7e9e_9afd080d",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-02T11:02:03Z",
+      "side": 1,
+      "message": "nit, cleanup: Could you change this for consistency with the line above and to make it explicit to:\n```suggestion\n    if (is_monomorphic()) return static_cast\u003cint\u003e(frequency_or_ool_);\n```",
+      "range": {
+        "startLine": 586,
+        "startChar": 8,
+        "endLine": 586,
+        "endChar": 28
+      },
       "revId": "0c56c530423cd355e21bab0444d3ccfbee26e91a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
