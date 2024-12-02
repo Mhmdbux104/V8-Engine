@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "082b7af7_6fbbbea0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T11:23:03Z",
+      "side": 1,
+      "message": "Thanks a lot, Daniel, for the incredibly useful review and for spotting the deopt loop!",
+      "revId": "48daee78c355dcdc6f117f16786ced696b8dcce3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

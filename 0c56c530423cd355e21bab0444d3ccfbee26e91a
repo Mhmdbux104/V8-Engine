@@ -117,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9114e3d_d3bea3dd",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T11:23:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b09fb4c4_105a9902",
+      "revId": "0c56c530423cd355e21bab0444d3ccfbee26e91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc12745f_b12b2e9b",
@@ -134,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1efeb068_5af4b5a5",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 585,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T11:23:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc12745f_b12b2e9b",
+      "revId": "0c56c530423cd355e21bab0444d3ccfbee26e91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "372a7e9e_9afd080d",
@@ -147,6 +183,30 @@
       "writtenOn": "2024-12-02T11:02:03Z",
       "side": 1,
       "message": "nit, cleanup: Could you change this for consistency with the line above and to make it explicit to:\n```suggestion\n    if (is_monomorphic()) return static_cast\u003cint\u003e(frequency_or_ool_);\n```",
+      "range": {
+        "startLine": 586,
+        "startChar": 8,
+        "endLine": 586,
+        "endChar": 28
+      },
+      "revId": "0c56c530423cd355e21bab0444d3ccfbee26e91a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb40eed4_0cc467e9",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-02T11:23:03Z",
+      "side": 1,
+      "message": "Done, much easier to read. 😊",
+      "parentUuid": "372a7e9e_9afd080d",
       "range": {
         "startLine": 586,
         "startChar": 8,
