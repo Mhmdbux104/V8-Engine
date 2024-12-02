@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd4d1de8_a8119393",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 265,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-02T14:50:26Z",
+      "side": 1,
+      "message": "Note: this is just a minor rewrite to make it hopefully easier to read (via the explicit check in the next line).",
+      "revId": "c4b01a2996a562fd557c9a3e8a4eac6747366a2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
