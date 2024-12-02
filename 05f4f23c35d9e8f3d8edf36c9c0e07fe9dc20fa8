@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f350f28b_09b55ad4",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 6
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-12-02T12:09:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77b4ea86_e267182f",
+      "range": {
+        "startLine": 682,
+        "startChar": 44,
+        "endLine": 683,
+        "endChar": 86
+      },
+      "revId": "05f4f23c35d9e8f3d8edf36c9c0e07fe9dc20fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "79756038_f381be98",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-12-02T08:20:38Z",
       "side": 1,
       "message": "I\u0027m a bit worried about hashing. JavaScript sources at most run into the 10s of megabytes, but WASM modules can reach gigabytes. Is the hash still reasonable fast in those cases? Do we actually need the module hash now that the build_id is a separate field?\n\nWe could split out the hash from this CL, since the build_id stuff lgtm and we should land that.",
+      "range": {
+        "startLine": 279,
+        "startChar": 2,
+        "endLine": 279,
+        "endChar": 45
+      },
+      "revId": "05f4f23c35d9e8f3d8edf36c9c0e07fe9dc20fa8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "084b67fb_b5df89df",
+        "filename": "src/debug/debug-interface.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-12-02T12:09:32Z",
+      "side": 1,
+      "message": "Very good point, for Wasm modules the hash should be useless.",
+      "parentUuid": "79756038_f381be98",
       "range": {
         "startLine": 279,
         "startChar": 2,
