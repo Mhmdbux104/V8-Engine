@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b19b039_29ced725",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-12-02T14:56:05Z",
+      "side": 1,
+      "message": "I found related work in this tracking bug but I\u0027m not sure what its status is. Should SIMD stack operands be 16-byte aligned?\nSee also the relevant comment at `VisitRROSimd()`.",
+      "range": {
+        "startLine": 16,
+        "startChar": 5,
+        "endLine": 16,
+        "endChar": 13
+      },
+      "revId": "e1091154e44914ea134d8c5de3b9451537362778",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
