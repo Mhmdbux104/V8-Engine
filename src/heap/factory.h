@@ -1104,7 +1104,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
 
    private:
     void PrepareMap();
-    void PrepareFeedbackCell();
+    FeedbackCell::ClosureCountTransition PrepareFeedbackCell();
 
     V8_WARN_UNUSED_RESULT Handle<JSFunction> BuildRaw(DirectHandle<Code> code);
 
@@ -1113,6 +1113,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
     DirectHandle<Context> context_;
     MaybeDirectHandle<Map> maybe_map_;
     MaybeDirectHandle<FeedbackCell> maybe_feedback_cell_;
+    FeedbackCell::ClosureCountTransition cell_transition_;
     AllocationType allocation_type_ = AllocationType::kOld;
 
     friend class Factory;
