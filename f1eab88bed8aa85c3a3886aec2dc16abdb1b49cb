@@ -78,6 +78,24 @@
       ],
       "revId": "f1eab88bed8aa85c3a3886aec2dc16abdb1b49cb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93ab13e3_08f0fdb3",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 536,
+      "author": {
+        "id": 1447167
+      },
+      "writtenOn": "2024-12-02T08:34:50Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "1415f2b5_e7134e9e",
+      "revId": "f1eab88bed8aa85c3a3886aec2dc16abdb1b49cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
