@@ -106,8 +106,149 @@ class TypeCanonicalizer {
              is_relative_supertype == other.is_relative_supertype;
     }
 
+<<<<<<< HEAD   (526ebc Version 13.0.245.20)
     bool operator!=(const CanonicalType& other) const {
       return !operator==(other);
+=======
+    void Add(CanonicalValueType value_type) {
+      if (value_type.has_index() && recgroup.Contains(value_type.ref_index())) {
+        // For relative indexed types add the kind and the relative index to the
+        // hash. Shift the relative index by {kMaxCanonicalTypes} to map it to a
+        // different index space (note that collisions in hashing are OK
+        // though).
+        static_assert(kMaxCanonicalTypes <= kMaxUInt32 / 2);
+        hasher.Add(value_type.kind());
+        hasher.Add((value_type.ref_index().index - recgroup.first.index) +
+                   kMaxCanonicalTypes);
+      } else {
+        hasher.Add(value_type);
+      }
+    }
+
+    void Add(const CanonicalSig& sig) {
+      hasher.Add(sig.parameter_count());
+      for (CanonicalValueType type : sig.all()) Add(type);
+    }
+
+    void Add(const CanonicalStructType& struct_type) {
+      hasher.AddRange(struct_type.mutabilities());
+      for (const ValueTypeBase& field : struct_type.fields()) {
+        Add(CanonicalValueType{field});
+      }
+    }
+
+    void Add(const CanonicalArrayType& array_type) {
+      hasher.Add(array_type.mutability());
+      Add(array_type.element_type());
+    }
+
+    size_t hash() const { return hasher.hash(); }
+  };
+
+  // Support for equality checking of recursion groups, where type indexes have
+  // to be compared relative to their respective recursion group.
+  struct CanonicalEquality {
+    // Recursion group bounds for LHS and RHS.
+    const RecursionGroupRange recgroup1;
+    const RecursionGroupRange recgroup2;
+
+    CanonicalEquality(RecursionGroupRange recgroup1,
+                      RecursionGroupRange recgroup2)
+        : recgroup1{recgroup1}, recgroup2{recgroup2} {}
+
+    bool EqualTypeIndex(CanonicalTypeIndex index1,
+                        CanonicalTypeIndex index2) const {
+      const bool relative_index = recgroup1.Contains(index1);
+      if (relative_index != recgroup2.Contains(index2)) return false;
+      if (relative_index) {
+        // Compare relative type indexes within the respective recgroups.
+        uint32_t rel_type1 = index1.index - recgroup1.first.index;
+        uint32_t rel_type2 = index2.index - recgroup2.first.index;
+        if (rel_type1 != rel_type2) return false;
+      } else if (index1 != index2) {
+        return false;
+      }
+      return true;
+    }
+
+    bool EqualType(const CanonicalType& type1,
+                   const CanonicalType& type2) const {
+      if (!EqualTypeIndex(type1.supertype, type2.supertype)) return false;
+      if (type1.is_final != type2.is_final) return false;
+      if (type1.is_shared != type2.is_shared) return false;
+      switch (type1.kind) {
+        case CanonicalType::kFunction:
+          return type2.kind == CanonicalType::kFunction &&
+                 EqualSig(*type1.function_sig, *type2.function_sig);
+        case CanonicalType::kStruct:
+          return type2.kind == CanonicalType::kStruct &&
+                 EqualStructType(*type1.struct_type, *type2.struct_type);
+        case CanonicalType::kArray:
+          return type2.kind == CanonicalType::kArray &&
+                 EqualArrayType(*type1.array_type, *type2.array_type);
+      }
+    }
+
+    bool EqualTypes(base::Vector<const CanonicalType> types1,
+                    base::Vector<const CanonicalType> types2) const {
+      return std::equal(types1.begin(), types1.end(), types2.begin(),
+                        types2.end(),
+                        std::bind_front(&CanonicalEquality::EqualType, this));
+    }
+
+    bool EqualValueType(CanonicalValueType type1,
+                        CanonicalValueType type2) const {
+      if (type1.kind() != type2.kind()) return false;
+      const bool indexed = type1.has_index();
+      if (indexed != type2.has_index()) return false;
+      if (indexed) return EqualTypeIndex(type1.ref_index(), type2.ref_index());
+      const bool is_ref = type1.is_object_reference();
+      DCHECK_EQ(is_ref, type2.is_object_reference());
+      if (is_ref &&
+          type1.heap_representation() != type2.heap_representation()) {
+        return false;
+      }
+      return true;
+    }
+
+    bool EqualSig(const CanonicalSig& sig1, const CanonicalSig& sig2) const {
+      if (sig1.parameter_count() != sig2.parameter_count()) return false;
+      return std::equal(
+          sig1.all().begin(), sig1.all().end(), sig2.all().begin(),
+          sig2.all().end(),
+          std::bind_front(&CanonicalEquality::EqualValueType, this));
+    }
+
+    bool EqualStructType(const CanonicalStructType& type1,
+                         const CanonicalStructType& type2) const {
+      return std::equal(
+          type1.fields().begin(), type1.fields().end(), type2.fields().begin(),
+          type2.fields().end(),
+          std::bind_front(&CanonicalEquality::EqualValueType, this));
+    }
+
+    bool EqualArrayType(const CanonicalArrayType& type1,
+                        const CanonicalArrayType& type2) const {
+      return type1.mutability() == type2.mutability() &&
+             EqualValueType(type1.element_type(), type2.element_type());
+    }
+  };
+
+  struct CanonicalGroup {
+    CanonicalGroup(Zone* zone, size_t size, CanonicalTypeIndex first)
+        : types(zone->AllocateVector<CanonicalType>(size)), first(first) {
+      // size >= 2; otherwise a `CanonicalSingletonGroup` should have been used.
+      DCHECK_LE(2, size);
+    }
+
+    bool operator==(const CanonicalGroup& other) const {
+      CanonicalTypeIndex last{first.index +
+                              static_cast<uint32_t>(types.size() - 1)};
+      CanonicalTypeIndex other_last{
+          other.first.index + static_cast<uint32_t>(other.types.size() - 1)};
+      CanonicalEquality equality{{first, last}, {other.first, other_last}};
+      return equality.EqualTypes(types, other.types);
+>>>>>>> CHANGE (a4d354 [wasm] Fix equality of canonical value types)
     }
 
     size_t hash_value() const {
