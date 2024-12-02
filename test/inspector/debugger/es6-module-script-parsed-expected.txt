@@ -15,10 +15,11 @@ Running test: testLoadedModulesOnDebuggerEnable
         length : 39
         scriptId : <scriptId>
         scriptLanguage : JavaScript
-        sourceMapURL :
+        sourceMapURL : 
         startColumn : 0
         startLine : 0
         url : module1.js
+        wasmBuildId : 
     }
 }
 
@@ -37,10 +38,11 @@ Running test: testScriptEventsWhenDebuggerIsEnabled
         length : 39
         scriptId : <scriptId>
         scriptLanguage : JavaScript
-        sourceMapURL :
+        sourceMapURL : 
         startColumn : 0
         startLine : 0
         url : module2.js
+        wasmBuildId : 
     }
 }
 {
@@ -56,9 +58,10 @@ Running test: testScriptEventsWhenDebuggerIsEnabled
         length : 1
         scriptId : <scriptId>
         scriptLanguage : JavaScript
-        sourceMapURL :
+        sourceMapURL : 
         startColumn : 0
         startLine : 0
         url : module-with-syntax-error-2.js
+        wasmBuildId : 
     }
 }

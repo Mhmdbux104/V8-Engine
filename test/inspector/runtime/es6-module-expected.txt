@@ -13,10 +13,11 @@ Checks basic ES6 modules support.
         length : 83
         scriptId : <scriptId>
         scriptLanguage : JavaScript
-        sourceMapURL :
+        sourceMapURL : 
         startColumn : 0
         startLine : 0
         url : module1
+        wasmBuildId : 
     }
 }
 {
@@ -33,10 +34,11 @@ Checks basic ES6 modules support.
         length : 84
         scriptId : <scriptId>
         scriptLanguage : JavaScript
-        sourceMapURL :
+        sourceMapURL : 
         startColumn : 0
         startLine : 0
         url : module2
+        wasmBuildId : 
     }
 }
 {
@@ -53,10 +55,11 @@ Checks basic ES6 modules support.
         length : 286
         scriptId : <scriptId>
         scriptLanguage : JavaScript
-        sourceMapURL :
+        sourceMapURL : 
         startColumn : 0
         startLine : 0
         url : module3
+        wasmBuildId : 
     }
 }
 console.log(module1)
@@ -85,7 +88,7 @@ console.log(239)
                     lineNumber : 0
                     scriptId : <scriptId>
                 }
-                functionName :
+                functionName : 
                 location : {
                     columnNumber : 0
                     lineNumber : 9
@@ -124,7 +127,7 @@ console.log(239)
                 this : {
                     type : undefined
                 }
-                url :
+                url : 
             }
         ]
         hitBreakpoints : [
@@ -215,10 +218,11 @@ console.log(239)
         length : 1
         scriptId : <scriptId>
         scriptLanguage : JavaScript
-        sourceMapURL :
+        sourceMapURL : 
         startColumn : 0
         startLine : 0
         url : module4
+        wasmBuildId : 
     }
 }
 {

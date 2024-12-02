@@ -14,10 +14,11 @@ Check script with url:
         length : 16
         scriptId : <scriptId>
         scriptLanguage : JavaScript
-        sourceMapURL :
+        sourceMapURL : 
         startColumn : 0
         startLine : 0
         url : prefix://url
+        wasmBuildId : 
     }
 }
 Check script with sourceURL comment:
@@ -35,10 +36,11 @@ Check script with sourceURL comment:
         length : 37
         scriptId : <scriptId>
         scriptLanguage : JavaScript
-        sourceMapURL :
+        sourceMapURL : 
         startColumn : 0
         startLine : 0
         url : foo.js
+        wasmBuildId : 
     }
 }
 Check script failed to parse:
@@ -55,10 +57,11 @@ Check script failed to parse:
         length : 15
         scriptId : <scriptId>
         scriptLanguage : JavaScript
-        sourceMapURL :
+        sourceMapURL : 
         startColumn : 0
         startLine : 0
         url : prefix://url
+        wasmBuildId : 
     }
 }
 Check script failed to parse with sourceURL comment:
@@ -75,10 +78,11 @@ Check script failed to parse with sourceURL comment:
         length : 36
         scriptId : <scriptId>
         scriptLanguage : JavaScript
-        sourceMapURL :
+        sourceMapURL : 
         startColumn : 0
         startLine : 0
         url : foo.js
+        wasmBuildId : 
     }
 }
 Test runtime stack trace:
@@ -111,7 +115,7 @@ Test runtime stack trace:
                 }
                 [2] : {
                     columnNumber : 4
-                    functionName :
+                    functionName : 
                     lineNumber : 4
                     scriptId : <scriptId>
                     url : prefix://url
@@ -124,7 +128,7 @@ Test runtime stack trace:
 }
 Test debugger stack trace:
 [
-    [0] :
-    [1] :
-    [2] :
+    [0] : 
+    [1] : 
+    [2] : 
 ]
