@@ -1114,6 +1114,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
     DirectHandle<Context> context_;
     MaybeDirectHandle<Map> maybe_map_;
     MaybeDirectHandle<FeedbackCell> maybe_feedback_cell_;
+    FeedbackCell::ClosureCountTransition cell_transition_;
     AllocationType allocation_type_ = AllocationType::kOld;
 
     friend class Factory;
