@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df657943_58b28ada",
+        "filename": "include/js_protocol.pdl",
+        "patchSetId": 7
+      },
+      "lineNbr": 624,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2024-12-02T12:23:19Z",
+      "side": 1,
+      "message": "Having written the comments below I now realize DebugSymbols maybe wasn\u0027t the best place to put this, my bad! Per tool conventions, build_id isn\u0027t tied to DWARF so we shouldn\u0027t encode it as such. WDYT about putting it directly on the scriptParsed event and scriptFailedToParse events (as wasmBuildId maybe)? Would that make sense?\n\nCC @kimanh@chromium.org because she\u0027s worked on this last.",
+      "revId": "d77f509a6ac2b1343ed2e7094bdcb4d6cc414e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd3a8c10_e8db19c7",
+        "filename": "src/debug/debug-interface.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 840,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2024-12-02T12:23:19Z",
+      "side": 1,
+      "message": "build_id isn\u0027t tied to DWARF. If the section exists V8 should return it unconditionally",
+      "revId": "d77f509a6ac2b1343ed2e7094bdcb4d6cc414e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36d50591_471b83ed",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 1402,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2024-12-02T12:23:19Z",
+      "side": 1,
+      "message": "same as above, this shouldn\u0027t depend on DWARF.",
+      "revId": "d77f509a6ac2b1343ed2e7094bdcb4d6cc414e11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
