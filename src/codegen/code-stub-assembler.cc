@@ -6303,10 +6303,17 @@ TNode<IntPtrT> CodeStubAssembler::TryTaggedToInt32AsIntPtr(
 }
 
 TNode<Float64T> CodeStubAssembler::TryTaggedToFloat64(
-    TNode<Object> value, Label* if_valueisnotnumber) {
+    TNode<Object> value, Label* if_valueisundefined, Label* if_valueisnotnumber) {
   return Select<Float64T>(
       TaggedIsSmi(value), [&]() { return SmiToFloat64(CAST(value)); },
       [&]() {
+#ifdef DEBUG
+        // FIXME(nicohartmann):
+        // Print("!TryTaggedToFloat64::IsHeapNumber");
+#endif
+        if(v8_flags.undefined_double && if_valueisundefined) {
+          GotoIf(IsUndefined(value), if_valueisundefined);
+        }
         GotoIfNot(IsHeapNumber(CAST(value)), if_valueisnotnumber);
         return LoadHeapNumberValue(CAST(value));
       });
@@ -6328,7 +6335,7 @@ TNode<Float64T> CodeStubAssembler::TruncateTaggedToFloat64(
 
     // Convert {value} to Float64 if it is a number and convert it to a number
     // otherwise.
-    var_result = TryTaggedToFloat64(value, &if_valueisnotnumber);
+    var_result = TryTaggedToFloat64(value, nullptr, &if_valueisnotnumber);
     Goto(&done_loop);
 
     BIND(&if_valueisnotnumber);
@@ -6470,6 +6477,7 @@ void CodeStubAssembler::TaggedToWord32OrBigIntImpl(
       BIND(&is_oddball);
       var_value =
           LoadObjectField(value_heap_object, offsetof(Oddball, to_number_));
+      Print("TaggedToWord32OrBigIntImpl: kNumberOrOddball feedback");
       OverwriteFeedback(feedback.var_feedback,
                         BinaryOperationFeedback::kNumberOrOddball);
       Goto(&check_if_smi);
@@ -9229,6 +9237,7 @@ void CodeStubAssembler::TaggedToBigInt(TNode<Context> context,
   Goto(if_bigint);
 
   BIND(&is_oddball);
+  Print("TaggedToBigInt: kNumberOrOddball feedback");
   OverwriteFeedback(var_feedback, BinaryOperationFeedback::kNumberOrOddball);
   Goto(if_not_bigint);
 }
@@ -13306,6 +13315,7 @@ void CodeStubAssembler::EmitElementStore(
     ElementsKind elements_kind, KeyedAccessStoreMode store_mode, Label* bailout,
     TNode<Context> context, TVariable<Object>* maybe_converted_value) {
   CSA_DCHECK(this, Word32BinaryNot(IsJSProxy(object)));
+  // Print("EmitElementStore [0]");
 
   TNode<FixedArrayBase> elements = LoadElements(object);
   if (!(IsSmiOrObjectElementsKind(elements_kind) ||
@@ -13313,12 +13323,15 @@ void CodeStubAssembler::EmitElementStore(
         IsNonextensibleElementsKind(elements_kind))) {
     CSA_DCHECK(this, Word32BinaryNot(IsFixedCOWArrayMap(LoadMap(elements))));
   } else if (!StoreModeHandlesCOW(store_mode)) {
+    // Print("EmitElementStore [1]");
     GotoIf(IsFixedCOWArrayMap(LoadMap(elements)), bailout);
   }
 
   // TODO(ishell): introduce TryToIntPtrOrSmi() and use BInt.
+  // Print("EmitElementStore [2]");
   TNode<IntPtrT> intptr_key = TryToIntptr(key, bailout);
-
+  // Print("EmitElementStore [3]");
+ 
   // TODO(rmcilroy): TNodify the converted value once this funciton and
   // StoreElement are templated based on the type elements_kind type.
   if (IsTypedArrayOrRabGsabTypedArrayElementsKind(elements_kind)) {
@@ -13338,18 +13351,21 @@ void CodeStubAssembler::EmitElementStore(
       case RAB_GSAB_UINT32_ELEMENTS:
       case RAB_GSAB_INT32_ELEMENTS:
       case RAB_GSAB_UINT8_CLAMPED_ELEMENTS:
+        // Print("EmitElementStore [4]");
         EmitElementStoreTypedArray<Word32T>(typed_array, intptr_key, value,
                                             elements_kind, store_mode, bailout,
                                             context, maybe_converted_value);
         break;
       case FLOAT32_ELEMENTS:
       case RAB_GSAB_FLOAT32_ELEMENTS:
+        // Print("EmitElementStore [5]");
         EmitElementStoreTypedArray<Float32T>(typed_array, intptr_key, value,
                                              elements_kind, store_mode, bailout,
                                              context, maybe_converted_value);
         break;
       case FLOAT64_ELEMENTS:
       case RAB_GSAB_FLOAT64_ELEMENTS:
+        // Print("EmitElementStore [6]");
         EmitElementStoreTypedArray<Float64T>(typed_array, intptr_key, value,
                                              elements_kind, store_mode, bailout,
                                              context, maybe_converted_value);
@@ -13358,12 +13374,14 @@ void CodeStubAssembler::EmitElementStore(
       case BIGUINT64_ELEMENTS:
       case RAB_GSAB_BIGINT64_ELEMENTS:
       case RAB_GSAB_BIGUINT64_ELEMENTS:
+        // Print("EmitElementStore [7]");
         EmitElementStoreTypedArray<BigInt>(typed_array, intptr_key, value,
                                            elements_kind, store_mode, bailout,
                                            context, maybe_converted_value);
         break;
       case FLOAT16_ELEMENTS:
       case RAB_GSAB_FLOAT16_ELEMENTS:
+        // Print("EmitElementStore [8]");
         EmitElementStoreTypedArray<Float16RawBitsT>(
             typed_array, intptr_key, value, elements_kind, store_mode, bailout,
             context, maybe_converted_value);
@@ -13371,22 +13389,43 @@ void CodeStubAssembler::EmitElementStore(
       default:
         UNREACHABLE();
     }
+    // Print("EmitElementStore [9]");
     return;
   }
   DCHECK(IsFastElementsKind(elements_kind) ||
          IsSealedElementsKind(elements_kind) ||
          IsNonextensibleElementsKind(elements_kind));
 
+  // Print("EmitElementStore [10]");
+ 
   // In case value is stored into a fast smi array, assure that the value is
   // a smi before manipulating the backing store. Otherwise the backing store
   // may be left in an invalid state.
   std::optional<TNode<Float64T>> float_value;
   if (IsSmiElementsKind(elements_kind)) {
+    // Print("EmitElementStore [11]");
     GotoIfNot(TaggedIsSmi(value), bailout);
   } else if (IsDoubleElementsKind(elements_kind)) {
-    float_value = TryTaggedToFloat64(value, bailout);
+    // Print("EmitElementStore [12]");
+    Label float_done(this), is_undefined(this);
+    TVARIABLE(Float64T, float_var);
+    float_var = TryTaggedToFloat64(value, &is_undefined, bailout);
+    Goto(&float_done);
+
+    if(v8_flags.undefined_double) {
+      BIND(&is_undefined);
+      {
+        float_var = Float64Constant(UndefinedNan());
+        Goto(&float_done);
+      }
+    }
+
+    BIND(&float_done);
+    float_value = float_var.value();    
   }
 
+  // Print("EmitElementStore [13]");
+ 
   TNode<Smi> smi_length = Select<Smi>(
       IsJSArray(object),
       [=, this]() {
@@ -13395,19 +13434,23 @@ void CodeStubAssembler::EmitElementStore(
       },
       [=, this]() { return LoadFixedArrayBaseLength(elements); });
 
+  // Print("EmitElementStore [14]");
   TNode<UintPtrT> length = Unsigned(PositiveSmiUntag(smi_length));
   if (StoreModeCanGrow(store_mode) &&
       !(IsSealedElementsKind(elements_kind) ||
         IsNonextensibleElementsKind(elements_kind))) {
+    // Print("EmitElementStore [15]");
     elements = CheckForCapacityGrow(object, elements, elements_kind, length,
                                     intptr_key, bailout);
   } else {
+    // Print("EmitElementStore [16]");
     GotoIfNot(UintPtrLessThan(Unsigned(intptr_key), length), bailout);
   }
 
   // Cannot store to a hole in holey sealed elements so bailout.
   if (elements_kind == HOLEY_SEALED_ELEMENTS ||
       elements_kind == HOLEY_NONEXTENSIBLE_ELEMENTS) {
+    // Print("EmitElementStore [17]");
     TNode<Object> target_value =
         LoadFixedArrayElement(CAST(elements), intptr_key);
     GotoIf(IsTheHole(target_value), bailout);
@@ -13418,14 +13461,18 @@ void CodeStubAssembler::EmitElementStore(
   if (!(IsSmiOrObjectElementsKind(elements_kind) ||
         IsSealedElementsKind(elements_kind) ||
         IsNonextensibleElementsKind(elements_kind))) {
+    // Print("EmitElementStore [18]");
     CSA_DCHECK(this, Word32BinaryNot(IsFixedCOWArrayMap(LoadMap(elements))));
   } else if (StoreModeHandlesCOW(store_mode)) {
+    // Print("EmitElementStore [19]");
     elements = CopyElementsOnWrite(object, elements, elements_kind,
                                    Signed(length), bailout);
   }
 
+  // Print("EmitElementStore [20]");
   CSA_DCHECK(this, Word32BinaryNot(IsFixedCOWArrayMap(LoadMap(elements))));
   if (float_value) {
+    // Print("EmitElementStore [21]");
     StoreElement(elements, elements_kind, intptr_key, float_value.value());
   } else {
     if (elements_kind == SHARED_ARRAY_ELEMENTS) {
@@ -13436,6 +13483,8 @@ void CodeStubAssembler::EmitElementStore(
       StoreElement(elements, elements_kind, intptr_key, value);
     }
   }
+
+  // Print("EmitElementStore [22]");
 }
 
 TNode<FixedArrayBase> CodeStubAssembler::CheckForCapacityGrow(

@@ -520,11 +520,14 @@ void FeedbackVector::TraceFeedbackChange(Isolate* isolate,
                                          Tagged<FeedbackVector> vector,
                                          FeedbackSlot slot,
                                          const char* reason) {
+  int slot_id = -1;
+  USE(slot_id);
   int slot_count = vector->metadata()->slot_count();
   StdoutStream os;
   if (slot.IsInvalid()) {
     os << "[Feedback slots in ";
   } else {
+    slot_id = slot.ToInt();
     FeedbackSlotKind kind = vector->metadata()->GetKind(slot);
     os << "[Feedback slot " << slot.ToInt() << "/" << slot_count << " ("
        << FeedbackMetadata::Kind2String(kind) << ")"

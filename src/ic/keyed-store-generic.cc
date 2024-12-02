@@ -9,6 +9,7 @@
 #include "src/codegen/code-factory.h"
 #include "src/codegen/code-stub-assembler-inl.h"
 #include "src/codegen/interface-descriptors.h"
+#include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/ic/accessor-assembler.h"
 #include "src/objects/contexts.h"
@@ -497,6 +498,10 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
              &transition_to_object);
       BIND(&transition_to_double);
       {
+#ifdef DEBUG
+        // FIXME(nicohartmann):
+        // Print("transition_to_double");
+#endif
         // If we're adding holes at the end, always transition to a holey
         // elements kind, otherwise try to remain packed.
         ElementsKind target_kind = update_length == kBumpLengthWithGap
@@ -518,6 +523,10 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
 
       BIND(&transition_to_object);
       {
+#ifdef DEBUG
+        // FIXME(nicohartmann):
+        // Print("transition_to_object");
+#endif
         // If we're adding holes at the end, always transition to a holey
         // elements kind, otherwise try to remain packed.
         ElementsKind target_kind = update_length == kBumpLengthWithGap
@@ -562,8 +571,9 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
     // Try to store the value as a double.
     {
       Label non_number_value(this);
+      Label undefined_value(this);
       TNode<Float64T> double_value =
-          TryTaggedToFloat64(value, &non_number_value);
+          TryTaggedToFloat64(value, &undefined_value, &non_number_value);
 
       // Make sure we do not store signalling NaNs into double arrays.
       double_value = Float64SilenceNaN(double_value);
@@ -576,11 +586,31 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
                           double_value);
       MaybeUpdateLengthAndReturn(receiver, index, value, update_length);
 
+      // Convert undefined to double value.
+      if(v8_flags.undefined_double) {
+        BIND(&undefined_value);
+        // FIXME(nicohartmann): Unify with above.
+ 
+        // If we're about to introduce holes, ensure holey elements.
+        if (update_length == kBumpLengthWithGap) {
+          TryChangeToHoleyMap(receiver, receiver_map, elements_kind, context,
+                              PACKED_DOUBLE_ELEMENTS, slow);
+        }
+        StoreNoWriteBarrier(MachineRepresentation::kWord64, elements, offset,
+                            Uint64Constant(kUndefinedNanInt64));
+                            //double_value);
+        MaybeUpdateLengthAndReturn(receiver, index, value, update_length);
+      }
+
       BIND(&non_number_value);
     }
 
     // Transition to object elements.
     {
+#ifdef DEBUG
+      // FIXME(nicohartmann):
+      // Print("non_number_value");
+#endif
       TNode<NativeContext> native_context = LoadNativeContext(context);
       ElementsKind target_kind = update_length == kBumpLengthWithGap
                                      ? HOLEY_ELEMENTS
