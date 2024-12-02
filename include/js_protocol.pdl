@@ -621,6 +621,7 @@ domain Debugger
         ExternalDWARF
       # URL of the external symbol source.
       optional string externalURL
+      optional string buildId
 
   # Fired when virtual machine fails to parse the script.
   event scriptFailedToParse

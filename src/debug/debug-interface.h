@@ -260,6 +260,7 @@ class WasmScript : public Script {
     enum class Type { SourceMap, EmbeddedDWARF, ExternalDWARF };
     Type type;
     v8::MemorySpan<const char> external_url;
+    Maybe<v8::MemorySpan<const uint8_t>> build_id;
   };
   std::vector<DebugSymbols> GetDebugSymbols() const;
 
@@ -273,6 +274,8 @@ class WasmScript : public Script {
                    std::vector<int>* function_body_offsets);
 
   uint32_t GetFunctionHash(int function_index);
+
+  Maybe<v8::MemorySpan<const uint8_t>> GetModuleBuildId() const;
 
   int CodeOffset() const;
   int CodeLength() const;
