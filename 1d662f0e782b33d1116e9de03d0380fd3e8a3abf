@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74bdcc3a_a742bae2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-02T11:24:13Z",
+      "side": 1,
+      "message": "Thanks for the review! There were two distinct failing DCHECKs, both were new, both could be addressed by reordering operations to avoid having temporarily-invalid objects at allocation points in the middle of updating that object\u0027s state.\n\nLanding.",
+      "revId": "1d662f0e782b33d1116e9de03d0380fd3e8a3abf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
