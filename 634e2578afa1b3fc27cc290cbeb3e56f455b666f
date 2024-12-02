@@ -16,6 +16,41 @@
       "message": "Thanks for the review and the suggestions! Comments addressed, PTAL.\n\n(FWIW, I find the full set of DCHECKs you requested a bit excessive, but considering how hard it was to debug earlier unfinished states of this CL, I ain\u0027t complaining -- I probably should have added \"excessive\" checks much earlier 😊)",
       "revId": "634e2578afa1b3fc27cc290cbeb3e56f455b666f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db4bada1_71213796",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-02T09:40:47Z",
+      "side": 1,
+      "message": "Ack, the full set of `DCHECK`s is a bit excessive, but better too many than too few :) \nI like to add such checks as early as possible, already while working on the CL, to catch any problems as soon as possible. The heap-verification checks are the ones that are probably least helpful now, because we would expect the other checks to catch problems earlier. But they are still good to document and verify the overall structure, and have helped finding issues before where we just allocated data structures too big, and of course that didn\u0027t cause any problems at runtime.",
+      "parentUuid": "9873fce6_1900162e",
+      "revId": "634e2578afa1b3fc27cc290cbeb3e56f455b666f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ad0e74c_ddc25570",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-02T09:40:47Z",
+      "side": 1,
+      "message": "Very nice, thanks!\n\nSeems like one (old?) DCHECK is failing now.",
+      "revId": "634e2578afa1b3fc27cc290cbeb3e56f455b666f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
