@@ -22,6 +22,30 @@
       },
       "revId": "8e759159ce74f84aa7d0ce1111b7482e60f09e8d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6487a28_de827722",
+        "filename": "src/json/json-parser.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1600,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-12-02T08:36:12Z",
+      "side": 1,
+      "message": "Oops, fixing this as a follow up.",
+      "parentUuid": "14c87429_27656155",
+      "range": {
+        "startLine": 1600,
+        "startChar": 43,
+        "endLine": 1600,
+        "endChar": 56
+      },
+      "revId": "8e759159ce74f84aa7d0ce1111b7482e60f09e8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
