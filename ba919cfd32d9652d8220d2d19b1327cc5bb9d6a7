@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c832846f_b0a16912",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-02T15:47:07Z",
+      "side": 1,
+      "message": "lgtm from my side\n\nPlease wait for Omer who may know more issues with the limit these days",
+      "revId": "ba919cfd32d9652d8220d2d19b1327cc5bb9d6a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
