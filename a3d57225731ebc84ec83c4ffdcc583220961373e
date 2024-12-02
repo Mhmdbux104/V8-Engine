@@ -1,0 +1,129 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "476eca0c_5816c7a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-12-02T08:41:05Z",
+      "side": 1,
+      "message": "Nice! Overall LGTM, with one questions and a few nits/suggestions",
+      "revId": "a3d57225731ebc84ec83c4ffdcc583220961373e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e359b09_6f4547c7",
+        "filename": "src/codegen/ia32/register-ia32.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 141,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-12-02T08:41:05Z",
+      "side": 1,
+      "message": "Nit: do we plan to ever use it here? We could also say something like \"The dispatch handle register is only needed for the sandbox, which isn\u0027t available on ia32\"",
+      "revId": "a3d57225731ebc84ec83c4ffdcc583220961373e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1938bd3e_72bc3bba",
+        "filename": "src/sandbox/external-entity-table-inl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-12-02T08:41:05Z",
+      "side": 1,
+      "message": "Nit: maybe in external-entity-table.h, could we add a static_assert that V8_ENABLE_SANDBOX_BOOL implies that we use contiguous memory?",
+      "revId": "a3d57225731ebc84ec83c4ffdcc583220961373e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1251a23d_c8ad6b39",
+        "filename": "src/sandbox/js-dispatch-table.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-12-02T08:41:05Z",
+      "side": 1,
+      "message": "Same, maybe `#error` instead",
+      "revId": "a3d57225731ebc84ec83c4ffdcc583220961373e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2a40ca16_33d31fe5",
+        "filename": "src/sandbox/js-dispatch-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-12-02T08:41:05Z",
+      "side": 1,
+      "message": "Nit: maybe `#if defined(V8_TARGET_ARCH_64_BIT)` for consistency with the `elif`? But fine either way",
+      "revId": "a3d57225731ebc84ec83c4ffdcc583220961373e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a6a6753_bd280c9e",
+        "filename": "src/sandbox/js-dispatch-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-12-02T08:41:05Z",
+      "side": 1,
+      "message": "Nit: maybe `#error \"Unsupported Architecture\"`?",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 15
+      },
+      "revId": "a3d57225731ebc84ec83c4ffdcc583220961373e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc2f989b_7569615f",
+        "filename": "src/sandbox/js-dispatch-table.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-12-02T08:41:05Z",
+      "side": 1,
+      "message": "Why do we need an extra `next_free_entry_` field? Can we not e.g. reuse the `entrypoint_` or `encoded_word_` field? Or is that future work?",
+      "revId": "a3d57225731ebc84ec83c4ffdcc583220961373e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
