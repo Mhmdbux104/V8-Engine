@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "129ff10a_22139d0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3429636
+      },
+      "writtenOn": "2024-12-02T05:34:07Z",
+      "side": 1,
+      "message": "Could you review this CL?\n\nThis API is needed for the Long Animation Frames (LoAF) API to provide sourceCharPosition in the script entries.",
+      "revId": "d4c0acb6c7f42ff1692fa909d7e7078b39055316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
