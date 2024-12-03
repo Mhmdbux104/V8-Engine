@@ -914,7 +914,19 @@ V8_INLINE size_t Sweeper::FreeAndProcessFreedMemory(
   size_t size = static_cast<size_t>(free_end - free_start);
   if (free_space_treatment_mode == FreeSpaceTreatmentMode::kZapFreeSpace) {
     CodePageMemoryModificationScopeForDebugging memory_modification_scope(page);
+#ifdef V8_ENABLE_OOP_JIT
+    if (JitServer::IsEnabled() && page->Chunk()->executable()) {
+      JitTransaction transaction;
+      for (Address addr = free_start; addr < free_end; addr += kTaggedSize) {
+        transaction.WriteTagged(addr, static_cast<Tagged_t>(kZapValue));
+      }
+      transaction.Commit();
+    } else {
+      AtomicZapBlock(free_start, size);
+    }
+#else
     AtomicZapBlock(free_start, size);
+#endif  // V8_ENABLE_OOP_JIT
   }
   freed_bytes = reinterpret_cast<PagedSpaceBase*>(space)->FreeDuringSweep(
       free_start, size);

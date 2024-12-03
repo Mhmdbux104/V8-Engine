@@ -16,6 +16,10 @@
 #include "src/base/platform/mutex.h"
 #include "src/common/globals.h"
 
+#ifdef V8_ENABLE_OOP_JIT
+#include "src/sandbox/oop-jit.h"
+#endif  // V8_ENABLE_OOP_JIT
+
 namespace v8 {
 namespace internal {
 
@@ -441,6 +445,12 @@ class WritableJitAllocation {
 
   V8_INLINE void ClearBytes(size_t offset, size_t len);
 
+#ifdef V8_ENABLE_OOP_JIT
+  void Commit() {
+    if (transaction_) transaction_->Commit();
+  }
+#endif  // V8_ENABLE_OOP_JIT
+
   Address address() const { return address_; }
   size_t size() const { return allocation_.Size(); }
 
@@ -452,11 +462,13 @@ class WritableJitAllocation {
   V8_INLINE WritableJitAllocation(Address addr, size_t size,
                                   ThreadIsolation::JitAllocationType type,
                                   JitAllocationSource source,
-                                  bool enforce_write_api = false);
+                                  bool enforce_write_api = false,
+                                  bool executable = true);
   // Used for non-executable memory.
   V8_INLINE WritableJitAllocation(Address addr, size_t size,
                                   ThreadIsolation::JitAllocationType type,
-                                  bool enforce_write_api);
+                                  bool enforce_write_api,
+                                  bool executable = true);
 
   ThreadIsolation::JitPageReference& page_ref() { return page_ref_.value(); }
 
@@ -477,6 +489,10 @@ class WritableJitAllocation {
   std::optional<ThreadIsolation::JitPageReference> page_ref_;
   const ThreadIsolation::JitAllocation allocation_;
   bool enforce_write_api_ = false;
+
+#ifdef V8_ENABLE_OOP_JIT
+  std::optional<JitTransaction> transaction_;
+#endif  // V8_ENABLE_OOP_JIT
 
   friend class ThreadIsolation;
   friend class WritableJitPage;
@@ -509,6 +525,11 @@ class WritableFreeSpace {
   base::Address Address() const { return address_; }
   int Size() const { return size_; }
   bool Executable() const { return executable_; }
+#ifdef V8_ENABLE_OOP_JIT
+  void Commit() const {
+    if (transaction_) transaction_->Commit();
+  }
+#endif  // V8_ENABLE_OOP_JIT
 
  private:
   WritableFreeSpace(base::Address addr, size_t size, bool executable);
@@ -516,6 +537,9 @@ class WritableFreeSpace {
   const base::Address address_;
   const int size_;
   const bool executable_;
+#ifdef V8_ENABLE_OOP_JIT
+  const std::unique_ptr<JitTransaction> transaction_;
+#endif  // V8_ENABLE_OOP_JIT
 
   friend class WritableJitPage;
 };
