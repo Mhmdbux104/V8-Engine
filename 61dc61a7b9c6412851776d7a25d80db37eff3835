@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59f1ccc2_9950fa9b",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-03T09:34:18Z",
+      "side": 0,
+      "message": "FYI, I also removed a forgotten \"hypothetical\" here.",
+      "revId": "61dc61a7b9c6412851776d7a25d80db37eff3835",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
