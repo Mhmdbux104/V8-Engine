@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3667ff01_60339780",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-12-03T15:03:30Z",
+      "side": 1,
+      "message": "@Philip Thanks for your review, I am renaming \u0027wasmBuildId\u0027 as \u0027buildId\u0027 in the next patchset.\n\nI have a question: I see that these blink tests are failing in the \u0027linux-build-rel\u0027 and \u0027linux-rel\u0027 pipeline:\n\n- http/tests/inspector-protocol/debugger/debugger-script-parsed-generated-module-scripts.js\n- virtual/verify-minimal-resource-request-kill-switch/http/tests/inspector-protocol/debugger/debugger-script-parsed-generated-module-scripts.js\n\nHow do I fix (or disable) these tests in the `v8` repository?",
+      "revId": "a4204352aa0b023b1049a9a0461de4644ca3c9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5a71da3_a213ca59",
@@ -31,6 +48,24 @@
       "writtenOn": "2024-12-03T09:49:06Z",
       "side": 1,
       "message": "Those trailing comments are generally a bit weird, but if we want to keep them we should use a much shorter comment for the build_id section to not break formatting completelety.",
+      "revId": "a4204352aa0b023b1049a9a0461de4644ca3c9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa799405_937cd715",
+        "filename": "src/wasm/wasm-constants.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-12-03T15:03:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5a71da3_a213ca59",
       "revId": "a4204352aa0b023b1049a9a0461de4644ca3c9aa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
