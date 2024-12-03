@@ -699,13 +699,6 @@ void SemiSpaceNewSpace::MakeUnusedPagesInToSpaceIterable() {
   }
 }
 
-bool SemiSpaceNewSpace::ShouldBePromoted(Address address) const {
-  PageMetadata* page = PageMetadata::FromAddress(address);
-  Address current_age_mark = age_mark();
-  return page->Chunk()->IsFlagSet(MemoryChunk::NEW_SPACE_BELOW_AGE_MARK) &&
-         (!page->ContainsLimit(current_age_mark) || address < current_age_mark);
-}
-
 std::unique_ptr<ObjectIterator> SemiSpaceNewSpace::GetObjectIterator(
     Heap* heap) {
   return std::unique_ptr<ObjectIterator>(new SemiSpaceObjectIterator(this));
