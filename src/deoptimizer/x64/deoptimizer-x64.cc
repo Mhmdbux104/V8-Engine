@@ -45,6 +45,18 @@ void Deoptimizer::PatchJumpToTrampoline(Address pc, Address new_pc) {
     return;
   }
 
+  int offset = static_cast<int>(new_pc - pc);
+
+#ifdef V8_ENABLE_OOP_JIT
+  if (JitServer::IsEnabled()) {
+    JitTransaction t;
+    Assembler masm(AssemblerOptions{});
+    masm.jmp_rel(offset);
+    t.WriteBuf(pc, masm.buffer_start(), masm.instruction_size());
+    return;
+  }
+#endif  // V8_ENABLE_OOP_JIT
+
   RwxMemoryWriteScope rwx_write_scope("Patch jump to deopt trampoline");
   // We'll overwrite only one instruction of 5-bytes. Give enough
   // space not to try to grow the buffer.
@@ -52,7 +64,6 @@ void Deoptimizer::PatchJumpToTrampoline(Address pc, Address new_pc) {
   Assembler masm(
       AssemblerOptions{},
       ExternalAssemblerBuffer(reinterpret_cast<uint8_t*>(pc), kSize));
-  int offset = static_cast<int>(new_pc - pc);
   masm.jmp_rel(offset);
   FlushInstructionCache(pc, kSize);
 }

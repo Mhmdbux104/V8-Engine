@@ -37,7 +37,7 @@ void ZapBlock(Address start, size_t size_in_bytes, uintptr_t zap_value);
 
 // Zaps a contiguous block of code memory [start..(start+size_in_bytes)[ with
 // kCodeZapValue.
-V8_EXPORT_PRIVATE void ZapCodeBlock(Address start, int size_in_bytes);
+V8_EXPORT_PRIVATE void ZapCodeBlock(Address start, size_t size_in_bytes);
 
 }  // namespace v8::internal::heap
 

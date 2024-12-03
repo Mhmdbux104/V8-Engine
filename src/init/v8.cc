@@ -183,6 +183,10 @@ void V8::Initialize() {
 
   base::OS::Initialize(abort_mode, v8_flags.gc_fake_mmap);
 
+#ifdef V8_ENABLE_OOP_JIT
+  if (v8_flags.oop_jit) GetJitServer()->Initialize();
+#endif  // V8_ENABLE_OOP_JIT
+
   if (v8_flags.random_seed) {
     GetPlatformPageAllocator()->SetRandomMmapSeed(v8_flags.random_seed);
     GetPlatformVirtualAddressSpace()->SetRandomSeed(v8_flags.random_seed);

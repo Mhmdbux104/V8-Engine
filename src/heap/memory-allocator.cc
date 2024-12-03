@@ -239,7 +239,15 @@ MemoryAllocator::AllocateUninitializedChunkAt(BaseSpace* space,
       CodePageMemoryModificationScopeForDebugging memory_write_scope(
           isolate_->heap(), &reservation,
           base::AddressRegion(base, chunk_size));
+#ifdef V8_ENABLE_OOP_JIT
+      if (JitServer::IsEnabled()) {
+        heap::ZapCodeBlock(base, chunk_size);
+      } else {
+        heap::ZapBlock(base, chunk_size, kZapValue);
+      }
+#else
       heap::ZapBlock(base, chunk_size, kZapValue);
+#endif  // V8_ENABLE_OOP_JIT
     } else {
       DCHECK_EQ(executable, NOT_EXECUTABLE);
       // Zap both page header and object area at once. No guard page in-between.
@@ -446,12 +454,7 @@ PageMetadata* MemoryAllocator::AllocatePage(
     // And mark the page as black allocated.
     flags |= MemoryChunk::BLACK_ALLOCATED;
   }
-  if (executable) {
-    RwxMemoryWriteScope scope("Initialize a new MemoryChunk.");
-    chunk = new (chunk_info->chunk) MemoryChunk(flags, metadata);
-  } else {
-    chunk = new (chunk_info->chunk) MemoryChunk(flags, metadata);
-  }
+  chunk = MemoryChunk::New(chunk_info->chunk, flags, metadata, executable);
 
 #ifdef DEBUG
   if (chunk->executable()) RegisterExecutableMemoryChunk(metadata);
@@ -477,7 +480,8 @@ ReadOnlyPageMetadata* MemoryAllocator::AllocateReadOnlyPage(
       isolate_->heap(), space, chunk_info->size, chunk_info->area_start,
       chunk_info->area_end, std::move(chunk_info->reservation));
 
-  new (chunk_info->chunk) MemoryChunk(metadata->InitialFlags(), metadata);
+  MemoryChunk::New(chunk_info->chunk, metadata->InitialFlags(), metadata,
+                   /*executable=*/false);
 
   SandboxHardwareSupport::NotifyReadOnlyPageCreated(
       metadata->ChunkAddress(), metadata->size(),
@@ -512,12 +516,7 @@ LargePageMetadata* MemoryAllocator::AllocateLargePage(
   }
   MemoryChunk* chunk;
   MemoryChunk::MainThreadFlags flags = metadata->InitialFlags(executable);
-  if (executable) {
-    RwxMemoryWriteScope scope("Initialize a new MemoryChunk.");
-    chunk = new (chunk_info->chunk) MemoryChunk(flags, metadata);
-  } else {
-    chunk = new (chunk_info->chunk) MemoryChunk(flags, metadata);
-  }
+  chunk = MemoryChunk::New(chunk_info->chunk, flags, metadata, executable);
 
 #ifdef DEBUG
   if (chunk->executable()) RegisterExecutableMemoryChunk(metadata);
