@@ -157,6 +157,30 @@
       },
       "revId": "d4c0acb6c7f42ff1692fa909d7e7078b39055316",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90279093_d8b35ee3",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3316,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2024-12-03T08:40:49Z",
+      "side": 1,
+      "message": "Ok, then we should come up with a different name here (unless somehow this is a known term in the JS/HTML Spec world).\n\nEvery script can have a start position[1] and the current name can be easily mistaken for that.\n\nCan we just use `GetSourcePosition` instead?\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/objects/script.tq;l\u003d27?c\u003d3",
+      "parentUuid": "7a613d41_d564a10f",
+      "range": {
+        "startLine": 3316,
+        "startChar": 0,
+        "endLine": 3316,
+        "endChar": 52
+      },
+      "revId": "d4c0acb6c7f42ff1692fa909d7e7078b39055316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
