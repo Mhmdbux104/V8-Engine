@@ -108,6 +108,24 @@
       "message": "Looks like this should also be removed and calls replaced by `GetCodePointerHandle`.",
       "revId": "16ee11c79def38f3211c77971ff3635d0c1d01ae",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b043c717_05c487bf",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2082,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-03T10:17:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4e590420_0526b6ad",
+      "revId": "16ee11c79def38f3211c77971ff3635d0c1d01ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
