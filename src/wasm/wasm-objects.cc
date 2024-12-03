@@ -1123,11 +1123,7 @@ FunctionTargetAndImplicitArg::FunctionTargetAndImplicitArg(
 
 namespace {
 Address WasmCodePointerAddress(WasmCodePointer pointer) {
-#ifdef V8_ENABLE_WASM_CODE_POINTER_TABLE
   return wasm::GetProcessWideWasmCodePointerTable()->GetEntrypoint(pointer);
-#else
-  return pointer;
-#endif
 }
 }  // namespace
 

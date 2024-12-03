@@ -63,7 +63,7 @@ class MaybeRegisterRepresentation {
   }
 
   static constexpr MaybeRegisterRepresentation WasmCodePointer() {
-    return V8_ENABLE_WASM_CODE_POINTER_TABLE_BOOL ? Word32() : WordPtr();
+    return Word32();
   }
 
   static constexpr MaybeRegisterRepresentation Float32() {
@@ -349,9 +349,7 @@ class RegisterRepresentation : public MaybeRegisterRepresentation {
   }
 
   static constexpr RegisterRepresentation WasmCodePointer() {
-    return V8_ENABLE_WASM_CODE_POINTER_TABLE_BOOL
-               ? RegisterRepresentation::Word32()
-               : RegisterRepresentation::WordPtr();
+    return RegisterRepresentation::Word32();
   }
 };
 
@@ -621,13 +619,7 @@ class MemoryRepresentation {
   static constexpr MemoryRepresentation IndirectPointer() {
     return MemoryRepresentation(Enum::kIndirectPointer);
   }
-  static constexpr MemoryRepresentation WasmCodePointer() {
-    if constexpr (V8_ENABLE_WASM_CODE_POINTER_TABLE_BOOL) {
-      return Uint32();
-    } else {
-      return UintPtr();
-    }
-  }
+  static constexpr MemoryRepresentation WasmCodePointer() { return Uint32(); }
   static constexpr MemoryRepresentation SandboxedPointer() {
     return MemoryRepresentation(Enum::kSandboxedPointer);
   }
