@@ -16,6 +16,46 @@
       "message": "PTAL; see next CL for usages.",
       "revId": "db3986ce49ea385eb66fa303b186eade6375124c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0380bb7d_3c9b2808",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-03T10:41:01Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "db3986ce49ea385eb66fa303b186eade6375124c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d87ae603_4add8b70",
+        "filename": "src/zone/zone.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-03T10:41:01Z",
+      "side": 1,
+      "message": "nit: `stores`",
+      "range": {
+        "startLine": 284,
+        "startChar": 20,
+        "endLine": 284,
+        "endChar": 25
+      },
+      "revId": "db3986ce49ea385eb66fa303b186eade6375124c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
