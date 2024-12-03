@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccd7a052_68d71f67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-12-03T12:04:32Z",
+      "side": 1,
+      "message": "I think this is ready for a first round of review. Benchmarks look neutral now (as expected, the same change for the CppHeapPointerTable was perf. neutral), but I had to change the implementation in memory-optimization-reducer.h for Arm64 (I guess that is frequently used for accessing external strings on Speedometer3). We can also discuss whether we always want an explicit Abort if tag\u0027s don\u0027t match or if we want to just force a safe crash by (for example) setting the pointer to nullptr (as is mostly done in this CL). We can also explore that in a follow-up though.",
+      "revId": "adc2d7b2b9a73cb80ea616fde7ca66724efcc2df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b14c6e93_8bda4eed",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-12-03T12:04:32Z",
+      "side": 1,
+      "message": "@dmercadier@chromium.org I was trying to add an explicit Abort here, but none of the things I tried worked (see the two commented out approaches). What would be the right way to abort here if the tags mismatch?",
+      "revId": "adc2d7b2b9a73cb80ea616fde7ca66724efcc2df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
