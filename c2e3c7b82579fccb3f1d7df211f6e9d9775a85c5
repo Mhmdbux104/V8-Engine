@@ -16,6 +16,24 @@
       "message": "lgtm, but let\u0027s make sure this is not regressing JetStream2.\nI started pinpoint jobs at https://pinpoint-dot-chromeperf.appspot.com/job/10d82dbc210000 and https://pinpoint-dot-chromeperf.appspot.com/job/159dd952210000.",
       "revId": "c2e3c7b82579fccb3f1d7df211f6e9d9775a85c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b7a79ab_1047d6c5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-03T11:42:45Z",
+      "side": 1,
+      "message": "Sorry, wrong links above. The right links are https://pinpoint-dot-chromeperf.appspot.com/job/1226601a210000 and https://pinpoint-dot-chromeperf.appspot.com/job/165dd952210000.\nJetstream2 regresses by 0.2% which is within noise so probably all good.",
+      "parentUuid": "5e055bd3_56b01d30",
+      "revId": "c2e3c7b82579fccb3f1d7df211f6e9d9775a85c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
