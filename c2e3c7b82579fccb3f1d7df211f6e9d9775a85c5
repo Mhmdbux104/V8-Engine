@@ -52,6 +52,24 @@
       "parentUuid": "5b7a79ab_1047d6c5",
       "revId": "c2e3c7b82579fccb3f1d7df211f6e9d9775a85c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "814b5a82_1ccf2bcb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2024-12-03T17:36:12Z",
+      "side": 1,
+      "message": "A few things:\n1- Looks like this doesn\u0027t show up on pgo: https://pinpoint-dot-chromeperf.appspot.com/job/139bd952210000\n2- The fix itself doesn\u0027t cause a regression, but rather the feature --gc-speed-uses-counters against baseline, see https://chromium-review.googlesource.com/c/chromium/src/+/6037904\n3- We gain .5% on Sp3, and loose ~.6% on Jetstream. With gc-speed-uses-counters, we schedule gc a bit more frequently, since GC is measured in Jetstream this can show up as a regression.\n\nConsidering 1, and 2, I think we should land this?",
+      "parentUuid": "7c72384c_21fcce8e",
+      "revId": "c2e3c7b82579fccb3f1d7df211f6e9d9775a85c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
