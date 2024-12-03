@@ -91,13 +91,37 @@ struct CppHeapPointerTableEntry {
  private:
   friend class CppHeapPointerTable;
 
+  // TODO(saelo): merge this struct with the one in the ExternalPointerTable.
   struct Payload {
     Payload(Address pointer, CppHeapPointerTag tag)
         : encoded_word_(Tag(pointer, tag)) {}
 
+    static Address Tag(Address pointer, CppHeapPointerTag tag) {
+      return (pointer << kCppHeapPointerPayloadShift) |
+             (static_cast<uint16_t>(tag) << kCppHeapPointerTagShift);
+    }
+
+    static bool CheckTag(Address content, CppHeapPointerTagRange tag_range) {
+      // Note: the cast to uint32_t is important here. Otherwise, the uint16_t's
+      // would be promoted to int in the range check below, which would result
+      // in undefined behavior (signed integer undeflow) if the actual value is
+      // less than the lower bound. Then, the compiler would take advantage of
+      // the undefined behavior and turn the range check into a simple
+      // `actual_tag <= last_tag` comparison, which is incorrect.
+      uint32_t actual_tag = static_cast<uint16_t>(content);
+      // The actual_tag is shifted to the left by one and contains the marking
+      // bit in the LSB. To ignore that during the type check, simply add one to
+      // the (shifted) range.
+      constexpr int kTagShift = kCppHeapPointerTagShift;
+      uint32_t first_tag = static_cast<uint32_t>(tag_range.first) << kTagShift;
+      uint32_t last_tag =
+          (static_cast<uint32_t>(tag_range.last) << kTagShift) + 1;
+      return actual_tag >= first_tag && actual_tag <= last_tag;
+    }
+
     Address Untag(CppHeapPointerTagRange tag_range) const {
       Address content = encoded_word_;
-      if (V8_LIKELY(tag_range.CheckTagOf(content))) {
+      if (V8_LIKELY(CheckTag(content, tag_range))) {
         content >>= kCppHeapPointerPayloadShift;
       } else {
         // If the type check failed, we simply return nullptr here. That way:
@@ -126,13 +150,8 @@ struct CppHeapPointerTableEntry {
       return Untag(CppHeapPointerTagRange(tag, tag));
     }
 
-    static Address Tag(Address pointer, CppHeapPointerTag tag) {
-      return (pointer << kCppHeapPointerPayloadShift) |
-             (static_cast<uint16_t>(tag) << kCppHeapPointerTagShift);
-    }
-
     bool IsTaggedWithTagIn(CppHeapPointerTagRange tag_range) const {
-      return tag_range.CheckTagOf(encoded_word_);
+      return CheckTag(encoded_word_, tag_range);
     }
 
     bool IsTaggedWith(CppHeapPointerTag tag) const {
