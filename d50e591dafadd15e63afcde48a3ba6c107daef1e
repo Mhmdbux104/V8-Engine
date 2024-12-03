@@ -1,0 +1,165 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ebc3329_f0d824c2",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-12-03T07:21:32Z",
+      "side": 1,
+      "message": "It is not necessary to go into many details, there are too many changes merged into this one CL. I would just say that\n\n- Added support for memory64\n- Compressed bytecode size by 36%\n- Added support for debug checks in loops\n- Fixed several bugs and kept the interpretercode in sync with upstream changes\n- (not sure if I forget something...)",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 54
+      },
+      "revId": "d50e591dafadd15e63afcde48a3ba6c107daef1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35521984_45628aad",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-12-03T07:21:32Z",
+      "side": 1,
+      "message": "The description should be formatted with lines \u003c 72 chars.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 74
+      },
+      "revId": "d50e591dafadd15e63afcde48a3ba6c107daef1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99f24d5a_16cc1aba",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-12-03T07:21:32Z",
+      "side": 1,
+      "message": "WasmTraceBeginExecution/WasmTraceEndExecution are unrelated changes.",
+      "range": {
+        "startLine": 496,
+        "startChar": 0,
+        "endLine": 496,
+        "endChar": 42
+      },
+      "revId": "d50e591dafadd15e63afcde48a3ba6c107daef1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2852cf4_48c285d4",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5785,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-12-03T07:21:32Z",
+      "side": 1,
+      "message": "This is an unrelated change (ETW)",
+      "range": {
+        "startLine": 5783,
+        "startChar": 0,
+        "endLine": 5785,
+        "endChar": 5
+      },
+      "revId": "d50e591dafadd15e63afcde48a3ba6c107daef1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc1fd3f1_b142a13b",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-12-03T07:21:32Z",
+      "side": 1,
+      "message": "#if V8_ENABLE_DRUMBRAKE\n      if (v8_flags.wasm_jitless) { ... }\n\nThe #if is useless, this can be replaced with a simple \n      if (v8_flags.wasm_jitless) { ... }\n\nbecause v8_flags.wasm_jitless is always false when the interpreter is not enabled.",
+      "range": {
+        "startLine": 864,
+        "startChar": 0,
+        "endLine": 865,
+        "endChar": 34
+      },
+      "revId": "d50e591dafadd15e63afcde48a3ba6c107daef1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9cf8857_14c5d54b",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-12-03T07:21:32Z",
+      "side": 1,
+      "message": "as above",
+      "range": {
+        "startLine": 1002,
+        "startChar": 0,
+        "endLine": 1003,
+        "endChar": 34
+      },
+      "revId": "d50e591dafadd15e63afcde48a3ba6c107daef1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "385a8168_bc1adf66",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-12-03T07:21:32Z",
+      "side": 1,
+      "message": "c-style casts are not acceptable for Google coding standards",
+      "range": {
+        "startLine": 2594,
+        "startChar": 8,
+        "endLine": 2594,
+        "endChar": 28
+      },
+      "revId": "d50e591dafadd15e63afcde48a3ba6c107daef1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
