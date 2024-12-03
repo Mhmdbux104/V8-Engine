@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6f9a46cc_3ab15706",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-12-03T19:38:25Z",
+      "side": 1,
+      "message": "lgtm \u0026 thanks",
+      "revId": "03e52b968abda4f78705adbfd7240717d91b2445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c6d4e1b0_ef5a6384",
         "filename": "tools/testrunner/base_runner.py",
         "patchSetId": 4
@@ -36,6 +53,29 @@
         "startChar": 0,
         "endLine": 91,
         "endChar": 13
+      },
+      "revId": "03e52b968abda4f78705adbfd7240717d91b2445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1b5f5b8_7f2e4d0f",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-12-03T19:38:25Z",
+      "side": 1,
+      "message": "nit: Is this needed? Could we add `framework_name` and `runner_flags` as a cached property and use `super` instead?",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 25
       },
       "revId": "03e52b968abda4f78705adbfd7240717d91b2445",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
