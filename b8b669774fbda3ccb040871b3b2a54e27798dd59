@@ -16,6 +16,92 @@
       "message": "LGTM, thanks for all the followup cleanups. I hope you checked that they make sense to you, in some cases the aliases did make it a bit more clear what is being passed or returned. But I think we can get the same by naming this more explicitly.\n\nYou still need a few more owners\u0027 reviews.",
       "revId": "b8b669774fbda3ccb040871b3b2a54e27798dd59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a092899_1d695682",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-03T14:02:57Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "b8b669774fbda3ccb040871b3b2a54e27798dd59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba460518_b86e9c05",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 2631,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-03T14:02:57Z",
+      "side": 1,
+      "message": "Nit: not sure if this assert makes sense given that `WasmCodePointer` type is gone.",
+      "range": {
+        "startLine": 2631,
+        "startChar": 23,
+        "endLine": 2631,
+        "endChar": 31
+      },
+      "revId": "b8b669774fbda3ccb040871b3b2a54e27798dd59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc68fed5_fd681338",
+        "filename": "src/codegen/reloc-info.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-03T14:02:57Z",
+      "side": 1,
+      "message": "Nit: this name might require updating too to match new enum name.",
+      "range": {
+        "startLine": 216,
+        "startChar": 24,
+        "endLine": 216,
+        "endChar": 48
+      },
+      "revId": "b8b669774fbda3ccb040871b3b2a54e27798dd59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3bd9440_ac448d5a",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3328,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-03T14:02:57Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 3328,
+        "startChar": 23,
+        "endLine": 3328,
+        "endChar": 31
+      },
+      "revId": "b8b669774fbda3ccb040871b3b2a54e27798dd59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
