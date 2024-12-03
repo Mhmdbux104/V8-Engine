@@ -33,6 +33,69 @@
       "message": "Sorry for the delay! Thanks for the changes, LGTM % comment\n\nNote that you need some additional reviewer for the API changes. I\u0027ve added mlippautz for this because he has the most context.",
       "revId": "7cb1959e0e23d3a2bc774bbc00c19e55d9a898e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e60604df_c2c31d2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-03T11:55:16Z",
+      "side": 1,
+      "message": "What about GCs that are already running when we call freeze?",
+      "revId": "7cb1959e0e23d3a2bc774bbc00c19e55d9a898e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50c130a2_c6525182",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-03T11:55:16Z",
+      "side": 1,
+      "message": "Where is the implementation of this method?",
+      "range": {
+        "startLine": 1491,
+        "startChar": 7,
+        "endLine": 1491,
+        "endChar": 18
+      },
+      "revId": "7cb1959e0e23d3a2bc774bbc00c19e55d9a898e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef6c23a0_441b42a8",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-03T11:55:16Z",
+      "side": 1,
+      "message": "How about `Freeze()` and `IsFrozen()`",
+      "range": {
+        "startLine": 1491,
+        "startChar": 7,
+        "endLine": 1491,
+        "endChar": 18
+      },
+      "revId": "7cb1959e0e23d3a2bc774bbc00c19e55d9a898e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
