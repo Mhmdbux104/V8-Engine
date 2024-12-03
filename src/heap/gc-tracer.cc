@@ -1319,7 +1319,7 @@ std::optional<double> GCTracer::OldGenerationSpeedInBytesPerMillisecond() {
     // No data for the incremental marking speed.
     // Return the non-incremental mark-compact speed.
     combined_mark_compact_speed_cache_ =
-        MarkCompactSpeedInBytesPerMillisecond();
+        MarkCompactSpeedInBytesPerMillisecond().value_or(0.0);
   } else {
     // Combine the speed of incremental step and the speed of the final step.
     // 1 / (1 / speed1 + 1 / speed2) = speed1 * speed2 / (speed1 + speed2).
