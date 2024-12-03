@@ -39,6 +39,30 @@
       },
       "revId": "92a68bc9f6205526c084aa5970d752cfd15d965b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adcf2992_e42cff19",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1447167
+      },
+      "writtenOn": "2024-12-03T09:57:35Z",
+      "side": 1,
+      "message": "I was afraid this could break unkown dependencies so a new subclass seemed safer in this regard, but I gave it a shot, let\u0027s see if something breaks.",
+      "parentUuid": "5c6abf4b_6a2cc3e5",
+      "range": {
+        "startLine": 137,
+        "startChar": 17,
+        "endLine": 137,
+        "endChar": 29
+      },
+      "revId": "92a68bc9f6205526c084aa5970d752cfd15d965b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
