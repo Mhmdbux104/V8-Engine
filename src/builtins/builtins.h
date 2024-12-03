@@ -129,7 +129,12 @@ class Builtins {
   // The list of builtins that can be called indirectly from Wasm and need an
   // entry in the WasmCodePointerTable.
   static constexpr Builtin kWasmIndirectlyCallableBuiltins[] = {
-      Builtin::kWasmToJsWrapperInvalidSig, Builtin::kWasmToJsWrapperAsm};
+      Builtin::kWasmToJsWrapperInvalidSig, Builtin::kWasmToJsWrapperAsm
+#if V8_ENABLE_DRUMBRAKE
+      ,
+      Builtin::kGenericWasmToJSInterpreterWrapper
+#endif  // V8_ENABLE_DRUMBRAKE
+  };
   static constexpr size_t kNumWasmIndirectlyCallableBuiltins =
       arraysize(kWasmIndirectlyCallableBuiltins);
   using WasmBuiltinHandleArray =
