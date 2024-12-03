@@ -735,6 +735,7 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
   inline void SetMapAsRoot(Register object, RootIndex map);
 
   inline void LoadHeapNumberValue(DoubleRegister result, Register heap_number);
+  inline void LoadHeapNumberValueAsInt32(Register result, Register heap_number);
   inline void LoadHeapNumberOrOddballValue(DoubleRegister result,
                                            Register object);
 

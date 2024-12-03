@@ -3061,6 +3061,10 @@ ValueNode* MaglevGraphBuilder::TrySpecializeLoadScriptContextSlot(
       EnsureType(value, NodeType::kSmi);
       return value;
     }
+    case ContextSidePropertyCell::kMutableInt32:
+      broker()->dependencies()->DependOnScriptContextSlotProperty(
+          context, index, property, broker());
+      return AddNewNode<LoadDoubleFieldAsInt32>({context_node}, offset);
     case ContextSidePropertyCell::kMutableHeapNumber:
       broker()->dependencies()->DependOnScriptContextSlotProperty(
           context, index, property, broker());
@@ -3168,6 +3172,13 @@ ReduceResult MaglevGraphBuilder::TrySpecializeStoreScriptContextSlot(
           context_ref, index, property, broker());
       *store = BuildStoreTaggedField(context, value, offset,
                                      StoreTaggedMode::kDefault);
+      break;
+    case ContextSidePropertyCell::kMutableInt32:
+      // TODO: probably need a check here?
+      BuildCheckNumber(value);
+      broker()->dependencies()->DependOnScriptContextSlotProperty(
+          context_ref, index, property, broker());
+      *store = AddNewNode<StoreDoubleFieldAsInt32>({context, value}, offset);
       break;
     case ContextSidePropertyCell::kMutableHeapNumber:
       BuildCheckNumber(value);
@@ -4118,6 +4129,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kLoadTaggedFieldForContextSlot:
     case Opcode::kLoadTaggedFieldForScriptContextSlot:
     case Opcode::kLoadDoubleField:
+    case Opcode::kLoadDoubleFieldAsInt32:
     case Opcode::kLoadTaggedFieldByFieldIndex:
     case Opcode::kLoadFixedArrayElement:
     case Opcode::kLoadFixedDoubleArrayElement:

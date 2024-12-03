@@ -2804,6 +2804,10 @@ class GraphBuildingNodeProcessor {
     SetMap(node, __ LoadHeapNumberValue(field));
     return maglev::ProcessResult::kContinue;
   }
+  maglev::ProcessResult Process(maglev::LoadDoubleFieldAsInt32* node,
+                                const maglev::ProcessingState& state) {
+    UNREACHABLE();
+  }
   maglev::ProcessResult Process(maglev::LoadFixedArrayElement* node,
                                 const maglev::ProcessingState& state) {
     SetMap(node, __ LoadFixedArrayElement(
@@ -2888,6 +2892,10 @@ class GraphBuildingNodeProcessor {
     __ StoreField(field, AccessBuilder::ForHeapNumberValue(),
                   Map(node->value_input()));
     return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(maglev::StoreDoubleFieldAsInt32* node,
+                                const maglev::ProcessingState& state) {
+    UNREACHABLE();
   }
   maglev::ProcessResult Process(
       maglev::StoreTrustedPointerFieldWithWriteBarrier* node,
