@@ -39,6 +39,30 @@
       },
       "revId": "f40c29a7e82c4132a42532037d868dc7bd4b1f17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a8bfb6a_af985e2c",
+        "filename": "test/cctest/test-api-stack-traces.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 187,
+      "author": {
+        "id": 3429636
+      },
+      "writtenOn": "2024-12-03T19:03:37Z",
+      "side": 1,
+      "message": "Oh, I missed this. Thanks for checking it.",
+      "parentUuid": "3af09ecd_39bcd8db",
+      "range": {
+        "startLine": 187,
+        "startChar": 32,
+        "endLine": 187,
+        "endChar": 62
+      },
+      "revId": "f40c29a7e82c4132a42532037d868dc7bd4b1f17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
