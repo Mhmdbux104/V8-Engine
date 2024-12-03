@@ -88,6 +88,18 @@ TEST_MAP = {
   ],
 }
 
+DEFAULT_FLAGS = {
+  'standard_runner': [
+    '--testing-d8-test-runner',
+  ],
+  'num_fuzzer': [
+    '--fuzzing',
+    '--exit-on-contradictory-flags',
+    '--testing-d8-test-runner',
+    '--no-fail',
+  ],
+}
+
 ModeConfig = namedtuple(
     'ModeConfig', 'label flags timeout_scalefactor status_mode')
 
@@ -131,17 +143,35 @@ class BaseTestRunner(object):
     self.target_os = None
     self.infra_staging = False
     self.options = None
+    self.__framework_name = None
+    self.__runner_flags = None
+
+  def init_framework(self):
+    assert self.options
+    if self.options.framework != 'default':
+      self.__framework_name = self.options.framework
+    else:
+      self.__framework_name = self.default_framework_name
+
+    self.__runner_flags = DEFAULT_FLAGS[self.framework_name]
+
+  @property
+  def default_framework_name(self):
+    """Default value for framework_name if not provided on the command line."""
+    raise NotImplementedError() # pragma: no cover
 
   @property
   def framework_name(self):
-    """String name of the base-runner subclass, used in test results."""
-    raise NotImplementedError() # pragma: no cover
+    """String name of the framework flavor that tweaks runner behavior."""
+    assert self.__framework_name
+    return self.__framework_name
 
   def execute(self, sys_args=None):
     if sys_args is None:  # pragma: no cover
       sys_args = sys.argv[1:]
     parser = self._create_parser()
     self.options, args = self._parse_args(parser, sys_args)
+    self.init_framework()
     self.infra_staging = self.options.infra_staging
     if self.options.swarming:
       logging.getLogger().setLevel(logging.INFO)
@@ -195,10 +225,12 @@ class BaseTestRunner(object):
     return parser
 
   def _add_parser_default_options(self, parser):
-    # TODO(https://crbug.com/42202137): Placeholder to enable passing this
-    # flag via flake-bisect command lines without failing.
-    parser.add_option("--framework",
-                      help="TBD")
+    framework_choices = ('default', 'standard_runner', 'num_fuzzer')
+    parser.add_option('--framework',
+                      type='choice',
+                      choices=framework_choices,
+                      default='default',
+                      help=f'Choose framework from: {framework_choices}')
     parser.add_option("--gn", help="Scan out.gn for the last built"
                       " configuration",
                       default=False, action="store_true")
@@ -620,7 +652,8 @@ class BaseTestRunner(object):
 
   def _runner_flags(self):
     """Extra default flags specific to the test runner implementation."""
-    return [] # pragma: no cover
+    assert self.__runner_flags is not None
+    return self.__runner_flags
 
   def _create_test_config(self):
     shard_id, shard_count = self.options.shard_info
