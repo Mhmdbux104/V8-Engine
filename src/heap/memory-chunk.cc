@@ -40,10 +40,11 @@ constexpr MemoryChunk::MainThreadFlags MemoryChunk::kIsLargePageMask;
 constexpr MemoryChunk::MainThreadFlags
     MemoryChunk::kSkipEvacuationSlotsRecordingMask;
 
-MemoryChunk::MemoryChunk(MainThreadFlags flags, MemoryChunkMetadata* metadata)
+MemoryChunk::MemoryChunk(Address addr, MainThreadFlags flags,
+                         MemoryChunkMetadata* metadata)
     : main_thread_flags_(flags),
 #ifdef V8_ENABLE_SANDBOX
-      metadata_index_(MetadataTableIndex(address()))
+      metadata_index_(MetadataTableIndex(addr))
 #else
       metadata_(metadata)
 #endif
@@ -54,6 +55,26 @@ MemoryChunk::MemoryChunk(MainThreadFlags flags, MemoryChunkMetadata* metadata)
                  metadata_pointer_table[metadata_index_] == metadata);
   metadata_pointer_table[metadata_index_] = metadata;
 #endif
+}
+
+// static
+MemoryChunk* MemoryChunk::New(void* ptr, MainThreadFlags flags,
+                              MemoryChunkMetadata* metadata, bool executable) {
+  Address address = reinterpret_cast<Address>(ptr);
+  if (executable) {
+#ifdef V8_ENABLE_OOP_JIT
+    if (JitServer::IsEnabled()) {
+      JitTransaction t;
+      MemoryChunk chunk(address, flags, metadata);
+      t.WriteBuf(address, reinterpret_cast<uint8_t*>(&chunk),
+                 sizeof(MemoryChunk));
+      return reinterpret_cast<MemoryChunk*>(ptr);
+    }
+#endif  // V8_ENABLE_OOP_JIT
+    RwxMemoryWriteScope scope("Initialize a new MemoryChunk.");
+    return new (ptr) MemoryChunk(address, flags, metadata);
+  }
+  return new (ptr) MemoryChunk(address, flags, metadata);
 }
 
 #ifdef V8_ENABLE_SANDBOX
@@ -179,7 +200,15 @@ size_t MemoryChunk::OffsetMaybeOutOfRange(Address addr) const {
 void MemoryChunk::SetFlagSlow(Flag flag) {
   if (executable()) {
     RwxMemoryWriteScope scope("Set a MemoryChunk flag in executable memory.");
+#ifdef V8_ENABLE_OOP_JIT
+    std::optional<JitTransaction> t;
+    if (JitServer::IsEnabled()) {
+      t.emplace();
+    }
+    SetFlagUnlocked(t.has_value() ? &t.value() : nullptr, flag);
+#else
     SetFlagUnlocked(flag);
+#endif  // V8_ENABLE_OOP_JIT
   } else {
     SetFlagNonExecutable(flag);
   }
@@ -188,7 +217,15 @@ void MemoryChunk::SetFlagSlow(Flag flag) {
 void MemoryChunk::ClearFlagSlow(Flag flag) {
   if (executable()) {
     RwxMemoryWriteScope scope("Clear a MemoryChunk flag in executable memory.");
+#ifdef V8_ENABLE_OOP_JIT
+    std::optional<JitTransaction> t;
+    if (JitServer::IsEnabled()) {
+      t.emplace();
+    }
+    ClearFlagUnlocked(t.has_value() ? &t.value() : nullptr, flag);
+#else
     ClearFlagUnlocked(flag);
+#endif  // V8_ENABLE_OOP_JIT
   } else {
     ClearFlagNonExecutable(flag);
   }
@@ -256,6 +293,32 @@ void MemoryChunk::SetOldGenerationPageFlags(MarkingMode marking_mode,
   SetFlagsUnlocked(flags_to_set, flags_to_set);
   ClearFlagsUnlocked(flags_to_clear);
 }
+
+#ifdef V8_ENABLE_OOP_JIT
+void MemoryChunk::SetOldGenerationPageFlags(MarkingMode marking_mode,
+                                            AllocationSpace space,
+                                            JitTransaction* jit_transaction) {
+  MainThreadFlags flags_to_set = OldGenerationPageFlags(marking_mode, space);
+  MainThreadFlags flags_to_clear = NO_FLAGS;
+
+  if (marking_mode != MarkingMode::kMajorMarking) {
+    if (IsAnySharedSpace(space)) {
+      // No need to track OLD_TO_NEW or OLD_TO_SHARED within the shared space.
+      flags_to_clear |= MemoryChunk::POINTERS_FROM_HERE_ARE_INTERESTING |
+                        MemoryChunk::INCREMENTAL_MARKING;
+    } else {
+      flags_to_clear |= MemoryChunk::POINTERS_TO_HERE_ARE_INTERESTING;
+      if (marking_mode != MarkingMode::kMinorMarking) {
+        flags_to_clear |= MemoryChunk::INCREMENTAL_MARKING;
+      }
+    }
+  }
+
+  SetFlagsUnlocked(jit_transaction, flags_to_set, flags_to_set);
+  if (jit_transaction) jit_transaction->Commit();
+  ClearFlagsUnlocked(jit_transaction, flags_to_clear);
+}
+#endif  // V8_ENABLE_OOP_JIT
 
 void MemoryChunk::SetYoungGenerationPageFlags(MarkingMode marking_mode) {
   MainThreadFlags flags_to_set = YoungGenerationPageFlags(marking_mode);
