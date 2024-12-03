@@ -2083,11 +2083,7 @@ WasmCodePointer NativeModule::GetIndirectCallTarget(int func_index) const {
   DCHECK_GE(func_index, num_imported_functions());
   DCHECK_LT(func_index, num_functions());
 
-#ifdef V8_ENABLE_WASM_CODE_POINTER_TABLE
   return GetCodePointerHandle(func_index);
-#else
-  return jump_table_start() + JumpTableOffset(module(), func_index);
-#endif
 }
 
 NativeModule::~NativeModule() {
@@ -2999,11 +2995,7 @@ WasmCodeLookupCache::CacheEntry* WasmCodeLookupCache::GetCacheEntry(
 }
 
 Address WasmCodePointerAddress(WasmCodePointer pointer) {
-#ifdef V8_ENABLE_WASM_CODE_POINTER_TABLE
   return wasm::GetProcessWideWasmCodePointerTable()->GetEntrypoint(pointer);
-#else
-  return pointer;
-#endif
 }
 
 }  // namespace wasm

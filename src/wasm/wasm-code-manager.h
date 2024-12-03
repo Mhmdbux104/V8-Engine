@@ -84,23 +84,15 @@ class V8_EXPORT_PRIVATE DisjointAllocationPool final {
   std::set<base::AddressRegion, base::AddressRegion::StartAddressLess> regions_;
 };
 
-#if V8_ENABLE_WASM_CODE_POINTER_TABLE
 constexpr WasmCodePointer kInvalidWasmCodePointer =
     WasmCodePointerTable::kInvalidHandle;
-#else
-constexpr WasmCodePointer kInvalidWasmCodePointer = kNullAddress;
-#endif
 
 // Resolve the entry address of a WasmCodePointer
 Address WasmCodePointerAddress(WasmCodePointer pointer);
 
 template <Builtin builtin>
 WasmCodePointer GetBuiltinCodePointer(Isolate* isolate) {
-#if V8_ENABLE_WASM_CODE_POINTER_TABLE
   return Builtins::WasmBuiltinHandleOf<builtin>(isolate);
-#else
-  return Builtins::EntryOf(builtin, isolate);
-#endif
 }
 
 class V8_EXPORT_PRIVATE WasmCode final {
@@ -191,11 +183,7 @@ class V8_EXPORT_PRIVATE WasmCode final {
     return reinterpret_cast<Address>(instructions_);
   }
   WasmCodePointer code_pointer() const {
-#ifdef V8_ENABLE_WASM_CODE_POINTER_TABLE
     return code_pointer_handle_;
-#else
-    return instruction_start();
-#endif
   }
   size_t instructions_size() const {
     return static_cast<size_t>(instructions_size_);
