@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ae001588_fbb5d97b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 3429636
+      },
+      "writtenOn": "2024-12-03T06:04:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61bb2b0e_e455fae2",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 9
+      },
+      "revId": "d4c0acb6c7f42ff1692fa909d7e7078b39055316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "129ff10a_22139d0c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "644ae859_ef9adf62",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3311,
+      "author": {
+        "id": 3429636
+      },
+      "writtenOn": "2024-12-03T06:04:51Z",
+      "side": 1,
+      "message": "I\u0027ve updated the existing tests to validate the source position.",
+      "parentUuid": "9834d8ea_71fa9363",
+      "range": {
+        "startLine": 3311,
+        "startChar": 0,
+        "endLine": 3311,
+        "endChar": 48
+      },
+      "revId": "d4c0acb6c7f42ff1692fa909d7e7078b39055316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1e6a671_9612d505",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-12-02T10:09:55Z",
       "side": 1,
       "message": "Maybe adding a test will clarify this better... \n\nDo you want the source-position of the current frame\u0027s PC (that\u0027s what the code does)? This would different depending on where your PC is, even if it\u0027s in the same script).\n\nOr the just the start-position of the script itself (that\u0027s what the CL claims to do)? This will be 0 for all classic scripts, and some offset for inline scripts.",
+      "range": {
+        "startLine": 3316,
+        "startChar": 0,
+        "endLine": 3316,
+        "endChar": 52
+      },
+      "revId": "d4c0acb6c7f42ff1692fa909d7e7078b39055316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a613d41_d564a10f",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3316,
+      "author": {
+        "id": 3429636
+      },
+      "writtenOn": "2024-12-03T06:04:51Z",
+      "side": 1,
+      "message": "I want to retrieve the source position of the current frame\u0027s PC. While Blink provides a mechanism to obtain the source position for classic and inline scripts, there is currently no way to retrieve the source position specifically for a promise-resolve invocation created by promise-based APIs like fetch.",
+      "parentUuid": "d1e6a671_9612d505",
       "range": {
         "startLine": 3316,
         "startChar": 0,
