@@ -23,6 +23,7 @@
 #include "src/wasm/module-compiler.h"
 #include "src/wasm/module-decoder-impl.h"
 #include "src/wasm/pgo.h"
+#include "src/wasm/wasm-code-pointer-table-inl.h"
 #include "src/wasm/wasm-constants.h"
 #include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-external-refs.h"
@@ -1879,10 +1880,13 @@ bool InstanceBuilder::ProcessImportedFunction(
           function_data->instance_data();
       uint32_t imported_target =
           instance_data->GetCallTarget(function_data->function_index());
-      imported_entry.SetWasmToWasm(instance_data, imported_target, sig_index
+      imported_entry.SetWasmToWasm(
+          instance_data,
+          GetProcessWideWasmCodePointerTable()->GetEntrypoint(imported_target),
+          sig_index
 #if V8_ENABLE_DRUMBRAKE
-                                   ,
-                                   function_data->function_index()
+          ,
+          function_data->function_index()
 #endif  // V8_ENABLE_DRUMBRAKE
       );
       break;
@@ -1996,7 +2000,7 @@ bool InstanceBuilder::ProcessImportedFunction(
         DCHECK(kind >= ImportCallKind::kFirstMathIntrinsic &&
                kind <= ImportCallKind::kLastMathIntrinsic);
         imported_entry.SetWasmToWasm(*trusted_instance_data,
-                                     wasm_code->code_pointer(), sig_index
+                                     wasm_code->instruction_start(), sig_index
 #if V8_ENABLE_DRUMBRAKE
                                      ,
                                      -1
