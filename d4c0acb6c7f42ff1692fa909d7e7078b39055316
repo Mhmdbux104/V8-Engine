@@ -181,6 +181,30 @@
       },
       "revId": "d4c0acb6c7f42ff1692fa909d7e7078b39055316",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ddea62d6_6200ecb0",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3316,
+      "author": {
+        "id": 3429636
+      },
+      "writtenOn": "2024-12-03T08:48:41Z",
+      "side": 1,
+      "message": "Okay, I will update the method name to `GetSourcePosition`.",
+      "parentUuid": "90279093_d8b35ee3",
+      "range": {
+        "startLine": 3316,
+        "startChar": 0,
+        "endLine": 3316,
+        "endChar": 52
+      },
+      "revId": "d4c0acb6c7f42ff1692fa909d7e7078b39055316",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
