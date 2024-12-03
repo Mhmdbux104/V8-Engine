@@ -3308,6 +3308,14 @@ Location StackFrame::GetLocation() const {
   return {info.line, info.column};
 }
 
+int StackFrame::GetSourcePosition() const {
+  auto self = Utils::OpenHandle(this);
+  i::Isolate* i_isolate = self->GetIsolate();
+  i::DirectHandle<i::Script> script(self->script(), i_isolate);
+
+  return i::StackFrameInfo::GetSourcePosition(self);
+}
+
 int StackFrame::GetScriptId() const {
   return Utils::OpenDirectHandle(this)->script()->id();
 }
