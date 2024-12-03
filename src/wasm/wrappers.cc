@@ -1347,14 +1347,10 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
         __ Load(internal, LoadOp::Kind::TaggedBase(),
                 MemoryRepresentation::WasmCodePointer(),
                 WasmInternalFunction::kCallTargetOffset);
-#ifdef V8_ENABLE_WASM_CODE_POINTER_TABLE
     return __ Load(
         __ ExternalConstant(ExternalReference::wasm_code_pointer_table()),
         __ ChangeUint32ToUintPtr(code_pointer), LoadOp::Kind::RawAligned(),
         MemoryRepresentation::UintPtr(), 0, kSystemPointerSizeLog2);
-#else
-    return code_pointer;
-#endif
   }
 
   const OpIndex SafeLoad(OpIndex base, int offset, CanonicalValueType type) {
