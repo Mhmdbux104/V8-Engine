@@ -141,6 +141,10 @@ struct V8_EXPORT V8StackFrame {
   int columnNumber;
 };
 
+struct V8_EXPORT V8StackFrameWithScriptId : public V8StackFrame {
+  int scriptId;
+};
+
 class V8_EXPORT V8StackTrace {
  public:
   virtual StringView firstNonEmptySourceURL() const = 0;
