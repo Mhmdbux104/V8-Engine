@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "128c83a4_5cd63b36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1372423
+      },
+      "writtenOn": "2024-12-03T15:07:06Z",
+      "side": 1,
+      "message": "These tests are in blink so we\u0027ll need a three-way change: Disable the test in blink (//third_party/blink/web_tests/TestExpectations), land the v8 change and let it roll into chromium, reenable and fix the blink test",
+      "parentUuid": "3667ff01_60339780",
+      "revId": "a4204352aa0b023b1049a9a0461de4644ca3c9aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b5a71da3_a213ca59",
