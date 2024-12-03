@@ -22,6 +22,11 @@ class AddressRegion {
       return a.begin() < b.begin();
     }
   };
+  struct EndAddressLess {
+    bool operator()(base::AddressRegion a, base::AddressRegion b) const {
+      return a.end() < b.end();
+    }
+  };
 
   using Address = uintptr_t;
 

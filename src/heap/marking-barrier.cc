@@ -222,17 +222,37 @@ void MarkingBarrier::RecordRelocSlot(Tagged<InstructionStream> host,
 namespace {
 template <typename Space>
 void SetGenerationPageFlags(Space* space, MarkingMode marking_mode) {
-  if constexpr (std::is_same_v<Space, OldSpace> ||
-                std::is_same_v<Space, SharedSpace> ||
-                std::is_same_v<Space, TrustedSpace> ||
-                std::is_same_v<Space, CodeSpace>) {
+  if constexpr (std::is_same_v<Space, CodeSpace> ||
+                std::is_same_v<Space, CodeLargeObjectSpace>) {
+#ifdef V8_ENABLE_OOP_JIT
+    std::optional<JitTransaction> jit_transaction;
+    if (JitServer::IsEnabled()) {
+      jit_transaction.emplace();
+    }
+    for (auto* p : *space) {
+      if constexpr (std::is_same_v<Space, CodeLargeObjectSpace>) {
+        DCHECK(p->Chunk()->IsLargePage());
+      }
+      p->SetOldGenerationPageFlags(
+          marking_mode, jit_transaction ? &*jit_transaction : nullptr);
+    }
+#else
+    for (auto* p : *space) {
+      if constexpr (std::is_same_v<Space, CodeLargeObjectSpace>) {
+        DCHECK(p->Chunk()->IsLargePage());
+      }
+      p->SetOldGenerationPageFlags(marking_mode);
+    }
+#endif  // V8_ENABLE_OOP_JIT
+  } else if constexpr (std::is_same_v<Space, OldSpace> ||
+                       std::is_same_v<Space, SharedSpace> ||
+                       std::is_same_v<Space, TrustedSpace>) {
     for (auto* p : *space) {
       p->SetOldGenerationPageFlags(marking_mode);
     }
   } else if constexpr (std::is_same_v<Space, OldLargeObjectSpace> ||
                        std::is_same_v<Space, SharedLargeObjectSpace> ||
-                       std::is_same_v<Space, TrustedLargeObjectSpace> ||
-                       std::is_same_v<Space, CodeLargeObjectSpace>) {
+                       std::is_same_v<Space, TrustedLargeObjectSpace>) {
     for (auto* p : *space) {
       DCHECK(p->Chunk()->IsLargePage());
       p->SetOldGenerationPageFlags(marking_mode);
