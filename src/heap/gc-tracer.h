@@ -385,6 +385,10 @@ class V8_EXPORT_PRIVATE GCTracer {
   // steps and the final mark-compact step.
   std::optional<double> OldGenerationSpeedInBytesPerMillisecond();
 
+  // Compute the overall old generation and embedder mark compact speed
+  // including incremental steps and the final mark-compact step.
+  std::optional<double> MajorSpeedInBytesPerMillisecond() const;
+
   // Allocation throughput in the new space in bytes/millisecond.
   // Returns 0 if no allocation events have been recorded.
   double NewSpaceAllocationThroughputInBytesPerMillisecond() const;
@@ -551,6 +555,7 @@ class V8_EXPORT_PRIVATE GCTracer {
   BytesAndDurationBuffer recorded_compactions_;
   BytesAndDurationBuffer recorded_incremental_mark_compacts_;
   BytesAndDurationBuffer recorded_mark_compacts_;
+  BytesAndDurationBuffer recorded_old_gen_totals_;
   BytesAndDurationBuffer recorded_major_totals_;
   BytesAndDurationBuffer recorded_embedder_marking_;
 

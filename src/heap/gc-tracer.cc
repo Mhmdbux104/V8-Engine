@@ -1219,6 +1219,7 @@ std::optional<base::TimeDelta> GCTracer::AverageTimeToIncrementalMarkingTask()
 void GCTracer::RecordEmbedderMarkingSpeed(size_t bytes,
                                           base::TimeDelta duration) {
   recorded_embedder_marking_.Push(BytesAndDuration(bytes, duration));
+  recorded_major_totals_.Push(BytesAndDuration(bytes, duration));
 }
 
 void GCTracer::RecordMutatorUtilization(base::TimeTicks mark_compact_end_time,
@@ -1300,7 +1301,7 @@ GCTracer::FinalIncrementalMarkCompactSpeedInBytesPerMillisecond() const {
 
 std::optional<double> GCTracer::OldGenerationSpeedInBytesPerMillisecond() {
   if (v8_flags.gc_speed_uses_counters) {
-    return BoundedAverageSpeed(recorded_major_totals_);
+    return BoundedAverageSpeed(recorded_old_gen_totals_);
   }
 
   const double kMinimumMarkingSpeed = 0.5;
@@ -1319,13 +1320,17 @@ std::optional<double> GCTracer::OldGenerationSpeedInBytesPerMillisecond() {
     // No data for the incremental marking speed.
     // Return the non-incremental mark-compact speed.
     combined_mark_compact_speed_cache_ =
-        MarkCompactSpeedInBytesPerMillisecond();
+        MarkCompactSpeedInBytesPerMillisecond().value_or(0.0);
   } else {
     // Combine the speed of incremental step and the speed of the final step.
     // 1 / (1 / speed1 + 1 / speed2) = speed1 * speed2 / (speed1 + speed2).
     combined_mark_compact_speed_cache_ = speed1 * speed2 / (speed1 + speed2);
   }
   return combined_mark_compact_speed_cache_;
+}
+
+std::optional<double> GCTracer::MajorSpeedInBytesPerMillisecond() const {
+  return BoundedAverageSpeed(recorded_major_totals_);
 }
 
 double GCTracer::NewSpaceAllocationThroughputInBytesPerMillisecond() const {
@@ -1440,6 +1445,8 @@ void GCTracer::RecordGCSumCounters() {
         background_scopes_[Scope::MC_BACKGROUND_MARKING];
   }
 
+  recorded_old_gen_totals_.Push(
+      BytesAndDuration(current_.end_object_size, overall_duration));
   recorded_major_totals_.Push(
       BytesAndDuration(current_.end_object_size, overall_duration));
 
