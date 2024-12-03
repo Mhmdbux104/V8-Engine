@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7375cffa_134ac68f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-03T10:01:13Z",
+      "side": 1,
+      "message": "LGTM, with some proposals for follow-up cleanup.",
+      "revId": "16ee11c79def38f3211c77971ff3635d0c1d01ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ff8fe68_e3296ecc",
+        "filename": "src/compiler/backend/instruction-selector-impl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-03T10:01:13Z",
+      "side": 1,
+      "message": "This could also be renamed, to `WASM_CODE_POINTER_TABLE_ENTRY`.",
+      "revId": "16ee11c79def38f3211c77971ff3635d0c1d01ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a33524b_0f82eb43",
+        "filename": "src/compiler/turboshaft/index.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-03T10:01:13Z",
+      "side": 1,
+      "message": "Another candidate for removal (or we make it a real separate type, but that\u0027s probably lots of work).",
+      "revId": "16ee11c79def38f3211c77971ff3635d0c1d01ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e38b00b9_32623f38",
+        "filename": "src/compiler/turboshaft/representations.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-03T10:01:13Z",
+      "side": 1,
+      "message": "Three more methods that could be removed.",
+      "range": {
+        "startLine": 65,
+        "startChar": 0,
+        "endLine": 67,
+        "endChar": 3
+      },
+      "revId": "16ee11c79def38f3211c77971ff3635d0c1d01ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e590420_0526b6ad",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2082,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-03T10:01:13Z",
+      "side": 1,
+      "message": "Looks like this should also be removed and calls replaced by `GetCodePointerHandle`.",
+      "revId": "16ee11c79def38f3211c77971ff3635d0c1d01ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

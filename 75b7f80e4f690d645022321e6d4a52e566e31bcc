@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26f47b48_61262bbc",
+        "filename": "src/common/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2769,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-03T10:01:13Z",
+      "side": 0,
+      "message": "Not sure if this (and `MachineType::WasmCodePointer()`) is worth keeping; doesn\u0027t add any type safety at least.",
+      "revId": "75b7f80e4f690d645022321e6d4a52e566e31bcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
