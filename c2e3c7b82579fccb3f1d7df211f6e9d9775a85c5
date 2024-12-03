@@ -34,6 +34,24 @@
       "parentUuid": "5e055bd3_56b01d30",
       "revId": "c2e3c7b82579fccb3f1d7df211f6e9d9775a85c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c72384c_21fcce8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-03T11:53:40Z",
+      "side": 1,
+      "message": "A 2nd run (https://pinpoint-dot-chromeperf.appspot.com/job/152851a2210000) shows JetStream2 regressing by 0.6%. That\u0027s likely a real regression.\nEtienne, can you look into that?",
+      "parentUuid": "5b7a79ab_1047d6c5",
+      "revId": "c2e3c7b82579fccb3f1d7df211f6e9d9775a85c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
