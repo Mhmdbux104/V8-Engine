@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0290305e_b485bd69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-12-03T07:47:30Z",
+      "side": 1,
+      "message": "+CC Ilya,\n\nHi Ilya, I added you as CC to inform you about the arm64 Fp16 operation failure!\n\n./out/arm64.debug/d8 --js-float16array ~/workspace/chromium/playground/float16array_float16.js\nzsh: illegal hardware instruction  ./out/arm64.debug/d8 --js-float16array\n\nMy environment:\nMacOS M1, 15.1.1",
+      "revId": "9691fd7a7d7a521386683d4803f391e14eff7f02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
