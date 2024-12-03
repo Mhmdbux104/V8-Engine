@@ -55,9 +55,6 @@ VARIANT_ALIASES = {
     ],
 }
 
-# Extra flags passed to all tests using the standard test runner.
-EXTRA_DEFAULT_FLAGS = ['--testing-d8-test-runner']
-
 GC_STRESS_FLAGS = ['--gc-interval=500', '--stress-compaction',
                    '--concurrent-recompilation-queue-length=64',
                    '--concurrent-recompilation-delay=500',
@@ -76,7 +73,7 @@ class StandardTestRunner(base_runner.BaseTestRunner):
     self._variants = None
 
   @property
-  def framework_name(self):
+  def default_framework_name(self):
     return 'standard_runner'
 
   def _get_default_suite_names(self):
@@ -231,9 +228,6 @@ class StandardTestRunner(base_runner.BaseTestRunner):
           prefix="v8-test-runner-")
       self.options.json_test_results = self._temporary_json_output_file.name
 
-  def _runner_flags(self):
-    return EXTRA_DEFAULT_FLAGS
-
   def _parse_variants(self, aliases_str):
     # Use developer defaults if no variant was specified.
     aliases_str = aliases_str or 'dev'
@@ -280,6 +274,12 @@ class StandardTestRunner(base_runner.BaseTestRunner):
     """Create processor for sequencing heavy tests on swarming."""
     return SequenceProc(self.options.max_heavy_tests) if self.options.swarming else None
 
+  def _create_expectation_proc(self):
+    """Create a processor with more forgiving expectations when using the
+    num-fuzzer framework flavor.
+    """
+    return ExpectationProc() if self.framework_name == 'num_fuzzer' else None
+
   def _do_execute(self, tests, args, ctx):
     jobs = self.options.j
 
@@ -300,6 +300,7 @@ class StandardTestRunner(base_runner.BaseTestRunner):
                              self.options.pass_fail_tests),
         self._create_predictable_filter(),
         ShardProc.create(self.options),
+        self._create_expectation_proc(),
         self._create_seed_proc(),
         self._create_sequence_proc(),
         sigproc,
