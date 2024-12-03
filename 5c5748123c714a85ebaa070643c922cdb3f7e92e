@@ -22,6 +22,30 @@
       },
       "revId": "5c5748123c714a85ebaa070643c922cdb3f7e92e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f0f147d_01e518cf",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8472,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-03T12:34:27Z",
+      "side": 0,
+      "message": "As discussed offline, I added back a `CHECK` that the flag needs to be enabled if we pass this test.",
+      "parentUuid": "56fd6870_275cea4a",
+      "range": {
+        "startLine": 8472,
+        "startChar": 8,
+        "endLine": 8472,
+        "endChar": 27
+      },
+      "revId": "5c5748123c714a85ebaa070643c922cdb3f7e92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
