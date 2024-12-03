@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "490464db_e40a44ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-03T09:51:40Z",
+      "side": 1,
+      "message": "PTAL; I just saw this on the CompilationEnv and felt that it does not belong there as it\u0027s specific to a single compilation.",
+      "revId": "009ecd214b0babcfd287f899bdc5b13d14076df5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
