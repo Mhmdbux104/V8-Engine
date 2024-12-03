@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2be335d2_8d428e49",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-12-03T15:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1ebc3329_f0d824c2",
+      "range": {
+        "startLine": 15,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 54
+      },
+      "revId": "d50e591dafadd15e63afcde48a3ba6c107daef1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "35521984_45628aad",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-03T07:21:32Z",
       "side": 1,
       "message": "The description should be formatted with lines \u003c 72 chars.",
+      "range": {
+        "startLine": 19,
+        "startChar": 0,
+        "endLine": 19,
+        "endChar": 74
+      },
+      "revId": "d50e591dafadd15e63afcde48a3ba6c107daef1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ef4b735_2b8aa42d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-12-03T15:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "35521984_45628aad",
       "range": {
         "startLine": 19,
         "startChar": 0,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bffd224_e227d95a",
+        "filename": "src/builtins/wasm.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-12-03T15:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "99f24d5a_16cc1aba",
+      "range": {
+        "startLine": 496,
+        "startChar": 0,
+        "endLine": 496,
+        "endChar": 42
+      },
+      "revId": "d50e591dafadd15e63afcde48a3ba6c107daef1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e2852cf4_48c285d4",
@@ -83,6 +155,30 @@
       "writtenOn": "2024-12-03T07:21:32Z",
       "side": 1,
       "message": "This is an unrelated change (ETW)",
+      "range": {
+        "startLine": 5783,
+        "startChar": 0,
+        "endLine": 5785,
+        "endChar": 5
+      },
+      "revId": "d50e591dafadd15e63afcde48a3ba6c107daef1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c506a88c_f516708f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5785,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-12-03T15:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e2852cf4_48c285d4",
       "range": {
         "startLine": 5783,
         "startChar": 0,
@@ -116,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "edbea1c5_ae3fcd0b",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 865,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-12-03T15:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc1fd3f1_b142a13b",
+      "range": {
+        "startLine": 864,
+        "startChar": 0,
+        "endLine": 865,
+        "endChar": 34
+      },
+      "revId": "d50e591dafadd15e63afcde48a3ba6c107daef1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d9cf8857_14c5d54b",
@@ -139,6 +259,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9946058b_11c86169",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1003,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-12-03T15:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d9cf8857_14c5d54b",
+      "range": {
+        "startLine": 1002,
+        "startChar": 0,
+        "endLine": 1003,
+        "endChar": 34
+      },
+      "revId": "d50e591dafadd15e63afcde48a3ba6c107daef1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "385a8168_bc1adf66",
@@ -152,6 +296,30 @@
       "writtenOn": "2024-12-03T07:21:32Z",
       "side": 1,
       "message": "c-style casts are not acceptable for Google coding standards",
+      "range": {
+        "startLine": 2594,
+        "startChar": 8,
+        "endLine": 2594,
+        "endChar": 28
+      },
+      "revId": "d50e591dafadd15e63afcde48a3ba6c107daef1e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e6e85d_6e88c067",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2594,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-12-03T15:24:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "385a8168_bc1adf66",
       "range": {
         "startLine": 2594,
         "startChar": 8,
