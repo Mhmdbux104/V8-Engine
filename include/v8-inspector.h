@@ -141,6 +141,10 @@ struct V8_EXPORT V8StackFrame {
   int columnNumber;
 };
 
+struct V8_EXPORT V8StackFrameWithScriptId : public V8StackFrame {
+  int scriptId;
+};
+
 class V8_EXPORT V8StackTrace {
  public:
   virtual StringView firstNonEmptySourceURL() const = 0;
@@ -159,7 +163,7 @@ class V8_EXPORT V8StackTrace {
   // Safe to pass between threads, drops async chain.
   virtual std::unique_ptr<V8StackTrace> clone() = 0;
 
-  virtual std::vector<V8StackFrame> frames() const = 0;
+  virtual std::vector<V8StackFrameWithScriptId> frames() const = 0;
 };
 
 class V8_EXPORT V8InspectorSession {
