@@ -86,6 +86,10 @@ class StringShape {
   inline void invalidate() {}
 #endif
 
+  inline bool operator==(const StringShape& that) const {
+    return that.type_ == this->type_;
+  }
+
   // Run different behavior for each concrete string class type, as defined by
   // the dispatcher.
   template <typename TDispatcher, typename TResult, typename... TArgs>
@@ -504,6 +508,14 @@ V8_OBJECT class String : public Name {
   template <typename sinkchar>
   static void WriteToFlat(Tagged<String> source, sinkchar* sink, uint32_t from,
                           uint32_t to, const SharedStringAccessGuardIfNeeded&);
+
+  // `from` and `from` always refer to `src`. `dst` is written to starting at
+  // index 0.
+  template <typename SinkCharT>
+  static inline void WriteToFlat2(Tagged<String> src, SinkCharT* dst,
+                                  uint32_t start_index, uint32_t length,
+                                  const SharedStringAccessGuardIfNeeded& aguard,
+                                  const DisallowGarbageCollection& no_gc);
 
   // Computes the number of bytes required for the Utf8 encoding of the string.
   //

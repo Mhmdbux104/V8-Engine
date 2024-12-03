@@ -2062,6 +2062,14 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat(
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat(
     Tagged<String> source, uint8_t* sink, uint32_t from, uint32_t to,
     const SharedStringAccessGuardIfNeeded&);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat2(
+    Tagged<String> src, uint16_t* dst, uint32_t start_index, uint32_t length,
+    const SharedStringAccessGuardIfNeeded& aguard,
+    const DisallowGarbageCollection& no_gc);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat2(
+    Tagged<String> src, uint8_t* dst, uint32_t start_index, uint32_t length,
+    const SharedStringAccessGuardIfNeeded& aguard,
+    const DisallowGarbageCollection& no_gc);
 
 namespace {
 // Check that the constants defined in src/objects/instance-type.h coincides

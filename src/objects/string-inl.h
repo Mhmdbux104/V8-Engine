@@ -630,6 +630,120 @@ const Char* String::GetDirectStringChars(
                    no_gc, access_guard);
 }
 
+namespace {
+
+template <typename SinkCharT>
+V8_INLINE SinkCharT* WriteNonConsToFlat2(
+    Tagged<String> src, StringShape shape, SinkCharT* dst, uint32_t start_index,
+    uint32_t length, const SharedStringAccessGuardIfNeeded& aguard,
+    const DisallowGarbageCollection& no_gc) {
+  DCHECK(!shape.IsCons());
+  DCHECK_LE(start_index + length, src->length());
+  DCHECK_EQ(shape, StringShape{src});
+
+  switch (shape.representation_and_encoding_tag()) {
+    case kOneByteStringTag | kSeqStringTag: {
+      auto s = Cast<SeqOneByteString>(src);
+      CopyChars(dst, s->GetChars(no_gc, aguard) + start_index, length);
+      return dst + length;
+    }
+    case kTwoByteStringTag | kSeqStringTag: {
+      auto s = Cast<SeqTwoByteString>(src);
+      CopyChars(dst, s->GetChars(no_gc, aguard) + start_index, length);
+      return dst + length;
+    }
+    case kOneByteStringTag | kExternalStringTag: {
+      auto s = Cast<ExternalOneByteString>(src);
+      CopyChars(dst, s->GetChars() + start_index, length);
+      return dst + length;
+    }
+    case kTwoByteStringTag | kExternalStringTag: {
+      auto s = Cast<ExternalTwoByteString>(src);
+      CopyChars(dst, s->GetChars() + start_index, length);
+      return dst + length;
+    }
+    case kOneByteStringTag | kSlicedStringTag:
+    case kTwoByteStringTag | kSlicedStringTag: {
+      auto s = Cast<SlicedString>(src);
+      Tagged<String> parent = s->parent();
+      return WriteNonConsToFlat2(parent, StringShape{parent}, dst,
+                                 start_index + s->offset(), length, aguard,
+                                 no_gc);
+    }
+    case kOneByteStringTag | kThinStringTag:
+    case kTwoByteStringTag | kThinStringTag: {
+      Tagged<String> actual = Cast<ThinString>(src)->actual();
+      return WriteNonConsToFlat2(actual, StringShape{actual}, dst, start_index,
+                                 length, aguard, no_gc);
+    }
+    case kOneByteStringTag | kConsStringTag:
+    case kTwoByteStringTag | kConsStringTag:
+      UNREACHABLE();
+  }
+
+  UNREACHABLE();
+}
+
+}  // namespace
+
+// static
+template <typename SinkCharT>
+inline void String::WriteToFlat2(Tagged<String> src, SinkCharT* dst,
+                                 uint32_t start_index, uint32_t length,
+                                 const SharedStringAccessGuardIfNeeded& aguard,
+                                 const DisallowGarbageCollection& no_gc) {
+  if (V8_UNLIKELY(length == 0)) return;
+
+  DCHECK(!src->IsFlat());
+  DCHECK_EQ(start_index, 0);
+  DCHECK_LE(start_index + length, src->length());
+
+  base::SmallVector<Tagged<String>, 32> stack = {src};
+  SinkCharT* dst_rcursor = dst + length;
+
+  while (V8_LIKELY(!stack.empty())) {
+    Tagged<String> s = stack.back();
+    stack.pop_back();
+    StringShape s_shape{s};
+
+    // Descend into the leftmost leaf and push right branches onto the stack.
+    while (s_shape.IsCons()) {
+      auto cons = Cast<ConsString>(s);
+      stack.push_back(cons->first());
+      s = cons->second();
+      s_shape = StringShape{s};
+    }
+
+    if (!s_shape.IsSequentialOneByte()) {
+      // Enter the generic loop below.
+      stack.push_back(s);
+      break;
+    }
+
+    uint32_t s_length = s->length();
+    dst_rcursor -= s_length;
+    CopyChars(dst_rcursor, Cast<SeqOneByteString>(s)->GetChars(no_gc, aguard),
+              s_length);
+  }
+
+  while (!stack.empty()) {
+    Tagged<String> s = stack.back();
+    stack.pop_back();
+    StringShape s_shape{s};
+
+    while (s_shape.IsCons()) {
+      auto cons = Cast<ConsString>(s);
+      stack.push_back(cons->first());
+      s = cons->second();
+      s_shape = StringShape{s};
+    }
+
+    uint32_t s_length = s->length();
+    dst_rcursor -= s_length;
+    WriteNonConsToFlat2(s, s_shape, dst_rcursor, 0, s_length, aguard, no_gc);
+  }
+}
+
 // Note this function is reimplemented by StringSlowFlatten in string.tq.
 // Keep them in sync.
 //
@@ -692,7 +806,8 @@ Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
     }
     DisallowGarbageCollection no_gc;
     Tagged<ConsString> raw_cons = *cons;
-    WriteToFlat(raw_cons, flat->GetChars(no_gc), 0, length);
+    WriteToFlat2(raw_cons, flat->GetChars(no_gc), 0, length,
+                 SharedStringAccessGuardIfNeeded::NotNeeded(), no_gc);
     raw_cons->set_first(*flat);
     raw_cons->set_second(ReadOnlyRoots(isolate).empty_string());
     result = flat;
@@ -712,7 +827,8 @@ Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
     }
     DisallowGarbageCollection no_gc;
     Tagged<ConsString> raw_cons = *cons;
-    WriteToFlat(raw_cons, flat->GetChars(no_gc), 0, length);
+    WriteToFlat2(raw_cons, flat->GetChars(no_gc), 0, length,
+                 SharedStringAccessGuardIfNeeded::NotNeeded(), no_gc);
     raw_cons->set_first(*flat);
     raw_cons->set_second(ReadOnlyRoots(isolate).empty_string());
     result = flat;
