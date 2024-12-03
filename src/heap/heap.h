@@ -1395,6 +1395,8 @@ class Heap final {
   // Returns the global amount of bytes after the last MarkCompact GC.
   V8_EXPORT_PRIVATE size_t GlobalConsumedBytesAtLastGC() const;
 
+  V8_EXPORT_PRIVATE size_t EmbedderSizeOfObjectsAtLastGc() const;
+
   // We allow incremental marking to overshoot the V8 and global allocation
   // limit for performance reasons. If the overshoot is too large then we are
   // more eager to finalize incremental marking.
@@ -1963,6 +1965,7 @@ class Heap final {
     size_t global_allocation_limit;
   };
   static LimitsCompuatationResult ComputeNewAllocationLimits(Heap* heap);
+  static LimitsCompuatationResult ComputeSqrtAllocationLimits(Heap* heap);
 
   // ===========================================================================
   // GC Tasks. =================================================================
