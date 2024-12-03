@@ -457,8 +457,6 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
   SemiSpace& to_space() { return to_space_; }
   const SemiSpace& to_space() const { return to_space_; }
 
-  bool ShouldBePromoted(Address address) const;
-
   void EvacuatePrologue();
 
   void GarbageCollectionPrologue() final;

@@ -254,8 +254,8 @@ SlotCallbackResult Scavenger::EvacuateObjectDefault(
   SLOW_DCHECK(static_cast<size_t>(object_size) <=
               MemoryChunkLayout::AllocatableMemoryInDataPage());
 
-  if (!SemiSpaceNewSpace::From(heap()->new_space())
-           ->ShouldBePromoted(object.address())) {
+  if (!MemoryChunk::FromHeapObject(object)->IsFlagSet(
+          MemoryChunk::NEW_SPACE_BELOW_AGE_MARK)) {
     // A semi-space copy may fail due to fragmentation. In that case, we
     // try to promote the object.
     result = SemiSpaceCopyObject(map, slot, object, object_size, object_fields);
