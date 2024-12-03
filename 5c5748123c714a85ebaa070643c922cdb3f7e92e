@@ -16,6 +16,23 @@
       "message": "Minor cleanup; PTAL.",
       "revId": "5c5748123c714a85ebaa070643c922cdb3f7e92e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab126c0_920a676f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-03T09:32:45Z",
+      "side": 1,
+      "message": "LGTM, nice!",
+      "revId": "5c5748123c714a85ebaa070643c922cdb3f7e92e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
