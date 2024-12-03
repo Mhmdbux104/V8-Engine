@@ -301,15 +301,17 @@ StringView V8StackTraceImpl::topFunctionName() const {
   return toStringView(m_frames[0]->functionName());
 }
 
-std::vector<V8StackFrame> V8StackTraceImpl::frames() const {
-  std::vector<V8StackFrame> ret;
+std::vector<V8StackFrameWithScriptId> V8StackTraceImpl::frames() const {
+  std::vector<V8StackFrameWithScriptId> ret;
   ret.reserve(m_frames.size());
 
   for (const auto& frame : m_frames) {
     if (frame) {
-      ret.emplace_back(V8StackFrame{
-          toStringView(frame->sourceURL()), toStringView(frame->functionName()),
-          frame->lineNumber() + 1, frame->columnNumber() + 1});
+      ret.emplace_back(V8StackFrameWithScriptId{
+          {toStringView(frame->sourceURL()),
+           toStringView(frame->functionName()), frame->lineNumber() + 1,
+           frame->columnNumber() + 1},
+          frame->scriptId()});
     }
   }
 
