@@ -43,6 +43,11 @@ class V8_EXPORT StackFrame {
   int GetColumn() const { return GetLocation().GetColumnNumber() + 1; }
 
   /**
+   * Returns zero based start position (character offset) of the script.
+   */
+  int GetScriptStartPosition() const;
+
+  /**
    * Returns the id of the script for the function for this StackFrame.
    * This method will return Message::kNoScriptIdInfo if it is unable to
    * retrieve the script id, or if kScriptId was not passed as an option when
