@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2930380e_46c96fa8",
+        "filename": "src/heap/scavenger-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-03T16:07:24Z",
+      "side": 1,
+      "message": "This is available on `scavenger_-\u003eheap_` (can be exposed) or you can store it as a field.",
+      "range": {
+        "startLine": 499,
+        "startChar": 33,
+        "endLine": 499,
+        "endChar": 37
+      },
+      "revId": "179e7911583ad327cd8119ec476701459b841412",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
