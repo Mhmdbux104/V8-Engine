@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "636c019d_122bbbba",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-12-03T22:54:05Z",
+      "side": 1,
+      "message": "Is symmetricDifference already correct? It\u0027s also doing the same thing as union in steps 4 and 5 https://tc39.es/ecma262/#sec-set.prototype.symmetricdifference",
+      "revId": "e017d4d80dd1019958a67a1ff33f3ac66f2ccb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "71f40eae_6ba9ffbf",
@@ -14,6 +31,23 @@
       "writtenOn": "2024-12-03T01:08:26Z",
       "side": 1,
       "message": "Shu, PTAL.",
+      "revId": "e017d4d80dd1019958a67a1ff33f3ac66f2ccb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4c5f697e_05a349f2",
+        "filename": "src/builtins/set-union.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-12-03T22:54:05Z",
+      "side": 1,
+      "message": "Are you perhaps calling `AllocateOrderedHashSet()` just for the type? That is, can you do `let resultSetData: OrderedHashSet`? This does a needless allocation.",
       "revId": "e017d4d80dd1019958a67a1ff33f3ac66f2ccb48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -37,6 +71,23 @@
         "endLine": 39,
         "endChar": 34
       },
+      "revId": "e017d4d80dd1019958a67a1ff33f3ac66f2ccb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a7ce5bc_a3df8ef8",
+        "filename": "test/mjsunit/harmony/regress/regress-352690887.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-12-03T22:54:05Z",
+      "side": 1,
+      "message": "Please assert the result insert of printing it.",
       "revId": "e017d4d80dd1019958a67a1ff33f3ac66f2ccb48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
