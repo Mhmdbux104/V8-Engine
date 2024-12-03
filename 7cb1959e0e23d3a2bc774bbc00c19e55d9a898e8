@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bac41b0_8c48bd2b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 8
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-12-03T10:00:05Z",
+      "side": 1,
+      "message": "Can you please add some descriptor here?",
+      "revId": "7cb1959e0e23d3a2bc774bbc00c19e55d9a898e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46df4ed0_db1f32b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-12-03T10:00:05Z",
+      "side": 1,
+      "message": "Sorry for the delay! Thanks for the changes, LGTM % comment\n\nNote that you need some additional reviewer for the API changes. I\u0027ve added mlippautz for this because he has the most context.",
+      "revId": "7cb1959e0e23d3a2bc774bbc00c19e55d9a898e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
