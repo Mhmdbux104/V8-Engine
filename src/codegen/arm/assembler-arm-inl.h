@@ -40,6 +40,7 @@
 #include "src/codegen/arm/assembler-arm.h"
 #include "src/codegen/assembler.h"
 #include "src/codegen/flush-instruction-cache.h"
+#include "src/codegen/reloc-info.h"
 #include "src/debug/debug.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/smi.h"
