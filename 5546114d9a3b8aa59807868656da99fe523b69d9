@@ -16,6 +16,93 @@
       "message": "ptal",
       "revId": "5546114d9a3b8aa59807868656da99fe523b69d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "767e43bb_d0d84afb",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1994,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-03T13:37:10Z",
+      "side": 1,
+      "message": "stale comment?",
+      "range": {
+        "startLine": 1992,
+        "startChar": 0,
+        "endLine": 1994,
+        "endChar": 10
+      },
+      "revId": "5546114d9a3b8aa59807868656da99fe523b69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c34e4d39_323eca27",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2020,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-03T13:37:10Z",
+      "side": 1,
+      "message": "just `Jump` to `deopt`?",
+      "range": {
+        "startLine": 2020,
+        "startChar": 15,
+        "endLine": 2020,
+        "endChar": 29
+      },
+      "revId": "5546114d9a3b8aa59807868656da99fe523b69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a236b7e1_ea61e549",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-03T13:37:10Z",
+      "side": 1,
+      "message": "is this supposed to return?",
+      "range": {
+        "startLine": 925,
+        "startChar": 4,
+        "endLine": 925,
+        "endChar": 17
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "23d032d2_5fb10116",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/runtime/runtime-object.cc",
+              "range": {
+                "startLine": 925,
+                "startChar": 0,
+                "endLine": 926,
+                "endChar": 0
+              },
+              "replacement": "    return ReadOnlyRoots(isolate).undefined_value();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "5546114d9a3b8aa59807868656da99fe523b69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
