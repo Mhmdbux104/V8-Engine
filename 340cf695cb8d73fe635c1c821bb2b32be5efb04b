@@ -16,6 +16,40 @@
       "message": "By popular request. PTAL.",
       "revId": "340cf695cb8d73fe635c1c821bb2b32be5efb04b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e283e547_9f87c28a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-03T14:42:12Z",
+      "side": 1,
+      "message": "LGTM, thanks!",
+      "revId": "340cf695cb8d73fe635c1c821bb2b32be5efb04b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a858afb_e64fefa2",
+        "filename": "tools/wasm/mjsunit-module-disassembler-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1139,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-03T14:42:12Z",
+      "side": 1,
+      "message": "This reminds me that I also wanted to adapt it for the deopt fuzzer to not generate the \"call main()\" but emit the actual JS code that would reproduce more or less what the fuzzer calls...",
+      "revId": "340cf695cb8d73fe635c1c821bb2b32be5efb04b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
