@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "449c6e05_b8dcb4b7",
+        "filename": "src/codegen/reloc-info.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-03T10:40:41Z",
+      "side": 1,
+      "message": "Oh yes, good that we removed this comment :)",
+      "revId": "16ee11c79def38f3211c77971ff3635d0c1d01ae",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ff8fe68_e3296ecc",
