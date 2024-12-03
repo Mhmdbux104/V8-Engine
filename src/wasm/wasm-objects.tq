@@ -24,8 +24,7 @@ extern enum AddressType extends uint8 constexpr 'wasm::AddressType' {
   kI64
 }
 
-@if(V8_ENABLE_WASM_CODE_POINTER_TABLE) type WasmCodePointer = uint32;
-@ifnot(V8_ENABLE_WASM_CODE_POINTER_TABLE) type WasmCodePointer = RawPtr;
+type WasmCodePointer = uint32;
 
 // Trusted instance data, exposed via WasmInstanceObject::trusted_data.
 extern class WasmTrustedInstanceData extends ExposedTrustedObject;

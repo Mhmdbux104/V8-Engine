@@ -1123,11 +1123,7 @@ FunctionTargetAndImplicitArg::FunctionTargetAndImplicitArg(
 
 namespace {
 Address WasmCodePointerAddress(WasmCodePointer pointer) {
-#ifdef V8_ENABLE_WASM_CODE_POINTER_TABLE
   return wasm::GetProcessWideWasmCodePointerTable()->GetEntrypoint(pointer);
-#else
-  return pointer;
-#endif
 }
 }  // namespace
 
@@ -1506,7 +1502,7 @@ WasmCodePointer WasmTrustedInstanceData::GetCallTarget(uint32_t func_index) {
     return 0;
   }
 
-  return native_module->GetIndirectCallTarget(func_index);
+  return native_module->GetCodePointerHandle(func_index);
 }
 
 // static
