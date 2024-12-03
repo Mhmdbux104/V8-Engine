@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71f40eae_6ba9ffbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-12-03T01:08:26Z",
+      "side": 1,
+      "message": "Shu, PTAL.",
+      "revId": "e017d4d80dd1019958a67a1ff33f3ac66f2ccb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "457268d1_1312f500",
+        "filename": "src/builtins/set-union.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-12-03T01:08:26Z",
+      "side": 1,
+      "message": "I tried to refactor the common parts of the code in two fast paths to a function and call it here but because having otherIterator as an struct, it didn\u0027t work.",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 39,
+        "endChar": 34
+      },
+      "revId": "e017d4d80dd1019958a67a1ff33f3ac66f2ccb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
