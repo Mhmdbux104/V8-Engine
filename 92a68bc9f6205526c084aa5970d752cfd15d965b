@@ -63,6 +63,30 @@
       },
       "revId": "92a68bc9f6205526c084aa5970d752cfd15d965b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff2daa2_eee9bf94",
+        "filename": "include/v8-inspector.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2024-12-03T12:15:58Z",
+      "side": 1,
+      "message": "I was about to suggest exactly the same. V8 doesn\u0027t provide any guarantees about ABI stability, and only very few guarantees regarding API stability, so this is perfectly fine.",
+      "parentUuid": "adcf2992_e42cff19",
+      "range": {
+        "startLine": 137,
+        "startChar": 17,
+        "endLine": 137,
+        "endChar": 29
+      },
+      "revId": "92a68bc9f6205526c084aa5970d752cfd15d965b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
