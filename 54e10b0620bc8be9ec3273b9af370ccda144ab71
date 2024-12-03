@@ -90,6 +90,30 @@
       },
       "revId": "54e10b0620bc8be9ec3273b9af370ccda144ab71",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7907b71c_cd901d76",
+        "filename": "src/heap/memory-chunk-constants.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2024-12-03T11:02:43Z",
+      "side": 1,
+      "message": "Thanks for suggestion but it will create the circular header dependency:\nMemoryChunkMetadata -\u003e MemoryChunk -\u003e IsolateGroup -\u003e MemoryChunkMetadata.",
+      "parentUuid": "5e765bb9_ebed2adc",
+      "range": {
+        "startLine": 15,
+        "startChar": 24,
+        "endLine": 15,
+        "endChar": 44
+      },
+      "revId": "54e10b0620bc8be9ec3273b9af370ccda144ab71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
