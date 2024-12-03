@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a267f5e5_c3c41c98",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-12-03T13:52:19Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "03e52b968abda4f78705adbfd7240717d91b2445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6d4e1b0_ef5a6384",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-12-03T13:52:19Z",
+      "side": 1,
+      "message": "These moved from the two respective framework classes.",
+      "range": {
+        "startLine": 91,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 13
+      },
+      "revId": "03e52b968abda4f78705adbfd7240717d91b2445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "191be591_e465beb7",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-12-03T13:52:19Z",
+      "side": 1,
+      "message": "This is added, the rest is just reordered.",
+      "range": {
+        "startLine": 21,
+        "startChar": 0,
+        "endLine": 21,
+        "endChar": 59
+      },
+      "revId": "03e52b968abda4f78705adbfd7240717d91b2445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70f49de3_6c52867a",
+        "filename": "tools/testrunner/standard_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 304,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-12-03T13:52:19Z",
+      "side": 1,
+      "message": "The exact placement doesn\u0027t matter, but numfuzz also orders this after the shard proc. The differences overall in the processing pipeline are however still too large to warrant moving any of the behavior into the superclass though.",
+      "range": {
+        "startLine": 304,
+        "startChar": 8,
+        "endLine": 304,
+        "endChar": 40
+      },
+      "revId": "03e52b968abda4f78705adbfd7240717d91b2445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d86f4df_c798bd2f",
+        "filename": "tools/testrunner/standard_runner_test.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-12-03T13:52:19Z",
+      "side": 1,
+      "message": "This is a simplification of the scenario in testroot1. I copied the files and dropped everything not required. The minimal scenario tests the differently passed default flags and that the right framework name is available in the test suite implementation testcfg.py.\n\nTesting the different timeout behavior on numfuzz is too tricky (we\u0027ve never tested that for numfuzz anyways).",
+      "range": {
+        "startLine": 430,
+        "startChar": 6,
+        "endLine": 430,
+        "endChar": 37
+      },
+      "revId": "03e52b968abda4f78705adbfd7240717d91b2445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
