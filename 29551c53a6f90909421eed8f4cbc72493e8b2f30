@@ -71,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "da8aaec8_27d229f9",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 8007,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-04T16:01:36Z",
+      "side": 1,
+      "message": "The chromium-side CL to temporarily remove the fuzzer is already in review: https://crrev.com/c/6069994\n\nNot sure what to do about the `coverage_consts.py`. Maybe I should also just remove it from there and then add it back with the new name.\n\nI think it\u0027s acceptable to have a disconnect in fuzzer statistics, and maybe temporary lower performance of the fuzzer. It\u0027s not one of the most effective fuzzers, and the name caused enough misunderstanding in the past to be worth this.",
+      "parentUuid": "bbf51cc0_6cd18696",
+      "revId": "29551c53a6f90909421eed8f4cbc72493e8b2f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8c5523f_dcef91b9",
         "filename": "test/fuzzer/fuzzer.status",
         "patchSetId": 4
