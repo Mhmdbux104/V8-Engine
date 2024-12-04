@@ -239,7 +239,8 @@ ValueType GetValueTypeHelper(DataRange* data, uint32_t num_nullable_types,
                  {kWasmI32, kWasmI32, kWasmI32, kWasmI64, kWasmF32, kWasmF64});
 
     // SIMD type.
-    if (ShouldGenerateSIMD(options) && include_s128) {
+    if (ShouldGenerateSIMD(options) && CheckHardwareSupportsSimd() &&
+        include_s128) {
       types.push_back(kWasmS128);
     }
   }
@@ -2789,7 +2790,7 @@ class BodyGen {
   }
 
   void GenerateS128(DataRange* data) {
-    CHECK(ShouldGenerateSIMD(options));
+    CHECK(ShouldGenerateSIMD(options) && CheckHardwareSupportsSimd());
     GeneratorRecursionScope rec_scope(this);
     has_simd_ = true;
     if (recursion_limit_reached() || data->size() <= sizeof(int32_t)) {
