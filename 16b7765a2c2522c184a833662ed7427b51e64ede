@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2ef9ae3d_a374ccb5",
+        "filename": "src/heap/conservative-stack-visitor.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-04T14:50:54Z",
+      "side": 1,
+      "message": "\u003e Since we never dispatch through the base class and always have a concrete visitor implementation around, I guess CRTP is not necessary and we could use regular virtual functions?\n\nStack scanning takes a `StackVisitor`, which then goes through virtual dispatch to `VisitPointer` in `ConservativeStackVisitorBase`. Without CRTP, would the compiler then be able to devirtualize the rest of the calls? I was thinking it wouldn\u0027t.",
+      "parentUuid": "6484acd6_5e592007",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "16b7765a2c2522c184a833662ed7427b51e64ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9bb816f4_84229793",
         "filename": "src/heap/scavenger.cc",
         "patchSetId": 17
