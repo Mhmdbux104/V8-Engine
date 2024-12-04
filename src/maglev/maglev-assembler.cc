@@ -710,7 +710,10 @@ void MaglevAssembler::TryMigrateInstance(Register object,
   }
 
   // On failure, the returned value is Smi zero.
+  Label ok;
+  JumpIfNotSmi(return_val, &ok);
   CompareTaggedAndJumpIf(return_val, Smi::zero(), kEqual, fail);
+  bind(&ok);
 }
 
 void MaglevAssembler::TryMigrateInstanceAndMarkMapAsMigrationTarget(
