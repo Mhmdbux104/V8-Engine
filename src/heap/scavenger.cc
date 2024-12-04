@@ -24,8 +24,11 @@
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/mark-compact.h"
 #include "src/heap/memory-chunk-layout.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-metadata-inl.h"
 #include "src/heap/mutable-page-metadata.h"
+#include "src/heap/new-spaces.h"
+#include "src/heap/page-metadata.h"
 #include "src/heap/pretenuring-handler.h"
 #include "src/heap/remembered-set-inl.h"
 #include "src/heap/scavenger-inl.h"
@@ -932,7 +935,10 @@ Scavenger::Scavenger(ScavengerCollector* collector, Heap* heap, bool is_logging,
                            heap->isolate()->has_shared_space()),
       mark_shared_heap_(heap->isolate()->is_shared_space_isolate()),
       shortcut_strings_(
-          heap->CanShortcutStringsDuringGC(GarbageCollector::SCAVENGER)) {
+          heap->CanShortcutStringsDuringGC(GarbageCollector::SCAVENGER)),
+      age_mark_(SemiSpaceNewSpace::From(heap->new_space())->age_mark()),
+      age_mark_page_(MemoryChunk::BaseAddress(age_mark_ - 1)) {
+  DCHECK(PageMetadata::FromAddress(age_mark_page_)->ContainsLimit(age_mark_));
   DCHECK_IMPLIES(is_incremental_marking_,
                  heap->incremental_marking()->IsMajorMarking());
 }

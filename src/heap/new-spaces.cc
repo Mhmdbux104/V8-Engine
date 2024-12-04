@@ -724,10 +724,6 @@ bool SemiSpaceNewSpace::IsAddressBelowAgeMarkForSpace(const SemiSpace& space,
          (!page->ContainsLimit(current_age_mark) || address < current_age_mark);
 }
 
-bool SemiSpaceNewSpace::ShouldBePromoted(Address address) const {
-  return IsAddressBelowAgeMarkForSpace(from_space_, address);
-}
-
 #if DEBUG
 bool SemiSpaceNewSpace::IsAllocationBelowAgeMark(Address address) const {
   return IsAddressBelowAgeMarkForSpace(to_space_, address);

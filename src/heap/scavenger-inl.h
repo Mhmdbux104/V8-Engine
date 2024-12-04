@@ -11,11 +11,14 @@
 #include "src/heap/heap-visitor-inl.h"
 #include "src/heap/incremental-marking-inl.h"
 #include "src/heap/marking-state-inl.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-metadata.h"
 #include "src/heap/new-spaces.h"
+#include "src/heap/page-metadata.h"
 #include "src/heap/pretenuring-handler-inl.h"
 #include "src/heap/scavenger.h"
 #include "src/objects/casting-inl.h"
+#include "src/objects/heap-object.h"
 #include "src/objects/js-objects.h"
 #include "src/objects/map.h"
 #include "src/objects/objects-body-descriptors-inl.h"
@@ -255,8 +258,7 @@ SlotCallbackResult Scavenger::EvacuateObjectDefault(
   SLOW_DCHECK(static_cast<size_t>(object_size) <=
               MemoryChunkLayout::AllocatableMemoryInDataPage());
 
-  if (!SemiSpaceNewSpace::From(heap()->new_space())
-           ->ShouldBePromoted(object.address())) {
+  if (!ShouldBePromoted(object)) {
     // A semi-space copy may fail due to fragmentation. In that case, we
     // try to promote the object.
     result = SemiSpaceCopyObject(map, slot, object, object_size, object_fields);
@@ -282,6 +284,15 @@ SlotCallbackResult Scavenger::EvacuateObjectDefault(
 
   heap()->FatalProcessOutOfMemory("Scavenger: semi-space copy");
   UNREACHABLE();
+}
+
+bool Scavenger::ShouldBePromoted(Tagged<HeapObject> object) {
+  MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+  if (chunk->IsFlagSet(MemoryChunk::NEW_SPACE_BELOW_AGE_MARK)) {
+    return chunk->address() != age_mark_page_ || object->address() < age_mark_;
+  } else {
+    return false;
+  }
 }
 
 template <typename THeapObjectSlot>
