@@ -20,12 +20,9 @@ transitioning javascript builtin SetPrototypeUnion(
   // 3. Let otherRec be ? GetSetRecord(other).
   let otherRec = GetSetRecord(other, methodName);
 
-  const table = NewStableBackingTableWitness(o);
+  let table = NewStableBackingTableWitness(o);
 
-  // 5. Let resultSetData be a copy of O.[[SetData]].
-  let resultSetData = Cast<OrderedHashSet>(
-      CloneFixedArray(table.GetTable(), ExtractFixedArrayFlag::kFixedArrays))
-      otherwise unreachable;
+  let resultSetData = AllocateOrderedHashSet();
 
   try {
     typeswitch (other) {
@@ -36,6 +33,10 @@ transitioning javascript builtin SetPrototypeUnion(
 
         let otherIterator = collections::NewUnmodifiedOrderedHashSetIterator(
             otherTable.GetTable());
+
+        resultSetData = Cast<OrderedHashSet>(CloneFixedArray(
+            table.GetTable(), ExtractFixedArrayFlag::kFixedArrays))
+            otherwise unreachable;
 
         while (true) {
           const nextValue = otherIterator.Next() otherwise Done;
@@ -49,6 +50,10 @@ transitioning javascript builtin SetPrototypeUnion(
 
         let otherIterator = collections::NewUnmodifiedOrderedHashMapIterator(
             otherTable.GetTable());
+
+        resultSetData = Cast<OrderedHashSet>(CloneFixedArray(
+            table.GetTable(), ExtractFixedArrayFlag::kFixedArrays))
+            otherwise unreachable;
 
         while (true) {
           const nextValue = otherIterator.Next() otherwise Done;
@@ -64,6 +69,12 @@ transitioning javascript builtin SetPrototypeUnion(
     // 4. Let keysIter be ? GetKeysIterator(otherRec).
     let keysIter =
         GetKeysIterator(otherRec.object, UnsafeCast<Callable>(otherRec.keys));
+
+    table.ReloadTable();
+    // 5. Let resultSetData be a copy of O.[[SetData]].
+    resultSetData = Cast<OrderedHashSet>(
+        CloneFixedArray(table.GetTable(), ExtractFixedArrayFlag::kFixedArrays))
+        otherwise unreachable;
 
     // 6. Let next be true.
     let nextRecord: JSReceiver;
