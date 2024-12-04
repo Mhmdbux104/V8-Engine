@@ -15,6 +15,8 @@
 #include "src/heap/parallel-work-item.h"
 #include "src/heap/pretenuring-handler.h"
 #include "src/heap/slot-set.h"
+#include "src/objects/heap-object.h"
+#include "src/objects/tagged.h"
 
 namespace v8 {
 namespace internal {
@@ -202,6 +204,8 @@ class Scavenger {
                                         Tagged<Map> map, int size);
   void RememberPromotedEphemeron(Tagged<EphemeronHashTable> table, int index);
 
+  V8_INLINE bool ShouldBePromoted(Tagged<HeapObject> object);
+
   ScavengerCollector* const collector_;
   Heap* const heap_;
   EmptyChunksList::Local local_empty_chunks_;
@@ -221,6 +225,8 @@ class Scavenger {
   const bool shared_string_table_;
   const bool mark_shared_heap_;
   const bool shortcut_strings_;
+  const Address age_mark_;
+  const Address age_mark_page_;
 
   friend class IterateAndScavengePromotedObjectsVisitor;
   friend class RootScavengeVisitor;
