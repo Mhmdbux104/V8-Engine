@@ -80,6 +80,30 @@
       },
       "revId": "048639365806ad99e969488cb4e1617813d94576",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4709f6f2_a27628ee",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-04T12:20:17Z",
+      "side": 1,
+      "message": "Sounds good. Removing.\n\nWhen you do land it, I think it makes sense to measure the change I had here separately from removing the `current_age_mark` check. I expect this change to be positive, but I don\u0027t know if the other one will be as well.",
+      "parentUuid": "5530e41d_33c53189",
+      "range": {
+        "startLine": 723,
+        "startChar": 9,
+        "endLine": 723,
+        "endChar": 14
+      },
+      "revId": "048639365806ad99e969488cb4e1617813d94576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
