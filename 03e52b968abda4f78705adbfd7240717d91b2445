@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a003723_fd667d64",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-12-04T08:08:38Z",
+      "side": 1,
+      "message": "Ah, I guess we can. I wanted to be somewhat more explicit from which point on this is initialized. But I can keep the asserts. They\u0027d stop the program anyways if an earlier access is tried.\n\nNot sure for what I need `super` though?",
+      "parentUuid": "e1b5f5b8_7f2e4d0f",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 25
+      },
+      "revId": "03e52b968abda4f78705adbfd7240717d91b2445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "191be591_e465beb7",
