@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88557f33_385f48b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-04T12:21:50Z",
+      "side": 1,
+      "message": "Generally looks good\n\n+Anton for the CRTP vs virtual dispatch",
+      "revId": "16b7765a2c2522c184a833662ed7427b51e64ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6484acd6_5e592007",
+        "filename": "src/heap/conservative-stack-visitor.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-04T12:21:50Z",
+      "side": 1,
+      "message": "Since we never dispatch through the base class and always have a concrete visitor implementation around, I guess CRTP is not necessary and we could use regular virtual functions?\n\n(I realize some of these arguments may apply for the marking visitor as well -- I want to avoid a possible mistake here in terms of code readability.)",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "16b7765a2c2522c184a833662ed7427b51e64ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9bb816f4_84229793",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-04T12:21:50Z",
+      "side": 1,
+      "message": "I think we should have this `DCHECK()` at the end of Scavenge as well. I was hoping that we can bundle the clearing of the mark bitmap better with a scope to make this immediately obvious but I don\u0027t see a way with how the code is structured right now.",
+      "range": {
+        "startLine": 406,
+        "startChar": 1,
+        "endLine": 410,
+        "endChar": 27
+      },
+      "revId": "16b7765a2c2522c184a833662ed7427b51e64ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8392a3c_1aa3adcb",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-04T12:21:50Z",
+      "side": 1,
+      "message": "nit: `auto [object_address, map_word] : ...`",
+      "range": {
+        "startLine": 575,
+        "startChar": 35,
+        "endLine": 575,
+        "endChar": 49
+      },
+      "revId": "16b7765a2c2522c184a833662ed7427b51e64ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
