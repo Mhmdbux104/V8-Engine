@@ -413,6 +413,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b57c3864_6abbdbcd",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 19
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-04T08:56:11Z",
+      "side": 1,
+      "message": "Resolving",
+      "parentUuid": "b66a5432_a8713c3f",
+      "range": {
+        "startLine": 137,
+        "startChar": 4,
+        "endLine": 137,
+        "endChar": 15
+      },
+      "revId": "588e3cbd04cb6d676b8ba034dcc2e23cec60ba25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "746685a2_b9152ee6",

@@ -463,6 +463,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6385d91_62f100ca",
+        "filename": "src/objects/casting-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-04T08:56:11Z",
+      "side": 1,
+      "message": "No, because we are not guaranteed to be in a GC. These checks account for cases where we are in a GC, but when we\u0027re not it will just fallback to the simple check in line 43.",
+      "parentUuid": "7f366287_3b8d6fd0",
+      "revId": "abb78ab70875c8cc26efd5ef584ebd5bbd948057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b8c48f51_d0bd79cf",
@@ -476,6 +494,24 @@
       "writtenOn": "2024-12-04T08:51:26Z",
       "side": 1,
       "message": "Nit: I am not sure everyone knows the CSS abbrevation, what about \"conservative stack scanning\" instead?",
+      "revId": "abb78ab70875c8cc26efd5ef584ebd5bbd948057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3bd9ff_7a432c42",
+        "filename": "src/objects/casting-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-04T08:56:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8c48f51_d0bd79cf",
       "revId": "abb78ab70875c8cc26efd5ef584ebd5bbd948057",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
