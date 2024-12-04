@@ -874,6 +874,154 @@ void String::WriteToFlat(Tagged<String> source, sinkchar* sink, uint32_t start,
 
 namespace {
 
+template <typename SinkCharT>
+V8_INLINE SinkCharT* WriteNonConsToFlat2(
+    Tagged<String> src, StringShape shape, SinkCharT* dst, uint32_t start_index,
+    uint32_t length, const SharedStringAccessGuardIfNeeded& aguard,
+    const DisallowGarbageCollection& no_gc) {
+  DCHECK(!shape.IsCons());
+  DCHECK_LE(start_index + length, src->length());
+  DCHECK_EQ(shape, StringShape{src});
+
+  switch (shape.representation_and_encoding_tag()) {
+    case kOneByteStringTag | kSeqStringTag: {
+      auto s = Cast<SeqOneByteString>(src);
+      CopyChars(dst, s->GetChars(no_gc, aguard) + start_index, length);
+      return dst + length;
+    }
+    case kTwoByteStringTag | kSeqStringTag: {
+      auto s = Cast<SeqTwoByteString>(src);
+      CopyChars(dst, s->GetChars(no_gc, aguard) + start_index, length);
+      return dst + length;
+    }
+    case kOneByteStringTag | kExternalStringTag: {
+      auto s = Cast<ExternalOneByteString>(src);
+      CopyChars(dst, s->GetChars() + start_index, length);
+      return dst + length;
+    }
+    case kTwoByteStringTag | kExternalStringTag: {
+      auto s = Cast<ExternalTwoByteString>(src);
+      CopyChars(dst, s->GetChars() + start_index, length);
+      return dst + length;
+    }
+    case kOneByteStringTag | kSlicedStringTag:
+    case kTwoByteStringTag | kSlicedStringTag: {
+      auto s = Cast<SlicedString>(src);
+      Tagged<String> parent = s->parent();
+      return WriteNonConsToFlat2(parent, StringShape{parent}, dst,
+                                 start_index + s->offset(), length, aguard,
+                                 no_gc);
+    }
+    case kOneByteStringTag | kThinStringTag:
+    case kTwoByteStringTag | kThinStringTag: {
+      Tagged<String> actual = Cast<ThinString>(src)->actual();
+      return WriteNonConsToFlat2(actual, StringShape{actual}, dst, start_index,
+                                 length, aguard, no_gc);
+    }
+    case kOneByteStringTag | kConsStringTag:
+    case kTwoByteStringTag | kConsStringTag:
+      UNREACHABLE();
+  }
+
+  UNREACHABLE();
+}
+
+enum class WriteToFlatImplVariant {
+  kSequentialOneByte,
+  kGeneric,
+};
+
+using WriteToFlatStack = base::SmallVector<Tagged<String>, 32>;
+
+template <typename SinkCharT, WriteToFlatImplVariant kVariant>
+V8_INLINE void WriteToFlat2Impl(Tagged<String>& next_s, WriteToFlatStack& stack,
+                                SinkCharT*& dst_rcursor,
+                                const SharedStringAccessGuardIfNeeded& aguard,
+                                const DisallowGarbageCollection& no_gc) {
+  while (V8_LIKELY(!next_s.is_null() || !stack.empty())) {
+    Tagged<String> s;
+    if (V8_LIKELY(!next_s.is_null())) {
+      s = next_s;
+      next_s = {};
+    } else {
+      s = stack.back();
+      stack.pop_back();
+    }
+    StringShape s_shape{s};
+
+    // Descend into the rightmost leaf and push left branches onto the stack.
+    // Note that we omit physical pushes if we can (see `next_s`).
+    while (s_shape.IsCons()) {
+      if (!next_s.is_null()) {
+        stack.push_back(next_s);  // Delayed push.
+      }
+      auto cons = Cast<ConsString>(s);
+      next_s = cons->first();
+      s = cons->second();
+      s_shape = StringShape{s};
+    }
+
+    if constexpr (kVariant == WriteToFlatImplVariant::kSequentialOneByte) {
+      if (!s_shape.IsSequentialOneByte()) {
+        // Exit the specialized variant.
+        if (!next_s.is_null()) {
+          stack.push_back(next_s);
+        }
+        next_s = s;
+        break;
+      }
+
+      uint8_t* s_chars = Cast<SeqOneByteString>(s)->GetChars(no_gc, aguard);
+      uint32_t s_length = s->length();
+      dst_rcursor -= s_length;
+      CopyChars(dst_rcursor, s_chars, s_length);
+    } else {
+      DCHECK_EQ(kVariant, WriteToFlatImplVariant::kGeneric);
+      uint32_t s_length = s->length();
+      dst_rcursor -= s_length;
+      WriteNonConsToFlat2(s, s_shape, dst_rcursor, 0, s_length, aguard, no_gc);
+    }
+  }
+}
+
+}  // namespace
+
+// static
+template <typename SinkCharT>
+void String::WriteToFlat2(Tagged<ConsString> cons_src, SinkCharT* dst,
+                          uint32_t start_index, uint32_t length,
+                          const SharedStringAccessGuardIfNeeded& aguard,
+                          const DisallowGarbageCollection& no_gc) {
+  DCHECK_NE(length, 0);
+  DCHECK(!cons_src->IsFlat());
+  DCHECK_EQ(start_index, 0);
+  DCHECK_LE(start_index + length, cons_src->length());
+
+  // The most common form of cons strings are degenerate unbalanced left-heavy
+  // binary trees (i.e. where `second` is a flat string and `first` another
+  // cons string). This form is created when building a string by appending
+  // repeatedly: `str = "a" + "b" + ... + "z";
+  //
+  // To optimize for this, we flatten in reverse-DFS order, i.e. right-to-left.
+  // This way, the stack never grows beyond size 1. Additionally, we elide the
+  // stack push for the element that will immediately be processed next.
+  // Finally, the iterative algorithm is split into two physically separate
+  // loops - the first is optimized for cases when the cons tree contains only
+  // sequential one-byte strings. The second handles all other cases
+  // generically.
+
+  WriteToFlatStack stack = {cons_src->first()};
+  Tagged<String> next_s = cons_src->second();  // Cached next element.
+  SinkCharT* dst_rcursor = dst + length;       // Reverse cursor.
+
+  WriteToFlat2Impl<SinkCharT, WriteToFlatImplVariant::kSequentialOneByte>(
+      next_s, stack, dst_rcursor, aguard, no_gc);
+  WriteToFlat2Impl<SinkCharT, WriteToFlatImplVariant::kGeneric>(
+      next_s, stack, dst_rcursor, aguard, no_gc);
+}
+
+namespace {
+
 template <typename Char>
 size_t WriteUtf8Impl(base::Vector<const Char> string, char* buffer,
                      size_t capacity, bool write_null,
@@ -2062,6 +2210,14 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat(
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat(
     Tagged<String> source, uint8_t* sink, uint32_t from, uint32_t to,
     const SharedStringAccessGuardIfNeeded&);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat2(
+    Tagged<ConsString> cons_src, uint16_t* dst, uint32_t start_index,
+    uint32_t length, const SharedStringAccessGuardIfNeeded& aguard,
+    const DisallowGarbageCollection& no_gc);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat2(
+    Tagged<ConsString> cons_src, uint8_t* dst, uint32_t start_index,
+    uint32_t length, const SharedStringAccessGuardIfNeeded& aguard,
+    const DisallowGarbageCollection& no_gc);
 
 namespace {
 // Check that the constants defined in src/objects/instance-type.h coincides
