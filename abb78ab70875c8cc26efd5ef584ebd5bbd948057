@@ -448,6 +448,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7f366287_3b8d6fd0",
+        "filename": "src/objects/casting-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-12-04T08:51:26Z",
+      "side": 1,
+      "message": "Can we `DCHECK(heap-\u003eIsInGC())` here?",
+      "revId": "abb78ab70875c8cc26efd5ef584ebd5bbd948057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8c48f51_d0bd79cf",
+        "filename": "src/objects/casting-inl.h",
+        "patchSetId": 22
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-12-04T08:51:26Z",
+      "side": 1,
+      "message": "Nit: I am not sure everyone knows the CSS abbrevation, what about \"conservative stack scanning\" instead?",
+      "revId": "abb78ab70875c8cc26efd5ef584ebd5bbd948057",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6dd48460_82180c95",
         "filename": "src/objects/casting.h",
         "patchSetId": 22
