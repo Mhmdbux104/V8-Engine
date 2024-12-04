@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "0612f2a6_4f4a1cc8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-12-04T19:07:51Z",
+      "side": 1,
+      "message": "Yes it is. We fixed it previously in https://chromium-review.googlesource.com/c/v8/v8/+/5117451",
+      "parentUuid": "636c019d_122bbbba",
+      "revId": "e017d4d80dd1019958a67a1ff33f3ac66f2ccb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "71f40eae_6ba9ffbf",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-12-03T22:54:05Z",
       "side": 1,
       "message": "Are you perhaps calling `AllocateOrderedHashSet()` just for the type? That is, can you do `let resultSetData: OrderedHashSet`? This does a needless allocation.",
+      "revId": "e017d4d80dd1019958a67a1ff33f3ac66f2ccb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c744e2_f4a9a6aa",
+        "filename": "src/builtins/set-union.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-12-04T19:07:51Z",
+      "side": 1,
+      "message": "I did `let resultSetData: OrderedHashSet` at first, but because we use this variable in `Done` label it needed to be initialized here. I was getting a compile error complaining about use of uninitialized variable. So I used `AllocateOrderedHashSet()` to initialize it. Is there any other option here?",
+      "parentUuid": "4c5f697e_05a349f2",
       "revId": "e017d4d80dd1019958a67a1ff33f3ac66f2ccb48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +124,24 @@
       "writtenOn": "2024-12-03T22:54:05Z",
       "side": 1,
       "message": "Please assert the result insert of printing it.",
+      "revId": "e017d4d80dd1019958a67a1ff33f3ac66f2ccb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cb07de0_64f47ce1",
+        "filename": "test/mjsunit/harmony/regress/regress-352690887.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-12-04T19:07:51Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3a7ce5bc_a3df8ef8",
       "revId": "e017d4d80dd1019958a67a1ff33f3ac66f2ccb48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
