@@ -95,12 +95,17 @@ class V8_EXPORT_PRIVATE WasmCodePointerTable
   // Free an entry, which will add it to the free list.
   inline void FreeEntry(uint32_t index);
 
+  inline void CopyEntry(uint32_t to_index, uint32_t from_index);
+
   // Iterate through the freelist to find and unmap empty segments. Will return
   // early if there's less than `threshold` many elements in the freelist.
   void SweepSegments(size_t threshold = 2 * kEntriesPerSegment);
 
   // Add an entry for a native function address, used by the C API.
   uint32_t GetOrCreateHandleForNativeFunction(Address addr);
+
+  // Compare the address of the entry.
+  bool EntrypointEqualTo(uint32_t index, Address address);
 
  private:
   // Allow the ExternalReference to access the table base.

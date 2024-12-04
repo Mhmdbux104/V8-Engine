@@ -157,6 +157,11 @@ void WasmCodePointerTable::FreeEntry(uint32_t entry) {
   LinkFreelist(FreelistHead(entry, 1), entry);
 }
 
+void WasmCodePointerTable::CopyEntry(uint32_t to_index, uint32_t from_index) {
+  WriteScope write_scope("WasmCodePointerTable write");
+  at(to_index).MakeCodePointerEntry(at(from_index).GetEntrypoint());
+}
+
 WasmCodePointerTable::FreelistHead WasmCodePointerTable::LinkFreelist(
     FreelistHead freelist_to_link, uint32_t last_element) {
   DCHECK(!freelist_to_link.is_empty());
