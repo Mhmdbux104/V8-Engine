@@ -222,12 +222,18 @@ void JSFunction::set_dispatch_handle(JSDispatchHandle handle,
 void JSFunction::UpdateDispatchEntry(Tagged<Code> new_code,
                                      WriteBarrierMode mode) {
   JSDispatchHandle handle = dispatch_handle();
+  if (new_code->is_optimized_code()) {
+    new_code->set_js_dispatch_handle(handle);
+  }
   GetProcessWideJSDispatchTable()->SetCodeNoWriteBarrier(handle, new_code);
   CONDITIONAL_JS_DISPATCH_HANDLE_WRITE_BARRIER(*this, handle, mode);
 }
 void JSFunction::UpdateDispatchEntryKeepTieringRequest(Tagged<Code> new_code,
                                                        WriteBarrierMode mode) {
   JSDispatchHandle handle = dispatch_handle();
+  if (new_code->is_optimized_code()) {
+    new_code->set_js_dispatch_handle(handle);
+  }
   GetProcessWideJSDispatchTable()->SetCodeKeepTieringRequestNoWriteBarrier(
       handle, new_code);
   CONDITIONAL_JS_DISPATCH_HANDLE_WRITE_BARRIER(*this, handle, mode);
