@@ -265,6 +265,8 @@ void ScavengerCollector::JobTask::Run(JobDelegate* delegate) {
     TRACE_GC_WITH_FLOW(collector_->heap_->tracer(),
                        GCTracer::Scope::SCAVENGER_SCAVENGE_PARALLEL, trace_id_,
                        TRACE_EVENT_FLAG_FLOW_IN);
+    scavenger->ProcessRoots(delegate);
+    did_process_roots_.store(true, std::memory_order_relaxed);
     ProcessItems(delegate, scavenger);
   } else {
     TRACE_GC_EPOCH_WITH_FLOW(
@@ -280,6 +282,7 @@ size_t ScavengerCollector::JobTask::GetMaxConcurrency(
   // We need to account for local segments held by worker_count in addition to
   // GlobalPoolSize() of copied_list_, pinned_list_ and promotion_list_.
   size_t wanted_num_workers =
+      (did_process_roots_.load(std::memory_order_relaxed) ? 0 : 1) +
       std::max<size_t>(remaining_memory_chunks_.load(std::memory_order_relaxed),
                        worker_count + copied_list_.Size() +
                            pinned_list_.Size() + promotion_list_.Size());
@@ -702,23 +705,6 @@ void ScavengerCollector::CollectGarbage() {
           }
         }
       }
-
-      // Scavenger treats all weak roots except for global handles as strong.
-      // That is why we don't set skip_weak = true here and instead visit
-      // global handles separately.
-      base::EnumSet<SkipRoot> options(
-          {SkipRoot::kExternalStringTable, SkipRoot::kGlobalHandles,
-           SkipRoot::kTracedHandles, SkipRoot::kOldGeneration,
-           SkipRoot::kConservativeStack, SkipRoot::kReadOnlyBuiltins});
-      if (V8_UNLIKELY(v8_flags.scavenge_separate_stack_scanning)) {
-        options.Add(SkipRoot::kStack);
-      }
-      RootScavengeVisitor root_scavenge_visitor(main_thread_scavenger);
-
-      heap_->IterateRoots(&root_scavenge_visitor, options);
-      isolate_->global_handles()->IterateYoungStrongAndDependentRoots(
-          &root_scavenge_visitor);
-      isolate_->traced_handles()->IterateYoungRoots(&root_scavenge_visitor);
     }
     {
       // Parallel phase scavenging all copied and promoted objects.
@@ -740,11 +726,7 @@ void ScavengerCollector::CollectGarbage() {
     }
 
     if (V8_UNLIKELY(v8_flags.scavenge_separate_stack_scanning)) {
-      {
-        RootScavengeVisitor root_scavenge_visitor(main_thread_scavenger);
-        IterateStackAndScavenge(&root_scavenge_visitor, &scavengers,
-                                main_thread_scavenger);
-      }
+      IterateStackAndScavenge(&scavengers, main_thread_scavenger);
       DCHECK(copied_list.IsEmpty());
       DCHECK(pinned_list.IsEmpty());
       DCHECK(promotion_list.IsEmpty());
@@ -879,7 +861,6 @@ void ScavengerCollector::CollectGarbage() {
 }
 
 void ScavengerCollector::IterateStackAndScavenge(
-    RootScavengeVisitor* root_scavenge_visitor,
     std::vector<std::unique_ptr<Scavenger>>* scavengers,
     Scavenger& main_thread_scavenger) {
   // Scan the stack, scavenge the newly discovered objects, and report
@@ -891,7 +872,8 @@ void ScavengerCollector::IterateStackAndScavenge(
   };
   const size_t survived_bytes_before = std::accumulate(
       scavengers->begin(), scavengers->end(), 0, sum_survived_bytes);
-  heap_->IterateStackRoots(root_scavenge_visitor);
+  RootScavengeVisitor root_scavenge_visitor(main_thread_scavenger);
+  heap_->IterateStackRoots(&root_scavenge_visitor);
   main_thread_scavenger.Process();
   const size_t survived_bytes_after = std::accumulate(
       scavengers->begin(), scavengers->end(), 0, sum_survived_bytes);
@@ -1115,6 +1097,30 @@ void Scavenger::ScavengePage(MutablePageMetadata* page) {
   }
 }
 
+void Scavenger::ProcessRoots(JobDelegate* delegate) {
+  RootScavengeVisitor root_scavenge_visitor(*this);
+  // Scavenger treats all weak roots except for global handles as strong.
+  // That is why we don't set skip_weak = true here and instead visit
+  // global handles separately.
+  base::EnumSet<SkipRoot> options(
+      {SkipRoot::kExternalStringTable, SkipRoot::kGlobalHandles,
+       SkipRoot::kTracedHandles, SkipRoot::kOldGeneration,
+       SkipRoot::kConservativeStack, SkipRoot::kReadOnlyBuiltins});
+  if (V8_UNLIKELY(v8_flags.scavenge_separate_stack_scanning)) {
+    printf("skip stack\n");
+    options.Add(SkipRoot::kStack);
+  }
+
+  heap()->IterateRoots(&root_scavenge_visitor, options);
+  Isolate* const isolate = heap()->isolate();
+  isolate->global_handles()->IterateYoungStrongAndDependentRoots(
+      &root_scavenge_visitor);
+  isolate->traced_handles()->IterateYoungRoots(&root_scavenge_visitor);
+  if (delegate) {
+    delegate->NotifyConcurrencyIncrease();
+  }
+}
+
 void Scavenger::Process(JobDelegate* delegate) {
   ScavengeVisitor scavenge_visitor(this);
 
@@ -1122,10 +1128,10 @@ void Scavenger::Process(JobDelegate* delegate) {
   size_t objects = 0;
   do {
     done = true;
-    ObjectAndSize object_and_size;
+    Tagged<HeapObject> object;
     while (!local_promotion_list_.ShouldEagerlyProcessPromotionList() &&
-           local_copied_list_.Pop(&object_and_size)) {
-      scavenge_visitor.Visit(object_and_size.first);
+           local_copied_list_.Pop(&object)) {
+      scavenge_visitor.Visit(object);
       done = false;
       if (delegate && ((++objects % kInterruptThreshold) == 0)) {
         if (!local_copied_list_.IsLocalEmpty()) {
@@ -1308,7 +1314,7 @@ void RootScavengeVisitor::ScavengePointer(FullObjectSlot p) {
   Tagged<Object> object = *p;
   DCHECK(!HasWeakHeapObjectTag(object));
   DCHECK(!MapWord::IsPacked(object.ptr()));
-  if (HeapLayout::InYoungGeneration(object)) {
+  if (Heap::InFromPage(object)) {
     scavenger_.ScavengeObject(FullHeapObjectSlot(p), Cast<HeapObject>(object));
   }
 }
