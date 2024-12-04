@@ -50,6 +50,24 @@
       "message": "maybe call `jdt-\u003eVerifyEntry`?",
       "revId": "45e1a588aa90e754b9f16c5d98516728661bd8fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "412b21ad_e518e93d",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-04T12:50:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7d726e4_e9908b83",
+      "revId": "45e1a588aa90e754b9f16c5d98516728661bd8fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
