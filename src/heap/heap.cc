@@ -4623,28 +4623,28 @@ class ClearStaleLeftTrimmedPointerVisitor : public RootVisitor {
   inline bool IsLeftTrimmed(FullObjectSlot p) {
     if (!IsHeapObject(*p)) return false;
     Tagged<HeapObject> current = Cast<HeapObject>(*p);
-    if (!current->map_word(cage_base(), kRelaxedLoad).IsForwardingAddress() &&
-        IsFreeSpaceOrFiller(current, cage_base())) {
+    MapWord map_word = current->map_word(cage_base(), kRelaxedLoad);
+    Tagged<Map> map = map_word.ToMap();
+    if (!map_word.IsForwardingAddress() &&
+        InstanceTypeChecker::IsFreeSpaceOrFiller(map)) {
 #ifdef DEBUG
       // We need to find a FixedArrayBase map after walking the fillers.
-      while (
-          !current->map_word(cage_base(), kRelaxedLoad).IsForwardingAddress() &&
-          IsFreeSpaceOrFiller(current, cage_base())) {
+      while (!map_word.IsForwardingAddress() &&
+             IsFreeSpaceOrFiller(current, cage_base())) {
         Address next = current.ptr();
-        if (current->map(cage_base()) ==
-            ReadOnlyRoots(heap_).one_pointer_filler_map()) {
+        if (map == ReadOnlyRoots(heap_).one_pointer_filler_map()) {
           next += kTaggedSize;
-        } else if (current->map(cage_base()) ==
-                   ReadOnlyRoots(heap_).two_pointer_filler_map()) {
+        } else if (map == ReadOnlyRoots(heap_).two_pointer_filler_map()) {
           next += 2 * kTaggedSize;
         } else {
           next += current->Size();
         }
         current = Cast<HeapObject>(Tagged<Object>(next));
+        map_word = current->map_word(cage_base(), kRelaxedLoad);
+        map = map_word.ToMap();
       }
-      DCHECK(
-          current->map_word(cage_base(), kRelaxedLoad).IsForwardingAddress() ||
-          IsFixedArrayBase(current, cage_base()));
+      DCHECK(map_word.IsForwardingAddress() ||
+             InstanceTypeChecker::IsFixedArrayBase(map));
 #endif  // DEBUG
       return true;
     } else {

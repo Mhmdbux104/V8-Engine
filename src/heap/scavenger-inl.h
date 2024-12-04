@@ -156,7 +156,7 @@ CopyAndForwardResult Scavenger::SemiSpaceCopyObject(
     }
     UpdateHeapObjectReferenceSlot(slot, target);
     if (object_fields == ObjectFields::kMaybePointers) {
-      local_copied_list_.Push(ObjectAndSize(target, object_size));
+      local_copied_list_.Push(target);
     }
     copied_size_ += object_size;
     return CopyAndForwardResult::SUCCESS_YOUNG_GENERATION;
@@ -224,7 +224,6 @@ bool Scavenger::HandleLargeObject(Tagged<Map> map, Tagged<HeapObject> object,
   if (NEW_LO_SPACE ==
       MutablePageMetadata::FromHeapObject(object)->owner_identity()) {
     DCHECK(MemoryChunk::FromHeapObject(object)->InNewLargeObjectSpace());
-    DCHECK(!HeapLayout::IsSelfForwarded(object));
     if (object->relaxed_compare_and_swap_map_word_forwarded(
             MapWord::FromMap(map), object)) {
       local_surviving_new_large_objects_.insert({object, map});
