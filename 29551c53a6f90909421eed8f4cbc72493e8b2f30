@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "29551c53a6f90909421eed8f4cbc72493e8b2f30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c9202a9_43b4b19f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-04T15:05:50Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "29551c53a6f90909421eed8f4cbc72493e8b2f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8c5523f_dcef91b9",
+        "filename": "test/fuzzer/fuzzer.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-04T15:05:50Z",
+      "side": 1,
+      "message": "shouldn\u0027t this be `s/wasm_compile/compile/`?",
+      "range": {
+        "startLine": 27,
+        "startChar": 8,
+        "endLine": 27,
+        "endChar": 20
+      },
+      "revId": "29551c53a6f90909421eed8f4cbc72493e8b2f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
