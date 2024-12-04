@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "12aa2d6f_49db7e23",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 938,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-04T16:29:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4775fcff_531d46df",
+      "range": {
+        "startLine": 938,
+        "startChar": 8,
+        "endLine": 938,
+        "endChar": 49
+      },
+      "revId": "9da5e24f25615eab063c924b1fa56908e36a24d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "7a881236_4f613b89",
         "filename": "src/wasm/wasm-external-refs.cc",
         "patchSetId": 6
@@ -71,6 +95,30 @@
       "writtenOn": "2024-12-04T16:22:54Z",
       "side": 1,
       "message": "Now that we have variable-sized stack slots, we could implement support for more cases. But that\u0027s clearly unrelated work, and I\u0027m not sure how impactful it would be.",
+      "range": {
+        "startLine": 946,
+        "startChar": 6,
+        "endLine": 946,
+        "endChar": 44
+      },
+      "revId": "9da5e24f25615eab063c924b1fa56908e36a24d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c1f9725_c0c7bc85",
+        "filename": "src/wasm/wasm-external-refs.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 946,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-04T16:29:49Z",
+      "side": 1,
+      "message": "Yeah, this place isn\u0027t the only one that would need to be adapted when we wanted to fill `S128` arrays with arbitrary values though. 😊",
+      "parentUuid": "7a881236_4f613b89",
       "range": {
         "startLine": 946,
         "startChar": 6,
@@ -94,6 +142,30 @@
       "writtenOn": "2024-12-04T16:22:54Z",
       "side": 1,
       "message": "nit: how about 43n, on the off chance that it flushes out an \"opposite\" bug where we visit too many slots?",
+      "range": {
+        "startLine": 70,
+        "startChar": 24,
+        "endLine": 70,
+        "endChar": 27
+      },
+      "revId": "9da5e24f25615eab063c924b1fa56908e36a24d5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1308a143_eba5735a",
+        "filename": "test/mjsunit/wasm/array-fill-gc.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-04T16:29:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06d9f4f3_3b307831",
       "range": {
         "startLine": 70,
         "startChar": 24,
