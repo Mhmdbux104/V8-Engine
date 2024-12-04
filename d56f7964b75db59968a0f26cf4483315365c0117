@@ -16,6 +16,23 @@
       "message": "Could you take a look please?",
       "revId": "d56f7964b75db59968a0f26cf4483315365c0117",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2949bd61_778857a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-04T11:47:25Z",
+      "side": 1,
+      "message": "Thanks, LGTM! I always had this on my TODO list, there is at least one more open issue about this: https://crbug.com/42204588\n\nCan you check if we can re-enable the test (skipped here: https://crrev.com/c/5323856) after this CL? I suspect there is more to be done, but maybe not :)",
+      "revId": "d56f7964b75db59968a0f26cf4483315365c0117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
