@@ -16,6 +16,29 @@
       "message": "I renamed wasmBuildId -\u003e buildId and disabled a blink test to make all tests pass. Could you take a look? Thanks.",
       "revId": "37823ab3e2d537aae67fed8deb02fe11f3ceb3b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6405c79f_6c892bfe",
+        "filename": "test/inspector/debugger/wasm-script-parsed-buildid.js",
+        "patchSetId": 12
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-12-04T10:15:24Z",
+      "side": 1,
+      "message": "nit: `buildId`",
+      "range": {
+        "startLine": 8,
+        "startChar": 28,
+        "endLine": 8,
+        "endChar": 32
+      },
+      "revId": "37823ab3e2d537aae67fed8deb02fe11f3ceb3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
