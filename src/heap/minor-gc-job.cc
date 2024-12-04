@@ -65,7 +65,8 @@ void MinorGCJob::ScheduleTask() {
   // due to refining allocated bytes after sweeping (allocated bytes after
   // sweeping may be less than live bytes during marking), new space size may
   // decrease while the observer step size remains the same.
-  std::shared_ptr<v8::TaskRunner> taskrunner = heap_->GetForegroundTaskRunner();
+  std::shared_ptr<v8::TaskRunner> taskrunner =
+      heap_->GetForegroundTaskRunner(TaskPriority::kUserVisible);
   if (taskrunner->NonNestableTasksEnabled()) {
     std::unique_ptr<Task> task = std::make_unique<Task>(heap_->isolate(), this);
     current_task_id_ = task->id();
