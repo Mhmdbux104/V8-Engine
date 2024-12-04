@@ -51,6 +51,24 @@
       ],
       "revId": "f474478ce58d4792c4ad550ad45f85f0f6e5c164",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4370733_94b1d410",
+        "filename": "src/api/api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 3314,
+      "author": {
+        "id": 3429636
+      },
+      "writtenOn": "2024-12-04T21:33:36Z",
+      "side": 1,
+      "message": "We don\u0027t need this handle, so I\u0027ll remove it. Thanks!",
+      "parentUuid": "aa9e536a_3ceeb001",
+      "revId": "f474478ce58d4792c4ad550ad45f85f0f6e5c164",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
