@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7b3b153_eb412c82",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1994,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-12-04T09:26:06Z",
+      "side": 1,
+      "message": "Removed the variable and the comment",
+      "parentUuid": "767e43bb_d0d84afb",
+      "range": {
+        "startLine": 1992,
+        "startChar": 0,
+        "endLine": 1994,
+        "endChar": 10
+      },
+      "revId": "5546114d9a3b8aa59807868656da99fe523b69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c34e4d39_323eca27",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-12-03T13:37:10Z",
       "side": 1,
       "message": "just `Jump` to `deopt`?",
+      "range": {
+        "startLine": 2020,
+        "startChar": 15,
+        "endLine": 2020,
+        "endChar": 29
+      },
+      "revId": "5546114d9a3b8aa59807868656da99fe523b69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fc7e034_a0e58b11",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2020,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-12-04T09:26:06Z",
+      "side": 1,
+      "message": "Can\u0027t Jump to deopt labels: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/x64/maglev-assembler-x64-inl.h;l\u003d933;drc\u003d5108636c70c0b08fdbeb57de2640a22e138f6685;bpv\u003d1;bpt\u003d1",
+      "parentUuid": "c34e4d39_323eca27",
       "range": {
         "startLine": 2020,
         "startChar": 15,
@@ -101,6 +149,30 @@
           ]
         }
       ],
+      "revId": "5546114d9a3b8aa59807868656da99fe523b69d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2f23101_da648b44",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 925,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-12-04T09:26:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a236b7e1_ea61e549",
+      "range": {
+        "startLine": 925,
+        "startChar": 4,
+        "endLine": 925,
+        "endChar": 17
+      },
       "revId": "5546114d9a3b8aa59807868656da99fe523b69d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
