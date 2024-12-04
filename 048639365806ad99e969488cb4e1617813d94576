@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a055e2e4_b5f52e3c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-04T11:57:44Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "048639365806ad99e969488cb4e1617813d94576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1cda084d_56f99742",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-04T11:57:44Z",
+      "side": 1,
+      "message": "I thought it would make sense to split your change of this method, and the change here should be a net positive so I already included it here. Let me know if you prefer that I drop it.",
+      "range": {
+        "startLine": 723,
+        "startChar": 9,
+        "endLine": 723,
+        "endChar": 14
+      },
+      "revId": "048639365806ad99e969488cb4e1617813d94576",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
