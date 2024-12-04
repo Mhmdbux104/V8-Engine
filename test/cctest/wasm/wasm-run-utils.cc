@@ -293,7 +293,15 @@ void TestingModuleBuilder::AddIndirectFunctionTable(
 
   if (function_indexes) {
     for (uint32_t i = 0; i < table_size; ++i) {
-      WasmFunction& function = test_module_->functions[function_indexes[i]];
+      uint32_t function_index = function_indexes[i];
+      WasmFunction& function = test_module_->functions[function_index];
+      IsAWrapper is_a_wrapper = IsAWrapper::kNo;
+      if (function_index < test_module_->num_imported_functions) {
+        if (trusted_instance_data_->dispatch_table_for_imports()->IsWrapper(
+                function_index)) {
+          is_a_wrapper = IsAWrapper::kYes;
+        }
+      }
       CanonicalTypeIndex sig_id =
           test_module_->canonical_sig_id(function.sig_index);
       FunctionTargetAndImplicitArg entry(isolate_, trusted_instance_data_,
@@ -303,7 +311,7 @@ void TestingModuleBuilder::AddIndirectFunctionTable(
 #if V8_ENABLE_DRUMBRAKE
                 function.func_index,
 #endif  // !V8_ENABLE_DRUMBRAKE
-                nullptr, IsAWrapper::kMaybe, WasmDispatchTable::kNewEntry);
+                nullptr, is_a_wrapper, WasmDispatchTable::kNewEntry);
       WasmTableObject::SetFunctionTablePlaceholder(
           isolate_, table_obj, i, trusted_instance_data_, function_indexes[i]);
     }
