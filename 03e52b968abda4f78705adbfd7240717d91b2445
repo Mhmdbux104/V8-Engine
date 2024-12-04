@@ -105,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "3768e460_499958e6",
+        "filename": "tools/testrunner/base_runner.py",
+        "patchSetId": 4
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-12-04T12:38:50Z",
+      "side": 1,
+      "message": "Probably not needed. I assumed you extend the `runner_flags` in the child runners, which you don\u0027t.\n\nThough, I am not sure why this additional init call is needed, if we actually only need `self.options` to exist and to derive everything else from it.",
+      "parentUuid": "5a003723_fd667d64",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 25
+      },
+      "revId": "03e52b968abda4f78705adbfd7240717d91b2445",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "191be591_e465beb7",
