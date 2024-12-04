@@ -8051,7 +8051,14 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
         break;
       case wasm::kRefNull:
       case wasm::kRef:
-        value_int64 = kTaggedSize == 4 ? __ ChangeInt32ToInt64(value) : value;
+        value_int64 =
+            kTaggedSize == 4 ? __ BitcastTaggedToWordPtr(value) : value;
+        if (!Is64()) {
+          // This conversion may not be GVN-ed as it contains a tagged value.
+          // This is ensured by the BitcastTaggedToWordPtr (which prevents GVN
+          // for the same reason) above.
+          value_int64 = __ ChangeUint32ToUint64(value_int64);
+        }
         break;
       case wasm::kF16:
         UNIMPLEMENTED();
