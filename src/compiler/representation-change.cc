@@ -220,11 +220,11 @@ Node* RepresentationChanger::GetRepresentationFor(
       DCHECK_EQ(TypeCheckKind::kNone, use_info.type_check());
       return GetTaggedRepresentationFor(node, output_rep, output_type,
                                         use_info.truncation());
-    case MachineRepresentation::kFloat16:
     case MachineRepresentation::kFloat32:
       DCHECK_EQ(TypeCheckKind::kNone, use_info.type_check());
       return GetFloat32RepresentationFor(node, output_rep, output_type,
                                          use_info.truncation());
+    case MachineRepresentation::kFloat16:
     case MachineRepresentation::kFloat64:
       DCHECK(use_info.type_check() == TypeCheckKind::kNone ||
              use_info.type_check() == TypeCheckKind::kNumber ||
@@ -730,6 +730,12 @@ Node* RepresentationChanger::GetFloat64RepresentationFor(
         break;
     }
   }
+  // if already output representation is float64, we don't need to further
+  // operation
+  if (output_rep == MachineRepresentation::kFloat64) {
+    return node;
+  }
+
   // Select the correct X -> Float64 operator.
   const Operator* op = nullptr;
   if (output_type.Is(Type::None())) {
@@ -1015,6 +1021,11 @@ Node* RepresentationChanger::GetWord32RepresentationFor(
     } else {
       return TypeError(node, output_rep, output_type,
                        MachineRepresentation::kWord32);
+    }
+  } else if (output_rep == MachineRepresentation::kFloat16) {
+    if (output_type.Is(Type::NumberOrOddball())) {
+      op = node->op();
+      node = node->InputAt(0);
     }
   }
 
