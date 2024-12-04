@@ -16,6 +16,40 @@
       "message": "Michi, PTAL\nOliv, Samuel, FYI",
       "revId": "45e1a588aa90e754b9f16c5d98516728661bd8fb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87f1f931_d468fe8b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-04T12:40:30Z",
+      "side": 1,
+      "message": "nice",
+      "revId": "45e1a588aa90e754b9f16c5d98516728661bd8fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7d726e4_e9908b83",
+        "filename": "src/codegen/reloc-info.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 475,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-04T12:40:30Z",
+      "side": 1,
+      "message": "maybe call `jdt-\u003eVerifyEntry`?",
+      "revId": "45e1a588aa90e754b9f16c5d98516728661bd8fb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
