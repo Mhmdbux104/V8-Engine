@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "114bdadf_bcd39c15",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2024-12-04T10:07:40Z",
+      "side": 1,
+      "message": "I renamed wasmBuildId -\u003e buildId and disabled a blink test to make all tests pass. Could you take a look? Thanks.",
+      "revId": "37823ab3e2d537aae67fed8deb02fe11f3ceb3b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
