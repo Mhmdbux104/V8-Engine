@@ -16,6 +16,24 @@
       "message": "Microsoft is already listed in the AUTHORS of v8 so there\u0027s no need to add this. We don\u0027t do this kind of thing.",
       "revId": "55145d393a8706aa185c5a897179878c9855b463",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ed02421_ee54407f",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-12-04T18:38:53Z",
+      "side": 1,
+      "message": "My bad, removing :)",
+      "parentUuid": "17faae2f_ac752d2f",
+      "revId": "55145d393a8706aa185c5a897179878c9855b463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
