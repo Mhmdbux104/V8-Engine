@@ -100,6 +100,9 @@ Handle<Code> FactoryBase<Impl>::NewCode(const NewCodeOptions& options) {
       options.builtin_jump_table_info_offset);
   code->set_unwinding_info_offset(options.unwinding_info_offset);
   code->set_parameter_count(options.parameter_count);
+  if (V8_ENABLE_LEAPTIERING_BOOL) {
+    code->set_js_dispatch_handle(kNullJSDispatchHandle);
+  }
 
   // Set bytecode/interpreter data or deoptimization data.
   if (CodeKindUsesBytecodeOrInterpreterData(options.kind)) {
