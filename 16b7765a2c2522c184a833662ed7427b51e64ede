@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8583f009_aa6e042c",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-04T12:46:04Z",
+      "side": 1,
+      "message": "One option I previously considered was clearing the markbits for all pages when this visitor is destroyed (i.e. in a `~YoungGenerationConservativeStackVisitor` dtor).\nThe reasons I didn\u0027t do it are:\n1) I wanted to clear the bitmaps of as few pages as possible. I assume most pages would not have their bitmaps touched and didn\u0027t want to waste time on them (could be negligible).\n2) The bitmaps of pages are anyway already cleared on the next GC after we swap the pages (see https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/new-spaces.cc;drc\u003d411c8c82b3d6287dfe4b887d46a08d270c6183df;l\u003d546). For this reason, having the same DCHECK at the end of Scavenge would currently not hold but it\u0027s not an issue since I (at least for now) assume separate-gc-phases.\n\nIf you prefer, we can clear the bitmaps of all pages in a dtor for this visitor.\nThen we could copy the DCHECK to the end of Scavenge.\n\nWdyt?",
+      "parentUuid": "9bb816f4_84229793",
+      "range": {
+        "startLine": 406,
+        "startChar": 1,
+        "endLine": 410,
+        "endChar": 27
+      },
+      "revId": "16b7765a2c2522c184a833662ed7427b51e64ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8392a3c_1aa3adcb",
         "filename": "src/heap/scavenger.cc",
         "patchSetId": 17
@@ -77,6 +101,30 @@
       "writtenOn": "2024-12-04T12:21:50Z",
       "side": 1,
       "message": "nit: `auto [object_address, map_word] : ...`",
+      "range": {
+        "startLine": 575,
+        "startChar": 35,
+        "endLine": 575,
+        "endChar": 49
+      },
+      "revId": "16b7765a2c2522c184a833662ed7427b51e64ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d35b3ae5_0cc7e203",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-04T12:46:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8392a3c_1aa3adcb",
       "range": {
         "startLine": 575,
         "startChar": 35,
