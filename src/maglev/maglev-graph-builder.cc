@@ -1798,7 +1798,8 @@ std::optional<uint32_t> MaglevGraphBuilder::TryGetUint32Constant(
   }
 }
 
-ValueNode* MaglevGraphBuilder::GetInt32(ValueNode* value) {
+ValueNode* MaglevGraphBuilder::GetInt32(ValueNode* value,
+                                        bool can_be_heap_number) {
   RecordUseReprHintIfPhi(value, UseRepresentation::kInt32);
 
   ValueRepresentation representation =
@@ -1821,7 +1822,9 @@ ValueNode* MaglevGraphBuilder::GetInt32(ValueNode* value) {
 
   switch (representation) {
     case ValueRepresentation::kTagged: {
-      // TODO(leszeks): Widen this path to allow HeapNumbers with Int32 values.
+      if (can_be_heap_number && !CheckType(value, NodeType::kSmi)) {
+        return alternative.set_int32(AddNewNode<CheckedNumberToInt32>({value}));
+      }
       return alternative.set_int32(BuildSmiUntag(value));
     }
     case ValueRepresentation::kUint32: {
@@ -3061,6 +3064,10 @@ ValueNode* MaglevGraphBuilder::TrySpecializeLoadScriptContextSlot(
       EnsureType(value, NodeType::kSmi);
       return value;
     }
+    case ContextSidePropertyCell::kMutableInt32:
+      broker()->dependencies()->DependOnScriptContextSlotProperty(
+          context, index, property, broker());
+      return AddNewNode<LoadHeapInt32>({context_node}, offset);
     case ContextSidePropertyCell::kMutableHeapNumber:
       broker()->dependencies()->DependOnScriptContextSlotProperty(
           context, index, property, broker());
@@ -3168,6 +3175,12 @@ ReduceResult MaglevGraphBuilder::TrySpecializeStoreScriptContextSlot(
           context_ref, index, property, broker());
       *store = BuildStoreTaggedField(context, value, offset,
                                      StoreTaggedMode::kDefault);
+      break;
+    case ContextSidePropertyCell::kMutableInt32:
+      EnsureInt32(value, true);
+      broker()->dependencies()->DependOnScriptContextSlotProperty(
+          context_ref, index, property, broker());
+      *store = AddNewNode<StoreHeapInt32>({context, value}, offset);
       break;
     case ContextSidePropertyCell::kMutableHeapNumber:
       BuildCheckNumber(value);
@@ -4118,6 +4131,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kLoadTaggedFieldForContextSlot:
     case Opcode::kLoadTaggedFieldForScriptContextSlot:
     case Opcode::kLoadDoubleField:
+    case Opcode::kLoadHeapInt32:
     case Opcode::kLoadTaggedFieldByFieldIndex:
     case Opcode::kLoadFixedArrayElement:
     case Opcode::kLoadFixedDoubleArrayElement:
@@ -4156,6 +4170,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kCheckedTruncateFloat64ToInt32:
     case Opcode::kCheckedTruncateFloat64ToUint32:
     case Opcode::kTruncateNumberOrOddballToInt32:
+    case Opcode::kCheckedNumberToInt32:
     case Opcode::kTruncateUint32ToInt32:
     case Opcode::kTruncateFloat64ToInt32:
     case Opcode::kUnsafeTruncateUint32ToInt32:
