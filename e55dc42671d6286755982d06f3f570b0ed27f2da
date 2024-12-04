@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "e55dc42671d6286755982d06f3f570b0ed27f2da",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16e56bbf_fd64bc66",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-12-04T11:46:12Z",
+      "side": 1,
+      "message": "Change itself LGTM.\n\nHowever I don\u0027t think that we should have an API to allow someone to disable this check.\nChanging FPCR will lead to correctness issues in JS.\nI remember seeing this issue in the past, but I can\u0027t find the bug right now.",
+      "revId": "e55dc42671d6286755982d06f3f570b0ed27f2da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
