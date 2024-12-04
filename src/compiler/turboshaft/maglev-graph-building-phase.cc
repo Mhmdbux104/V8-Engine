@@ -2246,6 +2246,10 @@ class GraphBuildingNodeProcessor {
                     node->eager_deopt_info()->feedback_to_update());
     return maglev::ProcessResult::kContinue;
   }
+  maglev::ProcessResult Process(maglev::CheckedNumberToInt32* node,
+                                const maglev::ProcessingState& state) {
+    UNREACHABLE();
+  }
   maglev::ProcessResult Process(maglev::CheckFloat64IsNan* node,
                                 const maglev::ProcessingState& state) {
     GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
@@ -2804,6 +2808,10 @@ class GraphBuildingNodeProcessor {
     SetMap(node, __ LoadHeapNumberValue(field));
     return maglev::ProcessResult::kContinue;
   }
+  maglev::ProcessResult Process(maglev::LoadDoubleFieldAsInt32* node,
+                                const maglev::ProcessingState& state) {
+    UNREACHABLE();
+  }
   maglev::ProcessResult Process(maglev::LoadFixedArrayElement* node,
                                 const maglev::ProcessingState& state) {
     SetMap(node, __ LoadFixedArrayElement(
@@ -2888,6 +2896,10 @@ class GraphBuildingNodeProcessor {
     __ StoreField(field, AccessBuilder::ForHeapNumberValue(),
                   Map(node->value_input()));
     return maglev::ProcessResult::kContinue;
+  }
+  maglev::ProcessResult Process(maglev::StoreHeapInt32* node,
+                                const maglev::ProcessingState& state) {
+    UNREACHABLE();
   }
   maglev::ProcessResult Process(
       maglev::StoreTrustedPointerFieldWithWriteBarrier* node,
