@@ -16,6 +16,47 @@
       "message": "thanks, ptal again",
       "revId": "4580123c63f2ad0d20cce93ff8c0fbf0c401e043",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6da41055_c0bac857",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 930,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-04T09:43:21Z",
+      "side": 1,
+      "message": "DCHECK_NE",
+      "range": {
+        "startLine": 930,
+        "startChar": 2,
+        "endLine": 930,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "796b7a27_ec11b3ae",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/runtime/runtime-object.cc",
+              "range": {
+                "startLine": 930,
+                "startChar": 0,
+                "endLine": 931,
+                "endChar": 0
+              },
+              "replacement": "  DCHECK_NE(*old_map, js_object-\u003emap());\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4580123c63f2ad0d20cce93ff8c0fbf0c401e043",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
