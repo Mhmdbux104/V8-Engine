@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "676f768e_07eb6cb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-12-04T19:40:38Z",
+      "side": 1,
+      "message": "lgtm % the unnecessary initialization removed.",
+      "revId": "a0e9ebc939af298a6a2dcb0de59e008d81487346",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

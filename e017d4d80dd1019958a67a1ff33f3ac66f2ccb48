@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "fe7e0ee6_32a92c9a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-12-04T19:40:38Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0612f2a6_4f4a1cc8",
+      "revId": "e017d4d80dd1019958a67a1ff33f3ac66f2ccb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "71f40eae_6ba9ffbf",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 3
@@ -84,6 +102,24 @@
       "side": 1,
       "message": "I did `let resultSetData: OrderedHashSet` at first, but because we use this variable in `Done` label it needed to be initialized here. I was getting a compile error complaining about use of uninitialized variable. So I used `AllocateOrderedHashSet()` to initialize it. Is there any other option here?",
       "parentUuid": "4c5f697e_05a349f2",
+      "revId": "e017d4d80dd1019958a67a1ff33f3ac66f2ccb48",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30b40c13_02636792",
+        "filename": "src/builtins/set-union.tq",
+        "patchSetId": 3
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-12-04T19:40:38Z",
+      "side": 1,
+      "message": "Argh, it looks like Torque isn\u0027t smart enough to figure out that it\u0027ll be assigned to on all paths.\n\nHere\u0027s a workaround by using a label argument: https://paste.googleplex.com/4708532717617152",
+      "parentUuid": "29c744e2_f4a9a6aa",
       "revId": "e017d4d80dd1019958a67a1ff33f3ac66f2ccb48",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
