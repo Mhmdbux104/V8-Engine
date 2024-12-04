@@ -35,6 +35,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "90c822d6_b783c02f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-12-04T15:52:34Z",
+      "side": 1,
+      "message": "I kicked of the chrome libfuzzer trybot to check what it says.\n\nThe code in https://source.chromium.org/chromium/chromium/src/+/main:testing/libfuzzer/fuzzers/BUILD.gn;l\u003d117 suggests that you will need an accompanying Chrome CL and that a V8 roll containing this change will shortly break the builds if not landed in sync with the Chrome CL (we could make it a manual DEPS roll maybe?).\n\nNot sure if this could be done as a non-breaking 3-way change somehow.\n\nMaybe don\u0027t do the rename of the GN targets and keep the target names as before for now? This could maybe be done in a separate CL. Chrome looks like it only depends on the target names.",
+      "revId": "29551c53a6f90909421eed8f4cbc72493e8b2f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbf51cc0_6cd18696",
+        "filename": "BUILD.gn",
+        "patchSetId": 4
+      },
+      "lineNbr": 8007,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-12-04T15:52:34Z",
+      "side": 1,
+      "message": "This move, but in particular the renames impact the Chromium side I think. Would this roll without breaking the libfuzzer builder in Chrome?\n\nE.g. there are some references:\nhttps://source.chromium.org/chromium/chromium/src/+/main:testing/libfuzzer/fuzzers/BUILD.gn;l\u003d195\nhttps://source.chromium.org/chromium/chromium/src/+/main:tools/code_coverage/coverage_consts.py;l\u003d431?q\u003dwasm_fuzzer\u0026ss\u003dchromium%2Fchromium%2Fsrc:tools%2F\n\nFurther impact: If the target name of the wasm fuzzer changes, also on the CF side the fuzzer would appear as a new fuzzer target. Old weights might not match anymore and also in the stats, the two targets would be disconnected.",
+      "revId": "29551c53a6f90909421eed8f4cbc72493e8b2f30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8c5523f_dcef91b9",
