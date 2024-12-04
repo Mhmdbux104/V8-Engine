@@ -9,9 +9,6 @@
 ['not has_webassembly or variant == jitless', {
   'multi_return/*': [SKIP],
   'wasm/*': [SKIP],
-  'wasm_async/*': [SKIP],
-  'wasm_code/*': [SKIP],
-  'wasm_compile/*': [SKIP],
 }], # not has_webassembly or variant == jitless
 
 ################################################################################
@@ -27,7 +24,7 @@
 ##############################################################################
 ['wasm_random_fuzzers == False', {
   # Random Wasm module generation is not available on official builds.
-  'wasm_compile/*': [FAIL],
+  'wasm/wasm_compile/*': [FAIL],
 }],  # 'wasm_random_fuzzers == False'
 
 ]
