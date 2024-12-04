@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17faae2f_ac752d2f",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 2,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-12-04T10:58:59Z",
+      "side": 1,
+      "message": "Microsoft is already listed in the AUTHORS of v8 so there\u0027s no need to add this. We don\u0027t do this kind of thing.",
+      "revId": "55145d393a8706aa185c5a897179878c9855b463",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
