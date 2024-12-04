@@ -16,6 +16,23 @@
       "message": "ptal.\n\nI forgot `EnsureCurrentCapacity` in the previous CL.",
       "revId": "6f96c7bfae88abbc2e5ebc1f8cdeb6542ca97b59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a85fe53a_4fc5d75e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-12-04T14:32:29Z",
+      "side": 1,
+      "message": "Ah nice, thanks a lot! LGTM",
+      "revId": "6f96c7bfae88abbc2e5ebc1f8cdeb6542ca97b59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
