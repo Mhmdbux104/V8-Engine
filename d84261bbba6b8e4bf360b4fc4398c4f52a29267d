@@ -51,6 +51,57 @@
       "parentUuid": "4a3c6b1d_14c8a7cc",
       "revId": "d84261bbba6b8e4bf360b4fc4398c4f52a29267d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e538732_7aabaf9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T10:09:43Z",
+      "side": 1,
+      "message": "lgtm with a nit and suggestion",
+      "revId": "d84261bbba6b8e4bf360b4fc4398c4f52a29267d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35d0bf57_02355c18",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3067,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T10:09:43Z",
+      "side": 1,
+      "message": "Here and below: depending on your preferences, this way the code might look a bit nicer:\n```\n  if (auto heap_number \u003d ...) {\n    DCHECK(heap_number-\u003eIsHeapNumber());\n    ...\n    return AddNewNode\u003cLoadFloat64\u003e(..);\n  }\n  return AddNewNode\u003cLoadDoubleField\u003e(..);\n```",
+      "revId": "d84261bbba6b8e4bf360b4fc4398c4f52a29267d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8cb4fcec_4d8bda38",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 7079,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T10:09:43Z",
+      "side": 1,
+      "message": "Could you please implement this too?",
+      "revId": "d84261bbba6b8e4bf360b4fc4398c4f52a29267d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
