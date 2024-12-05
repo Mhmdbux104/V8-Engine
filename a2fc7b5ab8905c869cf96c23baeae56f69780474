@@ -34,6 +34,24 @@
       "parentUuid": "81d28b8a_54caa29d",
       "revId": "a2fc7b5ab8905c869cf96c23baeae56f69780474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e336672_e250464f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-12-05T19:30:08Z",
+      "side": 1,
+      "message": "It seems like we jump to a garbage location and/or having stack corruption on many tests where js call into wasm on big endian, i.e:\n```\n# out/s390x.release/cctest test-js-to-wasm/TestFastJSWasmCall_EagerDeopt --random-seed\u003d713572119 --nohard-abort --testing-d8-test-runner\nexit code: -4 [FFFFFFFC]\n--- CRASHED ---\n```",
+      "parentUuid": "7165d8bc_cc985193",
+      "revId": "a2fc7b5ab8905c869cf96c23baeae56f69780474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
