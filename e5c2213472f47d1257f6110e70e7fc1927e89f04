@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1583c4ee_29aa2b06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-05T15:37:33Z",
+      "side": 1,
+      "message": "Even though the CQ hasn\u0027t finished yet, let me tentatively send this out for review, hoping that it indeed works. 😄\n\n@jkummerow@chromium.org: PTAL.\n@paolosev@microsoft.com: Could you also take a look and confirm whether this change makes sense or whether there would be any reason why it would produce issues to not push the return register from the inner wasm call onto the frame at that point in time? (see also my comment below)",
+      "revId": "e5c2213472f47d1257f6110e70e7fc1927e89f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "437a7dea_697a2d79",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2849,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-05T15:37:33Z",
+      "side": 1,
+      "message": "Note that in 2695 write the translated value for the return to the frame.\n```\n    if (frame_info.frame_has_result_stack_slot()) {\n      if (is_js_to_wasm_builtin_continuation) {\n        frame_writer.PushTranslatedValue(result_iterator,\n                                         \"return result on lazy deopt\\n\");\n      } // ...\n```\nIn TranslatedValueForWasmReturnKind we write the original result_reg.code()` in that translated value, e.g.:\n```\n      case wasm::kI64:\n        return TranslatedValue::NewInt64ToBigInt(\n            \u0026translated_state_,\n            static_cast\u003cint64_t\u003e(input_-\u003eGetRegister(kReturnRegister0.code())));\n```\nI wouldn\u0027t know why we\u0027d need the value here again and we also do things differently than \"normal\" JS which would use `kContinueToCodeStubBuiltinWithResult` while the JSToWasmWrapper uses `kContinueToCodeStubBuiltin` (see `TrampolineForBuiltinContinuation`), so from my understanding we just handle the result differently and don\u0027t need the push the not-yet-materialized value here. (And as highlighted by the bug and the CL description, doing so is an issue for us.)",
+      "revId": "e5c2213472f47d1257f6110e70e7fc1927e89f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
