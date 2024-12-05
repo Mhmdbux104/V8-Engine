@@ -692,7 +692,8 @@ Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
     }
     DisallowGarbageCollection no_gc;
     Tagged<ConsString> raw_cons = *cons;
-    WriteToFlat(raw_cons, flat->GetChars(no_gc), 0, length);
+    WriteToFlat2(raw_cons, flat->GetChars(no_gc), 0, length,
+                 SharedStringAccessGuardIfNeeded::NotNeeded(), no_gc);
     raw_cons->set_first(*flat);
     raw_cons->set_second(ReadOnlyRoots(isolate).empty_string());
     result = flat;
@@ -712,7 +713,8 @@ Handle<String> String::SlowFlatten(Isolate* isolate, Handle<ConsString> cons,
     }
     DisallowGarbageCollection no_gc;
     Tagged<ConsString> raw_cons = *cons;
-    WriteToFlat(raw_cons, flat->GetChars(no_gc), 0, length);
+    WriteToFlat2(raw_cons, flat->GetChars(no_gc), 0, length,
+                 SharedStringAccessGuardIfNeeded::NotNeeded(), no_gc);
     raw_cons->set_first(*flat);
     raw_cons->set_second(ReadOnlyRoots(isolate).empty_string());
     result = flat;
