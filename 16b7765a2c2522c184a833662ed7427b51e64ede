@@ -275,6 +275,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b3245947_40cc9589",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-05T11:48:43Z",
+      "side": 1,
+      "message": "I think we have had similar cases a few times. I think the way to address this is adding a `HeapLayout::IsSelfForwarded(MapWord)` that is used in the other getters and can be used from here.",
+      "parentUuid": "73c2a977_c92603c4",
+      "range": {
+        "startLine": 420,
+        "startChar": 3,
+        "endLine": 420,
+        "endChar": 70
+      },
+      "revId": "16b7765a2c2522c184a833662ed7427b51e64ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8392a3c_1aa3adcb",
         "filename": "src/heap/scavenger.cc",
         "patchSetId": 17
