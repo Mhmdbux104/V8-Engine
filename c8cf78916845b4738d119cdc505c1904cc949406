@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a503347_4f21ed1f",
+        "filename": "src/heap/conservative-stack-visitor.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-12-05T10:47:01Z",
+      "side": 1,
+      "message": "nit: I guess it was autofromatted, but can you move this bullet and the one below to the next line so that it\u0027s easier to read?",
+      "range": {
+        "startLine": 23,
+        "startChar": 73,
+        "endLine": 23,
+        "endChar": 74
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "af45e185_f9261b57",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/heap/conservative-stack-visitor.h",
+              "range": {
+                "startLine": 23,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "// interesting objects for the GC (e.g. a young page in a young gen GC).\n// 2) FilterLargeObject(Tagged\u003cHeapObject\u003e, MapWord) - returns true if the object\n"
+            },
+            {
+              "path": "src/heap/conservative-stack-visitor.h",
+              "range": {
+                "startLine": 28,
+                "startChar": 0,
+                "endLine": 30,
+                "endChar": 0
+              },
+              "replacement": "// 3) FilterNormalObject(Tagged\u003cHeapObject\u003e, MapWord) - returns true if the\n// object should be handled by conservative stack scanning.\n// HandleObjectFound(Tagged\u003cHeapObject\u003e, size_t) - Callback whenever FindBasePtr\n// finds a new object.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c8cf78916845b4738d119cdc505c1904cc949406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

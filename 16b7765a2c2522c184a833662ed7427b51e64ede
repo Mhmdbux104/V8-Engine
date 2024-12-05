@@ -210,6 +210,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b706d8d9_62486196",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-12-05T10:47:01Z",
+      "side": 1,
+      "message": "nit: HeapLayout::IsSelfForwarded(object)?\n(ignore if you want to save the load of the map_word).",
+      "range": {
+        "startLine": 420,
+        "startChar": 3,
+        "endLine": 420,
+        "endChar": 70
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8b44140c_31a4a7a4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/heap/scavenger.cc",
+              "range": {
+                "startLine": 420,
+                "startChar": 0,
+                "endLine": 421,
+                "endChar": 0
+              },
+              "replacement": "    return HeapLayout::IsSelfForwarded(object);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "16b7765a2c2522c184a833662ed7427b51e64ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8392a3c_1aa3adcb",
         "filename": "src/heap/scavenger.cc",
         "patchSetId": 17
