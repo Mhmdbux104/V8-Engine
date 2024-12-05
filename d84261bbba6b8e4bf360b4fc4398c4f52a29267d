@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a7beb145_9bf9d9d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-05T09:05:38Z",
+      "side": 1,
+      "message": "Igor, as we discussed yesterday. PTAL!\nDarius, PTAL at maglev-turboshaft-frontent.",
+      "revId": "d84261bbba6b8e4bf360b4fc4398c4f52a29267d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
