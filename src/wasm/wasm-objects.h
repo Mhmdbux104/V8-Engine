@@ -61,8 +61,6 @@ class WasmModuleObject;
 
 enum class SharedFlag : uint8_t;
 
-enum class IsAWrapper : uint8_t { kYes, kMaybe, kNo };
-
 template <typename CppType>
 class Managed;
 template <typename CppType>
@@ -698,8 +696,7 @@ class WasmDispatchTableData {
   WasmDispatchTableData() = default;
   ~WasmDispatchTableData();
 
- private:
-  friend class WasmDispatchTable;
+  uint32_t WrapperCodePointer(int index);
 
   // We need to map {call_target} to a WasmCode* if it is an import wrapper.
   // Doing that via the wrapper cache has overhead, so as a performance
@@ -709,9 +706,15 @@ class WasmDispatchTableData {
   // does not belong to a wrapper.
   // Passing {wrapper_if_known == nullptr} and {contextual_knowledge == kMaybe}
   // is always safe, but might be slower.
-  void Add(uint32_t call_target, wasm::WasmCode* wrapper_if_known,
-           IsAWrapper contextual_knowledge);
-  void Remove(uint32_t call_target);
+  uint32_t Add(int index, Address call_target,
+               wasm::WasmCode* compiled_wrapper);
+
+  bool IsAWrapper(int index);
+
+ private:
+  friend class WasmDispatchTable;
+
+  void Remove(int index, uint32_t call_target);
 
   // The {wrappers_} data structure serves two purposes:
   // 1) It maps call targets to wrappers.
@@ -728,7 +731,10 @@ class WasmDispatchTableData {
     wasm::WasmCode* code;  // {nullptr} if this is not a wrapper.
     int count = 1;         // irrelevant if this is not a wrapper.
   };
+  // TODO(sroettger): add the code pointer to wrappers_. And does it still need
+  // the count? The code pointers should be unique anyway?
   std::unordered_map<uint32_t, WrapperEntry> wrappers_;
+  std::map<int, uint32_t> wrapper_code_pointers_;
 };
 
 // The dispatch table is referenced from a WasmTableObject and from every
@@ -830,30 +836,35 @@ class WasmDispatchTable : public ExposedTrustedObject {
   // Set an entry for indirect calls.
   // {implicit_arg} has to be a WasmImportData, a WasmTrustedInstanceData, or
   // Smi::zero().
-  void V8_EXPORT_PRIVATE Set(int index, Tagged<Object> implicit_arg,
-                             uint32_t call_target,
-                             wasm::CanonicalTypeIndex sig_id,
+  void V8_EXPORT_PRIVATE SetForNonWrapper(int index,
+                                          Tagged<Object> implicit_arg,
+                                          uint32_t call_target,
+                                          wasm::CanonicalTypeIndex sig_id,
 #if V8_ENABLE_DRUMBRAKE
-                             uint32_t function_index,
+                                          uint32_t function_index,
 #endif  // V8_ENABLE_DRUMBRAKE
-                             wasm::WasmCode* wrapper_if_known,
-                             IsAWrapper contextual_knowledge,
-                             NewOrExistingEntry new_or_existing);
+                                          NewOrExistingEntry new_or_existing);
+
+  // Set an entry for indirect calls.
+  // {implicit_arg} has to be a WasmImportData, a WasmTrustedInstanceData, or
+  // Smi::zero().
+  void V8_EXPORT_PRIVATE SetForWrapper(int index, Tagged<Object> implicit_arg,
+                                       Address call_target,
+                                       wasm::CanonicalTypeIndex sig_id,
+#if V8_ENABLE_DRUMBRAKE
+                                       uint32_t function_index,
+#endif  // V8_ENABLE_DRUMBRAKE
+                                       wasm::WasmCode* compiled_wrapper,
+                                       NewOrExistingEntry new_or_existing);
+
 #if V8_ENABLE_DRUMBRAKE
   inline uint32_t function_index(int index) const;
 #endif  // V8_ENABLE_DRUMBRAKE
 
-  // Set an entry for an import.
-  // {implicit_arg} has to be a WasmImportData or a WasmTrustedInstanceData.
-  void V8_EXPORT_PRIVATE SetForImport(int index,
-                                      Tagged<TrustedObject> implicit_arg,
-                                      uint32_t call_target,
-                                      wasm::CanonicalTypeIndex sig_id,
-                                      wasm::WasmCode* wrapper_if_known,
-                                      IsAWrapper contextual_knowledge);
-
   void Clear(int index, NewOrExistingEntry new_or_existing);
   void InstallCompiledWrapper(int index, wasm::WasmCode* wrapper);
+
+  bool IsAWrapper(int index);
 
   static void V8_EXPORT_PRIVATE
   AddUse(Isolate* isolate, DirectHandle<WasmDispatchTable> dispatch_table,
@@ -1136,12 +1147,14 @@ class WasmJSFunctionData
   // garbage-collected.
   class OffheapData {
    public:
-    OffheapData() = default;
+    OffheapData();
     ~OffheapData();
 
     void set_wrapper(wasm::WasmCode* wrapper);
+    uint32_t wrapper_code_pointer() const { return wrapper_code_pointer_; }
 
    private:
+    const uint32_t wrapper_code_pointer_;
     wasm::WasmCode* wrapper_{nullptr};
   };
 
