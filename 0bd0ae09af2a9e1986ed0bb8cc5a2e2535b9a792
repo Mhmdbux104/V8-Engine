@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55292622_73bae11f",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-05T11:05:31Z",
+      "side": 1,
+      "message": "Perfect. For wasm we need to have a consistent rhs for each type of lhs but it doesn\u0027t matter which one. (The int64 lowering needs to know whether the rhs is a word32 or a word64 and it only knows the `ShiftOp::rep`.)\nIndependently this should already be somewhat enforced by the `ShiftOp::inputs_rep()` that already expects a `Word32` unconditionally for the rhs. 😊",
+      "parentUuid": "dba47ae6_da10ac7f",
+      "range": {
+        "startLine": 1741,
+        "startChar": 30,
+        "endLine": 1741,
+        "endChar": 37
+      },
+      "revId": "0bd0ae09af2a9e1986ed0bb8cc5a2e2535b9a792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90552d38_e3754cb5",
