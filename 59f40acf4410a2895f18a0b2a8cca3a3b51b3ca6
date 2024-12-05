@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72362344_66906420",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-05T13:37:55Z",
+      "side": 1,
+      "message": "PTAL again! As discussed offline, before this CL we never emit Constant(HeapNumber), except in cctests to create Types. These should use Type::Constant(double) variant instead.",
+      "revId": "59f40acf4410a2895f18a0b2a8cca3a3b51b3ca6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
