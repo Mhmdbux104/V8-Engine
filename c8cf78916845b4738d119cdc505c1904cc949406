@@ -50,6 +50,30 @@
       ],
       "revId": "c8cf78916845b4738d119cdc505c1904cc949406",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "015ab6e6_8c13dcf5",
+        "filename": "src/heap/conservative-stack-visitor.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-05T10:59:31Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a503347_4f21ed1f",
+      "range": {
+        "startLine": 23,
+        "startChar": 73,
+        "endLine": 23,
+        "endChar": 74
+      },
+      "revId": "c8cf78916845b4738d119cdc505c1904cc949406",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

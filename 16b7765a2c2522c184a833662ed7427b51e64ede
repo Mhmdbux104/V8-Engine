@@ -249,6 +249,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "73c2a977_c92603c4",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-05T10:59:31Z",
+      "side": 1,
+      "message": "I wanted to avoid reloading the map word, which is why I initially didn\u0027t use `HeapLayout::IsSelfForwarded`. Thanks though. Ignoring.",
+      "parentUuid": "b706d8d9_62486196",
+      "range": {
+        "startLine": 420,
+        "startChar": 3,
+        "endLine": 420,
+        "endChar": 70
+      },
+      "revId": "16b7765a2c2522c184a833662ed7427b51e64ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8392a3c_1aa3adcb",
