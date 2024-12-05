@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa2495a9_9263f45b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 27
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-05T19:16:11Z",
+      "side": 1,
+      "message": "lgtm. Thanks for splitting the css visitors. IMHO this makes this quite a bit nicer to read.",
+      "revId": "857a26840afdb9263ea22c661dd0e70cd09e95ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3ef05ea_0caba709",
+        "filename": "src/heap/conservative-stack-visitor-inl.h",
+        "patchSetId": 27
+      },
+      "lineNbr": 114,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-05T19:16:11Z",
+      "side": 1,
+      "message": "Why don\u0027t you just hook into `VisitPointer()` for this one from the Scavenger? This basically is a hook for when we have a real object.",
+      "range": {
+        "startLine": 114,
+        "startChar": 23,
+        "endLine": 114,
+        "endChar": 40
+      },
+      "revId": "857a26840afdb9263ea22c661dd0e70cd09e95ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
