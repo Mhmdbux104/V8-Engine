@@ -87,6 +87,24 @@
       "parentUuid": "a08b8c2f_1ce5e062",
       "revId": "d56f7964b75db59968a0f26cf4483315365c0117",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a154a3f6_4273ba5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-12-05T10:55:25Z",
+      "side": 1,
+      "message": "Just to note when we revisit this bug (adding it also to [42204588](crbug.com/42204588)):\n\nThis fix actually fixed an issue. Currently, to not generate SIMD instructions on non-SIMD builds, we check when building function bodies whether we used any SIMD instructions. If yes, we return an empty module [see in code](https://source.chromium.org/chromium/chromium/src/+/1a50a93c30c97c15e1eb5c6dbadbccc9361ea298:v8/src/wasm/fuzzing/random-module-generation.cc;l\u003d4330).\nHowever, we don\u0027t check in other places whether there we used SIMD instructions. One missing place was when generating globals and this is fixed in this change. \n\n\nAlso note that to check if we use SIMD, we only check the [`has_simd_`](https://source.chromium.org/chromium/chromium/src/+/1a50a93c30c97c15e1eb5c6dbadbccc9361ea298:v8/src/wasm/fuzzing/random-module-generation.cc;l\u003d3499) variable which is set when we call [`GenerateS128`](https://source.chromium.org/chromium/chromium/src/+/1a50a93c30c97c15e1eb5c6dbadbccc9361ea298:v8/src/wasm/fuzzing/random-module-generation.cc;l\u003d2794).\n\n---\n\nThe issue with [42204588](crbug.com/42204588) is if we call the runtime function `%WasmGenerateRandomModule()` and pass SIMD disabling flags.\nWhen calling `GenerateRandomWasmModule\u003coptions\u003e()` from the runtime function, we statically decide in the `options` template argument whether SIMD instructions are generated, and flags are not taken into account. \nAs flags change dynamically, we would have to change the static templatized check into a dynamic check where we decide which `option` variant we want.",
+      "parentUuid": "9a90a5f3_21503d70",
+      "revId": "d56f7964b75db59968a0f26cf4483315365c0117",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
