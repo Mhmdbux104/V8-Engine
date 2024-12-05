@@ -1,0 +1,307 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e8d27b1_900429ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T18:47:17Z",
+      "side": 1,
+      "message": "First round of comments",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7171dc32_1a1a0b13",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T18:47:17Z",
+      "side": 1,
+      "message": "See comments for CSA version of this code.",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ca4286d7_7ea78be9",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T18:47:17Z",
+      "side": 1,
+      "message": "It might be nicer to return `optional\u003cint32_t\u003e`.",
+      "range": {
+        "startLine": 629,
+        "startChar": 14,
+        "endLine": 629,
+        "endChar": 31
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2089548_02c324af",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T18:47:17Z",
+      "side": 1,
+      "message": "I think it\u0027s safer to store the `int32` value explicitly in the right part of the mutable HeapNumber. Storing via double might cause issues on big-endian platforms and with negative values.",
+      "range": {
+        "startLine": 630,
+        "startChar": 12,
+        "endLine": 630,
+        "endChar": 27
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b4e89723_4831ed04",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T18:47:17Z",
+      "side": 1,
+      "message": "Did you mean `base::bit_cast`?",
+      "range": {
+        "startLine": 631,
+        "startChar": 16,
+        "endLine": 631,
+        "endChar": 29
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f0f2126_81d0c393",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T18:47:17Z",
+      "side": 1,
+      "message": "Since we don\u0027t initialize the upper part of the MutableHeapNumber\u0027s double value for `int32` case, this check might accidentally succeed without updating the type of the context slot. Initializing the upper part of int32\u0027s MHN with `kHoleNanUpper32` should solve this since newValue should never contain double hole pattern.",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89cd4461_87328ca1",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T18:47:17Z",
+      "side": 1,
+      "message": "Idea for follow-up cleanup: this could have been int31 or even just a `Smi` as well as the `kContextSidePropertyXXX` constants to avoid unnecessary untagging.",
+      "range": {
+        "startLine": 335,
+        "startChar": 16,
+        "endLine": 335,
+        "endChar": 22
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26900000_5880eab4",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T18:47:17Z",
+      "side": 1,
+      "message": "Here and below: checking for `maybeCell !\u003d Undefined` should be cheaper than a map check.",
+      "range": {
+        "startLine": 357,
+        "startChar": 8,
+        "endLine": 357,
+        "endChar": 46
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "117f30e1_e646a79e",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T18:47:17Z",
+      "side": 1,
+      "message": "Here and below: you could have rewritten the code like\n```\n  try {\n    if (!IsScriptContextMutableHeapInt32Flag()) goto NotInt32;\n    const int32Value \u003d\n        TryFloat64ToInt32(newNumber.value) otherwise NotInt32;\n    ...\n  } label NotInt32 {\n    ...\n  }\n```\nand avoid code duplication between Failed and else parts.",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6b54920d_7cdc9332",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T18:47:17Z",
+      "side": 1,
+      "message": "Beware, if you try to enable this behind `--future` then there might be issues with context snapshots created with enabled support for `int32`s and then running with disabled `int32`s.",
+      "range": {
+        "startLine": 407,
+        "startChar": 12,
+        "endLine": 407,
+        "endChar": 47
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a98cab7_8a02b01a",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T18:47:17Z",
+      "side": 1,
+      "message": "Suggestion for follow-up CL: these blocks of code look pretty much the same (modulo places where we invalidate `maybeCell`). It might help to simplify things a bit by moving the code to a generic helper function with a `constexpr` parameter FromState.",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 467,
+        "endChar": 0
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3e991bc_c98241df",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T18:47:17Z",
+      "side": 1,
+      "message": "Suggestion (for follow-up CL): It would be great if we could avoid looking at this table during reads and dispatch just based on the `val` object. Mutable `HeapNumber`s could have different maps for `int32` and `double` cases. Or the map could be the same and `int32` case could be distinguished from `double` case via comparing the upper part of the double value with `kHoleNanUpper32` (context MHNs are not supposed to contain hole values).\n\nAnother benefit for a separate MHN map is that we could actually put the code dependency right into the MHN. Note, that unlike \"const lets\" thing for which we don\u0027t have an overhead on reads here we have to rewrap the value anyway, so it might be just simpler to not deal with the sideData array at all.",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f61a10eb_55403e18",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T18:47:17Z",
+      "side": 1,
+      "message": "Ditto.",
+      "range": {
+        "startLine": 515,
+        "startChar": 16,
+        "endLine": 515,
+        "endChar": 22
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a01914c_0d3de646",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T18:47:17Z",
+      "side": 1,
+      "message": "It might be cheaper to return a Smi when possible to avoid unnecessary allocations.",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd8383f2_728eb008",
+        "filename": "src/objects/property-cell.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T18:47:17Z",
+      "side": 1,
+      "message": "Idea for follow-up CL: it would be nicer to use `generates` construct to ensure that these values are defined in one place. See:\n```\nconst kNoHashSentinel:\n    constexpr int32 generates \u0027PropertyArray::kNoHashSentinel\u0027;\n```",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
