@@ -1,0 +1,142 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dd0cce4_9d2d12d8",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1181,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-05T14:52:30Z",
+      "side": 1,
+      "message": "This doesn\u0027t match line 1172. And I suspect it is too optimistic, see e.g. `module-instantiate.cc:1964`.",
+      "range": {
+        "startLine": 1181,
+        "startChar": 9,
+        "endLine": 1181,
+        "endChar": 31
+      },
+      "revId": "48044f6d755392fce4296de885cf3cb1b8cbe5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7dda62d5_94de420f",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 1964,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-05T14:52:30Z",
+      "side": 1,
+      "message": "This comment is outdated; I think you can just drop it.\n\nAnd you can reshuffle lines 1962-1972 to reduce verbosity:\n```\n  if (wrapper_code) {\n    // TODO(clemensb): We should speed this up by doing\n    // {WasmCodeRefScope::AddRef} and then {DecRefOnLiveCode}.\n    wasm::WasmCode::DecrementRefCount({\u0026wrapper_code, 1});\n  }\n  wrappers_.erase(entry);\n```",
+      "range": {
+        "startLine": 1963,
+        "startChar": 4,
+        "endLine": 1964,
+        "endChar": 80
+      },
+      "revId": "48044f6d755392fce4296de885cf3cb1b8cbe5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "271577b9_1f0574b4",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2085,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-05T14:52:30Z",
+      "side": 1,
+      "message": "nit: such a tiny function could just be defined inline in the header (unless it needs to see definitions that aren\u0027t visible there, which I don\u0027t think is the case here). Not a big deal either way though.",
+      "range": {
+        "startLine": 2083,
+        "startChar": 0,
+        "endLine": 2085,
+        "endChar": 1
+      },
+      "revId": "48044f6d755392fce4296de885cf3cb1b8cbe5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce6d87ac_3e73617f",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2250,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-05T14:52:30Z",
+      "side": 1,
+      "message": "It\u0027s surprising that we need to do two CPT lookups here and in line 2256. Conceptually this should mostly be a `memcpy`. Can\u0027t we get everything we need from the `old_table`? Would it help to \"steal\" the old_table\u0027s offheap data and implant it on the `new_table`?",
+      "range": {
+        "startLine": 2250,
+        "startChar": 10,
+        "endLine": 2250,
+        "endChar": 67
+      },
+      "revId": "48044f6d755392fce4296de885cf3cb1b8cbe5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "af972f0a_47208ba0",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 723,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-05T14:52:30Z",
+      "side": 1,
+      "message": "nit: `decrementing`",
+      "range": {
+        "startLine": 723,
+        "startChar": 5,
+        "endLine": 723,
+        "endChar": 15
+      },
+      "revId": "48044f6d755392fce4296de885cf3cb1b8cbe5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bf1046d_ae2bac3d",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1147,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-05T14:52:30Z",
+      "side": 1,
+      "message": "As a follow-up, I\u0027d like to see a `struct WasmCodePointer { uint32_t entry; };` (or similar), to (1) improve documentation and (2) enforce that we never accidentally implicitly cast these to or from any other type. (See e.g. `struct TypeIndex` for one of many existing examples of that pattern.)",
+      "range": {
+        "startLine": 1147,
+        "startChar": 4,
+        "endLine": 1147,
+        "endChar": 12
+      },
+      "revId": "48044f6d755392fce4296de885cf3cb1b8cbe5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
