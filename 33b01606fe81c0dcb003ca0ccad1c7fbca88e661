@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81e990d9_41575c6d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T14:59:39Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "33b01606fe81c0dcb003ca0ccad1c7fbca88e661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e59a37ee_11836a8c",
@@ -49,6 +66,24 @@
       "side": 1,
       "message": "`CanFastSerializeJSArray` is only checked for holey arrays, wheras this check is for *all* arrays.\nThe no elements protector is checked separately for holey arrays on line 2312 (I\u0027ll add a comment there so you don\u0027t have to search for it).",
       "parentUuid": "e59a37ee_11836a8c",
+      "revId": "33b01606fe81c0dcb003ca0ccad1c7fbca88e661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54889159_0f86db84",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1923,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T14:59:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "67d35090_2a6ca309",
       "revId": "33b01606fe81c0dcb003ca0ccad1c7fbca88e661",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -88,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3fafcfb3_268b162e",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1940,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T14:59:39Z",
+      "side": 1,
+      "message": "Ah, you are right. I forgot about `Object.prototype` immutability.",
+      "parentUuid": "4b3d1abf_3b84e209",
+      "revId": "33b01606fe81c0dcb003ca0ccad1c7fbca88e661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2b650662_018b07d5",
@@ -101,6 +154,24 @@
       "writtenOn": "2024-12-05T14:28:54Z",
       "side": 1,
       "message": "Here the elements protector is checked.",
+      "revId": "33b01606fe81c0dcb003ca0ccad1c7fbca88e661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac01462a_8dd321fc",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2312,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T14:59:39Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2b650662_018b07d5",
       "revId": "33b01606fe81c0dcb003ca0ccad1c7fbca88e661",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
