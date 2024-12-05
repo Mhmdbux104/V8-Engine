@@ -16,6 +16,24 @@
       "message": "Hi Oliver,\n\nIs leaptiering a feature that will remain behind a flag or will it have to be enabled by default soon? I\u0027m asking because we have some failures with it enabled on s390x (big endain) and I\u0027m checking if we should prioritize fixing it or not, (keeping in mind we don\u0027t have sandbox enabled).",
       "revId": "a2fc7b5ab8905c869cf96c23baeae56f69780474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7165d8bc_cc985193",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-05T15:55:43Z",
+      "side": 1,
+      "message": "As soon as leaptiering is enabled by default on all arm and intel builds I plan to deprecate non-leaptiering. I hope that this can happen soon as it is not really a nice situation to have to support both in parallel. I am currently still debugging some issues on non-compressed builds myself. What is the issue you are seeing?",
+      "parentUuid": "81d28b8a_54caa29d",
+      "revId": "a2fc7b5ab8905c869cf96c23baeae56f69780474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
