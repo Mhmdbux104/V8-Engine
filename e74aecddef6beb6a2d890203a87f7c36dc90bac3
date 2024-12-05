@@ -22,6 +22,30 @@
       },
       "revId": "e74aecddef6beb6a2d890203a87f7c36dc90bac3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba494b7b_50b06df4",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-05T22:38:36Z",
+      "side": 0,
+      "message": "I also don\u0027t see how the comment relates to the code that follows it :)",
+      "parentUuid": "619ce5d1_424205e9",
+      "range": {
+        "startLine": 1023,
+        "startChar": 5,
+        "endLine": 1023,
+        "endChar": 10
+      },
+      "revId": "e74aecddef6beb6a2d890203a87f7c36dc90bac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

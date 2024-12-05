@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "6947bb1a77bf21e017546e5d2c5cd27305b6ef3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51a3df4b_2339818b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-05T22:38:36Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "6947bb1a77bf21e017546e5d2c5cd27305b6ef3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46277b00_30fc15f0",
+        "filename": "src/heap/minor-gc-job.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-05T22:38:36Z",
+      "side": 1,
+      "message": "Let\u0027s document somewhere that this trigger is not checked again from the task because the task is cancelled if a minor GC occurs.",
+      "range": {
+        "startLine": 21,
+        "startChar": 7,
+        "endLine": 21,
+        "endChar": 37
+      },
+      "revId": "6947bb1a77bf21e017546e5d2c5cd27305b6ef3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
