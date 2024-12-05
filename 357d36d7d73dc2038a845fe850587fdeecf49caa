@@ -87,6 +87,24 @@
       "parentUuid": "c6713684_3bf9b511",
       "revId": "357d36d7d73dc2038a845fe850587fdeecf49caa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "59ecaead_ccd1b3c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2024-12-05T14:58:08Z",
+      "side": 1,
+      "message": "Thanks for the tip. I will fix the maglev assembler for s390x instead to make it emit a 64 bit comparison instead.",
+      "parentUuid": "19c755cc_6fc23001",
+      "revId": "357d36d7d73dc2038a845fe850587fdeecf49caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
