@@ -181,6 +181,15 @@ function throwAfterFulfillInPromiseConstructor() {
   });
 }
 
+async function throwInAsyncDisposeFormSync() {
+  await using x = {
+    value: 1,
+    [Symbol.dispose]() {
+      throw new Error('fail');
+    }
+  };
+}
+
 async function dontHandleAsync(fn) {
   // Unhandled exception that is trivial to predict,
   // for comparison.
@@ -469,7 +478,8 @@ const advancedThrowFunctions = [
     rejectAfterFulfillInPromiseConstructor,
     rejectAfterDelayAfterFulfillInPromiseConstructor,
     throwAfterFulfillInPromiseConstructor,
-    throwInPromiseTryCallback
+    throwInPromiseTryCallback,
+    throwInAsyncDisposeFormSync
 ];
 const basicCatchFunctions = [dontHandleAsync, awaitAndCreateInTry];
 const advancedCatchFunctions = [
