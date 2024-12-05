@@ -7,6 +7,7 @@
 
 #include "src/common/globals.h"
 #include "src/compiler/common-operator.h"
+#include "src/compiler/js-heap-broker.h"
 #include "src/compiler/js-operator.h"
 #include "src/compiler/machine-graph.h"
 #include "src/compiler/turbofan-graph.h"
@@ -83,6 +84,11 @@ class V8_EXPORT_PRIVATE JSGraph : public MachineGraph {
   // Same, but checks that we are not emitting a kHoleNanInt64, please use
   // whenever you can.
   Node* ConstantNoHole(double value);
+
+  // Creates a Constant node that contains a mutable Heap Number.
+  // This differs from ConstantNoHole, since it the latter creates a
+  // a Constant node from the double value.
+  Node* ConstantMutableHeapNumber(HeapNumberRef ref, JSHeapBroker* broker);
 
   // Creates a HeapConstant node for either true or false.
   TNode<Boolean> BooleanConstant(bool is_true) {
