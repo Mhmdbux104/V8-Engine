@@ -51,6 +51,24 @@
       "parentUuid": "74dfd86f_5dfa37fa",
       "revId": "357d36d7d73dc2038a845fe850587fdeecf49caa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6713684_3bf9b511",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2024-12-05T13:50:00Z",
+      "side": 1,
+      "message": "For non-pointer-compression build and 32-bit smi mode, the smi value is in the upper 32 bit of the register, therefore, smi comparison would only compares the upper 32 bit of the register and ignore anything in the lower 32 bit.",
+      "parentUuid": "0c966778_4c6532ec",
+      "revId": "357d36d7d73dc2038a845fe850587fdeecf49caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
