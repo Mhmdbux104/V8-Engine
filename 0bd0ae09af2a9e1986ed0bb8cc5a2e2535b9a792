@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dba47ae6_da10ac7f",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1741,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-05T10:53:55Z",
+      "side": 1,
+      "message": "I thought that we would have a few places where this wasn\u0027t holding, but I just switched to `V\u003cWord32\u003e` and nothing broke, so all good :)",
+      "parentUuid": "dfb095f8_8612d157",
+      "range": {
+        "startLine": 1741,
+        "startChar": 30,
+        "endLine": 1741,
+        "endChar": 37
+      },
+      "revId": "0bd0ae09af2a9e1986ed0bb8cc5a2e2535b9a792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "90552d38_e3754cb5",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-12-02T09:55:44Z",
       "side": 1,
       "message": "Same as above, should be `Word32`.",
+      "range": {
+        "startLine": 1606,
+        "startChar": 38,
+        "endLine": 1606,
+        "endChar": 45
+      },
+      "revId": "0bd0ae09af2a9e1986ed0bb8cc5a2e2535b9a792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7200c2d_c9b94633",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1606,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-05T10:53:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90552d38_e3754cb5",
       "range": {
         "startLine": 1606,
         "startChar": 38,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7266ec52_313b82c9",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2595,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-05T10:53:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24cd55f0_b030ddf3",
+      "range": {
+        "startLine": 2595,
+        "startChar": 17,
+        "endLine": 2595,
+        "endChar": 29
+      },
+      "revId": "0bd0ae09af2a9e1986ed0bb8cc5a2e2535b9a792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5590a0e4_d9730046",
@@ -117,6 +189,30 @@
       "writtenOn": "2024-12-02T09:55:44Z",
       "side": 1,
       "message": "Same as above (also below in the constructor)",
+      "range": {
+        "startLine": 2027,
+        "startChar": 39,
+        "endLine": 2027,
+        "endChar": 43
+      },
+      "revId": "0bd0ae09af2a9e1986ed0bb8cc5a2e2535b9a792",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd54dfb2_f5a3f481",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2027,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-05T10:53:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5590a0e4_d9730046",
       "range": {
         "startLine": 2027,
         "startChar": 39,
