@@ -681,8 +681,7 @@ DEFINE_BOOL(empty_context_extension_dep, true,
             "Use compilation dependency to avoid dynamic checks for "
             "non-empty context extensions")
 
-DEFINE_BOOL(json_stringify_fast_path, false, "Enable JSON.stringify fast-path")
-DEFINE_WEAK_IMPLICATION(future, json_stringify_fast_path)
+DEFINE_BOOL(json_stringify_fast_path, true, "Enable JSON.stringify fast-path")
 
 #ifdef V8_ENABLE_EXTENSIBLE_RO_SNAPSHOT
 DEFINE_BOOL(extensible_ro_snapshot, true,
