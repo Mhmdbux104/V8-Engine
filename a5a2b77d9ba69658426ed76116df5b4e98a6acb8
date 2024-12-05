@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c81dd8b_b816ab61",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2931,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-05T15:03:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f0d4c70_94b1702d",
+      "range": {
+        "startLine": 2931,
+        "startChar": 3,
+        "endLine": 2931,
+        "endChar": 5
+      },
+      "revId": "a5a2b77d9ba69658426ed76116df5b4e98a6acb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "01f8879b_13feccc5",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-12-05T13:18:20Z",
       "side": 1,
       "message": "will we be able to get rid of this bit eventually?",
+      "range": {
+        "startLine": 2943,
+        "startChar": 36,
+        "endLine": 2943,
+        "endChar": 63
+      },
+      "revId": "a5a2b77d9ba69658426ed76116df5b4e98a6acb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad2b2463_e241f6c0",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2943,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-05T15:03:28Z",
+      "side": 1,
+      "message": "I think we still want to have the \"marked for deoptimization\" bit (at least in the near future). So we will probably keep this as a dcheck.\n\nSee the TODO about renaming this function to AssertNotDeoptimized.",
+      "parentUuid": "01f8879b_13feccc5",
       "range": {
         "startLine": 2943,
         "startChar": 36,
@@ -89,6 +137,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aee840f0_34ce2dd8",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3002,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-05T15:03:28Z",
+      "side": 1,
+      "message": "Unfortunately under non-leaptiering these are still two separate things...",
+      "parentUuid": "9022561c_72e81683",
+      "range": {
+        "startLine": 3002,
+        "startChar": 12,
+        "endLine": 3002,
+        "endChar": 22
+      },
+      "revId": "a5a2b77d9ba69658426ed76116df5b4e98a6acb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "484d464a_93a53675",
         "filename": "src/objects/code-inl.h",
         "patchSetId": 8
@@ -100,6 +172,30 @@
       "writtenOn": "2024-12-05T13:18:20Z",
       "side": 1,
       "message": "maybe `SetCode` should set the js_dispatch_handle on the new and old code, so that they\u0027re guaranteed to be in-sync? Or, at least DCHECK it.",
+      "range": {
+        "startLine": 511,
+        "startChar": 4,
+        "endLine": 511,
+        "endChar": 26
+      },
+      "revId": "a5a2b77d9ba69658426ed76116df5b4e98a6acb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7b76b0a5_7a43576f",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-05T15:03:28Z",
+      "side": 1,
+      "message": "This is actually so we don\u0027t deoptimize the code twice since callers don\u0027t check if it\u0027s already marked.\n\nI noticed that it can indeed happen that the content of the dispatch entry is already changed. E.g., if we trigger code dependencies of unused code. I added a branch to skip deopt in that case.\n\nKeeping it in sync seems pretty expensive. UpdateCode (which is actually somewhat perf critical) would need to read the old content, compare and update.",
+      "parentUuid": "484d464a_93a53675",
       "range": {
         "startLine": 511,
         "startChar": 4,
