@@ -2463,6 +2463,7 @@ ToNumberHint BinopHintToToNumberHint(BinaryOperationHint hint) {
     case BinaryOperationHint::kSignedSmall:
       return ToNumberHint::kAssumeSmi;
     case BinaryOperationHint::kSignedSmallInputs:
+    case BinaryOperationHint::kAdditiveSafeIntegerOrMinusZeroInputs:
     case BinaryOperationHint::kNumber:
       return ToNumberHint::kAssumeNumber;
     case BinaryOperationHint::kNumberOrOddball:
@@ -2489,6 +2490,7 @@ void MaglevGraphBuilder::VisitUnaryOperation() {
           DeoptimizeReason::kInsufficientTypeFeedbackForBinaryOperation));
     case BinaryOperationHint::kSignedSmall:
     case BinaryOperationHint::kSignedSmallInputs:
+    case BinaryOperationHint::kAdditiveSafeIntegerOrMinusZeroInputs:
     case BinaryOperationHint::kNumber:
     case BinaryOperationHint::kNumberOrOddball: {
       ToNumberHint hint = BinopHintToToNumberHint(feedback_hint);
@@ -2522,6 +2524,7 @@ void MaglevGraphBuilder::VisitBinaryOperation() {
           DeoptimizeReason::kInsufficientTypeFeedbackForBinaryOperation));
     case BinaryOperationHint::kSignedSmall:
     case BinaryOperationHint::kSignedSmallInputs:
+    case BinaryOperationHint::kAdditiveSafeIntegerOrMinusZeroInputs:
     case BinaryOperationHint::kNumber:
     case BinaryOperationHint::kNumberOrOddball: {
       ToNumberHint hint = BinopHintToToNumberHint(feedback_hint);
@@ -2599,6 +2602,7 @@ void MaglevGraphBuilder::VisitBinarySmiOperation() {
           DeoptimizeReason::kInsufficientTypeFeedbackForBinaryOperation));
     case BinaryOperationHint::kSignedSmall:
     case BinaryOperationHint::kSignedSmallInputs:
+    case BinaryOperationHint::kAdditiveSafeIntegerOrMinusZeroInputs:
     case BinaryOperationHint::kNumber:
     case BinaryOperationHint::kNumberOrOddball: {
       ToNumberHint hint = BinopHintToToNumberHint(feedback_hint);
@@ -11528,6 +11532,7 @@ void MaglevGraphBuilder::BuildToNumberOrToNumeric(Object::Conversion mode) {
       RETURN_VOID_IF_ABORT(BuildCheckSmi(value));
       break;
     case BinaryOperationHint::kSignedSmallInputs:
+    case BinaryOperationHint::kAdditiveSafeIntegerOrMinusZeroInputs:
       UNREACHABLE();
     case BinaryOperationHint::kNumber:
     case BinaryOperationHint::kBigInt:
