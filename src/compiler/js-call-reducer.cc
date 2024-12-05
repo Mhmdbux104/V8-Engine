@@ -6596,12 +6596,19 @@ Reduction JSCallReducer::ReduceArrayIteratorPrototypeNext(Node* node) {
   // Load the length of the {iterated_object}. Due to the map checks we
   // already know something about the length here, which we can leverage
   // to generate Word32 operations below without additional checking.
-  FieldAccess length_access =
-      IsTypedArrayElementsKind(elements_kind)
-          ? AccessBuilder::ForJSTypedArrayLength()
-          : AccessBuilder::ForJSArrayLength(elements_kind);
-  Node* length = effect = graph()->NewNode(
-      simplified()->LoadField(length_access), iterated_object, effect, control);
+  Node* length;
+  if (IsTypedArrayElementsKind(elements_kind)) {
+    Node* byte_length = effect = graph()->NewNode(
+        simplified()->LoadField(AccessBuilder::ForJSTypedArrayByteLength()),
+        iterated_object, effect, control);
+    length = graph()->NewNode(
+        simplified()->NumberShiftRightLogical(), byte_length,
+        jsgraph()->ConstantNoHole(ElementsKindToShiftSize(elements_kind)));
+  } else {
+    length = effect = graph()->NewNode(
+        simplified()->LoadField(AccessBuilder::ForJSArrayLength(elements_kind)),
+        iterated_object, effect, control);
+  }
 
   // Check whether {index} is within the valid range for the {iterated_object}.
   Node* check = graph()->NewNode(simplified()->NumberLessThan(), index, length);
@@ -7688,7 +7695,7 @@ Reduction JSCallReducer::ReduceArrayBufferViewByteLengthAccessor(
     // Call default implementation for non-rab/gsab TAs.
     return ReduceArrayBufferViewAccessor(
         node, instance_type, AccessBuilder::ForJSArrayBufferViewByteLength(),
-        builtin);
+        builtin, [](Node**, Effect*, Control*) {});
   }
 
   const CallParameters& p = CallParametersOf(node->op());
@@ -7752,7 +7759,7 @@ Reduction JSCallReducer::ReduceArrayBufferViewByteOffsetAccessor(
     // Call default implementation for non-rab/gsab TAs.
     return ReduceArrayBufferViewAccessor(
         node, instance_type, AccessBuilder::ForJSArrayBufferViewByteOffset(),
-        builtin);
+        builtin, [](Node**, Effect*, Control*) {});
   }
 
   // TODO(v8:11111): Optimize for RAG/GSAB TypedArray/DataView.
@@ -7778,21 +7785,31 @@ Reduction JSCallReducer::ReduceTypedArrayPrototypeLength(Node* node) {
     if (IsRabGsabTypedArrayElementsKind(kind)) maybe_rab_gsab = true;
   }
 
+  JSCallReducerAssembler a(this, node);
+
   if (!maybe_rab_gsab) {
     // We do not perform any change depending on this inference.
     Reduction unused_reduction = inference.NoChange();
     USE(unused_reduction);
     // Call default implementation for non-rab/gsab TAs.
-    return ReduceArrayBufferViewAccessor(node, JS_TYPED_ARRAY_TYPE,
-                                         AccessBuilder::ForJSTypedArrayLength(),
-                                         Builtin::kTypedArrayPrototypeLength);
+    return ReduceArrayBufferViewAccessor(
+        node, JS_TYPED_ARRAY_TYPE, AccessBuilder::ForJSTypedArrayByteLength(),
+        Builtin::kTypedArrayPrototypeLength,
+        [this, &receiver, &a](Node** value, Effect* effect, Control* control) {
+          TNode<Map> map =
+              a.LoadMap(TNode<HeapObject>::UncheckedCast(receiver));
+          TNode<Uint32T> elements_kind = a.LoadElementsKind(map);
+          TNode<Uint32T> shift =
+              a.LookupByteShiftForElementsKind(elements_kind);
+          *value = graph()->NewNode(simplified()->NumberShiftRightLogical(),
+                                    *value, shift);
+        });
   }
 
   if (!inference.RelyOnMapsViaStability(dependencies())) {
     return inference.NoChange();
   }
 
-  JSCallReducerAssembler a(this, node);
   TNode<JSTypedArray> typed_array =
       TNode<JSTypedArray>::UncheckedCast(receiver);
   TNode<Number> length = a.TypedArrayLength(
@@ -8310,7 +8327,8 @@ Reduction JSCallReducer::ReduceArrayBufferIsView(Node* node) {
 
 Reduction JSCallReducer::ReduceArrayBufferViewAccessor(
     Node* node, InstanceType instance_type, FieldAccess const& access,
-    Builtin builtin) {
+    Builtin builtin,
+    std::function<void(Node**, Effect*, Control*)> value_modifier) {
   // TODO(v8:11111): Optimize for JS_RAB_GSAB_DATA_VIEW_TYPE too.
   Node* receiver = NodeProperties::GetValueInput(node, 1);
   Effect effect{NodeProperties::GetEffectInput(node)};
@@ -8372,6 +8390,8 @@ Reduction JSCallReducer::ReduceArrayBufferViewAccessor(
         common()->Select(MachineRepresentation::kTagged, BranchHint::kTrue),
         check, value, jsgraph()->ZeroConstant());
   }
+
+  value_modifier(&value, &effect, &control);
 
   ReplaceWithValue(node, value, effect, control);
   return Replace(value);

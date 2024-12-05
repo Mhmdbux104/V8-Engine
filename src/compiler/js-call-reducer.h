@@ -230,10 +230,10 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
       InstanceType collection_iterator_instance_type_last);
 
   Reduction ReduceArrayBufferIsView(Node* node);
-  Reduction ReduceArrayBufferViewAccessor(Node* node,
-                                          InstanceType instance_type,
-                                          FieldAccess const& access,
-                                          Builtin builtin);
+  Reduction ReduceArrayBufferViewAccessor(
+      Node* node, InstanceType instance_type, FieldAccess const& access,
+      Builtin builtin,
+      std::function<void(Node**, Effect*, Control*)> value_modifier);
 
   enum class DataViewAccess { kGet, kSet };
   Reduction ReduceDataViewAccess(Node* node, DataViewAccess access,
