@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81d28b8a_54caa29d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-12-05T15:51:19Z",
+      "side": 1,
+      "message": "Hi Oliver,\n\nIs leaptiering a feature that will remain behind a flag or will it have to be enabled by default soon? I\u0027m asking because we have some failures with it enabled on s390x (big endain) and I\u0027m checking if we should prioritize fixing it or not, (keeping in mind we don\u0027t have sandbox enabled).",
+      "revId": "a2fc7b5ab8905c869cf96c23baeae56f69780474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
