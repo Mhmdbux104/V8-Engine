@@ -318,6 +318,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a6c0f4a_3b47fd58",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-12-05T12:13:29Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "41b9ac16_0622776b",
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dd64ca25_7120a046",
@@ -403,6 +421,30 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "dd64ca25_7120a046",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3d5ba431_bd7a1e5c",
+        "filename": "test/mjsunit/wasm/stack-switching-notraps.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-12-05T12:13:29Z",
+      "side": 1,
+      "message": "nit: the extra flags are still there.",
+      "parentUuid": "24c37d46_3fbcd8d3",
       "range": {
         "startLine": 5,
         "startChar": 0,

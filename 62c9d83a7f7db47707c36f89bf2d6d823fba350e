@@ -16,6 +16,23 @@
       "message": "Have a specific question about a comment...",
       "revId": "62c9d83a7f7db47707c36f89bf2d6d823fba350e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4041a5d6_cb2dacbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 35
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-12-05T12:13:29Z",
+      "side": 1,
+      "message": "Still a couple of unresolved comments, LGTM once they\u0027re addressed.",
+      "revId": "62c9d83a7f7db47707c36f89bf2d6d823fba350e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

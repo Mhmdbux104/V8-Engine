@@ -148,6 +148,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "58c5f835_c48cfb36",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-12-05T12:13:29Z",
+      "side": 1,
+      "message": "I mean that we never pass the optional argument at call sites, so you might as well remove it and pass `{}` directly l.177.",
+      "parentUuid": "652128d4_d1148fbc",
+      "range": {
+        "startLine": 167,
+        "startChar": 4,
+        "endLine": 167,
+        "endChar": 57
+      },
+      "revId": "a8bdbc82aeaa1386b931acb32420725a54d9b1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3b6c8d83_f849ccea",
         "filename": "src/runtime/runtime-wasm.cc",
         "patchSetId": 30
@@ -194,6 +218,24 @@
       "writtenOn": "2024-11-28T15:37:07Z",
       "side": 1,
       "message": "This, and everything else in `wasm-result.h` and `wasm-result.cc`, looks unused.\nThe only place where we create the suspend error is in the runtime function, and we don\u0027t use this helper class there.",
+      "revId": "a8bdbc82aeaa1386b931acb32420725a54d9b1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbb9b449_6b014c25",
+        "filename": "src/wasm/wasm-result.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-12-05T12:13:29Z",
+      "side": 1,
+      "message": "This is still here.",
+      "parentUuid": "8bc1363e_302aa356",
       "revId": "a8bdbc82aeaa1386b931acb32420725a54d9b1fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
