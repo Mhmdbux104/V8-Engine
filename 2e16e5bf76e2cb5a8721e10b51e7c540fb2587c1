@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b460632c_160cc242",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 17
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-05T00:07:18Z",
+      "side": 1,
+      "message": "Yes. Fix now (I hope).",
+      "parentUuid": "a2b4ea86_5292a348",
+      "revId": "2e16e5bf76e2cb5a8721e10b51e7c540fb2587c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e08dec5e_1a040e17",
@@ -107,6 +125,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbd8ecc4_d7fd064f",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 700,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-05T00:07:18Z",
+      "side": 1,
+      "message": "Will use original text. Note, though, that it is not actually possible to distinguish the case of a missing Promising in the reentrant scenario from simply trying to suspend JS.",
+      "parentUuid": "3ce6c461_d6700ee1",
+      "revId": "2e16e5bf76e2cb5a8721e10b51e7c540fb2587c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "30ec43a8_d0defcfe",
@@ -142,6 +178,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "db25deee_3e8f62eb",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-05T00:07:18Z",
+      "side": 1,
+      "message": "I would prefer to keep this as is for now. It is consistent with other error throwing examples.",
+      "parentUuid": "30ec43a8_d0defcfe",
+      "revId": "2e16e5bf76e2cb5a8721e10b51e7c540fb2587c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e82b7bf_f28c46c8",
@@ -172,6 +226,24 @@
       "writtenOn": "2024-11-28T06:17:26Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "1e82b7bf_f28c46c8",
+      "revId": "2e16e5bf76e2cb5a8721e10b51e7c540fb2587c1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "df7c87be_6058768c",
+        "filename": "test/mjsunit/wasm/stack-switching-no-stress.js",
+        "patchSetId": 17
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-05T00:07:18Z",
+      "side": 1,
+      "message": "Ack.",
       "parentUuid": "1e82b7bf_f28c46c8",
       "revId": "2e16e5bf76e2cb5a8721e10b51e7c540fb2587c1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"

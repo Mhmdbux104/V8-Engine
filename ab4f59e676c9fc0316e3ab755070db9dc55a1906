@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "80257e9d_77a4357d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-05T00:07:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f6b053dd_d091d2de",
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0aa3be8b_df37134a",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 18
@@ -105,6 +123,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c43c9e9_1efb4d7e",
+        "filename": "src/common/message-template.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 703,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-05T00:07:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9ae0586e_6df6164d",
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9bcd2a3f_f298451f",
@@ -135,6 +171,24 @@
       "writtenOn": "2024-11-28T06:17:26Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "9bcd2a3f_f298451f",
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c37e76_5c933671",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 7931,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-05T00:07:18Z",
+      "side": 1,
+      "message": "I believe I do mean to use SuspendError. That\u0027s what you get for cargo-coding.",
       "parentUuid": "9bcd2a3f_f298451f",
       "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -187,6 +241,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7d7b394_8806a1a1",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 344,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-05T00:07:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ce7e4364_a028bad7",
+      "range": {
+        "startLine": 344,
+        "startChar": 57,
+        "endLine": 344,
+        "endChar": 74
+      },
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c44198d1_48cbb616",
@@ -217,6 +295,24 @@
       "writtenOn": "2024-11-28T06:17:26Z",
       "side": 1,
       "message": "Acknowledged",
+      "parentUuid": "c44198d1_48cbb616",
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "41b9ac16_0622776b",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1192,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-05T00:07:18Z",
+      "side": 1,
+      "message": "The behavior should be consistent: either always trap or never trap. In part this is because the two scenarios are not actually always distinguishable.\n\nI have amended the throw code to be parameterized with a message template id.",
       "parentUuid": "c44198d1_48cbb616",
       "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -283,6 +379,30 @@
       "side": 1,
       "message": "You resolved this comment but I still see the extra flags.",
       "parentUuid": "3ff46769_8c457286",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24c37d46_3fbcd8d3",
+        "filename": "test/mjsunit/wasm/stack-switching-notraps.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-05T00:07:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "dd64ca25_7120a046",
       "range": {
         "startLine": 5,
         "startChar": 0,
