@@ -341,6 +341,7 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
                                 V<HeapObject> implicit_first_arg,
                                 const base::Vector<OpIndex> args,
                                 base::Vector<OpIndex> returns) {
+    // TODO(sroettger): need to fix tests
     const TSCallDescriptor* descriptor = TSCallDescriptor::Create(
         compiler::GetWasmCallDescriptor(
             __ graph_zone(), sig,

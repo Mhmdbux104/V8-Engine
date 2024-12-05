@@ -537,8 +537,8 @@ class V8_EXPORT_PRIVATE MacroAssembler
   void JumpJSFunction(Register function_object,
                       JumpMode jump_mode = JumpMode::kJump);
 #ifdef V8_ENABLE_WEBASSEMBLY
-  void ResolveWasmCodePointer(Register target);
-  void CallWasmCodePointer(Register target,
+  void ResolveWasmCodePointer(Register target, int64_t signature_hash);
+  void CallWasmCodePointer(Register target, int64_t,
                            CallJumpMode call_jump_mode = CallJumpMode::kCall);
   void LoadWasmCodePointer(Register dst, Operand src);
 #endif

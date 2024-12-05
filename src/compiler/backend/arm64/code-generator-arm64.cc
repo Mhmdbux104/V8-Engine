@@ -824,7 +824,9 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
         Address wasm_code = static_cast<Address>(constant.ToInt64());
         __ Call(wasm_code, constant.rmode());
       } else if (arch_opcode == kArchCallWasmFunctionIndirect) {
-        __ CallWasmCodePointer(i.InputRegister(0));
+        __ CallWasmCodePointer(
+            i.InputRegister(0),
+            i.InputInt64(instr->JSCallArgumentCountInputIndex()));
       } else {
         __ Call(i.InputRegister(0));
       }

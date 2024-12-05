@@ -417,7 +417,8 @@ void MacroAssembler::ResolveWasmCodePointer(Register target) {
 }
 
 void MacroAssembler::CallWasmCodePointer(Register target,
-                                         CallJumpMode call_jump_mode) {
+                                         CallJumpMode call_jump_mode,
+                                         int64_t signature_hash) {
   ResolveWasmCodePointer(target);
   if (call_jump_mode == CallJumpMode::kTailCall) {
     Jump(target);
