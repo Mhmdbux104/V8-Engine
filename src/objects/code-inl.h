@@ -495,6 +495,24 @@ void Code::set_marked_for_deoptimization(bool flag) {
   set_flags(updated, kRelaxedStore);
 }
 
+inline void Code::SetMarkedForDeoptimization(Isolate* isolate,
+                                             const char* reason) {
+  set_marked_for_deoptimization(true);
+  if (reason && (v8_flags.trace_deopt || v8_flags.log_deopt)) {
+    TraceMarkForDeoptimization(isolate, reason);
+  }
+#ifdef V8_ENABLE_LEAPTIERING
+  JSDispatchHandle handle = js_dispatch_handle();
+  if (handle != kNullJSDispatchHandle) {
+    // TODO(olivf): Use a dedicated builtin which re-sets the Budget according
+    // to which tier we currently are in.
+    GetProcessWideJSDispatchTable()->instance()->SetCodeNoWriteBarrier(
+        handle, *BUILTIN_CODE(isolate, CompileLazy));
+    set_js_dispatch_handle(kNullJSDispatchHandle);
+  }
+#endif
+}
+
 bool Code::embedded_objects_cleared() const {
   return Code::EmbeddedObjectsClearedField::decode(flags(kRelaxedLoad));
 }
@@ -851,6 +869,16 @@ inline bool Code::is_baseline_trampoline_builtin() const {
 
 inline bool Code::is_baseline_leave_frame_builtin() const {
   return builtin_id() == Builtin::kBaselineLeaveFrame;
+}
+
+inline JSDispatchHandle Code::js_dispatch_handle() const {
+  CHECK(V8_ENABLE_LEAPTIERING_BOOL);
+  return ReadField<JSDispatchHandle>(kJSDispatchHandleOffset);
+}
+
+inline void Code::set_js_dispatch_handle(JSDispatchHandle handle) {
+  CHECK(V8_ENABLE_LEAPTIERING_BOOL);
+  Relaxed_WriteField<JSDispatchHandle>(kJSDispatchHandleOffset, handle);
 }
 
 OBJECT_CONSTRUCTORS_IMPL(CodeWrapper, Struct)

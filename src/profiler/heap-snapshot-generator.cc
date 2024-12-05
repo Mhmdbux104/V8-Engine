@@ -1267,6 +1267,8 @@ class IndexedReferencesExtractor : public ObjectVisitorWithCageBases {
       generator_->visited_fields_[field_index] = false;
     } else if (IsFeedbackCell(host)) {
       // Nothing to do: the Code object is tracked as part of the JSFunction.
+    } else if (IsCode(host)) {
+      // This field is only used internally to deoptimize the code.
     } else {
       UNREACHABLE();
     }
