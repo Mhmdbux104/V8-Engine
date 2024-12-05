@@ -59,6 +59,7 @@ class HeapLayout final : public AllStatic {
   static bool IsSelfForwarded(Tagged<HeapObject> object);
   static bool IsSelfForwarded(Tagged<HeapObject> object,
                               PtrComprCageBase cage_base);
+  static bool IsSelfForwarded(Tagged<HeapObject> object, MapWord map_word);
 
  private:
   V8_EXPORT static bool InYoungGenerationForStickyMarkbits(
