@@ -67,6 +67,23 @@
       "message": "oops, Darius is ooo, Nico ptal @ TS",
       "revId": "bb65c72ed192680e60c2c2c22b681777cd8ce0e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff7e23e5_6d695684",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-05T09:09:01Z",
+      "side": 1,
+      "message": "Ah nice, thanks! :)",
+      "revId": "bb65c72ed192680e60c2c2c22b681777cd8ce0e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
