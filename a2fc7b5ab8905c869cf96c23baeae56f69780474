@@ -52,6 +52,24 @@
       "parentUuid": "7165d8bc_cc985193",
       "revId": "a2fc7b5ab8905c869cf96c23baeae56f69780474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cde5d7fb_6d419a12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-12-05T21:42:17Z",
+      "side": 1,
+      "message": "Looking at it in more detail, C++ at v8::internal::LoadIC::Load is pushing a value on to the stack and overwriting a value which is later used by Builtins_LdaGlobalHandler, so it\u0027s stack corruption but need to figure out why leaptiering is causing it.",
+      "parentUuid": "5e336672_e250464f",
+      "revId": "a2fc7b5ab8905c869cf96c23baeae56f69780474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
