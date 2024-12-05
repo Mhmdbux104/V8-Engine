@@ -5783,7 +5783,6 @@ void CallSelf::GenerateCode(MaglevAssembler* masm,
   DCHECK_EQ(kContextRegister, ToRegister(context()));
   DCHECK_EQ(kJavaScriptCallTargetRegister, ToRegister(closure()));
   __ Move(kJavaScriptCallArgCountRegister, actual_parameter_count);
-  DCHECK(!shared_function_info().HasBuiltinId());
   __ CallSelf();
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
@@ -5831,6 +5830,9 @@ void CallKnownJSFunction::GenerateCode(MaglevAssembler* masm,
   DCHECK_EQ(kContextRegister, ToRegister(context()));
   DCHECK_EQ(kJavaScriptCallTargetRegister, ToRegister(closure()));
   __ Move(kJavaScriptCallArgCountRegister, actual_parameter_count);
+#if V8_ENABLE_LEAPTIERING
+  __ CallJSDispatchEntry(dispatch_handle_);
+#else
   if (shared_function_info().HasBuiltinId()) {
     Builtin builtin = shared_function_info().builtin_id();
 
@@ -5848,6 +5850,7 @@ void CallKnownJSFunction::GenerateCode(MaglevAssembler* masm,
     // into generated code.
     __ CallJSFunction(kJavaScriptCallTargetRegister, expected_parameter_count_);
   }
+#endif
   masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
 }
 
@@ -7611,9 +7614,7 @@ void Call::PrintParams(std::ostream& os,
 }
 
 void CallSelf::PrintParams(std::ostream& os,
-                           MaglevGraphLabeller* graph_labeller) const {
-  os << "(" << shared_function_info_.object() << ")";
-}
+                           MaglevGraphLabeller* graph_labeller) const {}
 
 void CallKnownJSFunction::PrintParams(
     std::ostream& os, MaglevGraphLabeller* graph_labeller) const {
