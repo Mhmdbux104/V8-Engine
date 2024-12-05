@@ -874,6 +874,228 @@ void String::WriteToFlat(Tagged<String> source, sinkchar* sink, uint32_t start,
 
 namespace {
 
+template <typename SinkCharT>
+V8_INLINE SinkCharT* WriteNonConsToFlat2(
+    Tagged<String> src, StringShape shape, SinkCharT* dst, uint32_t start_index,
+    uint32_t length, const SharedStringAccessGuardIfNeeded& aguard,
+    const DisallowGarbageCollection& no_gc) {
+  DCHECK(!shape.IsCons());
+  DCHECK_LE(start_index + length, src->length());
+  DCHECK_EQ(shape, StringShape{src});
+
+  switch (shape.representation_and_encoding_tag()) {
+    case kOneByteStringTag | kSeqStringTag: {
+      auto s = Cast<SeqOneByteString>(src);
+      CopyChars(dst, s->GetChars(no_gc, aguard) + start_index, length);
+      return dst + length;
+    }
+    case kTwoByteStringTag | kSeqStringTag: {
+      auto s = Cast<SeqTwoByteString>(src);
+      CopyChars(dst, s->GetChars(no_gc, aguard) + start_index, length);
+      return dst + length;
+    }
+    case kOneByteStringTag | kExternalStringTag: {
+      auto s = Cast<ExternalOneByteString>(src);
+      CopyChars(dst, s->GetChars() + start_index, length);
+      return dst + length;
+    }
+    case kTwoByteStringTag | kExternalStringTag: {
+      auto s = Cast<ExternalTwoByteString>(src);
+      CopyChars(dst, s->GetChars() + start_index, length);
+      return dst + length;
+    }
+    case kOneByteStringTag | kSlicedStringTag:
+    case kTwoByteStringTag | kSlicedStringTag: {
+      auto s = Cast<SlicedString>(src);
+      Tagged<String> parent = s->parent();
+      return WriteNonConsToFlat2(parent, StringShape{parent}, dst,
+                                 start_index + s->offset(), length, aguard,
+                                 no_gc);
+    }
+    case kOneByteStringTag | kThinStringTag:
+    case kTwoByteStringTag | kThinStringTag: {
+      Tagged<String> actual = Cast<ThinString>(src)->actual();
+      return WriteNonConsToFlat2(actual, StringShape{actual}, dst, start_index,
+                                 length, aguard, no_gc);
+    }
+    case kOneByteStringTag | kConsStringTag:
+    case kTwoByteStringTag | kConsStringTag:
+      UNREACHABLE();
+  }
+
+  UNREACHABLE();
+}
+
+enum class WriteToFlatImplVariant {
+  kSequentialOneByte,
+  kGeneric,
+};
+
+// A SmallVector-based stack with a cached top element. The cached top is vital
+// for arm64 performance.
+class WriteToFlatStack final {
+ public:
+  WriteToFlatStack(Tagged<String> s0, Tagged<String> s1)
+      : cached_top_(s1), stack_({s0}) {}
+
+  V8_INLINE void push(Tagged<String> value) {
+    if (V8_LIKELY(!cached_top_.is_null())) {
+      stack_.push_back(cached_top_);
+    }
+    cached_top_ = value;
+  }
+
+  V8_INLINE Tagged<String> pop() {
+    DCHECK(!empty());
+    if (V8_LIKELY(!cached_top_.is_null())) {
+      auto value = cached_top_;
+      cached_top_ = {};
+      return value;
+    }
+    auto value = stack_.back();
+    stack_.pop_back();
+    return value;
+  }
+
+  V8_INLINE bool empty() const {
+    return V8_UNLIKELY(cached_top_.is_null()) && stack_.empty();
+  }
+
+ private:
+  Tagged<String> cached_top_;
+  base::SmallVector<Tagged<String>, 32> stack_;
+};
+
+// Omits repeated flattening of one string (based on pointer identity) by
+// remembering its first flattened position, and simply copying that region
+// when encountering it again.
+template <typename SinkCharT>
+class WriteToFlat_RepeatOptimizer final {
+ public:
+  V8_INLINE void RecordFirstOccurrence(Tagged<String> s,
+                                       const SinkCharT* position) {
+    enabled_ = true;
+    auto it = first_occurrence_.find(s.ptr());
+    if (it == first_occurrence_.end()) {
+      first_occurrence_.insert({s.ptr(), position});
+    }
+  }
+
+  V8_INLINE bool TryApply(Tagged<String> s, SinkCharT** current_position) {
+    if (V8_UNLIKELY(enabled_)) {
+      auto it = first_occurrence_.find(s.ptr());
+      if (it != first_occurrence_.end()) {
+        const SinkCharT* previous_position = it->second;
+        if (*current_position != previous_position) {
+          uint32_t length = s->length();
+          DCHECK_LE(*current_position, previous_position - length);
+          previous_position -= length;
+          (*current_position) -= length;
+          CopyChars(*current_position, previous_position, length);
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  V8_INLINE bool enabled() const { return enabled_; }
+
+ private:
+  // Only enable once we've seen a candidate, to reduce overhead.
+  bool enabled_ = false;
+  // Maps a Tagged<String>::ptr() to its first flattened occurrence.
+  std::unordered_map<Address, const SinkCharT*> first_occurrence_;
+};
+
+template <typename SinkCharT, WriteToFlatImplVariant kVariant>
+V8_INLINE void WriteToFlat2Impl(
+    WriteToFlatStack& stack, SinkCharT*& rdst,
+    WriteToFlat_RepeatOptimizer<SinkCharT>& repeat_optimizer,
+    const SharedStringAccessGuardIfNeeded& aguard,
+    const DisallowGarbageCollection& no_gc) {
+  while (V8_LIKELY(!stack.empty())) {
+    Tagged<String> s = stack.pop();
+    StringShape shape{s};
+
+    if constexpr (kVariant == WriteToFlatImplVariant::kGeneric) {
+      if (V8_UNLIKELY(repeat_optimizer.TryApply(s, &rdst))) continue;
+    }
+
+    // Descend into the rightmost leaf and push left branches onto the stack.
+    while (shape.IsCons()) {
+      auto cons = Cast<ConsString>(s);
+      auto first = cons->first();
+      stack.push(first);
+      s = cons->second();
+      if (V8_UNLIKELY(s == first)) {
+        repeat_optimizer.RecordFirstOccurrence(s, rdst);
+      }
+      shape = StringShape{s};
+    }
+
+    if constexpr (kVariant == WriteToFlatImplVariant::kSequentialOneByte) {
+      if (!shape.IsSequentialOneByte() ||
+          V8_UNLIKELY(repeat_optimizer.enabled())) {
+        // Exit the specialized variant. Note the caller MUST follow up with
+        // the kGeneric variant.
+        stack.push(s);
+        return;
+      }
+      uint8_t* chars = Cast<SeqOneByteString>(s)->GetChars(no_gc, aguard);
+      uint32_t length = s->length();
+      rdst -= length;
+      CopyChars(rdst, chars, length);
+    } else {
+      DCHECK_EQ(kVariant, WriteToFlatImplVariant::kGeneric);
+      uint32_t length = s->length();
+      rdst -= length;
+      WriteNonConsToFlat2(s, shape, rdst, 0, length, aguard, no_gc);
+    }
+  }
+}
+
+}  // namespace
+
+// static
+template <typename SinkCharT>
+void String::WriteToFlat2(Tagged<ConsString> src, SinkCharT* dst,
+                          uint32_t src_index, uint32_t length,
+                          const SharedStringAccessGuardIfNeeded& aguard,
+                          const DisallowGarbageCollection& no_gc) {
+  DCHECK_NE(length, 0);
+  DCHECK(!src->IsFlat());
+  DCHECK_EQ(src_index, 0);
+  DCHECK_LE(src_index + length, src->length());
+
+  // The most common form of cons strings are degenerate unbalanced left-heavy
+  // binary trees (i.e. where `second` is a flat string and `first` another
+  // cons string). This form is created when building a string by appending
+  // repeatedly: `str = "a" + "b" + ... + "z";
+  //
+  // To optimize for this, we flatten in reverse-DFS order, i.e. right-to-left.
+  // This way, the stack never grows beyond size 1. Additionally, we elide the
+  // stack push for the element that will immediately be processed next.
+  // Finally, the iterative algorithm is split into two physically separate
+  // loops - the first is optimized for cases when the cons tree contains only
+  // sequential one-byte strings. The second handles all other cases
+  // generically.
+  //
+  // Note this implementation is highly tuned. Please don't change anything
+  // without watching benchmark scores.
+
+  SinkCharT* rdst = dst + length;  // Reverse cursor.
+  WriteToFlatStack stack{src->first(), src->second()};
+  WriteToFlat_RepeatOptimizer<SinkCharT> repeat_optimizer;
+
+  WriteToFlat2Impl<SinkCharT, WriteToFlatImplVariant::kSequentialOneByte>(
+      stack, rdst, repeat_optimizer, aguard, no_gc);
+  WriteToFlat2Impl<SinkCharT, WriteToFlatImplVariant::kGeneric>(
+      stack, rdst, repeat_optimizer, aguard, no_gc);
+}
+
+namespace {
+
 template <typename Char>
 size_t WriteUtf8Impl(base::Vector<const Char> string, char* buffer,
                      size_t capacity, bool write_null,
@@ -2062,6 +2284,14 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat(
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat(
     Tagged<String> source, uint8_t* sink, uint32_t from, uint32_t to,
     const SharedStringAccessGuardIfNeeded&);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat2(
+    Tagged<ConsString> cons_src, uint16_t* dst, uint32_t start_index,
+    uint32_t length, const SharedStringAccessGuardIfNeeded& aguard,
+    const DisallowGarbageCollection& no_gc);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat2(
+    Tagged<ConsString> cons_src, uint8_t* dst, uint32_t start_index,
+    uint32_t length, const SharedStringAccessGuardIfNeeded& aguard,
+    const DisallowGarbageCollection& no_gc);
 
 namespace {
 // Check that the constants defined in src/objects/instance-type.h coincides
