@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53edb7e4_f8021e8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-05T09:42:47Z",
+      "side": 1,
+      "message": "ptal.\nI broke the pinning scavenger when I introduced EnsureCapacity yesterday.",
+      "revId": "b1d25e6e3c98f5c2464182b340aca72ac68877a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
