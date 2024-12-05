@@ -3061,10 +3061,18 @@ ValueNode* MaglevGraphBuilder::TrySpecializeLoadScriptContextSlot(
       EnsureType(value, NodeType::kSmi);
       return value;
     }
-    case ContextSidePropertyCell::kMutableHeapNumber:
+    case ContextSidePropertyCell::kMutableHeapNumber: {
       broker()->dependencies()->DependOnScriptContextSlotProperty(
           context, index, property, broker());
-      return AddNewNode<LoadDoubleField>({context_node}, offset);
+      compiler::OptionalObjectRef heap_number = context.get(broker(), index);
+      if (!heap_number.has_value()) {
+        return AddNewNode<LoadDoubleField>({context_node}, offset);
+      }
+      DCHECK(heap_number->IsHeapNumber());
+      return AddNewNode<LoadFloat64>(
+          {GetConstant(*heap_number)},
+          static_cast<int>(offsetof(HeapNumber, value_)));
+    }
     case ContextSidePropertyCell::kOther:
       return BuildLoadTaggedField<LoadTaggedFieldForContextSlot>(context_node,
                                                                  offset);
@@ -3169,12 +3177,22 @@ ReduceResult MaglevGraphBuilder::TrySpecializeStoreScriptContextSlot(
       *store = BuildStoreTaggedField(context, value, offset,
                                      StoreTaggedMode::kDefault);
       break;
-    case ContextSidePropertyCell::kMutableHeapNumber:
+    case ContextSidePropertyCell::kMutableHeapNumber: {
       BuildCheckNumber(value);
       broker()->dependencies()->DependOnScriptContextSlotProperty(
           context_ref, index, property, broker());
-      *store = AddNewNode<StoreDoubleField>({context, value}, offset);
+      compiler::OptionalObjectRef heap_number =
+          context_ref.get(broker(), index);
+      if (!heap_number.has_value()) {
+        *store = AddNewNode<StoreDoubleField>({context, value}, offset);
+      } else {
+        DCHECK(heap_number->IsHeapNumber());
+        *store = AddNewNode<StoreFloat64>(
+            {GetConstant(*heap_number), value},
+            static_cast<int>(offsetof(HeapNumber, value_)));
+      }
       break;
+    }
     case ContextSidePropertyCell::kOther:
       *store = BuildStoreTaggedField(context, value, offset,
                                      StoreTaggedMode::kDefault);
@@ -4118,6 +4136,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kLoadTaggedFieldForContextSlot:
     case Opcode::kLoadTaggedFieldForScriptContextSlot:
     case Opcode::kLoadDoubleField:
+    case Opcode::kLoadFloat64:
     case Opcode::kLoadTaggedFieldByFieldIndex:
     case Opcode::kLoadFixedArrayElement:
     case Opcode::kLoadFixedDoubleArrayElement:
