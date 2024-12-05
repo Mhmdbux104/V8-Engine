@@ -184,6 +184,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de880496_1144a031",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-05T10:07:41Z",
+      "side": 1,
+      "message": "Done.\n\nI added clearing to `~YoungGenerationConservativeStackVisitor`.\n\nThis DCHECK was actaully not doing the right things since it was looking at to space and we only care about from space, so I fixed it now as well.\n\nWhen separate gc phases is enabled, we will no longer clear the bitmap after swapping the semi spaces.",
+      "parentUuid": "35c9b255_d008353a",
+      "range": {
+        "startLine": 406,
+        "startChar": 1,
+        "endLine": 410,
+        "endChar": 27
+      },
+      "revId": "16b7765a2c2522c184a833662ed7427b51e64ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8392a3c_1aa3adcb",
