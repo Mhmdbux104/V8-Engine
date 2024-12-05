@@ -67,6 +67,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48629bb2_34f51b56",
+        "filename": "src/heap/conservative-stack-visitor.h",
+        "patchSetId": 17
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-05T09:40:41Z",
+      "side": 1,
+      "message": "Thanks, that makes this a moot point then. \n\nI think in theory it could because none of this exposed over the API and we never set a different visitor but I don\u0027t know whether we can trust this. \n\nI guess we can start with CRTP and try out moving to virtual dispatch and see what the perf impact is.",
+      "parentUuid": "2ef9ae3d_a374ccb5",
+      "range": {
+        "startLine": 21,
+        "startChar": 4,
+        "endLine": 21,
+        "endChar": 19
+      },
+      "revId": "16b7765a2c2522c184a833662ed7427b51e64ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "9bb816f4_84229793",
         "filename": "src/heap/scavenger.cc",
         "patchSetId": 17
