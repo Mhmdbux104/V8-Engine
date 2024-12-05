@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "33b01606fe81c0dcb003ca0ccad1c7fbca88e661",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e59a37ee_11836a8c",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1923,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T13:58:30Z",
+      "side": 1,
+      "message": "BTW, what about\n```\n  if (!Protectors::IsNoElementsIntact(isolate)) return false;\n```\nthat we have in `CanFastSerializeJSArray`?",
+      "revId": "33b01606fe81c0dcb003ca0ccad1c7fbca88e661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24fb3cfb_385de050",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1940,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-05T13:58:30Z",
+      "side": 1,
+      "message": "I\u0027m afraid these checks do not guard us from `Object.prototype.__proto__ \u003d {toJSON:..};`.\n\nInstead of this adding this new block of code you could have checked if the `Array.prototype`\u0027s validity cell is still valid which would indicate that the whole prototype chain wasn\u0027t modified:\n\n```\n  Tagged\u003cCell\u003e array_proto_validity_cell \u003d\n    native_context-\u003eget(Context::INITIAL_ARRAY_PROTOTYPE_VALIDITY_CELL_INDEX);\n  \n  return array_proto_validity_cell-\u003evalue() \u003d\u003d Map::kPrototypeChainValid;\n```\n\nIn order to do that we\u0027d need to save the initial validity cell in the native context.",
+      "revId": "33b01606fe81c0dcb003ca0ccad1c7fbca88e661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
