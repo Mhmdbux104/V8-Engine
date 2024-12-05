@@ -613,15 +613,17 @@ StringReplaceGlobalAtomRegExpWithString(
   for (int index : *indices) {
     // Copy non-matched subject content.
     if (subject_pos < index) {
-      String::WriteToFlat(*subject, result->GetChars(no_gc) + result_pos,
-                          subject_pos, index - subject_pos);
+      String::WriteToFlat2(result->GetChars(no_gc) + result_pos, *subject,
+                           subject_pos, index - subject_pos,
+                           SharedStringAccessGuardIfNeeded::NotNeeded(), no_gc);
       result_pos += index - subject_pos;
     }
 
     // Replace match.
     if (replacement_len > 0) {
-      String::WriteToFlat(*replacement, result->GetChars(no_gc) + result_pos, 0,
-                          replacement_len);
+      String::WriteToFlat2(result->GetChars(no_gc) + result_pos, *replacement,
+                           0, replacement_len,
+                           SharedStringAccessGuardIfNeeded::NotNeeded(), no_gc);
       result_pos += replacement_len;
     }
 
@@ -629,8 +631,9 @@ StringReplaceGlobalAtomRegExpWithString(
   }
   // Add remaining subject content at the end.
   if (subject_pos < subject_len) {
-    String::WriteToFlat(*subject, result->GetChars(no_gc) + result_pos,
-                        subject_pos, subject_len - subject_pos);
+    String::WriteToFlat2(result->GetChars(no_gc) + result_pos, *subject,
+                         subject_pos, subject_len - subject_pos,
+                         SharedStringAccessGuardIfNeeded::NotNeeded(), no_gc);
   }
 
   int32_t match_indices[] = {indices->back(), indices->back() + pattern_len};
@@ -782,8 +785,9 @@ StringReplaceGlobalRegExpWithEmptyString(
     end = current_match[1];
     if (prev < start) {
       // Add substring subject[prev;start] to answer string.
-      String::WriteToFlat(*subject, answer->GetChars(no_gc) + position, prev,
-                          start - prev);
+      String::WriteToFlat2(answer->GetChars(no_gc) + position, *subject, prev,
+                           start - prev,
+                           SharedStringAccessGuardIfNeeded::NotNeeded(), no_gc);
       position += start - prev;
     }
     prev = end;
@@ -798,8 +802,9 @@ StringReplaceGlobalRegExpWithEmptyString(
 
   if (prev < subject_length) {
     // Add substring subject[prev;length] to answer string.
-    String::WriteToFlat(*subject, answer->GetChars(no_gc) + position, prev,
-                        subject_length - prev);
+    String::WriteToFlat2(answer->GetChars(no_gc) + position, *subject, prev,
+                         subject_length - prev,
+                         SharedStringAccessGuardIfNeeded::NotNeeded(), no_gc);
     position += subject_length - prev;
   }
 
