@@ -41,7 +41,7 @@ def trybot_pair(
         bucket_defaults["try.triggered"],
         name = name,
         bucket = "try",
-        execution_timeout = total_timeout,
+        execution_timeout = total_timeout if total_timeout else build_timeout,
         executable = "recipe:v8/orchestrator",
         cq_properties = with_cancel(cq_properties),
         cq_branch_properties = with_cancel(cq_branch_properties),
@@ -258,6 +258,7 @@ trybot_pair(
     cq_properties = CQ.OPTIONAL,
     dimensions = {"os": "Ubuntu-22.04", "cpu": "x86-64"},
     use_remoteexec = RECLIENT.DEFAULT_UNTRUSTED,
+    build_timeout = 3600,
 )
 
 trybot_pair(
