@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02c1a287_1be9e4e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2024-12-05T14:58:08Z",
+      "side": 1,
+      "message": "This closed the tree:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20official/8178/overview",
+      "revId": "ce293867207200fbd89ecf6491a55aac59154e39",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
