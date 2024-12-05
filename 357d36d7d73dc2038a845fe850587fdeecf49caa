@@ -33,6 +33,24 @@
       "message": "I am bit confused with this CL. TryMigrateInstance should return a HeapObject (a pointer) or the smi zero. CompareTaggedAndJumpIf should compare (in pointer compression mode) the lower 32 bit of the result with zero.\nAnd non-pointer-compression builds, this should be a machine word comparison (according to the architecture).\n\nI don\u0027t understand what you\u0027re trying to do. Can you give me a regression test for this?",
       "revId": "357d36d7d73dc2038a845fe850587fdeecf49caa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c966778_4c6532ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1453398
+      },
+      "writtenOn": "2024-12-05T13:47:54Z",
+      "side": 1,
+      "message": "This is the failure on native s390x machine:\n\nout/s390x.release/d8 --test test/mjsunit/mjsunit.js test/mjsunit/maglev/no-deopt-deprecated-map.js --random-seed\u003d-1840754069 --nohard-abort --testing-d8-test-runner --maglev --allow-natives-syntax --trace-opt --trace-deopt\n[manually marking 0x002292a36741 \u003cJSFunction foo (sfi \u003d 0x2292a364d1)\u003e for optimization to MAGLEV, ConcurrencyMode::kSynchronous]                                                              \n[compiling method 0x002292a36741 \u003cJSFunction foo (sfi \u003d 0x2292a364d1)\u003e (target MAGLEV), mode: ConcurrencyMode::kSynchronous]                                                                   \n[completed compiling 0x002292a36741 \u003cJSFunction foo (sfi \u003d 0x2292a364d1)\u003e (target MAGLEV) - took 0.001, 0.625, 0.014 ms]                                                                       \n[bailout (kind: deopt-eager, reason: wrong map): begin. deoptimizing 0x002292a36741 \u003cJSFunction foo (sfi \u003d 0x2292a364d1)\u003e, 0x000d962c1379 \u003cCode MAGLEV\u003e, opt id 0, bytecode offset 2, deopt exit 2, FP to SP delta 24, caller SP 0x03ffffffdae8, pc 0x03ffb0000280]\ntest/mjsunit/mjsunit.js:418: Failure: expected \u003ctrue\u003e found \u003cfalse\u003e\n\nStack: MjsUnitAssertionError\n    at assertTrue test/mjsunit/mjsunit.js 565:5\n    at            test/mjsunit/maglev/no-deopt-deprecated-map.js 40:1\n    throw new MjsUnitAssertionError(\n    ^\nMjsUnitAssertionError\n    at assertTrue test/mjsunit/mjsunit.js 565:5\n    at            test/mjsunit/maglev/no-deopt-deprecated-map.js 40:1",
+      "parentUuid": "74dfd86f_5dfa37fa",
+      "revId": "357d36d7d73dc2038a845fe850587fdeecf49caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
