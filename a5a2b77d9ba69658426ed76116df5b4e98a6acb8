@@ -16,6 +16,98 @@
       "message": "ptal",
       "revId": "a5a2b77d9ba69658426ed76116df5b4e98a6acb8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f0d4c70_94b1702d",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2931,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-05T13:18:20Z",
+      "side": 1,
+      "message": "update comment",
+      "range": {
+        "startLine": 2931,
+        "startChar": 3,
+        "endLine": 2931,
+        "endChar": 5
+      },
+      "revId": "a5a2b77d9ba69658426ed76116df5b4e98a6acb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01f8879b_13feccc5",
+        "filename": "src/codegen/arm/macro-assembler-arm.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 2943,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-05T13:18:20Z",
+      "side": 1,
+      "message": "will we be able to get rid of this bit eventually?",
+      "range": {
+        "startLine": 2943,
+        "startChar": 36,
+        "endLine": 2943,
+        "endChar": 63
+      },
+      "revId": "a5a2b77d9ba69658426ed76116df5b4e98a6acb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9022561c_72e81683",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 3002,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-05T13:18:20Z",
+      "side": 1,
+      "message": "should this be merged with `ResetTieringRequests`?",
+      "range": {
+        "startLine": 3002,
+        "startChar": 12,
+        "endLine": 3002,
+        "endChar": 22
+      },
+      "revId": "a5a2b77d9ba69658426ed76116df5b4e98a6acb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "484d464a_93a53675",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 511,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-05T13:18:20Z",
+      "side": 1,
+      "message": "maybe `SetCode` should set the js_dispatch_handle on the new and old code, so that they\u0027re guaranteed to be in-sync? Or, at least DCHECK it.",
+      "range": {
+        "startLine": 511,
+        "startChar": 4,
+        "endLine": 511,
+        "endChar": 26
+      },
+      "revId": "a5a2b77d9ba69658426ed76116df5b4e98a6acb8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
