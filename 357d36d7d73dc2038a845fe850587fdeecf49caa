@@ -16,6 +16,23 @@
       "message": "Hello, please take a look.",
       "revId": "357d36d7d73dc2038a845fe850587fdeecf49caa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74dfd86f_5dfa37fa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-05T10:56:32Z",
+      "side": 1,
+      "message": "I am bit confused with this CL. TryMigrateInstance should return a HeapObject (a pointer) or the smi zero. CompareTaggedAndJumpIf should compare (in pointer compression mode) the lower 32 bit of the result with zero.\nAnd non-pointer-compression builds, this should be a machine word comparison (according to the architecture).\n\nI don\u0027t understand what you\u0027re trying to do. Can you give me a regression test for this?",
+      "revId": "357d36d7d73dc2038a845fe850587fdeecf49caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
