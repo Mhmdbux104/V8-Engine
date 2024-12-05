@@ -101,7 +101,7 @@ class TrapHandlerTest : public TestWithIsolate,
     buffer_ = AllocateAssemblerBuffer(AssemblerBase::kDefaultBufferSize,
                                       GetRandomMmapAddr());
 
-    InitRecoveryCode();
+    g_recovery_address = reinterpret_cast<Address>(&RecoveryHandler);
   }
 
   void InstallFallbackHandler() {
@@ -169,25 +169,11 @@ class TrapHandlerTest : public TestWithIsolate,
     }
   }
 
-  void InitRecoveryCode() {
-    // Create a code snippet where we can jump to to recover from a signal or
-    // exception. The code snippet only consists of a return statement.
-    recovery_buffer_ = AllocateAssemblerBuffer(
-        AssemblerBase::kDefaultBufferSize, GetRandomMmapAddr());
-
-    MacroAssembler masm(i_isolate(), AssemblerOptions{},
-                        CodeObjectRequired::kNo,
-                        recovery_buffer_->CreateView());
-    int recovery_offset = __ pc_offset();
+  static void RecoveryHandler() {
 #if V8_HOST_ARCH_X64
-    __ Pop(scratch);
+    __asm__("pop %rax");
 #endif
-    __ Ret();
-    CodeDesc desc;
-    masm.GetCode(static_cast<LocalIsolate*>(nullptr), &desc);
-    recovery_buffer_->MakeExecutable();
-    g_recovery_address =
-        reinterpret_cast<Address>(desc.buffer + recovery_offset);
+    return;
   }
 
 #if V8_OS_LINUX || V8_OS_DARWIN || V8_OS_FREEBSD
@@ -386,6 +372,14 @@ class TrapHandlerTest : public TestWithIsolate,
 // they are ran on Fuchsia. This issue should be solved later on
 // Ticket: https://crbug.com/1028617
 #if !defined(V8_TARGET_OS_FUCHSIA)
+
+namespace {
+
+void (*landing_pad)() = nullptr;
+
+void LandingPadTrampoline() { landing_pad(); }
+}  // namespace
+
 TEST_P(TrapHandlerTest, TestTrapHandlerRecovery) {
   // Test that the wasm trap handler can recover a memory access violation in
   // wasm code (we fake the wasm code and the access violation).
@@ -438,9 +432,10 @@ TEST_P(TrapHandlerTest, TestTrapHandlerRecovery) {
   trap_handler::RegisterHandlerData(reinterpret_cast<Address>(desc.buffer),
                                     desc.instr_size, 1, &protected_instruction);
 
-  uintptr_t landing_pad =
-      reinterpret_cast<uintptr_t>(buffer_->start()) + recovery_offset;
-  trap_handler::SetLandingPad(landing_pad);
+  landing_pad =
+      reinterpret_cast<void (*)()>(buffer_->start() + recovery_offset);
+  trap_handler::SetLandingPad(
+      reinterpret_cast<uintptr_t>(&LandingPadTrampoline));
   ExecuteBuffer();
   trap_handler::SetLandingPad(0);
 }
@@ -498,9 +493,10 @@ TEST_P(TrapHandlerTest, TestReleaseHandlerData) {
       reinterpret_cast<Address>(desc.buffer), desc.instr_size, 1,
       &protected_instruction);
 
-  uintptr_t landing_pad =
-      reinterpret_cast<uintptr_t>(buffer_->start()) + recovery_offset;
-  trap_handler::SetLandingPad(landing_pad);
+  landing_pad =
+      reinterpret_cast<void (*)()>(buffer_->start() + recovery_offset);
+  trap_handler::SetLandingPad(
+      reinterpret_cast<uintptr_t>(&LandingPadTrampoline));
   ExecuteBuffer();
   // Deregister from the trap handler. The trap handler should not do the
   // recovery now.
