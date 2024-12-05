@@ -1261,8 +1261,10 @@ class IndexedReferencesExtractor : public ObjectVisitorWithCageBases {
     // TODO(saelo): implement proper support for these fields here, similar to
     // how we handle indirect pointer or protected pointer fields.
     // Currently we only expect to see FeedbackCells or JSFunctions here.
-    if (IsJSFunction(host)) {
-      int field_index = JSFunction::kDispatchHandleOffset / kTaggedSize;
+    if (IsJSFunction(host) || IsCode(host)) {
+      int field_index = (IsJSFunction(host) ? JSFunction::kDispatchHandleOffset
+                                            : Code::kDispatchHandleOffset) /
+                        kTaggedSize;
       CHECK(generator_->visited_fields_[field_index]);
       generator_->visited_fields_[field_index] = false;
     } else if (IsFeedbackCell(host)) {
