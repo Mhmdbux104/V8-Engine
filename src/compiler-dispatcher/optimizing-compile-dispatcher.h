@@ -132,10 +132,19 @@ class V8_EXPORT_PRIVATE OptimizingCompileDispatcher {
   void FlushQueues(BlockingBehavior blocking_behavior);
   void FlushInputQueue();
   void FlushOutputQueue();
-  void CompileNext(TurbofanCompilationJob* job, LocalIsolate* local_isolate);
+  void CompileNext(TurbofanCompilationJob* job, LocalIsolate* local_isolate,
+                   uint64_t start_epoch);
   TurbofanCompilationJob* NextInput(LocalIsolate* local_isolate);
 
   Isolate* isolate_;
+
+  // Increment epoch to flushe running jobs.
+  std::atomic<uint64_t> epoch_ = 0;
+  void increment_epoch() {
+    if (++epoch_ == std::numeric_limits<uint64_t>::max()) {
+      epoch_.store(0);
+    }
+  }
 
   OptimizingCompileDispatcherQueue input_queue_;
 
