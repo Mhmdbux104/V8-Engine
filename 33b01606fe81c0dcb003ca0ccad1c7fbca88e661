@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "67d35090_2a6ca309",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1923,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-12-05T14:28:54Z",
+      "side": 1,
+      "message": "`CanFastSerializeJSArray` is only checked for holey arrays, wheras this check is for *all* arrays.\nThe no elements protector is checked separately for holey arrays on line 2312 (I\u0027ll add a comment there so you don\u0027t have to search for it).",
+      "parentUuid": "e59a37ee_11836a8c",
+      "revId": "33b01606fe81c0dcb003ca0ccad1c7fbca88e661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "24fb3cfb_385de050",
         "filename": "src/json/json-stringifier.cc",
         "patchSetId": 1
@@ -48,6 +66,41 @@
       "writtenOn": "2024-12-05T13:58:30Z",
       "side": 1,
       "message": "I\u0027m afraid these checks do not guard us from `Object.prototype.__proto__ \u003d {toJSON:..};`.\n\nInstead of this adding this new block of code you could have checked if the `Array.prototype`\u0027s validity cell is still valid which would indicate that the whole prototype chain wasn\u0027t modified:\n\n```\n  Tagged\u003cCell\u003e array_proto_validity_cell \u003d\n    native_context-\u003eget(Context::INITIAL_ARRAY_PROTOTYPE_VALIDITY_CELL_INDEX);\n  \n  return array_proto_validity_cell-\u003evalue() \u003d\u003d Map::kPrototypeChainValid;\n```\n\nIn order to do that we\u0027d need to save the initial validity cell in the native context.",
+      "revId": "33b01606fe81c0dcb003ca0ccad1c7fbca88e661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b3d1abf_3b84e209",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1940,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-12-05T14:28:54Z",
+      "side": 1,
+      "message": "Isn\u0027t it impossible to set `Object.prototype.__proto__`?\nIt\u0027s map is [set as immutable](https://crsrc.org/c/v8/src/init/bootstrapper.cc;drc\u003dd2f9d476a3f2524a734efe86b9d122e79f8ed183;l\u003d930), which triggers an exception when trying to [set the proto](https://crsrc.org/c/v8/src/objects/js-objects.cc;drc\u003df69436f69d8c49ba31887a2ad7dcf255facc508c;l\u003d5258).\nWhat am I missing?",
+      "parentUuid": "24fb3cfb_385de050",
+      "revId": "33b01606fe81c0dcb003ca0ccad1c7fbca88e661",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b650662_018b07d5",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2312,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-12-05T14:28:54Z",
+      "side": 1,
+      "message": "Here the elements protector is checked.",
       "revId": "33b01606fe81c0dcb003ca0ccad1c7fbca88e661",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
