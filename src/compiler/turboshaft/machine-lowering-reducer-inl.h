@@ -2715,6 +2715,7 @@ class MachineLoweringReducer : public Next {
       heap_object_map = __ LoadMapField(heap_object);
     }
 
+    bool has_unconditional_deopt = false;
     if (flags & CheckMapsFlag::kTryMigrateInstance) {
       IF_NOT (LIKELY(CompareMapAgainstMultipleMaps(heap_object_map, maps))) {
         // Reloading the map slightly reduces register pressure, and we are on a
@@ -2729,13 +2730,16 @@ class MachineLoweringReducer : public Next {
       TryMigrateInstanceAndMarkMapAsMigrationTarget(
           heap_object, heap_object_map, frame_state, feedback);
       __ Deoptimize(frame_state, DeoptimizeReason::kWrongMap, feedback);
+      has_unconditional_deopt = true;
     } else {
       __ DeoptimizeIfNot(__ CompareMaps(heap_object, heap_object_map, maps),
                          frame_state, DeoptimizeReason::kWrongMap, feedback);
     }
     // Inserting a AssumeMap so that subsequent optimizations know the map of
     // this object.
-    __ AssumeMap(heap_object, maps);
+    if (!has_unconditional_deopt) {
+      __ AssumeMap(heap_object, maps);
+    }
     return {};
   }
 
