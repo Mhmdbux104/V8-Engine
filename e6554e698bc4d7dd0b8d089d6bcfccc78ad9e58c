@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0138f8e0_38cd7902",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-12-05T17:00:32Z",
+      "side": 1,
+      "message": "PTAL! The flag is also used for all debug builds it seems: https://source.chromium.org/chromium/chromium/src/+/main:v8/infra/mb/mb_config.pyl;l\u003d864;drc\u003df5ffa0d9b30a954f6ae69b6fb007f8748d40b17d so we could probably also consider using it more widely. Let me know if you have a preference here.",
+      "revId": "e6554e698bc4d7dd0b8d089d6bcfccc78ad9e58c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
