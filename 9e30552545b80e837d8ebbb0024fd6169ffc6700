@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "adb0875d_5d47afdf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-12-05T11:47:25Z",
+      "side": 1,
+      "message": "Thanks! Lost your +1 due to reverting the flag flip.",
+      "revId": "9e30552545b80e837d8ebbb0024fd6169ffc6700",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
