@@ -170,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17cbb73e_5bc3eef1",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 167,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-05T22:31:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "58c5f835_c48cfb36",
+      "range": {
+        "startLine": 167,
+        "startChar": 4,
+        "endLine": 167,
+        "endChar": 57
+      },
+      "revId": "a8bdbc82aeaa1386b931acb32420725a54d9b1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b6c8d83_f849ccea",
@@ -236,6 +260,24 @@
       "side": 1,
       "message": "This is still here.",
       "parentUuid": "8bc1363e_302aa356",
+      "revId": "a8bdbc82aeaa1386b931acb32420725a54d9b1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "858f7376_6e81ba2e",
+        "filename": "src/wasm/wasm-result.h",
+        "patchSetId": 30
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-05T22:31:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bbb9b449_6b014c25",
       "revId": "a8bdbc82aeaa1386b931acb32420725a54d9b1fa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

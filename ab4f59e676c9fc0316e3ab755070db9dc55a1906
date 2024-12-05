@@ -455,6 +455,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c16c335_bd06b97a",
+        "filename": "test/mjsunit/wasm/stack-switching-notraps.js",
+        "patchSetId": 18
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-05T22:31:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "3d5ba431_bd7a1e5c",
+      "range": {
+        "startLine": 5,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 0
+      },
+      "revId": "ab4f59e676c9fc0316e3ab755070db9dc55a1906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "850fc103_93202334",
