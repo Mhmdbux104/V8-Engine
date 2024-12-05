@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "619ce5d1_424205e9",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1023,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-05T15:52:47Z",
+      "side": 0,
+      "message": "This is actually the case and for that reason we write fillers when we give up LABs on GC. I couldn\u0027t find a good place for the comment though :)",
+      "range": {
+        "startLine": 1023,
+        "startChar": 5,
+        "endLine": 1023,
+        "endChar": 10
+      },
+      "revId": "e74aecddef6beb6a2d890203a87f7c36dc90bac3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
