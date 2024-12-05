@@ -87,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d630b867_2478b5bf",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3067,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-05T10:26:36Z",
+      "side": 1,
+      "message": "I like it! Thanks.",
+      "parentUuid": "35d0bf57_02355c18",
+      "revId": "d84261bbba6b8e4bf360b4fc4398c4f52a29267d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8cb4fcec_4d8bda38",
@@ -100,6 +118,24 @@
       "writtenOn": "2024-12-05T10:09:43Z",
       "side": 1,
       "message": "Could you please implement this too?",
+      "revId": "d84261bbba6b8e4bf360b4fc4398c4f52a29267d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7274909_53ac6ede",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 7079,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-05T10:26:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8cb4fcec_4d8bda38",
       "revId": "d84261bbba6b8e4bf360b4fc4398c4f52a29267d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
