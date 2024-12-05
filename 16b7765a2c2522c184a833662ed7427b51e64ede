@@ -297,6 +297,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ff5fdfa_2750b713",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-05T12:06:25Z",
+      "side": 1,
+      "message": "Done.\nThe new method needs to get both the object and the map word.\n\n(I checked and I couldn\u0027t find any other instances of this that could also be replaced).",
+      "parentUuid": "b3245947_40cc9589",
+      "range": {
+        "startLine": 420,
+        "startChar": 3,
+        "endLine": 420,
+        "endChar": 70
+      },
+      "revId": "16b7765a2c2522c184a833662ed7427b51e64ede",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8392a3c_1aa3adcb",
