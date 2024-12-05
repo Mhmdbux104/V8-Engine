@@ -69,6 +69,24 @@
       "parentUuid": "0c966778_4c6532ec",
       "revId": "357d36d7d73dc2038a845fe850587fdeecf49caa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19c755cc_6fc23001",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-05T14:09:35Z",
+      "side": 1,
+      "message": "I don\u0027t have a s390x to test it.\n\nBut I believe the problem here is then with the maglev assembler for s390x.\nCompareTaggedAndJumpIf should compare the upper 32 bits in non-pointer-compressed-mode.\n\nAs I mentioned before, it should be a word (64 bit) comparison between the Smi::zero (all 0 bits) and the result register.\n\nA (compressed) Tagged value in compressed builds is 32 bits.\nBut in non-compressed builds, it should be 64 bits.",
+      "parentUuid": "c6713684_3bf9b511",
+      "revId": "357d36d7d73dc2038a845fe850587fdeecf49caa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
