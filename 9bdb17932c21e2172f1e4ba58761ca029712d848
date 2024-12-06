@@ -16,6 +16,24 @@
       "message": "Aaand the next one, which we should probably only land next week to see if the read-only flag causes any issues down the line (for embedders or node or whatever...).",
       "revId": "9bdb17932c21e2172f1e4ba58761ca029712d848",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d45612b_c31e0b02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-06T15:11:19Z",
+      "side": 1,
+      "message": "As it seems, `v8-perf` is already unhappy as we have explicit configurations for turboshaft. 😊",
+      "parentUuid": "30247f63_5a9e3223",
+      "revId": "9bdb17932c21e2172f1e4ba58761ca029712d848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

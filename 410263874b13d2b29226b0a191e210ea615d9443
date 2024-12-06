@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ae6b282_caa505ef",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-06T15:11:19Z",
+      "side": 1,
+      "message": "LGTM but +1 to waiting a few days before landing.",
+      "revId": "410263874b13d2b29226b0a191e210ea615d9443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8140e198_16048f14",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-06T15:11:19Z",
+      "side": 1,
+      "message": "Remove.",
+      "range": {
+        "startLine": 1756,
+        "startChar": 63,
+        "endLine": 1756,
+        "endChar": 74
+      },
+      "revId": "410263874b13d2b29226b0a191e210ea615d9443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19be7193_c4c5338f",
+        "filename": "test/cctest/wasm/wasm-simd-utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-06T15:11:19Z",
+      "side": 1,
+      "message": "We should probably put a tracking bug issue number here otherwise this might just slip through.",
+      "revId": "410263874b13d2b29226b0a191e210ea615d9443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
