@@ -35,6 +35,69 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e263e5b_3a421c4b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-12-06T11:15:13Z",
+      "side": 1,
+      "message": "I still lack understanding of a few things going on here. What would help is more consistent use of `TNode\u003c\u003e` instead of raw `Node*` where possible in the compiler.",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "002c5b3a_89fbd482",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-12-06T11:15:13Z",
+      "side": 1,
+      "message": "Please use proper `TNode\u003c\u003e` for new stuff, where possible.",
+      "range": {
+        "startLine": 351,
+        "startChar": 2,
+        "endLine": 351,
+        "endChar": 46
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40fca464_e30efba7",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-12-06T11:15:13Z",
+      "side": 1,
+      "message": "I\u0027m not sure I understand what\u0027s going on here and how this works. `input_number` could be either a Smi or a `HeapNumber` (with a value in int32 range), so why do we store that into the value field of the `mutable_heap_number`?! Maybe I\u0027m missing something, but `BuildCheckNumberFitsInt32` merely does a range check on the input number, not a conversion.",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 496,
+        "endChar": 62
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7171dc32_1a1a0b13",
