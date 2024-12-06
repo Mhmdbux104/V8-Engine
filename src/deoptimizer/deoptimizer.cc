@@ -449,7 +449,7 @@ void Deoptimizer::DeoptimizeAll(Isolate* isolate) {
   TimerEventScope<TimerEventDeoptimizeCode> timer(isolate);
   TRACE_EVENT0("v8", "V8.DeoptimizeCode");
   TraceDeoptAll(isolate);
-  isolate->AbortConcurrentOptimization(BlockingBehavior::kBlock);
+  isolate->AbortConcurrentOptimization(FlushBehavior::kFinalizeJobs);
 
   // Mark all code, then deoptimize.
   {
@@ -496,7 +496,7 @@ void Deoptimizer::DeoptimizeAllOptimizedCodeWithFunction(
   TRACE_EVENT0("v8", "V8.DeoptimizeAllOptimizedCodeWithFunction");
 
   // Make sure no new code is compiled with the function.
-  isolate->AbortConcurrentOptimization(BlockingBehavior::kBlock);
+  isolate->AbortConcurrentOptimization(FlushBehavior::kFinalizeJobs);
 
   // Mark all code that inlines this function, then deoptimize.
   bool any_marked = false;

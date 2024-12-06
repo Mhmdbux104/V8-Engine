@@ -1424,7 +1424,7 @@ void Heap::CollectAllAvailableGarbage(GarbageCollectionReason gc_reason) {
   RCS_SCOPE(isolate(), RuntimeCallCounterId::kGC_Custom_AllAvailableGarbage);
 
   // The optimizing compiler may be unnecessarily holding on to memory.
-  isolate()->AbortConcurrentOptimization(BlockingBehavior::kDontBlock);
+  isolate()->AbortConcurrentOptimization(FlushBehavior::kClearQueueOnly);
   isolate()->ClearSerializerData();
   isolate()->compilation_cache()->Clear();
 
@@ -1923,7 +1923,7 @@ int Heap::NotifyContextDisposed(bool has_dependent_context) {
     DCHECK_NOT_NULL(new_space());
     IdleTaskOnContextDispose::TryPostJob(this);
   }
-  isolate()->AbortConcurrentOptimization(BlockingBehavior::kDontBlock);
+  isolate()->AbortConcurrentOptimization(FlushBehavior::kDiscardJobs);
   if (!isolate()->context().is_null()) {
     RemoveDirtyFinalizationRegistriesOnContext(isolate()->raw_native_context());
     isolate()->raw_native_context()->set_retained_maps(
@@ -4177,7 +4177,7 @@ class MemoryPressureInterruptTask : public CancelableTask {
 void Heap::CheckMemoryPressure() {
   if (HighMemoryPressure()) {
     // The optimizing compiler may be unnecessarily holding on to memory.
-    isolate()->AbortConcurrentOptimization(BlockingBehavior::kDontBlock);
+    isolate()->AbortConcurrentOptimization(FlushBehavior::kClearQueueOnly);
   }
   // Reset the memory pressure level to avoid recursive GCs triggered by
   // CheckMemoryPressure from AdjustAmountOfExternalMemory called by

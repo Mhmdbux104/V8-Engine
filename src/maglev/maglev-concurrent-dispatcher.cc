@@ -273,6 +273,7 @@ class MaglevConcurrentDispatcher::JobTask final : public v8::JobTask {
     std::unique_ptr<MaglevCompilationJob> job_to_destruct;
     while (!delegate->ShouldYield()) {
       std::unique_ptr<MaglevCompilationJob> job;
+      uint64_t start_epoch = dispatcher_->epoch_.load();
       if (incoming_queue()->Dequeue(&job)) {
         DCHECK_NOT_NULL(job);
         TRACE_EVENT_WITH_FLOW0(
@@ -283,9 +284,13 @@ class MaglevConcurrentDispatcher::JobTask final : public v8::JobTask {
                   RuntimeCallCounterId::kOptimizeBackgroundMaglev);
         CompilationJob::Status status =
             job->ExecuteJob(local_isolate.runtime_call_stats(), &local_isolate);
-        if (status == CompilationJob::SUCCEEDED) {
+        if (start_epoch == dispatcher_->epoch_.load() &&
+            status == CompilationJob::SUCCEEDED) {
           outgoing_queue()->Enqueue(std::move(job));
           isolate()->stack_guard()->RequestInstallMaglevCode();
+        } else {
+          Compiler::DisposeMaglevCompilationJob(job.get(), isolate());
+          destruction_queue()->Enqueue(std::move(job));
         }
       } else if (destruction_queue()->Dequeue(&job)) {
         // Maglev jobs aren't cheap to destruct, so destroy them here in the
@@ -405,7 +410,7 @@ void MaglevConcurrentDispatcher::AwaitCompileJobs() {
   DCHECK(incoming_queue_.IsEmpty());
 }
 
-void MaglevConcurrentDispatcher::Flush(BlockingBehavior behavior) {
+void MaglevConcurrentDispatcher::Flush(FlushBehavior behavior) {
   while (!incoming_queue_.IsEmpty()) {
     std::unique_ptr<MaglevCompilationJob> job;
     if (incoming_queue_.Dequeue(&job)) {
@@ -416,8 +421,17 @@ void MaglevConcurrentDispatcher::Flush(BlockingBehavior behavior) {
     std::unique_ptr<MaglevCompilationJob> job;
     destruction_queue_.Dequeue(&job);
   }
-  if (behavior == BlockingBehavior::kBlock && job_handle_->IsValid()) {
-    AwaitCompileJobs();
+  switch (behavior) {
+    case FlushBehavior::kClearQueueOnly:
+      break;
+    case FlushBehavior::kDiscardJobs:
+      increment_epoch();
+      break;
+    case FlushBehavior::kFinalizeJobs:
+      if (job_handle_->IsValid()) {
+        AwaitCompileJobs();
+      }
+      break;
   }
   while (!outgoing_queue_.IsEmpty()) {
     std::unique_ptr<MaglevCompilationJob> job;

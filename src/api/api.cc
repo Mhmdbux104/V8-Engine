@@ -10606,7 +10606,7 @@ int Isolate::ContextDisposedNotification(bool dependant_context) {
     }
   }
 #endif  // V8_ENABLE_WEBASSEMBLY
-  i_isolate->AbortConcurrentOptimization(i::BlockingBehavior::kDontBlock);
+  i_isolate->AbortConcurrentOptimization(i::FlushBehavior::kDiscardJobs);
   // TODO(ahaas): move other non-heap activity out of the heap call.
   return i_isolate->heap()->NotifyContextDisposed(dependant_context);
 }
@@ -10642,7 +10642,7 @@ void Isolate::SetBatterySaverMode(bool battery_saver_mode_enabled) {
 
 void Isolate::ClearCachesForTesting() {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(this);
-  i_isolate->AbortConcurrentOptimization(i::BlockingBehavior::kBlock);
+  i_isolate->AbortConcurrentOptimization(i::FlushBehavior::kFinalizeJobs);
   i_isolate->ClearSerializerData();
   i_isolate->compilation_cache()->Clear();
 }

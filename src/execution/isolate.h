@@ -1705,7 +1705,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   }
   // Flushes all pending concurrent optimization jobs from the optimizing
   // compile dispatcher's queue.
-  void AbortConcurrentOptimization(BlockingBehavior blocking_behavior);
+  void AbortConcurrentOptimization(FlushBehavior blocking_behavior);
 
   int id() const { return id_; }
 

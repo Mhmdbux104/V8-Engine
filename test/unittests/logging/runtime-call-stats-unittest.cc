@@ -48,7 +48,7 @@ class RuntimeCallStatsTest : public TestWithNativeContext {
     // Disable RuntimeCallStats before tearing down the isolate to prevent
     // printing the tests table. Comment the following line for debugging
     // purposes.
-    isolate()->AbortConcurrentOptimization(BlockingBehavior::kBlock);
+    isolate()->AbortConcurrentOptimization(FlushBehavior::kFinalizeJobs);
     TracingFlags::runtime_stats.store(0, std::memory_order_relaxed);
   }
 
@@ -117,7 +117,7 @@ class V8_NODISCARD NativeTimeScope {
   explicit NativeTimeScope(Isolate* isolate) : isolate_(isolate) {
     // Make sure there are no concurrent optimizations which might be measuring
     // RCS.
-    isolate_->AbortConcurrentOptimization(BlockingBehavior::kBlock);
+    isolate_->AbortConcurrentOptimization(FlushBehavior::kFinalizeJobs);
 
     CHECK_EQ(RuntimeCallTimer::Now, &RuntimeCallStatsTestNow);
     RuntimeCallTimer::Now = &base::TimeTicks::Now;
@@ -125,7 +125,7 @@ class V8_NODISCARD NativeTimeScope {
   ~NativeTimeScope() {
     // Make sure there are no concurrent optimizations which might be measuring
     // RCS.
-    isolate_->AbortConcurrentOptimization(BlockingBehavior::kBlock);
+    isolate_->AbortConcurrentOptimization(FlushBehavior::kFinalizeJobs);
 
     CHECK_EQ(RuntimeCallTimer::Now, &base::TimeTicks::Now);
     RuntimeCallTimer::Now = &RuntimeCallStatsTestNow;
