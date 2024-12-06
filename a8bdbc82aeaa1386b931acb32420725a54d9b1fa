@@ -229,6 +229,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4762af2f_692345e4",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-12-06T09:56:19Z",
+      "side": 1,
+      "message": "nit: it seems like you addressed it in patchset 32 and reintroduced in patchset 36.",
+      "parentUuid": "e1a5c518_4e2deb1a",
+      "revId": "a8bdbc82aeaa1386b931acb32420725a54d9b1fa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8bc1363e_302aa356",
