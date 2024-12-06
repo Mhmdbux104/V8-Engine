@@ -16,6 +16,23 @@
       "message": "Could you take a look?",
       "revId": "3374e5d8fdfabf0fc5358e03e945aa92c7a4dda5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "00c3b4ea_f576a424",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-06T08:30:54Z",
+      "side": 1,
+      "message": "Can you rephrase the problem and solution for me?\nSo setting the `exception-\u003eContextRecord-\u003eRip` to the generated code triggers the FAST_FAIL_SET_CONTEXT_DENIED, but setting it to the RecoveryHandler address doesn\u0027t? I don\u0027t understand what\u0027s the difference.",
+      "revId": "3374e5d8fdfabf0fc5358e03e945aa92c7a4dda5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
