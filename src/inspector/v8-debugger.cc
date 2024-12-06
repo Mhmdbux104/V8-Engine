@@ -43,6 +43,13 @@ void cleanupExpiredWeakPointers(Map& map) {
   }
 }
 
+bool asyncTaskTracingEnabled() {
+  bool tracing_enabled;
+  TRACE_EVENT_CATEGORY_GROUP_ENABLED(TRACE_DISABLED_BY_DEFAULT("v8.inspector"),
+                                     &tracing_enabled);
+  return tracing_enabled;
+}
+
 // Allow usages of v8::Object::GetPrototype() for now.
 // TODO(https://crbug.com/333672197): remove.
 START_ALLOW_USE_DEPRECATED()
@@ -1046,8 +1053,9 @@ void V8Debugger::setAsyncCallStackDepth(V8DebuggerAgentImpl* agent, int depth) {
   m_inspector->client()->maxAsyncCallStackDepthChanged(
       m_maxAsyncCallStackDepth);
   if (!maxAsyncCallStackDepth) allAsyncTasksCanceled();
-  v8::debug::SetAsyncEventDelegate(m_isolate,
-                                   maxAsyncCallStackDepth ? this : nullptr);
+  v8::debug::SetAsyncEventDelegate(
+      m_isolate,
+      maxAsyncCallStackDepth || asyncTaskTracingEnabled() ? this : nullptr);
 }
 
 void V8Debugger::setMaxCallStackSizeToCapture(V8RuntimeAgentImpl* agent,
