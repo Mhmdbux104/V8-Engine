@@ -88,6 +88,24 @@
       "parentUuid": "cde5d7fb_6d419a12",
       "revId": "a2fc7b5ab8905c869cf96c23baeae56f69780474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "423011f0_c758d408",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-12-06T16:09:17Z",
+      "side": 1,
+      "message": "This is an endianness issue,\nWe are storing a 64 bit value somewhere in `src/heap/factory.cc` and later reading it back as a 16 bit value under Builtins_JSToWasmWrapper. This works fine on little endian as the value we are reading is on the least significant side, but will return garbage (i.e the high side of the value) on big endian. There are a few V8_ENABLE_LEAPTIERING flags under factory.cc which my be causing it and i\u0027m going through them.",
+      "parentUuid": "dfb0b36e_6d1703b1",
+      "revId": "a2fc7b5ab8905c869cf96c23baeae56f69780474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
