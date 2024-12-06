@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "01de4926_dba71048",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-06T09:23:54Z",
+      "side": 1,
+      "message": "Thanks :)",
+      "revId": "e5d343ef644e448cc689b9282426e5a530f09580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33821123_930ee06c",
@@ -48,6 +65,30 @@
       "writtenOn": "2024-12-06T09:21:49Z",
       "side": 1,
       "message": "`V\u003cWord\u003e` as well?",
+      "range": {
+        "startLine": 229,
+        "startChar": 41,
+        "endLine": 229,
+        "endChar": 48
+      },
+      "revId": "e5d343ef644e448cc689b9282426e5a530f09580",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3332ac53_caed519f",
+        "filename": "src/compiler/turboshaft/duplication-optimization-reducer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-06T09:23:54Z",
+      "side": 1,
+      "message": "I\u0027ll do this one later, when V-ifying LoadOp (or when V-ifying this file; I\u0027m not sure how I\u0027ll tackle this :) ). I just changed the `V\u003cWord\u003e` below because it flows into the MatchConstantShift.",
+      "parentUuid": "33821123_930ee06c",
       "range": {
         "startLine": 229,
         "startChar": 41,
