@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "e90ba5ee768be94de77bc48e6105271484c82317",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2052334f_30fb67e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-06T13:14:07Z",
+      "side": 1,
+      "message": "LGTM % comment, thanks for fixing this :)",
+      "revId": "e90ba5ee768be94de77bc48e6105271484c82317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a85ccf67_6a418397",
+        "filename": "src/compiler/property-access-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-06T13:14:07Z",
+      "side": 1,
+      "message": "Declare `flags` right above this `if`, and here and below, use `\u003d` instead of `|\u003d`.",
+      "range": {
+        "startLine": 124,
+        "startChar": 9,
+        "endLine": 124,
+        "endChar": 12
+      },
+      "revId": "e90ba5ee768be94de77bc48e6105271484c82317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
