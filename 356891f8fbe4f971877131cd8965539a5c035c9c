@@ -33,6 +33,23 @@
       "message": "lgtm from what I understand here",
       "revId": "356891f8fbe4f971877131cd8965539a5c035c9c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "732e6edc_08e94957",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-06T10:21:42Z",
+      "side": 1,
+      "message": "machenbach@ ptal as well for the fuzzer configurations",
+      "revId": "356891f8fbe4f971877131cd8965539a5c035c9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
