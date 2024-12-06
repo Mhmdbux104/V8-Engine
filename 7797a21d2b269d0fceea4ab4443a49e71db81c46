@@ -16,6 +16,23 @@
       "message": "PTAL, the `v8_win64_nodcheck_rel` bot corresponds to the previously failing bot on the waterfall",
       "revId": "7797a21d2b269d0fceea4ab4443a49e71db81c46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "42b34c06_060d1b54",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2024-12-06T16:10:50Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "7797a21d2b269d0fceea4ab4443a49e71db81c46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
