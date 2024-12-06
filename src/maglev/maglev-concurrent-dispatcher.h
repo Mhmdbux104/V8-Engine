@@ -112,7 +112,7 @@ class V8_EXPORT_PRIVATE MaglevConcurrentDispatcher final {
 
   void AwaitCompileJobs();
 
-  void Flush(BlockingBehavior blocking_behavior);
+  void Flush(FlushBehavior blocking_behavior);
 
   bool is_enabled() const { return static_cast<bool>(job_handle_); }
 
@@ -122,6 +122,14 @@ class V8_EXPORT_PRIVATE MaglevConcurrentDispatcher final {
   QueueT incoming_queue_;
   QueueT outgoing_queue_;
   QueueT destruction_queue_;
+
+  // Increment epoch to flushe running jobs.
+  std::atomic<uint64_t> epoch_ = 0;
+  void increment_epoch() {
+    if (++epoch_ == std::numeric_limits<uint64_t>::max()) {
+      epoch_.store(0);
+    }
+  }
 };
 
 }  // namespace maglev

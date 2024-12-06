@@ -89,7 +89,7 @@ TEST_F(OptimizingCompileDispatcherTest, NonBlockingFlush) {
   }
 
   // Should not block.
-  dispatcher.Flush(BlockingBehavior::kDontBlock);
+  dispatcher.Flush(FlushBehavior::kClearQueueOnly);
 
   // Unblock the job & finish.
   job->Signal();
