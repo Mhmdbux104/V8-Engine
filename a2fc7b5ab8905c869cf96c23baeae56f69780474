@@ -124,6 +124,24 @@
       "parentUuid": "423011f0_c758d408",
       "revId": "a2fc7b5ab8905c869cf96c23baeae56f69780474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b0b588f6_50170e12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-06T16:48:30Z",
+      "side": 1,
+      "message": "I see. This could be the issue: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/js-dispatch-table.h;l\u003d83;drc\u003d06959a56c03c36eb18ba0b7e01c190c61ed2fcb7 which is assumed to be the least significant byte of the encoded_word_.\n\nSee the comment at https://source.chromium.org/chromium/chromium/src/+/main:v8/src/sandbox/js-dispatch-table.h;l\u003d103;drc\u003d06959a56c03c36eb18ba0b7e01c190c61ed2fcb7",
+      "parentUuid": "a16cc14e_10a3b541",
+      "revId": "a2fc7b5ab8905c869cf96c23baeae56f69780474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
