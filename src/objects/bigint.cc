@@ -338,7 +338,7 @@ template Handle<BigInt> BigInt::Zero(Isolate* isolate,
 template Handle<BigInt> BigInt::Zero(LocalIsolate* isolate,
                                      AllocationType allocation);
 
-Handle<BigInt> BigInt::UnaryMinus(Isolate* isolate, Handle<BigInt> x) {
+Handle<BigInt> BigInt::UnaryMinus(Isolate* isolate, DirectHandle<BigInt> x) {
   // Special case: There is no -0n.
   if (x->is_zero()) {
     return x;
@@ -361,7 +361,8 @@ MaybeHandle<BigInt> BigInt::BitwiseNot(Isolate* isolate,
   return MutableBigInt::MakeImmutable(result);
 }
 
-MaybeHandle<BigInt> BigInt::Exponentiate(Isolate* isolate, Handle<BigInt> base,
+MaybeHandle<BigInt> BigInt::Exponentiate(Isolate* isolate,
+                                         DirectHandle<BigInt> base,
                                          DirectHandle<BigInt> exponent) {
   // 1. If exponent is < 0, throw a RangeError exception.
   if (exponent->sign()) {
@@ -453,7 +454,7 @@ MaybeHandle<BigInt> BigInt::Multiply(Isolate* isolate, Handle<BigInt> x,
   return MutableBigInt::MakeImmutable(result);
 }
 
-MaybeHandle<BigInt> BigInt::Divide(Isolate* isolate, Handle<BigInt> x,
+MaybeHandle<BigInt> BigInt::Divide(Isolate* isolate, DirectHandle<BigInt> x,
                                    DirectHandle<BigInt> y) {
   // 1. If y is 0n, throw a RangeError exception.
   if (y->is_zero()) {
@@ -486,7 +487,7 @@ MaybeHandle<BigInt> BigInt::Divide(Isolate* isolate, Handle<BigInt> x,
   return MutableBigInt::MakeImmutable(quotient);
 }
 
-MaybeHandle<BigInt> BigInt::Remainder(Isolate* isolate, Handle<BigInt> x,
+MaybeHandle<BigInt> BigInt::Remainder(Isolate* isolate, DirectHandle<BigInt> x,
                                       DirectHandle<BigInt> y) {
   // 1. If y is 0n, throw a RangeError exception.
   if (y->is_zero()) {
@@ -626,9 +627,9 @@ Maybe<ComparisonResult> BigInt::CompareToString(Isolate* isolate,
                                                 DirectHandle<BigInt> x,
                                                 DirectHandle<String> y) {
   // a. Let ny be StringToBigInt(y);
-  MaybeHandle<BigInt> maybe_ny = StringToBigInt(isolate, y);
+  MaybeDirectHandle<BigInt> maybe_ny = StringToBigInt(isolate, y);
   // b. If ny is NaN, return undefined.
-  Handle<BigInt> ny;
+  DirectHandle<BigInt> ny;
   if (!maybe_ny.ToHandle(&ny)) {
     if (isolate->has_exception()) {
       return Nothing<ComparisonResult>();
@@ -643,9 +644,9 @@ Maybe<ComparisonResult> BigInt::CompareToString(Isolate* isolate,
 Maybe<bool> BigInt::EqualToString(Isolate* isolate, DirectHandle<BigInt> x,
                                   DirectHandle<String> y) {
   // a. Let n be StringToBigInt(y).
-  MaybeHandle<BigInt> maybe_n = StringToBigInt(isolate, y);
+  MaybeDirectHandle<BigInt> maybe_n = StringToBigInt(isolate, y);
   // b. If n is NaN, return false.
-  Handle<BigInt> n;
+  DirectHandle<BigInt> n;
   if (!maybe_n.ToHandle(&n)) {
     if (isolate->has_exception()) {
       return Nothing<bool>();
@@ -951,7 +952,7 @@ Handle<String> BigInt::NoSideEffectsToString(Isolate* isolate,
 }
 
 MaybeHandle<BigInt> BigInt::FromNumber(Isolate* isolate,
-                                       Handle<Object> number) {
+                                       DirectHandle<Object> number) {
   DCHECK(IsNumber(*number));
   if (IsSmi(*number)) {
     return MutableBigInt::NewFromInt(isolate, Smi::ToInt(*number));

@@ -39,24 +39,26 @@ const char* const AsmJs::kSingleFunctionName = "__single_function__";
 
 namespace {
 
-Handle<Object> StdlibMathMember(Isolate* isolate, Handle<JSReceiver> stdlib,
-                                Handle<Name> name) {
-  Handle<Name> math_name(
+DirectHandle<Object> StdlibMathMember(Isolate* isolate,
+                                      DirectHandle<JSReceiver> stdlib,
+                                      DirectHandle<Name> name) {
+  DirectHandle<Name> math_name(
       isolate->factory()->InternalizeString(base::StaticCharVector("Math")));
-  Handle<Object> math = JSReceiver::GetDataProperty(isolate, stdlib, math_name);
+  DirectHandle<Object> math =
+      JSReceiver::GetDataProperty(isolate, stdlib, math_name);
   if (!IsJSReceiver(*math)) return isolate->factory()->undefined_value();
-  Handle<JSReceiver> math_receiver = Cast<JSReceiver>(math);
+  DirectHandle<JSReceiver> math_receiver = Cast<JSReceiver>(math);
   Handle<Object> value =
       JSReceiver::GetDataProperty(isolate, math_receiver, name);
   return value;
 }
 
-bool AreStdlibMembersValid(Isolate* isolate, Handle<JSReceiver> stdlib,
+bool AreStdlibMembersValid(Isolate* isolate, DirectHandle<JSReceiver> stdlib,
                            wasm::AsmJsParser::StdlibSet members,
                            bool* is_typed_array) {
   if (members.contains(wasm::AsmJsParser::StandardMember::kInfinity)) {
     members.Remove(wasm::AsmJsParser::StandardMember::kInfinity);
-    Handle<Name> name = isolate->factory()->Infinity_string();
+    DirectHandle<Name> name = isolate->factory()->Infinity_string();
     DirectHandle<Object> value =
         JSReceiver::GetDataProperty(isolate, stdlib, name);
     if (!IsNumber(*value) || !std::isinf(Object::NumberValue(*value)))
@@ -64,7 +66,7 @@ bool AreStdlibMembersValid(Isolate* isolate, Handle<JSReceiver> stdlib,
   }
   if (members.contains(wasm::AsmJsParser::StandardMember::kNaN)) {
     members.Remove(wasm::AsmJsParser::StandardMember::kNaN);
-    Handle<Name> name = isolate->factory()->NaN_string();
+    DirectHandle<Name> name = isolate->factory()->NaN_string();
     DirectHandle<Object> value =
         JSReceiver::GetDataProperty(isolate, stdlib, name);
     if (!IsNaN(*value)) return false;
@@ -72,9 +74,9 @@ bool AreStdlibMembersValid(Isolate* isolate, Handle<JSReceiver> stdlib,
 #define STDLIB_MATH_FUNC(fname, FName, ignore1, ignore2)                   \
   if (members.contains(wasm::AsmJsParser::StandardMember::kMath##FName)) { \
     members.Remove(wasm::AsmJsParser::StandardMember::kMath##FName);       \
-    Handle<Name> name(isolate->factory()->InternalizeString(               \
+    DirectHandle<Name> name(isolate->factory()->InternalizeString(         \
         base::StaticCharVector(#fname)));                                  \
-    Handle<Object> value = StdlibMathMember(isolate, stdlib, name);        \
+    DirectHandle<Object> value = StdlibMathMember(isolate, stdlib, name);  \
     if (!IsJSFunction(*value)) return false;                               \
     Tagged<SharedFunctionInfo> shared = Cast<JSFunction>(value)->shared(); \
     if (!shared->HasBuiltinId() ||                                         \
@@ -89,7 +91,7 @@ bool AreStdlibMembersValid(Isolate* isolate, Handle<JSReceiver> stdlib,
 #define STDLIB_MATH_CONST(cname, const_value)                              \
   if (members.contains(wasm::AsmJsParser::StandardMember::kMath##cname)) { \
     members.Remove(wasm::AsmJsParser::StandardMember::kMath##cname);       \
-    Handle<Name> name(isolate->factory()->InternalizeString(               \
+    DirectHandle<Name> name(isolate->factory()->InternalizeString(         \
         base::StaticCharVector(#cname)));                                  \
     DirectHandle<Object> value = StdlibMathMember(isolate, stdlib, name);  \
     if (!IsNumber(*value) || Object::NumberValue(*value) != const_value)   \
@@ -97,16 +99,17 @@ bool AreStdlibMembersValid(Isolate* isolate, Handle<JSReceiver> stdlib,
   }
   STDLIB_MATH_VALUE_LIST(STDLIB_MATH_CONST)
 #undef STDLIB_MATH_CONST
-#define STDLIB_ARRAY_TYPE(fname, FName)                                        \
-  if (members.contains(wasm::AsmJsParser::StandardMember::k##FName)) {         \
-    members.Remove(wasm::AsmJsParser::StandardMember::k##FName);               \
-    *is_typed_array = true;                                                    \
-    Handle<Name> name(isolate->factory()->InternalizeString(                   \
-        base::StaticCharVector(#FName)));                                      \
-    Handle<Object> value = JSReceiver::GetDataProperty(isolate, stdlib, name); \
-    if (!IsJSFunction(*value)) return false;                                   \
-    Handle<JSFunction> func = Cast<JSFunction>(value);                         \
-    if (!func.is_identical_to(isolate->fname())) return false;                 \
+#define STDLIB_ARRAY_TYPE(fname, FName)                                \
+  if (members.contains(wasm::AsmJsParser::StandardMember::k##FName)) { \
+    members.Remove(wasm::AsmJsParser::StandardMember::k##FName);       \
+    *is_typed_array = true;                                            \
+    DirectHandle<Name> name(isolate->factory()->InternalizeString(     \
+        base::StaticCharVector(#FName)));                              \
+    DirectHandle<Object> value =                                       \
+        JSReceiver::GetDataProperty(isolate, stdlib, name);            \
+    if (!IsJSFunction(*value)) return false;                           \
+    DirectHandle<JSFunction> func = Cast<JSFunction>(value);           \
+    if (!func.is_identical_to(isolate->fname())) return false;         \
   }
   STDLIB_ARRAY_TYPE(int8_array_fun, Int8Array)
   STDLIB_ARRAY_TYPE(uint8_array_fun, Uint8Array)
@@ -206,9 +209,9 @@ class AsmJsCompilationJob final : public UnoptimizedCompilationJob {
 
  protected:
   Status ExecuteJobImpl() final;
-  Status FinalizeJobImpl(Handle<SharedFunctionInfo> shared_info,
+  Status FinalizeJobImpl(DirectHandle<SharedFunctionInfo> shared_info,
                          Isolate* isolate) final;
-  Status FinalizeJobImpl(Handle<SharedFunctionInfo> shared_info,
+  Status FinalizeJobImpl(DirectHandle<SharedFunctionInfo> shared_info,
                          LocalIsolate* isolate) final {
     return CompilationJob::RETRY_ON_MAIN_THREAD;
   }
@@ -268,7 +271,7 @@ UnoptimizedCompilationJob::Status AsmJsCompilationJob::ExecuteJobImpl() {
 }
 
 UnoptimizedCompilationJob::Status AsmJsCompilationJob::FinalizeJobImpl(
-    Handle<SharedFunctionInfo> shared_info, Isolate* isolate) {
+    DirectHandle<SharedFunctionInfo> shared_info, Isolate* isolate) {
   // Step 2: Compile and decode the WebAssembly module.
   base::ElapsedTimer compile_timer;
   compile_timer.Start();
@@ -333,7 +336,7 @@ inline bool IsValidAsmjsMemorySize(size_t size) {
 
 MaybeHandle<Object> AsmJs::InstantiateAsmWasm(
     Isolate* isolate, DirectHandle<SharedFunctionInfo> shared,
-    DirectHandle<AsmWasmData> wasm_data, Handle<JSReceiver> stdlib,
+    DirectHandle<AsmWasmData> wasm_data, DirectHandle<JSReceiver> stdlib,
     Handle<JSReceiver> foreign, Handle<JSArrayBuffer> memory) {
   base::ElapsedTimer instantiate_timer;
   instantiate_timer.Start();
@@ -413,7 +416,7 @@ MaybeHandle<Object> AsmJs::InstantiateAsmWasm(
   }
 
   wasm::ErrorThrower thrower(isolate, "AsmJs::Instantiate");
-  MaybeHandle<WasmInstanceObject> maybe_instance =
+  MaybeDirectHandle<WasmInstanceObject> maybe_instance =
       wasm_engine->SyncInstantiate(isolate, &thrower, module, foreign, memory);
   if (maybe_instance.is_null()) {
     // Clear a possible stack overflow from function entry that would have
@@ -432,12 +435,12 @@ MaybeHandle<Object> AsmJs::InstantiateAsmWasm(
     return {};
   }
   DCHECK(!thrower.error());
-  Handle<WasmInstanceObject> instance = maybe_instance.ToHandleChecked();
+  DirectHandle<WasmInstanceObject> instance = maybe_instance.ToHandleChecked();
 
   ReportInstantiationSuccess(script, position,
                              instantiate_timer.Elapsed().InMillisecondsF());
 
-  Handle<Name> single_function_name(
+  DirectHandle<Name> single_function_name(
       isolate->factory()->InternalizeUtf8String(AsmJs::kSingleFunctionName));
   MaybeHandle<Object> single_function =
       Object::GetProperty(isolate, instance, single_function_name);

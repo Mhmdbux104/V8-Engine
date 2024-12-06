@@ -3979,7 +3979,7 @@ Handle<AccessorPair> AccessorPair::Copy(Isolate* isolate,
 }
 
 Handle<JSAny> AccessorPair::GetComponent(
-    Isolate* isolate, Handle<NativeContext> native_context,
+    Isolate* isolate, DirectHandle<NativeContext> native_context,
     DirectHandle<AccessorPair> accessor_pair, AccessorComponent component) {
   Handle<Object> accessor(accessor_pair->get(component), isolate);
   if (IsFunctionTemplateInfo(*accessor)) {
@@ -5746,7 +5746,7 @@ Handle<Derived> Dictionary<Derived, Shape>::ShallowCopy(
 // static
 Handle<SimpleNumberDictionary> SimpleNumberDictionary::Set(
     Isolate* isolate, Handle<SimpleNumberDictionary> dictionary, uint32_t key,
-    Handle<Object> value) {
+    DirectHandle<Object> value) {
   return AtPut(isolate, dictionary, key, value, PropertyDetails::Empty());
 }
 

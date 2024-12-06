@@ -320,7 +320,7 @@ class Builtins {
 
   static bool AllowDynamicFunction(Isolate* isolate,
                                    DirectHandle<JSFunction> target,
-                                   Handle<JSObject> target_global_proxy);
+                                   DirectHandle<JSObject> target_global_proxy);
 
   // Creates a copy of InterpreterEntryTrampolineForProfiling in the code space.
   static Handle<Code> CreateInterpreterEntryTrampolineForProfiling(

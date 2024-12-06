@@ -29,11 +29,11 @@ BUILTIN(DataViewConstructor) {
                                   "DataView")));
   }
   // [[Construct]]
-  Handle<JSFunction> target = args.target();
-  Handle<JSReceiver> new_target = Cast<JSReceiver>(args.new_target());
-  Handle<Object> buffer = args.atOrUndefined(isolate, 1);
-  Handle<Object> byte_offset = args.atOrUndefined(isolate, 2);
-  Handle<Object> byte_length = args.atOrUndefined(isolate, 3);
+  DirectHandle<JSFunction> target = args.target();
+  DirectHandle<JSReceiver> new_target = Cast<JSReceiver>(args.new_target());
+  DirectHandle<Object> buffer = args.atOrUndefined(isolate, 1);
+  DirectHandle<Object> byte_offset = args.atOrUndefined(isolate, 2);
+  DirectHandle<Object> byte_length = args.atOrUndefined(isolate, 3);
 
   // 2. Perform ? RequireInternalSlot(buffer, [[ArrayBufferData]]).
   if (!IsJSArrayBuffer(*buffer)) {
@@ -101,11 +101,11 @@ BUILTIN(DataViewConstructor) {
   // 12. Let O be ? OrdinaryCreateFromConstructor(NewTarget,
   //     "%DataViewPrototype%", «[[DataView]], [[ViewedArrayBuffer]],
   //     [[ByteLength]], [[ByteOffset]]»).
-  Handle<JSObject> result;
+  DirectHandle<JSObject> result;
 
   if (is_backed_by_rab || length_tracking) {
     // Create a JSRabGsabDataView.
-    Handle<Map> initial_map;
+    DirectHandle<Map> initial_map;
     ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
         isolate, initial_map,
         JSFunction::GetDerivedRabGsabDataViewMap(isolate, new_target));

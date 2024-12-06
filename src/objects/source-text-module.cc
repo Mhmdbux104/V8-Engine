@@ -560,8 +560,8 @@ bool SourceTextModule::FinishInstantiate(
     Zone* zone) {
   // Instantiate SharedFunctionInfo and mark module as instantiating for
   // the recursion.
-  Handle<SharedFunctionInfo> shared(Cast<SharedFunctionInfo>(module->code()),
-                                    isolate);
+  DirectHandle<SharedFunctionInfo> shared(
+      Cast<SharedFunctionInfo>(module->code()), isolate);
   DirectHandle<JSFunction> function =
       Factory::JSFunctionBuilder{isolate, shared, isolate->native_context()}
           .Build();
