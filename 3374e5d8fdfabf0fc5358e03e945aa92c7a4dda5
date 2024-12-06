@@ -69,6 +69,24 @@
       "parentUuid": "b9c21567_15be405c",
       "revId": "3374e5d8fdfabf0fc5358e03e945aa92c7a4dda5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04135707_e30b4d7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-12-06T20:50:51Z",
+      "side": 1,
+      "message": "I got this document.\nhttps://learn.microsoft.com/en-us/windows/win32/api/processthreadsapi/nf-processthreadsapi-setprocessdynamicehcontinuationtargets\n\nSo, the OS manages a list of valid continuation targets for a process, and compiled binaries have the list in the binary image. That\u0027s why we could set \u0026RecoveryHandler. And dynamic code should be registered via `SetProcessDynamicEHContinuationTargets`, but this api can\u0027t be called for the process itself unless `CetDynamicApisOutOfProcOnly` is disabled.",
+      "parentUuid": "224581a3_d242a3b7",
+      "revId": "3374e5d8fdfabf0fc5358e03e945aa92c7a4dda5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
