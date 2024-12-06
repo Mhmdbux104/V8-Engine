@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b64fe1_98f48168",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-12-06T14:27:35Z",
+      "side": 1,
+      "message": "Please add explanation/motivation.",
+      "revId": "fbed159bdcf29691188af9abccf7ef4d297305e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "51f8957e_71184275",
@@ -18,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e3a6211_7d834e14",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-12-06T14:27:35Z",
+      "side": 1,
+      "message": "LGTM with comment",
+      "revId": "fbed159bdcf29691188af9abccf7ef4d297305e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "546b1d6b_48e2a844",
@@ -31,6 +65,30 @@
       "writtenOn": "2024-12-05T22:05:04Z",
       "side": 1,
       "message": "I added this check to align with the existing check in line 774 above.\nIn a separate CL I\u0027ll check what the bots think about releasing slot set during sweeping.",
+      "range": {
+        "startLine": 1017,
+        "startChar": 35,
+        "endLine": 1017,
+        "endChar": 55
+      },
+      "revId": "fbed159bdcf29691188af9abccf7ef4d297305e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed55685_3e04c515",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1017,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2024-12-06T14:27:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "546b1d6b_48e2a844",
       "range": {
         "startLine": 1017,
         "startChar": 35,
