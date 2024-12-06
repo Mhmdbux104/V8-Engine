@@ -106,6 +106,24 @@
       "parentUuid": "dfb0b36e_6d1703b1",
       "revId": "a2fc7b5ab8905c869cf96c23baeae56f69780474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a16cc14e_10a3b541",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-12-06T16:13:53Z",
+      "side": 1,
+      "message": "Forgot to mention, 64 bit value is being saved under JSFunctionBuilder::BuildRaw somewhere.",
+      "parentUuid": "423011f0_c758d408",
+      "revId": "a2fc7b5ab8905c869cf96c23baeae56f69780474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
