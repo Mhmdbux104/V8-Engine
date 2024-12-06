@@ -70,6 +70,24 @@
       "parentUuid": "5e336672_e250464f",
       "revId": "a2fc7b5ab8905c869cf96c23baeae56f69780474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfb0b36e_6d1703b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-06T14:33:32Z",
+      "side": 1,
+      "message": "On ia32 I had a similar issue which was caused by the feedback vector not being pushed onto the stack in the interpreter entry builtin (since it was stored into a temporary register).\n\nAlthough nothing jumps out to me on a cursory look at the s390 interpreter entry trampoline.",
+      "parentUuid": "cde5d7fb_6d419a12",
+      "revId": "a2fc7b5ab8905c869cf96c23baeae56f69780474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
