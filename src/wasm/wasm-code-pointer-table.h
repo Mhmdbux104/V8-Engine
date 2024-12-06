@@ -26,7 +26,8 @@ struct WasmCodePointerTableEntry {
   static constexpr bool IsWriteProtected = true;
 
   // Set the entry to point to a given entrypoint.
-  inline void MakeCodePointerEntry(Address entrypoint);
+  inline void MakeCodePointerEntry(Address entrypoint, uint64_t signature_hash);
+  inline void UpdateCodePointerEntry(Address entrypoint);
 
   // Make this entry a freelist entry, containing the index of the next entry
   // on the freelist.
@@ -42,6 +43,7 @@ struct WasmCodePointerTableEntry {
   friend class WasmCodePointerTable;
 
   std::atomic<Address> entrypoint_;
+  uint64_t signature_hash_;
 };
 
 // A table for storing valid Wasm code entrypoints. This table allows enforcing
@@ -83,13 +85,17 @@ class V8_EXPORT_PRIVATE WasmCodePointerTable
   // The Unlocked version can be used in loops, but you need to hold a
   // `WriteScope` while calling it.
   inline void SetEntrypoint(uint32_t index, Address value);
+  inline void SetEntrypointAndSignature(uint32_t index, Address value,
+                                        int64_t signature_hash);
   inline void SetEntrypointWithWriteScope(uint32_t index, Address value,
+                                          int64_t signature_hash,
                                           WriteScope& write_scope);
   inline void SetEntrypointWithRwxWriteScope(uint32_t index, Address value,
                                              RwxMemoryWriteScope& write_scope);
 
   // Allocates a new entry in the table and optionally initialize it.
-  inline uint32_t AllocateAndInitializeEntry(Address entrypoint);
+  inline uint32_t AllocateAndInitializeEntry(Address entrypoint,
+                                             uint64_t signature_hash);
   inline uint32_t AllocateUninitializedEntry();
 
   // Free an entry, which will add it to the free list.

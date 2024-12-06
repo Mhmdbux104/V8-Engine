@@ -1921,13 +1921,14 @@ WasmDispatchTableData::~WasmDispatchTableData() {
 }
 
 uint32_t WasmDispatchTableData::Add(int index, Address call_target,
-                                    wasm::WasmCode* compiled_wrapper) {
+                                    wasm::WasmCode* compiled_wrapper,
+                                    uint64_t signature_hash) {
   uint32_t code_pointer;
   auto it = wrappers_.find(index);
   if (it == wrappers_.end()) {
     code_pointer =
         wasm::GetProcessWideWasmCodePointerTable()->AllocateAndInitializeEntry(
-            call_target);
+            call_target, signature_hash);
     auto [wrapper_cache, was_inserted] =
         wrappers_.emplace(index, WrapperEntry{code_pointer, compiled_wrapper});
     USE(was_inserted);
@@ -2037,8 +2038,11 @@ void WasmDispatchTable::SetForWrapper(int index, Tagged<Object> implicit_arg,
       uint32_t old_target = ReadField<uint32_t>(offset + kTargetBias);
       offheap_data()->Remove(index, old_target);
     }
-    uint32_t code_pointer =
-        offheap_data()->Add(index, call_target, compiled_wrapper);
+    uint64_t signature_hash = wasm::SignatureHasher::Hash(
+        wasm::GetWasmEngine()->type_canonicalizer()->LookupFunctionSignature(
+            sig_id));
+    uint32_t code_pointer = offheap_data()->Add(
+        index, call_target, compiled_wrapper, signature_hash);
     WriteField<uint32_t>(offset + kTargetBias, code_pointer);
   } else {
 #if V8_ENABLE_DRUMBRAKE
@@ -2070,8 +2074,8 @@ void WasmDispatchTable::InstallCompiledWrapper(int index,
   SBXCHECK_BOUNDS(index, length());
   if (v8_flags.wasm_jitless) return;  // Nothing to do.
 
-  uint32_t call_target =
-      offheap_data()->Add(index, wrapper->instruction_start(), wrapper);
+  uint32_t call_target = offheap_data()->Add(
+      index, wrapper->instruction_start(), wrapper, wrapper->signature_hash());
   USE(call_target);
   // When installing a compiled wrapper, we already had the generic wrapper in
   // place, which shares the same code pointer table entry.
@@ -2724,8 +2728,10 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
   if (!wasm::IsJSCompatibleSignature(canonical_sig)) {
     Address builtin_entry =
         Builtins::EntryOf(Builtin::kWasmToJsWrapperInvalidSig, isolate);
+    uint64_t signature_hash = wasm::SignatureHasher::Hash(sig);
     uint32_t wrapper_code_pointer =
-        function_data->offheap_data()->set_generic_wrapper(builtin_entry);
+        function_data->offheap_data()->set_generic_wrapper(builtin_entry,
+                                                           signature_hash);
     internal_function->set_call_target(wrapper_code_pointer);
 #if V8_ENABLE_DRUMBRAKE
   } else if (v8_flags.wasm_jitless) {
@@ -2759,8 +2765,9 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
     } else if (UseGenericWasmToJSWrapper(kind, canonical_sig, suspend)) {
       Address code_entry =
           Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate);
-      code_pointer =
-          function_data->offheap_data()->set_generic_wrapper(code_entry);
+      uint64_t signature_hash = wasm::SignatureHasher::Hash(sig);
+      code_pointer = function_data->offheap_data()->set_generic_wrapper(
+          code_entry, signature_hash);
     } else {
       // Initialize the import wrapper cache if that hasn't happened yet.
       cache->LazyInitialize(isolate);
@@ -2799,7 +2806,7 @@ uint32_t WasmJSFunctionData::OffheapData::set_compiled_wrapper(
   if (wrapper_code_pointer_ == wasm::kInvalidWasmCodePointer) {
     wrapper_code_pointer_ =
         wasm::GetProcessWideWasmCodePointerTable()->AllocateAndInitializeEntry(
-            wrapper->instruction_start());
+            wrapper->instruction_start(), wrapper->signature_hash());
   } else {
     wasm::GetProcessWideWasmCodePointerTable()->SetEntrypoint(
         wrapper_code_pointer_, wrapper->instruction_start());
@@ -2808,11 +2815,11 @@ uint32_t WasmJSFunctionData::OffheapData::set_compiled_wrapper(
 }
 
 uint32_t WasmJSFunctionData::OffheapData::set_generic_wrapper(
-    Address code_entry) {
+    Address code_entry, uint64_t signature_hash) {
   DCHECK_EQ(wrapper_code_pointer_, wasm::kInvalidWasmCodePointer);
   wrapper_code_pointer_ =
       wasm::GetProcessWideWasmCodePointerTable()->AllocateAndInitializeEntry(
-          code_entry);
+          code_entry, signature_hash);
   return wrapper_code_pointer_;
 }
 

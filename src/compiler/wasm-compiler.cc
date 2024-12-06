@@ -8665,7 +8665,7 @@ wasm::WasmCompilationResult CompileWasmMathIntrinsic(
   // hence use {WASM_TO_JS_FUNCTION} here.
   // TODO(wasm): Rename this to {WASM_IMPORT_CALL}?
   return Pipeline::GenerateCodeForWasmNativeStub(
-      call_descriptor, mcgraph, CodeKind::WASM_TO_JS_FUNCTION, debug_name,
+      sig, call_descriptor, mcgraph, CodeKind::WASM_TO_JS_FUNCTION, debug_name,
       WasmStubAssemblerOptions(), source_positions);
 }
 
@@ -8737,7 +8737,7 @@ wasm::WasmCompilationResult CompileWasmImportCallWrapper(
       incoming = GetI32WasmCallDescriptor(&zone, incoming);
     }
     return Pipeline::GenerateCodeForWasmNativeStub(
-        incoming, mcgraph, CodeKind::WASM_TO_JS_FUNCTION, func_name,
+        sig, incoming, mcgraph, CodeKind::WASM_TO_JS_FUNCTION, func_name,
         WasmStubAssemblerOptions(), source_position_table);
   };
 
@@ -8787,8 +8787,8 @@ wasm::WasmCompilationResult CompileWasmCapiCallWrapper(
     }
 
     return Pipeline::GenerateCodeForWasmNativeStub(
-        call_descriptor, mcgraph, CodeKind::WASM_TO_CAPI_FUNCTION, debug_name,
-        WasmStubAssemblerOptions(), source_positions);
+        sig, call_descriptor, mcgraph, CodeKind::WASM_TO_CAPI_FUNCTION,
+        debug_name, WasmStubAssemblerOptions(), source_positions);
   };
   return v8_flags.turboshaft_wasm_wrappers ? compile_with_turboshaft()
                                            : compile_with_turbofan();
@@ -8827,7 +8827,7 @@ wasm::WasmCompilationResult CompileWasmJSFastCallWrapper(
 
   const char* debug_name = "WasmJSFastApiCall";
   wasm::WasmCompilationResult result = Pipeline::GenerateCodeForWasmNativeStub(
-      call_descriptor, mcgraph, CodeKind::WASM_TO_JS_FUNCTION, debug_name,
+      sig, call_descriptor, mcgraph, CodeKind::WASM_TO_JS_FUNCTION, debug_name,
       WasmStubAssemblerOptions(), source_positions);
   return result;
 }
