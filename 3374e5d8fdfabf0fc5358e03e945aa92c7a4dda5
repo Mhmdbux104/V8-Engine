@@ -33,6 +33,24 @@
       "message": "Can you rephrase the problem and solution for me?\nSo setting the `exception-\u003eContextRecord-\u003eRip` to the generated code triggers the FAST_FAIL_SET_CONTEXT_DENIED, but setting it to the RecoveryHandler address doesn\u0027t? I don\u0027t understand what\u0027s the difference.",
       "revId": "3374e5d8fdfabf0fc5358e03e945aa92c7a4dda5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9c21567_15be405c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-12-06T14:57:43Z",
+      "side": 1,
+      "message": "It seems like the difference is that RecoveryHandler is available at compile time, but the generate code is not. Since I see this error only in this test, I didn\u0027t go too deep to figure it out (I couldn\u0027t find a document about it), but I guess the exception handler in Windows validates the rip and allows jumps to only safe locations. I can reach out to Windows CET folks for more details if needed.",
+      "parentUuid": "00c3b4ea_f576a424",
+      "revId": "3374e5d8fdfabf0fc5358e03e945aa92c7a4dda5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
