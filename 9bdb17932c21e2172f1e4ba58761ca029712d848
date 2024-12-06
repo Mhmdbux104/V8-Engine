@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30247f63_5a9e3223",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-06T12:08:42Z",
+      "side": 1,
+      "message": "Aaand the next one, which we should probably only land next week to see if the read-only flag causes any issues down the line (for embedders or node or whatever...).",
+      "revId": "9bdb17932c21e2172f1e4ba58761ca029712d848",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
