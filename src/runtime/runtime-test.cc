@@ -229,7 +229,7 @@ RUNTIME_FUNCTION(Runtime_DeoptimizeFunction) {
   }
 
   if (function->HasAttachedOptimizedCode(isolate)) {
-    Deoptimizer::DeoptimizeFunction(*function);
+    Deoptimizer::DeoptimizeFunction(*function, LazyDeoptimizeReason::kTesting);
   }
 
   return ReadOnlyRoots(isolate).undefined_value();
@@ -246,7 +246,7 @@ RUNTIME_FUNCTION(Runtime_DeoptimizeNow) {
   if (function.is_null()) return CrashUnlessFuzzing(isolate);
 
   if (function->HasAttachedOptimizedCode(isolate)) {
-    Deoptimizer::DeoptimizeFunction(*function);
+    Deoptimizer::DeoptimizeFunction(*function, LazyDeoptimizeReason::kTesting);
   }
 
   return ReadOnlyRoots(isolate).undefined_value();
