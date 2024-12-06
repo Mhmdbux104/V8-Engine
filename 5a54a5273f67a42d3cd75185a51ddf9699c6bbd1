@@ -69,6 +69,80 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "97bd5851_4e1a575a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-06T12:10:52Z",
+      "side": 1,
+      "message": "Second round of comments",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1db53c74_fbe87c1b",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4121,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-06T12:10:52Z",
+      "side": 1,
+      "message": "We should better be initializing the upper part with some NaN pattern (for example, `kHoleNanUpper32`) in order to avoid accidental successful comparisons of int32 HeapNumbers with double HeapNumbers. This is also good for keeping heap in predictable state after serialization/deserialization.\n\nPlease add a `DCHECK(!V8_TARGET_BIG_ENDIAN);` and a respective TODO so that we don\u0027t forget to address this properly.",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79ad77c3_c251a72f",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6618,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-06T12:10:52Z",
+      "side": 1,
+      "message": "Why is this check necessary and why does it look this way? Is it about handling `-0.0`? Please add a comment.",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e8550a6_ca584288",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-06T12:10:52Z",
+      "side": 1,
+      "message": "`DCHECK(!V8_TARGET_BIG_ENDIAN);`",
+      "range": {
+        "startLine": 58,
+        "startChar": 24,
+        "endLine": 58,
+        "endChar": 52
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "002c5b3a_89fbd482",
@@ -94,6 +168,52 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1fa66a07_1604bfd3",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-06T12:10:52Z",
+      "side": 1,
+      "message": "Here and around: shouldn\u0027t we [d]check the result of dependency installation?",
+      "range": {
+        "startLine": 310,
+        "startChar": 32,
+        "endLine": 310,
+        "endChar": 65
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e848d6b_9e3d8775",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-06T12:10:52Z",
+      "side": 1,
+      "message": "FYI: in my in-progress CL I introduced a \"fake\" compilation dependency that would install a HeapNumber box allocated during compilation to the context at the dependency commit phase. So, it should be possible to avoid this load too.",
+      "range": {
+        "startLine": 320,
+        "startChar": 36,
+        "endLine": 320,
+        "endChar": 45
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "40fca464_e30efba7",
         "filename": "src/compiler/js-context-specialization.cc",
         "patchSetId": 6
@@ -110,6 +230,69 @@
         "startChar": 0,
         "endLine": 496,
         "endChar": 62
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e17f0eb_7bd6553e",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-06T12:10:52Z",
+      "side": 1,
+      "message": "Ditto: missing initialization of the upper part.",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0a6bdcc_b843ec25",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3551,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-06T12:10:52Z",
+      "side": 1,
+      "message": "Here and in other places: we might want to disable the overhead for int32 boxes when we have 32-bit Smis or when `v8_flags.script_context_mutable_heap_int32` is off.",
+      "range": {
+        "startLine": 3551,
+        "startChar": 29,
+        "endLine": 3551,
+        "endChar": 48
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "743ba0f5_e589d8b7",
+        "filename": "src/maglev/x64/maglev-assembler-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-06T12:10:52Z",
+      "side": 1,
+      "message": "Note, that TF claims to generate a more effective code in case SSE4/AVX instructions are available.",
+      "range": {
+        "startLine": 389,
+        "startChar": 22,
+        "endLine": 389,
+        "endChar": 46
       },
       "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
