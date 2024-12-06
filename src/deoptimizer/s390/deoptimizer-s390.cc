@@ -24,7 +24,11 @@ const int Deoptimizer::kLazyDeoptExitSize = 6 + 2;
 const int Deoptimizer::kAdaptShadowStackOffsetToSubtract = 0;
 
 // static
-void Deoptimizer::PatchJumpToTrampoline(Address pc, Address new_pc) {
+void Deoptimizer::PatchToJump(Address pc, Address new_pc) { UNREACHABLE(); }
+
+// static
+bool Deoptimizer::IsPatchedForDeopt(Isolate* isolate, Tagged<GcSafeCode> code,
+                                    Address pc) {
   UNREACHABLE();
 }
 

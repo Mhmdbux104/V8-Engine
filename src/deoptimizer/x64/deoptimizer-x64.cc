@@ -9,6 +9,7 @@
 #include "src/common/code-memory-access-inl.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/execution/isolate-data.h"
+#include "src/objects/code-inl.h"
 
 namespace v8 {
 namespace internal {
@@ -38,7 +39,7 @@ const int Deoptimizer::kAdaptShadowStackOffsetToSubtract = 0;
 #endif
 
 // static
-void Deoptimizer::PatchJumpToTrampoline(Address pc, Address new_pc) {
+void Deoptimizer::PatchToJump(Address pc, Address new_pc) {
   if (!Assembler::IsNop(pc)) {
     // The place holder could be already patched.
     DCHECK(Assembler::IsJmpRel(pc));
@@ -46,6 +47,9 @@ void Deoptimizer::PatchJumpToTrampoline(Address pc, Address new_pc) {
   }
 
   RwxMemoryWriteScope rwx_write_scope("Patch jump to deopt trampoline");
+  intptr_t displacement =
+      new_pc - (pc + MacroAssembler::kIntraSegmentJmpInstrSize);
+  CHECK(is_int32(displacement));
   // We'll overwrite only one instruction of 5-bytes. Give enough
   // space not to try to grow the buffer.
   constexpr int kSize = 32;
@@ -55,6 +59,36 @@ void Deoptimizer::PatchJumpToTrampoline(Address pc, Address new_pc) {
   int offset = static_cast<int>(new_pc - pc);
   masm.jmp_rel(offset);
   FlushInstructionCache(pc, kSize);
+}
+
+// static
+bool Deoptimizer::IsPatchedForDeopt(Isolate* isolate, Tagged<GcSafeCode> code,
+                                    Address pc) {
+  // This function is currently only used for baseline code.
+  // `DiscardBaselineCodeVisitor` can discard baseline code on stack, and
+  // instrument jump to BaselineOutOfLinePrologueDeopt or
+  // InterpreterEnterAtNextBytecode after returning to the baseline code.
+  CHECK(code->kind() == CodeKind::BASELINE);
+
+  if (!Assembler::IsJmpRel(pc)) return false;
+
+  // The offset is encoded relative to the next instruction.
+  constexpr int32_t kShortJmpDisplacement = 1 + sizeof(int8_t);
+  constexpr int32_t kNearJmpDisplacement = 1 + sizeof(int32_t);
+  uint8_t op = *reinterpret_cast<uint8_t*>(pc);
+  Address target = pc;
+  if (op == 0xEB) {
+    // 0xEB #8-bit disp.
+    target += kShortJmpDisplacement + *reinterpret_cast<int8_t*>(pc + 1);
+  } else {
+    // 0xE9 #32-bit disp.
+    DCHECK_EQ(op, 0xE9);
+    target += kNearJmpDisplacement + *reinterpret_cast<int32_t*>(pc + 1);
+  }
+  return target == BUILTIN_CODE(isolate, BaselineOutOfLinePrologueDeopt)
+                       ->instruction_start() ||
+         target == BUILTIN_CODE(isolate, InterpreterEnterAtNextBytecode)
+                       ->instruction_start();
 }
 
 Float32 RegisterValues::GetFloatRegister(unsigned n) const {
