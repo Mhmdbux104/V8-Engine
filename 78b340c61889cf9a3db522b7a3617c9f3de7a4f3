@@ -39,6 +39,30 @@
       },
       "revId": "78b340c61889cf9a3db522b7a3617c9f3de7a4f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "389a8e52_38e9e522",
+        "filename": "src/numbers/ieee754.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-06T12:29:56Z",
+      "side": 1,
+      "message": "Indeed, done.",
+      "parentUuid": "d0cfa1d6_af5a483e",
+      "range": {
+        "startLine": 40,
+        "startChar": 10,
+        "endLine": 40,
+        "endChar": 32
+      },
+      "revId": "78b340c61889cf9a3db522b7a3617c9f3de7a4f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
