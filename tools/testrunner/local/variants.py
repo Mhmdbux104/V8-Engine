@@ -42,7 +42,6 @@ ALL_VARIANT_FLAGS = {
     "turboshaft": [[
         "--turboshaft",
         "--turboshaft-future",
-        "--turboshaft-wasm",
         "--no-wasm-generic-wrapper",
         "--no-liftoff",
     ]],
