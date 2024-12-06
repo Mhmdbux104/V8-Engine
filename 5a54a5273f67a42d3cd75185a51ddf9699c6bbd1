@@ -105,6 +105,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "27caed5e_7e9f2bd6",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6616,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-06T12:30:45Z",
+      "side": 1,
+      "message": "What would be the result of comparison of `0.0` with `-0.0`?",
+      "range": {
+        "startLine": 6616,
+        "startChar": 12,
+        "endLine": 6616,
+        "endChar": 40
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "79ad77c3_c251a72f",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 6
@@ -116,6 +139,24 @@
       "writtenOn": "2024-12-06T12:10:52Z",
       "side": 1,
       "message": "Why is this check necessary and why does it look this way? Is it about handling `-0.0`? Please add a comment.",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba329e6a_58b5151a",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6618,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-06T12:30:45Z",
+      "side": 1,
+      "message": "BTW, `RoundFloat64ToInt32` node can produce a second result indicating that the conversion succeeded and it uses a little bit different approach that we have here. Which one is better?",
+      "parentUuid": "79ad77c3_c251a72f",
       "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -580,6 +621,23 @@
       "writtenOn": "2024-12-05T18:47:17Z",
       "side": 1,
       "message": "Idea for follow-up CL: it would be nicer to use `generates` construct to ensure that these values are defined in one place. See:\n```\nconst kNoHashSentinel:\n    constexpr int32 generates \u0027PropertyArray::kNoHashSentinel\u0027;\n```",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7be1a80_73c01001",
+        "filename": "test/mjsunit/mutable-int32-slot.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-06T12:30:45Z",
+      "side": 1,
+      "message": "Please add tests for `-0.0`. I guess we must switch the box to double mode in that case.",
       "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
