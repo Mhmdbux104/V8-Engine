@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69331599_a65138e9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-06T18:04:57Z",
+      "side": 1,
+      "message": "PTAL 😊",
+      "revId": "3e576ee5722e28200eff4e47d6d2f761b044948a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a868c3d_3e4f18cb",
+        "filename": "test/fuzzer/wasm/deopt.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-06T18:04:57Z",
+      "side": 1,
+      "message": "Obviously it would be nice if we could just print each flag that is different from the default configuration but this information isn\u0027t really available, so this is just a hand-crafted list.",
+      "revId": "3e576ee5722e28200eff4e47d6d2f761b044948a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a4b8d0a_7bf886e4",
+        "filename": "tools/wasm/mjsunit-module-disassembler-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-06T18:04:57Z",
+      "side": 1,
+      "message": "I guess, this wasn\u0027t intentionally out of sync with the success case?",
+      "revId": "3e576ee5722e28200eff4e47d6d2f761b044948a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
