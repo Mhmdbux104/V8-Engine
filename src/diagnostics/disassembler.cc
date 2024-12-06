@@ -263,7 +263,7 @@ static void PrintRelocInfo(std::ostringstream& out, Isolate* isolate,
   } else if (rmode == RelocInfo::JS_DISPATCH_HANDLE) {
 #ifdef V8_ENABLE_LEAPTIERING
     out << "    ;; js dispatch handle:";
-    Tagged<Code> code = GetProcessWideJSDispatchTable()->GetCode(
+    Tagged<Code> code = IsolateGroup::current()->js_dispatch_table()->GetCode(
         relocinfo->js_dispatch_handle());
     CodeKind kind = code->kind();
     if (code->is_builtin()) {
