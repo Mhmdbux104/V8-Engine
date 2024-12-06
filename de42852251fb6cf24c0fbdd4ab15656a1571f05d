@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1fb038c_d1f6933f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-12-06T08:34:15Z",
+      "side": 1,
+      "message": "PTAL. As usual for CLs with a lot of H-\u003eDH migrations:\n\nPatchset #1 is a selective s/Handle/DirectHandle/ etc.\nThe remaining patchsets contain non-trivial changes that are required, rebases and other minor fixes.",
+      "revId": "de42852251fb6cf24c0fbdd4ab15656a1571f05d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
