@@ -341,6 +341,7 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
                                 V<HeapObject> implicit_first_arg,
                                 const base::Vector<OpIndex> args,
                                 base::Vector<OpIndex> returns) {
+    // TODO(sroettger): need to fix tests
     const TSCallDescriptor* descriptor = TSCallDescriptor::Create(
         compiler::GetWasmCallDescriptor(
             __ graph_zone(), sig,
@@ -432,11 +433,7 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
         __ Load(js_closure, LoadOp::Kind::TaggedBase(),
                 MemoryRepresentation::TaggedPointer(),
                 JSFunction::kSharedFunctionInfoOffset);
-#ifdef V8_ENABLE_SANDBOX
     uint64_t signature_hash = SignatureHasher::Hash(sig_);
-#else
-    uint64_t signature_hash = 0;
-#endif
     V<WasmFunctionData> function_data =
         V<WasmFunctionData>::Cast(__ LoadTrustedPointerField(
             shared, LoadOp::Kind::TaggedBase(),

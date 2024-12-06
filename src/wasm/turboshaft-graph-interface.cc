@@ -2972,11 +2972,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
     // which might be non-existent (OpIndex::Invalid()) in unreachable code.
     if (__ generating_unreachable_operations()) return;
 
-#if V8_ENABLE_SANDBOX
     uint64_t signature_hash = SignatureHasher::Hash(sig);
-#else
-    uint64_t signature_hash = 0;
-#endif  // V8_ENABLE_SANDBOX
 
     if (should_inline(decoder, feedback_slot_,
                       std::numeric_limits<int>::max())) {
@@ -3109,11 +3105,7 @@ class TurboshaftGraphBuildingInterface : public WasmGraphBuilderBase {
                      const FunctionSig* sig, const Value args[]) {
     feedback_slot_++;
 
-#if V8_ENABLE_SANDBOX
     uint64_t signature_hash = SignatureHasher::Hash(sig);
-#else
-    uint64_t signature_hash = 0;
-#endif  // V8_ENABLE_SANDBOX
 
     if (should_inline(decoder, feedback_slot_,
                       std::numeric_limits<int>::max())) {
