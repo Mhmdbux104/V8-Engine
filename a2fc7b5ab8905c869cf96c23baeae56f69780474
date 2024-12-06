@@ -160,6 +160,24 @@
       "parentUuid": "b0b588f6_50170e12",
       "revId": "a2fc7b5ab8905c869cf96c23baeae56f69780474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78031a97_d3779269",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-06T17:38:46Z",
+      "side": 1,
+      "message": "Since this is a hand-coded constant anyway I think it would be fine to just conditionally add 2 (?) to it -- hoping this resolves all the issues... We should make sure to add some verification in JSDispatchTable::CheckFieldOffsets though.",
+      "parentUuid": "74103cb3_dbc8e33a",
+      "revId": "a2fc7b5ab8905c869cf96c23baeae56f69780474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
