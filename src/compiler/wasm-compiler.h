@@ -67,10 +67,6 @@ enum CallOrigin { kCalledFromWasm, kCalledFromJS };
 
 namespace compiler {
 
-wasm::WasmCompilationResult ExecuteTurbofanWasmCompilation(
-    wasm::CompilationEnv*, WasmCompilationData& compilation_data, Counters*,
-    wasm::WasmDetectedFeatures* detected);
-
 // Compiles an import call wrapper, which allows Wasm to call imports.
 V8_EXPORT_PRIVATE wasm::WasmCompilationResult CompileWasmImportCallWrapper(
     wasm::ImportCallKind, const wasm::CanonicalSig*, bool source_positions,
