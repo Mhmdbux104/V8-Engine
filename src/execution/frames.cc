@@ -987,6 +987,10 @@ StackFrame::Type StackFrameIterator::ComputeStackFrameType(
       return ComputeBuiltinFrameType(lookup_result.value());
     }
     case CodeKind::BASELINE:
+      if (Deoptimizer::IsPatchedForDeopt(isolate(), lookup_result.value(),
+                                         pc)) {
+        return StackFrame::INTERPRETED;
+      }
       return StackFrame::BASELINE;
     case CodeKind::MAGLEV:
       if (StackFrame::IsTypeMarker(marker)) {

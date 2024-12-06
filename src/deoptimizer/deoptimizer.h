@@ -175,7 +175,11 @@ class Deoptimizer : public Malloced {
 
   // Patch the generated code to jump to a safepoint entry. This is used only
   // when Shadow Stack is enabled.
-  static void PatchJumpToTrampoline(Address pc, Address new_pc);
+  static void PatchToJump(Address pc, Address new_pc);
+
+  // Check if the given address is patched for deoptimization.
+  static bool IsPatchedForDeopt(Isolate* isolate, Tagged<GcSafeCode> code,
+                                Address pc);
 
  private:
   void QueueValueForMaterialization(Address output_address, Tagged<Object> obj,
