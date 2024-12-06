@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff6dcb5c_b276cbb7",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2849,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-06T09:34:47Z",
+      "side": 1,
+      "message": "Resolving.",
+      "parentUuid": "437a7dea_697a2d79",
+      "revId": "e5c2213472f47d1257f6110e70e7fc1927e89f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fbbdd0ee_5761f5e1",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-12-05T15:49:08Z",
       "side": 1,
       "message": "I\u0027ll extract the crashing part into a separate regression test that explicitly sets the `deopt_every_n_times`, so that we also get the bug covered outside of numfuzz.",
+      "revId": "e5c2213472f47d1257f6110e70e7fc1927e89f04",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fecb2d9_03d5ed5a",
+        "filename": "test/mjsunit/wasm/wrapper-inlining-lazy-deopt.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-06T09:34:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fbbdd0ee_5761f5e1",
       "revId": "e5c2213472f47d1257f6110e70e7fc1927e89f04",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
