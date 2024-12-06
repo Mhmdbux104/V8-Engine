@@ -5997,7 +5997,7 @@ void Isolate::IncreaseConcurrentOptimizationPriority(
   optimizing_compile_dispatcher()->Prioritize(function);
 }
 
-void Isolate::AbortConcurrentOptimization(BlockingBehavior behavior) {
+void Isolate::AbortConcurrentOptimization(FlushBehavior behavior) {
   if (concurrent_recompilation_enabled()) {
     DisallowGarbageCollection no_recursive_gc;
     optimizing_compile_dispatcher()->Flush(behavior);

@@ -2476,7 +2476,18 @@ inline std::ostream& operator<<(std::ostream& os,
   }
 }
 
-enum class BlockingBehavior { kBlock, kDontBlock };
+enum class FlushBehavior { kDiscardJobs, kFinalizeJobs, kClearQueueOnly };
+
+inline std::ostream& operator<<(std::ostream& os, FlushBehavior behavior) {
+  switch (behavior) {
+    case FlushBehavior::kDiscardJobs:
+      return os << "FlushBehavior::kDiscardJobs";
+    case FlushBehavior::kFinalizeJobs:
+      return os << "FlushBehavior::kFinalizeJobs";
+    case FlushBehavior::kClearQueueOnly:
+      return os << "FlushBehavior::kClearQueueOnly";
+  }
+}
 
 enum class ConcurrencyMode : uint8_t { kSynchronous, kConcurrent };
 

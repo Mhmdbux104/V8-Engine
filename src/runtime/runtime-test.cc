@@ -223,7 +223,7 @@ RUNTIME_FUNCTION(Runtime_DeoptimizeFunction) {
     if (function->tiering_in_progress()) {
       // Abort optimization so that calling DeoptimizeFunction on a function
       // currently being optimized ends up with a non-optimized function.
-      isolate->AbortConcurrentOptimization(BlockingBehavior::kBlock);
+      isolate->AbortConcurrentOptimization(FlushBehavior::kFinalizeJobs);
     }
     function->ResetTieringRequests(isolate);
   }

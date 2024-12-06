@@ -41,6 +41,7 @@ class OptimizingCompileDispatcher::CompileTask : public v8::JobTask {
 
       TimerEventScope<TimerEventRecompileConcurrent> timer(isolate_);
       while (!delegate->ShouldYield()) {
+        uint64_t start_epoch = dispatcher_->epoch_.load();
         TurbofanCompilationJob* job = dispatcher_->NextInput(&local_isolate);
         if (!job) break;
         TRACE_EVENT_WITH_FLOW0(
@@ -53,7 +54,7 @@ class OptimizingCompileDispatcher::CompileTask : public v8::JobTask {
               dispatcher_->recompilation_delay_));
         }
 
-        dispatcher_->CompileNext(job, &local_isolate);
+        dispatcher_->CompileNext(job, &local_isolate, start_epoch);
       }
     }
   }
@@ -88,7 +89,8 @@ TurbofanCompilationJob* OptimizingCompileDispatcher::NextInput(
 }
 
 void OptimizingCompileDispatcher::CompileNext(TurbofanCompilationJob* job,
-                                              LocalIsolate* local_isolate) {
+                                              LocalIsolate* local_isolate,
+                                              uint64_t start_epoch) {
   if (!job) return;
 
   // The function may have already been optimized by OSR.  Simply continue.
@@ -101,6 +103,10 @@ void OptimizingCompileDispatcher::CompileNext(TurbofanCompilationJob* job,
     // Use a mutex to make sure that functions marked for install
     // are always also queued.
     base::MutexGuard access_output_queue_(&output_queue_mutex_);
+    if (epoch_.load() != start_epoch) {
+      Compiler::DisposeTurbofanCompilationJob(isolate_, job);
+      return;
+    }
     output_queue_.push_back(job);
   }
 
@@ -151,26 +157,33 @@ void OptimizingCompileDispatcher::AwaitCompileTasks() {
 #endif  // DEBUG
 }
 
-void OptimizingCompileDispatcher::FlushQueues(
-    BlockingBehavior blocking_behavior) {
+void OptimizingCompileDispatcher::FlushQueues(FlushBehavior blocking_behavior) {
   FlushInputQueue();
-  if (blocking_behavior == BlockingBehavior::kBlock) AwaitCompileTasks();
+  switch (blocking_behavior) {
+    case FlushBehavior::kClearQueueOnly:
+      break;
+    case FlushBehavior::kDiscardJobs:
+      increment_epoch();
+      break;
+    case FlushBehavior::kFinalizeJobs:
+      AwaitCompileTasks();
+      break;
+  }
   FlushOutputQueue();
 }
 
-void OptimizingCompileDispatcher::Flush(BlockingBehavior blocking_behavior) {
+void OptimizingCompileDispatcher::Flush(FlushBehavior blocking_behavior) {
   HandleScope handle_scope(isolate_);
   FlushQueues(blocking_behavior);
   if (v8_flags.trace_concurrent_recompilation) {
     PrintF("  ** Flushed concurrent recompilation queues. (mode: %s)\n",
-           (blocking_behavior == BlockingBehavior::kBlock) ? "blocking"
-                                                           : "non blocking");
+           (std::stringstream() << blocking_behavior).str().c_str());
   }
 }
 
 void OptimizingCompileDispatcher::Stop() {
   HandleScope handle_scope(isolate_);
-  FlushQueues(BlockingBehavior::kBlock);
+  FlushQueues(FlushBehavior::kFinalizeJobs);
   // At this point the optimizing compiler thread's event loop has stopped.
   // There is no need for a mutex when reading input_queue_length_.
   DCHECK_EQ(input_queue_.Length(), 0);
