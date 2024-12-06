@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "50cf1fc9_a5b3b1e6",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-06T16:12:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "382d9ed7_56a51ef2",
+      "range": {
+        "startLine": 167,
+        "startChar": 0,
+        "endLine": 174,
+        "endChar": 0
+      },
+      "revId": "682872d1b69082a0b3ab922345b0938cba8151d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5b3a684_424c1fdc",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-12-06T09:56:19Z",
       "side": 1,
       "message": "These two flags are also not needed.\n`--expose-gc` exposes the `gc()` function which is not used in this test.\n`--wasm-stack-switching-stack-size\u003d100` reduces the stack size, which is used in some tests when we want to trigger a stack overflow more easily.",
+      "revId": "682872d1b69082a0b3ab922345b0938cba8151d6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98810219_a97d4689",
+        "filename": "test/mjsunit/wasm/stack-switching-notraps.js",
+        "patchSetId": 40
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-06T16:12:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5b3a684_424c1fdc",
       "revId": "682872d1b69082a0b3ab922345b0938cba8151d6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
