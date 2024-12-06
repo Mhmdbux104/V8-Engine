@@ -253,9 +253,9 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   wasm::WasmCodeRefScope wasm_code_ref_scope;
   wasm::WasmCode* wasm_code =
       module->AddCodeForTesting(code, desc->signature_hash());
-  uint32_t code_pointer =
+  WasmCodePointer code_pointer =
       wasm::GetProcessWideWasmCodePointerTable()->AllocateAndInitializeEntry(
-          wasm_code->instruction_start());
+          wasm_code->instruction_start(), wasm_code->signature_hash());
   // Generate wrapper.
   int expect = 0;
 
