@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "85c112cc_de8a2f6e",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-06T21:14:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "95add29a_1880d386",
+      "revId": "df555a119b2c308fdb3b18503f808f207a341e9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6fc41ee3_81d3b0c5",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4dd2ac4_717bf981",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 41
+      },
+      "lineNbr": 3407,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-06T21:14:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6fc41ee3_81d3b0c5",
+      "revId": "df555a119b2c308fdb3b18503f808f207a341e9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d19077d_ad663421",
@@ -82,6 +118,24 @@
       "writtenOn": "2024-12-06T19:27:26Z",
       "side": 1,
       "message": "I would remove testing for the specific error message, seems too brittle. Also, why is it a regexp instead of a string?",
+      "revId": "df555a119b2c308fdb3b18503f808f207a341e9b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb721b5d_44b5d46b",
+        "filename": "test/mjsunit/wasm/stack-switching-notraps.js",
+        "patchSetId": 41
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-06T21:14:06Z",
+      "side": 1,
+      "message": "1. Other tests are using regexps.\n2. There are actually two variants of the exception, so we should test the message also.",
+      "parentUuid": "5d19077d_ad663421",
       "revId": "df555a119b2c308fdb3b18503f808f207a341e9b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
