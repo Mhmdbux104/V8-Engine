@@ -370,7 +370,7 @@ class ActivationsFinder : public ThreadVisitor {
             Address new_pc = code->instruction_start() + trampoline_pc;
             if (v8_flags.cet_compatible) {
               Address pc = *it.frame()->pc_address();
-              Deoptimizer::PatchJumpToTrampoline(pc, new_pc);
+              Deoptimizer::PatchToJump(pc, new_pc);
             } else {
               // Replace the current pc on the stack with the trampoline.
               // TODO(v8:10026): avoid replacing a signed pointer.

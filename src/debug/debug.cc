@@ -1711,7 +1711,12 @@ class DiscardBaselineCodeVisitor : public ThreadVisitor {
           advance = BUILTIN_CODE(isolate, InterpreterEnterAtNextBytecode)
                         ->instruction_start();
         }
-        PointerAuthentication::ReplacePC(pc_addr, advance, kSystemPointerSize);
+        if (v8_flags.cet_compatible) {
+          Deoptimizer::PatchToJump(*pc_addr, advance);
+        } else {
+          PointerAuthentication::ReplacePC(pc_addr, advance,
+                                           kSystemPointerSize);
+        }
         InterpretedFrame::cast(it.Reframe())
             ->PatchBytecodeOffset(bytecode_offset);
       } else if (it.frame()->type() == StackFrame::INTERPRETED) {
