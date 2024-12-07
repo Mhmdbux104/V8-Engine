@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bc6bbfaa_651dd375",
+        "filename": "builders/tools.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-12-07T11:57:23Z",
+      "side": 1,
+      "message": "It\u0027s a bit strange that this string suddenly is capitalized. Would be nice if that could be simplified on the Chromiumdash API side...",
+      "range": {
+        "startLine": 163,
+        "startChar": 77,
+        "endLine": 163,
+        "endChar": 85
+      },
+      "revId": "17e7c8b4b0c726bc0e9957f6ad7aad6b78c907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
