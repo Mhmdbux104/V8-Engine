@@ -16,6 +16,63 @@
       "message": "PTAL, thanks",
       "revId": "f817087f52466cd9e2d7f14b838f9421a483972e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0349c463_c6066563",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-09T14:19:28Z",
+      "side": 1,
+      "message": "LGTM with comments",
+      "revId": "f817087f52466cd9e2d7f14b838f9421a483972e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0eb49aa_50aff915",
+        "filename": "src/compiler/turbofan-graph-visualizer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 85,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-09T14:19:28Z",
+      "side": 1,
+      "message": "I guess, that means that the feedbackvector will never contain any double quotes in its print result? Otherwise we\u0027d need more escape sequences here.",
+      "revId": "f817087f52466cd9e2d7f14b838f9421a483972e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1fa2cf9_4f6e748e",
+        "filename": "tools/turbolizer/src/views/bytecode-source-view.ts",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-09T14:19:28Z",
+      "side": 1,
+      "message": "So do I get it correctly that we emit a numbered list and the first entry is the \"header\" saying \"Feedback Vector\", so the actual single element of the list is list entry `2`?\nI don\u0027t know what kind of formatting we do but at least from the HTML side this is confusing...",
+      "range": {
+        "startLine": 101,
+        "startChar": 0,
+        "endLine": 105,
+        "endChar": 52
+      },
+      "revId": "f817087f52466cd9e2d7f14b838f9421a483972e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
