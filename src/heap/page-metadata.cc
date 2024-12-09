@@ -59,6 +59,7 @@ PageMetadata* PageMetadata::ConvertNewToOld(PageMetadata* old_page) {
   OldSpace* old_space = old_page->heap()->old_space();
   old_page->set_owner(old_space);
   chunk->ClearFlagsNonExecutable(MemoryChunk::kAllFlagsMask);
+  DCHECK(!chunk->InYoungGeneration());
   DCHECK_NE(old_space->identity(), SHARED_SPACE);
   chunk->SetOldGenerationPageFlags(
       old_page->heap()->incremental_marking()->marking_mode(), OLD_SPACE);
