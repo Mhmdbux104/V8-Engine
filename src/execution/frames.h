@@ -1131,6 +1131,9 @@ class InterpretedFrame : public UnoptimizedJSFrame {
   // debugger to swap execution onto a BytecodeArray patched with breakpoints.
   void PatchBytecodeArray(Tagged<BytecodeArray> bytecode_array);
 
+  static InterpretedFrame* UnsafeCast(StackFrame* frame) {
+    return static_cast<InterpretedFrame*>(frame);
+  }
   static InterpretedFrame* cast(StackFrame* frame) {
     DCHECK(frame->is_interpreted());
     return static_cast<InterpretedFrame*>(frame);
