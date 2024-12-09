@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa337af9_76690858",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T11:10:29Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "3e576ee5722e28200eff4e47d6d2f761b044948a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abc058dc_1cf41f04",
+        "filename": "test/fuzzer/wasm/deopt.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T11:10:29Z",
+      "side": 1,
+      "message": "nit: the test driver supports multiple `// Flags:` lines, so as an optional improvement to readability of the generated file, you could leave the existing `// Flags:` line as it is, and add these flags as one or more separate lines.\nThe drawback would be that it\u0027ll be a little more cumbersome to copy out the flags for a manual command line invocation, so I\u0027ll leave it up to you.",
+      "range": {
+        "startLine": 272,
+        "startChar": 4,
+        "endLine": 272,
+        "endChar": 9
+      },
+      "revId": "3e576ee5722e28200eff4e47d6d2f761b044948a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a868c3d_3e4f18cb",
@@ -35,6 +75,70 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f99c3340_95d2fead",
+        "filename": "test/fuzzer/wasm/deopt.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 277,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T11:10:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5a868c3d_3e4f18cb",
+      "revId": "3e576ee5722e28200eff4e47d6d2f761b044948a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e317e6c_4c968188",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T11:10:29Z",
+      "side": 1,
+      "message": "naming nit: `extra_flags`",
+      "range": {
+        "startLine": 273,
+        "startChar": 60,
+        "endLine": 273,
+        "endChar": 70
+      },
+      "revId": "3e576ee5722e28200eff4e47d6d2f761b044948a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a38e7f58_dda8b704",
+        "filename": "tools/wasm/mjsunit-module-disassembler-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T11:10:29Z",
+      "side": 1,
+      "message": "`extra_flags`",
+      "range": {
+        "startLine": 1127,
+        "startChar": 36,
+        "endLine": 1127,
+        "endChar": 46
+      },
+      "revId": "3e576ee5722e28200eff4e47d6d2f761b044948a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a4b8d0a_7bf886e4",
@@ -48,6 +152,24 @@
       "writtenOn": "2024-12-06T18:04:57Z",
       "side": 1,
       "message": "I guess, this wasn\u0027t intentionally out of sync with the success case?",
+      "revId": "3e576ee5722e28200eff4e47d6d2f761b044948a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae856062_476ee1de",
+        "filename": "tools/wasm/mjsunit-module-disassembler-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T11:10:29Z",
+      "side": 1,
+      "message": "No, I guess not.\n\nWhile you\u0027re here, please deduplicate the `kBuiltins` definition by pulling lines 1706+1707 and 1718+1719 out of the if/else.",
+      "parentUuid": "8a4b8d0a_7bf886e4",
       "revId": "3e576ee5722e28200eff4e47d6d2f761b044948a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
