@@ -550,6 +550,34 @@ const char* GetWasmCodeKindAsString(WasmCode::Kind kind) {
   return "unknown kind";
 }
 
+// static
+bool WasmCode::ShouldAllocateCodePointerHandle(int index, Kind kind) {
+  return index == kAnonymousFuncIndex && kind != kJumpTable;
+}
+
+// static
+WasmCodePointerTable::Handle WasmCode::MaybeAllocateCodePointerHandle(
+    NativeModule* native_module, int index, Kind kind, Address address) {
+  if (index != kAnonymousFuncIndex) {
+    DCHECK(!ShouldAllocateCodePointerHandle(index, kind));
+    return native_module->GetCodePointerHandle(index);
+  }
+  switch (kind) {
+    case kWasmFunction:
+    case kWasmToCapiWrapper:
+    case kWasmToJsWrapper:
+#if V8_ENABLE_DRUMBRAKE
+    case kInterpreterEntry:
+#endif  // V8_ENABLE_DRUMBRAKE
+      DCHECK(ShouldAllocateCodePointerHandle(index, kind));
+      return GetProcessWideWasmCodePointerTable()->AllocateAndInitializeEntry(
+          address);
+    case kJumpTable:
+      DCHECK(!ShouldAllocateCodePointerHandle(index, kind));
+      return WasmCodePointerTable::kInvalidHandle;
+  }
+}
+
 WasmCode::~WasmCode() {
   if (has_trap_handler_index()) {
     trap_handler::ReleaseHandlerData(trap_handler_index());
