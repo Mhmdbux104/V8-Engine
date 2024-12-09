@@ -7806,7 +7806,12 @@ bool MaglevGraphBuilder::ShouldInlineCall(
                         << v8_flags.max_maglev_inlined_bytecode_size << ")");
     return false;
   }
-  if (inlining_depth() > v8_flags.max_maglev_inline_depth) {
+  int max_depth = v8_flags.max_maglev_inline_depth;
+  if (!iterator_.done() &&
+      iterator_.next_bytecode() == interpreter::Bytecode::kStaInArrayLiteral) {
+    max_depth++;
+  }
+  if (inlining_depth() > max_depth) {
     TRACE_CANNOT_INLINE("inlining depth ("
                         << inlining_depth() << ") >= max-depth ("
                         << v8_flags.max_maglev_inline_depth << ")");
