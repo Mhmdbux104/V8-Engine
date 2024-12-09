@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "74bce19a_c8f1e7bc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1447167
+      },
+      "writtenOn": "2024-12-09T09:49:11Z",
+      "side": 1,
+      "message": "I was assuming the callpaths enabled by this would be the ones that start from the call to trace (given the still valid early return in the async task instrumentation methods), but it seems this is not the case given that the call into C++ wouldn\u0027t happen otherwise? Do you have a benchmark you can recommend we test the impact of this change with?",
+      "parentUuid": "679158b4_ee778fd4",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 48
+      },
+      "revId": "37df1be66f1fb2097c4d7baa3c7e9f93f15273f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "f68fd26a_bd52a2f4",
