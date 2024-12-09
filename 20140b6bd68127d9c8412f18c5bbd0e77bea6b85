@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cde13615_ec55a49a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T10:12:33Z",
+      "side": 1,
+      "message": "Nice, thanks! LGTM with minor comments.",
+      "revId": "20140b6bd68127d9c8412f18c5bbd0e77bea6b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6af3e112_43ece128",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1774,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T10:12:33Z",
+      "side": 1,
+      "message": "This is an example of what you could simplify using the comment on `wasm-objects.tq`.",
+      "range": {
+        "startLine": 1774,
+        "startChar": 59,
+        "endLine": 1774,
+        "endChar": 67
+      },
+      "revId": "20140b6bd68127d9c8412f18c5bbd0e77bea6b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc012607_ea871f50",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T10:12:33Z",
+      "side": 1,
+      "message": "This is another example of what you could simplify using the comment in `wasm-objects.tq`.",
+      "range": {
+        "startLine": 207,
+        "startChar": 6,
+        "endLine": 207,
+        "endChar": 22
+      },
+      "revId": "20140b6bd68127d9c8412f18c5bbd0e77bea6b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9595821a_f1412c9e",
+        "filename": "src/wasm/wasm-code-pointer-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T10:12:33Z",
+      "side": 1,
+      "message": "Looking at the uses in the .cc file, this should probably be a `WasmCodePointer` too?",
+      "range": {
+        "startLine": 163,
+        "startChar": 20,
+        "endLine": 163,
+        "endChar": 28
+      },
+      "revId": "20140b6bd68127d9c8412f18c5bbd0e77bea6b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a3f573ee_9345db7d",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T10:12:33Z",
+      "side": 1,
+      "message": "nit: outdated comment.",
+      "range": {
+        "startLine": 91,
+        "startChar": 22,
+        "endLine": 91,
+        "endChar": 43
+      },
+      "revId": "20140b6bd68127d9c8412f18c5bbd0e77bea6b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02f11c39_2005a05f",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T10:12:33Z",
+      "side": 1,
+      "message": "Idea: name this `raw_call_target`, and in `wasm-objects[-inl].h` define a wrapper accessor `WasmInternalFunction::call_target() const { return WasmCodePointer{raw_call_target()}` (and similar setter), to simplify a bunch of call sites elsewhere in this CL.",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 31
+      },
+      "revId": "20140b6bd68127d9c8412f18c5bbd0e77bea6b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
