@@ -98,6 +98,7 @@ void IsolateGroup::Initialize(bool process_wide, Sandbox* sandbox) {
   pointer_compression_cage_ = &reservation_;
   trusted_pointer_compression_cage_ =
       TrustedRange::EnsureProcessWideTrustedRange(kMaximalTrustedRangeSize);
+  sandbox_ = sandbox;
 }
 #elif defined(V8_COMPRESS_POINTERS)
 void IsolateGroup::Initialize(bool process_wide) {
@@ -130,7 +131,7 @@ void IsolateGroup::InitializeOncePerProcess() {
 
   DCHECK_NULL(group->page_allocator_);
 #ifdef V8_ENABLE_SANDBOX
-  group->Initialize(true, GetProcessWideSandbox());
+  group->Initialize(true, Sandbox::current());
 #else
   group->Initialize(true);
 #endif
