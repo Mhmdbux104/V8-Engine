@@ -50,6 +50,24 @@
       "message": "Please once again, I double-checked it on real HW for x64/arm64/riscv64 and there are not the failures",
       "revId": "1520de1fcd4a9ad6cefdebdbc877188c119c3229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e87c08f_69d28d71",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-12-09T10:54:56Z",
+      "side": 1,
+      "message": "Do you mean you cannot reproduce the failing tests? When I try to reproduce the failing tests locally, I can reproduce them. I compiled the cctest binary and then ran `./cctest test-run-wasm/RunWasmTurbofan_F32ReinterpretI32`.\n\nLooking at the test, I\u0027m not surprised that it fails. I mean, the test checks that a bit_cast from int32 to float32 preserves the bit pattern, which it doesn\u0027t with your CL because you use `std::numeric_limits\u003cfloat\u003e::quiet_NaN()` unconditionally, which is likely not the same bit pattern as the incoming int32.\n\nDo you think you would be able to change the test such that it does not return the result of the bit_cast as float32, but that it writes the result to memory, and then you read the result from memory and check that bits match the original input?",
+      "parentUuid": "7c4e7d1c_08fdf315",
+      "revId": "1520de1fcd4a9ad6cefdebdbc877188c119c3229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
