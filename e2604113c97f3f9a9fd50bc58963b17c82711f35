@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ed16e30_4448e6a1",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T15:19:31Z",
+      "side": 0,
+      "message": "Old lines 544-549, 556-566, and 585-588 were moved into the narrowest block where they\u0027re needed.",
+      "range": {
+        "startLine": 544,
+        "startChar": 2,
+        "endLine": 544,
+        "endChar": 7
+      },
+      "revId": "e2604113c97f3f9a9fd50bc58963b17c82711f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d6b290_5e3d58f4",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 581,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T15:19:31Z",
+      "side": 0,
+      "message": "The key point of this CL is to avoid this block, replacing it with `call_target \u003d WasmCodePointerAddress(function_data-\u003einternal()-\u003ecall_target())` (new lines 553+556).\nThe previous block (old lines 574/575) is also subsumed by that change.",
+      "range": {
+        "startLine": 576,
+        "startChar": 4,
+        "endLine": 581,
+        "endChar": 49
+      },
+      "revId": "e2604113c97f3f9a9fd50bc58963b17c82711f35",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
