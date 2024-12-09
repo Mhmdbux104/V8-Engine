@@ -178,6 +178,24 @@
       "parentUuid": "74103cb3_dbc8e33a",
       "revId": "a2fc7b5ab8905c869cf96c23baeae56f69780474",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6456711_4b77b46e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-12-09T03:12:20Z",
+      "side": 1,
+      "message": "Thanks a lot for your help, I\u0027ve created a patch here https://crrev.com/c/6079591",
+      "parentUuid": "78031a97_d3779269",
+      "revId": "a2fc7b5ab8905c869cf96c23baeae56f69780474",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
