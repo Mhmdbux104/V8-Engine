@@ -4657,9 +4657,9 @@ ReduceResult MaglevGraphBuilder::BuildCheckMaps(
   if (merger.emit_check_with_migration()) {
     AddNewNode<CheckMapsWithMigration>({object}, merger.intersect_set(),
                                        GetCheckType(known_info->type()));
-  } else if (has_deprecated_map_without_migration_target) {
-    AddNewNode<CheckMapsWithMigrationAndDeopt>(
-        {object}, merger.intersect_set(), GetCheckType(known_info->type()));
+    /*} else if (has_deprecated_map_without_migration_target) {
+      AddNewNode<CheckMapsWithMigrationAndDeopt>(
+          {object}, merger.intersect_set(), GetCheckType(known_info->type()));*/
   } else if (map) {
     AddNewNode<CheckMapsWithAlreadyLoadedMap>({object, *map},
                                               merger.intersect_set());
