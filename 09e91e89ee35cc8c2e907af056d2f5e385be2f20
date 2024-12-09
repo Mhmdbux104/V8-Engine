@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65fb5f30_190a4241",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 44
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-09T18:55:49Z",
+      "side": 1,
+      "message": "Removed the explicit string in the test.",
+      "revId": "09e91e89ee35cc8c2e907af056d2f5e385be2f20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
