@@ -104,6 +104,24 @@
       "parentUuid": "0fbc53ed_b96f9848",
       "revId": "f6a5ff8d251b273bf07a221f27a421669cd72bd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d02ca0c8_4136924f",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5834,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-09T15:09:07Z",
+      "side": 1,
+      "message": "right, we would still need the arg count check, but it is a compile-time check, so we don\u0027t care from a performance pov.",
+      "parentUuid": "e78b65cb_c37b1bb9",
+      "revId": "f6a5ff8d251b273bf07a221f27a421669cd72bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
