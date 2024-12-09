@@ -35,6 +35,7 @@
 #include <sstream>
 #include <string>
 
+#include "src/flags/flags.h"
 #include "test/cctest/cctest.h"
 
 #if V8_OS_POSIX
@@ -8044,6 +8045,10 @@ static void IndependentWeakHandle(bool global_gc, bool interlinked) {
   // Parallel scavenge introduces too much fragmentation.
   i::v8_flags.parallel_scavenge = false;
 
+  const bool should_use_major_gc =
+      i::v8_flags.single_generation || global_gc ||
+      i::v8_flags.stress_scavenger_fast_promotion_mode;
+
   v8::Isolate* iso = CcTest::isolate();
   v8::HandleScope scope(iso);
 
@@ -8064,7 +8069,7 @@ static void IndependentWeakHandle(bool global_gc, bool interlinked) {
       a->Set(context, v8_str("x"), b).FromJust();
       b->Set(context, v8_str("x"), a).FromJust();
     }
-    if (i::v8_flags.single_generation || global_gc) {
+    if (should_use_major_gc) {
       i::heap::InvokeMajorGC(CcTest::heap());
     } else {
       i::heap::InvokeMinorGC(CcTest::heap());
@@ -8092,7 +8097,7 @@ static void IndependentWeakHandle(bool global_gc, bool interlinked) {
     i::DisableConservativeStackScanningScopeForTesting no_stack_scanning(
         CcTest::heap());
 
-    if (i::v8_flags.single_generation || global_gc) {
+    if (should_use_major_gc) {
       i::heap::InvokeMajorGC(CcTest::heap());
     } else {
       i::heap::InvokeMinorGC(CcTest::heap());
@@ -8233,6 +8238,10 @@ void i::heap::HeapTester::ResetWeakHandle(bool global_gc) {
   using v8::Local;
   using v8::Object;
 
+  const bool should_use_major_gc =
+      i::v8_flags.single_generation || global_gc || v8_flags.sticky_mark_bits ||
+      i::v8_flags.stress_scavenger_fast_promotion_mode;
+
   v8::Isolate* iso = CcTest::isolate();
   v8::HandleScope scope(iso);
 
@@ -8246,7 +8255,7 @@ void i::heap::HeapTester::ResetWeakHandle(bool global_gc) {
     Local<Object> b(v8::Object::New(iso));
     object_a.handle.Reset(iso, a);
     object_b.handle.Reset(iso, b);
-    if (global_gc || v8_flags.single_generation) {
+    if (should_use_major_gc) {
       i::heap::InvokeAtomicMajorGC(CcTest::heap());
     } else {
       i::heap::InvokeMinorGC(CcTest::heap());
@@ -8266,7 +8275,7 @@ void i::heap::HeapTester::ResetWeakHandle(bool global_gc) {
     DisableConservativeStackScanningScopeForTesting no_stack_scanning(
         CcTest::heap());
 
-    if (global_gc || v8_flags.single_generation || v8_flags.sticky_mark_bits) {
+    if (should_use_major_gc) {
       i::heap::InvokeAtomicMajorGC(CcTest::heap());
     } else {
       i::heap::InvokeMinorGC(CcTest::heap());
