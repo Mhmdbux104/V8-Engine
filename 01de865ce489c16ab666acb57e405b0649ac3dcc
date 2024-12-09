@@ -1,0 +1,205 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "259c937c_77cc6f8e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T15:49:06Z",
+      "side": 1,
+      "message": "LGTM with minor comments.\nThere\u0027s at least one fuzzer that needs to be updated as well.",
+      "revId": "01de865ce489c16ab666acb57e405b0649ac3dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "631029b3_9947775c",
+        "filename": "src/codegen/arm/assembler-arm-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 130,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T15:49:06Z",
+      "side": 1,
+      "message": "This is even funkier than the x64 version, and, in fact, doesn\u0027t even compile. You\u0027ll need an explicit `WasmCodePointer{...}` constructor here.",
+      "range": {
+        "startLine": 130,
+        "startChar": 2,
+        "endLine": 130,
+        "endChar": 38
+      },
+      "revId": "01de865ce489c16ab666acb57e405b0649ac3dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88e95472_2620baa1",
+        "filename": "src/codegen/arm64/assembler-arm64-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 710,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T15:49:06Z",
+      "side": 1,
+      "message": "same as arm32",
+      "range": {
+        "startLine": 710,
+        "startChar": 2,
+        "endLine": 710,
+        "endChar": 38
+      },
+      "revId": "01de865ce489c16ab666acb57e405b0649ac3dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "163c81dc_3a3302de",
+        "filename": "src/codegen/ia32/assembler-ia32-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T15:49:06Z",
+      "side": 1,
+      "message": "If ia32 can do this, then x64 could do it too.",
+      "range": {
+        "startLine": 118,
+        "startChar": 9,
+        "endLine": 118,
+        "endChar": 50
+      },
+      "revId": "01de865ce489c16ab666acb57e405b0649ac3dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d850641_4fc7bafa",
+        "filename": "src/codegen/x64/assembler-x64-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 350,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T15:49:06Z",
+      "side": 1,
+      "message": "Funky!\n\nThis relies on a `base::WriteUnalignedValue\u003cWasmCodePointer\u003e` template instantiation and `WasmCodePointer` being trivially copyable. That\u0027s fine; you could consider relying on that in the getter as well, i.e. change line 344 to `return ReadUnalignedValue\u003cWasmCodePointer\u003e(pc_);`, perhaps guarded by a `static_assert(std::is_trivially_copyable_v\u003cWasmCodePointer\u003e)`, or alternatively use `.value()` here for symmetry.\n(If you have no preference between these options, I would very weakly lean towards the latter, i.e. use plain C++ primitive types when writing to or reading from the heap; but I\u0027m fine with either approach.)",
+      "range": {
+        "startLine": 350,
+        "startChar": 43,
+        "endLine": 350,
+        "endChar": 49
+      },
+      "revId": "01de865ce489c16ab666acb57e405b0649ac3dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d088e0ba_fd5c18d0",
+        "filename": "src/runtime/runtime-test-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T15:49:06Z",
+      "side": 1,
+      "message": "I think this is no longer necessary?",
+      "range": {
+        "startLine": 207,
+        "startChar": 6,
+        "endLine": 207,
+        "endChar": 22
+      },
+      "revId": "01de865ce489c16ab666acb57e405b0649ac3dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3eac102_449b1153",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 679,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T15:49:06Z",
+      "side": 1,
+      "message": "I think this is no longer necessary?",
+      "range": {
+        "startLine": 679,
+        "startChar": 32,
+        "endLine": 679,
+        "endChar": 48
+      },
+      "revId": "01de865ce489c16ab666acb57e405b0649ac3dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8bbd1770_1e23dec8",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T15:49:06Z",
+      "side": 1,
+      "message": "same",
+      "range": {
+        "startLine": 702,
+        "startChar": 14,
+        "endLine": 702,
+        "endChar": 30
+      },
+      "revId": "01de865ce489c16ab666acb57e405b0649ac3dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca935f0_870ede1e",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1797,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T15:49:06Z",
+      "side": 1,
+      "message": "I think this is no longer necessary?",
+      "range": {
+        "startLine": 1797,
+        "startChar": 6,
+        "endLine": 1797,
+        "endChar": 25
+      },
+      "revId": "01de865ce489c16ab666acb57e405b0649ac3dcc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
