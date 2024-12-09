@@ -3591,6 +3591,12 @@ bool WasmJs::InstallJSPromiseIntegration(Isolate* isolate,
   SetupConstructor(isolate, suspending_constructor, WASM_SUSPENDING_OBJECT_TYPE,
                    WasmSuspendingObject::kHeaderSize, "WebAssembly.Suspending");
   InstallFunc(isolate, webassembly, "promising", WebAssemblyPromising, 1);
+
+  DirectHandle<JSFunction> suspend_error(context->wasm_suspend_error_function(),
+                                         isolate);
+  JSObject::AddProperty(isolate, webassembly,
+                        isolate->factory()->SuspendError_string(),
+                        suspend_error, DONT_ENUM);
   return true;
 }
 
