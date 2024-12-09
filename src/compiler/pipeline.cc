@@ -3286,8 +3286,8 @@ MaybeHandle<Code> Pipeline::GenerateCodeForTurboshaftBuiltin(
 namespace {
 
 wasm::WasmCompilationResult WrapperCompilationResult(
-    CodeGenerator* code_generator, CallDescriptor* call_descriptor,
-    CodeKind kind) {
+    const wasm::CanonicalSig* sig, CodeGenerator* code_generator,
+    CallDescriptor* call_descriptor, CodeKind kind) {
   wasm::WasmCompilationResult result;
   code_generator->masm()->GetCode(
       nullptr, &result.code_desc, code_generator->safepoint_table_builder(),
@@ -3301,6 +3301,7 @@ wasm::WasmCompilationResult WrapperCompilationResult(
   result.result_tier = wasm::ExecutionTier::kTurbofan;
   if (kind == CodeKind::WASM_TO_JS_FUNCTION) {
     result.kind = wasm::WasmCompilationResult::kWasmToJsWrapper;
+    result.signature_hash = wasm::SignatureHasher::Hash(sig);
   }
   return result;
 }
@@ -3341,9 +3342,9 @@ void TraceFinishWrapperCompilation(OptimizedCompilationInfo& info,
 
 // static
 wasm::WasmCompilationResult Pipeline::GenerateCodeForWasmNativeStub(
-    CallDescriptor* call_descriptor, MachineGraph* mcgraph, CodeKind kind,
-    const char* debug_name, const AssemblerOptions& options,
-    SourcePositionTable* source_positions) {
+    const wasm::CanonicalSig* sig, CallDescriptor* call_descriptor,
+    MachineGraph* mcgraph, CodeKind kind, const char* debug_name,
+    const AssemblerOptions& options, SourcePositionTable* source_positions) {
   Graph* graph = mcgraph->graph();
   OptimizedCompilationInfo info(base::CStrVector(debug_name), graph->zone(),
                                 kind);
@@ -3373,7 +3374,7 @@ wasm::WasmCompilationResult Pipeline::GenerateCodeForWasmNativeStub(
   CHECK(pipeline.SelectInstructions(&linkage));
   pipeline.AssembleCode(&linkage);
 
-  auto result = WrapperCompilationResult(pipeline.code_generator(),
+  auto result = WrapperCompilationResult(sig, pipeline.code_generator(),
                                          call_descriptor, kind);
   DCHECK(result.succeeded());
   CodeTracer* code_tracer = nullptr;
@@ -3478,7 +3479,7 @@ Pipeline::GenerateCodeForWasmNativeStubFromTurboshaft(
 
     if (use_turboshaft_instruction_selection) {
       auto result =
-          WrapperCompilationResult(turboshaft_data.code_generator(),
+          WrapperCompilationResult(sig, turboshaft_data.code_generator(),
                                    call_descriptor, wrapper_info.code_kind);
       DCHECK(result.succeeded());
 
@@ -3490,8 +3491,9 @@ Pipeline::GenerateCodeForWasmNativeStubFromTurboshaft(
                                     turboshaft_data.code_generator());
       return result;
     } else {
-      auto result = WrapperCompilationResult(
-          pipeline.code_generator(), call_descriptor, wrapper_info.code_kind);
+      auto result =
+          WrapperCompilationResult(sig, pipeline.code_generator(),
+                                   call_descriptor, wrapper_info.code_kind);
       DCHECK(result.succeeded());
 
       CodeTracer* code_tracer = nullptr;
