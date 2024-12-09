@@ -4413,7 +4413,7 @@ void JSToWasmWrapperHelper(MacroAssembler* masm, wasm::Promise mode) {
         call_target,
         MemOperand(wrapper_buffer,
                    JSToWasmWrapperFrameConstants::kWrapperBufferCallTarget));
-    __ CallWasmCodePointer(call_target);
+    __ CallWasmCodePointerNoSignatureCheck(call_target);
   }
   regs.ResetExcept();
   // The wrapper_buffer has to be in x2 as the correct parameter register.

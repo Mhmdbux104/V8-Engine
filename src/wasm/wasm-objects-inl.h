@@ -474,6 +474,10 @@ CODE_POINTER_ACCESSORS(WasmExportedFunctionData, c_wrapper_code,
 
 PRIMITIVE_ACCESSORS(WasmExportedFunctionData, sig, const wasm::CanonicalSig*,
                     kSigOffset)
+#ifdef V8_ENABLE_SANDBOX
+PRIMITIVE_ACCESSORS(WasmExportedFunctionData, signature_hash, uint64_t,
+                    kSignatureHashOffset)
+#endif
 
 wasm::CanonicalTypeIndex WasmExportedFunctionData::sig_index() const {
   return wasm::CanonicalTypeIndex{
