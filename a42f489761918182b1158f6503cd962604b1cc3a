@@ -39,6 +39,30 @@
       },
       "revId": "a42f489761918182b1158f6503cd962604b1cc3a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c62bb36_4c5c860c",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2264,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-09T11:30:27Z",
+      "side": 1,
+      "message": "as discussed over chat, this doesn\u0027t work since the new_table is in the trusted space.\nBut I moved the gc scope up.",
+      "parentUuid": "57a13ab2_7f560a70",
+      "range": {
+        "startLine": 2263,
+        "startChar": 4,
+        "endLine": 2264,
+        "endChar": 66
+      },
+      "revId": "a42f489761918182b1158f6503cd962604b1cc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
