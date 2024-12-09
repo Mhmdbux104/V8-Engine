@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bd22d9d4_1cee6b66",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-09T15:08:59Z",
+      "side": 1,
+      "message": "we can, but I think it can be a DCHECK rather than a SBXCHECK right?",
+      "parentUuid": "18a70798_2de65a05",
+      "revId": "f6a5ff8d251b273bf07a221f27a421669cd72bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fbc53ed_b96f9848",
         "filename": "src/maglev/maglev-ir.cc",
         "patchSetId": 6
