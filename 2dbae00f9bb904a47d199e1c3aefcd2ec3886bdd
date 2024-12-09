@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed981c27_95b51a00",
+        "filename": "src/sandbox/js-dispatch-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-12-09T13:50:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ce6749da_cc47f304",
+      "revId": "2dbae00f9bb904a47d199e1c3aefcd2ec3886bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c5c6a24_ffaa005b",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-12-09T13:17:45Z",
       "side": 1,
       "message": "```suggestion\n#endif  // V8_TARGET_BIG_ENDIAN\n```",
+      "revId": "2dbae00f9bb904a47d199e1c3aefcd2ec3886bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f04d869_d8fa9bdf",
+        "filename": "src/sandbox/js-dispatch-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-12-09T13:50:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c5c6a24_ffaa005b",
       "revId": "2dbae00f9bb904a47d199e1c3aefcd2ec3886bdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0b380918_e9c77f05",
+        "filename": "src/sandbox/js-dispatch-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-12-09T13:50:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7c7012c8_6ca97438",
+      "revId": "2dbae00f9bb904a47d199e1c3aefcd2ec3886bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13622543_d31262c9",
@@ -82,6 +136,24 @@
       "writtenOn": "2024-12-09T13:17:45Z",
       "side": 1,
       "message": "```suggestion\n#endif  // V8_TARGET_BIG_ENDIAN\n```",
+      "revId": "2dbae00f9bb904a47d199e1c3aefcd2ec3886bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a105d9a5_1f358c58",
+        "filename": "src/sandbox/js-dispatch-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-12-09T13:50:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13622543_d31262c9",
       "revId": "2dbae00f9bb904a47d199e1c3aefcd2ec3886bdd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
