@@ -2238,7 +2238,8 @@ i::Handle<i::JSFunction> NewPromisingWasmExportedFunction(
       i_isolate->factory()->NewWasmInternalFunction(implicit_arg, func_index);
   i::DirectHandle<i::WasmFuncRef> func_ref =
       i_isolate->factory()->NewWasmFuncRef(internal, rtt);
-  internal->set_call_target(trusted_instance_data->GetCallTarget(func_index));
+  internal->set_call_target(
+      trusted_instance_data->GetCallTarget(func_index).value());
   if (func_index < num_imported_functions) {
     i::Cast<i::WasmImportData>(implicit_arg)->set_call_origin(*internal);
   }
