@@ -221,6 +221,12 @@ void HeapObject::HeapObjectPrint(std::ostream& os) {
     return;
   }
 
+  // Make sure that we don't treat in-sandbox objects as trusted objects.
+  // Technically that's fine here since we only print the objects, but fuzzers
+  // will still complain.
+  CHECK_IMPLIES(InstanceTypeChecker::IsTrustedObject(instance_type),
+                OutsideSandboxOrInReadonlySpace(*this));
+
   switch (instance_type) {
     case AWAIT_CONTEXT_TYPE:
     case BLOCK_CONTEXT_TYPE:
@@ -3349,7 +3355,15 @@ void HeapObject::HeapObjectShortPrint(std::ostream& os) {
     os << accumulator.ToCString().get();
     return;
   }
-  switch (map(cage_base)->instance_type()) {
+
+  InstanceType instance_type = map(cage_base)->instance_type();
+  // Make sure that we don't treat in-sandbox objects as trusted objects.
+  // Technically that's fine here since we only print the objects, but fuzzers
+  // will still complain.
+  CHECK_IMPLIES(InstanceTypeChecker::IsTrustedObject(instance_type),
+                OutsideSandboxOrInReadonlySpace(*this));
+
+  switch (instance_type) {
     case MAP_TYPE: {
       Tagged<Map> map = Cast<Map>(*this);
       if (map->instance_type() == MAP_TYPE) {
