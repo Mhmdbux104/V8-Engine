@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68832804_f27c7d64",
+        "filename": "test/fuzzer/wasm/deopt.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 272,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-09T12:39:32Z",
+      "side": 1,
+      "message": "Yeah, I don\u0027t want to make it 80 columns as that would require having an idea of the actual value of `wasm_inlining_budget` etc. I think just putting it on a single line is reasonable as any test case would require some reduction anyways before being checked in.",
+      "parentUuid": "abc058dc_1cf41f04",
+      "range": {
+        "startLine": 272,
+        "startChar": 4,
+        "endLine": 272,
+        "endChar": 9
+      },
+      "revId": "3e576ee5722e28200eff4e47d6d2f761b044948a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a868c3d_3e4f18cb",
@@ -116,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbdccb6d_d49b79c1",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 273,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-09T12:39:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e317e6c_4c968188",
+      "range": {
+        "startLine": 273,
+        "startChar": 60,
+        "endLine": 273,
+        "endChar": 70
+      },
+      "revId": "3e576ee5722e28200eff4e47d6d2f761b044948a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a38e7f58_dda8b704",
@@ -129,6 +177,30 @@
       "writtenOn": "2024-12-09T11:10:29Z",
       "side": 1,
       "message": "`extra_flags`",
+      "range": {
+        "startLine": 1127,
+        "startChar": 36,
+        "endLine": 1127,
+        "endChar": 46
+      },
+      "revId": "3e576ee5722e28200eff4e47d6d2f761b044948a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a5eedb0_c1cbdcca",
+        "filename": "tools/wasm/mjsunit-module-disassembler-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1127,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-09T12:39:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a38e7f58_dda8b704",
       "range": {
         "startLine": 1127,
         "startChar": 36,
@@ -170,6 +242,24 @@
       "side": 1,
       "message": "No, I guess not.\n\nWhile you\u0027re here, please deduplicate the `kBuiltins` definition by pulling lines 1706+1707 and 1718+1719 out of the if/else.",
       "parentUuid": "8a4b8d0a_7bf886e4",
+      "revId": "3e576ee5722e28200eff4e47d6d2f761b044948a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3f1a5f0_a6cb626c",
+        "filename": "tools/wasm/mjsunit-module-disassembler-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1720,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-09T12:39:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae856062_476ee1de",
       "revId": "3e576ee5722e28200eff4e47d6d2f761b044948a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
