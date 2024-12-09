@@ -70,6 +70,30 @@
       },
       "revId": "17e7c8b4b0c726bc0e9957f6ad7aad6b78c907b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c300b9d3_ae0ddac4",
+        "filename": "builders/tools.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 3777665
+      },
+      "writtenOn": "2024-12-09T12:14:47Z",
+      "side": 1,
+      "message": "\u003e \u003e It\u0027s a bit strange that this string suddenly is capitalized. Would be nice if that could be simplified on the Chromiumdash API side...",
+      "parentUuid": "05ded5f5_76b9ff1e",
+      "range": {
+        "startLine": 163,
+        "startChar": 77,
+        "endLine": 163,
+        "endChar": 85
+      },
+      "revId": "17e7c8b4b0c726bc0e9957f6ad7aad6b78c907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
