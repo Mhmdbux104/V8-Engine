@@ -1,0 +1,89 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a351025f_b096a468",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-09T13:17:45Z",
+      "side": 1,
+      "message": "lgtm, just some details to be fixed\n+saelo, fyi",
+      "revId": "2dbae00f9bb904a47d199e1c3aefcd2ec3886bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce6749da_cc47f304",
+        "filename": "src/sandbox/js-dispatch-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-09T13:17:45Z",
+      "side": 1,
+      "message": "```suggestion\n#ifdef V8_TARGET_BIG_ENDIAN\n```",
+      "revId": "2dbae00f9bb904a47d199e1c3aefcd2ec3886bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c5c6a24_ffaa005b",
+        "filename": "src/sandbox/js-dispatch-table.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-09T13:17:45Z",
+      "side": 1,
+      "message": "```suggestion\n#endif  // V8_TARGET_BIG_ENDIAN\n```",
+      "revId": "2dbae00f9bb904a47d199e1c3aefcd2ec3886bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c7012c8_6ca97438",
+        "filename": "src/sandbox/js-dispatch-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-09T13:17:45Z",
+      "side": 1,
+      "message": "```suggestion\n#ifdef V8_TARGET_BIG_ENDIAN\n```",
+      "revId": "2dbae00f9bb904a47d199e1c3aefcd2ec3886bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13622543_d31262c9",
+        "filename": "src/sandbox/js-dispatch-table.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-09T13:17:45Z",
+      "side": 1,
+      "message": "```suggestion\n#endif  // V8_TARGET_BIG_ENDIAN\n```",
+      "revId": "2dbae00f9bb904a47d199e1c3aefcd2ec3886bdd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
