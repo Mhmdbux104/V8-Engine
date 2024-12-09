@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4897ea1_adb6c50e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 21
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T10:38:01Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "a42f489761918182b1158f6503cd962604b1cc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "57a13ab2_7f560a70",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 21
+      },
+      "lineNbr": 2264,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T10:38:01Z",
+      "side": 1,
+      "message": "We can write into just-allocated objects without write barrier. I don\u0027t see any allocations after allocating `new_table`, so if you move line 2272 to line 2227 to assert this, you can drop the WB here.",
+      "range": {
+        "startLine": 2263,
+        "startChar": 4,
+        "endLine": 2264,
+        "endChar": 66
+      },
+      "revId": "a42f489761918182b1158f6503cd962604b1cc3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

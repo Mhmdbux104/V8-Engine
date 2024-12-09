@@ -142,6 +142,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f8db473_db70657c",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2085,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T10:38:01Z",
+      "side": 1,
+      "message": "Ah, right. Sorry for the bad suggestion.",
+      "parentUuid": "e8e128e9_e0f87d4a",
+      "range": {
+        "startLine": 2083,
+        "startChar": 0,
+        "endLine": 2085,
+        "endChar": 1
+      },
+      "revId": "48044f6d755392fce4296de885cf3cb1b8cbe5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce6d87ac_3e73617f",
@@ -179,6 +203,30 @@
       "side": 1,
       "message": "I std:moved the wrappers_ and inlined the entry copy here. PTAL",
       "parentUuid": "ce6d87ac_3e73617f",
+      "range": {
+        "startLine": 2250,
+        "startChar": 10,
+        "endLine": 2250,
+        "endChar": 67
+      },
+      "revId": "48044f6d755392fce4296de885cf3cb1b8cbe5f8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cad8b76d_1c12a288",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 2250,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T10:38:01Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "5ff7aeed_12080590",
       "range": {
         "startLine": 2250,
         "startChar": 10,
