@@ -140,6 +140,24 @@
       "parentUuid": "e78b65cb_c37b1bb9",
       "revId": "f6a5ff8d251b273bf07a221f27a421669cd72bd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c50ae6ed_bb3606d3",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5834,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-09T15:11:51Z",
+      "side": 1,
+      "message": "I was more thinking that there could be a future where we don\u0027t access the SFI at all, maybe don\u0027t even save it on the Node, so that we don\u0027t risk reading an untrusted field in the future. I don\u0027t have a strong opinion here though, I can revert this part.",
+      "parentUuid": "d02ca0c8_4136924f",
+      "revId": "f6a5ff8d251b273bf07a221f27a421669cd72bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
