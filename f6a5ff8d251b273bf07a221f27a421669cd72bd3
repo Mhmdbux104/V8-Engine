@@ -68,6 +68,24 @@
       "message": "I am not sure I understand why this is needed and why we don\u0027t just use the current `if (shared_function_info().HasBuiltinId()) ...` code with and without leaptiering?",
       "revId": "f6a5ff8d251b273bf07a221f27a421669cd72bd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e78b65cb_c37b1bb9",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5834,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-09T15:07:38Z",
+      "side": 1,
+      "message": "because the SFI is as untrusted, so we can\u0027t trust that the builtin ID is legit.",
+      "parentUuid": "0fbc53ed_b96f9848",
+      "revId": "f6a5ff8d251b273bf07a221f27a421669cd72bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
