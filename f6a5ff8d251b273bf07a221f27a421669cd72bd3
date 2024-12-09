@@ -89,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "abde42cd_32cabf12",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-09T15:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1a80b6cb_a1d6fff9",
+      "revId": "f6a5ff8d251b273bf07a221f27a421669cd72bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0fbc53ed_b96f9848",
@@ -192,6 +210,24 @@
       "side": 1,
       "message": "Ah, let me revert then! It can be a problem for another time.",
       "parentUuid": "5303f299_da6719fb",
+      "revId": "f6a5ff8d251b273bf07a221f27a421669cd72bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7e07edc_ca715923",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5834,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-09T15:29:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e54c6b2_a2964a50",
       "revId": "f6a5ff8d251b273bf07a221f27a421669cd72bd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
