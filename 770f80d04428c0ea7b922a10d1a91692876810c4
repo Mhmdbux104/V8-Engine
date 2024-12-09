@@ -52,6 +52,24 @@
       "parentUuid": "ce7d2126_01b7bfb5",
       "revId": "770f80d04428c0ea7b922a10d1a91692876810c4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c35539ac_f07a78ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-09T11:00:09Z",
+      "side": 1,
+      "message": "Hi Alan! Yes you can report those, thanks. Our internal fuzzers also found a bunch of them, but maybe you found aditional issues. Feel free to assign the issues directly to me (or at least CC me).\n\n(I\u0027ll revert this CL for now, so I suggest that you use --turboshaft_string_concat_escape_analysis rather than --future in your bug reports, otherwise they\u0027ll be marked as fixed as soon as the revert lands)",
+      "parentUuid": "219b5318_50aa5a11",
+      "revId": "770f80d04428c0ea7b922a10d1a91692876810c4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
