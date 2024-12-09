@@ -231,6 +231,7 @@ class V8_EXPORT_PRIVATE IsolateGroup final {
   Isolate* shared_space_isolate_ = nullptr;
 
 #ifdef V8_ENABLE_SANDBOX
+  Sandbox* sandbox_ = nullptr;
   CodePointerTable code_pointer_table_;
   MemoryChunkMetadata*
       metadata_pointer_table_[MemoryChunkConstants::kMetadataPointerTableSize] =
