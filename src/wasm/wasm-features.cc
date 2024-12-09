@@ -22,6 +22,9 @@ WasmEnabledFeatures WasmEnabledFeatures::FromFlags() {
   // exception handling.
   if (v8_flags.wasm_jitless) {
     features.Add(WasmEnabledFeature::legacy_eh);
+    if (v8_flags.experimental_wasm_memory64) {
+      features.Add(WasmEnabledFeature::memory64);
+    }
   }
 #endif  // V8_ENABLE_DRUMBRAKE
 
