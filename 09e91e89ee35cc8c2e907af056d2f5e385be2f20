@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4516eaf0_4fca19e5",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 3566,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-09T22:22:37Z",
+      "side": 1,
+      "message": "Turns out that it was already being installed - behind a flag - elsewhere. Deleted for now. (Will need to re-do once JSPI ships.)",
+      "parentUuid": "94d37e37_e5d77bbe",
+      "revId": "09e91e89ee35cc8c2e907af056d2f5e385be2f20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ac100314_5dc8559c",
@@ -83,6 +101,24 @@
       "side": 1,
       "message": "This shouldn\u0027t be here and this was already removed in patchset 41 to address an earlier comment of mine, but it looks like it was accidentally reintroduced in patchset 42.",
       "parentUuid": "ac100314_5dc8559c",
+      "revId": "09e91e89ee35cc8c2e907af056d2f5e385be2f20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd9bd96_2dc9fbba",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-09T22:22:37Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7eda21f5_edcf9efb",
       "revId": "09e91e89ee35cc8c2e907af056d2f5e385be2f20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
