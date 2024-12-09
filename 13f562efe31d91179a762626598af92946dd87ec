@@ -1,0 +1,343 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d53032db_14022ad9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T20:11:57Z",
+      "side": 1,
+      "message": "`Fixed`, even 😊",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 3
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c16cbfce_4f870e6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T20:11:57Z",
+      "side": 1,
+      "message": "LGTM with a couple of comments.\n\nWith a CL of this size, it\u0027s hard to convince oneself that all relevant code has been updated. But I guess if there _was_ something missing, we\u0027d expect that to manifest in the form of signature verification failures?",
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58acaf07_1b9ee65f",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3847,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T20:11:57Z",
+      "side": 1,
+      "message": "Can you please add a comment explaining why we don\u0027t need to do a signature check here?",
+      "range": {
+        "startLine": 3847,
+        "startChar": 5,
+        "endLine": 3847,
+        "endChar": 40
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56246ed3_a6428baa",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2596,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T20:11:57Z",
+      "side": 1,
+      "message": "nit: I think the idea is that `MacroAssembler` functions use other `MacroAssembler`-level helpers, i.e. `Cmp` rather than `Assembler::cmp`. (In most cases that doesn\u0027t make a difference except for a few DCHECKs, but sometimes there\u0027s extra logic in them.)",
+      "range": {
+        "startLine": 2596,
+        "startChar": 2,
+        "endLine": 2596,
+        "endChar": 5
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3818f739_6b4c1962",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3296,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T20:11:57Z",
+      "side": 1,
+      "message": "Please guard this offset with a `static_assert` or by making it a computed constant. Private fields make it a bit annoying, but I think you could hack it by having a public `static constexpr int kOffsetOfSignatureHash \u003d offsetof(WasmCodePointerTableEntry, signature_hash_);` in `WasmCodePointerTable` (which is already a `friend` of `...Entry`).",
+      "range": {
+        "startLine": 3296,
+        "startChar": 63,
+        "endLine": 3296,
+        "endChar": 64
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9ca87169_35e71502",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3306,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T20:11:57Z",
+      "side": 1,
+      "message": "nit: for a fair performance comparison, let\u0027s avoid touching the non-sandbox code path here, i.e. keep this line with `times_8` (and without `shlq(..., 3)`) in the `#else` block, and duplicate it with `times_1` into the end of the `#ifdef` block.",
+      "range": {
+        "startLine": 3306,
+        "startChar": 2,
+        "endLine": 3306,
+        "endChar": 75
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f1a96ee_0cf228ab",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3304,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T20:11:57Z",
+      "side": 1,
+      "message": "I think you can use `call_descriptor-\u003esignature_hash()` here instead, then you don\u0027t need to add the `CanonicalSig* sig` as a parameter, making most of the changes in this file and `wasm-compiler.cc` unnecessary.",
+      "range": {
+        "startLine": 3304,
+        "startChar": 28,
+        "endLine": 3304,
+        "endChar": 61
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17f2bb94_fcb8cc3f",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T20:11:57Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 39
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8dd92f74_78f3c196",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 9441,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T20:11:57Z",
+      "side": 1,
+      "message": "While this function only does any work on 32-bit platforms, and we don\u0027t (currently?) care about CFI/Sandbox there, I think it\u0027d be good to update `ReplaceTypeInCallDescriptorWith()` (in `linkage.cc`) nevertheless to pass through the original call descriptor\u0027s signature hash to the lowered call descriptor. Might save someone some debugging in the future 😊",
+      "range": {
+        "startLine": 9441,
+        "startChar": 28,
+        "endLine": 9441,
+        "endChar": 52
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45a3a95a_67a27b18",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1384,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T20:11:57Z",
+      "side": 1,
+      "message": "Unrelated to the CL at hand: I think this comment is somewhat outdated, no? Now that we use CPT handles, isn\u0027t it guaranteed that all valid CPT handles fit into a Smi, so there is no truncation happening any more?",
+      "range": {
+        "startLine": 1384,
+        "startChar": 4,
+        "endLine": 1384,
+        "endChar": 71
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bb4ae11_23012327",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T20:11:57Z",
+      "side": 1,
+      "message": "nit: this comment has moved to the wrong line.",
+      "range": {
+        "startLine": 1138,
+        "startChar": 38,
+        "endLine": 1138,
+        "endChar": 54
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a58142a8_5d842b2f",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T20:11:57Z",
+      "side": 1,
+      "message": "nit: to avoid accidentally wasting space due to field alignment, please move this to other 8-byte fields (i.e. around lines 412-420).",
+      "range": {
+        "startLine": 431,
+        "startChar": 2,
+        "endLine": 431,
+        "endChar": 33
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d539987_570ee718",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T20:11:57Z",
+      "side": 1,
+      "message": "nit: slightly cheaper and shorter: `func-\u003esig`. That gives you the non-canonicalized signature, but that\u0027s okay, because canonicalization never changes the signature hash.",
+      "range": {
+        "startLine": 510,
+        "startChar": 8,
+        "endLine": 510,
+        "endChar": 69
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3e375b82_0b232fa9",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2037,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T20:11:57Z",
+      "side": 1,
+      "message": "At least one of the five callers of this function has just computed the signature hash, at least two more can read it off a non-nullptr `compiled_wrapper`. How about passing it in as a parameter to avoid having to compute it here?",
+      "range": {
+        "startLine": 2037,
+        "startChar": 13,
+        "endLine": 2037,
+        "endChar": 27
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3f571e24_16f3ebb8",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-09T20:11:57Z",
+      "side": 1,
+      "message": "shorter: `function.sig`",
+      "range": {
+        "startLine": 307,
+        "startChar": 12,
+        "endLine": 307,
+        "endChar": 67
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
