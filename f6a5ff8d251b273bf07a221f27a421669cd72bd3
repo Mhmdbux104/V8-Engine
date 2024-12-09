@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1a80b6cb_a1d6fff9",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 1104,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-09T15:11:36Z",
+      "side": 1,
+      "message": "Yes, it would not be actually load-bearing for the sandbox. Mostly to prevent people from using the api when not appropriate. It could still be a check since it\u0027s compile time and cheap enough...",
+      "parentUuid": "bd22d9d4_1cee6b66",
+      "revId": "f6a5ff8d251b273bf07a221f27a421669cd72bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "0fbc53ed_b96f9848",
         "filename": "src/maglev/maglev-ir.cc",
         "patchSetId": 6
