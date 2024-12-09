@@ -866,6 +866,7 @@ UNINITIALIZED_TEST(PromotionMarkCompact) {
 UNINITIALIZED_TEST(PromotionScavenge) {
   if (v8_flags.minor_ms) return;
   if (v8_flags.single_generation) return;
+  if (v8_flags.stress_scavenger_fast_promotion_mode) return;
 
   v8_flags.stress_concurrent_allocation = false;  // For SealCurrentObjects.
   v8_flags.shared_string_table = true;
@@ -913,6 +914,7 @@ UNINITIALIZED_TEST(PromotionScavengeOldToShared) {
   }
   if (v8_flags.single_generation) return;
   if (v8_flags.stress_concurrent_allocation) return;
+  if (v8_flags.stress_scavenger_fast_promotion_mode) return;
 
   v8_flags.shared_string_table = true;
   i::FlagList::EnforceFlagImplications();
