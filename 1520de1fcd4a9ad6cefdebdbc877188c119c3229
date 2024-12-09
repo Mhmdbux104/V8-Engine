@@ -86,6 +86,24 @@
       "parentUuid": "2e87c08f_69d28d71",
       "revId": "1520de1fcd4a9ad6cefdebdbc877188c119c3229",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "64bff051_6e5f4da9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-09T10:55:57Z",
+      "side": 1,
+      "message": "I can reproduce the failures by running `cctest/test-run-wasm/RunWasmLiftoff_F32ReinterpretI32` on an x64 optdebug build.\n\nThese are my args.gn:\n```\nis_component_build \u003d true\nis_debug \u003d true\nsymbol_level \u003d 2\ntarget_cpu \u003d \"x64\"\nv8_enable_sandbox \u003d true\nuse_remoteexec \u003d true\nv8_enable_backtrace \u003d true\nv8_enable_fast_mksnapshot \u003d true\nv8_enable_verify_heap \u003d true\nv8_optimized_debug \u003d true\nv8_code_comments \u003d true\nuse_siso \u003d false\n```\n\nMost of that shouldn\u0027t be needed and the bots are unhappy on release, debug and I think on all platforms (ia32, arm, x64, arm64).",
+      "parentUuid": "7c4e7d1c_08fdf315",
+      "revId": "1520de1fcd4a9ad6cefdebdbc877188c119c3229",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
