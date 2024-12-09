@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0cbfa4b_ccdafb4b",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-12-09T19:50:27Z",
+      "side": 1,
+      "message": "Can `kChangeFloat16RawBitsToFloat64` be detected with the same feature flag as the truncation direction? Or does it actually need different arch features?",
+      "revId": "b3506f870e47276b850ee0698c8030b7960eba93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1228c94f_6646369e",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-12-09T19:50:27Z",
+      "side": 1,
+      "message": "This would need to change as well if you\u0027re changing the width of the type.",
+      "range": {
+        "startLine": 428,
+        "startChar": 34,
+        "endLine": 428,
+        "endChar": 42
+      },
+      "revId": "b3506f870e47276b850ee0698c8030b7960eba93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
