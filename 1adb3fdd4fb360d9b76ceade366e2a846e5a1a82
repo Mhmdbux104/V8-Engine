@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35f4b1bc_d9feee03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-12-09T21:58:03Z",
+      "side": 1,
+      "message": "Igor, PTAL. Time to try to turn it on.",
+      "revId": "1adb3fdd4fb360d9b76ceade366e2a846e5a1a82",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
