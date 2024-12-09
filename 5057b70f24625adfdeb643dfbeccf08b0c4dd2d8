@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "712032ec_3861cc73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-09T15:32:14Z",
+      "side": 1,
+      "message": "very nice. lgtm % comment. thanks",
+      "revId": "5057b70f24625adfdeb643dfbeccf08b0c4dd2d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ba8ecb1_2523bb80",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 5846,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-09T15:32:14Z",
+      "side": 1,
+      "message": "remove this todo",
+      "revId": "5057b70f24625adfdeb643dfbeccf08b0c4dd2d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
