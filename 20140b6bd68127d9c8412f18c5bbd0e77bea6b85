@@ -87,6 +87,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bfb339c_0252e7b4",
+        "filename": "src/wasm/wasm-code-pointer-table.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-09T13:24:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9595821a_f1412c9e",
+      "range": {
+        "startLine": 163,
+        "startChar": 20,
+        "endLine": 163,
+        "endChar": 28
+      },
+      "revId": "20140b6bd68127d9c8412f18c5bbd0e77bea6b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3f573ee_9345db7d",
@@ -110,6 +134,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8409271c_60f89bf5",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-09T13:24:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a3f573ee_9345db7d",
+      "range": {
+        "startLine": 91,
+        "startChar": 22,
+        "endLine": 91,
+        "endChar": 43
+      },
+      "revId": "20140b6bd68127d9c8412f18c5bbd0e77bea6b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "02f11c39_2005a05f",
@@ -123,6 +171,30 @@
       "writtenOn": "2024-12-09T10:12:33Z",
       "side": 1,
       "message": "Idea: name this `raw_call_target`, and in `wasm-objects[-inl].h` define a wrapper accessor `WasmInternalFunction::call_target() const { return WasmCodePointer{raw_call_target()}` (and similar setter), to simplify a bunch of call sites elsewhere in this CL.",
+      "range": {
+        "startLine": 92,
+        "startChar": 2,
+        "endLine": 92,
+        "endChar": 31
+      },
+      "revId": "20140b6bd68127d9c8412f18c5bbd0e77bea6b85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4a86dcd_73429717",
+        "filename": "src/wasm/wasm-objects.tq",
+        "patchSetId": 1
+      },
+      "lineNbr": 92,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-09T13:24:27Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "02f11c39_2005a05f",
       "range": {
         "startLine": 92,
         "startChar": 2,
