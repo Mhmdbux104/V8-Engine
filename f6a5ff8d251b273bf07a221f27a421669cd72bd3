@@ -16,6 +16,41 @@
       "message": "Oli, WDYT. I don\u0027t love the ifdefs, but it\u0027s either that or a dummy `function.dispatch_handle()` when leaptiering is disabled.",
       "revId": "f6a5ff8d251b273bf07a221f27a421669cd72bd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba9970e7_dec92d43",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-09T15:03:16Z",
+      "side": 1,
+      "message": "Yeah, I think overall the pain is slightly smaller with the ifdefs. I am progressing towards getting rid of non-leaptiering.",
+      "parentUuid": "6d8748d5_d9a7dc51",
+      "revId": "f6a5ff8d251b273bf07a221f27a421669cd72bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fbc53ed_b96f9848",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5834,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-09T15:03:16Z",
+      "side": 1,
+      "message": "I am not sure I understand why this is needed and why we don\u0027t just use the current `if (shared_function_info().HasBuiltinId()) ...` code with and without leaptiering?",
+      "revId": "f6a5ff8d251b273bf07a221f27a421669cd72bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
