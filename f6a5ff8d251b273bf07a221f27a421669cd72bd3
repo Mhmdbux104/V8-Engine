@@ -158,6 +158,24 @@
       "parentUuid": "d02ca0c8_4136924f",
       "revId": "f6a5ff8d251b273bf07a221f27a421669cd72bd3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5303f299_da6719fb",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 5834,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-09T15:17:03Z",
+      "side": 1,
+      "message": "I see. I think the problem here is that only few builtins have canonical dispatch handles. So I think we will actually do less CallBuiltin\u0027s. That might actually be one source of your performance diffs.",
+      "parentUuid": "c50ae6ed_bb3606d3",
+      "revId": "f6a5ff8d251b273bf07a221f27a421669cd72bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
