@@ -22,6 +22,30 @@
       },
       "revId": "17e7c8b4b0c726bc0e9957f6ad7aad6b78c907b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5f44a31_3c53621a",
+        "filename": "builders/tools.star",
+        "patchSetId": 1
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1524899
+      },
+      "writtenOn": "2024-12-09T11:41:43Z",
+      "side": 1,
+      "message": "That\u0027s how it is named in Chromiumdash as well. This might even be intentionally the case to distinguish between a scheduling phase (milestones endpoint) and a release channel (releases endpoint). Though, I don\u0027t quite understand the precise difference between both concepts is.",
+      "parentUuid": "bc6bbfaa_651dd375",
+      "range": {
+        "startLine": 163,
+        "startChar": 77,
+        "endLine": 163,
+        "endChar": 85
+      },
+      "revId": "17e7c8b4b0c726bc0e9957f6ad7aad6b78c907b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
