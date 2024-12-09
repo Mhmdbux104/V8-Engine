@@ -1280,6 +1280,19 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return builtin_dispatch_handle(
         JSBuiltinDispatchHandleRoot::to_idx(builtin));
   }
+  V8_INLINE std::optional<Builtin> builtin_for_dispatch_handle(
+      JSDispatchHandle handle) {
+#if V8_STATIC_DISPATCH_HANDLES_BOOL
+    if (!JSDispatchTable::InReadOnlySegment(handle)) return {};
+    JSBuiltinDispatchHandleRoot::Idx idx =
+        static_cast<JSBuiltinDispatchHandleRoot::Idx>(
+            JSDispatchTable::GetReadOnlySegmentEntryForStaticHandle(handle));
+    return JSBuiltinDispatchHandleRoot::to_builtin(idx);
+#else
+    // TODO(leszeks): We could search the builtin_dispatch_table here.
+    return {};
+#endif
+  }
 
   JSDispatchTable::Space* GetJSDispatchTableSpaceFor(Address owning_slot) {
     DCHECK(!ReadOnlyHeap::Contains(owning_slot));

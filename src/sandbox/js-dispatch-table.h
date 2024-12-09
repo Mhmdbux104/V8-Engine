@@ -239,8 +239,10 @@ class V8_EXPORT_PRIVATE JSDispatchTable
   // are in the overall first read only segment of the whole table.
 #if V8_STATIC_DISPATCH_HANDLES_BOOL
   static JSDispatchHandle GetStaticHandleForReadOnlySegmentEntry(int index) {
-    return static_cast<JSDispatchHandle>(kInternalNullEntryIndex + 1 + index)
-           << kJSDispatchHandleShift;
+    return IndexToHandle(kInternalNullEntryIndex + 1 + index);
+  }
+  static int GetReadOnlySegmentEntryForStaticHandle(JSDispatchHandle handle) {
+    return HandleToIndex(handle) - 1 - kInternalNullEntryIndex;
   }
 #endif  // V8_STATIC_DISPATCH_HANDLES_BOOL
   static bool InReadOnlySegment(JSDispatchHandle handle) {
