@@ -508,29 +508,45 @@ transitioning javascript builtin IteratorPrototypeDrop(
     const o = Cast<JSReceiver>(receiver)
         otherwise ThrowTypeError(MessageTemplate::kCalledOnNonObject, methodName);
 
-    // 3. Let numLimit be ? ToNumber(limit).
-    const numLimit = ToNumber_Inline(limit);
+    // 3. Let iterated be the Iterator Record { [[Iterator]]: O, [[NextMethod]]:
+    // undefined, [[Done]]: *false* }.
+    let iterated = IteratorRecord{object: o, next: Undefined};
 
-    // 4. If numLimit is NaN, throw a RangeError exception.
-    if (NumberIsNaN(numLimit)) goto RangeError;
+    let numLimit: Number;
+    try {
+      // 4. Let numLimit be Completion(ToNumber(limit)).
+      numLimit = ToNumber_Inline(limit);
+    } catch (e, message) {
+      // 5. IfAbruptCloseIterator(numLimit, iterated).
+      IteratorCloseOnException(iterated);
+      ReThrowWithMessage(context, e, message);
+    }
 
-    // 5. Let integerLimit be ! ToIntegerOrInfinity(numLimit).
+    // 6. If numLimit is NaN, then
+    // 1. Let error be ThrowCompletion(a newly created RangeError object).
+    // 2. Return ? IteratorClose(iterated, error).
+    if (NumberIsNaN(numLimit)) goto RangeError(iterated);
+
+    // 7. Let integerLimit be ! ToIntegerOrInfinity(numLimit).
     const integerLimit = ToInteger_Inline(numLimit);
 
-    // 6. If integerLimit < 0, throw a RangeError exception.
-    if (integerLimit < 0) goto RangeError;
+    // 8. If integerLimit < 0, then
+    // 1. Let error be ThrowCompletion(a newly created *RangeError* object).
+    // 2. Return ? IteratorClose(iterated, error).
+    if (integerLimit < 0) goto RangeError(iterated);
 
-    // 5. Let iterated be ? GetIteratorDirect(O).
-    const iterated = GetIteratorDirect(o);
+    // 9. Let iterated be ? GetIteratorDirect(O).
+    iterated = GetIteratorDirect(o);
 
-    // Step 6 implemented in IteratorDropHelperNext
+    // Step 10 implemented in IteratorDropHelperNext
 
-    // 7. Let result be CreateIteratorFromClosure(closure, "Iterator Helper",
+    // 11. Let result be CreateIteratorFromClosure(closure, "Iterator Helper",
     //    %IteratorHelperPrototype%).
-    // 8. Set result.[[UnderlyingIterator]] to iterated.
-    // 9. Return result.
+    // 12. Set result.[[UnderlyingIterator]] to iterated.
+    // 13. Return result.
     return NewJSIteratorDropHelper(iterated, integerLimit);
-  } label RangeError deferred {
+  } label RangeError(iterated: IteratorRecord) deferred {
+    IteratorCloseOnException(iterated);
     ThrowRangeError(MessageTemplate::kMustBePositive, limit);
   }
 }
