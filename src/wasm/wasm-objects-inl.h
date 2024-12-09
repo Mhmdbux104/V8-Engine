@@ -474,6 +474,8 @@ CODE_POINTER_ACCESSORS(WasmExportedFunctionData, c_wrapper_code,
 
 PRIMITIVE_ACCESSORS(WasmExportedFunctionData, sig, const wasm::CanonicalSig*,
                     kSigOffset)
+PRIMITIVE_ACCESSORS(WasmExportedFunctionData, signature_hash, uint64_t,
+                    kSignatureHashOffset)
 
 wasm::CanonicalTypeIndex WasmExportedFunctionData::sig_index() const {
   return wasm::CanonicalTypeIndex{

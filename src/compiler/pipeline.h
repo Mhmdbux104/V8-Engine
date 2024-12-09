@@ -114,8 +114,9 @@ class Pipeline : public AllStatic {
 
   // Run the pipeline on a machine graph and generate code.
   static wasm::WasmCompilationResult GenerateCodeForWasmNativeStub(
-      CallDescriptor* call_descriptor, MachineGraph* mcgraph, CodeKind kind,
-      const char* debug_name, const AssemblerOptions& assembler_options,
+      const wasm::CanonicalSig* sig, CallDescriptor* call_descriptor,
+      MachineGraph* mcgraph, CodeKind kind, const char* debug_name,
+      const AssemblerOptions& assembler_options,
       SourcePositionTable* source_positions = nullptr);
 
   static wasm::WasmCompilationResult
