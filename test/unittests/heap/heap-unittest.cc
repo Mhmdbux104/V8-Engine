@@ -426,7 +426,9 @@ static size_t GetRememberedSetSize(Tagged<HeapObject> obj) {
 }  // namespace
 
 TEST_F(HeapTest, RememberedSet_InsertOnPromotingObjectToOld) {
-  if (v8_flags.single_generation || v8_flags.stress_incremental_marking) return;
+  if (v8_flags.single_generation || v8_flags.stress_incremental_marking ||
+      v8_flags.stress_scavenger_fast_promotion_mode)
+    return;
   v8_flags.stress_concurrent_allocation = false;  // For SealCurrentObjects.
   ManualGCScope manual_gc_scope(isolate());
   Factory* factory = isolate()->factory();
@@ -765,6 +767,7 @@ TEST_F(HeapTest, Regress364396306) {
   if (v8_flags.single_generation) return;
   if (v8_flags.separate_gc_phases) return;
   if (v8_flags.minor_ms) return;
+  if (v8_flags.stress_scavenger_fast_promotion_mode) return;
 
   auto* iso = i_isolate();
   auto* heap = iso->heap();

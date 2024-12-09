@@ -7,6 +7,7 @@
 
 #include "src/base/sanitizer/msan.h"
 #include "src/common/globals.h"
+#include "src/flags/flags.h"
 #include "src/heap/heap.h"
 #include "src/heap/new-spaces.h"
 #include "src/heap/paged-spaces-inl.h"
@@ -54,6 +55,21 @@ bool NewSpace::Contains(Tagged<Object> o) const {
 
 bool NewSpace::Contains(Tagged<HeapObject> o) const {
   return MemoryChunk::FromHeapObject(o)->InNewSpace();
+}
+
+template <SemiSpaceId semi_space>
+void NewSpace::PromotePageToOldSpace(PageMetadata* page) {
+  DCHECK(!page->Chunk()->IsFlagSet(MemoryChunk::PAGE_NEW_OLD_PROMOTION));
+  DCHECK(page->Chunk()->InYoungGeneration());
+  if constexpr (semi_space == SemiSpaceId::kToSpace) {
+    DCHECK(!v8_flags.minor_ms);
+    SemiSpaceNewSpace::From(this)->RemoveToPage(page);
+  } else {
+    RemovePage(page);
+  }
+  PageMetadata* new_page = PageMetadata::ConvertNewToOld(page);
+  DCHECK(!new_page->Chunk()->InYoungGeneration());
+  USE(new_page);
 }
 
 // -----------------------------------------------------------------------------
