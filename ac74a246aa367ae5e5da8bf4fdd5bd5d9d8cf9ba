@@ -33,6 +33,23 @@
       "message": "LGTM",
       "revId": "ac74a246aa367ae5e5da8bf4fdd5bd5d9d8cf9ba",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0636939f_3ac5df36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-10T17:56:30Z",
+      "side": 1,
+      "message": "Thanks, landing.",
+      "revId": "ac74a246aa367ae5e5da8bf4fdd5bd5d9d8cf9ba",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
