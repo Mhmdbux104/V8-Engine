@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2cef71f_c3f3bf83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-12-10T01:55:37Z",
+      "side": 1,
+      "message": "Could you take a look?\n\nSince leaptiering looks like done now, I tried to enable sparkplug for CET shadow stack, but I found the following test failing.\n```\n.\\out\\build\\d8.exe --test test\\mjsunit\\mjsunit.js test\\debugger\\test-api.js test\\debugger\\debug\\regress\\regress-crbug-467180.js --random-seed\u003d2146748963 --nohard-abort --verify-heap --testing-d8-test-runner --enable-inspector --allow-natives-syntax\n```\n\nIt was an issue that V8 updates return addresses to discard baseline code. So, I patched the discarded baseline code and marked the code for deoptimization so that the stack frame can be interpreted as InterpretedFrame. It\u0027s a similar approach as https://chromium-review.googlesource.com/c/v8/v8/+/5726440",
+      "revId": "d45a7bd58e1db5510db1adf0bcc49a663d67af4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "222bd3bd_16daf697",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-12-10T01:55:37Z",
+      "side": 1,
+      "message": "There\u0027s another return address update here, but I didn\u0027t fix it because this code is executed only when `--deopt-to-baseline` is enabled, which is disabled by default.",
+      "revId": "d45a7bd58e1db5510db1adf0bcc49a663d67af4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7854d62a_367d43b2",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2889,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-12-10T01:55:37Z",
+      "side": 1,
+      "message": "@leszeks I\u0027m wondering if we can remove `--deopt-to-baseline` and its implementations. It was disabled by default a year ago, and the issue says there was no perf impact.",
+      "revId": "d45a7bd58e1db5510db1adf0bcc49a663d67af4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
