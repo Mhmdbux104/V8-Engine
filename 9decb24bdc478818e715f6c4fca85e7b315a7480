@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "887cbeec_5b46fadf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-10T08:30:11Z",
+      "side": 1,
+      "message": "This lgtm, but I don\u0027t really know much about the build system. Michael, can you ptal?",
+      "revId": "9decb24bdc478818e715f6c4fca85e7b315a7480",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
