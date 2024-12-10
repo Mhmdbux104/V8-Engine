@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46dcc9da_45b9f622",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-12-10T16:22:35Z",
+      "side": 1,
+      "message": "One more thing that I missed earlier: we should be able to remove this now.\nThis was kind of a hack because `ThrowWasmError` is also called in other places, so we had to conform to the function\u0027s expectation which is that the thread-in-wasm flag is set.\n`ThrowWasmSuspendError` OTOH is only used from the wrapper, so we can leave the thread-in-wasm flag cleared, and remove the `ClearThreadInWasmScope` from the runtime function l.332.",
+      "range": {
+        "startLine": 1274,
+        "startChar": 0,
+        "endLine": 1280,
+        "endChar": 0
+      },
+      "revId": "f527f2cb4b35b7bdc3ad38bbe435e4a3c4f98695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
