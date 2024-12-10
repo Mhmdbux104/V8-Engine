@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cb1af0c3_cfd807ef",
+        "filename": "src/base/strong-alias.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-10T13:49:11Z",
+      "side": 1,
+      "message": "As discussed offline, I used this name because it\u0027s copied from Chromium, and I think the consistency is worthwhile.",
+      "parentUuid": "dc4cac08_e818f840",
+      "revId": "b5a175e630271049a3c813f7fb3fef46bb597425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5a62dd9d_bc579fc7",
         "filename": "src/base/strong-alias.h",
         "patchSetId": 2
@@ -65,6 +83,24 @@
       "writtenOn": "2024-12-10T13:43:10Z",
       "side": 1,
       "message": "I don\u0027t really like that this is called `value`. The StrongAlias is the value. This is a downcast. From the ergonomics pov it would be most amazing if we could instead somehow make this work with `static_cast\u003cUnderlyingType\u003e(x)`. Not sure if that is possible though. Alternatively something like `to_base_type()` or similar?",
+      "revId": "b5a175e630271049a3c813f7fb3fef46bb597425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d94a527d_05fad2a0",
+        "filename": "src/base/strong-alias.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-10T13:49:11Z",
+      "side": 1,
+      "message": "the static_cast should already work because of the overloaded `operator UnderlyingType` below. That said, I prefer a member method (or `operator*`) because then you don\u0027t need to be consistent about the underlying type.",
+      "parentUuid": "5a62dd9d_bc579fc7",
       "revId": "b5a175e630271049a3c813f7fb3fef46bb597425",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
