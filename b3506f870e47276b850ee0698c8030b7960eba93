@@ -20,6 +20,42 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "36f2a427_7e9c8665",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-12-10T23:41:47Z",
+      "side": 1,
+      "message": "As per my investigation, we don\u0027t need duplicated flag.\n\nX64, IA32",
+      "parentUuid": "e0cbfa4b_ccdafb4b",
+      "revId": "b3506f870e47276b850ee0698c8030b7960eba93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3947353_e2c35e0b",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 415,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-12-10T23:41:47Z",
+      "side": 1,
+      "message": "Oh thank you for this question!\nAccording to my research, we don\u0027t need a duplicate flag. \n\nX64, IA32: AVX F16C\n  *  _mm_cvtph_ps \n  *  _mm_cvtps_ph\n\narm64: NEON\n  * vcvt_f16_f32\n  * vcvt_f32_f16\n\nriscv: Zfh \n  * FCVT.S.H\n  * FCVT.H.S\n\nThese are all support reverse conversion with the extensions.\n\nAnd it seems that other architectures are not supported as hardware instructions.\n\nHence, I change this flag name to use both ways: Load and Store.",
+      "parentUuid": "e0cbfa4b_ccdafb4b",
+      "revId": "b3506f870e47276b850ee0698c8030b7960eba93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1228c94f_6646369e",
         "filename": "src/compiler/machine-operator.h",
         "patchSetId": 5
@@ -31,6 +67,30 @@
       "writtenOn": "2024-12-09T19:50:27Z",
       "side": 1,
       "message": "This would need to change as well if you\u0027re changing the width of the type.",
+      "range": {
+        "startLine": 428,
+        "startChar": 34,
+        "endLine": 428,
+        "endChar": 42
+      },
+      "revId": "b3506f870e47276b850ee0698c8030b7960eba93",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7cf046ec_56741c5d",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2024-12-10T23:41:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1228c94f_6646369e",
       "range": {
         "startLine": 428,
         "startChar": 34,
