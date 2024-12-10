@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcb3a3bc_2334c559",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-10T13:43:10Z",
+      "side": 1,
+      "message": "Love it. Some bike-shedding below. Otoh, if this is a chrome concept there is also value in not diverging from it.",
+      "revId": "b5a175e630271049a3c813f7fb3fef46bb597425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc4cac08_e818f840",
+        "filename": "src/base/strong-alias.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-10T13:43:10Z",
+      "side": 1,
+      "message": "While after reading the comment this thing makes a lot of (intuitive) sense, the name `StrongAlias` somehow didn\u0027t really get me on the right track initially. If anything I think it would have to be `StrongTypeAlias`. Not sure if I have a better idea. We could also just name it `Typedef`.",
+      "revId": "b5a175e630271049a3c813f7fb3fef46bb597425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a62dd9d_bc579fc7",
+        "filename": "src/base/strong-alias.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-10T13:43:10Z",
+      "side": 1,
+      "message": "I don\u0027t really like that this is called `value`. The StrongAlias is the value. This is a downcast. From the ergonomics pov it would be most amazing if we could instead somehow make this work with `static_cast\u003cUnderlyingType\u003e(x)`. Not sure if that is possible though. Alternatively something like `to_base_type()` or similar?",
+      "revId": "b5a175e630271049a3c813f7fb3fef46bb597425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
