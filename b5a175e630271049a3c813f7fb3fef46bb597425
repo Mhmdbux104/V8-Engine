@@ -35,6 +35,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b13142_3b94bf9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-10T13:59:47Z",
+      "side": 1,
+      "message": "lgtm. Thanks for this nice refactoring.",
+      "revId": "b5a175e630271049a3c813f7fb3fef46bb597425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080e9178_12323de2",
+        "filename": "src/base/strong-alias.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-10T13:59:47Z",
+      "side": 1,
+      "message": "Could you please link to the chrome implementation and add a comment that we chose to keep the api and naming identical.",
+      "revId": "b5a175e630271049a3c813f7fb3fef46bb597425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc4cac08_e818f840",
@@ -70,6 +104,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "deecdcee_9949f976",
+        "filename": "src/base/strong-alias.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-10T13:59:47Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cb1af0c3_cfd807ef",
+      "revId": "b5a175e630271049a3c813f7fb3fef46bb597425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a62dd9d_bc579fc7",
@@ -101,6 +153,24 @@
       "side": 1,
       "message": "the static_cast should already work because of the overloaded `operator UnderlyingType` below. That said, I prefer a member method (or `operator*`) because then you don\u0027t need to be consistent about the underlying type.",
       "parentUuid": "5a62dd9d_bc579fc7",
+      "revId": "b5a175e630271049a3c813f7fb3fef46bb597425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bfae7ef_345dbbbb",
+        "filename": "src/base/strong-alias.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-10T13:59:47Z",
+      "side": 1,
+      "message": "good point. Also let\u0027s just keep in sync with chrome here.",
+      "parentUuid": "d94a527d_05fad2a0",
       "revId": "b5a175e630271049a3c813f7fb3fef46bb597425",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
