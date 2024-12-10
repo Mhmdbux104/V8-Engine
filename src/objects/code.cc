@@ -324,8 +324,12 @@ void Code::DisassembleOnlyCode(const char* name, std::ostream& os,
 
 #endif  // ENABLE_DISASSEMBLER
 
-void Code::TraceMarkForDeoptimization(Isolate* isolate, const char* reason) {
-  Deoptimizer::TraceMarkForDeoptimization(isolate, *this, reason);
+void Code::TraceMarkForDeoptimization(Isolate* isolate,
+                                      LazyDeoptimizeReason reason) {
+  // Eager deopts are already logged by the deoptimizer.
+  if (reason != LazyDeoptimizeReason::kEagerDeopt) {
+    Deoptimizer::TraceMarkForDeoptimization(isolate, *this, reason);
+  }
 }
 
 }  // namespace internal

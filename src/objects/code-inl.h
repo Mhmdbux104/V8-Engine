@@ -7,6 +7,7 @@
 
 #include "src/baseline/bytecode-offset-iterator.h"
 #include "src/codegen/code-desc.h"
+#include "src/deoptimizer/deoptimize-reason.h"
 #include "src/heap/heap-layout-inl.h"
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/objects/code.h"
@@ -496,9 +497,9 @@ void Code::set_marked_for_deoptimization(bool flag) {
 }
 
 inline void Code::SetMarkedForDeoptimization(Isolate* isolate,
-                                             const char* reason) {
+                                             LazyDeoptimizeReason reason) {
   set_marked_for_deoptimization(true);
-  if (reason && (v8_flags.trace_deopt || v8_flags.log_deopt)) {
+  if (v8_flags.trace_deopt || v8_flags.log_deopt) {
     TraceMarkForDeoptimization(isolate, reason);
   }
 #ifdef V8_ENABLE_LEAPTIERING
@@ -506,10 +507,34 @@ inline void Code::SetMarkedForDeoptimization(Isolate* isolate,
   if (handle != kNullJSDispatchHandle) {
     JSDispatchTable* jdt = GetProcessWideJSDispatchTable();
     if (SafeEquals(jdt->GetCode(handle))) {
-      // TODO(olivf): Use a dedicated builtin which re-sets the Budget according
-      // to which tier we currently are in.
-      GetProcessWideJSDispatchTable()->instance()->SetCodeNoWriteBarrier(
-          handle, *BUILTIN_CODE(isolate, CompileLazy));
+      jdt->SetCodeNoWriteBarrier(handle, *BUILTIN_CODE(isolate, CompileLazy));
+      if (v8_flags.reopt_after_lazy_deopts) {
+        switch (reason) {
+          // Somewhat arbitrary list of lazy deopt reasons which we expect to be
+          // stable enough to warrant immediate re-optimization.
+          case LazyDeoptimizeReason::kMapDeprecated:
+          case LazyDeoptimizeReason::kPrototypeChange:
+          case LazyDeoptimizeReason::kPropertyCellChange:
+          case LazyDeoptimizeReason::kFieldRepresentationChange:
+          case LazyDeoptimizeReason::kFieldTypeChange:
+          case LazyDeoptimizeReason::kFieldTypeConstChange:
+          case LazyDeoptimizeReason::kInitialMapChange:
+          case LazyDeoptimizeReason::kAllocationSiteTenuringChange:
+          case LazyDeoptimizeReason::kAllocationSiteTransitionChange:
+          case LazyDeoptimizeReason::kScriptContextSlotPropertyChange:
+          case LazyDeoptimizeReason::kEmptyContextExtensionChange:
+          case LazyDeoptimizeReason::kExceptionCaught:
+          case LazyDeoptimizeReason::kFrameValueMaterialized:
+            jdt->SetTieringRequest(
+                handle,
+                v8_flags.maglev ? TieringBuiltin::kStartMaglevOptimizeJob
+                                : TieringBuiltin::kStartTurbofanOptimizeJob,
+                isolate);
+            break;
+          default:
+            break;
+        }
+      }
     }
     // Ensure we don't try to patch the entry multiple times.
     set_js_dispatch_handle(kNullJSDispatchHandle);
