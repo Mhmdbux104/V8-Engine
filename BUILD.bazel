@@ -2482,6 +2482,8 @@ filegroup(
         "src/third_party/siphash/halfsiphash.cc",
         "src/third_party/siphash/halfsiphash.h",
         "src/third_party/utf8-decoder/utf8-decoder.h",
+        "src/third_party/simdutf/simdutf.cpp",
+        "src/third_party/simdutf/simdutf.h",
         "src/torque/runtime-macro-shims.h",
         "src/tracing/trace-event.cc",
         "src/tracing/trace-event.h",
