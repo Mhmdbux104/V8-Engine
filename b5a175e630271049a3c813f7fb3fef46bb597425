@@ -69,6 +69,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2331ef84_b5e8c366",
+        "filename": "src/base/strong-alias.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-10T14:43:55Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "080e9178_12323de2",
+      "revId": "b5a175e630271049a3c813f7fb3fef46bb597425",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc4cac08_e818f840",
