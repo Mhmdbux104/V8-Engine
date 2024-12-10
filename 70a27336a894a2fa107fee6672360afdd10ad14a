@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ed0d0b1_61ca1b0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-10T10:37:53Z",
+      "side": 1,
+      "message": "ptal.\n\nb/382554723 was already fixed by the previous landing of this CL thanks to filtering objects in the conservative visitor.\nb/383147031 is  fixed  in https://chromium-review.googlesource.com/c/v8/v8/+/6083873/1..3 by removing a wrong DCHECK.\nhttps://chromium-review.googlesource.com/c/v8/v8/+/6083873/1..3 also inlines the gcc fix originally landed in crrev.com/c/6080911.",
+      "revId": "70a27336a894a2fa107fee6672360afdd10ad14a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
