@@ -1,0 +1,96 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3f301fe_c794dbb4",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8590,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-10T10:48:43Z",
+      "side": 0,
+      "message": "FYI: This is the set that we continue to support.",
+      "range": {
+        "startLine": 8581,
+        "startChar": 4,
+        "endLine": 8590,
+        "endChar": 17
+      },
+      "revId": "c29460cf901aa7353a30f170fc8ae2ff897e59b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16faa7b2_91ff78e7",
+        "filename": "src/compiler/wasm-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8603,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-10T10:48:43Z",
+      "side": 0,
+      "message": "FYI: This is the set for which equivalent Wasm instructions exist.",
+      "range": {
+        "startLine": 8591,
+        "startChar": 4,
+        "endLine": 8603,
+        "endChar": 24
+      },
+      "revId": "c29460cf901aa7353a30f170fc8ae2ff897e59b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f04028a_15ceb404",
+        "filename": "test/mjsunit/wasm/asm-wasm-math-intrinsic.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 245,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-10T10:48:43Z",
+      "side": 0,
+      "message": "These were accidentally tested twice (see previous line). Dropping this duplication speeds up the test measurably (7s -\u003e 5s for x64.debug on my workstation).\n\nNote: this test tests asm.js, where we continue to use a different special-case mechanism (unrelated to imports), so this CL maintains test coverage here.",
+      "range": {
+        "startLine": 245,
+        "startChar": 4,
+        "endLine": 245,
+        "endChar": 54
+      },
+      "revId": "c29460cf901aa7353a30f170fc8ae2ff897e59b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c080eb4_48948e92",
+        "filename": "test/mjsunit/wasm/wasm-math-intrinsic.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-10T10:48:43Z",
+      "side": 0,
+      "message": "To make up for the lack of real-world use case for these, we tested them twice 😊\n\nThis test tests Wasm, so there\u0027s no point in having dedicated test coverage for functions that get no special handling (they just use regular wrappers now).",
+      "range": {
+        "startLine": 195,
+        "startChar": 21,
+        "endLine": 196,
+        "endChar": 53
+      },
+      "revId": "c29460cf901aa7353a30f170fc8ae2ff897e59b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
