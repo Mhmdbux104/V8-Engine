@@ -275,6 +275,8 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(TransitionElementsKindOrCheckMap)           \
   V(DebugPrint)                                 \
   V(CheckTurboshaftTypeOf)                      \
+  V(ChangeFloat16RawBitsToFloat64)              \
+  V(TruncateFloat64ToFloat16RawBits)            \
   V(Word32SignHint)
 
 // These Operations are the lowest level handled by Turboshaft, and are
@@ -1291,37 +1293,38 @@ struct FixedArityOperationT : OperationT<Derived> {
   }
 };
 
-#define SUPPORTED_OPERATIONS_LIST(V)                              \
-  V(float32_round_down, Float32RoundDown)                         \
-  V(float64_round_down, Float64RoundDown)                         \
-  V(float32_round_up, Float32RoundUp)                             \
-  V(float64_round_up, Float64RoundUp)                             \
-  V(float32_round_to_zero, Float32RoundTruncate)                  \
-  V(float64_round_to_zero, Float64RoundTruncate)                  \
-  V(float32_round_ties_even, Float32RoundTiesEven)                \
-  V(float64_round_ties_even, Float64RoundTiesEven)                \
-  V(float64_round_ties_away, Float64RoundTiesAway)                \
-  V(int32_div_is_safe, Int32DivIsSafe)                            \
-  V(uint32_div_is_safe, Uint32DivIsSafe)                          \
-  V(word32_shift_is_safe, Word32ShiftIsSafe)                      \
-  V(word32_ctz, Word32Ctz)                                        \
-  V(word64_ctz, Word64Ctz)                                        \
-  V(word64_ctz_lowerable, Word64CtzLowerable)                     \
-  V(word32_popcnt, Word32Popcnt)                                  \
-  V(word64_popcnt, Word64Popcnt)                                  \
-  V(word32_reverse_bits, Word32ReverseBits)                       \
-  V(word64_reverse_bits, Word64ReverseBits)                       \
-  V(float32_select, Float32Select)                                \
-  V(float64_select, Float64Select)                                \
-  V(int32_abs_with_overflow, Int32AbsWithOverflow)                \
-  V(int64_abs_with_overflow, Int64AbsWithOverflow)                \
-  V(word32_rol, Word32Rol)                                        \
-  V(word64_rol, Word64Rol)                                        \
-  V(word64_rol_lowerable, Word64RolLowerable)                     \
-  V(sat_conversion_is_safe, SatConversionIsSafe)                  \
-  V(word32_select, Word32Select)                                  \
-  V(word64_select, Word64Select)                                  \
-  V(float64_to_float16_raw_bits, TruncateFloat64ToFloat16RawBits) \
+#define SUPPORTED_OPERATIONS_LIST(V)                       \
+  V(float32_round_down, Float32RoundDown)                  \
+  V(float64_round_down, Float64RoundDown)                  \
+  V(float32_round_up, Float32RoundUp)                      \
+  V(float64_round_up, Float64RoundUp)                      \
+  V(float32_round_to_zero, Float32RoundTruncate)           \
+  V(float64_round_to_zero, Float64RoundTruncate)           \
+  V(float32_round_ties_even, Float32RoundTiesEven)         \
+  V(float64_round_ties_even, Float64RoundTiesEven)         \
+  V(float64_round_ties_away, Float64RoundTiesAway)         \
+  V(int32_div_is_safe, Int32DivIsSafe)                     \
+  V(uint32_div_is_safe, Uint32DivIsSafe)                   \
+  V(word32_shift_is_safe, Word32ShiftIsSafe)               \
+  V(word32_ctz, Word32Ctz)                                 \
+  V(word64_ctz, Word64Ctz)                                 \
+  V(word64_ctz_lowerable, Word64CtzLowerable)              \
+  V(word32_popcnt, Word32Popcnt)                           \
+  V(word64_popcnt, Word64Popcnt)                           \
+  V(word32_reverse_bits, Word32ReverseBits)                \
+  V(word64_reverse_bits, Word64ReverseBits)                \
+  V(float32_select, Float32Select)                         \
+  V(float64_select, Float64Select)                         \
+  V(int32_abs_with_overflow, Int32AbsWithOverflow)         \
+  V(int64_abs_with_overflow, Int64AbsWithOverflow)         \
+  V(word32_rol, Word32Rol)                                 \
+  V(word64_rol, Word64Rol)                                 \
+  V(word64_rol_lowerable, Word64RolLowerable)              \
+  V(sat_conversion_is_safe, SatConversionIsSafe)           \
+  V(word32_select, Word32Select)                           \
+  V(word64_select, Word64Select)                           \
+  V(float64_to_float16_raw_bits, Float16RawBitsConversion) \
+  V(float16_raw_bits_to_float64, Float16RawBitsConversion) \
   V(float16, Float16)
 
 class V8_EXPORT_PRIVATE SupportedOperations {
@@ -5809,6 +5812,7 @@ inline constexpr RegisterRepresentation RegisterRepresentationForArrayType(
     case kExternalUint16Array:
     case kExternalInt32Array:
     case kExternalUint32Array:
+    case kExternalFloat16Array:
       return RegisterRepresentation::Word32();
     case kExternalFloat32Array:
       return RegisterRepresentation::Float32();
@@ -5817,8 +5821,6 @@ inline constexpr RegisterRepresentation RegisterRepresentationForArrayType(
     case kExternalBigInt64Array:
     case kExternalBigUint64Array:
       return RegisterRepresentation::Word64();
-    case kExternalFloat16Array:
-      UNIMPLEMENTED();
   }
 }
 
@@ -6362,6 +6364,47 @@ struct SameValueOp : FixedArityOperationT<2, SameValueOp> {
 };
 V8_EXPORT_PRIVATE std::ostream& operator<<(std::ostream& os,
                                            SameValueOp::Mode mode);
+struct ChangeFloat16RawBitsToFloat64Op
+    : FixedArityOperationT<1, ChangeFloat16RawBitsToFloat64Op> {
+  static constexpr OpEffects effects = OpEffects();
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Float64()>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<MaybeRegisterRepresentation::Word32()>();
+  }
+
+  V<Word32> input() const { return Base::input<Word32>(0); }
+
+  explicit ChangeFloat16RawBitsToFloat64Op(V<Word32> input) : Base(input) {}
+
+  void Validate(const Graph& graph) const {}
+
+  auto options() const { return std::tuple{}; }
+};
+
+struct TruncateFloat64ToFloat16RawBitsOp
+    : FixedArityOperationT<1, TruncateFloat64ToFloat16RawBitsOp> {
+  static constexpr OpEffects effects = OpEffects();
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Word32()>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<MaybeRegisterRepresentation::Float64()>();
+  }
+
+  V<Float64> input() const { return Base::input<Float64>(0); }
+
+  explicit TruncateFloat64ToFloat16RawBitsOp(V<Float64> input) : Base(input) {}
+
+  void Validate(const Graph& graph) const {}
+
+  auto options() const { return std::tuple{}; }
+};
 
 struct Float64SameValueOp : FixedArityOperationT<2, Float64SameValueOp> {
   static constexpr OpEffects effects = OpEffects();

@@ -8529,7 +8529,7 @@ InstructionSelector::SupportedMachineOperatorFlags() {
                MachineOperatorBuilder::kLoadStorePairs;
   if (CpuFeatures::IsSupported(FP16)) {
     flags |= MachineOperatorBuilder::kFloat16 |
-             MachineOperatorBuilder::kTruncateFloat64ToFloat16RawBits;
+             MachineOperatorBuilder::kFloat16RawBitsConversion;
   }
   return flags;
 }

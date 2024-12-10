@@ -452,6 +452,9 @@ struct IsValidExternalReferenceType<Result (Class::*)(Args...)> {
     return ExternalReference(Redirect(FUNCTION_ADDR(Target), Type));       \
   }
 
+FUNCTION_REFERENCE(ieee754_fp32_to_fp16_value, fp16_ieee_from_fp32_value)
+FUNCTION_REFERENCE(ieee754_fp16_to_fp32_value, fp16_ieee_to_fp32_value)
+
 FUNCTION_REFERENCE(write_barrier_marking_from_code_function,
                    WriteBarrier::MarkingFromCode)
 
