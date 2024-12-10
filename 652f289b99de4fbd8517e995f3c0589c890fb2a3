@@ -16,6 +16,24 @@
       "message": "Hello\nhave you encountered any bugs associated with old version ?\n\nchanges looks good.",
       "revId": "652f289b99de4fbd8517e995f3c0589c890fb2a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c625c8_cbe1db0e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2024-12-10T06:31:05Z",
+      "side": 1,
+      "message": "On SpacemiT K1 encountered a bug when build open-webui. It occurs Illegal instruction error.",
+      "parentUuid": "f2c21d09_e5d1fc52",
+      "revId": "652f289b99de4fbd8517e995f3c0589c890fb2a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
