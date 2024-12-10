@@ -16,6 +16,46 @@
       "message": "ptal. how about we try to enable it by default?",
       "revId": "aead0f75fe005a6c77261dfa6cfa4c22e391255a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f231372e_10111df6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-12-10T15:39:58Z",
+      "side": 1,
+      "message": "🎉🎉",
+      "revId": "aead0f75fe005a6c77261dfa6cfa4c22e391255a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04cf4de0_6fc71bbe",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-12-10T15:39:58Z",
+      "side": 1,
+      "message": "Nit: I guess you could drop this now since we also anyway have a check below to ensure that leaptiering is on if the sandbox is on? Fine either way though.",
+      "range": {
+        "startLine": 610,
+        "startChar": 26,
+        "endLine": 610,
+        "endChar": 43
+      },
+      "revId": "aead0f75fe005a6c77261dfa6cfa4c22e391255a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
