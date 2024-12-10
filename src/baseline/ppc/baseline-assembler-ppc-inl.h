@@ -634,6 +634,12 @@ void BaselineAssembler::Word32And(Register output, Register lhs, int rhs) {
   __ AndU32(output, lhs, Operand(rhs));
 }
 
+#ifdef V8_ENABLE_CET_SHADOW_STACK
+void BaselineAssembler::MaybeEmitPlaceHolderForDeopt() {
+  // Implemented only for x64.
+}
+#endif  // V8_ENABLE_CET_SHADOW_STACK
+
 #undef __
 
 #define __ basm.

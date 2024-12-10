@@ -600,6 +600,12 @@ void BaselineAssembler::Switch(Register reg, int case_value_base,
   }
 }
 
+#ifdef V8_ENABLE_CET_SHADOW_STACK
+void BaselineAssembler::MaybeEmitPlaceHolderForDeopt() {
+  // Implemented only for x64.
+}
+#endif  // V8_ENABLE_CET_SHADOW_STACK
+
 #undef __
 #define __ basm.
 
