@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "436062ac_caf21ba6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-10T13:13:16Z",
+      "side": 1,
+      "message": "lgtm with last nit",
+      "revId": "b305b061e1038a3c481105f7e96502a92c5bbdb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "29039d9b_1290fc95",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 7511,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-10T13:13:16Z",
+      "side": 1,
+      "message": "While you are here: please change this to `JSDispatchTable* ` to be uniform.",
+      "range": {
+        "startLine": 7511,
+        "startChar": 2,
+        "endLine": 7511,
+        "endChar": 7
+      },
+      "revId": "b305b061e1038a3c481105f7e96502a92c5bbdb1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
