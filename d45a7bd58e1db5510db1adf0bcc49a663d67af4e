@@ -86,6 +86,24 @@
       "parentUuid": "7854d62a_367d43b2",
       "revId": "d45a7bd58e1db5510db1adf0bcc49a663d67af4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdf90e75_8acd4d6d",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2889,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2024-12-10T17:25:03Z",
+      "side": 1,
+      "message": "Created a separate CL for this.\nhttps://chromium-review.googlesource.com/c/v8/v8/+/6085975",
+      "parentUuid": "f7ac51cd_4f24f472",
+      "revId": "d45a7bd58e1db5510db1adf0bcc49a663d67af4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
