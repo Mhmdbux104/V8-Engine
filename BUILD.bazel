@@ -3866,6 +3866,33 @@ v8_library(
   ],
 )
 
+v8_library(
+  name = "lib_highway",
+  srcs = [
+    "third_party/highway/src/hwy/abort.cc",
+    "third_party/highway/src/hwy/aligned_allocator.cc",
+    "third_party/highway/src/hwy/per_target.cc",
+    "third_party/highway/src/hwy/print.cc",
+    "third_party/highway/src/hwy/stats.cc",
+    "third_party/highway/src/hwy/targets.cc",
+    "third_party/highway/src/hwy/timer.cc",
+    ],
+  includes = [
+    "third_party/highway/src",
+  ],
+  defines = select({
+      # Highway automatically disables AVX2 and AVX3 targets when compiling in
+      # 32-bit mode due to bugs in the generated code. However, when doing so it
+      # prints a warning (#pragma message). This flag silences that warning by
+      # explicitly disabling AVX2 and AVX3 targets.
+      "@v8//bazel/config:v8_target_ia32": [ "HWY_BROKEN_TARGETS=(HWY_AVX2|HWY_AVX3)" ],
+      # There are Chrome targets that use HWY_ALIGN on absl::uint128. This breaks
+      # with SVE, since HWY_ALIGN == 8 for it and the minimal alignment requirement
+      # for absl::uint128 is 16.
+      "@v8//bazel/config:v8_target_arm64": [ "HWY_BROKEN_TARGETS=HWY_ALL_SVE" ]
+  })
+)
+
 filegroup(
     name = "v8_bigint",
     srcs = [
@@ -4358,6 +4385,7 @@ v8_library(
     deps = [
         ":lib_fast_float",
         ":lib_fp16",
+        ":lib_highway",
         ":v8_libbase",
         "//external:absl_btree",
         "//external:absl_flat_hash_map",
