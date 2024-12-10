@@ -33,6 +33,23 @@
       "message": "Same, moving me to cc",
       "revId": "38399972038c8f30f293ee06507d580b34423630",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eafeb2e5_98e91ea3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-12-10T18:27:19Z",
+      "side": 1,
+      "message": "Yeah I don\u0027t have the expertise here. Deferring to Frank.",
+      "revId": "38399972038c8f30f293ee06507d580b34423630",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
