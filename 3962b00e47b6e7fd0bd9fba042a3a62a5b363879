@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28bea5a9_18d465e2",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1687,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-12-10T14:54:25Z",
+      "side": 1,
+      "message": "Instead of checking if the encoding will fit above (lines 1660-1663), we could also determine here that we didn\u0027t have enough space here (if we didn\u0027t process all characters). However, this would be an observable change in behavior for two reasons:\n1. We may now throw the kWasmTrapStringIsolatedSurrogate before throwing the out_of_bounds message while previously it was the other way around. Two tests fail because of that.\n2. We would now write as many bytes as possible into the output buffer before aborting while previously we wrote none at all.\n\nI\u0027m not sure if either of these violate spec\u0027d behavior so I didn\u0027t change the behavior with this change, but let me know if you think this would be fine to do and worthwile.",
+      "revId": "3962b00e47b6e7fd0bd9fba042a3a62a5b363879",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
