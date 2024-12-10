@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "7ee88cb0_6ce9f31d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-10T13:51:18Z",
+      "side": 1,
+      "message": "Thanks for the review! Landing.",
+      "revId": "5e3b43d7ecdac4c14ebc626bdabaf6d4f091ae08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "87aa1cd3_d15619c7",
         "filename": "src/wasm/graph-builder-interface.cc",
         "patchSetId": 1
@@ -48,6 +65,24 @@
       "writtenOn": "2024-12-10T11:46:43Z",
       "side": 1,
       "message": "`--turboshaft-wasm` is already read-only, so you could also just skip this.",
+      "revId": "5e3b43d7ecdac4c14ebc626bdabaf6d4f091ae08",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4317269e_7cc79c79",
+        "filename": "src/wasm/graph-builder-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 969,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-10T13:51:18Z",
+      "side": 1,
+      "message": "It\u0027s an exhaustive `switch`, so it won\u0027t compile if these cases aren\u0027t explicitly handled.",
+      "parentUuid": "87aa1cd3_d15619c7",
       "revId": "5e3b43d7ecdac4c14ebc626bdabaf6d4f091ae08",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
