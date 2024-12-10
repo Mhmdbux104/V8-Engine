@@ -4072,6 +4072,8 @@ Isolate::Isolate(IsolateGroup* isolate_group)
       num_active_deserializers_(0),
 #endif
       logger_(new Logger()),
+      embedder_native_error_tag_range_(CppHeapPointerTag::kNullTag,
+                                       CppHeapPointerTag::kNullTag),
       detailed_source_positions_for_profiling_(v8_flags.detailed_line_info),
       persistent_handles_list_(new PersistentHandlesList()),
       jitless_(v8_flags.jitless),
@@ -6626,6 +6628,10 @@ MaybeHandle<Object> Isolate::RunPrepareStackTraceCallback(
                                     Utils::ToLocal(sites)),
       MaybeHandle<Object>());
   return Utils::OpenHandle(*stack);
+}
+
+void Isolate::SetEmbedderNativeErrorTagRange(CppHeapPointerTagRange tag_range) {
+  embedder_native_error_tag_range_ = tag_range;
 }
 
 int Isolate::LookupOrAddExternallyCompiledFilename(const char* filename) {

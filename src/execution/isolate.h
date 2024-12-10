@@ -1979,6 +1979,15 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
       HostCreateShadowRealmContextCallback callback);
   MaybeHandle<NativeContext> RunHostCreateShadowRealmContextCallback();
 
+  void SetEmbedderNativeErrorTagRange(CppHeapPointerTagRange tag_range);
+  CppHeapPointerTagRange embedder_native_error_tag_range() const {
+    DCHECK_NE(CppHeapPointerTag::kNullTag,
+              embedder_native_error_tag_range_.lower_bound);
+    DCHECK_NE(CppHeapPointerTag::kNullTag,
+              embedder_native_error_tag_range_.upper_bound);
+    return embedder_native_error_tag_range_;
+  }
+
   void RegisterEmbeddedFileWriter(EmbeddedFileWriterInterface* writer) {
     embedded_file_writer_ = writer;
   }
@@ -2649,6 +2658,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   ISOLATE_INIT_ARRAY_LIST(ISOLATE_FIELD_OFFSET)
 #undef ISOLATE_FIELD_OFFSET
 #endif
+
+  CppHeapPointerTagRange embedder_native_error_tag_range_;
 
   bool detailed_source_positions_for_profiling_;
   bool preprocessing_exception_ = false;

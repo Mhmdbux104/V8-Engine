@@ -53,5 +53,37 @@ BUILTIN(ErrorPrototypeToString) {
                            ErrorUtils::ToString(isolate, args.receiver()));
 }
 
+// https://tc39.es/proposal-is-error/
+BUILTIN(ErrorIsError) {
+  HandleScope scope(isolate);
+  DirectHandle<Object> obj = args.atOrUndefined(isolate, 1);
+
+  // 1. If argument is not an Object, return false.
+  // 2. If argument has an [[ErrorData]] internal slot, return true.
+  // 3. Return false.
+
+  if (IsHeapObject(*obj)) {
+    DisallowGarbageCollection no_gc;
+    Tagged<HeapObject> heap_obj = Cast<HeapObject>(*obj);
+    Tagged<Map> obj_map = heap_obj->map();
+    if (IsJSError(obj_map)) {
+      return ReadOnlyRoots(isolate).true_value();
+    } else if (IsJSApiWrapperObject(obj_map) &&
+               JSApiWrapper(Cast<JSObject>(heap_obj))
+                       .GetCppHeapWrappable(
+                           isolate,
+                           isolate->embedder_native_error_tag_range()) !=
+                   nullptr) {
+      // DOMExceptions should return true. See
+      // https://github.com/whatwg/webidl/pull/1421
+      return ReadOnlyRoots(isolate).true_value();
+    } else {
+      return ReadOnlyRoots(isolate).false_value();
+    }
+  } else {
+    return ReadOnlyRoots(isolate).false_value();
+  }
+}
+
 }  // namespace internal
 }  // namespace v8
