@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "09d99cb0_aebb29a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-10T16:49:16Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "aead0f75fe005a6c77261dfa6cfa4c22e391255a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04cf4de0_6fc71bbe",
@@ -48,6 +65,30 @@
       "writtenOn": "2024-12-10T15:39:58Z",
       "side": 1,
       "message": "Nit: I guess you could drop this now since we also anyway have a check below to ensure that leaptiering is on if the sandbox is on? Fine either way though.",
+      "range": {
+        "startLine": 610,
+        "startChar": 26,
+        "endLine": 610,
+        "endChar": 43
+      },
+      "revId": "aead0f75fe005a6c77261dfa6cfa4c22e391255a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8203d98_f7b55ecd",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-10T16:49:16Z",
+      "side": 1,
+      "message": "This might have unintended consequences for other sandbox-enabled ports. So I\u0027d rather keep it in there to minimize disruption until we essentially have `v8_enable_leaptiering \u003d true` in here.",
+      "parentUuid": "04cf4de0_6fc71bbe",
       "range": {
         "startLine": 610,
         "startChar": 26,
