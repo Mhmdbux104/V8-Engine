@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d597fb7_d5f94ce3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-12-10T22:49:55Z",
+      "side": 1,
+      "message": "PTAL. Got nagged to fix this by some metadata bot, see the issue for details. Seems like a waste of time tbh.",
+      "revId": "5130e16f209a1282f74fc076e27a8005bc96b103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
