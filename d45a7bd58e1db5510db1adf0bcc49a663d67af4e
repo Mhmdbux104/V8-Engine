@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf1f43fb_32fb6e67",
+        "filename": "src/debug/debug.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1751,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-10T08:58:41Z",
+      "side": 1,
+      "message": "I would be fine with removing it.",
+      "parentUuid": "222bd3bd_16daf697",
+      "revId": "d45a7bd58e1db5510db1adf0bcc49a663d67af4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7854d62a_367d43b2",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-12-10T01:55:37Z",
       "side": 1,
       "message": "@leszeks I\u0027m wondering if we can remove `--deopt-to-baseline` and its implementations. It was disabled by default a year ago, and the issue says there was no perf impact.",
+      "revId": "d45a7bd58e1db5510db1adf0bcc49a663d67af4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7ac51cd_4f24f472",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 2889,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-10T08:58:41Z",
+      "side": 1,
+      "message": "I would be fine with removing it.",
+      "parentUuid": "7854d62a_367d43b2",
       "revId": "d45a7bd58e1db5510db1adf0bcc49a663d67af4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
