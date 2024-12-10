@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1a9865d3_ae632975",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 18
+      },
+      "lineNbr": 18,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-10T14:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d53032db_14022ad9",
+      "range": {
+        "startLine": 18,
+        "startChar": 0,
+        "endLine": 18,
+        "endChar": 3
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c16cbfce_4f870e6c",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 18
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "48b60b21_f089144e",
+        "filename": "src/builtins/x64/builtins-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3847,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-10T14:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "58acaf07_1b9ee65f",
+      "range": {
+        "startLine": 3847,
+        "startChar": 5,
+        "endLine": 3847,
+        "endChar": 40
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "56246ed3_a6428baa",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-12-09T20:11:57Z",
       "side": 1,
       "message": "nit: I think the idea is that `MacroAssembler` functions use other `MacroAssembler`-level helpers, i.e. `Cmp` rather than `Assembler::cmp`. (In most cases that doesn\u0027t make a difference except for a few DCHECKs, but sometimes there\u0027s extra logic in them.)",
+      "range": {
+        "startLine": 2596,
+        "startChar": 2,
+        "endLine": 2596,
+        "endChar": 5
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc1b7405_1bb5676c",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2596,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-10T14:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "56246ed3_a6428baa",
       "range": {
         "startLine": 2596,
         "startChar": 2,
@@ -110,6 +182,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4730295d_1e004dc9",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3296,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-10T14:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3818f739_6b4c1962",
+      "range": {
+        "startLine": 3296,
+        "startChar": 63,
+        "endLine": 3296,
+        "endChar": 64
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9ca87169_35e71502",
@@ -123,6 +219,30 @@
       "writtenOn": "2024-12-09T20:11:57Z",
       "side": 1,
       "message": "nit: for a fair performance comparison, let\u0027s avoid touching the non-sandbox code path here, i.e. keep this line with `times_8` (and without `shlq(..., 3)`) in the `#else` block, and duplicate it with `times_1` into the end of the `#ifdef` block.",
+      "range": {
+        "startLine": 3306,
+        "startChar": 2,
+        "endLine": 3306,
+        "endChar": 75
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e96e3f49_c24658e4",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3306,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-10T14:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9ca87169_35e71502",
       "range": {
         "startLine": 3306,
         "startChar": 2,
@@ -156,6 +276,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c12927c7_b6b1b9e1",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 3304,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-10T14:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f1a96ee_0cf228ab",
+      "range": {
+        "startLine": 3304,
+        "startChar": 28,
+        "endLine": 3304,
+        "endChar": 61
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "17f2bb94_fcb8cc3f",
@@ -179,6 +323,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "393591e5_dde4cc10",
+        "filename": "src/heap/factory.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-10T14:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "17f2bb94_fcb8cc3f",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 90,
+        "endChar": 39
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8dd92f74_78f3c196",
@@ -192,6 +360,30 @@
       "writtenOn": "2024-12-09T20:11:57Z",
       "side": 1,
       "message": "While this function only does any work on 32-bit platforms, and we don\u0027t (currently?) care about CFI/Sandbox there, I think it\u0027d be good to update `ReplaceTypeInCallDescriptorWith()` (in `linkage.cc`) nevertheless to pass through the original call descriptor\u0027s signature hash to the lowered call descriptor. Might save someone some debugging in the future 😊",
+      "range": {
+        "startLine": 9441,
+        "startChar": 28,
+        "endLine": 9441,
+        "endChar": 52
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "abd0cbbc_c1f40e63",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 9441,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-10T14:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8dd92f74_78f3c196",
       "range": {
         "startLine": 9441,
         "startChar": 28,
@@ -248,6 +440,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "354a2a5b_1de7c5f2",
+        "filename": "src/wasm/wasm-code-manager.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 1138,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-10T14:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0bb4ae11_23012327",
+      "range": {
+        "startLine": 1138,
+        "startChar": 38,
+        "endLine": 1138,
+        "endChar": 54
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a58142a8_5d842b2f",
@@ -261,6 +477,30 @@
       "writtenOn": "2024-12-09T20:11:57Z",
       "side": 1,
       "message": "nit: to avoid accidentally wasting space due to field alignment, please move this to other 8-byte fields (i.e. around lines 412-420).",
+      "range": {
+        "startLine": 431,
+        "startChar": 2,
+        "endLine": 431,
+        "endChar": 33
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a5f79d9_2e94aa99",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 431,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-10T14:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a58142a8_5d842b2f",
       "range": {
         "startLine": 431,
         "startChar": 2,
@@ -294,6 +534,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3164023_6d92cfc8",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 510,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-10T14:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9d539987_570ee718",
+      "range": {
+        "startLine": 510,
+        "startChar": 8,
+        "endLine": 510,
+        "endChar": 69
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3e375b82_0b232fa9",
@@ -317,6 +581,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd9c4bc1_f393486a",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 2037,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-10T14:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3e375b82_0b232fa9",
+      "range": {
+        "startLine": 2037,
+        "startChar": 13,
+        "endLine": 2037,
+        "endChar": 27
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3f571e24_16f3ebb8",
@@ -330,6 +618,30 @@
       "writtenOn": "2024-12-09T20:11:57Z",
       "side": 1,
       "message": "shorter: `function.sig`",
+      "range": {
+        "startLine": 307,
+        "startChar": 12,
+        "endLine": 307,
+        "endChar": 67
+      },
+      "revId": "13f562efe31d91179a762626598af92946dd87ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "240a6974_a6a10eb3",
+        "filename": "test/cctest/wasm/wasm-run-utils.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 307,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-10T14:52:47Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3f571e24_16f3ebb8",
       "range": {
         "startLine": 307,
         "startChar": 12,
