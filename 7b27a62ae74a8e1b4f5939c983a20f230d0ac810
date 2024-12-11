@@ -16,6 +16,40 @@
       "message": "drumbrake_fuzzer_timeout and drumbrake_fuzzer_timeout_limit_ms needed for header_includes compilation",
       "revId": "7b27a62ae74a8e1b4f5939c983a20f230d0ac810",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0948f839_21c6717a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-11T18:26:20Z",
+      "side": 1,
+      "message": "LGTM with one nit.",
+      "revId": "7b27a62ae74a8e1b4f5939c983a20f230d0ac810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a49116c7_7040e4cd",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-11T18:26:20Z",
+      "side": 1,
+      "message": "I think this is not the correct place, @Clemens probably meant it to be moved to line 1888 (where it also was at patchset 18, so maybe this was an accidental move?)",
+      "revId": "7b27a62ae74a8e1b4f5939c983a20f230d0ac810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
