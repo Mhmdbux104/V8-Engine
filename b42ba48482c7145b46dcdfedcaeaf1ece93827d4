@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5362b899_bb3e9969",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-11T15:49:02Z",
+      "side": 1,
+      "message": "LGTM with one optional nit from my side as well. (No review, only rubber stamp for everything in `wasm/interpreter/`.)",
+      "revId": "b42ba48482c7145b46dcdfedcaeaf1ece93827d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "452010ac_351e22e3",
@@ -128,6 +145,23 @@
       "writtenOn": "2024-12-11T15:15:56Z",
       "side": 1,
       "message": "Same here: You could drop this scope.",
+      "revId": "b42ba48482c7145b46dcdfedcaeaf1ece93827d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5928d25_2bf9dd56",
+        "filename": "src/wasm/wasm-features.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 22,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-11T15:49:02Z",
+      "side": 1,
+      "message": "nit: Is this comment outdated now, lines 25-27 seem to indicate DrumBrake supports memory64? Maybe make this comment more general to avoid having to update it, something like `// DrumBrake supports only a subset or older versions of some Wasm features.`",
       "revId": "b42ba48482c7145b46dcdfedcaeaf1ece93827d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
