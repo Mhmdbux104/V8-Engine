@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "683b8f7b_83804866",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2024-12-11T07:32:51Z",
+      "side": 1,
+      "message": "Note this broke:\nhttps://ci.chromium.org/ui/p/v8/builders/ci/V8%20Linux64%20-%20cppgc-non-default%20-%20debug%20-%20builder/20028/overview",
+      "revId": "239841592ea5d843aca4634de07dc9a5aa37af9a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
