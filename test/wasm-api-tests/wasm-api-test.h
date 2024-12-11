@@ -13,6 +13,8 @@
 #include "testing/gtest/include/gtest/gtest.h"
 #include "third_party/wasm-api/wasm.hh"
 
+using WasmCapiDestroyer = wasm::destroyer;
+
 namespace v8 {
 namespace internal {
 namespace wasm {
@@ -41,17 +43,19 @@ class WasmCapiTest : public ::testing::Test {
   WasmCapiTest()
       : Test(),
         engine_(Engine::make()),
-        allocator_(std::make_unique<AccountingAllocator>()),
-        zone_(std::make_unique<Zone>(allocator_.get(), ZONE_NAME)),
+        allocator_(std::unique_ptr<AccountingAllocator, WasmCapiDestroyer>(
+            new AccountingAllocator())),
+        zone_(std::unique_ptr<Zone, WasmCapiDestroyer>(
+            new Zone(allocator_.get(), ZONE_NAME))),
         wire_bytes_(zone_.get()),
         builder_(zone_->New<WasmModuleBuilder>(zone_.get())),
         exports_(ownvec<Extern>::make()),
         binary_(vec<byte_t>::make()),
         wasm_i_i_sig_(1, 1, wasm_i_i_sig_types_) {
     store_ = Store::make(engine_.get());
-    cpp_i_i_sig_ =
-        FuncType::make(ownvec<ValType>::make(ValType::make(::wasm::I32)),
-                       ownvec<ValType>::make(ValType::make(::wasm::I32)));
+    cpp_i_i_sig_ = FuncType::make(
+        ownvec<ValType>::make(ValType::make(::wasm::ValKind::I32)),
+        ownvec<ValType>::make(ValType::make(::wasm::ValKind::I32)));
   }
 
   bool Validate() {
@@ -79,7 +83,7 @@ class WasmCapiTest : public ::testing::Test {
     DCHECK_NE(module_.get(), nullptr);
   }
 
-  void Instantiate(Extern* imports[]) {
+  void Instantiate(vec<Extern*> imports) {
     Compile();
     instance_ = Instance::make(store_.get(), module_.get(), imports);
     DCHECK_NE(instance_.get(), nullptr);
@@ -103,7 +107,7 @@ class WasmCapiTest : public ::testing::Test {
   Func* GetExportedFunction(size_t index) {
     DCHECK_GT(exports_.size(), index);
     Extern* exported = exports_[index].get();
-    DCHECK_EQ(exported->kind(), ::wasm::EXTERN_FUNC);
+    DCHECK_EQ(exported->kind(), ::wasm::ExternKind::FUNC);
     Func* func = exported->func();
     DCHECK_NE(func, nullptr);
     return func;
@@ -112,7 +116,7 @@ class WasmCapiTest : public ::testing::Test {
   Global* GetExportedGlobal(size_t index) {
     DCHECK_GT(exports_.size(), index);
     Extern* exported = exports_[index].get();
-    DCHECK_EQ(exported->kind(), ::wasm::EXTERN_GLOBAL);
+    DCHECK_EQ(exported->kind(), ::wasm::ExternKind::GLOBAL);
     Global* global = exported->global();
     DCHECK_NE(global, nullptr);
     return global;
@@ -121,7 +125,7 @@ class WasmCapiTest : public ::testing::Test {
   Memory* GetExportedMemory(size_t index) {
     DCHECK_GT(exports_.size(), index);
     Extern* exported = exports_[index].get();
-    DCHECK_EQ(exported->kind(), ::wasm::EXTERN_MEMORY);
+    DCHECK_EQ(exported->kind(), ::wasm::ExternKind::MEMORY);
     Memory* memory = exported->memory();
     DCHECK_NE(memory, nullptr);
     return memory;
@@ -130,7 +134,7 @@ class WasmCapiTest : public ::testing::Test {
   Table* GetExportedTable(size_t index) {
     DCHECK_GT(exports_.size(), index);
     Extern* exported = exports_[index].get();
-    DCHECK_EQ(exported->kind(), ::wasm::EXTERN_TABLE);
+    DCHECK_EQ(exported->kind(), ::wasm::ExternKind::TABLE);
     Table* table = exported->table();
     DCHECK_NE(table, nullptr);
     return table;

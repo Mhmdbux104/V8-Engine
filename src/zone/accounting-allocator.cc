@@ -77,6 +77,8 @@ AccountingAllocator::AccountingAllocator() {
 
 AccountingAllocator::~AccountingAllocator() = default;
 
+void AccountingAllocator::destroy() { this->~AccountingAllocator(); }
+
 Segment* AccountingAllocator::AllocateSegment(size_t bytes,
                                               bool supports_compression) {
   void* memory;

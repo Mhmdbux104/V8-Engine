@@ -46,6 +46,8 @@ class V8_EXPORT_PRIVATE Zone final {
        bool support_compression = false);
   ~Zone();
 
+  void destroy() { this->~Zone(); }
+
   // Returns true if the zone supports zone pointer compression.
   bool supports_compression() const {
     return COMPRESS_ZONES_BOOL && supports_compression_;

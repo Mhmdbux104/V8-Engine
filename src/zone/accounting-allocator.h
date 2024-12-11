@@ -31,6 +31,8 @@ class V8_EXPORT_PRIVATE AccountingAllocator {
   AccountingAllocator& operator=(const AccountingAllocator&) = delete;
   virtual ~AccountingAllocator();
 
+  void destroy();
+
   // Allocates a new segment. Returns nullptr on failed allocation.
   Segment* AllocateSegment(size_t bytes, bool supports_compression);
 

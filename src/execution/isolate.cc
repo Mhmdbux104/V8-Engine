@@ -3860,6 +3860,8 @@ class TracingAccountingAllocator : public AccountingAllocator {
   explicit TracingAccountingAllocator(Isolate* isolate) : isolate_(isolate) {}
   ~TracingAccountingAllocator() = default;
 
+  void destroy() { this->~TracingAccountingAllocator(); }
+
  protected:
   void TraceAllocateSegmentImpl(v8::internal::Segment* segment) override {
     base::MutexGuard lock(&mutex_);
