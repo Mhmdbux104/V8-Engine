@@ -16,6 +16,24 @@
       "message": "What exactly is the point of backmerging an empty line?",
       "revId": "6a0dcfcc233ad848097419923cc96d0bce4a758a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "51038991_89153feb",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3821,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-11T16:13:49Z",
+      "side": 1,
+      "message": "The check you had in patch set 2 was reverted from tip-of-tree because we only landed it for backmerging purposes. So the fact that we reverted it doesn\u0027t mean that backmerging it isn\u0027t necessary.\n\nHowever, looking at the bug, it\u0027s pretty clear that only M131 was affected by this bug. So I don\u0027t think a backmerge to 126 is necessary.",
+      "parentUuid": "27cb247a_41aef854",
+      "revId": "6a0dcfcc233ad848097419923cc96d0bce4a758a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
