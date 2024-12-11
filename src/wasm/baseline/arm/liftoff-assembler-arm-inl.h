@@ -4928,6 +4928,10 @@ void LiftoffAssembler::emit_s128_set_if_nan(Register dst, LiftoffRegister src,
   emit_set_if_nan(dst, tmp_q.low(), lane_kind);
 }
 
+void LiftoffAssembler::emit_set_to_nonzero(Register dst) {
+  str(dst, MemOperand(dst));
+}
+
 void LiftoffStackSlots::Construct(int param_slots) {
   DCHECK_LT(0, slots_.size());
   SortInPushOrder();
