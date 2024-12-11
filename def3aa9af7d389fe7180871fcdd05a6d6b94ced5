@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24de91b5_4e922845",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-12-11T16:24:36Z",
+      "side": 1,
+      "message": "Please let me know if you like gcc specific macros added.",
+      "revId": "def3aa9af7d389fe7180871fcdd05a6d6b94ced5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
