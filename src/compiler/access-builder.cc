@@ -53,6 +53,34 @@ FieldAccess AccessBuilder::ForHeapNumberValue() {
 }
 
 // static
+FieldAccess AccessBuilder::ForHeapInt32Value() {
+#ifdef V8_TARGET_BIG_ENDIAN
+  CHECK(false && "Implement ForHeapInt32Value for big endian archs");
+#endif
+  FieldAccess access = {kTaggedBase,
+                        offsetof(HeapNumber, value_),
+                        MaybeHandle<Name>(),
+                        OptionalMapRef(),
+                        TypeCache::Get()->kInt32,
+                        MachineType::Int32(),
+                        kNoWriteBarrier,
+                        "HeapInt32Value"};
+  return access;
+}
+
+// static
+FieldAccess AccessBuilder::ForHeapInt32UpperValue() {
+#ifdef V8_TARGET_BIG_ENDIAN
+  CHECK(false && "Implement ForHeapInt32UpperValue for big endian archs");
+#endif
+  FieldAccess access = {
+      kTaggedBase,      offsetof(HeapNumber, value_) + 4, MaybeHandle<Name>(),
+      OptionalMapRef(), TypeCache::Get()->kInt32,         MachineType::Int32(),
+      kNoWriteBarrier,  "HeapInt32ValueUpperValue"};
+  return access;
+}
+
+// static
 FieldAccess AccessBuilder::ForHeapNumberOrOddballOrHoleValue() {
   STATIC_ASSERT_FIELD_OFFSETS_EQUAL(offsetof(HeapNumber, value_),
                                     offsetof(Oddball, to_number_raw_));
