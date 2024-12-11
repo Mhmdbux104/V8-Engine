@@ -527,6 +527,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "72327642_357c5574",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-12-11T12:25:45Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8da89308_5f8be5d9",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 496,
+        "endChar": 62
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e17f0eb_7bd6553e",
