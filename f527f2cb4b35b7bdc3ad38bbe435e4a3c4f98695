@@ -70,6 +70,30 @@
       },
       "revId": "f527f2cb4b35b7bdc3ad38bbe435e4a3c4f98695",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13b8ea85_9ac32af6",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-11T21:57:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b815fb7a_49df08a4",
+      "range": {
+        "startLine": 1274,
+        "startChar": 0,
+        "endLine": 1280,
+        "endChar": 0
+      },
+      "revId": "f527f2cb4b35b7bdc3ad38bbe435e4a3c4f98695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

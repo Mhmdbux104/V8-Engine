@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d902cd70_c7be7823",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 3587,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-11T21:57:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "63e1cd96_05f12904",
+      "range": {
+        "startLine": 3583,
+        "startChar": 0,
+        "endLine": 3587,
+        "endChar": 3
+      },
+      "revId": "cdde7c333df8b22fc3dfb8cb256bb8d14a41383d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9635273f_1f0e67d6",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-12-11T12:48:49Z",
       "side": 1,
       "message": "nit: unnecessary newline.",
+      "revId": "cdde7c333df8b22fc3dfb8cb256bb8d14a41383d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8ca5552_ead16e2e",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 3594,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2024-12-11T21:57:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9635273f_1f0e67d6",
       "revId": "cdde7c333df8b22fc3dfb8cb256bb8d14a41383d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
