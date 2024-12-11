@@ -4,17 +4,22 @@
 
 #include "src/objects/contexts.h"
 
+#include <bit>
+#include <limits>
 #include <optional>
 
 #include "src/ast/modules.h"
+#include "src/common/globals.h"
 #include "src/debug/debug.h"
 #include "src/execution/isolate-inl.h"
+#include "src/flags/flags.h"
 #include "src/init/bootstrapper.h"
 #include "src/objects/dependent-code.h"
 #include "src/objects/heap-number.h"
 #include "src/objects/module-inl.h"
 #include "src/objects/property-cell.h"
 #include "src/objects/string-set-inl.h"
+#include "src/utils/boxed-float.h"
 
 namespace v8::internal {
 
@@ -515,22 +520,33 @@ Context::GetScriptContextSideProperty(size_t index) const {
 }
 
 namespace {
-bool IsMutableHeapNumber(DirectHandle<Context> script_context, int index,
-                         DirectHandle<Object> value) {
+DirectHandle<Object> TryLoadMutableHeapNumber(
+    DirectHandle<Context> script_context, int index, DirectHandle<Object> value,
+    Isolate* isolate) {
   DCHECK(v8_flags.script_context_mutable_heap_number);
   DCHECK(script_context->IsScriptContext());
-  if (!IsHeapNumber(*value)) return false;
+  if (!IsHeapNumber(*value)) return value;
   const int side_data_index = index - Context::MIN_CONTEXT_EXTENDED_SLOTS;
   Tagged<FixedArray> side_data_table = Cast<FixedArray>(
       script_context->get(Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
   Tagged<Object> data = side_data_table->get(side_data_index);
-  if (IsUndefined(data)) return false;
+  if (IsUndefined(data)) return value;
+  ContextSidePropertyCell::Property property;
   if (IsSmi(data)) {
-    return data.ToSmi().value() == ContextSidePropertyCell::kMutableHeapNumber;
+    property =
+        static_cast<ContextSidePropertyCell::Property>(data.ToSmi().value());
+  } else {
+    CHECK(Is<ContextSidePropertyCell>(data));
+    property = Cast<ContextSidePropertyCell>(data)->context_side_property();
   }
-  CHECK(Is<ContextSidePropertyCell>(data));
-  return Cast<ContextSidePropertyCell>(data)->context_side_property() ==
-         ContextSidePropertyCell::kMutableHeapNumber;
+  if (property == ContextSidePropertyCell::kMutableInt32) {
+    return isolate->factory()->NewHeapNumber(static_cast<double>(
+        std::bit_cast<int64_t>(Cast<HeapNumber>(*value)->value())));
+  } else if (property == ContextSidePropertyCell::kMutableHeapNumber) {
+    return isolate->factory()->NewHeapNumber(Cast<HeapNumber>(*value)->value());
+  } else {
+    return value;
+  }
 }
 }  // namespace
 
@@ -539,11 +555,20 @@ DirectHandle<Object> Context::LoadScriptContextElement(
     Isolate* isolate) {
   DCHECK(v8_flags.script_context_mutable_heap_number);
   DCHECK(script_context->IsScriptContext());
-  if (IsMutableHeapNumber(script_context, index, value)) {
-    return isolate->factory()->NewHeapNumber(Cast<HeapNumber>(*value)->value());
-  }
-  return value;
+  return TryLoadMutableHeapNumber(script_context, index, value, isolate);
 }
+
+namespace {
+std::optional<int32_t> DoubleFitsInInt32(double value) {
+  constexpr double int32_min = std::numeric_limits<int32_t>::min();
+  constexpr double int32_max = std::numeric_limits<int32_t>::min();
+  double trunc_value = std::trunc(value);
+  if (int32_min <= value && value <= int32_max && value == trunc_value) {
+    return static_cast<int32_t>(trunc_value);
+  }
+  return {};
+}
+}  // namespace
 
 void Context::StoreScriptContextAndUpdateSlotProperty(
     DirectHandle<Context> script_context, int index,
@@ -602,13 +627,20 @@ void Context::StoreScriptContextAndUpdateSlotProperty(
             DependentCode::kScriptContextSlotPropertyChangedGroup);
       }
       if (v8_flags.script_context_mutable_heap_number) {
-        // It can transition to Smi, MutableHeapNumber or Other.
+        // It can transition to Smi, MutableInt32, MutableHeapNumber or Other.
         if (IsHeapNumber(*new_value)) {
-          side_data->set(side_data_index,
-                         ContextSidePropertyCell::MutableHeapNumber());
-          DirectHandle<HeapNumber> new_number =
-              isolate->factory()->NewHeapNumber(
-                  Cast<HeapNumber>(*new_value)->value());
+          double double_value = Cast<HeapNumber>(*new_value)->value();
+          DirectHandle<HeapNumber> new_number;
+          auto maybe_int32_value = DoubleFitsInInt32(double_value);
+          if (v8_flags.script_context_mutable_heap_int32 && maybe_int32_value) {
+            new_number = isolate->factory()->NewHeapInt32(*maybe_int32_value);
+            side_data->set(side_data_index,
+                           ContextSidePropertyCell::MutableInt32());
+          } else {
+            new_number = isolate->factory()->NewHeapNumber(double_value);
+            side_data->set(side_data_index,
+                           ContextSidePropertyCell::MutableHeapNumber());
+          }
           script_context->set(index, *new_number);
         } else {
           side_data->set(side_data_index,
@@ -634,13 +666,20 @@ void Context::StoreScriptContextAndUpdateSlotProperty(
               isolate, maybe_cell.value(),
               DependentCode::kScriptContextSlotPropertyChangedGroup);
         }
-        // It can transition to a MutableHeapNumber or Other.
+        // It can transition to MutableInt32, MutableHeapNumber or Other.
         if (IsHeapNumber(*new_value)) {
-          side_data->set(side_data_index,
-                         ContextSidePropertyCell::MutableHeapNumber());
-          DirectHandle<HeapNumber> new_number =
-              isolate->factory()->NewHeapNumber(
-                  Cast<HeapNumber>(*new_value)->value());
+          DirectHandle<HeapNumber> new_number;
+          double double_value = Cast<HeapNumber>(*new_value)->value();
+          auto maybe_int32_value = DoubleFitsInInt32(double_value);
+          if (v8_flags.script_context_mutable_heap_int32 && maybe_int32_value) {
+            new_number = isolate->factory()->NewHeapInt32(*maybe_int32_value);
+            side_data->set(side_data_index,
+                           ContextSidePropertyCell::MutableInt32());
+          } else {
+            new_number = isolate->factory()->NewHeapNumber(double_value);
+            side_data->set(side_data_index,
+                           ContextSidePropertyCell::MutableHeapNumber());
+          }
           script_context->set(index, *new_number);
         } else {
           side_data->set(side_data_index, ContextSidePropertyCell::Other());
@@ -648,6 +687,46 @@ void Context::StoreScriptContextAndUpdateSlotProperty(
         }
       }
       break;
+    case ContextSidePropertyCell::kMutableInt32: {
+      CHECK(IsHeapNumber(*old_value));
+      DirectHandle<HeapNumber> old_number = Cast<HeapNumber>(old_value);
+      if (IsSmi(*new_value)) {
+        old_number->set_value(std::bit_cast<double>(
+            static_cast<int64_t>(Cast<Smi>(*new_value).value())));
+      } else if (IsHeapNumber(*new_value)) {
+        double double_value = Cast<HeapNumber>(*new_value)->value();
+        auto maybe_int32_value = DoubleFitsInInt32(double_value);
+        if (v8_flags.script_context_mutable_heap_int32 && maybe_int32_value) {
+#ifdef V8_TARGET_BIG_ENDIAN
+          CHECK(false &&
+                "Implement setting int32 value in HeapNumber for big endian "
+                "archs");
+#endif
+          old_number->set_value_as_bits(
+              (static_cast<uint64_t>(kHoleNanUpper32) << 32) |
+              *maybe_int32_value);
+        } else {
+          if (maybe_cell) {
+            DependentCode::DeoptimizeDependencyGroups(
+                isolate, maybe_cell.value(),
+                DependentCode::kScriptContextSlotPropertyChangedGroup);
+          }
+          old_number->set_value(double_value);
+          side_data->set(side_data_index,
+                         ContextSidePropertyCell::MutableHeapNumber());
+        }
+      } else {
+        if (maybe_cell) {
+          DependentCode::DeoptimizeDependencyGroups(
+              isolate, maybe_cell.value(),
+              DependentCode::kScriptContextSlotPropertyChangedGroup);
+        }
+        // It can only transition to Other.
+        side_data->set(side_data_index, ContextSidePropertyCell::Other());
+        script_context->set(index, *new_value);
+      }
+      break;
+    }
     case ContextSidePropertyCell::kMutableHeapNumber:
       CHECK(IsHeapNumber(*old_value));
       if (IsSmi(*new_value)) {

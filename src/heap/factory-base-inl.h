@@ -114,6 +114,18 @@ Handle<HeapNumber> FactoryBase<Impl>::NewHeapNumberWithHoleNaN() {
 }
 
 template <typename Impl>
+template <AllocationType allocation>
+Handle<HeapNumber> FactoryBase<Impl>::NewHeapInt32(int32_t value) {
+#ifdef V8_TARGET_BIG_ENDIAN
+  CHECK(false && "Implement NewHeapInt32 for big endian archs");
+#endif
+  Handle<HeapNumber> heap_number = NewHeapNumber<allocation>();
+  heap_number->set_value_as_bits(
+      (static_cast<uint64_t>(kHoleNanUpper32) << 32) | value);
+  return heap_number;
+}
+
+template <typename Impl>
 template <typename StructType>
 Tagged<StructType> FactoryBase<Impl>::NewStructInternal(
     InstanceType type, AllocationType allocation) {
