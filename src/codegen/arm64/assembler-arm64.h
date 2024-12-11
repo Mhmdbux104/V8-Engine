@@ -3289,6 +3289,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // Verify that a label's link chain is intact.
   void CheckLabelLinkChain(Label const* label);
 
+ public:
   // Emit the instruction at pc_.
   void Emit(Instr instruction) {
     static_assert(sizeof(*pc_) == 1);
@@ -3300,6 +3301,7 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
     CheckBuffer();
   }
 
+ private:
   // Emit data inline in the instruction stream.
   void EmitData(void const* data, unsigned size) {
     DCHECK_EQ(sizeof(*pc_), 1);

@@ -4069,6 +4069,12 @@ void MacroAssembler::LoadEntrypointAndParameterCountFromJSDispatchTable(
   Mov(index, Operand(dispatch_handle, LSR, kJSDispatchHandleShift));
   Add(scratch, scratch, Operand(index, LSL, kJSDispatchTableEntrySizeLog2));
   Ldr(entrypoint, MemOperand(scratch, JSDispatchEntry::kEntrypointOffset));
+
+  uint32_t PRFM_op = 0xf9800000;
+  uint32_t PLI = 0b01000 << 3;
+  uint32_t L1 = 0b0 << 1;
+  Emit(PRFM_op | RnSP(entrypoint) | PLI | L1);
+
   static_assert(JSDispatchEntry::kParameterCountMask == 0xffff);
   Ldrh(parameter_count,
        MemOperand(scratch, JSDispatchEntry::kCodeObjectOffset));
