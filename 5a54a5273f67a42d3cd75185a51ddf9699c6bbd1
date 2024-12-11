@@ -194,6 +194,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37ea13e8_7b254c37",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4121,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-11T14:43:27Z",
+      "side": 1,
+      "message": "You know, I think it was a bad suggestion. This way we\u0027ll just break the big endian builds. How about just supporting big-endian cases via using `kIeeeDoubleExponentWordOffset`/`kIeeeDoubleMantissaWordOffset` on top of the `value_` offset?",
+      "parentUuid": "4d7e2c90_d849ecb0",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "27caed5e_7e9f2bd6",
         "filename": "src/codegen/code-stub-assembler.cc",
         "patchSetId": 6
@@ -341,6 +359,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d00e106a_486d4b17",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-11T14:43:27Z",
+      "side": 1,
+      "message": "Ditto.",
+      "parentUuid": "c0eacd34_949f208a",
+      "range": {
+        "startLine": 58,
+        "startChar": 24,
+        "endLine": 58,
+        "endChar": 52
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "002c5b3a_89fbd482",
         "filename": "src/compiler/graph-assembler.h",
         "patchSetId": 6
@@ -470,6 +512,30 @@
       "side": 1,
       "message": "I don\u0027t know what you mean by install a fake HeapNumber box. I don\u0027t think it is correct to do this here. In any case, this should be a super rare case. It only happens if we are able to read via the broker the side table, but not the context value. And we are only saving a load. The impact on JS2 was irrelevant.",
       "parentUuid": "9e848d6b_9e3d8775",
+      "range": {
+        "startLine": 320,
+        "startChar": 36,
+        "endLine": 320,
+        "endChar": 45
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14dfe0ba_0e807a09",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-11T14:43:27Z",
+      "side": 1,
+      "message": "By \"fake\" I meant a dependency that\n1) does some pre-installation validity checks as the regular dependencies,\n2) does some actions during dependency installation phase which is done on the main thread while JS execution is suspended,\n3) doesn\u0027t install a real code dependency anywhere.\n\nHere, at step (2) it could have re-read the current `mutable_heap_number` and replace the embedded MHN constant into the code with the correct one.\n\nOk, indeed it\u0027s simpler to just generate a LoadField for this rare case.",
+      "parentUuid": "5885bfd5_42b9da1d",
       "range": {
         "startLine": 320,
         "startChar": 36,
@@ -1057,6 +1123,30 @@
       "side": 1,
       "message": "Not sure if I understood that. Can you elaborate? If we enable in future, why would we run with disabled int32?",
       "parentUuid": "6b54920d_7cdc9332",
+      "range": {
+        "startLine": 407,
+        "startChar": 12,
+        "endLine": 407,
+        "endChar": 47
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c26baf90_8556a0bf",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-11T14:43:27Z",
+      "side": 1,
+      "message": "I was worried that we might end up in an inconsistent state if Chrome\u0027s context snapshot will be created with disabled int32 boxing and then this mode could be enabled via \"future\" finch...\nOk, after a second thought I think we are safe re `--future` experiments: `no-int32 -\u003e int32` is not an issue because we\u0027ll just not have the int32 feedback at all.\nHowever, the opposite `int32 -\u003e no-int32` might be an issue: if we try to disable the int32 support via finch while it would be enabled by default we might theoretically have int32 feedback in the Chrome\u0027s context snapshot.",
+      "parentUuid": "17166299_c7b0d36c",
       "range": {
         "startLine": 407,
         "startChar": 12,

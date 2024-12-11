@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02f21b7f_43ba0c06",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-11T14:43:27Z",
+      "side": 1,
+      "message": "more comments",
+      "revId": "f9b076fc38662dd471fe1b8224adafa4b273902e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ebc32730_9aae69c9",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-11T14:43:27Z",
+      "side": 1,
+      "message": "I\u0027m afraid now we could leak a `HeapInt32` to `LoadScriptContextElement` callers that don\u0027t expect it. For example, `LoadGlobalIC::Load` or `LoadLookupSlot`.\nIIUC, the `LoadScriptContextElement` should return regular `HeapNumber` objects in case the context slot is in a `kMutableInt32` state.",
+      "revId": "f9b076fc38662dd471fe1b8224adafa4b273902e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4eb32c42_3b60c82c",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-11T14:43:27Z",
+      "side": 1,
+      "message": "Ditto: `-0.0`!",
+      "revId": "f9b076fc38662dd471fe1b8224adafa4b273902e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1e45565_33b04a82",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 704,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-11T14:43:27Z",
+      "side": 1,
+      "message": "IIUC the below implementation is fine for big-endian archs if you use `kIeeeDoubleExponentWordOffset`/`kIeeeDoubleMantissaWordOffset` in all the other int32-related places.",
+      "revId": "f9b076fc38662dd471fe1b8224adafa4b273902e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30faf54c_2ff94f25",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-11T14:43:27Z",
+      "side": 1,
+      "message": "Here and around: adding `deferred` here might generate a better code for the fast path: `if (maybeCell !\u003d Undefined) deferred {`.\n\nAnd you could also `dcheck(Is\u003cContextSidePropertyCell\u003e(maybeCell));` just in case.",
+      "range": {
+        "startLine": 358,
+        "startChar": 30,
+        "endLine": 358,
+        "endChar": 33
+      },
+      "revId": "f9b076fc38662dd471fe1b8224adafa4b273902e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
