@@ -16,6 +16,24 @@
       "message": "I\u0027ll wait for pinpoint before landing (I expect this CL will be perf neutral).",
       "revId": "656fd482a0cfdabee2af41dde52f4966fa369310",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "70a46154_61839719",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-11T15:04:43Z",
+      "side": 1,
+      "message": "As expected, it\u0027s neutral on benchmarks.",
+      "parentUuid": "c8a7d494_fef6b64e",
+      "revId": "656fd482a0cfdabee2af41dde52f4966fa369310",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
