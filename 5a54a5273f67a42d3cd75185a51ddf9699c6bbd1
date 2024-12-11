@@ -157,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2859c9b6_80cc1ea9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T16:33:07Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "ee0c30ab_a6cf25e1",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1db53c74_fbe87c1b",
@@ -206,6 +224,24 @@
       "side": 1,
       "message": "You know, I think it was a bad suggestion. This way we\u0027ll just break the big endian builds. How about just supporting big-endian cases via using `kIeeeDoubleExponentWordOffset`/`kIeeeDoubleMantissaWordOffset` on top of the `value_` offset?",
       "parentUuid": "4d7e2c90_d849ecb0",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d5be82e_f47929cd",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4121,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T16:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "37ea13e8_7b254c37",
       "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -371,6 +407,30 @@
       "side": 1,
       "message": "Ditto.",
       "parentUuid": "c0eacd34_949f208a",
+      "range": {
+        "startLine": 58,
+        "startChar": 24,
+        "endLine": 58,
+        "endChar": 52
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7c6e05b_381c8114",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T16:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d00e106a_486d4b17",
       "range": {
         "startLine": 58,
         "startChar": 24,
@@ -1283,6 +1343,24 @@
       "side": 1,
       "message": "That’s a great idea! Initially, I avoided adding MHN because it would involve a significant change, but it might be worth considering as part of a follow-up.\n\nIf we decide to proceed, we need to be aware that we cannot entirely eliminate the sideData. (Leszek and I initially thought this might be possible.) Specifically, we still need to preserve the transitions between kConst -\u003e kSmi -\u003e kMutableHeapNumber.\n\nAdditionally, we must retain the dependent code for constants and smis. While having the MHN map could allow us to avoid storing the code dependency in the side table, it wouldn’t eliminate the need for the side table altogether.\n\nThis approach could lead to some improvements in unoptimized code, though my guess is that the impact will be minimal.",
       "parentUuid": "d3e991bc_c98241df",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6726e09_ae9a0a8c",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T16:33:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "96623665_3f926ad6",
       "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
