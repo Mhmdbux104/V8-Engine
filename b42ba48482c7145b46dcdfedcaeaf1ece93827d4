@@ -33,6 +33,120 @@
       "message": "Owner lgtm for the common bits, please wait for reviews from the wasm folks.",
       "revId": "b42ba48482c7145b46dcdfedcaeaf1ece93827d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3bddf519_06ef19b3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-11T15:15:56Z",
+      "side": 1,
+      "message": "I skipped over parts that are only compiled if `V8_ENABLE_DRUMBRAKE` is set.\n\nJust a few minor comments, otherwise LGTM. As discussed already, we should aim to upstream changes much more frequently to keep CLs smaller and the interpreter functional on ToT.",
+      "revId": "b42ba48482c7145b46dcdfedcaeaf1ece93827d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "452010ac_351e22e3",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-11T15:15:56Z",
+      "side": 1,
+      "message": "What is this comment? Should it be included in this CL?",
+      "range": {
+        "startLine": 82,
+        "startChar": 0,
+        "endLine": 83,
+        "endChar": 53
+      },
+      "revId": "b42ba48482c7145b46dcdfedcaeaf1ece93827d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70ece6db_b1353caf",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1761,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-11T15:15:56Z",
+      "side": 1,
+      "message": "Can we put this in an existing `#ifdef V8_ENABLE_DRUMBRAKE` block?",
+      "range": {
+        "startLine": 1758,
+        "startChar": 0,
+        "endLine": 1761,
+        "endChar": 48
+      },
+      "revId": "b42ba48482c7145b46dcdfedcaeaf1ece93827d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28599d21_c5393f5b",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 1889,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-11T15:15:56Z",
+      "side": 1,
+      "message": "nit: This scope is not needed; if drumbrake is disabled then `v8_flags.wasm_jitless` will be the constant `false` anyway.",
+      "revId": "b42ba48482c7145b46dcdfedcaeaf1ece93827d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6be52391_25da49f5",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 16
+      },
+      "lineNbr": 305,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-11T15:15:56Z",
+      "side": 1,
+      "message": "Same here: You could drop this scope.",
+      "revId": "b42ba48482c7145b46dcdfedcaeaf1ece93827d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de7209a2_754ef2d5",
+        "filename": "test/mjsunit/wasm/wasm-interpreter-fuzzer.js",
+        "patchSetId": 16
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-11T15:15:56Z",
+      "side": 1,
+      "message": "Not sure if this file was lying around on your side since 2022, but we usually use the current year when landing the CL, so this should be 2024.",
+      "revId": "b42ba48482c7145b46dcdfedcaeaf1ece93827d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
