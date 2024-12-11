@@ -16,6 +16,24 @@
       "message": "This changes the order in which we write segment vs previous optimizations. From offline discussion I understand this was done for good reasons. Please just add a comment.",
       "revId": "13092feb8c18d756eb2e2f52687a4520fec2bb58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb09b851_fab387ef",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-12-11T13:09:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2a7ce29a_c2e35d83",
+      "revId": "13092feb8c18d756eb2e2f52687a4520fec2bb58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
