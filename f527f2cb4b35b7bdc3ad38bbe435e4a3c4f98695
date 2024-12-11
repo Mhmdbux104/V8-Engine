@@ -46,6 +46,30 @@
       },
       "revId": "f527f2cb4b35b7bdc3ad38bbe435e4a3c4f98695",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b815fb7a_49df08a4",
+        "filename": "src/wasm/wrappers.cc",
+        "patchSetId": 46
+      },
+      "lineNbr": 1280,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-12-11T12:48:49Z",
+      "side": 1,
+      "message": "The `ClearThreadInWasmScope` at runtime-wasm.cc:332 is still here.",
+      "parentUuid": "6693b36c_47abe3bb",
+      "range": {
+        "startLine": 1274,
+        "startChar": 0,
+        "endLine": 1280,
+        "endChar": 0
+      },
+      "revId": "f527f2cb4b35b7bdc3ad38bbe435e4a3c4f98695",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

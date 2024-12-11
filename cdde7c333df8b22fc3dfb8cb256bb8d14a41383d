@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "63e1cd96_05f12904",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 3587,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-12-11T12:48:49Z",
+      "side": 1,
+      "message": "We should return early if the WebAssembly object already has a user-installed `SuspendError` property, like we do here for `promising`, and for all other conditionally installed properties.\nI believe that this can otherwise lead to a corrupted object which can be exploited, see chromium:40056206 for a detailed example of this exact issue.",
+      "range": {
+        "startLine": 3583,
+        "startChar": 0,
+        "endLine": 3587,
+        "endChar": 3
+      },
+      "revId": "cdde7c333df8b22fc3dfb8cb256bb8d14a41383d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9635273f_1f0e67d6",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 3594,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2024-12-11T12:48:49Z",
+      "side": 1,
+      "message": "nit: unnecessary newline.",
+      "revId": "cdde7c333df8b22fc3dfb8cb256bb8d14a41383d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
