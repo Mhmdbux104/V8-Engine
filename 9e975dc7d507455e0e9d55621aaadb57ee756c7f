@@ -16,6 +16,23 @@
       "message": "Added support to big endians! Igor, PTAL again!",
       "revId": "9e975dc7d507455e0e9d55621aaadb57ee756c7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "373be3b0_5abd5561",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-11T16:39:33Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "9e975dc7d507455e0e9d55621aaadb57ee756c7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
