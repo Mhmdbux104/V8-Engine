@@ -764,8 +764,8 @@ std::unique_ptr<char[]> String::ToCString(size_t* length_return) {
 }
 
 // static
-template <typename sinkchar>
-void String::WriteToFlat(Tagged<String> source, sinkchar* sink, uint32_t start,
+template <typename SinkCharT>
+void String::WriteToFlat(Tagged<String> source, SinkCharT* sink, uint32_t start,
                          uint32_t length) {
   DCHECK(!SharedStringAccessGuardIfNeeded::IsNeeded(source));
   return WriteToFlat(source, sink, start, length,
@@ -773,120 +773,373 @@ void String::WriteToFlat(Tagged<String> source, sinkchar* sink, uint32_t start,
 }
 
 // static
-template <typename sinkchar>
-void String::WriteToFlat(Tagged<String> source, sinkchar* sink, uint32_t start,
+template <typename SinkCharT>
+void String::WriteToFlat(Tagged<String> source, SinkCharT* sink, uint32_t start,
                          uint32_t length,
                          const SharedStringAccessGuardIfNeeded& access_guard) {
   DisallowGarbageCollection no_gc;
-  if (length == 0) return;
-  while (true) {
-    DCHECK_GT(length, 0);
-    DCHECK_LE(length, source->length());
-    DCHECK_LT(start, source->length());
-    DCHECK_LE(start + length, source->length());
-    switch (StringShape(source).representation_and_encoding_tag()) {
-      case kOneByteStringTag | kExternalStringTag:
-        CopyChars(sink, Cast<ExternalOneByteString>(source)->GetChars() + start,
-                  length);
-        return;
-      case kTwoByteStringTag | kExternalStringTag:
-        CopyChars(sink, Cast<ExternalTwoByteString>(source)->GetChars() + start,
-                  length);
-        return;
-      case kOneByteStringTag | kSeqStringTag:
-        CopyChars(
-            sink,
-            Cast<SeqOneByteString>(source)->GetChars(no_gc, access_guard) +
-                start,
-            length);
-        return;
-      case kTwoByteStringTag | kSeqStringTag:
-        CopyChars(
-            sink,
-            Cast<SeqTwoByteString>(source)->GetChars(no_gc, access_guard) +
-                start,
-            length);
-        return;
-      case kOneByteStringTag | kConsStringTag:
-      case kTwoByteStringTag | kConsStringTag: {
-        Tagged<ConsString> cons_string = Cast<ConsString>(source);
-        Tagged<String> first = cons_string->first();
-        uint32_t boundary = first->length();
-        // Here we explicity use signed ints as the values can become negative.
-        // The sum of {first_length} and {second_length} is always {length},
-        // but the values can become negative, in which case no characters of
-        // the respective string are needed.
-        int32_t first_length = boundary - start;
-        int32_t second_length = length - first_length;
-        DCHECK_EQ(static_cast<uint32_t>(first_length + second_length), length);
-        if (second_length >= first_length) {
-          DCHECK_GT(second_length, 0);
-          // Right hand side is longer.  Recurse over left.
-          if (first_length > 0) {
-            DCHECK_LT(first_length, length);
-            DCHECK_LT(second_length, length);
+  WriteToFlat2(sink, source, start, length, access_guard, no_gc);
+}
 
-            WriteToFlat(first, sink, start, first_length, access_guard);
-            if (start == 0 && cons_string->second() == first) {
-              DCHECK_LE(boundary * 2, length);
-              CopyChars(sink + boundary, sink, boundary);
-              return;
-            }
-            sink += first_length;
-            start = 0;
-            length -= first_length;
-          } else {
-            start -= boundary;
-          }
-          source = cons_string->second();
-        } else {
-          DCHECK_GT(first_length, 0);
-          // Left hand side is longer.  Recurse over right.
-          if (second_length > 0) {
-            DCHECK_LT(first_length, length);
-            DCHECK_LT(second_length, length);
+namespace {
 
-            uint32_t second_start = first_length;
-            DCHECK_EQ(second_start + second_length, length);
-            Tagged<String> second = cons_string->second();
-            // When repeatedly appending to a string, we get a cons string that
-            // is unbalanced to the left, a list, essentially.  We inline the
-            // common case of sequential one-byte right child.
-            if (second_length == 1) {
-              sink[second_start] =
-                  static_cast<sinkchar>(second->Get(0, access_guard));
-            } else if (IsSeqOneByteString(second)) {
-              CopyChars(
-                  sink + second_start,
-                  Cast<SeqOneByteString>(second)->GetChars(no_gc, access_guard),
-                  second_length);
-            } else {
-              WriteToFlat(second, sink + second_start, 0, second_length,
-                          access_guard);
-            }
-            length -= second_length;
-          }
-          source = first;
-        }
-        if (length == 0) return;
-        continue;
-      }
-      case kOneByteStringTag | kSlicedStringTag:
-      case kTwoByteStringTag | kSlicedStringTag: {
-        Tagged<SlicedString> slice = Cast<SlicedString>(source);
-        uint32_t offset = slice->offset();
-        source = slice->parent();
-        start += offset;
-        continue;
-      }
-      case kOneByteStringTag | kThinStringTag:
-      case kTwoByteStringTag | kThinStringTag:
-        source = Cast<ThinString>(source)->actual();
-        continue;
+template <typename SinkCharT>
+V8_INLINE SinkCharT* WriteNonConsToFlat2(
+    Tagged<String> src, StringShape shape, SinkCharT* dst, uint32_t src_index,
+    uint32_t length, const SharedStringAccessGuardIfNeeded& aguard,
+    const DisallowGarbageCollection& no_gc) {
+  DCHECK(!shape.IsCons());
+  DCHECK_LE(src_index + length, src->length());
+  DCHECK_EQ(shape, StringShape{src});
+
+  switch (shape.representation_and_encoding_tag()) {
+    case kOneByteStringTag | kSeqStringTag: {
+      auto s = Cast<SeqOneByteString>(src);
+      CopyChars(dst, s->GetChars(no_gc, aguard) + src_index, length);
+      return dst + length;
     }
-    UNREACHABLE();
+    case kTwoByteStringTag | kSeqStringTag: {
+      auto s = Cast<SeqTwoByteString>(src);
+      CopyChars(dst, s->GetChars(no_gc, aguard) + src_index, length);
+      return dst + length;
+    }
+    case kOneByteStringTag | kExternalStringTag: {
+      auto s = Cast<ExternalOneByteString>(src);
+      CopyChars(dst, s->GetChars() + src_index, length);
+      return dst + length;
+    }
+    case kTwoByteStringTag | kExternalStringTag: {
+      auto s = Cast<ExternalTwoByteString>(src);
+      CopyChars(dst, s->GetChars() + src_index, length);
+      return dst + length;
+    }
+    case kOneByteStringTag | kSlicedStringTag:
+    case kTwoByteStringTag | kSlicedStringTag: {
+      auto s = Cast<SlicedString>(src);
+      Tagged<String> parent = s->parent();
+      return WriteNonConsToFlat2(parent, StringShape{parent}, dst,
+                                 src_index + s->offset(), length, aguard,
+                                 no_gc);
+    }
+    case kOneByteStringTag | kThinStringTag:
+    case kTwoByteStringTag | kThinStringTag: {
+      Tagged<String> actual = Cast<ThinString>(src)->actual();
+      return WriteNonConsToFlat2(actual, StringShape{actual}, dst, src_index,
+                                 length, aguard, no_gc);
+    }
+    case kOneByteStringTag | kConsStringTag:
+    case kTwoByteStringTag | kConsStringTag:
+      UNREACHABLE();
   }
+
   UNREACHABLE();
+}
+
+enum WriteToFlatImplVariant {
+  kWTFSeqOneByte,
+  kWTFGeneric,
+  kWTFSubstrFastForward,
+  kWTFSubstrSeqOneByte,
+  kWTFSubstrGeneric,
+};
+
+// A SmallVector-based stack with a cached top element. The cached top is vital
+// for arm64 performance. This would be more natural within a class, but sadly
+// arm64 performance regresses significantly if so, since that also causes the
+// cached top to be spilled onto the stack.
+using wtf_stack_t = base::SmallVector<Tagged<String>, 32>;
+using wtf_stack_top_t = Tagged<String>;
+
+V8_INLINE void wtf_push(wtf_stack_top_t& top, wtf_stack_t& stack,
+                        Tagged<String> value) {
+  if (!top.is_null()) stack.push_back(top);
+  top = value;
+}
+
+V8_INLINE bool wtf_try_pop(wtf_stack_top_t& top, wtf_stack_t& stack,
+                           Tagged<String>* value) {
+  if (V8_LIKELY(!top.is_null())) {
+    *value = top;
+    top = {};
+    return true;
+  }
+  if (V8_LIKELY(!stack.empty())) {
+    *value = stack.back();
+    stack.pop_back();
+    return true;
+  }
+  return false;
+}
+
+// Omits repeated flattening of one string (based on pointer identity) by
+// remembering its first flattened position, and simply copying that region
+// when encountering it again.
+template <typename SinkCharT>
+class WriteToFlat_RepeatOptimizer final {
+ public:
+  V8_INLINE void RecordFirstOccurrence(Tagged<String> s,
+                                       const SinkCharT* position) {
+    enabled_ = true;
+    auto it = first_occurrence_.find(s.ptr());
+    if (it == first_occurrence_.end()) {
+      first_occurrence_.insert({s.ptr(), position});
+    }
+  }
+
+  V8_INLINE bool TryApply(Tagged<String> s, SinkCharT** current_position,
+                          const SinkCharT* end) {
+    if (V8_UNLIKELY(enabled_)) {
+      auto it = first_occurrence_.find(s.ptr());
+      if (it != first_occurrence_.end()) {
+        const SinkCharT* previous_position = it->second;
+        if (*current_position != previous_position) {
+          uint32_t length = s->length();
+          DCHECK_LE(*current_position, previous_position - length);
+          previous_position -= length;
+          (*current_position) -= length;
+          if (V8_UNLIKELY(*current_position < end)) {
+            ptrdiff_t excess_length = end - *current_position;
+            DCHECK_LT(excess_length, length);
+            length -= excess_length;
+            (*current_position) += excess_length;
+            previous_position += excess_length;
+          }
+          CopyChars(*current_position, previous_position, length);
+          return true;
+        }
+      }
+    }
+    return false;
+  }
+
+  V8_INLINE bool enabled() const { return enabled_; }
+
+ private:
+  // Only enable once we've seen a candidate, to reduce overhead.
+  bool enabled_ = false;
+  // Maps a Tagged<String>::ptr() to its first flattened occurrence.
+  std::unordered_map<Address, const SinkCharT*> first_occurrence_;
+};
+
+template <WriteToFlatImplVariant kVariant, typename SinkCharT>
+V8_INLINE void WriteToFlat2Impl(SinkCharT*& rdst, const SinkCharT* end,
+                                wtf_stack_top_t& top, wtf_stack_t& stack,
+                                uint32_t& to_skip,
+                                WriteToFlat_RepeatOptimizer<SinkCharT>& ropt,
+                                const SharedStringAccessGuardIfNeeded& aguard,
+                                const DisallowGarbageCollection& no_gc) {
+  if constexpr (kVariant == kWTFSubstrFastForward) {
+    if (to_skip == 0) return;
+  } else {
+    DCHECK_EQ(to_skip, 0);
+  }
+
+  Tagged<String> s;
+  while (V8_LIKELY(wtf_try_pop(top, stack, &s))) {
+    if constexpr (kVariant != kWTFSeqOneByte && kVariant != kWTFGeneric) {
+      if (V8_UNLIKELY(rdst <= end)) return;
+    }
+
+    StringShape shape{s};
+
+    if constexpr (kVariant == kWTFSubstrFastForward) {
+      DCHECK_GT(to_skip, 0);
+    } else {
+      DCHECK_EQ(to_skip, 0);
+    }
+
+    if constexpr (kVariant == kWTFGeneric || kVariant == kWTFSubstrGeneric) {
+      if (V8_UNLIKELY(ropt.TryApply(s, &rdst, end))) continue;
+    }
+
+    // Descend into the rightmost leaf and push left branches onto the stack.
+    while (shape.IsCons()) {
+      // TODO(jgruber): We could prune the tree here s.t. we only visit
+      // relevant (wrt the source substring range) subtrees in the future. But
+      // given that the most common use case is to ask WriteToFlat to flatten
+      // the entire source string, it's unclear whether that's a win overall.
+      // Perhaps it makes sense to specialize further and create separate
+      // WriteToFlat versions for 1. flattening the entire string and 2.
+      // flattening substrings.
+      auto cons = Cast<ConsString>(s);
+      auto fst = cons->first();
+      auto snd = cons->second();
+      if constexpr (kVariant == kWTFSubstrFastForward) {
+        uint32_t snd_length = snd->length();
+        if (to_skip >= snd_length) {
+          to_skip -= snd_length;
+          s = fst;
+          if (to_skip == 0) {
+            wtf_push(top, stack, s);
+            return;
+          }
+        } else {
+          wtf_push(top, stack, fst);
+          s = snd;
+        }
+      } else {
+        if (V8_UNLIKELY(fst == snd)) {
+          ropt.RecordFirstOccurrence(snd, rdst);
+        }
+        wtf_push(top, stack, fst);
+        s = snd;
+      }
+      shape = StringShape{s};
+    }
+
+    if constexpr (kVariant == kWTFSeqOneByte ||
+                  kVariant == kWTFSubstrSeqOneByte) {
+      if (!shape.IsSequentialOneByte() || V8_UNLIKELY(ropt.enabled())) {
+        // Exit the specialized variant. Note the caller MUST follow up with
+        // the kGeneric variant.
+        wtf_push(top, stack, s);
+        return;
+      }
+      uint8_t* chars = Cast<SeqOneByteString>(s)->GetChars(no_gc, aguard);
+      uint32_t length = s->length();
+      rdst -= length;
+      if constexpr (kVariant == kWTFSubstrSeqOneByte) {
+        if (V8_UNLIKELY(rdst < end)) {
+          ptrdiff_t excess_length = end - rdst;
+          DCHECK_LT(excess_length, length);
+          length -= excess_length;
+          rdst += excess_length;
+          chars += excess_length;
+        }
+      }
+      CopyChars(rdst, chars, length);
+    } else {
+      static_assert(kVariant == kWTFGeneric || kVariant == kWTFSubstrGeneric ||
+                    kVariant == kWTFSubstrFastForward);
+      uint32_t length = s->length();
+      if constexpr (kVariant == kWTFSubstrFastForward) {
+        if (length <= to_skip) {
+          to_skip -= length;
+          // Exit the fast-forward variant. The caller MUST follow up with the
+          // kWTFSeqOneByte variant.
+          if (to_skip == 0) return;
+          continue;
+        }
+        DCHECK_GT(length, to_skip);
+        length -= to_skip;
+        to_skip = 0;
+      }
+      int s_index = 0;
+      rdst -= length;
+      if constexpr (kVariant == kWTFSubstrGeneric ||
+                    kVariant == kWTFSubstrFastForward) {
+        if (V8_UNLIKELY(rdst < end)) {
+          ptrdiff_t excess_length = end - rdst;
+          DCHECK_LT(excess_length, length);
+          length -= excess_length;
+          rdst += excess_length;
+          s_index = static_cast<int>(excess_length);
+        }
+      }
+      WriteNonConsToFlat2(s, shape, rdst, s_index, length, aguard, no_gc);
+      if constexpr (kVariant == kWTFSubstrFastForward) {
+        // Exit the fast-forward variant. The caller MUST follow up with the
+        // kWTFSeqOneByte variant.
+        if (to_skip == 0) return;
+      }
+    }
+  }
+}
+
+}  // namespace
+
+// static
+template <typename SinkCharT>
+void String::WriteToFlat2(SinkCharT* dst, Tagged<ConsString> src,
+                          const SharedStringAccessGuardIfNeeded& aguard,
+                          const DisallowGarbageCollection& no_gc) {
+  const uint32_t length = src->length();
+  if (V8_UNLIKELY(length == 0)) return;
+
+  // The most common form of cons strings are degenerate unbalanced left-heavy
+  // binary trees (i.e. where `second` is a flat string and `first` another
+  // cons string). This form is created when building a string by appending
+  // repeatedly: `str = "a" + "b" + ... + "z";
+  //
+  // To optimize for this, we flatten in reverse-DFS order, i.e. right-to-left.
+  // This way, the stack never grows beyond size 1. Additionally, we elide the
+  // stack push for the element that will immediately be processed next.
+  // Finally, the iterative algorithm is split into two physically separate
+  // loops - the first is optimized for cases when the cons tree contains only
+  // sequential one-byte strings. The second handles all other cases
+  // generically.
+  //
+  // Note this implementation is highly tuned. Please don't change anything
+  // without watching benchmark scores.
+
+  const SinkCharT* end = dst;
+  uint32_t to_skip = 0;
+  SinkCharT* rdst = dst + length;  // Reverse cursor.
+  wtf_stack_t stack{src->first()};
+  wtf_stack_top_t top = src->second();
+  WriteToFlat_RepeatOptimizer<SinkCharT> ropt;
+
+#define WTF WriteToFlat2Impl
+  WTF<kWTFSeqOneByte>(rdst, end, top, stack, to_skip, ropt, aguard, no_gc);
+  WTF<kWTFGeneric>(rdst, end, top, stack, to_skip, ropt, aguard, no_gc);
+#undef WTF
+  DCHECK_EQ(rdst, end);
+}
+
+template <typename SinkCharT>
+void String::WriteToFlat2(SinkCharT* dst, Tagged<String> src,
+                          const SharedStringAccessGuardIfNeeded& aguard,
+                          const DisallowGarbageCollection& no_gc) {
+  const uint32_t length = src->length();
+  if (V8_UNLIKELY(length == 0)) return;
+
+  const SinkCharT* end = dst;
+  uint32_t to_skip = 0;
+  SinkCharT* rdst = dst + length;
+  wtf_stack_t stack;
+  wtf_stack_top_t top = src;
+  WriteToFlat_RepeatOptimizer<SinkCharT> ropt;
+#define WTF WriteToFlat2Impl
+  WTF<kWTFSeqOneByte>(rdst, end, top, stack, to_skip, ropt, aguard, no_gc);
+  WTF<kWTFGeneric>(rdst, end, top, stack, to_skip, ropt, aguard, no_gc);
+#undef WTF
+  DCHECK_EQ(rdst, end);
+}
+
+// As above, but not specialized to ConsString `src`.
+//
+// static
+template <typename SinkCharT>
+void String::WriteToFlat2(SinkCharT* dst, Tagged<String> src,
+                          uint32_t src_index, uint32_t length,
+                          const SharedStringAccessGuardIfNeeded& aguard,
+                          const DisallowGarbageCollection& no_gc) {
+  if (V8_UNLIKELY(length == 0)) return;
+  StringShape shape{src};
+  if (shape.IsDirect()) {
+    WriteNonConsToFlat2(src, shape, dst, src_index, length, aguard, no_gc);
+    return;
+  }
+  if (length == src->length()) {
+    DCHECK_EQ(src_index, 0);
+    WriteToFlat2(dst, src, aguard, no_gc);
+    return;
+  }
+  DCHECK_LE(src_index + length, src->length());
+  const SinkCharT* end = dst;
+  uint32_t to_skip = src->length() - (src_index + length);
+  SinkCharT* rdst = dst + length;
+  wtf_stack_t stack;
+  wtf_stack_top_t top = src;
+  WriteToFlat_RepeatOptimizer<SinkCharT> ropt;
+#define WTF WriteToFlat2Impl
+  WTF<kWTFSubstrFastForward>(rdst, end, top, stack, to_skip, ropt, aguard,
+                             no_gc);
+  WTF<kWTFSubstrSeqOneByte>(rdst, end, top, stack, to_skip, ropt, aguard,
+                            no_gc);
+  WTF<kWTFSubstrGeneric>(rdst, end, top, stack, to_skip, ropt, aguard, no_gc);
+#undef WTF
+  DCHECK_EQ(rdst, end);
 }
 
 namespace {
@@ -2073,15 +2326,27 @@ const uint8_t* String::AddressOfCharacterAt(
 }
 
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat(
-    Tagged<String> source, uint16_t* sink, uint32_t from, uint32_t to);
+    Tagged<String>, uint16_t*, uint32_t, uint32_t);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat(
-    Tagged<String> source, uint8_t* sink, uint32_t from, uint32_t to);
+    Tagged<String>, uint8_t*, uint32_t, uint32_t);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat(
-    Tagged<String> source, uint16_t* sink, uint32_t from, uint32_t to,
+    Tagged<String>, uint16_t*, uint32_t, uint32_t to,
     const SharedStringAccessGuardIfNeeded&);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat(
-    Tagged<String> source, uint8_t* sink, uint32_t from, uint32_t to,
+    Tagged<String>, uint8_t*, uint32_t, uint32_t,
     const SharedStringAccessGuardIfNeeded&);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat2(
+    uint8_t*, Tagged<ConsString>, const SharedStringAccessGuardIfNeeded&,
+    const DisallowGarbageCollection&);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat2(
+    uint16_t*, Tagged<ConsString>, const SharedStringAccessGuardIfNeeded&,
+    const DisallowGarbageCollection&);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat2(
+    uint8_t*, Tagged<String>, const SharedStringAccessGuardIfNeeded&,
+    const DisallowGarbageCollection&);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat2(
+    uint16_t*, Tagged<String>, const SharedStringAccessGuardIfNeeded&,
+    const DisallowGarbageCollection&);
 
 namespace {
 // Check that the constants defined in src/objects/instance-type.h coincides
