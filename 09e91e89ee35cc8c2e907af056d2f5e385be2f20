@@ -121,6 +121,24 @@
       "parentUuid": "7eda21f5_edcf9efb",
       "revId": "09e91e89ee35cc8c2e907af056d2f5e385be2f20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1ebca39_8b2899d9",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 44
+      },
+      "lineNbr": 173,
+      "author": {
+        "id": 1315011
+      },
+      "writtenOn": "2024-12-11T06:03:20Z",
+      "side": 1,
+      "message": "Added back in geritt inspired error.",
+      "parentUuid": "ac100314_5dc8559c",
+      "revId": "09e91e89ee35cc8c2e907af056d2f5e385be2f20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
