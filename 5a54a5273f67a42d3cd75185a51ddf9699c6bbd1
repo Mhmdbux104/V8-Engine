@@ -546,6 +546,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44903983_2fd7c454",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T15:50:18Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "14dfe0ba_0e807a09",
+      "range": {
+        "startLine": 320,
+        "startChar": 36,
+        "endLine": 320,
+        "endChar": 45
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40fca464_e30efba7",
@@ -1147,6 +1171,30 @@
       "side": 1,
       "message": "I was worried that we might end up in an inconsistent state if Chrome\u0027s context snapshot will be created with disabled int32 boxing and then this mode could be enabled via \"future\" finch...\nOk, after a second thought I think we are safe re `--future` experiments: `no-int32 -\u003e int32` is not an issue because we\u0027ll just not have the int32 feedback at all.\nHowever, the opposite `int32 -\u003e no-int32` might be an issue: if we try to disable the int32 support via finch while it would be enabled by default we might theoretically have int32 feedback in the Chrome\u0027s context snapshot.",
       "parentUuid": "17166299_c7b0d36c",
+      "range": {
+        "startLine": 407,
+        "startChar": 12,
+        "endLine": 407,
+        "endChar": 47
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d29cbe9f_98da177d",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T15:50:18Z",
+      "side": 1,
+      "message": "I don\u0027t intent to finch this. Enable it via --future to get some bot coverage and then enable it by default (for 31bit smis and maybe only for little endians?)",
+      "parentUuid": "c26baf90_8556a0bf",
       "range": {
         "startLine": 407,
         "startChar": 12,

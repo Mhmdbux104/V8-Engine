@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5dc3966f_24128bb6",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 570,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T15:50:18Z",
+      "side": 1,
+      "message": "Ops, that was indeed wrong. That\u0027s not what I wanted to do. Thanks. Fixed.",
+      "parentUuid": "ebc32730_9aae69c9",
+      "revId": "f9b076fc38662dd471fe1b8224adafa4b273902e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4eb32c42_3b60c82c",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-12-11T14:43:27Z",
       "side": 1,
       "message": "Ditto: `-0.0`!",
+      "revId": "f9b076fc38662dd471fe1b8224adafa4b273902e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58817be4_7a7d9a17",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T15:50:18Z",
+      "side": 1,
+      "message": "Indeed, I deal with this in DoubleFitsInInt32, since it should return {}.",
+      "parentUuid": "4eb32c42_3b60c82c",
       "revId": "f9b076fc38662dd471fe1b8224adafa4b273902e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -82,6 +118,30 @@
       "writtenOn": "2024-12-11T14:43:27Z",
       "side": 1,
       "message": "Here and around: adding `deferred` here might generate a better code for the fast path: `if (maybeCell !\u003d Undefined) deferred {`.\n\nAnd you could also `dcheck(Is\u003cContextSidePropertyCell\u003e(maybeCell));` just in case.",
+      "range": {
+        "startLine": 358,
+        "startChar": 30,
+        "endLine": 358,
+        "endChar": 33
+      },
+      "revId": "f9b076fc38662dd471fe1b8224adafa4b273902e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e84e53e4_40f4ade4",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 9
+      },
+      "lineNbr": 358,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T15:50:18Z",
+      "side": 1,
+      "message": "The dcheck is already done when we cast the argument in the runtime function. For the rest: done.",
+      "parentUuid": "30faf54c_2ff94f25",
       "range": {
         "startLine": 358,
         "startChar": 30,
