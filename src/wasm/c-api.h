@@ -29,6 +29,8 @@ class StoreImpl {
  public:
   ~StoreImpl();
 
+  void destroy();
+
   v8::Isolate* isolate() const { return isolate_; }
   i::Isolate* i_isolate() const {
     return reinterpret_cast<i::Isolate*>(isolate_);
