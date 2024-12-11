@@ -50,6 +50,24 @@
       "message": "I think this is not the correct place, @Clemens probably meant it to be moved to line 1888 (where it also was at patchset 18, so maybe this was an accidental move?)",
       "revId": "7b27a62ae74a8e1b4f5939c983a20f230d0ac810",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "79637e37_383adcc3",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-12-11T18:40:19Z",
+      "side": 1,
+      "message": "That flag is used in wasm-interpreter-runtime-inl.h, which is compiled on header_includes build. When doing that, it does not find the flag and fails. I considered some options, adding the #if V8_ENABLE_DRUMBRAKE on the was-interpreter-inl.h part, going back to have the flags available or finding a way to remove the file from that build.",
+      "parentUuid": "a49116c7_7040e4cd",
+      "revId": "7b27a62ae74a8e1b4f5939c983a20f230d0ac810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
