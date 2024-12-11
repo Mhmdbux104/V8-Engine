@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "349fe31f_dc01f6a1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-11T17:27:56Z",
+      "side": 1,
+      "message": "As discussed; PTAL.\nI still have to run the fuzzer locally for a bit to check if anything is obviously wrong.",
+      "revId": "98903d4bd73dbd01eb3f61eece15d5d21e799951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
