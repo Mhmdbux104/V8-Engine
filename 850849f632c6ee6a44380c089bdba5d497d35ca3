@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db91a56e_01c441a2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-12-11T14:18:43Z",
+      "side": 1,
+      "message": "The latest patchset (#11) disables the slow DCHECK for non-CSS builds,\nhence the changes in the commit message.\nI moved it to a separate CL, https://crrev.com/c/6088057, so that we can revert it easily if it\u0027s needed.\nPTAL one more time.",
+      "revId": "850849f632c6ee6a44380c089bdba5d497d35ca3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
