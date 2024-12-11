@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "afed8987_10c95cb5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-11T12:49:19Z",
+      "side": 1,
+      "message": "Stephen\u0027s review should be enough, moving myself to CC.",
+      "revId": "5ed86470cf5c317e16f00fba38d9c32c10c24e1d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
