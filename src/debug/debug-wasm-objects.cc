@@ -1229,8 +1229,9 @@ Handle<ArrayList> AddWasmTableObjectInternalProperties(
       module = Handle<WasmModuleObject>(
           table->trusted_data(isolate)->module_object(), isolate);
     }
-    wasm::WasmValue wasm_value(entry, table->type(),
-                               !module.is_null() ? module->module() : nullptr);
+    const wasm::WasmModule* mod =
+        !module.is_null() ? module->module() : nullptr;
+    wasm::WasmValue wasm_value(entry, table->type(mod), mod);
     DirectHandle<Object> debug_value =
         WasmValueObject::New(isolate, wasm_value, module);
     entries->set(i, *debug_value);
