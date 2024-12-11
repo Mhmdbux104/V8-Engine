@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9738aec2_b892ea9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-12-11T16:25:04Z",
+      "side": 1,
+      "message": "PTAL.\nThis is a very simple CL, almost all automatic migrations (patchset #1)\nand very few other changes (remaining patchsets)",
+      "revId": "34b273c63c2f432031d25de036fb2401cb0c444f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
