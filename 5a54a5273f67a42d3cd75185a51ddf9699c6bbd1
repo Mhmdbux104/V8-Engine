@@ -86,6 +86,77 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a29cdd1_bef834e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "This CL is large primarily because we implement the same functionality multiple times (all tiers) and needed to support storing a raw int32 into a HeapNumber. The concept itself is fairly straightforward: we leverage the same mutable heap number mechanism as before, but instead of storing a double, we now store an int32.\n\nWe actually have documentation on mutable heap numbers in script contexts. I can update it to include a section mentioning the addition of int32. Here’s the link for reference:\nhttp://docs/document/d/1dBCrqm0IMfK_8v2DyxQy9SFU5jRCArTTtFWW-vb1qF4?tab\u003dt.0#heading\u003dh.djws22xta9wz",
+      "parentUuid": "e4aee156_23c9e404",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee67dff_d8258bbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "Sorry for the delay; I was sick at the start of the week. Thank you so much for the thorough and insightful review, Igor. I’ve addressed your feedback—PTAL again!",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee0c30ab_a6cf25e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "I did indeed do this before, patchsets 4 and 5. All tests passed.\nI\u0027ve also run a pinpoint with JS2. All fine. with 130% improvement in async-fs. I also checked locally the assembler for async-fs and the new mjsunit test.\n\nI don\u0027t actually understand what does not work for you. The CheckNumberFitsInt32? This works similarly as CheckNumber. It only adds the requirement that it should be in int32 boundaries.",
+      "parentUuid": "7f9cc970_468c6627",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5edde66b_38bd7ecf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "I\u0027m not sure if that will improve much. The implementation is exactly the same as for MutableHeapNumbers. That difference here is that if the side table contains the MutableHeapInt32, the heap number that we point to (from the context) will contain an int32 value instead of a double.",
+      "parentUuid": "5e263e5b_3a421c4b",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1db53c74_fbe87c1b",
@@ -103,6 +174,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d7e2c90_d849ecb0",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 4121,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "I cannot really DCHECK that. But I can do:\n```\n#ifdef V8_TARGET_BIG_ENDIAN\nCHECK(false \u0026\u0026 \"Implement AllocateHeapInt32WithValue for big endian archs\")\n#endif\n```\nThis allows big endian archs to only implement the flag if they want to. Wdyt?\nOtherwise done.",
+      "parentUuid": "1db53c74_fbe87c1b",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "27caed5e_7e9f2bd6",
@@ -116,6 +205,30 @@
       "writtenOn": "2024-12-06T12:30:45Z",
       "side": 1,
       "message": "What would be the result of comparison of `0.0` with `-0.0`?",
+      "range": {
+        "startLine": 6616,
+        "startChar": 12,
+        "endLine": 6616,
+        "endChar": 40
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "990ae653_31c9c190",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6616,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "Equal.",
+      "parentUuid": "27caed5e_7e9f2bd6",
       "range": {
         "startLine": 6616,
         "startChar": 12,
@@ -161,6 +274,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c4e3704_9a2bd6b9",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 6618,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "I don\u0027t know. I followed the approach of the previous 2 functions in this file: TryFloat32ToSmi and TryFloat64ToSmi. The same approach is also used in Maglev: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/maglev/x64/maglev-assembler-x64.cc;drc\u003d616d60fca655937c2b730db94fd32d37ddff3bb5;l\u003d389\n\nI\u0027ll add a comment. As for determining which approach is better, we would need to measure performance. But that is beyond the scope of this CL. And we should change consistently everywhere.",
+      "parentUuid": "ba329e6a_58b5151a",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e8550a6_ca584288",
@@ -174,6 +305,30 @@
       "writtenOn": "2024-12-06T12:10:52Z",
       "side": 1,
       "message": "`DCHECK(!V8_TARGET_BIG_ENDIAN);`",
+      "range": {
+        "startLine": 58,
+        "startChar": 24,
+        "endLine": 58,
+        "endChar": 52
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0eacd34_949f208a",
+        "filename": "src/compiler/access-builder.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "Done. Not a DCHECK but an ifdef.",
+      "parentUuid": "9e8550a6_ca584288",
       "range": {
         "startLine": 58,
         "startChar": 24,
@@ -207,6 +362,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "efd798eb_495184b2",
+        "filename": "src/compiler/graph-assembler.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "Not sure if it improves security that much here. But okay. Done.",
+      "parentUuid": "002c5b3a_89fbd482",
+      "range": {
+        "startLine": 351,
+        "startChar": 2,
+        "endLine": 351,
+        "endChar": 46
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fa66a07_1604bfd3",
@@ -230,6 +409,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87b5df02_199c5857",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 310,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "I guess we could. It should always return true. Done.",
+      "parentUuid": "1fa66a07_1604bfd3",
+      "range": {
+        "startLine": 310,
+        "startChar": 32,
+        "endLine": 310,
+        "endChar": 65
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9e848d6b_9e3d8775",
@@ -243,6 +446,30 @@
       "writtenOn": "2024-12-06T12:10:52Z",
       "side": 1,
       "message": "FYI: in my in-progress CL I introduced a \"fake\" compilation dependency that would install a HeapNumber box allocated during compilation to the context at the dependency commit phase. So, it should be possible to avoid this load too.",
+      "range": {
+        "startLine": 320,
+        "startChar": 36,
+        "endLine": 320,
+        "endChar": 45
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5885bfd5_42b9da1d",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "I don\u0027t know what you mean by install a fake HeapNumber box. I don\u0027t think it is correct to do this here. In any case, this should be a super rare case. It only happens if we are able to read via the broker the side table, but not the context value. And we are only saving a load. The impact on JS2 was irrelevant.",
+      "parentUuid": "9e848d6b_9e3d8775",
       "range": {
         "startLine": 320,
         "startChar": 36,
@@ -278,6 +505,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8da89308_5f8be5d9",
+        "filename": "src/compiler/js-context-specialization.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 496,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "Correct. BuildCheckNumberFitsInt32 only checks the input is a number (smi or heap number) and that it fits an int32 (converts lossless to an int32).\n\nAt this level, we don\u0027t know and can\u0027t assert the node representation (at least afaik).\n\nThe conversion happens latter (in simplified lowering and change representation pass). And it happens due to AccessBuilder::ForHeapInt32Value(), which asks for an int32.\n\nBtw, this is exactly the same thing for the two other cases in this switch. kSmi and kMutableHeapNumber. For example, in kMutableHeapNumber, we only check the input is a number in CheckNumber, and the conversion (in this case to float64) happens because of AccessBuilder::ForHeapNumberValue().",
+      "parentUuid": "40fca464_e30efba7",
+      "range": {
+        "startLine": 491,
+        "startChar": 0,
+        "endLine": 496,
+        "endChar": 62
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6e17f0eb_7bd6553e",
         "filename": "src/compiler/js-typed-lowering.cc",
         "patchSetId": 6
@@ -289,6 +540,24 @@
       "writtenOn": "2024-12-06T12:10:52Z",
       "side": 1,
       "message": "Ditto: missing initialization of the upper part.",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b080c3b7_8161aaaf",
+        "filename": "src/compiler/js-typed-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1654,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e17f0eb_7bd6553e",
       "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -306,6 +575,30 @@
       "writtenOn": "2024-12-06T12:10:52Z",
       "side": 1,
       "message": "Here and in other places: we might want to disable the overhead for int32 boxes when we have 32-bit Smis or when `v8_flags.script_context_mutable_heap_int32` is off.",
+      "range": {
+        "startLine": 3551,
+        "startChar": 29,
+        "endLine": 3551,
+        "endChar": 48
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6dd51e48_7ef869e9",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3551,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "I\u0027ll check only script_context_mutable_heap_int32. The flag should (in the future) always be off for 32-bit smis.",
+      "parentUuid": "e0a6bdcc_b843ec25",
       "range": {
         "startLine": 3551,
         "startChar": 29,
@@ -339,6 +632,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47404a32_8991fae0",
+        "filename": "src/maglev/x64/maglev-assembler-x64.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 389,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "This is something we could try to improve in Maglev. Again, not really in the scope of this CL. Maybe we should create a bug issue?",
+      "parentUuid": "743ba0f5_e589d8b7",
+      "range": {
+        "startLine": 389,
+        "startChar": 22,
+        "endLine": 389,
+        "endChar": 46
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7171dc32_1a1a0b13",
@@ -356,6 +673,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e8529e0_51eea19b",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 531,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7171dc32_1a1a0b13",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ca4286d7_7ea78be9",
@@ -369,6 +704,30 @@
       "writtenOn": "2024-12-05T18:47:17Z",
       "side": 1,
       "message": "It might be nicer to return `optional\u003cint32_t\u003e`.",
+      "range": {
+        "startLine": 629,
+        "startChar": 14,
+        "endLine": 629,
+        "endChar": 31
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18ca11a5_c17ef702",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ca4286d7_7ea78be9",
       "range": {
         "startLine": 629,
         "startChar": 14,
@@ -402,6 +761,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb8aab8_18919df1",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "I added a Factory::NewHeapInt32. This is irrelevant now.",
+      "parentUuid": "d2089548_02c324af",
+      "range": {
+        "startLine": 630,
+        "startChar": 12,
+        "endLine": 630,
+        "endChar": 27
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b4e89723_4831ed04",
@@ -415,6 +798,30 @@
       "writtenOn": "2024-12-05T18:47:17Z",
       "side": 1,
       "message": "Did you mean `base::bit_cast`?",
+      "range": {
+        "startLine": 631,
+        "startChar": 16,
+        "endLine": 631,
+        "endChar": 29
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7dcb975e_fcb40ba8",
+        "filename": "src/objects/contexts.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 631,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "b4e89723_4831ed04",
       "range": {
         "startLine": 631,
         "startChar": 16,
@@ -442,6 +849,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "801e0500_57b01985",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "Nice catch! Thanks!",
+      "parentUuid": "7f0f2126_81d0c393",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89cd4461_87328ca1",
@@ -455,6 +880,30 @@
       "writtenOn": "2024-12-05T18:47:17Z",
       "side": 1,
       "message": "Idea for follow-up cleanup: this could have been int31 or even just a `Smi` as well as the `kContextSidePropertyXXX` constants to avoid unnecessary untagging.",
+      "range": {
+        "startLine": 335,
+        "startChar": 16,
+        "endLine": 335,
+        "endChar": 22
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48d4ba18_c9c91b5f",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "I added a TODO.",
+      "parentUuid": "89cd4461_87328ca1",
       "range": {
         "startLine": 335,
         "startChar": 16,
@@ -488,6 +937,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de02202c_1c075d81",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 357,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "Nice! Thanks.",
+      "parentUuid": "26900000_5880eab4",
+      "range": {
+        "startLine": 357,
+        "startChar": 8,
+        "endLine": 357,
+        "endChar": 46
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "117f30e1_e646a79e",
@@ -505,6 +978,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c16b9b2_5130ed80",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "My lack of Torque knowledge shine here! 😊\nThanks! Done.",
+      "parentUuid": "117f30e1_e646a79e",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b54920d_7cdc9332",
@@ -518,6 +1009,30 @@
       "writtenOn": "2024-12-05T18:47:17Z",
       "side": 1,
       "message": "Beware, if you try to enable this behind `--future` then there might be issues with context snapshots created with enabled support for `int32`s and then running with disabled `int32`s.",
+      "range": {
+        "startLine": 407,
+        "startChar": 12,
+        "endLine": 407,
+        "endChar": 47
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17166299_c7b0d36c",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 407,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "Not sure if I understood that. Can you elaborate? If we enable in future, why would we run with disabled int32?",
+      "parentUuid": "6b54920d_7cdc9332",
       "range": {
         "startLine": 407,
         "startChar": 12,
@@ -551,6 +1066,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d444505d_63cb1803",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "I actually tried that. Got so many impossible to understand torque errors that I gave up. But I added a TODO for that.",
+      "parentUuid": "3a98cab7_8a02b01a",
+      "range": {
+        "startLine": 431,
+        "startChar": 0,
+        "endLine": 467,
+        "endChar": 0
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3e991bc_c98241df",
@@ -564,6 +1103,24 @@
       "writtenOn": "2024-12-05T18:47:17Z",
       "side": 1,
       "message": "Suggestion (for follow-up CL): It would be great if we could avoid looking at this table during reads and dispatch just based on the `val` object. Mutable `HeapNumber`s could have different maps for `int32` and `double` cases. Or the map could be the same and `int32` case could be distinguished from `double` case via comparing the upper part of the double value with `kHoleNanUpper32` (context MHNs are not supposed to contain hole values).\n\nAnother benefit for a separate MHN map is that we could actually put the code dependency right into the MHN. Note, that unlike \"const lets\" thing for which we don\u0027t have an overhead on reads here we have to rewrap the value anyway, so it might be just simpler to not deal with the sideData array at all.",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "96623665_3f926ad6",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "That’s a great idea! Initially, I avoided adding MHN because it would involve a significant change, but it might be worth considering as part of a follow-up.\n\nIf we decide to proceed, we need to be aware that we cannot entirely eliminate the sideData. (Leszek and I initially thought this might be possible.) Specifically, we still need to preserve the transitions between kConst -\u003e kSmi -\u003e kMutableHeapNumber.\n\nAdditionally, we must retain the dependent code for constants and smis. While having the MHN map could allow us to avoid storing the code dependency in the side table, it wouldn’t eliminate the need for the side table altogether.\n\nThis approach could lead to some improvements in unoptimized code, though my guess is that the impact will be minimal.",
+      "parentUuid": "d3e991bc_c98241df",
       "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -591,6 +1148,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68c22b62_814d5813",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f61a10eb_55403e18",
+      "range": {
+        "startLine": 515,
+        "startChar": 16,
+        "endLine": 515,
+        "endChar": 22
+      },
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5a01914c_0d3de646",
@@ -604,6 +1185,24 @@
       "writtenOn": "2024-12-05T18:47:17Z",
       "side": 1,
       "message": "It might be cheaper to return a Smi when possible to avoid unnecessary allocations.",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed9fb645_4f788ef3",
+        "filename": "src/objects/contexts.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 533,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "Added a TODO.",
+      "parentUuid": "5a01914c_0d3de646",
       "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -625,6 +1224,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c6f5f7a_30362936",
+        "filename": "src/objects/property-cell.tq",
+        "patchSetId": 6
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "I tried that. After many torque nightmares, I gave up. But I added a TODO.",
+      "parentUuid": "fd8383f2_728eb008",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7be1a80_73c01001",
@@ -638,6 +1255,24 @@
       "writtenOn": "2024-12-06T12:30:45Z",
       "side": 1,
       "message": "Please add tests for `-0.0`. I guess we must switch the box to double mode in that case.",
+      "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8d59d92_09a44a9e",
+        "filename": "test/mjsunit/mutable-int32-slot.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-11T12:07:40Z",
+      "side": 1,
+      "message": "Good idea. Correct, we should transition to mutable heap number with doubles.",
+      "parentUuid": "a7be1a80_73c01001",
       "revId": "5a54a5273f67a42d3cd75185a51ddf9699c6bbd1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
