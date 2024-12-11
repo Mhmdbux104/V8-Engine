@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04eb5102_b0f2a4db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3781270
+      },
+      "writtenOn": "2024-12-11T14:31:03Z",
+      "side": 1,
+      "message": "Hello!\n\nI tried my hand at updating v8\u0027s implementation of the wasm-c-api spec. This is my first CL to v8; hopefully I didn\u0027t miss anything, not only in the code but in the contribution flow itself.\n\nA bit of rationale for this update: I work at Wasmer, and we recently added support for v8 through its wasm-c-api. v8\u0027s implementation of the specification was lagging behind the upstream specification; the last update to the headers goes back to five years ago.\n\nIn the near future we also plan to propose improvements the wasm-c-api spec with minimal changes to introduce shared memory, tags, and exceptions support.\n\nThanks in advance!",
+      "revId": "3d35b85034a86398f64aaa965f54895660f3b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
