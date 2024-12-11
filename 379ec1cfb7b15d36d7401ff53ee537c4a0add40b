@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1330464_7af8d9ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-11T10:57:20Z",
+      "side": 1,
+      "message": "PTAL, does this make sense?\n\nI also wonder now if the previous rounds of sanitizing 3rd party code missed out on `src/third_party` as that one didn\u0027t even have a `README.v8` file.",
+      "revId": "379ec1cfb7b15d36d7401ff53ee537c4a0add40b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
