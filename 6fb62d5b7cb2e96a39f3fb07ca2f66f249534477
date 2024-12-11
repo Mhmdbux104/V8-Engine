@@ -63,6 +63,30 @@
       },
       "revId": "6fb62d5b7cb2e96a39f3fb07ca2f66f249534477",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a75b9d0e_265865cd",
+        "filename": "src/runtime/runtime-wasm.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1684,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-11T10:35:19Z",
+      "side": 1,
+      "message": "I think the ability to assign names is worth the overhead of defining a custom struct, so I like that pattern compared to a `std::pair`.\n\nI\u0027d also be fine with returning only `bytes_written`, the DCHECK doesn\u0027t seem overly important.\n\nI\u0027m sad that the standard way of returning a `std::pair` and then writing `auto [foo, bar] \u003d MyFunction(...);` at the call site provides no way to indicate types or guard against mixups. Perhaps there just was no better way to spec that feature; but at any rate I don\u0027t like how error-prone it makes the code.",
+      "parentUuid": "535ba3b3_b0345b30",
+      "range": {
+        "startLine": 1684,
+        "startChar": 2,
+        "endLine": 1684,
+        "endChar": 6
+      },
+      "revId": "6fb62d5b7cb2e96a39f3fb07ca2f66f249534477",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
