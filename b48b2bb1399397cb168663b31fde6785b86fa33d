@@ -20,6 +20,63 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "87d809ee_5b97b086",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-11T17:24:54Z",
+      "side": 1,
+      "message": "Nice, LGTM with one nit (pretty optional).\n\nOne observation: Many uses of `unsafe_type()` actually only care about the heap representation. We should try to only pass that instead of the unsafe type, to make it more clear in the caller why it\u0027s OK to use `unsafe_type()`.",
+      "revId": "b48b2bb1399397cb168663b31fde6785b86fa33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "239534f3_1404eca6",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-11T17:24:54Z",
+      "side": 1,
+      "message": "This is surprisingly dissimilar to how we assign `module` above. Should we unify? E.g. either using ternary for assigning `module`, or setting `mod \u003d nullptr` before the if and assigning inside the `if`?",
+      "range": {
+        "startLine": 1232,
+        "startChar": 0,
+        "endLine": 1233,
+        "endChar": 55
+      },
+      "revId": "b48b2bb1399397cb168663b31fde6785b86fa33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68d262f0_13ab8220",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2175,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-11T17:24:54Z",
+      "side": 1,
+      "message": "Is `unsafe_type()` actually OK here? We seem to pass this to `WasmModule::canonical_type_id`, which would crash on an invalid index.\n(same below)",
+      "revId": "b48b2bb1399397cb168663b31fde6785b86fa33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "164091c7_1566b359",
         "filename": "src/wasm/module-instantiate.cc",
         "patchSetId": 1
@@ -37,6 +94,23 @@
         "endLine": 2078,
         "endChar": 54
       },
+      "revId": "b48b2bb1399397cb168663b31fde6785b86fa33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc886128_e0041b0f",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1568,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-11T17:24:54Z",
+      "side": 1,
+      "message": "This seems a bit redundant (we used `type` when constructing the new `table_obj`), but also does not hurt...",
       "revId": "b48b2bb1399397cb168663b31fde6785b86fa33d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
