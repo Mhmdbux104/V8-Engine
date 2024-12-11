@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3002b6b5_02724acb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-11T09:22:50Z",
+      "side": 1,
+      "message": "ptal,\nprobably this bot can be removed soon. But while we have it it might as well do something useful.",
+      "revId": "80bae4d7da13e75f67dfd11722f406fba54ef4d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
