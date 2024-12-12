@@ -16,6 +16,24 @@
       "message": "Hello, a new clang complains\n\n```\nIn file included from ../../v8/src/sandbox/js-dispatch-table.cc:5:\n../../v8/src/sandbox/js-dispatch-table.h:141:12: warning: private field \u0027padding_\u0027 is not used [-Wunused-private-field]\n  141 |   uint16_t padding_;\n      |            ^\n\n1 warning generated.\n```\n\nIt looks like this is indeed not used.\n\nShouldn\u0027t the compiler insert this padding anyways, even if there\u0027s no unused `uint16_t` here? Maybe just `// 16 bits of implicit padding` instead could work?\n\n(See https://issues.chromium.org/issues/383016423 for background.)",
       "revId": "06959a56c03c36eb18ba0b7e01c190c61ed2fcb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d70de063_fe06bd19",
+        "filename": "src/sandbox/js-dispatch-table.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-12T15:27:59Z",
+      "side": 1,
+      "message": "Is it guaranteed to be padded? I honestly don\u0027t know. If the dispatch entry size changes we\u0027ll fail to build.",
+      "parentUuid": "dd783fca_51421f9d",
+      "revId": "06959a56c03c36eb18ba0b7e01c190c61ed2fcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
