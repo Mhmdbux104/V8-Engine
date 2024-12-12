@@ -529,6 +529,8 @@ JsonParser<Char>::~JsonParser() {
 
 template <typename Char>
 MaybeHandle<Object> JsonParser<Char>::ParseJson(DirectHandle<Object> reviver) {
+  TRACE_EVENT1(TRACE_DISABLED_BY_DEFAULT("v8.json"), "ParseJson", "source",
+               chars_);
   Handle<Object> result;
   // Only record the val node when reviver is callable.
   bool reviver_is_callable = IsCallable(*reviver);
