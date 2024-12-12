@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "28d20845_308f2898",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-12T09:42:23Z",
+      "side": 1,
+      "message": "lgtm with suggestion",
+      "revId": "ee69c84b78124d751daa78ec584be0c5182eefb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d603626d_a764cf96",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-12T09:42:23Z",
+      "side": 1,
+      "message": "How about making this flag RO when 32 bit Smis are enabled? And `CSA::IsScriptContextMutableHeapInt32Flag()` too.",
+      "range": {
+        "startLine": 686,
+        "startChar": 0,
+        "endLine": 686,
+        "endChar": 11
+      },
+      "revId": "ee69c84b78124d751daa78ec584be0c5182eefb6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
