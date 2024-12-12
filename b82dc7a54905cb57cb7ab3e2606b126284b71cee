@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52d4dd8d_0574b045",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-12T13:47:42Z",
+      "side": 1,
+      "message": "The examples I checked LGTM, and I scrolled over the rest.\n\nOne comment (or was this a manual change?), but LGTM generally.",
+      "revId": "b82dc7a54905cb57cb7ab3e2606b126284b71cee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

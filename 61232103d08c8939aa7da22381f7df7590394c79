@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53ac98ca_7e9e495f",
+        "filename": "src/base/template-utils.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 139,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-12T13:47:42Z",
+      "side": 0,
+      "message": "Hm, looks like `clang-tidy` dropped comments. That\u0027s unfortunate.",
+      "range": {
+        "startLine": 136,
+        "startChar": 0,
+        "endLine": 139,
+        "endChar": 21
+      },
+      "revId": "61232103d08c8939aa7da22381f7df7590394c79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
