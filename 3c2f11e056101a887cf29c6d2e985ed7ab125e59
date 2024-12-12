@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5fabe908_5cc8b84a",
+        "filename": "src/wasm/wasm-code-manager.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-12T14:56:56Z",
+      "side": 0,
+      "message": "This was a leftover from crrev.com/c/6072813, which deleted the implementation but not this declaration.",
+      "range": {
+        "startLine": 90,
+        "startChar": 0,
+        "endLine": 91,
+        "endChar": 74
+      },
+      "revId": "3c2f11e056101a887cf29c6d2e985ed7ab125e59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
