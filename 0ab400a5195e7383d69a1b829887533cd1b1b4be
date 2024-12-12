@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d90f5686_dc063a8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559997
+      },
+      "writtenOn": "2024-12-12T13:09:06Z",
+      "side": 1,
+      "message": "LGTM!\n\u003cDon\u0027t have permission to vote on V8\u003e",
+      "revId": "0ab400a5195e7383d69a1b829887533cd1b1b4be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
