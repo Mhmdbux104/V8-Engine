@@ -683,10 +683,16 @@ DEFINE_BOOL(const_tracking_let, true,
 DEFINE_BOOL(script_context_mutable_heap_number, true,
             "Use mutable heap numbers in script contexts")
 
-DEFINE_EXPERIMENTAL_FEATURE(script_context_mutable_heap_int32,
-                            "Use mutable heap int32 number in script contexts")
+#if defined(V8_31BIT_SMIS_ON_64BIT_ARCH) || defined(V8_TARGET_ARCH_32_BIT)
+DEFINE_BOOL(script_context_mutable_heap_int32, false,
+            "Use mutable heap int32 number in script contexts")
 DEFINE_WEAK_IMPLICATION(script_context_mutable_heap_int32,
                         script_context_mutable_heap_number)
+DEFINE_WEAK_IMPLICATION(future, script_context_mutable_heap_int32)
+#else
+DEFINE_BOOL_READONLY(script_context_mutable_heap_int32, false,
+                     "Use mutable heap int32 number in script contexts")
+#endif
 
 DEFINE_BOOL(empty_context_extension_dep, true,
             "Use compilation dependency to avoid dynamic checks for "
