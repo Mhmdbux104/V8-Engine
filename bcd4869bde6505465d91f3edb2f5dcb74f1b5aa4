@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9871921a_0b0dd82b",
+        "filename": "src/base/template-utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-12-12T14:11:44Z",
+      "side": 1,
+      "message": "Should the `requires` come after the signature or before?  \n(The same for some more changes from patchsets 2 onward.)  \nBoth are allowed and I\u0027m not sure if we want to be consistent on this one.",
+      "revId": "bcd4869bde6505465d91f3edb2f5dcb74f1b5aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
