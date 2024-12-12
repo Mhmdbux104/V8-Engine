@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a631c595_0f2654b9",
+        "filename": "src/debug/debug-wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1233,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-12T09:32:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "239534f3_1404eca6",
+      "range": {
+        "startLine": 1232,
+        "startChar": 0,
+        "endLine": 1233,
+        "endChar": 55
+      },
+      "revId": "b48b2bb1399397cb168663b31fde6785b86fa33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68d262f0_13ab8220",
@@ -71,6 +95,24 @@
       "writtenOn": "2024-12-11T17:24:54Z",
       "side": 1,
       "message": "Is `unsafe_type()` actually OK here? We seem to pass this to `WasmModule::canonical_type_id`, which would crash on an invalid index.\n(same below)",
+      "revId": "b48b2bb1399397cb168663b31fde6785b86fa33d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1052b2e_c632b9b5",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2175,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-12T09:32:39Z",
+      "side": 1,
+      "message": "It\u0027s OK as long as the C-API doesn\u0027t support indexed types. (And perhaps we\u0027ll manage to migrate our implementation to canonical-types-everywhere before that changes.)\nAdded a comment.",
+      "parentUuid": "68d262f0_13ab8220",
       "revId": "b48b2bb1399397cb168663b31fde6785b86fa33d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
