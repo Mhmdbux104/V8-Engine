@@ -16,6 +16,23 @@
       "message": "Thanks for the info about the excluding list. I rebased the code in the CL and included the file on that list",
       "revId": "7d4c8531534e0c73e14515188699c17c416e025b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d57400d_d856de8d",
+        "filename": "tools/generate-header-include-checks.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-12T15:29:40Z",
+      "side": 1,
+      "message": "The comment above explains why `function-body-decoder-impl.h` and `module-decoder-impl.h` are being excluded. Your exclude has a different reason, so it should get a separate comment, and should not split the block of \"*-impl.h\" headers.",
+      "revId": "7d4c8531534e0c73e14515188699c17c416e025b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
