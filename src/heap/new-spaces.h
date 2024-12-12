@@ -86,6 +86,7 @@ class SemiSpace final : public Space {
   }
 
   PageMetadata* current_page() { return current_page_; }
+  const PageMetadata* current_page() const { return current_page_; }
 
   // Returns the start address of the current page of the space.
   Address page_low() const { return current_page_->area_start(); }
@@ -264,6 +265,7 @@ class NewSpace : NON_EXPORTED_BASE(public SpaceWithLinearArea) {
     return result;
   }
 
+  template <SemiSpaceId semi_space = SemiSpaceId::kFromSpace>
   void PromotePageToOldSpace(PageMetadata* page);
 
   virtual size_t Capacity() const = 0;
@@ -449,6 +451,8 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
   }
   const PageMetadata* last_page() const final { return to_space_.last_page(); }
 
+  const PageMetadata* current_page() const { return to_space_.current_page(); }
+
   iterator begin() final { return to_space_.begin(); }
   iterator end() final { return to_space_.end(); }
 
@@ -490,6 +494,12 @@ class V8_EXPORT_PRIVATE SemiSpaceNewSpace final : public NewSpace {
 #if DEBUG
   bool IsAllocationBelowAgeMark(Address address) const;
 #endif  // DEBUG
+
+  // Removes a page from the space. Assumes the page is in the `to_space` semi
+  // space.
+  void RemoveToPage(PageMetadata* page);
+
+  void ResetAfterFastPromotion();
 
  private:
   bool IsFromSpaceCommitted() const { return from_space_.IsCommitted(); }

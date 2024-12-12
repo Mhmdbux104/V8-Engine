@@ -430,15 +430,6 @@ void SemiSpace::MoveQuarantinedPage(MemoryChunk* chunk) {
 NewSpace::NewSpace(Heap* heap)
     : SpaceWithLinearArea(heap, NEW_SPACE, nullptr) {}
 
-void NewSpace::PromotePageToOldSpace(PageMetadata* page) {
-  DCHECK(!page->Chunk()->IsFlagSet(MemoryChunk::PAGE_NEW_OLD_PROMOTION));
-  DCHECK(page->Chunk()->InYoungGeneration());
-  RemovePage(page);
-  PageMetadata* new_page = PageMetadata::ConvertNewToOld(page);
-  DCHECK(!new_page->Chunk()->InYoungGeneration());
-  USE(new_page);
-}
-
 // -----------------------------------------------------------------------------
 // SemiSpaceNewSpace implementation
 
@@ -789,6 +780,12 @@ void SemiSpaceNewSpace::RemovePage(PageMetadata* page) {
   from_space().RemovePage(page);
 }
 
+void SemiSpaceNewSpace::RemoveToPage(PageMetadata* page) {
+  DCHECK(!page->Chunk()->IsFromPage());
+  DCHECK(page->Chunk()->IsToPage());
+  to_space().RemovePage(page);
+}
+
 bool SemiSpaceNewSpace::IsPromotionCandidate(
     const MutablePageMetadata* page) const {
   return !page->Contains(age_mark());
@@ -858,6 +855,12 @@ AllocatorPolicy* SemiSpaceNewSpace::CreateAllocatorPolicy(
 
 void SemiSpaceNewSpace::MoveQuarantinedPage(MemoryChunk* chunk) {
   to_space_.MoveQuarantinedPage(chunk);
+}
+
+void SemiSpaceNewSpace::ResetAfterFastPromotion() {
+  to_space_.EnsureCapacity(to_space_.target_capacity());
+  to_space_.Reset();
+  ResetAllocationTopToCurrentPageStart();
 }
 
 // -----------------------------------------------------------------------------

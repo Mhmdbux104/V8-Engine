@@ -642,6 +642,8 @@
   F(SCAVENGER_SCAVENGE_UPDATE_REFS)                  \
   F(SCAVENGER_SCAVENGE_WEAK)                         \
   F(SCAVENGER_SCAVENGE_FINALIZE)                     \
+  F(SCAVENGER_SCAVENGE_FAST_PROMOTION)               \
+  F(SCAVENGER_SCAVENGE_SWEEP_EPT)                    \
   F(SCAVENGER_SWEEP_ARRAY_BUFFERS)
 
 #define MC_MAIN_THREAD_SCOPES(F)                 \

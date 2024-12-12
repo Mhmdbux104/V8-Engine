@@ -491,6 +491,14 @@ DEFINE_BOOL(stress_scavenger_pinning_objects_random, false,
 DEFINE_IMPLICATION(stress_scavenger_pinning_objects_random,
                    stress_scavenger_pinning_objects)
 
+DEFINE_BOOL(scavenger_fast_promotion_mode, false,
+            "After a scavenge, if new space is full beyond a threshold, "
+            "promote all pages to old space")
+DEFINE_BOOL(stress_scavenger_fast_promotion_mode, false,
+            "promote all pages regardless of how full new space is")
+DEFINE_IMPLICATION(stress_scavenger_fast_promotion_mode,
+                   scavenger_fast_promotion_mode)
+
 #ifdef V8_ENABLE_LOCAL_OFF_STACK_CHECK
 #define V8_ENABLE_LOCAL_OFF_STACK_CHECK_BOOL true
 #else

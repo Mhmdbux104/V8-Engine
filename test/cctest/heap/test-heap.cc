@@ -1302,6 +1302,7 @@ HEAP_TEST(Regress10560) {
 }
 
 UNINITIALIZED_TEST(Regress10843) {
+  if (v8_flags.scavenger_fast_promotion_mode) return;
   v8_flags.max_semi_space_size = 2;
   v8_flags.min_semi_space_size = 2;
   v8_flags.max_old_space_size = 8;
@@ -5584,6 +5585,7 @@ TEST(OldSpaceAllocationCounter) {
   // The flag (and handling of the forwarding table/ThinString transitions in
   // young gen) is only temporary so we just skip this test for now.
   if (v8_flags.always_use_string_forwarding_table) return;
+  if (v8_flags.stress_scavenger_fast_promotion_mode) return;
   ManualGCScope manual_gc_scope;
   CcTest::InitializeVM();
   v8::HandleScope scope(CcTest::isolate());

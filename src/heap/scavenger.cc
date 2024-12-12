@@ -29,6 +29,7 @@
 #include "src/heap/memory-chunk-layout.h"
 #include "src/heap/mutable-page-metadata-inl.h"
 #include "src/heap/mutable-page-metadata.h"
+#include "src/heap/new-spaces.h"
 #include "src/heap/page-metadata.h"
 #include "src/heap/pretenuring-handler.h"
 #include "src/heap/remembered-set-inl.h"
@@ -41,10 +42,61 @@
 #include "src/objects/objects-body-descriptors-inl.h"
 #include "src/objects/slots.h"
 #include "src/objects/transitions-inl.h"
+#include "src/sandbox/external-pointer-table.h"
 #include "src/utils/utils-inl.h"
 
 namespace v8 {
 namespace internal {
+
+namespace {
+
+template <typename THeapObjectSlot>
+void CheckAndRecordOldToOldPromotedSlot(Tagged<HeapObject> host,
+                                        THeapObjectSlot slot,
+                                        Tagged<HeapObject> target) {
+  static_assert(std::is_same<THeapObjectSlot, FullHeapObjectSlot>::value ||
+                    std::is_same<THeapObjectSlot, HeapObjectSlot>::value,
+                "Only FullHeapObjectSlot and HeapObjectSlot are expected here");
+
+  if (!MarkCompactCollector::IsOnEvacuationCandidate(target)) {
+    return;
+  }
+  // We should never try to record off-heap slots.
+  DCHECK((std::is_same<THeapObjectSlot, HeapObjectSlot>::value));
+  // InstructionStream slots never appear in new space because
+  // Code objects, the only object that can contain code pointers, are
+  // always allocated in the old space.
+  DCHECK_IMPLIES(V8_EXTERNAL_CODE_SPACE_BOOL,
+                 !MemoryChunk::FromHeapObject(target)->IsFlagSet(
+                     MemoryChunk::IS_EXECUTABLE));
+
+  // We cannot call MarkCompactCollector::RecordSlot because that checks
+  // that the host page is not in young generation, which does not hold
+  // for pending large pages.
+  MemoryChunk* chunk = MemoryChunk::FromHeapObject(host);
+  MutablePageMetadata* page = MutablePageMetadata::cast(chunk->Metadata());
+  RememberedSet<OLD_TO_OLD>::Insert<AccessMode::ATOMIC>(
+      page, chunk->Offset(slot.address()));
+}
+
+template <typename THeapObjectSlot>
+void CheckAndRecordOldToSharedPromotedSlot(Tagged<HeapObject> host,
+                                           THeapObjectSlot slot,
+                                           Tagged<HeapObject> target) {
+  static_assert(std::is_same<THeapObjectSlot, FullHeapObjectSlot>::value ||
+                    std::is_same<THeapObjectSlot, HeapObjectSlot>::value,
+                "Only FullHeapObjectSlot and HeapObjectSlot are expected here");
+
+  if (!HeapLayout::InWritableSharedSpace(target)) {
+    return;
+  }
+  MemoryChunk* chunk = MemoryChunk::FromHeapObject(host);
+  MutablePageMetadata* page = MutablePageMetadata::cast(chunk->Metadata());
+  RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(
+      page, chunk->Offset(slot.address()));
+}
+
+}  // namespace
 
 class IterateAndScavengePromotedObjectsVisitor final
     : public HeapVisitor<IterateAndScavengePromotedObjectsVisitor> {
@@ -179,32 +231,11 @@ class IterateAndScavengePromotedObjectsVisitor final
             page, chunk->Offset(slot.address()));
       }
       DCHECK(!MarkCompactCollector::IsOnEvacuationCandidate(target));
-    } else if (record_slots_ &&
-               MarkCompactCollector::IsOnEvacuationCandidate(target)) {
-      // We should never try to record off-heap slots.
-      DCHECK((std::is_same<THeapObjectSlot, HeapObjectSlot>::value));
-      // InstructionStream slots never appear in new space because
-      // Code objects, the only object that can contain code pointers, are
-      // always allocated in the old space.
-      DCHECK_IMPLIES(V8_EXTERNAL_CODE_SPACE_BOOL,
-                     !MemoryChunk::FromHeapObject(target)->IsFlagSet(
-                         MemoryChunk::IS_EXECUTABLE));
-
-      // We cannot call MarkCompactCollector::RecordSlot because that checks
-      // that the host page is not in young generation, which does not hold
-      // for pending large pages.
-      MemoryChunk* chunk = MemoryChunk::FromHeapObject(host);
-      MutablePageMetadata* page = MutablePageMetadata::cast(chunk->Metadata());
-      RememberedSet<OLD_TO_OLD>::Insert<AccessMode::ATOMIC>(
-          page, chunk->Offset(slot.address()));
+    } else if (record_slots_) {
+      CheckAndRecordOldToOldPromotedSlot(host, slot, target);
     }
 
-    if (HeapLayout::InWritableSharedSpace(target)) {
-      MemoryChunk* chunk = MemoryChunk::FromHeapObject(host);
-      MutablePageMetadata* page = MutablePageMetadata::cast(chunk->Metadata());
-      RememberedSet<OLD_TO_SHARED>::Insert<AccessMode::ATOMIC>(
-          page, chunk->Offset(slot.address()));
-    }
+    CheckAndRecordOldToSharedPromotedSlot(host, slot, target);
   }
 
   Scavenger* const scavenger_;
@@ -784,25 +815,30 @@ void ScavengerCollector::CollectGarbage() {
       }
       scavengers.clear();
 
-#ifdef V8_COMPRESS_POINTERS
-      // Sweep the external pointer table, unless an incremental mark is in
-      // progress, in which case leave sweeping to the end of the
-      // already-scheduled major GC cycle.  (If we swept here we'd clear EPT
-      // marks that the major marker was using, which would be an error.)
-      DCHECK(heap_->concurrent_marking()->IsStopped());
-      if (!heap_->incremental_marking()->IsMajorMarking()) {
-        heap_->isolate()->external_pointer_table().Sweep(
-            heap_->young_external_pointer_space(),
-            heap_->isolate()->counters());
-      }
-#endif  // V8_COMPRESS_POINTERS
-
       HandleSurvivingNewLargeObjects();
 
       heap_->tracer()->SampleConcurrencyEsimate(
           FetchAndResetConcurrencyEstimate());
     }
   }
+
+  const FastPromotionResult fast_promotion_result = FastPromoteIfNeeded();
+  USE(fast_promotion_result);
+
+#ifdef V8_COMPRESS_POINTERS
+  {
+    TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE_SWEEP_EPT);
+    // Sweep the external pointer table, unless an incremental mark is in
+    // progress, in which case leave sweeping to the end of the
+    // already-scheduled major GC cycle.  (If we swept here we'd clear EPT
+    // marks that the major marker was using, which would be an error.)
+    DCHECK(heap_->concurrent_marking()->IsStopped());
+    if (!heap_->incremental_marking()->IsMajorMarking()) {
+      heap_->isolate()->external_pointer_table().Sweep(
+          heap_->young_external_pointer_space(), heap_->isolate()->counters());
+    }
+  }
+#endif  // V8_COMPRESS_POINTERS
 
   {
     // Update references into new space
@@ -844,11 +880,22 @@ void ScavengerCollector::CollectGarbage() {
 
   {
     TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_FREE_REMEMBERED_SET);
-    Scavenger::EmptyChunksList::Local empty_chunks_local(empty_chunks);
-    MutablePageMetadata* chunk;
-    while (empty_chunks_local.Pop(&chunk)) {
-      RememberedSet<OLD_TO_NEW>::CheckPossiblyEmptyBuckets(chunk);
-      RememberedSet<OLD_TO_NEW_BACKGROUND>::CheckPossiblyEmptyBuckets(chunk);
+    if (fast_promotion_result == FastPromotionResult::kPromoted) {
+      OldGenerationMemoryChunkIterator::ForAll(
+          heap_, [](MutablePageMetadata* chunk) {
+            chunk->ReleaseSlotSet(OLD_TO_NEW);
+            chunk->ReleaseTypedSlotSet(OLD_TO_NEW);
+            chunk->ReleaseSlotSet(OLD_TO_NEW_BACKGROUND);
+            chunk->possibly_empty_buckets()->Release();
+          });
+      empty_chunks.Clear();
+    } else {
+      Scavenger::EmptyChunksList::Local empty_chunks_local(empty_chunks);
+      MutablePageMetadata* chunk;
+      while (empty_chunks_local.Pop(&chunk)) {
+        RememberedSet<OLD_TO_NEW>::CheckPossiblyEmptyBuckets(chunk);
+        RememberedSet<OLD_TO_NEW_BACKGROUND>::CheckPossiblyEmptyBuckets(chunk);
+      }
     }
 
 #ifdef DEBUG
@@ -863,15 +910,27 @@ void ScavengerCollector::CollectGarbage() {
 #endif
   }
 
+  DCHECK_IMPLIES(fast_promotion_result == FastPromotionResult::kPromoted,
+                 new_space->Size() == 0);
+  DCHECK_IMPLIES(fast_promotion_result == FastPromotionResult::kPromoted,
+                 heap_->new_lo_space()->Size() == 0);
+
   SweepArrayBufferExtensions();
 
   isolate_->global_handles()->UpdateListOfYoungNodes();
+  DCHECK_IMPLIES(fast_promotion_result == FastPromotionResult::kPromoted,
+                 !isolate_->global_handles()->HasYoung());
   isolate_->traced_handles()->UpdateListOfYoungNodes();
+  DCHECK_IMPLIES(fast_promotion_result == FastPromotionResult::kPromoted,
+                 !isolate_->traced_handles()->HasYoung());
 
   // Update how much has survived scavenge.
   heap_->IncrementYoungSurvivorsCounter(heap_->SurvivedYoungObjectSize());
 
-  const auto resize_mode = heap_->ShouldResizeNewSpace();
+  const auto resize_mode =
+      fast_promotion_result == FastPromotionResult::kShouldGrow
+          ? Heap::ResizeNewSpaceMode::kGrow
+          : heap_->ShouldResizeNewSpace();
   switch (resize_mode) {
     case Heap::ResizeNewSpaceMode::kShrink:
       heap_->ReduceNewSpaceSize();
@@ -1213,6 +1272,169 @@ void ScavengerCollector::ClearOldEphemerons() {
       ++it;
     }
   }
+}
+
+namespace {
+
+class FastPromotionVisitor final : public HeapVisitor<FastPromotionVisitor> {
+ public:
+  explicit FastPromotionVisitor(Heap* heap)
+      : HeapVisitor(heap->isolate()),
+        heap_(heap),
+        cage_base_(heap->isolate()),
+        is_major_gc_compacting_(heap_->incremental_marking()->IsCompacting()) {}
+
+  V8_INLINE static constexpr bool ShouldUseUncheckedCast() { return false; }
+
+  V8_INLINE static constexpr bool UsePrecomputedObjectSize() { return false; }
+
+  void VisitPage(PageMetadata* page) {
+#ifndef V8_COMPRESS_POINTERS
+    if (!is_major_gc_compacting_ && !v8_flags.shared_heap) {
+      return;
+    }
+#endif  // !V8_COMPRESS_POINTERS
+
+    Address current_address = page->area_start();
+    while (!PageMetadata::IsAlignedToPageSize(current_address)) {
+      Tagged<HeapObject> object = HeapObject::FromAddress(current_address);
+
+      Visit(object);
+
+      current_address +=
+          ALIGN_TO_ALLOCATION_ALIGNMENT(object->Size(cage_base_));
+    }
+  }
+
+  V8_INLINE void VisitMapPointer(Tagged<HeapObject> host) final {
+    MapWord map_word = host->map_word(kRelaxedLoad);
+    DCHECK(!map_word.IsForwardingAddress());
+    HandleSlot(host, HeapObjectSlot(host->map_slot()), map_word.ToMap());
+  }
+
+  V8_INLINE void VisitPointers(Tagged<HeapObject> host, ObjectSlot start,
+                               ObjectSlot end) final {
+    VisitPointersImpl(host, start, end);
+  }
+
+  V8_INLINE void VisitPointers(Tagged<HeapObject> host, MaybeObjectSlot start,
+                               MaybeObjectSlot end) final {
+    VisitPointersImpl(host, start, end);
+  }
+
+#ifdef V8_COMPRESS_POINTERS
+  void VisitExternalPointer(Tagged<HeapObject> host,
+                            ExternalPointerSlot slot) override {
+    DCHECK_NE(slot.tag(), kExternalPointerNullTag);
+    DCHECK(!IsSharedExternalPointerType(slot.tag()));
+    // TODO(chromium:337580006): Remove when pointer compression always uses
+    // EPT.
+    if (!slot.HasExternalPointerHandle()) return;
+    ExternalPointerHandle handle = slot.Relaxed_LoadHandle();
+    ExternalPointerTable& table = heap_->isolate()->external_pointer_table();
+
+    table.Evacuate(heap_->young_external_pointer_space(),
+                   heap_->old_external_pointer_space(), handle, slot.address(),
+                   ExternalPointerTable::EvacuateMarkMode::kTransferMark);
+  }
+#endif  // V8_COMPRESS_POINTERS
+
+  // Special cases: Unreachable visitors for objects that are never found in the
+  // young generation and thus cannot be found when iterating promoted objects.
+  void VisitInstructionStreamPointer(Tagged<Code>,
+                                     InstructionStreamSlot) final {
+    UNREACHABLE();
+  }
+  void VisitCodeTarget(Tagged<InstructionStream>, RelocInfo*) final {
+    UNREACHABLE();
+  }
+  void VisitEmbeddedPointer(Tagged<InstructionStream>, RelocInfo*) final {
+    UNREACHABLE();
+  }
+
+ private:
+  template <typename TSlot>
+  V8_INLINE void VisitPointersImpl(Tagged<HeapObject> host, TSlot start,
+                                   TSlot end) {
+    using THeapObjectSlot = typename TSlot::THeapObjectSlot;
+    // Treat weak references as strong.
+    // TODO(marja): Proper weakness handling in the young generation.
+    for (TSlot slot = start; slot < end; ++slot) {
+      typename TSlot::TObject object = *slot;
+      Tagged<HeapObject> heap_object;
+      if (object.GetHeapObject(&heap_object)) {
+        HandleSlot(host, THeapObjectSlot(slot), heap_object);
+      }
+    }
+  }
+
+  template <typename THeapObjectSlot>
+  V8_INLINE void HandleSlot(Tagged<HeapObject> host, THeapObjectSlot slot,
+                            Tagged<HeapObject> target) {
+    static_assert(
+        std::is_same<THeapObjectSlot, FullHeapObjectSlot>::value ||
+            std::is_same<THeapObjectSlot, HeapObjectSlot>::value,
+        "Only FullHeapObjectSlot and HeapObjectSlot are expected here");
+
+    if (is_major_gc_compacting_ && heap_->marking_state()->IsMarked(host)) {
+      CheckAndRecordOldToOldPromotedSlot(host, slot, target);
+    }
+
+    CheckAndRecordOldToSharedPromotedSlot(host, slot, target);
+  }
+
+  Heap* const heap_;
+  const PtrComprCageBase cage_base_;
+  const bool is_major_gc_compacting_;
+};
+
+}  // namespace
+
+ScavengerCollector::FastPromotionResult
+ScavengerCollector::FastPromoteIfNeeded() {
+  if (!v8_flags.scavenger_fast_promotion_mode) {
+    return FastPromotionResult::kAborted;
+  }
+
+  if (v8_flags.scavenger_pinning_objects) {
+    // TODO(382915285): Support fast promotion with object pinning.
+    return FastPromotionResult::kAborted;
+  }
+
+  SemiSpaceNewSpace* new_space = heap_->semi_space_new_space();
+
+  static constexpr double kCapacityThresholdRatio = 0.9;
+  if (!v8_flags.stress_scavenger_fast_promotion_mode) {
+    if (new_space->Size() <=
+        (kCapacityThresholdRatio * new_space->TotalCapacity())) {
+      return FastPromotionResult::kAborted;
+    }
+
+    if (new_space->TotalCapacity() < new_space->MaximumCapacity()) {
+      return FastPromotionResult::kShouldGrow;
+    }
+  }
+
+  TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE_FAST_PROMOTION);
+
+  FastPromotionVisitor fast_promotion_visitor(heap_);
+  const PageMetadata* const last_page = new_space->current_page();
+  PageMetadata* current_page = nullptr;
+  PageMetadata* next_page = new_space->first_page();
+  do {
+    current_page = next_page;
+    next_page = next_page->next_page();
+    fast_promotion_visitor.VisitPage(current_page);
+    new_space->PromotePageToOldSpace<SemiSpaceId::kToSpace>(current_page);
+  } while (current_page != last_page);
+  DCHECK_EQ(last_page, current_page);
+  new_space->ResetAfterFastPromotion();
+
+  DCHECK_EQ(0, new_space->Size());
+
+  heap_->NotifyScavengerFastPromotion();
+
+  return FastPromotionResult::kPromoted;
 }
 
 void Scavenger::Finalize() {

@@ -294,6 +294,9 @@ class ScavengerCollector {
     return estimate == 0 ? 1 : estimate;
   }
 
+  enum class FastPromotionResult { kAborted, kPromoted, kShouldGrow };
+  FastPromotionResult FastPromoteIfNeeded();
+
   Isolate* const isolate_;
   Heap* const heap_;
   SurvivingNewLargeObjectsMap surviving_new_large_objects_;

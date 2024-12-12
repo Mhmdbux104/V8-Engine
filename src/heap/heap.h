@@ -1300,6 +1300,15 @@ class Heap final {
     return new_space_surviving_object_size_;
   }
 
+  // On fast promotion, all surviving object are promoted to old space. Thus,
+  // objects previously reported as "surviving" should be moved to "promoted".
+  inline void NotifyScavengerFastPromotion() {
+    DCHECK(!v8_flags.minor_ms);
+    DCHECK(v8_flags.scavenger_fast_promotion_mode);
+    promoted_objects_size_ += new_space_surviving_object_size_;
+    new_space_surviving_object_size_ = 0;
+  }
+
   inline size_t SurvivedYoungObjectSize() {
     return promoted_objects_size_ + new_space_surviving_object_size_;
   }
