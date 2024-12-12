@@ -16,6 +16,24 @@
       "message": "PTAL.\nThis is a small CL just for enabling the check.\nIt can be easily reverted, if we think the check is too expensive even for the slow DCHECK bots.",
       "revId": "8253ba6aafe7fad4e87b8e020e1a850f9af2da17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e81ede02_33e7730f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-12-12T09:27:51Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "bcb84a08_93d5ab8b",
+      "revId": "8253ba6aafe7fad4e87b8e020e1a850f9af2da17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
