@@ -694,6 +694,14 @@ class V8_EXPORT Isolate {
       HostCreateShadowRealmContextCallback callback);
 
   /**
+   * Set the callback that checks whether a Error.isError should return true for
+   * a JSApiWrapper object, i.e. whether it represents a native JS error. For
+   * example, in an HTML embedder, DOMExceptions are considered native errors.
+   */
+  void SetIsJSApiWrapperNativeErrorCallback(
+      IsJSApiWrapperNativeErrorCallback callback);
+
+  /**
    * This specifies the callback called when the stack property of Error
    * is accessed.
    */
