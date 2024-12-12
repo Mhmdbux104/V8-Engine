@@ -16,6 +16,40 @@
       "message": "Trying again... PTAL!",
       "revId": "afa9fbc318500355af059a0966759e86b877eb78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6283dc60_5a6a5cda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-12T13:46:12Z",
+      "side": 1,
+      "message": "lgtm modulo redness",
+      "revId": "afa9fbc318500355af059a0966759e86b877eb78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68099fa8_dc2bcf3a",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-12T13:46:12Z",
+      "side": 1,
+      "message": "I think it\u0027s fine to leave this function for simplicity.",
+      "revId": "afa9fbc318500355af059a0966759e86b877eb78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
