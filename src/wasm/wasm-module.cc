@@ -799,9 +799,7 @@ size_t GetWireBytesHash(base::Vector<const uint8_t> wire_bytes) {
   DCHECK_EQ(base::Vector<const uint8_t>::cast(
                 base::VectorOf({kWasmMagic, kWasmVersion})),
             wire_bytes.SubVector(0, 8));
-  return StringHasher::HashSequentialString(
-      reinterpret_cast<const char*>(wire_bytes.begin()), wire_bytes.length(),
-      kZeroHashSeed);
+  return base::Hasher{}.AddRange(wire_bytes.SubVectorFrom(8)).hash();
 }
 
 int NumFeedbackSlots(const WasmModule* module, int func_index) {
