@@ -16,6 +16,24 @@
       "message": "Hi Patrick,\n\nI\u0027m reaching out to get some more information on this library\u0027s usage in terms of supporting it on ppc/s390x. I\u0027ve also opened an issue on the gh repo here: https://github.com/google/highway/issues/2406\n\nWhat is the timeline for using this library within the V8 codebase? is it only going to be used for C++ code and generated machine Simd ops will remain as is?",
       "revId": "773e69d67cca06ece216739b250bc90d56347647",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29eb091c_8fed38d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-12-12T15:25:02Z",
+      "side": 1,
+      "message": "Hi Milad,\n\nWe want to use highway in V8 as an architecture independent way of using SIMD in C++ code. The first one being JSON.stringify [1] (CL is already in the dependency chain and I was planning to land it soon).\nYes, it will only be used in C++, as the advantage is to write architecture independent SIMD code. All compilers (that already have an architecture specific backend) will remain as is.\n\nPlease let me know if you have any additional concerns.\n\n[1] https://crrev.com/c/6039761",
+      "parentUuid": "f7024571_3f49cea6",
+      "revId": "773e69d67cca06ece216739b250bc90d56347647",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
