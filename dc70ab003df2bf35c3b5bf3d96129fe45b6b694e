@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f300ee68_94a2a23a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-12T16:49:59Z",
+      "side": 1,
+      "message": "PTAnL; for some reason I lost the CR vote.",
+      "revId": "dc70ab003df2bf35c3b5bf3d96129fe45b6b694e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
