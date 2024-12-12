@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f2cde15a_7203e1d3",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-12T13:44:18Z",
+      "side": 1,
+      "message": "That\u0027s a good idea. I will do this in a follow up.",
+      "parentUuid": "be12bc38_e9e70301",
+      "revId": "5c5230a26decb3494e66ff6705b445efd2597d77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "258e4fc1_6ae96530",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -31,6 +49,23 @@
       "writtenOn": "2024-12-12T13:43:02Z",
       "side": 1,
       "message": "lgtm",
+      "revId": "5c5230a26decb3494e66ff6705b445efd2597d77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebdfe4db_5f650fb7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-12T13:44:18Z",
+      "side": 1,
+      "message": "Thanks.",
       "revId": "5c5230a26decb3494e66ff6705b445efd2597d77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
