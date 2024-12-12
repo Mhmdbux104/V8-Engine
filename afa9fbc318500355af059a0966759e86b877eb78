@@ -50,6 +50,24 @@
       "message": "I think it\u0027s fine to leave this function for simplicity.",
       "revId": "afa9fbc318500355af059a0966759e86b877eb78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3b07995_985c9060",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 857,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-12T13:59:39Z",
+      "side": 1,
+      "message": "Unfortunately ExternalReference for a readonly flag doesn\u0027t work...",
+      "parentUuid": "68099fa8_dc2bcf3a",
+      "revId": "afa9fbc318500355af059a0966759e86b877eb78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
