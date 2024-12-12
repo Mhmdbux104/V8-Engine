@@ -2872,8 +2872,12 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   }
 
   TNode<BoolT> IsScriptContextMutableHeapInt32Flag() {
+#if defined(V8_31BIT_SMIS_ON_64BIT_ARCH) || defined(V8_TARGET_ARCH_32_BIT)
     return LoadRuntimeFlag(
         ExternalReference::script_context_mutable_heap_int32_flag());
+#else
+    return BoolConstant(false);
+#endif
   }
 
   // True iff |object| is a Smi or a HeapNumber or a BigInt.
