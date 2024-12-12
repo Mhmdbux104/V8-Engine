@@ -9,6 +9,7 @@
 #include "src/base/vector.h"
 #include "src/builtins/builtins-definitions.h"
 #include "src/common/globals.h"
+#include "src/objects/tagged.h"
 #include "src/objects/type-hints.h"
 #include "src/sandbox/code-entrypoint-tag.h"
 
@@ -49,7 +50,7 @@ enum class Builtin : int32_t {
   kNoBuiltinId = -1,
 #define DEF_ENUM(Name, ...) k##Name,
   BUILTIN_LIST(DEF_ENUM, DEF_ENUM, DEF_ENUM, DEF_ENUM, DEF_ENUM, DEF_ENUM,
-               DEF_ENUM, DEF_ENUM, DEF_ENUM)
+               DEF_ENUM, DEF_ENUM, DEF_ENUM, DEF_ENUM)
 #undef DEF_ENUM
 #define EXTRACT_NAME(Name, ...) k##Name,
   // Define kFirstBytecodeHandler,
@@ -71,6 +72,25 @@ V8_INLINE bool IsValidTieringBuiltin(TieringBuiltin builtin) {
 #undef CASE
   return false;
 }
+
+// This enum contains all builtin id which we would like to add an ISX version
+// for it. For example ISX_Builtin::kBuiltin_A equals to Builtin::kBuiltin_A.
+enum class ISX_Builtin : int32_t {
+#define DEF_ENUM(Name, ...) k##Name = static_cast<int32_t>(Builtin::k##Name),
+  ISX_BUILTIN_LIST(DEF_ENUM)
+#undef DEF_ENUM
+};
+
+// We build a separate list for the Builtins that need ISX. These Builtins are
+// ordered by their original Builtin id, and the enum class
+// represent their order in the list. For example, if we take
+// Builtin::kBuiltin_A as ISX Builtin with smallest Builtin id,
+// ISX_Builtin_order::kBuiltin_A is set to 0.
+enum class ISX_Builtin_order : int32_t {
+#define DEF_ENUM(Name, ...) k##Name,
+  ISX_BUILTIN_LIST(DEF_ENUM)
+#undef DEF_ENUM
+};
 
 V8_INLINE constexpr bool operator<(Builtin a, Builtin b) {
   using type = typename std::underlying_type<Builtin>::type;
@@ -104,9 +124,14 @@ class Builtins {
 #define ADD_ONE(Name, ...) +1
   static constexpr int kBuiltinCount =
       0 BUILTIN_LIST(ADD_ONE, ADD_ONE, ADD_ONE, ADD_ONE, ADD_ONE, ADD_ONE,
-                     ADD_ONE, ADD_ONE, ADD_ONE);
+                     ADD_ONE, ADD_ONE, ADD_ONE, ADD_ONE);
   static constexpr int kBuiltinTier0Count = 0 BUILTIN_LIST_TIER0(
       ADD_ONE, ADD_ONE, ADD_ONE, ADD_ONE, ADD_ONE, ADD_ONE, ADD_ONE);
+#if V8_ENABLE_ISX_BUILTIN
+  static constexpr int kISXBuiltinCount = 0 ISX_BUILTIN_LIST(ADD_ONE);
+#else
+  static constexpr int kISXBuiltinCount = 0;
+#endif  // V8_ENABLE_ISX_BUILTIN
 #undef ADD_ONE
 
   static constexpr Builtin kFirst = static_cast<Builtin>(0);
@@ -124,6 +149,36 @@ class Builtins {
   static constexpr bool kBytecodeHandlersAreSortedLast =
       kLastBytecodeHandlerPlusOne == kBuiltinCount;
   static_assert(kBytecodeHandlersAreSortedLast);
+
+#if V8_ENABLE_ISX_BUILTIN
+#define ORIDINART_BUILTIN(Name, ...) static_cast<int32_t>(Builtin::k##Name),
+#define ISX_BUILTIN(Name, ...) \
+  static_cast<int32_t>(ISX_Builtin_order::k##Name) + kBuiltinCount,
+
+  static constexpr int32_t isx_index[kBuiltinCount] = {BUILTIN_LIST(
+      ORIDINART_BUILTIN, ORIDINART_BUILTIN, ORIDINART_BUILTIN,
+      ORIDINART_BUILTIN, ORIDINART_BUILTIN, ORIDINART_BUILTIN,
+      ORIDINART_BUILTIN, ORIDINART_BUILTIN, ORIDINART_BUILTIN, ISX_BUILTIN)};
+
+#undef ORIDINART_BUILTIN
+#undef ISX_BUILTIN
+
+  static constexpr int32_t GetISXBuiltinOrder(Builtin builtin) {
+    switch (static_cast<int32_t>(builtin)) {
+#define DEF_ENUM(Name, ...)                        \
+  case static_cast<int32_t>(ISX_Builtin::k##Name): \
+    return static_cast<int32_t>(ISX_Builtin_order::k##Name);
+      ISX_BUILTIN_LIST(DEF_ENUM)
+      default:
+        return -1;
+    }
+#undef DEF_ENUM
+  }
+
+  static constexpr bool IsBuiltinNeedsISX(Builtin builtin) {
+    return GetISXBuiltinOrder(builtin) != -1;
+  }
+#endif  // V8_ENABLE_ISX_BUILTIN
 
   static constexpr bool IsBuiltinId(Builtin builtin) {
     return builtin != Builtin::kNoBuiltinId;
@@ -278,6 +333,10 @@ class Builtins {
 
   bool is_initialized() const { return initialized_; }
 
+#if V8_ENABLE_ISX_BUILTIN
+  std::vector<Tagged<Code>>& isx_builtins() { return isx_builtins_; }
+#endif  // V8_ENABLE_ISX_BUILTIN
+
   // Used by SetupIsolateDelegate and Deserializer.
   void MarkInitialized() {
     DCHECK(!initialized_);
@@ -408,7 +467,7 @@ class Builtins {
                               compiler::turboshaft::Graph& graph, Zone* zone);
 
   BUILTIN_LIST(IGNORE_BUILTIN, DECLARE_TS, DECLARE_TF, DECLARE_TS, DECLARE_TF,
-               DECLARE_TF, DECLARE_TF, IGNORE_BUILTIN, DECLARE_ASM)
+               DECLARE_TF, DECLARE_TF, IGNORE_BUILTIN, DECLARE_ASM, DECLARE_TF)
 
 #undef DECLARE_ASM
 #undef DECLARE_TF
@@ -431,6 +490,10 @@ class Builtins {
   // Do the same for the JSPI prompt, which catches uncaught exceptions and
   // rejects the corresponding promise.
   int jspi_prompt_handler_offset_ = 0;
+
+#if V8_ENABLE_ISX_BUILTIN
+  std::vector<Tagged<Code>> isx_builtins_;
+#endif  // V8_ENABLE_ISX_BUILTIN
 
   friend class SetupIsolateDelegate;
 };
