@@ -33,6 +33,24 @@
       "message": "I assume Is/UncheckedCast are already specialized?",
       "revId": "2ad38068b066bb932ada1a3181d2abf4f0a3a726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "598ae8fc_22a6a3b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-12-12T16:53:16Z",
+      "side": 1,
+      "message": "Yes, both of them expect direct handle parameters.  \nIt was just `TryCast` that was missing, when casting a handle to a direct handle.",
+      "parentUuid": "742e411c_d4038cb9",
+      "revId": "2ad38068b066bb932ada1a3181d2abf4f0a3a726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
