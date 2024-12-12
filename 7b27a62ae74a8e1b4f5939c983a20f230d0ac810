@@ -68,6 +68,24 @@
       "parentUuid": "a49116c7_7040e4cd",
       "revId": "7b27a62ae74a8e1b4f5939c983a20f230d0ac810",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9842ec83_a83dac17",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-12T10:34:58Z",
+      "side": 1,
+      "message": "OK, makes sense.",
+      "parentUuid": "79637e37_383adcc3",
+      "revId": "7b27a62ae74a8e1b4f5939c983a20f230d0ac810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
