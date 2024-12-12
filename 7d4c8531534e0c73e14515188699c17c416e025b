@@ -33,6 +33,24 @@
       "message": "The comment above explains why `function-body-decoder-impl.h` and `module-decoder-impl.h` are being excluded. Your exclude has a different reason, so it should get a separate comment, and should not split the block of \"*-impl.h\" headers.",
       "revId": "7d4c8531534e0c73e14515188699c17c416e025b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5346cdfb_2d345bf4",
+        "filename": "tools/generate-header-include-checks.py",
+        "patchSetId": 21
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-12-12T15:47:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d57400d_d856de8d",
+      "revId": "7d4c8531534e0c73e14515188699c17c416e025b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
