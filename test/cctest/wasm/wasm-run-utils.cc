@@ -449,7 +449,13 @@ Handle<WasmInstanceObject> TestingModuleBuilder::InitInstanceObject() {
   auto native_module = GetWasmEngine()->NewNativeModule(
       isolate_, enabled_features_, WasmDetectedFeatures{}, CompileTimeImports{},
       test_module_, code_size_estimate);
-  native_module->SetWireBytes(base::OwnedVector<const uint8_t>());
+  // The wire bytes will be set later, but they need to look reasonably valid
+  // when creating the script (for computing the wire bytes hash), so just set
+  // the module header for now.
+  constexpr uint32_t kWasmHeader[]{kWasmMagic, kWasmVersion};
+  static_assert(sizeof(kWasmHeader) == 8);
+  native_module->SetWireBytes(base::OwnedCopyOf(
+      reinterpret_cast<const uint8_t*>(kWasmHeader), sizeof(kWasmHeader)));
   native_module->compilation_state()->set_compilation_id(0);
   constexpr base::Vector<const char> kNoSourceUrl{"", 0};
   DirectHandle<Script> script =

@@ -1,4 +1,5 @@
 wasm-function[1]:0x30: RuntimeError: divide by zero
 RuntimeError: divide by zero
-    at main (wasm://wasm/7b123b7e:wasm-function[1]:0x30)
+    at main (wasm://wasm/bec72536:wasm-function[1]:0x30)
     at *%(basename)s:{NUMBER}:16
+
