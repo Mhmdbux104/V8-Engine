@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc9045e1_d25a5d69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-12T10:01:14Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "d611319f213eb7790eb6dada1ba857255bc6fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07eb8575_98a04385",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-12T10:01:14Z",
+      "side": 1,
+      "message": "I changed the order in which roots are iterated in heap.cc. This DCHECK should fail if the order is not maintained.",
+      "range": {
+        "startLine": 290,
+        "startChar": 4,
+        "endLine": 290,
+        "endChar": 18
+      },
+      "revId": "d611319f213eb7790eb6dada1ba857255bc6fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "057fdd06_90c6204f",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4623,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-12T10:01:14Z",
+      "side": 1,
+      "message": "This method is called from root iteration. When root iterating was before Scavenger\u0027s parallel phase, it was safe to re-read the map work multiple times. Now that root iteration is during the parallel phase, we should only ever read it once (some other thread can scavenge the object and change the map word between reads resulting in an inconsistent view of the object).",
+      "range": {
+        "startLine": 4623,
+        "startChar": 14,
+        "endLine": 4623,
+        "endChar": 27
+      },
+      "revId": "d611319f213eb7790eb6dada1ba857255bc6fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "050ff16a_7a69db1b",
+        "filename": "src/heap/scavenger.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 227,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-12T10:01:14Z",
+      "side": 1,
+      "message": "This was missing. It doesn\u0027t really impact much, but we should have it.",
+      "range": {
+        "startLine": 227,
+        "startChar": 19,
+        "endLine": 227,
+        "endChar": 28
+      },
+      "revId": "d611319f213eb7790eb6dada1ba857255bc6fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
