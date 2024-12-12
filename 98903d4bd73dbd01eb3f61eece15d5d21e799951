@@ -16,6 +16,46 @@
       "message": "As discussed; PTAL.\nI still have to run the fuzzer locally for a bit to check if anything is obviously wrong.",
       "revId": "98903d4bd73dbd01eb3f61eece15d5d21e799951",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "038214c1_1bb4aef3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-12T09:23:01Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "98903d4bd73dbd01eb3f61eece15d5d21e799951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "521ecb2a_0e82b24e",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-12T09:23:01Z",
+      "side": 1,
+      "message": "Should this maybe be `emit_store_nonzero`? It isn\u0027t very obvious to me that this doesn\u0027t set the register to a non-zero value but that it sets the memory referred to by the address held in the register to non-zero. (The comment is clear, just the name isn\u0027t really reflecting that.)",
+      "range": {
+        "startLine": 1567,
+        "startChar": 14,
+        "endLine": 1567,
+        "endChar": 33
+      },
+      "revId": "98903d4bd73dbd01eb3f61eece15d5d21e799951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
