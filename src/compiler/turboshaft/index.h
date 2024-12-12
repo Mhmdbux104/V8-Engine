@@ -600,10 +600,11 @@ class V : public OpIndex {
   // `v_traits<T>::implicitly_constructible_from<U>::value`. This is typically
   // the case if T == U or T is a subclass of U. Different types may specify
   // different conversion rules in the corresponding `v_traits` when necessary.
-  template <typename U,
-            typename = std::enable_if_t<
-                v_traits<T>::template implicitly_constructible_from<U>::value>>
-  V(V<U> index) : OpIndex(index) {}  // NOLINT(runtime/explicit)
+  template <typename U>
+  explicit V(V<U> index)
+    requires v_traits<T>::template
+  implicitly_constructible_from<U>::value : OpIndex(index) {
+  }  // NOLINT(runtime/explicit)
 
   static V Invalid() { return V<T>(OpIndex::Invalid()); }
 
@@ -622,8 +623,10 @@ class V : public OpIndex {
  protected:
 #endif
   // V<T> is implicitly constructible from plain OpIndex.
-  template <typename U, typename = std::enable_if_t<std::is_same_v<U, OpIndex>>>
-  V(U index) : OpIndex(index) {}  // NOLINT(runtime/explicit)
+  template <typename U>
+  explicit V(U index)
+    requires(std::is_same_v<U, OpIndex>)
+      : OpIndex(index) {}  // NOLINT(runtime/explicit)
 };
 
 template <typename T>
@@ -637,15 +640,15 @@ class OptionalV : public OptionalOpIndex {
   // `v_traits<T>::implicitly_constructible_from<U>::value`. This is typically
   // the case if T == U or T is a subclass of U. Different types may specify
   // different conversion rules in the corresponding `v_traits` when necessary.
-  template <typename U,
-            typename = std::enable_if_t<
-                v_traits<T>::template implicitly_constructible_from<U>::value>>
+  template <typename U>
   OptionalV(OptionalV<U> index)  // NOLINT(runtime/explicit)
-      : OptionalOpIndex(index) {}
-  template <typename U,
-            typename = std::enable_if_t<
-                v_traits<T>::template implicitly_constructible_from<U>::value>>
-  OptionalV(V<U> index) : OptionalOpIndex(index) {}  // NOLINT(runtime/explicit)
+    requires v_traits<T>::template
+  implicitly_constructible_from<U>::value : OptionalOpIndex(index) {}
+  template <typename U>
+  explicit OptionalV(V<U> index)
+    requires v_traits<T>::template
+  implicitly_constructible_from<U>::value : OptionalOpIndex(index) {
+  }  // NOLINT(runtime/explicit)
 
   static OptionalV Nullopt() { return OptionalV(OptionalOpIndex::Nullopt()); }
 
@@ -670,10 +673,10 @@ class OptionalV : public OptionalOpIndex {
  protected:
 #endif
   // OptionalV<T> is implicitly constructible from plain OptionalOpIndex.
-  template <typename U,
-            typename = std::enable_if_t<std::is_same_v<U, OptionalOpIndex> ||
-                                        std::is_same_v<U, OpIndex>>>
-  OptionalV(U index) : OptionalOpIndex(index) {}  // NOLINT(runtime/explicit)
+  template <typename U>
+  explicit OptionalV(U index)
+    requires(std::is_same_v<U, OptionalOpIndex> || std::is_same_v<U, OpIndex>)
+      : OptionalOpIndex(index) {}  // NOLINT(runtime/explicit)
 };
 
 // Deduction guide for `OptionalV`.
@@ -707,9 +710,9 @@ class ConstOrV {
 
   // ConstOrV<T> is implicitly constructible from V<U> iff V<T> is
   // constructible from V<U>.
-  template <typename U,
-            typename = std::enable_if_t<std::is_constructible_v<V<T>, V<U>>>>
+  template <typename U>
   ConstOrV(V<U> index)  // NOLINT(runtime/explicit)
+    requires(std::is_constructible_v<V<T>, V<U>>)
       : constant_value_(std::nullopt), value_(index) {}
 
   bool is_constant() const { return constant_value_.has_value(); }
@@ -727,8 +730,9 @@ class ConstOrV {
  protected:
 #endif
   // ConstOrV<T> is implicitly constructible from plain OpIndex.
-  template <typename U, typename = std::enable_if_t<std::is_same_v<U, OpIndex>>>
+  template <typename U>
   ConstOrV(U index)  // NOLINT(runtime/explicit)
+    requires(std::is_same_v<U, OpIndex>)
       : constant_value_(), value_(index) {}
 
  private:
