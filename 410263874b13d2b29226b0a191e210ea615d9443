@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4feb99d6_9566715a",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 1756,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-12T16:48:36Z",
+      "side": 1,
+      "message": "Done (I did carefully remove `--turboshaft-wasm` before...)",
+      "parentUuid": "8140e198_16048f14",
+      "range": {
+        "startLine": 1756,
+        "startChar": 63,
+        "endLine": 1756,
+        "endChar": 74
+      },
+      "revId": "410263874b13d2b29226b0a191e210ea615d9443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "19be7193_c4c5338f",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-12-06T15:11:19Z",
       "side": 1,
       "message": "We should probably put a tracking bug issue number here otherwise this might just slip through.",
+      "revId": "410263874b13d2b29226b0a191e210ea615d9443",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb9b0415_bee6f139",
+        "filename": "test/cctest/wasm/wasm-simd-utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 147,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-12T16:48:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19be7193_c4c5338f",
       "revId": "410263874b13d2b29226b0a191e210ea615d9443",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
