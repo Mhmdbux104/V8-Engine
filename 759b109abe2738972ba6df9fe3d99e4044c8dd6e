@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb8d0b2_87e8bde6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3225133
+      },
+      "writtenOn": "2024-12-12T17:59:06Z",
+      "side": 1,
+      "message": "One more commit to fix build error after latest rebase with drumbrake enabled.",
+      "revId": "759b109abe2738972ba6df9fe3d99e4044c8dd6e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
