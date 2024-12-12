@@ -41,6 +41,7 @@ AUTO_EXCLUDE = [
     # being enforced here: they are meant to provide possibly-incomplete
     # templates, and their users must provide their prerequisites.
     'src/wasm/function-body-decoder-impl.h',
+    'src/wasm/interpreter/wasm-interpreter-runtime-inl.h',
     'src/wasm/module-decoder-impl.h',
     # TODO(carlscab): Enable once Perfetto is built by default.
     'src/tracing/code-data-source.h',
