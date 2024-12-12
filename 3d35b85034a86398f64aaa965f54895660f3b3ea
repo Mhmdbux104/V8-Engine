@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b365f3f4_e89f9bcc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-12T12:47:47Z",
+      "side": 1,
+      "message": "Is that meant to be funny?\n\nIt\u0027s okay to leave this one as is now, but going forward, I would prefer *much* smaller CLs. Tiny/trivial changes can be grouped together when reasonable, but as a rule of thumb, please change only one thing at a time. CLs should only be larger than, say, 200-300 lines when that would be very difficult to avoid.",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "3d35b85034a86398f64aaa965f54895660f3b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04eb5102_b0f2a4db",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -14,6 +37,179 @@
       "writtenOn": "2024-12-11T14:31:03Z",
       "side": 1,
       "message": "Hello!\n\nI tried my hand at updating v8\u0027s implementation of the wasm-c-api spec. This is my first CL to v8; hopefully I didn\u0027t miss anything, not only in the code but in the contribution flow itself.\n\nA bit of rationale for this update: I work at Wasmer, and we recently added support for v8 through its wasm-c-api. v8\u0027s implementation of the specification was lagging behind the upstream specification; the last update to the headers goes back to five years ago.\n\nIn the near future we also plan to propose improvements the wasm-c-api spec with minimal changes to introduce shared memory, tags, and exceptions support.\n\nThanks in advance!",
+      "revId": "3d35b85034a86398f64aaa965f54895660f3b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f5e31aa_3f1efd4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-12T12:47:47Z",
+      "side": 1,
+      "message": "Looking good; some comments.\n\nPlease also update the `Revision` and `Date` lines in `third_party/wasm-api/README.v8`.",
+      "revId": "3d35b85034a86398f64aaa965f54895660f3b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16069037_3daa39d8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-12T12:47:47Z",
+      "side": 1,
+      "message": "Thanks for this contribution!\n\nWe\u0027re aware that our implementation was way behind; that\u0027s because our team\u0027s current mandate is to focus on Chrome\u0027s needs; so community contributions in this area are very welcome!",
+      "parentUuid": "04eb5102_b0f2a4db",
+      "revId": "3d35b85034a86398f64aaa965f54895660f3b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "728d3a64_0578f22b",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3863,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-12T12:47:47Z",
+      "side": 1,
+      "message": "Why is this needed?",
+      "range": {
+        "startLine": 3863,
+        "startChar": 2,
+        "endLine": 3863,
+        "endChar": 57
+      },
+      "revId": "3d35b85034a86398f64aaa965f54895660f3b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8422ca6b_eb6b449e",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3413,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-12T12:47:47Z",
+      "side": 1,
+      "message": "Debugging leftover?",
+      "range": {
+        "startLine": 3413,
+        "startChar": 2,
+        "endLine": 3413,
+        "endChar": 64
+      },
+      "revId": "3d35b85034a86398f64aaa965f54895660f3b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "157356c7_59e40ed1",
+        "filename": "src/zone/accounting-allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-12T12:47:47Z",
+      "side": 1,
+      "message": "Why is this needed?\n\nSame for the other changes in `src/zone`. The Wasm C API implementation should generally have no impact on `src/zone` (nor other unrelated V8 internals).",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "3d35b85034a86398f64aaa965f54895660f3b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61adb3a5_6fe52d74",
+        "filename": "test/wasm-api-tests/wasm-api-test.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-12T12:47:47Z",
+      "side": 1,
+      "message": "Would it work to undo the changes to these lines, and then *not* add `destroy()` methods to `Zone` and `AccountingAllocator`? I don\u0027t see a reason to use `wasm::destroyer` for V8\u0027s internal infrastructure. (And then you don\u0027t need line 16 either.)",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 52
+      },
+      "revId": "3d35b85034a86398f64aaa965f54895660f3b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e99d505_e7cf6a8d",
+        "filename": "third_party/wasm-api/wasm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-12T12:47:47Z",
+      "side": 1,
+      "message": "Here and below: I would prefer to keep upstream\u0027s formatting, to make it obvious (and easily verifiable) that this file is an unmodified copy of upstream. You might get a presubmit warning on `git cl upload`; feel free to just ignore that for these `third_party/*` files.",
+      "range": {
+        "startLine": 67,
+        "startChar": 31,
+        "endLine": 67,
+        "endChar": 51
+      },
+      "revId": "3d35b85034a86398f64aaa965f54895660f3b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14537dc8_8666f693",
+        "filename": "third_party/wasm-api/wasm.hh",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-12T12:47:47Z",
+      "side": 1,
+      "message": "I don\u0027t see this upstream. What happened there? Isn\u0027t this file supposed to be an unmodified copy of upstream?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 18
+      },
       "revId": "3d35b85034a86398f64aaa965f54895660f3b3ea",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
