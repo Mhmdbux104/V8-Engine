@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad1c6ead_b98b4570",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-12T10:17:37Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem to improve even the benchmarks, is this really worth it?",
+      "revId": "d611319f213eb7790eb6dada1ba857255bc6fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07eb8575_98a04385",
@@ -31,6 +48,30 @@
       "writtenOn": "2024-12-12T10:01:14Z",
       "side": 1,
       "message": "I changed the order in which roots are iterated in heap.cc. This DCHECK should fail if the order is not maintained.",
+      "range": {
+        "startLine": 290,
+        "startChar": 4,
+        "endLine": 290,
+        "endChar": 18
+      },
+      "revId": "d611319f213eb7790eb6dada1ba857255bc6fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdce3314_d3c797f3",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-12T10:17:37Z",
+      "side": 1,
+      "message": "This reads way to implicit for me. There\u0027s nothing that prevents the DCHECK from being removed and things breaking in different ways. See below for a test idea to harden the order.",
+      "parentUuid": "07eb8575_98a04385",
       "range": {
         "startLine": 290,
         "startChar": 4,
@@ -59,6 +100,98 @@
         "startChar": 14,
         "endLine": 4623,
         "endChar": 27
+      },
+      "revId": "d611319f213eb7790eb6dada1ba857255bc6fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "253d99eb_e668952d",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4665,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-12T10:17:37Z",
+      "side": 1,
+      "message": "Can we have a unit test that invokes `IterateRoots` with empty options that makes sure that stack roots are the first encountered via `Synchronize()`?",
+      "range": {
+        "startLine": 4665,
+        "startChar": 5,
+        "endLine": 4665,
+        "endChar": 9
+      },
+      "revId": "d611319f213eb7790eb6dada1ba857255bc6fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f5899b5_46902bfa",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-12T10:17:37Z",
+      "side": 1,
+      "message": "Unrelated: I think we can remove this flag by now. It was used for some evaluations in the past.",
+      "range": {
+        "startLine": 1115,
+        "startChar": 27,
+        "endLine": 1115,
+        "endChar": 59
+      },
+      "revId": "d611319f213eb7790eb6dada1ba857255bc6fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0760d68b_f8409e56",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-12T10:17:37Z",
+      "side": 1,
+      "message": "spurious print.",
+      "range": {
+        "startLine": 1116,
+        "startChar": 4,
+        "endLine": 1116,
+        "endChar": 10
+      },
+      "revId": "d611319f213eb7790eb6dada1ba857255bc6fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91e2cb27_6129b4b8",
+        "filename": "src/heap/scavenger.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-12T10:17:37Z",
+      "side": 1,
+      "message": "nit: include",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 12
       },
       "revId": "d611319f213eb7790eb6dada1ba857255bc6fd62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
