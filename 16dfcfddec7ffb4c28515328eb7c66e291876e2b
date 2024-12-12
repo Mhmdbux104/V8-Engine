@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e467527e_f71e8193",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-12T13:27:29Z",
+      "side": 1,
+      "message": "Clemens, you like these cleanups, PTAL\nNiko, FYI, some of the manual changes were around the HandleType magic",
+      "revId": "16dfcfddec7ffb4c28515328eb7c66e291876e2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
