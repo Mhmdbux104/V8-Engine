@@ -217,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ae4117ff_38e80d82",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2934,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-12T15:00:00Z",
+      "side": 1,
+      "message": "Right, my bad, no `CHECK` necessary.",
+      "parentUuid": "26a547b5_0c94cd14",
+      "range": {
+        "startLine": 2934,
+        "startChar": 2,
+        "endLine": 2934,
+        "endChar": 5
+      },
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a7bdccf_c264cf6b",
@@ -289,6 +313,30 @@
       "side": 1,
       "message": "Hmm, I don\u0027t really know what should be returned here. Similar objects like `JSExternalObject` return the same, so I thought this fits here as well.",
       "parentUuid": "bf59484a_fdb00dfa",
+      "range": {
+        "startLine": 1036,
+        "startChar": 11,
+        "endLine": 1036,
+        "endChar": 32
+      },
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d1744ec_7d8a772f",
+        "filename": "src/objects/objects-body-descriptors-inl.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1036,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-12T15:00:00Z",
+      "side": 1,
+      "message": "Oh, lack of knowledge on my part, I frankly don\u0027t know who uses this `SizeOf` method and who sets the `Map::instance_size_in_words`, so maybe I\u0027m not the most qualified for this code in particular.",
+      "parentUuid": "87c15bad_fd44d10b",
       "range": {
         "startLine": 1036,
         "startChar": 11,
@@ -440,6 +488,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "369a736b_5b213757",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-12T15:00:00Z",
+      "side": 1,
+      "message": "My bad, cast is fine.",
+      "parentUuid": "b769a2bd_b2182368",
+      "range": {
+        "startLine": 1115,
+        "startChar": 41,
+        "endLine": 1115,
+        "endChar": 56
+      },
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f96f0b4a_d4292f84",
@@ -471,6 +543,24 @@
       "side": 1,
       "message": "I think eventually all file descriptors will be stored in an array on the isolate, and the WasmMemoryMapDescriptor only stores an index into that array. I\u0027m not sure though how much we can or should validate the file descriptors in that array",
       "parentUuid": "f96f0b4a_d4292f84",
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2dd656dd_6841d968",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1125,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-12T15:00:00Z",
+      "side": 1,
+      "message": "Yeah, maybe such a check here wouldn\u0027t help us much, I\u0027m just always a bit more towards validating early and frequently, especially with external resources.",
+      "parentUuid": "797d6bcb_d8032c42",
       "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -512,6 +602,30 @@
       "side": 1,
       "message": "Hmm, I think `kMinimumOSPageSize` is the right constant. Wdyt? The man page talks about size having to be page-aligned, so I think this constant is correct.",
       "parentUuid": "fe533a79_fbdacbc8",
+      "range": {
+        "startLine": 1151,
+        "startChar": 47,
+        "endLine": 1151,
+        "endChar": 51
+      },
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a045c6d8_a55bdec7",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1151,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-12T15:00:00Z",
+      "side": 1,
+      "message": "I think this probably needs to be `OS::AllocatePageSize()` since the page size can be set at runtime (the man page and example code in there uses `sysconf(_SC_PAGE_SIZE)`, which our implementation in `platform-posix.cc` uses as well under the hood).",
+      "parentUuid": "b7580467_b6219f0a",
       "range": {
         "startLine": 1151,
         "startChar": 47,
@@ -587,6 +701,54 @@
         "startChar": 49,
         "endLine": 1154,
         "endChar": 58
+      },
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7bee127_cccad120",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-12T15:00:00Z",
+      "side": 1,
+      "message": "In order to not forget adding synchronization, could we `CHECK` that this is not called on shared array buffers or a Wasm module using threads somehow?\n\nAbout `Using MAP_FIXED safely` my question comes probably from lack of knowledge regarding the `ArrayBuffer`s underlying Wasm memories: If they are shared, they can never move, right? In other words, the `target` pointer from line 1145 until the use in `mmap` is valid and points into a reservation always, right?",
+      "parentUuid": "45e6f7f3_e213a117",
+      "range": {
+        "startLine": 1154,
+        "startChar": 49,
+        "endLine": 1154,
+        "endChar": 58
+      },
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "895b4f9b_3afb495e",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1154,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-12T15:00:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "434edb0b_5e40d0d2",
+      "range": {
+        "startLine": 1154,
+        "startChar": 19,
+        "endLine": 1154,
+        "endChar": 23
       },
       "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -670,6 +832,24 @@
       "side": 1,
       "message": "What exactly do you want to check? Wouldn\u0027t compilation fail if the types are different?",
       "parentUuid": "24876556_eaeeaec3",
+      "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e13c802c_f4442e4c",
+        "filename": "src/wasm/wasm-objects.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 308,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-12T15:00:00Z",
+      "side": 1,
+      "message": "ACK",
+      "parentUuid": "4b78378b_d521046b",
       "revId": "2e0f3bafa4595ae73c715da52d6a7fd003de22c5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
