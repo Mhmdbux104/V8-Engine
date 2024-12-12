@@ -56,6 +56,30 @@
       },
       "revId": "98903d4bd73dbd01eb3f61eece15d5d21e799951",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "836972f5_7918b7fe",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1567,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-12T09:58:50Z",
+      "side": 1,
+      "message": "As discussed, done here and also renamed the other methods (in a separate CL).",
+      "parentUuid": "521ecb2a_0e82b24e",
+      "range": {
+        "startLine": 1567,
+        "startChar": 14,
+        "endLine": 1567,
+        "endChar": 33
+      },
+      "revId": "98903d4bd73dbd01eb3f61eece15d5d21e799951",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
