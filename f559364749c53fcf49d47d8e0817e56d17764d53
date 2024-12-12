@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e02c2e48_5246147b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-12T11:37:47Z",
+      "side": 1,
+      "message": "The repro is flaky and depends on the thread order, so I don\u0027t know if it is worth to add it. PTAL.",
+      "revId": "f559364749c53fcf49d47d8e0817e56d17764d53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
