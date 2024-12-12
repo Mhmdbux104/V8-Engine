@@ -4623,28 +4623,28 @@ class ClearStaleLeftTrimmedPointerVisitor : public RootVisitor {
   inline bool IsLeftTrimmed(FullObjectSlot p) {
     if (!IsHeapObject(*p)) return false;
     Tagged<HeapObject> current = Cast<HeapObject>(*p);
-    if (!current->map_word(cage_base(), kRelaxedLoad).IsForwardingAddress() &&
-        IsFreeSpaceOrFiller(current, cage_base())) {
+    MapWord map_word = current->map_word(cage_base(), kRelaxedLoad);
+    Tagged<Map> map = map_word.ToMap();
+    if (!map_word.IsForwardingAddress() &&
+        InstanceTypeChecker::IsFreeSpaceOrFiller(map)) {
 #ifdef DEBUG
       // We need to find a FixedArrayBase map after walking the fillers.
-      while (
-          !current->map_word(cage_base(), kRelaxedLoad).IsForwardingAddress() &&
-          IsFreeSpaceOrFiller(current, cage_base())) {
+      while (!map_word.IsForwardingAddress() &&
+             IsFreeSpaceOrFiller(current, cage_base())) {
         Address next = current.ptr();
-        if (current->map(cage_base()) ==
-            ReadOnlyRoots(heap_).one_pointer_filler_map()) {
+        if (map == ReadOnlyRoots(heap_).one_pointer_filler_map()) {
           next += kTaggedSize;
-        } else if (current->map(cage_base()) ==
-                   ReadOnlyRoots(heap_).two_pointer_filler_map()) {
+        } else if (map == ReadOnlyRoots(heap_).two_pointer_filler_map()) {
           next += 2 * kTaggedSize;
         } else {
           next += current->Size();
         }
         current = Cast<HeapObject>(Tagged<Object>(next));
+        map_word = current->map_word(cage_base(), kRelaxedLoad);
+        map = map_word.ToMap();
       }
-      DCHECK(
-          current->map_word(cage_base(), kRelaxedLoad).IsForwardingAddress() ||
-          IsFixedArrayBase(current, cage_base()));
+      DCHECK(map_word.IsForwardingAddress() ||
+             InstanceTypeChecker::IsFixedArrayBase(map));
 #endif  // DEBUG
       return true;
     } else {
@@ -4662,6 +4662,19 @@ class ClearStaleLeftTrimmedPointerVisitor : public RootVisitor {
 
 void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options,
                         IterateRootsMode roots_mode) {
+  // Scan stack roots first. Stack roots handling assume they haven't moved yet,
+  // which is not guaranteed in Scavenge if other roots are scanned first.
+  if (!options.contains(SkipRoot::kUnserializable)) {
+    if (!options.contains(SkipRoot::kStack)) {
+      ClearStaleLeftTrimmedPointerVisitor left_trim_visitor(this, v);
+      IterateStackRoots(&left_trim_visitor);
+      if (!options.contains(SkipRoot::kConservativeStack)) {
+        IterateConservativeStackRoots(v, roots_mode);
+      }
+      v->Synchronize(VisitorSynchronization::kStackRoots);
+    }
+  }
+
   v->VisitRootPointers(Root::kStrongRootList, nullptr,
                        roots_table().strong_roots_begin(),
                        roots_table().strong_roots_end());
@@ -4726,15 +4739,6 @@ void Heap::IterateRoots(RootVisitor* v, base::EnumSet<SkipRoot> options,
       }
     }
     v->Synchronize(VisitorSynchronization::kGlobalHandles);
-
-    if (!options.contains(SkipRoot::kStack)) {
-      ClearStaleLeftTrimmedPointerVisitor left_trim_visitor(this, v);
-      IterateStackRoots(&left_trim_visitor);
-      if (!options.contains(SkipRoot::kConservativeStack)) {
-        IterateConservativeStackRoots(v, roots_mode);
-      }
-      v->Synchronize(VisitorSynchronization::kStackRoots);
-    }
 
     // Iterate over main thread handles in handle scopes.
     if (!options.contains(SkipRoot::kMainThreadHandles)) {
