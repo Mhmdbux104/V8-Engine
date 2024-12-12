@@ -144,6 +144,10 @@ class StringEscapeAnalysisReducer : public Next {
       }
     }
 
+    static ElidedStringPart Invalid() {
+      return ElidedStringPart(Kind::kNotElided, V<String>::Invalid());
+    }
+
    private:
     ElidedStringPart(Kind kind, V<String> index) : data(index), kind(kind) {}
   };
@@ -217,12 +221,15 @@ class StringEscapeAnalysisReducer : public Next {
           return {id, true};
         }
       }
+      CHECK_EQ(next_id_, object_ids_.size());
       object_ids_.push_back(index);
       return {next_id_++, false};
     }
 
     uint32_t RecordOldId(uint32_t old_id) {
       uint32_t new_id = next_id_++;
+      // Block this id from being used by GetDuplicatedIdForElidedString.
+      object_ids_.push_back(ElidedStringPart::Invalid());
       if (old_id >= old_to_new_ids_.size()) {
         old_to_new_ids_.resize(old_id + 1, kUndefinedId);
       }
