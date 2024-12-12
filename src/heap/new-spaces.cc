@@ -686,6 +686,13 @@ bool SemiSpaceNewSpace::ShouldBePromoted(Address address) const {
   return IsAddressBelowAgeMarkForSpace(from_space_, address);
 }
 
+bool SemiSpaceNewSpace::ShouldPageBePromoted(Address address) const {
+  MemoryChunk* chunk = MemoryChunk::FromAddress(address);
+  Address current_age_mark = from_space_.age_mark();
+  return chunk->IsFlagSet(MemoryChunk::NEW_SPACE_BELOW_AGE_MARK) &&
+         !chunk->Metadata()->ContainsLimit(current_age_mark);
+}
+
 #if DEBUG
 bool SemiSpaceNewSpace::IsAllocationBelowAgeMark(Address address) const {
   return IsAddressBelowAgeMarkForSpace(to_space_, address);
