@@ -70,6 +70,24 @@
       "parentUuid": "69964086_deccd55f",
       "revId": "06959a56c03c36eb18ba0b7e01c190c61ed2fcb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35864cf3_929bfaea",
+        "filename": "src/sandbox/js-dispatch-table.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2024-12-12T16:45:23Z",
+      "side": 1,
+      "message": "Up to you! But omitting is is also guaranteed to work, and we have explicit member variables for struct padding in zero other places in chromium and all its dependencies.",
+      "parentUuid": "441d7313_02c11fb9",
+      "revId": "06959a56c03c36eb18ba0b7e01c190c61ed2fcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
