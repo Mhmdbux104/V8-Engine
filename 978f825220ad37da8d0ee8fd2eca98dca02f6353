@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0b18713_727a7cd5",
+        "filename": "test/mjsunit/maglev/regress-1417125.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-12T09:27:29Z",
+      "side": 0,
+      "message": "I think we can just remove these tests entirely, since they were regression tests for a deopt to baseline behaviour.",
+      "range": {
+        "startLine": 6,
+        "startChar": 39,
+        "endLine": 6,
+        "endChar": 47
+      },
+      "revId": "978f825220ad37da8d0ee8fd2eca98dca02f6353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
