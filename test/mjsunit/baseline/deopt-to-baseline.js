@@ -3,7 +3,6 @@
 // found in the LICENSE file.
 
 // Flags: --allow-natives-syntax --sparkplug --no-always-sparkplug --turbofan
-// Flags: --no-deopt-to-baseline
 
 function isExecutingInterpreted(func) {
   let opt_status = %GetOptimizationStatus(func);
