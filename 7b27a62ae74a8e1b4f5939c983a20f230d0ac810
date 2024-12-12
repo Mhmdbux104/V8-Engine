@@ -86,6 +86,24 @@
       "parentUuid": "79637e37_383adcc3",
       "revId": "7b27a62ae74a8e1b4f5939c983a20f230d0ac810",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eff2cbbb_ba1d8fe3",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 1947,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-12T10:42:06Z",
+      "side": 1,
+      "message": "Can you instead exclude the one header from header-includes checks? There is already an exclude list here:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/tools/generate-header-include-checks.py;l\u003d31;drc\u003df8fa22073a0db4a62775efba87ddee5f949a2095",
+      "parentUuid": "9842ec83_a83dac17",
+      "revId": "7b27a62ae74a8e1b4f5939c983a20f230d0ac810",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
