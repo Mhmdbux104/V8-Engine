@@ -569,27 +569,67 @@ class TreatConservativelyVisitor final : public RootVisitor {
   double stressing_threshold_;
 };
 
+class CreateFillerFreeSpaceHandler {
+ public:
+  explicit CreateFillerFreeSpaceHandler(Heap* heap) : heap_(heap) {}
+
+  V8_INLINE void Free(Address address, size_t size) {
+    if (heap::ShouldZapGarbage()) {
+      heap::ZapBlock(address, size, heap::ZapValue());
+    }
+    heap_->CreateFillerObjectAt(address, static_cast<int>(size));
+  }
+
+ protected:
+  Heap* const heap_;
+};
+
+class AddToFreeListFreeSpaceHandler : public CreateFillerFreeSpaceHandler {
+ public:
+  explicit AddToFreeListFreeSpaceHandler(Heap* heap)
+      : CreateFillerFreeSpaceHandler(heap),
+        old_space_(heap_->old_space()),
+        free_list_(old_space_->free_list()) {}
+
+  V8_INLINE void Free(Address address, size_t size) {
+    CreateFillerFreeSpaceHandler::Free(address, size);
+    PageMetadata* page = PageMetadata::FromAddress(address);
+    DCHECK_EQ(OLD_SPACE, page->owner()->identity());
+    DCHECK(page->SweepingDone());
+    const size_t wasted = free_list_->Free(
+        WritableFreeSpace::ForNonExecutableMemory(address, size),
+        kLinkCategory);
+    old_space_->DecreaseAllocatedBytes(size, page);
+    free_list_->increase_wasted_bytes(wasted);
+  }
+
+ private:
+  OldSpace* const old_space_;
+  FreeList* const free_list_;
+};
+
+template <typename FreeSpaceHandler>
 size_t SweepQuarantinedPage(
-    Heap* heap, MemoryChunk* chunk,
+    FreeSpaceHandler& free_space_handler, MemoryChunk* chunk,
     std::vector<std::pair<Address, size_t>>& pinned_objects_and_sizes) {
-  Address start = chunk->Metadata()->area_start();
+  MemoryChunkMetadata* metadata = chunk->Metadata();
+  Address start = metadata->area_start();
   std::sort(pinned_objects_and_sizes.begin(), pinned_objects_and_sizes.end());
   size_t quarantined_objects_size = 0;
   for (const auto& [object, size] : pinned_objects_and_sizes) {
     DCHECK_LE(start, object);
     if (start != object) {
-      heap->CreateFillerObjectAt(start, static_cast<int>(object - start));
+      free_space_handler.Free(start, object - start);
     }
     quarantined_objects_size += size;
     start = object + size;
   }
-  Address end = chunk->Metadata()->area_end();
+  Address end = metadata->area_end();
   if (start != end) {
-    heap->CreateFillerObjectAt(start, static_cast<int>(end - start));
+    free_space_handler.Free(start, end - start);
   }
-  DCHECK(static_cast<MutablePageMetadata*>(chunk->Metadata())
-             ->marking_bitmap()
-             ->IsClean());
+  DCHECK(
+      static_cast<MutablePageMetadata*>(metadata)->marking_bitmap()->IsClean());
   DCHECK_LT(0, quarantined_objects_size);
   return quarantined_objects_size;
 }
@@ -614,23 +654,26 @@ void RestoreAndQuarantinePinnedObjects(SemiSpaceNewSpace& new_space,
   }
   DCHECK_EQ(0, new_space.QuarantinedPageCount());
   // Sweep quarantined pages to make them iterable.
+  CreateFillerFreeSpaceHandler copied_free_space_handler(new_space.heap());
+  AddToFreeListFreeSpaceHandler promoted_free_space_handler(new_space.heap());
   size_t quarantined_objects_size = 0;
   for (auto it : pages_with_pinned_objects) {
     MemoryChunk* chunk = it.first;
     std::vector<std::pair<Address, size_t>>& pinned_objects_and_sizes =
         it.second;
     DCHECK(chunk->IsFromPage());
-    const size_t quarantined_objects_size_on_page =
-        SweepQuarantinedPage(new_space.heap(), chunk, pinned_objects_and_sizes);
     if (new_space.ShouldPageBePromoted(chunk->address())) {
-      quarantined_objects_size += quarantined_objects_size_on_page;
       new_space.PromotePageToOldSpace(
           static_cast<PageMetadata*>(chunk->Metadata()));
       DCHECK(!chunk->InYoungGeneration());
+      SweepQuarantinedPage(promoted_free_space_handler, chunk,
+                           pinned_objects_and_sizes);
     } else {
       new_space.MoveQuarantinedPage(chunk);
       DCHECK(!chunk->IsFromPage());
       DCHECK(chunk->IsToPage());
+      quarantined_objects_size += SweepQuarantinedPage(
+          copied_free_space_handler, chunk, pinned_objects_and_sizes);
     }
   }
   new_space.SetQuarantinedSize(quarantined_objects_size);
