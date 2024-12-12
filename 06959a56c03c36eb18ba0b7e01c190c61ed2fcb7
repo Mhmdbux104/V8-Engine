@@ -52,6 +52,24 @@
       "parentUuid": "d70de063_fe06bd19",
       "revId": "06959a56c03c36eb18ba0b7e01c190c61ed2fcb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "441d7313_02c11fb9",
+        "filename": "src/sandbox/js-dispatch-table.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-12T16:14:16Z",
+      "side": 1,
+      "message": "In that case I would probably just add a USE of the field. Seems simpler and guaranteed to work.",
+      "parentUuid": "69964086_deccd55f",
+      "revId": "06959a56c03c36eb18ba0b7e01c190c61ed2fcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
