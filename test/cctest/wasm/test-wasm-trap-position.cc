@@ -93,7 +93,7 @@ WASM_COMPILED_EXEC_TEST(Unreachable) {
   CHECK(returnObjMaybe.is_null());
 
   ExceptionInfo expected_exceptions[] = {
-      {"main", 1, 7},    // --
+      {"main", 1, 14},   // --
       {"callFn", 1, 24}  // --
   };
   CheckExceptionInfos(isolate, maybe_exc.ToHandleChecked(),
@@ -134,8 +134,8 @@ WASM_COMPILED_EXEC_TEST(IllegalLoad) {
   CHECK(returnObjMaybe.is_null());
 
   ExceptionInfo expected_exceptions[] = {
-      {"main", 1, 13},       // --
-      {"call_main", 1, 30},  // --
+      {"main", 1, 20},       // --
+      {"call_main", 1, 37},  // --
       {"callFn", 1, 24}      // --
   };
   CheckExceptionInfos(isolate, maybe_exc.ToHandleChecked(),

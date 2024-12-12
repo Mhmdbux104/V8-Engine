@@ -1116,6 +1116,8 @@ class TruncatedUserString {
 size_t PrintSignature(base::Vector<char> buffer, const CanonicalSig* sig,
                       char delimiter = ':');
 
+// Return a hash of the given wire bytes; used for debug printing and to
+// identify anonymous modules (without source URL) in debugging sessions.
 V8_EXPORT_PRIVATE size_t
 GetWireBytesHash(base::Vector<const uint8_t> wire_bytes);
 

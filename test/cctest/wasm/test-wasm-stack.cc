@@ -162,8 +162,8 @@ WASM_COMPILED_EXEC_TEST(CollectDetailedWasmStack_ExplicitThrowFromJs) {
   ExceptionInfo expected_exceptions[] = {
       {"a", 3, 8},            // -
       {"js", 4, 2},           // -
-      {"$main", 1, 8},        // -
-      {"$call_main", 1, 21},  // -
+      {"$main", 1, 15},       // -
+      {"$call_main", 1, 28},  // -
       {"callFn", 1, 24}       // -
   };
   CheckExceptionInfos(isolate, maybe_exc.ToHandleChecked(),
