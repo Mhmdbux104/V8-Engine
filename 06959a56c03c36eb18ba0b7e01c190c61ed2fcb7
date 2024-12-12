@@ -34,6 +34,24 @@
       "parentUuid": "dd783fca_51421f9d",
       "revId": "06959a56c03c36eb18ba0b7e01c190c61ed2fcb7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69964086_deccd55f",
+        "filename": "src/sandbox/js-dispatch-table.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 133,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2024-12-12T16:01:41Z",
+      "side": 1,
+      "message": "It\u0027s not guaranteed by the C++ standard, but it is guaranteed by the itanium and microsoft ABIs.\n\nitanium: https://itanium-cxx-abi.github.io/cxx-abi/abi.html#general (\"Start at offset dsize(C), incremented if necessary for alignment to nvalign(D) for base classes or to align(D) for data members.\")\n\nmicrosoft: https://learn.microsoft.com/en-us/cpp/cpp/alignment-cpp-declarations?view\u003dmsvc-170#compiler-handling-of-data-alignment",
+      "parentUuid": "d70de063_fe06bd19",
+      "revId": "06959a56c03c36eb18ba0b7e01c190c61ed2fcb7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
