@@ -34,6 +34,24 @@
       "parentUuid": "9871921a_0b0dd82b",
       "revId": "bcd4869bde6505465d91f3edb2f5dcb74f1b5aa4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d42e8091_d5548a7e",
+        "filename": "src/base/template-utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-12T14:34:35Z",
+      "side": 1,
+      "message": "actually I\u0027m going to just land as-is because automation trumps style preference.",
+      "parentUuid": "76522e39_9ef46f0f",
+      "revId": "bcd4869bde6505465d91f3edb2f5dcb74f1b5aa4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
