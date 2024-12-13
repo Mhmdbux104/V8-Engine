@@ -33,6 +33,23 @@
       "message": "LGTM thanks",
       "revId": "1a02b1fc6675250a651e5444cfeb8557d750955a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8995b218_1e761207",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-13T10:50:00Z",
+      "side": 1,
+      "message": "Actually, nevermind, looks like it\u0027s broken anyways, cf https://crrev.com/c/6089955\n\nAlthough, the verification still seems useful.\n\nI\u0027m OOO anyways, I\u0027ll have a look next week",
+      "revId": "1a02b1fc6675250a651e5444cfeb8557d750955a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
