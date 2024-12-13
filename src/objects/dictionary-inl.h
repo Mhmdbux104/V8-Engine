@@ -167,6 +167,7 @@ void Dictionary<Derived, Shape>::SetEntry(InternalIndex entry,
                                           PropertyDetails details) {
   DCHECK(Dictionary::kEntrySize == 2 || Dictionary::kEntrySize == 3);
   DCHECK(!IsName(key) || details.dictionary_index() > 0);
+  CHECK(entry.is_found());
   int index = DerivedHashTable::EntryToIndex(entry);
   DisallowGarbageCollection no_gc;
   WriteBarrierMode mode = this->GetWriteBarrierMode(no_gc);
@@ -267,6 +268,7 @@ Tagged<Object> GlobalDictionary::ValueAt(PtrComprCageBase cage_base,
 
 void GlobalDictionary::SetEntry(InternalIndex entry, Tagged<Object> key,
                                 Tagged<Object> value, PropertyDetails details) {
+  CHECK(entry.is_found());
   DCHECK_EQ(key, Cast<PropertyCell>(value)->name());
   set(EntryToIndex(entry) + kEntryKeyIndex, value);
   DetailsAtPut(entry, details);
@@ -373,7 +375,7 @@ template <typename Dictionary>
 void GlobalDictionaryShape::DetailsAtPut(Tagged<Dictionary> dict,
                                          InternalIndex entry,
                                          PropertyDetails value) {
-  DCHECK(entry.is_found());
+  CHECK(entry.is_found());
   dict->CellAt(entry)->UpdatePropertyDetailsExceptCellType(value);
 }
 

@@ -518,7 +518,7 @@ void OrderedNameDictionary::SetEntry(InternalIndex entry, Tagged<Object> key,
 Handle<OrderedNameDictionary> OrderedNameDictionary::DeleteEntry(
     Isolate* isolate, Handle<OrderedNameDictionary> table,
     InternalIndex entry) {
-  DCHECK(entry.is_found());
+  CHECK(entry.is_found());
 
   Tagged<Object> hash_table_hole =
       ReadOnlyRoots(isolate).hash_table_hole_value();
@@ -908,7 +908,7 @@ bool SmallOrderedHashTable<Derived>::Delete(Isolate* isolate,
 Handle<SmallOrderedNameDictionary> SmallOrderedNameDictionary::DeleteEntry(
     Isolate* isolate, Handle<SmallOrderedNameDictionary> table,
     InternalIndex entry) {
-  DCHECK(entry.is_found());
+  CHECK(entry.is_found());
   {
     DisallowGarbageCollection no_gc;
     Tagged<Object> the_hole = ReadOnlyRoots(isolate).the_hole_value();

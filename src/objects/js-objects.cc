@@ -869,9 +869,9 @@ Tagged<Smi> JSReceiver::GetOrCreateIdentityHash(Isolate* isolate) {
 
 void JSReceiver::DeleteNormalizedProperty(DirectHandle<JSReceiver> object,
                                           InternalIndex entry) {
-  DCHECK(!object->HasFastProperties());
+  CHECK(!object->HasFastProperties());
   Isolate* isolate = object->GetIsolate();
-  DCHECK(entry.is_found());
+  CHECK(entry.is_found());
 
   if (IsJSGlobalObject(*object)) {
     // If we have a global object, invalidate the cell and remove it from the

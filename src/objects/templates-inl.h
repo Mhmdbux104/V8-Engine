@@ -389,7 +389,7 @@ void TemplateInfo::UncacheTemplateInstantiation(
     Handle<SimpleNumberDictionary> cache =
         handle(native_context->slow_template_instantiations_cache(), isolate);
     InternalIndex entry = cache->FindEntry(isolate, serial_number);
-    DCHECK(entry.is_found());
+    CHECK(entry.is_found());
     cache = SimpleNumberDictionary::DeleteEntry(isolate, cache, entry);
     native_context->set_slow_template_instantiations_cache(*cache);
     data->set_serial_number(TemplateInfo::kUncached);
