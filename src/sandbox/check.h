@@ -1,4 +1,4 @@
-// Copyright 2024 the V8 project authors. All rights reserved.
+s// Copyright 2024 the V8 project authors. All rights reserved.
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
@@ -24,8 +24,13 @@
 
 #ifdef DEBUG
 // It's unsafe to access sandbox memory during a SBXCHECK since such an access
-// will be inherently racy. If sandbox hardware support is enabled, we'll block
-// these accesses temporarily in debug builds.
+// will be inherently racy as we need to assume an attacker can modify the value
+// inside the sandbox right before and after the check. If you run into this,
+// you might want to read the value outside of the SBXCHECK first to ensure that
+// the SBXCHECK and the code that relies on it use the same value. And if in,
+// feel free to add someone from the security team as a reviewer.
+// If sandbox hardware support is enabled, we'll block these accesses
+//temporarily in debug builds.
 #define BLOCK_SANDBOX_ACCESS_IN_DEBUG_MODE \
   auto block_access = v8::internal::SandboxHardwareSupport::MaybeBlockAccess()
 #else
