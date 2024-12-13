@@ -27,6 +27,9 @@ void JumpTableAssembler::GenerateLazyCompileTable(
                                   wasm_compile_lazy_target);
   }
   DCHECK_EQ(lazy_compile_table_size, jtasm.pc_offset());
+#ifdef V8_ENABLE_OOP_JIT
+  jtasm.Commit();
+#endif  // V8_ENABLE_OOP_JIT
   FlushInstructionCache(base, lazy_compile_table_size);
 }
 
@@ -66,6 +69,9 @@ void JumpTableAssembler::InitializeJumpsToLazyCompileTable(
 
     DCHECK_EQ(kJumpTableSlotSize, jtasm.pc_offset() - offset_before_emit);
   }
+#ifdef V8_ENABLE_OOP_JIT
+  jtasm.Commit();
+#endif  // V8_ENABLE_OOP_JIT
   FlushInstructionCache(base, jump_table_size);
 }
 

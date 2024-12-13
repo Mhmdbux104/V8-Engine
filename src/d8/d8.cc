@@ -112,6 +112,12 @@
 #include "src/trap-handler/trap-handler.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
 
+#if defined(V8_ENABLE_OOP_JIT)
+#include <windows.h>
+
+#include "src/sandbox/oop-jit.h"
+#endif  // defined(V8_ENABLE_OOP_JIT)
+
 #ifndef DCHECK
 #define DCHECK(condition) assert(condition)
 #endif
@@ -5479,6 +5485,70 @@ bool FlagWithArgMatches(const char (&flag)[N], char** flag_value, int argc,
   return false;
 }
 
+#ifdef V8_ENABLE_OOP_JIT
+
+HANDLE g_jit_pipe = INVALID_HANDLE_VALUE;
+
+bool SendJitMessage(const uint8_t* data, size_t size) {
+  return WriteFile(g_jit_pipe, data, static_cast<DWORD>(size), NULL, NULL);
+}
+
+bool ReceiveJitMessage(uint8_t* data, size_t size) {
+  return ReadFile(g_jit_pipe, data, static_cast<DWORD>(size), NULL, NULL);
+}
+
+void LaunchJitServer(char* pipe_name) {
+  wchar_t pipe[MAX_PATH] = {0x0};
+  _swprintf(pipe, L"\\\\.\\pipe\\%hs", pipe_name);
+
+  g_jit_pipe = CreateFile(pipe, GENERIC_READ | GENERIC_WRITE, 0, NULL,
+                          OPEN_EXISTING, 0, NULL);
+
+  v8::V8::SetSendJitMessageFn(SendJitMessage);
+  v8::V8::SetReceiveJitMessageFn(ReceiveJitMessage);
+  i::GetJitServerBackend()->Initialize();
+  i::GetJitServerBackend()->RunServer();
+}
+
+bool ConnectToJitServer() {
+  std::wstring id = std::to_wstring(GetCurrentProcessId());
+
+  wchar_t pipe[MAX_PATH] = {0x0};
+  _swprintf(pipe, L"\\\\.\\pipe\\jit-%s", id.c_str());
+  g_jit_pipe =
+      CreateNamedPipe(pipe, PIPE_ACCESS_DUPLEX | FILE_FLAG_OVERLAPPED,
+                      PIPE_TYPE_BYTE | PIPE_WAIT, 10, 2048, 2048, 0, NULL);
+
+  wchar_t cmdLine[MAX_PATH] = {0x0};
+  _swprintf(cmdLine, L"d8.exe --jit-server jit-%s", id.c_str());
+
+  STARTUPINFO si;
+  ZeroMemory(&si, sizeof(si));
+  PROCESS_INFORMATION processInfo;
+  ZeroMemory(&processInfo, sizeof(processInfo));
+  if (!CreateProcess(NULL, cmdLine, NULL, NULL, TRUE, NULL, NULL, NULL, &si,
+                     &processInfo)) {
+    return false;
+  }
+
+  if (!ConnectNamedPipe(g_jit_pipe, NULL)) {
+    std::cerr << "ConnectNamedPipe failed: " << GetLastError() << std::endl;
+    CloseHandle(g_jit_pipe);
+    return false;
+  }
+
+  HANDLE process_handle;
+  DuplicateHandle(GetCurrentProcess(), GetCurrentProcess(),
+                  processInfo.hProcess, &process_handle, 0, FALSE,
+                  DUPLICATE_SAME_ACCESS);
+
+  CHECK(WriteFile(g_jit_pipe, &process_handle, sizeof(process_handle), NULL,
+                  NULL));
+  return true;
+}
+
+#endif  // V8_ENABLE_OOP_JIT
+
 }  // namespace
 
 bool Shell::SetOptions(int argc, char* argv[]) {
@@ -6315,9 +6385,26 @@ void d8_install_sigterm_handler() {
 }  // namespace
 
 int Shell::Main(int argc, char* argv[]) {
+#ifdef V8_ENABLE_OOP_JIT
+  for (int i = 0; i < argc; i++) {
+    char* flag_value = nullptr;
+    if (FlagWithArgMatches("--jit-server", &flag_value, argc, argv, &i)) {
+      LaunchJitServer(flag_value);
+      return 0;
+    }
+  }
+#endif  // V8_ENABLE_OOP_JIT
   v8::base::EnsureConsoleOutput();
   if (!SetOptions(argc, argv)) return 1;
   if (!i::v8_flags.fuzzing) d8_install_sigterm_handler();
+
+#ifdef V8_ENABLE_OOP_JIT
+  if (i::v8_flags.oop_jit) {
+    v8::V8::SetConnectToJitServerFn(ConnectToJitServer);
+    v8::V8::SetSendJitMessageFn(SendJitMessage);
+    v8::V8::SetReceiveJitMessageFn(ReceiveJitMessage);
+  }
+#endif  // V8_ENABLE_OOP_JIT
 
   v8::V8::InitializeICUDefaultLocation(argv[0], options.icu_data_file);
 

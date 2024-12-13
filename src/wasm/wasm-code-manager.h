@@ -1153,6 +1153,12 @@ class V8_EXPORT_PRIVATE WasmCodeManager final {
   V8_WARN_UNUSED_RESULT VirtualMemory TryAllocate(size_t size);
   void Commit(base::AddressRegion);
   void Decommit(base::AddressRegion);
+  v8::PageAllocator* GetPageAllocator() {
+#ifdef V8_ENABLE_OOP_JIT
+    if (JitServer::IsEnabled()) return GetJitServer()->GetPageAllocator();
+#endif  // V8_ENABLE_OOP_JIT
+    return GetPlatformPageAllocator();
+  }
 
   void FreeNativeModule(base::Vector<VirtualMemory> owned_code,
                         size_t committed_size);

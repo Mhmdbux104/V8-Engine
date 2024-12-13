@@ -21,6 +21,10 @@
 #include "src/diagnostics/unwinding-info-win64.h"
 #endif  // V8_OS_WIN64
 
+#ifdef V8_ENABLE_OOP_JIT
+#include "src/sandbox/oop-jit.h"
+#endif  // V8_ENABLE_OOP_JIT
+
 namespace v8 {
 namespace internal {
 
@@ -106,6 +110,12 @@ bool CodeRange::InitReservation(v8::PageAllocator* page_allocator,
   if (V8_EXTERNAL_CODE_SPACE_BOOL) {
     page_allocator = GetPlatformPageAllocator();
   }
+
+#ifdef V8_ENABLE_OOP_JIT
+  if (JitServer::IsEnabled()) {
+    page_allocator = GetJitServer()->GetPageAllocator();
+  }
+#endif  // V8_ENABLE_OOP_JIT
 
   if (requested <= kMinimumCodeRangeSize) {
     requested = kMinimumCodeRangeSize;

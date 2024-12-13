@@ -1553,6 +1553,9 @@ class EvacuateVisitorBase : public HeapObjectVisitor {
             reinterpret_cast<uint8_t*>(src_addr +
                                        InstructionStream::kHeaderSize),
             size - InstructionStream::kHeaderSize);
+#ifdef V8_ENABLE_OOP_JIT
+        writable_allocation.Commit();
+#endif  // V8_ENABLE_OOP_JIT
         Tagged<InstructionStream> istream = Cast<InstructionStream>(dst);
         istream->Relocate(writable_allocation, dst_addr - src_addr);
       }
@@ -5960,7 +5963,17 @@ void MarkCompactCollector::ResetAndRelinkBlackAllocatedPage(
   if (page->Chunk()->InCodeSpace()) {
     scope.emplace("For writing flags.");
   }
+#ifdef V8_ENABLE_OOP_JIT
+  std::optional<JitTransaction> jit_transaction;
+  if (JitServer::IsEnabled() && page->Chunk()->InCodeSpace()) {
+    jit_transaction.emplace();
+  }
+  page->Chunk()->ClearFlagUnlocked(
+      jit_transaction ? &jit_transaction.value() : nullptr,
+      MemoryChunk::BLACK_ALLOCATED);
+#else
   page->Chunk()->ClearFlagUnlocked(MemoryChunk::BLACK_ALLOCATED);
+#endif  // V8_ENABLE_OOP_JIT
   space->IncreaseAllocatedBytes(page->allocated_bytes(), page);
   space->RelinkFreeListCategories(page);
 }

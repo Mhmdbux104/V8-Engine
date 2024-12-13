@@ -146,6 +146,10 @@ void InstructionStream::Finalize(Tagged<Code> code,
     DCHECK_EQ(code->body_size(),
               code->instruction_size() + code->metadata_size());
 
+#ifdef V8_ENABLE_OOP_JIT
+    writable_allocation.Commit();
+#endif
+
     promise.emplace(RelocateFromDesc(writable_allocation, heap, desc,
                                      code->constant_pool(), no_gc));
 

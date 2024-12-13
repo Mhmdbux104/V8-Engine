@@ -11,13 +11,24 @@
 
 namespace v8::internal::heap {
 
-void ZapCodeBlock(Address start, int size_in_bytes) {
+void ZapCodeBlock(Address start, size_t size_in_bytes) {
 #ifdef DEBUG
   DCHECK(ShouldZapGarbage());
+  DCHECK(IsAligned(start, kIntSize));
+
+#ifdef V8_ENABLE_OOP_JIT
+  if (JitServer::IsEnabled()) {
+    JitTransaction t;
+    std::vector<int> zapValues(size_in_bytes / kIntSize + 1, kCodeZapValue);
+    t.WriteBuf(start, reinterpret_cast<uint8_t*>(zapValues.data()),
+               size_in_bytes);
+    return;
+  }
+#endif  // V8_ENABLE_OOP_JIT
+
   CodePageMemoryModificationScopeForDebugging code_modification_scope(
       MemoryChunkMetadata::FromAddress(start));
-  DCHECK(IsAligned(start, kIntSize));
-  for (int i = 0; i < size_in_bytes / kIntSize; i++) {
+  for (size_t i = 0; i < size_in_bytes / kIntSize; i++) {
     base::Memory<int>(start + i * kIntSize) = kCodeZapValue;
   }
 #endif

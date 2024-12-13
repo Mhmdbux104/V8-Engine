@@ -328,6 +328,10 @@ declare_args() {
   # Enable leaptiering
   v8_enable_leaptiering = ""
 
+  # Enable OOP JIT Validation
+  # Sets -DV8_ENABLE_OOP_JIT.
+  v8_enable_oop_jit = ""
+
   # Enable the memory corruption API. Useful for testing the sandbox.
   # The memory corruption API is only exposed to JavaScript if sandbox testing
   # mode is enabled at runtime, for example via --sandbox-fuzzing.
@@ -621,6 +625,11 @@ if (v8_enable_sandbox == "") {
 }
 if (v8_enable_leaptiering == "") {
   v8_enable_leaptiering = v8_enable_sandbox || v8_current_cpu == "x64"
+}
+
+if (v8_enable_oop_jit == "") {
+  v8_enable_oop_jit = v8_enable_sandbox && v8_enable_leaptiering &&
+                      target_os == "win" && v8_current_cpu == "x64"
 }
 
 if (v8_enable_static_roots == "") {
@@ -924,6 +933,7 @@ external_v8_defines = [
   "V8_31BIT_SMIS_ON_64BIT_ARCH",
   "V8_COMPRESS_ZONES",
   "V8_ENABLE_SANDBOX",
+  "V8_ENABLE_OOP_JIT",
   "V8_DEPRECATION_WARNINGS",
   "V8_IMMINENT_DEPRECATION_WARNINGS",
   "V8_USE_PERFETTO",
@@ -968,6 +978,9 @@ if (v8_enable_zone_compression) {
 }
 if (v8_enable_sandbox) {
   enabled_external_v8_defines += [ "V8_ENABLE_SANDBOX" ]
+}
+if (v8_enable_oop_jit) {
+  enabled_external_v8_defines += [ "V8_ENABLE_OOP_JIT" ]
 }
 if (v8_deprecation_warnings) {
   enabled_external_v8_defines += [ "V8_DEPRECATION_WARNINGS" ]
@@ -2895,6 +2908,7 @@ action("v8_dump_build_config") {
     "wasm_random_fuzzers=$v8_wasm_random_fuzzers",
     "memory_corruption_api=$v8_enable_memory_corruption_api",
     "leaptiering=$v8_enable_leaptiering",
+    "oop_jit=$v8_enable_oop_jit",
 
     # Please add new switches also in `build_config_content` in `bazel/defs.bzl`
     # so that the switches also work for tests triggered by bazel.
@@ -2924,6 +2938,7 @@ generated_file("v8_generate_features_json") {
     v8_enable_lite_mode = v8_enable_lite_mode
     v8_enable_map_packing = v8_enable_map_packing
     v8_enable_object_print = v8_enable_object_print
+    v8_enable_oop_jit = v8_enable_oop_jit
     v8_enable_pointer_compression = v8_enable_pointer_compression
     v8_enable_pointer_compression_shared_cage =
         v8_enable_pointer_compression_shared_cage
@@ -4289,6 +4304,7 @@ v8_header_set("v8_internal_headers") {
     "src/sandbox/isolate.h",
     "src/sandbox/js-dispatch-table-inl.h",
     "src/sandbox/js-dispatch-table.h",
+    "src/sandbox/oop-jit.h",
     "src/sandbox/sandbox.h",
     "src/sandbox/sandboxed-pointer-inl.h",
     "src/sandbox/sandboxed-pointer.h",
@@ -5808,6 +5824,7 @@ v8_source_set("v8_base_without_compiler") {
     "src/sandbox/external-pointer-table.cc",
     "src/sandbox/hardware-support.cc",
     "src/sandbox/js-dispatch-table.cc",
+    "src/sandbox/oop-jit.cc",
     "src/sandbox/sandbox.cc",
     "src/sandbox/testing.cc",
     "src/sandbox/trusted-pointer-table.cc",

@@ -570,6 +570,7 @@ def build_config_content(cpu, icu):
         ("mips_use_msa", "false"),
         ("msan", "false"),
         ("official_build", "false"),
+        ("oop_jit", "false"),
         ("pointer_compression_shared_cage", "false"),
         ("pointer_compression", "true"),
         ("runtime_call_stats", "false"),

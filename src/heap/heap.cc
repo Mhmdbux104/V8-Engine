@@ -3198,6 +3198,10 @@ void CreateFillerObjectAtImpl(const WritableFreeSpace& free_space, Heap* heap,
       free_space.ClearTagged<2 * kTaggedSize>((size / kTaggedSize) - 2);
     }
 
+#ifdef V8_ENABLE_OOP_JIT
+    free_space.Commit();
+#endif  // V8_ENABLE_OOP_JIT
+
     // During bootstrapping we need to create a free space object before its
     // map is initialized. In this case we cannot access the map yet, as it
     // might be null, or not set up properly yet.

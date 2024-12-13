@@ -177,6 +177,10 @@
 #include "src/diagnostics/etw-jit-win.h"
 #endif  // V8_ENABLE_ETW_STACK_WALKING
 
+#if defined(V8_ENABLE_OOP_JIT)
+#include "src/sandbox/oop-jit.h"
+#endif  // V8_ENABLE_OOP_JIT
+
 // Has to be the last include (doesn't have include guards):
 #include "src/api/api-macros.h"
 
@@ -6784,6 +6788,20 @@ bool v8::V8::IsSandboxConfiguredSecurely() {
   return !i::GetProcessWideSandbox()->is_partially_reserved();
 }
 #endif  // V8_ENABLE_SANDBOX
+
+#ifdef V8_ENABLE_OOP_JIT
+void v8::V8::SetConnectToJitServerFn(JitServerConnectFn fn) {
+  i::SetConnectToJitServerFn(fn);
+}
+
+void v8::V8::SetSendJitMessageFn(SendJitMessageFn fn) {
+  i::SetSendJitMessageFn(fn);
+}
+
+void v8::V8::SetReceiveJitMessageFn(ReceiveJitMessageFn fn) {
+  i::SetReceiveJitMessageFn(fn);
+}
+#endif  // V8_ENABLE_OOP_JIT
 
 void V8::GetSharedMemoryStatistics(SharedMemoryStatistics* statistics) {
   i::ReadOnlyHeap::PopulateReadOnlySpaceStatistics(statistics);

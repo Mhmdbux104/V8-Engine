@@ -95,6 +95,10 @@ class MutablePageMetadata : public MemoryChunkMetadata {
   size_t BucketsInSlotSet() const { return SlotSet::BucketsForSize(size()); }
 
   V8_INLINE void SetOldGenerationPageFlags(MarkingMode marking_mode);
+#ifdef V8_ENABLE_OOP_JIT
+  V8_INLINE void SetOldGenerationPageFlags(MarkingMode marking_mode,
+                                           JitTransaction* jit_transaction);
+#endif  // V8_ENABLE_OOP_JIT
   void SetYoungGenerationPageFlags(MarkingMode marking_mode) {
     return Chunk()->SetYoungGenerationPageFlags(marking_mode);
   }

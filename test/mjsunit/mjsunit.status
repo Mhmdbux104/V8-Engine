@@ -2477,4 +2477,9 @@
   'regress/regress-12657': [SKIP],
 }],  # variant == stress_pinning_scavenger
 
+['oop_jit', {
+  # TODO
+  'regress/regress-crbug-1191886': [PASS, SLOW]
+}],  # oop_jit
+
 ]

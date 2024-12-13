@@ -971,6 +971,10 @@ void NativeModuleDeserializer::CopyAndRelocate(
   jit_allocation.CopyCode(0, unit.src_code_buffer.begin(),
                           unit.src_code_buffer.size());
 
+#ifdef V8_ENABLE_OOP_JIT
+  jit_allocation.Commit();
+#endif  // V8_ENABLE_OOP_JIT
+
   // Relocate the code.
   int kMask = RelocInfo::ModeMask(RelocInfo::WASM_CALL) |
               RelocInfo::ModeMask(RelocInfo::WASM_STUB_CALL) |

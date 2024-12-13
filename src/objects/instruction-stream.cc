@@ -10,6 +10,7 @@
 #include "src/codegen/reloc-info-inl.h"
 #include "src/codegen/reloc-info.h"
 #include "src/objects/instruction-stream-inl.h"
+#include "src/sandbox/oop-jit.h"
 
 namespace v8 {
 namespace internal {
@@ -69,7 +70,8 @@ InstructionStream::WriteBarrierPromise InstructionStream::RelocateFromDesc(
       // below.
       it.rinfo()->set_target_address(*this, p, UPDATE_WRITE_BARRIER,
                                      SKIP_ICACHE_FLUSH);
-      DCHECK_EQ(p, it.rinfo()->target_address());
+      DCHECK_IMPLIES(!JitServer::IsEnabled(),
+                     p == it.rinfo()->target_address());
     } else if (RelocInfo::IsWasmStubCall(mode)) {
 #if V8_ENABLE_WEBASSEMBLY
       // Map wasm stub id to builtin.

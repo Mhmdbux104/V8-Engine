@@ -141,6 +141,9 @@ class V8_EXPORT_PRIVATE JumpTableAssembler {
       offset += kFarJumpTableSlotSize;
       DCHECK_EQ(offset, jtasm.pc_offset());
     }
+#ifdef V8_ENABLE_OOP_JIT
+    jtasm.Commit();
+#endif  // V8_ENABLE_OOP_JIT
     FlushInstructionCache(base, table_size);
   }
 
@@ -161,6 +164,9 @@ class V8_EXPORT_PRIVATE JumpTableAssembler {
     // the jump table. Partial instructions can cause problems for the
     // disassembler.
     DCHECK_EQ(kJumpTableSlotSize, jtasm.pc_offset());
+#ifdef V8_ENABLE_OOP_JIT
+    jtasm.Commit();
+#endif  // V8_ENABLE_OOP_JIT
     FlushInstructionCache(jump_table_slot, kJumpTableSlotSize);
   }
 
@@ -175,6 +181,10 @@ class V8_EXPORT_PRIVATE JumpTableAssembler {
   WritableJitAllocation& jit_allocation_;
   const Address buffer_start_;
   Address pc_;
+
+#ifdef V8_ENABLE_OOP_JIT
+  void Commit() const { jit_allocation_.Commit(); }
+#endif  // V8_ENABLE_OOP_JIT
 
   // To allow concurrent patching of the jump table entries, we need to ensure
   // atomicity of the jump table updates. On most architectures, unaligned
