@@ -1,0 +1,95 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6832b1f4_849250f0",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-13T14:45:26Z",
+      "side": 1,
+      "message": "This `DCHECK` is already done in the constructor of the `WasmJSApiScope`.",
+      "revId": "44d00c2a9a75dcdc2baac7cb57977c5814d1442b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b39e077b_3a441d7c",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1705,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-13T14:45:26Z",
+      "side": 1,
+      "message": "As mentioned before, it would be safer and would document the intend better to do a `return js_api_scope.AssertException();` here.",
+      "revId": "44d00c2a9a75dcdc2baac7cb57977c5814d1442b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a708421b_5c10f9a1",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-13T14:45:26Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 1724,
+        "startChar": 0,
+        "endLine": 1725,
+        "endChar": 11
+      },
+      "revId": "44d00c2a9a75dcdc2baac7cb57977c5814d1442b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fdb66e60_eae1f9ca",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2731,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-13T14:45:26Z",
+      "side": 1,
+      "message": "Also redundant.",
+      "revId": "44d00c2a9a75dcdc2baac7cb57977c5814d1442b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3dd71b5f_1b7377f3",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2750,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-13T14:45:26Z",
+      "side": 1,
+      "message": "Same as above.",
+      "revId": "44d00c2a9a75dcdc2baac7cb57977c5814d1442b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
