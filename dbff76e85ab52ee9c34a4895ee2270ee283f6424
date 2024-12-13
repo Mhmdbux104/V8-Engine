@@ -267,6 +267,24 @@
       "parentUuid": "5d5dd659_0d4f235c",
       "revId": "dbff76e85ab52ee9c34a4895ee2270ee283f6424",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cb3f40c_e1b496bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3529302
+      },
+      "writtenOn": "2024-12-13T10:09:26Z",
+      "side": 1,
+      "message": "The PR mentioned above has just landed so we can close this one.",
+      "parentUuid": "c6f37e9b_fd8b4b79",
+      "revId": "dbff76e85ab52ee9c34a4895ee2270ee283f6424",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
