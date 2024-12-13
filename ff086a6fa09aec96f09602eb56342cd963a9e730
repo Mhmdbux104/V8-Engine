@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9694da2a_0fa131e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-13T14:06:21Z",
+      "side": 1,
+      "message": "Next time you fix a bug on x64, please remember to check whether ia32 needs the same fix. (And vice versa.)\n→ https://chromium-review.googlesource.com/c/v8/v8/+/6089295",
+      "revId": "ff086a6fa09aec96f09602eb56342cd963a9e730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
