@@ -251,11 +251,10 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
   std::shared_ptr<wasm::NativeModule> module =
       AllocateNativeModule(i_isolate, code->instruction_size());
   wasm::WasmCodeRefScope wasm_code_ref_scope;
-  wasm::WasmCode* wasm_code =
-      module->AddCodeForTesting(code, desc->signature_hash());
-  WasmCodePointer code_pointer =
+  wasm::WasmCode* wasm_code = module->AddCodeForTesting(code);
+  uint32_t code_pointer =
       wasm::GetProcessWideWasmCodePointerTable()->AllocateAndInitializeEntry(
-          wasm_code->instruction_start(), wasm_code->signature_hash());
+          wasm_code->instruction_start());
   // Generate wrapper.
   int expect = 0;
 
@@ -269,7 +268,7 @@ extern "C" int LLVMFuzzerTestOneInput(const uint8_t* data, size_t size) {
       MachineType::PointerRepresentation(),
       InstructionSelector::SupportedMachineOperatorFlags());
 
-  params[0] = caller.IntPtrConstant(code_pointer.value());
+  params[0] = caller.IntPtrConstant(code_pointer);
   // WasmContext dummy.
   params[1] = caller.PointerConstant(nullptr);
   for (size_t i = 0; i < param_count; ++i) {

@@ -705,15 +705,15 @@ void WritableRelocInfo::set_target_external_reference(
                                    &jit_allocation_, icache_flush_mode);
 }
 
-WasmCodePointer RelocInfo::wasm_code_pointer_table_entry() const {
+uint32_t RelocInfo::wasm_code_pointer_table_entry() const {
   DCHECK(rmode_ == WASM_CODE_POINTER_TABLE_ENTRY);
-  return WasmCodePointer{Assembler::uint32_constant_at(pc_, constant_pool_)};
+  return Assembler::uint32_constant_at(pc_, constant_pool_);
 }
 
 void WritableRelocInfo::set_wasm_code_pointer_table_entry(
-    WasmCodePointer target, ICacheFlushMode icache_flush_mode) {
+    uint32_t target, ICacheFlushMode icache_flush_mode) {
   DCHECK(rmode_ == RelocInfo::WASM_CODE_POINTER_TABLE_ENTRY);
-  Assembler::set_uint32_constant_at(pc_, constant_pool_, target.value(),
+  Assembler::set_uint32_constant_at(pc_, constant_pool_, target,
                                     &jit_allocation_, icache_flush_mode);
 }
 

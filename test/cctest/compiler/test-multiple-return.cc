@@ -191,17 +191,15 @@ void TestReturnMultipleValues(MachineType type, int min_count, int max_count) {
       std::shared_ptr<wasm::NativeModule> module = AllocateNativeModule(
           handles.main_isolate(), code->instruction_size());
       wasm::WasmCodeRefScope wasm_code_ref_scope;
-      wasm::WasmCode* wasm_code =
-          module->AddCodeForTesting(code, desc->signature_hash());
-      WasmCodePointer code_pointer =
+      wasm::WasmCode* wasm_code = module->AddCodeForTesting(code);
+      uint32_t code_pointer =
           wasm::GetProcessWideWasmCodePointerTable()
-              ->AllocateAndInitializeEntry(wasm_code->instruction_start(),
-                                           wasm_code->signature_hash());
+              ->AllocateAndInitializeEntry(wasm_code->instruction_start());
 
       RawMachineAssemblerTester<int32_t> mt(CodeKind::JS_TO_WASM_FUNCTION);
       const int input_count = 2 + param_count;
       Node* call_inputs[2 + kMaxParamCount];
-      call_inputs[0] = mt.IntPtrConstant(code_pointer.value());
+      call_inputs[0] = mt.IntPtrConstant(code_pointer);
       // WasmContext dummy
       call_inputs[1] = mt.PointerConstant(nullptr);
       // Special inputs for the test.
@@ -245,9 +243,7 @@ void TestReturnMultipleValues(MachineType type, int min_count, int max_count) {
 // Create a frame larger than UINT16_MAX to force TF to use an extra register
 // when popping the frame.
 TEST(TestReturnMultipleValuesLargeFrame) {
-  TestReturnMultipleValues<wasm::kV8MaxWasmFunctionParams,
-                           wasm::kV8MaxWasmFunctionParams>(MachineType::Int32(),
-                                                           2, 3);
+  TestReturnMultipleValues<20000, 20000>(MachineType::Int32(), 2, 3);
 }
 
 TEST_MULTI(Int32, MachineType::Int32())
@@ -296,16 +292,15 @@ void ReturnLastValue(MachineType type) {
     std::shared_ptr<wasm::NativeModule> module =
         AllocateNativeModule(handles.main_isolate(), code->instruction_size());
     wasm::WasmCodeRefScope wasm_code_ref_scope;
-    wasm::WasmCode* wasm_code =
-        module->AddCodeForTesting(code, desc->signature_hash());
-    WasmCodePointer code_pointer =
+    wasm::WasmCode* wasm_code = module->AddCodeForTesting(code);
+    uint32_t code_pointer =
         wasm::GetProcessWideWasmCodePointerTable()->AllocateAndInitializeEntry(
-            wasm_code->instruction_start(), wasm_code->signature_hash());
+            wasm_code->instruction_start());
 
     // Generate caller.
     int expect = return_count - 1;
     RawMachineAssemblerTester<int32_t> mt;
-    Node* inputs[] = {mt.IntPtrConstant(code_pointer.value()),
+    Node* inputs[] = {mt.IntPtrConstant(code_pointer),
                       // WasmContext dummy
                       mt.PointerConstant(nullptr)};
 
@@ -366,15 +361,14 @@ void ReturnSumOfReturns(MachineType type) {
     std::shared_ptr<wasm::NativeModule> module =
         AllocateNativeModule(handles.main_isolate(), code->instruction_size());
     wasm::WasmCodeRefScope wasm_code_ref_scope;
-    wasm::WasmCode* wasm_code =
-        module->AddCodeForTesting(code, desc->signature_hash());
-    WasmCodePointer code_pointer =
+    wasm::WasmCode* wasm_code = module->AddCodeForTesting(code);
+    uint32_t code_pointer =
         wasm::GetProcessWideWasmCodePointerTable()->AllocateAndInitializeEntry(
-            wasm_code->instruction_start(), wasm_code->signature_hash());
+            wasm_code->instruction_start());
 
     // Generate caller.
     RawMachineAssemblerTester<int32_t> mt;
-    Node* call_inputs[] = {mt.IntPtrConstant(code_pointer.value()),
+    Node* call_inputs[] = {mt.IntPtrConstant(code_pointer),
                            // WasmContext dummy
                            mt.PointerConstant(nullptr)};
 

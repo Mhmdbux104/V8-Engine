@@ -118,15 +118,15 @@ void WritableRelocInfo::set_target_external_reference(
   }
 }
 
-WasmCodePointer RelocInfo::wasm_code_pointer_table_entry() const {
+uint32_t RelocInfo::wasm_code_pointer_table_entry() const {
   DCHECK(rmode_ == RelocInfo::WASM_CODE_POINTER_TABLE_ENTRY);
-  return WasmCodePointer{ReadUnalignedValue<uint32_t>(pc_)};
+  return ReadUnalignedValue<uint32_t>(pc_);
 }
 
 void WritableRelocInfo::set_wasm_code_pointer_table_entry(
-    WasmCodePointer target, ICacheFlushMode icache_flush_mode) {
+    uint32_t target, ICacheFlushMode icache_flush_mode) {
   DCHECK(rmode_ == RelocInfo::WASM_CODE_POINTER_TABLE_ENTRY);
-  WriteUnalignedValue(pc_, target.value());
+  WriteUnalignedValue(pc_, target);
   if (icache_flush_mode != SKIP_ICACHE_FLUSH) {
     FlushInstructionCache(pc_, sizeof(Address));
   }

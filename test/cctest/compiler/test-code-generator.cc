@@ -1687,15 +1687,14 @@ TEST(Regress_1171759) {
   std::shared_ptr<wasm::NativeModule> module =
       AllocateNativeModule(handles.main_isolate(), code->instruction_size());
   wasm::WasmCodeRefScope wasm_code_ref_scope;
-  wasm::WasmCode* wasm_code =
-      module->AddCodeForTesting(code, desc->signature_hash());
-  WasmCodePointer code_pointer =
+  wasm::WasmCode* wasm_code = module->AddCodeForTesting(code);
+  uint32_t code_pointer =
       wasm::GetProcessWideWasmCodePointerTable()->AllocateAndInitializeEntry(
-          wasm_code->instruction_start(), wasm_code->signature_hash());
+          wasm_code->instruction_start());
 
   // Generate a minimal calling function, to push stack arguments.
   RawMachineAssemblerTester<int32_t> mt;
-  Node* function = mt.IntPtrConstant(code_pointer.value());
+  Node* function = mt.IntPtrConstant(code_pointer);
   Node* dummy_context = mt.PointerConstant(nullptr);
   Node* double_slot = mt.Float64Constant(0);
   Node* single_slot_that_creates_gap = mt.Float32Constant(0);

@@ -121,7 +121,7 @@ void WasmCodePointerTable::SweepSegments(size_t threshold) {
   LinkFreelist(new_freelist, last_element);
 }
 
-WasmCodePointer WasmCodePointerTable::GetOrCreateHandleForNativeFunction(
+uint32_t WasmCodePointerTable::GetOrCreateHandleForNativeFunction(
     Address addr) {
   base::MutexGuard guard(&native_function_map_mutex_);
   auto it = native_function_map_.find(addr);
@@ -129,15 +129,14 @@ WasmCodePointer WasmCodePointerTable::GetOrCreateHandleForNativeFunction(
     return it->second;
   }
 
-  WasmCodePointer handle = AllocateAndInitializeEntry(addr, -1);
+  uint32_t handle = AllocateAndInitializeEntry(addr);
   native_function_map_.insert({addr, handle});
 
   return handle;
 }
 
-bool WasmCodePointerTable::EntrypointEqualTo(WasmCodePointer index,
-                                             Address address) {
-  return at(index.value()).GetEntrypointWithoutSignatureCheck() == address;
+bool WasmCodePointerTable::EntrypointEqualTo(uint32_t index, Address address) {
+  return at(index).GetEntrypoint() == address;
 }
 
 void WasmCodePointerTable::FreeNativeFunctionHandles() {

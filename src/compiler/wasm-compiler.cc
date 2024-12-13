@@ -3112,14 +3112,12 @@ Node* WasmGraphBuilder::BuildIndirectCall(uint32_t table_index,
 
 Node* WasmGraphBuilder::BuildLoadCallTargetFromExportedFunctionData(
     Node* function_data) {
-  // TODO(sroettger): this code should do a signature check, but it's only used
-  // for CAPI.
   Node* internal = gasm_->LoadProtectedPointerFromObject(
       function_data, wasm::ObjectAccess::ToTagged(
                          WasmExportedFunctionData::kProtectedInternalOffset));
   Node* code_pointer = gasm_->LoadFromObject(
       MachineType::Uint32(), internal,
-      wasm::ObjectAccess::ToTagged(WasmInternalFunction::kRawCallTargetOffset));
+      wasm::ObjectAccess::ToTagged(WasmInternalFunction::kCallTargetOffset));
   return gasm_->LoadWasmCodePointer(code_pointer);
 }
 
@@ -3162,7 +3160,7 @@ Node* WasmGraphBuilder::BuildCallRef(const wasm::FunctionSig* sig,
           WasmInternalFunction::kProtectedImplicitArgOffset));
   Node* target = gasm_->LoadFromObject(
       MachineType::Uint32(), internal_function,
-      wasm::ObjectAccess::ToTagged(WasmInternalFunction::kRawCallTargetOffset));
+      wasm::ObjectAccess::ToTagged(WasmInternalFunction::kCallTargetOffset));
 
   args[0] = target;
 
@@ -7626,10 +7624,10 @@ class WasmWrapperGraphBuilder : public WasmGraphBuilder {
       Node* internal = gasm_->LoadImmutableProtectedPointerFromObject(
           function_data, wasm::ObjectAccess::ToTagged(
                              WasmFunctionData::kProtectedInternalOffset));
-      args[0] = gasm_->LoadFromObject(
-          MachineType::Uint32(), internal,
-          wasm::ObjectAccess::ToTagged(
-              WasmInternalFunction::kRawCallTargetOffset));
+      args[0] =
+          gasm_->LoadFromObject(MachineType::Uint32(), internal,
+                                wasm::ObjectAccess::ToTagged(
+                                    WasmInternalFunction::kCallTargetOffset));
       Node* implicit_arg = gasm_->LoadImmutableProtectedPointerFromObject(
           internal, wasm::ObjectAccess::ToTagged(
                         WasmInternalFunction::kProtectedImplicitArgOffset));

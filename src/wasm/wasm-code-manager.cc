@@ -18,7 +18,6 @@
 #include "src/base/small-vector.h"
 #include "src/base/string-format.h"
 #include "src/base/vector.h"
-#include "src/builtins/builtins-inl.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/macro-assembler-inl.h"
 #include "src/codegen/macro-assembler.h"
@@ -38,7 +37,6 @@
 #include "src/wasm/module-compiler.h"
 #include "src/wasm/names-provider.h"
 #include "src/wasm/pgo.h"
-#include "src/wasm/signature-hashing.h"
 #include "src/wasm/std-object-sizes.h"
 #include "src/wasm/wasm-builtin-list.h"
 #include "src/wasm/wasm-code-pointer-table-inl.h"
@@ -380,8 +378,7 @@ void WasmCode::Validate() const {
         break;
       }
       case RelocInfo::WASM_CODE_POINTER_TABLE_ENTRY: {
-        WasmCodePointer call_target =
-            it.rinfo()->wasm_code_pointer_table_entry();
+        uint32_t call_target = it.rinfo()->wasm_code_pointer_table_entry();
         uint32_t function_index = function_index_map.at(call_target);
         CHECK_EQ(call_target,
                  native_module_->GetCodePointerHandle(function_index));
@@ -626,7 +623,7 @@ std::tuple<int, bool, SourcePosition> WasmCode::GetInliningPosition(
 }
 
 size_t WasmCode::EstimateCurrentMemoryConsumption() const {
-  UPDATE_WHEN_CLASS_CHANGES(WasmCode, 104);
+  UPDATE_WHEN_CLASS_CHANGES(WasmCode, 96);
   size_t result = sizeof(WasmCode);
   // For meta_data_.
   result += protected_instructions_size_ + reloc_info_size_ +
@@ -1036,8 +1033,7 @@ void NativeModule::LogWasmCodes(Isolate* isolate, Tagged<Script> script) {
   }
 }
 
-WasmCode* NativeModule::AddCodeForTesting(DirectHandle<Code> code,
-                                          uint64_t signature_hash) {
+WasmCode* NativeModule::AddCodeForTesting(DirectHandle<Code> code) {
   const size_t relocation_size = code->relocation_size();
   base::OwnedVector<uint8_t> reloc_info =
       base::OwnedCopyOf(code->relocation_start(), relocation_size);
@@ -1102,9 +1098,9 @@ WasmCode* NativeModule::AddCodeForTesting(DirectHandle<Code> code,
         Address entry = GetJumpTableEntryForBuiltin(builtin, jump_tables_ref);
         it.rinfo()->set_wasm_stub_call_address(entry);
       } else if (RelocInfo::IsWasmCodePointerTableEntry(mode)) {
-        uint32_t function_index =
-            it.rinfo()->wasm_code_pointer_table_entry().value();
-        WasmCodePointer target = GetCodePointerHandle(function_index);
+        Address function_index = it.rinfo()->wasm_code_pointer_table_entry();
+        uint32_t target =
+            GetCodePointerHandle(base::checked_cast<uint32_t>(function_index));
         it.rinfo()->set_wasm_code_pointer_table_entry(target,
                                                       SKIP_ICACHE_FLUSH);
       } else {
@@ -1135,8 +1131,7 @@ WasmCode* NativeModule::AddCodeForTesting(DirectHandle<Code> code,
                    {},                       // deopt data
                    WasmCode::kWasmFunction,  // kind
                    ExecutionTier::kNone,     // tier
-                   kNotForDebugging,         // for_debugging
-                   signature_hash}};         // signature_hash
+                   kNotForDebugging}};       // for_debugging
   new_code->MaybePrint();
   new_code->Validate();
 
@@ -1177,16 +1172,11 @@ void NativeModule::InitializeJumpTableForLazyCompilation(
       "Initialize WasmCodePointerTable");
   DCHECK_LE(num_wasm_functions, code_pointer_handles_size_);
   for (uint32_t i = 0; i < num_wasm_functions; i++) {
-    uint64_t signature_hash =
-        module_->num_imported_functions + i < module_->functions.size()
-            ? SignatureHasher::Hash(
-                  module_->functions[module_->num_imported_functions + i].sig)
-            : -1;
     code_pointer_table->SetEntrypointWithWriteScope(
         code_pointer_handles_[i],
         code_space_data.jump_table->instruction_start() +
             JumpTableAssembler::JumpSlotIndexToOffset(i),
-        signature_hash, write_scope);
+        write_scope);
   }
 }
 
@@ -1210,10 +1200,7 @@ void NativeModule::UseLazyStubLocked(uint32_t func_index) {
   Address lazy_compile_target =
       lazy_compile_table_->instruction_start() +
       JumpTableAssembler::LazyCompileSlotIndexToOffset(slot_index);
-  uint64_t signature_hash =
-      SignatureHasher::Hash(module_->functions[func_index].sig);
-  PatchJumpTablesLocked(slot_index, lazy_compile_target, jump_table_target,
-                        signature_hash);
+  PatchJumpTablesLocked(slot_index, lazy_compile_target, jump_table_target);
 }
 
 std::unique_ptr<WasmCode> NativeModule::AddCode(
@@ -1263,7 +1250,7 @@ void NativeModule::InitializeCodePointerTableHandles(
     FreeCodePointerTableHandles();
   }
   code_pointer_handles_ =
-      std::make_unique<WasmCodePointer[]>(num_wasm_functions);
+      std::make_unique<WasmCodePointerTable::Handle[]>(num_wasm_functions);
   code_pointer_handles_size_ = num_wasm_functions;
 
   WasmCodePointerTable* code_pointer_table =
@@ -1330,9 +1317,9 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
         Address entry = GetJumpTableEntryForBuiltin(builtin, jump_tables);
         it.rinfo()->set_wasm_stub_call_address(entry);
       } else if (RelocInfo::IsWasmCodePointerTableEntry(mode)) {
-        uint32_t function_index =
-            it.rinfo()->wasm_code_pointer_table_entry().value();
-        WasmCodePointer target = GetCodePointerHandle(function_index);
+        Address function_index = it.rinfo()->wasm_code_pointer_table_entry();
+        uint32_t target =
+            GetCodePointerHandle(base::checked_cast<uint32_t>(function_index));
         it.rinfo()->set_wasm_code_pointer_table_entry(target,
                                                       SKIP_ICACHE_FLUSH);
       } else {
@@ -1347,9 +1334,6 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
   // Liftoff code will not be relocated or serialized, thus do not store any
   // relocation information.
   if (tier == ExecutionTier::kLiftoff) reloc_info = {};
-
-  uint64_t signature_hash =
-      SignatureHasher::Hash(module_->functions[index].sig);
 
   std::unique_ptr<WasmCode> code{new WasmCode{this,
                                               index,
@@ -1370,7 +1354,6 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
                                               kind,
                                               tier,
                                               for_debugging,
-                                              signature_hash,
                                               frame_has_feedback_slot}};
 
   code->MaybePrint();
@@ -1488,7 +1471,7 @@ WasmCode* NativeModule::PublishCodeLocked(
     }
 
     PatchJumpTablesLocked(slot_idx, code->instruction_start(),
-                          code->instruction_start(), code->signature_hash());
+                          code->instruction_start());
   } else {
     // The code tables does not hold a reference to the code, hence decrement
     // the initial ref count of 1. The code was added to the
@@ -1553,7 +1536,7 @@ void NativeModule::ReinstallDebugCode(WasmCode* code) {
   code->IncRef();
 
   PatchJumpTablesLocked(slot_idx, code->instruction_start(),
-                        code->instruction_start(), code->signature_hash());
+                        code->instruction_start());
 }
 
 std::pair<base::Vector<uint8_t>, NativeModule::JumpTablesRef>
@@ -1579,29 +1562,12 @@ std::unique_ptr<WasmCode> NativeModule::AddDeserializedCode(
     ExecutionTier tier) {
   UpdateCodeSize(instructions.size(), tier, kNotForDebugging);
 
-  uint64_t signature_hash =
-      SignatureHasher::Hash(module_->functions[index].sig);
-
-  return std::unique_ptr<WasmCode>{new WasmCode{this,
-                                                index,
-                                                instructions,
-                                                stack_slots,
-                                                ool_spills,
-                                                tagged_parameter_slots,
-                                                safepoint_table_offset,
-                                                handler_table_offset,
-                                                constant_pool_offset,
-                                                code_comments_offset,
-                                                unpadded_binary_size,
-                                                protected_instructions_data,
-                                                reloc_info,
-                                                source_position_table,
-                                                inlining_positions,
-                                                deopt_data,
-                                                kind,
-                                                tier,
-                                                kNotForDebugging,
-                                                signature_hash}};
+  return std::unique_ptr<WasmCode>{new WasmCode{
+      this, index, instructions, stack_slots, ool_spills,
+      tagged_parameter_slots, safepoint_table_offset, handler_table_offset,
+      constant_pool_offset, code_comments_offset, unpadded_binary_size,
+      protected_instructions_data, reloc_info, source_position_table,
+      inlining_positions, deopt_data, kind, tier, kNotForDebugging}};
 }
 
 std::pair<std::vector<WasmCode*>, std::vector<WellKnownImport>>
@@ -1714,8 +1680,7 @@ WasmCode* NativeModule::CreateEmptyJumpTableInRegionLocked(
                    {},                    // deopt data
                    WasmCode::kJumpTable,  // kind
                    ExecutionTier::kNone,  // tier
-                   kNotForDebugging,      // for_debugging
-                   0}};                   // signature_hash
+                   kNotForDebugging}};    // for_debugging
   return PublishCodeLocked(std::move(code));
 }
 
@@ -1729,13 +1694,11 @@ void NativeModule::UpdateCodeSize(size_t size, ExecutionTier tier,
 }
 
 void NativeModule::PatchJumpTablesLocked(uint32_t slot_index, Address target,
-                                         Address code_pointer_table_target,
-                                         uint64_t signature_hash) {
+                                         Address code_pointer_table_target) {
   allocation_mutex_.AssertHeld();
 
-  GetProcessWideWasmCodePointerTable()->SetEntrypointAndSignature(
-      code_pointer_handles_[slot_index], code_pointer_table_target,
-      signature_hash);
+  GetProcessWideWasmCodePointerTable()->SetEntrypoint(
+      code_pointer_handles_[slot_index], code_pointer_table_target);
 
   for (auto& code_space_data : code_space_data_) {
     // TODO(sroettger): need to unlock both jump tables together
@@ -2048,7 +2011,7 @@ uint32_t NativeModule::GetFunctionIndexFromJumpTableSlot(
 
 NativeModule::CallIndirectTargetMap
 NativeModule::CreateIndirectCallTargetToFunctionIndexMap() const {
-  CallIndirectTargetMap lookup_map;
+  absl::flat_hash_map<uint32_t, uint32_t> lookup_map;
   for (uint32_t func_index = num_imported_functions();
        func_index < num_functions(); func_index++) {
     lookup_map.emplace(GetCodePointerHandle(func_index), func_index);
@@ -2077,12 +2040,13 @@ Builtin NativeModule::GetBuiltinInJumptableSlot(Address target) const {
   return Builtin::kNoBuiltinId;
 }
 
-WasmCodePointer NativeModule::GetCodePointerHandle(int index) const {
+WasmCodePointerTable::Handle NativeModule::GetCodePointerHandle(
+    int index) const {
   DCHECK_IMPLIES(index != kAnonymousFuncIndex, index >= 0);
   if (index == kAnonymousFuncIndex ||
       static_cast<uint32_t>(index) < module_->num_imported_functions) {
     // TODO(sroettger): do ImportWrappers need a code pointer handle?
-    return kInvalidWasmCodePointer;
+    return WasmCodePointerTable::kInvalidHandle;
   }
   return code_pointer_handles_[declared_function_index(module_.get(), index)];
 }
@@ -3008,6 +2972,10 @@ WasmCodeLookupCache::CacheEntry* WasmCodeLookupCache::GetCacheEntry(
     entry->safepoint_entry.Reset();
   }
   return entry;
+}
+
+Address WasmCodePointerAddress(uint32_t pointer) {
+  return wasm::GetProcessWideWasmCodePointerTable()->GetEntrypoint(pointer);
 }
 
 }  // namespace wasm
