@@ -20,6 +20,9 @@ namespace ETWJITInterface {
 extern V8_EXPORT_PRIVATE std::atomic<bool>
     has_active_etw_tracing_session_or_custom_filter;
 
+// Should not overlap values in enum JitCodeEventOptions.
+constexpr uint32_t kEtwRundown = 0xf0000000;
+
 void Register();
 void Unregister();
 void AddIsolate(Isolate* isolate);
