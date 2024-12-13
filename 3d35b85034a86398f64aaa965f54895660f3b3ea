@@ -26,6 +26,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6758ccd4_e00deff9",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 3781270
+      },
+      "writtenOn": "2024-12-13T10:27:56Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ll keep it in mind for future CLs.",
+      "parentUuid": "b365f3f4_e89f9bcc",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "3d35b85034a86398f64aaa965f54895660f3b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "04eb5102_b0f2a4db",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -147,6 +171,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b9cc24c2_45a256c3",
+        "filename": "src/zone/accounting-allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 3781270
+      },
+      "writtenOn": "2024-12-13T10:27:56Z",
+      "side": 1,
+      "message": "The issue was that in `wasm-api-test.h` we used `own\u003cAccountingAllocator\u003e` and `own\u003cZone\u003e` which, differing from before, now means \n\n`template\u003cclass T\u003e using own \u003d std::unique_ptr\u003cT, destroyer\u003e;`\n\nwhile previously it was \n\n`template\u003cclass T\u003e using own \u003d std::unique_ptr\u003cT\u003e;`\n\nI fixed this changing the `own\u003cT\u003e` for the types mentioned above to `std::unique_ptr\u003cT\u003e` and removing the now-unnecessary `destroy` methods.",
+      "parentUuid": "157356c7_59e40ed1",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "3d35b85034a86398f64aaa965f54895660f3b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "61adb3a5_6fe52d74",
         "filename": "test/wasm-api-tests/wasm-api-test.h",
         "patchSetId": 1
@@ -204,6 +252,30 @@
       "writtenOn": "2024-12-12T12:47:47Z",
       "side": 1,
       "message": "I don\u0027t see this upstream. What happened there? Isn\u0027t this file supposed to be an unmodified copy of upstream?",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "3d35b85034a86398f64aaa965f54895660f3b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d916b970_93b6d99d",
+        "filename": "third_party/wasm-api/wasm.hh",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 3781270
+      },
+      "writtenOn": "2024-12-13T10:27:56Z",
+      "side": 1,
+      "message": "Another leftover from debugging, sorry.",
+      "parentUuid": "14537dc8_8666f693",
       "range": {
         "startLine": 12,
         "startChar": 0,
