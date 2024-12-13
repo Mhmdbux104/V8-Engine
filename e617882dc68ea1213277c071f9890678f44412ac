@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39231160_afdeaf78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-12-13T14:31:17Z",
+      "side": 1,
+      "message": "I was very curious by this CL so I thought I\u0027d check :-)",
+      "revId": "e617882dc68ea1213277c071f9890678f44412ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a7173a0e_696c4869",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4074,
+      "author": {
+        "id": 1183769
+      },
+      "writtenOn": "2024-12-13T14:31:17Z",
+      "side": 1,
+      "message": "Did you mean to have a `\u003c\u003c 3` here? I don\u0027t think that will give you instruction you want, assuming you\u0027re looking for \"prfm plil1keep, [entrypoint]\". The \"plil1keep\" prefetch op is encoded in the \"Rt\" field which is the lowest 5 bits. So 0b01000 is correct for PLI + L1 + KEEP but it should start at bit 0. You can refer to this table: https://developer.arm.com/documentation/ddi0602/2024-09/Base-Instructions/PRFM--register---Prefetch-memory--register--?lang\u003den#Rt_prfop\n\nHaving said that, I\u0027d be very curious if re-ordering the operation would help here. Could we do this:\n  - Compute address of the entry (scratch)\n  - Load parameter count\n  - Do the sandbox check\n  - Load the entrypoint and call it.\n\nThis way we would call the entrypoint immediately after loading it? I\u0027d be curious how that compares with the prefetch",
+      "revId": "e617882dc68ea1213277c071f9890678f44412ac",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
