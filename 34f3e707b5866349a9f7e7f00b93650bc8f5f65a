@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c00e5d7_71d2a5ba",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2024-12-13T14:05:32Z",
+      "side": 1,
+      "message": "Hi Sam, I\u0027m sorry, this slipped through completely and I just noticed this change right now in the gerrit dashboard and I\u0027ll be out for a few weeks. 😞\n@dmercadier@chromium.org: Can you take a look next week and add a second reviewer if needed?",
+      "revId": "34f3e707b5866349a9f7e7f00b93650bc8f5f65a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
