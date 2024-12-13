@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "60f71184_b189ca8b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-13T12:36:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6758ccd4_e00deff9",
+      "range": {
+        "startLine": 9,
+        "startChar": 0,
+        "endLine": 9,
+        "endChar": 13
+      },
+      "revId": "3d35b85034a86398f64aaa965f54895660f3b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04eb5102_b0f2a4db",
@@ -241,6 +265,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3253c57_9dbd4dc4",
+        "filename": "src/zone/accounting-allocator.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-13T12:36:12Z",
+      "side": 1,
+      "message": "Ack, I see.",
+      "parentUuid": "b9cc24c2_45a256c3",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 17
+      },
+      "revId": "3d35b85034a86398f64aaa965f54895660f3b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61adb3a5_6fe52d74",
@@ -372,6 +420,30 @@
       "side": 1,
       "message": "Another leftover from debugging, sorry.",
       "parentUuid": "14537dc8_8666f693",
+      "range": {
+        "startLine": 12,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 18
+      },
+      "revId": "3d35b85034a86398f64aaa965f54895660f3b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef1eba39_96d834c5",
+        "filename": "third_party/wasm-api/wasm.hh",
+        "patchSetId": 1
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-13T12:36:12Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d916b970_93b6d99d",
       "range": {
         "startLine": 12,
         "startChar": 0,
