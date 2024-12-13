@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "79acee97_a694f4d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-13T11:55:20Z",
+      "side": 1,
+      "message": "replacing Adam with Leszek as he\u0027s already have a context of this work",
+      "revId": "35516a8f74d5732953bf257a8a487b14e33f0f8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
