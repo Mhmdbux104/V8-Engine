@@ -4594,6 +4594,10 @@ class TurboshaftAssemblerOpInterface
     return ReduceIfReachableLoadStackArgument(base, index);
   }
 
+  V<Float64> ChangeFloat16RawBitsToFloat64(V<Word32> input) {
+    return ReduceIfReachableChangeFloat16RawBitsToFloat64(input);
+  }
+
   void StoreTypedElement(OpIndex buffer, V<Object> base, V<WordPtr> external,
                          V<WordPtr> index, OpIndex value,
                          ExternalArrayType array_type) {
