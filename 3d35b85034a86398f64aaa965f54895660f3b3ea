@@ -123,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f88818ed_d5733c69",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3863,
+      "author": {
+        "id": 3781270
+      },
+      "writtenOn": "2024-12-13T10:39:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "728d3a64_0578f22b",
+      "range": {
+        "startLine": 3863,
+        "startChar": 2,
+        "endLine": 3863,
+        "endChar": 57
+      },
+      "revId": "3d35b85034a86398f64aaa965f54895660f3b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8422ca6b_eb6b449e",
@@ -136,6 +160,30 @@
       "writtenOn": "2024-12-12T12:47:47Z",
       "side": 1,
       "message": "Debugging leftover?",
+      "range": {
+        "startLine": 3413,
+        "startChar": 2,
+        "endLine": 3413,
+        "endChar": 64
+      },
+      "revId": "3d35b85034a86398f64aaa965f54895660f3b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "45e711fc_71c7689b",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3413,
+      "author": {
+        "id": 3781270
+      },
+      "writtenOn": "2024-12-13T10:39:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8422ca6b_eb6b449e",
       "range": {
         "startLine": 3413,
         "startChar": 2,
@@ -216,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cada64e6_1ef158f4",
+        "filename": "test/wasm-api-tests/wasm-api-test.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 49,
+      "author": {
+        "id": 3781270
+      },
+      "writtenOn": "2024-12-13T10:39:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61adb3a5_6fe52d74",
+      "range": {
+        "startLine": 46,
+        "startChar": 8,
+        "endLine": 49,
+        "endChar": 52
+      },
+      "revId": "3d35b85034a86398f64aaa965f54895660f3b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8e99d505_e7cf6a8d",
@@ -229,6 +301,30 @@
       "writtenOn": "2024-12-12T12:47:47Z",
       "side": 1,
       "message": "Here and below: I would prefer to keep upstream\u0027s formatting, to make it obvious (and easily verifiable) that this file is an unmodified copy of upstream. You might get a presubmit warning on `git cl upload`; feel free to just ignore that for these `third_party/*` files.",
+      "range": {
+        "startLine": 67,
+        "startChar": 31,
+        "endLine": 67,
+        "endChar": 51
+      },
+      "revId": "3d35b85034a86398f64aaa965f54895660f3b3ea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c57c53f7_5b91a6db",
+        "filename": "third_party/wasm-api/wasm.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 3781270
+      },
+      "writtenOn": "2024-12-13T10:39:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e99d505_e7cf6a8d",
       "range": {
         "startLine": 67,
         "startChar": 31,
