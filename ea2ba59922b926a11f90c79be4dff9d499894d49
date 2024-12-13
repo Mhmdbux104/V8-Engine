@@ -16,6 +16,64 @@
       "message": "Michael, can you please take a look at include/* and src/heap/*\nClemens, can you please take a look at src/api/*, src/base/*, src/codegen/*, and src/d8/*?",
       "revId": "ea2ba59922b926a11f90c79be4dff9d499894d49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "376d64d6_0280cdf0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-13T14:09:46Z",
+      "side": 1,
+      "message": "LGTM for the mentioned directories, with two comments.",
+      "parentUuid": "83a9f0e4_7c8749a5",
+      "revId": "ea2ba59922b926a11f90c79be4dff9d499894d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b8cd2917_beeadd88",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-13T14:09:46Z",
+      "side": 1,
+      "message": "Moving this is only needed because you call `OS::AllocatePageSize()` directly, right?\nOther call sites use `GetPlatformPageAllocator()-\u003eAllocatePageSize()` or `GetArrayBufferPageAllocator()-\u003eAllocatePageSize()`. I think the latter also makes sense for your use case; can we change to that?",
+      "revId": "ea2ba59922b926a11f90c79be4dff9d499894d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3eb5fbeb_67aa6ab2",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1696,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-13T14:09:46Z",
+      "side": 1,
+      "message": "Can we use the `WasmJSApiScope` instead of this manual creation? It also contains helpers to check that a pending exception is set, see usages above (you can use this in lines 1707 and 1726).",
+      "range": {
+        "startLine": 1692,
+        "startChar": 0,
+        "endLine": 1696,
+        "endChar": 71
+      },
+      "revId": "ea2ba59922b926a11f90c79be4dff9d499894d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
