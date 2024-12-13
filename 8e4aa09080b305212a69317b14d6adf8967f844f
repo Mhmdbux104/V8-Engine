@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaa13e8b_74ce00f3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-13T15:11:32Z",
+      "side": 1,
+      "message": "Thibaud, could you please take a look?\nCC Nico just FYI since you are the `SpecialRPONumberer` expert.",
+      "revId": "8e4aa09080b305212a69317b14d6adf8967f844f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
