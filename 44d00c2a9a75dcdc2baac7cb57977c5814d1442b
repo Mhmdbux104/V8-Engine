@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e971d27_3f707e64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-13T15:02:55Z",
+      "side": 1,
+      "message": "lgtm, only looked at the API parts",
+      "revId": "44d00c2a9a75dcdc2baac7cb57977c5814d1442b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93230da6_1e07c472",
+        "filename": "include/v8-wasm.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-13T15:02:55Z",
+      "side": 1,
+      "message": "Let\u0027s add that this is an experimental feature that may change and be removed without further communication.",
+      "range": {
+        "startLine": 203,
+        "startChar": 49,
+        "endLine": 203,
+        "endChar": 59
+      },
+      "revId": "44d00c2a9a75dcdc2baac7cb57977c5814d1442b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6832b1f4_849250f0",
