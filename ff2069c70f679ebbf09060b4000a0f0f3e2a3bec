@@ -16,6 +16,92 @@
       "message": "ptal",
       "revId": "ff2069c70f679ebbf09060b4000a0f0f3e2a3bec",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d55b18e0_088e0695",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-13T11:27:01Z",
+      "side": 1,
+      "message": "nice cleanup, overall lgtm with comments.",
+      "revId": "ff2069c70f679ebbf09060b4000a0f0f3e2a3bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8ff5ed53_b6f3e4d5",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1863,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-13T11:27:01Z",
+      "side": 1,
+      "message": "is there a better name for this, that doesn\u0027t confuse the currently known node type with the allowed node type(s)?",
+      "range": {
+        "startLine": 1863,
+        "startChar": 31,
+        "endLine": 1863,
+        "endChar": 40
+      },
+      "revId": "ff2069c70f679ebbf09060b4000a0f0f3e2a3bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5313bb46_08fd3e37",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-13T11:27:01Z",
+      "side": 1,
+      "message": "I think you could remove this if you intersected the desired node_type with the known node type.",
+      "range": {
+        "startLine": 1903,
+        "startChar": 0,
+        "endLine": 1905,
+        "endChar": 11
+      },
+      "revId": "ff2069c70f679ebbf09060b4000a0f0f3e2a3bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "526e4afd_df97b287",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1924,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-13T11:27:01Z",
+      "side": 1,
+      "message": "specifically, since `HoleyFloat64` can only express \"Undefined\" as a non Float64 value.",
+      "range": {
+        "startLine": 1923,
+        "startChar": 60,
+        "endLine": 1924,
+        "endChar": 40
+      },
+      "revId": "ff2069c70f679ebbf09060b4000a0f0f3e2a3bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
