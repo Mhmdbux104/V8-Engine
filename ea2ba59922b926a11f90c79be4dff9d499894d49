@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6812535_60f3c40a",
+        "filename": "src/base/platform/platform.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-12-13T14:42:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b8cd2917_beeadd88",
+      "revId": "ea2ba59922b926a11f90c79be4dff9d499894d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3eb5fbeb_67aa6ab2",
@@ -66,6 +84,30 @@
       "writtenOn": "2024-12-13T14:09:46Z",
       "side": 1,
       "message": "Can we use the `WasmJSApiScope` instead of this manual creation? It also contains helpers to check that a pending exception is set, see usages above (you can use this in lines 1707 and 1726).",
+      "range": {
+        "startLine": 1692,
+        "startChar": 0,
+        "endLine": 1696,
+        "endChar": 71
+      },
+      "revId": "ea2ba59922b926a11f90c79be4dff9d499894d49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb6d65e3_9ee50c1e",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 1696,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-12-13T14:42:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3eb5fbeb_67aa6ab2",
       "range": {
         "startLine": 1692,
         "startChar": 0,
