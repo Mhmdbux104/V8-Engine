@@ -7778,7 +7778,7 @@ InstructionSelector::SupportedMachineOperatorFlags() {
   if (CpuFeatures::IsSupported(F16C)) {
     flags |= MachineOperatorBuilder::kFloat16;
     if (CpuFeatures::IsSupported(AVX)) {
-      flags |= MachineOperatorBuilder::kTruncateFloat64ToFloat16RawBits;
+      flags |= MachineOperatorBuilder::kFloat16RawBitsConversion;
     }
   }
   return flags;
