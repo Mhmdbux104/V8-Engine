@@ -4863,7 +4863,7 @@ size_t Heap::DefaultMinSemiSpaceSize() {
   static constexpr size_t kMinSemiSpaceSize =
       kHugePageSize * kPointerMultiplier;
 #else
-  static constexpr size_t kMinSemiSpaceSize = 512 * KB * kPointerMultiplier;
+  static constexpr size_t kMinSemiSpaceSize = 8 * MB;
 #endif
   static_assert(kMinSemiSpaceSize % (1 << kPageSizeBits) == 0);
 
