@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "944c47ad47da17f332fd7d75f6e591868fbab70c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef33dfde_3347929e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-13T10:45:01Z",
+      "side": 1,
+      "message": "LGTM % comment, thanks for fixing this :)",
+      "revId": "944c47ad47da17f332fd7d75f6e591868fbab70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40422158_f36b30a5",
+        "filename": "src/compiler/turboshaft/string-escape-analysis-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-13T10:45:01Z",
+      "side": 1,
+      "message": "`next_id_` should always be `object_ids_.size()` now, right? Let\u0027s just remove it then.",
+      "range": {
+        "startLine": 259,
+        "startChar": 0,
+        "endLine": 259,
+        "endChar": 26
+      },
+      "revId": "944c47ad47da17f332fd7d75f6e591868fbab70c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
