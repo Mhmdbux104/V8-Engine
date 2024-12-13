@@ -55,6 +55,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81fbc10e_ba98a411",
+        "filename": "src/deoptimizer/deoptimizer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 850,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-13T10:10:29Z",
+      "side": 1,
+      "message": "Can you add a comment why this is not used for baseline code anymore?",
+      "range": {
+        "startLine": 850,
+        "startChar": 42,
+        "endLine": 850,
+        "endChar": 48
+      },
+      "revId": "d45a7bd58e1db5510db1adf0bcc49a663d67af4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "7854d62a_367d43b2",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 11
