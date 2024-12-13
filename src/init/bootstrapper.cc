@@ -5850,12 +5850,12 @@ void Genesis::InitializeGlobal_sharedarraybuffer() {
 void Genesis::InitializeGlobal_js_explicit_resource_management() {
   if (!v8_flags.js_explicit_resource_management) return;
 
-  Factory* factory = isolate()->factory();
+  Factory* factory = isolate_->factory();
   DirectHandle<JSGlobalObject> global(native_context()->global_object(),
                                       isolate());
 
   // -- S u p p r e s s e d E r r o r
-  InstallError(isolate(), global, factory->SuppressedError_string(),
+  InstallError(isolate_, global, factory->SuppressedError_string(),
                Context::SUPPRESSED_ERROR_FUNCTION_INDEX,
                Builtin::kSuppressedErrorConstructor, 3);
 
