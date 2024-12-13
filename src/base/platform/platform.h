@@ -358,6 +358,8 @@ class V8_BASE_EXPORT OS {
   // Make part of the process's data memory read-only.
   static void SetDataReadOnly(void* address, size_t size);
 
+  static size_t AllocatePageSize();
+
  private:
   // These classes use the private memory management API below.
   friend class AddressSpaceReservation;
@@ -367,8 +369,6 @@ class V8_BASE_EXPORT OS {
   friend class v8::base::VirtualAddressSpace;
   friend class v8::base::VirtualAddressSubspace;
   FRIEND_TEST(OS, RemapPages);
-
-  static size_t AllocatePageSize();
 
   static size_t CommitPageSize();
 
