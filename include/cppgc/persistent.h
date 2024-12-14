@@ -144,12 +144,18 @@ class BasicPersistent final : public PersistentBase,
   BasicPersistent& operator=(BasicPersistent&& other) noexcept {
     if (this == &other) return *this;
     Clear();
+    if (other.report_clear_) {
+      fprintf(stderr, "Move persistent to new object\n");
+      fflush(stderr);
+    }
     PersistentBase::operator=(std::move(other));
     LocationPolicy::operator=(std::move(other));
     if (!IsValid()) return *this;
     GetNode()->UpdateOwner(this);
     other.SetValue(nullptr);
     other.SetNode(nullptr);
+    this->report_clear_ = other.report_clear_;
+    other.report_clear_ = false;
     this->CheckPointer(Get());
     return *this;
   }
@@ -188,6 +194,11 @@ class BasicPersistent final : public PersistentBase,
   T* operator->() const { return Get(); }
   T& operator*() const { return *Get(); }
 
+  BasicPersistent& MarkClear() {
+    report_clear_ = true;
+    return *this;
+  }
+
   // CFI cast exemption to allow passing SentinelPointer through T* and support
   // heterogeneous assignments between different Member and Persistent handles
   // based on their actual types.
@@ -201,6 +212,25 @@ class BasicPersistent final : public PersistentBase,
   void Clear() {
     // Simplified version of `Assign()` to allow calling without a complete type
     // `T`.
+    if (report_clear_) {
+      fprintf(stderr, "Clear persistent %p\n", Get());
+      fprintf(stderr, "Clear persistent %p\n", Get());
+      fprintf(stderr, "Clear persistent %p\n", Get());
+      fprintf(stderr, "Clear persistent %p\n", Get());
+      fprintf(stderr, "Clear persistent %p\n", Get());
+      fprintf(stderr, "Clear persistent %p\n", Get());
+      fprintf(stderr, "Clear persistent %p\n", Get());
+      fprintf(stderr, "Clear persistent %p\n", Get());
+      fprintf(stderr, "Clear persistent %p\n", Get());
+      fprintf(stderr, "Clear persistent %p\n", Get());
+      fprintf(stderr, "Clear persistent %p\n", Get());
+      fprintf(stderr, "Clear persistent %p\n", Get());
+      fprintf(stderr, "Clear persistent %p\n", Get());
+      fprintf(stderr, "Clear persistent %p\n", Get());
+      fprintf(stderr, "Clear persistent %p\n", Get());
+      fflush(stderr);
+      CPPGC_DCHECK(false);
+    }
     if (IsValid()) {
       WeaknessPolicy::GetPersistentRegion(GetValue()).FreeNode(GetNode());
       SetNode(nullptr);
@@ -266,6 +296,8 @@ class BasicPersistent final : public PersistentBase,
   T* GetFromGC() const {
     return static_cast<T*>(const_cast<void*>(GetValue()));
   }
+
+  bool report_clear_ = false;
 
   friend class internal::RootVisitor;
 };
