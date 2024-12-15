@@ -16,6 +16,23 @@
       "message": "Thanks, removed the non-fix and left only the validation here.",
       "revId": "f1287686108c039665c12df78b3a29037ac4b072",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95d5f2d0_a0f34c19",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-15T12:38:16Z",
+      "side": 1,
+      "message": "Perfect, thanks! :)",
+      "revId": "f1287686108c039665c12df78b3a29037ac4b072",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
