@@ -2469,4 +2469,11 @@
 # end import test262@dad2774b2eab2119cc8390ae65db4a5016de2dfe
 ####
 
+####
+# Roll-watcher patch
+[ALWAYS, {
+}],
+# End roll-watcher patch
+####
+
 ]
