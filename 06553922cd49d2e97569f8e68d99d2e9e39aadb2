@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d949140a_2c66cb8d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-16T16:55:00Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "06553922cd49d2e97569f8e68d99d2e9e39aadb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dd6e2c42_c30a909e",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-16T16:55:00Z",
+      "side": 1,
+      "message": "WDYT about combining these two calls into one: `Sandbox::InitializeDefaultOncePerProcess(GetPlatformVirtualAddressSpace());`? Adding explicit parameter will make it clear that it\u0027s going to be used for initialization.",
+      "revId": "06553922cd49d2e97569f8e68d99d2e9e39aadb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "94eeeb10_f401c6eb",
+        "filename": "src/sandbox/sandbox.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-16T16:55:00Z",
+      "side": 1,
+      "message": "Just to be consistent:\n```\n  // These non-inlined accessors to current_ field are used in component builds\n  // where cross-component access to thread local variables is not allowed.\n```",
+      "revId": "06553922cd49d2e97569f8e68d99d2e9e39aadb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
