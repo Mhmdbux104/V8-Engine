@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17bf25b4_d2e2a498",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-16T09:31:35Z",
+      "side": 1,
+      "message": "lgtm, seems like a good Idea. Not triggering auto-submit in case you want to look at the pinpoints first.",
+      "revId": "2c0582c85e7fbfa4deac48e36b2df3f0883c2a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
