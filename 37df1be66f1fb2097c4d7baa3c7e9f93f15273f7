@@ -80,6 +80,24 @@
       "message": "Are you sure that this method will (re)run when tracing is enabled?",
       "revId": "37df1be66f1fb2097c4d7baa3c7e9f93f15273f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b98299_d7a92da6",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2024-12-16T07:07:42Z",
+      "side": 1,
+      "message": "I think it\u0027s more of a side-effect that DevTools explicitly disables the debugger before starting the profiler.",
+      "parentUuid": "03d10d11_98376693",
+      "revId": "37df1be66f1fb2097c4d7baa3c7e9f93f15273f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
