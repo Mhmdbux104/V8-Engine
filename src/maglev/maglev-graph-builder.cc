@@ -2722,15 +2722,17 @@ bool MaglevGraphBuilder::TryReduceCompareEqualAgainstConstant() {
       } else {
         compiler::OptionalHeapObjectRef both_constant = TryGetConstant(other);
         if (both_constant) {
-          DCHECK(both_constant.equals(broker_->true_value()) ||
-                 both_constant.equals(broker_->false_value()));
-          SetAccumulator(GetBooleanConstant(
-              *compare_bool == both_constant.equals(broker_->true_value())));
+          if (both_constant.equals(broker_->true_value()) ||
+              both_constant.equals(broker_->false_value())) {
+            SetAccumulator(GetBooleanConstant(
+                *compare_bool == both_constant.equals(broker_->true_value())));
+            return true;
+          }
         } else {
           SetAccumulator(AddNewNode<LogicalNot>({other}));
+          return true;
         }
       }
-      return true;
     }
   }
 
@@ -4316,6 +4318,7 @@ void MaglevGraphBuilder::SetKnownValue(ValueNode* node, compiler::ObjectRef ref,
   NodeInfo* known_info = GetOrCreateInfoFor(node);
   // ref type should be compatible with type.
   DCHECK(NodeTypeIs(StaticTypeForConstant(broker(), ref), new_node_type));
+  DCHECK(NodeTypeIs(StaticTypeForConstant(broker(), ref), known_info->type()));
   known_info->CombineType(new_node_type);
   known_info->alternative().set_checked_value(GetConstant(ref));
 }
@@ -9861,6 +9864,9 @@ ReduceResult MaglevGraphBuilder::BuildCheckValue(ValueNode* node,
   DCHECK(!ref.IsSmi());
   DCHECK(!ref.IsHeapNumber());
 
+  if (!NodeTypeIs(StaticTypeForConstant(broker(), ref), GetType(node))) {
+    return EmitUnconditionalDeopt(DeoptimizeReason::kValueMismatch);
+  }
   if (compiler::OptionalHeapObjectRef maybe_constant = TryGetConstant(node)) {
     if (maybe_constant.value().equals(ref)) {
       return ReduceResult::Done();
