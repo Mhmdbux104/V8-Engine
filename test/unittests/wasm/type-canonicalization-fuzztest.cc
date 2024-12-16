@@ -99,9 +99,15 @@ struct FunctionType {
 using Type = std::variant<StructType, ArrayType, FunctionType>;
 
 std::ostream& operator<<(std::ostream& os, const Type& type) {
-  // Call operator<< on the contained type.
-  std::visit([&os](auto& t) { os << t; }, type);
-  return os;
+  if (auto* struct_type = std::get_if<StructType>(&type)) {
+    return os << *struct_type;
+  } else if (auto* array_type = std::get_if<ArrayType>(&type)) {
+    return os << *array_type;
+  } else if (auto* function_type = std::get_if<FunctionType>(&type)) {
+    return os << *function_type;
+  } else {
+    UNREACHABLE();
+  }
 }
 
 // A module with a number of types.
@@ -111,8 +117,15 @@ struct Module {
 
   void BuildTypes(Zone* zone, WasmModuleBuilder* builder) const {
     for (const Type& type : types) {
-      std::visit([zone, builder](const auto& t) { t.BuildType(zone, builder); },
-                 type);
+      if (auto* struct_type = std::get_if<StructType>(&type)) {
+        struct_type->BuildType(zone, builder);
+      } else if (auto* array_type = std::get_if<ArrayType>(&type)) {
+        array_type->BuildType(zone, builder);
+      } else if (auto* function_type = std::get_if<FunctionType>(&type)) {
+        function_type->BuildType(zone, builder);
+      } else {
+        UNREACHABLE();
+      }
     }
   }
 };
