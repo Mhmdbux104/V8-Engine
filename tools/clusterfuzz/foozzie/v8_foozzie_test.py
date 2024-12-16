@@ -202,18 +202,18 @@ otherfile.js: TypeError: undefined is not a constructor
     check('12', '345', True, True, '12', '34')
     check('123', '45', True, True, '12', '45')
 
-  @unittest.mock.patch(
-      'v8_suppressions.IGNORE_LINES',
-      [re.compile('^ign1.*\n'.encode('utf-8'), re.M),
-       re.compile('^ign2.*\n'.encode('utf-8'), re.M)])
+  @unittest.mock.patch('v8_suppressions.IGNORE_LINES', [
+      re.compile('^ign1.*\n'.encode('utf-8'), re.M),
+      re.compile('^ign2.*\n'.encode('utf-8'), re.M)
+  ])
   def testIgnoredLines(self):
+
     def check(stdout1, stdout2, is_crash1, is_crash2, diff):
       output1 = output(stdout1, is_crash1)
       output2 = output(stdout2, is_crash2)
       suppress = v8_suppressions.get_suppression()
-      self.assertEqual(
-          (diff, v8_suppressions.SMOKE_TEST_SOURCE),
-          suppress.diff(output1, output2))
+      self.assertEqual((diff, v8_suppressions.SMOKE_TEST_SOURCE),
+                       suppress.diff(output1, output2))
 
     # One run has lines to ignore, the other crashes.
     check('ign1X\n111\nign2X\n222\n333', '111\n22', False, True, None)

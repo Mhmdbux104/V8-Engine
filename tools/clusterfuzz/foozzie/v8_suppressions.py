@@ -47,9 +47,9 @@ AVOID_CROSS_ARCH_COMPARISON_RE = (
 # Use uncompiled regular expressions - they'll be compiled later.
 # All expressions must end with a $ without linebreak.
 IGNORE_LINES = [
-  r'^Warning: .+ is deprecated.*$',
-  r'^Try --help for options$',
-  AVOID_CROSS_ARCH_COMPARISON_RE,
+    r'^Warning: .+ is deprecated.*$',
+    r'^Try --help for options$',
+    AVOID_CROSS_ARCH_COMPARISON_RE,
 ]
 
 # List of pairs (<flag string>, <regexp string>). If the regexp matches the
