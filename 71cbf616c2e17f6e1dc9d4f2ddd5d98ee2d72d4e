@@ -16,6 +16,40 @@
       "message": "PTAL!",
       "revId": "71cbf616c2e17f6e1dc9d4f2ddd5d98ee2d72d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ef41e18d_04b8b2af",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-16T10:47:42Z",
+      "side": 1,
+      "message": "lgtm with a nit",
+      "revId": "71cbf616c2e17f6e1dc9d4f2ddd5d98ee2d72d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "303da07d_d5126148",
+        "filename": "test/mjsunit/regress-383781940.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-16T10:47:42Z",
+      "side": 1,
+      "message": "Please put this file to `test/mjsunit/regress/` directory.",
+      "revId": "71cbf616c2e17f6e1dc9d4f2ddd5d98ee2d72d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
