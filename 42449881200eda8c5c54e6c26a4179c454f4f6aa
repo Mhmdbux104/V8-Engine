@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab1a21e_a317e43a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-16T09:11:37Z",
+      "side": 1,
+      "message": "lgtm modulo red builder (maybe you need to update BUILD.bazel too)",
+      "revId": "42449881200eda8c5c54e6c26a4179c454f4f6aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
