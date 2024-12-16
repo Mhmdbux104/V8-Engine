@@ -207,6 +207,7 @@ otherfile.js: TypeError: undefined is not a constructor
       [re.compile('^ign1.*\n'.encode('utf-8'), re.M),
        re.compile('^ign2.*\n'.encode('utf-8'), re.M)])
   def testIgnoredLines(self):
+
     def check(stdout1, stdout2, is_crash1, is_crash2, diff):
       output1 = output(stdout1, is_crash1)
       output2 = output(stdout2, is_crash2)
