@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "048d8ee9_802d151c",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-16T13:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d192f0b7_57695e12",
+      "revId": "486ac46c8bb20a9dce04bd2d86961b935492acff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "24452b7e_2f9be161",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-12-16T13:26:13Z",
       "side": 1,
       "message": "Can we also add a `CHECK(IsInterpreterData(maybe_bytecodes))` here just to be extra safe? I guess this branch isn\u0027t really performance sensitive?",
+      "revId": "486ac46c8bb20a9dce04bd2d86961b935492acff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4070b51f_102bfce8",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-16T13:32:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "24452b7e_2f9be161",
       "revId": "486ac46c8bb20a9dce04bd2d86961b935492acff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
