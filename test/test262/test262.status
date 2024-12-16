@@ -2469,4 +2469,13 @@
 # end import test262@dad2774b2eab2119cc8390ae65db4a5016de2dfe
 ####
 
+####
+# import test262@dc0082c5ea347e5ecb585c1d7ebf4555aa429528
+[ALWAYS, {
+  'built-ins/AbstractModuleSource/prototype': [SKIP],
+  'built-ins/Object/freeze/typedarray-backed-by-resizable-buffer': [SKIP],
+}],
+# End import test262@dc0082c5ea347e5ecb585c1d7ebf4555aa429528
+####
+
 ]
