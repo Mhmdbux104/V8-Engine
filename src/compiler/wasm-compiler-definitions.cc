@@ -72,7 +72,8 @@ CallDescriptor* GetWasmCallDescriptor(Zone* zone, const Signature<T>* fsig,
 
   CallDescriptor::Kind descriptor_kind;
 
-  uint64_t signature_hash = wasm::SignatureHasher::Hash(fsig);
+  uint64_t signature_hash = fsig->signature_hash(
+      [](const Signature<T>* sig) { return wasm::SignatureHasher::Hash(sig); });
 
   switch (call_kind) {
     case kWasmFunction:
