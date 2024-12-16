@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8511759_7d4b2822",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1863,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-12-16T11:36:32Z",
+      "side": 1,
+      "message": "As discussed offline, renamed this to allowed_input_type (here and everywhere)",
+      "parentUuid": "8ff5ed53_b6f3e4d5",
+      "range": {
+        "startLine": 1863,
+        "startChar": 31,
+        "endLine": 1863,
+        "endChar": 40
+      },
+      "revId": "ff2069c70f679ebbf09060b4000a0f0f3e2a3bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5313bb46_08fd3e37",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3378e7c5_3b6acda7",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1905,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-12-16T11:36:32Z",
+      "side": 1,
+      "message": "Will do this as a follow up, because types need some minor fixing...",
+      "parentUuid": "5313bb46_08fd3e37",
+      "range": {
+        "startLine": 1903,
+        "startChar": 0,
+        "endLine": 1905,
+        "endChar": 11
+      },
+      "revId": "ff2069c70f679ebbf09060b4000a0f0f3e2a3bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "526e4afd_df97b287",
@@ -94,6 +142,30 @@
       "writtenOn": "2024-12-13T11:27:01Z",
       "side": 1,
       "message": "specifically, since `HoleyFloat64` can only express \"Undefined\" as a non Float64 value.",
+      "range": {
+        "startLine": 1923,
+        "startChar": 60,
+        "endLine": 1924,
+        "endChar": 40
+      },
+      "revId": "ff2069c70f679ebbf09060b4000a0f0f3e2a3bec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff884e26_697dc20c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1924,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-12-16T11:36:32Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "526e4afd_df97b287",
       "range": {
         "startLine": 1923,
         "startChar": 60,
