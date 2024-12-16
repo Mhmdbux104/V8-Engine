@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33dc416d_16252882",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-16T15:40:05Z",
+      "side": 1,
+      "message": "PTAL again,\n\naddressed your comments and also had to change to `IsInstanceOfNodeType` since StaticTypeForConstant is not precise (fix for that in follow-up cl).",
+      "revId": "1515bdac51b4c4f6240b455ee728e5ea3584ccbe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

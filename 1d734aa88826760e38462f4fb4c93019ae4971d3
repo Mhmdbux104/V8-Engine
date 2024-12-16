@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6f412ed_1fc60d6e",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2694,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-16T15:40:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "60b5603e_0a477ef9",
+      "range": {
+        "startLine": 2694,
+        "startChar": 6,
+        "endLine": 2694,
+        "endChar": 18
+      },
+      "revId": "1d734aa88826760e38462f4fb4c93019ae4971d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a6c884d_5894aa03",
@@ -78,6 +102,30 @@
           ]
         }
       ],
+      "revId": "1d734aa88826760e38462f4fb4c93019ae4971d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "62738bae_b606b913",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2705,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-16T15:40:05Z",
+      "side": 1,
+      "message": "that helper is not applicable because we already have a constant ref and not a ValueNode* here...",
+      "parentUuid": "0a6c884d_5894aa03",
+      "range": {
+        "startLine": 2700,
+        "startChar": 0,
+        "endLine": 2705,
+        "endChar": 7
+      },
       "revId": "1d734aa88826760e38462f4fb4c93019ae4971d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
