@@ -20,6 +20,70 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "60b5603e_0a477ef9",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2694,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-16T13:50:02Z",
+      "side": 1,
+      "message": "Honestly, I find this `constant_bool` quite confusing. It would be easier to read if you refactor the last bit to a function:\n```\nBuildCompareToFalse(bool bool_value, ValueNode* other) {\ncompiler::OptionalHeapObjectRef both_constant \u003d TryGetConstant(other);\nif (both_constant) {\n  DCHECK(both_constant.equals(broker_-\u003etrue_value()) ||\n         both_constant.equals(broker_-\u003efalse_value()));\n  SetAccumulator(GetBooleanConstant(\n    bool_value \u003d\u003d both_constant.equals(broker_-\u003etrue_value())));\n} else {\n    SetAccumulator(AddNewNode\u003cLogicalNot\u003e({other}));\n}\n}\n```\n\nAnd then use directly here:\n```\n  if (CheckType(other, NodeType::kBoolean)) {\n    if (maybe_constant.equals(broker_-\u003etrue_value())) {\n     SetAccumulator(other);\n     return true;\n    } else if (maybe_constant.equals(broker_-\u003efalse_value())) {\n      BuildCompareToBoolean(false, other);\n      return true;\n    } else if (kOperation \u003d\u003d Operation::kEqual) {\n      // For `bool \u003d\u003d num` we can convert the actual comparison `ToNumber(bool)\n      // \u003d\u003d num` into `(num \u003d\u003d 1) ? bool : ((num \u003d\u003d 0) ? !bool : false)`,\n      if (auto val \u003d TryGetInt32COnstant(other)) {\n        if (val \u003d\u003d 0) {\n          BuildCompareToBoolean(false, other);\n          return true;\n        }\n        if (val \u003d\u003d 1) {\n           SetAccumulator(other);\n          return true;\n        }\n        // The constant number is neither equal to `ToNumber(true)` nor\n        // `ToNumber(false)`.\n        SetAccumulator(GetBooleanConstant(false));\n        return true;\n      }\n    }\n}\n```",
+      "range": {
+        "startLine": 2694,
+        "startChar": 6,
+        "endLine": 2694,
+        "endChar": 18
+      },
+      "revId": "1d734aa88826760e38462f4fb4c93019ae4971d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a6c884d_5894aa03",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2705,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-16T13:50:02Z",
+      "side": 1,
+      "message": "You could do `TryGetInt32Constant(maybe_constant)` instead.",
+      "range": {
+        "startLine": 2700,
+        "startChar": 0,
+        "endLine": 2705,
+        "endChar": 7
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "59ab1f77_a5030653",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-graph-builder.cc",
+              "range": {
+                "startLine": 2700,
+                "startChar": 0,
+                "endLine": 2706,
+                "endChar": 0
+              },
+              "replacement": "      std::optional\u003cint32_t\u003e val \u003d TryGetInt32Constant(maybe_constant);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "1d734aa88826760e38462f4fb4c93019ae4971d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8b2d527c_b907d319",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 1
