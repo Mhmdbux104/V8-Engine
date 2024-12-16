@@ -161,12 +161,20 @@ HOLE_LIST(IS_TYPE_FUNCTION_DEF)
     SLOW_DCHECK(CheckObjectComparisonAllowed(obj.ptr(), roots.Value().ptr())); \
     return V8HeapCompressionScheme::CompressObject(obj.ptr()) ==               \
            StaticReadOnlyRoot::k##CamelName;                                   \
+  }                                                                            \
+  bool Is##Type(Tagged<MaybeObject> obj, ReadOnlyRoots roots) {                \
+    SLOW_DCHECK(CheckObjectComparisonAllowed(obj.ptr(), roots.Value().ptr())); \
+    return V8HeapCompressionScheme::CompressObject(obj.ptr()) ==               \
+           StaticReadOnlyRoot::k##CamelName;                                   \
   }
 #else
 #define IS_TYPE_FUNCTION_DEF(Type, Value, _)               \
   bool Is##Type(Tagged<Object> obj, ReadOnlyRoots roots) { \
     return obj == roots.Value();                           \
   }
+bool Is##Type(Tagged<MaybeObject> obj, ReadOnlyRoots roots) {
+  return obj == roots.Value();
+}
 #endif
 ODDBALL_LIST(IS_TYPE_FUNCTION_DEF)
 HOLE_LIST(IS_TYPE_FUNCTION_DEF)

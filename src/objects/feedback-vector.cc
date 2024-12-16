@@ -7,6 +7,7 @@
 #include <bit>
 #include <optional>
 
+#include "src/base/platform/yield-processor.h"
 #include "src/common/globals.h"
 #include "src/deoptimizer/deoptimizer.h"
 #include "src/diagnostics/code-tracer.h"
@@ -559,20 +560,45 @@ void NexusConfig::SetFeedbackPair(Tagged<FeedbackVector> vector,
                                   WriteBarrierMode mode_extra) const {
   CHECK(can_write());
   CHECK_GT(vector->length(), start_slot.WithOffset(1).ToInt());
-  base::SharedMutexGuard<base::kExclusive> shared_mutex_guard(
-      isolate()->feedback_vector_access());
-  vector->Set(start_slot, feedback, mode);
-  vector->Set(start_slot.WithOffset(1), feedback_extra, mode_extra);
+  // Lock-free write protocol, so that the observed state is always either valid
+  // or has a Hole as a marker:
+  //   [A0, A1] -> [Hole, A1] -> [Hole, B1] -> [B0, B1]
+  vector->SynchronizedSet(start_slot, ReadOnlyRoots(isolate()).the_hole_value(),
+                          mode);
+  vector->SynchronizedSet(start_slot.WithOffset(1), feedback_extra, mode_extra);
+  vector->SynchronizedSet(start_slot, feedback, mode);
 }
 
 std::pair<Tagged<MaybeObject>, Tagged<MaybeObject>>
 NexusConfig::GetFeedbackPair(Tagged<FeedbackVector> vector,
                              FeedbackSlot slot) const {
-  base::SharedMutexGuardIf<base::kShared> scope(
-      isolate()->feedback_vector_access(), mode() == BackgroundThread);
-  Tagged<MaybeObject> feedback = vector->Get(slot);
-  Tagged<MaybeObject> feedback_extra = vector->Get(slot.WithOffset(1));
-  return std::make_pair(feedback, feedback_extra);
+  if (mode() == BackgroundThread) {
+    ReadOnlyRoots roots(isolate());
+    while (true) {
+      // If there is a concurrent write, we can observe any of:
+      //   [A0, A1] -> [Hole, A1] -> [Hole, B1] -> [B0, B1]
+      // We read slot 0 followed by slot 1, and re-verify against slot 0.
+      // This way a concurrent write to slot 1 after the first slot 0 read
+      // will be paired with either a hole or a change in slot 0.
+      Tagged<MaybeObject> feedback = vector->SynchronizedGet(slot);
+      Tagged<MaybeObject> feedback_extra =
+          vector->SynchronizedGet(slot.WithOffset(1));
+      Tagged<MaybeObject> feedback2 = vector->SynchronizedGet(slot);
+      // We need to check feedback2 for the hole, since the write of the hole
+      // can happen after the first read of slot 0.
+      if (IsTheHole(feedback2, roots) || feedback != feedback2) {
+        // This is effectively a spin-lock waiting on the concurrent write, so
+        // yield the processor before continuing.
+        YIELD_PROCESSOR;
+        continue;
+      }
+      return std::make_pair(feedback2, feedback_extra);
+    }
+  } else {
+    Tagged<MaybeObject> feedback = vector->Get(slot);
+    Tagged<MaybeObject> feedback_extra = vector->Get(slot.WithOffset(1));
+    return std::make_pair(feedback, feedback_extra);
+  }
 }
 
 FeedbackNexus::FeedbackNexus(Isolate* isolate, Handle<FeedbackVector> vector,
