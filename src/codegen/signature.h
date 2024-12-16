@@ -135,6 +135,14 @@ class Signature : public ZoneObject {
     return builder.Get();
   }
 
+  template <typename Hash>
+  uint64_t signature_hash(Hash hash) const {
+    if (!signature_hash_.has_value()) {
+      signature_hash_.emplace(hash(this));
+    }
+    return signature_hash_.value();
+  }
+
   static constexpr size_t kReturnCountOffset = 0;
   static constexpr size_t kParameterCountOffset =
       kReturnCountOffset + kSizetSize;
@@ -144,6 +152,7 @@ class Signature : public ZoneObject {
   size_t return_count_;
   size_t parameter_count_;
   const T* reps_;
+  mutable std::optional<uint64_t> signature_hash_ = {};
 };
 
 using MachineSignature = Signature<MachineType>;

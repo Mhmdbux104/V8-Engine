@@ -76,7 +76,8 @@ WasmCompilationResult WasmCompilationUnit::ExecuteCompilation(
   }
 
   WasmCompilationResult result;
-  result.signature_hash = SignatureHasher::Hash(func->sig);
+  result.signature_hash = func->sig->signature_hash(
+      [](const FunctionSig* sig) { return wasm::SignatureHasher::Hash(sig); });
   int declared_index = declared_function_index(env->module, func_index_);
 
   switch (tier_) {

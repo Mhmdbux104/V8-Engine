@@ -558,7 +558,10 @@ void WasmTableObject::UpdateDispatchTable(
   }
   if (target_instance_data->dispatch_table_for_imports()->IsAWrapper(
           func->func_index)) {
-    uint64_t signature_hash = wasm::SignatureHasher::Hash(func->sig);
+    uint64_t signature_hash =
+        func->sig->signature_hash([](const wasm::FunctionSig* sig) {
+          return wasm::SignatureHasher::Hash(sig);
+        });
     dispatch_table->SetForWrapper(
         entry_index, *implicit_arg,
         wasm::GetProcessWideWasmCodePointerTable()->GetEntrypoint(
@@ -628,6 +631,9 @@ void WasmTableObject::UpdateDispatchTable(
     const wasm::CanonicalSig* sig =
         wasm::GetWasmEngine()->type_canonicalizer()->LookupFunctionSignature(
             sig_id);
+    signature_hash = sig->signature_hash([](const wasm::CanonicalSig* sig) {
+      return wasm::SignatureHasher::Hash(sig);
+    });
     wasm::ResolvedWasmImport resolved({}, -1, callable, sig, sig_id,
                                       wasm::WellKnownImport::kUninstantiated);
     wasm::ImportCallKind kind = resolved.kind();
@@ -643,7 +649,7 @@ void WasmTableObject::UpdateDispatchTable(
     wasm_code = cache->MaybeGet(kind, sig_id, expected_arity, suspend);
     if (wasm_code) {
       call_target = wasm_code->instruction_start();
-      signature_hash = wasm_code->signature_hash();
+      DCHECK_EQ(signature_hash, wasm_code->signature_hash());
     } else {
       // We still don't have a compiled wrapper. Allocate a new import_data
       // so we can store the proper call_origin for later wrapper tier-up.
@@ -652,7 +658,6 @@ void WasmTableObject::UpdateDispatchTable(
       import_data = isolate->factory()->NewWasmImportData(
           callable, suspend, MaybeDirectHandle<WasmTrustedInstanceData>{}, sig);
       import_data->SetIndexInTableAsCallOrigin(*dispatch_table, entry_index);
-      signature_hash = wasm::SignatureHasher::Hash(sig);
     }
   }
 
@@ -1237,7 +1242,10 @@ void ImportedFunctionEntry::SetGenericWasmToJs(
       instance_data_->dispatch_table_for_imports(), index_);
   DisallowGarbageCollection no_gc;
 
-  uint64_t signature_hash = wasm::SignatureHasher::Hash(sig);
+  uint64_t signature_hash =
+      sig->signature_hash([](const wasm::CanonicalSig* sig) {
+        return wasm::SignatureHasher::Hash(sig);
+      });
   instance_data_->dispatch_table_for_imports()->SetForWrapper(
       index_, *import_data, wrapper_entry, sig_id, signature_hash,
 #if V8_ENABLE_DRUMBRAKE
@@ -1268,9 +1276,13 @@ void ImportedFunctionEntry::SetCompiledWasmToJs(
   Tagged<WasmDispatchTable> dispatch_table =
       instance_data_->dispatch_table_for_imports();
   DCHECK_EQ(v8_flags.wasm_jitless, wasm_to_js_wrapper == nullptr);
-  uint64_t signature_hash = wasm_to_js_wrapper
-                                ? wasm_to_js_wrapper->signature_hash()
-                                : wasm::SignatureHasher::Hash(sig);
+  uint64_t signature_hash =
+      sig->signature_hash([](const wasm::CanonicalSig* sig) {
+        return wasm::SignatureHasher::Hash(sig);
+      });
+  DCHECK_IMPLIES(wasm_to_js_wrapper != nullptr,
+                 wasm_to_js_wrapper->signature_hash() == signature_hash);
+
   dispatch_table->SetForWrapper(
       index_, *import_data,
       v8_flags.wasm_jitless ? Address{}
@@ -2774,7 +2786,10 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
   if (!wasm::IsJSCompatibleSignature(canonical_sig)) {
     Address builtin_entry =
         Builtins::EntryOf(Builtin::kWasmToJsWrapperInvalidSig, isolate);
-    uint64_t signature_hash = wasm::SignatureHasher::Hash(sig);
+    uint64_t signature_hash =
+        sig->signature_hash([](const wasm::FunctionSig* sig) {
+          return wasm::SignatureHasher::Hash(sig);
+        });
     WasmCodePointer wrapper_code_pointer =
         function_data->offheap_data()->set_generic_wrapper(builtin_entry,
                                                            signature_hash);
@@ -2816,7 +2831,10 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
       Address code_entry =
           Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate);
 
-      uint64_t signature_hash = wasm::SignatureHasher::Hash(sig);
+      uint64_t signature_hash =
+          sig->signature_hash([](const wasm::FunctionSig* sig) {
+            return wasm::SignatureHasher::Hash(sig);
+          });
       code_pointer = function_data->offheap_data()->set_generic_wrapper(
           code_entry, signature_hash);
     } else {

@@ -1179,8 +1179,10 @@ void NativeModule::InitializeJumpTableForLazyCompilation(
   for (uint32_t i = 0; i < num_wasm_functions; i++) {
     uint64_t signature_hash =
         module_->num_imported_functions + i < module_->functions.size()
-            ? SignatureHasher::Hash(
-                  module_->functions[module_->num_imported_functions + i].sig)
+            ? module_->functions[module_->num_imported_functions + i]
+                  .sig->signature_hash([](const FunctionSig* sig) {
+                    return SignatureHasher::Hash(sig);
+                  })
             : -1;
     code_pointer_table->SetEntrypointWithWriteScope(
         code_pointer_handles_[i],
@@ -1210,8 +1212,8 @@ void NativeModule::UseLazyStubLocked(uint32_t func_index) {
   Address lazy_compile_target =
       lazy_compile_table_->instruction_start() +
       JumpTableAssembler::LazyCompileSlotIndexToOffset(slot_index);
-  uint64_t signature_hash =
-      SignatureHasher::Hash(module_->functions[func_index].sig);
+  uint64_t signature_hash = module_->functions[func_index].sig->signature_hash(
+      [](const FunctionSig* sig) { return wasm::SignatureHasher::Hash(sig); });
   PatchJumpTablesLocked(slot_index, lazy_compile_target, jump_table_target,
                         signature_hash);
 }
@@ -1348,8 +1350,8 @@ std::unique_ptr<WasmCode> NativeModule::AddCodeWithCodeSpace(
   // relocation information.
   if (tier == ExecutionTier::kLiftoff) reloc_info = {};
 
-  uint64_t signature_hash =
-      SignatureHasher::Hash(module_->functions[index].sig);
+  uint64_t signature_hash = module_->functions[index].sig->signature_hash(
+      [](const FunctionSig* sig) { return wasm::SignatureHasher::Hash(sig); });
 
   std::unique_ptr<WasmCode> code{new WasmCode{this,
                                               index,
@@ -1579,8 +1581,8 @@ std::unique_ptr<WasmCode> NativeModule::AddDeserializedCode(
     ExecutionTier tier) {
   UpdateCodeSize(instructions.size(), tier, kNotForDebugging);
 
-  uint64_t signature_hash =
-      SignatureHasher::Hash(module_->functions[index].sig);
+  uint64_t signature_hash = module_->functions[index].sig->signature_hash(
+      [](const FunctionSig* sig) { return wasm::SignatureHasher::Hash(sig); });
 
   return std::unique_ptr<WasmCode>{new WasmCode{this,
                                                 index,
