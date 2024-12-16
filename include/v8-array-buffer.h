@@ -190,6 +190,13 @@ class V8_EXPORT ArrayBuffer : public Object {
     virtual void* Reallocate(void* data, size_t old_length, size_t new_length);
 
     /**
+     * Returns a pointer to an size_t that determines the largest ArrayBuffer
+     * that can be allocated.  Override if your Allocator is more restrictive
+     * than the default.
+     */
+    virtual size_t* AddressOfMaxAllocation() { return &limit_; }
+
+    /**
      * ArrayBuffer allocation mode. kNormal is a malloc/free style allocation,
      * while kReservation is for larger allocations with the ability to set
      * access permissions.
@@ -206,6 +213,9 @@ class V8_EXPORT ArrayBuffer : public Object {
      * |delete allocator| once it is no longer in use.
      */
     static Allocator* NewDefaultAllocator();
+
+   private:
+    size_t limit_ = kMaxByteLength;
   };
 
   /**
@@ -370,6 +380,18 @@ class V8_EXPORT ArrayBuffer : public Object {
  private:
   ArrayBuffer();
   static void CheckCast(Value* obj);
+  friend class TypedArray;
+
+#if V8_ENABLE_SANDBOX
+  static constexpr size_t kMaxByteLength =
+      internal::kMaxSafeBufferSizeForSandbox;
+#elif V8_HOST_ARCH_32_BIT
+  static constexpr size_t kMaxByteLength = std::numeric_limits<int>::max();
+#else
+  // The maximum safe integer (2^53 - 1).
+  static constexpr size_t kMaxByteLength =
+      static_cast<size_t>((uint64_t{1} << 53) - 1);
+#endif
 };
 
 #ifndef V8_ARRAY_BUFFER_VIEW_INTERNAL_FIELD_COUNT
