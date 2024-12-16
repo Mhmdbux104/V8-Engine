@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "148e38b4_4bfd2dd1",
+        "filename": "src/init/v8.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2024-12-16T17:20:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dd6e2c42_c30a909e",
+      "revId": "06553922cd49d2e97569f8e68d99d2e9e39aadb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "94eeeb10_f401c6eb",
@@ -48,6 +66,24 @@
       "writtenOn": "2024-12-16T16:55:00Z",
       "side": 1,
       "message": "Just to be consistent:\n```\n  // These non-inlined accessors to current_ field are used in component builds\n  // where cross-component access to thread local variables is not allowed.\n```",
+      "revId": "06553922cd49d2e97569f8e68d99d2e9e39aadb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "efbfa909_67aa8e21",
+        "filename": "src/sandbox/sandbox.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 281,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2024-12-16T17:20:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "94eeeb10_f401c6eb",
       "revId": "06553922cd49d2e97569f8e68d99d2e9e39aadb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
