@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1d756ce_2e9c5652",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-16T09:52:33Z",
+      "side": 1,
+      "message": "FYI, there\u0027s a post on `v8-dev` claiming that this broken `mksnapshot` on (some) Mac arm64: https://groups.google.com/g/v8-dev/c/50n8MA6PNZg/m/nWwIp2JJAQAJ",
+      "revId": "536571f811e9a51756b4b71f471dd3436b97a6bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
