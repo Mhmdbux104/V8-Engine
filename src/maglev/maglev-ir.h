@@ -645,6 +645,7 @@ inline NodeType StaticTypeForMap(compiler::MapRef map,
   if (map.IsJSArrayMap()) return NodeType::kJSArray;
   if (map.IsBooleanMap(broker)) return NodeType::kBoolean;
   if (map.IsOddballMap()) return NodeType::kOddball;
+  if (map.IsCallableJSFunctionMap()) return NodeType::kCallable;
   if (map.IsJSReceiverMap()) return NodeType::kJSReceiver;
   return NodeType::kAnyHeapObject;
 }
