@@ -96,13 +96,68 @@ struct FunctionType {
   }
 };
 
-using Type = std::variant<StructType, ArrayType, FunctionType>;
+struct Type {
+  enum WhichType { kStruct, kArray, kFunction };
 
-std::ostream& operator<<(std::ostream& os, const Type& type) {
-  // Call operator<< on the contained type.
-  std::visit([&os](auto& t) { os << t; }, type);
-  return os;
-}
+  WhichType which_type;
+  union {
+    StructType struct_type;
+    ArrayType array_type;
+    FunctionType function_type;
+  };
+
+  explicit Type(StructType struct_type)
+      : which_type(kStruct), struct_type(std::move(struct_type)) {}
+  explicit Type(ArrayType array_type)
+      : which_type(kArray), array_type(std::move(array_type)) {}
+  explicit Type(FunctionType function_type)
+      : which_type(kFunction), function_type(std::move(function_type)) {}
+
+  Type(Type&& other) : which_type(other.which_type) {
+    switch (which_type) {
+      case Type::kStruct:
+        struct_type = std::move(other.struct_type);
+        return;
+      case Type::kArray:
+        array_type = std::move(other.array_type);
+        return;
+      case Type::kFunction:
+        function_type = std::move(other.function_type);
+        return;
+    }
+    UNREACHABLE();
+  }
+
+  ~Type() {
+    switch (which_type) {
+      case Type::kStruct:
+        struct_type.~StructType();
+        return;
+      case Type::kArray:
+        array_type.~ArrayType();
+        return;
+      case Type::kFunction:
+        function_type.~FunctionType();
+        return;
+    }
+    UNREACHABLE();
+  }
+
+  void Print(std::ostream& os) const {
+    switch (which_type) {
+      case Type::kStruct:
+        struct_type.Print(os);
+        return;
+      case Type::kArray:
+        array_type.Print(os);
+        return;
+      case Type::kFunction:
+        function_type.Print(os);
+        return;
+    }
+    UNREACHABLE();
+  }
+};
 
 // A module with a number of types.
 struct Module {
@@ -111,8 +166,18 @@ struct Module {
 
   void BuildTypes(Zone* zone, WasmModuleBuilder* builder) const {
     for (const Type& type : types) {
-      std::visit([zone, builder](const auto& t) { t.BuildType(zone, builder); },
-                 type);
+      switch (type.which_type) {
+        case Type::kStruct:
+          type.struct_type.BuildType(zone, builder);
+          continue;
+        case Type::kArray:
+          type.array_type.BuildType(zone, builder);
+          continue;
+        case Type::kFunction:
+          type.function_type.BuildType(zone, builder);
+          continue;
+      }
+      UNREACHABLE();
     }
   }
 };
@@ -161,8 +226,13 @@ static fuzztest::Domain<test::Module> ArbitraryModule() {
       fuzztest::VectorOf(value_type_domain),
       fuzztest::VectorOf(value_type_domain));
 
-  auto type_domain = fuzztest::VariantOf<test::Type>(
-      struct_type_domain, array_type_domain, function_type_domain);
+  auto type_domain = fuzztest::OneOf(
+      fuzztest::StructOf<test::Type>(fuzztest::Just(test::Type::kStruct),
+                                     struct_type_domain),
+      fuzztest::StructOf<test::Type>(fuzztest::Just(test::Type::kArray),
+                                     struct_type_domain),
+      fuzztest::StructOf<test::Type>(fuzztest::Just(test::Type::kFunction),
+                                     function_type_domain));
 
   auto module_domain =
       fuzztest::StructOf<test::Module>(fuzztest::VectorOf(type_domain));
