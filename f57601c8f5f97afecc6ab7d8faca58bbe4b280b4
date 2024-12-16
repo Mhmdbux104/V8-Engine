@@ -16,6 +16,23 @@
       "message": "interesting, thanks.",
       "revId": "f57601c8f5f97afecc6ab7d8faca58bbe4b280b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee307a2e_57bff89e",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-16T09:26:57Z",
+      "side": 1,
+      "message": "Can this also be solved by switching to `std::is_convertible_v`?\nI wonder why this was missed in https://crrev.com/c/6087924.\n\nAnd if so, we could also introduce a `is_subtype_v` in tnode.h.",
+      "revId": "f57601c8f5f97afecc6ab7d8faca58bbe4b280b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
