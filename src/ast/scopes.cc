@@ -973,7 +973,8 @@ Variable* Scope::LookupInScopeInfo(const AstRawString* name, Scope* cache) {
   VariableLookupResult lookup_result;
 
   {
-    location = VariableLocation::CONTEXT;
+    location = scope_info->IsReplModeScope() ? VariableLocation::REPL_GLOBAL
+                                             : VariableLocation::CONTEXT;
     index = scope_info->ContextSlotIndex(name->string(), &lookup_result);
     found = index >= 0;
   }
