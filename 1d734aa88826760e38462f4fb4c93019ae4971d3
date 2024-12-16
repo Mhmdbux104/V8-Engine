@@ -16,6 +16,29 @@
       "message": "ptal",
       "revId": "1d734aa88826760e38462f4fb4c93019ae4971d3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b2d527c_b907d319",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2734,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-16T13:35:27Z",
+      "side": 1,
+      "message": "You shouldn\u0027t return true here when both_constats but you don\u0027t pass the conditional.",
+      "range": {
+        "startLine": 2734,
+        "startChar": 0,
+        "endLine": 2734,
+        "endChar": 18
+      },
+      "revId": "1d734aa88826760e38462f4fb4c93019ae4971d3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
