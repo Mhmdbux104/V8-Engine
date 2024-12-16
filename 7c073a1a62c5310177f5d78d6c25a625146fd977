@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad68d8c7_4dd3c39a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-16T14:04:45Z",
+      "side": 1,
+      "message": "It would be nice to add an empty line here.",
+      "revId": "7c073a1a62c5310177f5d78d6c25a625146fd977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "908b79a4_17124ccc",
@@ -14,6 +31,23 @@
       "writtenOn": "2024-12-16T13:55:38Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "7c073a1a62c5310177f5d78d6c25a625146fd977",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c9c72ed_f10bccb6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2024-12-16T14:04:45Z",
+      "side": 1,
+      "message": "lgtm, nice cleanup!",
       "revId": "7c073a1a62c5310177f5d78d6c25a625146fd977",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
