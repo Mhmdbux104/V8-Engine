@@ -177,6 +177,24 @@
       "parentUuid": "3e197613_5392db77",
       "revId": "f57601c8f5f97afecc6ab7d8faca58bbe4b280b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f8e30db_7663247f",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-12-16T13:35:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "aefa56ff_541c695d",
+      "revId": "f57601c8f5f97afecc6ab7d8faca58bbe4b280b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
