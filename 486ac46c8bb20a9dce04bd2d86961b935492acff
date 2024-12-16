@@ -16,6 +16,57 @@
       "message": "ptal",
       "revId": "486ac46c8bb20a9dce04bd2d86961b935492acff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94790ff4_5757db1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-12-16T13:26:13Z",
+      "side": 1,
+      "message": "LGTM with comments. Thanks!",
+      "revId": "486ac46c8bb20a9dce04bd2d86961b935492acff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d192f0b7_57695e12",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-12-16T13:26:13Z",
+      "side": 1,
+      "message": "Nit: ensures that we don\u0027t?",
+      "revId": "486ac46c8bb20a9dce04bd2d86961b935492acff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24452b7e_2f9be161",
+        "filename": "src/objects/code-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-12-16T13:26:13Z",
+      "side": 1,
+      "message": "Can we also add a `CHECK(IsInterpreterData(maybe_bytecodes))` here just to be extra safe? I guess this branch isn\u0027t really performance sensitive?",
+      "revId": "486ac46c8bb20a9dce04bd2d86961b935492acff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
