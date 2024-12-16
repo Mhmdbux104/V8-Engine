@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7477b62_46762123",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-12-16T11:43:30Z",
+      "side": 1,
+      "message": "Not a problem.",
+      "parentUuid": "e4a779af_0ff886ed",
+      "revId": "f57601c8f5f97afecc6ab7d8faca58bbe4b280b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ee307a2e_57bff89e",
@@ -31,6 +49,24 @@
       "writtenOn": "2024-12-16T09:26:57Z",
       "side": 1,
       "message": "Can this also be solved by switching to `std::is_convertible_v`?\nI wonder why this was missed in https://crrev.com/c/6087924.\n\nAnd if so, we could also introduce a `is_subtype_v` in tnode.h.",
+      "revId": "f57601c8f5f97afecc6ab7d8faca58bbe4b280b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a2af7e6_6bdad714",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2024-12-16T11:43:30Z",
+      "side": 1,
+      "message": "Yes using `requires std::is_convertible_v\u003cSRef*, TRef*\u003e : data_(ref.data_) {}` also compiles, should I land the cl as is?",
+      "parentUuid": "ee307a2e_57bff89e",
       "revId": "f57601c8f5f97afecc6ab7d8faca58bbe4b280b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
