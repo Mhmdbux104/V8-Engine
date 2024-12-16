@@ -75,8 +75,7 @@ class ReadOnlyHeap final {
   V8_EXPORT_PRIVATE static bool SandboxSafeContains(Tagged<HeapObject> object);
   // Gets read-only roots from an appropriate root list. Shared read only root
   // must be initialized
-  V8_EXPORT_PRIVATE inline static ReadOnlyRoots GetReadOnlyRoots(
-      Tagged<HeapObject> object);
+  V8_EXPORT_PRIVATE inline static ReadOnlyRoots GetReadOnlyRoots();
   // Returns the current isolates roots table during initialization as opposed
   // to the shared one in case the latter is not initialized yet.
   V8_EXPORT_PRIVATE inline static ReadOnlyRoots EarlyGetReadOnlyRoots(

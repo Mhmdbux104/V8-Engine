@@ -684,6 +684,8 @@ class RootsTable {
 READ_ONLY_ROOT_LIST(ROOT_TYPE_FWD_DECL)
 #undef ROOT_TYPE_FWD_DECL
 
+inline ReadOnlyRoots GetReadOnlyRoots();
+
 class ReadOnlyRoots {
  public:
   static constexpr size_t kEntriesCount =

@@ -30,7 +30,7 @@ ReadOnlyRoots ReadOnlyHeap::EarlyGetReadOnlyRoots(Tagged<HeapObject> object) {
 }
 
 // static
-ReadOnlyRoots ReadOnlyHeap::GetReadOnlyRoots(Tagged<HeapObject> object) {
+ReadOnlyRoots ReadOnlyHeap::GetReadOnlyRoots() {
   ReadOnlyHeap* shared_ro_heap = GetSharedReadOnlyHeap();
   // If this check fails in code that runs during initialization use
   // EarlyGetReadOnlyRoots instead.

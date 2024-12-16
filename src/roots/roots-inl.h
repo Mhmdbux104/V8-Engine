@@ -10,7 +10,7 @@
 #include "src/execution/local-isolate.h"
 #include "src/handles/handles.h"
 #include "src/heap/page-metadata-inl.h"
-#include "src/heap/read-only-heap.h"
+#include "src/heap/read-only-heap-inl.h"
 #include "src/objects/api-callbacks.h"
 #include "src/objects/cell.h"
 #include "src/objects/descriptor-array.h"
@@ -68,6 +68,8 @@ bool RootsTable::IsRootHandle(IndirectHandle<T> handle,
   Address* handle_location = reinterpret_cast<Address*>(handle.address());
   return IsRootHandleLocation(handle_location, index);
 }
+
+ReadOnlyRoots GetReadOnlyRoots() { return ReadOnlyHeap::GetReadOnlyRoots(); }
 
 ReadOnlyRoots::ReadOnlyRoots(Heap* heap)
     : ReadOnlyRoots(Isolate::FromHeap(heap)) {}
