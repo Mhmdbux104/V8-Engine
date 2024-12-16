@@ -69,6 +69,24 @@
       "parentUuid": "ee307a2e_57bff89e",
       "revId": "f57601c8f5f97afecc6ab7d8faca58bbe4b280b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b65ba7bb_f61acf53",
+        "filename": "src/compiler/heap-refs.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 331,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-16T11:45:01Z",
+      "side": 1,
+      "message": "Using `_v` would be preferable.",
+      "parentUuid": "0a2af7e6_6bdad714",
+      "revId": "f57601c8f5f97afecc6ab7d8faca58bbe4b280b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
