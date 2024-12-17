@@ -5,6 +5,8 @@
 #ifndef V8_HEAP_SCAVENGER_H_
 #define V8_HEAP_SCAVENGER_H_
 
+#include <atomic>
+
 #include "src/base/platform/condition-variable.h"
 #include "src/heap/base/worklist.h"
 #include "src/heap/ephemeron-remembered-set.h"
@@ -67,6 +69,9 @@ class Scavenger {
   // Entry point for scavenging an old generation page. For scavenging single
   // objects see RootScavengingVisitor and ScavengeVisitor below.
   void ScavengePage(MutablePageMetadata* page);
+
+  // Processes the roots set.
+  void ProcessRoots(JobDelegate* delegate = nullptr);
 
   // Processes remaining work (=objects) after single objects have been
   // manually scavenged using ScavengeObject or CheckAndScavengeObject.
@@ -218,6 +223,10 @@ class RootScavengeVisitor final : public RootVisitor {
   void VisitRootPointers(Root root, const char* description,
                          FullObjectSlot start, FullObjectSlot end) final;
 
+  GarbageCollector collector() const override {
+    return GarbageCollector::SCAVENGER;
+  }
+
  private:
   void ScavengePointer(FullObjectSlot p);
 
@@ -244,6 +253,8 @@ class ScavengerCollector {
             const Scavenger::PinnedList& pinned_list,
             const Scavenger::PromotedList& promoted_list);
 
+    ~JobTask() { DCHECK(did_process_roots_.load(std::memory_order_relaxed)); }
+
     void Run(JobDelegate* delegate) override;
     size_t GetMaxConcurrency(size_t worker_count) const override;
 
@@ -267,6 +278,8 @@ class ScavengerCollector {
     const Scavenger::PromotedList& promoted_list_;
 
     const uint64_t trace_id_;
+
+    std::atomic_bool did_process_roots_{false};
   };
 
   void MergeSurvivingNewLargeObjects(
@@ -284,7 +297,6 @@ class ScavengerCollector {
   void SweepArrayBufferExtensions();
 
   void IterateStackAndScavenge(
-      RootScavengeVisitor* root_scavenge_visitor,
       std::vector<std::unique_ptr<Scavenger>>* scavengers,
       Scavenger& main_thread_scavenger);
 
