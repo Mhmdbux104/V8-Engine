@@ -139,7 +139,8 @@ class ValueHelper {
       3.40282e+38f,
       std::numeric_limits<float>::infinity(),
       std::numeric_limits<float>::quiet_NaN(),
-      -std::numeric_limits<float>::quiet_NaN()};
+      -std::numeric_limits<float>::quiet_NaN()
+  };
 
   static constexpr base::Vector<const float> float32_vector() {
     return base::ArrayVector(float32_array);
