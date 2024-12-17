@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7550324_e52e8cc7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-17T11:58:25Z",
+      "side": 1,
+      "message": "Yeah, no impact atm. I\u0027ll move it back to WIP and maybe revisit it later.",
+      "parentUuid": "ad1c6ead_b98b4570",
+      "revId": "d611319f213eb7790eb6dada1ba857255bc6fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "07eb8575_98a04385",
@@ -72,6 +90,30 @@
       "side": 1,
       "message": "This reads way to implicit for me. There\u0027s nothing that prevents the DCHECK from being removed and things breaking in different ways. See below for a test idea to harden the order.",
       "parentUuid": "07eb8575_98a04385",
+      "range": {
+        "startLine": 290,
+        "startChar": 4,
+        "endLine": 290,
+        "endChar": 18
+      },
+      "revId": "d611319f213eb7790eb6dada1ba857255bc6fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4718609_d36a858d",
+        "filename": "src/execution/frames.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 290,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-17T11:58:25Z",
+      "side": 1,
+      "message": "Done. Added a test but I think it makes sense to all keep the DCHECK to document the specific assumption here.",
+      "parentUuid": "fdce3314_d3c797f3",
       "range": {
         "startLine": 290,
         "startChar": 4,
@@ -128,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c8fbaa5_278d59a6",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4665,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-17T11:58:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "253d99eb_e668952d",
+      "range": {
+        "startLine": 4665,
+        "startChar": 5,
+        "endLine": 4665,
+        "endChar": 9
+      },
+      "revId": "d611319f213eb7790eb6dada1ba857255bc6fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f5899b5_46902bfa",
@@ -141,6 +207,30 @@
       "writtenOn": "2024-12-12T10:17:37Z",
       "side": 1,
       "message": "Unrelated: I think we can remove this flag by now. It was used for some evaluations in the past.",
+      "range": {
+        "startLine": 1115,
+        "startChar": 27,
+        "endLine": 1115,
+        "endChar": 59
+      },
+      "revId": "d611319f213eb7790eb6dada1ba857255bc6fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d6c7815_c360687f",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1115,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-17T11:58:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1f5899b5_46902bfa",
       "range": {
         "startLine": 1115,
         "startChar": 27,
@@ -174,6 +264,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f2ba71a_07fe9fc0",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-17T11:58:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0760d68b_f8409e56",
+      "range": {
+        "startLine": 1116,
+        "startChar": 4,
+        "endLine": 1116,
+        "endChar": 10
+      },
+      "revId": "d611319f213eb7790eb6dada1ba857255bc6fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91e2cb27_6129b4b8",
@@ -187,6 +301,30 @@
       "writtenOn": "2024-12-12T10:17:37Z",
       "side": 1,
       "message": "nit: include",
+      "range": {
+        "startLine": 20,
+        "startChar": 10,
+        "endLine": 20,
+        "endChar": 12
+      },
+      "revId": "d611319f213eb7790eb6dada1ba857255bc6fd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "801b742d_2d89330a",
+        "filename": "src/heap/scavenger.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-17T11:58:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "91e2cb27_6129b4b8",
       "range": {
         "startLine": 20,
         "startChar": 10,
