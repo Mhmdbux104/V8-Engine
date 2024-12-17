@@ -781,6 +781,10 @@ void String::WriteToFlat(Tagged<String> source, SinkCharT* sink, uint32_t start,
                          const SharedStringAccessGuardIfNeeded& access_guard) {
   DisallowGarbageCollection no_gc;
   if (length == 0) return;
+  if (start == 0 && length == source->length()) {
+    WriteToFlat2(sink, source, start, length, access_guard, no_gc);
+    return;
+  }
   while (true) {
     DCHECK_GT(length, 0);
     DCHECK_LE(length, source->length());
@@ -1082,7 +1086,6 @@ void String::WriteToFlat2(SinkCharT* dst, Tagged<ConsString> src,
                           const SharedStringAccessGuardIfNeeded& aguard,
                           const DisallowGarbageCollection& no_gc) {
   DCHECK_NE(length, 0);
-  DCHECK(!src->IsFlat());
   DCHECK_LE(src_index + length, src->length());
 
   // Limitations of the current implementation, which only supports flattening
@@ -1111,6 +1114,25 @@ void String::WriteToFlat2(SinkCharT* dst, Tagged<ConsString> src,
   wtf_stack_top_t top = src->second();
   WriteToFlat_RepeatOptimizer<SinkCharT> ropt;
 
+  WriteToFlat2Impl<kWTFSeqOneByte>(rdst, top, stack, ropt, aguard, no_gc);
+  WriteToFlat2Impl<kWTFGeneric>(rdst, top, stack, ropt, aguard, no_gc);
+}
+
+// As above, but not specialized to ConsString `src`.
+//
+// static
+template <typename SinkCharT>
+void String::WriteToFlat2(SinkCharT* dst, Tagged<String> src,
+                          uint32_t src_index, uint32_t length,
+                          const SharedStringAccessGuardIfNeeded& aguard,
+                          const DisallowGarbageCollection& no_gc) {
+  DCHECK_NE(length, 0);
+  DCHECK_EQ(src_index, 0);
+  DCHECK_LE(src_index + length, src->length());
+  SinkCharT* rdst = dst + length;
+  wtf_stack_t stack;
+  wtf_stack_top_t top = src;
+  WriteToFlat_RepeatOptimizer<SinkCharT> ropt;
   WriteToFlat2Impl<kWTFSeqOneByte>(rdst, top, stack, ropt, aguard, no_gc);
   WriteToFlat2Impl<kWTFGeneric>(rdst, top, stack, ropt, aguard, no_gc);
 }
@@ -2258,6 +2280,12 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat2(
     const SharedStringAccessGuardIfNeeded&, const DisallowGarbageCollection&);
 template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat2(
     uint16_t*, Tagged<ConsString>, uint32_t, uint32_t,
+    const SharedStringAccessGuardIfNeeded&, const DisallowGarbageCollection&);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat2(
+    uint8_t*, Tagged<String>, uint32_t, uint32_t,
+    const SharedStringAccessGuardIfNeeded&, const DisallowGarbageCollection&);
+template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) void String::WriteToFlat2(
+    uint16_t*, Tagged<String>, uint32_t, uint32_t,
     const SharedStringAccessGuardIfNeeded&, const DisallowGarbageCollection&);
 
 namespace {

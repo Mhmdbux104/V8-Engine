@@ -534,6 +534,12 @@ V8_OBJECT class String : public Name {
                            uint32_t src_index, uint32_t length,
                            const SharedStringAccessGuardIfNeeded& aguard,
                            const DisallowGarbageCollection& no_gc);
+  template <typename SinkCharT>
+  EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+  static void WriteToFlat2(SinkCharT* dst, Tagged<String> src,
+                           uint32_t src_index, uint32_t length,
+                           const SharedStringAccessGuardIfNeeded& aguard,
+                           const DisallowGarbageCollection& no_gc);
 
   // Computes the number of bytes required for the Utf8 encoding of the string.
   //
