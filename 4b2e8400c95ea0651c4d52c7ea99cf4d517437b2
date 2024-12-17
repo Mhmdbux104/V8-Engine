@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8aeb5ae6_55877950",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-17T13:23:45Z",
+      "side": 1,
+      "message": "This now resets the budget on every closure allocation and if I understand correctly could even prevent tier-up if we create closures faster than the budget runs out. Previously we would not reset the budget in the non-allocating case.",
+      "revId": "4b2e8400c95ea0651c4d52c7ea99cf4d517437b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
