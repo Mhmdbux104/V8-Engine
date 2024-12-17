@@ -16,6 +16,115 @@
       "message": "PTAL again!",
       "revId": "d264213af44913b876d624137d9b854aba2f91f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0c0cbe5_7082915d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-17T16:24:57Z",
+      "side": 1,
+      "message": "returning by value makes this much nicer than it used to be!",
+      "revId": "d264213af44913b876d624137d9b854aba2f91f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d729191_33963899",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-17T16:24:57Z",
+      "side": 1,
+      "message": "you don\u0027t need this if you already have a default initializer on the field.",
+      "range": {
+        "startLine": 634,
+        "startChar": 31,
+        "endLine": 634,
+        "endChar": 66
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "04e91486_7a16460f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/execution/frames.h",
+              "range": {
+                "startLine": 634,
+                "startChar": 0,
+                "endLine": 635,
+                "endChar": 0
+              },
+              "replacement": "  FrameSummaries() : frames() {}\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d264213af44913b876d624137d9b854aba2f91f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "235a3f30_f14a4fb5",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-17T16:24:57Z",
+      "side": 1,
+      "message": "or this.",
+      "range": {
+        "startLine": 637,
+        "startChar": 18,
+        "endLine": 637,
+        "endChar": 45
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c8cb1b6c_8dc28dad",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/execution/frames.h",
+              "range": {
+                "startLine": 634,
+                "startChar": 0,
+                "endLine": 635,
+                "endChar": 0
+              },
+              "replacement": "  FrameSummaries() \u003d default;\n"
+            },
+            {
+              "path": "src/execution/frames.h",
+              "range": {
+                "startLine": 637,
+                "startChar": 0,
+                "endLine": 638,
+                "endChar": 0
+              },
+              "replacement": "      : frames() {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d264213af44913b876d624137d9b854aba2f91f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
