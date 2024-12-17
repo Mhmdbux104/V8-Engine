@@ -16,6 +16,52 @@
       "message": "Lgtm. @Saelo, can you have a quick look? What do you think?",
       "revId": "3929ee03306b8f4c24e17eebed16eba56fbf8b33",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ad124d0_15fd3f2b",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-17T12:25:06Z",
+      "side": 1,
+      "message": "Can we have a getter/setter pair here instead of exposing raw memory.",
+      "range": {
+        "startLine": 197,
+        "startChar": 12,
+        "endLine": 197,
+        "endChar": 18
+      },
+      "revId": "3929ee03306b8f4c24e17eebed16eba56fbf8b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1d89555e_c528016f",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-17T12:25:06Z",
+      "side": 1,
+      "message": "We should only be reducing from the sandbox limit and never be able to increase above?",
+      "range": {
+        "startLine": 387,
+        "startChar": 16,
+        "endLine": 387,
+        "endChar": 44
+      },
+      "revId": "3929ee03306b8f4c24e17eebed16eba56fbf8b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
