@@ -222,12 +222,14 @@ class StringEscapeAnalysisReducer : public Next {
         }
       }
       uint32_t new_id = next_id();
+      elided_string_concat_count_++;
       object_ids_.push_back(index);
       return {new_id, false};
     }
 
     uint32_t RecordOldId(uint32_t old_id) {
       uint32_t new_id = next_id();
+      CHECK_EQ(new_id, old_id + elided_string_concat_count_);
       // Block this id from being used by GetDuplicatedIdForElidedString.
       object_ids_.push_back(ElidedStringPart::Invalid());
       if (old_id >= old_to_new_ids_.size()) {
@@ -243,13 +245,17 @@ class StringEscapeAnalysisReducer : public Next {
     }
 
     Deduplicator* clone(Zone* zone) const {
-      return zone->New<Deduplicator>(object_ids_, old_to_new_ids_);
+      return zone->New<Deduplicator>(object_ids_, old_to_new_ids_,
+                                     elided_string_concat_count_);
     }
 
    private:
     Deduplicator(const ZoneVector<ElidedStringPart>& object_ids,
-                 const ZoneVector<uint32_t>& old_to_new_ids)
-        : object_ids_(object_ids), old_to_new_ids_(old_to_new_ids) {}
+                 const ZoneVector<uint32_t>& old_to_new_ids,
+                 uint32_t elided_string_concat_count)
+        : object_ids_(object_ids),
+          old_to_new_ids_(old_to_new_ids),
+          elided_string_concat_count_(elided_string_concat_count) {}
 
     // TODO(dmercadier): consider using a linked list for {object_ids_} so that
     // we don't ever need to clone it.
@@ -262,6 +268,8 @@ class StringEscapeAnalysisReducer : public Next {
       CHECK_LT(object_ids_.size(), std::numeric_limits<uint32_t>::max());
       return static_cast<uint32_t>(object_ids_.size());
     }
+
+    uint32_t elided_string_concat_count_ = 0;
 
     friend class i::Zone;  // For access to private constructor.
   };
