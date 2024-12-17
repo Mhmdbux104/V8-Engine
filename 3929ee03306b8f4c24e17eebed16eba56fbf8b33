@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "019a5006_2b3c2186",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2024-12-17T12:56:16Z",
+      "side": 1,
+      "message": "We need the raw pointer for the external reference that is code generated, but I\u0027m not sure that we need the external reference.  This isn\u0027t a value that is going to change during the lifetime of the isolate, so it\u0027s easier to just generate a constant.",
+      "parentUuid": "1ad124d0_15fd3f2b",
+      "range": {
+        "startLine": 197,
+        "startChar": 12,
+        "endLine": 197,
+        "endChar": 18
+      },
+      "revId": "3929ee03306b8f4c24e17eebed16eba56fbf8b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1d89555e_c528016f",
         "filename": "include/v8-array-buffer.h",
         "patchSetId": 3
@@ -54,6 +78,30 @@
       "writtenOn": "2024-12-17T12:25:06Z",
       "side": 1,
       "message": "We should only be reducing from the sandbox limit and never be able to increase above?",
+      "range": {
+        "startLine": 387,
+        "startChar": 16,
+        "endLine": 387,
+        "endChar": 44
+      },
+      "revId": "3929ee03306b8f4c24e17eebed16eba56fbf8b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2831cdd8_ef96c9f5",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 387,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2024-12-17T12:56:16Z",
+      "side": 1,
+      "message": "I can add an assert.",
+      "parentUuid": "1d89555e_c528016f",
       "range": {
         "startLine": 387,
         "startChar": 16,
