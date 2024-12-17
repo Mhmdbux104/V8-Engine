@@ -200,5 +200,12 @@ RUNTIME_FUNCTION(Runtime_TypedArraySet) {
   return accessor->CopyElements(source, target, length, offset);
 }
 
+RUNTIME_FUNCTION(Runtime_ArrayBufferMaxByteLength) {
+  HandleScope shs(isolate);
+  intptr_t heap_max =
+      *isolate->array_buffer_allocator()->AddressOfMaxAllocation();
+  return *isolate->factory()->NewNumber(heap_max);
+}
+
 }  // namespace internal
 }  // namespace v8
