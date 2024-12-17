@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52c3824b_c0176292",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-17T12:04:50Z",
+      "side": 1,
+      "message": "This is the WIP change to make the one hot sidetable in the compilation of https://crbug.com/383661627 dense, which roughly halfs compilation time (even though I agree that semantically a sparse representation makes more sense...)",
+      "revId": "d665a3f006246205343ddeb1e98ac0cf408eab9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
