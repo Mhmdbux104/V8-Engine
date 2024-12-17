@@ -47,6 +47,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "537e08a6_a5ec3e51",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-17T09:54:20Z",
+      "side": 1,
+      "message": "Ah, I see that you\u0027ve since then removed this part of the comment and removed the related DCHECKs below... Well, nevermind then :D",
+      "parentUuid": "c1593ba3_6a9ee0ee",
+      "range": {
+        "startLine": 319,
+        "startChar": 63,
+        "endLine": 320,
+        "endChar": 76
+      },
+      "revId": "f231d83cb3c08754413b3ee1aa249cebd4d5445f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72946a1d_df861858",
@@ -60,6 +84,30 @@
       "writtenOn": "2024-12-17T09:40:31Z",
       "side": 1,
       "message": "As per my comment above, I don\u0027t think that this DCHECK always holds.",
+      "range": {
+        "startLine": 325,
+        "startChar": 3,
+        "endLine": 325,
+        "endChar": 65
+      },
+      "revId": "f231d83cb3c08754413b3ee1aa249cebd4d5445f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff5862fd_3593a9da",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-17T09:54:20Z",
+      "side": 1,
+      "message": "(resolving as well since this DCHECK is already gone)",
+      "parentUuid": "72946a1d_df861858",
       "range": {
         "startLine": 325,
         "startChar": 3,
