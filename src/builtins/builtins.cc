@@ -82,7 +82,7 @@ struct BuiltinMetadata {
 #define DECL_ASM(Name, ...) {#Name, Builtins::ASM, {}},
 const BuiltinMetadata builtin_metadata[] = {
     BUILTIN_LIST(DECL_CPP, DECL_TSJ, DECL_TFJ, DECL_TSC, DECL_TFC, DECL_TFS,
-                 DECL_TFH, DECL_BCH, DECL_ASM)};
+                 DECL_TFH, DECL_BCH, DECL_ASM, DECL_TFH)};
 #undef DECL_CPP
 #undef DECL_TFJ
 #undef DECL_TSC
@@ -197,7 +197,8 @@ CallInterfaceDescriptor Builtins::CallInterfaceDescriptorFor(Builtin builtin) {
     break;                                             \
   }
     BUILTIN_LIST(IGNORE_BUILTIN, IGNORE_BUILTIN, IGNORE_BUILTIN, CASE_OTHER,
-                 CASE_OTHER, CASE_OTHER, CASE_OTHER, IGNORE_BUILTIN, CASE_OTHER)
+                 CASE_OTHER, CASE_OTHER, CASE_OTHER, IGNORE_BUILTIN, CASE_OTHER,
+                 CASE_OTHER)
 #undef CASE_OTHER
     default:
       Builtins::Kind kind = Builtins::KindOf(builtin);
@@ -384,8 +385,15 @@ void Builtins::InitializeIsolateDataTables(Isolate* isolate) {
   for (Builtin i = Builtins::kFirst; i <= Builtins::kLast; ++i) {
     DCHECK(Builtins::IsBuiltinId(isolate->builtins()->code(i)->builtin_id()));
     DCHECK(!isolate->builtins()->code(i)->has_instruction_stream());
+    // It should be ISX? but mksnapshot also invoke it(but use ISX version in
+    // mksnapshot may not influence correctness?).
+#if V8_ENABLE_ISX_BUILTIN
+    isolate_data->builtin_entry_table()[ToInt(i)] =
+        embedded_data.InstructionStartOfISX(i);
+#else
     isolate_data->builtin_entry_table()[ToInt(i)] =
         embedded_data.InstructionStartOf(i);
+#endif
   }
 
   // T0 tables.
