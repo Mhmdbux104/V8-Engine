@@ -3105,6 +3105,10 @@ Tagged<HeapObject> Heap::AlignWithFillerBackground(
 
 void* Heap::AllocateExternalBackingStore(
     const std::function<void*(size_t)>& allocate, size_t byte_length) {
+  if (byte_length >
+      *isolate()->array_buffer_allocator()->AddressOfMaxAllocation()) {
+    return nullptr;
+  }
   if (!always_allocate() && new_space()) {
     size_t new_space_backing_store_bytes =
         new_space()->ExternalBackingStoreOverallBytes();
