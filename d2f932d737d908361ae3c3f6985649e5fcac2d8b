@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4a631ac_2cd3bfed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-17T09:30:40Z",
+      "side": 1,
+      "message": "PTAL! The code should be the same as for TF and Maglev.",
+      "revId": "d2f932d737d908361ae3c3f6985649e5fcac2d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
