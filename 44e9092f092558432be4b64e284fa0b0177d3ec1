@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbb88e05_7f8e4234",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3781270
+      },
+      "writtenOn": "2024-12-17T17:57:40Z",
+      "side": 1,
+      "message": "Thanks. I\u0027ll take care of the tests asap. I\u0027m not sure what\u0027s happening with windows, and I\u0027m not too practical with it. Do you know what might be happening, by any chance?",
+      "parentUuid": "3aa2d164_d0817eec",
+      "revId": "44e9092f092558432be4b64e284fa0b0177d3ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cb223b1_bacac3a2",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58da8468_5abecd5f",
+        "filename": "test/wasm-api-tests/memory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 3781270
+      },
+      "writtenOn": "2024-12-17T17:57:40Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9cb223b1_bacac3a2",
+      "revId": "44e9092f092558432be4b64e284fa0b0177d3ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d34522c_276e8977",
@@ -82,6 +118,24 @@
       "writtenOn": "2024-12-13T17:11:17Z",
       "side": 1,
       "message": "nit: I don\u0027t really get why this is passed by-value here, given that `Instance::make()` takes the imports by const-reference. But either way, it\u0027s not important. (You could just avoid some `std::move`s in the callers, if this doesn\u0027t require ownership anyway).",
+      "revId": "44e9092f092558432be4b64e284fa0b0177d3ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72a50b6b_13f6f880",
+        "filename": "test/wasm-api-tests/wasm-api-test.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 3781270
+      },
+      "writtenOn": "2024-12-17T17:57:40Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1d34522c_276e8977",
       "revId": "44e9092f092558432be4b64e284fa0b0177d3ec1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
