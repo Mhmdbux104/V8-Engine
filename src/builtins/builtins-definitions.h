@@ -679,6 +679,9 @@ namespace internal {
   CPP(AsyncDisposableStackPrototypeDefer, JSParameterCount(1))                 \
   CPP(AsyncDisposableStackPrototypeMove, JSParameterCount(0))                  \
                                                                                \
+  /* Typed Array */                                                            \
+  CPP(Uint8ArrayFromBase64, kDontAdaptArgumentsSentinel)                       \
+                                                                               \
   /* Error */                                                                  \
   CPP(ErrorConstructor, kDontAdaptArgumentsSentinel)                           \
   CPP(ErrorCaptureStackTrace, kDontAdaptArgumentsSentinel)                     \
