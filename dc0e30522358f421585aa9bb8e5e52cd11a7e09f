@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97612876_3beaa02d",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 298,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2024-12-17T07:51:26Z",
+      "side": 1,
+      "message": "Drive-by: outdated comment. (And perhaps a short explanation of \u0027why absl\u0027 would be nice).",
+      "revId": "dc0e30522358f421585aa9bb8e5e52cd11a7e09f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
