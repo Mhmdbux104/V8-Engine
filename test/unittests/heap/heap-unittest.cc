@@ -879,5 +879,46 @@ TEST_F(HeapTest, PinningScavengerObjectWithSelfReference) {
   InvokeMinorGC();
 }
 
+namespace {
+class RootOrderVerifyingVisitor final : public RootVisitor {
+ public:
+  void VisitRootPointer(Root root, const char* description,
+                        FullObjectSlot p) final {
+    VisitRoot(root);
+  }
+  void VisitRootPointers(Root root, const char* description,
+                         FullObjectSlot start, FullObjectSlot end) final {
+    VisitRoot(root);
+  }
+
+  void Synchronize(VisitorSynchronization::SyncTag tag) final {
+    if (tag == VisitorSynchronization::SyncTag::kStackRoots) {
+      CHECK(!synced_non_stack_);
+      return;
+    }
+    synced_non_stack_ = true;
+  }
+
+ private:
+  void VisitRoot(Root root) {
+    if (root == Root::kStackRoots) {
+      CHECK(!visited_non_stack_);
+      return;
+    }
+    visited_non_stack_ = true;
+  }
+
+  bool visited_non_stack_ = false;
+  bool synced_non_stack_ = false;
+};
+}  // namespace
+
+TEST_F(HeapTest, RootVisitationAlwaysStartsWithStack) {
+  SafepointScope safepoint_scope(isolate(), SafepointKind::kGlobal);
+  RootOrderVerifyingVisitor root_visitor;
+  base::EnumSet<SkipRoot> options;
+  heap()->IterateRoots(&root_visitor, options);
+}
+
 }  // namespace internal
 }  // namespace v8

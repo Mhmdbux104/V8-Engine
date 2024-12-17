@@ -24,6 +24,7 @@
 #include "src/execution/frame-constants.h"
 #include "src/execution/frames-inl.h"
 #include "src/execution/vm-state-inl.h"
+#include "src/heap/heap-layout.h"
 #include "src/ic/ic-stats.h"
 #include "src/logging/counters.h"
 #include "src/objects/casting-inl.h"
@@ -286,6 +287,9 @@ void StackFrameIterator::Reset(ThreadLocalTop* top) {
 #if V8_ENABLE_WEBASSEMBLY
   auto active_continuation = isolate_->root(RootIndex::kActiveContinuation);
   if (!IsUndefined(active_continuation, isolate_)) {
+    DCHECK_IMPLIES(HeapLayout::InYoungGeneration(active_continuation) &&
+                       isolate_->heap()->gc_state() == Heap::SCAVENGE,
+                   Heap::InFromPage(active_continuation));
     auto continuation = GCSafeCast<WasmContinuationObject>(active_continuation,
                                                            isolate_->heap());
     if (!first_stack_only_) {
