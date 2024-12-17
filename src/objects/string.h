@@ -531,6 +531,16 @@ V8_OBJECT class String : public Name {
   template <typename SinkCharT>
   EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
   static void WriteToFlat2(SinkCharT* dst, Tagged<ConsString> src,
+                           const SharedStringAccessGuardIfNeeded& aguard,
+                           const DisallowGarbageCollection& no_gc);
+  template <typename SinkCharT>
+  EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+  static void WriteToFlat2(SinkCharT* dst, Tagged<String> src,
+                           const SharedStringAccessGuardIfNeeded& aguard,
+                           const DisallowGarbageCollection& no_gc);
+  template <typename SinkCharT>
+  EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE)
+  static void WriteToFlat2(SinkCharT* dst, Tagged<String> src,
                            uint32_t src_index, uint32_t length,
                            const SharedStringAccessGuardIfNeeded& aguard,
                            const DisallowGarbageCollection& no_gc);

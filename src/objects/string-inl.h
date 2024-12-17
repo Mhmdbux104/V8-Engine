@@ -697,7 +697,7 @@ V8_EXPORT_PRIVATE HandleType<String> String::SlowFlatten(
     }
     DisallowGarbageCollection no_gc;
     Tagged<ConsString> raw_cons = *cons;
-    WriteToFlat2(flat->GetChars(no_gc), raw_cons, 0, length,
+    WriteToFlat2(flat->GetChars(no_gc), raw_cons,
                  SharedStringAccessGuardIfNeeded::NotNeeded(), no_gc);
     raw_cons->set_first(*flat);
     raw_cons->set_second(ReadOnlyRoots(isolate).empty_string());
@@ -718,7 +718,7 @@ V8_EXPORT_PRIVATE HandleType<String> String::SlowFlatten(
     }
     DisallowGarbageCollection no_gc;
     Tagged<ConsString> raw_cons = *cons;
-    WriteToFlat2(flat->GetChars(no_gc), raw_cons, 0, length,
+    WriteToFlat2(flat->GetChars(no_gc), raw_cons,
                  SharedStringAccessGuardIfNeeded::NotNeeded(), no_gc);
     raw_cons->set_first(*flat);
     raw_cons->set_second(ReadOnlyRoots(isolate).empty_string());
