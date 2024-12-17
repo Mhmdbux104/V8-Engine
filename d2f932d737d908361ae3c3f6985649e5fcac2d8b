@@ -16,6 +16,23 @@
       "message": "PTAL! The code should be the same as for TF and Maglev.",
       "revId": "d2f932d737d908361ae3c3f6985649e5fcac2d8b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d10a343_2cfdb177",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-17T10:09:22Z",
+      "side": 1,
+      "message": "LGTM. Please don\u0027t forget to manually run `test/mjsunit/mutable-int32-slot.js` with --turboshaft-from-maglev, if not already done, since I have yet to add the maglev-to-turboshaft variant. (I\u0027ll try to do it this week)",
+      "revId": "d2f932d737d908361ae3c3f6985649e5fcac2d8b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
