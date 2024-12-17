@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e1122a9_2c8989b5",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1888,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-17T14:44:44Z",
+      "side": 1,
+      "message": "maybe this would be better as an if-else chain, checking for\n```\nif (NodeTypeIs(combined_type, NodeType::kSmi)) { ... }\nelse if (NodeTypeIs(combined_type, NodeType::kNumber)) { ... }\nelse if (NodeTypeIs(combined_type, NodeType::kNumberOrOddball)) { ... }\nelse { ... }\n```\nThen you\u0027re doing a bit test and don\u0027t need to enumerate all possible NumberOrOddball subtypes.\n\nYou may also want to update `allowed_input_type` based on the combined type, since you\u0027ve already pre-narrowed it.",
+      "range": {
+        "startLine": 1888,
+        "startChar": 6,
+        "endLine": 1888,
+        "endChar": 12
+      },
+      "revId": "5be818a07a5d2d4297a879f4d87db67c0b3981f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4be9c521_3e377494",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-17T14:44:44Z",
+      "side": 1,
+      "message": "it\u0027s odd but I guess not wrong to drop the `1\u003c\u003c7` for Boolean. Can you renumber the other bits too?",
+      "range": {
+        "startLine": 609,
+        "startChar": 0,
+        "endLine": 610,
+        "endChar": 61
+      },
+      "revId": "5be818a07a5d2d4297a879f4d87db67c0b3981f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
