@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf8c1d68_5a6f091c",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1888,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-12-17T15:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8e1122a9_2c8989b5",
+      "range": {
+        "startLine": 1888,
+        "startChar": 6,
+        "endLine": 1888,
+        "endChar": 12
+      },
+      "revId": "5be818a07a5d2d4297a879f4d87db67c0b3981f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4be9c521_3e377494",
@@ -37,6 +61,30 @@
       "writtenOn": "2024-12-17T14:44:44Z",
       "side": 1,
       "message": "it\u0027s odd but I guess not wrong to drop the `1\u003c\u003c7` for Boolean. Can you renumber the other bits too?",
+      "range": {
+        "startLine": 609,
+        "startChar": 0,
+        "endLine": 610,
+        "endChar": 61
+      },
+      "revId": "5be818a07a5d2d4297a879f4d87db67c0b3981f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6669d96f_7d8b7e22",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-12-17T15:15:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4be9c521_3e377494",
       "range": {
         "startLine": 609,
         "startChar": 0,
