@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04704877_37defdcc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-17T15:31:41Z",
+      "side": 1,
+      "message": "```suggestion\noff. This is a workaround to fix deprecated non-leaptiering\nbuilds in combination with static roots.\n```",
+      "revId": "0f8b10c81ff858efe6a486b4bae04f5d80d64044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be47cdb7_add7a627",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-17T15:31:41Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "0f8b10c81ff858efe6a486b4bae04f5d80d64044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
