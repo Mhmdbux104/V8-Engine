@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d173cc20_0d8bd4d5",
+        "filename": "src/compiler/turboshaft/dead-code-elimination-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 506,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-12-17T16:13:18Z",
+      "side": 1,
+      "message": "TODO: Make this configurable before landing.",
+      "range": {
+        "startLine": 506,
+        "startChar": 29,
+        "endLine": 506,
+        "endChar": 67
+      },
+      "revId": "ce123f0ff195555a9c5090c33cbf7b0e82b99118",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
