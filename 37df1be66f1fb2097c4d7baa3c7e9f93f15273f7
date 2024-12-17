@@ -98,6 +98,24 @@
       "parentUuid": "03d10d11_98376693",
       "revId": "37df1be66f1fb2097c4d7baa3c7e9f93f15273f7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "316df0e4_9df750d8",
+        "filename": "src/inspector/v8-debugger.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1056,
+      "author": {
+        "id": 1447167
+      },
+      "writtenOn": "2024-12-17T08:54:59Z",
+      "side": 1,
+      "message": "I\u0027ve tested this locally and it works, likely through the call path Simon mentions. But in any case, I\u0027ve abandoned this change until we have a better idea of its usefuleness and impact in performance to determine if it\u0027s worth landing. Thanks!",
+      "parentUuid": "00b98299_d7a92da6",
+      "revId": "37df1be66f1fb2097c4d7baa3c7e9f93f15273f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
