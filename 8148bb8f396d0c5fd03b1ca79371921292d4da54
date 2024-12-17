@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b90fe927_98a0b0a6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-17T17:10:32Z",
+      "side": 1,
+      "message": "Nico, could you review, because it fixes the DCE complexity issue fully (for whatever reason!?) of the binary we looked at together today.\nDarius, could you review, because you seem to be the loop unrolling expert.\nCC Thibaud FYI.",
+      "revId": "8148bb8f396d0c5fd03b1ca79371921292d4da54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b60655d_05ed802b",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-17T17:10:32Z",
+      "side": 1,
+      "message": "Is it correct that `1` means _not_ unrolling at all here? I.e., Is my understanding correct that with an unroll count of N we will have N total copies of the loop body in the function, N-1 from the unrolling, and the 1 original body.",
+      "revId": "8148bb8f396d0c5fd03b1ca79371921292d4da54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d670273d_05d8492e",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-17T17:10:32Z",
+      "side": 1,
+      "message": "This is quite arbitrary, it just seems large anough that we should never hit it in JavaScript, and it\u0027s below the operation count for the huge function of https://crbug.com/383661627 (1.7M operations).",
+      "revId": "8148bb8f396d0c5fd03b1ca79371921292d4da54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
