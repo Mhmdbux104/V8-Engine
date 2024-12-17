@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "39276405_c2d1069a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-17T14:32:51Z",
+      "side": 1,
+      "message": "LGTM % comments; thanks for fixing this :)",
+      "revId": "ceb49370671a1d7da5fb5fa456668348a69d1542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d8789305_7fcd748c",
+        "filename": "src/compiler/turboshaft/maglev-early-lowering-reducer-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 402,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-17T14:32:51Z",
+      "side": 1,
+      "message": "`LoadMapField` already returns a `V\u003cMap\u003e`, so no need to cast.",
+      "range": {
+        "startLine": 402,
+        "startChar": 10,
+        "endLine": 402,
+        "endChar": 22
+      },
+      "revId": "ceb49370671a1d7da5fb5fa456668348a69d1542",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
