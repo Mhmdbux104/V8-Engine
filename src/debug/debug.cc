@@ -1384,7 +1384,7 @@ void Debug::PrepareStepOnThrow() {
       Deoptimizer::DeoptimizeFunction(frame->function());
     }
     std::vector<FrameSummary> summaries;
-    frame->Summarize(&summaries);
+    frame->Summarize(&summaries, nullptr);
     for (size_t i = summaries.size(); i != 0; i--, current_frame_count--) {
       const FrameSummary& summary = summaries[i - 1];
       if (!found_handler) {
@@ -2897,7 +2897,7 @@ void Debug::PrintBreakLocation() {
   if (iterator.done()) return;
   CommonFrame* frame = iterator.frame();
   std::vector<FrameSummary> frames;
-  frame->Summarize(&frames);
+  frame->Summarize(&frames, nullptr);
   int inlined_frame_index = static_cast<int>(frames.size() - 1);
   FrameInspector inspector(frame, inlined_frame_index, isolate_);
   int source_position = inspector.GetSourcePosition();

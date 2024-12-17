@@ -428,7 +428,7 @@ FrameSummary DebuggableStackFrameIterator::GetTopValidFrame() const {
   // Like FrameSummary::GetTop, but additionally observes
   // DebuggableStackFrameIterator filtering semantics.
   std::vector<FrameSummary> frames;
-  frame()->Summarize(&frames);
+  frame()->Summarize(&frames, nullptr);
   if (is_javascript()) {
     for (int i = static_cast<int>(frames.size()) - 1; i >= 0; i--) {
       const FrameSummary& summary = frames[i];
@@ -1260,7 +1260,8 @@ void ExitFrame::FillState(Address fp, Address sp, State* state) {
   state->constant_pool_address = nullptr;
 }
 
-void BuiltinExitFrame::Summarize(std::vector<FrameSummary>* frames) const {
+void BuiltinExitFrame::Summarize(std::vector<FrameSummary>* frames,
+                                 bool* prev_frame_was_constructor) const {
   DCHECK(frames->empty());
   DirectHandle<FixedArray> parameters = GetParameters();
   DisallowGarbageCollection no_gc;
@@ -1377,7 +1378,8 @@ Handle<FixedArray> ApiCallbackExitFrame::GetParameters() const {
   return parameters;
 }
 
-void ApiCallbackExitFrame::Summarize(std::vector<FrameSummary>* frames) const {
+void ApiCallbackExitFrame::Summarize(std::vector<FrameSummary>* frames,
+                                     bool* prev_frame_was_constructor) const {
   DCHECK(frames->empty());
   DirectHandle<FixedArray> parameters = GetParameters();
   DirectHandle<JSFunction> function = GetFunction();
@@ -1407,7 +1409,8 @@ static_assert(ApiAccessorExitFrameConstants::kPropertyCallbackInfoHolderIndex ==
 static_assert(ApiAccessorExitFrameConstants::kPropertyCallbackInfoArgsLength ==
               PropertyCallbackArguments::kArgsLength);
 
-void ApiAccessorExitFrame::Summarize(std::vector<FrameSummary>* frames) const {
+void ApiAccessorExitFrame::Summarize(std::vector<FrameSummary>* frames,
+                                     bool* prev_frame_was_constructor) const {
   // This frame is not supposed to appear in exception stack traces.
   DCHECK(IsName(property_name()));
   DCHECK(IsJSReceiver(receiver()));
@@ -1557,7 +1560,8 @@ void CommonFrame::ComputeCallerState(State* state) const {
       fp() + StandardFrameConstants::kConstantPoolOffset);
 }
 
-void CommonFrame::Summarize(std::vector<FrameSummary>* functions) const {
+void CommonFrame::Summarize(std::vector<FrameSummary>* functions,
+                            bool* prev_frame_was_constructor) const {
   // This should only be called on frames which override this method.
   UNREACHABLE();
 }
@@ -2255,7 +2259,7 @@ void MaglevFrame::Iterate(RootVisitor* v) const {
 
 Handle<JSFunction> MaglevFrame::GetInnermostFunction() const {
   std::vector<FrameSummary> frames;
-  Summarize(&frames);
+  Summarize(&frames, nullptr);
   return frames.back().AsJavaScript().function();
 }
 
@@ -2432,7 +2436,8 @@ int StubFrame::LookupExceptionHandlerInTable() {
   return table.LookupReturn(pc_offset);
 }
 
-void StubFrame::Summarize(std::vector<FrameSummary>* frames) const {
+void StubFrame::Summarize(std::vector<FrameSummary>* frames,
+                          bool* prev_frame_was_constructor) const {
 #if V8_ENABLE_WEBASSEMBLY
   Tagged<Code> code = LookupCode();
   if (code->kind() != CodeKind::BUILTIN) return;
@@ -2529,7 +2534,8 @@ bool CommonFrameWithJSLinkage::IsConstructor() const {
 }
 
 void CommonFrameWithJSLinkage::Summarize(
-    std::vector<FrameSummary>* functions) const {
+    std::vector<FrameSummary>* functions,
+    bool* prev_frame_was_constructor) const {
   DCHECK(functions->empty());
   Tagged<GcSafeCode> code;
   int offset = -1;
@@ -3013,7 +3019,7 @@ FrameSummary::~FrameSummary() {
 
 FrameSummary FrameSummary::GetTop(const CommonFrame* frame) {
   std::vector<FrameSummary> frames;
-  frame->Summarize(&frames);
+  frame->Summarize(&frames, nullptr);
   DCHECK_LT(0, frames.size());
   return frames.back();
 }
@@ -3024,7 +3030,7 @@ FrameSummary FrameSummary::GetBottom(const CommonFrame* frame) {
 
 FrameSummary FrameSummary::GetSingle(const CommonFrame* frame) {
   std::vector<FrameSummary> frames;
-  frame->Summarize(&frames);
+  frame->Summarize(&frames, nullptr);
   DCHECK_EQ(1, frames.size());
   return frames.front();
 }
@@ -3032,7 +3038,7 @@ FrameSummary FrameSummary::GetSingle(const CommonFrame* frame) {
 FrameSummary FrameSummary::Get(const CommonFrame* frame, int index) {
   DCHECK_LE(0, index);
   std::vector<FrameSummary> frames;
-  frame->Summarize(&frames);
+  frame->Summarize(&frames, nullptr);
   DCHECK_GT(frames.size(), index);
   return frames[index];
 }
@@ -3082,7 +3088,8 @@ FRAME_SUMMARY_DISPATCH(Handle<StackFrameInfo>, CreateStackFrameInfo)
 #undef CASE_WASM_INTERPRETED
 #undef FRAME_SUMMARY_DISPATCH
 
-void OptimizedJSFrame::Summarize(std::vector<FrameSummary>* frames) const {
+void OptimizedJSFrame::Summarize(std::vector<FrameSummary>* frames,
+                                 bool* prev_frame_was_constructor) const {
   DCHECK(frames->empty());
   DCHECK(is_optimized());
 
@@ -3090,7 +3097,7 @@ void OptimizedJSFrame::Summarize(std::vector<FrameSummary>* frames) const {
   // TODO(turbofan): Revisit once we support deoptimization across the board.
   DirectHandle<Code> code(LookupCode(), isolate());
   if (code->kind() == CodeKind::BUILTIN) {
-    return JavaScriptFrame::Summarize(frames);
+    return JavaScriptFrame::Summarize(frames, prev_frame_was_constructor);
   }
 
   int deopt_index = SafepointEntry::kNoDeoptIndex;
@@ -3196,6 +3203,11 @@ void OptimizedJSFrame::Summarize(std::vector<FrameSummary>* frames) const {
       frames->push_back(summary);
 #endif  // V8_ENABLE_WEBASSEMBLY
     }
+  }
+  if (is_constructor && prev_frame_was_constructor) {
+    // If {is_constructor} is true, then we haven't inlined the contructor in
+    // the optimized frames and the previous visited frame was a constructor.
+    *prev_frame_was_constructor = true;
   }
 }
 
@@ -3358,7 +3370,8 @@ Tagged<Object> UnoptimizedJSFrame::ReadInterpreterRegister(
   return GetExpression(index + register_index);
 }
 
-void UnoptimizedJSFrame::Summarize(std::vector<FrameSummary>* functions) const {
+void UnoptimizedJSFrame::Summarize(std::vector<FrameSummary>* functions,
+                                   bool* prev_frame_was_constructor) const {
   DCHECK(functions->empty());
   DirectHandle<AbstractCode> abstract_code(
       Cast<AbstractCode>(GetBytecodeArray()), isolate());
@@ -3512,7 +3525,8 @@ Tagged<Object> WasmFrame::context() const {
   return trusted_instance_data()->native_context();
 }
 
-void WasmFrame::Summarize(std::vector<FrameSummary>* functions) const {
+void WasmFrame::Summarize(std::vector<FrameSummary>* functions,
+                          bool* prev_frame_was_constructor) const {
   DCHECK(functions->empty());
   // The {WasmCode*} escapes this scope via the {FrameSummary}, which is fine,
   // since this code object is part of our stack.
@@ -3845,7 +3859,8 @@ void WasmInterpreterEntryFrame::Print(StringStream* accumulator, PrintMode mode,
 }
 
 void WasmInterpreterEntryFrame::Summarize(
-    std::vector<FrameSummary>* functions) const {
+    std::vector<FrameSummary>* functions,
+    bool* prev_frame_was_constructor) const {
   Handle<WasmInstanceObject> instance(wasm_instance(), isolate());
   std::vector<WasmInterpreterStackEntry> interpreted_stack =
       WasmInterpreterObject::GetInterpretedStack(

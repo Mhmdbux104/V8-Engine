@@ -451,7 +451,7 @@ Handle<JSObject> ArgumentsFromDeoptInfo(JavaScriptFrame* frame,
 int FindFunctionInFrame(JavaScriptFrame* frame,
                         DirectHandle<JSFunction> function) {
   std::vector<FrameSummary> frames;
-  frame->Summarize(&frames);
+  frame->Summarize(&frames, nullptr);
   for (size_t i = frames.size(); i != 0; i--) {
     if (*frames[i - 1].AsJavaScript().function() == *function) {
       return static_cast<int>(i) - 1;
@@ -651,7 +651,7 @@ class FrameFunctionIterator {
     DCHECK_EQ(-1, inlined_frame_index_);
     if (frame_iterator_.done()) return;
     JavaScriptFrame* frame = frame_iterator_.frame();
-    frame->Summarize(&frames_);
+    frame->Summarize(&frames_, nullptr);
     inlined_frame_index_ = static_cast<int>(frames_.size());
     DCHECK_LT(0, inlined_frame_index_);
   }

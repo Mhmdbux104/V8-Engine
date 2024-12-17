@@ -84,6 +84,7 @@
 #include "src/numbers/hash-seed-inl.h"
 #include "src/objects/backing-store.h"
 #include "src/objects/call-site-info-inl.h"
+#include "src/objects/call-site-info.h"
 #include "src/objects/elements.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/hash-table-inl.h"
@@ -861,6 +862,14 @@ class CallSiteBuilder {
     elements_ = isolate->factory()->NewFixedArray(std::min(64, limit));
   }
 
+  void SetPrevFrameAsConstructor() {
+    DCHECK(!Full());
+    DCHECK_GE(index_, 0);
+    Tagged<CallSiteInfo> info =
+        Tagged<CallSiteInfo>::cast(elements_->get(index_ - 1));
+    info->set_flags(info->flags() | CallSiteInfo::kIsConstructor);
+  }
+
   bool Visit(FrameSummary const& summary) {
     if (Full()) return false;
 #if V8_ENABLE_WEBASSEMBLY
@@ -1307,6 +1316,7 @@ template <typename Visitor>
 void VisitStack(Isolate* isolate, Visitor* visitor,
                 StackTrace::StackTraceOptions options = StackTrace::kDetailed) {
   DisallowJavascriptExecution no_js(isolate);
+  bool prev_frame_was_constructor = false;
   for (StackFrameIterator it(isolate); !it.done(); it.Advance()) {
     StackFrame* frame = it.frame();
     switch (frame->type()) {
@@ -1331,7 +1341,12 @@ void VisitStack(Isolate* isolate, Visitor* visitor,
         // A standard frame may include many summarized frames (due to
         // inlining).
         std::vector<FrameSummary> summaries;
-        CommonFrame::cast(frame)->Summarize(&summaries);
+        CommonFrame::cast(frame)->Summarize(&summaries,
+                                            &prev_frame_was_constructor);
+        if (prev_frame_was_constructor) {
+          visitor->SetPrevFrameAsConstructor();
+          prev_frame_was_constructor = false;
+        }
         for (auto rit = summaries.rbegin(); rit != summaries.rend(); ++rit) {
           FrameSummary& summary = *rit;
           // Skip frames from other origins when asked to do so.
@@ -1551,6 +1566,10 @@ class StackFrameBuilder {
         index_(0),
         limit_(limit) {}
 
+  void SetPrevFrameAsConstructor() {
+    // Nothing to do.
+  }
+
   bool Visit(FrameSummary& summary) {
     // Check if we have enough capacity left.
     if (index_ >= limit_) return false;
@@ -1595,6 +1614,10 @@ class CurrentScriptNameStackVisitor {
   explicit CurrentScriptNameStackVisitor(Isolate* isolate)
       : isolate_(isolate) {}
 
+  void SetPrevFrameAsConstructor() {
+    // Nothing to do.
+  }
+
   bool Visit(FrameSummary& summary) {
     // Skip frames that aren't subject to debugging. Keep this in sync with
     // StackFrameBuilder::Visit so both visitors visit the same frames.
@@ -1621,6 +1644,10 @@ class CurrentScriptNameStackVisitor {
 
 class CurrentScriptStackVisitor {
  public:
+  void SetPrevFrameAsConstructor() {
+    // Nothing to do.
+  }
+
   bool Visit(FrameSummary& summary) {
     // Skip frames that aren't subject to debugging. Keep this in sync with
     // StackFrameBuilder::Visit so both visitors visit the same frames.
@@ -2645,7 +2672,7 @@ class StackFrameSummaryIterator {
  private:
   void InitSummaries() {
     if (!done() && frame()->is_javascript()) {
-      JavaScriptFrame::cast(frame())->Summarize(&summaries_);
+      JavaScriptFrame::cast(frame())->Summarize(&summaries_, nullptr);
       DCHECK_GT(summaries_.size(), 0);
       index_ = summaries_.size() - 1;
     }

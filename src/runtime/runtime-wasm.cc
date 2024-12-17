@@ -265,7 +265,7 @@ RUNTIME_FUNCTION(Runtime_TrapHandlerThrowWasmError) {
   // TODO(ahaas): We cannot use frame->position() here because for inlined
   // function it does not return the correct source position. We should remove
   // frame->position() to avoid problems in the future.
-  frame->Summarize(&summary);
+  frame->Summarize(&summary, nullptr);
   DCHECK(summary.back().IsWasm());
   int pos = summary.back().AsWasm().SourcePosition();
 

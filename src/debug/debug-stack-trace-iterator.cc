@@ -237,7 +237,7 @@ void DebugStackTraceIterator::UpdateInlineFrameIndexAndResumableFnOnStack() {
   CHECK(!iterator_.done());
 
   std::vector<FrameSummary> frames;
-  iterator_.frame()->Summarize(&frames);
+  iterator_.frame()->Summarize(&frames, nullptr);
   inlined_frame_index_ = static_cast<int>(frames.size());
 
   if (resumable_fn_on_stack_) return;

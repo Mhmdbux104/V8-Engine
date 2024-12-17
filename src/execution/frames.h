@@ -639,7 +639,8 @@ class CommonFrame : public StackFrame {
   // Build a list with summaries for this frame including all inlined frames.
   // The functions are ordered bottom-to-top (i.e. summaries.last() is the
   // top-most activation; caller comes before callee).
-  virtual void Summarize(std::vector<FrameSummary>* frames) const;
+  virtual void Summarize(std::vector<FrameSummary>* frames,
+                         bool* prev_frame_was_constructor) const;
 
   static CommonFrame* cast(StackFrame* frame) {
     // It is always safe to cast to common.
@@ -721,7 +722,8 @@ class CommonFrameWithJSLinkage : public CommonFrame {
   virtual bool IsConstructor() const;
 
   // Summarize Frame
-  void Summarize(std::vector<FrameSummary>* frames) const override;
+  void Summarize(std::vector<FrameSummary>* frames,
+                 bool* prev_frame_was_constructor) const override;
 
  protected:
   inline explicit CommonFrameWithJSLinkage(StackFrameIteratorBase* iterator);
@@ -931,7 +933,8 @@ class BuiltinExitFrame : public ExitFrame {
              int index) const override;
 
   // Summarize Frame
-  void Summarize(std::vector<FrameSummary>* frames) const override;
+  void Summarize(std::vector<FrameSummary>* frames,
+                 bool* prev_frame_was_constructor) const override;
 
  protected:
   inline explicit BuiltinExitFrame(StackFrameIteratorBase* iterator);
@@ -974,7 +977,8 @@ class ApiCallbackExitFrame : public ExitFrame {
              int index) const override;
 
   // Summarize Frame
-  void Summarize(std::vector<FrameSummary>* frames) const override;
+  void Summarize(std::vector<FrameSummary>* frames,
+                 bool* prev_frame_was_constructor) const override;
 
   static ApiCallbackExitFrame* cast(StackFrame* frame) {
     DCHECK(frame->is_api_callback_exit());
@@ -1013,7 +1017,8 @@ class ApiAccessorExitFrame : public ExitFrame {
              int index) const override;
 
   // Summarize Frame
-  void Summarize(std::vector<FrameSummary>* frames) const override;
+  void Summarize(std::vector<FrameSummary>* frames,
+                 bool* prev_frame_was_constructor) const override;
 
   static ApiAccessorExitFrame* cast(StackFrame* frame) {
     DCHECK(frame->is_api_accessor_exit());
@@ -1041,7 +1046,8 @@ class StubFrame : public TypedFrame {
   // TurboFan stub frames are supported.
   int LookupExceptionHandlerInTable();
 
-  void Summarize(std::vector<FrameSummary>* frames) const override;
+  void Summarize(std::vector<FrameSummary>* frames,
+                 bool* prev_frame_was_constructor) const override;
 
  protected:
   inline explicit StubFrame(StackFrameIteratorBase* iterator);
@@ -1058,7 +1064,8 @@ class OptimizedJSFrame : public JavaScriptFrame {
   void GetFunctions(
       std::vector<Tagged<SharedFunctionInfo>>* functions) const override;
 
-  void Summarize(std::vector<FrameSummary>* frames) const override;
+  void Summarize(std::vector<FrameSummary>* frames,
+                 bool* prev_frame_was_constructor) const override;
 
   Tagged<DeoptimizationData> GetDeoptimizationData(Tagged<Code> code,
                                                    int* deopt_index) const;
@@ -1100,7 +1107,8 @@ class UnoptimizedJSFrame : public JavaScriptFrame {
   inline void SetFeedbackVector(Tagged<FeedbackVector> feedback_vector);
 
   // Build a list with summaries for this frame including all inlined frames.
-  void Summarize(std::vector<FrameSummary>* frames) const override;
+  void Summarize(std::vector<FrameSummary>* frames,
+                 bool* prev_frame_was_constructor) const override;
 
   static UnoptimizedJSFrame* cast(StackFrame* frame) {
     DCHECK(frame->is_unoptimized_js());
@@ -1271,7 +1279,8 @@ class WasmFrame : public TypedFrame {
   int generated_code_offset() const;
   bool is_inspectable() const;
 
-  void Summarize(std::vector<FrameSummary>* frames) const override;
+  void Summarize(std::vector<FrameSummary>* frames,
+                 bool* prev_frame_was_constructor) const override;
 
   static WasmFrame* cast(StackFrame* frame) {
     DCHECK(frame->is_wasm()
@@ -1332,7 +1341,8 @@ class WasmInterpreterEntryFrame final : public WasmFrame {
   void Print(StringStream* accumulator, PrintMode mode,
              int index) const override;
 
-  void Summarize(std::vector<FrameSummary>* frames) const override;
+  void Summarize(std::vector<FrameSummary>* frames,
+                 bool* prev_frame_was_constructor) const override;
 
   // Determine the code for the frame.
   Tagged<HeapObject> unchecked_code() const override;
