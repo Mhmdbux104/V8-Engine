@@ -1056,7 +1056,7 @@ ArchOpcode GetLoadOpcode(turboshaft::MemoryRepresentation loaded_rep,
       DCHECK_EQ(result_rep, RegisterRepresentation::Word64());
       return kX64Movq;
     case MemoryRepresentation::Float16():
-      DCHECK_EQ(result_rep, RegisterRepresentation::Float32());
+      DCHECK_EQ(result_rep, RegisterRepresentation::Word32());
       return kX64Movsh;
     case MemoryRepresentation::Float32():
       DCHECK_EQ(result_rep, RegisterRepresentation::Float32());
@@ -7778,7 +7778,7 @@ InstructionSelector::SupportedMachineOperatorFlags() {
   if (CpuFeatures::IsSupported(F16C)) {
     flags |= MachineOperatorBuilder::kFloat16;
     if (CpuFeatures::IsSupported(AVX)) {
-      flags |= MachineOperatorBuilder::kTruncateFloat64ToFloat16RawBits;
+      flags |= MachineOperatorBuilder::kFloat16RawBitsConversion;
     }
   }
   return flags;
