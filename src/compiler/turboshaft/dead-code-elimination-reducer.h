@@ -177,21 +177,47 @@ inline std::ostream& operator<<(std::ostream& stream,
 
 class DeadCodeAnalysis {
  public:
-  explicit DeadCodeAnalysis(Graph& graph, Zone* phase_zone)
+  enum class Version {
+    kSimplified,
+    kFull,
+  };
+  explicit DeadCodeAnalysis(Graph& graph, Zone* phase_zone,
+                            Version version = Version::kFull)
       : graph_(graph),
         liveness_(graph.op_id_count(), OperationState::kDead, phase_zone,
                   &graph),
         entry_control_state_(graph.block_count(), ControlState::Unreachable(),
                              phase_zone),
-        rewritable_branch_targets_(phase_zone, &graph) {}
+        rewritable_branch_targets_(phase_zone, &graph),
+        version_(version) {}
 
   template <bool trace_analysis>
   std::pair<FixedOpIndexSidetable<OperationState::Liveness>,
             SparseOpIndexSideTable<BlockIndex>>
   Run() {
     if constexpr (trace_analysis) {
-      std::cout << "===== Running Dead Code Analysis =====\n";
+      std::cout << "===== Running Dead Code Analysis ("
+                << (version_ == Version::kFull ? "full" : "simplified")
+                << ")=====\n";
     }
+    if (version_ == Version::kSimplified) {
+      // We initially mark all loop Phis as live to avoid having to revisit
+      // loops.
+      for (const Block& block : graph_.blocks()) {
+        if (block.IsLoop()) {
+          entry_control_state_[block.index()] = ControlState::NotEliminatable();
+          for (OpIndex index : graph_.OperationIndices(block)) {
+            if (const PhiOp* phi = graph_.Get(index).TryCast<PhiOp>()) {
+              liveness_[index] = OperationState::kLive;
+              for (OpIndex input : phi->inputs()) {
+                liveness_[input] = OperationState::kLive;
+              }
+            }
+          }
+        }
+      }
+    }
+
     for (uint32_t unprocessed_count = graph_.block_count();
          unprocessed_count > 0;) {
       BlockIndex block_index = static_cast<BlockIndex>(unprocessed_count - 1);
@@ -290,6 +316,9 @@ class DeadCodeAnalysis {
           // the loop.
           if (liveness_[phi.inputs()[PhiOp::kLoopPhiBackEdgeIndex]] <
               op_state) {
+            // We never have to revisit loops, because all Phis are marked live
+            // before.
+            DCHECK_NE(version_, Version::kSimplified);
             if constexpr (trace_analysis) {
               std::cout
                   << "Operation state has changed. Need to revisit loop.\n";
@@ -383,6 +412,9 @@ class DeadCodeAnalysis {
       }
 
       if (entry_control_state_[block.index()] != control_state) {
+        // In simplified version we should have marked those blocks not
+        // eliminatable up front to avoid revisiting.
+        DCHECK_NE(version_, Version::kSimplified);
         if constexpr (trace_analysis) {
           std::cout << "Control state has changed. Need to revisit loop.\n";
         }
@@ -408,6 +440,7 @@ class DeadCodeAnalysis {
   FixedOpIndexSidetable<OperationState::Liveness> liveness_;
   FixedBlockSidetable<ControlState> entry_control_state_;
   SparseOpIndexSideTable<BlockIndex> rewritable_branch_targets_;
+  Version version_;
   // The stack check at function entry of leaf functions can be eliminated, as
   // it is guaranteed that another stack check will be hit eventually. This flag
   // records if the current function is a leaf function.
@@ -469,8 +502,8 @@ class DeadCodeEliminationReducer
   std::optional<FixedOpIndexSidetable<OperationState::Liveness>> liveness_;
   SparseOpIndexSideTable<BlockIndex> branch_rewrite_targets_{
       Asm().phase_zone(), &Asm().input_graph()};
-  DeadCodeAnalysis analyzer_{Asm().modifiable_input_graph(),
-                             Asm().phase_zone()};
+  DeadCodeAnalysis analyzer_{Asm().modifiable_input_graph(), Asm().phase_zone(),
+                             DeadCodeAnalysis::Version::kSimplified};
 };
 
 #include "src/compiler/turboshaft/undef-assembler-macros.inc"
