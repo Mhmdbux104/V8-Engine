@@ -16,6 +16,23 @@
       "message": "hi Nico, could you review this small fix? ( https://chromium-review.googlesource.com/c/v8/v8/+/6080518/2..3 ) Pinpoint confirms no regression with this version.",
       "revId": "76e44795692577b9c395b5f350257fe51fa64288",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f092c932_473481ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-17T10:00:17Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "76e44795692577b9c395b5f350257fe51fa64288",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
