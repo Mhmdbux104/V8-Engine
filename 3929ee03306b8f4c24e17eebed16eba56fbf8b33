@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "703da6dc_71ef2bb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-12-17T12:02:24Z",
+      "side": 1,
+      "message": "Lgtm. @Saelo, can you have a quick look? What do you think?",
+      "revId": "3929ee03306b8f4c24e17eebed16eba56fbf8b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
