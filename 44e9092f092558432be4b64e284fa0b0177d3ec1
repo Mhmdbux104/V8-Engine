@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "96b20db9_bb0036a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-17T18:57:49Z",
+      "side": 1,
+      "message": "I\u0027m not an expert on that either, but I know that our `V8_EXPORT` macro (see `include/v8-config.h` is more complicated; in particular it distinguishes between \"building the library\" and \"using the library\". Perhaps you need to `#define WASM_API_EXPORT` at the top of `c-api.h` to say `dllexport`? (Do it either before #including `wasm.hh`, or first `#undef` its definition.)\nPerhaps godbolt.org can help you figure out the Windows issue with lower latency than running try jobs on this CL.\n\nThe ASan bot also reports a variety of memory leaks. Looks as if the `ownvec`/`destroyer` machinery wasn\u0027t working?! That should at least be easy to repro on Linux, see the bot\u0027s GN args (https://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8728281709853072321/+/u/build/lookup_GN_args/gn_args) for how to reproduce the same build.",
+      "parentUuid": "6b689e2f_91a1d1a7",
+      "revId": "44e9092f092558432be4b64e284fa0b0177d3ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cb223b1_bacac3a2",
