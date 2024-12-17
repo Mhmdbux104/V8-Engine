@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd55ebad_6b9ed38d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-17T13:51:14Z",
+      "side": 1,
+      "message": "PTAL again, I had to make torque be a bit more permissive with SLOW_DCHECKs during heap init.",
+      "revId": "c8d694600460efa0b8a5767c6e79fbb2df58e1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
