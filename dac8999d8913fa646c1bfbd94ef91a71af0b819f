@@ -1,0 +1,79 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e3dce4bc_c8e2346f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-12-17T14:08:47Z",
+      "side": 1,
+      "message": "Overall this looks good from my side. For the sandbox I think we really only need to make sure that we cannot allocate arraybuffers larger than the max buffer size, but I think even that wouldn\u0027t be a security issue (you just wouldn\u0027t be able to use everything past kMaxSafeBufferSizeForSandbox from JS I think).",
+      "revId": "dac8999d8913fa646c1bfbd94ef91a71af0b819f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f94e8b21_8a0099ee",
+        "filename": "include/v8-typed-array.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-12-17T14:08:47Z",
+      "side": 1,
+      "message": "Can we maybe add something like `static_assert(!V8_ENABLE_SANDBOX_BOOL || kMaxByteLength \u003c\u003d internal::kMaxSafeBufferSizeForSandbox)`",
+      "fixSuggestions": [
+        {
+          "fixId": "a7565014_0e099cca",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/v8-typed-array.h",
+              "range": {
+                "startLine": 27,
+                "startChar": 0,
+                "endLine": 27,
+                "endChar": 0
+              },
+              "replacement": "  static_assert(!V8_ENABLE_SANDBOX_BOOL ||\n                kMaxByteLength \u003c\u003d internal::kMaxSafeBufferSizeForSandbox);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "dac8999d8913fa646c1bfbd94ef91a71af0b819f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88deed96_3e8094d3",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 9170,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2024-12-17T14:08:47Z",
+      "side": 1,
+      "message": "Nit: maybe this should be called `MaxAllocationSize()`?",
+      "range": {
+        "startLine": 9170,
+        "startChar": 52,
+        "endLine": 9170,
+        "endChar": 65
+      },
+      "revId": "dac8999d8913fa646c1bfbd94ef91a71af0b819f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
