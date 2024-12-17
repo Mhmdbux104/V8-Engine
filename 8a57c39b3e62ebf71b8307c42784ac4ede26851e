@@ -16,6 +16,47 @@
       "message": "PTAL! Unfortunately virtual functions cannot have default parameters.",
       "revId": "8a57c39b3e62ebf71b8307c42784ac4ede26851e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fdfce83e_b06b5780",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-17T14:50:07Z",
+      "side": 1,
+      "message": "can\u0027t they? is that a warning we enable? I think C++ in general allows it (though each override would have to re-declare the default parameter)",
+      "parentUuid": "d75c0867_4056713a",
+      "revId": "8a57c39b3e62ebf71b8307c42784ac4ede26851e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2dd6c20b_9f82c3e1",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1344,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-17T14:50:07Z",
+      "side": 1,
+      "message": "how about instead making summaries be a struct of `std::vector\u003cFrameSummary\u003e` and `bool prev_frame_was_constructor` (maybe another name, e.g. `top_of_stack_is_construct_call`)",
+      "range": {
+        "startLine": 1344,
+        "startChar": 45,
+        "endLine": 1344,
+        "endChar": 54
+      },
+      "revId": "8a57c39b3e62ebf71b8307c42784ac4ede26851e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
