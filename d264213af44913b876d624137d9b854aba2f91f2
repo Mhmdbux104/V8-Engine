@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c70a832d_6a807a98",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 634,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-17T16:27:55Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "9d729191_33963899",
+      "range": {
+        "startLine": 634,
+        "startChar": 31,
+        "endLine": 634,
+        "endChar": 66
+      },
+      "revId": "d264213af44913b876d624137d9b854aba2f91f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "235a3f30_f14a4fb5",
@@ -123,6 +147,30 @@
           ]
         }
       ],
+      "revId": "d264213af44913b876d624137d9b854aba2f91f2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8519fbe0_c9954232",
+        "filename": "src/execution/frames.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 637,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-17T16:27:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "235a3f30_f14a4fb5",
+      "range": {
+        "startLine": 637,
+        "startChar": 18,
+        "endLine": 637,
+        "endChar": 45
+      },
       "revId": "d264213af44913b876d624137d9b854aba2f91f2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
