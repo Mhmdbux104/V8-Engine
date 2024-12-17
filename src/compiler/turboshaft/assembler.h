@@ -2473,8 +2473,6 @@ class TurboshaftAssemblerOpInterface
                 Float64)
   DECL_CHANGE_V(TruncateFloat64ToFloat32, kFloatConversion, kNoAssumption,
                 Float64, Float32)
-  DECL_CHANGE_V(TruncateFloat64ToFloat16RawBits, kJSFloat16TruncateWithBitcast,
-                kNoAssumption, Float64, Word32)
   DECL_CHANGE_V(ChangeFloat32ToFloat64, kFloatConversion, kNoAssumption,
                 Float32, Float64)
   DECL_CHANGE_V(JSTruncateFloat64ToWord32, kJSFloatTruncate, kNoAssumption,
@@ -4592,6 +4590,14 @@ class TurboshaftAssemblerOpInterface
 
   V<Object> LoadStackArgument(V<Object> base, V<WordPtr> index) {
     return ReduceIfReachableLoadStackArgument(base, index);
+  }
+
+  V<Word32> TruncateFloat64ToFloat16RawBits(V<Float64> input) {
+    return ReduceIfReachableTruncateFloat64ToFloat16RawBits(input);
+  }
+
+  V<Float64> ChangeFloat16RawBitsToFloat64(V<Word32> input) {
+    return ReduceIfReachableChangeFloat16RawBitsToFloat64(input);
   }
 
   void StoreTypedElement(OpIndex buffer, V<Object> base, V<WordPtr> external,
