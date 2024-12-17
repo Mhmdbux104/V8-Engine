@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d75c0867_4056713a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-17T14:14:35Z",
+      "side": 1,
+      "message": "PTAL! Unfortunately virtual functions cannot have default parameters.",
+      "revId": "8a57c39b3e62ebf71b8307c42784ac4ede26851e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
