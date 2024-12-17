@@ -1885,31 +1885,34 @@ ValueNode* MaglevGraphBuilder::GetFloat64ForToNumber(
 
   switch (representation) {
     case ValueRepresentation::kTagged: {
-      switch (allowed_input_type) {
+      switch (CombineType(allowed_input_type, node_info->type())) {
         case NodeType::kSmi:
           // Get the float64 value of a Smi value its int32 representation.
           return GetFloat64(GetInt32(value));
         case NodeType::kNumber:
+        case NodeType::kHeapNumber:
           // Number->Float64 conversions are exact alternatives, so they can
           // also become the canonical float64_alternative.
           return alternative.set_float64(BuildNumberOrOddballToFloat64(
               value, NodeType::kNumber,
               TaggedToFloat64ConversionType::kOnlyNumber));
+        case NodeType::kOddball:
+        case NodeType::kBoolean:
         case NodeType::kNumberOrBoolean:
-        case NodeType::kNumberOrOddball: {
+        case NodeType::kNumberOrOddball:
           // NumberOrOddball->Float64 conversions are not exact alternatives,
           // since they lose the information that this is an oddball, so they
           // can only become the canonical float64_alternative if they are a
           // known number (and therefore not oddball).
-          ValueNode* float64_node = BuildNumberOrOddballToFloat64(
-              value, allowed_input_type, conversion_type);
-          if (NodeTypeIsNumber(node_info->type())) {
-            alternative.set_float64(float64_node);
-          }
-          return float64_node;
-        }
+          return BuildNumberOrOddballToFloat64(value, allowed_input_type,
+                                               conversion_type);
+
         default:
-          UNREACHABLE();
+          // We could generate an unconditional deopt for impossible types, but
+          // it's too invasive. So we just generate a check which will always
+          // deopt.
+          return BuildNumberOrOddballToFloat64(value, allowed_input_type,
+                                               conversion_type);
       }
     }
     case ValueRepresentation::kInt32:

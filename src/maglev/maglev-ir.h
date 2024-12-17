@@ -607,7 +607,7 @@ inline constexpr bool IsZeroExtendedRepresentation(ValueRepresentation repr) {
   V(Smi, (1 << 4) | kNumber)                                \
   V(AnyHeapObject, (1 << 5))                                \
   V(Oddball, (1 << 6) | kAnyHeapObject | kNumberOrOddball)  \
-  V(Boolean, (1 << 7) | kOddball | kNumberOrBoolean)        \
+  V(Boolean, kOddball | kNumberOrBoolean)                   \
   V(Name, (1 << 8) | kAnyHeapObject)                        \
   V(StringOrStringWrapper, (1 << 9))                        \
   V(String, (1 << 10) | kName | kStringOrStringWrapper)     \
