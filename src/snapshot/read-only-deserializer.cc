@@ -291,9 +291,16 @@ class ObjectPostProcessor final {
     // attached InstructionStream.
     DCHECK(o->is_builtin());
     DCHECK(!o->has_instruction_stream());
+#if V8_ENABLE_ISX_BUILTIN
+    // TODO(Wenqin): try to use InstructionStartOfISX here.
+    o->SetInstructionStartForOffHeapBuiltin(
+        isolate_, EmbeddedData::FromBlob(isolate_).InstructionStartOfISX(
+                      o->builtin_id()));
+#else
     o->SetInstructionStartForOffHeapBuiltin(
         isolate_,
         EmbeddedData::FromBlob(isolate_).InstructionStartOf(o->builtin_id()));
+#endif
   }
   void PostProcessSharedFunctionInfo(Tagged<SharedFunctionInfo> o) {
     // Reset the id to avoid collisions - it must be unique in this isolate.
