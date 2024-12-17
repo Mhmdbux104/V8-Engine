@@ -94,6 +94,8 @@ class FixedSidetable {
     return table_[op.id()];
   }
 
+  size_t size() const { return table_.size(); }
+
  protected:
   // Constructors are protected: use FixedBlockSidetable or
   // FixedOpIndexSidetable instead.

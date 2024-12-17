@@ -183,11 +183,12 @@ class DeadCodeAnalysis {
                   &graph),
         entry_control_state_(graph.block_count(), ControlState::Unreachable(),
                              phase_zone),
-        rewritable_branch_targets_(phase_zone, &graph) {}
+        rewritable_branch_targets_(graph.op_id_count(), BlockIndex::Invalid(),
+                                   phase_zone, &graph) {}
 
   template <bool trace_analysis>
   std::pair<FixedOpIndexSidetable<OperationState::Liveness>,
-            SparseOpIndexSideTable<BlockIndex>>
+            FixedOpIndexSidetable<BlockIndex>>
   Run() {
     if constexpr (trace_analysis) {
       std::cout << "===== Running Dead Code Analysis =====\n";
@@ -213,7 +214,9 @@ class DeadCodeAnalysis {
       }
 
       std::cout << "== Rewritable Branches ==\n";
-      for (auto [branch_id, target] : rewritable_branch_targets_) {
+      for (uint32_t i = 0; i < rewritable_branch_targets_.size(); ++i) {
+        const OpIndex branch_id = OpIndex::FromOffset(i);
+        const BlockIndex target = rewritable_branch_targets_[branch_id];
         DCHECK(target.valid());
         std::cout << " " << std::setw(3) << branch_id << ": Branch ==> Goto "
                   << target.id() << "\n";
@@ -276,7 +279,7 @@ class DeadCodeAnalysis {
         } else {
           // Branch is live. We cannot rewrite it.
           op_state = OperationState::kLive;
-          rewritable_branch_targets_.remove(index);
+          rewritable_branch_targets_[index] = BlockIndex::Invalid();
         }
       } else if (op.IsRequiredWhenUnused()) {
         op_state = OperationState::kLive;
@@ -407,7 +410,7 @@ class DeadCodeAnalysis {
   Graph& graph_;
   FixedOpIndexSidetable<OperationState::Liveness> liveness_;
   FixedBlockSidetable<ControlState> entry_control_state_;
-  SparseOpIndexSideTable<BlockIndex> rewritable_branch_targets_;
+  FixedOpIndexSidetable<BlockIndex> rewritable_branch_targets_;
   // The stack check at function entry of leaf functions can be eliminated, as
   // it is guaranteed that another stack check will be hit eventually. This flag
   // records if the current function is a leaf function.
@@ -459,15 +462,16 @@ class DeadCodeEliminationReducer
 
  private:
   bool TryRewriteBranch(OpIndex index) {
-    const BlockIndex* goto_target;
-    if (branch_rewrite_targets_.contains(index, &goto_target)) {
-      Asm().Goto(Asm().MapToNewGraph(&Asm().input_graph().Get(*goto_target)));
+    const BlockIndex goto_target = branch_rewrite_targets_[index];
+    if (goto_target.valid()) {
+      Asm().Goto(Asm().MapToNewGraph(&Asm().input_graph().Get(goto_target)));
       return true;
     }
     return false;
   }
   std::optional<FixedOpIndexSidetable<OperationState::Liveness>> liveness_;
-  SparseOpIndexSideTable<BlockIndex> branch_rewrite_targets_{
+  FixedOpIndexSidetable<BlockIndex> branch_rewrite_targets_{
+      Asm().input_graph().op_id_count(), BlockIndex::Invalid(),
       Asm().phase_zone(), &Asm().input_graph()};
   DeadCodeAnalysis analyzer_{Asm().modifiable_input_graph(),
                              Asm().phase_zone()};
