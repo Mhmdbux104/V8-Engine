@@ -200,14 +200,26 @@ class V8_EXPORT_PRIVATE LoopUnrollingAnalyzer {
 
   bool ShouldPartiallyUnrollLoop(const Block* loop_header) const {
     DCHECK(loop_header->IsLoop());
-    auto info = loop_finder_.GetLoopInfo(loop_header);
+    LoopFinder::LoopInfo info = loop_finder_.GetLoopInfo(loop_header);
     return !info.has_inner_loops &&
            info.op_count < kMaxLoopSizeForPartialUnrolling;
   }
 
   size_t GetPartialUnrollCount(const Block* loop_header) const {
-    auto info = loop_finder_.GetLoopInfo(loop_header);
+    // Don't unroll if the function is already huge.
+    // Otherwise we will run into complexity problems in dead code elimination,
+    // decompression optimization, and register allocation.
+    // Interestingly, even though we return an unroll count of one (i.e., don't
+    // really unroll anything really), this speeds up subsequent optimizations,
+    // possibly because of block reordering?
+    // In principle, we should fix all those complexity problems and the magical
+    // speedup when unrolling a single time, but I didn't have the time.
+    // See https://crbug.com/383661627 for an example / reproducer.
+    if (input_graph_->op_id_count() > kMaxFunctionSizeForPartialUnrolling) {
+      return 1;
+    }
     if (is_wasm_) {
+      LoopFinder::LoopInfo info = loop_finder_.GetLoopInfo(loop_header);
       return std::min(
           LoopUnrollingAnalyzer::kMaxPartialUnrollingCount,
           LoopUnrollingAnalyzer::kWasmMaxUnrolledLoopSize / info.op_count);
@@ -242,6 +254,7 @@ class V8_EXPORT_PRIVATE LoopUnrollingAnalyzer {
   // trade-off. In particular, having the number of iterations to unroll be a
   // function of the loop's size and a MaxLoopSize could make sense.
   static constexpr size_t kMaxLoopSizeForFullUnrolling = 150;
+  static constexpr size_t kMaxFunctionSizeForPartialUnrolling = 1'000'000;
   static constexpr size_t kJSMaxLoopSizeForPartialUnrolling = 50;
   static constexpr size_t kWasmMaxLoopSizeForPartialUnrolling = 80;
   static constexpr size_t kWasmMaxUnrolledLoopSize = 240;
@@ -524,6 +537,7 @@ void LoopUnrollingReducer<Next>::PartiallyUnrollLoop(const Block* header) {
   current_loop_header_ = header;
 
   size_t unroll_count = analyzer_.GetPartialUnrollCount(header);
+  DCHECK_GT(unroll_count, 0);
   TRACE("> UnrollCount: " << unroll_count);
 
   ScopedModification<bool> set_true(__ turn_loop_without_backedge_into_merge(),
