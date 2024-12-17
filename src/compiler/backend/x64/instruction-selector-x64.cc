@@ -1056,7 +1056,7 @@ ArchOpcode GetLoadOpcode(turboshaft::MemoryRepresentation loaded_rep,
       DCHECK_EQ(result_rep, RegisterRepresentation::Word64());
       return kX64Movq;
     case MemoryRepresentation::Float16():
-      DCHECK_EQ(result_rep, RegisterRepresentation::Float32());
+      DCHECK_EQ(result_rep, RegisterRepresentation::Word32());
       return kX64Movsh;
     case MemoryRepresentation::Float32():
       DCHECK_EQ(result_rep, RegisterRepresentation::Float32());
@@ -3829,6 +3829,12 @@ void InstructionSelectorT<Adapter>::VisitTruncateFloat64ToFloat16RawBits(
   InstructionOperand temps[] = {g.TempDoubleRegister(), g.TempRegister()};
   Emit(kSSEFloat64ToFloat16RawBits, g.DefineAsRegister(node),
        g.UseUniqueRegister(this->input_at(node, 0)), arraysize(temps), temps);
+}
+
+template <typename Adapter>
+void InstructionSelectorT<Adapter>::VisitChangeFloat16RawBitsToFloat64(
+    node_t node) {
+  UNIMPLEMENTED();
 }
 
 template <typename Adapter>
@@ -7778,7 +7784,7 @@ InstructionSelector::SupportedMachineOperatorFlags() {
   if (CpuFeatures::IsSupported(F16C)) {
     flags |= MachineOperatorBuilder::kFloat16;
     if (CpuFeatures::IsSupported(AVX)) {
-      flags |= MachineOperatorBuilder::kTruncateFloat64ToFloat16RawBits;
+      flags |= MachineOperatorBuilder::kFloat16RawBitsConversion;
     }
   }
   return flags;

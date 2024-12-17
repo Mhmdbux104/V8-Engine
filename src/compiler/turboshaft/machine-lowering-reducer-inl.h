@@ -2442,6 +2442,56 @@ class MachineLoweringReducer : public Next {
     return {};
   }
 
+  OpIndex REDUCE(TruncateFloat64ToFloat16RawBits)(V<Float64> input) {
+    if (SupportedOperations::float64_to_float16_raw_bits()) {
+      return Asm().ReduceChange(
+          input, ChangeOp::Kind::kJSFloat16TruncateWithBitcast,
+          ChangeOp::Assumption::kNoAssumption, V<Float64>::rep, V<Word32>::rep);
+    } else {
+      MachineSignature::Builder builder(__ graph_zone(), 1, 1);
+      builder.AddReturn(MachineType::Uint32());
+      builder.AddParam(MachineType::Float32());
+      auto desc =
+          Linkage::GetSimplifiedCDescriptor(__ graph_zone(), builder.Get());
+      auto ts_desc = TSCallDescriptor::Create(
+          desc, CanThrow::kNo, LazyDeoptOnThrow::kNo, __ graph_zone());
+
+      OpIndex ieee754_fp32_to_fp16_value =
+          __ ExternalConstant(ExternalReference::ieee754_fp32_to_fp16_value());
+
+      V<Word32> result = V<Word32>::Cast(
+          __ Call(ieee754_fp32_to_fp16_value,
+                  {__ TruncateFloat64ToFloat32(input)}, ts_desc));
+
+      return result;
+    }
+  }
+
+  OpIndex REDUCE(ChangeFloat16RawBitsToFloat64)(V<Word32> input) {
+    if (SupportedOperations::float16_raw_bits_to_float64()) {
+      return Asm().ReduceChange(
+          input, ChangeOp::Kind::kJSFloat16ChangeWithBitcast,
+          ChangeOp::Assumption::kNoAssumption, V<Word32>::rep, V<Float64>::rep);
+
+    } else {
+      MachineSignature::Builder builder(__ graph_zone(), 1, 1);
+      builder.AddReturn(MachineType::Float32());
+      builder.AddParam(MachineType::Uint32());
+      auto desc =
+          Linkage::GetSimplifiedCDescriptor(__ graph_zone(), builder.Get());
+      auto ts_desc = TSCallDescriptor::Create(
+          desc, CanThrow::kNo, LazyDeoptOnThrow::kNo, __ graph_zone());
+
+      OpIndex ieee754_fp16_to_fp32_value =
+          __ ExternalConstant(ExternalReference::ieee754_fp16_to_fp32_value());
+
+      V<Float64> result = __ ChangeFloat32ToFloat64(V<Float32>::Cast(
+          __ Call(ieee754_fp16_to_fp32_value, {input}, ts_desc)));
+
+      return result;
+    }
+  }
+
   V<None> REDUCE(TransitionAndStoreArrayElement)(
       V<JSArray> array, V<WordPtr> index, OpIndex value,
       TransitionAndStoreArrayElementOp::Kind kind, MaybeHandle<Map> fast_map,
