@@ -193,8 +193,8 @@ TF_BUILTIN(CompileLazy, LazyBuiltinsAssembler) {
 
 #ifdef V8_ENABLE_LEAPTIERING
 
-void LazyBuiltinsAssembler::TieringBuiltinImpl(
-    Runtime::FunctionId function_id) {
+template <typename Function>
+void LazyBuiltinsAssembler::TieringBuiltinImpl(Function impl) {
   auto function = Parameter<JSFunction>(Descriptor::kTarget);
   auto context = Parameter<Context>(Descriptor::kContext);
   auto argc = UncheckedParameter<Int32T>(Descriptor::kActualArgumentsCount);
@@ -211,7 +211,7 @@ void LazyBuiltinsAssembler::TieringBuiltinImpl(
 
   // Apply the tiering runtime function. This function must update the function
   // uninstalling the tiering builtin.
-  CallRuntime(function_id, context, function);
+  impl(context, function);
 
   // The dispatch handle of the function shouldn't change.
   CSA_DCHECK(this,
@@ -229,23 +229,47 @@ void LazyBuiltinsAssembler::TieringBuiltinImpl(
 }
 
 TF_BUILTIN(FunctionLogNextExecution, LazyBuiltinsAssembler) {
-  TieringBuiltinImpl(Runtime::kFunctionLogNextExecution);
+  TieringBuiltinImpl([&](TNode<Context> context, TNode<JSFunction> function) {
+    CallRuntime(Runtime::kFunctionLogNextExecution, context, function);
+  });
 }
 
 TF_BUILTIN(StartMaglevOptimizeJob, LazyBuiltinsAssembler) {
-  TieringBuiltinImpl(Runtime::kStartMaglevOptimizeJob);
+  TieringBuiltinImpl([&](TNode<Context> context, TNode<JSFunction> function) {
+    CallRuntime(Runtime::kStartMaglevOptimizeJob, context, function);
+  });
 }
 
 TF_BUILTIN(StartTurbofanOptimizeJob, LazyBuiltinsAssembler) {
-  TieringBuiltinImpl(Runtime::kStartTurbofanOptimizeJob);
+  TieringBuiltinImpl([&](TNode<Context> context, TNode<JSFunction> function) {
+    CallRuntime(Runtime::kStartTurbofanOptimizeJob, context, function);
+  });
 }
 
 TF_BUILTIN(OptimizeMaglevEager, LazyBuiltinsAssembler) {
-  TieringBuiltinImpl(Runtime::kOptimizeMaglevEager);
+  TieringBuiltinImpl([&](TNode<Context> context, TNode<JSFunction> function) {
+    CallRuntime(Runtime::kOptimizeMaglevEager, context, function);
+  });
 }
 
 TF_BUILTIN(OptimizeTurbofanEager, LazyBuiltinsAssembler) {
-  TieringBuiltinImpl(Runtime::kOptimizeTurbofanEager);
+  TieringBuiltinImpl([&](TNode<Context> context, TNode<JSFunction> function) {
+    CallRuntime(Runtime::kOptimizeTurbofanEager, context, function);
+  });
+}
+
+TF_BUILTIN(MarkLazyDeoptimized, LazyBuiltinsAssembler) {
+  TieringBuiltinImpl([&](TNode<Context> context, TNode<JSFunction> function) {
+    CallRuntime(Runtime::kMarkLazyDeoptimized, context, function,
+                /* reoptimize */ SmiConstant(false));
+  });
+}
+
+TF_BUILTIN(MarkReoptimizeLazyDeoptimized, LazyBuiltinsAssembler) {
+  TieringBuiltinImpl([&](TNode<Context> context, TNode<JSFunction> function) {
+    CallRuntime(Runtime::kMarkLazyDeoptimized, context, function,
+                /* reoptimize */ SmiConstant(true));
+  });
 }
 
 #else
