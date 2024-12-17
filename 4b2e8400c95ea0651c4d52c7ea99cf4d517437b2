@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de15f76b_d7c143c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-17T13:45:55Z",
+      "side": 1,
+      "message": "I like the change.\n\nit looks like some additinoaly dance is needed during heap setup though.",
+      "revId": "4b2e8400c95ea0651c4d52c7ea99cf4d517437b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8aeb5ae6_55877950",
@@ -32,6 +49,24 @@
       "side": 1,
       "message": "can you clarify exactly what case you mean? I thought this was just a refactoring of the old logic, I don\u0027t see the behavioural difference aside from not trying to SetInterruptBudget when we\u0027re about to anyway allocate a feedback cell.",
       "parentUuid": "8aeb5ae6_55877950",
+      "revId": "4b2e8400c95ea0651c4d52c7ea99cf4d517437b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4d725aac_acbf24f2",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-17T13:45:55Z",
+      "side": 1,
+      "message": "sorry, I overlooked that the reset is now also guarded by `allocate_new_feedback_cell`.",
+      "parentUuid": "b0d3c3d4_2263854c",
       "revId": "4b2e8400c95ea0651c4d52c7ea99cf4d517437b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
