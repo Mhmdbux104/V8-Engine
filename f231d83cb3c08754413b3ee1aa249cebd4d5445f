@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b049438a_109a1ae9",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 318,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-17T09:40:31Z",
+      "side": 1,
+      "message": "This is not always true. In particular, it\u0027s possible to get Constants before Phis. And thus, in theory, it\u0027s possible for the backedge input of a loop phi to be a ConstantOp defined before the Phi in the loop header.\n\nIn practice, however, this requires Variables from the VariableReducer that contain FrameStates that have to be merged on loop headers, which typically requires block cloning, which more or less never happens for loop headers. Although, with loop peeling, maybe? But I don\u0027t think so.\n\nTL;DR: sentence not quite correct, but in practice I think that `DCHECK(graph_.Get(input).Is\u003cPhiOp\u003e());` always hold.",
+      "range": {
+        "startLine": 318,
+        "startChar": 7,
+        "endLine": 318,
+        "endChar": 64
+      },
+      "revId": "f231d83cb3c08754413b3ee1aa249cebd4d5445f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1593ba3_6a9ee0ee",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-17T09:40:31Z",
+      "side": 1,
+      "message": "For JS, it\u0027s not, and I don\u0027t think it is for Wasm either. Example in JS:\n```\nfunction foo(a, b) {\n  let p1 \u003d 17;\n  let p2 \u003d 31;\n  for (let i \u003d 0; i \u003c 23; i++) {\n    let tmp \u003d p1;\n    p1 \u003d p2;\n    p2 \u003d tmp;\n  }\n  return p1 + p2;\n}\n\n%PrepareFunctionForOptimization(foo);\nprint(foo(5, 7));\n\n%OptimizeFunctionOnNextCall(foo);\nprint(foo(5, 7));\n```\n\nAnd you\u0027ll get a non-endless loop with multiple blocks and these Phis:\n```\nLOOP B7 \u003c- B6, B11\n   52: Phi(#49, #53)[Word32]\n   53: Phi(#50, #52)[Word32]\n```",
+      "range": {
+        "startLine": 319,
+        "startChar": 63,
+        "endLine": 320,
+        "endChar": 76
+      },
+      "revId": "f231d83cb3c08754413b3ee1aa249cebd4d5445f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72946a1d_df861858",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 325,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-17T09:40:31Z",
+      "side": 1,
+      "message": "As per my comment above, I don\u0027t think that this DCHECK always holds.",
+      "range": {
+        "startLine": 325,
+        "startChar": 3,
+        "endLine": 325,
+        "endChar": 65
+      },
+      "revId": "f231d83cb3c08754413b3ee1aa249cebd4d5445f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
