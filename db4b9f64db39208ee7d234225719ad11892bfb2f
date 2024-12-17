@@ -51,6 +51,24 @@
       "parentUuid": "ee021067_8550945e",
       "revId": "db4b9f64db39208ee7d234225719ad11892bfb2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f8457677_ba2185fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-12-17T15:45:04Z",
+      "side": 1,
+      "message": "It\u0027s not fixing anything, it\u0027s merely a rewrite of this logic using machine operators to make it easier for Marja to change the length computation.\n\nI added the tracking bug for that.",
+      "parentUuid": "ee021067_8550945e",
+      "revId": "db4b9f64db39208ee7d234225719ad11892bfb2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
