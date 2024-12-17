@@ -534,7 +534,27 @@ class WasmRunner : public WasmRunnerBase {
       return BigInt::FromUint64(builder_.isolate(), t);
     }
     if constexpr (std::is_same_v<T, float>) {
-      return factory->NewNumber(t);
+      // There is not a guarantee about NaN sign safety upon type casting.
+      // Particularly for RISC-V both GCC & Clang use single FCVT.S.D/FCVT.D.S
+      // to cast between float and double and both the instructions produce
+      // Canonical NaN with no respect to source sign bit. This breaks NaN sign
+      // expectation for few WASM tests. On the other hand few WASM tests e.g.
+      // F32ReinterpretI32 check all the bits except sign bit and sNan. Here we
+      // recover exactly sign bit and keep the rest untouched
+      constexpr uint32_t float_sign_bit = 0x8000'0000;
+      constexpr uint64_t double_sign_bit = 0x8000'0000'0000'0000;
+      auto double_value = static_cast<double>(t);
+      auto float_value_bits = base::bit_cast<uint32_t>(t);
+      // on riscv64 optimization of this variable also causes losing of the sign
+      // bit. Our LLVM group works on that, thus I disable optimization for a
+      // while with "volatile"
+      volatile auto double_value_bits = base::bit_cast<uint64_t>(double_value);
+      if (std::isnan(t) && (float_value_bits & float_sign_bit) != 0 &&
+          (double_value_bits & double_sign_bit) == 0) {
+        double_value =
+            base::bit_cast<double>(double_value_bits | double_sign_bit);
+      }
+      return factory->NewNumber(double_value);
     }
     if constexpr (std::is_same_v<T, double>) {
       return factory->NewNumber(t);
@@ -569,6 +589,28 @@ class WasmRunner : public WasmRunnerBase {
                   std::is_unsigned_v<ReturnType>) {
       using signed_t = std::make_signed_t<ReturnType>;
       return static_cast<ReturnType>(static_cast<signed_t>(value));
+    }
+    if constexpr (std::is_same_v<ReturnType, float>) {
+      // There is not a guarantee about NaN sign safety upon type casting.
+      // Particularly for RISC-V both GCC & Clang use single FCVT.S.D/FCVT.D.S
+      // to cast between float and double and both the instructions produce
+      // Canonical NaN with no respect to source sign bit. This breaks NaN sign
+      // expectation for few WASM tests. On the other hand few WASM tests e.g.
+      // F32ReinterpretI32 check all the bits except sign bit and sNan. Here we
+      // recover exactly sign bit and keep the rest untouched
+      constexpr uint64_t double_sign_bit = 0x8000'0000'0000'0000;
+      constexpr uint32_t float_sign_bit = 0x8000'0000;
+      auto float_value = static_cast<float>(value);
+      auto float_value_bits = base::bit_cast<uint32_t>(float_value);
+      // on riscv64 optimization of this variable also causes losing of the sign
+      // bit. Our LLVM group works on that, thus I disable optimization for a
+      // while with "volatile"
+      volatile auto double_value_bits = base::bit_cast<uint64_t>(value);
+      if (std::isnan(value) && (float_value_bits & float_sign_bit) == 0 &&
+          (double_value_bits & double_sign_bit) != 0) {
+        float_value = base::bit_cast<float>(float_value_bits | float_sign_bit);
+      }
+      return float_value;
     }
     return static_cast<ReturnType>(value);
   }
