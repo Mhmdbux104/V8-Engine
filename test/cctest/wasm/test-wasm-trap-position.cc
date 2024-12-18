@@ -50,7 +50,7 @@ void CheckExceptionInfos(v8::internal::Isolate* isolate,
   Print(*exc);
   // Extract stack frame from the exception.
   auto stack = isolate->GetSimpleStackTrace(
-      indirect_handle(Cast<JSObject>(exc), isolate));
+      DUMMY_indirect_handle(Cast<JSObject>(exc), isolate));
   CHECK_EQ(N, stack->length());
 
   for (int i = 0; i < N; ++i) {

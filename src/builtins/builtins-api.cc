@@ -76,7 +76,7 @@ V8_WARN_UNUSED_RESULT MaybeHandle<Object> HandleApiCallHelper(
         isolate, js_receiver,
         ApiNatives::InstantiateObject(
             isolate, instance_template,
-            indirect_handle(Cast<JSReceiver>(new_target), isolate)));
+            DUMMY_indirect_handle(Cast<JSReceiver>(new_target), isolate)));
     argv[BuiltinArguments::kReceiverArgsIndex] = js_receiver->ptr();
     raw_holder = *js_receiver;
   } else {
@@ -179,7 +179,8 @@ MaybeHandle<Object> Builtins::InvokeApiFunction(
   if (!is_construct && !IsJSReceiver(*receiver)) {
     ASSIGN_RETURN_ON_EXCEPTION(
         isolate, receiver,
-        Object::ConvertReceiver(isolate, indirect_handle(receiver, isolate)));
+        Object::ConvertReceiver(isolate,
+                                DUMMY_indirect_handle(receiver, isolate)));
   }
 
   // We assume that all lazy accessor pairs have been instantiated when setting
