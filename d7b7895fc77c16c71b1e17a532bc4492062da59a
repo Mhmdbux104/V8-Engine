@@ -22,6 +22,30 @@
       },
       "revId": "d7b7895fc77c16c71b1e17a532bc4492062da59a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e758b6f_423db8dd",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2024-12-18T14:11:21Z",
+      "side": 1,
+      "message": "I now cache the returned value in the isolate so that the API becomes cleaner.",
+      "parentUuid": "8295fead_8e586d13",
+      "range": {
+        "startLine": 199,
+        "startChar": 20,
+        "endLine": 199,
+        "endChar": 44
+      },
+      "revId": "d7b7895fc77c16c71b1e17a532bc4492062da59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
