@@ -71,6 +71,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "70eab3ae_7c77ce94",
+        "filename": "include/v8-typed-array.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2024-12-18T18:19:03Z",
+      "side": 1,
+      "message": "I moved it back to v8-typed-array.h as suggested.",
+      "parentUuid": "e5182971_ee319455",
+      "revId": "dac8999d8913fa646c1bfbd94ef91a71af0b819f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88deed96_3e8094d3",
