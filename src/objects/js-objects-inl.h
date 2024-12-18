@@ -188,9 +188,10 @@ void JSObject::EnsureCanContainElements(DirectHandle<JSObject> object,
     bool is_holey = IsHoleyElementsKind(current_kind);
     if (current_kind == HOLEY_ELEMENTS) return;
     Tagged<Object> the_hole = object->GetReadOnlyRoots().the_hole_value();
+    Tagged<Undefined> undefined = object->GetReadOnlyRoots().undefined_value();
     for (uint32_t i = 0; i < count; ++i, ++objects) {
       Tagged<Object> current = *objects;
-      if (current == the_hole) {
+      if (current == the_hole || current == undefined) {
         is_holey = true;
         target_kind = GetHoleyElementsKind(target_kind);
       } else if (!IsSmi(current)) {

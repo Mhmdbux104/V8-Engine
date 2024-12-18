@@ -289,6 +289,7 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
 
   BIND(&call_with_oddball_feedback);
   {
+    // CSA_TRACE("Genereate_AddWithFeedback: kNumberOrOddball feedback");
     var_type_feedback = SmiConstant(BinaryOperationFeedback::kNumberOrOddball);
     Goto(&call_add_stub);
   }
@@ -432,6 +433,8 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
 
       BIND(&if_rhsissmi);
       {
+        // CSA_TRACE("Genereate_BinaryOperationWithFeedback[0]: kNumberOrOddball
+        // feedback");
         var_type_feedback =
             SmiConstant(BinaryOperationFeedback::kNumberOrOddball);
         Goto(&call_stub);
@@ -441,6 +444,8 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
       {
         // Check if {rhs} is a HeapNumber.
         GotoIfNot(IsHeapNumber(CAST(rhs)), &check_rhsisoddball);
+        // CSA_TRACE("Genereate_BinaryOperationWithFeedback[1]: kNumberOrOddball
+        // feedback");
 
         var_type_feedback =
             SmiConstant(BinaryOperationFeedback::kNumberOrOddball);
@@ -470,6 +475,8 @@ TNode<Object> BinaryOpAssembler::Generate_BinaryOperationWithFeedback(
     TNode<BoolT> rhs_is_oddball =
         InstanceTypeEqual(rhs_instance_type, ODDBALL_TYPE);
     GotoIfNot(rhs_is_oddball, &call_with_any_feedback);
+    // CSA_TRACE("Genereate_BinaryOperationWithFeedback[2]: kNumberOrOddball
+    // feedback");
 
     var_type_feedback = SmiConstant(BinaryOperationFeedback::kNumberOrOddball);
     Goto(&call_stub);

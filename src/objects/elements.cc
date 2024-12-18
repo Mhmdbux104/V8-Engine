@@ -277,7 +277,7 @@ void CopyDictionaryToObjectElements(Isolate* isolate,
 // NOTE: this method violates the handlified function signature convention:
 // raw pointer parameters in the function that allocates.
 // See ElementsAccessorBase::CopyElements() for details.
-void CopyDoubleToObjectElements(Isolate* isolate,
+bool CopyDoubleToObjectElements(Isolate* isolate,
                                 Tagged<FixedArrayBase> from_base,
                                 uint32_t from_start,
                                 Tagged<FixedArrayBase> to_base,
@@ -301,7 +301,7 @@ void CopyDoubleToObjectElements(Isolate* isolate,
 
   DCHECK((copy_size + static_cast<int>(to_start)) <= to_base->length() &&
          (copy_size + static_cast<int>(from_start)) <= from_base->length());
-  if (copy_size == 0) return;
+  if (copy_size == 0) return false;
 
   // From here on, the code below could actually allocate. Therefore the raw
   // values are wrapped into handles.
@@ -313,15 +313,18 @@ void CopyDoubleToObjectElements(Isolate* isolate,
   // On the other hand we might overflow a single handle scope depending on
   // the copy_size.
   int offset = 0;
+  bool has_holes = false;
   while (offset < copy_size) {
     HandleScope scope(isolate);
     offset += 100;
     for (int i = offset - 100; i < offset && i < copy_size; ++i) {
+      has_holes = has_holes || (*from)->is_the_hole(i + from_start);
       DirectHandle<Object> value =
           FixedDoubleArray::get(*from, i + from_start, isolate);
       to->set(i + to_start, *value, UPDATE_WRITE_BARRIER);
     }
   }
+  return has_holes;
 }
 
 void CopyDoubleToDoubleElements(Tagged<FixedArrayBase> from_base,
@@ -2695,8 +2698,11 @@ class FastSmiOrObjectElementsAccessor
       case HOLEY_DOUBLE_ELEMENTS: {
         AllowGarbageCollection allow_allocation;
         DCHECK(IsObjectElementsKind(to_kind));
-        CopyDoubleToObjectElements(isolate, from, from_start, to, to_start,
-                                   copy_size);
+        bool has_copied_holes = CopyDoubleToObjectElements(
+            isolate, from, from_start, to, to_start, copy_size);
+        DCHECK_IMPLIES(from_kind == PACKED_DOUBLE_ELEMENTS, !has_copied_holes);
+        if (!has_copied_holes) {
+        }
         break;
       }
       case DICTIONARY_ELEMENTS:
@@ -3130,6 +3136,10 @@ class FastDoubleElementsAccessor
 
   static inline void SetImpl(Tagged<FixedArrayBase> backing_store,
                              InternalIndex entry, Tagged<Object> value) {
+    if (v8_flags.undefined_double && IsUndefined(value)) {
+      Cast<FixedDoubleArray>(backing_store)->set_undefined(entry.as_int());
+      return;
+    }
     Cast<FixedDoubleArray>(backing_store)
         ->set(entry.as_int(), Object::NumberValue(value));
   }

@@ -19,6 +19,15 @@
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 
+#ifdef DEBUG
+#define RT_TRACE(...)                      \
+  do {                                     \
+    std::cout << __VA_ARGS__ << std::endl; \
+  } while (false)
+#else
+#define RT_TRACE(...) ((void)0)
+#endif
+
 #define V8_INFINITY std::numeric_limits<double>::infinity()
 
 // AIX has jmpbuf redefined as __jmpbuf in /usr/include/sys/context.h
@@ -1889,13 +1898,32 @@ enum class AllocationSiteUpdateMode { kUpdate, kCheckOnly };
      (!defined(USE_SIMULATOR) || !defined(_MIPS_TARGET_SIMULATOR)))
 constexpr uint32_t kHoleNanUpper32 = 0xFFFF7FFF;
 constexpr uint32_t kHoleNanLower32 = 0xFFFF7FFF;
+constexpr uint32_t kUndefinedNanUpper32 = 0xFFFE7FFF;
+constexpr uint32_t kUndefinedNanLower32 = 0xFFFE7FFF;
 #else
 constexpr uint32_t kHoleNanUpper32 = 0xFFF7FFFF;
 constexpr uint32_t kHoleNanLower32 = 0xFFF7FFFF;
+constexpr uint32_t kUndefinedNanUpper32 = 0xFFFFFFFF;
+constexpr uint32_t kUndefinedNanLower32 = 0xFFFFFFFF;
 #endif
 
 constexpr uint64_t kHoleNanInt64 =
     (static_cast<uint64_t>(kHoleNanUpper32) << 32) | kHoleNanLower32;
+constexpr uint64_t kUndefinedNanInt64 =
+    (static_cast<uint64_t>(kUndefinedNanUpper32) << 32) | kUndefinedNanLower32;
+
+inline bool IsUndefinedNan(double d) {
+  uint64_t b;
+  std::memcpy(&b, &d, sizeof(double));
+  return b == kUndefinedNanInt64;
+}
+
+inline double UndefinedNan() {
+  uint64_t b = kUndefinedNanInt64;
+  double d;
+  std::memcpy(&d, &b, sizeof(double));
+  return d;
+}
 
 // ES6 section 20.1.2.6 Number.MAX_SAFE_INTEGER
 constexpr uint64_t kMaxSafeIntegerUint64 = 9007199254740991;  // 2^53-1

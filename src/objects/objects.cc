@@ -2255,6 +2255,7 @@ Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
                                         DirectHandle<Object> value,
                                         Maybe<ShouldThrow> should_throw,
                                         StoreOrigin store_origin, bool* found) {
+  RT_TRACE("Object::SetPropertyInternal");
   it->UpdateProtector();
   DCHECK(it->IsFound());
 
@@ -2265,6 +2266,7 @@ Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
   for (;; it->Next()) {
     switch (it->state()) {
       case LookupIterator::ACCESS_CHECK:
+        RT_TRACE("  - case: LookupIterator::ACCESS_CHECK");
         if (it->HasAccess()) continue;
         // Check whether it makes sense to reuse the lookup iterator. Here it
         // might still call into setters up the prototype chain.
@@ -2272,6 +2274,7 @@ Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
                                                           should_throw);
 
       case LookupIterator::JSPROXY: {
+        RT_TRACE("  - case: LookupIterator::JSPROXY");
         DirectHandle<JSAny> receiver = it->GetReceiver();
         // In case of global IC, the receiver is the global object. Replace by
         // the global proxy.
@@ -2284,10 +2287,12 @@ Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
       }
 
       case LookupIterator::WASM_OBJECT:
+        RT_TRACE("  - case: LookupIterator::WASM_OBJECT");
         RETURN_FAILURE(it->isolate(), kThrowOnError,
                        NewTypeError(MessageTemplate::kWasmObjectsAreOpaque));
 
       case LookupIterator::INTERCEPTOR: {
+        RT_TRACE("  - case: LookupIterator::INTERCEPTOR");
         if (it->HolderIsReceiverOrHiddenPrototype()) {
           InterceptorResult result;
           if (!JSObject::SetPropertyWithInterceptor(it, should_throw, value)
@@ -2335,6 +2340,7 @@ Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
       }
 
       case LookupIterator::ACCESSOR: {
+        RT_TRACE("  - case: LookupIterator::ACCESSOR");
         if (it->IsReadOnly()) {
           return WriteToReadOnlyProperty(it, value, should_throw);
         }
@@ -2347,6 +2353,7 @@ Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
         return SetPropertyWithAccessor(it, value, should_throw);
       }
       case LookupIterator::TYPED_ARRAY_INDEX_NOT_FOUND: {
+        RT_TRACE("  - case: LookupIterator::TYPED_ARRAY_INDEX_NOT_FOUND");
         // IntegerIndexedElementSet converts value to a Number/BigInt prior to
         // the bounds check. The bounds check has already happened here, but
         // perform the possibly effectful ToNumber (or ToBigInt) operation
@@ -2387,6 +2394,7 @@ Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
       }
 
       case LookupIterator::DATA:
+        RT_TRACE("  - case: LookupIterator::DATA");
         if (it->IsReadOnly()) {
           return WriteToReadOnlyProperty(it, value, should_throw);
         }
@@ -2396,6 +2404,7 @@ Maybe<bool> Object::SetPropertyInternal(LookupIterator* it,
         [[fallthrough]];
       case LookupIterator::NOT_FOUND:
       case LookupIterator::TRANSITION:
+        RT_TRACE("  - case: LookupIterator::NOT_FOUND/TRANSITION");
         *found = false;
         return Nothing<bool>();
     }
@@ -2426,6 +2435,7 @@ bool Object::CheckContextualStoreToJSGlobalObject(
 Maybe<bool> Object::SetProperty(LookupIterator* it, DirectHandle<Object> value,
                                 StoreOrigin store_origin,
                                 Maybe<ShouldThrow> should_throw) {
+  RT_TRACE("Object::SetProperty");
   if (it->IsFound()) {
     bool found = true;
     Maybe<bool> result =

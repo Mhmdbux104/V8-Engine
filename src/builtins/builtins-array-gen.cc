@@ -1142,7 +1142,7 @@ void ArrayIncludesIndexofAssembler::GenerateHoleyDoubles(
   Goto(&not_nan_case);
 
   BIND(&search_notnan);
-  if (variant == kIncludes) {
+  if (variant == kIncludes || v8_flags.undefined_double) {
     GotoIf(IsUndefined(search_element), &hole_loop);
   }
   GotoIfNot(IsHeapNumber(CAST(search_element)), &return_not_found);
@@ -1212,14 +1212,21 @@ void ArrayIncludesIndexofAssembler::GenerateHoleyDoubles(
   }
 
   // Array.p.includes treats the hole as undefined.
-  if (variant == kIncludes) {
+  if (variant == kIncludes || v8_flags.undefined_double) {
     BIND(&hole_loop);
     GotoIfNot(UintPtrLessThan(index_var.value(), array_length_untagged),
               &return_not_found);
 
     // Check if the element is a double hole, but don't load it.
-    LoadFixedDoubleArrayElement(elements, index_var.value(), &return_found,
-                                MachineType::None());
+    if (v8_flags.undefined_double) {
+      LoadFixedDoubleArrayElementWithUndefinedCheck(
+          elements, index_var.value(), &return_found,
+          (variant == kIncludes ? &return_found : nullptr),
+          MachineType::None());
+    } else {
+      LoadFixedDoubleArrayElement(elements, index_var.value(), &return_found,
+                                  MachineType::None());
+    }
 
     Increment(&index_var);
     Goto(&hole_loop);

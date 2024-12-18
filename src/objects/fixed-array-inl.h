@@ -549,6 +549,8 @@ Handle<Object> FixedDoubleArray::get(Tagged<FixedDoubleArray> array, int index,
                                      Isolate* isolate) {
   if (array->is_the_hole(index)) {
     return ReadOnlyRoots(isolate).the_hole_value_handle();
+  } else if (v8_flags.undefined_double && array->is_undefined(index)) {
+    return ReadOnlyRoots(isolate).undefined_value_handle();
   } else {
     return isolate->factory()->NewNumber(array->get_scalar(index));
   }
@@ -556,10 +558,23 @@ Handle<Object> FixedDoubleArray::get(Tagged<FixedDoubleArray> array, int index,
 
 void FixedDoubleArray::set(int index, double value) {
   if (std::isnan(value)) {
+    DCHECK_IMPLIES(v8_flags.undefined_double, !IsUndefinedNan(value));
     value = std::numeric_limits<double>::quiet_NaN();
   }
   values()[index].set_value(value);
   DCHECK(!is_the_hole(index));
+}
+
+void FixedDoubleArray::set_undefined(int index) {
+  DCHECK(v8_flags.undefined_double);
+  values()[index].set_value(UndefinedNan());
+  DCHECK(!is_the_hole(index));
+  DCHECK(is_undefined(index));
+}
+
+bool FixedDoubleArray::is_undefined(int index) {
+  DCHECK(v8_flags.undefined_double);
+  return get_representation(index) == kUndefinedNanInt64;
 }
 
 void FixedDoubleArray::set_the_hole(Isolate* isolate, int index) {

@@ -372,6 +372,7 @@ MaybeHandle<Object> Runtime::SetObjectProperty(
     MaybeDirectHandle<JSAny> maybe_receiver, StoreOrigin store_origin,
     Maybe<ShouldThrow> should_throw) {
   DirectHandle<JSAny> receiver;
+  RT_TRACE("Runtime::SetObjectProperty");
   if (!maybe_receiver.ToHandle(&receiver)) {
     receiver = lookup_start_obj;
   }

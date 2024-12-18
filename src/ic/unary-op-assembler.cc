@@ -187,6 +187,7 @@ class UnaryOpAssemblerImpl final : public CodeStubAssembler {
 
       BIND(&if_oddball);
       {
+        // CSA_TRACE("UnaryOpWithFeedback: kNumberOrOddball feedback");
         // We do not require an Or with earlier feedback here because once we
         // convert the value to a number, we cannot reach this path. We can
         // only reach this path on the first pass when the feedback is kNone.

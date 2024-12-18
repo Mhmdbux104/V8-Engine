@@ -11,6 +11,7 @@
 #include "src/builtins/builtins-inl.h"
 #include "src/codegen/code-stub-assembler-inl.h"
 #include "src/codegen/interface-descriptors-inl.h"
+#include "src/common/globals.h"
 #include "src/ic/handler-configuration.h"
 #include "src/ic/ic.h"
 #include "src/ic/keyed-store-generic.h"
@@ -31,6 +32,15 @@ namespace v8 {
 namespace internal {
 
 #include "src/codegen/define-code-stub-assembler-macros.inc"
+
+#ifdef DEBUG
+#define AA_TRACE(...)   \
+  do {                  \
+    Print(__VA_ARGS__); \
+  } while (false)
+#else
+#define AA_TRACE(...) ((void)0)
+#endif
 
 //////////////////// Private helpers.
 
@@ -78,6 +88,7 @@ TNode<HeapObjectReference> AccessorAssembler::TryMonomorphicCase(
     TNode<TaggedIndex> slot, TNode<FeedbackVector> vector,
     TNode<HeapObjectReference> weak_lookup_start_object_map, Label* if_handler,
     TVariable<MaybeObject>* var_handler, Label* if_miss) {
+  AA_TRACE("AccessorAssembler::TryMonomorphicCase");
   Comment("TryMonomorphicCase");
   DCHECK_EQ(MachineRepresentation::kTagged, var_handler->rep());
 
@@ -101,6 +112,8 @@ TNode<HeapObjectReference> AccessorAssembler::TryMonomorphicCase(
   TNode<MaybeObject> handler = UncheckedCast<MaybeObject>(
       Load(MachineType::AnyTagged(), vector,
            IntPtrAdd(offset, IntPtrConstant(header_size + kTaggedSize))));
+
+  AA_TRACE("handler = ", handler);
 
   *var_handler = handler;
   Goto(if_handler);
@@ -335,6 +348,7 @@ void AccessorAssembler::HandleLoadICHandlerCase(
     ExitPoint* exit_point, ICMode ic_mode, OnNonExistent on_nonexistent,
     ElementSupport support_elements, LoadAccessMode access_mode) {
   Comment("have_handler");
+  AA_TRACE("AccessorAssembler::HandleLoadICHandlerCase");
 
   TVARIABLE(Object, var_holder, p->lookup_start_object());
   TVARIABLE(MaybeObject, var_smi_handler, handler);
@@ -605,6 +619,8 @@ void AccessorAssembler::HandleLoadICSmiHandlerCase(
     ElementSupport support_elements, LoadAccessMode access_mode) {
   TVARIABLE(Float64T, var_double_value);
   Label rebox_double(this, &var_double_value);
+
+  AA_TRACE("AccessorAssembler::HandleLoadICSmiHandlerCase");
 
   TNode<Int32T> handler_word = SmiToInt32(smi_handler);
   TNode<Uint32T> handler_kind =
@@ -1006,7 +1022,16 @@ void AccessorAssembler::HandleLoadICSmiHandlerLoadNamedCase(
   }
 
   BIND(rebox_double);
-  exit_point->Return(AllocateHeapNumberWithValue(var_double_value->value()));
+  {
+    if (v8_flags.undefined_double) {
+      Label if_not_undefined(this);
+      GotoIfNot(IsUndefinedNan(var_double_value->value()), &if_not_undefined);
+      exit_point->Return(UndefinedConstant());
+
+      BIND(&if_not_undefined);
+    }
+    exit_point->Return(AllocateHeapNumberWithValue(var_double_value->value()));
+  }
 }
 
 void AccessorAssembler::HandleLoadICSmiHandlerHasNamedCase(
@@ -2202,7 +2227,7 @@ void AccessorAssembler::HandleStoreICSmiHandlerCase(TNode<Word32T> handler_word,
     CSA_DCHECK(this, Word32Equal(field_representation,
                                  Int32Constant(Representation::kDouble)));
     Comment("double field checks");
-    TNode<Float64T> double_value = TryTaggedToFloat64(value, miss);
+    TNode<Float64T> double_value = TryTaggedToFloat64(value, nullptr, miss);
     CheckDescriptorConsidersNumbersMutable(handler_word, holder, miss);
 
     Comment("store double field");
@@ -2469,6 +2494,7 @@ void AccessorAssembler::EmitElementLoad(
   Label if_rab_gsab_typed_array(this), if_typed_array(this), if_fast(this),
       if_fast_packed(this), if_fast_holey(this), if_fast_double(this),
       if_fast_holey_double(this), if_nonfast(this), if_dictionary(this);
+  AA_TRACE("AccessorAssembler::EmitElementLoad");
   Branch(Int32GreaterThan(elements_kind,
                           Int32Constant(LAST_ANY_NONEXTENSIBLE_ELEMENTS_KIND)),
          &if_nonfast, &if_fast);
@@ -2505,6 +2531,7 @@ void AccessorAssembler::EmitElementLoad(
     BIND(&if_fast_packed);
     {
       Comment("fast packed elements");
+      AA_TRACE("  if_fast_packed");
       exit_point->Return(
           access_mode == LoadAccessMode::kHas
               ? TrueConstant()
@@ -2514,6 +2541,7 @@ void AccessorAssembler::EmitElementLoad(
     BIND(&if_fast_holey);
     {
       Comment("fast holey elements");
+      AA_TRACE("  if_fast_holey");
       TNode<Object> element =
           UnsafeLoadFixedArrayElement(CAST(elements), intptr_index);
       GotoIf(TaggedEqual(element, TheHoleConstant()), if_hole);
@@ -2524,6 +2552,7 @@ void AccessorAssembler::EmitElementLoad(
     BIND(&if_fast_double);
     {
       Comment("packed double elements");
+      AA_TRACE("  if_fast_double");
       if (access_mode == LoadAccessMode::kHas) {
         exit_point->Return(TrueConstant());
       } else {
@@ -2536,19 +2565,30 @@ void AccessorAssembler::EmitElementLoad(
     BIND(&if_fast_holey_double);
     {
       Comment("holey double elements");
-      TNode<Float64T> value =
-          LoadFixedDoubleArrayElement(CAST(elements), intptr_index, if_hole);
+      AA_TRACE("  if_fast_holey_double");
       if (access_mode == LoadAccessMode::kHas) {
+        AA_TRACE("    access_mode == LoadAccessMode::kHas");
+        Print(elements);
+        LoadFixedDoubleArrayElement(CAST(elements), intptr_index, if_hole,
+                                    MachineType::None());
         exit_point->Return(TrueConstant());
       } else {
+        Label if_undefined(this);
+        AA_TRACE("    access_mode != LoadAccessMode::kHas");
+        TNode<Float64T> value = LoadFixedDoubleArrayElementWithUndefinedCheck(
+            CAST(elements), intptr_index, &if_undefined, if_hole);
         *var_double_value = value;
         Goto(rebox_double);
+
+        BIND(&if_undefined);
+        exit_point->Return(UndefinedConstant());
       }
     }
   }
 
   BIND(&if_nonfast);
   {
+    AA_TRACE("  if_nonfast");
     Label uint8_elements(this), int8_elements(this), uint16_elements(this),
         int16_elements(this), uint32_elements(this), int32_elements(this),
         float32_elements(this), float64_elements(this), bigint64_elements(this),
@@ -2803,6 +2843,7 @@ void AccessorAssembler::GenericElementLoad(
                   &direct_exit);
 
   BIND(&rebox_double);
+  GotoIf(IsUndefinedNan(var_double_value.value()), &return_undefined);
   Return(AllocateHeapNumberWithValue(var_double_value.value()));
 
   BIND(&if_oob);
@@ -3611,7 +3652,9 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p,
       LoadReceiverMap(p->receiver_and_lookup_start_object());
   GotoIf(IsDeprecatedMap(lookup_start_object_map), &miss);
 
+  AA_TRACE("AccessorAssembler::KeyedLoadIC: before TryEnumeratedKeyedLoad");
   TryEnumeratedKeyedLoad(p, lookup_start_object_map, &direct_exit);
+  AA_TRACE("AccessorAssembler::KeyedLoadIC: after TryEnumeratedKeyedLoad");
 
   GotoIf(IsUndefined(p->vector()), &generic);
 
@@ -3634,6 +3677,7 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p,
   {
     // Check polymorphic case.
     Comment("KeyedLoadIC_try_polymorphic");
+    AA_TRACE("AccessorAssembler::KeyedLoadIC: try_polymorphic");
     GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)), &try_megamorphic);
     HandlePolymorphicCase(weak_lookup_start_object_map, CAST(strong_feedback),
                           &if_handler, &var_handler, &miss);
@@ -3643,6 +3687,7 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p,
   {
     // Check megamorphic case.
     Comment("KeyedLoadIC_try_megamorphic");
+    AA_TRACE("AccessorAssembler::KeyedLoadIC: try_megamorphic");
     Branch(TaggedEqual(strong_feedback, MegamorphicSymbolConstant()), &generic,
            &try_uninitialized);
   }
@@ -3650,6 +3695,7 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p,
   BIND(&generic);
   {
     // TODO(jkummerow): Inline this? Or some of it?
+    AA_TRACE("AccessorAssembler::KeyedLoadIC: generic");
     TailCallBuiltin(
         access_mode == LoadAccessMode::kLoad ? Builtin::kKeyedLoadIC_Megamorphic
                                              : Builtin::kKeyedHasIC_Megamorphic,
@@ -3660,6 +3706,7 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p,
   {
     // Check uninitialized case.
     Comment("KeyedLoadIC_try_uninitialized");
+    AA_TRACE("AccessorAssembler::KeyedLoadIC: try_uninitialized");
     Branch(TaggedEqual(strong_feedback, UninitializedSymbolConstant()), &miss,
            &try_polymorphic_name);
   }
@@ -3669,6 +3716,7 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p,
     // We might have a name in feedback, and a weak fixed array in the next
     // slot.
     Comment("KeyedLoadIC_try_polymorphic_name");
+    AA_TRACE("AccessorAssemblerA::KeyedLoadIC: try_polymorphic_name");
     TVARIABLE(Name, var_name);
     Label if_polymorphic_name(this), feedback_matches(this),
         if_internalized(this), if_notinternalized(this, Label::kDeferred);
@@ -3707,6 +3755,7 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p,
     {
       // If the name comparison succeeded, we know we have a weak fixed array
       // with at least one map/handler pair.
+      AA_TRACE("AccessorAssembler::KeyedLoadIC: if_polymorphic_name");
       TailCallBuiltin(access_mode == LoadAccessMode::kLoad
                           ? Builtin::kKeyedLoadIC_PolymorphicName
                           : Builtin::kKeyedHasIC_PolymorphicName,
@@ -3718,6 +3767,7 @@ void AccessorAssembler::KeyedLoadIC(const LoadICParameters* p,
   BIND(&miss);
   {
     Comment("KeyedLoadIC_miss");
+    AA_TRACE("AccessorAssembler::KeyedLoadIC: miss");
     TailCallRuntime(
         access_mode == LoadAccessMode::kLoad ? Runtime::kKeyedLoadIC_Miss
                                              : Runtime::kKeyedHasIC_Miss,
@@ -4060,6 +4110,7 @@ void AccessorAssembler::StoreGlobalIC_PropertyCellCase(
 }
 
 void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
+  AA_TRACE("AccessorAssembler::KeyedStoreIC");
   Label miss(this, Label::kDeferred);
   {
     TVARIABLE(MaybeObject, var_handler);
@@ -5396,6 +5447,16 @@ void AccessorAssembler::BranchIfPrototypesHaveNoElements(
              &loop_body, possibly_elements);
     }
   }
+}
+
+TNode<BoolT> AccessorAssembler::IsUndefinedNan(TNode<Float64T> value) {
+  return IsDoubleUndefined(value);
+#if 0
+  TNode<Uint32T> hi = Float64ExtractHighWord32(value);
+  TNode<Uint32T> lo = Float64ExtractLowWord32(value);
+  return Word32And(Word32Equal(hi, Uint32Constant(kUndefinedNanUpper32)), Word32Equal(lo, Uint32Constant(kUndefinedNanLower32)));
+  // return Word64Equal(ReinterpretCast<Word64T>(value), Uint64Constant(kUndefinedNanInt64));
+#endif
 }
 
 #undef LOAD_KIND

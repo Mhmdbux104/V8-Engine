@@ -978,6 +978,8 @@ bool Heap::CreateImportantReadOnlyObjects() {
 
   set_nan_value(*factory->NewHeapNumber<AllocationType::kReadOnly>(
       std::numeric_limits<double>::quiet_NaN()));
+  //  set_undefined_nan_value(*factory->NewHeapNumberFromBits<AllocationType::kReadOnly>(
+  //    kUndefinedNanInt64));
   set_hole_nan_value(*factory->NewHeapNumberFromBits<AllocationType::kReadOnly>(
       kHoleNanInt64));
   set_infinity_value(

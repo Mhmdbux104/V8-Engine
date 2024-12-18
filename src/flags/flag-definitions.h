@@ -1437,6 +1437,9 @@ DEFINE_BOOL(turboshaft, true, "enable TurboFan's Turboshaft phases for JS")
 // Can't use Turbofan without Turboshaft.
 DEFINE_NEG_NEG_IMPLICATION(turboshaft, turbofan)
 
+DEFINE_BOOL(undefined_double, true,
+            "encode undefined in double elements as special nan value")
+
 #ifdef V8_ENABLE_EXPERIMENTAL_TSA_BUILTINS
 DEFINE_BOOL(turboshaft_enable_debug_features, DEBUG_BOOL,
             "enables Turboshaft's DebugPrint, StaticAssert and "

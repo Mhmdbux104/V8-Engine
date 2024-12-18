@@ -663,6 +663,7 @@ double Object::NumberValue(Tagged<Number> obj) {
 // TODO(leszeks): Remove in favour of Tagged<Number>
 // static
 double Object::NumberValue(Tagged<Object> obj) {
+  //  if(IsUndefined(obj)) { return UndefinedNan(); }
   return NumberValue(Cast<Number>(obj));
 }
 double Object::NumberValue(Tagged<HeapNumber> obj) {
@@ -740,7 +741,11 @@ Representation Object::OptimalRepresentation(Tagged<Object> obj,
 ElementsKind Object::OptimalElementsKind(Tagged<Object> obj,
                                          PtrComprCageBase cage_base) {
   if (IsSmi(obj)) return PACKED_SMI_ELEMENTS;
-  if (IsNumber(obj, cage_base)) return PACKED_DOUBLE_ELEMENTS;
+  if (IsHeapNumber(obj, cage_base)) return PACKED_DOUBLE_ELEMENTS;
+  if (v8_flags.undefined_double &&
+      IsUndefined(obj, Cast<HeapObject>(obj)->GetReadOnlyRoots())) {
+    return HOLEY_DOUBLE_ELEMENTS;
+  }
   return PACKED_ELEMENTS;
 }
 

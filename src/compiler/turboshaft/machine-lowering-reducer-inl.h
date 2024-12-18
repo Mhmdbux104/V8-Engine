@@ -2703,6 +2703,7 @@ class MachineLoweringReducer : public Next {
                             V<FrameState> frame_state, OptionalV<Map> map,
                             const ZoneRefSet<Map>& maps, CheckMapsFlags flags,
                             const FeedbackSource& feedback) {
+    //    __ DebugPrint(heap_object);
     if (maps.is_empty()) {
       __ Deoptimize(frame_state, DeoptimizeReason::kWrongMap, feedback);
       return {};

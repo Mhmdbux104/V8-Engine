@@ -2542,6 +2542,10 @@ Reduction JSNativeContextSpecialization::ReducePropertyAccess(
          node->opcode() == IrOpcode::kJSDefineKeyedOwnProperty);
   DCHECK_GE(node->op()->ControlOutputCount(), 1);
 
+  if (node->id() == 131) {
+    std::cout << "ReducePropertyAccess(node=131)" << std::endl;
+  }
+
   ProcessedFeedback const* feedback =
       &broker()->GetFeedbackForPropertyAccess(source, access_mode, static_name);
 

@@ -599,6 +599,8 @@ class V8_EXPORT_PRIVATE AccessorAssembler : public CodeStubAssembler {
   void BranchIfPrototypesHaveNoElements(TNode<Map> receiver_map,
                                         Label* definitely_no_elements,
                                         Label* possibly_elements);
+
+  TNode<BoolT> IsUndefinedNan(TNode<Float64T> value);
 };
 
 // Abstraction over direct and indirect exit points. Direct exits correspond to

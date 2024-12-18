@@ -9,12 +9,21 @@
 #include "src/codegen/code-factory.h"
 #include "src/codegen/code-stub-assembler-inl.h"
 #include "src/codegen/interface-descriptors.h"
+#include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/ic/accessor-assembler.h"
 #include "src/objects/contexts.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/objects-inl.h"
 
+#ifdef DEBUG
+#define KSGA_TRACE(...) \
+  do {                  \
+    Print(__VA_ARGS__); \
+  } while (false)
+#else
+#define KSGA_TRACE(...) ((void)0)
+#endif
 namespace v8 {
 namespace internal {
 
@@ -412,6 +421,7 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
     TNode<FixedArrayBase> elements, TNode<Word32T> elements_kind,
     TNode<IntPtrT> index, TNode<Object> value, TNode<Context> context,
     Label* slow, UpdateLength update_length) {
+  KSGA_TRACE("KeyedStoreGenericAssembler::StoreElementWithCapacity");
   if (update_length != kDontChangeLength) {
     CSA_DCHECK(this, IsJSArrayMap(receiver_map));
     // Check if the length property is writable. The fast check is only
@@ -430,10 +440,13 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
 
   Label check_double_elements(this), check_cow_elements(this);
   TNode<Map> elements_map = LoadMap(elements);
+  KSGA_TRACE("receiver: ", receiver);
+  KSGA_TRACE("elements_map: ", elements_map);
   GotoIf(IsNotFixedArrayMap(elements_map), &check_double_elements);
 
   // FixedArray backing store -> Smi or object elements.
   {
+    KSGA_TRACE("FixedArray backing store");
     TNode<IntPtrT> offset =
         ElementOffsetFromIndex(index, PACKED_ELEMENTS, kHeaderSize);
     if (!IsDefineKeyedOwnInLiteral()) {
@@ -451,6 +464,7 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
         BranchIfPrototypesMayHaveReadOnlyElements(receiver_map, slow,
                                                   &hole_check_passed);
         BIND(&hole_check_passed);
+        KSGA_TRACE("hole_check_passed");
       }
     }
 
@@ -469,6 +483,7 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
       MaybeUpdateLengthAndReturn(receiver, index, value, update_length);
 
       BIND(&non_smi_value);
+      KSGA_TRACE("non_smi_value");
     }
 
     // Check if we already have object elements; just do the store if so.
@@ -493,10 +508,31 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
     {
       Label transition_to_double(this), transition_to_object(this);
       TNode<NativeContext> native_context = LoadNativeContext(context);
-      Branch(IsHeapNumber(CAST(value)), &transition_to_double,
-             &transition_to_object);
+      if (v8_flags.undefined_double) {
+        KSGA_TRACE("Need to transition, checking  for heap number ...");
+        GotoIf(IsHeapNumber(CAST(value)), &transition_to_double);
+        KSGA_TRACE("  checking for Undefined ...");
+        GotoIfNot(IsUndefined(value), &transition_to_object);
+        KSGA_TRACE("  storing undefined nan");
+        TryRewriteElements(receiver, receiver_map, elements, native_context,
+                           PACKED_SMI_ELEMENTS, HOLEY_DOUBLE_ELEMENTS, slow);
+        // Reload migrated elements.
+        TNode<FixedArrayBase> double_elements = LoadElements(receiver);
+        TNode<IntPtrT> double_offset =
+            ElementOffsetFromIndex(index, PACKED_DOUBLE_ELEMENTS, kHeaderSize);
+        // Make sure we do not store signalling NaNs into double arrays.
+        StoreNoWriteBarrier(MachineRepresentation::kWord64, double_elements,
+                            double_offset, Uint64Constant(kUndefinedNanInt64));
+        MaybeUpdateLengthAndReturn(receiver, index, value, update_length);
+      } else {
+        Branch(IsHeapNumber(CAST(value)), &transition_to_double,
+               &transition_to_object);
+      }
+
       BIND(&transition_to_double);
       {
+        KSGA_TRACE("  transition_to_double");
+
         // If we're adding holes at the end, always transition to a holey
         // elements kind, otherwise try to remain packed.
         ElementsKind target_kind = update_length == kBumpLengthWithGap
@@ -518,6 +554,8 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
 
       BIND(&transition_to_object);
       {
+        KSGA_TRACE("  transition_to_object");
+
         // If we're adding holes at the end, always transition to a holey
         // elements kind, otherwise try to remain packed.
         ElementsKind target_kind = update_length == kBumpLengthWithGap
@@ -534,6 +572,7 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
   }
 
   BIND(&check_double_elements);
+  KSGA_TRACE("check_double_elements");
   GotoIf(IsNotFixedDoubleArrayMap(elements_map), &check_cow_elements);
   // FixedDoubleArray backing store -> double elements.
   {
@@ -561,9 +600,11 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
 
     // Try to store the value as a double.
     {
+      KSGA_TRACE("hole_check_passed");
       Label non_number_value(this);
+      Label undefined_value(this);
       TNode<Float64T> double_value =
-          TryTaggedToFloat64(value, &non_number_value);
+          TryTaggedToFloat64(value, &undefined_value, &non_number_value);
 
       // Make sure we do not store signalling NaNs into double arrays.
       double_value = Float64SilenceNaN(double_value);
@@ -576,11 +617,28 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
                           double_value);
       MaybeUpdateLengthAndReturn(receiver, index, value, update_length);
 
+      // Convert undefined to double value.
+      if (v8_flags.undefined_double) {
+        BIND(&undefined_value);
+        // FIXME(nicohartmann): Unify with above.
+
+        // If we're about to introduce holes, ensure holey elements.
+        if (update_length == kBumpLengthWithGap) {
+          TryChangeToHoleyMap(receiver, receiver_map, elements_kind, context,
+                              PACKED_DOUBLE_ELEMENTS, slow);
+        }
+        StoreNoWriteBarrier(MachineRepresentation::kWord64, elements, offset,
+                            Uint64Constant(kUndefinedNanInt64));
+        // double_value);
+        MaybeUpdateLengthAndReturn(receiver, index, value, update_length);
+      }
+
       BIND(&non_number_value);
     }
 
     // Transition to object elements.
     {
+      KSGA_TRACE("non_number_value");
       TNode<NativeContext> native_context = LoadNativeContext(context);
       ElementsKind target_kind = update_length == kBumpLengthWithGap
                                      ? HOLEY_ELEMENTS
@@ -598,6 +656,7 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
 
   BIND(&check_cow_elements);
   {
+    KSGA_TRACE("check_cow_elements");
     // TODO(jkummerow): Use GrowElementsCapacity instead of bailing out.
     Goto(slow);
   }
@@ -607,11 +666,13 @@ void KeyedStoreGenericAssembler::EmitGenericElementStore(
     TNode<JSObject> receiver, TNode<Map> receiver_map,
     TNode<Uint16T> instance_type, TNode<IntPtrT> index, TNode<Object> value,
     TNode<Context> context, Label* slow) {
+  KSGA_TRACE("KeyedStoreGenericAssembler::EmitGenericElementStore");
   Label if_fast(this), if_in_bounds(this), if_increment_length_by_one(this),
       if_bump_length_with_gap(this), if_grow(this), if_nonfast(this),
       if_typed_array(this), if_dictionary(this), if_shared_array(this);
   TNode<FixedArrayBase> elements = LoadElements(receiver);
   TNode<Int32T> elements_kind = LoadMapElementsKind(receiver_map);
+  KSGA_TRACE("elements: ", elements);
   Branch(IsFastElementsKind(elements_kind), &if_fast, &if_nonfast);
   BIND(&if_fast);
   Label if_array(this);
@@ -633,12 +694,14 @@ void KeyedStoreGenericAssembler::EmitGenericElementStore(
 
   BIND(&if_in_bounds);
   {
+    KSGA_TRACE("  if_in_bounds");
     StoreElementWithCapacity(receiver, receiver_map, elements, elements_kind,
                              index, value, context, slow, kDontChangeLength);
   }
 
   BIND(&if_increment_length_by_one);
   {
+    KSGA_TRACE("  if_increment_length_by_one");
     StoreElementWithCapacity(receiver, receiver_map, elements, elements_kind,
                              index, value, context, slow,
                              kIncrementLengthByOne);
@@ -646,6 +709,7 @@ void KeyedStoreGenericAssembler::EmitGenericElementStore(
 
   BIND(&if_bump_length_with_gap);
   {
+    KSGA_TRACE("  if_bump_length_with_gap");
     StoreElementWithCapacity(receiver, receiver_map, elements, elements_kind,
                              index, value, context, slow, kBumpLengthWithGap);
   }
@@ -656,6 +720,7 @@ void KeyedStoreGenericAssembler::EmitGenericElementStore(
   // point! Jump to the runtime in that case to convert it to a named property.
   BIND(&if_grow);
   {
+    KSGA_TRACE("  if_grow");
     Comment("Grow backing store");
     // TODO(jkummerow): Support inline backing store growth.
     Goto(slow);
@@ -665,6 +730,7 @@ void KeyedStoreGenericAssembler::EmitGenericElementStore(
   // dispatch.
   BIND(&if_nonfast);
   {
+    KSGA_TRACE("  if_nonfast");
     static_assert(LAST_ELEMENTS_KIND ==
                   LAST_RAB_GSAB_FIXED_TYPED_ARRAY_ELEMENTS_KIND);
     GotoIf(Int32GreaterThanOrEqual(
@@ -680,6 +746,7 @@ void KeyedStoreGenericAssembler::EmitGenericElementStore(
 
   BIND(&if_dictionary);
   {
+    KSGA_TRACE("  if_dictionary");
     Comment("Dictionary");
     // TODO(jkummerow): Support storing to dictionary elements.
     Goto(slow);
@@ -687,6 +754,7 @@ void KeyedStoreGenericAssembler::EmitGenericElementStore(
 
   BIND(&if_typed_array);
   {
+    KSGA_TRACE("  if_typed_array");
     Comment("Typed array");
     // TODO(jkummerow): Support typed arrays. Note: RAB / GSAB backed typed
     // arrays end up here too.
@@ -695,6 +763,7 @@ void KeyedStoreGenericAssembler::EmitGenericElementStore(
 
   BIND(&if_shared_array);
   {
+    KSGA_TRACE("  if_shared_array");
     TNode<IntPtrT> length = LoadAndUntagFixedArrayBaseLength(elements);
     GotoIf(UintPtrGreaterThanOrEqual(index, length), slow);
     StoreSharedArrayElement(context, elements, index, value);
@@ -1158,6 +1227,7 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric(
     TNode<Object> value, Maybe<LanguageMode> language_mode,
     UseStubCache use_stub_cache, TNode<TaggedIndex> slot,
     TNode<HeapObject> maybe_vector) {
+  KSGA_TRACE("KeyedStoreGenericAssembler::KeyedStoreGeneric");
   DCHECK_IMPLIES(use_stub_cache == kUseStubCache, IsSet());
   TVARIABLE(IntPtrT, var_index);
   TVARIABLE(Name, var_unique);
@@ -1177,6 +1247,7 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric(
 
   BIND(&if_index);
   {
+    KSGA_TRACE("  if_index");
     Comment("integer index");
     EmitGenericElementStore(CAST(receiver), receiver_map, instance_type,
                             var_index.value(), value, context, &slow);
@@ -1206,16 +1277,20 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric(
 
   BIND(&slow);
   {
+    KSGA_TRACE("  slow");
     if (IsSet() || IsDefineNamedOwn()) {
+      KSGA_TRACE("    - case: IsSet() || IsDefineNamedOwn()");
       // The DefineNamedOwnIC hacky reuse should never reach here.
       CSA_DCHECK(this, BoolConstant(!IsDefineNamedOwn()));
       Comment("KeyedStoreGeneric_slow");
       TailCallRuntime(Runtime::kSetKeyedProperty, context, receiver, key,
                       value);
     } else if (IsDefineKeyedOwn()) {
+      KSGA_TRACE("    - case: IsDefineKeyedOwn()");
       TailCallRuntime(Runtime::kDefineObjectOwnProperty, context, receiver, key,
                       value);
     } else {
+      KSGA_TRACE("    - case: IsDefineKeyedOwnInLiteral()");
       DCHECK(IsDefineKeyedOwnInLiteral());
       TNode<Smi> flags =
           SmiConstant(DefineKeyedOwnPropertyInLiteralFlag::kNoFlags);

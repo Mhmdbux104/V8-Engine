@@ -2553,9 +2553,9 @@ VisitResult ImplementationVisitor::GenerateFetchFromLocation(
     return GenerateCopy(reference.variable());
   } else if (reference.IsHeapReference()) {
     const Type* referenced_type = *reference.ReferencedType();
-    if (referenced_type == TypeOracle::GetFloat64OrHoleType()) {
+    if (referenced_type == TypeOracle::GetFloat64OrUndefinedOrHoleType()) {
       return GenerateCall(QualifiedName({TORQUE_INTERNAL_NAMESPACE_STRING},
-                                        "LoadFloat64OrHole"),
+                                        "LoadFloat64OrUndefinedOrHole"),
                           Arguments{{reference.heap_reference()}, {}});
     } else if (auto struct_type = referenced_type->StructSupertype()) {
       StackRange result_range = assembler().TopRange(0);
@@ -2617,10 +2617,10 @@ void ImplementationVisitor::GenerateAssignToLocation(
     if (reference.IsConst()) {
       Error("cannot assign to const value of type ", *referenced_type).Throw();
     }
-    if (referenced_type == TypeOracle::GetFloat64OrHoleType()) {
+    if (referenced_type == TypeOracle::GetFloat64OrUndefinedOrHoleType()) {
       GenerateCall(
           QualifiedName({TORQUE_INTERNAL_NAMESPACE_STRING},
-                        "StoreFloat64OrHole"),
+                        "StoreFloat64OrUndefinedOrHole"),
           Arguments{{reference.heap_reference(), assignment_value}, {}});
     } else if (auto struct_type = referenced_type->StructSupertype()) {
       if (!assignment_value.type()->IsSubtypeOf(referenced_type)) {
@@ -4483,10 +4483,11 @@ void GenerateBoundsDCheck(std::ostream& os, const std::string& index,
 }
 
 bool CanGenerateFieldAccessors(const Type* field_type) {
-  // float64_or_hole should be treated like float64. For now, we don't need it.
+  // float64_or_undefined_or_hole should be treated like float64. For now, we
+  // don't need it.
   // TODO(v8:10391) Generate accessors for external pointers.
   return field_type != TypeOracle::GetVoidType() &&
-         field_type != TypeOracle::GetFloat64OrHoleType() &&
+         field_type != TypeOracle::GetFloat64OrUndefinedOrHoleType() &&
          !field_type->IsSubtypeOf(TypeOracle::GetExternalPointerType()) &&
          !field_type->IsSubtypeOf(TypeOracle::GetTrustedPointerType()) &&
          !field_type->IsSubtypeOf(TypeOracle::GetProtectedPointerType());
@@ -4965,7 +4966,7 @@ void ImplementationVisitor::GenerateClassDefinitions(
       std::ostream& header =
           GlobalContext::GeneratedPerFile(type->GetPosition().source)
               .class_definition_headerfile;
-      if (type != TypeOracle::GetFloat64OrHoleType()) {
+      if (type != TypeOracle::GetFloat64OrUndefinedOrHoleType()) {
         GenerateStructLayoutDescription(header, type);
       }
     }
@@ -5283,7 +5284,7 @@ void GenerateClassFieldVerifier(const std::string& class_name,
     return;
   // Protected pointer fields cannot be read or verified from torque yet.
   if (field_type->IsSubtypeOf(TypeOracle::GetProtectedPointerType())) return;
-  if (field_type == TypeOracle::GetFloat64OrHoleType()) return;
+  if (field_type == TypeOracle::GetFloat64OrUndefinedOrHoleType()) return;
   // Do not verify if the field may be uninitialized.
   if (TypeOracle::GetUninitializedType()->IsSubtypeOf(field_type)) return;
 

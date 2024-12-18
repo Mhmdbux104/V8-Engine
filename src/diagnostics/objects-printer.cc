@@ -514,6 +514,7 @@ void DoPrintElements(std::ostream& os, Tagged<Object> object, int length) {
     if (i < length) value = GetScalarElement(array, i);
     bool values_are_nan = std::isnan(previous_value) && std::isnan(value);
     if (i != length && (previous_value == value || values_are_nan) &&
+        IsUndefinedNan(previous_value) == IsUndefinedNan(value) &&
         IsTheHoleAt(array, i - 1) == IsTheHoleAt(array, i)) {
       continue;
     }
@@ -524,8 +525,11 @@ void DoPrintElements(std::ostream& os, Tagged<Object> object, int length) {
       ss << '-' << (i - 1);
     }
     os << std::setw(12) << ss.str() << ": ";
+
     if (print_the_hole && IsTheHoleAt(array, i - 1)) {
       os << "<the_hole>";
+    } else if (IsUndefinedNan(previous_value)) {
+      os << "undefined";
     } else {
       os << previous_value;
     }

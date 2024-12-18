@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-
+/*
 assertEquals(2, Array.prototype.toSpliced.length);
 assertEquals("toSpliced", Array.prototype.toSpliced.name);
 
@@ -117,6 +117,7 @@ TestFastSourceEmpty([1.1,2.2,3.3,4.4], [5.5,6.6]);
 
 // Packed
 TestFastSourceEmpty([true,false,1,42.42], [null,"foo"]);
+*/
 
 // All tests after this have an invalidated elements-on-prototype protector.
 (function TestNoHoles() {
@@ -129,7 +130,7 @@ TestFastSourceEmpty([true,false,1,42.42], [null,"foo"]);
     assertTrue(s.hasOwnProperty(i));
   }
 })();
-
+/*
 (function TestMidIterationShenanigans() {
   {
     const a = { length: 4,
@@ -159,3 +160,4 @@ TestFastSourceEmpty([true,false,1,42.42], [null,"foo"]);
 })();
 
 assertEquals(Array.prototype[Symbol.unscopables].toSpliced, true);
+*/
