@@ -16,6 +16,24 @@
       "message": "Quick question: Would it be possible to use an absl hash function for computing the hash of a `WasmCodePointer`, and would that be equally fast?\nIf so, wouldn\u0027t that be a much nicer solution?\n\nAlso: If `WasmCodePointer` implements a `hash_value()` function, you get a `std::hash` specialization for that class automatically (https://crrev.com/c/6038525) and you can drop the `WasmCodePointer::Hasher` struct.\nI can also upload that change if you prefer.",
       "revId": "59dcc2e7666bc9af063aca878a36cd95bd544f36",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "82704801_7c5deeec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-18T14:52:37Z",
+      "side": 1,
+      "message": "Yeah, I already have a follow up CL that implements AbslHashValue instead:\nhttps://chromium-review.googlesource.com/c/v8/v8/+/6105270",
+      "parentUuid": "5e3ac67f_7817c62e",
+      "revId": "59dcc2e7666bc9af063aca878a36cd95bd544f36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
