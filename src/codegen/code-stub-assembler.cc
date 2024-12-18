@@ -8352,7 +8352,23 @@ TNode<BoolT> CodeStubAssembler::IsSafeInteger(TNode<HeapNumber> number) {
       [=, this] {
         // Check if the {integer} value is in safe integer range.
         return Float64LessThanOrEqual(Float64Abs(integer),
-                                      Float64Constant(kMaxSafeInteger));
+                                      Float64Constant(kMaxInt));
+      },
+      [=, this] { return Int32FalseConstant(); });
+}
+
+TNode<BoolT> CodeStubAssembler::IsAdditiveSafeInteger(TNode<Float64T> number) {
+  // Truncate the value of {number} to an integer (or an infinity).
+  TNode<Float64T> integer = Float64Trunc(number);
+
+  return Select<BoolT>(
+      // Check if {number}s value matches the integer (ruling out the
+      // infinities).
+      Float64Equal(Float64Sub(number, integer), Float64Constant(0.0)),
+      [=, this] {
+        // Check if the {integer} value is in additive safe integer range.
+        return Float64LessThanOrEqual(Float64Abs(integer),
+                                      Float64Constant(kMaxAdditiveSafeInteger));
       },
       [=, this] { return Int32FalseConstant(); });
 }
