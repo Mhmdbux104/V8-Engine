@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd949dd0_7dd23bd1",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 589,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-18T09:16:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "575aad1d_41b6f861",
+      "revId": "fa28c4e040f9a7ca847708883e39f7d9a1f7c585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ccaf57a8_e2d2ec21",
@@ -65,6 +83,24 @@
       "writtenOn": "2024-12-18T09:06:20Z",
       "side": 1,
       "message": "Unrelated, but I think we should use `BudgetModification::kInitialize` here. I am not even sure that the budget is zero initialized (and even if it is there is no point in requiring it).",
+      "revId": "fa28c4e040f9a7ca847708883e39f7d9a1f7c585",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b2c9509_9c3f9e46",
+        "filename": "src/objects/js-function.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-18T09:16:09Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ccaf57a8_e2d2ec21",
       "revId": "fa28c4e040f9a7ca847708883e39f7d9a1f7c585",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
