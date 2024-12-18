@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9aadcc19_7e6af241",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-18T09:35:25Z",
+      "side": 1,
+      "message": "Because we haven\u0027t skipped any frame yet? And the boolean will be used before we can properly set it (lines 1358 and 1368).\n\nI guess this is irelevant, because we should never have top_frame_is_construct_call \u003d true for the first frame. So the condition in 1355 will always be skipped in the first loop. In any case, it feels more \"proper\" to set to false here.",
+      "parentUuid": "b3910259_95fa4db1",
+      "range": {
+        "startLine": 1330,
+        "startChar": 28,
+        "endLine": 1330,
+        "endChar": 33
+      },
+      "revId": "03a0e4b4b58525d412aef17e8f11e7bcb5fbc858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00777b85_8af2f104",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-12-18T09:15:54Z",
       "side": 1,
       "message": "how about something more like \"previous frame was empty\" or similar? Or do I misunderstand the boolean? Also please add a documentation comment for the boolean since it\u0027s a bit subtle.",
+      "range": {
+        "startLine": 1355,
+        "startChar": 54,
+        "endLine": 1355,
+        "endChar": 72
+      },
+      "revId": "03a0e4b4b58525d412aef17e8f11e7bcb5fbc858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9933639_00b350b3",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-18T09:35:25Z",
+      "side": 1,
+      "message": "Previous frame was not \"empty\", whatever empty is here, but we didn\u0027t create a summary for it (for some reason).\n\nSee StubFrame::Summarize(): some builtins create a summary frame, others don\u0027t.",
+      "parentUuid": "00777b85_8af2f104",
       "range": {
         "startLine": 1355,
         "startChar": 54,
