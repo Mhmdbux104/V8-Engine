@@ -16,6 +16,23 @@
       "message": "nice catch, thanks",
       "revId": "17b97ca7b5284782be00e2e39f24a43d0f50b1c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "436d5298_fbaec041",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1406455
+      },
+      "writtenOn": "2024-12-18T10:42:18Z",
+      "side": 1,
+      "message": "Add more reviewer since this requires 2 votes.",
+      "revId": "17b97ca7b5284782be00e2e39f24a43d0f50b1c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
