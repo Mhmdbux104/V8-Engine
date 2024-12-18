@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "04ab7d45_4004f991",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-18T09:42:16Z",
+      "side": 1,
+      "message": "right, I was treating the null set of frames as equivalent to a frame that didn\u0027t iterate any summarized frames, and considering the case that _if_ we had `top_frame_is_construct_call \u003d\u003d true` for the first frame, `true` here is more robust. As you say, probably doesn\u0027t matter in reality though.",
+      "parentUuid": "9aadcc19_7e6af241",
+      "range": {
+        "startLine": 1330,
+        "startChar": 28,
+        "endLine": 1330,
+        "endChar": 33
+      },
+      "revId": "03a0e4b4b58525d412aef17e8f11e7bcb5fbc858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "00777b85_8af2f104",
