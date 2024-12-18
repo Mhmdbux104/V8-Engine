@@ -16,6 +16,24 @@
       "message": "I think on posix we could try to set the attribute `PTHREAD_MUTEX_ADAPTIVE_NP` which does somehting similar.\n\nInterestingly it has an adaptive spin time: https://stackoverflow.com/a/25168942",
       "revId": "650fd7505cad193482705bd891e600cd8482ad2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "deac97e6_13edd6e1",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-12-18T13:56:50Z",
+      "side": 1,
+      "message": "Sounds like a nice followup. Or just custom adaptive spinlocking.",
+      "parentUuid": "61779234_d78a25ad",
+      "revId": "650fd7505cad193482705bd891e600cd8482ad2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
