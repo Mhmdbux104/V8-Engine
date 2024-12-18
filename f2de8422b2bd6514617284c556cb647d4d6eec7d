@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbaf25e4_1a9826c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-18T16:41:11Z",
+      "side": 1,
+      "message": "PTAL. There\u0027s an alternative I was considering where ReadOnlyRoots allows getting DirectHandle (where handle identity doesn\u0027t exist anymore), but I think this separation is cleaner.",
+      "revId": "f2de8422b2bd6514617284c556cb647d4d6eec7d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
