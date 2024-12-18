@@ -9942,6 +9942,9 @@ ReduceResult MaglevGraphBuilder::BuildCheckValue(ValueNode* node,
       }
       return EmitUnconditionalDeopt(DeoptimizeReason::kUnknown);
     }
+    if (NodeTypeIs(GetType(node), NodeType::kAnyHeapObject)) {
+      return EmitUnconditionalDeopt(DeoptimizeReason::kValueMismatch);
+    }
     AddNewNode<CheckValueEqualsInt32>({node}, ref_value);
   } else {
     DCHECK(ref.IsHeapNumber());
@@ -9966,12 +9969,16 @@ ReduceResult MaglevGraphBuilder::BuildCheckValue(ValueNode* node,
       }
       return EmitUnconditionalDeopt(DeoptimizeReason::kUnknown);
     }
+    if (!NodeTypeIs(NodeType::kNumber, GetType(node))) {
+      return EmitUnconditionalDeopt(DeoptimizeReason::kValueMismatch);
+    }
     if (ref_value.is_nan()) {
       AddNewNode<CheckFloat64IsNan>({node});
     } else {
       AddNewNode<CheckValueEqualsFloat64>({node}, ref_value);
     }
   }
+
   SetKnownValue(node, ref, NodeType::kNumber);
   return ReduceResult::Done();
 }
