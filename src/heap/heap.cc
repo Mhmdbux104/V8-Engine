@@ -1446,8 +1446,7 @@ void Heap::HandleExternalMemoryInterrupt() {
     // only triggers a check to allocation limits.
     external_memory_.UpdateLimitForInterrupt(current);
     StartIncrementalMarkingIfAllocationLimitIsReached(
-        main_thread_local_heap(), GCFlagsForIncrementalMarking(),
-        kGCCallbackFlagsForExternalMemory);
+        main_thread_local_heap(), kGCCallbackFlagsForExternalMemory);
     return;
   }
   uint64_t soft_limit = external_memory_.soft_limit();
@@ -1746,8 +1745,7 @@ void Heap::CollectGarbage(AllocationSpace space,
     // Start incremental marking for the next cycle. We do this only for
     // minor GCs to avoid a loop where mark-compact causes another mark-compact.
     StartIncrementalMarkingIfAllocationLimitIsReached(
-        main_thread_local_heap(), GCFlagsForIncrementalMarking(),
-        kGCCallbackScheduleIdleGarbageCollection);
+        main_thread_local_heap(), kGCCallbackScheduleIdleGarbageCollection);
   }
 
   if (!CanExpandOldGeneration(0)) {
@@ -1975,20 +1973,18 @@ void Heap::CompleteSweepingFull() {
 
 void Heap::StartIncrementalMarkingOnInterrupt() {
   StartIncrementalMarkingIfAllocationLimitIsReached(
-      main_thread_local_heap(), GCFlagsForIncrementalMarking(),
-      kGCCallbackScheduleIdleGarbageCollection);
+      main_thread_local_heap(), kGCCallbackScheduleIdleGarbageCollection);
 }
 
 void Heap::StartIncrementalMarkingIfAllocationLimitIsReached(
-    LocalHeap* local_heap, GCFlags gc_flags,
-    const GCCallbackFlags gc_callback_flags) {
+    LocalHeap* local_heap, const GCCallbackFlags gc_callback_flags) {
   if (incremental_marking()->IsStopped() &&
       incremental_marking()->CanAndShouldBeStarted()) {
     switch (IncrementalMarkingLimitReached()) {
       case IncrementalMarkingLimit::kHardLimit:
         if (local_heap->is_main_thread_for(this)) {
           StartIncrementalMarking(
-              gc_flags,
+              GCFlagsForIncrementalMarking(),
               OldGenerationSpaceAvailable() <= NewSpaceTargetCapacity()
                   ? GarbageCollectionReason::kAllocationLimit
                   : GarbageCollectionReason::kGlobalAllocationLimit,
@@ -3804,7 +3800,8 @@ bool Heap::ShouldOptimizeForMemoryUsage() {
   const size_t kOldGenerationSlack = max_old_generation_size() / 8;
   return v8_flags.optimize_for_size ||
          isolate()->priority() == v8::Isolate::Priority::kBestEffort ||
-         HighMemoryPressure() || !CanExpandOldGeneration(kOldGenerationSlack);
+         isolate()->MemorySaverModeEnabled() || HighMemoryPressure() ||
+         !CanExpandOldGeneration(kOldGenerationSlack);
 }
 
 class ActivateMemoryReducerTask : public CancelableTask {
