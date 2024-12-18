@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f2ef7e72_f7b66647",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 867,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-18T09:13:02Z",
+      "side": 1,
+      "message": "no need, I guess I didn\u0027t wake up yet... :/",
+      "parentUuid": "bba001af_3519e22e",
+      "range": {
+        "startLine": 867,
+        "startChar": 6,
+        "endLine": 867,
+        "endChar": 25
+      },
+      "revId": "6c9aeb19d94de4deb05b95aaee822bddb088a52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "52c7b63d_1ad91791",
@@ -54,6 +78,30 @@
       "writtenOn": "2024-12-18T09:09:10Z",
       "side": 1,
       "message": "why set this local when we\u0027re anyway returning? Did you mean to break out of the loop instead?",
+      "range": {
+        "startLine": 1371,
+        "startChar": 12,
+        "endLine": 1371,
+        "endChar": 30
+      },
+      "revId": "6c9aeb19d94de4deb05b95aaee822bddb088a52b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8cda236c_51ba38e7",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1371,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2024-12-18T09:13:02Z",
+      "side": 1,
+      "message": "Oops, I meant the opposite. Sorry, you\u0027re right.",
+      "parentUuid": "52c7b63d_1ad91791",
       "range": {
         "startLine": 1371,
         "startChar": 12,
