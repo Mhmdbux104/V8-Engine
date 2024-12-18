@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "30df88b1_87460db7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-12-18T19:53:26Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "72eaac14bae28c8cea1e4a82aa6ccac843e423ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f9c3bbe3_4f0a10ce",
         "filename": "src/compiler/js-call-reducer.cc",
         "patchSetId": 17
@@ -81,6 +98,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8fa1e834_763e13a6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 7798,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-12-18T19:53:26Z",
+      "side": 1,
+      "message": "Offline discussion: this is also used for the byte offset -\u003e we didn\u0027t come up with an obviously better way to write this -\u003e keeping as is.",
+      "parentUuid": "bd850865_85824db6",
+      "range": {
+        "startLine": 7798,
+        "startChar": 35,
+        "endLine": 7798,
+        "endChar": 75
+      },
+      "revId": "72eaac14bae28c8cea1e4a82aa6ccac843e423ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf5ad2cf_ed47897a",
@@ -94,6 +135,30 @@
       "writtenOn": "2024-12-18T13:08:38Z",
       "side": 1,
       "message": "nit: We don\u0027t need this anymore now that `value` is properly typed, but feel free to leave it if you think it gives additional readability.",
+      "range": {
+        "startLine": 8387,
+        "startChar": 4,
+        "endLine": 8387,
+        "endChar": 39
+      },
+      "revId": "72eaac14bae28c8cea1e4a82aa6ccac843e423ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4fbe8da_17c51894",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 8387,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2024-12-18T19:53:26Z",
+      "side": 1,
+      "message": "Keeping it for extra clarity",
+      "parentUuid": "cf5ad2cf_ed47897a",
       "range": {
         "startLine": 8387,
         "startChar": 4,
