@@ -228,6 +228,11 @@ int CallDescriptor::CalculateFixedFrameSize(CodeKind code_kind) const {
   UNREACHABLE();
 }
 
+uint64_t CallDescriptor::signature_hash() const {
+  DCHECK_EQ(kind_, kCallWasmFunctionIndirect);
+  return signature_hash_;
+}
+
 EncodedCSignature CallDescriptor::ToEncodedCSignature() const {
   int parameter_count = static_cast<int>(ParameterCount());
   EncodedCSignature sig(parameter_count);
@@ -338,7 +343,9 @@ CallDescriptor* ReplaceTypeInCallDescriptorWith(
       call_descriptor->GetStackArgumentOrder(),   // stack order
       call_descriptor->AllocatableRegisters(),    // allocatable registers
       return_slots,                               // return slot count
-      call_descriptor->signature_hash());         // signature hash
+      call_descriptor->IsIndirectWasmFunctionCall()
+          ? call_descriptor->signature_hash()
+          : -1);  // signature hash
 }
 }  // namespace
 

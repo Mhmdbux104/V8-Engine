@@ -565,7 +565,7 @@ RUNTIME_FUNCTION(Runtime_TierUpJSToWasmWrapper) {
   const wasm::CanonicalTypeIndex sig_id =
       module->canonical_sig_id(function.sig_index);
   const wasm::CanonicalSig* sig =
-      wasm::GetTypeCanonicalizer()->LookupFunctionSignature(sig_id);
+      wasm::GetTypeCanonicalizer()->LookupFunctionSignature(sig_id).first;
 
   Tagged<MaybeObject> maybe_cached_wrapper =
       isolate->heap()->js_to_wasm_wrappers()->get(sig_id.index);
@@ -664,9 +664,13 @@ RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
         cache->MaybeGet(kind, canonical_sig_index, arity, suspend);
     bool source_positions = false;
     if (!wrapper) {
+      uint64_t signature_hash =
+          wasm::GetTypeCanonicalizer()
+              ->LookupFunctionSignature(canonical_sig_index)
+              .second;
       wrapper = cache->CompileWasmImportCallWrapper(
-          isolate, kind, sig, canonical_sig_index, source_positions, arity,
-          suspend);
+          isolate, kind, sig, signature_hash, canonical_sig_index,
+          source_positions, arity, suspend);
     }
     Tagged<WasmInternalFunction> internal = Cast<WasmInternalFunction>(*origin);
 
@@ -717,8 +721,9 @@ RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
       Cast<WasmDispatchTable>(origin);
   int table_slot = import_data->table_slot();
   wasm::CanonicalTypeIndex sig_index = dispatch_table->sig(table_slot);
-  DCHECK_EQ(sig,
-            wasm::GetTypeCanonicalizer()->LookupFunctionSignature(sig_index));
+  DCHECK_EQ(
+      sig,
+      wasm::GetTypeCanonicalizer()->LookupFunctionSignature(sig_index).first);
 
   // Compile a wrapper for the target callable.
   Handle<JSReceiver> callable(Cast<JSReceiver>(import_data->callable()),
@@ -742,8 +747,11 @@ RUNTIME_FUNCTION(Runtime_TierUpWasmToJSWrapper) {
   wasm::WasmCode* wasm_code =
       cache->MaybeGet(kind, sig_index, expected_arity, suspend);
   if (!wasm_code) {
+    uint64_t signature_hash =
+        wasm::GetTypeCanonicalizer()->LookupFunctionSignature(sig_index).second;
     wasm_code = cache->CompileWasmImportCallWrapper(
-        isolate, kind, sig, sig_index, false, expected_arity, suspend);
+        isolate, kind, sig, signature_hash, sig_index, false, expected_arity,
+        suspend);
   }
   // Note: we don't need to decrement any refcounts here, because tier-up
   // doesn't overwrite an existing compiled wrapper, and the generic wrapper

@@ -558,7 +558,7 @@ void WasmTableObject::UpdateDispatchTable(
   }
   if (target_instance_data->dispatch_table_for_imports()->IsAWrapper(
           func->func_index)) {
-    uint64_t signature_hash = wasm::SignatureHasher::Hash(func->sig);
+    uint64_t signature_hash = target_module->signature_hash(func->sig_index);
     dispatch_table->SetForWrapper(
         entry_index, *implicit_arg,
         wasm::GetProcessWideWasmCodePointerTable()->GetEntrypoint(
@@ -625,7 +625,8 @@ void WasmTableObject::UpdateDispatchTable(
     // Opportunistically check if a matching wrapper has already been
     // compiled, but otherwise don't eagerly compile it now.
     Handle<JSReceiver> callable(function_data->GetCallable(), isolate);
-    const wasm::CanonicalSig* sig =
+    const wasm::CanonicalSig* sig;
+    std::tie(sig, signature_hash) =
         wasm::GetWasmEngine()->type_canonicalizer()->LookupFunctionSignature(
             sig_id);
     wasm::ResolvedWasmImport resolved({}, -1, callable, sig, sig_id,
@@ -643,7 +644,7 @@ void WasmTableObject::UpdateDispatchTable(
     wasm_code = cache->MaybeGet(kind, sig_id, expected_arity, suspend);
     if (wasm_code) {
       call_target = wasm_code->instruction_start();
-      signature_hash = wasm_code->signature_hash();
+      DCHECK_EQ(signature_hash, wasm_code->signature_hash());
     } else {
       // We still don't have a compiled wrapper. Allocate a new import_data
       // so we can store the proper call_origin for later wrapper tier-up.
@@ -652,7 +653,6 @@ void WasmTableObject::UpdateDispatchTable(
       import_data = isolate->factory()->NewWasmImportData(
           callable, suspend, MaybeDirectHandle<WasmTrustedInstanceData>{}, sig);
       import_data->SetIndexInTableAsCallOrigin(*dispatch_table, entry_index);
-      signature_hash = wasm::SignatureHasher::Hash(sig);
     }
   }
 
@@ -686,12 +686,15 @@ void WasmTableObject::UpdateDispatchTable(
   if (wasm_code == nullptr) {
     wasm::WasmCompilationResult result =
         compiler::CompileWasmCapiCallWrapper(sig);
+    uint64_t signature_hash =
+        wasm::GetTypeCanonicalizer()->LookupFunctionSignature(sig_index).second;
     {
       wasm::WasmImportWrapperCache::ModificationScope cache_scope(cache);
       wasm::WasmImportWrapperCache::CacheKey key(kind, sig_index, param_count,
                                                  wasm::kNoSuspend);
       wasm_code = cache_scope.AddWrapper(
-          key, std::move(result), wasm::WasmCode::Kind::kWasmToCapiWrapper);
+          key, std::move(result), wasm::WasmCode::Kind::kWasmToCapiWrapper,
+          signature_hash);
     }
     // To avoid lock order inversion, code printing must happen after the
     // end of the {cache_scope}.
@@ -1217,7 +1220,8 @@ FunctionTargetAndImplicitArg::FunctionTargetAndImplicitArg(
 
 void ImportedFunctionEntry::SetGenericWasmToJs(
     Isolate* isolate, DirectHandle<JSReceiver> callable, wasm::Suspend suspend,
-    const wasm::CanonicalSig* sig, wasm::CanonicalTypeIndex sig_id) {
+    const wasm::CanonicalSig* sig, uint64_t signature_hash,
+    wasm::CanonicalTypeIndex sig_id) {
   Address wrapper_entry;
   if (wasm::IsJSCompatibleSignature(sig)) {
     DCHECK(
@@ -1237,7 +1241,6 @@ void ImportedFunctionEntry::SetGenericWasmToJs(
       instance_data_->dispatch_table_for_imports(), index_);
   DisallowGarbageCollection no_gc;
 
-  uint64_t signature_hash = wasm::SignatureHasher::Hash(sig);
   instance_data_->dispatch_table_for_imports()->SetForWrapper(
       index_, *import_data, wrapper_entry, sig_id, signature_hash,
 #if V8_ENABLE_DRUMBRAKE
@@ -1252,7 +1255,8 @@ void ImportedFunctionEntry::SetGenericWasmToJs(
 void ImportedFunctionEntry::SetCompiledWasmToJs(
     Isolate* isolate, DirectHandle<JSReceiver> callable,
     wasm::WasmCode* wasm_to_js_wrapper, wasm::Suspend suspend,
-    const wasm::CanonicalSig* sig, wasm::CanonicalTypeIndex sig_id) {
+    const wasm::CanonicalSig* sig, uint64_t signature_hash,
+    wasm::CanonicalTypeIndex sig_id) {
   TRACE_IFT("Import callable 0x%" PRIxPTR "[%d] = {callable=0x%" PRIxPTR
             ", target=%p}\n",
             instance_data_->ptr(), index_, callable->ptr(),
@@ -1268,9 +1272,9 @@ void ImportedFunctionEntry::SetCompiledWasmToJs(
   Tagged<WasmDispatchTable> dispatch_table =
       instance_data_->dispatch_table_for_imports();
   DCHECK_EQ(v8_flags.wasm_jitless, wasm_to_js_wrapper == nullptr);
-  uint64_t signature_hash = wasm_to_js_wrapper
-                                ? wasm_to_js_wrapper->signature_hash()
-                                : wasm::SignatureHasher::Hash(sig);
+  DCHECK_IMPLIES(wasm_to_js_wrapper != nullptr,
+                 wasm_to_js_wrapper->signature_hash() == signature_hash);
+
   dispatch_table->SetForWrapper(
       index_, *import_data,
       v8_flags.wasm_jitless ? Address{}
@@ -1777,7 +1781,7 @@ Handle<JSFunction> WasmInternalFunction::GetOrCreateExternal(
   wasm::CanonicalTypeIndex sig_id =
       module->canonical_sig_id(function.sig_index);
   const wasm::CanonicalSig* sig =
-      wasm::GetTypeCanonicalizer()->LookupFunctionSignature(sig_id);
+      wasm::GetTypeCanonicalizer()->LookupFunctionSignature(sig_id).first;
   wasm::TypeCanonicalizer::PrepareForCanonicalTypeId(isolate, sig_id);
   int wrapper_index = sig_id.index;
 
@@ -2611,7 +2615,7 @@ Handle<WasmExportedFunction> WasmExportedFunction::New(
   wasm::CanonicalTypeIndex sig_id =
       module->canonical_sig_id(module->functions[func_index].sig_index);
   const wasm::CanonicalSig* sig =
-      wasm::GetTypeCanonicalizer()->LookupFunctionSignature(sig_id);
+      wasm::GetTypeCanonicalizer()->LookupFunctionSignature(sig_id).first;
   DirectHandle<WasmExportedFunctionData> function_data =
       factory->NewWasmExportedFunctionData(
           export_wrapper, instance_data, func_ref, internal_function, sig,
@@ -2742,7 +2746,7 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
   // TODO(clemensb): Merge the next two lines into a single call.
   wasm::CanonicalTypeIndex sig_id =
       wasm::GetTypeCanonicalizer()->AddRecursiveGroup(sig);
-  const wasm::CanonicalSig* canonical_sig =
+  auto [canonical_sig, signature_hash] =
       wasm::GetTypeCanonicalizer()->LookupFunctionSignature(sig_id);
 
   wasm::TypeCanonicalizer::PrepareForCanonicalTypeId(isolate, sig_id);
@@ -2774,19 +2778,15 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
   if (!wasm::IsJSCompatibleSignature(canonical_sig)) {
     Address builtin_entry =
         Builtins::EntryOf(Builtin::kWasmToJsWrapperInvalidSig, isolate);
-    uint64_t signature_hash = wasm::SignatureHasher::Hash(sig);
     WasmCodePointer wrapper_code_pointer =
-        function_data->offheap_data()->set_generic_wrapper(builtin_entry,
-                                                           signature_hash);
+        function_data->offheap_data()->set_generic_wrapper(builtin_entry);
     internal_function->set_call_target(wrapper_code_pointer);
 #if V8_ENABLE_DRUMBRAKE
   } else if (v8_flags.wasm_jitless) {
     Address builtin_entry =
         Builtins::EntryOf(Builtin::kGenericWasmToJSInterpreterWrapper, isolate);
-    uint64_t signature_hash = wasm::SignatureHasher::Hash(sig);
     WasmCodePointer wrapper_code_pointer =
-        function_data->offheap_data()->set_generic_wrapper(builtin_entry,
-                                                           signature_hash);
+        function_data->offheap_data()->set_generic_wrapper(builtin_entry);
     internal_function->set_call_target(wrapper_code_pointer);
 #endif  // V8_ENABLE_DRUMBRAKE
   } else {
@@ -2815,17 +2815,15 @@ Handle<WasmJSFunction> WasmJSFunction::New(Isolate* isolate,
     } else if (UseGenericWasmToJSWrapper(kind, canonical_sig, suspend)) {
       Address code_entry =
           Builtins::EntryOf(Builtin::kWasmToJsWrapperAsm, isolate);
-
-      uint64_t signature_hash = wasm::SignatureHasher::Hash(sig);
-      code_pointer = function_data->offheap_data()->set_generic_wrapper(
-          code_entry, signature_hash);
+      code_pointer =
+          function_data->offheap_data()->set_generic_wrapper(code_entry);
     } else {
       // Initialize the import wrapper cache if that hasn't happened yet.
       cache->LazyInitialize(isolate);
       constexpr bool kNoSourcePositions = false;
       wrapper = cache->CompileWasmImportCallWrapper(
-          isolate, kind, canonical_sig, sig_id, kNoSourcePositions,
-          expected_arity, suspend);
+          isolate, kind, canonical_sig, signature_hash, sig_id,
+          kNoSourcePositions, expected_arity, suspend);
       code_pointer =
           function_data->offheap_data()->set_compiled_wrapper(wrapper);
     }
@@ -2854,6 +2852,7 @@ WasmCodePointer WasmJSFunctionData::OffheapData::set_compiled_wrapper(
   DCHECK_NULL(wrapper_);  // We shouldn't overwrite existing wrappers.
   wrapper_ = wrapper;
   wrapper->IncRef();
+  DCHECK_EQ(wrapper->signature_hash(), signature_hash_);
   if (wrapper_code_pointer_ == wasm::kInvalidWasmCodePointer) {
     wrapper_code_pointer_ =
         wasm::GetProcessWideWasmCodePointerTable()->AllocateAndInitializeEntry(
@@ -2867,11 +2866,11 @@ WasmCodePointer WasmJSFunctionData::OffheapData::set_compiled_wrapper(
 }
 
 WasmCodePointer WasmJSFunctionData::OffheapData::set_generic_wrapper(
-    Address code_entry, uint64_t signature_hash) {
+    Address code_entry) {
   DCHECK_EQ(wrapper_code_pointer_, wasm::kInvalidWasmCodePointer);
   wrapper_code_pointer_ =
       wasm::GetProcessWideWasmCodePointerTable()->AllocateAndInitializeEntry(
-          code_entry, signature_hash);
+          code_entry, signature_hash_);
   return wrapper_code_pointer_;
 }
 
@@ -2895,8 +2894,10 @@ wasm::Suspend WasmJSFunctionData::GetSuspend() const {
 }
 
 const wasm::CanonicalSig* WasmJSFunctionData::GetSignature() const {
-  return wasm::GetWasmEngine()->type_canonicalizer()->LookupFunctionSignature(
-      sig_index());
+  return wasm::GetWasmEngine()
+      ->type_canonicalizer()
+      ->LookupFunctionSignature(sig_index())
+      .first;
 }
 
 bool WasmJSFunctionData::MatchesSignature(

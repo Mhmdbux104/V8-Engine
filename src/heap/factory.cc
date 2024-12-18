@@ -1803,7 +1803,7 @@ Handle<WasmJSFunctionData> Factory::NewWasmJSFunctionData(
     DirectHandle<Code> wrapper_code, DirectHandle<Map> rtt,
     wasm::Suspend suspend, wasm::Promise promise) {
   // TODO(clemensb): Should this be passed instead of looked up here?
-  const wasm::CanonicalSig* sig =
+  auto [sig, signature_hash] =
       wasm::GetTypeCanonicalizer()->LookupFunctionSignature(sig_index);
   DirectHandle<WasmImportData> import_data = NewWasmImportData(
       callable, suspend, DirectHandle<WasmTrustedInstanceData>(), sig);
@@ -1813,7 +1813,7 @@ Handle<WasmJSFunctionData> Factory::NewWasmJSFunctionData(
   DirectHandle<TrustedManaged<WasmJSFunctionData::OffheapData>> offheap_data =
       TrustedManaged<WasmJSFunctionData::OffheapData>::From(
           isolate(), kOffheapDataSizeEstimate,
-          std::make_shared<WasmJSFunctionData::OffheapData>());
+          std::make_shared<WasmJSFunctionData::OffheapData>(signature_hash));
 
   DirectHandle<WasmInternalFunction> internal =
       NewWasmInternalFunction(import_data, -1);

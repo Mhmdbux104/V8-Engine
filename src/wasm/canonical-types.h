@@ -80,8 +80,8 @@ class TypeCanonicalizer {
   AddRecursiveGroup(const FunctionSig* sig);
 
   // Retrieve back a function signature from a canonical index later.
-  V8_EXPORT_PRIVATE const CanonicalSig* LookupFunctionSignature(
-      CanonicalTypeIndex index) const;
+  V8_EXPORT_PRIVATE std::pair<const CanonicalSig*, uint64_t>
+  LookupFunctionSignature(CanonicalTypeIndex index) const;
 
   // Returns if {canonical_sub_index} is a canonical subtype of
   // {canonical_super_index}.
@@ -412,7 +412,8 @@ class TypeCanonicalizer {
   // Set of all known canonical recgroups of size 1.
   std::unordered_set<CanonicalSingletonGroup> canonical_singleton_groups_;
   // Maps canonical indices back to the function signature.
-  std::unordered_map<CanonicalTypeIndex, const CanonicalSig*>
+  std::unordered_map<CanonicalTypeIndex,
+                     std::pair<const CanonicalSig*, uint64_t>>
       canonical_function_sigs_;
   AccountingAllocator allocator_;
   Zone zone_{&allocator_, "canonical type zone"};

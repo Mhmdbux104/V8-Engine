@@ -144,7 +144,7 @@ class V8_EXPORT_PRIVATE CallDescriptor final
   // Returns the entrypoint tag for this call.
   CodeEntrypointTag tag() const { return tag_; }
 
-  uint64_t signature_hash() const { return signature_hash_; }
+  uint64_t signature_hash() const;
 
   // Returns the entrypoint tag for this call, shifted to the right by
   // kCodeEntrypointTagShift so that it fits into a 32-bit immediate.

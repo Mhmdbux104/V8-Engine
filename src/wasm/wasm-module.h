@@ -727,6 +727,7 @@ struct V8_EXPORT_PRIVATE WasmModule {
   // Maps each type index to its global (cross-module) canonical index as per
   // isorecursive type canonicalization.
   std::vector<CanonicalTypeIndex> isorecursive_canonical_type_ids;
+  std::vector<uint64_t> signature_hashes;
   std::vector<WasmFunction> functions;
   std::vector<WasmGlobal> globals;
   std::vector<WasmDataSegment> data_segments;
@@ -782,6 +783,7 @@ struct V8_EXPORT_PRIVATE WasmModule {
     }
     // Isorecursive canonical type will be computed later.
     isorecursive_canonical_type_ids.push_back(CanonicalTypeIndex{kNoSuperType});
+    signature_hashes.push_back(-1);
   }
 
   void AddSignatureForTesting(const FunctionSig* sig, ModuleTypeIndex supertype,
@@ -844,6 +846,13 @@ struct V8_EXPORT_PRIVATE WasmModule {
     size_t num_types = isorecursive_canonical_type_ids.size();
     V8_ASSUME(index.index < num_types);
     return isorecursive_canonical_type_ids[index.index];
+  }
+
+  uint64_t signature_hash(ModuleTypeIndex index) const {
+    DCHECK(has_signature(index));
+    size_t num_hashes = signature_hashes.size();
+    V8_ASSUME(index.index < num_hashes);
+    return signature_hashes[index.index];
   }
 
   bool has_struct(ModuleTypeIndex index) const {

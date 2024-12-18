@@ -8447,7 +8447,8 @@ MachineGraph* CreateCommonMachineGraph(Zone* zone) {
 
 wasm::WasmCompilationResult CompileWasmImportCallWrapper(
     wasm::ImportCallKind kind, const wasm::CanonicalSig* sig,
-    bool source_positions, int expected_arity, wasm::Suspend suspend) {
+    uint64_t signature_hash, bool source_positions, int expected_arity,
+    wasm::Suspend suspend) {
   DCHECK_NE(wasm::ImportCallKind::kLinkError, kind);
   DCHECK_NE(wasm::ImportCallKind::kWasmToWasm, kind);
   DCHECK_NE(wasm::ImportCallKind::kWasmToJSFastApi, kind);
@@ -8467,6 +8468,7 @@ wasm::WasmCompilationResult CompileWasmImportCallWrapper(
   PrintSignature(base::VectorOf(func_name, kMaxNameLen) + name_prefix_len, sig,
                  '-');
 
+  // TODO(sroettger): pass the sig?
   auto result = Pipeline::GenerateCodeForWasmNativeStubFromTurboshaft(
       sig,
       wasm::WrapperCompilationInfo{CodeKind::WASM_TO_JS_FUNCTION, kind,

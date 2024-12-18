@@ -117,12 +117,14 @@ class ImportedFunctionEntry {
   // parameter since it allocates a WasmImportData.
   void SetGenericWasmToJs(Isolate*, DirectHandle<JSReceiver> callable,
                           wasm::Suspend suspend, const wasm::CanonicalSig* sig,
+                          uint64_t signature_hash,
                           wasm::CanonicalTypeIndex sig_id);
   V8_EXPORT_PRIVATE void SetCompiledWasmToJs(Isolate*,
                                              DirectHandle<JSReceiver> callable,
                                              wasm::WasmCode* wasm_to_js_wrapper,
                                              wasm::Suspend suspend,
                                              const wasm::CanonicalSig* sig,
+                                             uint64_t signature_hash,
                                              wasm::CanonicalTypeIndex sig_id);
 
   // Initialize this entry as a Wasm to Wasm call.
@@ -1150,17 +1152,18 @@ class WasmJSFunctionData
   // garbage-collected.
   class OffheapData {
    public:
-    OffheapData() = default;
+    explicit OffheapData(uint64_t signature_hash)
+        : signature_hash_(signature_hash) {}
     ~OffheapData();
 
     // These functions return the CPT entry owned by this class.
     WasmCodePointer set_compiled_wrapper(wasm::WasmCode* wrapper);
-    WasmCodePointer set_generic_wrapper(Address call_target,
-                                        uint64_t signature_hash);
+    WasmCodePointer set_generic_wrapper(Address call_target);
 
    private:
     WasmCodePointer wrapper_code_pointer_ = wasm::kInvalidWasmCodePointer;
     wasm::WasmCode* wrapper_{nullptr};
+    uint64_t signature_hash_ = -1;
   };
 
   DECL_PROTECTED_POINTER_ACCESSORS(protected_offheap_data,
