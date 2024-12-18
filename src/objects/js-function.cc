@@ -624,9 +624,10 @@ void JSFunction::EnsureClosureFeedbackCellArray(
     function->raw_feedback_cell()->set_value(*feedback_cell_array,
                                              kReleaseStore);
   }
-  if (allocate_new_feedback_cell || reset_budget_for_feedback_allocation) {
-    function->SetInterruptBudget(isolate, BudgetModification::kRaise);
-  }
+  // Initialize the interrupt budget when initializing the feedback cell with
+  // the closure feedback cell for the first time, whether the feedback cell
+  // itself is new or not.
+  function->SetInterruptBudget(isolate, BudgetModification::kRaise);
 }
 
 // static
