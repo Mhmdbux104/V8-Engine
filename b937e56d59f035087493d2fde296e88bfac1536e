@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf2b2f4d_d3cd7a06",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 436,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-18T14:31:08Z",
+      "side": 1,
+      "message": "Orthogonal to this CL, but I wonder whether we even need these `using` definitions. Seeing that `LockGuard` is templatized anyway and (obviously) takes an argument of the respective mutex type in its constructor, couldn\u0027t we just mechanically replace all `MutexGuard(my_mutex)` with `LockGuard(my_mutex)` for the same effect? If we did that first, or renamed \"LockGuard\" to \"MutexGuard\", then many of the lines changed in this CL could just stay as they are.",
+      "range": {
+        "startLine": 436,
+        "startChar": 0,
+        "endLine": 436,
+        "endChar": 50
+      },
+      "revId": "b937e56d59f035087493d2fde296e88bfac1536e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

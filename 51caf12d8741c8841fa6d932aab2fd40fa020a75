@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20ce4db6_9009a0de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-18T14:31:08Z",
+      "side": 1,
+      "message": "LGTM.\n\nAs discussed offline, I\u0027d prefer to change the behavior of the \"default\" `base::Mutex`, but I understand that it\u0027s not that easy, and as an incremental step towards a better future this is fine. Long-term we\u0027ll need to figure out how to rename/refactor things so newly written code only has a low risk of accidentally using a less-than-optimal mutex implementation.",
+      "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
