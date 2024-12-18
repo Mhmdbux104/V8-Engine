@@ -16,6 +16,92 @@
       "message": "ptal",
       "revId": "72eaac14bae28c8cea1e4a82aa6ccac843e423ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8589a93_9b8f754a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-12-18T13:08:38Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "72eaac14bae28c8cea1e4a82aa6ccac843e423ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f9c3bbe3_4f0a10ce",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 6605,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-12-18T13:08:38Z",
+      "side": 1,
+      "message": "I am slightly surprised that we don\u0027t need an `EnterMachineGraph` node around this. If we start to see some rep mismatching issues we should review this.",
+      "range": {
+        "startLine": 6605,
+        "startChar": 41,
+        "endLine": 6605,
+        "endChar": 52
+      },
+      "revId": "72eaac14bae28c8cea1e4a82aa6ccac843e423ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd850865_85824db6",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 7798,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-12-18T13:08:38Z",
+      "side": 1,
+      "message": "I think we should get rid of this argument now, because it\u0027s super confusing that we pass the `ByteLength` access here in order to compute the length.",
+      "range": {
+        "startLine": 7798,
+        "startChar": 35,
+        "endLine": 7798,
+        "endChar": 75
+      },
+      "revId": "72eaac14bae28c8cea1e4a82aa6ccac843e423ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf5ad2cf_ed47897a",
+        "filename": "src/compiler/js-call-reducer.cc",
+        "patchSetId": 17
+      },
+      "lineNbr": 8387,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2024-12-18T13:08:38Z",
+      "side": 1,
+      "message": "nit: We don\u0027t need this anymore now that `value` is properly typed, but feel free to leave it if you think it gives additional readability.",
+      "range": {
+        "startLine": 8387,
+        "startChar": 4,
+        "endLine": 8387,
+        "endChar": 39
+      },
+      "revId": "72eaac14bae28c8cea1e4a82aa6ccac843e423ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
