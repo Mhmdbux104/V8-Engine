@@ -6618,6 +6618,11 @@ TNode<Int32T> CodeStubAssembler::TryFloat64ToInt32(TNode<Float64T> value,
   return value32;
 }
 
+TNode<BoolT> CodeStubAssembler::Float64FitsInt32OrMinusZero(
+    TNode<Float64T> value) {
+  return Float64Equal(value, ChangeInt32ToFloat64(RoundFloat64ToInt32(value)));
+}
+
 TNode<Float16RawBitsT> CodeStubAssembler::TruncateFloat64ToFloat16(
     TNode<Float64T> value) {
   TVARIABLE(Float16RawBitsT, float16_out);

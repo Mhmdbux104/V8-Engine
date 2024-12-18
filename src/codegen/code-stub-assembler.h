@@ -2570,6 +2570,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Smi> TryFloat64ToSmi(TNode<Float64T> number, Label* not_smi);
   TNode<Int32T> TryFloat64ToInt32(TNode<Float64T> number, Label* if_failed);
 
+  TNode<BoolT> Float64FitsInt32OrMinusZero(TNode<Float64T> number);
+
   TNode<Uint32T> BitcastFloat16ToUint32(TNode<Float16RawBitsT> value);
   TNode<Float16RawBitsT> BitcastUint32ToFloat16(TNode<Uint32T> value);
   TNode<Float16RawBitsT> RoundInt32ToFloat16(TNode<Int32T> value);

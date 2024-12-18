@@ -670,6 +670,10 @@ DEFINE_BOOL(maglev_skip_migration_check_for_polymorphic_access, false,
 DEFINE_WEAK_IMPLICATION(future, flush_baseline_code)
 #endif
 
+DEFINE_BOOL(turbofan_enable_int32inputs_feedback, false,
+            "Enable the use of int32 or minus zero inputs feedback in "
+            "truncated additions")
+
 DEFINE_BOOL(
     enable_enumerated_keyed_access_bytecode, true,
     "enable generating GetEnumeratedKeyedProperty bytecode for keyed access")

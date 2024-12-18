@@ -65,6 +65,10 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
 
         var_fadd_lhs = SmiToFloat64(lhs_smi);
         var_fadd_rhs = LoadHeapNumberValue(rhs_heap_object);
+        var_type_feedback =
+            SelectSmiConstant(Float64FitsInt32OrMinusZero(var_fadd_rhs.value()),
+                              BinaryOperationFeedback::kInt32OrMinusZeroInputs,
+                              BinaryOperationFeedback::kNumber);
         Goto(&do_fadd);
       }
 
@@ -94,6 +98,8 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
       {
         var_fadd_lhs = SmiToFloat64(lhs_smi);
         var_fadd_rhs = SmiToFloat64(rhs_smi);
+        var_type_feedback =
+            SmiConstant(BinaryOperationFeedback::kInt32OrMinusZeroInputs);
         Goto(&do_fadd);
       }
     }
@@ -118,6 +124,11 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
 
         var_fadd_lhs = LoadHeapNumberValue(lhs_heap_object);
         var_fadd_rhs = LoadHeapNumberValue(rhs_heap_object);
+        var_type_feedback = SmiConstant(BinaryOperationFeedback::kNumber);
+        GotoIfNot(Float64FitsInt32OrMinusZero(var_fadd_lhs.value()), &do_fadd);
+        GotoIfNot(Float64FitsInt32OrMinusZero(var_fadd_rhs.value()), &do_fadd);
+        var_type_feedback =
+            SmiConstant(BinaryOperationFeedback::kInt32OrMinusZeroInputs);
         Goto(&do_fadd);
       }
 
@@ -126,13 +137,16 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
     {
       var_fadd_lhs = LoadHeapNumberValue(lhs_heap_object);
       var_fadd_rhs = SmiToFloat64(CAST(rhs));
+      var_type_feedback =
+          SelectSmiConstant(Float64FitsInt32OrMinusZero(var_fadd_lhs.value()),
+                            BinaryOperationFeedback::kInt32OrMinusZeroInputs,
+                            BinaryOperationFeedback::kNumber);
       Goto(&do_fadd);
     }
   }
 
   BIND(&do_fadd);
   {
-    var_type_feedback = SmiConstant(BinaryOperationFeedback::kNumber);
     UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(), slot_id,
                    update_feedback_mode);
     TNode<Float64T> value =

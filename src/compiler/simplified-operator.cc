@@ -572,6 +572,8 @@ std::ostream& operator<<(std::ostream& os, NumberOperationHint hint) {
       return os << "SignedSmall";
     case NumberOperationHint::kSignedSmallInputs:
       return os << "SignedSmallInputs";
+    case NumberOperationHint::kInt32OrMinusZeroInputs:
+      return os << "Int32OrMinusZeroInputs";
     case NumberOperationHint::kNumber:
       return os << "Number";
     case NumberOperationHint::kNumberOrBoolean:
@@ -1325,20 +1327,22 @@ struct SimplifiedOperatorGlobalCache final {
 
 #endif
 
-#define SPECULATIVE_NUMBER_BINOP(Name)                                      \
-  template <NumberOperationHint kHint>                                      \
-  struct Name##Operator final : public Operator1<NumberOperationHint> {     \
-    Name##Operator()                                                        \
-        : Operator1<NumberOperationHint>(                                   \
-              IrOpcode::k##Name, Operator::kFoldable | Operator::kNoThrow,  \
-              #Name, 2, 1, 1, 1, 1, 0, kHint) {}                            \
-  };                                                                        \
-  Name##Operator<NumberOperationHint::kSignedSmall>                         \
-      k##Name##SignedSmallOperator;                                         \
-  Name##Operator<NumberOperationHint::kSignedSmallInputs>                   \
-      k##Name##SignedSmallInputsOperator;                                   \
-  Name##Operator<NumberOperationHint::kNumber> k##Name##NumberOperator;     \
-  Name##Operator<NumberOperationHint::kNumberOrOddball>                     \
+#define SPECULATIVE_NUMBER_BINOP(Name)                                     \
+  template <NumberOperationHint kHint>                                     \
+  struct Name##Operator final : public Operator1<NumberOperationHint> {    \
+    Name##Operator()                                                       \
+        : Operator1<NumberOperationHint>(                                  \
+              IrOpcode::k##Name, Operator::kFoldable | Operator::kNoThrow, \
+              #Name, 2, 1, 1, 1, 1, 0, kHint) {}                           \
+  };                                                                       \
+  Name##Operator<NumberOperationHint::kSignedSmall>                        \
+      k##Name##SignedSmallOperator;                                        \
+  Name##Operator<NumberOperationHint::kSignedSmallInputs>                  \
+      k##Name##SignedSmallInputsOperator;                                  \
+  Name##Operator<NumberOperationHint::kInt32OrMinusZeroInputs>             \
+      k##Name##Int32OrMinusZeroInputsOperator;                             \
+  Name##Operator<NumberOperationHint::kNumber> k##Name##NumberOperator;    \
+  Name##Operator<NumberOperationHint::kNumberOrOddball>                    \
       k##Name##NumberOrOddballOperator;
   SPECULATIVE_NUMBER_BINOP_LIST(SPECULATIVE_NUMBER_BINOP)
 #undef SPECULATIVE_NUMBER_BINOP
@@ -1948,6 +1952,7 @@ const Operator* SimplifiedOperatorBuilder::SpeculativeToNumber(
         return &cache_.kSpeculativeToNumberSignedSmallOperator;
       case NumberOperationHint::kSignedSmallInputs:
         break;
+      case NumberOperationHint::kInt32OrMinusZeroInputs:
       case NumberOperationHint::kNumber:
         return &cache_.kSpeculativeToNumberNumberOperator;
       case NumberOperationHint::kNumberOrBoolean:
@@ -2194,6 +2199,8 @@ const Operator* SimplifiedOperatorBuilder::AllocateRaw(
         return &cache_.k##Name##SignedSmallOperator;                          \
       case NumberOperationHint::kSignedSmallInputs:                           \
         return &cache_.k##Name##SignedSmallInputsOperator;                    \
+      case NumberOperationHint::kInt32OrMinusZeroInputs:                      \
+        return &cache_.k##Name##Int32OrMinusZeroInputsOperator;               \
       case NumberOperationHint::kNumber:                                      \
         return &cache_.k##Name##NumberOperator;                               \
       case NumberOperationHint::kNumberOrBoolean:                             \
@@ -2216,6 +2223,7 @@ const Operator* SimplifiedOperatorBuilder::SpeculativeNumberEqual(
       return &cache_.kSpeculativeNumberEqualSignedSmallOperator;
     case NumberOperationHint::kSignedSmallInputs:
       return &cache_.kSpeculativeNumberEqualSignedSmallInputsOperator;
+    case NumberOperationHint::kInt32OrMinusZeroInputs:
     case NumberOperationHint::kNumber:
       return &cache_.kSpeculativeNumberEqualNumberOperator;
     case NumberOperationHint::kNumberOrBoolean:
