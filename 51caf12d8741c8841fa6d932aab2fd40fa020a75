@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a9081e6_61e4189d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-18T16:49:04Z",
+      "side": 1,
+      "message": "More nits that could all be adressed as a follow up as well",
+      "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0d80972_101e8230",
@@ -70,6 +87,52 @@
         "startChar": 1,
         "endLine": 88,
         "endChar": 7
+      },
+      "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a563552_6f0ee499",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-18T16:49:04Z",
+      "side": 1,
+      "message": "nit: Let\u0027s not use c casts",
+      "range": {
+        "startLine": 102,
+        "startChar": 9,
+        "endLine": 102,
+        "endChar": 31
+      },
+      "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f338f888_f952463e",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-18T16:49:04Z",
+      "side": 1,
+      "message": "nit: Let\u0027s drop this line (and we should drop the other lines as well... nobody segregates stuff anymore and just drops things left and right :))",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 9
       },
       "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
@@ -110,6 +173,52 @@
         "startChar": 16,
         "endLine": 168,
         "endChar": 29
+      },
+      "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fe6a36c_5e89e7d3",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-18T16:49:04Z",
+      "side": 1,
+      "message": "nit: Fields to the bottom",
+      "range": {
+        "startLine": 178,
+        "startChar": 2,
+        "endLine": 178,
+        "endChar": 14
+      },
+      "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22fdb930_00c3395f",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-18T16:49:04Z",
+      "side": 1,
+      "message": "nit: We could move these helper functions to the `cc` file with something like\n```\nvoid AssertHeldAndMark(int* level);\n```\n\nThe methods are only used from the impl and it would declutter this a bit.",
+      "range": {
+        "startLine": 185,
+        "startChar": 17,
+        "endLine": 185,
+        "endChar": 36
       },
       "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
