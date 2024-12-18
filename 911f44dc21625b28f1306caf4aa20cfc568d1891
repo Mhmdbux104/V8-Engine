@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "89dcacea_f26faeca",
+        "filename": "test/wasm-js/wasm-js.status",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-12-18T21:36:58Z",
+      "side": 0,
+      "message": "Fine to remove as these files no longer exist, but I still don\u0027t understand why presubmit allowed the status file to refer to non-existent tests in the first place.",
+      "revId": "911f44dc21625b28f1306caf4aa20cfc568d1891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
