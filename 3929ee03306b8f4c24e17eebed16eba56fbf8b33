@@ -89,6 +89,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f429c5a4_426dfe9f",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2024-12-18T10:38:22Z",
+      "side": 1,
+      "message": "OK we do actually need the external reference, because otherwise the snapshot can contain a constant that may not reflect the max typed array size at runtime.  So the runtime code has to go through the external reference and get the value that is current right now.  I\u0027ll be reverting some changes that I did here, and will go back to getting the address instead of having a getter.",
+      "parentUuid": "3631c697_fb5601fe",
+      "range": {
+        "startLine": 197,
+        "startChar": 12,
+        "endLine": 197,
+        "endChar": 18
+      },
+      "revId": "3929ee03306b8f4c24e17eebed16eba56fbf8b33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1d89555e_c528016f",
