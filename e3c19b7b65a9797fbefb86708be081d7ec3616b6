@@ -16,6 +16,23 @@
       "message": "LGTM (rubber stamp)",
       "revId": "e3c19b7b65a9797fbefb86708be081d7ec3616b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48402b5f_6ea42d0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-18T11:36:12Z",
+      "side": 1,
+      "message": "LGTM. Am I supposed to understand why this fixes anything? Looks like effectively a no-op to me...",
+      "revId": "e3c19b7b65a9797fbefb86708be081d7ec3616b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
