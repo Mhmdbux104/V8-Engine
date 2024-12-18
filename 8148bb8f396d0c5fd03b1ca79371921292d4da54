@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56f34aab_f6017598",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-18T07:08:49Z",
+      "side": 1,
+      "message": "LGTM :)",
+      "revId": "8148bb8f396d0c5fd03b1ca79371921292d4da54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2410e34_500fe405",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-18T07:08:49Z",
+      "side": 1,
+      "message": "Yes, probably because of block reordering. When unrolling (even with a count of 1), the loop body ends up tickly packed in the graph, which is better for most analysis, because it means that we realize as early as possible that we need to revisit loops.",
+      "range": {
+        "startLine": 214,
+        "startChar": 7,
+        "endLine": 214,
+        "endChar": 44
+      },
+      "revId": "8148bb8f396d0c5fd03b1ca79371921292d4da54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b60655d_05ed802b",
@@ -35,6 +75,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "58dfd0aa_eba6e068",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-18T07:08:49Z",
+      "side": 1,
+      "message": "Correct indeed. It\u0027s a bit of a weird thing to have an unroll count of 1 still, because, as you say, it means that you\u0027re not unrolling at all. Still, with the comment above, I guess it\u0027s clear enough :)",
+      "parentUuid": "4b60655d_05ed802b",
+      "revId": "8148bb8f396d0c5fd03b1ca79371921292d4da54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d670273d_05d8492e",
@@ -48,6 +106,24 @@
       "writtenOn": "2024-12-17T17:10:32Z",
       "side": 1,
       "message": "This is quite arbitrary, it just seems large anough that we should never hit it in JavaScript, and it\u0027s below the operation count for the huge function of https://crbug.com/383661627 (1.7M operations).",
+      "revId": "8148bb8f396d0c5fd03b1ca79371921292d4da54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f546f1c3_2d5b45ea",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-18T07:08:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d670273d_05d8492e",
       "revId": "8148bb8f396d0c5fd03b1ca79371921292d4da54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
