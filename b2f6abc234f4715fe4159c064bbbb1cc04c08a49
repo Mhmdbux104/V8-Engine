@@ -34,6 +34,24 @@
       "parentUuid": "4b7d4257_977b03cf",
       "revId": "b2f6abc234f4715fe4159c064bbbb1cc04c08a49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72bc4c99_885e9f83",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3562289
+      },
+      "writtenOn": "2024-12-18T01:08:33Z",
+      "side": 1,
+      "message": "The approval was delayed until we finish M131 release. This CL will be merged after finishing it.",
+      "parentUuid": "184bb3fc_be2bd7ec",
+      "revId": "b2f6abc234f4715fe4159c064bbbb1cc04c08a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
