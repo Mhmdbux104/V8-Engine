@@ -16,6 +16,52 @@
       "message": "PTAL again!",
       "revId": "03a0e4b4b58525d412aef17e8f11e7bcb5fbc858",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3910259_95fa4db1",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1330,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-18T09:15:54Z",
+      "side": 1,
+      "message": "why not initialize to `true`?",
+      "range": {
+        "startLine": 1330,
+        "startChar": 28,
+        "endLine": 1330,
+        "endChar": 33
+      },
+      "revId": "03a0e4b4b58525d412aef17e8f11e7bcb5fbc858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00777b85_8af2f104",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1355,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2024-12-18T09:15:54Z",
+      "side": 1,
+      "message": "how about something more like \"previous frame was empty\" or similar? Or do I misunderstand the boolean? Also please add a documentation comment for the boolean since it\u0027s a bit subtle.",
+      "range": {
+        "startLine": 1355,
+        "startChar": 54,
+        "endLine": 1355,
+        "endChar": 72
+      },
+      "revId": "03a0e4b4b58525d412aef17e8f11e7bcb5fbc858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
