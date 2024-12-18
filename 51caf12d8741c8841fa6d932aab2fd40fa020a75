@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6bdd62cc_f1f8733e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-12-18T19:09:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c78bb60e_f681ef4f",
+      "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "20ce4db6_9009a0de",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -92,6 +110,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc358b6c_87d0526e",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-12-18T19:09:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0d80972_101e8230",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 7
+      },
+      "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a563552_6f0ee499",
@@ -105,6 +147,30 @@
       "writtenOn": "2024-12-18T16:49:04Z",
       "side": 1,
       "message": "nit: Let\u0027s not use c casts",
+      "range": {
+        "startLine": 102,
+        "startChar": 9,
+        "endLine": 102,
+        "endChar": 31
+      },
+      "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcf06da6_5e4c62d9",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 102,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-12-18T19:09:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a563552_6f0ee499",
       "range": {
         "startLine": 102,
         "startChar": 9,
@@ -138,6 +204,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f696133d_4f8c76bb",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-12-18T19:09:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f338f888_f952463e",
+      "range": {
+        "startLine": 129,
+        "startChar": 4,
+        "endLine": 129,
+        "endChar": 9
+      },
+      "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "33565409_0abd1c36",
@@ -155,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "86deb489_fe6c43e8",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-12-18T19:09:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33565409_0abd1c36",
+      "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aaecf647_5a7ebd0f",
@@ -168,6 +276,30 @@
       "writtenOn": "2024-12-18T14:32:40Z",
       "side": 1,
       "message": "The reason we expose native handle for the regular lock is to make it work with CV. This is not the case here and we should not need to expose anything. Let\u0027s try to remove it.\n\nAlso move the type itself into the private section.",
+      "range": {
+        "startLine": 168,
+        "startChar": 16,
+        "endLine": 168,
+        "endChar": 29
+      },
+      "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58a9457b_7bf71de7",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-12-18T19:09:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aaecf647_5a7ebd0f",
       "range": {
         "startLine": 168,
         "startChar": 16,
@@ -201,6 +333,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0722cf6f_098c38f1",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 178,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-12-18T19:09:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fe6a36c_5e89e7d3",
+      "range": {
+        "startLine": 178,
+        "startChar": 2,
+        "endLine": 178,
+        "endChar": 14
+      },
+      "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22fdb930_00c3395f",
@@ -214,6 +370,30 @@
       "writtenOn": "2024-12-18T16:49:04Z",
       "side": 1,
       "message": "nit: We could move these helper functions to the `cc` file with something like\n```\nvoid AssertHeldAndMark(int* level);\n```\n\nThe methods are only used from the impl and it would declutter this a bit.",
+      "range": {
+        "startLine": 185,
+        "startChar": 17,
+        "endLine": 185,
+        "endChar": 36
+      },
+      "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38fb4aa1_3843d0d8",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-12-18T19:09:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "22fdb930_00c3395f",
       "range": {
         "startLine": 185,
         "startChar": 17,
