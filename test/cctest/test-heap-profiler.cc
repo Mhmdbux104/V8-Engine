@@ -246,9 +246,11 @@ static void EnsureNoUninstrumentedInternals(v8::Isolate* isolate,
                                             const v8::HeapGraphNode* node) {
   for (int i = 0; i < 20; ++i) {
     v8::base::ScopedVector<char> buffer(10);
+    std::string_view str = i::IntToStringView(i, buffer);
+    // Null-terminate buffer.
+    buffer[str.length()] = '\0';
     const v8::HeapGraphNode* internal =
-        GetProperty(isolate, node, v8::HeapGraphEdge::kInternal,
-                    i::IntToCString(i, buffer));
+        GetProperty(isolate, node, v8::HeapGraphEdge::kInternal, str.data());
     CHECK(!internal);
   }
 }

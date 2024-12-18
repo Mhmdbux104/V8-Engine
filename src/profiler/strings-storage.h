@@ -7,6 +7,8 @@
 
 #include <stdarg.h>
 
+#include <string_view>
+
 #include "src/base/compiler-specific.h"
 #include "src/base/hashmap.h"
 #include "src/base/platform/mutex.h"
@@ -30,6 +32,7 @@ class V8_EXPORT_PRIVATE StringsStorage {
   // Copies the given c-string and stores it, returning the stored copy, or just
   // returns the existing string in storage if it already exists.
   const char* GetCopy(const char* src);
+  const char* GetCopy(std::string_view src);
   // Returns a formatted string, de-duplicated via the storage.
   PRINTF_FORMAT(2, 3) const char* GetFormatted(const char* format, ...);
   // Returns a stored string resulting from name, or "<symbol>" for a symbol.
@@ -54,6 +57,8 @@ class V8_EXPORT_PRIVATE StringsStorage {
   bool empty() const { return names_.occupancy() == 0; }
 
  private:
+  const char* GetCopy(const char* src, size_t length,
+                      const base::MutexGuard& guard);
   static bool StringsMatch(void* key1, void* key2);
   // Adds the string to storage and returns it, or if a matching string exists
   // in the storage, deletes str and returns the matching string instead.

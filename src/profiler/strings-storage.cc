@@ -30,7 +30,17 @@ StringsStorage::~StringsStorage() {
 
 const char* StringsStorage::GetCopy(const char* src) {
   base::MutexGuard guard(&mutex_);
-  int len = static_cast<int>(strlen(src));
+  return GetCopy(src, strlen(src), guard);
+}
+
+const char* StringsStorage::GetCopy(std::string_view src) {
+  base::MutexGuard guard(&mutex_);
+  return GetCopy(src.data(), src.length(), guard);
+}
+
+const char* StringsStorage::GetCopy(const char* src, size_t length,
+                                    const base::MutexGuard& guard) {
+  int len = static_cast<int>(length);
   base::HashMap::Entry* entry = GetEntry(src, len);
   if (entry->value == nullptr) {
     base::Vector<char> dst = base::Vector<char>::New(len + 1);
