@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b808052c_97a19dda",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 214,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-18T11:35:37Z",
+      "side": 1,
+      "message": "Awesome, I will investigate in a follow-up whether Wasm graph building emits loops in a different order. Ultimately, we don\u0027t want to rely on the loop unrolling for the ordering alone, but I would land this as a quick fix first, since limiting unrolling makes sense in any case.",
+      "parentUuid": "d2410e34_500fe405",
+      "range": {
+        "startLine": 214,
+        "startChar": 7,
+        "endLine": 214,
+        "endChar": 44
+      },
+      "revId": "8148bb8f396d0c5fd03b1ca79371921292d4da54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4b60655d_05ed802b",
@@ -93,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "22334919_6c054ef2",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 219,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-18T11:35:37Z",
+      "side": 1,
+      "message": "Thanks for the confirmation, added a comment to document this.",
+      "parentUuid": "58dfd0aa_eba6e068",
+      "revId": "8148bb8f396d0c5fd03b1ca79371921292d4da54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d670273d_05d8492e",
@@ -124,6 +166,24 @@
       "side": 1,
       "message": "Acknowledged",
       "parentUuid": "d670273d_05d8492e",
+      "revId": "8148bb8f396d0c5fd03b1ca79371921292d4da54",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be4fb0b9_88a81ed6",
+        "filename": "src/compiler/turboshaft/loop-unrolling-reducer.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2024-12-18T11:35:37Z",
+      "side": 1,
+      "message": "Put this in a comment for posterity.",
+      "parentUuid": "f546f1c3_2d5b45ea",
       "revId": "8148bb8f396d0c5fd03b1ca79371921292d4da54",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
