@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5182971_ee319455",
+        "filename": "include/v8-typed-array.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2024-12-18T12:20:05Z",
+      "side": 1,
+      "message": "Done.  I put it in v8-internal.h because that\u0027s where everything we need is visible.",
+      "parentUuid": "f94e8b21_8a0099ee",
+      "revId": "dac8999d8913fa646c1bfbd94ef91a71af0b819f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88deed96_3e8094d3",
@@ -66,6 +84,30 @@
       "writtenOn": "2024-12-17T14:08:47Z",
       "side": 1,
       "message": "Nit: maybe this should be called `MaxAllocationSize()`?",
+      "range": {
+        "startLine": 9170,
+        "startChar": 52,
+        "endLine": 9170,
+        "endChar": 65
+      },
+      "revId": "dac8999d8913fa646c1bfbd94ef91a71af0b819f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "60f7a21f_c1843297",
+        "filename": "src/api/api.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 9170,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2024-12-18T12:20:05Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "88deed96_3e8094d3",
       "range": {
         "startLine": 9170,
         "startChar": 52,
