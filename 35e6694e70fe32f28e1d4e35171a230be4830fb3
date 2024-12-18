@@ -16,6 +16,24 @@
       "message": "I\u0027ve got some crashes in my Fuzzilli run which bisect back to this change.  To my eyes looks like type confusion.  Would you like me to report it?",
       "revId": "35e6694e70fe32f28e1d4e35171a230be4830fb3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d76c1c6f_fc78a281",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2024-12-18T14:16:01Z",
+      "side": 1,
+      "message": "Hi, yes sure! You can assign them to me. If it\u0027s a dcheck  `IsInstanceOfNodeType(ref.AsHeapObject().map(broker()), known_info-\u003etype(), broker)`, then I already got some and they are most likely benign. Thanks",
+      "parentUuid": "4ec6f045_3ac20df0",
+      "revId": "35e6694e70fe32f28e1d4e35171a230be4830fb3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
