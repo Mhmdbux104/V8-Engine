@@ -33,6 +33,24 @@
       "message": "lgtm",
       "revId": "1c32e93751ec4fa53911de3b3092f46540a3ccd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c4bb7a5_1897fa0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2024-12-18T11:30:49Z",
+      "side": 1,
+      "message": "This will soon be resolved when https://crrev.com/c/6099212 lands.",
+      "parentUuid": "0aa159dd_65c28c17",
+      "revId": "1c32e93751ec4fa53911de3b3092f46540a3ccd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
