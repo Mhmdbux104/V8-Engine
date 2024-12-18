@@ -7095,6 +7095,7 @@ void Isolate::SetIsLoading(bool is_loading) {
 void Isolate::SetPriority(v8::Isolate::Priority priority) {
   priority_ = priority;
   heap()->tracer()->UpdateCurrentEventPriority(priority_);
+  heap()->NotifyPriorityUpdate();
   if (priority_ == v8::Isolate::Priority::kBestEffort) {
     heap()->ActivateMemoryReducerIfNeeded();
   }
