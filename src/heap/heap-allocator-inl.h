@@ -76,6 +76,7 @@ V8_WARN_UNUSED_RESULT V8_INLINE AllocationResult HeapAllocator::AllocateRaw(
   DCHECK(AllowHeapAllocation::IsAllowed());
   CHECK(AllowHeapAllocationInRelease::IsAllowed());
   DCHECK(local_heap_->IsRunning());
+  trap_handler::AssertThreadNotInWasm();
 #if DEBUG
   local_heap_->VerifyCurrent();
 #endif
