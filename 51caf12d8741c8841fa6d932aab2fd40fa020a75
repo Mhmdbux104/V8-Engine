@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "c78bb60e_f681ef4f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-18T14:32:40Z",
+      "side": 1,
+      "message": "This needs a tracking bug.",
+      "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "20ce4db6_9009a0de",
@@ -14,6 +31,86 @@
       "writtenOn": "2024-12-18T14:31:08Z",
       "side": 1,
       "message": "LGTM.\n\nAs discussed offline, I\u0027d prefer to change the behavior of the \"default\" `base::Mutex`, but I understand that it\u0027s not that easy, and as an incremental step towards a better future this is fine. Long-term we\u0027ll need to figure out how to rename/refactor things so newly written code only has a low risk of accidentally using a less-than-optimal mutex implementation.",
+      "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24236fad_4cd002a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-18T14:32:40Z",
+      "side": 1,
+      "message": "Overall looks good.\n\nI think we should land this as is if it works for newer Mac platforms.\n\nLong term, it would be nice to\na. Integrate more platforms similar to the SpinningMutex in PA.\nb. Rename `SelfishMutex` -\u003e `Mutex` and rename `Mutex` -\u003e `SleepingMutex` or something like that.",
+      "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0d80972_101e8230",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-18T14:32:40Z",
+      "side": 1,
+      "message": "Lets add a TODO that we want to use the constants from the headers but so far they are not exposed.",
+      "range": {
+        "startLine": 88,
+        "startChar": 1,
+        "endLine": 88,
+        "endChar": 7
+      },
+      "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "33565409_0abd1c36",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-18T14:32:40Z",
+      "side": 1,
+      "message": "nit: Remove line to make tools pick this up as class comment.",
+      "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aaecf647_5a7ebd0f",
+        "filename": "src/base/platform/mutex.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 168,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-18T14:32:40Z",
+      "side": 1,
+      "message": "The reason we expose native handle for the regular lock is to make it work with CV. This is not the case here and we should not need to expose anything. Let\u0027s try to remove it.\n\nAlso move the type itself into the private section.",
+      "range": {
+        "startLine": 168,
+        "startChar": 16,
+        "endLine": 168,
+        "endChar": 29
+      },
       "revId": "51caf12d8741c8841fa6d932aab2fd40fa020a75",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
