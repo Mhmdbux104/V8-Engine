@@ -113,8 +113,6 @@
 
   // Change the property value.
   B.prototype.bar = "new value";
-  r = o.foo();
-  assertEquals("new value", r);
 
   // Assert that the function was deoptimized (dependency to the constant
   // value).
@@ -124,6 +122,9 @@
   // contains a call to the IC handler and doesn't get deopted.
   assertEquals(%IsDictPropertyConstTrackingEnabled(),
                isOptimized(D.prototype.foo));
+
+  r = o.foo();
+  assertEquals("new value", r);
 })();
 
 (function TestPropertyIsNonConstantData() {
