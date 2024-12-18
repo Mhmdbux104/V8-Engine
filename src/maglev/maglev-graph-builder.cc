@@ -2477,6 +2477,7 @@ BinopHintToNodeTypeAndConversionType(BinaryOperationHint hint) {
       return std::make_tuple(NodeType::kSmi,
                              TaggedToFloat64ConversionType::kOnlyNumber);
     case BinaryOperationHint::kSignedSmallInputs:
+    case BinaryOperationHint::kInt32Inputs:
     case BinaryOperationHint::kNumber:
       return std::make_tuple(NodeType::kNumber,
                              TaggedToFloat64ConversionType::kOnlyNumber);
@@ -2504,6 +2505,7 @@ void MaglevGraphBuilder::VisitUnaryOperation() {
           DeoptimizeReason::kInsufficientTypeFeedbackForBinaryOperation));
     case BinaryOperationHint::kSignedSmall:
     case BinaryOperationHint::kSignedSmallInputs:
+    case BinaryOperationHint::kInt32Inputs:
     case BinaryOperationHint::kNumber:
     case BinaryOperationHint::kNumberOrOddball: {
       auto [allowed_input_type, conversion_type] =
@@ -2540,6 +2542,7 @@ void MaglevGraphBuilder::VisitBinaryOperation() {
           DeoptimizeReason::kInsufficientTypeFeedbackForBinaryOperation));
     case BinaryOperationHint::kSignedSmall:
     case BinaryOperationHint::kSignedSmallInputs:
+    case BinaryOperationHint::kInt32Inputs:
     case BinaryOperationHint::kNumber:
     case BinaryOperationHint::kNumberOrOddball: {
       auto [allowed_input_type, conversion_type] =
@@ -2619,6 +2622,7 @@ void MaglevGraphBuilder::VisitBinarySmiOperation() {
           DeoptimizeReason::kInsufficientTypeFeedbackForBinaryOperation));
     case BinaryOperationHint::kSignedSmall:
     case BinaryOperationHint::kSignedSmallInputs:
+    case BinaryOperationHint::kInt32Inputs:
     case BinaryOperationHint::kNumber:
     case BinaryOperationHint::kNumberOrOddball: {
       const auto [allowed_input_type, conversion_type] =
@@ -11639,6 +11643,7 @@ void MaglevGraphBuilder::BuildToNumberOrToNumeric(Object::Conversion mode) {
       RETURN_VOID_IF_ABORT(BuildCheckSmi(value));
       break;
     case BinaryOperationHint::kSignedSmallInputs:
+    case BinaryOperationHint::kInt32Inputs:
       UNREACHABLE();
     case BinaryOperationHint::kNumber:
     case BinaryOperationHint::kBigInt:
