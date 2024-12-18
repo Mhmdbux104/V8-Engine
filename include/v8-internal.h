@@ -299,6 +299,10 @@ static_assert(1ULL << (64 - kBoundedSizeShift) ==
               "The maximum size of a BoundedSize must be synchronized with the "
               "kMaxSafeBufferSizeForSandbox");
 
+static_assert(!V8_ENABLE_SANDBOX_BOOL ||
+              v8::TypedArray::kMaxByteLength <=
+                  v8::internal::kMaxSafeBufferSizeForSandbox);
+
 #endif  // V8_ENABLE_SANDBOX
 
 #ifdef V8_COMPRESS_POINTERS

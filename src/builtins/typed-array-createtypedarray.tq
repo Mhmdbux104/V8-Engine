@@ -151,7 +151,6 @@ transitioning macro ConstructByArrayLike(
     const typedArray =
         TypedArrayInitialize(initialize, map, length, elementsInfo)
         otherwise RangeError;
-
     try {
       const src: JSTypedArray = Cast<JSTypedArray>(arrayLike) otherwise IfSlow;
       let byteLength: uintptr;
@@ -301,6 +300,9 @@ transitioning macro ConstructByArrayBuffer(
       } else {
         // b. Else,
         //   i. Let newByteLength be newLength × elementSize.
+        // Since the ArrayBuffer already exists, the typed array view on top
+        // of it can't be too big to allocate, but it could still exceed the
+        // limit.
         newByteLength = elementsInfo.CalculateByteLength(newLength)
             otherwise IfInvalidLength;
 
