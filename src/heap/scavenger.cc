@@ -569,6 +569,7 @@ class TreatConservativelyVisitor final : public RootVisitor {
   double stressing_threshold_;
 };
 
+#ifdef VERIFY_HEAP
 void SweepQuarantinedPage(
     Heap* heap, MemoryChunk* chunk,
     std::vector<std::pair<Address, size_t>>& pinned_objects_and_sizes) {
@@ -589,6 +590,7 @@ void SweepQuarantinedPage(
              ->marking_bitmap()
              ->IsClean());
 }
+#endif  // VERIFY_HEAP
 
 void RestoreAndQuarantinePinnedObjects(SemiSpaceNewSpace& new_space,
                                        const PinnedObjects& pinned_objects) {
@@ -614,10 +616,12 @@ void RestoreAndQuarantinePinnedObjects(SemiSpaceNewSpace& new_space,
   // Sweep quarantined pages to make them iterable.
   for (auto it : pages_with_pinned_objects) {
     MemoryChunk* chunk = it.first;
+    DCHECK(chunk->IsFromPage());
+#ifdef VERIFY_HEAP
     std::vector<std::pair<Address, size_t>>& pinned_objects_and_sizes =
         it.second;
-    DCHECK(chunk->IsFromPage());
     SweepQuarantinedPage(new_space.heap(), chunk, pinned_objects_and_sizes);
+#endif  // VERIFY_HEAP
     new_space.MoveQuarantinedPage(chunk);
     DCHECK(!chunk->IsFromPage());
     DCHECK(chunk->IsToPage());
