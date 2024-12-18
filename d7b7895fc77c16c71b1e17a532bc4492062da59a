@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8295fead_8e586d13",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2024-12-18T13:01:23Z",
+      "side": 1,
+      "message": "Again, where is this needed on API level? If it\u0027s needed internally then we should expose this somewhere else. We don\u0027t want embedders to go through setters without verification here.",
+      "range": {
+        "startLine": 199,
+        "startChar": 20,
+        "endLine": 199,
+        "endChar": 44
+      },
+      "revId": "d7b7895fc77c16c71b1e17a532bc4492062da59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
