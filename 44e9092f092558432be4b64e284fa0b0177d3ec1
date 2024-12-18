@@ -106,6 +106,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "949547b1_3c485cc1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3781270
+      },
+      "writtenOn": "2024-12-18T17:58:42Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1d02d1ef_7d6578fb",
+      "revId": "44e9092f092558432be4b64e284fa0b0177d3ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85fc9eb8_fc9132ad",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3781270
+      },
+      "writtenOn": "2024-12-18T17:58:42Z",
+      "side": 1,
+      "message": "With the latest patch the ASan errors should be fixed. On the other hand, godbolt was not too helpful with the `dllexport` issue, I tried to replicate what I see in `v8-config.h` but another patch to fix this error might be needed.",
+      "parentUuid": "96b20db9_bb0036a9",
+      "revId": "44e9092f092558432be4b64e284fa0b0177d3ec1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9cb223b1_bacac3a2",
