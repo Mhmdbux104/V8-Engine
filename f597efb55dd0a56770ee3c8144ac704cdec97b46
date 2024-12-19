@@ -16,6 +16,23 @@
       "message": "PTAL\n+Omer for src/heap\n+Andreas for src/trap-handler\n\nMark FYI, no security review required as this only adds an asserting function.",
       "revId": "f597efb55dd0a56770ee3c8144ac704cdec97b46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0f7decea_266fb729",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-12-19T10:00:05Z",
+      "side": 1,
+      "message": "LGTM trap_handler/*",
+      "revId": "f597efb55dd0a56770ee3c8144ac704cdec97b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
