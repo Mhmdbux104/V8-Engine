@@ -1840,6 +1840,22 @@ class WasmBytecodeGenerator {
   }
 
   template <typename T>
+  inline void UpdateConstCache(T value, uint32_t index) {
+    if constexpr (std::is_same_v<T, int32_t>) {
+      i32_const_cache_.insert({value, index});
+    } else if constexpr (std::is_same_v<T, int64_t>) {
+      i64_const_cache_.insert({value, index});
+    } else if constexpr (std::is_same_v<T, float>) {
+      f32_const_cache_.insert({value, index});
+    } else if constexpr (std::is_same_v<T, double>) {
+      f64_const_cache_.insert({value, index});
+    } else if constexpr (std::is_same_v<T, Simd128>) {
+      s128_const_cache_.insert({value, index});
+    }
+    UNREACHABLE();
+  }
+
+  template <typename T>
   inline uint32_t CreateConstSlot(T value) {
     if constexpr (std::is_same_v<T, WasmRef>) {
       UNREACHABLE();
@@ -1856,6 +1872,7 @@ class WasmBytecodeGenerator {
           reinterpret_cast<Address>(const_slots_values_.data() + offset),
           value);
       const_slot_offset_ += sizeof(T) / kSlotSize;
+      UpdateConstCache(value, slot_index);
     }
     return slot_index;
   }
