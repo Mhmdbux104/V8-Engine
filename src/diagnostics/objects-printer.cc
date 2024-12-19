@@ -514,6 +514,9 @@ void DoPrintElements(std::ostream& os, Tagged<Object> object, int length) {
     if (i < length) value = GetScalarElement(array, i);
     bool values_are_nan = std::isnan(previous_value) && std::isnan(value);
     if (i != length && (previous_value == value || values_are_nan) &&
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+        IsUndefinedNan(previous_value) == IsUndefinedNan(value) &&
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
         IsTheHoleAt(array, i - 1) == IsTheHoleAt(array, i)) {
       continue;
     }
@@ -526,6 +529,10 @@ void DoPrintElements(std::ostream& os, Tagged<Object> object, int length) {
     os << std::setw(12) << ss.str() << ": ";
     if (print_the_hole && IsTheHoleAt(array, i - 1)) {
       os << "<the_hole>";
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+    } else if (IsUndefinedNan(previous_value)) {
+      os << "undefined";
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
     } else {
       os << previous_value;
     }
