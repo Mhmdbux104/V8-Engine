@@ -178,6 +178,24 @@
       "parentUuid": "1c25ce10_52bdf205",
       "revId": "5ebd7088e647eab55320d9d971c09d3a49c9d003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82bca63c_6dd40178",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-12-19T17:07:43Z",
+      "side": 1,
+      "message": "I got it, I\u0027ll figure something out.",
+      "parentUuid": "eb7a0253_47ecd1ee",
+      "revId": "5ebd7088e647eab55320d9d971c09d3a49c9d003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
