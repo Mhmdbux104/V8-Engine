@@ -16,6 +16,40 @@
       "message": "Matthias, Andreas, could you review new patchset? I tried to follow your advice but found this way is not much elegant, at least introduced delta seems too large for such minor issue. Finally I re-worked NaN sign recovering code to exactly detect loss of NaN sign and restore NaN sign bit only. It does not assign whole value anymore, only bit munipulations",
       "revId": "9197bb47f31da64464a5c79c27e9083ff87d6b45",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2728d809_f10f9968",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-12-19T08:58:01Z",
+      "side": 1,
+      "message": "Could you put your change behind an `#if V8_TARGET_ARCH_RISCV32 || V8_TARGET_ARCH_RISCV64`. I think it\u0027s better to have this extra complexity only for those platforms that need it. I think it would still be better to change the test here, as I mentioned in my last comment, and not the test runner.",
+      "revId": "9197bb47f31da64464a5c79c27e9083ff87d6b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a4ca958_547128b0",
+        "filename": "test/cctest/wasm/wasm-run-utils.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 593,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-12-19T08:58:01Z",
+      "side": 1,
+      "message": "same here.",
+      "revId": "9197bb47f31da64464a5c79c27e9083ff87d6b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
