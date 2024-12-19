@@ -90,6 +90,30 @@
       },
       "revId": "f597efb55dd0a56770ee3c8144ac704cdec97b46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc23aa18_88cc754a",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-19T15:04:45Z",
+      "side": 1,
+      "message": "Ack, I documented this in the TODO for now.",
+      "parentUuid": "7aab9252_73b208bc",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 38
+      },
+      "revId": "f597efb55dd0a56770ee3c8144ac704cdec97b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
