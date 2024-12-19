@@ -34,6 +34,24 @@
       "parentUuid": "a5355091_20710ce9",
       "revId": "5ebd7088e647eab55320d9d971c09d3a49c9d003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10e6c3fe_ba632b30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2024-12-19T15:38:24Z",
+      "side": 1,
+      "message": "We have the same deployment target (the failing CXX command contains -mmacosx-version-min\u003d11.0).",
+      "parentUuid": "775f4c85_ee3cb562",
+      "revId": "5ebd7088e647eab55320d9d971c09d3a49c9d003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
