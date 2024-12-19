@@ -124,6 +124,24 @@
       "parentUuid": "c0ea8738_87e85a48",
       "revId": "5ebd7088e647eab55320d9d971c09d3a49c9d003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ded56e36_3895384a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2024-12-19T16:09:57Z",
+      "side": 1,
+      "message": "The path wouldn\u0027t be taken on macOS 14 for example, but our problem is that macOS 14 is unable to compile this code so that it can be taken on macOS 15 after compilation.",
+      "parentUuid": "ec5438df_a2bc2693",
+      "revId": "5ebd7088e647eab55320d9d971c09d3a49c9d003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
