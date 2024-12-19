@@ -1578,12 +1578,7 @@ config("toolchain") {
   }
 
   if (is_clang) {
-    cflags += [
-      "-Wunreachable-code",
-
-      # TODO(v8:12245): Fix shadowing instances and remove.
-      "-Wno-shadow",
-    ]
+    cflags += [ "-Wunreachable-code" ]
 
     # TODO(fuchsia:127411): Re-enable once FIDL bindings are compatible.
     if (!is_fuchsia) {
