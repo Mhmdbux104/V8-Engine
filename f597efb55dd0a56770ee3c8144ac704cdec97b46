@@ -33,6 +33,46 @@
       "message": "LGTM trap_handler/*",
       "revId": "f597efb55dd0a56770ee3c8144ac704cdec97b46",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50eefbed_57d718f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-19T10:56:54Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "f597efb55dd0a56770ee3c8144ac704cdec97b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aab9252_73b208bc",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-19T10:56:54Z",
+      "side": 1,
+      "message": "For this particular case, we could also create a function in `external-reference.cc` that executes lines 80+81 and returns the value directly as a `uintptr_t` rather than allocating a HeapNumber. Up to you whether you want to do that right away, or document the idea in this comment, or just leave it as is.",
+      "range": {
+        "startLine": 77,
+        "startChar": 21,
+        "endLine": 77,
+        "endChar": 38
+      },
+      "revId": "f597efb55dd0a56770ee3c8144ac704cdec97b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
