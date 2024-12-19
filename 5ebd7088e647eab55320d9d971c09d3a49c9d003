@@ -16,6 +16,24 @@
       "message": "Is it correct to say that this change makes macOS 15 (or the SDK that comes with Xcode 16, I don\u0027t know what matters exactly) the minimum version to compile V8?\n\nWe\u0027re having issues in Node.js where GitHub actions fail to build because \nos_unfair_lock_flags_t is missing.\n\nSee https://github.com/nodejs/node-v8/issues/295",
       "revId": "5ebd7088e647eab55320d9d971c09d3a49c9d003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "775f4c85_ee3cb562",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-12-19T15:28:41Z",
+      "side": 1,
+      "message": "That shouldn\u0027t be the case no. The deployment target just needs to be configured correctly? E.g. chrome targets macos 11. See build/config/mac/mac_sdk.gni",
+      "parentUuid": "a5355091_20710ce9",
+      "revId": "5ebd7088e647eab55320d9d971c09d3a49c9d003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
