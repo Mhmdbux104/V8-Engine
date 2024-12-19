@@ -92,11 +92,14 @@
   assertEquals(20, B(c));
   assertOptimized(B);
   c.a.y = 10;
-  assertEquals(10, B(c));
   assertUnoptimized(B);
+  %ClearFunctionFeedback(B);
+  assertEquals(10, B(c));
 
+  %DeoptimizeFunction(B);
   %PrepareFunctionForOptimization(B);
   var c = new C();
+  assertEquals(20, B(c));
   %OptimizeFunctionOnNextCall(B);
   assertEquals(20, B(c));
   assertOptimized(B);
