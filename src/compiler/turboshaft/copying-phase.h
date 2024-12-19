@@ -21,6 +21,7 @@
 #include "src/compiler/turboshaft/assembler.h"
 #include "src/compiler/turboshaft/graph.h"
 #include "src/compiler/turboshaft/index.h"
+#include "src/compiler/turboshaft/loop-finder.h"
 #include "src/compiler/turboshaft/operations.h"
 #include "src/compiler/turboshaft/phase.h"
 #include "src/compiler/turboshaft/reducer-traits.h"
@@ -83,6 +84,11 @@ class OutputGraphAssembler : public Base {
   }
 };
 
+// When CompactLoopsOnVisit::kYes is passed to GraphVisitor, it tries to visit
+// loop bodies entirely before visiting subsequent blocks that are out of the
+// loops.
+enum class CompactLoopsOnVisit { kYes, kNo };
+
 template <class AfterNext>
 class GraphVisitor : public OutputGraphAssembler<GraphVisitor<AfterNext>,
                                                  VariableReducer<AfterNext>> {
@@ -113,7 +119,7 @@ class GraphVisitor : public OutputGraphAssembler<GraphVisitor<AfterNext>,
   // `trace_reduction` is a template parameter to avoid paying for tracing at
   // runtime.
   template <bool trace_reduction>
-  void VisitGraph() {
+  void VisitGraph(CompactLoopsOnVisit compact = CompactLoopsOnVisit::kNo) {
     Asm().Analyze();
 
     // Creating initial old-to-new Block mapping.
@@ -124,7 +130,7 @@ class GraphVisitor : public OutputGraphAssembler<GraphVisitor<AfterNext>,
     }
 
     // Visiting the graph.
-    VisitAllBlocks<trace_reduction>();
+    VisitAllBlocks<trace_reduction>(compact);
 
     Finalize();
   }
@@ -479,8 +485,13 @@ class GraphVisitor : public OutputGraphAssembler<GraphVisitor<AfterNext>,
 
  private:
   template <bool trace_reduction>
-  void VisitAllBlocks() {
+  void VisitAllBlocks(CompactLoopsOnVisit compact) {
     base::SmallVector<const Block*, 128> visit_stack;
+
+    std::optional<LoopFinder> loop_finder;
+    if (compact == CompactLoopsOnVisit::kYes) {
+      loop_finder.emplace(Asm().phase_zone(), &Asm().input_graph());
+    }
 
     visit_stack.push_back(&Asm().input_graph().StartBlock());
     while (!visit_stack.empty()) {
@@ -489,9 +500,33 @@ class GraphVisitor : public OutputGraphAssembler<GraphVisitor<AfterNext>,
       VisitBlock<trace_reduction>(block);
       ProcessWaitingCloningAndInlining<trace_reduction>();
 
-      for (Block* child = block->LastChild(); child != nullptr;
-           child = child->NeighboringChild()) {
-        visit_stack.push_back(child);
+      if (compact == CompactLoopsOnVisit::kYes) {
+        DCHECK(loop_finder.has_value());
+        // Pushing children that don't belong to the same loop first (so that
+        // they are visited last).
+        const Block* header =
+            block->IsLoop() ? block : loop_finder->GetLoopHeader(block);
+        for (Block* child = block->LastChild(); child != nullptr;
+             child = child->NeighboringChild()) {
+          if (loop_finder->GetLoopHeader(child) != header) {
+            visit_stack.push_back(child);
+          }
+        }
+
+        // Then, pushing children that are in the same loop so that they are
+        // visited first.
+        for (Block* child = block->LastChild(); child != nullptr;
+             child = child->NeighboringChild()) {
+          if (loop_finder->GetLoopHeader(child) == header) {
+            visit_stack.push_back(child);
+          }
+        }
+      } else {
+        // Visiting children in no particular order.
+        for (Block* child = block->LastChild(); child != nullptr;
+             child = child->NeighboringChild()) {
+          visit_stack.push_back(child);
+        }
       }
     }
   }
@@ -1039,17 +1074,17 @@ template <template <class> class... Reducers>
 class CopyingPhaseImpl {
  public:
   static void Run(PipelineData* data, Graph& input_graph, Zone* phase_zone,
-                  bool trace_reductions = false) {
+                  CompactLoopsOnVisit compact, bool trace_reductions = false) {
     TSAssembler<GraphVisitor, Reducers...> phase(
         data, input_graph, input_graph.GetOrCreateCompanion(), phase_zone);
 #ifdef DEBUG
     if (trace_reductions) {
-      phase.template VisitGraph<true>();
+      phase.template VisitGraph<true>(compact);
     } else {
-      phase.template VisitGraph<false>();
+      phase.template VisitGraph<false>(compact);
     }
 #else
-    phase.template VisitGraph<false>();
+    phase.template VisitGraph<false>(compact);
 #endif  // DEBUG
   }
 };
@@ -1057,10 +1092,11 @@ class CopyingPhaseImpl {
 template <template <typename> typename... Reducers>
 class CopyingPhase {
  public:
-  static void Run(PipelineData* data, Zone* phase_zone) {
+  static void Run(PipelineData* data, Zone* phase_zone,
+                  CompactLoopsOnVisit compact = CompactLoopsOnVisit::kNo) {
     Graph& input_graph = data->graph();
     CopyingPhaseImpl<Reducers...>::Run(
-        data, input_graph, phase_zone,
+        data, input_graph, phase_zone, compact,
         data->info()->turboshaft_trace_reduction());
   }
 };

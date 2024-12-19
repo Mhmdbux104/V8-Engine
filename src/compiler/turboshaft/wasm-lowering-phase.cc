@@ -20,8 +20,8 @@ void WasmLoweringPhase::Run(PipelineData* data, Zone* temp_zone) {
                               v8_flags.turboshaft_trace_reduction);
   // Also run the MachineOptimizationReducer as it can help the late load
   // elimination that follows this phase eliminate more loads.
-  CopyingPhase<WasmLoweringReducer, MachineOptimizationReducer>::Run(data,
-                                                                     temp_zone);
+  CopyingPhase<WasmLoweringReducer, MachineOptimizationReducer>::Run(
+      data, temp_zone, CompactLoopsOnVisit::kYes);
 }
 
 }  // namespace v8::internal::compiler::turboshaft
