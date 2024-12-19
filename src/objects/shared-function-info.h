@@ -49,7 +49,7 @@ class CanonicalValueType;
 struct WasmModule;
 class ValueType;
 using FunctionSig = Signature<ValueType>;
-using CanonicalSig = Signature<CanonicalValueType>;
+class CanonicalSig;
 }  // namespace wasm
 #endif
 
