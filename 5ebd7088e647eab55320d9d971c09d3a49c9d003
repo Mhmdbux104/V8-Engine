@@ -88,6 +88,24 @@
       "parentUuid": "c4623f1c_6c2bdfcb",
       "revId": "5ebd7088e647eab55320d9d971c09d3a49c9d003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0ea8738_87e85a48",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-12-19T16:01:30Z",
+      "side": 1,
+      "message": "It also seems like mmacosx-version-min has been renamed to mmacos-version-min.",
+      "parentUuid": "f43d23cf_9cac0519",
+      "revId": "5ebd7088e647eab55320d9d971c09d3a49c9d003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
