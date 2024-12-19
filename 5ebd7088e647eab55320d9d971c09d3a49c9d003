@@ -196,6 +196,24 @@
       "parentUuid": "eb7a0253_47ecd1ee",
       "revId": "5ebd7088e647eab55320d9d971c09d3a49c9d003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5492e015_2959cbe6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-12-19T17:13:31Z",
+      "side": 1,
+      "message": "I think I\u0027ll just go with the equivalent branch for _with_flags as for _with_options. Adding it to the follow-up https://chromium-review.googlesource.com/c/v8/v8/+/6109516",
+      "parentUuid": "82bca63c_6dd40178",
+      "revId": "5ebd7088e647eab55320d9d971c09d3a49c9d003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
