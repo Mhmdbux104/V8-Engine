@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e019f10d_81750f78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-19T14:59:15Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "adf24274cb9970c75d155ea868a453ad138ada79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb397e84_31e80e7c",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2819,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-19T14:59:15Z",
+      "side": 1,
+      "message": "Specifically, in `WasmDispatchTable::Grow`, but I think the right place to fix them is here.",
+      "range": {
+        "startLine": 2819,
+        "startChar": 9,
+        "endLine": 2819,
+        "endChar": 27
+      },
+      "revId": "adf24274cb9970c75d155ea868a453ad138ada79",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
