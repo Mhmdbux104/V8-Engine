@@ -125,7 +125,7 @@ static V8_INLINE void LockNativeHandle(os_unfair_lock* lock) {
             OS_UNFAIR_LOCK_DATA_SYNCHRONIZATION | OS_UNFAIR_LOCK_ADAPTIVE_SPIN);
     os_unfair_lock_lock_with_options(lock, options);
   } else {
-    os_unfair_lock_lock(lock);
+    UNREACHABLE();
   }
 }
 
