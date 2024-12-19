@@ -407,7 +407,7 @@ class WasmRunnerBase : public InitializedHandleScope {
   static const CanonicalSig* CanonicalizeSig(const FunctionSig* sig) {
     // TODO(clemensb): Make this a single function call.
     CanonicalTypeIndex sig_id = GetTypeCanonicalizer()->AddRecursiveGroup(sig);
-    return GetTypeCanonicalizer()->LookupFunctionSignature(sig_id);
+    return GetTypeCanonicalizer()->LookupFunctionSignature(sig_id).first;
   }
 
   template <typename ReturnType, typename... ParamTypes>

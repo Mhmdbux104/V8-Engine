@@ -4374,12 +4374,10 @@ void CompilationStateImpl::TierUpAllFunctions() {
   }
 }
 
-WasmCode* CompileImportWrapperForTest(Isolate* isolate,
-                                      NativeModule* native_module,
-                                      ImportCallKind kind,
-                                      const CanonicalSig* sig,
-                                      CanonicalTypeIndex type_index,
-                                      int expected_arity, Suspend suspend) {
+WasmCode* CompileImportWrapperForTest(
+    Isolate* isolate, NativeModule* native_module, ImportCallKind kind,
+    const CanonicalSig* sig, uint64_t signature_hash,
+    CanonicalTypeIndex type_index, int expected_arity, Suspend suspend) {
   bool source_positions = is_asmjs_module(native_module->module());
   if (v8_flags.wasm_jitless) {
     WasmImportWrapperCache::ModificationScope cache_scope(
@@ -4391,8 +4389,8 @@ WasmCode* CompileImportWrapperForTest(Isolate* isolate,
   }
 
   return GetWasmImportWrapperCache()->CompileWasmImportCallWrapper(
-      isolate, kind, sig, type_index, source_positions, expected_arity,
-      suspend);
+      isolate, kind, sig, signature_hash, type_index, source_positions,
+      expected_arity, suspend);
 }
 
 }  // namespace v8::internal::wasm

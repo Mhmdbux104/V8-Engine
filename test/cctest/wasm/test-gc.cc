@@ -214,7 +214,7 @@ class WasmGCTester {
     auto* module = instance_object_->module();
     CanonicalTypeIndex sig_id =
         module->canonical_sig_id(module->functions[function_index].sig_index);
-    return GetTypeCanonicalizer()->LookupFunctionSignature(sig_id);
+    return GetTypeCanonicalizer()->LookupFunctionSignature(sig_id).first;
   }
 
   uint8_t DefineFunctionImpl(WasmFunctionBuilder* fun,

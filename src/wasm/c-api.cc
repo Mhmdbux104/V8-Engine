@@ -1539,7 +1539,7 @@ auto make_func(Store* store_abs, std::shared_ptr<FuncData> data) -> own<Func> {
   i::wasm::CanonicalTypeIndex sig_index =
       SignatureHelper::Canonicalize(data->type.get());
   const i::wasm::CanonicalSig* sig =
-      i::wasm::GetTypeCanonicalizer()->LookupFunctionSignature(sig_index);
+      i::wasm::GetTypeCanonicalizer()->LookupFunctionSignature(sig_index).first;
   i::Handle<i::WasmCapiFunction> function = i::WasmCapiFunction::New(
       isolate, reinterpret_cast<i::Address>(&FuncData::v8_callback),
       embedder_data, sig_index, sig);
@@ -1788,9 +1788,10 @@ auto Func::call(const Val args[], Val results[]) const -> own<Trap> {
   const i::wasm::WasmModule* module = instance_data->module();
   // Caching {sig} would reduce overhead substantially.
   const i::wasm::CanonicalSig* sig =
-      i::wasm::GetTypeCanonicalizer()->LookupFunctionSignature(
-          module->canonical_sig_id(
-              module->functions[function_index].sig_index));
+      i::wasm::GetTypeCanonicalizer()
+          ->LookupFunctionSignature(module->canonical_sig_id(
+              module->functions[function_index].sig_index))
+          .first;
   PrepareFunctionData(isolate, function_data, sig);
   i::DirectHandle<i::Code> wrapper_code(function_data->c_wrapper_code(isolate),
                                         isolate);

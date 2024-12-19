@@ -40,13 +40,13 @@ TEST(CacheHit) {
   CanonicalTypeIndex type_index =
       GetTypeCanonicalizer()->AddRecursiveGroup(sig);
   int expected_arity = static_cast<int>(sig->parameter_count());
-  auto* canonical_sig =
+  auto [canonical_sig, signature_hash] =
       GetTypeCanonicalizer()->LookupFunctionSignature(type_index);
   {
     WasmCodeRefScope wasm_code_ref_scope;
-    WasmCode* c1 =
-        CompileImportWrapperForTest(isolate, module.get(), kind, canonical_sig,
-                                    type_index, expected_arity, kNoSuspend);
+    WasmCode* c1 = CompileImportWrapperForTest(
+        isolate, module.get(), kind, canonical_sig, signature_hash, type_index,
+        expected_arity, kNoSuspend);
 
     CHECK_NOT_NULL(c1);
     CHECK_EQ(WasmCode::Kind::kWasmToJsWrapper, c1->kind());
@@ -76,16 +76,16 @@ TEST(CacheMissSig) {
   int expected_arity1 = static_cast<int>(sig1->parameter_count());
   CanonicalTypeIndex type_index1 =
       GetTypeCanonicalizer()->AddRecursiveGroup(sig1);
-  auto* canonical_sig1 =
+  auto [canonical_sig1, signature_hash1] =
       GetTypeCanonicalizer()->LookupFunctionSignature(type_index1);
   auto sig2 = sigs.i_ii();
   int expected_arity2 = static_cast<int>(sig2->parameter_count());
   CanonicalTypeIndex type_index2 =
       GetTypeCanonicalizer()->AddRecursiveGroup(sig2);
 
-  WasmCode* c1 =
-      CompileImportWrapperForTest(isolate, module.get(), kind, canonical_sig1,
-                                  type_index1, expected_arity1, kNoSuspend);
+  WasmCode* c1 = CompileImportWrapperForTest(
+      isolate, module.get(), kind, canonical_sig1, signature_hash1, type_index1,
+      expected_arity1, kNoSuspend);
 
   CHECK_NOT_NULL(c1);
   CHECK_EQ(WasmCode::Kind::kWasmToJsWrapper, c1->kind());
@@ -108,12 +108,12 @@ TEST(CacheMissKind) {
   int expected_arity = static_cast<int>(sig->parameter_count());
   CanonicalTypeIndex type_index =
       GetTypeCanonicalizer()->AddRecursiveGroup(sig);
-  auto* canonical_sig =
+  auto [canonical_sig, signature_hash] =
       GetTypeCanonicalizer()->LookupFunctionSignature(type_index);
 
-  WasmCode* c1 =
-      CompileImportWrapperForTest(isolate, module.get(), kind1, canonical_sig,
-                                  type_index, expected_arity, kNoSuspend);
+  WasmCode* c1 = CompileImportWrapperForTest(
+      isolate, module.get(), kind1, canonical_sig, signature_hash, type_index,
+      expected_arity, kNoSuspend);
 
   CHECK_NOT_NULL(c1);
   CHECK_EQ(WasmCode::Kind::kWasmToJsWrapper, c1->kind());
@@ -135,18 +135,18 @@ TEST(CacheHitMissSig) {
   int expected_arity1 = static_cast<int>(sig1->parameter_count());
   CanonicalTypeIndex type_index1 =
       GetTypeCanonicalizer()->AddRecursiveGroup(sig1);
-  auto* canonical_sig1 =
+  auto [canonical_sig1, signature_hash1] =
       GetTypeCanonicalizer()->LookupFunctionSignature(type_index1);
   auto sig2 = sigs.i_ii();
   int expected_arity2 = static_cast<int>(sig2->parameter_count());
   CanonicalTypeIndex type_index2 =
       GetTypeCanonicalizer()->AddRecursiveGroup(sig2);
-  auto* canonical_sig2 =
+  auto [canonical_sig2, signature_hash2] =
       GetTypeCanonicalizer()->LookupFunctionSignature(type_index2);
 
-  WasmCode* c1 =
-      CompileImportWrapperForTest(isolate, module.get(), kind, canonical_sig1,
-                                  type_index1, expected_arity1, kNoSuspend);
+  WasmCode* c1 = CompileImportWrapperForTest(
+      isolate, module.get(), kind, canonical_sig1, signature_hash1, type_index1,
+      expected_arity1, kNoSuspend);
 
   CHECK_NOT_NULL(c1);
   CHECK_EQ(WasmCode::Kind::kWasmToJsWrapper, c1->kind());
@@ -157,7 +157,8 @@ TEST(CacheHitMissSig) {
   CHECK_NULL(c2);
 
   c2 = CompileImportWrapperForTest(isolate, module.get(), kind, canonical_sig2,
-                                   type_index2, expected_arity2, kNoSuspend);
+                                   signature_hash2, type_index2,
+                                   expected_arity2, kNoSuspend);
 
   CHECK_NE(c1, c2);
 

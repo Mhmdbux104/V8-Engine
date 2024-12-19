@@ -61,7 +61,7 @@ class WasmImportWrapperCache {
     V8_EXPORT_PRIVATE WasmCode* operator[](const CacheKey& key);
 
     WasmCode* AddWrapper(const CacheKey& key, WasmCompilationResult result,
-                         WasmCode::Kind kind);
+                         WasmCode::Kind kind, uint64_t signature_hash);
 
    private:
     WasmImportWrapperCache* const cache_;
@@ -93,6 +93,7 @@ class WasmImportWrapperCache {
 
   WasmCode* CompileWasmImportCallWrapper(Isolate* isolate, ImportCallKind kind,
                                          const CanonicalSig* sig,
+                                         uint64_t signature_hash,
                                          CanonicalTypeIndex sig_index,
                                          bool source_positions,
                                          int expected_arity, Suspend suspend);

@@ -89,7 +89,7 @@ TestingModuleBuilder::TestingModuleBuilder(
     // Manually compile an import wrapper and insert it into the instance.
     CanonicalTypeIndex sig_index =
         GetTypeCanonicalizer()->AddRecursiveGroup(maybe_import->sig);
-    const wasm::CanonicalSig* sig =
+    auto [sig, signature_hash] =
         GetTypeCanonicalizer()->LookupFunctionSignature(sig_index);
     ResolvedWasmImport resolved({}, -1, maybe_import->js_function, sig,
                                 sig_index, WellKnownImport::kUninstantiated);
@@ -99,13 +99,14 @@ TestingModuleBuilder::TestingModuleBuilder(
         kind, sig_index, static_cast<int>(sig->parameter_count()), kNoSuspend);
     if (import_wrapper == nullptr) {
       import_wrapper = CompileImportWrapperForTest(
-          isolate_, native_module_, kind, sig, sig_index,
+          isolate_, native_module_, kind, sig, signature_hash, sig_index,
           static_cast<int>(sig->parameter_count()), kNoSuspend);
     }
 
     ImportedFunctionEntry(trusted_instance_data_, maybe_import_index)
         .SetCompiledWasmToJs(isolate_, callable, import_wrapper,
-                             resolved.suspend(), sig, sig_index);
+                             resolved.suspend(), sig, signature_hash,
+                             sig_index);
   }
 }
 

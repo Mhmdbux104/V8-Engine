@@ -717,8 +717,9 @@ ResolvedWasmImport::ResolvedWasmImport(
     DirectHandle<WasmTrustedInstanceData> trusted_instance_data, int func_index,
     Handle<JSReceiver> callable, const wasm::CanonicalSig* expected_sig,
     CanonicalTypeIndex expected_sig_id, WellKnownImport preknown_import) {
-  DCHECK_EQ(expected_sig, wasm::GetTypeCanonicalizer()->LookupFunctionSignature(
-                              expected_sig_id));
+  DCHECK_EQ(expected_sig, wasm::GetTypeCanonicalizer()
+                              ->LookupFunctionSignature(expected_sig_id)
+                              .first);
   SetCallable(callable->GetIsolate(), callable);
   kind_ = ComputeKind(trusted_instance_data, func_index, expected_sig,
                       expected_sig_id, preknown_import);
@@ -1828,7 +1829,7 @@ bool InstanceBuilder::ProcessImportedFunction(
   auto js_receiver = Cast<JSReceiver>(value);
   CanonicalTypeIndex sig_index =
       module_->canonical_sig_id(module_->functions[func_index].sig_index);
-  const CanonicalSig* expected_sig =
+  auto [expected_sig, signature_hash] =
       GetTypeCanonicalizer()->LookupFunctionSignature(sig_index);
   ResolvedWasmImport resolved(trusted_instance_data, func_index, js_receiver,
                               expected_sig, sig_index, preknown_import);
@@ -1845,8 +1846,9 @@ bool InstanceBuilder::ProcessImportedFunction(
   ImportedFunctionEntry imported_entry(trusted_instance_data, func_index);
   switch (kind) {
     case ImportCallKind::kRuntimeTypeError:
-      imported_entry.SetGenericWasmToJs(
-          isolate_, js_receiver, resolved.suspend(), expected_sig, sig_index);
+      imported_entry.SetGenericWasmToJs(isolate_, js_receiver,
+                                        resolved.suspend(), expected_sig,
+                                        signature_hash, sig_index);
       break;
     case ImportCallKind::kLinkError:
       thrower_->LinkError(
@@ -1885,8 +1887,9 @@ bool InstanceBuilder::ProcessImportedFunction(
               compiler::CompileWasmCapiCallWrapper(expected_sig);
           WasmImportWrapperCache::CacheKey key(kind, sig_index, expected_arity,
                                                kNoSuspend);
-          wasm_code = cache_scope.AddWrapper(
-              key, std::move(result), WasmCode::Kind::kWasmToCapiWrapper);
+          wasm_code = cache_scope.AddWrapper(key, std::move(result),
+                                             WasmCode::Kind::kWasmToCapiWrapper,
+                                             signature_hash);
         }
         // To avoid lock order inversion, code printing must happen after the
         // end of the {cache_scope}.
@@ -1900,7 +1903,8 @@ bool InstanceBuilder::ProcessImportedFunction(
       // We re-use the SetCompiledWasmToJs infrastructure because it passes the
       // callable to the wrapper, which we need to get the function data.
       imported_entry.SetCompiledWasmToJs(isolate_, js_receiver, wasm_code,
-                                         kNoSuspend, expected_sig, sig_index);
+                                         kNoSuspend, expected_sig,
+                                         signature_hash, sig_index);
       break;
     }
     case ImportCallKind::kWasmToJSFastApi: {
@@ -1923,13 +1927,15 @@ bool InstanceBuilder::ProcessImportedFunction(
         WasmImportWrapperCache::CacheKey dummy_key(kind, CanonicalTypeIndex{0},
                                                    0, kNoSuspend);
         wasm_code = cache_scope.AddWrapper(dummy_key, std::move(result),
-                                           WasmCode::Kind::kWasmToJsWrapper);
+                                           WasmCode::Kind::kWasmToJsWrapper,
+                                           signature_hash);
       }
       // To avoid lock order inversion, code printing must happen after the
       // end of the {cache_scope}.
       wasm_code->MaybePrint();
       imported_entry.SetCompiledWasmToJs(isolate_, js_receiver, wasm_code,
-                                         kNoSuspend, expected_sig, sig_index);
+                                         kNoSuspend, expected_sig,
+                                         signature_hash, sig_index);
       break;
     }
     default: {
@@ -1937,15 +1943,16 @@ bool InstanceBuilder::ProcessImportedFunction(
       if (UseGenericWasmToJSWrapper(kind, expected_sig, resolved.suspend())) {
         DCHECK(kind == ImportCallKind::kJSFunctionArityMatch ||
                kind == ImportCallKind::kJSFunctionArityMismatch);
-        imported_entry.SetGenericWasmToJs(
-            isolate_, js_receiver, resolved.suspend(), expected_sig, sig_index);
+        imported_entry.SetGenericWasmToJs(isolate_, js_receiver,
+                                          resolved.suspend(), expected_sig,
+                                          signature_hash, sig_index);
         break;
       }
       if (v8_flags.wasm_jitless) {
         WasmCode* no_code = nullptr;
         imported_entry.SetCompiledWasmToJs(isolate_, js_receiver, no_code,
                                            resolved.suspend(), expected_sig,
-                                           sig_index);
+                                           signature_hash, sig_index);
         break;
       }
       int expected_arity = static_cast<int>(expected_sig->parameter_count());
@@ -1966,8 +1973,8 @@ bool InstanceBuilder::ProcessImportedFunction(
         bool source_positions =
             is_asmjs_module(trusted_instance_data->module());
         wasm_code = cache->CompileWasmImportCallWrapper(
-            isolate_, kind, expected_sig, sig_index, source_positions,
-            expected_arity, resolved.suspend());
+            isolate_, kind, expected_sig, signature_hash, sig_index,
+            source_positions, expected_arity, resolved.suspend());
       }
 
       DCHECK_NOT_NULL(wasm_code);
@@ -1977,7 +1984,7 @@ bool InstanceBuilder::ProcessImportedFunction(
       // Wasm to JS wrappers are treated specially in the import table.
       imported_entry.SetCompiledWasmToJs(isolate_, js_receiver, wasm_code,
                                          resolved.suspend(), expected_sig,
-                                         sig_index);
+                                         signature_hash, sig_index);
       break;
     }
   }
