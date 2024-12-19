@@ -20,6 +20,7 @@
 #include "src/heap/spaces.h"
 #include "src/heap/young-generation-marking-visitor.h"
 #include "src/init/v8.h"
+#include "src/objects/map.h"
 #include "src/tasks/cancelable-task.h"
 #include "src/utils/allocation.h"
 #include "src/utils/utils.h"
