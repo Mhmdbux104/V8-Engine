@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "12a054b5_54bb6744",
+        "filename": "include/v8-wasm.h",
+        "patchSetId": 14
+      },
+      "lineNbr": 203,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-12-19T09:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "93230da6_1e07c472",
+      "range": {
+        "startLine": 203,
+        "startChar": 49,
+        "endLine": 203,
+        "endChar": 59
+      },
+      "revId": "44d00c2a9a75dcdc2baac7cb57977c5814d1442b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6832b1f4_849250f0",
@@ -58,6 +82,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "47f7d7c3_f27e13e8",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1692,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-12-19T09:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6832b1f4_849250f0",
+      "revId": "44d00c2a9a75dcdc2baac7cb57977c5814d1442b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b39e077b_3a441d7c",
@@ -71,6 +113,24 @@
       "writtenOn": "2024-12-13T14:45:26Z",
       "side": 1,
       "message": "As mentioned before, it would be safer and would document the intend better to do a `return js_api_scope.AssertException();` here.",
+      "revId": "44d00c2a9a75dcdc2baac7cb57977c5814d1442b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7244d3e0_3e72ed05",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1705,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-12-19T09:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b39e077b_3a441d7c",
       "revId": "44d00c2a9a75dcdc2baac7cb57977c5814d1442b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -98,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "40c109dd_17abfb20",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 1725,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-12-19T09:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a708421b_5c10f9a1",
+      "range": {
+        "startLine": 1724,
+        "startChar": 0,
+        "endLine": 1725,
+        "endChar": 11
+      },
+      "revId": "44d00c2a9a75dcdc2baac7cb57977c5814d1442b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fdb66e60_eae1f9ca",
@@ -115,6 +199,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c3c8baa_0127d7b1",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2731,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-12-19T09:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fdb66e60_eae1f9ca",
+      "revId": "44d00c2a9a75dcdc2baac7cb57977c5814d1442b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3dd71b5f_1b7377f3",
@@ -128,6 +230,24 @@
       "writtenOn": "2024-12-13T14:45:26Z",
       "side": 1,
       "message": "Same as above.",
+      "revId": "44d00c2a9a75dcdc2baac7cb57977c5814d1442b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19562439_eabf8378",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 2750,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-12-19T09:21:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3dd71b5f_1b7377f3",
       "revId": "44d00c2a9a75dcdc2baac7cb57977c5814d1442b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
