@@ -11,6 +11,7 @@
 #include "src/init/v8.h"
 #include "src/roots/roots-inl.h"
 #include "src/utils/utils.h"
+#include "src/wasm/signature-hashing.h"
 #include "src/wasm/std-object-sizes.h"
 #include "src/wasm/wasm-engine.h"
 
@@ -64,8 +65,15 @@ void TypeCanonicalizer::AddRecursiveGroup(WasmModule* module, uint32_t size) {
     // Identical group found. Map new types to the old types's canonical
     // representatives.
     for (uint32_t i = 0; i < size; i++) {
-      module->isorecursive_canonical_type_ids[start_index + i] =
+      CanonicalTypeIndex existing_type_index =
           CanonicalTypeIndex{canonical_index.index + i};
+      module->isorecursive_canonical_type_ids[start_index + i] =
+          existing_type_index;
+      auto it = canonical_function_sigs_.find(existing_type_index);
+      if (it != canonical_function_sigs_.end()) {
+        module->signature_hashes[start_index + i] =
+            it->second->signature_hash();
+      }
     }
     return;
   }
@@ -79,6 +87,7 @@ void TypeCanonicalizer::AddRecursiveGroup(WasmModule* module, uint32_t size) {
     module->isorecursive_canonical_type_ids[start_index + i] = canonical_id;
     if (canonical_type.kind == CanonicalType::kFunction) {
       const CanonicalSig* sig = canonical_type.function_sig;
+      module->signature_hashes[start_index + i] = sig->signature_hash();
       CHECK(canonical_function_sigs_.emplace(canonical_id, sig).second);
     }
   }
@@ -111,6 +120,10 @@ void TypeCanonicalizer::AddRecursiveSingletonGroup(WasmModule* module) {
                    canonical_function_sigs_.count(index));
     zone_snapshot.Restore(&zone_);
     module->isorecursive_canonical_type_ids[type_index] = index;
+    if (type.kind == CanonicalType::kFunction) {
+      module->signature_hashes[type_index] =
+          canonical_function_sigs_[index]->signature_hash();
+    }
     return;
   }
   // Check that the new canonical ID is not used yet.
@@ -124,6 +137,7 @@ void TypeCanonicalizer::AddRecursiveSingletonGroup(WasmModule* module) {
   canonical_supertypes_.push_back(type.supertype);
   if (type.kind == CanonicalType::kFunction) {
     const CanonicalSig* sig = type.function_sig;
+    module->signature_hashes[type_index] = sig->signature_hash();
     CHECK(canonical_function_sigs_.emplace(new_canonical_index, sig).second);
   }
   CheckMaxCanonicalIndex();
