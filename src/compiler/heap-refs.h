@@ -749,9 +749,11 @@ class ContextRef : public HeapObjectRef {
   V(Map, initial_string_iterator_map)            \
   V(Map, iterator_result_map)                    \
   V(Map, js_array_holey_double_elements_map)     \
+  V(Map, js_array_holey_int32_elements_map)      \
   V(Map, js_array_holey_elements_map)            \
   V(Map, js_array_holey_smi_elements_map)        \
   V(Map, js_array_packed_double_elements_map)    \
+  V(Map, js_array_packed_int32_elements_map)     \
   V(Map, js_array_packed_elements_map)           \
   V(Map, js_array_packed_smi_elements_map)       \
   V(Map, map_key_iterator_map)                   \

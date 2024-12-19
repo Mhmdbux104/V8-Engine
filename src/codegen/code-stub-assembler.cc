@@ -10,6 +10,7 @@
 #include <optional>
 
 #include "include/v8-internal.h"
+#include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/builtins/builtins-inl.h"
 #include "src/codegen/code-stub-assembler-inl.h"
@@ -7978,7 +7979,10 @@ TNode<BoolT> CodeStubAssembler::IsFixedArrayWithKindOrEmpty(
 
 TNode<BoolT> CodeStubAssembler::IsFixedArrayWithKind(TNode<HeapObject> object,
                                                      ElementsKind kind) {
-  if (IsDoubleElementsKind(kind)) {
+  if (IsInt32ElementsKind(kind)) {
+    // TODO:
+    return BoolConstant(false);
+  } else if (IsDoubleElementsKind(kind)) {
     return IsFixedDoubleArray(object);
   } else {
     DCHECK(IsSmiOrObjectElementsKind(kind) || IsSealedElementsKind(kind) ||

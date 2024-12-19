@@ -114,6 +114,10 @@ enum ElementsKind : uint8_t {
   PACKED_ELEMENTS,
   HOLEY_ELEMENTS,
 
+  // The "fast" kind for unwrapped, non-tagged int32 values.
+  PACKED_INT32_ELEMENTS,
+  HOLEY_INT32_ELEMENTS,
+
   // The "fast" kind for unwrapped, non-tagged double values.
   PACKED_DOUBLE_ELEMENTS,
   HOLEY_DOUBLE_ELEMENTS,
@@ -223,6 +227,8 @@ inline constexpr int ElementsKindToShiftSize(ElementsKind elements_kind) {
     case RAB_GSAB_INT32_ELEMENTS:
     case RAB_GSAB_FLOAT32_ELEMENTS:
       return 2;
+    case PACKED_INT32_ELEMENTS:
+    case HOLEY_INT32_ELEMENTS:
     case PACKED_DOUBLE_ELEMENTS:
     case HOLEY_DOUBLE_ELEMENTS:
     case FLOAT64_ELEMENTS:
@@ -359,6 +365,10 @@ inline bool IsTransitionElementsKind(ElementsKind kind) {
          IsTypedArrayOrRabGsabTypedArrayElementsKind(kind) ||
          kind == FAST_SLOPPY_ARGUMENTS_ELEMENTS ||
          kind == FAST_STRING_WRAPPER_ELEMENTS;
+}
+
+constexpr bool IsInt32ElementsKind(ElementsKind kind) {
+  return base::IsInRange(kind, PACKED_INT32_ELEMENTS, HOLEY_INT32_ELEMENTS);
 }
 
 constexpr bool IsDoubleElementsKind(ElementsKind kind) {

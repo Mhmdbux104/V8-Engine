@@ -624,6 +624,7 @@ void ArrayLiteralBoilerplateBuilder::InitDepthAndFlags() {
             // arrays), so ignore it as far as is_all_number is concerned.
             break;
           case Literal::kHeapNumber:
+            // TODO: Check it can fit on int32?
             if (kind == PACKED_SMI_ELEMENTS) kind = PACKED_DOUBLE_ELEMENTS;
             DCHECK_EQ(kind,
                       GetMoreGeneralElementsKind(kind, PACKED_DOUBLE_ELEMENTS));

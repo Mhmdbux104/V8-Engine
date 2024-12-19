@@ -5,6 +5,7 @@
 #include "src/objects/elements.h"
 
 #include "src/base/atomicops.h"
+#include "src/base/logging.h"
 #include "src/base/safe_conversions.h"
 #include "src/common/message-template.h"
 #include "src/execution/arguments.h"
@@ -48,6 +49,9 @@
 //         - FastPackedFrozenObjectElementsAccessor
 //         - FastHoleyFrozenObjectElementsAccessor
 //       - FastHoleyObjectElementsAccessor
+//     - FastInt32ElementsAccessor
+//       - FastPackedInt32ElementsAccessor
+//       - FastHoleyInt32ElementsAccessor
 //     - FastDoubleElementsAccessor
 //       - FastPackedDoubleElementsAccessor
 //       - FastHoleyDoubleElementsAccessor
@@ -112,6 +116,8 @@ enum Where { AT_START, AT_END };
   V(FastHoleySmiElementsAccessor, HOLEY_SMI_ELEMENTS, FixedArray)             \
   V(FastPackedObjectElementsAccessor, PACKED_ELEMENTS, FixedArray)            \
   V(FastHoleyObjectElementsAccessor, HOLEY_ELEMENTS, FixedArray)              \
+  V(FastPackedInt32ElementsAccessor, PACKED_INT32_ELEMENTS, FixedDoubleArray) \
+  V(FastHoleyInt32ElementsAccessor, HOLEY_INT32_ELEMENTS, FixedDoubleArray)   \
   V(FastPackedDoubleElementsAccessor, PACKED_DOUBLE_ELEMENTS,                 \
     FixedDoubleArray)                                                         \
   V(FastHoleyDoubleElementsAccessor, HOLEY_DOUBLE_ELEMENTS, FixedDoubleArray) \
@@ -2691,6 +2697,10 @@ class FastSmiOrObjectElementsAccessor
         CopyObjectToObjectElements(isolate, from, from_kind, from_start, to,
                                    to_kind, to_start, copy_size);
         break;
+      case PACKED_INT32_ELEMENTS:
+      case HOLEY_INT32_ELEMENTS: {
+        UNIMPLEMENTED();
+      }
       case PACKED_DOUBLE_ELEMENTS:
       case HOLEY_DOUBLE_ELEMENTS: {
         AllowGarbageCollection allow_allocation;
@@ -3113,6 +3123,64 @@ template <ElementsKind Kind, typename ElementType, ElementsKind SourceKind,
 struct CopyBetweenBackingStoresImpl;
 
 template <typename Subclass, typename KindTraits>
+class FastInt32ElementsAccessor
+    : public FastElementsAccessor<Subclass, KindTraits> {
+ public:
+  static Handle<Object> GetImpl(Isolate* isolate,
+                                Tagged<FixedArrayBase> backing_store,
+                                InternalIndex entry) {
+    UNIMPLEMENTED();
+  }
+
+  static inline void SetImpl(DirectHandle<JSObject> holder, InternalIndex entry,
+                             Tagged<Object> value) {
+    UNIMPLEMENTED();
+  }
+
+  static inline void SetImpl(Tagged<FixedArrayBase> backing_store,
+                             InternalIndex entry, Tagged<Object> value) {
+    UNIMPLEMENTED();
+  }
+
+  static inline void SetImpl(Tagged<FixedArrayBase> backing_store,
+                             InternalIndex entry, Tagged<Object> value,
+                             WriteBarrierMode mode) {
+    UNIMPLEMENTED();
+  }
+
+  static void CopyElementsImpl(Isolate* isolate, Tagged<FixedArrayBase> from,
+                               uint32_t from_start, Tagged<FixedArrayBase> to,
+                               ElementsKind from_kind, uint32_t to_start,
+                               int packed_size, int copy_size) {
+    UNIMPLEMENTED();
+  }
+
+  static Maybe<bool> CollectValuesOrEntriesImpl(
+      Isolate* isolate, DirectHandle<JSObject> object,
+      DirectHandle<FixedArray> values_or_entries, bool get_entries,
+      int* nof_items, PropertyFilter filter) {
+    UNIMPLEMENTED();
+  }
+
+  static Maybe<int64_t> IndexOfValueImpl(Isolate* isolate,
+                                         DirectHandle<JSObject> receiver,
+                                         DirectHandle<Object> search_value,
+                                         size_t start_from, size_t length) {
+    UNIMPLEMENTED();
+  }
+};
+
+class FastPackedInt32ElementsAccessor
+    : public FastInt32ElementsAccessor<
+          FastPackedInt32ElementsAccessor,
+          ElementsKindTraits<PACKED_INT32_ELEMENTS>> {};
+
+class FastHoleyInt32ElementsAccessor
+    : public FastInt32ElementsAccessor<
+          FastHoleyInt32ElementsAccessor,
+          ElementsKindTraits<HOLEY_INT32_ELEMENTS>> {};
+
+template <typename Subclass, typename KindTraits>
 class FastDoubleElementsAccessor
     : public FastElementsAccessor<Subclass, KindTraits> {
  public:
@@ -3154,6 +3222,9 @@ class FastDoubleElementsAccessor
       case HOLEY_SMI_ELEMENTS:
         CopySmiToDoubleElements(from, from_start, to, to_start, copy_size);
         break;
+      case PACKED_INT32_ELEMENTS:
+      case HOLEY_INT32_ELEMENTS:
+        UNIMPLEMENTED();
       case PACKED_DOUBLE_ELEMENTS:
       case HOLEY_DOUBLE_ELEMENTS:
         CopyDoubleToDoubleElements(from, from_start, to, to_start, copy_size);

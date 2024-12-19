@@ -14,6 +14,7 @@
 #include "src/logging/counters.h"
 #include "src/objects/contexts.h"
 #include "src/objects/elements-inl.h"
+#include "src/objects/elements-kind.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
@@ -885,6 +886,9 @@ uint32_t EstimateElementCount(Isolate* isolate, DirectHandle<JSArray> array) {
       }
       break;
     }
+    case PACKED_INT32_ELEMENTS:
+    case HOLEY_INT32_ELEMENTS:
+      UNIMPLEMENTED();
     case PACKED_DOUBLE_ELEMENTS:
     case HOLEY_DOUBLE_ELEMENTS: {
       // Fast elements can't have lengths that are not representable by
@@ -961,6 +965,10 @@ void CollectElementIndices(Isolate* isolate, DirectHandle<JSObject> object,
         }
       }
       break;
+    }
+    case HOLEY_INT32_ELEMENTS:
+    case PACKED_INT32_ELEMENTS: {
+      UNIMPLEMENTED();
     }
     case HOLEY_DOUBLE_ELEMENTS:
     case PACKED_DOUBLE_ELEMENTS: {
@@ -1177,6 +1185,10 @@ bool IterateElements(Isolate* isolate, DirectHandle<JSReceiver> receiver,
         }
       });
       break;
+    }
+    case HOLEY_INT32_ELEMENTS:
+    case PACKED_INT32_ELEMENTS: {
+      UNIMPLEMENTED();
     }
     case HOLEY_DOUBLE_ELEMENTS:
     case PACKED_DOUBLE_ELEMENTS: {

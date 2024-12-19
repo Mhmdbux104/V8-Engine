@@ -7,6 +7,7 @@
 #include <optional>
 
 #include "src/api/api-arguments.h"
+#include "src/base/logging.h"
 #include "src/common/assert-scope.h"
 #include "src/common/globals.h"
 #include "src/diagnostics/disasm.h"
@@ -684,6 +685,10 @@ void JSObject::PrintElements(std::ostream& os) {
     case SHARED_ARRAY_ELEMENTS: {
       PrintFixedArrayElements(os, Cast<FixedArray>(elements()));
       break;
+    }
+    case HOLEY_INT32_ELEMENTS:
+    case PACKED_INT32_ELEMENTS: {
+      UNIMPLEMENTED();
     }
     case HOLEY_DOUBLE_ELEMENTS:
     case PACKED_DOUBLE_ELEMENTS: {

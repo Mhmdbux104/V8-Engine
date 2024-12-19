@@ -104,6 +104,7 @@ struct Vector {
     dcheck(validLength <= length);
     let kind: ElementsKind = ElementsKind::PACKED_SMI_ELEMENTS;
     if (!this.onlySmis) {
+      // TODO: only int32s?
       if (this.onlyNumbers) {
         kind = ElementsKind::PACKED_DOUBLE_ELEMENTS;
       } else {

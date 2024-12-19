@@ -219,6 +219,8 @@ MaybeHandle<JSObject> JSObjectWalkVisitor<ContextObject>::StructureWalk(
 
     case PACKED_SMI_ELEMENTS:
     case HOLEY_SMI_ELEMENTS:
+    case PACKED_INT32_ELEMENTS:
+    case HOLEY_INT32_ELEMENTS:
     case PACKED_DOUBLE_ELEMENTS:
     case HOLEY_DOUBLE_ELEMENTS:
     case NO_ELEMENTS:

@@ -1661,8 +1661,10 @@ void ArrayBuiltinsAssembler::CreateArrayDispatchSingleArgument(
     static_assert(HOLEY_SMI_ELEMENTS == 1);
     static_assert(PACKED_ELEMENTS == 2);
     static_assert(HOLEY_ELEMENTS == 3);
-    static_assert(PACKED_DOUBLE_ELEMENTS == 4);
-    static_assert(HOLEY_DOUBLE_ELEMENTS == 5);
+    static_assert(PACKED_INT32_ELEMENTS == 4);
+    static_assert(HOLEY_INT32_ELEMENTS == 5);
+    static_assert(PACKED_DOUBLE_ELEMENTS == 6);
+    static_assert(HOLEY_DOUBLE_ELEMENTS == 7);
 
     Label normal_sequence(this);
     TVARIABLE(Int32T, var_elements_kind,

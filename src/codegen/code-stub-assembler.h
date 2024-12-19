@@ -2930,6 +2930,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
     return ElementsKindEqual(elements_kind, Int32Constant(DICTIONARY_ELEMENTS));
   }
   TNode<BoolT> IsDoubleElementsKind(TNode<Int32T> elements_kind);
+  bool IsInt32ElementsKind(ElementsKind kind) {
+    return v8::internal::IsInt32ElementsKind(kind);
+  }
   bool IsDoubleElementsKind(ElementsKind kind) {
     return v8::internal::IsDoubleElementsKind(kind);
   }

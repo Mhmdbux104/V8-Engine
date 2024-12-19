@@ -86,6 +86,7 @@
 #include "src/objects/api-callbacks.h"
 #include "src/objects/backing-store.h"
 #include "src/objects/contexts.h"
+#include "src/objects/elements-kind.h"
 #include "src/objects/embedder-data-array-inl.h"
 #include "src/objects/embedder-data-slot-inl.h"
 #include "src/objects/hash-table-inl.h"
@@ -8428,6 +8429,10 @@ FastIterateResult FastIterateArray(DirectHandle<JSArray> array,
         DCHECK(CanUseFastIteration(isolate, array));
       }
       return FastIterateResult::kFinished;
+    }
+    case HOLEY_INT32_ELEMENTS:
+    case PACKED_INT32_ELEMENTS: {
+      UNIMPLEMENTED();
     }
     case HOLEY_DOUBLE_ELEMENTS:
     case PACKED_DOUBLE_ELEMENTS: {

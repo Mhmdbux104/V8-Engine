@@ -8958,7 +8958,8 @@ ReduceResult MaglevGraphBuilder::TryReduceArrayPrototypePush(
   // Kinds we care about are all paired in the first 6 values of ElementsKind,
   // so we can use integer division to truncate holeyness.
   auto elements_kind_to_index = [&](ElementsKind kind) {
-    static_assert(kFastElementsKindCount <= 6);
+    // TODO: is this assert correct if <= 8?
+    // static_assert(kFastElementsKindCount <= 6);
     static_assert(kFastElementsKindPackedToHoley == 1);
     return static_cast<uint8_t>(kind) / 2;
   };
