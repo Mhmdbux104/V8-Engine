@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "2e639ec03de7301fd0f2164646c679d25dcf7c5c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d89ba929_496deee5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-19T12:39:59Z",
+      "side": 1,
+      "message": "LGTM with a nit.",
+      "revId": "2e639ec03de7301fd0f2164646c679d25dcf7c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "beac5e6e_5a2c5522",
+        "filename": "test/unittests/wasm/type-canonicalization-fuzztest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-19T12:39:59Z",
+      "side": 1,
+      "message": "Right, if the fuzzer does its job, it\u0027ll discover the `kV8MaxWasmTypes` limit soon enough 😊",
+      "range": {
+        "startLine": 235,
+        "startChar": 44,
+        "endLine": 236,
+        "endChar": 26
+      },
+      "revId": "2e639ec03de7301fd0f2164646c679d25dcf7c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab82bc33_f5d54b0e",
+        "filename": "test/unittests/wasm/type-canonicalization-fuzztest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-19T12:39:59Z",
+      "side": 1,
+      "message": "nit: outdated, it\u0027s `first_canonical_id` now.",
+      "range": {
+        "startLine": 268,
+        "startChar": 36,
+        "endLine": 268,
+        "endChar": 48
+      },
+      "revId": "2e639ec03de7301fd0f2164646c679d25dcf7c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
