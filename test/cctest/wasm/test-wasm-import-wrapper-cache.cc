@@ -40,7 +40,7 @@ TEST(CacheHit) {
   CanonicalTypeIndex type_index =
       GetTypeCanonicalizer()->AddRecursiveGroup(sig);
   int expected_arity = static_cast<int>(sig->parameter_count());
-  auto* canonical_sig =
+  const CanonicalSig* canonical_sig =
       GetTypeCanonicalizer()->LookupFunctionSignature(type_index);
   {
     WasmCodeRefScope wasm_code_ref_scope;
@@ -76,7 +76,7 @@ TEST(CacheMissSig) {
   int expected_arity1 = static_cast<int>(sig1->parameter_count());
   CanonicalTypeIndex type_index1 =
       GetTypeCanonicalizer()->AddRecursiveGroup(sig1);
-  auto* canonical_sig1 =
+  const CanonicalSig* canonical_sig1 =
       GetTypeCanonicalizer()->LookupFunctionSignature(type_index1);
   auto sig2 = sigs.i_ii();
   int expected_arity2 = static_cast<int>(sig2->parameter_count());
@@ -108,7 +108,7 @@ TEST(CacheMissKind) {
   int expected_arity = static_cast<int>(sig->parameter_count());
   CanonicalTypeIndex type_index =
       GetTypeCanonicalizer()->AddRecursiveGroup(sig);
-  auto* canonical_sig =
+  const CanonicalSig* canonical_sig =
       GetTypeCanonicalizer()->LookupFunctionSignature(type_index);
 
   WasmCode* c1 =
@@ -135,13 +135,13 @@ TEST(CacheHitMissSig) {
   int expected_arity1 = static_cast<int>(sig1->parameter_count());
   CanonicalTypeIndex type_index1 =
       GetTypeCanonicalizer()->AddRecursiveGroup(sig1);
-  auto* canonical_sig1 =
+  const CanonicalSig* canonical_sig1 =
       GetTypeCanonicalizer()->LookupFunctionSignature(type_index1);
   auto sig2 = sigs.i_ii();
   int expected_arity2 = static_cast<int>(sig2->parameter_count());
   CanonicalTypeIndex type_index2 =
       GetTypeCanonicalizer()->AddRecursiveGroup(sig2);
-  auto* canonical_sig2 =
+  const CanonicalSig* canonical_sig2 =
       GetTypeCanonicalizer()->LookupFunctionSignature(type_index2);
 
   WasmCode* c1 =

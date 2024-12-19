@@ -89,7 +89,7 @@ TestingModuleBuilder::TestingModuleBuilder(
     // Manually compile an import wrapper and insert it into the instance.
     CanonicalTypeIndex sig_index =
         GetTypeCanonicalizer()->AddRecursiveGroup(maybe_import->sig);
-    const wasm::CanonicalSig* sig =
+    const CanonicalSig* sig =
         GetTypeCanonicalizer()->LookupFunctionSignature(sig_index);
     ResolvedWasmImport resolved({}, -1, maybe_import->js_function, sig,
                                 sig_index, WellKnownImport::kUninstantiated);
