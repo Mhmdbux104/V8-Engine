@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "188d48f6_0716ca1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-19T16:57:29Z",
+      "side": 1,
+      "message": "LGTM from my side.",
+      "revId": "578ade6d34c12a4b190c2eb16d0c14399e7d4914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "218cd668_e3e4a384",
+        "filename": "src/wasm/wasm-linkage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-19T16:57:29Z",
+      "side": 1,
+      "message": "nit: missing newline before this class definition.",
+      "revId": "578ade6d34c12a4b190c2eb16d0c14399e7d4914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

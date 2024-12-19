@@ -119,6 +119,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6bc6bb2d_5735bcd5",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-19T16:57:29Z",
+      "side": 1,
+      "message": "I would argue that now that this is defined as a separate constant anyway, we could save those few bytes and add 2-3 lines of comment.",
+      "parentUuid": "b399a7a7_1b44014e",
+      "range": {
+        "startLine": 3888,
+        "startChar": 7,
+        "endLine": 3889,
+        "endChar": 45
+      },
+      "revId": "69d95198c304f7ba0d27d6cbeea49de697349bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "de89020c_4953d284",
         "filename": "src/execution/isolate.cc",
         "patchSetId": 2
