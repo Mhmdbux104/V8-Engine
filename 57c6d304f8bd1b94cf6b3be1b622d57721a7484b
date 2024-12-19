@@ -1,0 +1,136 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "21385ddf_37105a11",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-19T19:40:38Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "57c6d304f8bd1b94cf6b3be1b622d57721a7484b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90d4f6e0_2fa07322",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-19T19:40:38Z",
+      "side": 1,
+      "message": "Considering `!V8_OS_POSIX` on line 23, this can\u0027t ever be true, can it?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "57c6d304f8bd1b94cf6b3be1b622d57721a7484b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da288358_1a238362",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-19T19:40:38Z",
+      "side": 1,
+      "message": "`base/once.cc` suggests that for `V8_OS_STARBOARD`, there is `SbThreadYield()`, and that OS is probably worth supporting.",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "57c6d304f8bd1b94cf6b3be1b622d57721a7484b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f31acc0_eeef2214",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-19T19:40:38Z",
+      "side": 1,
+      "message": "The mips32 port is dead and gone: crrev.com/c/3837160\n\nAlso, we have `base/platform/yield-processor.h` which appears to contain this functionality already.",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "57c6d304f8bd1b94cf6b3be1b622d57721a7484b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c769de25_0389d7df",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-19T19:40:38Z",
+      "side": 1,
+      "message": "Typo copied from upstream: \"Alder Lake\".",
+      "range": {
+        "startLine": 104,
+        "startChar": 7,
+        "endLine": 104,
+        "endChar": 12
+      },
+      "revId": "57c6d304f8bd1b94cf6b3be1b622d57721a7484b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "30cd28eb_7b40df0a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 526,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-19T19:40:38Z",
+      "side": 1,
+      "message": "The memory savings are impressive!",
+      "range": {
+        "startLine": 526,
+        "startChar": 51,
+        "endLine": 526,
+        "endChar": 54
+      },
+      "revId": "57c6d304f8bd1b94cf6b3be1b622d57721a7484b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
