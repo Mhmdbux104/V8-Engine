@@ -151,6 +151,7 @@
 #include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-code-pointer-table-inl.h"
 #include "src/wasm/wasm-engine.h"
+#include "src/wasm/wasm-linkage.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects.h"
 
@@ -3873,6 +3874,25 @@ void Isolate::RetireWasmStack(wasm::StackMemory* stack) {
 
 wasm::WasmOrphanedGlobalHandle* Isolate::NewWasmOrphanedGlobalHandle() {
   return wasm::WasmEngine::NewOrphanedGlobalHandle(&wasm_orphaned_handle_);
+}
+
+void Isolate::EnsureGenericJSToWasmWrapperParamBufferExists() {
+  if (!generic_js_to_wasm_wrapper_param_buffer_owner_) {
+    // Buffer size = The number of bytes that parameters may use on the stack +
+    // the number of bytes parameters may use in parameter registers. In the
+    // worst case all parameters need 8 bytes. Bigger parameters are not
+    // possible because SIMD parameters cannot be passed from JavaScript to
+    // WebAssembly. The size we calculate here is an overapproximation, to make
+    // sure that the generic wrapper never accesses the buffer out-of-bounds.
+    size_t buffer_size =
+        (wasm::kV8MaxWasmFunctionParams + arraysize(wasm::kGpParamRegisters) +
+         arraysize(wasm::kFpParamRegisters)) *
+        kDoubleSize;
+    generic_js_to_wasm_wrapper_param_buffer_owner_ =
+        std::make_unique<uint8_t[]>(buffer_size);
+    isolate_data_.generic_js_to_wasm_wrapper_param_buffer_ =
+        generic_js_to_wasm_wrapper_param_buffer_owner_.get();
+  }
 }
 
 #endif  // V8_ENABLE_WEBASSEMBLY
