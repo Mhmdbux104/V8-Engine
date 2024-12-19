@@ -33,6 +33,24 @@
       "message": "nit: missing newline before this class definition.",
       "revId": "578ade6d34c12a4b190c2eb16d0c14399e7d4914",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c194ed5f_05374076",
+        "filename": "src/wasm/wasm-linkage.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 160,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-12-19T17:02:52Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "218cd668_e3e4a384",
+      "revId": "578ade6d34c12a4b190c2eb16d0c14399e7d4914",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
