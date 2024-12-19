@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f50078d_7e0a311a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-19T09:51:24Z",
+      "side": 1,
+      "message": "PTAL\n+Omer for src/heap\n+Andreas for src/trap-handler\n\nMark FYI, no security review required as this only adds an asserting function.",
+      "revId": "f597efb55dd0a56770ee3c8144ac704cdec97b46",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
