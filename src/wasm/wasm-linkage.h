@@ -145,6 +145,18 @@ constexpr int kWasmInstanceDataParameterIndex = 0;
 static_assert(kWasmImplicitArgRegister ==
               kGpParamRegisters[kWasmInstanceDataParameterIndex]);
 
+// The size of the buffer that is needed to store all converted parameters in
+// the generic js-to-wasm wrapper. The buffer size is the number of bytes that
+// parameters may use on the stack + the number of bytes parameters may use in
+// parameter registers. In the worst case all parameters need 8 bytes. Bigger
+// parameters are not possible because SIMD parameters cannot be passed from
+// JavaScript to WebAssembly. The size we calculate here is an
+// overapproximation, to make sure that the generic wrapper never accesses the
+// buffer out-of-bounds.
+constexpr size_t kGenericJSToWasmWrapperParamBufferMaxSize =
+    (wasm::kV8MaxWasmFunctionParams + arraysize(wasm::kGpParamRegisters) +
+     arraysize(wasm::kFpParamRegisters)) *
+    kDoubleSize;
 class LinkageAllocator {
  public:
   template <size_t kNumGpRegs, size_t kNumFpRegs>
