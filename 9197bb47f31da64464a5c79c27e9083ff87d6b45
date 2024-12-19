@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9a052efa_c25ddcca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3296408
+      },
+      "writtenOn": "2024-12-19T06:53:31Z",
+      "side": 1,
+      "message": "Matthias, Andreas, could you review new patchset? I tried to follow your advice but found this way is not much elegant, at least introduced delta seems too large for such minor issue. Finally I re-worked NaN sign recovering code to exactly detect loss of NaN sign and restore NaN sign bit only. It does not assign whole value anymore, only bit munipulations",
+      "revId": "9197bb47f31da64464a5c79c27e9083ff87d6b45",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
