@@ -666,6 +666,7 @@ class ModuleDecoderImpl : public Decoder {
         module_->types.resize(initial_size + group_size);
         module_->isorecursive_canonical_type_ids.resize(initial_size +
                                                         group_size);
+        module_->signature_hashes.resize(initial_size + group_size);
         for (uint32_t j = 0; j < group_size; j++) {
           if (tracer_) tracer_->TypeOffset(pc_offset());
           TypeDefinition type = consume_subtype_definition(initial_size + j);
@@ -687,6 +688,7 @@ class ModuleDecoderImpl : public Decoder {
         // Similarly to above, we need to resize types for a group of size 1.
         module_->types.resize(initial_size + 1);
         module_->isorecursive_canonical_type_ids.resize(initial_size + 1);
+        module_->signature_hashes.resize(initial_size + 1);
         TypeDefinition type = consume_subtype_definition(initial_size);
         if (ok()) {
           module_->types[initial_size] = type;
