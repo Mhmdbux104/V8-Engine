@@ -57,6 +57,32 @@ uint32_t EmbeddedData::PaddedInstructionSizeOf(Builtin builtin) const {
   return PadAndAlignCode(size);
 }
 
+#if V8_ENABLE_ISX_BUILTIN
+Address EmbeddedData::InstructionStartOfISX(Builtin builtin) const {
+  const struct LayoutDescription& desc = LayoutDescriptionForISX(builtin);
+  const uint8_t* result = RawCode() + desc.instruction_offset;
+  DCHECK_LT(result, code_ + code_size_);
+  return reinterpret_cast<Address>(result);
+}
+
+uint32_t EmbeddedData::InstructionSizeOfISX(Builtin builtin) const {
+  const struct LayoutDescription& desc = LayoutDescriptionForISX(builtin);
+  return desc.instruction_length;
+}
+
+Address EmbeddedData::MetadataStartOfISX(Builtin builtin) const {
+  const struct LayoutDescription& desc = LayoutDescriptionForISX(builtin);
+  const uint8_t* result = RawMetadata() + desc.metadata_offset;
+  DCHECK_LE(desc.metadata_offset, data_size_);
+  return reinterpret_cast<Address>(result);
+}
+
+uint32_t EmbeddedData::PaddedInstructionSizeOfISX(Builtin builtin) const {
+  uint32_t size = InstructionSizeOfISX(builtin);
+  CHECK_NE(size, 0);
+  return PadAndAlignCode(size);
+}
+#endif  // V8_ENABLE_ISX_BUILTIN
 }  // namespace internal
 }  // namespace v8
 
