@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4afaff48_b29a15e5",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-12-19T20:07:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90d4f6e0_2fa07322",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 15
+      },
+      "revId": "57c6d304f8bd1b94cf6b3be1b622d57721a7484b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "da288358_1a238362",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "95951e03_1656b13a",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-12-19T20:07:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "da288358_1a238362",
+      "range": {
+        "startLine": 29,
+        "startChar": 1,
+        "endLine": 29,
+        "endChar": 18
+      },
+      "revId": "57c6d304f8bd1b94cf6b3be1b622d57721a7484b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f31acc0_eeef2214",
@@ -77,6 +125,30 @@
       "writtenOn": "2024-12-19T19:40:38Z",
       "side": 1,
       "message": "The mips32 port is dead and gone: crrev.com/c/3837160\n\nAlso, we have `base/platform/yield-processor.h` which appears to contain this functionality already.",
+      "range": {
+        "startLine": 53,
+        "startChar": 6,
+        "endLine": 53,
+        "endChar": 23
+      },
+      "revId": "57c6d304f8bd1b94cf6b3be1b622d57721a7484b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e4f228d_94640ad8",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 28
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-12-19T20:07:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f31acc0_eeef2214",
       "range": {
         "startLine": 53,
         "startChar": 6,
