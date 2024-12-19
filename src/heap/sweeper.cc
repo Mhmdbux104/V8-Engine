@@ -1322,8 +1322,12 @@ void Sweeper::AddNewSpacePage(PageMetadata* page) {
 
 void Sweeper::AddPageImpl(AllocationSpace space, PageMetadata* page) {
   DCHECK(heap_->IsMainThread());
+  DCHECK(page->SweepingDone());
   DCHECK(!page->Chunk()->IsFlagSet(MemoryChunk::BLACK_ALLOCATED));
   DCHECK(IsValidSweepingSpace(space));
+  DCHECK(!has_swept_pages_[GetSweepSpaceIndex(space)].load(
+      std::memory_order_acquire));
+  DCHECK(swept_list_[GetSweepSpaceIndex(space)].empty());
   DCHECK_IMPLIES(v8_flags.concurrent_sweeping && (space != NEW_SPACE),
                  !major_sweeping_state_.HasValidJob());
   DCHECK_IMPLIES(v8_flags.concurrent_sweeping,
