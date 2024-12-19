@@ -160,6 +160,24 @@
       "parentUuid": "ded56e36_3895384a",
       "revId": "5ebd7088e647eab55320d9d971c09d3a49c9d003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb7a0253_47ecd1ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1288325
+      },
+      "writtenOn": "2024-12-19T16:55:28Z",
+      "side": 1,
+      "message": "It seems `os_unfair_lock_flags_t` is not available in the macOS 13 SDK headers, nor is `os_unfair_lock_lock_with_options` (though the latter is compilable since it does the \"define weak symbol and check linkage at runtime\" trick). I could compile it with macOS 13 SDK if I replace the `__builtin_available(macOS 15, *)` runtime check with a `ifdef OS_UNFAIR_LOCK_DATA_SYNCHRONIZATION` compile-time check (and rename the constant defined in v8 as `OS_UNFAIR_LOCK_DATA_SYNCHRONIZATION_V8` to avoid shadowing whatever coming from the SDK).",
+      "parentUuid": "1c25ce10_52bdf205",
+      "revId": "5ebd7088e647eab55320d9d971c09d3a49c9d003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
