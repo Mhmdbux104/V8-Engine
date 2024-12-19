@@ -106,6 +106,24 @@
       "parentUuid": "f43d23cf_9cac0519",
       "revId": "5ebd7088e647eab55320d9d971c09d3a49c9d003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ec5438df_a2bc2693",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2024-12-19T16:08:55Z",
+      "side": 1,
+      "message": "I think there is confusion between runtime and build time compatibility. Both mac_min_system_version and mac_deployment_target are about runtime version compatibility. But if the SDK used at build time doesn\u0027t contain a symbol (in this case `os_unfair_lock_flags_t`), I am not surprised that the compiler generates an error.",
+      "parentUuid": "c0ea8738_87e85a48",
+      "revId": "5ebd7088e647eab55320d9d971c09d3a49c9d003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
