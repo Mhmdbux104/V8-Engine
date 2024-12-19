@@ -70,6 +70,24 @@
       "parentUuid": "10e6c3fe_ba632b30",
       "revId": "5ebd7088e647eab55320d9d971c09d3a49c9d003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f43d23cf_9cac0519",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-12-19T15:52:58Z",
+      "side": 1,
+      "message": "I don\u0027t think mac_min_system_version and mac_deployment_target are the same. I guess you\u0027re setting the former but not the latter?",
+      "parentUuid": "c4623f1c_6c2bdfcb",
+      "revId": "5ebd7088e647eab55320d9d971c09d3a49c9d003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
