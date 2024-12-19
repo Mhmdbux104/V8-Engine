@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0e1ddb52_31279542",
+        "filename": "src/heap/factory.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-12-19T12:06:05Z",
+      "side": 0,
+      "message": "Drive-by change.\nThe method is already defined in factory-base.h, so this override is just duplicate code.",
+      "range": {
+        "startLine": 278,
+        "startChar": 1,
+        "endLine": 279,
+        "endChar": 75
+      },
+      "revId": "c5180c65dd80525fac04f46baeb69c00321bc6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dbe37d1f_648f660d",
+        "filename": "src/strings/string-builder.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-12-19T12:06:05Z",
+      "side": 0,
+      "message": "Drive-by. Only declared and unused.",
+      "range": {
+        "startLine": 107,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 67
+      },
+      "revId": "c5180c65dd80525fac04f46baeb69c00321bc6de",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
