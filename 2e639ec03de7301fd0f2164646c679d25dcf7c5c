@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba38d30e_c708ab43",
+        "filename": "test/unittests/wasm/type-canonicalization-fuzztest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-19T15:10:10Z",
+      "side": 1,
+      "message": "Ack, let\u0027s see if the fuzzer generate such large inputs.",
+      "parentUuid": "beac5e6e_5a2c5522",
+      "range": {
+        "startLine": 235,
+        "startChar": 44,
+        "endLine": 236,
+        "endChar": 26
+      },
+      "revId": "2e639ec03de7301fd0f2164646c679d25dcf7c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab82bc33_f5d54b0e",
@@ -71,6 +95,30 @@
       "writtenOn": "2024-12-19T12:39:59Z",
       "side": 1,
       "message": "nit: outdated, it\u0027s `first_canonical_id` now.",
+      "range": {
+        "startLine": 268,
+        "startChar": 36,
+        "endLine": 268,
+        "endChar": 48
+      },
+      "revId": "2e639ec03de7301fd0f2164646c679d25dcf7c5c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61e59c9c_c3140b7a",
+        "filename": "test/unittests/wasm/type-canonicalization-fuzztest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-19T15:10:10Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab82bc33_f5d54b0e",
       "range": {
         "startLine": 268,
         "startChar": 36,
