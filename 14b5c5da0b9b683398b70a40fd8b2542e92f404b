@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eede997d_55218e52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-19T20:13:22Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "14b5c5da0b9b683398b70a40fd8b2542e92f404b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "78cc193b_7ffc3c94",
+        "filename": "src/compiler/wasm-compiler-definitions.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-19T20:13:22Z",
+      "side": 1,
+      "message": "nit: I\u0027d prefer `~uint64_t{0}`. If you find that too ugly to repeat it, feel free to define it as a `static constexpr uint64_t kInvalidSignatureHash` somewhere.",
+      "range": {
+        "startLine": 74,
+        "startChar": 28,
+        "endLine": 74,
+        "endChar": 30
+      },
+      "revId": "14b5c5da0b9b683398b70a40fd8b2542e92f404b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17f76576_25aebe45",
+        "filename": "src/wasm/value-type.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-19T20:13:22Z",
+      "side": 1,
+      "message": "well, that\u0027s not pretty... but it\u0027s probably the best we can do as long as we have both proper subclasses of `SignatureBuilder` and `using` specializations.",
+      "range": {
+        "startLine": 97,
+        "startChar": 6,
+        "endLine": 98,
+        "endChar": 74
+      },
+      "revId": "14b5c5da0b9b683398b70a40fd8b2542e92f404b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "617a6842_7c4e7710",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-19T20:13:22Z",
+      "side": 1,
+      "message": "That\u0027s quite a lot of extra memory.\n\nDoes it have measurable overhead to access the type canonicalizer every time?\n\nWDYT about making `FunctionSig` a subclass of `Signature` (just like `CanonicalSig` and storing the extra field there? Then you\u0027d only spend the 8 bytes per signature, not for every struct/array type as well.",
+      "range": {
+        "startLine": 730,
+        "startChar": 2,
+        "endLine": 730,
+        "endChar": 41
+      },
+      "revId": "14b5c5da0b9b683398b70a40fd8b2542e92f404b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a547ef37_fe96c40e",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 786,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2024-12-19T20:13:22Z",
+      "side": 1,
+      "message": "Here, too, please avoid implicit signed-to-unsigned conversions.",
+      "range": {
+        "startLine": 786,
+        "startChar": 31,
+        "endLine": 786,
+        "endChar": 33
+      },
+      "revId": "14b5c5da0b9b683398b70a40fd8b2542e92f404b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
