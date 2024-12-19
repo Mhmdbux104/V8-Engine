@@ -142,6 +142,24 @@
       "parentUuid": "ec5438df_a2bc2693",
       "revId": "5ebd7088e647eab55320d9d971c09d3a49c9d003",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c25ce10_52bdf205",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2024-12-19T16:32:07Z",
+      "side": 1,
+      "message": "It seems logical to me that you can\u0027t assume that you can compile stuff on macos14 that would be available on 15 but isn\u0027t known on 14?",
+      "parentUuid": "ded56e36_3895384a",
+      "revId": "5ebd7088e647eab55320d9d971c09d3a49c9d003",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
