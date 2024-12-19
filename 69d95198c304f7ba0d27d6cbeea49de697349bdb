@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f34a832_a822b264",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3880,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-12-19T16:51:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "01e355d9_119088d0",
+      "revId": "69d95198c304f7ba0d27d6cbeea49de697349bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "25c912cd_68c68252",
@@ -65,6 +83,30 @@
       "writtenOn": "2024-12-19T15:31:40Z",
       "side": 1,
       "message": "Why do we need to add them all? Are gp params and fp params not contained in `kV8MaxWasmFunctionParams`?",
+      "range": {
+        "startLine": 3888,
+        "startChar": 7,
+        "endLine": 3889,
+        "endChar": 45
+      },
+      "revId": "69d95198c304f7ba0d27d6cbeea49de697349bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b399a7a7_1b44014e",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3889,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-12-19T16:51:34Z",
+      "side": 1,
+      "message": "The buffer has three sections, the section for gp parameters, the section for fp parameters, and the section for stack parameters. The maximum number of stack parameters is not `kV8MaxWasmFunctionParams - num_fp_params - num_gc_params`, though, it\u0027s `kV8MaxWasmFunctionParams - min(num_fp_params, num_gp_params)`. So the actual buffer size we have to allocate is `kV8MaxWasmFunctionParams + max(num_fp_params, num_gp_params)`. I thought it\u0027s not worth the view bytes, so I didn\u0027t go into these details.",
+      "parentUuid": "25c912cd_68c68252",
       "range": {
         "startLine": 3888,
         "startChar": 7,
@@ -98,6 +140,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "52bab158_8401c657",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3892,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-12-19T16:51:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "de89020c_4953d284",
+      "range": {
+        "startLine": 3892,
+        "startChar": 13,
+        "endLine": 3892,
+        "endChar": 24
+      },
+      "revId": "69d95198c304f7ba0d27d6cbeea49de697349bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a319c33f_2878affc",
@@ -111,6 +177,24 @@
       "writtenOn": "2024-12-19T15:31:40Z",
       "side": 1,
       "message": "This new method could use a little comment.",
+      "revId": "69d95198c304f7ba0d27d6cbeea49de697349bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c14b1d25_bec7e292",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2295,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-12-19T16:51:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a319c33f_2878affc",
       "revId": "69d95198c304f7ba0d27d6cbeea49de697349bdb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
