@@ -212,6 +212,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbb5222c_d932d809",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3892,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2024-12-20T14:06:20Z",
+      "side": 1,
+      "message": "make_unique_for_overwrite causes issues with GCMole. Leszek tried to fix them, but didn\u0027t manage until now. I will land this CL now without the fix to get the security fix out before I go on vacation, and change to make_unique_for_overwrite eventually.",
+      "parentUuid": "52bab158_8401c657",
+      "range": {
+        "startLine": 3892,
+        "startChar": 13,
+        "endLine": 3892,
+        "endChar": 24
+      },
+      "revId": "69d95198c304f7ba0d27d6cbeea49de697349bdb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a319c33f_2878affc",
