@@ -4321,7 +4321,11 @@ void Shell::WriteLcovData(v8::Isolate* isolate, const char* file) {
 }
 
 void Shell::OnExit(v8::Isolate* isolate, bool dispose) {
+  // Enter the isolate so we are in an isolate when the global handles
+  // that were waiting to time out are torn down.
+  isolate->Enter();
   platform::NotifyIsolateShutdown(g_default_platform, isolate);
+  isolate->Exit();
 
   if (Worker* worker = Worker::GetCurrentWorker()) {
     // When invoking `quit` on a worker isolate, the worker needs to reach

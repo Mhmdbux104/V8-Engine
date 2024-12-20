@@ -545,8 +545,8 @@ static void SerializeCustomContext(
   Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
 
   {
-    v8::Global<v8::Context> env;
     v8::Isolate::Scope isolate_scope(isolate);
+    v8::Global<v8::Context> env;
 
     {
       HandleScope scope(i_isolate);

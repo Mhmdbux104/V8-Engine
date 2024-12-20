@@ -770,6 +770,8 @@ void CopyTracedReference(const internal::Address* const* from,
 }
 
 void DisposeTracedReference(internal::Address* location) {
+  DCHECK_NE(Isolate::Current(), nullptr);
+
   TracedHandles::Destroy(location);
 }
 
@@ -852,6 +854,10 @@ void AnnotateStrongRetainer(i::Address* location, const char* label) {
 }
 
 void DisposeGlobal(i::Address* location) {
+  // Cloudflare hack: Detect when handles are destroyed without holding the
+  // isolate lock.
+  DCHECK_NE(Isolate::GetCurrent(), nullptr);
+
   i::GlobalHandles::Destroy(location);
 }
 
