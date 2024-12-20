@@ -233,6 +233,14 @@ IsolateGroup* IsolateGroup::New() {
   CHECK_NOT_NULL(group->page_allocator_);
   ExternalReferenceTable::InitializeOncePerIsolateGroup(
       group->external_ref_table());
+
+#ifdef V8_ENABLE_SANDBOX
+  group->code_pointer_table()->Initialize();
+#endif
+
+#ifdef V8_ENABLE_LEAPTIERING
+  group->js_dispatch_table()->Initialize();
+#endif  // V8_ENABLE_LEAPTIERING
   return group;
 }
 
