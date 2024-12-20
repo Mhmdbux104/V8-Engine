@@ -16,6 +16,23 @@
       "message": "CC @erikcorry@chromium.org",
       "revId": "2b6f30d98a6e1bb119c30a354c84f05c2d508569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9288ae73_95352622",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1584992
+      },
+      "writtenOn": "2024-12-20T18:16:45Z",
+      "side": 1,
+      "message": "This adds back support for building from a different workspace removed in https://chromium-review.googlesource.com/c/v8/v8/+/5339896.",
+      "revId": "2b6f30d98a6e1bb119c30a354c84f05c2d508569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
