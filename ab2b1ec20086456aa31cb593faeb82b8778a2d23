@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d83f5299_86e9bd8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2024-12-20T08:35:38Z",
+      "side": 1,
+      "message": "PTAL!\n\n(splitting this from the main CL to get it landed sooner)",
+      "revId": "ab2b1ec20086456aa31cb593faeb82b8778a2d23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
