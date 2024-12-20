@@ -129,6 +129,7 @@ void CodeSerializer::SerializeObjectImpl(Handle<HeapObject> obj,
   if (InstanceTypeChecker::IsScript(instance_type)) {
     DirectHandle<FixedArray> host_options;
     DirectHandle<UnionOf<Smi, Symbol, Undefined>> context_data;
+    Tagged<WeakFixedArray> closures;
     {
       DisallowGarbageCollection no_gc;
       Tagged<Script> script_obj = Cast<Script>(*obj);
@@ -149,11 +150,15 @@ void CodeSerializer::SerializeObjectImpl(Handle<HeapObject> obj,
       host_options =
           direct_handle(script_obj->host_defined_options(), isolate());
       script_obj->set_host_defined_options(roots.empty_fixed_array());
+      closures = script_obj->closures();
+      script_obj->set_closures(roots.empty_weak_fixed_array(),
+                               SKIP_WRITE_BARRIER);
     }
     SerializeGeneric(obj, slot_type);
     {
       DisallowGarbageCollection no_gc;
       Tagged<Script> script_obj = Cast<Script>(*obj);
+      script_obj->set_closures(closures);
       script_obj->set_host_defined_options(*host_options);
       script_obj->set_context_data(*context_data);
     }
