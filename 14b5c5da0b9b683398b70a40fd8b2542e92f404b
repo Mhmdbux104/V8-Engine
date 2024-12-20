@@ -113,6 +113,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "83ba0c1b_11fcddc6",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2024-12-20T14:21:40Z",
+      "side": 1,
+      "message": "I tried the FunctionSig subclass, but the initialization of the signature_hash in it is not obvious to me where to best put it, e.g. since we have the kCachedSigs that require a constexpr constructor.\n\nI went with the lookup through the type canonicalizer now instead. PTAL (after the holidays :))",
+      "parentUuid": "617a6842_7c4e7710",
+      "range": {
+        "startLine": 730,
+        "startChar": 2,
+        "endLine": 730,
+        "endChar": 41
+      },
+      "revId": "14b5c5da0b9b683398b70a40fd8b2542e92f404b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "a547ef37_fe96c40e",
         "filename": "src/wasm/wasm-module.h",
         "patchSetId": 10
