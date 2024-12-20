@@ -104,6 +104,23 @@ void Script::set_infos(Tagged<WeakFixedArray> value, WriteBarrierMode mode) {
   CONDITIONAL_WRITE_BARRIER(*this, kInfosOffset, value, mode);
 }
 
+DEF_GETTER(Script, closures, Tagged<WeakFixedArray>) {
+#if V8_ENABLE_WEBASSEMBLY
+  if (type() == Type::kWasm) {
+    return ReadOnlyRoots(GetHeap()).empty_weak_fixed_array();
+  }
+#endif  // V8_ENABLE_WEBASSEMBLY
+  return TaggedField<WeakFixedArray, kClosuresOffset>::load(*this);
+}
+
+void Script::set_closures(Tagged<WeakFixedArray> value, WriteBarrierMode mode) {
+#if V8_ENABLE_WEBASSEMBLY
+  DCHECK_NE(Type::kWasm, type());
+#endif  // V8_ENABLE_WEBASSEMBLY
+  TaggedField<WeakFixedArray, kClosuresOffset>::store(*this, value);
+  CONDITIONAL_WRITE_BARRIER(*this, kClosuresOffset, value, mode);
+}
+
 #if V8_ENABLE_WEBASSEMBLY
 bool Script::has_wasm_breakpoint_infos() const {
   return type() == Type::kWasm && wasm_breakpoint_infos()->length() > 0;

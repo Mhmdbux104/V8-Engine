@@ -1556,6 +1556,7 @@ Handle<Script> Factory::CloneScript(DirectHandle<Script> script,
     new_script->set_eval_from_shared_or_wrapped_arguments(
         script->eval_from_shared_or_wrapped_arguments());
     new_script->set_infos(*empty_weak_fixed_array(), SKIP_WRITE_BARRIER);
+    new_script->set_closures(*empty_weak_fixed_array(), SKIP_WRITE_BARRIER);
     new_script->set_eval_from_position(old_script->eval_from_position());
     new_script->set_flags(old_script->flags());
     new_script->set_host_defined_options(old_script->host_defined_options());
@@ -4701,6 +4702,13 @@ Handle<JSFunction> Factory::JSFunctionBuilder::Build() {
   }
 
   Compiler::PostInstantiation(isolate_, result, &is_compiled_scope);
+  if (IsScript(sfi_->script())) {
+    Tagged<Script> script = Cast<Script>(sfi_->script());
+    ReadOnlyRoots roots(isolate_);
+    if (script->closures() != roots.empty_weak_fixed_array()) {
+      script->closures()->set(sfi_->function_literal_id(), MakeWeak(*result));
+    }
+  }
   return result;
 }
 

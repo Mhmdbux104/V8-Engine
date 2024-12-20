@@ -1798,6 +1798,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   int GetNextScriptId();
 
+  std::vector<Tagged<Script>>* scripts() { return &script_; }
+
   uint32_t next_unique_sfi_id() const {
     return next_unique_sfi_id_.load(std::memory_order_relaxed);
   }
@@ -2705,6 +2707,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   size_t last_long_task_stats_counter_ = 0;
   v8::metrics::LongTaskStats long_task_stats_;
 
+  std::vector<Tagged<Script>> script_;
   std::vector<Tagged<Object>> startup_object_cache_;
 
   // When sharing data among Isolates (e.g. v8_flags.shared_string_table), only

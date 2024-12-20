@@ -788,6 +788,8 @@ Handle<JSFunction> Genesis::CreateEmptyFunction() {
   script->set_type(Script::Type::kNative);
   DirectHandle<WeakFixedArray> infos = factory()->NewWeakFixedArray(2);
   script->set_infos(*infos);
+  Handle<WeakFixedArray> closures = factory()->NewWeakFixedArray(2);
+  script->set_closures(*closures);
   ReadOnlyRoots roots{isolate()};
   Tagged<SharedFunctionInfo> sfi = empty_function->shared();
   sfi->set_raw_scope_info(roots.empty_function_scope_info());

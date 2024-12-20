@@ -71,6 +71,8 @@ class MaglevCodeGenerator final {
   GlobalHandleVector<Map> retained_maps_;
   bool is_context_specialized_;
   Zone* zone_;
+  std::vector<OptimizedCompilationInfo::InlinedFunctionHolder>
+      inlined_functions_;
 };
 
 }  // namespace maglev
