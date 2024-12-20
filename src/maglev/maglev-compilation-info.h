@@ -8,6 +8,7 @@
 #include <memory>
 #include <optional>
 
+#include "src/codegen/optimized-compilation-info.h"
 #include "src/handles/handles.h"
 #include "src/handles/maybe-handles.h"
 #include "src/utils/utils.h"
@@ -129,6 +130,11 @@ class MaglevCompilationInfo final {
     could_not_inline_all_candidates_ = true;
   }
 
+  std::vector<OptimizedCompilationInfo::InlinedFunctionHolder>&
+  inlined_functions() {
+    return inlined_functions_;
+  }
+
  private:
   MaglevCompilationInfo(
       Isolate* isolate, IndirectHandle<JSFunction> function,
@@ -201,6 +207,8 @@ class MaglevCompilationInfo final {
   // handles above. The only difference is that is created in the
   // CanonicalHandleScope(i.e step 1) is different).
   std::unique_ptr<CanonicalHandlesMap> canonical_handles_;
+  std::vector<OptimizedCompilationInfo::InlinedFunctionHolder>
+      inlined_functions_;
 };
 
 }  // namespace maglev
