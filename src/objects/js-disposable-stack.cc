@@ -196,7 +196,7 @@ MaybeHandle<Object> JSDisposableStackBase::DisposeResources(
       SuppressDebug while_processing(isolate->debug());
       isolate->Throw(*existing_error_handle);
     } else {
-      isolate->ReThrow(*existing_error_handle, *existing_error_message_handle);
+      isolate->ReThrow(*existing_error_handle);
     }
     return MaybeHandle<Object>();
   }
