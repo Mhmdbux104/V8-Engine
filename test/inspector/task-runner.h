@@ -18,6 +18,10 @@ class StartupData;
 
 namespace internal {
 
+#ifdef V8_ENABLE_SANDBOX
+class Sandbox;
+#endif
+
 enum CatchExceptions {
   kFailOnUncaughtExceptions,
   kStandardPropagateUncaughtExceptions,
@@ -36,7 +40,12 @@ class TaskRunner : public v8::base::Thread {
   TaskRunner(InspectorIsolateData::SetupGlobalTasks setup_global_tasks,
              CatchExceptions catch_exceptions,
              v8::base::Semaphore* ready_semaphore,
-             v8::StartupData* startup_data, WithInspector with_inspector);
+             v8::StartupData* startup_data, WithInspector with_inspector
+#ifdef V8_ENABLE_SANDBOX
+             ,
+             Sandbox* sandbox
+#endif
+  );
   ~TaskRunner() override;
   TaskRunner(const TaskRunner&) = delete;
   TaskRunner& operator=(const TaskRunner&) = delete;
@@ -74,6 +83,9 @@ class TaskRunner : public v8::base::Thread {
 
   int nested_loop_count_;
   std::atomic<int> is_terminated_;
+#ifdef V8_ENABLE_SANDBOX
+  Sandbox* sandbox_ = nullptr;
+#endif
 };
 
 }  // namespace internal

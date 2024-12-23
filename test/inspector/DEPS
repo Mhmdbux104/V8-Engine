@@ -6,6 +6,7 @@ include_rules = [
   "+src/inspector/test-interface.h",
   "+src/init/v8.h",
   "+src/libplatform/default-platform.h",
+  "+src/sandbox/sandbox.h",
   "+src/utils",
 ]
 
