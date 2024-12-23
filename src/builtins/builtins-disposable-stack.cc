@@ -115,7 +115,9 @@ BUILTIN(DisposableStackPrototypeDispose) {
       JSDisposableStackBase::DisposeResources(
           isolate, disposable_stack, {},
           DisposableStackResourcesType::kAllSync));
-
+  if (IsTrue(*result)) {
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
   return *result;
 }
 
