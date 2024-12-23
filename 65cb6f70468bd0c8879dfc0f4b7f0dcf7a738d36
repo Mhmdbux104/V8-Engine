@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0835ae2e_7cae25c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2024-12-23T12:01:33Z",
+      "side": 1,
+      "message": "PTAL\n\nFor context (since I think you are the only owner of \u0027numbers\u0027 working today):\nI recently changed all the *toString methods to accept a buffer from the caller instead of mallocing a buffer and returning ownership to the caller. I messed up the max size for toExponential (missed that it is different from toPrecision).",
+      "revId": "65cb6f70468bd0c8879dfc0f4b7f0dcf7a738d36",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
