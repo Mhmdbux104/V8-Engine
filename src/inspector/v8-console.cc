@@ -455,22 +455,23 @@ void V8Console::TimeEnd(const v8::debug::ConsoleCallArguments& info,
 
 void V8Console::TimeStamp(const v8::debug::ConsoleCallArguments& info,
                           const v8::debug::ConsoleContext& consoleContext) {
-  TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.inspector"),
-               "V8Console::TimeStamp");
-  ConsoleHelper helper(info, consoleContext, m_inspector);
-  v8::Local<v8::String> label = helper.firstArgToString();
-  m_inspector->client()->consoleTimeStamp(m_inspector->isolate(), label);
-}
+  v8::Isolate* isolate = info.GetIsolate();
+  String16 args[6];
+  for (int i = 0; i < info.Length() && i < 6; ++i) {
+    if (info[i]->IsString()) {
+      args[i] = toProtocolString(isolate, info[i].As<v8::String>());
+    } else {
+      args[i] = String16("");
+    }
+  }
 
-void V8Console::memoryGetterCallback(
-    const v8::FunctionCallbackInfo<v8::Value>& info) {
-  v8::Local<v8::Value> memoryValue;
-  if (!m_inspector->client()
-           ->memoryInfo(info.GetIsolate(),
-                        info.GetIsolate()->GetCurrentContext())
-           .ToLocal(&memoryValue))
-    return;
-  info.GetReturnValue().Set(memoryValue);
+  TRACE_EVENT(TRACE_DISABLED_BY_DEFAULT("v8.inspector"), "V8Console::TimeStamp",
+              "name", args[0].utf8().c_str(), "start", args[1].utf8().c_str(),
+              "end", args[2].utf8().c_str(), "trackName",
+              args[3].utf8().c_str(), "trackGroup", args[4].utf8().c_str(),
+              "color", args[5].utf8().c_str());
+
+  m_inspector->client()->consoleTimeStamp(m_inspector->isolate(), args[0]);
 }
 
 void V8Console::memorySetterCallback(
