@@ -16,6 +16,24 @@
       "message": "Fine to remove as these files no longer exist, but I still don\u0027t understand why presubmit allowed the status file to refer to non-existent tests in the first place.",
       "revId": "911f44dc21625b28f1306caf4aa20cfc568d1891",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b5ea194_28b45fd0",
+        "filename": "test/wasm-js/wasm-js.status",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2024-12-23T14:36:50Z",
+      "side": 0,
+      "message": "It would be nice to have, but we do not have such presubmit checks unfortunately. So it\u0027s easy to keep obsolete status file entries when updating the spec tests.",
+      "parentUuid": "89dcacea_f26faeca",
+      "revId": "911f44dc21625b28f1306caf4aa20cfc568d1891",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
