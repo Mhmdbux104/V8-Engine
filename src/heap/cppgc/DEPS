@@ -2,6 +2,7 @@ include_rules = [
   "+include/cppgc",
   "-src",
   "+src/base",
+  "+src/init/isolate-group.h",
   "+src/heap/base",
   "+src/heap/cppgc",
   "+src/tracing/trace-event.h",

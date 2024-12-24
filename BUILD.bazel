@@ -3800,6 +3800,7 @@ filegroup(
         "src/heap/cppgc/visitor.h",
         "src/heap/cppgc/write-barrier.cc",
         "src/heap/cppgc/write-barrier.h",
+        ":generated_bytecode_builtins_list",
     ],
 )
 
