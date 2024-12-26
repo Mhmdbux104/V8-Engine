@@ -3,6 +3,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "0fe4e821_e5434bbd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-26T22:03:21Z",
+      "side": 1,
+      "message": "cppgc is intentionally not aware of Isoalte or IsolateGroups. It would be better to maintain this separation. If a fix is needed, it should be confined to cppgc-js (which is the layer connecting cppgc and v8).\n\nFurthermore, the problem this CL is attempting to fix is not clear to me. Can you clarify where exactly does cppgc call `IsolateGroup::Current()`? I could not find any such calls from cppgc in the code.",
+      "revId": "7639e06972294d9c14dc47e276defd0f85975c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6eb26421_c7ebbfec",
         "filename": "test/unittests/heap/cppgc/tests.cc",
         "patchSetId": 3
