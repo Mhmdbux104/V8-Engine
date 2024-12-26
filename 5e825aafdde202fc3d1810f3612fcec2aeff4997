@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e55f00_2db9415e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-12-26T21:17:17Z",
+      "side": 1,
+      "message": "Is it clear now?",
+      "parentUuid": "14f0e8f7_754b4795",
+      "revId": "5e825aafdde202fc3d1810f3612fcec2aeff4997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a39036e_16479844",
@@ -71,6 +89,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fed872c8_467f57f7",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1855,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-12-26T21:17:17Z",
+      "side": 1,
+      "message": "That\u0027s right. I missed the fact that accumulator has the exception at this point. Thanks for catching it",
+      "parentUuid": "0a39036e_16479844",
+      "revId": "5e825aafdde202fc3d1810f3612fcec2aeff4997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59210a40_74968927",
@@ -99,6 +135,24 @@
         "id": 1362925
       },
       "writtenOn": "2024-12-26T20:16:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59210a40_74968927",
+      "revId": "5e825aafdde202fc3d1810f3612fcec2aeff4997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "457de516_ed546f0e",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-12-26T21:17:17Z",
       "side": 1,
       "message": "Done",
       "parentUuid": "59210a40_74968927",

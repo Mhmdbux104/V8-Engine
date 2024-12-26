@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f6d697b_912e4170",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1842,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-12-26T21:17:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "90ecfc83_92908854",
+      "range": {
+        "startLine": 1842,
+        "startChar": 5,
+        "endLine": 1842,
+        "endChar": 14
+      },
+      "revId": "714e5da9ec0706d339c5e2b8781ea997b458103f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a88e876c_55816718",
@@ -37,6 +61,24 @@
       "writtenOn": "2024-12-26T20:16:28Z",
       "side": 1,
       "message": "Actually, on second look, this `if` is unnecessary because we never set the catch prediction inside async generators (they can\u0027t be REPL bodies), so it can just be unconditional.",
+      "revId": "714e5da9ec0706d339c5e2b8781ea997b458103f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d724ffc3_a5f7292f",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1918,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-12-26T21:17:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a88e876c_55816718",
       "revId": "714e5da9ec0706d339c5e2b8781ea997b458103f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
