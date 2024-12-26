@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87ece4e_dd934d1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2024-12-26T15:37:06Z",
+      "side": 1,
+      "message": "Thanks for triggering tests, failures doesn\u0027t look to be related to this commit. riscv32 compilation broken in different place. rv64_compressedPOinters is not passing some string related tests",
+      "revId": "804b159ffbed3a15354a0cfe7ea893c656f9fc4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
