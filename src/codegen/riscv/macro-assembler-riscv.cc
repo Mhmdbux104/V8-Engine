@@ -4478,6 +4478,7 @@ void MacroAssembler::Branch(Label* L, Condition cond, Register rs,
       if (cond != cc_always) {
         Label skip;
         Condition neg_cond = NegateCondition(cond);
+        BlockPoolsScope block_pools(this, 3 * kInstrSize);
         BranchShort(&skip, neg_cond, rs, rt);
         BranchLong(L);
         bind(&skip);
@@ -4487,10 +4488,13 @@ void MacroAssembler::Branch(Label* L, Condition cond, Register rs,
       }
     }
   } else {
-    if (is_trampoline_emitted() && distance == Label::Distance::kFar) {
+    DEBUG_PRINTF("\t Branch is_trampoline_emitted %d\n",
+                 is_trampoline_emitted());
+    if (is_trampoline_emitted()) {
       if (cond != cc_always) {
         Label skip;
         Condition neg_cond = NegateCondition(cond);
+        BlockPoolsScope block_pools(this, 3 * kInstrSize);
         BranchShort(&skip, neg_cond, rs, rt);
         BranchLong(L);
         bind(&skip);
