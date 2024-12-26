@@ -1854,6 +1854,8 @@ void BytecodeGenerator::GenerateAsyncFunctionBody() {
         builder()
             ->MoveRegister(generator_object(), args[0])
             .StoreAccumulatorInRegister(args[1])  // exception
+            .LoadTheHole()
+            .SetPendingMessage()
             .CallRuntime(Runtime::kInlineAsyncFunctionReject, args);
         // TODO(358404372): Should this return have a statement position?
         // Without one it is not possible to apply a debugger breakpoint.
@@ -1912,6 +1914,8 @@ void BytecodeGenerator::GenerateAsyncGeneratorFunctionBody() {
               builder()
                   ->MoveRegister(generator_object(), args[0])
                   .StoreAccumulatorInRegister(args[1])  // exception
+                  .LoadTheHole()
+                  .SetPendingMessage()
                   .CallRuntime(Runtime::kInlineAsyncGeneratorReject, args);
               execution_control()->ReturnAccumulator(kNoSourcePosition);
             },
