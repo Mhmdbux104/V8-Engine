@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14f0e8f7_754b4795",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-12-26T19:58:16Z",
+      "side": 1,
+      "message": "Commit message now needs updating.",
+      "revId": "5e825aafdde202fc3d1810f3612fcec2aeff4997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a39036e_16479844",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1855,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-12-26T19:58:16Z",
+      "side": 1,
+      "message": "You have to do this after storing the accumulator into `args[1]` below, because at this point the accumulator contains the exception value, and now it\u0027s being clobbered with the hole.\n\nThat is, you gotta do:\n\n```\n        builder()\n            -\u003eMoveRegister(generator_object(), args[0])\n            .StoreAccumulatorInRegister(args[1]);  // exception\n        if (catch_prediction() !\u003d HandlerTable::UNCAUGHT_ASYNC_AWAIT) {\n          builder()-\u003eLoadTheHole().SetPendingMessage();\n        }\n        builder()-\u003eCallRuntime(...);\n```",
+      "revId": "5e825aafdde202fc3d1810f3612fcec2aeff4997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59210a40_74968927",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1915,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2024-12-26T19:58:16Z",
+      "side": 1,
+      "message": "Ditto here.",
+      "revId": "5e825aafdde202fc3d1810f3612fcec2aeff4997",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
