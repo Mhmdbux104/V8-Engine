@@ -1853,8 +1853,11 @@ void BytecodeGenerator::GenerateAsyncFunctionBody() {
         RegisterList args = register_allocator()->NewRegisterList(2);
         builder()
             ->MoveRegister(generator_object(), args[0])
-            .StoreAccumulatorInRegister(args[1])  // exception
-            .CallRuntime(Runtime::kInlineAsyncFunctionReject, args);
+            .StoreAccumulatorInRegister(args[1]);  // exception
+        if (catch_prediction() != HandlerTable::UNCAUGHT_ASYNC_AWAIT) {
+          builder()->LoadTheHole().SetPendingMessage();
+        }
+        builder()->CallRuntime(Runtime::kInlineAsyncFunctionReject, args);
         // TODO(358404372): Should this return have a statement position?
         // Without one it is not possible to apply a debugger breakpoint.
         BuildReturn(kNoSourcePosition);
@@ -1911,8 +1914,12 @@ void BytecodeGenerator::GenerateAsyncGeneratorFunctionBody() {
               RegisterList args = register_allocator()->NewRegisterList(2);
               builder()
                   ->MoveRegister(generator_object(), args[0])
-                  .StoreAccumulatorInRegister(args[1])  // exception
-                  .CallRuntime(Runtime::kInlineAsyncGeneratorReject, args);
+                  .StoreAccumulatorInRegister(args[1]);  // exception
+              if (catch_prediction() != HandlerTable::UNCAUGHT_ASYNC_AWAIT) {
+                builder()->LoadTheHole().SetPendingMessage();
+              }
+              builder()->CallRuntime(Runtime::kInlineAsyncGeneratorReject,
+                                     args);
               execution_control()->ReturnAccumulator(kNoSourcePosition);
             },
             catch_prediction());
