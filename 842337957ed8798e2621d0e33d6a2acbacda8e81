@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6c21f37_3cba6f75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-12-26T22:12:42Z",
+      "side": 1,
+      "message": "Seems that checking for repl mode and catch periction are not the same ¯\\_(ツ)_/¯.\nI have no idea why is that!",
+      "revId": "842337957ed8798e2621d0e33d6a2acbacda8e81",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
