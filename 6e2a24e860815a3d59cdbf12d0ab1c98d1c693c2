@@ -84,6 +84,24 @@
       "message": "Maybe also a test case with both an \\n after await and \\n after using?",
       "revId": "6e2a24e860815a3d59cdbf12d0ab1c98d1c693c2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d430ce1_56c34421",
+        "filename": "test/unittests/parser/decls-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1116,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-12-26T19:03:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d759c87b_f4da5ef2",
+      "revId": "6e2a24e860815a3d59cdbf12d0ab1c98d1c693c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
