@@ -410,6 +410,15 @@ Reduction TypedOptimization::ReduceNumberToUint8Clamped(Node* node) {
   return NoChange();
 }
 
+Reduction TypedOptimization::ReduceNumberToUintFloat16RawBits(Node* node) {
+  Node* const input = NodeProperties::GetValueInput(node, 0);
+  Type const input_type = NodeProperties::GetType(input);
+  if (input_type.Is(type_cache_->kFloat16)) {
+    return Replace(input);
+  }
+  return NoChange();
+}
+
 Reduction TypedOptimization::ReducePhi(Node* node) {
   // Try to narrow the type of the Phi {node}, which might be more precise now
   // after lowering based on types, i.e. a SpeculativeNumberAdd has a more
