@@ -24,6 +24,7 @@ class WeakContainerTest : public testing::TestWithHeap {
     MarkingConfig config = {CollectionType::kMajor, StackState::kNoHeapPointers,
                             MarkingConfig::MarkingType::kIncremental};
     GetMarkerRef() = std::make_unique<Marker>(
+        testing::GetCurrentIsolateGroupForMarker(),
         Heap::From(GetHeap())->AsBase(), GetPlatformHandle().get(), config);
     GetMarkerRef()->StartMarking();
   }

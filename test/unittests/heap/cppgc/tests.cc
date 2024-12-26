@@ -18,6 +18,14 @@ namespace cppgc {
 namespace internal {
 namespace testing {
 
+::v8::internal::IsolateGroup* GetCurrentIsolateGroupForMarker() {
+#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+  return v8::internal::IsolateGroup::current();
+#else
+  return nullptr;
+#endif
+}
+
 // static
 std::shared_ptr<TestPlatform> TestWithPlatform::platform_;
 

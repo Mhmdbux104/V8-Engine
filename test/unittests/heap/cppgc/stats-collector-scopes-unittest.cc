@@ -67,6 +67,7 @@ class V8_NODISCARD CppgcTracingScopesTest : public testing::TestWithHeap {
     MarkingConfig config = {CollectionType::kMajor, StackState::kNoHeapPointers,
                             GCConfig::MarkingType::kIncremental};
     GetMarkerRef() = std::make_unique<Marker>(
+        testing::GetCurrentIsolateGroupForMarker(),
         Heap::From(GetHeap())->AsBase(), GetPlatformHandle().get(), config);
     GetMarkerRef()->StartMarking();
     DelegatingTracingControllerImpl::check_expectations = true;

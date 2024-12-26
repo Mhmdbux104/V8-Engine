@@ -18,6 +18,10 @@
 #include "src/heap/cppgc/sweeper.h"
 #include "src/heap/cppgc/unmarker.h"
 
+#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+#include "src/init/isolate-group.h"
+#endif
+
 namespace cppgc {
 
 namespace {
@@ -163,7 +167,13 @@ void Heap::StartGarbageCollection(GCConfig config) {
 
   const MarkingConfig marking_config{config.collection_type, config.stack_state,
                                      config.marking_type, config.is_forced_gc};
-  marker_ = std::make_unique<Marker>(AsBase(), platform_.get(), marking_config);
+#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+  marker_ = std::make_unique<Marker>(v8::internal::IsolateGroup::current(),
+                                     AsBase(), platform_.get(), marking_config);
+#else
+  marker_ = std::make_unique<Marker>(nullptr, AsBase(), platform_.get(),
+                                     marking_config);
+#endif
   marker_->StartMarking();
 }
 

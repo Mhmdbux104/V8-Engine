@@ -13,9 +13,16 @@
 #include "test/unittests/heap/cppgc/test-platform.h"
 #include "testing/gtest/include/gtest/gtest.h"
 
+#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+#include "src/init/isolate-group.h"
+#endif
+
 namespace cppgc {
 namespace internal {
 namespace testing {
+
+::v8::internal::IsolateGroup* GetCurrentIsolateGroupForMarker();
+
 class DelegatingTracingController : public TracingController {
  public:
 #if !defined(V8_USE_PERFETTO)

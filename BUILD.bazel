@@ -3800,6 +3800,11 @@ filegroup(
         "src/heap/cppgc/visitor.h",
         "src/heap/cppgc/write-barrier.cc",
         "src/heap/cppgc/write-barrier.h",
+
+        # cppgc depends on isolate group header in multi-cage mode.
+        # Isolate group header in turn depends on external reference table
+        # that depends on torque-generated files.
+        ":generated_bytecode_builtins_list",
     ],
 )
 

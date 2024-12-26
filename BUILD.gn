@@ -7208,6 +7208,11 @@ v8_source_set("cppgc_base") {
     ":cppgc_base_config",
   ]
 
+  # cppgc depends on isolate group header in multi-cage mode.
+  # Isolate group header in turn depends on external reference table
+  # that depends on torque-generated files.
+  deps = [ ":run_torque" ]
+
   public_deps = [
     ":cppgc_headers",
     ":v8_heap_base",

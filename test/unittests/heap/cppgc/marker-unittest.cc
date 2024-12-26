@@ -38,7 +38,8 @@ class MarkerTest : public testing::TestWithHeap {
 
   void InitializeMarker(HeapBase& heap, cppgc::Platform* platform,
                         MarkingConfig config) {
-    marker_ = std::make_unique<Marker>(heap, platform, config);
+    marker_ = std::make_unique<Marker>(
+        testing::GetCurrentIsolateGroupForMarker(), heap, platform, config);
     marker_->StartMarking();
   }
 
@@ -410,7 +411,8 @@ class IncrementalMarkingTest : public testing::TestWithHeap {
 
   void InitializeMarker(HeapBase& heap, cppgc::Platform* platform,
                         MarkingConfig config) {
-    GetMarkerRef() = std::make_unique<Marker>(heap, platform, config);
+    GetMarkerRef() = std::make_unique<Marker>(
+        testing::GetCurrentIsolateGroupForMarker(), heap, platform, config);
     GetMarkerRef()->StartMarking();
   }
 

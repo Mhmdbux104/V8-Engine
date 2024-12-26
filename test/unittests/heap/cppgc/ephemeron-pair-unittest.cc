@@ -68,8 +68,9 @@ class EphemeronPairTest : public testing::TestWithHeap {
   }
 
   void InitializeMarker(HeapBase& heap, cppgc::Platform* platform) {
-    marker_ = std::make_unique<Marker>(heap, platform,
-                                       IncrementalPreciseMarkingConfig);
+    marker_ = std::make_unique<Marker>(
+        testing::GetCurrentIsolateGroupForMarker(), heap, platform,
+        IncrementalPreciseMarkingConfig);
     marker_->StartMarking();
   }
 

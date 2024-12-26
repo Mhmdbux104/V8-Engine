@@ -22,6 +22,10 @@
 #include "src/heap/cppgc/marking-worklists.h"
 #include "src/heap/cppgc/task-handle.h"
 
+namespace v8::internal {
+class IsolateGroup;
+}
+
 namespace cppgc {
 namespace internal {
 
@@ -199,7 +203,8 @@ class V8_EXPORT_PRIVATE MarkerBase {
 
 class V8_EXPORT_PRIVATE Marker final : public MarkerBase {
  public:
-  Marker(HeapBase&, cppgc::Platform*, MarkingConfig = MarkingConfig::Default());
+  Marker(v8::internal::IsolateGroup*, HeapBase&, cppgc::Platform*,
+         MarkingConfig = MarkingConfig::Default());
 
  protected:
   cppgc::Visitor& visitor() final { return marking_visitor_; }
