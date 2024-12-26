@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ddfc0f_f260031c",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-12-26T18:57:15Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7926be02_f68944e0",
+      "range": {
+        "startLine": 185,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 50
+      },
+      "revId": "de15e8dbedd2fc4dc576039542bcf77e1f66c27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72dca90d_67c3bad1",
@@ -54,6 +78,24 @@
       "writtenOn": "2024-12-26T17:15:01Z",
       "side": 1,
       "message": "This is the incorrect fix. It didn\u0027t smell right to me because the isolate shouldn\u0027t be in a state where there isn\u0027t a pending exception but there _is_ a pending message.\n\nI did a little digging and this is actually originated with my bug when I moved the async function rewrite from the parser into the bytecode generator. That rewrite incorrectly omitted clearing the pending message upon async function rejection. So what\u0027s happening in this test is that there\u0027s a loop that spawns multiple async functions that all reject due to errors in async disposal. After the first async function rejects, it doesn\u0027t clear the pending message, triggering the assert when the second async function also rejects.\n\nThe right fix is to add `.LoadTheHole().SetPendingMessage().` before `CallRuntime(Runtime::kInlineAsyncFunctinoReject, args)` and `CallRuntime(Runtime::kInlineAsyncGeneratorReject, args)`.",
+      "revId": "de15e8dbedd2fc4dc576039542bcf77e1f66c27e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ebe00c8_babdccc9",
+        "filename": "src/objects/js-disposable-stack.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 199,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-12-26T18:57:15Z",
+      "side": 1,
+      "message": "Okay, thanks for the expalanation. Done",
+      "parentUuid": "72dca90d_67c3bad1",
       "revId": "de15e8dbedd2fc4dc576039542bcf77e1f66c27e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
