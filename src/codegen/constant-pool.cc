@@ -519,10 +519,10 @@ RelocInfoStatus ConstantPool::GetRelocInfoStatusFor(
 void ConstantPool::EmitAndClear(Jump require_jump) {
   DCHECK(!IsBlocked());
   // Prevent recursive pool emission.
-  Assembler::BlockPoolsScope block_pools(assm_, PoolEmissionCheck::kSkip);
   Alignment require_alignment =
       IsAlignmentRequiredIfEmittedAt(require_jump, assm_->pc_offset());
   int size = ComputeSize(require_jump, require_alignment);
+  Assembler::BlockPoolsScope block_pools(assm_, PoolEmissionCheck::kSkip, size);
   Label size_check;
   assm_->bind(&size_check);
   assm_->RecordConstPool(size);
