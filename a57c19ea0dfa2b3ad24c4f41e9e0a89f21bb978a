@@ -33,6 +33,23 @@
       "message": "Hi Rezvan, PTAL. Thank you!",
       "revId": "a57c19ea0dfa2b3ad24c4f41e9e0a89f21bb978a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebdaaa6b_6cbe0a5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2024-12-27T17:41:49Z",
+      "side": 1,
+      "message": "Hi Andrew. I am not a security expert, so before approving it I want to know how safe is this change? Is it okay to disable this feature for x64 (which I guess is the most used cpu by users) for days? Also how urgent is this?",
+      "revId": "a57c19ea0dfa2b3ad24c4f41e9e0a89f21bb978a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
