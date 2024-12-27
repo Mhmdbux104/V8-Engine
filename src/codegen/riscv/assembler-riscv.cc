@@ -249,8 +249,12 @@ void Assembler::AllocateAndInstallRequestedHeapNumbers(LocalIsolate* isolate) {
         isolate->factory()->NewHeapNumber<AllocationType::kOld>(
             request.heap_number());
     Address pc = reinterpret_cast<Address>(buffer_start_) + request.offset();
+#ifdef V8_TARGET_ARCH_RISCV64
     EmbeddedObjectIndex index = AddEmbeddedObject(object);
     set_embedded_object_index_referenced_from(pc, index);
+#else
+    set_target_value_at(pc, reinterpret_cast<uintptr_t>(object.location()));
+#endif
   }
 }
 
@@ -1602,7 +1606,11 @@ void Assembler::set_target_address_at(Address pc, Address target,
   Instr instr1 = Assembler::instr_at(pc);
   Instr instr2 = Assembler::instr_at(pc + kInstrSize);
   if (IsAuipc(instr1)) {
+#ifdef V8_TARGET_RSICV64
     DCHECK(IsLd(instr2));
+#else
+    DCHECK(IsLw(instr2));
+#endif
     int32_t embedded_target_offset = BrachlongOffset(instr1, instr2);
     if (jit_allocation) {
       jit_allocation->WriteValue<Address>(pc + embedded_target_offset, target);
@@ -1706,7 +1714,7 @@ Address Assembler::target_constant_address_at(Address pc) {
 void Assembler::set_target_value_at(Address pc, uint64_t target,
                                     WritableJitAllocation* jit_allocation,
                                     ICacheFlushMode icache_flush_mode) {
-  DEBUG_PRINTF("set_target_value_at: pc: %" PRIxPTR "\ttarget: %" PRIx64
+  DEBUG_PRINTF("\tset_target_value_at: pc: %" PRIxPTR "\ttarget: %" PRIx64
                "\told: %" PRIx64 "\n",
                pc, target, target_address_at(pc, static_cast<Address>(0)));
   uint32_t* p = reinterpret_cast<uint32_t*>(pc);
@@ -1775,7 +1783,7 @@ void Assembler::set_target_value_at(Address pc, uint64_t target,
 
 #elif V8_TARGET_ARCH_RISCV32
 Address Assembler::target_constant_address_at(Address pc) {
-  DEBUG_PRINTF("target_constant_address_at: pc: %x\t", pc);
+  DEBUG_PRINTF("\ttarget_constant_address_at: pc: %x\t", pc);
   int32_t addr = target_constant32_at(pc);
   DEBUG_PRINTF("\taddr: %x\n", addr);
   return static_cast<Address>(addr);
@@ -1788,7 +1796,7 @@ Address Assembler::target_constant_address_at(Address pc) {
 void Assembler::set_target_value_at(Address pc, uint32_t target,
                                     WritableJitAllocation* jit_allocation,
                                     ICacheFlushMode icache_flush_mode) {
-  DEBUG_PRINTF("set_target_value_at: pc: %x\ttarget: %x\n", pc, target);
+  DEBUG_PRINTF("\tset_target_value_at: pc: %x\ttarget: %x\n", pc, target);
   set_target_constant32_at(pc, target, jit_allocation, icache_flush_mode);
 }
 #endif
