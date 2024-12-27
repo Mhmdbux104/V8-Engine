@@ -16,6 +16,24 @@
       "message": "Thanks for triggering tests, failures doesn\u0027t look to be related to this commit. riscv32 compilation broken in different place. rv64_compressedPOinters is not passing some string related tests",
       "revId": "804b159ffbed3a15354a0cfe7ea893c656f9fc4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19076803_6573e91e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1464828
+      },
+      "writtenOn": "2024-12-27T12:07:30Z",
+      "side": 1,
+      "message": "Yes, I had fix these by 6123734: [riscv] Fix invaliad trampoline pos | https://chromium-review.googlesource.com/c/v8/v8/+/6123734",
+      "parentUuid": "a87ece4e_dd934d1e",
+      "revId": "804b159ffbed3a15354a0cfe7ea893c656f9fc4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
