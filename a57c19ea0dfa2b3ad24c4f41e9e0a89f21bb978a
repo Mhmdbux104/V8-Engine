@@ -50,6 +50,24 @@
       "message": "Hi Andrew. I am not a security expert, so before approving it I want to know how safe is this change? Is it okay to disable this feature for x64 (which I guess is the most used cpu by users) for days? Also how urgent is this?",
       "revId": "a57c19ea0dfa2b3ad24c4f41e9e0a89f21bb978a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04a48ab9_cc0fd4f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528153
+      },
+      "writtenOn": "2024-12-27T18:14:05Z",
+      "side": 1,
+      "message": "Hi Rezvan, I don\u0027t know what this feature does but it seems safe to disable it because:\n - the feature was only enabled for x64 on Dec. 6th and hasn\u0027t gone to Stable yet: https://crbug.com/42204201#comment83\n - it was enabled for other CPU architectures on Dec. 10th, and that was reverted safely several times: https://crbug.com/42204201#comment85 (and scroll down to see the reverts)\n - for Chromium the next branch cut is on January 6th, so if there was some issue with this there would still be time to re-enable the feature before the early Stable release on January 28th\n\nIt\u0027d be nice to land this sooner rather than later so that the frequent failures on the \"chromium/ci/Deterministic Fuchsia (dbg)\" bot can be addressed, assuming this is indeed the culprit.\n\nWDYT?",
+      "parentUuid": "ebdaaa6b_6cbe0a5b",
+      "revId": "a57c19ea0dfa2b3ad24c4f41e9e0a89f21bb978a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
