@@ -34,6 +34,23 @@
       "parentUuid": "a87ece4e_dd934d1e",
       "revId": "804b159ffbed3a15354a0cfe7ea893c656f9fc4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6354325b_07cdcdbf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2024-12-29T08:53:20Z",
+      "side": 1,
+      "message": "Efficient way for round! LGTM!",
+      "revId": "804b159ffbed3a15354a0cfe7ea893c656f9fc4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
