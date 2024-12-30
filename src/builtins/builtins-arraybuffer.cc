@@ -62,9 +62,12 @@ Tagged<Object> ConstructBuffer(Isolate* isolate,
 
   size_t byte_length;
   size_t max_byte_length = 0;
+  size_t max_allocatable =
+      isolate->array_buffer_allocator()->MaxAllocationSize();
+  DCHECK(max_allocatable <= JSArrayBuffer::kMaxByteLength);
   if (!TryNumberToSize(*length, &byte_length) ||
-      byte_length > JSArrayBuffer::kMaxByteLength) {
-    // ToNumber failed.
+      byte_length > max_allocatable) {
+    // ToNumber failed or allocator can never make such a big array buffer.
     THROW_NEW_ERROR_RETURN_FAILURE(
         isolate, NewRangeError(MessageTemplate::kInvalidArrayBufferLength));
   }
@@ -78,7 +81,7 @@ Tagged<Object> ConstructBuffer(Isolate* isolate,
     static_assert(JSArrayBuffer::kMaxByteLength ==
                   JSTypedArray::kMaxByteLength);
     if (!TryNumberToSize(*max_length, &max_byte_length) ||
-        max_byte_length > JSArrayBuffer::kMaxByteLength) {
+        max_byte_length > max_allocatable) {
       THROW_NEW_ERROR_RETURN_FAILURE(
           isolate,
           NewRangeError(MessageTemplate::kInvalidArrayBufferMaxLength));
@@ -516,6 +519,9 @@ Tagged<Object> ArrayBufferTransfer(Isolate* isolate,
                                    DirectHandle<Object> new_length,
                                    PreserveResizability preserve_resizability,
                                    const char* method_name) {
+  size_t max_allocatable =
+      isolate->array_buffer_allocator()->MaxAllocationSize();
+  DCHECK(max_allocatable <= JSArrayBuffer::kMaxByteLength);
   // 2. If IsSharedArrayBuffer(arrayBuffer) is true, throw a TypeError
   // exception.
   CHECK_SHARED(false, array_buffer, method_name);
@@ -536,7 +542,7 @@ Tagged<Object> ArrayBufferTransfer(Isolate* isolate,
           isolate, NewRangeError(MessageTemplate::kInvalidArrayBufferLength));
     }
     if (!TryNumberToSize(*number_new_byte_length, &new_byte_length) ||
-        new_byte_length > JSArrayBuffer::kMaxByteLength) {
+        new_byte_length > max_allocatable) {
       THROW_NEW_ERROR_RETURN_FAILURE(
           isolate,
           NewRangeError(

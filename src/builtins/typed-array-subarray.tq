@@ -73,9 +73,11 @@ transitioning javascript builtin TypedArrayPrototypeSubArray(
   const srcByteOffset: uintptr = source.byte_offset;
 
   // 17. Let beginByteOffset be srcByteOffset + beginIndex × elementSize.
+  // The subarray can't be too big since the source array is not too big,
+  // so the error cases are unreachable.
   const beginByteOffset =
       srcByteOffset + elementsInfo.CalculateByteLength(begin)
-      otherwise ThrowRangeError(MessageTemplate::kInvalidArrayBufferLength);
+      otherwise unreachable;
 
   // 18. If newLength is undefined, then
   //   a. Let argumentsList be « buffer, 𝔽(beginByteOffset) ».
