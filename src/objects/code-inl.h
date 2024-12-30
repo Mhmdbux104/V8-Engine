@@ -234,8 +234,13 @@ Address Code::InstructionStart(Isolate* isolate, Address pc) const {
   if (V8_LIKELY(has_instruction_stream())) return instruction_start();
   // Note we intentionally don't bounds-check that `pc` is within the returned
   // instruction area.
+#if V8_ENABLE_ISX_BUILTIN
+  return EmbeddedData::FromBlobForPc(isolate, pc)
+      .InstructionStartOfISX(builtin_id());
+#else
   return EmbeddedData::FromBlobForPc(isolate, pc)
       .InstructionStartOf(builtin_id());
+#endif
 }
 
 Address Code::InstructionEnd(Isolate* isolate, Address pc) const {

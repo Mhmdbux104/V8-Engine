@@ -640,9 +640,17 @@ void Deserializer<IsolateT>::PostProcessNewObject(DirectHandle<Map> map,
   } else if (InstanceTypeChecker::IsCode(instance_type)) {
     Tagged<Code> code = Cast<Code>(raw_obj);
     if (!code->has_instruction_stream()) {
-      code->SetInstructionStartForOffHeapBuiltin(
-          main_thread_isolate(), EmbeddedData::FromBlob(main_thread_isolate())
-                                     .InstructionStartOf(code->builtin_id()));
+      // TODO(Wenqin): we should dynamical probe CPU and decide to use which
+      // builtin here.
+#if V8_ENABLE_ISX_BUILTIN
+      Address builtin_address = EmbeddedData::FromBlob(main_thread_isolate())
+                                    .InstructionStartOfISX(code->builtin_id());
+#else
+      Address builtin_address = EmbeddedData::FromBlob(main_thread_isolate())
+                                    .InstructionStartOf(code->builtin_id());
+#endif
+      code->SetInstructionStartForOffHeapBuiltin(main_thread_isolate(),
+                                                 builtin_address);
     } else {
       code->UpdateInstructionStart(main_thread_isolate(),
                                    code->instruction_stream());

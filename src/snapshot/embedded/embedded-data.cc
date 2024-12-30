@@ -31,9 +31,15 @@ Builtin EmbeddedData::TryLookupCode(Address address) const {
                          return o < desc.end_offset;
                        });
   Builtin builtin = static_cast<Builtin>(desc->builtin_id);
+#if V8_ENABLE_ISX_BUILTIN
+  DCHECK_LT(address, InstructionStartOfISX(builtin) +
+                         PaddedInstructionSizeOfISX(builtin));
+  DCHECK_GE(address, InstructionStartOfISX(builtin));
+#else
   DCHECK_LT(address,
             InstructionStartOf(builtin) + PaddedInstructionSizeOf(builtin));
   DCHECK_GE(address, InstructionStartOf(builtin));
+#endif
   return builtin;
 }
 
@@ -215,6 +221,38 @@ void FinalizeEmbeddedCodeTargets(Isolate* isolate, EmbeddedData* blob) {
     CHECK(off_heap_it.done());
 #endif
   }
+
+#if V8_ENABLE_ISX_BUILTIN
+  std::vector<Tagged<Code>> isx_builtins = isolate->builtins()->isx_builtins();
+  for (size_t i = 0; i < isx_builtins.size(); i++) {
+    Tagged<Code> isx_code = isx_builtins[i];
+    RelocIterator on_heap_it(isx_code, kRelocMask);
+    RelocIterator off_heap_it(blob, isx_code, isx_code->builtin_id(),
+                              kRelocMask);
+
+    while (!on_heap_it.done()) {
+      DCHECK(!off_heap_it.done());
+
+      RelocInfo* rinfo = on_heap_it.rinfo();
+      DCHECK_EQ(rinfo->rmode(), off_heap_it.rinfo()->rmode());
+      Tagged<Code> target_code =
+          Code::FromTargetAddress(rinfo->target_address());
+      CHECK(Builtins::IsIsolateIndependentBuiltin(target_code));
+
+      // TODO(Wenqin): we will relocate all the reference for ISX builtin to ISX
+      // offset, but given we didn't emit anything invocation between ISX
+      // builtin to other builtin (because we just have one isx builtin yet), so
+      // it's OK to use either isx start or ordinary start. Do not emit
+      // write-barrier for off-heap writes.
+      off_heap_it.rinfo()->set_off_heap_target_address(
+          blob->InstructionStartOf(target_code->builtin_id()));
+
+      on_heap_it.next();
+      off_heap_it.next();
+    }
+    DCHECK(off_heap_it.done());
+  }
+#endif  // V8_ENABLE_ISX_BUILTIN
 }
 
 void EnsureRelocatable(Tagged<Code> code) {
@@ -237,7 +275,8 @@ EmbeddedData EmbeddedData::NewFromIsolate(Isolate* isolate) {
   Builtins* builtins = isolate->builtins();
 
   // Store instruction stream lengths and offsets.
-  std::vector<struct LayoutDescription> layout_descriptions(kTableSize);
+  std::vector<struct LayoutDescription> layout_descriptions(
+      kTableSize + Builtins::kISXBuiltinCount);
   std::vector<struct BuiltinLookupEntry> offset_descriptions(kTableSize);
 
   bool saw_unsafe_builtin = false;
@@ -303,6 +342,31 @@ EmbeddedData EmbeddedData::NewFromIsolate(Isolate* isolate) {
       offset_desc.end_offset = raw_code_size;
       offset_desc.builtin_id = static_cast<uint32_t>(builtin);
     }
+#if V8_ENABLE_ISX_BUILTIN
+    // Process for ISX builtins to make its inst and data close to its original
+    // version.
+    if (Builtins::IsBuiltinNeedsISX(builtin)) {
+      // insert a desc for isx builtin in layout description array, still need
+      // to insert builtin inst stream!!!
+      int32_t isx_idx = Builtins::GetISXBuiltinOrder(builtin);
+      struct LayoutDescription& isx_layout_desc =
+          layout_descriptions[isx_idx + kTableSize];
+      Tagged<Code> isx_code = builtins->isx_builtins()[isx_idx];
+      uint32_t isx_inst_size =
+          static_cast<uint32_t>(isx_code->instruction_size());
+      isx_layout_desc.instruction_offset = raw_code_size;
+      isx_layout_desc.instruction_length = isx_inst_size;
+      isx_layout_desc.metadata_offset = raw_data_size;
+      raw_code_size += PadAndAlignCode(isx_inst_size);
+      raw_data_size += PadAndAlignData(isx_code->metadata_size());
+      {
+        // Also update lookup entry.
+        struct BuiltinLookupEntry& isx_offset_desc =
+            offset_descriptions[embedded_index];
+        isx_offset_desc.end_offset = raw_code_size;
+      }
+    }
+#endif  // V8_ENABLE_ISX_BUILTIN
   }
   CHECK_WITH_MSG(
       !saw_unsafe_builtin,
@@ -357,6 +421,18 @@ EmbeddedData EmbeddedData::NewFromIsolate(Isolate* isolate) {
               blob_data_size);
     std::memcpy(dst, reinterpret_cast<uint8_t*>(code->metadata_start()),
                 code->metadata_size());
+#if V8_ENABLE_ISX_BUILTIN
+    if (Builtins::IsBuiltinNeedsISX(builtin)) {
+      int32_t isx_idx = Builtins::GetISXBuiltinOrder(builtin);
+      Tagged<Code> isx_code = builtins->isx_builtins()[isx_idx];
+      uint32_t offset_isx =
+          layout_descriptions[kTableSize + isx_idx].metadata_offset;
+      uint8_t* dst_isx = raw_metadata_start + offset_isx;
+      std::memcpy(dst_isx,
+                  reinterpret_cast<uint8_t*>(isx_code->metadata_start()),
+                  isx_code->metadata_size());
+    }
+#endif  // V8_ENABLE_ISX_BUILTIN
   }
   CHECK_IMPLIES(
       kMaxPCRelativeCodeRangeInMB,
@@ -375,6 +451,18 @@ EmbeddedData EmbeddedData::NewFromIsolate(Isolate* isolate) {
               blob_code_size);
     std::memcpy(dst, reinterpret_cast<uint8_t*>(code->instruction_start()),
                 code->instruction_size());
+#if V8_ENABLE_ISX_BUILTIN
+    if (Builtins::IsBuiltinNeedsISX(builtin)) {
+      int32_t isx_idx = Builtins::GetISXBuiltinOrder(builtin);
+      Tagged<Code> isx_code = builtins->isx_builtins()[isx_idx];
+      uint32_t offset_isx =
+          layout_descriptions[isx_idx + kTableSize].instruction_offset;
+      uint8_t* dst_isx = raw_code_start + offset_isx;
+      std::memcpy(dst_isx,
+                  reinterpret_cast<uint8_t*>(isx_code->instruction_start()),
+                  isx_code->instruction_size());
+    }
+#endif  // V8_ENABLE_ISX_BUILTIN
   }
 
   EmbeddedData d(blob_code, blob_code_size, blob_data, blob_data_size);
@@ -403,6 +491,14 @@ EmbeddedData EmbeddedData::NewFromIsolate(Isolate* isolate) {
   if (DEBUG_BOOL) {
     for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
          ++builtin) {
+#if V8_ENABLE_ISX_BUILTIN
+      if (Builtins::IsBuiltinNeedsISX(builtin)) {
+        // TODO(Wenqin): Not check for isx builtin here, because
+        // d.InstructionSizeOf(builtin) returns the size of isx builtins, but
+        // code->instruction_size() returns the ordinary builtin.
+        continue;
+      }
+#endif
       Tagged<Code> code = builtins->code(builtin);
       CHECK_EQ(d.InstructionSizeOf(builtin), code->instruction_size());
     }
