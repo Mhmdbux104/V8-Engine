@@ -745,6 +745,14 @@ Node* ScheduleBuilder::ProcessOperation(const ChangeOp& op) {
         UNIMPLEMENTED();
       }
       break;
+    case Kind::kJSFloat16ChangeWithBitcast:
+      if (op.from == FloatRepresentation::Word32() &&
+          op.to == WordRepresentation::Float64()) {
+        o = machine.ChangeFloat16RawBitsToFloat64().placeholder();
+      } else {
+        UNIMPLEMENTED();
+      }
+      break;
     case Kind::kSignedToFloat:
       if (op.from == WordRepresentation::Word32() &&
           op.to == FloatRepresentation::Float64()) {
@@ -1645,6 +1653,18 @@ Node* ScheduleBuilder::ProcessOperation(const DebugBreakOp& op) {
 
 Node* ScheduleBuilder::ProcessOperation(const LoadRootRegisterOp& op) {
   return AddNode(machine.LoadRootRegister(), {});
+}
+
+Node* ScheduleBuilder::ProcessOperation(
+    const TruncateFloat64ToFloat16RawBitsOp& op) {
+  return AddNode(machine.TruncateFloat64ToFloat16RawBits().placeholder(),
+                 {GetNode(op.input())});
+}
+
+Node* ScheduleBuilder::ProcessOperation(
+    const ChangeFloat16RawBitsToFloat64Op& op) {
+  return AddNode(machine.ChangeFloat16RawBitsToFloat64().placeholder(),
+                 {GetNode(op.input())});
 }
 
 Node* ScheduleBuilder::ProcessOperation(const Word32PairBinopOp& op) {
