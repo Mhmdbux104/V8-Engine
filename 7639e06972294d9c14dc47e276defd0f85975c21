@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "508da803_5025d639",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2024-12-31T15:04:45Z",
+      "side": 1,
+      "message": "Thanks for the stack trace. It clarified a few things for me.\n\nSo this issue can only occur with cppgc-js and UnifiedHeapMarkingVisitor.\nIt will not reproduce without them.\nWe should limit the fix to cppgc-js and leave cppgc oblivious to Isolates and IsolateGroups.\nI suspect it should be possible to fix this by updating just UnifiedHeapMarkingVisitor. Wdyt?",
+      "parentUuid": "2ee62ecf_b84f283f",
+      "revId": "7639e06972294d9c14dc47e276defd0f85975c21",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6eb26421_c7ebbfec",
         "filename": "test/unittests/heap/cppgc/tests.cc",
         "patchSetId": 3
