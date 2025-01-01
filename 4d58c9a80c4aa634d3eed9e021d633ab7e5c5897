@@ -34,6 +34,24 @@
       "parentUuid": "af50f0a4_b1a7fac4",
       "revId": "4d58c9a80c4aa634d3eed9e021d633ab7e5c5897",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f6a0bc8_e806cea3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3619989
+      },
+      "writtenOn": "2025-01-01T03:48:49Z",
+      "side": 1,
+      "message": "@GIORGI MESKHIDZE",
+      "parentUuid": "c25ee60d_dd9a53a3",
+      "revId": "4d58c9a80c4aa634d3eed9e021d633ab7e5c5897",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
