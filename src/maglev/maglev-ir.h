@@ -40,6 +40,7 @@
 #include "src/maglev/maglev-compilation-unit.h"
 #include "src/objects/arguments.h"
 #include "src/objects/heap-number.h"
+#include "src/objects/js-array.h"
 #include "src/objects/property-details.h"
 #include "src/objects/smi.h"
 #include "src/objects/tagged-index.h"
@@ -5262,8 +5263,8 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
     DCHECK_NE(offset, 0);  // Don't try to set the map through this setter.
     DCHECK_EQ(type_, kDefault);
     DCHECK(!IsSnapshot());
-    // Values set here can leak to the interpreter. Conversions should be stored
-    // in known_node_aspects/NodeInfo.
+    // Values set here can leak to the interpreter frame state. Conversions
+    // should be stored in known_node_aspects/NodeInfo.
     DCHECK(!value->properties().is_conversion());
     offset -= kTaggedSize;
     SBXCHECK_LT(offset / kTaggedSize, slot_count());
