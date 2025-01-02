@@ -55,6 +55,7 @@ if (v8_gcmole) {
 
       # We use the bundled sysroot with gcmole.
       sysroot,
+      "buildtools/third_party/libc++/trunk/include",
     ]
   }
 
