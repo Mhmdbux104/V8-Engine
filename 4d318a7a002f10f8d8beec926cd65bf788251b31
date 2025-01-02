@@ -16,6 +16,118 @@
       "message": "PTAL",
       "revId": "4d318a7a002f10f8d8beec926cd65bf788251b31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "514b9d2b_bd263da0",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2025-01-02T16:43:15Z",
+      "side": 1,
+      "message": "Why do we get the isolate in two different ways? Can this be used by the call to consoleTimeStamp? Should it be m_inspector-\u003eisolate() instead? If they are different, can this line be moved inside the #ifdef?",
+      "range": {
+        "startLine": 458,
+        "startChar": 2,
+        "endLine": 458,
+        "endChar": 43
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d58e3c31_1ded40f9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/inspector/v8-console.cc",
+              "range": {
+                "startLine": 458,
+                "startChar": 0,
+                "endLine": 459,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/inspector/v8-console.cc",
+              "range": {
+                "startLine": 464,
+                "startChar": 0,
+                "endLine": 465,
+                "endChar": 0
+              },
+              "replacement": "      args[i] \u003d toProtocolString(m_inspector-\u003eisolate(), info[i].As\u003cv8::String\u003e());\n"
+            },
+            {
+              "path": "src/inspector/v8-console.cc",
+              "range": {
+                "startLine": 478,
+                "startChar": 0,
+                "endLine": 480,
+                "endChar": 0
+              },
+              "replacement": "  m_inspector-\u003eclient()-\u003econsoleTimeStamp(m_inspector-\u003eisolate(), label);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4d318a7a002f10f8d8beec926cd65bf788251b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d5c9414_7d148347",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1369666
+      },
+      "writtenOn": "2025-01-02T16:43:15Z",
+      "side": 1,
+      "message": "It appears this is only used in the #ifdef; can it be moved inside it?",
+      "range": {
+        "startLine": 461,
+        "startChar": 2,
+        "endLine": 461,
+        "endChar": 19
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f145a2a6_6e5403b3",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/inspector/v8-console.cc",
+              "range": {
+                "startLine": 461,
+                "startChar": 0,
+                "endLine": 461,
+                "endChar": 0
+              },
+              "replacement": "#ifdef V8_USE_PERFETTO\n"
+            },
+            {
+              "path": "src/inspector/v8-console.cc",
+              "range": {
+                "startLine": 469,
+                "startChar": 0,
+                "endLine": 471,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "4d318a7a002f10f8d8beec926cd65bf788251b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
