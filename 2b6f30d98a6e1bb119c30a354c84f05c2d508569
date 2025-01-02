@@ -86,6 +86,24 @@
       "parentUuid": "9288ae73_95352622",
       "revId": "2b6f30d98a6e1bb119c30a354c84f05c2d508569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc0cf79a_147813fc",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1584992
+      },
+      "writtenOn": "2025-01-02T17:07:50Z",
+      "side": 1,
+      "message": "\u003e Add a comment explaining why we\u0027re using it.\nThank you for the suggestion, rebased and added a comment here.",
+      "parentUuid": "4dce5369_73975eef",
+      "revId": "2b6f30d98a6e1bb119c30a354c84f05c2d508569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
