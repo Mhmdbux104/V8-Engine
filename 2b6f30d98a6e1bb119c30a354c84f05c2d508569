@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a87c68bd_bb33613e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-01-02T08:38:05Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "2b6f30d98a6e1bb119c30a354c84f05c2d508569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9288ae73_95352622",
@@ -31,6 +48,24 @@
       "writtenOn": "2024-12-20T18:16:45Z",
       "side": 1,
       "message": "This adds back support for building from a different workspace removed in https://chromium-review.googlesource.com/c/v8/v8/+/5339896.",
+      "revId": "2b6f30d98a6e1bb119c30a354c84f05c2d508569",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4dce5369_73975eef",
+        "filename": "bazel/defs.bzl",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-01-02T08:38:05Z",
+      "side": 1,
+      "message": "Add a comment explaining why we\u0027re using it.",
+      "parentUuid": "9288ae73_95352622",
       "revId": "2b6f30d98a6e1bb119c30a354c84f05c2d508569",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
