@@ -79,6 +79,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf012f04_0abc404e",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 458,
+      "author": {
+        "id": 1447167
+      },
+      "writtenOn": "2025-01-02T16:59:05Z",
+      "side": 1,
+      "message": "I think we can use either way. Done. Thanks!",
+      "parentUuid": "514b9d2b_bd263da0",
+      "range": {
+        "startLine": 458,
+        "startChar": 2,
+        "endLine": 458,
+        "endChar": 43
+      },
+      "revId": "4d318a7a002f10f8d8beec926cd65bf788251b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d5c9414_7d148347",
@@ -126,6 +150,30 @@
           ]
         }
       ],
+      "revId": "4d318a7a002f10f8d8beec926cd65bf788251b31",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb38ff09_617444a5",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 461,
+      "author": {
+        "id": 1447167
+      },
+      "writtenOn": "2025-01-02T16:59:05Z",
+      "side": 1,
+      "message": "Good call. Done.",
+      "parentUuid": "6d5c9414_7d148347",
+      "range": {
+        "startLine": 461,
+        "startChar": 2,
+        "endLine": 461,
+        "endChar": 19
+      },
       "revId": "4d318a7a002f10f8d8beec926cd65bf788251b31",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
