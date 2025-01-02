@@ -122,6 +122,23 @@ class V8_EXPORT Location {
   int column_number_;
 };
 
+/**
+ * A location in JavaScript source.
+ */
+class V8_EXPORT SourceUrlLocation {
+ public:
+  Local<String> GetSourceUrl() { return source_url_; }
+  int GetSourceOffset() { return source_offset_; }
+
+  SourceUrlLocation() : source_offset_(-1) {}
+  SourceUrlLocation(Local<String> source_url, int source_offset)
+      : source_url_(source_url), source_offset_(source_offset) {}
+
+ private:
+  Local<String> source_url_;
+  int source_offset_;
+};
+
 class V8_EXPORT ModuleRequest : public Data {
  public:
   /**
