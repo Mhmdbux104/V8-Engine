@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a7a8290_46a8fe0c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-02T15:41:06Z",
+      "side": 1,
+      "message": "Michael, PTAL, I had to add some extra files (libc++) to the build isolate for gcmole",
+      "revId": "74fe67d47830d10ce412468e733cb4d43ed8cc68",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
