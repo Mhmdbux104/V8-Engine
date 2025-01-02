@@ -1526,6 +1526,22 @@ ValueNode* MaglevGraphBuilder::GetTaggedValue(
   UNREACHABLE();
 }
 
+namespace {
+std::optional<int32_t> DoubleFitsInSmi(double value) {
+  constexpr double int32_min = std::numeric_limits<int32_t>::min();
+  constexpr double int32_max = std::numeric_limits<int32_t>::max();
+  // Check -0.0 first.
+  if (value == 0.0 && std::signbit(value)) return {};
+  double trunc_value = std::trunc(value);
+  int32_t int32_value = static_cast<int32_t>(trunc_value);
+  if (int32_min <= value && value <= int32_max && Smi::IsValid(int32_value) &&
+      value == trunc_value) {
+    return int32_value;
+  }
+  return {};
+}
+}  // namespace
+
 ReduceResult MaglevGraphBuilder::GetSmiValue(
     ValueNode* value, UseReprHintRecording record_use_repr_hint) {
   if (V8_LIKELY(record_use_repr_hint == UseReprHintRecording::kRecord)) {
@@ -1537,6 +1553,16 @@ ReduceResult MaglevGraphBuilder::GetSmiValue(
   ValueRepresentation representation =
       value->properties().value_representation();
   if (representation == ValueRepresentation::kTagged) {
+    if (value->Is<Constant>()) {
+      compiler::ObjectRef object = value->Cast<Constant>()->object();
+      if (object.IsHeapNumber()) {
+        auto maybe_smi = DoubleFitsInSmi(object.AsHeapNumber().value());
+        if (!maybe_smi) {
+          return EmitUnconditionalDeopt(DeoptimizeReason::kNotASmi);
+        }
+        return GetSmiConstant(maybe_smi.value());
+      }
+    }
     return BuildCheckSmi(value, !value->Is<Phi>());
   }
 
@@ -8441,8 +8467,10 @@ ReduceResult MaglevGraphBuilder::TryReduceArrayIteratorPrototypeNext(
                   iterated_object, int32_index, base::VectorOf(maps),
                   elements_kind, KeyedAccessLoadMode::kHandleOOBAndHoles));
           if (iteration_kind == IterationKind::kEntries) {
-            subgraph.set(ret_value,
-                         BuildAndAllocateKeyValueArray(index, value));
+            ValueNode* key_value_array;
+            GET_VALUE_OR_ABORT(key_value_array,
+                               BuildAndAllocateKeyValueArray(index, value));
+            subgraph.set(ret_value, key_value_array);
           } else {
             subgraph.set(ret_value, value);
           }
@@ -10733,15 +10761,16 @@ ValueNode* MaglevGraphBuilder::BuildGenericConstruct(
       GetTaggedValue(context));
 }
 
-ValueNode* MaglevGraphBuilder::BuildAndAllocateKeyValueArray(ValueNode* key,
-                                                             ValueNode* value) {
+ReduceResult MaglevGraphBuilder::BuildAndAllocateKeyValueArray(
+    ValueNode* key, ValueNode* value) {
   VirtualObject* elements = CreateFixedArray(broker()->fixed_array_map(), 2);
   elements->set(FixedArray::OffsetOfElementAt(0), key);
   elements->set(FixedArray::OffsetOfElementAt(1), value);
   compiler::MapRef map =
       broker()->target_native_context().js_array_packed_elements_map(broker());
-  VirtualObject* array =
-      CreateJSArray(map, map.instance_size(), GetInt32Constant(2));
+  VirtualObject* array;
+  GET_VIRTUAL_OBJECT_OR_ABORT(
+      array, CreateJSArray(map, map.instance_size(), GetInt32Constant(2)));
   array->set(JSArray::kElementsOffset, elements);
   ValueNode* allocation = BuildInlinedAllocation(array, AllocationType::kYoung);
   // TODO(leszeks): Don't eagerly clear the raw allocation, have the
@@ -10750,12 +10779,14 @@ ValueNode* MaglevGraphBuilder::BuildAndAllocateKeyValueArray(ValueNode* key,
   return allocation;
 }
 
-ValueNode* MaglevGraphBuilder::BuildAndAllocateJSArray(
+ReduceResult MaglevGraphBuilder::BuildAndAllocateJSArray(
     compiler::MapRef map, ValueNode* length, ValueNode* elements,
     const compiler::SlackTrackingPrediction& slack_tracking_prediction,
     AllocationType allocation_type) {
-  VirtualObject* array =
-      CreateJSArray(map, slack_tracking_prediction.instance_size(), length);
+  VirtualObject* array;
+  GET_VIRTUAL_OBJECT_OR_ABORT(
+      array,
+      CreateJSArray(map, slack_tracking_prediction.instance_size(), length));
   array->set(JSArray::kElementsOffset, elements);
   for (int i = 0; i < slack_tracking_prediction.inobject_property_count();
        i++) {
@@ -11807,9 +11838,10 @@ void MaglevGraphBuilder::VisitCreateEmptyArrayLiteral() {
   compiler::MapRef map = native_context.GetInitialJSArrayMap(broker(), kind);
   // Initial JSArray map shouldn't have any in-object properties.
   SBXCHECK_EQ(map.GetInObjectProperties(), 0);
-  SetAccumulator(BuildInlinedAllocation(
-      CreateJSArray(map, map.instance_size(), GetSmiConstant(0)),
-      AllocationType::kYoung));
+  VirtualObject* array;
+  GET_VIRTUAL_OBJECT_OR_RETURN_VOID_IF_ABORT(
+      array, CreateJSArray(map, map.instance_size(), GetSmiConstant(0)));
+  SetAccumulator(BuildInlinedAllocation(array, AllocationType::kYoung));
   // TODO(leszeks): Don't eagerly clear the raw allocation, have the next side
   // effect clear it.
   ClearCurrentAllocationBlock();
@@ -11880,13 +11912,16 @@ MaglevGraphBuilder::TryReadBoilerplateForFastLiteral(
       boilerplate, JSObject::kElementsOffset, boilerplate_elements);
   const uint32_t elements_length = boilerplate_elements.length();
 
-  VirtualObject* fast_literal =
-      boilerplate_map.IsJSArrayMap()
-          ? CreateJSArray(
-                boilerplate_map, boilerplate_map.instance_size(),
-                GetConstant(
-                    boilerplate.AsJSArray().GetBoilerplateLength(broker())))
-          : CreateJSObject(boilerplate_map);
+  VirtualObject* fast_literal;
+  if (boilerplate_map.IsJSArrayMap()) {
+    ReduceResult fast_array = CreateJSArray(
+        boilerplate_map, boilerplate_map.instance_size(),
+        GetConstant(boilerplate.AsJSArray().GetBoilerplateLength(broker())));
+    CHECK(fast_array.HasValue());
+    fast_literal = fast_array.value()->Cast<VirtualObject>();
+  } else {
+    fast_literal = CreateJSObject(boilerplate_map);
+  }
 
   int inobject_properties = boilerplate_map.GetInObjectProperties();
 
@@ -12081,17 +12116,19 @@ VirtualObject* MaglevGraphBuilder::CreateJSObject(compiler::MapRef map) {
   return object;
 }
 
-VirtualObject* MaglevGraphBuilder::CreateJSArray(compiler::MapRef map,
-                                                 int instance_size,
-                                                 ValueNode* length) {
+ReduceResult MaglevGraphBuilder::CreateJSArray(compiler::MapRef map,
+                                               int instance_size,
+                                               ValueNode* length) {
   int slot_count = instance_size / kTaggedSize;
   SBXCHECK_GE(slot_count, 4);
   VirtualObject* object = CreateVirtualObject(map, slot_count);
   object->set(JSArray::kPropertiesOrHashOffset,
               GetRootConstant(RootIndex::kEmptyFixedArray));
+  ValueNode* length_smi;
+  GET_VALUE_OR_ABORT(length_smi, GetSmiValue(length));
   object->set(JSArray::kElementsOffset,
               GetRootConstant(RootIndex::kEmptyFixedArray));
-  object->set(JSArray::kLengthOffset, length);
+  object->set(JSArray::kLengthOffset, length_smi);
   object->ClearSlots(JSArray::kLengthOffset,
                      GetRootConstant(RootIndex::kOnePointerFillerMap));
   return object;
@@ -12175,6 +12212,8 @@ VirtualObject* MaglevGraphBuilder::CreateArgumentsObject(
   arguments->set(JSArray::kPropertiesOrHashOffset,
                  GetRootConstant(RootIndex::kEmptyFixedArray));
   arguments->set(JSArray::kElementsOffset, elements);
+  CHECK(length->Is<Int32Constant>() || length->Is<ArgumentsLength>() ||
+        length->Is<RestLength>());
   arguments->set(JSArray::kLengthOffset, length);
   if (callee.has_value()) {
     arguments->set(JSSloppyArgumentsObject::kCalleeOffset, callee.value());
