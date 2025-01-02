@@ -39,6 +39,30 @@
       },
       "revId": "9de1e2d87efa120364993c0547b8723d3833cae1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "905eeeda_9c1c292c",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5268,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-01-02T15:55:16Z",
+      "side": 1,
+      "message": "It meant the interpreter frame state. I fixed the comment.\n\nIn any case, I changed the code to store the original node inside the VO and save a conversion to the Smi in its alternative representation.",
+      "parentUuid": "f1a963e7_2278f715",
+      "range": {
+        "startLine": 5268,
+        "startChar": 0,
+        "endLine": 5268,
+        "endChar": 72
+      },
+      "revId": "9de1e2d87efa120364993c0547b8723d3833cae1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
