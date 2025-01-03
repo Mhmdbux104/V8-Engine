@@ -722,7 +722,8 @@ class FailingPageAllocator : public v8::PageAllocator {
   void SetRandomMmapSeed(int64_t seed) override {}
   void* GetRandomMmapAddr() override { return nullptr; }
   void* AllocatePages(void* address, size_t length, size_t alignment,
-                      Permission permissions) override {
+                      Permission permissions,
+                      AllocationDirection allocation_direction) override {
     return nullptr;
   }
   bool FreePages(void* address, size_t length) override { return false; }

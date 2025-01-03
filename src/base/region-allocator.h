@@ -7,6 +7,7 @@
 
 #include <set>
 
+#include "include/v8-platform.h"
 #include "src/base/address-region.h"
 #include "src/base/utils/random-number-generator.h"
 #include "testing/gtest/include/gtest/gtest_prod.h"  // nogncheck
@@ -23,6 +24,8 @@ namespace base {
 //
 // This class does not perform any actual region reservation.
 // Not thread-safe.
+template <v8::PageAllocator::AllocationDirection DefaultDirection =
+              v8::PageAllocator::AllocationDirection::kLowAddress>
 class V8_BASE_EXPORT RegionAllocator final {
  public:
   using Address = uintptr_t;
@@ -68,9 +71,13 @@ class V8_BASE_EXPORT RegionAllocator final {
 
   // Allocates region of |size| (must be |page_size|-aligned). Returns
   // the address of the region on success or kAllocationFailure.
-  Address AllocateRegion(size_t size);
+  Address AllocateRegion(size_t size,
+                         v8::PageAllocator::AllocationDirection
+                             preferred_direction = DefaultDirection);
   // Same as above but tries to randomize the region displacement.
-  Address AllocateRegion(RandomNumberGenerator* rng, size_t size);
+  Address AllocateRegion(RandomNumberGenerator* rng, size_t size,
+                         v8::PageAllocator::AllocationDirection
+                             preferred_direction = DefaultDirection);
 
   // Allocates region of |size| at |requested_address| if it's free. Both the
   // address and the size must be |page_size|-aligned. On success returns
@@ -87,12 +94,16 @@ class V8_BASE_EXPORT RegionAllocator final {
   // Allocates a region of |size| aligned to |alignment|. The size and alignment
   // must be a multiple of |page_size|. Returns the address of the region on
   // success or kAllocationFailure.
-  Address AllocateAlignedRegion(size_t size, size_t alignment);
+  Address AllocateAlignedRegion(size_t size, size_t alignment,
+                                v8::PageAllocator::AllocationDirection
+                                    preferred_direction = DefaultDirection);
 
   // Attempts to allocate a region of the given size and alignment at the
   // specified address but fall back to allocating the region elsewhere if
   // necessary.
-  Address AllocateRegion(Address hint, size_t size, size_t alignment);
+  Address AllocateRegion(Address hint, size_t size, size_t alignment,
+                         v8::PageAllocator::AllocationDirection
+                             preferred_direction = DefaultDirection);
 
   // Frees region at given |address|, returns the size of the region.
   // There must be a used region starting at given address otherwise nothing
@@ -180,7 +191,11 @@ class V8_BASE_EXPORT RegionAllocator final {
   struct SizeAddressOrder {
     bool operator()(const Region* a, const Region* b) const {
       if (a->size() != b->size()) return a->size() < b->size();
-      return a->begin() < b->begin();
+      if constexpr (DefaultDirection ==
+                    v8::PageAllocator::AllocationDirection::kLowAddress) {
+        return a->begin() < b->begin();
+      }
+      return b->begin() < a->begin();
     }
   };
   // Free regions ordered by sizes and addresses.

@@ -21,10 +21,11 @@ LsanPageAllocator::LsanPageAllocator(v8::PageAllocator* page_allocator)
   DCHECK_NOT_NULL(page_allocator);
 }
 
-void* LsanPageAllocator::AllocatePages(void* hint, size_t size,
-                                       size_t alignment,
-                                       PageAllocator::Permission access) {
-  void* result = page_allocator_->AllocatePages(hint, size, alignment, access);
+void* LsanPageAllocator::AllocatePages(
+    void* hint, size_t size, size_t alignment, PageAllocator::Permission access,
+    AllocationDirection allocation_direction) {
+  void* result = page_allocator_->AllocatePages(hint, size, alignment, access,
+                                                allocation_direction);
 #if defined(LEAK_SANITIZER)
   if (result != nullptr) {
     if (access != PageAllocator::Permission::kNoAccessWillJitLater) {

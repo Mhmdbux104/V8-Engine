@@ -20,8 +20,10 @@ constexpr double kMaxLoadFactorForRandomization = 0.40;
 // Max number of attempts to allocate page at random address.
 constexpr int kMaxRandomizationAttempts = 3;
 
-RegionAllocator::RegionAllocator(Address memory_region_begin,
-                                 size_t memory_region_size, size_t page_size)
+template <v8::PageAllocator::AllocationDirection DefaultDirection>
+RegionAllocator<DefaultDirection>::RegionAllocator(Address memory_region_begin,
+                                                   size_t memory_region_size,
+                                                   size_t page_size)
     : whole_region_(memory_region_begin, memory_region_size,
                     RegionState::kFree),
       region_size_in_pages_(size() / page_size),
@@ -42,7 +44,8 @@ RegionAllocator::RegionAllocator(Address memory_region_begin,
   FreeListAddRegion(region);
 }
 
-RegionAllocator::~RegionAllocator() {
+template <v8::PageAllocator::AllocationDirection DefaultDirection>
+RegionAllocator<DefaultDirection>::~RegionAllocator() {
   // TODO(chromium:1218005) either (D)CHECK that all allocated regions have
   // been freed again (and thus merged into a single region) or do that now.
   for (Region* region : all_regions_) {
@@ -50,12 +53,13 @@ RegionAllocator::~RegionAllocator() {
   }
 }
 
-RegionAllocator::AllRegionsSet::iterator RegionAllocator::FindRegion(
-    Address address) {
+template <v8::PageAllocator::AllocationDirection DefaultDirection>
+RegionAllocator<DefaultDirection>::AllRegionsSet::iterator
+RegionAllocator<DefaultDirection>::FindRegion(Address address) {
   if (!whole_region_.contains(address)) return all_regions_.end();
 
   Region key(address, 0, RegionState::kFree);
-  AllRegionsSet::iterator iter = all_regions_.upper_bound(&key);
+  typename AllRegionsSet::iterator iter = all_regions_.upper_bound(&key);
   // Regions in |all_regions_| are compared by end() values and key's end()
   // points exactly to the address we are querying, so the upper_bound will
   // find the region whose |end()| is greater than the requested address.
@@ -64,18 +68,22 @@ RegionAllocator::AllRegionsSet::iterator RegionAllocator::FindRegion(
   return iter;
 }
 
-void RegionAllocator::FreeListAddRegion(Region* region) {
+template <v8::PageAllocator::AllocationDirection DefaultDirection>
+void RegionAllocator<DefaultDirection>::FreeListAddRegion(Region* region) {
   free_size_ += region->size();
   free_regions_.insert(region);
 }
 
-RegionAllocator::Region* RegionAllocator::FreeListFindRegion(size_t size) {
+template <v8::PageAllocator::AllocationDirection DefaultDirection>
+RegionAllocator<DefaultDirection>::Region*
+RegionAllocator<DefaultDirection>::FreeListFindRegion(size_t size) {
   Region key(0, size, RegionState::kFree);
   auto iter = free_regions_.lower_bound(&key);
   return iter == free_regions_.end() ? nullptr : *iter;
 }
 
-void RegionAllocator::FreeListRemoveRegion(Region* region) {
+template <v8::PageAllocator::AllocationDirection DefaultDirection>
+void RegionAllocator<DefaultDirection>::FreeListRemoveRegion(Region* region) {
   DCHECK(region->is_free());
   auto iter = free_regions_.find(region);
   DCHECK_NE(iter, free_regions_.end());
@@ -85,8 +93,9 @@ void RegionAllocator::FreeListRemoveRegion(Region* region) {
   free_regions_.erase(iter);
 }
 
-RegionAllocator::Region* RegionAllocator::Split(Region* region,
-                                                size_t new_size) {
+template <v8::PageAllocator::AllocationDirection DefaultDirection>
+RegionAllocator<DefaultDirection>::Region*
+RegionAllocator<DefaultDirection>::Split(Region* region, size_t new_size) {
   DCHECK(IsAligned(new_size, page_size_));
   DCHECK_NE(new_size, 0);
   DCHECK_GT(region->size(), new_size);
@@ -113,8 +122,9 @@ RegionAllocator::Region* RegionAllocator::Split(Region* region,
   return new_region;
 }
 
-void RegionAllocator::Merge(AllRegionsSet::iterator prev_iter,
-                            AllRegionsSet::iterator next_iter) {
+template <v8::PageAllocator::AllocationDirection DefaultDirection>
+void RegionAllocator<DefaultDirection>::Merge(
+    AllRegionsSet::iterator prev_iter, AllRegionsSet::iterator next_iter) {
   Region* prev = *prev_iter;
   Region* next = *next_iter;
   DCHECK_EQ(prev->end(), next->begin());
@@ -130,7 +140,10 @@ void RegionAllocator::Merge(AllRegionsSet::iterator prev_iter,
   delete next;
 }
 
-RegionAllocator::Address RegionAllocator::AllocateRegion(size_t size) {
+template <v8::PageAllocator::AllocationDirection DefaultDirection>
+RegionAllocator<DefaultDirection>::Address
+RegionAllocator<DefaultDirection>::AllocateRegion(
+    size_t size, v8::PageAllocator::AllocationDirection preferred_direction) {
   DCHECK_NE(size, 0);
   DCHECK(IsAligned(size, page_size_));
 
@@ -138,7 +151,13 @@ RegionAllocator::Address RegionAllocator::AllocateRegion(size_t size) {
   if (region == nullptr) return kAllocationFailure;
 
   if (region->size() != size) {
-    Split(region, size);
+    DCHECK(IsAligned(region->size(), page_size_));
+    if (preferred_direction ==
+        v8::PageAllocator::AllocationDirection::kHighAddress) {
+      region = Split(region, region->size() - size);
+    } else {
+      Split(region, size);
+    }
   }
   DCHECK(IsAligned(region->begin(), page_size_));
   DCHECK_EQ(region->size(), size);
@@ -149,8 +168,11 @@ RegionAllocator::Address RegionAllocator::AllocateRegion(size_t size) {
   return region->begin();
 }
 
-RegionAllocator::Address RegionAllocator::AllocateRegion(
-    RandomNumberGenerator* rng, size_t size) {
+template <v8::PageAllocator::AllocationDirection DefaultDirection>
+RegionAllocator<DefaultDirection>::Address
+RegionAllocator<DefaultDirection>::AllocateRegion(
+    RandomNumberGenerator* rng, size_t size,
+    v8::PageAllocator::AllocationDirection preferred_direction) {
   if (free_size() >= max_load_for_randomization_) {
     // There is enough free space for trying to randomize the address.
     size_t random = 0;
@@ -165,11 +187,12 @@ RegionAllocator::Address RegionAllocator::AllocateRegion(
     }
     // Fall back to free list allocation.
   }
-  return AllocateRegion(size);
+  return AllocateRegion(size, preferred_direction);
 }
 
-bool RegionAllocator::AllocateRegionAt(Address requested_address, size_t size,
-                                       RegionState region_state) {
+template <v8::PageAllocator::AllocationDirection DefaultDirection>
+bool RegionAllocator<DefaultDirection>::AllocateRegionAt(
+    Address requested_address, size_t size, RegionState region_state) {
   DCHECK(IsAligned(requested_address, page_size_));
   DCHECK_NE(size, 0);
   DCHECK(IsAligned(size, page_size_));
@@ -180,7 +203,8 @@ bool RegionAllocator::AllocateRegionAt(Address requested_address, size_t size,
 
   Region* region;
   {
-    AllRegionsSet::iterator region_iter = FindRegion(requested_address);
+    typename AllRegionsSet::iterator region_iter =
+        FindRegion(requested_address);
     if (region_iter == all_regions_.end()) {
       return false;
     }
@@ -209,8 +233,11 @@ bool RegionAllocator::AllocateRegionAt(Address requested_address, size_t size,
   return true;
 }
 
-RegionAllocator::Address RegionAllocator::AllocateAlignedRegion(
-    size_t size, size_t alignment) {
+template <v8::PageAllocator::AllocationDirection DefaultDirection>
+RegionAllocator<DefaultDirection>::Address
+RegionAllocator<DefaultDirection>::AllocateAlignedRegion(
+    size_t size, size_t alignment,
+    v8::PageAllocator::AllocationDirection preferred_direction) {
   DCHECK(IsAligned(size, page_size_));
   DCHECK(IsAligned(alignment, page_size_));
   DCHECK_GE(alignment, page_size_);
@@ -219,14 +246,26 @@ RegionAllocator::Address RegionAllocator::AllocateAlignedRegion(
   Region* region = FreeListFindRegion(padded_size);
   if (region == nullptr) return kAllocationFailure;
 
-  if (!IsAligned(region->begin(), alignment)) {
-    size_t start = RoundUp(region->begin(), alignment);
-    region = Split(region, start - region->begin());
-    DCHECK_EQ(region->begin(), start);
-    DCHECK(IsAligned(region->begin(), alignment));
+  if (preferred_direction ==
+      v8::PageAllocator::AllocationDirection::kHighAddress) {
+    Address desired_start =
+        RoundDown(region->begin() + region->size() - size, alignment);
+    if (region->begin() != desired_start) {
+      region = Split(region, desired_start - region->begin());
+    }
+  } else {
+    if (!IsAligned(region->begin(), alignment)) {
+      size_t start = RoundUp(region->begin(), alignment);
+      region = Split(region, start - region->begin());
+      DCHECK_EQ(region->begin(), start);
+      DCHECK(IsAligned(region->begin(), alignment));
+    }
   }
 
   if (region->size() != size) {
+    DCHECK_IMPLIES(preferred_direction ==
+                       v8::PageAllocator::AllocationDirection::kHighAddress,
+                   region->size() - size < alignment);
     Split(region, size);
   }
   DCHECK(IsAligned(region->begin(), alignment));
@@ -238,9 +277,11 @@ RegionAllocator::Address RegionAllocator::AllocateAlignedRegion(
   return region->begin();
 }
 
-RegionAllocator::Address RegionAllocator::AllocateRegion(Address hint,
-                                                         size_t size,
-                                                         size_t alignment) {
+template <v8::PageAllocator::AllocationDirection DefaultDirection>
+RegionAllocator<DefaultDirection>::Address
+RegionAllocator<DefaultDirection>::AllocateRegion(
+    Address hint, size_t size, size_t alignment,
+    v8::PageAllocator::AllocationDirection preferred_direction) {
   DCHECK(IsAligned(alignment, page_size()));
   DCHECK(IsAligned(hint, alignment));
 
@@ -253,18 +294,20 @@ RegionAllocator::Address RegionAllocator::AllocateRegion(Address hint,
   Address address;
   if (alignment <= page_size()) {
     // TODO(chromium:1218005): Consider using randomized version here.
-    address = AllocateRegion(size);
+    address = AllocateRegion(size, preferred_direction);
   } else {
-    address = AllocateAlignedRegion(size, alignment);
+    address = AllocateAlignedRegion(size, alignment, preferred_direction);
   }
 
   return address;
 }
 
-size_t RegionAllocator::TrimRegion(Address address, size_t new_size) {
+template <v8::PageAllocator::AllocationDirection DefaultDirection>
+size_t RegionAllocator<DefaultDirection>::TrimRegion(Address address,
+                                                     size_t new_size) {
   DCHECK(IsAligned(new_size, page_size_));
 
-  AllRegionsSet::iterator region_iter = FindRegion(address);
+  typename AllRegionsSet::iterator region_iter = FindRegion(address);
   if (region_iter == all_regions_.end()) {
     return 0;
   }
@@ -286,7 +329,7 @@ size_t RegionAllocator::TrimRegion(Address address, size_t new_size) {
   // Merge current region with the surrounding ones if they are free.
   if (region->end() != whole_region_.end()) {
     // There must be a range after the current one.
-    AllRegionsSet::iterator next_iter = std::next(region_iter);
+    typename AllRegionsSet::iterator next_iter = std::next(region_iter);
     DCHECK_NE(next_iter, all_regions_.end());
     if ((*next_iter)->is_free()) {
       // |next| region object will be deleted during merge, remove it from
@@ -297,7 +340,7 @@ size_t RegionAllocator::TrimRegion(Address address, size_t new_size) {
   }
   if (new_size == 0 && region->begin() != whole_region_.begin()) {
     // There must be a range before the current one.
-    AllRegionsSet::iterator prev_iter = std::prev(region_iter);
+    typename AllRegionsSet::iterator prev_iter = std::prev(region_iter);
     DCHECK_NE(prev_iter, all_regions_.end());
     if ((*prev_iter)->is_free()) {
       // |prev| region's size will change, we'll have to re-insert it into
@@ -313,8 +356,9 @@ size_t RegionAllocator::TrimRegion(Address address, size_t new_size) {
   return size;
 }
 
-size_t RegionAllocator::CheckRegion(Address address) {
-  AllRegionsSet::iterator region_iter = FindRegion(address);
+template <v8::PageAllocator::AllocationDirection DefaultDirection>
+size_t RegionAllocator<DefaultDirection>::CheckRegion(Address address) {
+  typename AllRegionsSet::iterator region_iter = FindRegion(address);
   if (region_iter == all_regions_.end()) {
     return 0;
   }
@@ -325,9 +369,10 @@ size_t RegionAllocator::CheckRegion(Address address) {
   return region->size();
 }
 
-bool RegionAllocator::IsFree(Address address, size_t size) {
+template <v8::PageAllocator::AllocationDirection DefaultDirection>
+bool RegionAllocator<DefaultDirection>::IsFree(Address address, size_t size) {
   CHECK(contains(address, size));
-  AllRegionsSet::iterator region_iter = FindRegion(address);
+  typename AllRegionsSet::iterator region_iter = FindRegion(address);
   if (region_iter == all_regions_.end()) {
     return true;
   }
@@ -336,13 +381,15 @@ bool RegionAllocator::IsFree(Address address, size_t size) {
 }
 
 namespace {
-const char* RegionStateToString(RegionAllocator::RegionState state) {
+template <v8::PageAllocator::AllocationDirection DefaultDirection>
+const char* RegionStateToString(
+    typename RegionAllocator<DefaultDirection>::RegionState state) {
   switch (state) {
-    case RegionAllocator::RegionState::kFree:
+    case RegionAllocator<DefaultDirection>::RegionState::kFree:
       return "free";
-    case RegionAllocator::RegionState::kExcluded:
+    case RegionAllocator<DefaultDirection>::RegionState::kExcluded:
       return "excluded";
-    case RegionAllocator::RegionState::kAllocated:
+    case RegionAllocator<DefaultDirection>::RegionState::kAllocated:
       return "used";
     default:
       UNREACHABLE();
@@ -350,14 +397,16 @@ const char* RegionStateToString(RegionAllocator::RegionState state) {
 }
 }  // namespace
 
-void RegionAllocator::Region::Print(std::ostream& os) const {
+template <v8::PageAllocator::AllocationDirection DefaultDirection>
+void RegionAllocator<DefaultDirection>::Region::Print(std::ostream& os) const {
   std::ios::fmtflags flags = os.flags(std::ios::hex | std::ios::showbase);
   os << "[" << begin() << ", " << end() << "), size: " << size();
-  os << ", " << RegionStateToString(state_);
+  os << ", " << RegionStateToString<DefaultDirection>(state_);
   os.flags(flags);
 }
 
-void RegionAllocator::Print(std::ostream& os) const {
+template <v8::PageAllocator::AllocationDirection DefaultDirection>
+void RegionAllocator<DefaultDirection>::Print(std::ostream& os) const {
   std::ios::fmtflags flags = os.flags(std::ios::hex | std::ios::showbase);
   os << "RegionAllocator: [" << begin() << ", " << end() << ")";
   os << "\nsize: " << size();
@@ -378,6 +427,11 @@ void RegionAllocator::Print(std::ostream& os) const {
   os << "\n";
   os.flags(flags);
 }
+
+template class V8_BASE_EXPORT
+    RegionAllocator<v8::PageAllocator::AllocationDirection::kLowAddress>;
+template class V8_BASE_EXPORT
+    RegionAllocator<v8::PageAllocator::AllocationDirection::kHighAddress>;
 
 }  // namespace base
 }  // namespace v8

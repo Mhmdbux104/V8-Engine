@@ -76,9 +76,8 @@ class V8_BASE_EXPORT BoundedPageAllocator : public v8::PageAllocator {
   BoundedPageAllocator& operator=(const BoundedPageAllocator&) = delete;
   ~BoundedPageAllocator() override = default;
 
-  // These functions are not inlined to avoid https://crbug.com/v8/8275.
-  Address begin() const;
-  size_t size() const;
+  Address begin() const { return region_allocator_.begin(); }
+  size_t size() const { return region_allocator_.size(); }
 
   // Returns true if given address is in the range controlled by the bounded
   // page allocator instance.
@@ -99,7 +98,8 @@ class V8_BASE_EXPORT BoundedPageAllocator : public v8::PageAllocator {
   }
 
   void* AllocatePages(void* hint, size_t size, size_t alignment,
-                      Permission access) override;
+                      Permission access,
+                      AllocationDirection allocation_direction) override;
 
   bool ReserveForSharedMemoryMapping(void* address, size_t size) override;
 
@@ -115,22 +115,30 @@ class V8_BASE_EXPORT BoundedPageAllocator : public v8::PageAllocator {
   bool RecommitPages(void* address, size_t size,
                      PageAllocator::Permission access) override;
 
-  bool DiscardSystemPages(void* address, size_t size) override;
+  bool DiscardSystemPages(void* address, size_t size) override {
+    return page_allocator_->DiscardSystemPages(address, size);
+  }
 
-  bool DecommitPages(void* address, size_t size) override;
+  bool DecommitPages(void* address, size_t size) override {
+    return page_allocator_->DecommitPages(address, size);
+  }
 
-  bool SealPages(void* address, size_t size) override;
+  bool SealPages(void* address, size_t size) override {
+    return page_allocator_->SealPages(address, size);
+  }
 
   AllocationStatus get_last_allocation_status() const {
     return allocation_status_;
   }
 
  private:
+  using RegionAllocatorType =
+      v8::base::RegionAllocator<AllocationDirection::kHighAddress>;
   v8::base::Mutex mutex_;
   const size_t allocate_page_size_;
   const size_t commit_page_size_;
   v8::PageAllocator* const page_allocator_;
-  v8::base::RegionAllocator region_allocator_;
+  RegionAllocatorType region_allocator_;
   const PageInitializationMode page_initialization_mode_;
   const PageFreeingMode page_freeing_mode_;
   AllocationStatus allocation_status_ = AllocationStatus::kSuccess;

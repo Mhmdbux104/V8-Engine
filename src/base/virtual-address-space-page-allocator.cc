@@ -12,8 +12,8 @@ VirtualAddressSpacePageAllocator::VirtualAddressSpacePageAllocator(
     : vas_(vas) {}
 
 void* VirtualAddressSpacePageAllocator::AllocatePages(
-    void* hint, size_t size, size_t alignment,
-    PageAllocator::Permission access) {
+    void* hint, size_t size, size_t alignment, PageAllocator::Permission access,
+    AllocationDirection allocation_direction) {
   return reinterpret_cast<void*>(
       vas_->AllocatePages(reinterpret_cast<Address>(hint), size, alignment,
                           static_cast<PagePermissions>(access)));

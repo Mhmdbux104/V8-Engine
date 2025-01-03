@@ -45,9 +45,10 @@ class TrackingPageAllocator : public ::v8::PageAllocator {
   }
 
   void* AllocatePages(void* address, size_t size, size_t alignment,
-                      PageAllocator::Permission access) override {
-    void* result =
-        page_allocator_->AllocatePages(address, size, alignment, access);
+                      PageAllocator::Permission access,
+                      AllocationDirection allocation_direction) override {
+    void* result = page_allocator_->AllocatePages(address, size, alignment,
+                                                  access, allocation_direction);
     if (result) {
       // Mark pages as used.
       Address current_page = reinterpret_cast<Address>(result);
@@ -272,7 +273,7 @@ class TrackingPageAllocator : public ::v8::PageAllocator {
   const size_t allocate_page_size_;
   const size_t commit_page_size_;
   // Region allocator tracks page allocation/deallocation requests.
-  base::RegionAllocator region_allocator_;
+  base::RegionAllocator<> region_allocator_;
   // This map keeps track of allocated pages' permissions.
   PagePermissionsMap page_permissions_;
 };

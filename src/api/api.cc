@@ -409,7 +409,7 @@ class ArrayBufferAllocator : public v8::ArrayBuffer::Allocator {
       }
       DCHECK(IsAligned(backing_memory_base, kChunkSize));
 
-      region_alloc_ = std::make_unique<base::RegionAllocator>(
+      region_alloc_ = std::make_unique<base::RegionAllocator<>>(
           backing_memory_base, backing_memory_size, kAllocationGranularity);
       end_of_accessible_region_ = region_alloc_->begin();
 
@@ -460,7 +460,7 @@ class ArrayBufferAllocator : public v8::ArrayBuffer::Allocator {
 
       length = RoundUp(length, kAllocationGranularity);
       i::Address region = region_alloc_->AllocateRegion(length);
-      if (region == base::RegionAllocator::kAllocationFailure) return nullptr;
+      if (region == base::RegionAllocator<>::kAllocationFailure) return nullptr;
 
       // Check if the memory is inside the accessible region. If not, grow it.
       i::Address end = region + length;
@@ -507,7 +507,7 @@ class ArrayBufferAllocator : public v8::ArrayBuffer::Allocator {
     // The backing memory's accessible region is grown in chunks of this size.
     static constexpr size_t kChunkSize = 1 * i::MB;
 
-    std::unique_ptr<base::RegionAllocator> region_alloc_;
+    std::unique_ptr<base::RegionAllocator<>> region_alloc_;
     size_t end_of_accessible_region_;
     base::Mutex mutex_;
   };

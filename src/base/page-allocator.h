@@ -31,7 +31,9 @@ class V8_BASE_EXPORT PageAllocator
   void* GetRandomMmapAddr() override;
 
   void* AllocatePages(void* hint, size_t size, size_t alignment,
-                      PageAllocator::Permission access) override;
+                      PageAllocator::Permission access,
+                      AllocationDirection allocation_direction =
+                          AllocationDirection::kHighAddress) override;
 
   bool CanAllocateSharedPages() override;
 

@@ -132,7 +132,7 @@ CagedHeap::CagedHeap(PageAllocator& platform_allocator,
   const size_t local_data_size_with_padding =
       caged_heap_start - reinterpret_cast<CagedAddress>(cage_start);
 
-  page_bounded_allocator_ = std::make_unique<v8::base::BoundedPageAllocator>(
+  page_bounded_allocator_ = std::make_unique<AllocatorType>(
       &platform_allocator, caged_heap_start,
       total_heap_size - local_data_size_with_padding, kPageSize,
       v8::base::PageInitializationMode::kAllocatedPagesMustBeZeroInitialized,

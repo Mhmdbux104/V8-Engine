@@ -10,13 +10,10 @@
 #include "src/base/bounded-page-allocator.h"
 #include "src/base/compiler-specific.h"
 #include "src/base/platform/memory.h"
+#include "src/common/globals.h"
 #include "src/init/v8.h"
 
 namespace v8 {
-
-namespace base {
-class BoundedPageAllocator;
-}  // namespace base
 
 namespace internal {
 
@@ -150,10 +147,11 @@ V8_EXPORT_PRIVATE void* GetRandomMmapAddr();
 // AllocatePageSize(). Returns the address of the allocated memory, with the
 // specified size and alignment, or nullptr on failure.
 V8_EXPORT_PRIVATE
-V8_WARN_UNUSED_RESULT void* AllocatePages(v8::PageAllocator* page_allocator,
-                                          void* address, size_t size,
-                                          size_t alignment,
-                                          PageAllocator::Permission access);
+V8_WARN_UNUSED_RESULT void* AllocatePages(
+    v8::PageAllocator* page_allocator, void* address, size_t size,
+    size_t alignment, PageAllocator::Permission access,
+    v8::PageAllocator::AllocationDirection allocation_direction =
+        v8::PageAllocator::AllocationDirection::kHighAddress);
 
 // Frees memory allocated by a call to AllocatePages. |address| and |size| must
 // be multiples of AllocatePageSize().
@@ -203,7 +201,9 @@ class VirtualMemory final {
   V8_EXPORT_PRIVATE VirtualMemory(
       v8::PageAllocator* page_allocator, size_t size, void* hint,
       size_t alignment = 1,
-      PageAllocator::Permission permissions = PageAllocator::kNoAccess);
+      PageAllocator::Permission permissions = PageAllocator::kNoAccess,
+      v8::PageAllocator::AllocationDirection allocation_direction =
+          v8::PageAllocator::AllocationDirection::kHighAddress);
 
   // Construct a virtual memory by assigning it some already mapped address
   // and size.

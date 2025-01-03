@@ -499,11 +499,15 @@ class PageAllocator {
     kNoAccessWillJitLater
   };
 
+  enum class AllocationDirection { kLowAddress, kHighAddress };
+
   /**
    * Allocates memory in range with the given alignment and permission.
    */
   virtual void* AllocatePages(void* address, size_t length, size_t alignment,
-                              Permission permissions) = 0;
+                              Permission permissions,
+                              AllocationDirection allocation_direction =
+                                  AllocationDirection::kHighAddress) = 0;
 
   /**
    * Frees memory in a range that was allocated by a call to AllocatePages.

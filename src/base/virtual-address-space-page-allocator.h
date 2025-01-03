@@ -40,7 +40,9 @@ class V8_BASE_EXPORT VirtualAddressSpacePageAllocator
   }
 
   void* AllocatePages(void* hint, size_t size, size_t alignment,
-                      Permission access) override;
+                      Permission access,
+                      AllocationDirection allocation_direction =
+                          AllocationDirection::kHighAddress) override;
 
   bool FreePages(void* address, size_t size) override;
 
