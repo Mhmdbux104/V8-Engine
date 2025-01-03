@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f120d29e_bf256e98",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 456,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2025-01-03T06:50:04Z",
+      "side": 1,
+      "message": "This is pretty costly, since you do a lot of string copying independent of whether tracing is turned on, and in case tracing is on, you still do quite a few string copies. How about something like this instead?\n\n```cpp\nvoid V8Console::TimeStamp(const v8::debug::ConsoleCallArguments\u0026 info,\n                          const v8::debug::ConsoleContext\u0026 consoleContext) {\n  TRACE_EVENT_BEGIN0(TRACE_DISABLED_BY_DEFAULT(\"v8.inspector\"),\n                     \"V8Console::TimeStamp\");\n  v8::Isolate* isolate \u003d m_inspector-\u003eisolate();\n  ConsoleHelper helper(info, consoleContext, m_inspector);\n  v8::Local\u003cv8::String\u003e label \u003d helper.firstArgToString();\n  m_inspector-\u003eclient()-\u003econsoleTimeStamp(isolate, label);\n  TRACE_EVENT_END2(\n      TRACE_DISABLED_BY_DEFAULT(\"v8.inspector\"), \"V8Console::TimeStamp\", \"name\",\n      TRACE_STR_COPY(toProtocolString(isolate, label).utf8().c_str()), \"args\",\n      ([\u0026]() -\u003e std::unique_ptr\u003cv8::tracing::TracedValue\u003e {\n        static const char* kNames[] \u003d {\"name\",      \"start\",      \"end\",\n                                       \"trackName\", \"trackGroup\", \"color\"};\n        auto args \u003d v8::tracing::TracedValue::Create();\n        for (int i \u003d 1; i \u003c info.Length(); ++i) {\n          auto name \u003d kNames[i];\n          auto value \u003d info[i];\n          if (value-\u003eIsNumber()) {\n            args-\u003eSetDouble(name, value.As\u003cv8::Number\u003e()-\u003eValue());\n          } else {\n            args-\u003eSetString(name, toProtocolString(isolate, value).utf8());\n          }\n        }\n        return args;\n      }));\n}\n```",
+      "revId": "23fc16e78d44730647325fbb3666e8d1e8c41067",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
