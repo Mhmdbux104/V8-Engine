@@ -44,10 +44,11 @@ void ReadOnlyHeap::SetUp(Isolate* isolate,
                          bool can_rehash) {
   DCHECK_NOT_NULL(isolate);
   IsolateGroup* group = isolate->isolate_group();
+  ReadOnlyArtifacts* artifacts;
   if (read_only_snapshot_data != nullptr) {
     bool read_only_heap_created = false;
     base::MutexGuard guard(group->read_only_heap_creation_mutex());
-    ReadOnlyArtifacts* artifacts = group->read_only_artifacts();
+    artifacts = group->read_only_artifacts();
     if (!artifacts) {
       artifacts = group->InitializeReadOnlyArtifacts();
       artifacts->InitializeChecksum(read_only_snapshot_data);
@@ -69,7 +70,7 @@ void ReadOnlyHeap::SetUp(Isolate* isolate,
     // This path should only be taken in mksnapshot, should only be run once
     // before tearing down the Isolate that holds this ReadOnlyArtifacts and
     // is not thread-safe.
-    ReadOnlyArtifacts* artifacts = group->read_only_artifacts();
+    artifacts = group->read_only_artifacts();
     CHECK(!artifacts);
     artifacts = group->InitializeReadOnlyArtifacts();
     CreateInitialHeapForBootstrapping(isolate, artifacts);
@@ -78,6 +79,21 @@ void ReadOnlyHeap::SetUp(Isolate* isolate,
     artifacts->read_only_heap()->read_only_space()->EnsurePage();
     artifacts->VerifyChecksum(read_only_snapshot_data, true);
   }
+
+  // Verify that read only space occupies the first pages in the cage.
+  const std::vector<ReadOnlyPageMetadata*>& read_only_pages =
+      artifacts->read_only_heap()->read_only_space()->pages();
+  std::unordered_set<const MemoryChunk*, base::hash<const MemoryChunk*>>
+      read_only_chunks;
+  Address max_chunk_address = read_only_pages.size() * PageMetadata::kPageSize;
+  std::for_each(
+      read_only_pages.begin(), read_only_pages.end(),
+      [max_chunk_address, &read_only_chunks](const ReadOnlyPageMetadata* page) {
+        const MemoryChunk* chunk = page->Chunk();
+        CHECK(!read_only_chunks.contains(chunk));
+        CHECK_LT((uint32_t) reinterpret_cast<size_t>(chunk), max_chunk_address);
+        read_only_chunks.insert(chunk);
+      });
 }
 
 // static

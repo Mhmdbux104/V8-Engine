@@ -393,9 +393,9 @@ uint8_t* CodeRange::RemapEmbeddedBuiltins(Isolate* isolate,
   // Allocate the re-embedded code blob in such a way that it will be reachable
   // by PC-relative addressing from biggest possible region.
   const size_t max_pc_relative_code_range = kMaxPCRelativeCodeRangeInMB * MB;
-  size_t hint_offset =
-      std::min(max_pc_relative_code_range, code_region.size()) -
-      allocate_code_size;
+  size_t hint_offset = code_region.size() > max_pc_relative_code_range
+                           ? code_region.size() - max_pc_relative_code_range
+                           : 0;
   void* hint = reinterpret_cast<void*>(code_region.begin() + hint_offset);
 
   embedded_blob_code_copy =
@@ -413,17 +413,15 @@ uint8_t* CodeRange::RemapEmbeddedBuiltins(Isolate* isolate,
     // The re-embedded code blob might not be reachable from the end part of
     // the code range, so ensure that code pages will never be allocated in
     // the "unreachable" area.
-    Address unreachable_start =
-        reinterpret_cast<Address>(embedded_blob_code_copy) +
-        max_pc_relative_code_range;
+    Address embedded_blob_end =
+        reinterpret_cast<Address>(embedded_blob_code_copy) + allocate_code_size;
+    if (embedded_blob_end > max_pc_relative_code_range) {
+      Address unreachable_end = embedded_blob_end - max_pc_relative_code_range;
 
-    if (code_region.contains(unreachable_start)) {
-      size_t unreachable_size = code_region.end() - unreachable_start;
-
+      DCHECK(code_region.contains(unreachable_end));
       void* result = page_allocator()->AllocatePages(
-          reinterpret_cast<void*>(unreachable_start), unreachable_size,
-          kAllocatePageSize, PageAllocator::kNoAccess);
-      CHECK_EQ(reinterpret_cast<Address>(result), unreachable_start);
+          0, unreachable_end, kAllocatePageSize, PageAllocator::kNoAccess);
+      CHECK_EQ(reinterpret_cast<Address>(result), 0);
     }
   }
 
