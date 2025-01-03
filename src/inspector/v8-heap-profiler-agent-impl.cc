@@ -95,6 +95,11 @@ class HeapSnapshotOutputStream final : public v8::OutputStream {
     m_frontend->flush();
     return kContinue;
   }
+  WriteResult WriteArrayChunk(std::unique_ptr<std::vector<int>> data) override {
+    m_frontend->addHeapSnapshotChunk(std::nullopt, std::move(data));
+    m_frontend->flush();
+    return kContinue;
+  }
 
  private:
   protocol::HeapProfiler::Frontend* m_frontend;
@@ -184,14 +189,17 @@ struct V8HeapProfilerAgentImpl::HeapSnapshotProtocolOptions {
   HeapSnapshotProtocolOptions(std::optional<bool> reportProgress,
                               std::optional<bool> treatGlobalObjectsAsRoots,
                               std::optional<bool> captureNumericValue,
+                              std::optional<bool> useArrayChunks,
                               std::optional<bool> exposeInternals)
       : m_reportProgress(reportProgress.value_or(false)),
         m_treatGlobalObjectsAsRoots(treatGlobalObjectsAsRoots.value_or(true)),
         m_captureNumericValue(captureNumericValue.value_or(false)),
+        m_useArrayChunks(useArrayChunks.value_or(false)),
         m_exposeInternals(exposeInternals.value_or(false)) {}
   bool m_reportProgress;
   bool m_treatGlobalObjectsAsRoots;
   bool m_captureNumericValue;
+  bool m_useArrayChunks;
   bool m_exposeInternals;
 };
 
@@ -321,7 +329,8 @@ Response V8HeapProfilerAgentImpl::stopTrackingHeapObjects(
   takeHeapSnapshotNow(
       HeapSnapshotProtocolOptions(
           std::move(reportProgress), std::move(treatGlobalObjectsAsRoots),
-          std::move(captureNumericValue), std::move(exposeInternals)),
+          std::move(captureNumericValue), /*useArrayChunks=*/false,
+          std::move(exposeInternals)),
       cppgc::EmbedderStackState::kMayContainHeapPointers);
   stopTrackingHeapObjectsInternal();
   return Response::Success();
@@ -347,12 +356,13 @@ Response V8HeapProfilerAgentImpl::disable() {
 void V8HeapProfilerAgentImpl::takeHeapSnapshot(
     std::optional<bool> reportProgress,
     std::optional<bool> treatGlobalObjectsAsRoots,
-    std::optional<bool> captureNumericValue,
+    std::optional<bool> captureNumericValue, std::optional<bool> useArrayChunks,
     std::optional<bool> exposeInternals,
     std::unique_ptr<TakeHeapSnapshotCallback> callback) {
   HeapSnapshotProtocolOptions protocolOptions(
       std::move(reportProgress), std::move(treatGlobalObjectsAsRoots),
-      std::move(captureNumericValue), std::move(exposeInternals));
+      std::move(captureNumericValue), std::move(useArrayChunks),
+      std::move(exposeInternals));
   std::shared_ptr<v8::TaskRunner> task_runner =
       v8::debug::GetCurrentPlatform()->GetForegroundTaskRunner(m_isolate);
 
