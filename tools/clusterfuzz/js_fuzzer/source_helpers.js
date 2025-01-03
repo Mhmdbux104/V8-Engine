@@ -126,14 +126,6 @@ function _findPath(path, caseSensitive=true) {
 }
 
 function _findDependentCodePath(filePath, baseDirectory, caseSensitive=true) {
-  const fullPath = fsPath.join(baseDirectory, filePath);
-
-  const realPath = _findPath(fullPath, caseSensitive)
-  if (realPath) {
-    // Check base directory of current file.
-    return realPath;
-  }
-
   while (fsPath.dirname(baseDirectory) != baseDirectory) {
     // Walk up the directory tree.
     const testPath = fsPath.join(baseDirectory, filePath);
@@ -323,14 +315,7 @@ class CachedSource extends Source {
   }
 }
 
-/**
- * Read file path into an AST.
- *
- * Post-processes the AST by replacing V8 natives and removing disallowed
- * natives, as well as removing load expressions and adding the paths-to-load
- * as meta data.
- */
-function loadSource(baseDir, relPath, parseStrict=false) {
+function loadRawSource(baseDir, relPath, parseStrict=false) {
   const absPath = fsPath.resolve(fsPath.join(baseDir, relPath));
   const data = fs.readFileSync(absPath, 'utf-8');
 
@@ -345,6 +330,18 @@ function loadSource(baseDir, relPath, parseStrict=false) {
   cleanAsserts(ast);
   annotateWithOriginalPath(ast, relPath);
 
+  return { data: data, absPath: absPath, ast:ast };
+}
+
+/**
+ * Read file path into an AST.
+ *
+ * Post-processes the AST by replacing V8 natives and removing disallowed
+ * natives, as well as removing load expressions and adding the paths-to-load
+ * as meta data.
+ */
+function loadSource(baseDir, relPath, parseStrict=false) {
+  const {data, absPath, ast} = loadRawSource(baseDir, relPath, parseStrict);
   const flags = loadFlags(data);
   const dependentPaths = resolveLoads(absPath, ast);
 
