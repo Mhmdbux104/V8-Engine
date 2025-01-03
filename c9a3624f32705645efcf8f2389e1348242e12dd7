@@ -46,6 +46,30 @@
       },
       "revId": "c9a3624f32705645efcf8f2389e1348242e12dd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "279c882b_5c9a6142",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-03T13:26:51Z",
+      "side": 1,
+      "message": "Fine with me",
+      "parentUuid": "5997f331_6238d51e",
+      "range": {
+        "startLine": 279,
+        "startChar": 6,
+        "endLine": 279,
+        "endChar": 16
+      },
+      "revId": "c9a3624f32705645efcf8f2389e1348242e12dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
