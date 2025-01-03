@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d45e852_51c53098",
+        "filename": "tools/clusterfuzz/js_fuzzer/source_helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-03T14:03:49Z",
+      "side": 0,
+      "message": "The code when entering the first loop iteration is idential to this code.\n\nWe always have some sort of deeper absolute path and hence enter this loop (e.g. not \"/\" or \".\" or something). I\u0027ve added an assert where we initially receive this input directory to ensure this.",
+      "range": {
+        "startLine": 129,
+        "startChar": 0,
+        "endLine": 135,
+        "endChar": 3
+      },
+      "revId": "88e138bd6c11b5b418144caa1d931627f9d167d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
