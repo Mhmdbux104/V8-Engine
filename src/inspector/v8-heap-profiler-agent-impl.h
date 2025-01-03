@@ -49,6 +49,7 @@ class V8HeapProfilerAgentImpl : public protocol::HeapProfiler::Backend {
       std::optional<bool> treatGlobalObjectsAsRoots,
       std::optional<bool> captureNumericValue,
       std::optional<bool> exposeInternals,
+      std::optional<bool> useArrayChunks,
       std::unique_ptr<TakeHeapSnapshotCallback> callback) override;
 
   Response getObjectByHeapObjectId(
