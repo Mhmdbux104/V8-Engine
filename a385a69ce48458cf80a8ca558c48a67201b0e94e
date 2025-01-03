@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "a385a69ce48458cf80a8ca558c48a67201b0e94e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c457be3_11915437",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-03T14:04:56Z",
+      "side": 1,
+      "message": "Also: We hace a couple of tests that run this code when loading dependencies. No additional tests are needed.",
+      "revId": "a385a69ce48458cf80a8ca558c48a67201b0e94e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
