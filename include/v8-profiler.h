@@ -194,6 +194,14 @@ class V8_EXPORT OutputStream {
    */
   virtual WriteResult WriteAsciiChunk(char* data, int size) = 0;
   /**
+   * Writes the next chunk of array data into the stream. Writing
+   * can be stopped by returning kAbort as function result. EndOfStream
+   * will not be called in case writing was aborted.
+   */
+  virtual WriteResult WriteArrayChunk(std::unique_ptr<std::vector<int>> data) {
+    return kAbort;
+  }
+  /**
    * Writes the next chunk of heap stats data into the stream. Writing
    * can be stopped by returning kAbort as function result. EndOfStream
    * will not be called in case writing was aborted.
@@ -630,8 +638,10 @@ class V8_EXPORT HeapGraphNode {
  */
 class V8_EXPORT HeapSnapshot {
  public:
+  // See format descriptions near 'Serialize' method.
   enum SerializationFormat {
-    kJSON = 0  // See format description near 'Serialize' method.
+    kJSON = 0,
+    kJSONAndArrayChunks = 1,
   };
 
   /** Returns the root node of the heap graph. */
@@ -681,6 +691,10 @@ class V8_EXPORT HeapSnapshot {
    *
    * Nodes reference strings, other nodes, and edges by their indexes
    * in corresponding arrays.
+   *
+   * The JSONAndArrayChunks format follows the same structure as above, but the
+   * large arrays (nodes and edges) are sent as array chunks instead. The
+   * corresponding entries in the JSON object itself are empty.
    */
   void Serialize(OutputStream* stream,
                  SerializationFormat format = kJSON) const;

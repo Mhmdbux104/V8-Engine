@@ -11784,11 +11784,13 @@ SnapshotObjectId HeapSnapshot::GetMaxSnapshotJSObjectId() const {
 
 void HeapSnapshot::Serialize(OutputStream* stream,
                              HeapSnapshot::SerializationFormat format) const {
-  Utils::ApiCheck(format == kJSON, "v8::HeapSnapshot::Serialize",
+  Utils::ApiCheck(format == kJSON || format == kJSONAndArrayChunks,
+                  "v8::HeapSnapshot::Serialize",
                   "Unknown serialization format");
   Utils::ApiCheck(stream->GetChunkSize() > 0, "v8::HeapSnapshot::Serialize",
                   "Invalid stream chunk size");
-  i::HeapSnapshotJSONSerializer serializer(ToInternal(this));
+  i::HeapSnapshotJSONSerializer serializer(
+      ToInternal(this), /*use_array_chunks=*/format == kJSONAndArrayChunks);
   serializer.Serialize(stream);
 }
 

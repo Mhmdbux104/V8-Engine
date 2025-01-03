@@ -6,7 +6,9 @@
 #define V8_PROFILER_OUTPUT_STREAM_WRITER_H_
 
 #include <algorithm>
+#include <memory>
 #include <string>
+#include <vector>
 
 #include "include/v8-profiler.h"
 #include "src/base/logging.h"
@@ -73,6 +75,9 @@ class OutputStreamWriter {
     }
   }
   void AddNumber(unsigned n) { AddNumberImpl<unsigned>(n, "%u"); }
+  void AddIntegerToArrayChunk(int n, int remaining_count) {
+    AddIntegerToArrayChunkImpl(n, remaining_count);
+  }
   void Finalize() {
     if (aborted_) return;
     DCHECK(chunk_pos_ < chunk_size_);
@@ -102,6 +107,24 @@ class OutputStreamWriter {
       AddString(buffer.begin());
     }
   }
+  void AddIntegerToArrayChunkImpl(int n, int remaining_count) {
+    // Size of the longest integer plus a trailing comma.
+    const int kMaxIntegerSize = MaxDecimalDigitsIn<sizeof(int)>::kUnsigned + 1;
+    const size_t kArrayChunkCapacity = chunk_size_ / kMaxIntegerSize;
+    if (!array_chunk_) {
+      array_chunk_ = std::make_unique<std::vector<int>>();
+      // Reserve space for the chunk capacity plus 1 for the remaining count.
+      array_chunk_->reserve(kArrayChunkCapacity + 1);
+    }
+    array_chunk_->push_back(n);
+    if (array_chunk_->size() == kArrayChunkCapacity || remaining_count == 0) {
+      array_chunk_->push_back(remaining_count);
+      if (stream_->WriteArrayChunk(std::move(array_chunk_)) ==
+          v8::OutputStream::kAbort) {
+        aborted_ = true;
+      }
+    }
+  }
   void MaybeWriteChunk() {
     DCHECK(chunk_pos_ <= chunk_size_);
     if (chunk_pos_ == chunk_size_) {
@@ -120,6 +143,7 @@ class OutputStreamWriter {
   int chunk_size_;
   base::ScopedVector<char> chunk_;
   int chunk_pos_;
+  std::unique_ptr<std::vector<int>> array_chunk_;
   bool aborted_;
 };
 

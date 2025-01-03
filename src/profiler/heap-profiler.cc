@@ -182,7 +182,8 @@ void HeapProfiler::WriteSnapshotToDiskAfterGC(HeapSnapshotMode snapshot_mode) {
                                     options.stack_state);
     if (!generator.GenerateSnapshotAfterGC()) return;
     FileOutputStream stream(filename.c_str());
-    HeapSnapshotJSONSerializer serializer(result.get());
+    HeapSnapshotJSONSerializer serializer(result.get(),
+                                          /*use_array_chunks=*/false);
     serializer.Serialize(&stream);
     PrintF("Wrote heap snapshot to %s.\n", filename.c_str());
   });
@@ -192,7 +193,8 @@ void HeapProfiler::TakeSnapshotToFile(
     const v8::HeapProfiler::HeapSnapshotOptions options, std::string filename) {
   HeapSnapshot* snapshot = TakeSnapshot(options);
   FileOutputStream stream(filename.c_str());
-  HeapSnapshotJSONSerializer serializer(snapshot);
+  HeapSnapshotJSONSerializer serializer(snapshot,
+                                        /*use_array_chunks=*/false);
   serializer.Serialize(&stream);
 }
 
