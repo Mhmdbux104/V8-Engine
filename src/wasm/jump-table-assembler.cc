@@ -272,7 +272,11 @@ void JumpTableAssembler::EmitLazyCompileJumpSlot(uint32_t func_index,
   uint16_t func_index_low = func_index & 0xffff;
   uint16_t func_index_high = func_index >> 16;
 
+  // TODO(sroettger): This bti instruction is a temporary fix for crashes that
+  // we observed in the wild. We can probably avoid this again if we change the
+  // callee to jump to the far jump table instead.
   const uint32_t inst[kLazyCompileTableSlotSize / 4] = {
+      0xd50324df,  // bti.jc
       0x52800008,  // mov  w8, func_index_low
       0x72a00008,  // movk w8, func_index_high, LSL#0x10
       0x14000000,  // b lazy_compile_target
