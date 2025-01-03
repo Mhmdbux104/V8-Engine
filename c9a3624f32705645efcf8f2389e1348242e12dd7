@@ -22,6 +22,30 @@
       },
       "revId": "c9a3624f32705645efcf8f2389e1348242e12dd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5997f331_6238d51e",
+        "filename": "src/wasm/jump-table-assembler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 279,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-01-03T13:16:15Z",
+      "side": 1,
+      "message": "The BTI instructions are allocated in the NOP space, so this will also work without V8_ENABLE_CONTROL_FLOW_INTEGRITY.\n\nGiven that this is just a temporary fix, I\u0027d prefer to just leave it like this for sake of simplicity, but also happy to put it behind an ifdef if you prefer. wdyt?",
+      "parentUuid": "84a9eca2_18871302",
+      "range": {
+        "startLine": 279,
+        "startChar": 6,
+        "endLine": 279,
+        "endChar": 16
+      },
+      "revId": "c9a3624f32705645efcf8f2389e1348242e12dd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
