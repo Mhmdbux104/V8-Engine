@@ -3409,12 +3409,27 @@ void HeapSnapshotJSONSerializer::SerializeEdge(HeapGraphEdge* edge,
 
 void HeapSnapshotJSONSerializer::SerializeEdges() {
   std::vector<HeapGraphEdge*>& edges = snapshot_->children();
+  const size_t kTotalCount = edges.size() * 3;
+  int remaining_count = static_cast<int>(kTotalCount);
   for (size_t i = 0; i < edges.size(); ++i) {
     DCHECK(i == 0 ||
            edges[i - 1]->from()->index() <= edges[i]->from()->index());
-    SerializeEdge(edges[i], i == 0);
+    if (use_array_chunks_) {
+      const HeapGraphEdge* edge = edges[i];
+      int edge_name_or_index = edge->type() == HeapGraphEdge::kElement ||
+                                       edge->type() == HeapGraphEdge::kHidden
+                                   ? edge->index()
+                                   : GetStringId(edge->name());
+      writer_->AddIntegerToArrayChunk(edge->type(), --remaining_count);
+      writer_->AddIntegerToArrayChunk(edge_name_or_index, --remaining_count);
+      writer_->AddIntegerToArrayChunk(to_node_index(edge->to()),
+                                      --remaining_count);
+    } else {
+      SerializeEdge(edges[i], i == 0);
+    }
     if (writer_->aborted()) return;
   }
+  CHECK(!use_array_chunks_ || remaining_count == 0);
 }
 
 void HeapSnapshotJSONSerializer::SerializeNode(const HeapEntry* entry) {
@@ -3453,10 +3468,31 @@ void HeapSnapshotJSONSerializer::SerializeNode(const HeapEntry* entry) {
 
 void HeapSnapshotJSONSerializer::SerializeNodes() {
   const std::deque<HeapEntry>& entries = snapshot_->entries();
+  const size_t kTotalCount = entries.size() * (trace_function_count_ ? 7 : 6);
+  int remaining_count = static_cast<int>(kTotalCount);
   for (const HeapEntry& entry : entries) {
-    SerializeNode(&entry);
+    if (use_array_chunks_) {
+      writer_->AddIntegerToArrayChunk(entry.type(), --remaining_count);
+      writer_->AddIntegerToArrayChunk(GetStringId(entry.name()),
+                                      --remaining_count);
+      writer_->AddIntegerToArrayChunk(entry.id(), --remaining_count);
+      writer_->AddIntegerToArrayChunk(static_cast<int>(entry.self_size()),
+                                      --remaining_count);
+      writer_->AddIntegerToArrayChunk(entry.children_count(),
+                                      --remaining_count);
+      if (trace_function_count_) {
+        writer_->AddIntegerToArrayChunk(entry.trace_node_id(),
+                                        --remaining_count);
+      } else {
+        CHECK_EQ(0, entry.trace_node_id());
+      }
+      writer_->AddIntegerToArrayChunk(entry.detachedness(), --remaining_count);
+    } else {
+      SerializeNode(&entry);
+    }
     if (writer_->aborted()) return;
   }
+  CHECK(!use_array_chunks_ || remaining_count == 0);
 }
 
 void HeapSnapshotJSONSerializer::SerializeSnapshot() {

@@ -347,7 +347,7 @@ Response V8HeapProfilerAgentImpl::disable() {
 void V8HeapProfilerAgentImpl::takeHeapSnapshot(
     std::optional<bool> reportProgress,
     std::optional<bool> treatGlobalObjectsAsRoots,
-    std::optional<bool> captureNumericValue,
+    std::optional<bool> captureNumericValue, std::optional<bool> useArrayChunks,
     std::optional<bool> exposeInternals,
     std::unique_ptr<TakeHeapSnapshotCallback> callback) {
   HeapSnapshotProtocolOptions protocolOptions(
@@ -407,7 +407,10 @@ Response V8HeapProfilerAgentImpl::takeHeapSnapshotNow(
   const v8::HeapSnapshot* snapshot = profiler->TakeHeapSnapshot(options);
   if (!snapshot) return Response::ServerError("Failed to take heap snapshot");
   HeapSnapshotOutputStream stream(&m_frontend);
-  snapshot->Serialize(&stream);
+  snapshot->Serialize(
+      &stream, protocolOptions.m_useArrayChunks
+                   ? v8::HeapSnapshot::SerializationFormat::kJSONAndArrayChunks
+                   : v8::HeapSnapshot::SerializationFormat::kJSON);
   const_cast<v8::HeapSnapshot*>(snapshot)->Delete();
   return Response::Success();
 }

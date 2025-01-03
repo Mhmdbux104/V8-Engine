@@ -732,12 +732,14 @@ class OutputStreamWriter;
 
 class HeapSnapshotJSONSerializer {
  public:
-  explicit HeapSnapshotJSONSerializer(HeapSnapshot* snapshot)
+  explicit HeapSnapshotJSONSerializer(HeapSnapshot* snapshot,
+                                      bool use_array_chunks)
       : snapshot_(snapshot),
         strings_(StringsMatch),
         next_node_id_(1),
         next_string_id_(1),
-        writer_(nullptr) {}
+        writer_(nullptr),
+        use_array_chunks_(use_array_chunks) {}
   HeapSnapshotJSONSerializer(const HeapSnapshotJSONSerializer&) = delete;
   HeapSnapshotJSONSerializer& operator=(const HeapSnapshotJSONSerializer&) =
       delete;
@@ -778,6 +780,7 @@ class HeapSnapshotJSONSerializer {
   int next_node_id_;
   int next_string_id_;
   OutputStreamWriter* writer_;
+  bool use_array_chunks_ = false;
   uint32_t trace_function_count_ = 0;
 
   friend class HeapSnapshotJSONSerializerEnumerator;
