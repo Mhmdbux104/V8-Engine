@@ -347,7 +347,7 @@ Response V8HeapProfilerAgentImpl::disable() {
 void V8HeapProfilerAgentImpl::takeHeapSnapshot(
     std::optional<bool> reportProgress,
     std::optional<bool> treatGlobalObjectsAsRoots,
-    std::optional<bool> captureNumericValue,
+    std::optional<bool> captureNumericValue, std::optional<bool> useArrayChunks,
     std::optional<bool> exposeInternals,
     std::unique_ptr<TakeHeapSnapshotCallback> callback) {
   HeapSnapshotProtocolOptions protocolOptions(
