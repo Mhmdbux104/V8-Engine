@@ -207,6 +207,11 @@ static void checkStackFrame(const char* expected_script_name,
     CHECK_NOT_NULL(expected_script_source_mapping_url);
     CHECK_NOT_NULL(
         strstr(*script_source_mapping_url, expected_script_source_mapping_url));
+    v8::SourceUrlLocation location = frame->GetSourceURLAndPosition();
+    v8::String::Utf8Value script_url(CcTest::isolate(),
+                                     location.GetSourceUrl());
+    CHECK_NOT_NULL(strstr(*script_url, expected_script_source_mapping_url));
+    CHECK_EQ(location.GetSourceOffset(), expected_source_position);
   }
   if (!frame->GetFunctionName().IsEmpty()) {
     CHECK_NOT_NULL(strstr(*func_name, expected_func_name));

@@ -71,6 +71,12 @@ class V8_EXPORT StackFrame {
   Local<String> GetScriptNameOrSourceURL() const;
 
   /**
+   * Returns the source URL and zero based source position (character offset)
+   * for this StackFrame.
+   */
+  SourceUrlLocation GetSourceURLAndPosition() const;
+
+  /**
    * Returns the source of the script for the function for this StackFrame.
    */
   Local<String> GetScriptSource() const;

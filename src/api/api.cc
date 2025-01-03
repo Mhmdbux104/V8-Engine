@@ -3338,6 +3338,17 @@ Local<String> StackFrame::GetScriptNameOrSourceURL() const {
   return Utils::ToLocal(i::Cast<i::String>(name_or_source_url));
 }
 
+SourceUrlLocation StackFrame::GetSourceURLAndPosition() const {
+  auto self = Utils::OpenDirectHandle(this);
+  i::Isolate* i_isolate = self->GetIsolate();
+  i::DirectHandle<i::Object> source_mapping_url(
+      self->script()->source_mapping_url(), i_isolate);
+  if (!IsString(*source_mapping_url)) return {{}, -1};
+
+  return {Utils::ToLocal(i::Cast<i::String>(source_mapping_url)),
+          i::StackFrameInfo::GetSourcePosition(self)};
+}
+
 Local<String> StackFrame::GetScriptSource() const {
   auto self = Utils::OpenDirectHandle(this);
   i::Isolate* i_isolate = self->GetIsolate();
