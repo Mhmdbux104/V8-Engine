@@ -4784,6 +4784,10 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
       // Those are already handled in VisitControl.
       DCHECK(op.IsBlockTerminator());
       break;
+    case Opcode::kTruncateFloat64ToFloat16RawBits:
+      return VisitTruncateFloat64ToFloat16RawBits(node);
+    case Opcode::kChangeFloat16RawBitsToFloat64:
+      return VisitChangeFloat16RawBitsToFloat64(node);
     case Opcode::kParameter: {
       // Parameters should always be scheduled to the first block.
       DCHECK_EQ(this->rpo_number(this->block(schedule(), node)).ToInt(), 0);
@@ -4848,6 +4852,10 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitNode(
           DCHECK_EQ(Rep::Float64(), change.from);
           DCHECK_EQ(Rep::Word32(), change.to);
           return VisitTruncateFloat64ToFloat16RawBits(node);
+        case ChangeOp::Kind::kJSFloat16ChangeWithBitcast:
+          DCHECK_EQ(Rep::Word32(), change.from);
+          DCHECK_EQ(Rep::Float64(), change.to);
+          return VisitChangeFloat16RawBitsToFloat64(node);
         case ChangeOp::Kind::kSignedToFloat:
           if (change.from == Rep::Word32()) {
             if (change.to == Rep::Float32()) {
