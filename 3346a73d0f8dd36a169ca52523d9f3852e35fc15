@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aed7219_93748eac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3429636
+      },
+      "writtenOn": "2025-01-05T06:12:27Z",
+      "side": 1,
+      "message": "Hi, could you review this CL?\n\nI experimentally evaluated the performance of the new API (StackFrame::GetScriptSourceLocation) introduced in this CL, and it demonstrated a 6.36% performance improvement.",
+      "revId": "3346a73d0f8dd36a169ca52523d9f3852e35fc15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
