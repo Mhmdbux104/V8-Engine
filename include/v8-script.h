@@ -122,6 +122,25 @@ class V8_EXPORT Location {
   int column_number_;
 };
 
+/**
+ * Represents the script's name or URL and the source offset for an associated
+ * function.
+ */
+class V8_EXPORT ScriptSourceLocation {
+ public:
+  Local<String> GetNameOrSourceURL() { return name_or_source_url_; }
+  int GetSourceOffset() { return source_offset_; }
+
+  ScriptSourceLocation() : source_offset_(-1) {}
+  ScriptSourceLocation(Local<String> name_or_source_url, int source_offset)
+      : name_or_source_url_(name_or_source_url),
+        source_offset_(source_offset) {}
+
+ private:
+  Local<String> name_or_source_url_;
+  int source_offset_;
+};
+
 class V8_EXPORT ModuleRequest : public Data {
  public:
   /**
