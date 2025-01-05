@@ -42,6 +42,7 @@
 #include "src/regexp/regexp-stack.h"
 #include "src/strings/string-search.h"
 #include "src/strings/unicode-inl.h"
+#include "third_party/fp16/src/include/fp16.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/wasm/wasm-external-refs.h"
@@ -451,6 +452,20 @@ struct IsValidExternalReferenceType<Result (Class::*)(Args...)> {
     static_assert(IsValidExternalReferenceType<decltype(&Target)>::value); \
     return ExternalReference(Redirect(FUNCTION_ADDR(Target), Type));       \
   }
+
+uint32_t fp16_raw_bits_ieee_from_fp32_raw_bits(uint32_t input) {
+  return fp16_ieee_from_fp32_value(*reinterpret_cast<float*>(&input));
+}
+
+uint32_t fp16_raw_bits_ieee_to_fp32_raw_bits(uint32_t input) {
+  float value = fp16_ieee_to_fp32_value(input);
+  return *reinterpret_cast<uint32_t*>(&value);
+}
+
+FUNCTION_REFERENCE(ieee754_fp32_raw_bits_to_fp16_raw_bits,
+                   fp16_raw_bits_ieee_from_fp32_raw_bits)
+FUNCTION_REFERENCE(ieee754_fp16_raw_bits_to_fp32_raw_bits,
+                   fp16_raw_bits_ieee_to_fp32_raw_bits)
 
 FUNCTION_REFERENCE(write_barrier_marking_from_code_function,
                    WriteBarrier::MarkingFromCode)
