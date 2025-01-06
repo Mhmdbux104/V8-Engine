@@ -1007,7 +1007,6 @@ void CppHeap::ReportBufferedAllocationSizeIfPossible() {
         Heap* heap = isolate_->heap();
         heap->StartIncrementalMarkingIfAllocationLimitIsReached(
             heap->main_thread_local_heap(),
-            heap->GCFlagsForIncrementalMarking(),
             kGCCallbackScheduleIdleGarbageCollection);
         if (heap->incremental_marking()->IsMajorMarking()) {
           if (heap->AllocationLimitOvershotByLargeMargin()) {
