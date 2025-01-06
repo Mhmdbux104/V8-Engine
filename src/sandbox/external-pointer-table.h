@@ -10,7 +10,6 @@
 #include "src/base/memory.h"
 #include "src/base/platform/mutex.h"
 #include "src/common/globals.h"
-#include "src/sandbox/check.h"
 #include "src/sandbox/compactible-external-entity-table.h"
 #include "src/sandbox/tagged-payload.h"
 #include "src/utils/allocation.h"
@@ -107,102 +106,16 @@ struct ExternalPointerTableEntry {
  private:
   friend class ExternalPointerTable;
 
-  struct Payload {
-    Payload(Address pointer, ExternalPointerTag tag)
-        : encoded_word_(Tag(pointer, tag)) {}
-
-    static Address Tag(Address pointer, ExternalPointerTag tag) {
-      return (pointer << kExternalPointerPayloadShift) |
-             (static_cast<uint16_t>(tag) << kExternalPointerTagShift);
-    }
-
-    static bool CheckTag(Address content, ExternalPointerTagRange tag_range) {
-      // TODO(saelo): use well-known null entries per type tag instead of a
-      // generic null entry. Then this check can be removed.
-      if (ExternalPointerCanBeEmpty(tag_range) && !content) {
-        return true;
-      }
-
-      // Note: the cast to uint32_t is important here. Otherwise, the uint16_t's
-      // would be promoted to int in the range check below, which would result
-      // in undefined behavior (signed integer undeflow) if the actual value is
-      // less than the lower bound. Then, the compiler would take advantage of
-      // the undefined behavior and turn the range check into a simple
-      // `actual_tag <= last_tag` comparison, which is incorrect.
-      uint32_t actual_tag = static_cast<uint16_t>(content);
-      // The actual_tag is shifted to the left by one and contains the marking
-      // bit in the LSB. To ignore that during the type check, simply add one to
-      // the (shifted) range.
-      constexpr int kTagShift = kExternalPointerTagShift;
-      uint32_t first_tag = static_cast<uint32_t>(tag_range.first) << kTagShift;
-      uint32_t last_tag =
-          (static_cast<uint32_t>(tag_range.last) << kTagShift) + 1;
-      return actual_tag >= first_tag && actual_tag <= last_tag;
-    }
-
-    Address Untag(ExternalPointerTagRange tag_range) const {
-      Address content = encoded_word_;
-      SBXCHECK(CheckTag(content, tag_range));
-      return content >> kExternalPointerPayloadShift;
-    }
-
-    Address Untag(ExternalPointerTag tag) const {
-      return Untag(ExternalPointerTagRange(tag, tag));
-    }
-
-    bool IsTaggedWithTagIn(ExternalPointerTagRange tag_range) const {
-      return CheckTag(encoded_word_, tag_range);
-    }
-
-    bool IsTaggedWith(ExternalPointerTag tag) const {
-      return IsTaggedWithTagIn(ExternalPointerTagRange(tag));
-    }
-
-    void SetMarkBit() { encoded_word_ |= kExternalPointerMarkBit; }
-
-    void ClearMarkBit() { encoded_word_ &= ~kExternalPointerMarkBit; }
-
-    bool HasMarkBitSet() const {
-      return encoded_word_ & kExternalPointerMarkBit;
-    }
-
-    uint32_t ExtractFreelistLink() const {
-      return static_cast<uint32_t>(encoded_word_ >>
-                                   kExternalPointerPayloadShift);
-    }
-
-    ExternalPointerTag ExtractTag() const {
-      return static_cast<ExternalPointerTag>(
-          static_cast<uint16_t>(encoded_word_) >> kExternalPointerTagShift);
-    }
-
-    bool ContainsFreelistLink() const {
-      return IsTaggedWith(kExternalPointerFreeEntryTag);
-    }
-
-    bool ContainsEvacuationEntry() const {
-      return IsTaggedWith(kExternalPointerEvacuationEntryTag);
-    }
-
-    Address ExtractEvacuationEntryHandleLocation() const {
-      return Untag(kExternalPointerEvacuationEntryTag);
-    }
-
-    bool ContainsPointer() const {
-      return !ContainsFreelistLink() && !ContainsEvacuationEntry();
-    }
-
-    bool operator==(Payload other) const {
-      return encoded_word_ == other.encoded_word_;
-    }
-
-    bool operator!=(Payload other) const {
-      return encoded_word_ != other.encoded_word_;
-    }
-
-   private:
-    Address encoded_word_;
+  struct ExternalPointerTablePayloadTaggingScheme {
+    using TagType = ExternalPointerTag;
+    static constexpr uint64_t kMarkBit = kExternalPointerMarkBit;
+    static constexpr uint64_t kTagShift = kExternalPointerTagShift;
+    static constexpr uint64_t kPayloadShift = kExternalPointerPayloadShift;
+    static constexpr TagType kFreeEntryTag = kExternalPointerFreeEntryTag;
+    static constexpr TagType kEvacuationEntryTag =
+        kExternalPointerEvacuationEntryTag;
   };
+  using Payload = TaggedPayload<ExternalPointerTablePayloadTaggingScheme>;
 
   inline Payload GetRawPayload() {
     return payload_.load(std::memory_order_relaxed);
