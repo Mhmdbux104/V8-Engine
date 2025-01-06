@@ -1271,7 +1271,11 @@ class Internals {
     if (V8_LIKELY(tag_range.Contains(actual_tag))) {
       entry >>= kExternalPointerPayloadShift;
     } else {
-      entry = 0;
+      if constexpr (ExternalPointerCanBeEmpty(tag_range)) {
+        entry = 0;
+      } else {
+        __builtin_trap();
+      }
     }
     return entry;
 #else
