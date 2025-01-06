@@ -2528,6 +2528,26 @@ class AutoAccessorInfo final : public ZoneObject {
   VariableProxy* property_private_name_proxy_;
 };
 
+class DecoratorInfo : public ZoneObject {
+ public:
+  ZonePtrList<Expression>* decorator_list() const { return decorator_list_; }
+  VariableProxy* initializer_lists_proxy() const {
+    return initializer_lists_proxy_;
+  }
+
+ private:
+  friend class AstNodeFactory;
+  friend Zone;
+
+  DecoratorInfo(ZonePtrList<Expression>* decorator_list,
+                VariableProxy* initializer_lists_proxy)
+      : decorator_list_(decorator_list),
+        initializer_lists_proxy_(initializer_lists_proxy) {}
+
+  ZonePtrList<Expression>* decorator_list_;
+  VariableProxy* initializer_lists_proxy_;
+};
+
 // Property is used for passing information
 // about a class literal's properties from the parser to the code generator.
 class ClassLiteralProperty final : public LiteralProperty {
@@ -2574,14 +2594,29 @@ class ClassLiteralProperty final : public LiteralProperty {
     return auto_accessor_info_;
   }
 
+  DecoratorInfo* decorator_info() {
+    DCHECK(kind_ == AUTO_ACCESSOR || kind_ == FIELD);
+    return decorator_info_;
+  }
+
+  ZonePtrList<Expression>* decorator_list() {
+    DCHECK(kind_ == METHOD || kind_ == GETTER || kind_ == SETTER);
+    return decorator_list_;
+  }
+
  private:
   friend class AstNodeFactory;
   friend Zone;
 
-  ClassLiteralProperty(Expression* key, Expression* value, Kind kind,
+  ClassLiteralProperty(Expression* key, Expression* value,
+                       DecoratorInfo* decorator_info, bool is_static,
+                       bool is_computed_name, bool is_private);
+  ClassLiteralProperty(Expression* key, Expression* value,
+                       ZonePtrList<Expression>* decorator_list, Kind kind,
                        bool is_static, bool is_computed_name, bool is_private);
   ClassLiteralProperty(Expression* key, Expression* value,
-                       AutoAccessorInfo* auto_accessor_info, bool is_static,
+                       AutoAccessorInfo* auto_accessor_info,
+                       DecoratorInfo* decorator_info, bool is_static,
                        bool is_computed_name, bool is_private);
 
   Kind kind_;
@@ -2590,6 +2625,10 @@ class ClassLiteralProperty final : public LiteralProperty {
   union {
     VariableProxy* private_or_computed_name_proxy_;
     AutoAccessorInfo* auto_accessor_info_;
+  };
+  union {
+    DecoratorInfo* decorator_info_;
+    ZonePtrList<Expression>* decorator_list_;
   };
 };
 
@@ -3488,18 +3527,34 @@ class AstNodeFactory final {
                                         accessor_storage_name_proxy);
   }
 
-  ClassLiteral::Property* NewClassLiteralProperty(
-      Expression* key, Expression* value, ClassLiteralProperty::Kind kind,
-      bool is_static, bool is_computed_name, bool is_private) {
-    return zone_->New<ClassLiteral::Property>(key, value, kind, is_static,
-                                              is_computed_name, is_private);
+  DecoratorInfo* NewDecoratorInfo(ZonePtrList<Expression>* decorator_list,
+                                  VariableProxy* initializer_lists_proxy) {
+    return zone_->New<DecoratorInfo>(decorator_list, initializer_lists_proxy);
   }
+
   ClassLiteral::Property* NewClassLiteralProperty(
-      Expression* key, Expression* value, AutoAccessorInfo* auto_accessor_info,
+      Expression* key, Expression* value, DecoratorInfo* decorator_info,
       bool is_static, bool is_computed_name, bool is_private) {
-    return zone_->New<ClassLiteral::Property>(key, value, auto_accessor_info,
+    return zone_->New<ClassLiteral::Property>(
+        key, value, decorator_info, is_static, is_computed_name, is_private);
+  }
+
+  ClassLiteral::Property* NewClassLiteralProperty(
+      Expression* key, Expression* value,
+      ZonePtrList<Expression>* decorator_list, ClassLiteralProperty::Kind kind,
+      bool is_static, bool is_computed_name, bool is_private) {
+    return zone_->New<ClassLiteral::Property>(key, value, decorator_list, kind,
                                               is_static, is_computed_name,
                                               is_private);
+  }
+
+  ClassLiteral::Property* NewClassLiteralProperty(
+      Expression* key, Expression* value, AutoAccessorInfo* auto_accessor_info,
+      DecoratorInfo* decorator_info, bool is_static, bool is_computed_name,
+      bool is_private) {
+    return zone_->New<ClassLiteral::Property>(key, value, auto_accessor_info,
+                                              decorator_info, is_static,
+                                              is_computed_name, is_private);
   }
 
   ClassLiteral::StaticElement* NewClassLiteralStaticElement(
