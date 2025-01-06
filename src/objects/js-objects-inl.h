@@ -62,6 +62,8 @@ JSDecoratorMethodOrGetterAccessObject::JSDecoratorMethodOrGetterAccessObject(
     : JSObject(ptr) {}
 JSDecoratorSetterAccessObject::JSDecoratorSetterAccessObject(Address ptr)
     : JSObject(ptr) {}
+JSDecoratorAutoAccessorValue::JSDecoratorAutoAccessorValue(Address ptr)
+    : JSObject(ptr) {}
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSMessageObject)
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSPrimitiveWrapper)
 TQ_OBJECT_CONSTRUCTORS_IMPL(JSStringIterator)
@@ -1068,6 +1070,9 @@ ACCESSORS(JSDecoratorMethodOrGetterAccessObject, has, Tagged<Object>,
 
 ACCESSORS(JSDecoratorSetterAccessObject, set, Tagged<Object>, kSetOffset)
 ACCESSORS(JSDecoratorSetterAccessObject, has, Tagged<Object>, kHasOffset)
+
+ACCESSORS(JSDecoratorAutoAccessorValue, get, Tagged<Object>, kGetOffset)
+ACCESSORS(JSDecoratorAutoAccessorValue, set, Tagged<Object>, kSetOffset)
 
 // If the fast-case backing storage takes up much more memory than a dictionary
 // backing storage would, the object should have slow elements.
