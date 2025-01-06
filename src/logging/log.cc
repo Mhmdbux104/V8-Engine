@@ -1340,6 +1340,22 @@ bool V8FileLogger::is_logging() {
 TIMER_EVENTS_LIST(V)
 #undef V
 
+void V8FileLogger::LogEmitBuffer(const char* buffer, size_t len) {
+  if (!v8_flags.log) return;
+  VMStateIfMainThread<LOGGING> state(isolate_);
+  MSG_BUILDER();
+  msg << buffer << kNext << len;
+  msg.WriteToLogFile();
+}
+
+void V8FileLogger::LogEmitAddress(void* address, heap_dump::MemoryAccessReason reason) {
+  if (!v8_flags.log) return;
+  VMStateIfMainThread<LOGGING> state(isolate_);
+  MSG_BUILDER();
+  msg << "0x" << std::hex << address << ", " << static_cast<int>(reason) << std::dec;
+  msg.WriteToLogFile();
+}
+
 void V8FileLogger::NewEvent(const char* name, void* object, size_t size) {
   if (!v8_flags.log) return;
   VMStateIfMainThread<LOGGING> state(isolate_);

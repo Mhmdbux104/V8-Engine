@@ -66,9 +66,9 @@ size_t LargeObjectSpace::Available() const {
 void LargeObjectSpace::TearDown() {
   while (!memory_chunk_list_.Empty()) {
     LargePageMetadata* page = first_page();
-    LOG(heap()->isolate(),
-        DeleteEvent("LargeObjectChunk",
-                    reinterpret_cast<void*>(page->ChunkAddress())));
+//    LOG(heap()->isolate(),
+//        DeleteEvent("LargeObjectChunk",
+//                    reinterpret_cast<void*>(page->ChunkAddress())));
     memory_chunk_list_.Remove(page);
     heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kImmediately,
                                      page);

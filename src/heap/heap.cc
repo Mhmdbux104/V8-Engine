@@ -67,6 +67,7 @@
 #include "src/heap/incremental-marking.h"
 #include "src/heap/large-spaces.h"
 #include "src/heap/local-heap-inl.h"
+#include "src/heap/low-level-heap-snapshot.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/mark-compact.h"
 #include "src/heap/marking-barrier-inl.h"
@@ -2173,6 +2174,20 @@ void ClearStubCaches(Isolate* isolate) {
   }
 }
 
+bool ShouldGenerateLowLevelHeapSnapshot(Heap* heap) {
+  if (v8_flags.low_level_heap_snapshot_on_gc) {
+    return true;
+  }
+
+  if (v8_flags.low_level_heap_snapshot_on_gc_interval > 0 &&
+      (heap->gc_count() % v8_flags.low_level_heap_snapshot_on_gc_interval ==
+       0)) {
+    return true;
+  }
+
+  return false;
+}
+
 }  // namespace
 
 void Heap::PerformGarbageCollection(GarbageCollector collector,
@@ -2305,7 +2320,15 @@ void Heap::PerformGarbageCollection(GarbageCollector collector,
   }
 
   PerformHeapVerification();
-
+  if (collector == GarbageCollector::MARK_COMPACTOR &&
+      ShouldGenerateLowLevelHeapSnapshot(this)) {
+      
+      int cache_sizes[4] = {32, 64, 128, 256};
+    for (int size: cache_sizes) {
+      GenerateLowLevelHeapSnapshot(this, safepoint_scope.value(), true, size);
+      GenerateLowLevelHeapSnapshot(this, safepoint_scope.value(), false, size);
+    }
+  }
   GarbageCollectionEpilogueInSafepoint(collector);
 
   const base::TimeTicks atomic_pause_end_time = base::TimeTicks::Now();
@@ -5559,10 +5582,10 @@ void Heap::SetUp(LocalHeap* main_thread_local_heap) {
     }
 #endif  // V8_COMPRESS_POINTERS
 
-    LOG(isolate_,
-        NewEvent("CodeRange",
-                 reinterpret_cast<void*>(code_range_->reservation()->address()),
-                 code_range_size_));
+//    LOG(isolate_,
+//        NewEvent("CodeRange",
+//                 reinterpret_cast<void*>(code_range_->reservation()->address()),
+//                 code_range_size_));
 
     isolate_->AddCodeRange(code_range_->reservation()->region().begin(),
                            code_range_->reservation()->region().size());
@@ -5605,7 +5628,7 @@ void Heap::SetUp(LocalHeap* main_thread_local_heap) {
   } else {
     concurrent_marking_.reset(new ConcurrentMarking(this, nullptr));
   }
-
+  cache_model_.reset(new EightWaySetAssociativeCache(this, 64, 32 * 1024));
   // Set up layout tracing callback.
   if (V8_UNLIKELY(v8_flags.trace_gc_heap_layout)) {
     v8::GCType gc_type = kGCTypeMarkSweepCompact;
@@ -5832,8 +5855,8 @@ void Heap::SetUpSpaces(LinearAllocationArea& new_allocation_info,
         std::make_unique<Heap::AllocationTrackerForDebugging>(this);
   }
 
-  LOG(isolate_, IntPtrTEvent("heap-capacity", Capacity()));
-  LOG(isolate_, IntPtrTEvent("heap-available", Available()));
+//  LOG(isolate_, IntPtrTEvent("heap-capacity", Capacity()));
+//  LOG(isolate_, IntPtrTEvent("heap-available", Available()));
 
   SetGetExternallyAllocatedMemoryInBytesCallback(ReturnNull);
 

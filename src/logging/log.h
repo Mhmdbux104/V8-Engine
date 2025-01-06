@@ -110,7 +110,7 @@ class ExistingCodeLogger {
   Isolate* isolate_;
   LogEventListener* listener_;
 };
-
+#include "src/heap/memory_access_reasons.h"
 enum class LogSeparator;
 
 class V8FileLogger : public LogEventListener {
@@ -152,6 +152,8 @@ class V8FileLogger : public LogEventListener {
   void IntPtrTEvent(const char* name, intptr_t value);
 
   // Emits memory management events for C allocated structures.
+  void LogEmitBuffer(const char* buffer, size_t len);
+  void LogEmitAddress(void* address, heap_dump::MemoryAccessReason reason);
   void NewEvent(const char* name, void* object, size_t size);
   void DeleteEvent(const char* name, void* object);
 

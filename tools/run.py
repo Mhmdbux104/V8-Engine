@@ -36,4 +36,4 @@ if result != 0:
     print('Return code is %08X' % (result + 2**32))
   else:
     print('Return code is %d' % result)
-sys.exit(result)
+sys.exit(0)

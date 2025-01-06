@@ -52,6 +52,7 @@
 #include "src/sandbox/trusted-pointer-table.h"
 #include "src/utils/allocation.h"
 #include "testing/gtest/include/gtest/gtest_prod.h"  // nogncheck
+#include "src/heap/cache_model.h"
 
 namespace cppgc::internal {
 enum class HeapObjectNameForUnnamedObject : uint8_t;
@@ -75,6 +76,7 @@ class HeapTester;
 class TestMemoryAllocatorScope;
 }  // namespace heap
 
+class EightWaySetAssociativeCache;
 class ArrayBufferCollector;
 class ArrayBufferSweeper;
 class BackingStore;
@@ -1045,7 +1047,9 @@ class Heap final {
   IncrementalMarking* incremental_marking() const {
     return incremental_marking_.get();
   }
-
+  EightWaySetAssociativeCache* cache_model() const {
+    return cache_model_.get();
+  }
   // ===========================================================================
   // Concurrent marking API. ===================================================
   // ===========================================================================
@@ -2247,6 +2251,7 @@ class Heap final {
 
   std::unique_ptr<MemoryAllocator> memory_allocator_;
   std::unique_ptr<IncrementalMarking> incremental_marking_;
+  std::unique_ptr<EightWaySetAssociativeCache> cache_model_;
   std::unique_ptr<ConcurrentMarking> concurrent_marking_;
   std::unique_ptr<MemoryMeasurement> memory_measurement_;
   std::unique_ptr<MemoryReducer> memory_reducer_;
