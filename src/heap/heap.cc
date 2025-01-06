@@ -67,6 +67,7 @@
 #include "src/heap/incremental-marking.h"
 #include "src/heap/large-spaces.h"
 #include "src/heap/local-heap-inl.h"
+#include "src/heap/low-level-heap-snapshot.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/mark-compact.h"
 #include "src/heap/marking-barrier-inl.h"
@@ -2173,6 +2174,20 @@ void ClearStubCaches(Isolate* isolate) {
   }
 }
 
+bool ShouldGenerateLowLevelHeapSnapshot(Heap* heap) {
+  if (v8_flags.low_level_heap_snapshot_on_gc) {
+    return true;
+  }
+
+  if (v8_flags.low_level_heap_snapshot_on_gc_interval > 0 &&
+      (heap->gc_count() % v8_flags.low_level_heap_snapshot_on_gc_interval ==
+       0)) {
+    return true;
+  }
+
+  return false;
+}
+
 }  // namespace
 
 void Heap::PerformGarbageCollection(GarbageCollector collector,
@@ -2305,6 +2320,11 @@ void Heap::PerformGarbageCollection(GarbageCollector collector,
   }
 
   PerformHeapVerification();
+
+  if (collector == GarbageCollector::MARK_COMPACTOR &&
+      ShouldGenerateLowLevelHeapSnapshot(this)) {
+    GenerateLowLevelHeapSnapshot(this, safepoint_scope.value());
+  }
 
   GarbageCollectionEpilogueInSafepoint(collector);
 
