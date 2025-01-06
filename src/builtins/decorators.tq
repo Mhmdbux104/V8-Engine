@@ -19,6 +19,13 @@ extern enum DecoratorAccessContextSlots extends intptr
   kDecoratorAccessContextLength
 }
 
+extern enum DecoratorPrivateAccessContextSlots extends intptr
+    constexpr 'DecoratorsBuiltins::DecoratorPrivateAccessContextSlots' {
+  kPrivateCheckContextSlot: Slot<Context, JSAny>,
+  kPrivateFunctionContextSlot: Slot<Context, JSObject>,
+  kDecoratorPrivateAccessContextLength
+}
+
 transitioning javascript builtin DecoratorAddInitializer(
     js-implicit context: Context, receiver: JSAny)(initializer: JSAny): JSAny {
   // We use the function's context to implement the decorationState.[[Finished]]
@@ -87,4 +94,95 @@ transitioning javascript builtin DecoratorAccessHas(
   dcheck(Is<String>(name) || Is<Symbol>(name));
   return HasProperty(obj, name);
 }
+
+transitioning javascript builtin RunExtraInitializers(
+    js-implicit context: Context, receiver: JSAny)(): JSAny {
+  const extraInitializers = *ContextSlot(
+      context, ExtraInitializersContextSlots::kInitializersListContextSlot);
+  const length = extraInitializers.length;
+  for (let k: Smi = 0; k < length; k++) {
+    const initializer = extraInitializers.objects[k];
+    dcheck(Is<Callable>(initializer));
+    const callable: Callable = %RawDownCast<Callable>(initializer);
+    Call(context, callable, receiver);
+  }
+  return Undefined;
+}
+
+transitioning javascript builtin DecoratorPrivateMethodAccessGet(
+    js-implicit context: Context, receiver: JSAny)(obj: JSAny): JSAny {
+  const brandOrReceiver = *ContextSlot(
+      context, DecoratorPrivateAccessContextSlots::kPrivateCheckContextSlot);
+  const privateMethod: JSObject = *ContextSlot(
+      context, DecoratorPrivateAccessContextSlots::kPrivateFunctionContextSlot);
+  if (Is<Symbol>(brandOrReceiver)) {
+    // We must check for the brand in the object.
+    if (!HasProperty(obj, brandOrReceiver)) {
+      ThrowTypeError(
+          MessageTemplate::kInvalidPrivateBrandInstance, brandOrReceiver);
+    }
+    return privateMethod;
+  }
+  if (!Equal(brandOrReceiver, obj, context)) {
+    ThrowTypeError(
+        MessageTemplate::kInvalidPrivateBrandStatic, brandOrReceiver);
+  }
+  return privateMethod;
+}
+
+transitioning javascript builtin DecoratorPrivateAccessorAccessGet(
+    js-implicit context: Context, receiver: JSAny)(obj: JSAny): JSAny {
+  const brandOrReceiver = *ContextSlot(
+      context, DecoratorPrivateAccessContextSlots::kPrivateCheckContextSlot);
+  const privateGetter: JSObject = *ContextSlot(
+      context, DecoratorPrivateAccessContextSlots::kPrivateFunctionContextSlot);
+  if (Is<Symbol>(brandOrReceiver)) {
+    // We must check for the brand in the object.
+    if (!HasProperty(obj, brandOrReceiver)) {
+      ThrowTypeError(
+          MessageTemplate::kInvalidPrivateBrandInstance, brandOrReceiver);
+    }
+    return Call(context, privateGetter, obj);
+  }
+  if (!Equal(brandOrReceiver, obj, context)) {
+    ThrowTypeError(
+        MessageTemplate::kInvalidPrivateBrandStatic, brandOrReceiver);
+  }
+  return Call(context, privateGetter, obj);
+}
+
+transitioning javascript builtin DecoratorPrivateAccessorAccessSet(
+    js-implicit context: Context, receiver: JSAny)(obj: JSAny,
+    value: JSAny): JSAny {
+  const brandOrReceiver = *ContextSlot(
+      context, DecoratorPrivateAccessContextSlots::kPrivateCheckContextSlot);
+  const privateSetter: JSObject = *ContextSlot(
+      context, DecoratorPrivateAccessContextSlots::kPrivateFunctionContextSlot);
+  if (Is<Symbol>(brandOrReceiver)) {
+    // We must check for the brand in the object.
+    if (!HasProperty(obj, brandOrReceiver)) {
+      ThrowTypeError(
+          MessageTemplate::kInvalidPrivateBrandInstance, brandOrReceiver);
+    }
+    Call(context, privateSetter, obj, value);
+    return Undefined;
+  }
+  if (!Equal(brandOrReceiver, obj, context)) {
+    ThrowTypeError(
+        MessageTemplate::kInvalidPrivateBrandStatic, brandOrReceiver);
+  }
+  Call(context, privateSetter, obj, value);
+  return Undefined;
+}
+
+transitioning javascript builtin DecoratorPrivateAccessHas(
+    js-implicit context: Context, receiver: JSAny)(obj: JSAny): JSAny {
+  const brandOrClassReceiver = *ContextSlot(
+      context, DecoratorAccessContextSlots::kNameContextSlot);
+  if (Is<Symbol>(brandOrClassReceiver)) {
+    return HasProperty(obj, brandOrClassReceiver);
+  }
+  return Equal(brandOrClassReceiver, obj, context);
+}
+
 }  // namespace decorators
