@@ -16,6 +16,23 @@
       "message": "PTAL Shu, maybe just land it after the actual fix.",
       "revId": "3b1e731d7afae238b770bdd8bb6951f481e35fbb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5545e85_6644efe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1528153
+      },
+      "writtenOn": "2025-01-06T16:25:59Z",
+      "side": 1,
+      "message": "I posted in https://crbug.com/386194917#comment8 about this but posting here too - the \"Deterministic Fuchsia (dbg)\" failures stopped completely after the \"Disabling leaptiering for x64\" CL landed and rolled into Chromium. I suppose it\u0027s possible that this was a coincidence, but it doesn\u0027t seem like it...",
+      "revId": "3b1e731d7afae238b770bdd8bb6951f481e35fbb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
