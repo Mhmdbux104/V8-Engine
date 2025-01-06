@@ -7023,6 +7023,8 @@ void Isolate::SetIsLoading(bool is_loading) {
   }
 }
 
+void Isolate::Freeze(bool is_frozen) { is_frozen_.store(is_frozen); }
+
 void Isolate::SetPriority(v8::Isolate::Priority priority) {
   priority_ = priority;
   heap()->tracer()->UpdateCurrentEventPriority(priority_);
