@@ -1030,27 +1030,14 @@
   'intl402/DurationFormat/prototype/format/precision-exact-mathematical-values': [FAIL],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=12763
-  'language/statements/class/decorator/syntax/valid/class-element-decorator-call-expr-identifier-reference': [FAIL],
-  'language/statements/class/decorator/syntax/valid/class-element-decorator-member-expr-decorator-member-expr': [FAIL],
-  'language/statements/class/decorator/syntax/valid/class-element-decorator-member-expr-identifier-reference': [FAIL],
-  'language/statements/class/decorator/syntax/valid/class-element-decorator-parenthesized-expr-identifier-reference': [FAIL],
-
-  # https://bugs.chromium.org/p/v8/issues/detail?id=12763
-  'language/expressions/class/decorator/syntax/class-valid/decorator-member-expr-private-identifier': [FAIL],
-  'language/expressions/class/decorator/syntax/valid/decorator-call-expr-identifier-reference': [FAIL],
+  # TODO: These tests don't match the spec. Decorators are part of the class,
+  # hence their local names must be valid in strict mode, yield is not.
+  # Update when https://github.com/tc39/test262/issues/4238 is resolved.
   'language/expressions/class/decorator/syntax/valid/decorator-call-expr-identifier-reference-yield': [FAIL],
-  'language/expressions/class/decorator/syntax/valid/decorator-member-expr-decorator-member-expr': [FAIL],
-  'language/expressions/class/decorator/syntax/valid/decorator-member-expr-identifier-reference': [FAIL],
   'language/expressions/class/decorator/syntax/valid/decorator-member-expr-identifier-reference-yield': [FAIL],
-  'language/expressions/class/decorator/syntax/valid/decorator-parenthesized-expr-identifier-reference': [FAIL],
   'language/expressions/class/decorator/syntax/valid/decorator-parenthesized-expr-identifier-reference-yield': [FAIL],
-  'language/statements/class/decorator/syntax/class-valid/decorator-member-expr-private-identifier': [FAIL],
-  'language/statements/class/decorator/syntax/valid/decorator-call-expr-identifier-reference': [FAIL],
   'language/statements/class/decorator/syntax/valid/decorator-call-expr-identifier-reference-yield': [FAIL],
-  'language/statements/class/decorator/syntax/valid/decorator-member-expr-decorator-member-expr': [FAIL],
-  'language/statements/class/decorator/syntax/valid/decorator-member-expr-identifier-reference': [FAIL],
   'language/statements/class/decorator/syntax/valid/decorator-member-expr-identifier-reference-yield': [FAIL],
-  'language/statements/class/decorator/syntax/valid/decorator-parenthesized-expr-identifier-reference': [FAIL],
   'language/statements/class/decorator/syntax/valid/decorator-parenthesized-expr-identifier-reference-yield': [FAIL],
 
   # https://bugs.chromium.org/p/v8/issues/detail?id=11989

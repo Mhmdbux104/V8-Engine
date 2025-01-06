@@ -302,17 +302,30 @@ bool LiteralProperty::NeedsSetFunctionName() const {
 }
 
 ClassLiteralProperty::ClassLiteralProperty(Expression* key, Expression* value,
-                                           Kind kind, bool is_static,
+                                           DecoratorInfo* decorator_info,
+                                           bool is_static,
                                            bool is_computed_name,
                                            bool is_private)
+    : LiteralProperty(key, value, is_computed_name),
+      kind_(Kind::FIELD),
+      is_static_(is_static),
+      is_private_(is_private),
+      private_or_computed_name_proxy_(nullptr),
+      decorator_info_(decorator_info) {}
+
+ClassLiteralProperty::ClassLiteralProperty(
+    Expression* key, Expression* value, ZonePtrList<Expression>* decorator_list,
+    Kind kind, bool is_static, bool is_computed_name, bool is_private)
     : LiteralProperty(key, value, is_computed_name),
       kind_(kind),
       is_static_(is_static),
       is_private_(is_private),
-      private_or_computed_name_proxy_(nullptr) {}
+      private_or_computed_name_proxy_(nullptr),
+      decorator_list_(decorator_list) {}
 
 ClassLiteralProperty::ClassLiteralProperty(Expression* key, Expression* value,
-                                           AutoAccessorInfo* info,
+                                           AutoAccessorInfo* auto_accessor_info,
+                                           DecoratorInfo* decorator_info,
                                            bool is_static,
                                            bool is_computed_name,
                                            bool is_private)
@@ -320,8 +333,9 @@ ClassLiteralProperty::ClassLiteralProperty(Expression* key, Expression* value,
       kind_(Kind::AUTO_ACCESSOR),
       is_static_(is_static),
       is_private_(is_private),
-      auto_accessor_info_(info) {
-  DCHECK_NOT_NULL(info);
+      auto_accessor_info_(auto_accessor_info),
+      decorator_info_(decorator_info) {
+  DCHECK_NOT_NULL(auto_accessor_info);
 }
 
 bool ObjectLiteral::Property::IsCompileTimeValue() const {
