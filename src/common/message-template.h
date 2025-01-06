@@ -102,6 +102,10 @@ namespace internal {
   T(DeclarationMissingInitializer, "Missing initializer in % declaration")     \
   T(DecoratorAccessCalledOnNonObject,                                          \
     "Decorator access function called on non-object")                          \
+  T(DecoratorNonCallable, "Decorator must be callable but is \"%\".")          \
+  T(DecoratorReturnValueNonCallableOrUndefined,                                \
+    "Decorator return value must"                                              \
+    " be callable or undefined but is \"%\".")                                 \
   T(DefineDisallowed, "Cannot define property %, object is not extensible")    \
   T(DefineDisallowedFixedLayout,                                               \
     "Cannot define property %, object has fixed layout")                       \

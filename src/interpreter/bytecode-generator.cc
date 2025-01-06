@@ -3261,7 +3261,8 @@ void BytecodeGenerator::AddToEagerLiteralsIfEager(FunctionLiteral* literal) {
   }
 }
 
-void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
+void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name,
+                                          RegisterList decorator_list) {
   size_t class_boilerplate_entry =
       builder()->AllocateDeferredConstantPoolEntry();
   class_literals_.push_back(std::make_pair(expr, class_boilerplate_entry));
@@ -3475,6 +3476,16 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
     BuildVariableAssignment(home_object_variable, Token::kInit,
                             HoleCheckMode::kElided);
   }
+
+  if (decorator_list.register_count() > 0) {
+    builder()
+        ->MoveRegister(class_constructor, decorator_list[0])
+        .LoadConstantPoolEntry(class_boilerplate_entry)
+        .StoreAccumulatorInRegister(decorator_list[1])
+        .CallRuntime(Runtime::kApplyDecoratorsToClassDefinition, decorator_list)
+        .StoreAccumulatorInRegister(class_constructor);
+  }
+
   Variable* static_home_object_variable = expr->static_home_object();
   if (static_home_object_variable != nullptr) {
     DCHECK(static_home_object_variable->is_used());
@@ -3557,6 +3568,16 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name) {
         .CallProperty(initializer, args,
                       feedback_index(feedback_spec()->AddCallICSlot()));
   }
+
+  if (decorator_list.register_count() > 0) {
+    // `Runtime::kRunExtraInitializers` requires the class constructor and the
+    // class boilerplate as the first two arguments, the decorator_list has
+    // space already allocated for these arguments.
+    builder()
+        ->MoveRegister(class_constructor, decorator_list[0])
+        .CallRuntime(Runtime::kRunExtraInitializers, decorator_list);
+  }
+
   builder()->LoadAccumulatorWithRegister(class_constructor);
 }
 
@@ -3565,6 +3586,23 @@ void BytecodeGenerator::VisitClassLiteral(ClassLiteral* expr) {
 }
 
 void BytecodeGenerator::VisitClassLiteral(ClassLiteral* expr, Register name) {
+  // Decorators must be evaluated in the class scopes's parent scope, so visit
+  // the decorator list before setting the class scope as the current
+  // scope.
+  RegisterList decorator_list;
+  if (expr->decorator_list()) {
+    decorator_list = register_allocator()->NewRegisterList(
+        // Reserve one register for the constructor object and one for the
+        // class boilerplate entry.
+        expr->decorator_list()->length() + 2);
+    int decorator_index = expr->decorator_list()->length() + 1;
+    for (auto decorator : *expr->decorator_list()) {
+      // Per spec, the decorator list is build from right to left, so revert
+      // the parsing order here.
+      VisitForRegisterValue(decorator, decorator_list[decorator_index--]);
+    }
+  }
+
   CurrentScope current_scope(this, expr->scope());
   DCHECK_NOT_NULL(expr->scope());
   if (expr->scope()->NeedsContext()) {
@@ -3584,9 +3622,9 @@ void BytecodeGenerator::VisitClassLiteral(ClassLiteral* expr, Register name) {
     BuildNewLocalBlockContext(expr->scope());
     ContextScope scope(this, expr->scope());
     if (source_info) builder()->PushSourcePosition(*source_info);
-    BuildClassLiteral(expr, name);
+    BuildClassLiteral(expr, name, decorator_list);
   } else {
-    BuildClassLiteral(expr, name);
+    BuildClassLiteral(expr, name, decorator_list);
   }
 }
 

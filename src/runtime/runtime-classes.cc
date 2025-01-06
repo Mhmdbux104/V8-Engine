@@ -7,6 +7,7 @@
 #include <limits>
 
 #include "src/builtins/accessors.h"
+#include "src/builtins/builtins-decorators.h"
 #include "src/common/globals.h"
 #include "src/common/message-template.h"
 #include "src/execution/arguments-inl.h"
@@ -654,6 +655,45 @@ MaybeHandle<Object> DefineClass(
   return prototype;
 }
 
+// Run a single decorator and update the value of `extra_initializers` in-place.
+MaybeHandle<Object> RunNonAutoAccessorDecorator(
+    Isolate* isolate, Handle<Object> decorator, DirectHandle<Object> value,
+    Handle<JSFunction> add_initializer_function,
+    Handle<JSObject> decorator_context_object,
+    DirectHandle<ArrayList>* extra_initializers) {
+  if (!IsCallable(*decorator)) {
+    THROW_NEW_ERROR(
+        isolate,
+        NewTypeError(MessageTemplate::kDecoratorNonCallable, decorator));
+  }
+
+  DirectHandle<Object> args[2] = {value, decorator_context_object};
+
+  Handle<Object> decorator_result;
+  ASSIGN_RETURN_ON_EXCEPTION(
+      isolate, decorator_result,
+      Execution::Call(isolate, decorator, decorator, base::VectorOf(args)));
+
+  if (!IsCallable(*decorator_result) && !IsUndefined(*decorator_result)) {
+    THROW_NEW_ERROR(
+        isolate,
+        NewTypeError(
+            MessageTemplate::kDecoratorReturnValueNonCallableOrUndefined,
+            decorator_result));
+  }
+
+  *extra_initializers =
+      direct_handle(Cast<ArrayList>(add_initializer_function->context()->get(
+                        DecoratorsBuiltins::ExtraInitializersContextSlots::
+                            kInitializersListContextSlot)),
+                    isolate);
+  // Set decorationState.[[Finished]] to true.
+  add_initializer_function->set_context(*isolate->native_context(),
+                                        kReleaseStore);
+
+  return decorator_result;
+}
+
 }  // namespace
 
 RUNTIME_FUNCTION(Runtime_DefineClass) {
@@ -668,6 +708,63 @@ RUNTIME_FUNCTION(Runtime_DefineClass) {
   RETURN_RESULT_OR_FAILURE(
       isolate,
       DefineClass(isolate, class_boilerplate, super_class, constructor, args));
+}
+
+RUNTIME_FUNCTION(Runtime_RunExtraInitializers) {
+  HandleScope scope(isolate);
+  Handle<Object> constructor = args.at<Object>(0);
+  DirectHandle<ClassBoilerplate> class_boilerplate =
+      args.at<ClassBoilerplate>(1);
+  DirectHandle<ArrayList> extra_class_initializers(
+      class_boilerplate->extra_class_initializers(), isolate);
+  int length = extra_class_initializers->length();
+  for (int i = 0; i < length; i++) {
+    Handle<Object> initializer(extra_class_initializers->get(i), isolate);
+    if (!IsCallable(*initializer)) {
+      THROW_NEW_ERROR_RETURN_FAILURE(
+          isolate,
+          NewTypeError(MessageTemplate::kCalledNonCallable, initializer));
+    }
+    RETURN_FAILURE_ON_EXCEPTION(
+        isolate, Execution::Call(isolate, initializer, constructor, {}));
+  }
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_ApplyDecoratorsToClassDefinition) {
+  HandleScope scope(isolate);
+  Factory* factory = isolate->factory();
+  DirectHandle<Object> constructor = args.at<Object>(0);
+  DirectHandle<ClassBoilerplate> class_boilerplate =
+      args.at<ClassBoilerplate>(1);
+  Handle<String> class_name =
+      JSFunction::GetName(isolate, Cast<JSFunction>(constructor));
+  DirectHandle<ArrayList> extra_class_initializers(
+      class_boilerplate->extra_class_initializers(), isolate);
+
+  int length = args.length();
+  for (int i = 2; i < length; i++) {
+    Handle<JSFunction> add_initializer_function =
+        factory->NewDecoratorAddInitializerFunction(isolate,
+                                                    extra_class_initializers);
+    Handle<JSObject> decorator_context_object =
+        factory->NewJSClassDecoratorContextObject(class_name,
+                                                  add_initializer_function);
+
+    Handle<Object> new_constructor;
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, new_constructor,
+        RunNonAutoAccessorDecorator(
+            isolate, args.at<Object>(i), constructor, add_initializer_function,
+            decorator_context_object, &extra_class_initializers));
+
+    if (IsCallable(*new_constructor)) {
+      constructor = new_constructor;
+    }
+  }
+
+  class_boilerplate->set_extra_class_initializers(*extra_class_initializers);
+  return *constructor;
 }
 
 namespace {
