@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a41db94_31ac4f0a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-01-06T08:40:17Z",
+      "side": 1,
+      "message": "Looks like Igor is out until next week, and then I\u0027ll be out for ~3 months. I think it\u0027d be good to try to land this this week, so Leszek, could you take a look at this CL? Thanks!",
+      "revId": "212b188094d420777d084f71ca56bb85651c545f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
