@@ -2570,4 +2570,22 @@ void NormalizedMapCache::Set(Isolate* isolate, DirectHandle<Map> fast_map,
                       MakeWeak(*normalized_map));
 }
 
+const char* ToString(VisitorId visitor_id) {
+  switch (visitor_id) {
+#define VISITOR_ID_CASE(id) \
+  case kVisit##id:          \
+    return "kVisit" #id;
+    // clang-format off
+  DATA_ONLY_VISITOR_ID_LIST(VISITOR_ID_CASE)
+  TORQUE_DATA_ONLY_VISITOR_ID_LIST(VISITOR_ID_CASE)
+  POINTER_VISITOR_ID_LIST(VISITOR_ID_CASE)
+  TORQUE_POINTER_VISITOR_ID_LIST(VISITOR_ID_CASE)
+  TRUSTED_VISITOR_ID_LIST(VISITOR_ID_CASE)
+// clang-format on
+#undef VISITOR_ID_CASE
+    default:
+      UNREACHABLE();
+  }
+}
+
 }  // namespace v8::internal
