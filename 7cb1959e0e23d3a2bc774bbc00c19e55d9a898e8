@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c28c8c5c_55ecd6c9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437399
+      },
+      "writtenOn": "2025-01-06T17:35:18Z",
+      "side": 1,
+      "message": "I\u0027m fine with waiting for those to finish, since we have a little bit of a delay between when we call freeze and when we actually do the self-compaction.\n\nFrom local traces, the bigger issue seems to be when we keep rescheduling the GC, not when we just have to finish the current one.",
+      "parentUuid": "e60604df_c2c31d2d",
+      "revId": "7cb1959e0e23d3a2bc774bbc00c19e55d9a898e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "50c130a2_c6525182",
