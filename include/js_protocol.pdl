@@ -829,12 +829,19 @@ experimental domain HeapProfiler
       deprecated optional boolean treatGlobalObjectsAsRoots
       # If true, numerical values are included in the snapshot
       optional boolean captureNumericValue
+      # If true, large arrays (nodes and edges) are sent separately in 'arrayChunk's and not as part
+      # of string 'chunk's of the serialized snapshot.
+      optional boolean useArrayChunks
       # If true, exposes internals of the snapshot.
       experimental optional boolean exposeInternals
 
+  # Contains either 'chunk' or 'arrayChunk'.
   event addHeapSnapshotChunk
     parameters
-      string chunk
+      # A chunk of the serialized snapshot.
+      optional string chunk
+      # A chunk of a large array. The last element is the number of array elements yet to be sent.
+      optional array of integer arrayChunk
 
   # If heap objects tracking has been started then backend may send update for one or more fragments
   event heapStatsUpdate
