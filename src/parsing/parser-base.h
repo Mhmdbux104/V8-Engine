@@ -605,14 +605,16 @@ class ParserBase {
     explicit ClassInfo(ParserBase* parser)
         : extends(parser->impl()->NullExpression()),
           public_members(parser->impl()->NewClassPropertyList(4)),
-          private_members(parser->impl()->NewClassPropertyList(4)),
+          private_non_field_members(parser->impl()->NewClassPropertyList(4)),
+          private_fields(parser->impl()->NewClassPropertyList(4)),
           static_elements(parser->impl()->NewClassStaticElementList(4)),
           instance_fields(parser->impl()->NewClassPropertyList(4)),
           constructor(parser->impl()->NullExpression()),
           decorator_list(parser->impl()->NullDecoratorList()) {}
     ExpressionT extends;
     ClassPropertyListT public_members;
-    ClassPropertyListT private_members;
+    ClassPropertyListT private_non_field_members;
+    ClassPropertyListT private_fields;
     ClassStaticElementListT static_elements;
     ClassPropertyListT instance_fields;
     FunctionLiteralT constructor;
