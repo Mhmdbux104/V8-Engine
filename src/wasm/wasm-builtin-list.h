@@ -148,6 +148,25 @@ namespace v8::internal::wasm {
   V(WasmPropagateException)                                                    \
   IF_SHADOW_STACK(V, AdaptShadowStackForDeopt)
 
+<<<<<<< HEAD   (e51f1d Version 13.2.152.27)
+=======
+// Other wasm builtins that are not called via the far jump table, but need the
+// {is_wasm} assembler option for proper stack-switching support.
+#define WASM_BUILTINS_WITHOUT_JUMP_TABLE_SLOT(V) \
+  V(IterableToFixedArrayForWasm)                 \
+  V(WasmAllocateInYoungGeneration)               \
+  V(WasmAllocateInOldGeneration)                 \
+  V(WasmAllocateZeroedFixedArray)                \
+  V(WasmSuspend)                                 \
+  V(WasmToJsWrapperInvalidSig)                   \
+  V(WasmTrap)                                    \
+  V(WasmTrapHandlerThrowTrap)
+
+#define WASM_BUILTIN_LIST(V, VTRAP)            \
+  WASM_BUILTINS_WITH_JUMP_TABLE_SLOT(V, VTRAP) \
+  WASM_BUILTINS_WITHOUT_JUMP_TABLE_SLOT(V)
+
+>>>>>>> CHANGE (91acb7 [wasm][jspi] Add missing entry to wasm builtin list)
 namespace detail {
 constexpr std::array<uint8_t, static_cast<int>(Builtin::kFirstBytecodeHandler)>
 InitBuiltinToFarJumpTableIndex() {
