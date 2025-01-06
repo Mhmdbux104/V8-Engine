@@ -806,6 +806,18 @@ class PreParserSourceRangeScope {
 
 class PreParserPropertyList {};
 
+class PreParserDecoratorList {
+ public:
+  PreParserDecoratorList() : is_null_(false) {}
+  bool IsNull() const { return is_null_; }
+  static PreParserDecoratorList Null() { return PreParserDecoratorList(true); }
+
+ private:
+  explicit PreParserDecoratorList(bool is_null) : is_null_(is_null) {}
+
+  bool is_null_;
+};
+
 template <>
 struct ParserTypes<PreParser> {
   using Base = ParserBase<PreParser>;
@@ -814,6 +826,7 @@ struct ParserTypes<PreParser> {
   // Return types for traversing functions.
   using ClassLiteralProperty = PreParserExpression;
   using ClassLiteralStaticElement = PreParserExpression;
+  using DecoratorList = PreParserDecoratorList;
   using Expression = PreParserExpression;
   using FunctionLiteral = PreParserExpression;
   using ObjectLiteralProperty = PreParserExpression;
@@ -1416,6 +1429,9 @@ class PreParser : public ParserBase<PreParser> {
     return PreParserStatement::Null();
   }
   V8_INLINE static PreParserBlock NullBlock() { return PreParserBlock::Null(); }
+  V8_INLINE static PreParserDecoratorList NullDecoratorList() {
+    return PreParserDecoratorList::Null();
+  }
 
   template <typename T>
   V8_INLINE static bool IsNull(T subject) {
@@ -1557,6 +1573,11 @@ class PreParser : public ParserBase<PreParser> {
   NewV8Intrinsic(const PreParserIdentifier& name,
                  const PreParserExpressionList& arguments, int pos) {
     return PreParserExpression::Default();
+  }
+
+  V8_INLINE PreParserDecoratorList
+  NewDecoratorList(const PreParserExpressionList& decorators, int pos) {
+    return PreParserDecoratorList();
   }
 
   V8_INLINE PreParserStatement

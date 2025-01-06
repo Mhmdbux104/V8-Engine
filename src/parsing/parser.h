@@ -107,6 +107,7 @@ struct ParserTypes<Parser> {
   using ClassLiteralStaticElement = ClassLiteral::StaticElement*;
   using ClassPropertyList = ZonePtrList<ClassLiteral::Property>*;
   using ClassStaticElementList = ZonePtrList<ClassLiteral::StaticElement>*;
+  using DecoratorList = ZonePtrList<v8::internal::Expression>*;
   using Expression = v8::internal::Expression*;
   using ExpressionList = ScopedPtrList<v8::internal::Expression>;
   using FormalParameters = ParserFormalParameters;
@@ -278,8 +279,8 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   Statement* ParseModuleItem();
   const AstRawString* ParseModuleSpecifier();
   void ParseImportDeclaration();
-  Statement* ParseExportDeclaration();
-  Statement* ParseExportDefault();
+  Statement* ParseExportDeclaration(DecoratorListT decorator_list);
+  Statement* ParseExportDefault(DecoratorListT decorator_list);
   void ParseExportStar();
   struct ExportClauseData {
     const AstRawString* export_name;
@@ -753,6 +754,7 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   }
   V8_INLINE static std::nullptr_t NullStatement() { return nullptr; }
   V8_INLINE static std::nullptr_t NullBlock() { return nullptr; }
+  V8_INLINE static std::nullptr_t NullDecoratorList() { return nullptr; }
   Expression* FailureExpression() { return factory()->FailureExpression(); }
 
   template <typename T>
@@ -849,6 +851,11 @@ class V8_EXPORT_PRIVATE Parser : public NON_EXPORTED_BASE(ParserBase<Parser>) {
   V8_INLINE ZonePtrList<ClassLiteral::StaticElement>* NewClassStaticElementList(
       int size) const {
     return zone()->New<ZonePtrList<ClassLiteral::StaticElement>>(size, zone());
+  }
+
+  V8_INLINE DecoratorListT
+  NewDecoratorList(const ScopedPtrList<Expression>& decorators, int pos) {
+    return factory()->NewDecoratorList(decorators, pos);
   }
 
   Expression* NewV8Intrinsic(const AstRawString* name,
