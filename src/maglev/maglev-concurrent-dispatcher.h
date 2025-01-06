@@ -74,6 +74,11 @@ class MaglevCompilationJob final : public OptimizedCompilationJob {
   // Intended for use as a globally unique id in trace events.
   uint64_t trace_id() const;
 
+  std::vector<OptimizedCompilationInfo::InlinedFunctionHolder>&
+  inlined_functions() {
+    return info()->inlined_functions();
+  }
+
  private:
   explicit MaglevCompilationJob(Isolate* isolate,
                                 std::unique_ptr<MaglevCompilationInfo>&& info);

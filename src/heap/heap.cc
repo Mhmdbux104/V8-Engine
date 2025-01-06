@@ -7374,6 +7374,12 @@ int Heap::NextScriptId() {
         Cast<Smi>(last_script_id_slot.Relaxed_CompareAndSwap(last_id, new_id));
   } while (last_id != last_id_before_cas);
 
+  if (new_id.value() >= static_cast<int>(isolate_->scripts()->size())) {
+    isolate_->scripts()->resize((new_id.value() / 64 + 1) * 64, Script());
+    isolate_->closures()->resize(
+        (new_id.value() / 64 + 1) * 64,
+        *isolate_->factory()->empty_weak_fixed_array());
+  }
   return new_id.value();
 }
 

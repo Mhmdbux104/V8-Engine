@@ -2754,6 +2754,7 @@ void Debug::ProcessCompileEvent(bool has_compile_error,
   // Attach the correct debug id to the script. The debug id is used by the
   // inspector to filter scripts by native context.
   script->set_context_data(isolate_->native_context()->debug_context_id());
+  isolate_->scripts()->at(script->id()) = MakeWeak(*script);
   if (ignore_events()) return;
   if (!script->IsSubjectToDebugging()) return;
   if (!debug_delegate_) return;

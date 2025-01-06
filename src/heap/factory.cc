@@ -4701,6 +4701,22 @@ Handle<JSFunction> Factory::JSFunctionBuilder::Build() {
   }
 
   Compiler::PostInstantiation(isolate_, result, &is_compiled_scope);
+  if (IsScript(sfi_->script())) {
+    Tagged<Script> script = Cast<Script>(sfi_->script());
+    if (script->id() < static_cast<int>(isolate_->closures()->size())) {
+      Tagged<MaybeObject> maybe_object = isolate_->closures()->at(script->id());
+      if (!maybe_object.IsCleared()) {
+        Tagged<HeapObject> heap_object;
+        if (maybe_object.GetHeapObjectIfStrong(&heap_object) &&
+            IsWeakFixedArray(heap_object)) {
+          Tagged<WeakFixedArray> closures = Cast<WeakFixedArray>(heap_object);
+          if (closures != ReadOnlyRoots(isolate_).empty_weak_fixed_array()) {
+            closures->set(sfi_->function_literal_id(), MakeWeak(*result));
+          }
+        }
+      }
+    }
+  }
   return result;
 }
 
