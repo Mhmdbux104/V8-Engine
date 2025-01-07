@@ -1,0 +1,141 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db584a7c_4b0398bf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 19
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-07T08:21:39Z",
+      "side": 1,
+      "message": "lgtm once the TS abort is resolved",
+      "revId": "ceff6b1bcf23c60543ffab3d1711bb186d7d711f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c346ba3_282cd8c8",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-07T08:21:39Z",
+      "side": 1,
+      "message": "I think `A,B,C,D,E,F` would be a simpler assignment example, with the ranges:\n\n * A: `[A,E]`\n * B: `[B,D]`",
+      "range": {
+        "startLine": 430,
+        "startChar": 4,
+        "endLine": 430,
+        "endChar": 38
+      },
+      "revId": "ceff6b1bcf23c60543ffab3d1711bb186d7d711f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0561354_b35cb4cb",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-07T08:21:39Z",
+      "side": 1,
+      "message": "if `last` was exclusive, you could make IsEmpty a single `first \u003d\u003d last` comparison, and `Size` branchless.",
+      "range": {
+        "startLine": 461,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 3
+      },
+      "revId": "ceff6b1bcf23c60543ffab3d1711bb186d7d711f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "73bbca6d_4a8531f7",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-07T08:21:39Z",
+      "side": 1,
+      "message": "shall we do the subtract + compare trick here?",
+      "range": {
+        "startLine": 471,
+        "startChar": 50,
+        "endLine": 471,
+        "endChar": 77
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cd97e2c1_893f2602",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/v8-internal.h",
+              "range": {
+                "startLine": 471,
+                "startChar": 0,
+                "endLine": 472,
+                "endChar": 0
+              },
+              "replacement": "  constexpr bool Contains(Tag tag) const {\n    return tag - first \u003c\u003d last - first;\n  }\n"
+            },
+            {
+              "path": "include/v8-internal.h",
+              "range": {
+                "startLine": 474,
+                "startChar": 0,
+                "endLine": 475,
+                "endChar": 0
+              },
+              "replacement": "    return tag_range.first - first \u003c\u003d last - first;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "ceff6b1bcf23c60543ffab3d1711bb186d7d711f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eab20014_b8a94832",
+        "filename": "src/sandbox/indirect-pointer-tag.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-07T08:21:39Z",
+      "side": 1,
+      "message": "can you add a TODO to simplify `kAllTagsForAndBasedTypeChecking` based on this constraint?",
+      "range": {
+        "startLine": 40,
+        "startChar": 57,
+        "endLine": 42,
+        "endChar": 71
+      },
+      "revId": "ceff6b1bcf23c60543ffab3d1711bb186d7d711f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
