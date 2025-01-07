@@ -348,19 +348,18 @@ void ArrayBufferSweeper::ReleaseAll(ArrayBufferList* list) {
   *list = ArrayBufferList(list->age_);
 }
 
-void ArrayBufferSweeper::Append(Tagged<JSArrayBuffer> object,
-                                ArrayBufferExtension* extension) {
+void ArrayBufferSweeper::Append(ArrayBufferExtension* extension) {
   size_t bytes = extension->accounting_length();
 
   FinishIfDone();
 
-  // `Heap::InYoungGeneration` during full GC with sticky markbits is generally
-  // inaccurate. However, a full GC will sweep both lists and promote all to
-  // old, so it doesn't matter which list initially holds the extension.
-  if (HeapLayout::InYoungGeneration(object)) {
-    young_.Append(extension);
-  } else {
-    old_.Append(extension);
+  switch (extension->age()) {
+    case ArrayBufferExtension::Age::kYoung:
+      young_.Append(extension);
+      break;
+    case v8::internal::ArrayBufferExtension::Age::kOld:
+      old_.Append(extension);
+      break;
   }
 
   IncrementExternalMemoryCounters(bytes);
