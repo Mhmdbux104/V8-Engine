@@ -98,9 +98,6 @@ class JSArrayBuffer
                                std::shared_ptr<BackingStore> backing_store,
                                Isolate* isolate);
 
-  // Attaches the backing store to an already constructed empty ArrayBuffer.
-  // This is intended to be used only in ArrayBufferConstructor builtin.
-  V8_EXPORT_PRIVATE void Attach(std::shared_ptr<BackingStore> backing_store);
   // Detach the backing store from this array buffer if it is detachable.
   // This sets the internal pointer and length to 0 and unregisters the backing
   // store from the array buffer tracker. If the array buffer is not detachable,
@@ -129,9 +126,15 @@ class JSArrayBuffer
       ShouldThrow should_throw, size_t* page_size, size_t* initial_pages,
       size_t* max_pages);
 
-  // Allocates an ArrayBufferExtension for this array buffer, unless it is
-  // already associated with an extension.
-  V8_EXPORT_PRIVATE ArrayBufferExtension* EnsureExtension();
+  static std::optional<MessageTemplate>
+  GetResizableBackingStorePageConfigurationImpl(
+      Isolate* isolate, size_t byte_length, size_t max_byte_length,
+      size_t* page_size, size_t* initial_pages, size_t* max_pages);
+
+  // Allocates an ArrayBufferExtension for this array buffer. This is assumed to
+  // be only called during setup as it always created a new extension.
+  V8_EXPORT_PRIVATE ArrayBufferExtension* EnsureExtension(
+      Isolate* isolate, std::shared_ptr<BackingStore> backing_store);
 
   // Frees the associated ArrayBufferExtension and returns its backing store.
   std::shared_ptr<BackingStore> RemoveExtension();
@@ -211,9 +214,12 @@ class ArrayBufferExtension final
     uint64_t value;
   };
 
-  ArrayBufferExtension() : backing_store_(std::shared_ptr<BackingStore>()) {}
   explicit ArrayBufferExtension(std::shared_ptr<BackingStore> backing_store)
-      : backing_store_(backing_store) {}
+      : backing_store_(std::move(backing_store)),
+        accounting_state_(
+            (static_cast<uint64_t>(backing_store_->PerIsolateAccountingLength())
+             << kAccountingLengthBitOffset) |
+            static_cast<uint8_t>(ArrayBufferExtension::Age::kYoung)) {}
 
   void Mark() { marked_.store(true, std::memory_order_relaxed); }
   void Unmark() { marked_.store(false, std::memory_order_relaxed); }
@@ -232,12 +238,6 @@ class ArrayBufferExtension final
   size_t accounting_length() const {
     return AccountingState{accounting_state_.load(std::memory_order_relaxed)}
         .accounting_length();
-  }
-  void set_accounting_state(size_t accounting_length, Age age) {
-    accounting_state_.store((static_cast<uint64_t>(accounting_length)
-                             << kAccountingLengthBitOffset) |
-                                static_cast<uint8_t>(age),
-                            std::memory_order_relaxed);
   }
 
   // Applies `delta` to `accounting_length` and returns the AccountingState
