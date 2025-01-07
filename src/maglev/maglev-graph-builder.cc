@@ -3441,12 +3441,14 @@ void MaglevGraphBuilder::VisitStaContextSlot() {
   size_t depth = iterator_.GetUnsignedImmediateOperand(2);
   RETURN_VOID_IF_DONE(BuildStoreContextSlot(
       context, depth, slot_index, GetAccumulator(), ContextKind::kDefault));
+  UNREACHABLE();
 }
 void MaglevGraphBuilder::VisitStaCurrentContextSlot() {
   ValueNode* context = GetContext();
   int slot_index = iterator_.GetIndexOperand(0);
   RETURN_VOID_IF_DONE(BuildStoreContextSlot(
       context, 0, slot_index, GetAccumulator(), ContextKind::kDefault));
+  UNREACHABLE();
 }
 
 void MaglevGraphBuilder::VisitStaScriptContextSlot() {
@@ -3456,6 +3458,7 @@ void MaglevGraphBuilder::VisitStaScriptContextSlot() {
   RETURN_VOID_IF_DONE(BuildStoreContextSlot(context, depth, slot_index,
                                             GetAccumulator(),
                                             ContextKind::kScriptContext));
+  UNREACHABLE();
 }
 
 void MaglevGraphBuilder::VisitStaCurrentScriptContextSlot() {
@@ -3463,6 +3466,7 @@ void MaglevGraphBuilder::VisitStaCurrentScriptContextSlot() {
   int slot_index = iterator_.GetIndexOperand(0);
   RETURN_VOID_IF_DONE(BuildStoreContextSlot(
       context, 0, slot_index, GetAccumulator(), ContextKind::kScriptContext));
+  UNREACHABLE();
 }
 
 void MaglevGraphBuilder::VisitStar() {
