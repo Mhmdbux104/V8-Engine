@@ -1274,6 +1274,24 @@ class JSDecoratorSetterAccessObject : public JSObject {
   OBJECT_CONSTRUCTORS(JSDecoratorSetterAccessObject, JSObject);
 };
 
+class JSDecoratorAutoAccessorValue : public JSObject {
+ public:
+  DECL_ACCESSORS(get, Tagged<Object>)
+  DECL_ACCESSORS(set, Tagged<Object>)
+
+  // Layout description.
+#define JS_DECORATOR_AUTO_ACCESSOR_VALUE_FIELDS(V) \
+  V(kGetOffset, kTaggedSize)                       \
+  V(kSetOffset, kTaggedSize)                       \
+  V(kSize, 0)
+
+  DEFINE_FIELD_OFFSET_CONSTANTS(JSObject::kHeaderSize,
+                                JS_DECORATOR_AUTO_ACCESSOR_VALUE_FIELDS)
+#undef JS_DECORATOR_AUTO_ACCESSOR_VALUE_FIELDS
+
+  OBJECT_CONSTRUCTORS(JSDecoratorAutoAccessorValue, JSObject);
+};
+
 // JSGlobalProxy's prototype must be a JSGlobalObject or null,
 // and the prototype is hidden. JSGlobalProxy always delegates
 // property accesses to its prototype if the prototype is not null.

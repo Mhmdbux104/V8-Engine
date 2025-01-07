@@ -860,6 +860,13 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   Handle<JSDecoratorSetterAccessObject> NewJSDecoratorPrivateSetterAccessObject(
       Handle<Context> decorator_access_context);
 
+  Handle<JSDecoratorAccessObject> NewJSDecoratorPrivateAutoAccessorAccessObject(
+      Handle<Context> decorator_access_get_context,
+      Handle<Context> decorator_access_set_context);
+
+  Handle<JSDecoratorAutoAccessorValue> NewJSDecoratorAutoAccessorValue(
+      Handle<Object> get, Handle<Object> set);
+
   Handle<JSFunction> NewDecoratorAddInitializerFunction(
       Isolate* isolate, DirectHandle<ArrayList> extra_class_initializers);
 
