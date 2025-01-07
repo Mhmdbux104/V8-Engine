@@ -171,6 +171,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a170d542_8b2db627",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-01-07T11:41:13Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "cd4bdcbc_2301f040",
+      "range": {
+        "startLine": 461,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 3
+      },
+      "revId": "ceff6b1bcf23c60543ffab3d1711bb186d7d711f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "73bbca6d_4a8531f7",
@@ -260,6 +284,30 @@
       "side": 1,
       "message": "I think actualy this won\u0027t work for subranges, just AI being AI.",
       "parentUuid": "253b8a79_ca1d843a",
+      "range": {
+        "startLine": 471,
+        "startChar": 50,
+        "endLine": 471,
+        "endChar": 77
+      },
+      "revId": "ceff6b1bcf23c60543ffab3d1711bb186d7d711f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5061ab4_ec28dd02",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-01-07T11:41:13Z",
+      "side": 1,
+      "message": "Right...",
+      "parentUuid": "080753ba_fe830321",
       "range": {
         "startLine": 471,
         "startChar": 50,
