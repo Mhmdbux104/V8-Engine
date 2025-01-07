@@ -69,6 +69,24 @@
       "parentUuid": "01d68671_a31325e0",
       "revId": "adc2d7b2b9a73cb80ea616fde7ca66724efcc2df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "63852ccc_48c28030",
+        "filename": "src/compiler/turboshaft/memory-optimization-reducer.h",
+        "patchSetId": 16
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-01-07T10:00:07Z",
+      "side": 1,
+      "message": "Cool, so I\u0027ll just leave it with `__ Unreachable()` then and add that TODO. Thanks!",
+      "parentUuid": "6cb5f4f6_a150cb9c",
+      "revId": "adc2d7b2b9a73cb80ea616fde7ca66724efcc2df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
