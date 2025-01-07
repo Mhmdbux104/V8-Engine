@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19c4a83d_6e6ac587",
+        "filename": "tools/clusterfuzz/js_fuzzer/exceptions.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-07T14:29:21Z",
+      "side": 0,
+      "message": "Not sure if these flags still exist. But they are not passed by the job. Removing them here to not drop coverage in case they come up via flag experiments.",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 21
+      },
+      "revId": "b06c5f5c0528e5211a73e2dcae9be944d1e82e89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

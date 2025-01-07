@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4e9d9b5_c603171e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-07T14:29:21Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "6b132f54c48eb9c6a4ce7e28aaa12ad207f28ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7e4bc2f_ddd8cd81",
+        "filename": "tools/clusterfuzz/js_fuzzer/exceptions.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 119,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-07T14:29:21Z",
+      "side": 1,
+      "message": "These two typically come with a parameter assigned. The old pure string listing never worked.\n\nIn regards to --random-seed it was probably never bad, because picking up this flag from a test case was really rare. Now with fuzzilli it\u0027s less rare, as this flag comes with the settings.json.",
+      "range": {
+        "startLine": 118,
+        "startChar": 4,
+        "endLine": 119,
+        "endChar": 23
+      },
+      "revId": "6b132f54c48eb9c6a4ce7e28aaa12ad207f28ed2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
