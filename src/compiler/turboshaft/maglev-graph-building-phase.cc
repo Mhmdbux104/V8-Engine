@@ -5564,6 +5564,7 @@ class GraphBuildingNodeProcessor {
   }
   OpIndex Map(const maglev::Input input) { return Map(input.node()); }
   OpIndex Map(const maglev::NodeBase* node) {
+    if (__ generating_unreachable_operations()) return OpIndex::Invalid();
     if (V8_UNLIKELY(node == maglev_generator_context_node_)) {
       return __ GetVariable(generator_context_);
     }
@@ -5573,6 +5574,7 @@ class GraphBuildingNodeProcessor {
   Block* Map(const maglev::BasicBlock* block) { return block_mapping_[block]; }
 
   void SetMap(maglev::NodeBase* node, V<Any> idx) {
+    if (__ generating_unreachable_operations()) return;
     DCHECK(idx.valid());
     DCHECK_EQ(__ output_graph().Get(idx).outputs_rep().size(), 1);
     node_mapping_[node] = idx;
