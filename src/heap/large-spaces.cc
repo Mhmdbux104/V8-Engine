@@ -122,8 +122,7 @@ AllocationResult OldLargeObjectSpace::AllocateRaw(LocalHeap* local_heap,
   }
 
   heap()->StartIncrementalMarkingIfAllocationLimitIsReached(
-      local_heap, heap()->GCFlagsForIncrementalMarking(),
-      kGCCallbackScheduleIdleGarbageCollection);
+      local_heap, kGCCallbackScheduleIdleGarbageCollection);
 
   LargePageMetadata* page = AllocateLargePage(object_size, executable);
   if (page == nullptr) return AllocationResult::Failure();

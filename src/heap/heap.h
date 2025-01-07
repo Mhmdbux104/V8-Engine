@@ -1031,7 +1031,7 @@ class Heap final {
   V8_EXPORT_PRIVATE void StartIncrementalMarkingOnInterrupt();
 
   V8_EXPORT_PRIVATE void StartIncrementalMarkingIfAllocationLimitIsReached(
-      LocalHeap* local_heap, GCFlags gc_flags,
+      LocalHeap* local_heap,
       GCCallbackFlags gc_callback_flags = GCCallbackFlags::kNoGCCallbackFlags);
 
   // Synchronously finalizes incremental marking.
