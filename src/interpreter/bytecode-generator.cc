@@ -3294,9 +3294,69 @@ void BytecodeGenerator::BuildApplyDecoratorsToClassField(
       Token::kInit, HoleCheckMode::kElided);
 }
 
+void BytecodeGenerator::BuildApplyDecoratorsToPublicClassMethodOrAccessor(
+    ClassLiteral::Property* property, Register class_boilerplate,
+    Register computed_name, const AstRawString* kind_string) {
+  if (!property->decorator_list()) return;
+  ZonePtrList<Expression>* decorator_list = property->decorator_list();
+  RegisterList args =
+      register_allocator()->NewRegisterList(decorator_list->length() + 5);
+  builder()->StoreAccumulatorInRegister(args[0]);
+
+  if (property->is_computed_name()) {
+    builder()->MoveRegister(computed_name, args[1]);
+  } else {
+    builder()
+        ->LoadLiteral(property->key()->AsLiteral()->AsRawPropertyName())
+        .StoreAccumulatorInRegister(args[1]);
+  }
+  builder()
+      ->LoadBoolean(property->is_static())
+      .StoreAccumulatorInRegister(args[2])
+      .LoadLiteral(kind_string)
+      .StoreAccumulatorInRegister(args[3])
+      .MoveRegister(class_boilerplate, args[4]);
+
+  // Iterate decorators in reverse order.
+  for (int i = decorator_list->length() - 1; i >= 0; i--) {
+    VisitForRegisterValue(decorator_list->at(i),
+                          args[decorator_list->length() - i + 4]);
+  }
+  builder()->CallRuntime(
+      Runtime::kApplyDecoratorsToPublicMethodOrAccessorDefinition, args);
+}
+
+void BytecodeGenerator::BuildApplyDecoratorsToPrivateClassMethodOrAccessor(
+    ClassLiteral::Property* property, Register class_boilerplate,
+    Register class_constructor_or_brand, const AstRawString* kind_string) {
+  if (!property->decorator_list()) return;
+  ZonePtrList<Expression>* decorator_list = property->decorator_list();
+  RegisterList args =
+      register_allocator()->NewRegisterList(decorator_list->length() + 6);
+  builder()
+      ->StoreAccumulatorInRegister(args[0])
+      .LoadLiteral(property->key()->AsLiteral()->AsRawPropertyName())
+      .StoreAccumulatorInRegister(args[1])
+      .LoadBoolean(property->is_static())
+      .StoreAccumulatorInRegister(args[2])
+      .LoadLiteral(kind_string)
+      .StoreAccumulatorInRegister(args[3])
+      .MoveRegister(class_boilerplate, args[4])
+      .MoveRegister(class_constructor_or_brand, args[5]);
+
+  // Iterate decorators in reverse order.
+  for (int i = decorator_list->length() - 1; i >= 0; i--) {
+    VisitForRegisterValue(decorator_list->at(i),
+                          args[decorator_list->length() - i + 5]);
+  }
+  builder()->CallRuntime(
+      Runtime::kApplyDecoratorsToPrivateMethodOrAccessorDefinition, args);
+}
+
 void BytecodeGenerator::BuildPrivateClassMemberEvaluation(
     ClassLiteral::Property* property,
-    AccessorTable<ClassLiteral::Property>* private_accessors) {
+    AccessorTable<ClassLiteral::Property>* private_accessors,
+    Register class_boilerplate, Register class_constructor_or_brand) {
   DCHECK(property->is_private());
   switch (property->kind()) {
     case ClassLiteral::Property::FIELD: {
@@ -3317,8 +3377,11 @@ void BytecodeGenerator::BuildPrivateClassMemberEvaluation(
       break;
     }
     case ClassLiteral::Property::METHOD: {
-      RegisterAllocationScope register_scope(this);
+      RegisterAllocationScope inner_register_scope(this);
       VisitForAccumulatorValue(property->value());
+      BuildApplyDecoratorsToPrivateClassMethodOrAccessor(
+          property, class_boilerplate, class_constructor_or_brand,
+          ast_string_constants()->method_string());
       BuildVariableAssignment(property->private_name_var(), Token::kInit,
                               HoleCheckMode::kElided);
       break;
@@ -3331,15 +3394,17 @@ void BytecodeGenerator::BuildPrivateClassMemberEvaluation(
       auto* accessor_pair = private_accessors->LookupOrInsert(key);
       DCHECK_NULL(accessor_pair->getter);
       accessor_pair->getter = property;
+      VisitForAccumulatorValue(property->value());
+      BuildApplyDecoratorsToPrivateClassMethodOrAccessor(
+          property, class_boilerplate, class_constructor_or_brand,
+          ast_string_constants()->getter_string());
       if (accessor_pair->setter) {
         RegisterList accessors_reg = register_allocator()->NewRegisterList(2);
-        VisitForRegisterValue(property->value(), accessors_reg[0]);
+        builder()->StoreAccumulatorInRegister(accessors_reg[0]);
         BuildVariableLoad(property->private_name_var(), HoleCheckMode::kElided);
         builder()
             ->StoreAccumulatorInRegister(accessors_reg[1])
             .CallRuntime(Runtime::kCreatePrivateAccessors, accessors_reg);
-      } else {
-        VisitForAccumulatorValue(property->value());
       }
       BuildVariableAssignment(property->private_name_var(), Token::kInit,
                               HoleCheckMode::kElided);
@@ -3351,15 +3416,17 @@ void BytecodeGenerator::BuildPrivateClassMemberEvaluation(
       auto* accessor_pair = private_accessors->LookupOrInsert(key);
       DCHECK_NULL(accessor_pair->setter);
       accessor_pair->setter = property;
+      VisitForAccumulatorValue(property->value());
+      BuildApplyDecoratorsToPrivateClassMethodOrAccessor(
+          property, class_boilerplate, class_constructor_or_brand,
+          ast_string_constants()->setter_string());
       if (accessor_pair->getter) {
         RegisterList accessors_reg = register_allocator()->NewRegisterList(2);
-        VisitForRegisterValue(property->value(), accessors_reg[1]);
+        builder()->StoreAccumulatorInRegister(accessors_reg[1]);
         BuildVariableLoad(property->private_name_var(), HoleCheckMode::kElided);
         builder()
             ->StoreAccumulatorInRegister(accessors_reg[0])
             .CallRuntime(Runtime::kCreatePrivateAccessors, accessors_reg);
-      } else {
-        VisitForAccumulatorValue(property->value());
       }
       BuildVariableAssignment(property->private_name_var(), Token::kInit,
                               HoleCheckMode::kElided);
@@ -3408,12 +3475,13 @@ void BytecodeGenerator::BuildPrivateClassMemberEvaluation(
 }
 
 void BytecodeGenerator::BuildPublicClassMemberEvaluation(
-    ClassLiteral::Property* property, RegisterList* args) {
+    ClassLiteral::Property* property, RegisterList* args,
+    Register class_boilerplate) {
+  Register computed_name;
   if (property->is_computed_name()) {
-    Register key = register_allocator()->GrowRegisterList(args);
-
+    computed_name = register_allocator()->GrowRegisterList(args);
     builder()->SetExpressionAsStatementPosition(property->key());
-    BuildLoadPropertyKey(property, key);
+    BuildLoadPropertyKey(property, computed_name);
     if (property->is_static()) {
       // The static prototype property is read only. We handle the non
       // computed property name case in the parser. Since this is the only
@@ -3424,7 +3492,8 @@ void BytecodeGenerator::BuildPublicClassMemberEvaluation(
       BytecodeLabel done;
       builder()
           ->LoadLiteral(ast_string_constants()->prototype_string())
-          .CompareOperation(Token::kEqStrict, key, feedback_index(slot))
+          .CompareOperation(Token::kEqStrict, computed_name,
+                            feedback_index(slot))
           .JumpIfFalse(ToBooleanMode::kAlreadyBoolean, &done)
           .CallRuntime(Runtime::kThrowStaticPrototypeError)
           .Bind(&done);
@@ -3434,7 +3503,7 @@ void BytecodeGenerator::BuildPublicClassMemberEvaluation(
       DCHECK(!property->is_private());
       // Initialize field's name variable with the computed name.
       DCHECK_NOT_NULL(property->computed_name_var());
-      builder()->LoadAccumulatorWithRegister(key);
+      builder()->LoadAccumulatorWithRegister(computed_name);
       BuildVariableAssignment(property->computed_name_var(), Token::kInit,
                               HoleCheckMode::kElided);
     }
@@ -3471,7 +3540,27 @@ void BytecodeGenerator::BuildPublicClassMemberEvaluation(
   }
 
   Register value = register_allocator()->GrowRegisterList(args);
-  VisitForRegisterValue(property->value(), value);
+  VisitForAccumulatorValue(property->value());
+  if (property->decorator_list()) {
+    RegisterAllocationScope inner_register_scope(this);
+    const AstRawString* kind_string;
+    switch (property->kind()) {
+      case ClassLiteral::Property::METHOD:
+        kind_string = ast_string_constants()->method_string();
+        break;
+      case ClassLiteral::Property::GETTER:
+        kind_string = ast_string_constants()->getter_string();
+        break;
+      case ClassLiteral::Property::SETTER:
+        kind_string = ast_string_constants()->setter_string();
+        break;
+      default:
+        UNREACHABLE();
+    }
+    BuildApplyDecoratorsToPublicClassMethodOrAccessor(
+        property, class_boilerplate, computed_name, kind_string);
+  }
+  builder()->StoreAccumulatorInRegister(value);
 }
 
 void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name,
@@ -3482,13 +3571,15 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name,
 
   VisitDeclarations(expr->scope()->declarations());
   Register class_constructor = register_allocator()->NewRegister();
+  Register instance_initializers_register = register_allocator()->NewRegister();
+  Register brand = register_allocator()->NewRegister();
 
   // Create the class brand symbol and store it on the context during class
   // evaluation. This will be stored in the instance later in the constructor.
   // We do this early so that invalid access to private methods or accessors
   // in computed property keys throw.
+
   if (expr->scope()->brand() != nullptr) {
-    Register brand = register_allocator()->NewRegister();
     const AstRawString* class_name =
         expr->scope()->class_variable() != nullptr
             ? expr->scope()->class_variable()->raw_name()
@@ -3496,8 +3587,8 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name,
     builder()
         ->LoadLiteral(class_name)
         .StoreAccumulatorInRegister(brand)
-        .CallRuntime(Runtime::kCreatePrivateBrandSymbol, brand);
-    register_allocator()->ReleaseRegister(brand);
+        .CallRuntime(Runtime::kCreatePrivateBrandSymbol, brand)
+        .StoreAccumulatorInRegister(brand);
 
     BuildVariableAssignment(expr->scope()->brand(), Token::kInit,
                             HoleCheckMode::kElided);
@@ -3557,10 +3648,15 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name,
           expr->public_members()->at(public_members_index);
       if (private_member->key()->position() <
           public_member->key()->position()) {
-        BuildPrivateClassMemberEvaluation(private_member, &private_accessors);
+        Register class_constructor_or_brand =
+            private_member->is_static() ? class_constructor : brand;
+        BuildPrivateClassMemberEvaluation(private_member, &private_accessors,
+                                          class_boilerplate,
+                                          class_constructor_or_brand);
         private_members_index++;
       } else {
-        BuildPublicClassMemberEvaluation(public_member, &args);
+        BuildPublicClassMemberEvaluation(public_member, &args,
+                                         class_boilerplate);
         public_members_index++;
       }
     }
@@ -3569,15 +3665,31 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name,
            expr->private_non_field_members()->length()) {
       ClassLiteral::Property* private_member =
           expr->private_non_field_members()->at(private_members_index);
-      BuildPrivateClassMemberEvaluation(private_member, &private_accessors);
+      Register class_constructor_or_brand =
+          private_member->is_static() ? class_constructor : brand;
+      BuildPrivateClassMemberEvaluation(private_member, &private_accessors,
+                                        class_boilerplate,
+                                        class_constructor_or_brand);
       private_members_index++;
     }
 
     while (public_members_index < expr->public_members()->length()) {
       ClassLiteral::Property* public_member =
           expr->public_members()->at(public_members_index);
-      BuildPublicClassMemberEvaluation(public_member, &args);
+      BuildPublicClassMemberEvaluation(public_member, &args, class_boilerplate);
       public_members_index++;
+    }
+
+    if (expr->has_instance_method_or_accessor_decorators()) {
+      builder()
+          ->CallRuntime(Runtime::kMakeRunExtraInitializersFunction,
+                        class_boilerplate)
+          .StoreAccumulatorInRegister(instance_initializers_register);
+    } else {
+      // Reset the proxy to avoide generating related bytecode in
+      // `VisitInitializeClassMembersStatement` when there are no decorators
+      // for instance methods or accessors.
+      expr->ClearExtraInstanceInitializersProxy();
     }
 
     builder()->CallRuntime(Runtime::kDefineClass, args);
@@ -3681,13 +3793,34 @@ void BytecodeGenerator::BuildClassLiteral(ClassLiteral* expr, Register name,
                             HoleCheckMode::kElided);
   }
 
-  if (expr->instance_members_initializer_function() != nullptr) {
-    VisitForAccumulatorValue(expr->instance_members_initializer_function());
-
+  if (expr->instance_members_initializer_function() ||
+      expr->has_instance_method_or_accessor_decorators()) {
+    if (expr->instance_members_initializer_function()) {
+      VariableProxy* initializer_proxy =
+          expr->GetExtraInstanceInitializersProxy();
+      if (initializer_proxy) {
+        builder()->LoadAccumulatorWithRegister(instance_initializers_register);
+        BuildVariableAssignment(initializer_proxy->var(), Token::kInit,
+                                HoleCheckMode::kElided);
+      }
+      VisitForAccumulatorValue(expr->instance_members_initializer_function());
+    } else {
+      builder()->LoadAccumulatorWithRegister(instance_initializers_register);
+    }
     FeedbackSlot slot = feedback_spec()->AddStoreICSlot(language_mode());
     builder()
         ->StoreClassFieldsInitializer(class_constructor, feedback_index(slot))
         .LoadAccumulatorWithRegister(class_constructor);
+  }
+
+  if (expr->has_static_method_or_accessor_decorators()) {
+    RegisterAllocationScope inner_register_scope(this);
+    RegisterList args = register_allocator()->NewRegisterList(2);
+    builder()
+        ->MoveRegister(class_constructor, args[0])
+        .LoadConstantPoolEntry(class_boilerplate_entry)
+        .StoreAccumulatorInRegister(args[1])
+        .CallRuntime(Runtime::kRunStaticMethodExtraInitializers, args);
   }
 
   if (expr->static_initializer() != nullptr) {
@@ -3881,6 +4014,24 @@ void BytecodeGenerator::BuildClassProperty(ClassLiteral::Property* property) {
 
 void BytecodeGenerator::VisitInitializeClassMembersStatement(
     InitializeClassMembersStatement* stmt) {
+  RegisterAllocationScope register_scope(this);
+
+  BytecodeLabel done;
+  VariableProxy* extra_initializers_proxy = stmt->extra_initializers_proxy();
+  if (extra_initializers_proxy) {
+    Register callable = register_allocator()->NewRegister();
+    RegisterList args = register_allocator()->NewRegisterList(1);
+    BuildVariableLoad(extra_initializers_proxy->var(), HoleCheckMode::kElided);
+
+    builder()
+        ->JumpIfUndefined(&done)
+        .StoreAccumulatorInRegister(callable)
+        .MoveRegister(builder()->Receiver(), args[0])
+        .CallAnyReceiver(callable, args,
+                         feedback_index(feedback_spec()->AddCallICSlot()))
+        .Bind(&done);
+  }
+
   for (int i = 0; i < stmt->fields()->length(); i++) {
     BuildClassProperty(stmt->fields()->at(i));
   }

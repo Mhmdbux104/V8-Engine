@@ -497,6 +497,8 @@ extern enum MessageTemplate {
   kIllegalInvocation,
   kInvalidPrivateMemberWrite,
   kDecoratorAccessCalledOnNonObject,
+  kInvalidPrivateBrandInstance,
+  kInvalidPrivateBrandStatic,
   ...
 }
 

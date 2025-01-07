@@ -390,11 +390,23 @@ class BytecodeGenerator final : public AstVisitor<BytecodeGenerator> {
       ClassLiteral::Property* property);
   void BuildClassProperty(ClassLiteral::Property* property);
   void BuildApplyDecoratorsToClassField(ClassLiteral::Property* property);
+  // Expects the property value to be in the accumulator.
+  // Stores the result in the accumulator.
+  void BuildApplyDecoratorsToPublicClassMethodOrAccessor(
+      ClassLiteral::Property* property, Register class_boilerplate,
+      Register maybe_computed_name, const AstRawString* kind_string);
+  // Expects the property value to be in the accumulator.
+  // Stores the result in the accumulator.
+  void BuildApplyDecoratorsToPrivateClassMethodOrAccessor(
+      ClassLiteral::Property* property, Register class_boilerplate,
+      Register class_constructor_or_brand, const AstRawString* kind_string);
   void BuildPrivateClassMemberEvaluation(
       ClassLiteral::Property* property,
-      AccessorTable<ClassLiteral::Property>* accessor_table);
+      AccessorTable<ClassLiteral::Property>* accessor_table,
+      Register class_boilerplate, Register class_constructor_or_brand);
   void BuildPublicClassMemberEvaluation(ClassLiteral::Property* property,
-                                        RegisterList* args);
+                                        RegisterList* args,
+                                        Register class_boilerplate);
   void BuildClassLiteral(ClassLiteral* expr, Register name,
                          RegisterList decorators);
   void VisitClassLiteral(ClassLiteral* expr, Register name);

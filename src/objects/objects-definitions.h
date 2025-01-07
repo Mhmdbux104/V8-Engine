@@ -158,6 +158,8 @@ namespace internal {
   V(_, CLASS_POSITIONS_TYPE, ClassPositions, class_positions)                 \
   V(_, CODE_WRAPPER_TYPE, CodeWrapper, code_wrapper)                          \
   V(_, DEBUG_INFO_TYPE, DebugInfo, debug_info)                                \
+  V(_, DECORATOR_DATA_ADDENDUM_TYPE, DecoratorDataAddendum,                   \
+    decorator_data_addendum)                                                  \
   V(_, ENUM_CACHE_TYPE, EnumCache, enum_cache)                                \
   V(_, ERROR_STACK_DATA_TYPE, ErrorStackData, error_stack_data)               \
   V(_, FUNCTION_TEMPLATE_RARE_DATA_TYPE, FunctionTemplateRareData,            \

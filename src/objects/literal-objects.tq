@@ -23,6 +23,13 @@ extern class RegExpBoilerplateDescription extends Struct {
 }
 
 @cppObjectDefinition
+extern class DecoratorDataAddendum extends Struct {
+  extra_class_initializers: ArrayList;
+  extra_instance_initializers: ArrayList;
+  extra_static_initializers: ArrayList;
+}
+
+@cppObjectDefinition
 extern class ClassBoilerplate extends Struct {
   arguments_count: Smi;
   static_properties_template: Object;
@@ -31,5 +38,5 @@ extern class ClassBoilerplate extends Struct {
   instance_properties_template: Object;
   instance_elements_template: Object;
   instance_computed_properties: FixedArray;
-  extra_class_initializers: ArrayList;
+  decorator_data_addendum: DecoratorDataAddendum|Undefined;
 }

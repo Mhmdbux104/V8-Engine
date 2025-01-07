@@ -381,6 +381,15 @@ class RootVisitor;
   V(SharedFunctionInfo, decorator_access_get_sfi, DecoratorAccessGetSFI)       \
   V(SharedFunctionInfo, decorator_access_set_sfi, DecoratorAccessSetSFI)       \
   V(SharedFunctionInfo, decorator_access_has_sfi, DecoratorAccessHasSFI)       \
+  V(SharedFunctionInfo, decorator_private_accessor_access_get_sfi,             \
+    DecoratorPrivateAccessorAccessGetSFI)                                      \
+  V(SharedFunctionInfo, decorator_private_accessor_access_set_sfi,             \
+    DecoratorPrivateAccessorAccessSetSFI)                                      \
+  V(SharedFunctionInfo, decorator_private_method_access_get_sfi,               \
+    DecoratorPrivateMethodAccessGetSFI)                                        \
+  V(SharedFunctionInfo, decorator_private_access_has_sfi,                      \
+    DecoratorPrivateAccessHasSFI)                                              \
+  V(SharedFunctionInfo, run_extra_initializers_sfi, RunExtraInitializerSFI)    \
   BUILTINS_WITH_SFI_ROOTS_LIST(V)                                              \
   TRUSTED_ROOT_LIST(V)
 

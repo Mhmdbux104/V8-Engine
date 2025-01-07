@@ -671,6 +671,9 @@ class ParserBase {
     bool has_static_blocks : 1 = false;
     bool requires_brand : 1 = false;
     bool is_anonymous : 1 = false;
+    bool has_instance_method_or_accessor_decorators : 1 = false;
+    bool has_static_method_or_accessor_decorators : 1 = false;
+    bool has_decorated_members : 1 = false;
   };
 
   enum class PropertyPosition { kObjectLiteral, kClassLiteral };
@@ -2687,6 +2690,7 @@ ParserBase<Impl>::ParseClassPropertyDefinition(ClassInfo* class_info,
   DecoratorListT decorator_list = impl()->NullDecoratorList();
   if (v8_flags.js_decorators && peek() == Token::kAt) {
     decorator_list = ParseDecoratorList();
+    class_info->has_decorated_members = true;
   }
 
   int next_info_id = PeekNextInfoId();
@@ -2785,10 +2789,17 @@ ParserBase<Impl>::ParseClassPropertyDefinition(ClassInfo* class_info,
       FunctionKind kind =
           MethodKindFor(prop_info->is_static, prop_info->function_flags);
 
-      if (!prop_info->is_static && impl()->IsConstructor(prop_info->name)) {
-        class_info->has_seen_constructor = true;
-        kind = has_extends ? FunctionKind::kDerivedConstructor
-                           : FunctionKind::kBaseConstructor;
+      if (prop_info->is_static) {
+        class_info->has_static_method_or_accessor_decorators |=
+            !impl()->IsNull(decorator_list);
+      } else {
+        class_info->has_instance_method_or_accessor_decorators |=
+            !impl()->IsNull(decorator_list);
+        if (impl()->IsConstructor(prop_info->name)) {
+          class_info->has_seen_constructor = true;
+          kind = has_extends ? FunctionKind::kDerivedConstructor
+                             : FunctionKind::kBaseConstructor;
+        }
       }
 
       ExpressionT value = impl()->ParseFunctionLiteral(
@@ -2824,9 +2835,14 @@ ParserBase<Impl>::ParseClassPropertyDefinition(ClassInfo* class_info,
       if (prop_info->is_static) {
         kind = is_get ? FunctionKind::kStaticGetterFunction
                       : FunctionKind::kStaticSetterFunction;
+        class_info->has_static_method_or_accessor_decorators |=
+            !impl()->IsNull(decorator_list);
+
       } else {
         kind = is_get ? FunctionKind::kGetterFunction
                       : FunctionKind::kSetterFunction;
+        class_info->has_instance_method_or_accessor_decorators |=
+            !impl()->IsNull(decorator_list);
       }
 
       FunctionLiteralT value = impl()->ParseFunctionLiteral(
