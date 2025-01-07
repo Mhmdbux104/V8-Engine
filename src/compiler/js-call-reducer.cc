@@ -4655,7 +4655,14 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
       // TODO(jgruber): Inline this block below once TryGet is guaranteed to
       // succeed.
       FixedArrayRef bound_arguments = function.bound_arguments(broker());
+<<<<<<< HEAD   (9c09e7 Version 13.1.201.22)
       const int bound_arguments_length = bound_arguments.length();
+=======
+      const uint32_t bound_arguments_length = bound_arguments.length();
+      if (arity + bound_arguments_length > Code::kMaxArguments) {
+        return NoChange();
+      }
+>>>>>>> CHANGE (d35770 [compiler] Check max-args when calling bound functions)
       static constexpr int kInlineSize = 16;  // Arbitrary.
       base::SmallVector<Node*, kInlineSize> args;
       for (int i = 0; i < bound_arguments_length; ++i) {
