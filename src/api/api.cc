@@ -7656,6 +7656,42 @@ bool FunctionTemplate::IsLeafTemplateForApiObject(
   return self->IsLeafTemplateForApiObject(object);
 }
 
+Local<FunctionTemplate> FunctionTemplate::Clone(
+    v8::Isolate* isolate, v8::Local<v8::FunctionTemplate> cloned_parent) {
+  auto self = i::Cast<i::FunctionTemplateInfo>(Utils::OpenDirectHandle(this));
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+  i::DirectHandle<i::FunctionTemplateInfo> result =
+      i_isolate->factory()->CopyFunctionTemplateInfo(self);
+
+  i::DirectHandle<i::ObjectTemplateInfo> cloned_instance_template =
+      i_isolate->factory()->CopyObjectTemplateInfo(
+          direct_handle(
+              i::Cast<i::ObjectTemplateInfo>(self->GetInstanceTemplate()),
+              i_isolate),
+          result);
+  result->SetInstanceTemplate(i_isolate, result, cloned_instance_template);
+  cloned_instance_template->set_constructor(*result);
+
+  i::DirectHandle<i::ObjectTemplateInfo> cloned_prototype_template =
+      i_isolate->factory()->CopyObjectTemplateInfo(
+          direct_handle(
+              i::Cast<i::ObjectTemplateInfo>(self->GetPrototypeTemplate()),
+              i_isolate),
+          result);
+  result->SetPrototypeTemplate(i_isolate, result, cloned_prototype_template);
+
+  if (!cloned_parent.IsEmpty()) {
+    i::FunctionTemplateInfo::SetParentTemplate(
+        i_isolate, result, Utils::OpenDirectHandle(*cloned_parent));
+  } else {
+    i::FunctionTemplateInfo::SetParentTemplate(
+        i_isolate, result, i_isolate->factory()->undefined_value());
+  }
+
+  return Utils::ToLocal(result);
+}
+
 Local<External> v8::External::New(Isolate* v8_isolate, void* value) {
   static_assert(sizeof(value) == sizeof(i::Address));
   // Nullptr is not allowed here because serialization/deserialization of

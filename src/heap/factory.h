@@ -569,6 +569,12 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   Handle<JSObject> CopyJSObjectWithAllocationSite(
       DirectHandle<JSObject> object, DirectHandle<AllocationSite> site);
 
+  DirectHandle<FunctionTemplateInfo> CopyFunctionTemplateInfo(
+      DirectHandle<FunctionTemplateInfo> source);
+  DirectHandle<ObjectTemplateInfo> CopyObjectTemplateInfo(
+      DirectHandle<ObjectTemplateInfo> source,
+      DirectHandle<FunctionTemplateInfo> function_template);
+
   Handle<FixedArray> CopyFixedArrayWithMap(
       DirectHandle<FixedArray> array, DirectHandle<Map> map,
       AllocationType allocation = AllocationType::kYoung);

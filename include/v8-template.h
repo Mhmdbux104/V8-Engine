@@ -701,6 +701,9 @@ class V8_EXPORT FunctionTemplate : public Template {
    */
   bool IsLeafTemplateForApiObject(v8::Local<v8::Value> value) const;
 
+  Local<FunctionTemplate> Clone(v8::Isolate* isolate,
+                                v8::Local<v8::FunctionTemplate> cloned_parent);
+
   V8_INLINE static FunctionTemplate* Cast(Data* data);
 
  private:

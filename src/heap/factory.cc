@@ -2551,6 +2551,34 @@ Handle<JSObject> Factory::CopyJSObjectWithAllocationSite(
   return clone;
 }
 
+DirectHandle<FunctionTemplateInfo> Factory::CopyFunctionTemplateInfo(
+    DirectHandle<FunctionTemplateInfo> source) {
+  DirectHandle<FunctionTemplateInfo> dest =
+      NewFunctionTemplateInfo(source->length(), false);
+  DCHECK_EQ(source->AllocatedSize(), dest->AllocatedSize());
+  Heap::CopyBlock(dest->address(), source->address(), source->AllocatedSize());
+
+  Tagged<FunctionTemplateRareData> rare_data =
+      Cast<FunctionTemplateRareData>(source->rare_data(kAcquireLoad));
+  DirectHandle<FunctionTemplateRareData> cloned_rare_data =
+      NewFunctionTemplateRareData();
+  DCHECK_EQ(rare_data->AllocatedSize(), cloned_rare_data->AllocatedSize());
+  Heap::CopyBlock(cloned_rare_data->address(), rare_data->address(),
+                  rare_data->AllocatedSize());
+  dest->set_rare_data(*cloned_rare_data, kReleaseStore);
+  return dest;
+}
+
+DirectHandle<ObjectTemplateInfo> Factory::CopyObjectTemplateInfo(
+    DirectHandle<ObjectTemplateInfo> source,
+    DirectHandle<FunctionTemplateInfo> function_template) {
+  DirectHandle<ObjectTemplateInfo> dest =
+      NewObjectTemplateInfo(function_template, false);
+  DCHECK_EQ(source->AllocatedSize(), dest->AllocatedSize());
+  Heap::CopyBlock(dest->address(), source->address(), source->AllocatedSize());
+  return dest;
+}
+
 namespace {
 template <typename T>
 void initialize_length(Tagged<T> array, int length) {
