@@ -149,6 +149,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "cd4bdcbc_2301f040",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-07T10:05:19Z",
+      "side": 1,
+      "message": "no strong opinion, feel free to keep as-is.",
+      "parentUuid": "8f9d3bb5_1914a5ac",
+      "range": {
+        "startLine": 461,
+        "startChar": 0,
+        "endLine": 469,
+        "endChar": 3
+      },
+      "revId": "ceff6b1bcf23c60543ffab3d1711bb186d7d711f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "73bbca6d_4a8531f7",
         "filename": "include/v8-internal.h",
         "patchSetId": 19
@@ -212,6 +236,30 @@
       "side": 1,
       "message": "Good idea, we shall! However, I think for that to work we need to cast everything to `uint32_t` because IIUC, otherwise the `uint16_t`s get promototed to `int` and then integer underflow is UB so the compiler can optimize the code by assuming that the computation never underflows (which is not what we want). Does that sound correct to you?\nAlso I think for for the 2nd check (for subranges) it needs to be `tag_range.*last* - first` for the LHS, correct?",
       "parentUuid": "73bbca6d_4a8531f7",
+      "range": {
+        "startLine": 471,
+        "startChar": 50,
+        "endLine": 471,
+        "endChar": 77
+      },
+      "revId": "ceff6b1bcf23c60543ffab3d1711bb186d7d711f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "080753ba_fe830321",
+        "filename": "include/v8-internal.h",
+        "patchSetId": 19
+      },
+      "lineNbr": 471,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-07T10:05:19Z",
+      "side": 1,
+      "message": "I think actualy this won\u0027t work for subranges, just AI being AI.",
+      "parentUuid": "253b8a79_ca1d843a",
       "range": {
         "startLine": 471,
         "startChar": 50,
