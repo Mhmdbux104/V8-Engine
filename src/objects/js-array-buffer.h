@@ -129,6 +129,11 @@ class JSArrayBuffer
       ShouldThrow should_throw, size_t* page_size, size_t* initial_pages,
       size_t* max_pages);
 
+  static std::optional<MessageTemplate>
+  GetResizableBackingStorePageConfigurationImpl(
+      Isolate* isolate, size_t byte_length, size_t max_byte_length,
+      size_t* page_size, size_t* initial_pages, size_t* max_pages);
+
   // Allocates an ArrayBufferExtension for this array buffer, unless it is
   // already associated with an extension.
   V8_EXPORT_PRIVATE ArrayBufferExtension* EnsureExtension();
