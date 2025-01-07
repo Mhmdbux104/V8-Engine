@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "74cc102f_66f897ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-07T10:26:15Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "ed341a4e919251a4376d913e128ab4e84a0118aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02ca642e_59ee6cc1",
+        "filename": "tools/clusterfuzz/js_fuzzer/corpus.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-07T10:26:15Z",
+      "side": 1,
+      "message": "This method moved 1:1 from source_helpers.js.",
+      "revId": "ed341a4e919251a4376d913e128ab4e84a0118aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20f9c8af_fe4edb8f",
+        "filename": "tools/clusterfuzz/js_fuzzer/corpus.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-07T10:26:15Z",
+      "side": 1,
+      "message": "One is not much for a map. Will add fuzzilli in a follow up.\n\nThe other corpora don\u0027t have any specific logic yet.",
+      "revId": "ed341a4e919251a4376d913e128ab4e84a0118aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3420d025_6d4eb625",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_differential_fuzz.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-07T10:26:15Z",
+      "side": 1,
+      "message": "This tests the flag-specific logic in V8.",
+      "revId": "ed341a4e919251a4376d913e128ab4e84a0118aa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
