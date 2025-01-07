@@ -650,8 +650,7 @@ bool PagedSpaceAllocatorPolicy::EnsureAllocation(int size_in_bytes,
     // allocation function to mark the object black when incremental marking is
     // running.
     space_heap()->StartIncrementalMarkingIfAllocationLimitIsReached(
-        allocator_->local_heap(), space_heap()->GCFlagsForIncrementalMarking(),
-        kGCCallbackScheduleIdleGarbageCollection);
+        allocator_->local_heap(), kGCCallbackScheduleIdleGarbageCollection);
   }
 
   // We don't know exactly how much filler we need to align until space is
