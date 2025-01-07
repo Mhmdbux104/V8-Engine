@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "427e7caf_3a35509c",
+        "filename": "src/compiler/turboshaft/wasm-gc-typed-optimization-reducer.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 320,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-07T09:43:02Z",
+      "side": 1,
+      "message": "Thanks for checking, yes, the DCHECK encoded my naive assumption and luckily it was invalidated also by multiple fuzzers very quickly as well. 😊",
+      "parentUuid": "537e08a6_a5ec3e51",
+      "range": {
+        "startLine": 319,
+        "startChar": 63,
+        "endLine": 320,
+        "endChar": 76
+      },
+      "revId": "f231d83cb3c08754413b3ee1aa249cebd4d5445f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72946a1d_df861858",
