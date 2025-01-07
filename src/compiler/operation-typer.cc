@@ -730,7 +730,14 @@ Type OperationTyper::NumberMultiply(Type lhs, Type rhs) {
   DCHECK(rhs.Is(Type::Number()));
 
   if (lhs.IsNone() || rhs.IsNone()) return Type::None();
-  if (lhs.Is(Type::NaN()) || rhs.Is(Type::NaN())) return Type::NaN();
+  if (lhs.Is(Type::NaN()) || rhs.Is(Type::NaN())) {
+    if ((lhs.Is(Type::PlainNumber()) && lhs.Min() == -1) ||
+        (rhs.Is(Type::PlainNumber()) && rhs.Min() == -1)) {
+      return Type::NegativeNaN();
+    } else {
+      return Type::NaN();
+    }
+  }
 
   // Multiplication propagates NaN:
   //   NaN * x = NaN         (regardless of sign of x)

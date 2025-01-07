@@ -24,6 +24,8 @@ Node* TryGetConstant(JSGraph* jsgraph, Node* node, JSHeapBroker* broker) {
     result = jsgraph->UndefinedConstant();
   } else if (type.Is(Type::MinusZero())) {
     result = jsgraph->MinusZeroConstant();
+  } else if (type.Is(Type::NegativeNaN())) {
+    result = jsgraph->ConstantNoHole(-std::numeric_limits<double>::quiet_NaN());
   } else if (type.Is(Type::NaN())) {
     result = jsgraph->NaNConstant();
   } else if (type.IsHeapConstant()) {
@@ -35,7 +37,9 @@ Node* TryGetConstant(JSGraph* jsgraph, Node* node, JSHeapBroker* broker) {
   }
   DCHECK_EQ(result != nullptr, type.IsSingleton());
   DCHECK_IMPLIES(result != nullptr,
-                 type.Equals(NodeProperties::GetType(result)));
+                 type.Equals(NodeProperties::GetType(result)) ||
+                     (type.Is(Type::NaN()) &&
+                      NodeProperties::GetType(result).Is(Type::NaN())));
   return result;
 }
 
