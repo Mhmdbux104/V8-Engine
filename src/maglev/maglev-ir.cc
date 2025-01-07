@@ -5679,10 +5679,10 @@ void CheckedInternalizedString::GenerateCode(MaglevAssembler* masm,
                 instance_type, kIsNotStringMask,
                 __ GetDeoptLabel(node, DeoptimizeReason::kWrongMap));
             // Deopt if this isn't a thin string.
-            static_assert(base::bits::CountPopulation(kThinStringTagBit) == 1);
-            __ TestInt32AndJumpIfAllClear(
-                instance_type, kThinStringTagBit,
-                __ GetDeoptLabel(node, DeoptimizeReason::kWrongMap));
+            __ And(instance_type, Immediate(kStringRepresentationMask));
+            __ Cmp(instance_type, kThinStringTag);
+            __ j(not_equal,
+                 __ GetDeoptLabel(node, DeoptimizeReason::kWrongMap));
             // Load internalized string from thin string.
             __ LoadTaggedField(object, object, offsetof(ThinString, actual_));
             if (v8_flags.debug_code) {
