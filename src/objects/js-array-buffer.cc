@@ -219,6 +219,29 @@ Maybe<bool> JSArrayBuffer::GetResizableBackingStorePageConfiguration(
   return Just(true);
 }
 
+// static
+std::optional<MessageTemplate>
+JSArrayBuffer::GetResizableBackingStorePageConfigurationImpl(
+    Isolate* isolate, size_t byte_length, size_t max_byte_length,
+    size_t* page_size, size_t* initial_pages, size_t* max_pages) {
+  DCHECK_NOT_NULL(page_size);
+  DCHECK_NOT_NULL(initial_pages);
+  DCHECK_NOT_NULL(max_pages);
+
+  *page_size = AllocatePageSize();
+
+  if (!RoundUpToPageSize(byte_length, *page_size, JSArrayBuffer::kMaxByteLength,
+                         initial_pages)) {
+    return MessageTemplate::kInvalidArrayBufferLength;
+  }
+
+  if (!RoundUpToPageSize(max_byte_length, *page_size,
+                         JSArrayBuffer::kMaxByteLength, max_pages)) {
+    return MessageTemplate::kInvalidArrayBufferMaxLength;
+  }
+  return {};
+}
+
 ArrayBufferExtension* JSArrayBuffer::EnsureExtension() {
   ArrayBufferExtension* extension = this->extension();
   if (extension != nullptr) return extension;
