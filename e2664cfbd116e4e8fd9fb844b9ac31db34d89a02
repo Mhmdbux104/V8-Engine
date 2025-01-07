@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20739cab_40ed1848",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-07T19:20:44Z",
+      "side": 1,
+      "message": "Dominik: ptal\nShu: See comment below (and/or review)",
+      "revId": "e2664cfbd116e4e8fd9fb844b9ac31db34d89a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69c0bebd_6058e322",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-07T19:20:44Z",
+      "side": 1,
+      "message": "@syg@chromium.org: This is my interpretation of the old code here. It seems a bit unfortunate that we have to do this dance and it would probably be nicer if could just:\n1. Try to allocate backing and throw out of range if necessary.\n2. Allocate the AB with a backing in case 1. succeeded.\n\nThoughts?",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 7
+      },
+      "revId": "e2664cfbd116e4e8fd9fb844b9ac31db34d89a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
