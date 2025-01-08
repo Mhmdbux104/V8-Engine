@@ -167,27 +167,15 @@ bool IsLiveAtTarget(ValueNode* node, ControlNode* source, BasicBlock* target) {
   return node->live_range().end >= target->first_id();
 }
 
-// TODO(dmercadier): this function should never clear any registers, since dead
-// registers should always have been cleared:
-//  - Nodes without uses have their output registers cleared right after their
-//    allocation by `FreeRegistersUsedBy(node)`.
-//  - Once the last use of a Node has been processed, its register is freed (by
-//    UpdateUse, called from Assigned***Input, called by AssignInputs).
-// Thus, this function should DCHECK that all of the registers are live at
-// target, rather than clearing the ones that aren't.
 template <typename RegisterT>
-void ClearDeadFallthroughRegisters(RegisterFrameState<RegisterT>& registers,
-                                   ConditionalControlNode* control_node,
-                                   BasicBlock* target) {
+void CheckRegistersLiveAt(RegisterFrameState<RegisterT>& registers,
+                          ConditionalControlNode* control_node,
+                          BasicBlock* target) {
   RegListBase<RegisterT> list = registers.used();
   while (list != registers.empty()) {
     RegisterT reg = list.PopFirst();
     ValueNode* node = registers.GetValue(reg);
-    if (!IsLiveAtTarget(node, control_node, target)) {
-      registers.FreeRegistersUsedBy(node);
-      // Update the registers we're visiting to avoid revisiting this node.
-      list.clear(registers.free());
-    }
+    CHECK(IsLiveAtTarget(node, control_node, target));
   }
 }
 
@@ -985,10 +973,8 @@ void StraightForwardRegisterAllocator::InitializeConditionalBranchTarget(
 
   // Clear dead fall-through registers.
   DCHECK_EQ(control_node->id() + 1, target->first_id());
-  ClearDeadFallthroughRegisters<Register>(general_registers_, control_node,
-                                          target);
-  ClearDeadFallthroughRegisters<DoubleRegister>(double_registers_, control_node,
-                                                target);
+  CheckRegistersLiveAt<Register>(general_registers_, control_node, target);
+  CheckRegistersLiveAt<DoubleRegister>(double_registers_, control_node, target);
 }
 
 void StraightForwardRegisterAllocator::AllocateControlNode(ControlNode* node,
