@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47267ff_2bd95e0b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 38
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-08T22:17:43Z",
+      "side": 1,
+      "message": "We have some bot failures and I am working on fixing them. In the meanwhile, we can start revieweing the code. Thanks",
+      "revId": "917a4caf7dbaed7a9530f826298c4e29302fabf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc4aebb_c386dd61",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 38
+      },
+      "lineNbr": 522,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-08T22:17:43Z",
+      "side": 1,
+      "message": "This line was needed to pass `whitespace.js` test. The byteLength of the buffer should be same as the typed array. In our implementation, we created buffer with the maximum needed length, so we need to update the length after creating the typed array. I cannot think of any better workaround. Please let me know if you have any suggestions here.",
+      "range": {
+        "startLine": 522,
+        "startChar": 2,
+        "endLine": 522,
+        "endChar": 48
+      },
+      "revId": "917a4caf7dbaed7a9530f826298c4e29302fabf2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
