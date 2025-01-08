@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c70c3a5b_02dc2a8c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-08T14:05:09Z",
+      "side": 1,
+      "message": "Thanks, LGTM with one nit",
+      "revId": "1e8df8355990309d3f4fbfc8b5b23a2cc28d848c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "021203c5_577fe20c",
+        "filename": "src/objects/js-array-buffer.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-08T14:05:09Z",
+      "side": 1,
+      "message": "Nit: Maybe name this `CreateExtension` instead to emphasize that this always creates a new extension now.",
+      "revId": "1e8df8355990309d3f4fbfc8b5b23a2cc28d848c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
