@@ -63,6 +63,30 @@
       },
       "revId": "e2664cfbd116e4e8fd9fb844b9ac31db34d89a02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd25feca_b100591d",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-08T08:59:53Z",
+      "side": 1,
+      "message": "Yes, I am talking about the old comment and subtleness wrt to observable ordering. Thanks for your help here.\n\n\u003e Given that we have interop and spec compliance across Safari and Chrome today, and that your existing code doesn\u0027t seem that hard to read to me, I\u0027d err on the safe side and keep the ordering as the spec says.\n\u003e \n\nAlright!\n\nJust to double check: I am preserving the order for `construct.prototype` and the AB allocation. However, I did move the actual backing store allocation into the front as well. That\u0027s basically `BackingStore::Allocate()`, which cannot throw though.\n\nIn that sense, I am moving a possible fatal (non catchable) OOM _before_ the invocaton of AB related stuff.\n\nI guess that\u0027s fine since these OOMs are fatal and not catchable? In that sense, they may happen anyways at any time and we may crash?\n\nIf you think this ordering is also important (even though I think it\u0027s non-observable), then the fix will still work (as the extension will be immutable) but the fix will look slightly more ugly.",
+      "parentUuid": "34ed22f5_3eaecedb",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 7
+      },
+      "revId": "e2664cfbd116e4e8fd9fb844b9ac31db34d89a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
