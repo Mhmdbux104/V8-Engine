@@ -81,6 +81,24 @@
       "parentUuid": "8f42e281_5d919f2a",
       "revId": "d8599197edee677f832585d723f387de20927f80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ecf4ef0_1e94eb86",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8298,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-08T14:49:39Z",
+      "side": 1,
+      "message": "Thanks, still these test cases only cover code generation / matching, there isn\u0027t a test case executing the instruction, correct? Can we add a test case with the matching immediates that will emit the new instruction? We don\u0027t need to check that the optimization is done as your test cases cover that but it would make sure that the executed code produces the correct result and doesn\u0027t crash.",
+      "parentUuid": "851d0b4b_8f9db506",
+      "revId": "d8599197edee677f832585d723f387de20927f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
