@@ -33,6 +33,24 @@
       "message": "This case here lgtm. Don\u0027t we have _a lot_ of this code in Chromium? Maybe I am off but I have seen and used this pattern a lot. It also generally avoids including deps in header files.",
       "revId": "fb3fd7f71651a4ce4be21350c4adf310378e35b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4638bbc8_fcdc86dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339017
+      },
+      "writtenOn": "2025-01-08T15:30:06Z",
+      "side": 1,
+      "message": "Yes, there are many instances. Note this is specifically about unique_ptr and not any forward decl though",
+      "parentUuid": "079f54a7_9be335eb",
+      "revId": "fb3fd7f71651a4ce4be21350c4adf310378e35b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
