@@ -16,6 +16,23 @@
       "message": "PTAL! :)",
       "revId": "44f600ca66ebca53bd76ae0872939858ae4f893f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0920ac80_c60a3c81",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-01-08T11:51:05Z",
+      "side": 1,
+      "message": "LGTM! I\u0027m not fan of the boolean can_be_invalid, but I didn\u0027t find a better way for that! You could split Map() to Map() and GetValidMap()...",
+      "revId": "44f600ca66ebca53bd76ae0872939858ae4f893f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
