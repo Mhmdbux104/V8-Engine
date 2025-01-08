@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2432eea_f6d342e3",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3081,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-08T12:59:54Z",
+      "side": 1,
+      "message": "What happens if we acquire a register and not use it, does it still create register allocator pressure? If yes, I\u0027d propose to move this inside the if and the elseif.",
+      "range": {
+        "startLine": 3081,
+        "startChar": 6,
+        "endLine": 3081,
+        "endChar": 49
+      },
+      "revId": "d8599197edee677f832585d723f387de20927f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f42e281_5d919f2a",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8298,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-08T12:59:54Z",
+      "side": 1,
+      "message": "Can you please add a test case covering the new instruction code?",
+      "revId": "d8599197edee677f832585d723f387de20927f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
