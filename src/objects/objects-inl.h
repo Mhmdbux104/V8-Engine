@@ -288,7 +288,23 @@ template <>
 struct CastTraits<FreshlyAllocatedBigInt> : public CastTraits<BigInt> {};
 template <>
 struct CastTraits<JSIteratorResult> : public CastTraits<JSObject> {};
-
+template <>
+struct CastTraits<JSClassDecoratorContextObject> : public CastTraits<JSObject> {
+};
+template <>
+struct CastTraits<JSClassElementDecoratorContextObject>
+    : public CastTraits<JSObject> {};
+template <>
+struct CastTraits<JSDecoratorAccessObject> : public CastTraits<JSObject> {};
+template <>
+struct CastTraits<JSDecoratorMethodOrGetterAccessObject>
+    : public CastTraits<JSObject> {};
+template <>
+struct CastTraits<JSDecoratorSetterAccessObject> : public CastTraits<JSObject> {
+};
+template <>
+struct CastTraits<JSDecoratorAutoAccessorValue> : public CastTraits<JSObject> {
+};
 template <>
 struct CastTraits<DeoptimizationFrameTranslation>
     : public CastTraits<TrustedByteArray> {};

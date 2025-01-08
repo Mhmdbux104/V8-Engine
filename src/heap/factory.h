@@ -840,6 +840,48 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   Handle<JSAsyncFromSyncIterator> NewJSAsyncFromSyncIterator(
       DirectHandle<JSReceiver> sync_iterator, DirectHandle<Object> next);
 
+  Handle<JSDecoratorAccessObject> NewJSDecoratorAccessObject(
+      DirectHandle<Name> name);
+
+  Handle<JSDecoratorMethodOrGetterAccessObject>
+  NewJSDecoratorPublicMethodAccessObject(DirectHandle<Name> name);
+
+  Handle<JSDecoratorSetterAccessObject> NewJSDecoratorPublicSetterAccessObject(
+      DirectHandle<Name> name);
+
+  Handle<JSDecoratorMethodOrGetterAccessObject>
+  NewJSDecoratorPrivateMethodAccessObject(
+      Handle<Context> decorator_access_context);
+
+  Handle<JSDecoratorMethodOrGetterAccessObject>
+  NewJSDecoratorPrivateGetterAccessObject(
+      Handle<Context> decorator_access_context);
+
+  Handle<JSDecoratorSetterAccessObject> NewJSDecoratorPrivateSetterAccessObject(
+      Handle<Context> decorator_access_context);
+
+  Handle<JSDecoratorAccessObject> NewJSDecoratorPrivateAutoAccessorAccessObject(
+      Handle<Context> decorator_access_get_context,
+      Handle<Context> decorator_access_set_context);
+
+  Handle<JSDecoratorAutoAccessorValue> NewJSDecoratorAutoAccessorValue(
+      Handle<Object> get, Handle<Object> set);
+
+  Handle<JSFunction> NewDecoratorAddInitializerFunction(
+      Isolate* isolate, DirectHandle<ArrayList> extra_class_initializers);
+
+  Handle<JSFunction> NewDecoratorRunExtraInitializersFunction(
+      Isolate* isolate, DirectHandle<ArrayList> extra_class_initializers);
+
+  Handle<JSClassDecoratorContextObject> NewJSClassDecoratorContextObject(
+      DirectHandle<String> name, Handle<JSFunction> add_initializer_function);
+
+  Handle<JSClassElementDecoratorContextObject>
+  NewJSClassElementDecoratorContextObject(
+      DirectHandle<String> kind, Handle<JSObject> decorator_access_object,
+      DirectHandle<Boolean> is_static, DirectHandle<Boolean> is_private,
+      DirectHandle<String> name, Handle<JSFunction> add_initializer_function);
+
   Handle<JSMap> NewJSMap();
   Handle<JSSet> NewJSSet();
 

@@ -1040,6 +1040,14 @@ void ObjectBoilerplateDescription::ObjectBoilerplateDescriptionPrint(
   os << "\n";
 }
 
+void DecoratorDataAddendum::DecoratorDataAddendumPrint(std::ostream& os) {
+  PrintHeader(os, "DecoratorDataAddendum");
+  os << "\n - extra_class_initializers: " << extra_class_initializers();
+  os << "\n - extra_instance_initializers: " << extra_instance_initializers();
+  os << "\n - extra_static_initializers: " << extra_static_initializers();
+  os << "\n";
+}
+
 void ClassBoilerplate::ClassBoilerplatePrint(std::ostream& os) {
   PrintHeader(os, "ClassBoilerplate");
   os << "\n - arguments_count: " << arguments_count();
@@ -1049,6 +1057,12 @@ void ClassBoilerplate::ClassBoilerplatePrint(std::ostream& os) {
   os << "\n - instance_properties_template: " << instance_properties_template();
   os << "\n - instance_elements_template: " << instance_elements_template();
   os << "\n - instance_computed_properties: " << instance_computed_properties();
+  if (IsUndefined(decorator_data_addendum())) {
+    os << "\n - <undefined>";
+  } else {
+    Cast<DecoratorDataAddendum>(decorator_data_addendum())
+        ->DecoratorDataAddendumPrint(os);
+  }
   os << "\n";
 }
 

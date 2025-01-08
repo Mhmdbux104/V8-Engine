@@ -644,6 +644,17 @@ class ObjectDescriptor {
   Handle<Object> temp_handle_;
 };
 
+template <typename IsolateT>
+Handle<DecoratorDataAddendum> DecoratorDataAddendum::New(IsolateT* isolate) {
+  auto result = Cast<DecoratorDataAddendum>(isolate->factory()->NewStruct(
+      DECORATOR_DATA_ADDENDUM_TYPE, AllocationType::kYoung));
+
+  result->set_extra_class_initializers(*isolate->factory()->NewArrayList(0));
+  result->set_extra_instance_initializers(*isolate->factory()->NewArrayList(0));
+  result->set_extra_static_initializers(*isolate->factory()->NewArrayList(0));
+  return result;
+}
+
 template <typename IsolateT, typename PropertyDict>
 void ClassBoilerplate::AddToPropertiesTemplate(
     IsolateT* isolate, Handle<PropertyDict> dictionary, Handle<Name> name,
@@ -820,6 +831,11 @@ Handle<ClassBoilerplate> ClassBoilerplate::New(IsolateT* isolate,
   result->set_instance_elements_template(*instance_desc.elements_template());
   result->set_instance_computed_properties(
       *instance_desc.computed_properties());
+  if (expr->has_decorators_or_decorated_members()) {
+    result->set_decorator_data_addendum(*DecoratorDataAddendum::New(isolate));
+  } else {
+    result->set_decorator_data_addendum(*factory->undefined_value());
+  }
 
   return scope.CloseAndEscape(result);
 }

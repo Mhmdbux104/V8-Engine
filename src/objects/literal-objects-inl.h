@@ -85,6 +85,18 @@ int ObjectBoilerplateDescription::boilerplate_properties_count() const {
 }
 
 //
+// DecoratorDataAddendum
+//
+
+OBJECT_CONSTRUCTORS_IMPL(DecoratorDataAddendum, Struct)
+ACCESSORS(DecoratorDataAddendum, extra_class_initializers, Tagged<ArrayList>,
+          kExtraClassInitializersOffset)
+ACCESSORS(DecoratorDataAddendum, extra_instance_initializers, Tagged<ArrayList>,
+          kExtraInstanceInitializersOffset)
+ACCESSORS(DecoratorDataAddendum, extra_static_initializers, Tagged<ArrayList>,
+          kExtraStaticInitializersOffset)
+
+//
 // ClassBoilerplate
 //
 
@@ -103,6 +115,8 @@ ACCESSORS(ClassBoilerplate, instance_elements_template, Tagged<Object>,
           kInstanceElementsTemplateOffset)
 ACCESSORS(ClassBoilerplate, instance_computed_properties, Tagged<FixedArray>,
           kInstanceComputedPropertiesOffset)
+ACCESSORS(ClassBoilerplate, decorator_data_addendum, Tagged<Object>,
+          kDecoratorDataAddendumOffset)
 
 //
 // ArrayBoilerplateDescription

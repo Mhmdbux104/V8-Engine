@@ -2403,6 +2403,12 @@ void ObjectBoilerplateDescription::ObjectBoilerplateDescriptionVerify(
   }
 }
 
+void DecoratorDataAddendum::DecoratorDataAddendumVerify(Isolate* isolate) {
+  Object::VerifyPointer(isolate, extra_class_initializers());
+  Object::VerifyPointer(isolate, extra_instance_initializers());
+  Object::VerifyPointer(isolate, extra_static_initializers());
+}
+
 void ClassBoilerplate::ClassBoilerplateVerify(Isolate* isolate) {
   CHECK(IsSmi(TaggedField<Object>::load(*this, kArgumentsCountOffset)));
   Object::VerifyPointer(isolate, static_properties_template());
@@ -2412,6 +2418,7 @@ void ClassBoilerplate::ClassBoilerplateVerify(Isolate* isolate) {
   Object::VerifyPointer(isolate, instance_properties_template());
   Object::VerifyPointer(isolate, instance_elements_template());
   Object::VerifyPointer(isolate, instance_computed_properties());
+  Object::VerifyPointer(isolate, decorator_data_addendum());
   CHECK(IsFixedArray(instance_computed_properties()));
 }
 

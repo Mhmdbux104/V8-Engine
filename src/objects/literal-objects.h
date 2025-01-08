@@ -127,6 +127,32 @@ class RegExpBoilerplateDescription : public Struct {
   OBJECT_CONSTRUCTORS(RegExpBoilerplateDescription, Struct);
 };
 
+class DecoratorDataAddendum : public Struct {
+ public:
+  DECL_ACCESSORS(extra_class_initializers, Tagged<ArrayList>)
+  DECL_ACCESSORS(extra_instance_initializers, Tagged<ArrayList>)
+  DECL_ACCESSORS(extra_static_initializers, Tagged<ArrayList>)
+
+#define FIELD_LIST(V)                              \
+  V(kExtraClassInitializersOffset, kTaggedSize)    \
+  V(kExtraInstanceInitializersOffset, kTaggedSize) \
+  V(kExtraStaticInitializersOffset, kTaggedSize)   \
+  V(kHeaderSize, 0)                                \
+  V(kSize, 0)
+
+  DEFINE_FIELD_OFFSET_CONSTANTS(Struct::kHeaderSize, FIELD_LIST)
+#undef FIELD_LIST
+
+  DECL_VERIFIER(DecoratorDataAddendum)
+  DECL_PRINTER(DecoratorDataAddendum)
+
+  template <typename IsolateT>
+  static Handle<DecoratorDataAddendum> New(IsolateT* isolate);
+
+ private:
+  OBJECT_CONSTRUCTORS(DecoratorDataAddendum, Struct);
+};
+
 class ClassBoilerplate : public Struct {
   OBJECT_CONSTRUCTORS(ClassBoilerplate, Struct);
 
@@ -165,6 +191,7 @@ class ClassBoilerplate : public Struct {
   DECL_ACCESSORS(instance_properties_template, Tagged<Object>)
   DECL_ACCESSORS(instance_elements_template, Tagged<Object>)
   DECL_ACCESSORS(instance_computed_properties, Tagged<FixedArray>)
+  DECL_ACCESSORS(decorator_data_addendum, Tagged<Object>)
 
   template <typename IsolateT, typename Dictionary>
   static void AddToPropertiesTemplate(IsolateT* isolate,
@@ -186,6 +213,7 @@ class ClassBoilerplate : public Struct {
   V(kInstancePropertiesTemplateOffset, kTaggedSize)                     \
   V(kInstanceElementsTemplateOffset, kTaggedSize)                       \
   V(kInstanceComputedPropertiesOffset, kTaggedSize)                     \
+  V(kDecoratorDataAddendumOffset, kTaggedSize)                          \
   V(kUnalignedHeaderSize, OBJECT_POINTER_PADDING(kUnalignedHeaderSize)) \
   V(kHeaderSize, 0)                                                     \
   V(kSize, 0)

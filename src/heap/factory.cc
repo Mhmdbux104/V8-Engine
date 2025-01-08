@@ -13,6 +13,7 @@
 #include "src/ast/ast-source-ranges.h"
 #include "src/base/bits.h"
 #include "src/builtins/accessors.h"
+#include "src/builtins/builtins-decorators.h"
 #include "src/builtins/constants-table-builder.h"
 #include "src/codegen/compilation-cache.h"
 #include "src/codegen/compiler.h"
@@ -3555,6 +3556,320 @@ Handle<JSAsyncFromSyncIterator> Factory::NewJSAsyncFromSyncIterator(
   raw->set_sync_iterator(*sync_iterator, SKIP_WRITE_BARRIER);
   raw->set_next(*next, SKIP_WRITE_BARRIER);
   return iterator;
+}
+
+namespace {
+Handle<Context> NewDecoratorAccessContext(Isolate* isolate,
+                                          DirectHandle<Name> name) {
+  Handle<Context> decorator_access_context =
+      isolate->factory()->NewBuiltinContext(
+          isolate->native_context(),
+          DecoratorsBuiltins::kDecoratorAccessContextLength);
+  decorator_access_context->set(DecoratorsBuiltins::kNameContextSlot, *name);
+  return decorator_access_context;
+}
+
+Handle<JSDecoratorMethodOrGetterAccessObject>
+NewJSDecoratorMethodOrGetterAccessObjectImpl(
+    Isolate* isolate, Handle<Context> decorator_access_context,
+    Handle<SharedFunctionInfo> get_info, Handle<SharedFunctionInfo> has_info) {
+  DirectHandle<Map> map(isolate->native_context()
+                            ->js_decorator_method_or_getter_access_object_map(),
+                        isolate);
+  Handle<JSDecoratorMethodOrGetterAccessObject> access_object =
+      Cast<JSDecoratorMethodOrGetterAccessObject>(
+          isolate->factory()->NewJSObjectFromMap(map, AllocationType::kYoung));
+  Handle<JSFunction> get =
+      Factory::JSFunctionBuilder{isolate, get_info, decorator_access_context}
+          .set_map(isolate->strict_function_without_prototype_map())
+          .set_allocation_type(AllocationType::kYoung)
+          .Build();
+  Handle<JSFunction> has =
+      Factory::JSFunctionBuilder{isolate, has_info, decorator_access_context}
+          .set_map(isolate->strict_function_without_prototype_map())
+          .set_allocation_type(AllocationType::kYoung)
+          .Build();
+  DisallowGarbageCollection no_gc;
+  Tagged<JSDecoratorMethodOrGetterAccessObject> raw = *access_object;
+  raw->set_get(*get, SKIP_WRITE_BARRIER);
+  raw->set_has(*has, SKIP_WRITE_BARRIER);
+  return access_object;
+}
+
+Handle<JSDecoratorSetterAccessObject> NewJSDecoratorSetterAccessObjectImpl(
+    Isolate* isolate, Handle<Context> decorator_access_context,
+    Handle<SharedFunctionInfo> set_info, Handle<SharedFunctionInfo> has_info) {
+  DirectHandle<Map> map(
+      isolate->native_context()->js_decorator_setter_access_object_map(),
+      isolate);
+  Handle<JSDecoratorSetterAccessObject> access_object =
+      Cast<JSDecoratorSetterAccessObject>(
+          isolate->factory()->NewJSObjectFromMap(map, AllocationType::kYoung));
+  Handle<JSFunction> set =
+      Factory::JSFunctionBuilder{isolate, set_info, decorator_access_context}
+          .set_map(isolate->strict_function_without_prototype_map())
+          .set_allocation_type(AllocationType::kYoung)
+          .Build();
+  Handle<JSFunction> has =
+      Factory::JSFunctionBuilder{isolate, has_info, decorator_access_context}
+          .set_map(isolate->strict_function_without_prototype_map())
+          .set_allocation_type(AllocationType::kYoung)
+          .Build();
+  DisallowGarbageCollection no_gc;
+  Tagged<JSDecoratorSetterAccessObject> raw = *access_object;
+  raw->set_set(*set, SKIP_WRITE_BARRIER);
+  raw->set_has(*has, SKIP_WRITE_BARRIER);
+  return access_object;
+}
+
+Handle<JSDecoratorAccessObject> NewJSDecoratorAutoAccessorAccessObjectImpl(
+    Isolate* isolate, Handle<Context> decorator_access_get_context,
+    Handle<Context> decorator_access_set_context,
+    Handle<SharedFunctionInfo> get_info, Handle<SharedFunctionInfo> set_info,
+    Handle<SharedFunctionInfo> has_info) {
+  DirectHandle<Map> map(
+      isolate->native_context()->js_decorator_access_object_map(), isolate);
+  Handle<JSDecoratorAccessObject> access_object = Cast<JSDecoratorAccessObject>(
+      isolate->factory()->NewJSObjectFromMap(map, AllocationType::kYoung));
+  Handle<JSFunction> get =
+      Factory::JSFunctionBuilder{isolate, get_info,
+                                 decorator_access_get_context}
+          .set_map(isolate->strict_function_without_prototype_map())
+          .set_allocation_type(AllocationType::kYoung)
+          .Build();
+  Handle<JSFunction> set =
+      Factory::JSFunctionBuilder{isolate, set_info,
+                                 decorator_access_set_context}
+          .set_map(isolate->strict_function_without_prototype_map())
+          .set_allocation_type(AllocationType::kYoung)
+          .Build();
+  Handle<JSFunction> has =
+      Factory::JSFunctionBuilder{isolate, has_info,
+                                 decorator_access_get_context}
+          .set_map(isolate->strict_function_without_prototype_map())
+          .set_allocation_type(AllocationType::kYoung)
+          .Build();
+  DisallowGarbageCollection no_gc;
+  Tagged<JSDecoratorAccessObject> raw = *access_object;
+  raw->set_get(*get, SKIP_WRITE_BARRIER);
+  raw->set_set(*set, SKIP_WRITE_BARRIER);
+  raw->set_has(*has, SKIP_WRITE_BARRIER);
+  return access_object;
+}
+
+}  // namespace
+
+Handle<JSDecoratorAccessObject> Factory::NewJSDecoratorAccessObject(
+    DirectHandle<Name> name) {
+  Factory* factory = isolate()->factory();
+  DirectHandle<Map> map(
+      isolate()->native_context()->js_decorator_access_object_map(), isolate());
+  Handle<JSDecoratorAccessObject> access_object = Cast<JSDecoratorAccessObject>(
+      NewJSObjectFromMap(map, AllocationType::kYoung));
+  Handle<Context> decorator_access_context = factory->NewBuiltinContext(
+      isolate()->native_context(),
+      DecoratorsBuiltins::kDecoratorAccessContextLength);
+  decorator_access_context->set(DecoratorsBuiltins::kNameContextSlot, *name);
+  Handle<SharedFunctionInfo> get_info(
+      isolate()->heap()->decorator_access_get_sfi(), isolate());
+  Handle<JSFunction> get =
+      Factory::JSFunctionBuilder{isolate(), get_info, decorator_access_context}
+          .set_map(isolate()->strict_function_without_prototype_map())
+          .set_allocation_type(AllocationType::kYoung)
+          .Build();
+  Handle<SharedFunctionInfo> set_info(
+      isolate()->heap()->decorator_access_set_sfi(), isolate());
+  Handle<JSFunction> set =
+      Factory::JSFunctionBuilder{isolate(), set_info, decorator_access_context}
+          .set_map(isolate()->strict_function_without_prototype_map())
+          .set_allocation_type(AllocationType::kYoung)
+          .Build();
+  Handle<SharedFunctionInfo> has_info(
+      isolate()->heap()->decorator_access_has_sfi(), isolate());
+  Handle<JSFunction> has =
+      Factory::JSFunctionBuilder{isolate(), has_info, decorator_access_context}
+          .set_map(isolate()->strict_function_without_prototype_map())
+          .set_allocation_type(AllocationType::kYoung)
+          .Build();
+  DisallowGarbageCollection no_gc;
+  Tagged<JSDecoratorAccessObject> raw = *access_object;
+  raw->set_get(*get, SKIP_WRITE_BARRIER);
+  raw->set_set(*set, SKIP_WRITE_BARRIER);
+  raw->set_has(*has, SKIP_WRITE_BARRIER);
+  return access_object;
+}
+
+Handle<JSDecoratorMethodOrGetterAccessObject>
+Factory::NewJSDecoratorPublicMethodAccessObject(DirectHandle<Name> name) {
+  Handle<SharedFunctionInfo> get_info(
+      isolate()->heap()->decorator_access_get_sfi(), isolate());
+  Handle<SharedFunctionInfo> has_info(
+      isolate()->heap()->decorator_access_has_sfi(), isolate());
+  Handle<Context> decorator_access_context =
+      NewDecoratorAccessContext(isolate(), name);
+  return NewJSDecoratorMethodOrGetterAccessObjectImpl(
+      isolate(), decorator_access_context, get_info, has_info);
+}
+
+Handle<JSDecoratorSetterAccessObject>
+Factory::NewJSDecoratorPublicSetterAccessObject(DirectHandle<Name> name) {
+  Handle<SharedFunctionInfo> set_info(
+      isolate()->heap()->decorator_access_set_sfi(), isolate());
+  Handle<SharedFunctionInfo> has_info(
+      isolate()->heap()->decorator_access_has_sfi(), isolate());
+  Handle<Context> decorator_access_context =
+      NewDecoratorAccessContext(isolate(), name);
+  return NewJSDecoratorSetterAccessObjectImpl(
+      isolate(), decorator_access_context, set_info, has_info);
+}
+
+Handle<JSDecoratorMethodOrGetterAccessObject>
+Factory::NewJSDecoratorPrivateMethodAccessObject(
+    Handle<Context> decorator_access_context) {
+  Handle<SharedFunctionInfo> get_info(
+      isolate()->heap()->decorator_private_method_access_get_sfi(), isolate());
+  Handle<SharedFunctionInfo> has_info(
+      isolate()->heap()->decorator_private_access_has_sfi(), isolate());
+  return NewJSDecoratorMethodOrGetterAccessObjectImpl(
+      isolate(), decorator_access_context, get_info, has_info);
+}
+
+Handle<JSDecoratorMethodOrGetterAccessObject>
+Factory::NewJSDecoratorPrivateGetterAccessObject(
+    Handle<Context> decorator_access_context) {
+  Handle<SharedFunctionInfo> get_info(
+      isolate()->heap()->decorator_private_accessor_access_get_sfi(),
+      isolate());
+  Handle<SharedFunctionInfo> has_info(
+      isolate()->heap()->decorator_private_access_has_sfi(), isolate());
+  return NewJSDecoratorMethodOrGetterAccessObjectImpl(
+      isolate(), decorator_access_context, get_info, has_info);
+}
+
+Handle<JSDecoratorSetterAccessObject>
+Factory::NewJSDecoratorPrivateSetterAccessObject(
+    Handle<Context> decorator_access_context) {
+  Handle<SharedFunctionInfo> set_info(
+      isolate()->heap()->decorator_private_accessor_access_set_sfi(),
+      isolate());
+  Handle<SharedFunctionInfo> has_info(
+      isolate()->heap()->decorator_private_access_has_sfi(), isolate());
+  return NewJSDecoratorSetterAccessObjectImpl(
+      isolate(), decorator_access_context, set_info, has_info);
+}
+
+Handle<JSDecoratorAccessObject>
+Factory::NewJSDecoratorPrivateAutoAccessorAccessObject(
+    Handle<Context> decorator_access_get_context,
+    Handle<Context> decorator_access_set_context) {
+  Handle<SharedFunctionInfo> get_info(
+      isolate()->heap()->decorator_private_accessor_access_get_sfi(),
+      isolate());
+  Handle<SharedFunctionInfo> set_info(
+      isolate()->heap()->decorator_private_accessor_access_set_sfi(),
+      isolate());
+  Handle<SharedFunctionInfo> has_info(
+      isolate()->heap()->decorator_private_access_has_sfi(), isolate());
+  return NewJSDecoratorAutoAccessorAccessObjectImpl(
+      isolate(), decorator_access_get_context, decorator_access_set_context,
+      get_info, set_info, has_info);
+}
+
+Handle<JSDecoratorAutoAccessorValue> Factory::NewJSDecoratorAutoAccessorValue(
+    Handle<Object> get, Handle<Object> set) {
+  DCHECK(IsCallable(*get));
+  DCHECK(IsCallable(*set));
+  DirectHandle<Map> map(
+      isolate()->native_context()->js_decorator_auto_accessor_value_map(),
+      isolate());
+  Handle<JSDecoratorAutoAccessorValue> auto_accessor_value =
+      Cast<JSDecoratorAutoAccessorValue>(
+          NewJSObjectFromMap(map, AllocationType::kYoung));
+  DisallowGarbageCollection no_gc;
+  Tagged<JSDecoratorAutoAccessorValue> raw = *auto_accessor_value;
+  raw->set_get(*get, SKIP_WRITE_BARRIER);
+  raw->set_set(*set, SKIP_WRITE_BARRIER);
+  return auto_accessor_value;
+}
+
+Handle<JSFunction> Factory::NewDecoratorAddInitializerFunction(
+    Isolate* isolate, DirectHandle<ArrayList> extra_class_initializers) {
+  Factory* factory = isolate->factory();
+  Handle<Context> add_initializer_context = factory->NewBuiltinContext(
+      isolate->native_context(),
+      DecoratorsBuiltins::kExtraInitializersContextLength);
+  add_initializer_context->set(DecoratorsBuiltins::kInitializersListContextSlot,
+                               *extra_class_initializers);
+  Handle<SharedFunctionInfo> add_initializer_info(
+      isolate->heap()->add_initializer_sfi(), isolate);
+  Handle<JSFunction> add_initializer_function =
+      Factory::JSFunctionBuilder{isolate, add_initializer_info,
+                                 add_initializer_context}
+          .set_map(isolate->strict_function_without_prototype_map())
+          .set_allocation_type(AllocationType::kYoung)
+          .Build();
+  return add_initializer_function;
+}
+
+Handle<JSFunction> Factory::NewDecoratorRunExtraInitializersFunction(
+    Isolate* isolate, DirectHandle<ArrayList> extra_class_initializers) {
+  Factory* factory = isolate->factory();
+  Handle<Context> add_initializer_context = factory->NewBuiltinContext(
+      isolate->native_context(),
+      DecoratorsBuiltins::ExtraInitializersContextSlots::
+          kExtraInitializersContextLength);
+  add_initializer_context->set(
+      DecoratorsBuiltins::ExtraInitializersContextSlots::
+          kInitializersListContextSlot,
+      *extra_class_initializers);
+  Handle<SharedFunctionInfo> add_initializer_info(
+      isolate->heap()->run_extra_initializers_sfi(), isolate);
+  Handle<JSFunction> add_initializer_function =
+      Factory::JSFunctionBuilder{isolate, add_initializer_info,
+                                 add_initializer_context}
+          .set_map(isolate->strict_function_without_prototype_map())
+          .set_allocation_type(AllocationType::kYoung)
+          .Build();
+  return add_initializer_function;
+}
+
+Handle<JSClassDecoratorContextObject> Factory::NewJSClassDecoratorContextObject(
+    DirectHandle<String> name, Handle<JSFunction> add_initializer_function) {
+  DirectHandle<Map> map(
+      isolate()->native_context()->js_class_decorator_context_object_map(),
+      isolate());
+  Handle<JSClassDecoratorContextObject> context_object =
+      Cast<JSClassDecoratorContextObject>(
+          NewJSObjectFromMap(map, AllocationType::kYoung));
+  DisallowGarbageCollection no_gc;
+  Tagged<JSClassDecoratorContextObject> raw = *context_object;
+  raw->set_kind(*class_string(), SKIP_WRITE_BARRIER);
+  raw->set_name(*name, SKIP_WRITE_BARRIER);
+  raw->set_addInitializer(*add_initializer_function, SKIP_WRITE_BARRIER);
+  return context_object;
+}
+
+Handle<JSClassElementDecoratorContextObject>
+Factory::NewJSClassElementDecoratorContextObject(
+    DirectHandle<String> kind, Handle<JSObject> decorator_access_object,
+    DirectHandle<Boolean> is_static, DirectHandle<Boolean> is_private,
+    DirectHandle<String> name, Handle<JSFunction> add_initializer_function) {
+  DirectHandle<Map> map(isolate()
+                            ->native_context()
+                            ->js_class_element_decorator_context_object_map(),
+                        isolate());
+  Handle<JSClassElementDecoratorContextObject> context_object =
+      Cast<JSClassElementDecoratorContextObject>(
+          NewJSObjectFromMap(map, AllocationType::kYoung));
+  DisallowGarbageCollection no_gc;
+  Tagged<JSClassElementDecoratorContextObject> raw = *context_object;
+  raw->set_kind(*kind);
+  raw->set_access(*decorator_access_object);
+  raw->set_is_static(*is_static);
+  raw->set_is_private(*is_private);
+  raw->set_name(*name);
+  raw->set_add_initializer(*add_initializer_function);
+  return context_object;
 }
 
 Handle<JSMap> Factory::NewJSMap() {

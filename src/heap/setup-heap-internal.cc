@@ -1633,6 +1633,34 @@ void Heap::CreateInitialMutableObjects() {
     set_async_dispose_from_sync_dispose_shared_fun(*info);
   }
 
+  // Decorators
+  {
+    DirectHandle<SharedFunctionInfo> info = CreateSharedFunctionInfo(
+        isolate_, Builtin::kDecoratorAddInitializer, 1);
+    set_add_initializer_sfi(*info);
+    info = CreateSharedFunctionInfo(isolate_, Builtin::kDecoratorAccessGet, 1);
+    set_decorator_access_get_sfi(*info);
+    info = CreateSharedFunctionInfo(isolate_, Builtin::kDecoratorAccessSet, 2);
+    set_decorator_access_set_sfi(*info);
+    info = CreateSharedFunctionInfo(isolate_, Builtin::kDecoratorAccessHas, 1);
+    set_decorator_access_has_sfi(*info);
+    info =
+        CreateSharedFunctionInfo(isolate_, Builtin::kRunExtraInitializers, 0);
+    set_run_extra_initializers_sfi(*info);
+    info = CreateSharedFunctionInfo(
+        isolate_, Builtin::kDecoratorPrivateMethodAccessGet, 1);
+    set_decorator_private_method_access_get_sfi(*info);
+    info = CreateSharedFunctionInfo(
+        isolate_, Builtin::kDecoratorPrivateAccessorAccessGet, 1);
+    set_decorator_private_accessor_access_get_sfi(*info);
+    info = CreateSharedFunctionInfo(
+        isolate_, Builtin::kDecoratorPrivateAccessorAccessSet, 2);
+    set_decorator_private_accessor_access_set_sfi(*info);
+    info = CreateSharedFunctionInfo(isolate_,
+                                    Builtin::kDecoratorPrivateAccessHas, 1);
+    set_decorator_private_access_has_sfi(*info);
+  }
+
   // Trusted roots:
   // TODO(saelo): these would ideally be read-only and shared, but we currently
   // don't have a trusted RO space.
