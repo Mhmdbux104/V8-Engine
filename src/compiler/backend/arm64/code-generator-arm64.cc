@@ -3080,56 +3080,53 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleArchInstruction(
       // Check for in-place shuffles.
       // If dst == src0 == src1, then the shuffle is unary and we only use src0.
       UseScratchRegisterScope scope(masm());
-      VRegister temp = scope.AcquireV(kFormat4S);
-      if (dst == src0) {
-        __ Mov(temp, src0);
-        src0 = temp;
-      } else if (dst == src1) {
-        __ Mov(temp, src1);
-        src1 = temp;
+      if (dst == src0 || dst == src1) {
+        VRegister temp = scope.AcquireV(kFormat4S);
+        if (dst == src0) {
+          __ Mov(temp, src0);
+          src0 = temp;
+        } else {
+          DCHECK_EQ(dst, src1);
+          __ Mov(temp, src1);
+          src1 = temp;
+        }
       }
       int32_t shuffle = i.InputInt32(2);
 
       // Check whether we can reduce the number of vmovs by performing a dup
       // first.
-      if (src0 == src1) {
-        const std::array<int, 4> lanes{shuffle & 0x3, shuffle >> 8 & 0x3,
-                                       shuffle >> 16 & 0x3,
-                                       shuffle >> 24 & 0x3};
-        std::array<int, 4> lane_counts{};
-        for (int lane : lanes) {
-          ++lane_counts[lane];
-        }
+      const std::array<int, 4> lanes{shuffle & 0x7, shuffle >> 8 & 0x7,
+                                     shuffle >> 16 & 0x7, shuffle >> 24 & 0x7};
+      // Count lane instances.
+      std::array<int, 8> lane_counts{};
+      for (int lane : lanes) {
+        ++lane_counts[lane];
+      }
 
-        int duplicate_lane = -1;
-        for (int lane = 0; lane < 4; ++lane) {
-          if (lane_counts[lane] > 1) {
-            duplicate_lane = lane;
-            break;
-          }
-        }
-
-        if (duplicate_lane != -1) {
-          __ Dup(dst, src0, duplicate_lane);
-          for (int i = 0; i < 4; ++i) {
-            int lane = lanes[i];
-            if (lane == duplicate_lane) continue;
-            __ Mov(dst, i, src0, lane);
+      // Find first duplicate lane, if any, and insert dup.
+      int duplicate_lane = -1;
+      for (size_t lane = 0; lane < lane_counts.size(); ++lane) {
+        if (lane_counts[lane] > 1) {
+          duplicate_lane = static_cast<int>(lane);
+          if (duplicate_lane >= 4) {
+            __ Dup(dst, src1, duplicate_lane & 0x3);
+          } else {
+            __ Dup(dst, src0, duplicate_lane);
           }
           break;
         }
       }
 
       // Perform shuffle as a vmov per lane.
-      for (int i = 0; i < 4; i++) {
+      for (unsigned i = 0; i < lanes.size(); ++i) {
+        int lane = lanes[i];
+        if (lane == duplicate_lane) continue;
         VRegister src = src0;
-        int lane = shuffle & 0x7;
         if (lane >= 4) {
           src = src1;
           lane &= 0x3;
         }
         __ Mov(dst, i, src, lane);
-        shuffle >>= 8;
       }
       break;
     }
