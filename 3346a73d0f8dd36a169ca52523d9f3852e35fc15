@@ -52,6 +52,24 @@
       "parentUuid": "953f96c8_cfdb7689",
       "revId": "3346a73d0f8dd36a169ca52523d9f3852e35fc15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3b7ab7d_4fbf499c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-08T08:23:25Z",
+      "side": 1,
+      "message": "I see -- how would it compare against calling both `GetScriptNameOrSourceURL` and `GetSourcePosition` on the `v8::Local\u003cv8::StackFrame\u003e`, rather than having two separate stack walks with `CurrentScriptNameOrSourceURL` and `CurrentStackTrace`? It\u0027s a bit odd to have a helper that combines two getters that are already available on the `StackFrame`, and should be cheap enough when the stack frame is already there.",
+      "parentUuid": "28b2384a_768c1b77",
+      "revId": "3346a73d0f8dd36a169ca52523d9f3852e35fc15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
