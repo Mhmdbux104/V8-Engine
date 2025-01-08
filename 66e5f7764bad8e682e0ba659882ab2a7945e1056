@@ -103,6 +103,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4af76b02_5756633d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-01-08T16:54:49Z",
+      "side": 1,
+      "message": "Compiler parts overall LGTM up to existing comments and couple small suggestions.",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be6cf9ea_2a9bd441",
@@ -179,6 +196,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d5c814a0_4c47235d",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3840,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-01-08T16:54:49Z",
+      "side": 1,
+      "message": "Is there any specific reason an input should be in the unique register here?\nIIUC, it is safe to use `g.UseRegister` here.",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c31e96b_eae92df6",
         "filename": "src/compiler/machine-operator.cc",
         "patchSetId": 25
@@ -225,6 +259,23 @@
       "writtenOn": "2025-01-08T00:21:20Z",
       "side": 1,
       "message": "Stale comment?",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f71a5a4c_c4d3a071",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-01-08T16:54:49Z",
+      "side": 1,
+      "message": "Please, capitalize sentences and end them with a period in comments.\n```suggestion\n  // If already output representation is float64, we don\u0027t need to further\n```",
       "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
