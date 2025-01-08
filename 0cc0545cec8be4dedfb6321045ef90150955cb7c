@@ -84,6 +84,24 @@
       "message": "nit: It seems this is not necessary to define here (or at all). IIUC, `LIBWASM_STATIC` is only used in `c-api.cc` below and even in the conditionals there, it can probably be simplified (see below).",
       "revId": "0cc0545cec8be4dedfb6321045ef90150955cb7c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "242b2735_5a810451",
+        "filename": "src/wasm/c-api.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 3781270
+      },
+      "writtenOn": "2025-01-08T08:53:30Z",
+      "side": 1,
+      "message": "The use of `LIBWASM_STATIC` comes from wasm_c_api\u0027s `wasm.hh`: \n\n```\n#ifndef WASM_API_EXTERN\n#if defined(_WIN32) \u0026\u0026 !defined(__MINGW32__) \u0026\u0026 !defined(LIBWASM_STATIC)\n#define WASM_API_EXTERN __declspec(dllimport)\n#else\n#define WASM_API_EXTERN\n#endif\n#endif\n```",
+      "parentUuid": "159b017c_a6327ef6",
+      "revId": "0cc0545cec8be4dedfb6321045ef90150955cb7c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
