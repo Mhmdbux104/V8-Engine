@@ -87,6 +87,30 @@
       },
       "revId": "e2664cfbd116e4e8fd9fb844b9ac31db34d89a02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9084f7d2_991150e5",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-08T16:08:31Z",
+      "side": 1,
+      "message": "\u003e I guess that\u0027s fine since these OOMs are fatal and not catchable? In that sense, they may happen anyways at any time and we may crash?\n\nYeah, that\u0027d be my interpretation. Fatal OOMs can happen any time for any reason, can\u0027t be interacted with from user code, so not considered observable.",
+      "parentUuid": "cd25feca_b100591d",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 7
+      },
+      "revId": "e2664cfbd116e4e8fd9fb844b9ac31db34d89a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
