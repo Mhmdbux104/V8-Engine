@@ -39,6 +39,30 @@
       },
       "revId": "e2664cfbd116e4e8fd9fb844b9ac31db34d89a02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "34ed22f5_3eaecedb",
+        "filename": "src/builtins/builtins-arraybuffer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-08T01:10:03Z",
+      "side": 1,
+      "message": "Are you specifically talking about the comment form the old code that says:\n\n```\n  // Ensure that all fields are initialized because BackingStore::Allocate is\n  // allowed to GC. Note that we cannot move the allocation of the ArrayBuffer\n  // after BackingStore::Allocate because of the spec.\n```\n\nThe observable steps according to the spec are steps 4 and 5 of https://tc39.es/ecma262/#sec-allocatearraybuffer\n\n4. Let obj be ? OrdinaryCreateFromConstructor(constructor, \"%ArrayBuffer.prototype%\", slots).\n5. Let block be ? CreateByteDataBlock(byteLength).\n\nSpecifically, step 4 looks up `construct.prototype`, which can trigger user code. If this user code throws, that should throw *before* any OOM errors from allocating the memory.\n\nThis is super edge-case-y but it does look like both JSC and V8 follow the current spec. Here\u0027s a test program I wrote that allocates ABs until it hits an OOM, at which point it makes the MyArrayBuffer.prototype throw.\n\n```\nconst SIZE \u003d 34359738367;\nconst OOM_ITER \u003d 31; // experimentally determined\n\nvar handler \u003d {\n        apply(target) { target(); },\n        get(target, prop, receiver) {\n          // Designed to throw when getting MyArrayBuffer.prototype on the iteration that will OOM.\n          if (prop \u003d\u003d\u003d \"prototype\" \u0026\u0026 i \u003d\u003d OOM_ITER) { throw 42; }\n          return {};\n        }\n};\n\nvar MyArrayBuffer \u003d new Proxy(function() { print(\"foo\"); }, handler);\nvar as \u003d [];\nfor (var i \u003d 0; i \u003c 100; i++) {\n        let a \u003d Reflect.construct(ArrayBuffer, [SIZE], MyArrayBuffer);\n        a[SIZE-1] \u003d 42;\n        as.push(a);\n}\n\n// Supposed to throw 42 instead of OOM.\n```\n\nGiven that we have interop and spec compliance across Safari and Chrome today, and that your existing code doesn\u0027t seem that hard to read to me, I\u0027d err on the safe side and keep the ordering as the spec says.\n\nOn the other hand, if you feel strongly, I would be very, very surprised if this actually causes interop issues. If your existing code was more gnarly I would say go ahead with a willful violation.",
+      "parentUuid": "69c0bebd_6058e322",
+      "range": {
+        "startLine": 106,
+        "startChar": 5,
+        "endLine": 106,
+        "endChar": 7
+      },
+      "revId": "e2664cfbd116e4e8fd9fb844b9ac31db34d89a02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
