@@ -51,6 +51,23 @@
       "parentUuid": "079f54a7_9be335eb",
       "revId": "fb3fd7f71651a4ce4be21350c4adf310378e35b4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c6c8b22e_dd9c4102",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1339017
+      },
+      "writtenOn": "2025-01-08T15:31:46Z",
+      "side": 1,
+      "message": "I need a stamp from one other v8 committer, omerkatz@ PTAL",
+      "revId": "fb3fd7f71651a4ce4be21350c4adf310378e35b4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
