@@ -4084,7 +4084,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case ValueRepresentation::kHoleyFloat64:
       return NodeType::kNumberOrOddball;
     case ValueRepresentation::kIntPtr:
-      UNREACHABLE();
+      UNREACHABLE();  // FIXME: this hits now...?
     case ValueRepresentation::kTagged:
       break;
   }
@@ -5612,6 +5612,13 @@ ReduceResult MaglevGraphBuilder::TryBuildPropertyLoad(
           lookup_start_object, JSPrimitiveWrapper::kValueOffset);
       return AddNewNode<StringLength>({string});
     }
+    case compiler::PropertyAccessInfo::kTypedArrayLength: {
+      DCHECK_EQ(receiver, lookup_start_object);
+      ValueNode* result;
+      GET_VALUE_OR_ABORT(result, BuildLoadTypedArrayLength(
+                                     receiver, access_info.elements_kind()));
+      return result;
+    }
   }
 }
 
@@ -5648,6 +5655,7 @@ ReduceResult MaglevGraphBuilder::TryBuildPropertyStore(
     case compiler::PropertyAccessInfo::kModuleExport:
     case compiler::PropertyAccessInfo::kStringLength:
     case compiler::PropertyAccessInfo::kStringWrapperLength:
+    case compiler::PropertyAccessInfo::kTypedArrayLength:
       UNREACHABLE();
   }
 }
