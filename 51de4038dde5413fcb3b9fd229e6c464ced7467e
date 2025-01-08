@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63d079d5_7ff8d77a",
+        "filename": "src/heap/heap-allocator-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-01-08T18:41:01Z",
+      "side": 1,
+      "message": "True, but here it is probably better to avoid a branch when we are not builing with V8_ENABLE_DRUMBRAKE, what do you think?",
+      "parentUuid": "ed2b7f75_d75e93c5",
+      "revId": "51de4038dde5413fcb3b9fd229e6c464ced7467e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2522bb14_e5f8f4e8",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 4
@@ -65,6 +83,24 @@
       "writtenOn": "2025-01-08T18:21:00Z",
       "side": 1,
       "message": "duplicate code",
+      "revId": "51de4038dde5413fcb3b9fd229e6c464ced7467e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "86fb56d6_1d7818df",
+        "filename": "src/wasm/wasm-debug.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 312,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-01-08T18:41:01Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "2522bb14_e5f8f4e8",
       "revId": "51de4038dde5413fcb3b9fd229e6c464ced7467e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
