@@ -16,6 +16,57 @@
       "message": "PTAL.",
       "revId": "63df280f447a6a97954253dd8d9394225f0c6b10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40a1527f_a80ec3b2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-08T17:18:55Z",
+      "side": 1,
+      "message": "LGTM with two comments.",
+      "revId": "63df280f447a6a97954253dd8d9394225f0c6b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9e7c949_1922f8d8",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8518,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-08T17:18:55Z",
+      "side": 1,
+      "message": "Actually, for consistency we should add a `max_table_size()` method next to the others in this block: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/wasm/wasm-limits.h;l\u003d91;drc\u003d763100e0bf9a25ba6f203612af5a4331fbd2d048",
+      "revId": "63df280f447a6a97954253dd8d9394225f0c6b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a809f9e2_9fd4ccd0",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2380,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-08T17:18:55Z",
+      "side": 1,
+      "message": "Should we also check that `new_length \u003e old_length` before doing this write? Not sure what exactly can go wrong otherwise, but we never want to shrink tables.",
+      "revId": "63df280f447a6a97954253dd8d9394225f0c6b10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
