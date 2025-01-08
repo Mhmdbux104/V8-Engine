@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee1a36f6_ffd35d37",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3081,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-01-08T14:23:54Z",
+      "side": 1,
+      "message": "I assumed not, but it still seems like good practise to scope it.",
+      "parentUuid": "d2432eea_f6d342e3",
+      "range": {
+        "startLine": 3081,
+        "startChar": 6,
+        "endLine": 3081,
+        "endChar": 49
+      },
+      "revId": "d8599197edee677f832585d723f387de20927f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8f42e281_5d919f2a",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-01-08T12:59:54Z",
       "side": 1,
       "message": "Can you please add a test case covering the new instruction code?",
+      "revId": "d8599197edee677f832585d723f387de20927f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "851d0b4b_8f9db506",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8298,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-01-08T14:23:54Z",
+      "side": 1,
+      "message": "Oops, sorry. I\u0027ve also added a wasm simd test.",
+      "parentUuid": "8f42e281_5d919f2a",
       "revId": "d8599197edee677f832585d723f387de20927f80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
