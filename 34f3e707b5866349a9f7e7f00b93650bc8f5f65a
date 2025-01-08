@@ -67,6 +67,23 @@
       "message": "@dmercadier@chromium.org Would you mind taking a look please?",
       "revId": "34f3e707b5866349a9f7e7f00b93650bc8f5f65a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a3b04fb_4c6b8eae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-08T16:26:49Z",
+      "side": 1,
+      "message": "LGTM, sorry for the delay",
+      "revId": "34f3e707b5866349a9f7e7f00b93650bc8f5f65a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
