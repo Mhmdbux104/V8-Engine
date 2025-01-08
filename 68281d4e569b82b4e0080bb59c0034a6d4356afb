@@ -37,6 +37,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "afea4b34_a4e8c069",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-08T12:54:11Z",
+      "side": 1,
+      "message": "Thanks :)",
+      "revId": "68281d4e569b82b4e0080bb59c0034a6d4356afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "f8ad9496_6480e361",
         "filename": "test/mjsunit/mjsunit.status",
         "patchSetId": 3
@@ -48,6 +65,24 @@
       "writtenOn": "2025-01-08T12:47:27Z",
       "side": 1,
       "message": "So what\u0027s happening now? We deoptimize in Turboshaft due to no feedback?",
+      "revId": "68281d4e569b82b4e0080bb59c0034a6d4356afb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e322677c_b48f9184",
+        "filename": "test/mjsunit/mjsunit.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 985,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-08T12:54:11Z",
+      "side": 1,
+      "message": "Now, we just produce a PACKED_SMI array instead of a PACKED_DOUBLE array. But it shouldn\u0027t lead to more deopts.",
+      "parentUuid": "f8ad9496_6480e361",
       "revId": "68281d4e569b82b4e0080bb59c0034a6d4356afb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
