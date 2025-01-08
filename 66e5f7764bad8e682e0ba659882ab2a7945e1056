@@ -86,6 +86,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d74a947_c35671de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-08T09:57:51Z",
+      "side": 1,
+      "message": "A few comments on the Turboshaft parts ;)",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be6cf9ea_2a9bd441",
@@ -139,6 +156,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4a4f7362_3ad6febc",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 4790,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-08T09:57:51Z",
+      "side": 1,
+      "message": "Should be unreachable since these should have been lowered in MachineLoweringReducer, so you should just omit these cases.",
+      "range": {
+        "startLine": 4787,
+        "startChar": 0,
+        "endLine": 4790,
+        "endChar": 54
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c31e96b_eae92df6",
         "filename": "src/compiler/machine-operator.cc",
         "patchSetId": 25
@@ -150,6 +190,24 @@
       "writtenOn": "2025-01-08T00:21:20Z",
       "side": 1,
       "message": "To make sure I understand, these operators can\u0027t be in `PURE_OPTIONAL_OP_LIST` because they\u0027re both controlled by the same `kFloat16RawBitsConversion` flag, so the getters generated below on L1936 would fail.",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9853afc8_8b233c14",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1278,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-08T09:57:51Z",
+      "side": 1,
+      "message": "If the answer to Shu\u0027s question is \"yes\", then please add a comment stating that. Actually, even the answer is \"no\", please also add a comment :D",
+      "parentUuid": "6c31e96b_eae92df6",
       "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -190,6 +248,75 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "14520a8b_00a4e9d6",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2445,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-08T09:57:51Z",
+      "side": 1,
+      "message": "`V\u003cWord32\u003e`",
+      "range": {
+        "startLine": 2445,
+        "startChar": 2,
+        "endLine": 2445,
+        "endChar": 9
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b212936_6f3dbbe6",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2447,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-08T09:57:51Z",
+      "side": 1,
+      "message": "Just use `__ `",
+      "range": {
+        "startLine": 2447,
+        "startChar": 13,
+        "endLine": 2447,
+        "endChar": 19
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d2402ee_1825165f",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2449,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-08T09:57:51Z",
+      "side": 1,
+      "message": "Introduce a helper in assembler.h for this.",
+      "range": {
+        "startLine": 2447,
+        "startChar": 19,
+        "endLine": 2449,
+        "endChar": 80
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "86a32675_2481b206",
         "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
         "patchSetId": 25
@@ -201,6 +328,190 @@
       "writtenOn": "2025-01-08T00:21:20Z",
       "side": 1,
       "message": "I don\u0027t understand the bitcast the Float32 to Word32. It seems like `fp16_ieee_from_fp32_value` takes a `float`, can you use that?",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ee3bc4d7_5c3e3a00",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2470,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-08T09:57:51Z",
+      "side": 1,
+      "message": "`V\u003cFloat64\u003e`",
+      "range": {
+        "startLine": 2470,
+        "startChar": 2,
+        "endLine": 2470,
+        "endChar": 9
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf094667_5bdb0de8",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2472,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-08T09:57:51Z",
+      "side": 1,
+      "message": "Also just `__`",
+      "range": {
+        "startLine": 2472,
+        "startChar": 13,
+        "endLine": 2472,
+        "endChar": 19
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6481968b_5c8691db",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2474,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-08T09:57:51Z",
+      "side": 1,
+      "message": "And a helper in assembler.h for this as well.",
+      "range": {
+        "startLine": 2472,
+        "startChar": 19,
+        "endLine": 2474,
+        "endChar": 80
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba63a7e1_78c501c8",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-08T09:57:51Z",
+      "side": 1,
+      "message": "These should probably be Simplified operations rather than Machine operations (since they get lowered in MachineLoweringReducer).\n\nAlso, I\u0027d merge those 2 operations into 1 (something like `Float16Change`) and use a Kind to distinguish between the 2. (and keep the helpers in assembler.h you have, just make them redirect to a new `Float16Change` helpers which would then call `ReduceIfReachableFloat16Change`)",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 40
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3da26e7_4a0e362c",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2150,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-08T09:57:51Z",
+      "side": 1,
+      "message": "nit: it\u0027s a bit unclear",
+      "range": {
+        "startLine": 2150,
+        "startChar": 7,
+        "endLine": 2150,
+        "endChar": 53
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a26561ca_af3616d7",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 6387,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-08T09:57:51Z",
+      "side": 1,
+      "message": "You should omit empty `Validate` methods (only since a few weeks ago).",
+      "range": {
+        "startLine": 6387,
+        "startChar": 2,
+        "endLine": 6387,
+        "endChar": 44
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4d7fb1b0_92876556",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 6408,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-08T09:57:51Z",
+      "side": 1,
+      "message": "You should omit empty `Validate` methods (only since a few weeks ago).",
+      "range": {
+        "startLine": 6408,
+        "startChar": 2,
+        "endLine": 6408,
+        "endChar": 44
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5d4275e_fd016fb5",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-08T09:57:51Z",
+      "side": 1,
+      "message": "Both of these should be unreachable (since MachineLoweringReducer should have removed those operations). If you make them Simplified operations instead of Machine operations, then you can just ignore them in RecreateSchedule, thanks to `TURBOSHAFT_SIMPLIFIED_OPERATION_LIST(SHOULD_HAVE_BEEN_LOWERED)`.",
+      "range": {
+        "startLine": 1658,
+        "startChar": 0,
+        "endLine": 1668,
+        "endChar": 1
+      },
       "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
