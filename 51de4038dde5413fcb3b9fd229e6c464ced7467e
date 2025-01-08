@@ -72,6 +72,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90a59440_259a4983",
+        "filename": "src/heap/heap-allocator-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-01-08T20:29:03Z",
+      "side": 1,
+      "message": "I would assume the branch is optimized out by DCE, because it\u0027s statically known.",
+      "parentUuid": "63d079d5_7ff8d77a",
+      "revId": "51de4038dde5413fcb3b9fd229e6c464ced7467e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2522bb14_e5f8f4e8",
         "filename": "src/wasm/wasm-debug.cc",
         "patchSetId": 4
