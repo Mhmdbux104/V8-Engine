@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "61a7325e_5428f927",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 39
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-08T23:37:33Z",
+      "side": 1,
+      "message": "Okay, I fixed some bot failures. For the remaining ones, `linux-rel` and `v8_linux_chromium_gn_rel` are failing because they looked at the chromium version of the simdutf and it is older than our version. So maybe we cannot land this CL until the chromium version is updated(?)\nFor `node_ci_linux64_rel`, it seems that we need a copy of simdutf in node-ci similar to https://chromium-review.googlesource.com/c/v8/node-ci/+/6088415 or https://chromium-review.googlesource.com/c/v8/node-ci/+/5756635. Does that sound right to you?",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
