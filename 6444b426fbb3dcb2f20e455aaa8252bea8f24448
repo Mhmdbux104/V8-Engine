@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47d27a32_a3cfd824",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-08T15:41:17Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "6444b426fbb3dcb2f20e455aaa8252bea8f24448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7850348b_df0c8ef4",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_differential_fuzz.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 143,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-08T15:41:17Z",
+      "side": 1,
+      "message": "Half of this is c/p of the test case above.",
+      "range": {
+        "startLine": 143,
+        "startChar": 4,
+        "endLine": 143,
+        "endChar": 68
+      },
+      "revId": "6444b426fbb3dcb2f20e455aaa8252bea8f24448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "670d4e8f_6af1899f",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/differential_fuzz/fuzzilli_combined_expected.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-08T15:41:17Z",
+      "side": 1,
+      "message": "The relative path for an mjsunit input is still the same.",
+      "range": {
+        "startLine": 26,
+        "startChar": 26,
+        "endLine": 26,
+        "endChar": 56
+      },
+      "revId": "6444b426fbb3dcb2f20e455aaa8252bea8f24448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d47726a_a1a678e3",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/differential_fuzz/fuzzilli_combined_expected.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-08T15:41:17Z",
+      "side": 1,
+      "message": "For a fuzzilli input we now print this replacement.",
+      "range": {
+        "startLine": 39,
+        "startChar": 26,
+        "endLine": 39,
+        "endChar": 41
+      },
+      "revId": "6444b426fbb3dcb2f20e455aaa8252bea8f24448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b2a7396_d581caf6",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/fuzzilli/fuzzdir-1/settings.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-08T15:41:17Z",
+      "side": 1,
+      "message": "Extended this a bit to disambiguate. I already ingenuinely called the flags in the mjsunit inputs flag1, flag2, etc.",
+      "range": {
+        "startLine": 5,
+        "startChar": 5,
+        "endLine": 5,
+        "endChar": 21
+      },
+      "revId": "6444b426fbb3dcb2f20e455aaa8252bea8f24448",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
