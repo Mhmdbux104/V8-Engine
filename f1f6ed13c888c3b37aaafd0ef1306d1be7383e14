@@ -16,6 +16,23 @@
       "message": "@dmercadier@chromium.org: PTAL as second reviewer.",
       "revId": "f1f6ed13c888c3b37aaafd0ef1306d1be7383e14",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a013b3a_286bc3cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-08T16:01:39Z",
+      "side": 1,
+      "message": "Stamping; Matthias\u0027 review is enough",
+      "revId": "f1f6ed13c888c3b37aaafd0ef1306d1be7383e14",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
