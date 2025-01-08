@@ -99,6 +99,24 @@
       "parentUuid": "851d0b4b_8f9db506",
       "revId": "d8599197edee677f832585d723f387de20927f80",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a7dbbb1_63b6017d",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 8298,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-01-08T15:43:54Z",
+      "side": 1,
+      "message": "Sure, I\u0027ve added a mjsunit test.",
+      "parentUuid": "1ecf4ef0_1e94eb86",
+      "revId": "d8599197edee677f832585d723f387de20927f80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
