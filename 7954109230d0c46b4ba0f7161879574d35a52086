@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10349a0b_f00618a7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-08T15:17:52Z",
+      "side": 1,
+      "message": "Please add a rationale.",
+      "revId": "7954109230d0c46b4ba0f7161879574d35a52086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5941d19f_59acced7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-08T15:17:52Z",
+      "side": 1,
+      "message": "Looks good and the API now works as well.",
+      "revId": "7954109230d0c46b4ba0f7161879574d35a52086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3264bec_7c71e420",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-08T15:17:52Z",
+      "side": 1,
+      "message": "Let\u0027s remove that part. Let\u0027s argue that V8 will only call it once and cache it.",
+      "range": {
+        "startLine": 195,
+        "startChar": 22,
+        "endLine": 195,
+        "endChar": 30
+      },
+      "revId": "7954109230d0c46b4ba0f7161879574d35a52086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "744abc32_322dc25a",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-08T15:17:52Z",
+      "side": 1,
+      "message": "Do we need to make kMaxByteLength protected or public so that embedders can check it themselves?",
+      "range": {
+        "startLine": 197,
+        "startChar": 53,
+        "endLine": 197,
+        "endChar": 67
+      },
+      "revId": "7954109230d0c46b4ba0f7161879574d35a52086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
