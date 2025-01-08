@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a0fbac66_c1ad4830",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 16
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-08T12:48:43Z",
+      "side": 1,
+      "message": "Not any more.",
+      "range": {
+        "startLine": 10,
+        "startChar": 0,
+        "endLine": 11,
+        "endChar": 53
+      },
+      "revId": "d47990887999092b4a534790f03d21f6dda862ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "a7a45122_448b9124",
@@ -14,6 +37,23 @@
       "writtenOn": "2025-01-08T11:56:27Z",
       "side": 1,
       "message": "+mliedtke@ for compiler/{frame-states,linkage} changes",
+      "revId": "d47990887999092b4a534790f03d21f6dda862ee",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1b6df90_e38986c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-08T12:48:43Z",
+      "side": 1,
+      "message": "LGTM if you update the commit description.",
       "revId": "d47990887999092b4a534790f03d21f6dda862ee",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
