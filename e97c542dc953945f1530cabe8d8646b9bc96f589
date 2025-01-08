@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24ae248d_be0aebe4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1162439
+      },
+      "writtenOn": "2025-01-08T06:28:40Z",
+      "side": 1,
+      "message": "PTAL. This is perf-neutral on s3 and js2.",
+      "revId": "e97c542dc953945f1530cabe8d8646b9bc96f589",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
