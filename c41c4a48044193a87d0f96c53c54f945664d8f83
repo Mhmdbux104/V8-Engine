@@ -16,6 +16,23 @@
       "message": "PTAL; the GCC bot is old and can be ignored; it\u0027s not even in the list of CQ bots any more.",
       "revId": "c41c4a48044193a87d0f96c53c54f945664d8f83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fb6bf7df_a91c0425",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-08T10:57:08Z",
+      "side": 1,
+      "message": "LGTM, I guess, we can ignore the failures as these bots shouldn\u0027t be part of the CQ any more. 😊",
+      "revId": "c41c4a48044193a87d0f96c53c54f945664d8f83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
