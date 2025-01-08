@@ -1,6 +1,57 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5ed4595_55d7072a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-08T00:21:20Z",
+      "side": 1,
+      "message": "Nit: long line in commit message.",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72153fc8_1b390384",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-08T00:21:20Z",
+      "side": 1,
+      "message": "```suggestion\nwhen supported by the CPU instruction, or software emulation\n```",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22678780_e3f5d928",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-08T00:21:20Z",
+      "side": 1,
+      "message": "```suggestion\nimplemented in fp16.h if not.\n```",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "12e2b0ea_510bc3bf",
@@ -14,6 +65,176 @@
       "writtenOn": "2025-01-07T23:20:56Z",
       "side": 1,
       "message": "Ilya, please also take a look at the compiler parts.",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee852e3d_4e2581bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-08T00:21:20Z",
+      "side": 1,
+      "message": "Overall looks great! I\u0027m not too familiar on the architecture of the compiler so please wait for Ilya\u0027s lgtm as well.",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be6cf9ea_2a9bd441",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-08T00:21:20Z",
+      "side": 1,
+      "message": "That cast scares me (it should be a bitcast if absolutely necessary, but I don\u0027t think like it\u0027s necessary). I think you should just be able to use `float input` here instead. Turbofan/Turboshaft don\u0027t have a concept of float16 representation but they should be able to deal with float32 just fine.",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8789c01_767ab9fd",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-08T00:21:20Z",
+      "side": 1,
+      "message": "Same here, can this return type be `float`?",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bbd2800_fd221bff",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1935,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-08T00:21:20Z",
+      "side": 1,
+      "message": "Is this supposed to be `tmp_dst.H()`?",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c31e96b_eae92df6",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1278,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-08T00:21:20Z",
+      "side": 1,
+      "message": "To make sure I understand, these operators can\u0027t be in `PURE_OPTIONAL_OP_LIST` because they\u0027re both controlled by the same `kFloat16RawBitsConversion` flag, so the getters generated below on L1936 would fail.",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f77bbec_f4761c6d",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-08T00:21:20Z",
+      "side": 1,
+      "message": "Stale comment?",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5cc93d33_0d6aee47",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-08T00:21:20Z",
+      "side": 1,
+      "message": "Is this needed for correctness or a missed optimization?",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86a32675_2481b206",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2463,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-08T00:21:20Z",
+      "side": 1,
+      "message": "I don\u0027t understand the bitcast the Float32 to Word32. It seems like `fp16_ieee_from_fp32_value` takes a `float`, can you use that?",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "098f6cc1_97de6621",
+        "filename": "src/compiler/typed-optimization.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-08T00:21:20Z",
+      "side": 1,
+      "message": "Is this function used anywhere? If not, please remove it.\n\nAlso `ToUintFloat16` seems like a copy/paste mistake.",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c9ba2ae_a5045c5e",
+        "filename": "test/mjsunit/compiler/float16-array.js",
+        "patchSetId": 25
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-08T00:21:20Z",
+      "side": 1,
+      "message": "Please expand the tests to also test the edge case values from this list: https://github.com/tc39/test262/blob/main/harness/byteConversionValues.js#L55-L69",
       "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
