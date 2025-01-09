@@ -124,6 +124,24 @@
       "parentUuid": "8b7895d2_53432af1",
       "revId": "c3dd85ebdbbcb0eca88ba27e3ffbcc2a419f5edf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f9e1dd6_7b549db5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-01-09T14:15:29Z",
+      "side": 1,
+      "message": "I chatted with Emanuel and Jakob. Let\u0027s just land it as it is now, and ignore the `Cherry picks` on the right side. It seems to be only some minor metadata issue in Gerrit, the content of the CL is correct and it correctly lands on top of main.",
+      "parentUuid": "ac32ccb3_dee01e0f",
+      "revId": "c3dd85ebdbbcb0eca88ba27e3ffbcc2a419f5edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
