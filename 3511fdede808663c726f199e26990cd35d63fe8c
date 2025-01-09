@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26da3d12_68254308",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-09T19:40:42Z",
+      "side": 1,
+      "message": "In throwing TypeError when the argument is not callable, I mistakenly passed the method name instead of the argument. This CL fixes that. PTAL, thanks!",
+      "revId": "3511fdede808663c726f199e26990cd35d63fe8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
