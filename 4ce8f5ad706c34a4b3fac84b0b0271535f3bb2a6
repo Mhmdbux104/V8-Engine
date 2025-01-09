@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71fc1e00_649f60d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-01-09T16:37:03Z",
+      "side": 1,
+      "message": "PTAL, merging to 132. There was a small conflict because the builtin list was not split yet.",
+      "revId": "4ce8f5ad706c34a4b3fac84b0b0271535f3bb2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
