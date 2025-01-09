@@ -33,6 +33,24 @@
       "message": "The code itself looks fine to me, but I\u0027m concerned that we\u0027ll be introducing a performance foot gun if using ranges algorithms with Members results in many spurious pointer decompressions.\nAnton, since you\u0027re more familiar with decompressions, can you take a look as well?",
       "revId": "9ab953a7288137216ccaadf72f1e80c2fd3a4f2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ef6867f_ae64a19c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2025-01-09T14:39:08Z",
+      "side": 1,
+      "message": "I don\u0027t think I fully understand the concern since I don\u0027t understand pointer compression, but note that this marking does not result in actually forcing BasicMember\u003cT\u003e to be converted to T* anywhere -- it simply tells the range algorithms they are _allowed_ to compare a T* to a BasicMember\u003cT\u003e. The actual comparison will be done using the pre-existing comparison operators.",
+      "parentUuid": "75ee01ef_7bb3b442",
+      "revId": "9ab953a7288137216ccaadf72f1e80c2fd3a4f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
