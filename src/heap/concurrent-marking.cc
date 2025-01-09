@@ -39,6 +39,7 @@
 #include "src/heap/mutable-page-metadata.h"
 #include "src/heap/object-lock.h"
 #include "src/heap/pretenuring-handler.h"
+#include "src/heap/slot-set.h"
 #include "src/heap/weak-object-worklists.h"
 #include "src/heap/young-generation-marking-visitor.h"
 #include "src/init/v8.h"
@@ -54,29 +55,100 @@
 namespace v8 {
 namespace internal {
 
-struct MemoryChunkData final {
-  intptr_t live_bytes = 0;
-  std::unique_ptr<TypedSlots> typed_slots;
+class MemoryChunkLiveBytesMap {
+ public:
+  MemoryChunkLiveBytesMap();
+  void Increment(MutablePageMetadata* page, intptr_t live);
+  void FlushAndClear();
+  void Erase(MutablePageMetadata* page);
+#if DEBUG
+  void AssertEmpty();
+#endif  // DEBUG
+
+ private:
+  static constexpr size_t kMapSize = 32;
+
+  struct Entry {
+    MutablePageMetadata* page;
+    intptr_t live_bytes;
+  };
+
+  Entry& lookup_entry(MutablePageMetadata* page) {
+    size_t hash = std::hash<MutablePageMetadata*>{}(page);
+    return map_[hash % kMapSize];
+  }
+
+  std::array<Entry, kMapSize> map_;
 };
 
-using MemoryChunkDataMap =
-    ::heap::base::CachedUnorderedMap<MutablePageMetadata*, MemoryChunkData>;
+MemoryChunkLiveBytesMap::MemoryChunkLiveBytesMap() {
+  for (auto& entry : map_) {
+    entry = {.page = nullptr, .live_bytes = 0};
+  }
+}
+
+void MemoryChunkLiveBytesMap::Increment(MutablePageMetadata* page,
+                                        intptr_t bytes) {
+  Entry& entry = lookup_entry(page);
+  if (entry.page == page) {
+    entry.live_bytes += bytes;
+  } else if (entry.page == nullptr) {
+    entry.page = page;
+    entry.live_bytes = bytes;
+  } else {
+    entry.page->IncrementLiveBytesAtomically(entry.live_bytes);
+    entry.page = page;
+    entry.live_bytes = bytes;
+  }
+}
+
+void MemoryChunkLiveBytesMap::Erase(MutablePageMetadata* page) {
+  Entry& entry = lookup_entry(page);
+  if (entry.page == page) {
+    entry.page = nullptr;
+    entry.live_bytes = 0;
+  }
+}
+
+void MemoryChunkLiveBytesMap::FlushAndClear() {
+  for (auto& entry : map_) {
+    if (entry.page) {
+      entry.page->IncrementLiveBytesAtomically(entry.live_bytes);
+      entry.page = nullptr;
+      entry.live_bytes = 0;
+    }
+  }
+}
+
+#if DEBUG
+void MemoryChunkLiveBytesMap::AssertEmpty() {
+  for (auto& entry : map_) {
+    DCHECK_NULL(entry.page);
+    DCHECK_EQ(entry.live_bytes, 0);
+  }
+}
+#endif  // DEBUG
+
+using MemoryChunkTypedSlotsMap =
+    ::heap::base::CachedUnorderedMap<MutablePageMetadata*,
+                                     std::unique_ptr<TypedSlots>>;
 
 class ConcurrentMarkingVisitor final
     : public FullMarkingVisitorBase<ConcurrentMarkingVisitor> {
  public:
-  ConcurrentMarkingVisitor(MarkingWorklists::Local* local_marking_worklists,
-                           WeakObjects::Local* local_weak_objects, Heap* heap,
-                           unsigned mark_compact_epoch,
-                           base::EnumSet<CodeFlushMode> code_flush_mode,
-                           bool should_keep_ages_unchanged,
-                           uint16_t code_flushing_increase,
-                           MemoryChunkDataMap* memory_chunk_data)
+  ConcurrentMarkingVisitor(
+      MarkingWorklists::Local* local_marking_worklists,
+      WeakObjects::Local* local_weak_objects, Heap* heap,
+      unsigned mark_compact_epoch, base::EnumSet<CodeFlushMode> code_flush_mode,
+      bool should_keep_ages_unchanged, uint16_t code_flushing_increase,
+      MemoryChunkLiveBytesMap* memory_chunk_live_bytes_map,
+      MemoryChunkTypedSlotsMap* memory_chunk_typed_slots_map)
       : FullMarkingVisitorBase(local_marking_worklists, local_weak_objects,
                                heap, mark_compact_epoch, code_flush_mode,
                                should_keep_ages_unchanged,
                                code_flushing_increase),
-        memory_chunk_data_(memory_chunk_data) {}
+        memory_chunk_live_bytes_map_(memory_chunk_live_bytes_map),
+        memory_chunk_typed_slots_map_(memory_chunk_typed_slots_map) {}
 
   using FullMarkingVisitorBase<
       ConcurrentMarkingVisitor>::VisitMapPointerIfNeeded;
@@ -108,7 +180,7 @@ class ConcurrentMarkingVisitor final
   void IncrementLiveBytesCached(MutablePageMetadata* chunk, intptr_t by) {
     DCHECK_IMPLIES(V8_COMPRESS_POINTERS_8GB_BOOL,
                    IsAligned(by, kObjectAlignment8GbHeap));
-    (*memory_chunk_data_)[chunk].live_bytes += by;
+    memory_chunk_live_bytes_map_->Increment(chunk, by);
   }
 
  private:
@@ -121,21 +193,25 @@ class ConcurrentMarkingVisitor final
     MarkCompactCollector::RecordRelocSlotInfo info =
         MarkCompactCollector::ProcessRelocInfo(host, rinfo, target);
 
-    MemoryChunkData& data = (*memory_chunk_data_)[info.page_metadata];
-    if (!data.typed_slots) {
-      data.typed_slots.reset(new TypedSlots());
+    auto& typed_slots = (*memory_chunk_typed_slots_map_)[info.page_metadata];
+
+    if (!typed_slots) {
+      typed_slots.reset(new TypedSlots());
     }
-    data.typed_slots->Insert(info.slot_type, info.offset);
+
+    typed_slots->Insert(info.slot_type, info.offset);
   }
 
-  MemoryChunkDataMap* memory_chunk_data_;
+  MemoryChunkLiveBytesMap* memory_chunk_live_bytes_map_;
+  MemoryChunkTypedSlotsMap* memory_chunk_typed_slots_map_;
 
   friend class MarkingVisitorBase<ConcurrentMarkingVisitor>;
 };
 
 struct ConcurrentMarking::TaskState {
   size_t marked_bytes = 0;
-  MemoryChunkDataMap memory_chunk_data;
+  MemoryChunkLiveBytesMap memory_chunk_live_bytes_map;
+  MemoryChunkTypedSlotsMap memory_chunk_typed_slots_map;
   NativeContextStats native_context_stats;
   PretenuringHandler::PretenuringFeedbackMap local_pretenuring_feedback{
       PretenuringHandler::kInitialFeedbackCapacity};
@@ -279,7 +355,9 @@ void ConcurrentMarking::RunMajor(JobDelegate* delegate,
   ConcurrentMarkingVisitor visitor(
       &local_marking_worklists, &local_weak_objects, heap_, mark_compact_epoch,
       code_flush_mode, should_keep_ages_unchanged,
-      heap_->tracer()->CodeFlushingIncrease(), &task_state->memory_chunk_data);
+      heap_->tracer()->CodeFlushingIncrease(),
+      &task_state->memory_chunk_live_bytes_map,
+      &task_state->memory_chunk_typed_slots_map);
   NativeContextInferrer native_context_inferrer;
   NativeContextStats& native_context_stats = task_state->native_context_stats;
   double time_ms;
@@ -535,7 +613,10 @@ void ConcurrentMarking::RunMinor(JobDelegate* delegate) {
         static_cast<int>(marked_bytes / KB), time_ms);
   }
 
-  DCHECK(task_state->memory_chunk_data.empty());
+#if DEBUG
+  task_state->memory_chunk_live_bytes_map.AssertEmpty();
+#endif  // DEBUG
+  DCHECK(task_state->memory_chunk_typed_slots_map.empty());
   DCHECK(task_state->native_context_stats.Empty());
   DCHECK_EQ(0, task_state->marked_bytes);
 }
@@ -754,31 +835,23 @@ void ConcurrentMarking::FlushNativeContexts(NativeContextStats* main_stats) {
 
 void ConcurrentMarking::FlushMemoryChunkData() {
   DCHECK(!job_handle_ || !job_handle_->IsValid());
-  for (size_t i = 1; i < task_state_.size(); i++) {
-    MemoryChunkDataMap& memory_chunk_data = task_state_[i]->memory_chunk_data;
-    for (auto& pair : memory_chunk_data) {
-      // ClearLiveness sets the live bytes to zero.
-      // Pages with zero live bytes might be already unmapped.
-      MutablePageMetadata* memory_chunk = pair.first;
-      MemoryChunkData& data = pair.second;
-      if (data.live_bytes) {
-        memory_chunk->IncrementLiveBytesAtomically(data.live_bytes);
-      }
-      if (data.typed_slots) {
-        RememberedSet<OLD_TO_OLD>::MergeTyped(memory_chunk,
-                                              std::move(data.typed_slots));
-      }
+  for (auto& task_state : task_state_) {
+    task_state->memory_chunk_live_bytes_map.FlushAndClear();
+    for (auto&& [page, typed_slots] :
+         task_state->memory_chunk_typed_slots_map) {
+      RememberedSet<OLD_TO_OLD>::MergeTyped(page, std::move(typed_slots));
     }
-    memory_chunk_data.clear();
-    task_state_[i]->marked_bytes = 0;
+    task_state->memory_chunk_typed_slots_map.clear();
+    task_state->marked_bytes = 0;
   }
   total_marked_bytes_ = 0;
 }
 
 void ConcurrentMarking::ClearMemoryChunkData(MutablePageMetadata* chunk) {
   DCHECK(!job_handle_ || !job_handle_->IsValid());
-  for (size_t i = 1; i < task_state_.size(); i++) {
-    task_state_[i]->memory_chunk_data.erase(chunk);
+  for (auto& task_state : task_state_) {
+    task_state->memory_chunk_live_bytes_map.Erase(chunk);
+    DCHECK(!task_state->memory_chunk_typed_slots_map.contains(chunk));
   }
 }
 
