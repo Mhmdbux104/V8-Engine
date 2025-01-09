@@ -34,6 +34,24 @@
       "parentUuid": "c97e1a60_0b8a7b73",
       "revId": "c3dd85ebdbbcb0eca88ba27e3ffbcc2a419f5edf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "df0279c0_6833dc9c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-01-09T13:39:45Z",
+      "side": 1,
+      "message": "Can you rebase it on top of main (with the `Rebase` button, I think that explicitly asks or tells you that this will break the relation chain)?",
+      "parentUuid": "52a219a1_952bee1f",
+      "revId": "c3dd85ebdbbcb0eca88ba27e3ffbcc2a419f5edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
