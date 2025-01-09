@@ -33,6 +33,24 @@
       "message": "LGTM.\n\n80-col formatting would be nice, but I won\u0027t insist on uploading a new patch set for that.",
       "revId": "34086488fe59d66e70e13de6a560d2ec98690255",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a04d36c_51c2ba8a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-09T12:41:00Z",
+      "side": 1,
+      "message": "Solved via partial clang-formatting of the regression tests.",
+      "parentUuid": "c069cf42_ddc35f7b",
+      "revId": "34086488fe59d66e70e13de6a560d2ec98690255",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
