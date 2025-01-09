@@ -69,6 +69,24 @@
       "parentUuid": "7ef6867f_ae64a19c",
       "revId": "9ab953a7288137216ccaadf72f1e80c2fd3a4f2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "86667e3c_717a8a7c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2025-01-09T16:28:05Z",
+      "side": 1,
+      "message": "I see. Note that this usage is already happening -- people invoke it today via base::ranges. The genesis of this CL is deprecating base::ranges in favor of std::ranges, so everywhere the code would make use of this is already occurring.\n\nIf the desire is to prevent people from using ranges algorithms at all (i.e. eliminate all the existing usage), that\u0027s possible to do, but I suspect it won\u0027t buy you performance -- poeople will instead write manual loops that will be at best just as bad (and at worst actually do more comparisons; the stdlib ones are well-optimized).",
+      "parentUuid": "5e5e6d11_e010237f",
+      "revId": "9ab953a7288137216ccaadf72f1e80c2fd3a4f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
