@@ -16,6 +16,24 @@
       "message": "I am not sure about the `Cherry picks` dependency on the right, is this based on some older version?",
       "revId": "c3dd85ebdbbcb0eca88ba27e3ffbcc2a419f5edf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "52a219a1_952bee1f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-01-09T13:30:47Z",
+      "side": 1,
+      "message": "Not sure what happened... in fact there were unexpected changes to files WATCHLISTS and v8-version.h in the first patchset, which I manually undid with a following patchset. Is there a way to remove that dependency?",
+      "parentUuid": "c97e1a60_0b8a7b73",
+      "revId": "c3dd85ebdbbcb0eca88ba27e3ffbcc2a419f5edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
