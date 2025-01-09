@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2290bb73_51116671",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-01-09T15:55:44Z",
+      "side": 1,
+      "message": "I think I understand the issue and the fix, but I\u0027m not quite familiar enough with this logic to be sure, so please wait for Michael to also take a look :) Would --separate-gc-phases also \"fix\" this issue?",
+      "revId": "14949462d2576c180ffeb422d6f051c054867760",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
