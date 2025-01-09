@@ -46,7 +46,6 @@ vars = {
   'checkout_v8_builtins_pgo_profiles': False,
 
   'android_url': 'https://android.googlesource.com',
-  'boringssl_url': 'https://boringssl.googlesource.com',
   'chromium_url': 'https://chromium.googlesource.com',
   'download_gcmole': False,
   'download_jsfunfuzz': False,
@@ -226,14 +225,6 @@ deps = {
     ],
     'condition': 'checkout_android',
     'dep_type': 'cipd',
-  },
-  'third_party/boringssl': {
-    'url': Var('chromium_url') + '/chromium/src/third_party/boringssl.git' + '@' + 'ec7942a871259187ad4f1de041487f064f497496',
-    'condition': "checkout_centipede_deps",
-  },
-  'third_party/boringssl/src': {
-    'url': Var('boringssl_url') + '/boringssl.git' + '@' +  'd777ea2a7004ff7ef40ef983b41a5125f316f898',
-    'condition': "checkout_centipede_deps",
   },
   'third_party/catapult': {
     'url': Var('chromium_url') + '/catapult.git' + '@' + '8e5d239c953a309d4bf8aa70481bafa921834cc3',
