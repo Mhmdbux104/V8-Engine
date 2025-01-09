@@ -1,0 +1,20 @@
+// Copyright 2025 the V8 project authors. All rights reserved.
+// Use of this source code is governed by a BSD-style license that can be
+// found in the LICENSE file.
+//
+// Flags: --allow-natives-syntax --maglev --no-always-turbofan
+
+function f(size) {
+  let a = new Uint8Array(size);
+  return a.length;
+}
+%PrepareFunctionForOptimization(f);
+
+f(100);
+
+%OptimizeMaglevOnNextCall(f);
+const val = f(100);
+assertEquals(100, val);
+assertTrue(isMaglevved(f));
+
+// FIXME: the same test with a larger array
