@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b47a8455_412b4d72",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-09T09:34:05Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "592ec989c172e2123225950ff1e1e371e8f9b7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9765d8c1_8d66a0d8",
+        "filename": "include/v8-sandbox.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-09T09:34:05Z",
+      "side": 1,
+      "message": "Doesn\u0027t this mean that we try to access the handle with the wrong tag? Is there a bug on file?",
+      "range": {
+        "startLine": 109,
+        "startChar": 30,
+        "endLine": 109,
+        "endChar": 45
+      },
+      "revId": "592ec989c172e2123225950ff1e1e371e8f9b7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
