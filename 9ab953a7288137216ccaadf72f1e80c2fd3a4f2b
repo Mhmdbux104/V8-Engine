@@ -16,6 +16,23 @@
       "message": "FYI, a similar change was made for raw_ptr in https://chromium-review.googlesource.com/c/chromium/src/+/6135992.",
       "revId": "9ab953a7288137216ccaadf72f1e80c2fd3a4f2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75ee01ef_7bb3b442",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-09T14:35:51Z",
+      "side": 1,
+      "message": "The code itself looks fine to me, but I\u0027m concerned that we\u0027ll be introducing a performance foot gun if using ranges algorithms with Members results in many spurious pointer decompressions.\nAnton, since you\u0027re more familiar with decompressions, can you take a look as well?",
+      "revId": "9ab953a7288137216ccaadf72f1e80c2fd3a4f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
