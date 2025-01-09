@@ -16,6 +16,24 @@
       "message": "Note that this seems to be hitting DCHECK failures: https://clusterfuzz.com/testcase-detail/6737045128937472",
       "revId": "3980a3f4149f3d6bf82aed3cc3b2b0a3b895a47f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dab31bbb_dfc019a8",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 852,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-01-09T11:56:09Z",
+      "side": 1,
+      "message": "I created a revert",
+      "parentUuid": "95f1c325_06db0306",
+      "revId": "3980a3f4149f3d6bf82aed3cc3b2b0a3b895a47f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
