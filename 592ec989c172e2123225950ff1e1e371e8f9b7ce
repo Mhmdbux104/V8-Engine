@@ -104,6 +104,30 @@
       },
       "revId": "592ec989c172e2123225950ff1e1e371e8f9b7ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5557f3cb_6308e4eb",
+        "filename": "include/v8-sandbox.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-01-09T10:04:14Z",
+      "side": 1,
+      "message": "Well the way it works currently is that if you \"dereference\" the null handle with anything other than the null tag (or the \"any\" tag) you run into a tag mismatch. However, in that case we simply return nullptr, so it looks like it\u0027s working. This means two things: (1) an attacker can confuse any type with nullptr. This is probably fine, unless I guess we have objects larger than ~1MB (the guard region at address zero), and (2) we need a conditional select instruction for the check. Since we never expect the check to fail, maybe a conditional jump to a trapping instruction would be slightly better since the CPU can always speculate over it. Not sure. But yeah, it\u0027s not high-priority, so I\u0027ll look into this again when I\u0027m back.\n\nElsewhere in V8 we don\u0027t really use null pointers but instead global \"empty\" values (e.g. empty_fixed_array). If we only have a few external pointer types for which we need empty values, we could take the same approach. If every embedder-provided tag must work with the null handle, this won\u0027t work though.",
+      "parentUuid": "da6048d1_1c976b32",
+      "range": {
+        "startLine": 109,
+        "startChar": 30,
+        "endLine": 109,
+        "endChar": 45
+      },
+      "revId": "592ec989c172e2123225950ff1e1e371e8f9b7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
