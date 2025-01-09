@@ -88,6 +88,24 @@
       "parentUuid": "46d92570_f6adf13e",
       "revId": "c3dd85ebdbbcb0eca88ba27e3ffbcc2a419f5edf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b7895d2_53432af1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-01-09T13:52:10Z",
+      "side": 1,
+      "message": "Alternatively, you can create a new branch from main, apply the changes, and manually set the association to this CL via `git cl issue 6158146`, then `git cl upload` and (maybe) need to confirm an override.",
+      "parentUuid": "7d651989_5120a8a8",
+      "revId": "c3dd85ebdbbcb0eca88ba27e3ffbcc2a419f5edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
