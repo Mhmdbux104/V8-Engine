@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "881af988_fe0d9c27",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-01-09T09:41:54Z",
+      "side": 1,
+      "message": "Thanks! There were some issues with the previous CL in this chain, so I probably won\u0027t land this before my time off next week.",
+      "revId": "592ec989c172e2123225950ff1e1e371e8f9b7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9765d8c1_8d66a0d8",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-01-09T09:34:05Z",
       "side": 1,
       "message": "Doesn\u0027t this mean that we try to access the handle with the wrong tag? Is there a bug on file?",
+      "range": {
+        "startLine": 109,
+        "startChar": 30,
+        "endLine": 109,
+        "endChar": 45
+      },
+      "revId": "592ec989c172e2123225950ff1e1e371e8f9b7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c0294d0_cb238f57",
+        "filename": "include/v8-sandbox.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1519522
+      },
+      "writtenOn": "2025-01-09T09:41:54Z",
+      "side": 1,
+      "message": "I\u0027m not sure, I need to investigate a bit more. I think one place is this here: https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/bindings/core/v8/native_value_traits_buffer_sources.cc;l\u003d289;drc\u003d9596b537e435c5c23d247cb7d9925d81e8f7707e where we might see a v8::ArrayBuffer that doesn\u0027t have a DOMArrayBuffer attached and so has a null handle. That\u0027s probably ok and should be easy to fix.",
+      "parentUuid": "9765d8c1_8d66a0d8",
       "range": {
         "startLine": 109,
         "startChar": 30,
