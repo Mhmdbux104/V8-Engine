@@ -164,6 +164,7 @@ TEST_F(WasmSubtypingTest, Subtyping) {
       kWasmExternRef,   kWasmNullExternRef, kWasmNullRef,
       kWasmNullFuncRef, kWasmStringRef,     kWasmStringViewIter,
       kWasmExnRef,      kWasmNullExnRef,    kWasmRefNullExternString,
+      kWasmContRef,     kWasmNullContRef,
       refNull(0),   // struct
       ref(0),       // struct
       refNull(2),   // array

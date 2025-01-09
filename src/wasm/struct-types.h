@@ -308,6 +308,41 @@ class CanonicalArrayType : public ArrayTypeBase {
   CanonicalValueType rep_;
 };
 
+class ContTypeBase : public ZoneObject {
+ public:
+  constexpr ContTypeBase() {}
+};
+
+class ContType : public ContTypeBase {
+ public:
+  constexpr explicit ContType(ValueType rep) : ContTypeBase(), rep_(rep) {}
+
+  bool operator==(const ContType& other) const { return rep_ == other.rep_; }
+  bool operator!=(const ContType& other) const { return rep_ != other.rep_; }
+
+  ValueType contfun_type() const { return rep_; }
+
+ private:
+  ValueType rep_;
+};
+
+class CanonicalContType : public ContTypeBase {
+ public:
+  explicit CanonicalContType(CanonicalValueType rep)
+      : ContTypeBase(), rep_(rep) {}
+
+  bool operator==(const CanonicalContType& other) const {
+    return rep_ == other.rep_;
+  }
+  bool operator!=(const CanonicalContType& other) const {
+    return rep_ != other.rep_;
+  }
+
+  CanonicalValueType cont_type() const { return rep_; }
+
+ private:
+  CanonicalValueType rep_;
+};
 }  // namespace v8::internal::wasm
 
 #endif  // V8_WASM_STRUCT_TYPES_H_
