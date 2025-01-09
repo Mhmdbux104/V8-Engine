@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5691d069_4b6c957d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-09T11:57:37Z",
+      "side": 1,
+      "message": "Feel free to investigate first and see if we can just fix the issue if the fuzzer findings are the only case and we don\u0027t have other issues (e.g. on chrome or test flakes etc.)",
+      "revId": "f8b8fd6451887a64412a32f3f95198bb0b7b5bdc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
