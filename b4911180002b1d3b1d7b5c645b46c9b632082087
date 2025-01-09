@@ -16,6 +16,23 @@
       "message": "LGTM\nCC\u0027ing Michael Achenbach and Clemens as they recently worked on/with FuzzTest, just FYI",
       "revId": "b4911180002b1d3b1d7b5c645b46c9b632082087",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a35cad89_d66757b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-01-09T09:09:47Z",
+      "side": 1,
+      "message": "Also: merge conflicts, needs a second +1 vote (setting Michael Achenbach as second reviewer)",
+      "revId": "b4911180002b1d3b1d7b5c645b46c9b632082087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
