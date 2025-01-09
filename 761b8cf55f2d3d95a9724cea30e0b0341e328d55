@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "761b8cf55f2d3d95a9724cea30e0b0341e328d55",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e07cc73_a8909dec",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_differential_fuzz.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-09T10:58:38Z",
+      "side": 1,
+      "message": "Specifically we ran into this not-yet-mocked-out random call:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/tools/clusterfuzz/js_fuzzer/mutators/try_catch.js;l\u003d78",
+      "revId": "761b8cf55f2d3d95a9724cea30e0b0341e328d55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
