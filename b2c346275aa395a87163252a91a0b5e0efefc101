@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc97df59_f1415787",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-01-09T14:03:13Z",
+      "side": 1,
+      "message": "Creating a new branch and doing `git cl issue 6158146` didn\u0027t work. Should I just abandon this CL and create a new one?",
+      "revId": "b2c346275aa395a87163252a91a0b5e0efefc101",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
