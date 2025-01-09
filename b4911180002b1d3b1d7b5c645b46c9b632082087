@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "9e5a4496_cd7d9c46",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1001604
+      },
+      "writtenOn": "2025-01-09T20:09:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8d4d40c7_977ba9d3",
+      "revId": "b4911180002b1d3b1d7b5c645b46c9b632082087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5803bc2d_9a299ef6",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 2
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ad616e1_629ea78b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001604
+      },
+      "writtenOn": "2025-01-09T20:09:22Z",
+      "side": 1,
+      "message": "Yeah the merge conflicts are because any change that goes into BoringSSL gets autorolled into Chromium and then autorolled into V8 so I gotta sneak it in. 😄",
+      "parentUuid": "a35cad89_d66757b0",
+      "revId": "b4911180002b1d3b1d7b5c645b46c9b632082087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d03e295d_9ce07df1",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-01-09T09:42:21Z",
       "side": 1,
       "message": "Can you also remove checkout_centipede_deps? It was only used for this. I\u0027ll subsequently remove it from the gclient vars on our centipede bot. I think this should be able to land first though... gclient doesn\u0027t care if the vars we set actually exist.",
+      "revId": "b4911180002b1d3b1d7b5c645b46c9b632082087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d32c7f52_6c31c056",
+        "filename": "DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1001604
+      },
+      "writtenOn": "2025-01-09T20:09:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d03e295d_9ce07df1",
       "revId": "b4911180002b1d3b1d7b5c645b46c9b632082087",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
