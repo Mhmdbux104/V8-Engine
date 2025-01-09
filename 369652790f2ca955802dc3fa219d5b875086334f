@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b35bfa7_7de87ca7",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2053,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-09T15:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b706e59_78ccbca3",
+      "range": {
+        "startLine": 2053,
+        "startChar": 6,
+        "endLine": 2053,
+        "endChar": 63
+      },
+      "revId": "369652790f2ca955802dc3fa219d5b875086334f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1363cd2c_af1ca60f",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-01-09T15:29:57Z",
       "side": 1,
       "message": "I think it\u0027s better to drop this line instead, and reuse the `module` parameter that\u0027s now passed to this function. (This line is older than that parameter.)",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 74
+      },
+      "revId": "369652790f2ca955802dc3fa219d5b875086334f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee1ba919_0984d50d",
+        "filename": "src/wasm/constant-expression.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-09T15:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1363cd2c_af1ca60f",
       "range": {
         "startLine": 46,
         "startChar": 6,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a7acfc8_e6fc984e",
+        "filename": "src/wasm/constant-expression.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-09T15:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae324d88_830e581e",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 74
+      },
+      "revId": "369652790f2ca955802dc3fa219d5b875086334f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f531b750_c3e09433",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-01-09T15:29:57Z",
       "side": 1,
       "message": "I think this is now unused.",
+      "range": {
+        "startLine": 1839,
+        "startChar": 4,
+        "endLine": 1839,
+        "endChar": 36
+      },
+      "revId": "369652790f2ca955802dc3fa219d5b875086334f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad6fd8a3_270a505c",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-09T15:51:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f531b750_c3e09433",
       "range": {
         "startLine": 1839,
         "startChar": 4,
