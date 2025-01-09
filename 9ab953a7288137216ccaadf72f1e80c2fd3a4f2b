@@ -51,6 +51,24 @@
       "parentUuid": "75ee01ef_7bb3b442",
       "revId": "9ab953a7288137216ccaadf72f1e80c2fd3a4f2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e5e6d11_e010237f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-09T15:02:11Z",
+      "side": 1,
+      "message": "The existing comparison operator between Member\u003cT\u003e and T* would decompress the member afaik. Anton is more familiar which is why I\u0027d like him to take a look as well.",
+      "parentUuid": "7ef6867f_ae64a19c",
+      "revId": "9ab953a7288137216ccaadf72f1e80c2fd3a4f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
