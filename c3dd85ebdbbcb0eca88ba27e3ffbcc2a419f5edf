@@ -70,6 +70,24 @@
       "parentUuid": "df0279c0_6833dc9c",
       "revId": "c3dd85ebdbbcb0eca88ba27e3ffbcc2a419f5edf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d651989_5120a8a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-01-09T13:49:17Z",
+      "side": 1,
+      "message": "Rebased, but the `cherry pick` is still there. Wonder what I did wrong, I certainly did not cherry-picked that commit...",
+      "parentUuid": "46d92570_f6adf13e",
+      "revId": "c3dd85ebdbbcb0eca88ba27e3ffbcc2a419f5edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
