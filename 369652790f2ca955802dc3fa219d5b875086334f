@@ -16,6 +16,115 @@
       "message": "PTAL :)",
       "revId": "369652790f2ca955802dc3fa219d5b875086334f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b3bccb_fafec782",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-09T15:29:57Z",
+      "side": 1,
+      "message": "LGTM with comments. Very happy to see you pick up this project 😊",
+      "revId": "369652790f2ca955802dc3fa219d5b875086334f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8b706e59_78ccbca3",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2053,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-09T15:29:57Z",
+      "side": 1,
+      "message": "I think you can just drop this line: there\u0027s no need to have nested `Isolate::Scope`s, is there?",
+      "range": {
+        "startLine": 2053,
+        "startChar": 6,
+        "endLine": 2053,
+        "endChar": 63
+      },
+      "revId": "369652790f2ca955802dc3fa219d5b875086334f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1363cd2c_af1ca60f",
+        "filename": "src/wasm/constant-expression.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 46,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-09T15:29:57Z",
+      "side": 1,
+      "message": "I think it\u0027s better to drop this line instead, and reuse the `module` parameter that\u0027s now passed to this function. (This line is older than that parameter.)",
+      "range": {
+        "startLine": 46,
+        "startChar": 6,
+        "endLine": 46,
+        "endChar": 74
+      },
+      "revId": "369652790f2ca955802dc3fa219d5b875086334f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae324d88_830e581e",
+        "filename": "src/wasm/constant-expression.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-09T15:29:57Z",
+      "side": 1,
+      "message": "Same here.",
+      "range": {
+        "startLine": 73,
+        "startChar": 6,
+        "endLine": 73,
+        "endChar": 74
+      },
+      "revId": "369652790f2ca955802dc3fa219d5b875086334f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f531b750_c3e09433",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1839,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-09T15:29:57Z",
+      "side": 1,
+      "message": "I think this is now unused.",
+      "range": {
+        "startLine": 1839,
+        "startChar": 4,
+        "endLine": 1839,
+        "endChar": 36
+      },
+      "revId": "369652790f2ca955802dc3fa219d5b875086334f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
