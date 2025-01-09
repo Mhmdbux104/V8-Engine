@@ -1195,11 +1195,6 @@ std::string_view DoubleToPrecisionStringView(double value, int p,
     result = CreateExponentialRepresentation(decimal_rep, decimal_rep_length,
                                              exponent, negative, p, buffer);
   } else {
-    // Use fixed notation.
-    //
-    // Leave room in the result for appending a minus, a period and in
-    // the case where decimal_point is not positive for a zero in
-    // front of the period.
     SimpleStringBuilder builder(buffer.begin(), buffer.length());
     if (negative) builder.AddCharacter('-');
     if (decimal_point <= 0) {
