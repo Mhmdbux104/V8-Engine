@@ -70,6 +70,24 @@
       "parentUuid": "28b2384a_768c1b77",
       "revId": "3346a73d0f8dd36a169ca52523d9f3852e35fc15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5700c86_55809655",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3429636
+      },
+      "writtenOn": "2025-01-09T08:47:39Z",
+      "side": 1,
+      "message": "I evaluated the performance of the two methods in [this CL](https://chromium-review.googlesource.com/c/chromium/src/+/6162577)\n \n```\nCapturePartialSourceLocationFromStack(script_state-\u003eGetIsolate());\nCapturePartialSourceLocationFromStackImproved(script_state-\u003eGetIsolate());\n```\nHere is the raw performance data for the comparison, gathered after completing the first loading of outlook.com.\nhttps://docs.google.com/spreadsheets/d/1bjs9azTCjlIhEkRKH1gTDRXX66jATVQbS3jmmW649QI/edit?usp\u003dsharing\n\n\nI need to gather more data to validate these results.",
+      "parentUuid": "f3b7ab7d_4fbf499c",
+      "revId": "3346a73d0f8dd36a169ca52523d9f3852e35fc15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
