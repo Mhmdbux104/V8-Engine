@@ -3630,6 +3630,22 @@ class GraphBuildingNodeProcessor {
                node->eager_deopt_info()->feedback_to_update()));
     return maglev::ProcessResult::kContinue;
   }
+
+  maglev::ProcessResult Process(maglev::CheckedSmiTagIntPtr* node,
+                                const maglev::ProcessingState& state) {
+    CHECK(false);  // FIXME
+    /*GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
+    SetMap(
+        node,
+        __ ConvertUntaggedToJSPrimitiveOrDeopt(
+            Map(node->input()), frame_state,
+            ConvertUntaggedToJSPrimitiveOrDeoptOp::JSPrimitiveKind::kSmi,
+            RegisterRepresentation::Word32(),
+            ConvertUntaggedToJSPrimitiveOrDeoptOp::InputInterpretation::kSigned,
+            node->eager_deopt_info()->feedback_to_update()));*/
+    return maglev::ProcessResult::kContinue;
+  }
+
   maglev::ProcessResult Process(maglev::CheckedSmiTagFloat64* node,
                                 const maglev::ProcessingState& state) {
     GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
@@ -3655,6 +3671,13 @@ class GraphBuildingNodeProcessor {
   maglev::ProcessResult Process(maglev::UnsafeSmiTagUint32* node,
                                 const maglev::ProcessingState& state) {
     SetMap(node, __ TagSmi(Map(node->input())));
+    return maglev::ProcessResult::kContinue;
+  }
+
+  maglev::ProcessResult Process(maglev::UnsafeSmiTagIntPtr* node,
+                                const maglev::ProcessingState& state) {
+    CHECK(false);  // FIXME
+    // SetMap(node, __ TagSmi(Map(node->input())));
     return maglev::ProcessResult::kContinue;
   }
 
@@ -3981,6 +4004,14 @@ class GraphBuildingNodeProcessor {
     SetMap(node, __ ConvertUint32ToNumber(Map(node->input())));
     return maglev::ProcessResult::kContinue;
   }
+
+  maglev::ProcessResult Process(maglev::IntPtrToNumber* node,
+                                const maglev::ProcessingState& state) {
+    CHECK(false);  // FIXME
+    // SetMap(node, __ ConvertUint32ToNumber(Map(node->input())));
+    return maglev::ProcessResult::kContinue;
+  }
+
   maglev::ProcessResult Process(maglev::Float64ToTagged* node,
                                 const maglev::ProcessingState& state) {
     SetMap(node, Float64ToTagged(Map(node->input()), node->conversion_mode()));
@@ -4076,6 +4107,18 @@ class GraphBuildingNodeProcessor {
     SetMap(node, __ Word32SignHintSigned(Map(node->input())));
     return maglev::ProcessResult::kContinue;
   }
+
+  maglev::ProcessResult Process(maglev::CheckedIntPtrToInt32* node,
+                                const maglev::ProcessingState& state) {
+    GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
+    CHECK(false);  // FIXME
+    /*__ DeoptimizeIf(__ Int32LessThan(Map(node->input()), 0), frame_state,
+                    DeoptimizeReason::kNotInt32,
+                    node->eager_deopt_info()->feedback_to_update());*/ // FIXME
+    SetMap(node, __ Word32SignHintSigned(Map(node->input())));
+    return maglev::ProcessResult::kContinue;
+  }
+
   maglev::ProcessResult Process(maglev::UnsafeInt32ToUint32* node,
                                 const maglev::ProcessingState& state) {
     SetMap(node, __ Word32SignHintUnsigned(Map(node->input())));
@@ -4113,6 +4156,14 @@ class GraphBuildingNodeProcessor {
     SetMap(node, __ ChangeUint32ToFloat64(Map(node->input())));
     return maglev::ProcessResult::kContinue;
   }
+
+  maglev::ProcessResult Process(maglev::ChangeIntPtrToFloat64* node,
+                                const maglev::ProcessingState& state) {
+    CHECK(false);  // FIXME
+    // SetMap(node, __ ChangeUint32ToFloat64(Map(node->input())));
+    return maglev::ProcessResult::kContinue;
+  }
+
   maglev::ProcessResult Process(maglev::CheckedTruncateFloat64ToInt32* node,
                                 const maglev::ProcessingState& state) {
     GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
