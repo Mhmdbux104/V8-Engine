@@ -33,6 +33,24 @@
       "message": "LGTM, but do we have merge approval yet?",
       "revId": "4ce8f5ad706c34a4b3fac84b0b0271535f3bb2a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c4424b_0782f74f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-01-09T16:46:18Z",
+      "side": 1,
+      "message": "Yes, on issue 384565019 which has the same fix. I must have forgotten to mark one of them as duplicate, I\u0027ll do that now.",
+      "parentUuid": "a5663d4a_214c35ac",
+      "revId": "4ce8f5ad706c34a4b3fac84b0b0271535f3bb2a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
