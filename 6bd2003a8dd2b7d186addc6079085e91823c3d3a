@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea80fd6a_0d85bfc5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-09T00:32:01Z",
+      "side": 1,
+      "message": "PTAL. This together with https://github.com/tc39/test262/pull/4368 should unblock the test262 rolls",
+      "revId": "6bd2003a8dd2b7d186addc6079085e91823c3d3a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
