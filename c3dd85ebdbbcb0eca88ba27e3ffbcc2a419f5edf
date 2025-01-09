@@ -52,6 +52,24 @@
       "parentUuid": "52a219a1_952bee1f",
       "revId": "c3dd85ebdbbcb0eca88ba27e3ffbcc2a419f5edf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46d92570_f6adf13e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-01-09T13:40:38Z",
+      "side": 1,
+      "message": "Also I think you want to remove all the bottom half of the commit message after `Bug: ...`. That will be added once landed.",
+      "parentUuid": "df0279c0_6833dc9c",
+      "revId": "c3dd85ebdbbcb0eca88ba27e3ffbcc2a419f5edf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
