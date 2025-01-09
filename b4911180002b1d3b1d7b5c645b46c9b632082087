@@ -33,6 +33,23 @@
       "message": "Also: merge conflicts, needs a second +1 vote (setting Michael Achenbach as second reviewer)",
       "revId": "b4911180002b1d3b1d7b5c645b46c9b632082087",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d03e295d_9ce07df1",
+        "filename": "DEPS",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-09T09:42:21Z",
+      "side": 1,
+      "message": "Can you also remove checkout_centipede_deps? It was only used for this. I\u0027ll subsequently remove it from the gclient vars on our centipede bot. I think this should be able to land first though... gclient doesn\u0027t care if the vars we set actually exist.",
+      "revId": "b4911180002b1d3b1d7b5c645b46c9b632082087",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
