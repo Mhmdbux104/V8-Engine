@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "74174c4e92a31ba30cf6054827306e41677eb2d4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4816f36e_89c53886",
+        "filename": "src/maglev/maglev-graph-builder.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 123,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-09T11:33:33Z",
+      "side": 1,
+      "message": "this casting isn\u0027t really right (and UB) -- you should instead do a copy construction of a new ReduceResult from the MaybeReduceResult.",
+      "range": {
+        "startLine": 123,
+        "startChar": 27,
+        "endLine": 123,
+        "endChar": 39
+      },
+      "revId": "74174c4e92a31ba30cf6054827306e41677eb2d4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
