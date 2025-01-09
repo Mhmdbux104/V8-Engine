@@ -146,6 +146,10 @@ namespace v8::internal::wasm {
   V(DeoptimizationEntry_Eager)                                                 \
   V(WasmLiftoffDeoptFinish)                                                    \
   V(WasmPropagateException)                                                    \
+<<<<<<< PATCH SET (99d191 Merged: [wasm] Add missing entry to wasm builtin list)
+  V(WasmToJsWrapperInvalidSig)                                                 \
+=======
+>>>>>>> BASE      (3d13fb Version 13.2.152.28)
   V(WasmTrapHandlerThrowTrap)                                                  \
   IF_SHADOW_STACK(V, AdaptShadowStackForDeopt)
 
