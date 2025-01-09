@@ -80,6 +80,30 @@
       },
       "revId": "592ec989c172e2123225950ff1e1e371e8f9b7ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "da6048d1_1c976b32",
+        "filename": "include/v8-sandbox.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-09T09:50:40Z",
+      "side": 1,
+      "message": "Reading a null handle can in theory happen on every object created from function templates. Not sure we should trap (it\u0027s like an unset reference).\n\nI thought the branches are about the tag being wrong.",
+      "parentUuid": "1c0294d0_cb238f57",
+      "range": {
+        "startLine": 109,
+        "startChar": 30,
+        "endLine": 109,
+        "endChar": 45
+      },
+      "revId": "592ec989c172e2123225950ff1e1e371e8f9b7ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
