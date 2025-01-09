@@ -34,6 +34,24 @@
       "parentUuid": "be60369c_eb53f6ba",
       "revId": "f199828b9326e5e490c2346bc8759827cc32b24c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "056d2857_a272eb16",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-01-09T13:02:23Z",
+      "side": 1,
+      "message": ":) happy new year!",
+      "parentUuid": "1e6e79d2_41c6e46b",
+      "revId": "f199828b9326e5e490c2346bc8759827cc32b24c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
