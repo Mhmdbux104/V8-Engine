@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8bc92f4_2921a717",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-01-09T14:49:10Z",
+      "side": 1,
+      "message": "PTAL, merging to 132.\nThe builtins list was split in 133 so there was a conflict which I resolved in PS2.",
+      "revId": "e46f0a723ba8708a33c7c5956c110a6a9a90f5c8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
