@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17713e52_e85d5913",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2025-01-09T14:01:10Z",
+      "side": 1,
+      "message": "FYI, a similar change was made for raw_ptr in https://chromium-review.googlesource.com/c/chromium/src/+/6135992.",
+      "revId": "9ab953a7288137216ccaadf72f1e80c2fd3a4f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
