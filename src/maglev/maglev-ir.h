@@ -231,6 +231,7 @@ class ExceptionHandlerInfo;
   V(CheckedSmiTagUint32)                            \
   V(UnsafeSmiTagInt32)                              \
   V(UnsafeSmiTagUint32)                             \
+  V(UnsafeSmiTagIntPtr)                             \
   V(CheckedSmiUntag)                                \
   V(UnsafeSmiUntag)                                 \
   V(CheckedInternalizedString)                      \
@@ -239,6 +240,7 @@ class ExceptionHandlerInfo;
   V(CheckedInt32ToUint32)                           \
   V(UnsafeInt32ToUint32)                            \
   V(CheckedUint32ToInt32)                           \
+  V(CheckedIntPtrToInt32)                           \
   V(ChangeInt32ToFloat64)                           \
   V(ChangeUint32ToFloat64)                          \
   V(CheckedTruncateFloat64ToInt32)                  \
@@ -254,6 +256,7 @@ class ExceptionHandlerInfo;
   V(CheckedNumberToUint8Clamped)                    \
   V(Int32ToNumber)                                  \
   V(Uint32ToNumber)                                 \
+  V(IntPtrToNumber)                                 \
   V(Float64ToTagged)                                \
   V(Float64ToHeapNumberForField)                    \
   V(HoleyFloat64ToTagged)                           \
@@ -3386,6 +3389,30 @@ class UnsafeSmiTagUint32 : public FixedInputValueNodeT<1, UnsafeSmiTagUint32> {
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
+// Input must guarantee to fit in a Smi.
+class UnsafeSmiTagIntPtr : public FixedInputValueNodeT<1, UnsafeSmiTagIntPtr> {
+  using Base = FixedInputValueNodeT<1, UnsafeSmiTagIntPtr>;
+
+ public:
+  explicit UnsafeSmiTagIntPtr(uint64_t bitfield) : Base(bitfield) {}
+
+  static constexpr OpProperties kProperties = OpProperties::ConversionNode();
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kIntPtr};
+
+  Input& input() { return Node::input(0); }
+
+#ifdef V8_COMPRESS_POINTERS
+  void MarkTaggedInputsAsDecompressing() {
+    // No tagged inputs.
+  }
+#endif
+
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
 class CheckedSmiUntag : public FixedInputValueNodeT<1, CheckedSmiUntag> {
   using Base = FixedInputValueNodeT<1, CheckedSmiUntag>;
 
@@ -3628,6 +3655,26 @@ class Uint32ToNumber : public FixedInputValueNodeT<1, Uint32ToNumber> {
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
 };
 
+class IntPtrToNumber : public FixedInputValueNodeT<1, IntPtrToNumber> {
+  using Base = FixedInputValueNodeT<1, IntPtrToNumber>;
+
+ public:
+  explicit IntPtrToNumber(uint64_t bitfield) : Base(bitfield) {}
+
+  static constexpr OpProperties kProperties = OpProperties::CanAllocate() |
+                                              OpProperties::DeferredCall() |
+                                              OpProperties::ConversionNode();
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kIntPtr};
+
+  Input& input() { return Node::input(0); }
+
+  int MaxCallStackArgs() const { return 0; }
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
 class Float64ToTagged : public FixedInputValueNodeT<1, Float64ToTagged> {
   using Base = FixedInputValueNodeT<1, Float64ToTagged>;
 
@@ -3798,6 +3845,26 @@ class CheckedUint32ToInt32
                                               OpProperties::EagerDeopt();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kUint32};
+
+  Input& input() { return Node::input(0); }
+
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class CheckedIntPtrToInt32
+    : public FixedInputValueNodeT<1, CheckedIntPtrToInt32> {
+  using Base = FixedInputValueNodeT<1, CheckedIntPtrToInt32>;
+
+ public:
+  explicit CheckedIntPtrToInt32(uint64_t bitfield) : Base(bitfield) {}
+
+  static constexpr OpProperties kProperties = OpProperties::Int32() |
+                                              OpProperties::ConversionNode() |
+                                              OpProperties::EagerDeopt();
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kIntPtr};
 
   Input& input() { return Node::input(0); }
 

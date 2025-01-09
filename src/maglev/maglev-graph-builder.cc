@@ -1519,8 +1519,14 @@ ValueNode* MaglevGraphBuilder::GetTaggedValue(
           {value}, HoleyFloat64ToTagged::ConversionMode::kForceHeapNumber));
     }
 
-    case ValueRepresentation::kTagged:
     case ValueRepresentation::kIntPtr:
+      if (NodeTypeIsSmi(node_info->type())) {
+        return alternative.set_tagged(
+            AddNewNode<UnsafeSmiTagIntPtr>({value}));  /// ???
+      }
+      return alternative.set_tagged(AddNewNode<IntPtrToNumber>({value}));
+
+    case ValueRepresentation::kTagged:
       UNREACHABLE();
   }
   UNREACHABLE();
@@ -1818,8 +1824,10 @@ ValueNode* MaglevGraphBuilder::GetInt32(ValueNode* value,
           AddNewNode<CheckedTruncateFloat64ToInt32>({value}));
     }
 
-    case ValueRepresentation::kInt32:
     case ValueRepresentation::kIntPtr:
+      return alternative.set_int32(AddNewNode<CheckedIntPtrToInt32>({value}));
+
+    case ValueRepresentation::kInt32:
       UNREACHABLE();
   }
   UNREACHABLE();
@@ -4084,7 +4092,6 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case ValueRepresentation::kHoleyFloat64:
       return NodeType::kNumberOrOddball;
     case ValueRepresentation::kIntPtr:
-      UNREACHABLE();
     case ValueRepresentation::kTagged:
       break;
   }
@@ -4096,10 +4103,12 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kCheckedSmiTagFloat64:
     case Opcode::kUnsafeSmiTagInt32:
     case Opcode::kUnsafeSmiTagUint32:
+    case Opcode::kUnsafeSmiTagIntPtr:
     case Opcode::kSmiConstant:
       return NodeType::kSmi;
     case Opcode::kInt32ToNumber:
     case Opcode::kUint32ToNumber:
+    case Opcode::kIntPtrToNumber:
     case Opcode::kFloat64ToTagged:
       return NodeType::kNumber;
     case Opcode::kHoleyFloat64ToTagged:
@@ -4254,6 +4263,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kCheckedInt32ToUint32:
     case Opcode::kUnsafeInt32ToUint32:
     case Opcode::kCheckedUint32ToInt32:
+    case Opcode::kCheckedIntPtrToInt32:
     case Opcode::kChangeInt32ToFloat64:
     case Opcode::kChangeUint32ToFloat64:
     case Opcode::kCheckedTruncateFloat64ToInt32:
@@ -5612,6 +5622,10 @@ ReduceResult MaglevGraphBuilder::TryBuildPropertyLoad(
           lookup_start_object, JSPrimitiveWrapper::kValueOffset);
       return AddNewNode<StringLength>({string});
     }
+    case compiler::PropertyAccessInfo::kTypedArrayLength: {
+      DCHECK_EQ(receiver, lookup_start_object);
+      return BuildLoadTypedArrayLength(receiver, access_info.elements_kind());
+    }
   }
 }
 
@@ -5648,6 +5662,7 @@ ReduceResult MaglevGraphBuilder::TryBuildPropertyStore(
     case compiler::PropertyAccessInfo::kModuleExport:
     case compiler::PropertyAccessInfo::kStringLength:
     case compiler::PropertyAccessInfo::kStringWrapperLength:
+    case compiler::PropertyAccessInfo::kTypedArrayLength:
       UNREACHABLE();
   }
 }
@@ -11523,7 +11538,8 @@ ValueNode* MaglevGraphBuilder::BuildToBoolean(ValueNode* value) {
     case ValueRepresentation::kInt32:
       return AddNewNode<Int32ToBoolean>({value}, flip);
 
-    case ValueRepresentation::kIntPtr:
+    case ValueRepresentation::kIntPtr:  // FIXME: go through all these and see
+                                        // which hit
       UNREACHABLE();
 
     case ValueRepresentation::kTagged:

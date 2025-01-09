@@ -3635,6 +3635,13 @@ class GraphBuildingNodeProcessor {
     return maglev::ProcessResult::kContinue;
   }
 
+  maglev::ProcessResult Process(maglev::UnsafeSmiTagIntPtr* node,
+                                const maglev::ProcessingState& state) {
+    CHECK(false);  // FIXME
+    // SetMap(node, __ TagSmi(Map(node->input())));
+    return maglev::ProcessResult::kContinue;
+  }
+
 #define PROCESS_BINOP_WITH_OVERFLOW(MaglevName, TurboshaftName,                \
                                     minus_zero_mode)                           \
   maglev::ProcessResult Process(maglev::Int32##MaglevName##WithOverflow* node, \
@@ -3958,6 +3965,14 @@ class GraphBuildingNodeProcessor {
     SetMap(node, __ ConvertUint32ToNumber(Map(node->input())));
     return maglev::ProcessResult::kContinue;
   }
+
+  maglev::ProcessResult Process(maglev::IntPtrToNumber* node,
+                                const maglev::ProcessingState& state) {
+    CHECK(false);  // FIXME
+    // SetMap(node, __ ConvertUint32ToNumber(Map(node->input())));
+    return maglev::ProcessResult::kContinue;
+  }
+
   maglev::ProcessResult Process(maglev::Float64ToTagged* node,
                                 const maglev::ProcessingState& state) {
     SetMap(node, Float64ToTagged(Map(node->input()), node->conversion_mode()));
@@ -4053,6 +4068,18 @@ class GraphBuildingNodeProcessor {
     SetMap(node, __ Word32SignHintSigned(Map(node->input())));
     return maglev::ProcessResult::kContinue;
   }
+
+  maglev::ProcessResult Process(maglev::CheckedIntPtrToInt32* node,
+                                const maglev::ProcessingState& state) {
+    GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
+    CHECK(false);  // FIXME
+    /*__ DeoptimizeIf(__ Int32LessThan(Map(node->input()), 0), frame_state,
+                    DeoptimizeReason::kNotInt32,
+                    node->eager_deopt_info()->feedback_to_update());*/ // FIXME
+    SetMap(node, __ Word32SignHintSigned(Map(node->input())));
+    return maglev::ProcessResult::kContinue;
+  }
+
   maglev::ProcessResult Process(maglev::UnsafeInt32ToUint32* node,
                                 const maglev::ProcessingState& state) {
     SetMap(node, __ Word32SignHintUnsigned(Map(node->input())));
