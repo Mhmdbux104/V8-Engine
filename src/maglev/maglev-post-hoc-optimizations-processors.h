@@ -177,7 +177,30 @@ constexpr bool CanBeStoreToNonEscapedObject() {
 class AnyUseMarkingProcessor {
  public:
   void PreProcessGraph(Graph* graph) {}
+
+  void MarkDead(BasicBlock* block) {
+    block->mark_dead();
+    block->ForEachSuccessor([&](BasicBlock* succ) {
+      if (succ->is_marked_dead()) {
+        return;
+      }
+      bool is_dead = true;
+      succ->ForEachPredecessor([&](BasicBlock* pred) {
+        if (!pred->is_marked_dead()) {
+          is_dead = false;
+        }
+      });
+      if (is_dead) {
+        MarkDead(succ);
+      }
+    });
+  }
+
   BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    if (block->has_state() && block->state()->IsUnreachable()) {
+      MarkDead(block);
+      return BlockProcessResult::kSkip;
+    }
     return BlockProcessResult::kContinue;
   }
   void PostPhiProcessing() {}
@@ -213,6 +236,7 @@ class AnyUseMarkingProcessor {
   void PostProcessGraph(Graph* graph) {
     RunEscapeAnalysis(graph);
     DropUseOfValueInStoresToCapturedAllocations();
+    graph->SweepDeadBlocks();
   }
 
  private:

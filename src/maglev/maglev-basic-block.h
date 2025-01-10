@@ -36,6 +36,7 @@ class BasicBlock {
         spill_hints_(0, zone) {}
 
   NodeIdT first_id() const {
+    DCHECK(!is_marked_dead());
     if (has_phi()) return phis()->first()->id();
     if (nodes_.is_empty()) {
       return control_node()->id();
@@ -59,7 +60,10 @@ class BasicBlock {
     return control_node()->id();
   }
 
-  Node::List& nodes() { return nodes_; }
+  Node::List& nodes() {
+    DCHECK(!is_marked_dead());
+    return nodes_;
+  }
 
   ControlNode* control_node() const { return control_node_; }
   void set_control_node(ControlNode* control_node) {
@@ -73,6 +77,9 @@ class BasicBlock {
   bool is_edge_split_block() const { return type_ == kEdgeSplit; }
 
   bool is_loop() const { return has_state() && state()->is_loop(); }
+
+  bool is_marked_dead() const { return type_ == kDead; }
+  void mark_dead() { type_ = kDead; }
 
   MergePointRegisterState& edge_split_block_register_state() {
     DCHECK_EQ(type_, kEdgeSplit);
@@ -274,11 +281,7 @@ class BasicBlock {
     return has_register_merge;
   }
 
-  enum : uint8_t {
-    kMerge,
-    kEdgeSplit,
-    kOther
-  } type_;
+  enum : uint8_t { kMerge, kEdgeSplit, kOther, kDead } type_;
   bool is_start_block_of_switch_case_ = false;
   Node::List nodes_;
   ControlNode* control_node_;
