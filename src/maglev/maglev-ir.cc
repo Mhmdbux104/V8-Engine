@@ -129,6 +129,14 @@ bool Phi::is_unmerged_loop_phi() const {
   return merge_state()->is_unmerged_loop();
 }
 
+void Phi::remove_input(int index) {
+  DCHECK_IMPLIES(index == input_count() - 1, !is_loop_phi());
+  for (int i = index; i < input_count() - 1; ++i) {
+    change_input(i, input(i + 1).node());
+  }
+  reduce_input_count(1);
+}
+
 void Phi::RecordUseReprHint(UseRepresentationSet repr_mask,
                             int current_offset) {
   if (is_loop_phi() && merge_state()->HasLoopInfo() &&
