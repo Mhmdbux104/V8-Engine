@@ -157,6 +157,30 @@
       },
       "revId": "f60bf42a9acc328f8bfc2a18dee20ee27b524e83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4dc91c3_b4aa3785",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-01-10T12:52:39Z",
+      "side": 1,
+      "message": "\u003e As for the smart pointers not specializing, that\u0027s because they\u0027re not convertible to the raw pointer types -- e.g. with unique_ptr\u003cT\u003e, there\u0027s no operator T*(), just .get().\n\nGetting rid of the implicit conversion (a legacy burden we\u0027ve had for years), is also the direction we\u0027re heading towards. IIRC, Michael started working on an LSC to get rid of the `operator T*`, not sure about the state now.\n\nSince it\u0027s only used for constraints checking, I think it should be safe then.",
+      "parentUuid": "8280f1ae_a1ddc54e",
+      "range": {
+        "startLine": 648,
+        "startChar": 4,
+        "endLine": 648,
+        "endChar": 5
+      },
+      "revId": "f60bf42a9acc328f8bfc2a18dee20ee27b524e83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
