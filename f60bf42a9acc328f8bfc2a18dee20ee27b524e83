@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20435537_cc86e185",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2025-01-10T11:26:31Z",
+      "side": 1,
+      "message": "I\u0027ll wait for Anton\u0027s CR+1 to make sure I understood his suggestion (and the standard) properly.",
+      "parentUuid": "7560017c_d4eaefba",
+      "revId": "f60bf42a9acc328f8bfc2a18dee20ee27b524e83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9470a537_3eb5aa47",
@@ -65,6 +83,30 @@
           ]
         }
       ],
+      "revId": "f60bf42a9acc328f8bfc2a18dee20ee27b524e83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12c30424_49ad0a92",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2025-01-10T11:26:31Z",
+      "side": 1,
+      "message": "If I understand things correctly, then I think the answer is no: it sounds like you\u0027re looking to return [pointer to common base type] of the member pointee type and the raw pointer type, but I think that only satisfies the \"both can be converted\" requirement, not \"both can be bound\" -- you can\u0027t bind a Derived* to a Base* unless the base pointer is truly pointing at a Derived.\n\nApplied the edits you suggested.",
+      "parentUuid": "9470a537_3eb5aa47",
+      "range": {
+        "startLine": 648,
+        "startChar": 4,
+        "endLine": 648,
+        "endChar": 5
+      },
       "revId": "f60bf42a9acc328f8bfc2a18dee20ee27b524e83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
