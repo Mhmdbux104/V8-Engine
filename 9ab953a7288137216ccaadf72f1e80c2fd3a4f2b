@@ -87,6 +87,23 @@
       "parentUuid": "5e5e6d11_e010237f",
       "revId": "9ab953a7288137216ccaadf72f1e80c2fd3a4f2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "193d91b7_52ef99f7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2025-01-10T10:39:12Z",
+      "side": 1,
+      "message": "bikineev: Friendly ping",
+      "revId": "9ab953a7288137216ccaadf72f1e80c2fd3a4f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
