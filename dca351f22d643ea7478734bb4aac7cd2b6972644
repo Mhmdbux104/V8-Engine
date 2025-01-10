@@ -33,6 +33,24 @@
       "message": "I added `v8_linux_blink_rel` to make sure it doesn\u0027t fail before landing this CL. The infra failures are not clear to me. Do you have any ideas what is going on here?",
       "revId": "dca351f22d643ea7478734bb4aac7cd2b6972644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69b02594_a5a8d5e0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T18:59:21Z",
+      "side": 1,
+      "message": "Those look like crashes upstream in blink, maybe the tree was temporarily in a bad state when the try job was run?",
+      "parentUuid": "a7d8780e_de3851b0",
+      "revId": "dca351f22d643ea7478734bb4aac7cd2b6972644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
