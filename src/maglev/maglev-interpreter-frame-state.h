@@ -857,6 +857,12 @@ class MergePointInterpreterFrameState {
     DCHECK_LE(predecessors_so_far_, predecessor_count_);
   }
 
+  void clear_is_loop() {
+    bitfield_ =
+        kBasicBlockTypeBits::update(bitfield_, BasicBlockType::kDefault);
+    bitfield_ = kIsResumableLoopBit::update(bitfield_, false);
+  }
+
   // Merges a dead loop framestate (e.g. one where the block containing the
   // JumpLoop has been early terminated with a deopt).
   void MergeDeadLoop(const MaglevCompilationUnit& compilation_unit) {
@@ -865,8 +871,29 @@ class MergePointInterpreterFrameState {
     DCHECK(is_unmerged_loop());
     MergeDead(compilation_unit);
     // This means that this is no longer a loop.
-    bitfield_ =
-        kBasicBlockTypeBits::update(bitfield_, BasicBlockType::kDefault);
+    clear_is_loop();
+  }
+
+  void RemovePredecessor(BasicBlock* pred) {
+    for (unsigned i = 0; i < predecessor_count_; ++i) {
+      if (predecessors_[i] == pred) {
+        unsigned to_remove = i;
+        predecessor_count_--;
+        predecessors_so_far_--;
+        // If the back-edge of a loop was removed it stops being a loop.
+        if (to_remove == predecessor_count_ && is_loop()) {
+          clear_is_loop();
+        }
+        for (unsigned j = to_remove; j < predecessor_count_; ++j) {
+          predecessors_[j] = predecessors_[j + 1];
+        }
+        for (Phi* phi : phis_) {
+          phi->remove_input(to_remove);
+        }
+        return;
+      }
+    }
+    UNREACHABLE();
   }
 
   // Returns and clears the known node aspects on this state. Expects to only
@@ -954,7 +981,9 @@ class MergePointInterpreterFrameState {
     return kBasicBlockTypeBits::decode(bitfield_);
   }
   bool is_resumable_loop() const {
-    return kIsResumableLoopBit::decode(bitfield_);
+    bool res = kIsResumableLoopBit::decode(bitfield_);
+    DCHECK_IMPLIES(res, is_loop());
+    return res;
   }
   bool is_loop_with_peeled_iteration() const {
     return kIsLoopWithPeeledIterationBit::decode(bitfield_);
