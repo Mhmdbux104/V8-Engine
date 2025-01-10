@@ -34,6 +34,403 @@
       "parentUuid": "61a7325e_5428f927",
       "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d7c8c03_12c2bd17",
+        "filename": "BUILD.gn",
+        "patchSetId": 39
+      },
+      "lineNbr": 4380,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "I *think* this is unnecessary given `//third_paryt/simdutf:simdutf` in `public_deps` below.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb07e597_9c9efb33",
+        "filename": "DEPS",
+        "patchSetId": 39
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "Nit: move this line up with the rest of `third_party` lines, in alphabetical order.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cdbf7274_e64945fe",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "There\u0027s a section for TypedArray already further down the file (search for `TypedArrayBaseConstructor`), so please put this in that section.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2257587e_deac9978",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "Please put these utility mapper functions into the anonymous namespace, `namespace { ... }`.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d7c477f0_dd915081",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "```suggestion\nsimdutf::base64_options AlphabetOptionToSimdutfAlphabet(\n```\n\nNit: prefer to spell out things fully if not too long.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "89ec9da9_43c374cb",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "You can\u0027t assume that the input string is always one-byte. You need to check if `alphabet_content.IsOneByte()`, and otherwise use `ToUC16Vector()`. That is:\n\n```\nif (alphabet_content.IsOneByte()) {\n  if (CompareCharsEqual(alphabet_content.ToOneByteVector().begin(), ...)) {\n  } else if (...) {\n  }\n} else {\n  if (CompareCharsEqual(alphabet_content.ToUC16Vector().begin(), ...)) {\n  } else if (...) {\n  }\n}\n```",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53984d84_50906aac",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "Using `alphabet_length` isn\u0027t safe in case it\u0027s `\u003e strlen(\"base64\")`. You should first check if `alphabet_content.length()` is 6 (i.e. might be `\"base64\"`) or if it\u0027s 9 (i.e. might be `\"base64url\"`), before doing the character-by-character comparison. If it\u0027s not either of those lengths, you know it\u0027s an invalid value.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f1115529_03dd917b",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "Isn\u0027t this actually reachable in case there\u0027s an alphabet string that\u0027s not either `\"base64\"` or `\"base64url\"`? IOW, this function will never propagate this exception since the return type is `simdutf::base64_options`. It should probably a `Maybe` so the exception can be propagated.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c1df117d_cac418b8",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "Same comments for `MapOptAlphabetToSimdAlphabet` applies here.\n\nProbably worth writing a utility function that takes a vector of `const char*, opt_value` pairs that does the manual string handling.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "be1f9404_bd48f765",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "You can just name this `ToMessageTemplate` (did this originally return a string?) and let the type system figure it out, since it can only be called on `simdutf::error_code` arguments.",
+      "range": {
+        "startLine": 381,
+        "startChar": 16,
+        "endLine": 381,
+        "endChar": 40
+      },
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "19858eb0_5a1338d6",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "Prefer `const char method_name[]` instead of `const char*`.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e8387b69_07e48ada",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "```suggestion\n  Handle\u003cObject\u003e input \u003d args.atOrUndefined(1);\n```\n\nI don\u0027t think there\u0027s any argument adaptation going on here that makes sure there\u0027s always at least one argument.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54f0a502_1edf502d",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "Since you already checked for `IsString`, you should `Cast\u003cString\u003e` directly; it can\u0027t fail.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c375434_72ab2ca7",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "Worth adding a well-known string for this.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f198511_5ce0f196",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "What is this `IsJSObject` check for?",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ff8b762_04cc934c",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "That spec saying isn\u0027t doing any `toString` conversion, but directly checking for the string values `\"base64\"` or `\"base64url\"`. In other words, you should throw if `!IsString(opt_alphabet)`. `Object::ToString` will try to convert objects to string, causing user code to run in e.g. `valueOf` hooks.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa16f9b4_bf7a88bb",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "Ditto on making a well-known string here.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6915b016_d62810ba",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "Ditto on what is this check for?",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5c6a41f_2f8454d7",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "It\u0027s incorrect to reinterpret cast a 2-byte character vector to a 1-byte one. In a 1-byte vector, each character (more pedantically, code unit), is a 1 byte. In a 2-byte vector, each code unit is 2 bytes. So if you reinterpret cast a 2-byte vector as a 1-byte, it\u0027ll treat each 2-byte code unit as two separate 1-byte code units, meaning you get a string that\u0027s twice the length with garbage values.\n\nThis is usually handled with C++ templates or overloads. In this case, `simdutf::maximal_binary_length_from_base64` looks like it has a `char` overload for 1-byte strings, and a `char16` overload for 2-byte strings. The right thing to do here would be to have two separate paths. For 1-byte, you\u0027d have `const char* input_vector`, and for 2-byte, you\u0027d have `const char16* input_vector`.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0720e4a5_777bc6bd",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "`NewJSArrayBufferAndBackingStore` might fail with out-of-memory. You should propagate them instead of `ToHandleChecked()`.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc2c06e8_3d7f3a72",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "Similar to the 1- vs 2-byte comment above, `base64_to_binary_safe` is overloaded and `char` and `char16` and we should call the right one depending on the input being 1- or 2-byte.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "962ead0a_9d9cb441",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "Why the `const_cast`? The first parameter has type `const char*` from what I can tell.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "015af1ee_9a9e0401",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T00:26:01Z",
+      "side": 1,
+      "message": "You can do a `std::bit_cast\u003cchar*\u003e` here instead of the two casts.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
