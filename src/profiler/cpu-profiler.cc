@@ -14,12 +14,14 @@
 #include "src/execution/frames-inl.h"
 #include "src/execution/v8threads.h"
 #include "src/execution/vm-state-inl.h"
+#include "src/heap/combined-heap.h"
 #include "src/libsampler/sampler.h"
 #include "src/logging/counters.h"
 #include "src/logging/log.h"
 #include "src/profiler/cpu-profiler-inl.h"
 #include "src/profiler/profiler-stats.h"
 #include "src/profiler/symbolizer.h"
+#include "src/tracing/trace-event.h"
 #include "src/utils/locked-queue-inl.h"
 
 #if V8_ENABLE_WEBASSEMBLY
@@ -630,8 +632,65 @@ CpuProfilingResult CpuProfiler::StartProfiling(
     TRACE_EVENT0("v8", "CpuProfiler::StartProfiling");
     AdjustSamplingInterval();
     StartProcessorIfNotStarted();
-  }
 
+    // Collect script rundown at the start of profiling if trace category is
+    // turned on
+    bool source_rundown_trace_enabled;
+    bool source_rundown_sources_trace_enabled;
+    TRACE_EVENT_CATEGORY_GROUP_ENABLED(
+        TRACE_DISABLED_BY_DEFAULT("devtools.v8-source-rundown"),
+        &source_rundown_trace_enabled);
+    TRACE_EVENT_CATEGORY_GROUP_ENABLED(
+        TRACE_DISABLED_BY_DEFAULT("devtools.v8-source-rundown-sources"),
+        &source_rundown_sources_trace_enabled);
+    if (source_rundown_trace_enabled || source_rundown_trace_enabled) {
+      CombinedHeapObjectIterator iterator(isolate_->heap());
+      for (Tagged<HeapObject> obj = iterator.Next(); !obj.is_null();
+           obj = iterator.Next()) {
+        // if (!IsJSFunction(obj)) continue;
+        // Tagged<JSFunction> function = Cast<JSFunction>(obj);
+        // DirectHandle<SharedFunctionInfo> shared(function->shared(),
+        // isolate_); if (!IsSharedFunctionInfo(obj) || !IsScript(obj))
+        // continue; Tagged<SharedFunctionInfo> shared =
+        // Cast<SharedFunctionInfo>(obj); if (!shared->HasSourceCode())
+        // continue; DirectHandle<Script> script(Cast<Script>(shared->script()),
+        // isolate_); Not going to worry about source position right now,
+        // doesn't matter in rehydrated session
+        if (!IsScript(obj)) continue;
+        // Tagged<Script> script = Cast<Script>(obj);
+        DirectHandle<Script> script(Cast<Script>(obj), isolate_);
+        i::Tagged<i::Object> context_value =
+            isolate_->native_context()->debug_context_id();
+        int contextId =
+            (IsSmi(context_value)) ? i::Smi::ToInt(context_value) : 0;
+        auto value = v8::tracing::TracedValue::Create();
+        value->SetInteger("scriptId", script->id());
+        value->SetInteger("executionContextId", contextId);
+        value->SetBoolean("isModule", script->origin_options().IsModule());
+        value->SetBoolean("hasSourceUrl", script->HasValidSource());
+        if (script->HasValidSource() &&
+            IsString(script->GetNameOrSourceURL())) {
+          value->SetString("sourceMapUrl",
+                           i::Cast<i::String>(script->GetNameOrSourceURL())
+                               ->ToCString()
+                               .get());
+        }
+        if (IsString(script->name())) {
+          value->SetString(
+              "url", i::Cast<i::String>(script->name())->ToCString().get());
+        }
+        value->SetString(
+            "hash", i::Script::GetScriptHash(isolate_, script,
+                                             /* forceForInspector: */ false)
+                        ->ToCString()
+                        .get());
+        TRACE_EVENT1(TRACE_DISABLED_BY_DEFAULT("devtools.v8-source-rundown"),
+                     "ScriptCatchup", "data", value);
+        // v8::internal::tracing::TraceEventHelper::AddScriptRundownTrace(isolate_,
+        // script, contextId);
+      }
+    }
+  }
   return result;
 }
 

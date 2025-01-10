@@ -4552,21 +4552,21 @@ std::unique_ptr<v8::tracing::TracedValue> Compiler::AddScriptCompiledTrace(
   i::Tagged<i::Object> context_value =
       isolate->native_context()->debug_context_id();
   int contextId = (IsSmi(context_value)) ? i::Smi::ToInt(context_value) : 0;
-  Script::InitLineEnds(isolate, script);
-  Script::PositionInfo endInfo;
-  Script::GetPositionInfo(
-      script, i::Cast<i::String>(script->source())->length(), &endInfo);
-  Script::PositionInfo startInfo;
-  Script::GetPositionInfo(script, shared->StartPosition(), &startInfo);
+  // Script::InitLineEnds(isolate, script);
+  // Script::PositionInfo endInfo;
+  // Script::GetPositionInfo(
+  //     script, i::Cast<i::String>(script->source())->length(), &endInfo);
+  // Script::PositionInfo startInfo;
+  // Script::GetPositionInfo(script, shared->StartPosition(), &startInfo);
   auto value = v8::tracing::TracedValue::Create();
   value->SetString("isolate",
                    std::to_string(reinterpret_cast<size_t>(isolate)));
   value->SetInteger("executionContextId", contextId);
   value->SetInteger("scriptId", script->id());
-  value->SetInteger("startLine", startInfo.line);
-  value->SetInteger("startColumn", startInfo.column);
-  value->SetInteger("endLine", endInfo.line);
-  value->SetInteger("endColumn", endInfo.column);
+  // value->SetInteger("startLine", startInfo.line);
+  // value->SetInteger("startColumn", startInfo.column);
+  // value->SetInteger("endLine", endInfo.line);
+  // value->SetInteger("endColumn", endInfo.column);
   value->SetBoolean("isModule", script->origin_options().IsModule());
   value->SetBoolean("hasSourceUrl", script->HasValidSource());
   if (script->HasValidSource() && IsString(script->GetNameOrSourceURL())) {

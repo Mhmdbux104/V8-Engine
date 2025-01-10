@@ -20,6 +20,44 @@ v8::TracingController* TraceEventHelper::GetTracingController() {
   return v8::internal::V8::GetCurrentPlatform()->GetTracingController();
 }
 
+void TraceEventHelper::AddScriptRundownTrace(Isolate* isolate,
+                                             DirectHandle<Script> script,
+                                             int contextId) {
+  // Script::InitLineEnds(isolate, script);
+  // Script::PositionInfo endInfo;
+  // Script::GetPositionInfo(
+  //     script, i::Cast<i::String>(script->source())->length(), &endInfo);
+  // Script::PositionInfo startInfo;
+  // Script::GetPositionInfo(script, shared->StartPosition(), &startInfo);
+  auto value = v8::tracing::TracedValue::Create();
+  value->SetString("isolate",
+                   std::to_string(reinterpret_cast<size_t>(isolate)));
+  value->SetInteger("executionContextId", contextId);
+  value->SetInteger("scriptId", script->id());
+  // value->SetInteger("startLine", startInfo.line);
+  // value->SetInteger("startColumn", startInfo.column);
+  // value->SetInteger("endLine", endInfo.line);
+  // value->SetInteger("endColumn", endInfo.column);
+  value->SetBoolean("isModule", script->origin_options().IsModule());
+  value->SetBoolean("hasSourceUrl", script->HasValidSource());
+  if (script->HasValidSource() && IsString(script->GetNameOrSourceURL())) {
+    value->SetString(
+        "sourceMapUrl",
+        i::Cast<i::String>(script->GetNameOrSourceURL())->ToCString().get());
+  }
+  if (IsString(script->name())) {
+    value->SetString("url",
+                     i::Cast<i::String>(script->name())->ToCString().get());
+  }
+  value->SetString("hash",
+                   i::Script::GetScriptHash(isolate, script,
+                                            /* forceForInspector: */ false)
+                       ->ToCString()
+                       .get());
+  TRACE_EVENT1(TRACE_DISABLED_BY_DEFAULT("devtools.v8-source-rundown"),
+               "ScriptCatchup", "data", value);
+}
+
 #ifdef V8_RUNTIME_CALL_STATS
 
 void CallStatsScopedTracer::AddEndTraceEvent() {
