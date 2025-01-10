@@ -322,6 +322,8 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
                                         Label::Distance distance = Label::kFar);
   inline void SmiTagUint32AndJumpIfFail(Register reg, Label* fail,
                                         Label::Distance distance = Label::kFar);
+  inline void SmiTagIntPtrAndJumpIfFail(Register dst, Register src, Label* fail,
+                                        Label::Distance distance = Label::kFar);
   inline void SmiTagUint32AndJumpIfSuccess(
       Register dst, Register src, Label* success,
       Label::Distance distance = Label::kFar);
@@ -642,6 +644,9 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
   inline void CompareIntPtrAndJumpIf(Register r1, Register r2, Condition cond,
                                      Label* target,
                                      Label::Distance distance = Label::kFar);
+  inline void CompareIntPtrAndJumpIf(Register r1, int32_t value, Condition cond,
+                                     Label* target,
+                                     Label::Distance distance = Label::kFar);
   inline void CompareInt32AndJumpIf(Register r1, int32_t value, Condition cond,
                                     Label* target,
                                     Label::Distance distance = Label::kFar);
@@ -706,6 +711,7 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
   inline void Int32ToDouble(DoubleRegister result, Register src);
   inline void Uint32ToDouble(DoubleRegister result, Register src);
   inline void SmiToDouble(DoubleRegister result, Register smi);
+  inline void IntPtrToDouble(DoubleRegister result, Register src);
 
   inline void StringLength(Register result, Register string);
 
