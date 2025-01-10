@@ -13407,17 +13407,9 @@ MaglevGraphBuilder::BranchResult MaglevGraphBuilder::BuildBranchIfRootConstant(
            node->Cast<Float64Compare>()->right_input().node()},
           node->Cast<Float64Compare>()->operation());
     case Opcode::kInt32ToBoolean:
-      if (node->Cast<Int32ToBoolean>()->flip()) {
-        builder.SwapTargets();
-      }
-      return builder.Build<BranchIfInt32ToBooleanTrue>(
-          {node->Cast<Int32ToBoolean>()->value().node()});
+      UNREACHABLE();
     case Opcode::kFloat64ToBoolean:
-      if (node->Cast<Float64ToBoolean>()->flip()) {
-        builder.SwapTargets();
-      }
-      return builder.Build<BranchIfFloat64ToBooleanTrue>(
-          {node->Cast<Float64ToBoolean>()->value().node()});
+      UNREACHABLE();
     case Opcode::kTestUndetectable:
       return builder.Build<BranchIfUndetectable>(
           {node->Cast<TestUndetectable>()->value().node()},
