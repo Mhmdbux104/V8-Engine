@@ -1,0 +1,45 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "12cf42ac_f479c58b",
+        "filename": "tools/clusterfuzz/js_fuzzer/script_mutator.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-10T09:46:36Z",
+      "side": 0,
+      "message": "Got confused with Python\u0027s `choice` here. The thing in the helper class that\u0027s equivalent is called `single` though.",
+      "range": {
+        "startLine": 82,
+        "startChar": 18,
+        "endLine": 82,
+        "endChar": 24
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8d9514cc_b66381dc",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/clusterfuzz/js_fuzzer/script_mutator.js",
+              "range": {
+                "startLine": 82,
+                "startChar": 0,
+                "endLine": 83,
+                "endChar": 0
+              },
+              "replacement": "    return random.choose(\n"
+            }
+          ]
+        }
+      ],
+      "revId": "4dd62e70cab91d1264f4fb51057d6105616a685b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

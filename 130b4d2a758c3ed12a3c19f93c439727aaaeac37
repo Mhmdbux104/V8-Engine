@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e14d3bf8_e51857b9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-10T09:46:36Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "130b4d2a758c3ed12a3c19f93c439727aaaeac37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2618e42b_302d4294",
+        "filename": "tools/clusterfuzz/js_fuzzer/differential_script_mutator.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-10T09:46:36Z",
+      "side": 1,
+      "message": "Without the import this didn\u0027t work at all.",
+      "range": {
+        "startLine": 17,
+        "startChar": 0,
+        "endLine": 17,
+        "endChar": 38
+      },
+      "revId": "130b4d2a758c3ed12a3c19f93c439727aaaeac37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0f6e126_504310c3",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_differential_fuzz.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 191,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-10T09:46:36Z",
+      "side": 1,
+      "message": "Ensure to catch the problem. Even though testing should still go even deeper. It\u0027s currently not easy to test the main entry of the program in run.js. There are a few untested paths. I tested those manually now to ensure this works and added it to my TODO list to refactor and make it more testable.",
+      "revId": "130b4d2a758c3ed12a3c19f93c439727aaaeac37",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
