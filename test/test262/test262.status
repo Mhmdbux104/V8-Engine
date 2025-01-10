@@ -754,7 +754,6 @@
   'intl402/Temporal/PlainYearMonth/prototype/toLocaleString/calendar-mismatch': [FAIL],
   'intl402/Temporal/ZonedDateTime/from/argument-propertybag-timezone-string-datetime': [FAIL],
   'intl402/Temporal/ZonedDateTime/prototype/toLocaleString/locales-undefined': [FAIL],
-  'intl402/Temporal/ZonedDateTime/prototype/toLocaleString/offset-time-zone-not-supported': [FAIL],
   'intl402/Temporal/ZonedDateTime/prototype/toLocaleString/options-timeZone': [FAIL],
   'intl402/Temporal/ZonedDateTime/prototype/toLocaleString/options-timeZoneName-affects-instance-time-zone': [FAIL],
   'intl402/Temporal/ZonedDateTime/prototype/toLocaleString/options-undefined': [FAIL],
