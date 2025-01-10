@@ -133,6 +133,30 @@
       },
       "revId": "f60bf42a9acc328f8bfc2a18dee20ee27b524e83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8280f1ae_a1ddc54e",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2025-01-10T11:49:30Z",
+      "side": 1,
+      "message": "Again, the returned type is not used by ranges as a conversion type -- rather, its existence is checked to ensure we can call a comparison op at all. If it exists and satisfies various other constraints (e.g. that we can convert things to it), then we call operator\u003d\u003d() with the actual types provided, without trying to convert either side. The rationale for this is that std::ranges:: is trying to provide good error messages up front instead of having some call fail deep in the bowels of a template for inscrutable reasons; but this customization point, at least for ranges algorithms as I understand them, is just an enable switch and not a behavior modifier.\n\nAs for the smart pointers not specializing, that\u0027s because they\u0027re not convertible to the raw pointer types -- e.g. with unique_ptr\u003cT\u003e, there\u0027s no operator T*(), just .get().",
+      "parentUuid": "26a3cd0c_377e27aa",
+      "range": {
+        "startLine": 648,
+        "startChar": 4,
+        "endLine": 648,
+        "endChar": 5
+      },
+      "revId": "f60bf42a9acc328f8bfc2a18dee20ee27b524e83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

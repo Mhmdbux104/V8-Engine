@@ -22,6 +22,30 @@
       },
       "revId": "f3f48ccb7b60aaacb2ca5097a192fd7c0e9c7dd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d7cf170_94bb8766",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1000805
+      },
+      "writtenOn": "2025-01-10T11:49:30Z",
+      "side": 1,
+      "message": "Yes, and the existing usage is for HeapVector. Sorry, I didn\u0027t realize there\u0027s a difference in this respect. Updated the comment and CL description.\n\nI\u0027m not trying to support any new behaviors. I\u0027m just trying to allow existing base::ranges:: usage already in the tree to be changed to std::ranges:: so we can get rid of the base version.",
+      "parentUuid": "f6106f82_0fc9b1d5",
+      "range": {
+        "startLine": 636,
+        "startChar": 5,
+        "endLine": 636,
+        "endChar": 35
+      },
+      "revId": "f3f48ccb7b60aaacb2ca5097a192fd7c0e9c7dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
