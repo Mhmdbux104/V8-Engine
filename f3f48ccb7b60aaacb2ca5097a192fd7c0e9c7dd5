@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f6106f82_0fc9b1d5",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-10T11:30:30Z",
+      "side": 1,
+      "message": "This kind of usage is actually invalid and would result in UaF.\nMembers should never be stored in stl collections.\nIf the goal is to support something like this, then we should not land.\nCan `std::ranges` work with e.g. `HeapVector`?",
+      "range": {
+        "startLine": 636,
+        "startChar": 5,
+        "endLine": 636,
+        "endChar": 35
+      },
+      "revId": "f3f48ccb7b60aaacb2ca5097a192fd7c0e9c7dd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
