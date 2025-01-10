@@ -39,6 +39,30 @@
       },
       "revId": "8c430593b5f97771b9303fdfd3d9491c2576e269",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fca52be2_703976fb",
+        "filename": "src/compiler/turboshaft/int64-lowering-reducer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 714,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-10T10:39:46Z",
+      "side": 1,
+      "message": "What do you mean by that?\n`left` is already lowered, so it is already a `Tuple` which gets unpacked in line 705 and now you re-pack it here but you could also just use the original `Tuple` called `left`. As discussed offline previously, the `V\u003cWord64\u003e left` is in reality already lowered.\n\nIf this is too confusing, we could change the code above to:\n```\n  Word32OrWord32Pair REDUCE(Shift)(V\u003cWord\u003e left, V\u003cWord32\u003e right,\n                                   ShiftOp::Kind kind, WordRepresentation rep) {\n    if (rep \u003d\u003d WordRepresentation::Word64()) {\n      V\u003cWord32Pair\u003e left_w64 \u003d V\u003cWord32Pair\u003e::Cast(left);\n```\nand these `Lower...` functions would take things that are already typed as word32 pairs.\nHowever, we can\u0027t change the signature of the `REDUCE(...)` afaik because that would be the semantically correct one, it should be:\n```\n  Word32OrWord32Pair REDUCE(Shift)(V\u003cWord32OrWord32Pair\u003e left, V\u003cWord32\u003e right,\n                                   ShiftOp::Kind kind, WordRepresentation rep) {\n```",
+      "parentUuid": "eece0e89_2cace3ab",
+      "range": {
+        "startLine": 714,
+        "startChar": 14,
+        "endLine": 714,
+        "endChar": 45
+      },
+      "revId": "8c430593b5f97771b9303fdfd3d9491c2576e269",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
