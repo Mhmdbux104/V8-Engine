@@ -109,6 +109,30 @@
       },
       "revId": "f60bf42a9acc328f8bfc2a18dee20ee27b524e83",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26a3cd0c_377e27aa",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-01-10T11:30:09Z",
+      "side": 1,
+      "message": "I\u0027m generally a bit torn about the change. On the one hand it\u0027s good for usability perspective. On the other, as Omer rightly pointed out, it may lead to unnecessary decompressions. Note also that the standard smart pointers don\u0027t specialize `std::basic_common_reference_t` and things like `std::ranges::find(collection_of_smart_ptrs, raw_ptr)` doesn\u0027t work.\n\nNow as I\u0027m writing it I wonder if the `std::common_reference_t` should actually be `cppgc::internal::BasicMember\u003c\u003e`, i.e. non-reference-type, similar to `std::common_reference_t` of the `zip` view (which is `std::tuple\u003c...\u003e`). That would avoid unnecessary decompressions in the algorithms.",
+      "parentUuid": "9470a537_3eb5aa47",
+      "range": {
+        "startLine": 648,
+        "startChar": 4,
+        "endLine": 648,
+        "endChar": 5
+      },
+      "revId": "f60bf42a9acc328f8bfc2a18dee20ee27b524e83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
