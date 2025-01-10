@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88b1c9f3_d668db82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-01-10T18:58:41Z",
+      "side": 1,
+      "message": "Ack.",
+      "parentUuid": "5c8e9db6_22abd399",
+      "revId": "08ad724e93499b36b98d3b6abb1d81055c395732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11cc7dc4_725ad467",
@@ -72,6 +90,30 @@
       "writtenOn": "2025-01-08T14:19:57Z",
       "side": 1,
       "message": "Shouldn\u0027t we finish any ongoing GC here? After all, we are freezing and shouldn\u0027t be doing anything here. Otherwise, an ongoing GC may still mark/reclaim memory.",
+      "range": {
+        "startLine": 2325,
+        "startChar": 7,
+        "endLine": 2325,
+        "endChar": 13
+      },
+      "revId": "08ad724e93499b36b98d3b6abb1d81055c395732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef2967cd_152c18c5",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2325,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-01-10T18:58:41Z",
+      "side": 1,
+      "message": "+1",
+      "parentUuid": "4aecc232_8bf715fc",
       "range": {
         "startLine": 2325,
         "startChar": 7,

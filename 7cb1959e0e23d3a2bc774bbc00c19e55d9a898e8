@@ -180,6 +180,30 @@
       },
       "revId": "7cb1959e0e23d3a2bc774bbc00c19e55d9a898e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7f6a201_64d406f1",
+        "filename": "include/v8-isolate.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 1491,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-01-10T18:58:41Z",
+      "side": 1,
+      "message": "Nit: This is a bit inconsistent with SetIsLoading()",
+      "parentUuid": "d1f06206_98bef75d",
+      "range": {
+        "startLine": 1491,
+        "startChar": 7,
+        "endLine": 1491,
+        "endChar": 18
+      },
+      "revId": "7cb1959e0e23d3a2bc774bbc00c19e55d9a898e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
