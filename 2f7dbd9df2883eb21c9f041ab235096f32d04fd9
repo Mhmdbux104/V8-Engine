@@ -69,6 +69,24 @@
       "parentUuid": "6dc0c26e_105eac67",
       "revId": "2f7dbd9df2883eb21c9f041ab235096f32d04fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d3fa28a_815563d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3429636
+      },
+      "writtenOn": "2025-01-10T20:00:24Z",
+      "side": 1,
+      "message": "I re-evaluated the performance of the new API from scratch using a more precise approach. The results show that it is 11.13% faster than the current implementation. Based on this, I believe the new API can replace the current one.\n\nHere is the raw data: https://docs.google.com/spreadsheets/d/1bjs9azTCjlIhEkRKH1gTDRXX66jATVQbS3jmmW649QI/edit?usp\u003dsharing",
+      "parentUuid": "420b1c11_cb3cf5df",
+      "revId": "2f7dbd9df2883eb21c9f041ab235096f32d04fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
