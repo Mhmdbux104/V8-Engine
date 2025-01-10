@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c8e9db6_22abd399",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-10T16:38:52Z",
+      "side": 1,
+      "message": "V8 has an event-based GC except for the memory reducer. If there\u0027s no JS execution then there will be no GCs. We don\u0027t need to enforce this via yet another flag but merely make sure that there\u0027s no JS being executed.\n\nSame applies for memory pressure as that\u0027s invoked via V8\u0027s API. If Blink doesn\u0027t call it there won\u0027t be a GC.",
+      "parentUuid": "7074244a_71fb434e",
+      "revId": "08ad724e93499b36b98d3b6abb1d81055c395732",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "11cc7dc4_725ad467",
