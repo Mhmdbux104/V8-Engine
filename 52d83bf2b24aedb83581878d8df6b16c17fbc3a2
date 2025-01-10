@@ -16,6 +16,75 @@
       "message": "PTAL",
       "revId": "52d83bf2b24aedb83581878d8df6b16c17fbc3a2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11675fb2_e57bacd0",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-10T16:05:26Z",
+      "side": 1,
+      "message": "How did you find that? Random guess?",
+      "range": {
+        "startLine": 86,
+        "startChar": 39,
+        "endLine": 86,
+        "endChar": 41
+      },
+      "revId": "52d83bf2b24aedb83581878d8df6b16c17fbc3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8499b22e_8c2b1b70",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-10T16:05:26Z",
+      "side": 1,
+      "message": "Why are you asserting a just constructed object?",
+      "range": {
+        "startLine": 346,
+        "startChar": 24,
+        "endLine": 346,
+        "endChar": 51
+      },
+      "revId": "52d83bf2b24aedb83581878d8df6b16c17fbc3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "21efbf3d_234bcced",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-10T16:05:26Z",
+      "side": 1,
+      "message": "Can we instead assert that it\u0027s empty in the destructor of the map?",
+      "range": {
+        "startLine": 629,
+        "startChar": 14,
+        "endLine": 629,
+        "endChar": 41
+      },
+      "revId": "52d83bf2b24aedb83581878d8df6b16c17fbc3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
