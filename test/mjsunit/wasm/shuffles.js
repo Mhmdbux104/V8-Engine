@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 // Flags: --no-liftoff
+// Flags: --enable-sse4-2
 
 d8.file.execute('test/mjsunit/wasm/wasm-module-builder.js');
 d8.file.execute('test/mjsunit/value-helper.js');
