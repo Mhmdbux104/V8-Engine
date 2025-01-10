@@ -5,6 +5,7 @@
 #include "src/heap/safepoint.h"
 
 #include <atomic>
+#include <vector>
 
 #include "src/base/logging.h"
 #include "src/base/platform/mutex.h"
@@ -42,15 +43,17 @@ void IsolateSafepoint::EnterLocalSafepointScope() {
   TRACE_GC(heap_->tracer(), GCTracer::Scope::TIME_TO_SAFEPOINT);
 
   barrier_.Arm();
-  size_t running = SetSafepointRequestedFlags(IncludeMainThread::kNo);
-  barrier_.WaitUntilRunningThreadsInSafepoint(running);
+  std::vector<RunningLocalHeap> running_local_heaps =
+      SetSafepointRequestedFlags(IncludeMainThread::kNo);
+  barrier_.WaitUntilRunningThreadsInSafepoint(running_local_heaps);
 }
 
 class PerClientSafepointData final {
  public:
   explicit PerClientSafepointData(Isolate* isolate) : isolate_(isolate) {}
 
-  void set_locked_and_running(size_t running) {
+  void set_locked_and_running(
+      std::vector<IsolateSafepoint::RunningLocalHeap> running) {
     locked_ = true;
     running_ = running;
   }
@@ -60,11 +63,13 @@ class PerClientSafepointData final {
   Isolate* isolate() const { return isolate_; }
 
   bool is_locked() const { return locked_; }
-  size_t running() const { return running_; }
+  const std::vector<IsolateSafepoint::RunningLocalHeap>& running() const {
+    return running_;
+  }
 
  private:
   Isolate* const isolate_;
-  size_t running_ = 0;
+  std::vector<IsolateSafepoint::RunningLocalHeap> running_;
   bool locked_ = false;
 };
 
@@ -104,9 +109,9 @@ void IsolateSafepoint::InitiateGlobalSafepointScopeRaw(
   CHECK_EQ(++active_safepoint_scopes_, 1);
   barrier_.Arm();
 
-  size_t running =
+  std::vector<RunningLocalHeap> running_local_heaps =
       SetSafepointRequestedFlags(ShouldIncludeMainThread(initiator));
-  client_data->set_locked_and_running(running);
+  client_data->set_locked_and_running(std::move(running_local_heaps));
 
   if (isolate() != initiator) {
     // An isolate might be waiting in the event loop. Post a task in order to
@@ -125,12 +130,13 @@ IsolateSafepoint::IncludeMainThread IsolateSafepoint::ShouldIncludeMainThread(
   return is_initiator ? IncludeMainThread::kNo : IncludeMainThread::kYes;
 }
 
-size_t IsolateSafepoint::SetSafepointRequestedFlags(
+std::vector<IsolateSafepoint::RunningLocalHeap>
+IsolateSafepoint::SetSafepointRequestedFlags(
     IncludeMainThread include_main_thread) {
-  size_t running = 0;
-
   // There needs to be at least one LocalHeap for the main thread.
   DCHECK_NOT_NULL(local_heaps_head_);
+
+  std::vector<RunningLocalHeap> running_local_heaps;
 
   for (LocalHeap* local_heap = local_heaps_head_; local_heap;
        local_heap = local_heap->next_) {
@@ -142,13 +148,27 @@ size_t IsolateSafepoint::SetSafepointRequestedFlags(
     const LocalHeap::ThreadState old_state =
         local_heap->state_.SetSafepointRequested();
 
-    if (old_state.IsRunning()) running++;
+    if (old_state.IsRunning()) {
+#if V8_OS_DARWIN
+      pthread_override_t qos_override = nullptr;
+
+      if (v8_flags.safepoint_bump_qos_class) {
+        qos_override = pthread_override_qos_class_start_np(
+            local_heap->thread_handle(), QOS_CLASS_USER_INTERACTIVE, 0);
+        CHECK_NOT_NULL(qos_override);
+      }
+
+      running_local_heaps.emplace_back(local_heap, qos_override);
+#else
+      running_local_heaps.emplace_back(local_heap);
+#endif
+    }
     CHECK_IMPLIES(old_state.IsCollectionRequested(),
                   local_heap->is_main_thread());
     CHECK(!old_state.IsSafepointRequested());
   }
 
-  return running;
+  return running_local_heaps;
 }
 
 void IsolateSafepoint::LockMutex(LocalHeap* local_heap) {
@@ -226,13 +246,23 @@ void IsolateSafepoint::Barrier::Disarm() {
 }
 
 void IsolateSafepoint::Barrier::WaitUntilRunningThreadsInSafepoint(
-    size_t running) {
+    const std::vector<RunningLocalHeap>& running_local_heaps) {
   base::MutexGuard guard(&mutex_);
   DCHECK(IsArmed());
-  while (stopped_ < running) {
+  size_t running_count = running_local_heaps.size();
+  while (stopped_ < running_count) {
     cv_stopped_.Wait(&mutex_);
   }
-  DCHECK_EQ(stopped_, running);
+#if V8_OS_DARWIN
+  if (v8_flags.safepoint_bump_qos_class) {
+    for (auto& running_local_heap : running_local_heaps) {
+      CHECK_EQ(
+          pthread_override_qos_class_end_np(running_local_heap.qos_override),
+          0);
+    }
+  }
+#endif
+  DCHECK_EQ(stopped_, running_count);
 }
 
 void IsolateSafepoint::Barrier::NotifyPark() {
