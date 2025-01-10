@@ -64,6 +64,23 @@ class Graph final : public ZoneObject {
 
   void set_blocks(ZoneVector<BasicBlock*> blocks) { blocks_ = blocks; }
 
+  void SweepDeadBlocks() {
+    auto src = blocks_.begin();
+    auto trg = src;
+    while (src != blocks_.end()) {
+      if (!(*src)->is_marked_dead()) {
+        if (src != trg) {
+          *trg = *src;
+        }
+        ++trg;
+      }
+      ++src;
+    }
+    if (src != trg) {
+      blocks_.resize(blocks_.size() - (src - trg));
+    }
+  }
+
   uint32_t tagged_stack_slots() const { return tagged_stack_slots_; }
   uint32_t untagged_stack_slots() const { return untagged_stack_slots_; }
   uint32_t max_call_stack_args() const { return max_call_stack_args_; }
