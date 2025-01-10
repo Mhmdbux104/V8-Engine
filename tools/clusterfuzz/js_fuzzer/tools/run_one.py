@@ -19,10 +19,13 @@ import subprocess
 import sys
 
 BASE_PATH = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FOOZZIE = os.path.join(BASE_PATH, 'workdir', 'app_dir', 'v8_foozzie.py')
+D8 = os.path.join(BASE_PATH, 'workdir', 'app_dir', 'd8')
 TEST_CASES = os.path.join(BASE_PATH, 'workdir', 'output')
 
-assert os.path.exists(FOOZZIE)
+DEFAULT_FLAGS = '--fuzzing --expose-gc --allow-natives-syntax --debug-code --harmony --disable-abortjs --omit-quit --disable-in-process-stack-traces --invoke-weak-callbacks --enable-slow-asserts --verify-heap'
+DEFAULT_FLAGS = DEFAULT_FLAGS.split()
+
+assert os.path.exists(D8)
 
 # Output pattern from foozzie.py when it finds a failure.
 FAILURE_RE = re.compile(
@@ -39,7 +42,17 @@ test_dir = os.path.join(TEST_CASES, 'dir-%d' % dir_number)
 assert os.path.exists(test_dir)
 
 def failure_state(command, stdout):
-  return dict(FAILURE_RE.search(stdout).groupdict(), command=command)
+  source = 'meh'
+  if 'ReferenceError: Sandbox is not defined' in stdout:
+    source = 'sandbox'
+  elif 'ReferenceError: gcparam is not defined' in stdout:
+    source = 'gcparam'
+  elif 'ReferenceError: drainMicrotasks is not defined' in stdout:
+    source = 'drainMicrotasks'
+  elif 'TypeError:' in stdout:
+    source = 'TypeError'
+
+  return dict({'source': source}, command=command)
 
 def random_seed():
   """Returns random, non-zero seed."""
@@ -49,16 +62,20 @@ def random_seed():
   return seed
 
 def run(fuzz_file, flag_file):
-  """Executes the differential-fuzzing harness foozzie with one fuzz test."""
-  with open(flag_file) as f:
-    flags = f.read().split(' ')
-  args = [FOOZZIE, '--random-seed=%d' % random_seed()] + flags + [fuzz_file]
+  """Executes d8 with one fuzz test."""
+  flags = []
+  if os.path.exists(flag_file):
+    with open(flag_file) as f:
+      flags = f.read().split(' ')
+  args = [D8, '--random-seed=%d' % random_seed()] + DEFAULT_FLAGS + flags + [fuzz_file]
   cmd = ' '.join(args)
   try:
-    output = subprocess.check_output(cmd, stderr=subprocess.PIPE, shell=True)
-    return (cmd, output.decode('utf-8'))
+    output = subprocess.check_output(args, stderr=subprocess.PIPE, timeout=10)
+    return (cmd, output.decode('utf-8'), 0, 0)
+  except subprocess.TimeoutExpired as e:
+    return (cmd, '', 0, 1)
   except Exception as e:
-    return (cmd, e.output.decode('utf-8'))
+    return (cmd, e.output.decode('utf-8'), 1, 0)
 
 
 def list_tests():
@@ -79,18 +96,14 @@ failures = []
 # Execute all tests in the given directory. Interpret foozzie's output and add
 # it to the statistics.
 for fuzz_file, flag_file in list_tests():
-  cmd, output = run(fuzz_file, flag_file)
+  cmd, output, failed, timeout = run(fuzz_file, flag_file)
   count += 1
-  if '# V8 correctness - pass' in output:
-    continue
-  if '# V8 correctness - T-I-M-E-O-U-T' in output:
+  if timeout:
     count_timeout += 1
     continue
-  if '# V8 correctness - C-R-A-S-H' in output:
-    count_crash += 1
-    continue
-  count_failure += 1
-  failures.append(failure_state(cmd, output))
+  if failed:
+    count_failure += 1
+    failures.append(failure_state(cmd, output))
 
 with open(os.path.join(test_dir, 'failures.json'), 'w') as f:
   json.dump(failures, f)
