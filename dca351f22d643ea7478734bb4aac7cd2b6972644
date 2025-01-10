@@ -86,6 +86,24 @@
       "parentUuid": "dec77e51_751a0e9a",
       "revId": "dca351f22d643ea7478734bb4aac7cd2b6972644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f57addf5_4eded790",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-10T22:11:08Z",
+      "side": 1,
+      "message": "Hm that most recent failure seems to be infra. I\u0027m seeing it on the waterfall right now as well where something fails during bot update, e.g. https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Arm%20-%20builder/62479/overview",
+      "parentUuid": "990a24df_a7092301",
+      "revId": "dca351f22d643ea7478734bb4aac7cd2b6972644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
