@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9470a537_3eb5aa47",
+        "filename": "include/cppgc/member.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 648,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-01-10T11:15:45Z",
+      "side": 1,
+      "message": "I wonder, if it should be further parameterized based on `std::derived_from\u003cBasicMember\u003cT\u003e::PointeeType\u003e`? Or perhaps better based on `std::common_type_t\u003cBasicMember\u003cT\u003e::PointeeType*, U*\u003e` to allow the other direction? (and perhaps the typedef `type` should also be `std::common_type_t\u003c...\u003e`)",
+      "range": {
+        "startLine": 648,
+        "startChar": 4,
+        "endLine": 648,
+        "endChar": 5
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3f79fdda_c93be8f2",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/cppgc/member.h",
+              "range": {
+                "startLine": 632,
+                "startChar": 0,
+                "endLine": 635,
+                "endChar": 0
+              },
+              "replacement": "// Mark `BasicMember\u003cT\u003e` and `T*` as having a common reference type of `T*`\n// (the type to which both can be converted or bound). This makes them satisfy\n// `std::equality_comparable`, which allows usage like the following:\n"
+            },
+            {
+              "path": "include/cppgc/member.h",
+              "range": {
+                "startLine": 640,
+                "startChar": 0,
+                "endLine": 642,
+                "endChar": 0
+              },
+              "replacement": "// Without this, the `find()` call above would fail to compile with an error\n// about being unable to invoke `std::ranges::equal_to()`.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "f60bf42a9acc328f8bfc2a18dee20ee27b524e83",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
