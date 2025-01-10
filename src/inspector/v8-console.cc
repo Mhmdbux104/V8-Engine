@@ -9,6 +9,7 @@
 #include "include/v8-function.h"
 #include "include/v8-inspector.h"
 #include "include/v8-microtask-queue.h"
+#include "include/v8-profiler.h"
 #include "src/base/lazy-instance.h"
 #include "src/base/macros.h"
 #include "src/debug/debug-interface.h"
@@ -554,11 +555,37 @@ void V8Console::runTask(const v8::FunctionCallbackInfo<v8::Value>& info) {
 
   v8::Local<v8::External> taskExternal = maybeTaskExternal.As<v8::External>();
   TaskInfo* taskInfo = reinterpret_cast<TaskInfo*>(taskExternal->Value());
+  v8::CpuProfiler::CpuProfiler::CollectSample(isolate);
 
   m_inspector->asyncTaskStarted(taskInfo->Id());
   {
-    TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.inspector"),
-                 "V8Console::runTask");
+#ifdef V8_USE_PERFETTO
+    TRACE_EVENT(
+        TRACE_DISABLED_BY_DEFAULT("v8.inspector"), "V8Console::runTask", "data",
+        ([&](perfetto::TracedValue context) {
+          std::unique_ptr<V8StackTraceImpl> stack_trace =
+              m_inspector->debugger()->captureStackTrace(true);
+          auto array = std::move(context).WriteArray();
+          for (const auto& frame : stack_trace->frames()) {
+            auto dict = array.AppendDictionary();
+            dict.Add("functionName",
+                     toProtocolString(isolate,
+                                      toV8String(isolate, frame.functionName))
+                         .utf8());
+            dict.Add(
+                "scriptId",
+                toProtocolString(
+                    isolate,
+                    toV8String(isolate, String16::fromInteger(frame.scriptId)))
+                    .utf8());
+            dict.Add("url", toProtocolString(
+                                isolate, toV8String(isolate, frame.sourceURL))
+                                .utf8());
+            dict.Add("lineNumber", frame.lineNumber);
+            dict.Add("columnNumber", frame.columnNumber);
+          }
+        }));
+#endif  // V8_USE_PERFETTO
     v8::Local<v8::Value> result;
     if (function
             ->Call(isolate->GetCurrentContext(), v8::Undefined(isolate), 0, {})
