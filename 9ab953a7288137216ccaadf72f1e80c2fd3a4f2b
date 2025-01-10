@@ -104,6 +104,24 @@
       "message": "bikineev: Friendly ping",
       "revId": "9ab953a7288137216ccaadf72f1e80c2fd3a4f2b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1aee90d0_59e53f2d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-10T11:24:20Z",
+      "side": 1,
+      "message": "I was double checking the code now and how `base::ranges` is currently used with `Member`s to see if it could be optimized, and I realized that we avoid decompression where/when possible. I think most existing usages avoid decompression as much as possible. The only case I found so far that I believe would redundantly decompress the member is https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/editing/ime/edit_context.cc;drc\u003d3eda4803875e7a6b75631b8b399fdebe0c5958ca;l\u003d701",
+      "parentUuid": "86667e3c_717a8a7c",
+      "revId": "9ab953a7288137216ccaadf72f1e80c2fd3a4f2b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
