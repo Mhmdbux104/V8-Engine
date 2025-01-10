@@ -1377,21 +1377,43 @@ void MergePointInterpreterFrameState::ReducePhiPredecessorCount(unsigned num) {
   }
 }
 
+void MergePointInterpreterFrameState::RemovePredecessor(BasicBlock* pred) {
+  for (unsigned i = 0; i < predecessor_count_; ++i) {
+    if (predecessors_[i] == pred) {
+      unsigned to_remove = i;
+      predecessor_count_--;
+      predecessors_so_far_--;
+      // If the back-edge of a loop was removed it stops being a loop.
+      if (to_remove == predecessor_count_ && is_loop()) {
+        clear_is_loop();
+      }
+      for (unsigned j = to_remove; j < predecessor_count_; ++j) {
+        predecessors_[j] = predecessors_[j + 1];
+        predecessors_[j]->set_predecessor_id(j);
+      }
+      for (Phi* phi : phis_) {
+        phi->remove_input(to_remove);
+      }
+      return;
+    }
+  }
+  UNREACHABLE();
+}
+
 bool MergePointInterpreterFrameState::IsUnreachable() const {
+  if (is_exception_handler()) return false;
   DCHECK_EQ(predecessors_so_far_, predecessor_count_);
-  if (predecessor_count_ > 1) {
-    return false;
+  switch (predecessor_count_) {
+    case 0:
+      // This case happens after the back-edge of a resumable loop died.
+      return true;
+    case 1:
+      DCHECK_IMPLIES(is_loop(),
+                     predecessor_at(0)->control_node()->Is<JumpLoop>());
+      return is_loop() && !is_resumable_loop();
+    default:
+      return false;
   }
-  // This should actually only support predecessor_count == 1, but we
-  // currently don't eliminate resumable loop headers (and subsequent code
-  // until the next resume) that end up being unreachable from JumpLoop.
-  if (predecessor_count_ == 0) {
-    DCHECK(is_resumable_loop());
-    return true;
-  }
-  DCHECK_EQ(predecessor_count_, 1);
-  DCHECK_IMPLIES(is_loop(), predecessor_at(0)->control_node()->Is<JumpLoop>());
-  return is_loop();
 }
 
 }  // namespace maglev

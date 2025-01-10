@@ -8618,6 +8618,8 @@ class Phi : public ValueNodeT<Phi> {
   using Node::reduce_input_count;
   using Node::set_input;
 
+  void remove_input(int index);
+
   bool is_exception_phi() const { return input_count() == 0; }
   bool is_loop_phi() const;
 

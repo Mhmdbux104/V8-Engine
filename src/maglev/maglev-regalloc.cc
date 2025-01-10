@@ -380,16 +380,22 @@ void StraightForwardRegisterAllocator::AllocateRegisters() {
 
   for (block_it_ = graph_->begin(); block_it_ != graph_->end(); ++block_it_) {
     BasicBlock* block = *block_it_;
+    DCHECK(!block->is_marked_dead());
     current_node_ = nullptr;
 
     // Restore mergepoint state.
     if (block->has_state()) {
-      if (block->state()->is_exception_handler()) {
-        // Exceptions start from a blank state of register values.
-        ClearRegisterValues();
-      } else if (block->state()->IsUnreachable()) {
-        // Loops that are only reachable through JumpLoop start from a blank
-        // state of register values.
+      DCHECK(!block->state()->IsUnreachable());
+      bool maybe_reachable_by_resumption =
+          block->state()->is_resumable_loop() &&
+          block->predecessor_count() == 1;
+      DCHECK_IMPLIES(block->is_loop() && block->predecessor_count() == 1,
+                     maybe_reachable_by_resumption);
+      if (block->state()->is_exception_handler() ||
+          maybe_reachable_by_resumption) {
+        // Exceptions and loops only reachable from a JumpLoop (i.e., resumable
+        // loops with no fall-through edge) start with a blank state of register
+        // values.
         ClearRegisterValues();
       } else {
         InitializeRegisterValues(block->state()->register_state());
