@@ -81,6 +81,30 @@
       },
       "revId": "f87220852c89195e8dcbb7b275471ed0d38a65a3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "feb84981_ced212ab",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1462,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-10T16:40:58Z",
+      "side": 1,
+      "message": "\u003e Do you mean because we pass GCFlagsForIncrementalMarking() here while I\u0027m removing `gc_flags` from StartIncrementalMarkingIfAllocationLimitIsReached()?\n\nExactly.\n\n\u003e If so, I undid this change as it doesn\u0027t seem necessary for this work; although I think unless callers have a reason to do different, `GCFlagsForIncrementalMarking()` should be the default (for both StartIncrementalMarking and StartIncrementalMarkingIfAllocationLimitIsReached); maybe this is to revisit later once we have memory reducer setup.\n\nI agree with your change but if we do that we should do it for both calls for consistency. That can be separate though.\n\n\u003e \n\u003e Meanwhile, this call will hopefully  go away once `external_memory_accounted_in_global_limit` ships though",
+      "parentUuid": "9fe52e9d_d26e02a2",
+      "range": {
+        "startLine": 1462,
+        "startChar": 6,
+        "endLine": 1462,
+        "endChar": 29
+      },
+      "revId": "f87220852c89195e8dcbb7b275471ed0d38a65a3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
