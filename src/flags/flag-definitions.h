@@ -1849,6 +1849,11 @@ DEFINE_EXPERIMENTAL_FEATURE(
 DEFINE_BOOL(trace_wasm_revectorize, false, "trace wasm revectorize")
 #endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
+#if V8_TARGET_ARCH_ARM64
+DEFINE_EXPERIMENTAL_FEATURE(experimental_wasm_simd_opt,
+                            "enable optimizations for Webassembly SIMD")
+#endif  // V8_TARGET_ARCH_ARM64
+
 #if V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_X64
 // TODO(388290793): Fix trap handling for memory64, or remove it altogether.
 DEFINE_BOOL(wasm_memory64_trap_handling, false,
