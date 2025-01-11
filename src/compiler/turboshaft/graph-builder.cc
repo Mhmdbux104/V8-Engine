@@ -664,6 +664,7 @@ OpIndex GraphBuilder::Process(
       UNARY_CASE(RoundUint64ToFloat32, ChangeUint64ToFloat32)
       UNARY_CASE(RoundUint64ToFloat64, ChangeUint64ToFloat64)
       UNARY_CASE(TruncateFloat64ToFloat32, TruncateFloat64ToFloat32)
+      UNARY_CASE(ChangeFloat16RawBitsToFloat64, ChangeFloat16RawBitsToFloat64)
       UNARY_CASE(TruncateFloat64ToFloat16RawBits,
                  TruncateFloat64ToFloat16RawBits)
       UNARY_CASE(TruncateFloat64ToUint32,
