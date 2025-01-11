@@ -2474,8 +2474,6 @@ class TurboshaftAssemblerOpInterface
                 Float64)
   DECL_CHANGE_V(TruncateFloat64ToFloat32, kFloatConversion, kNoAssumption,
                 Float64, Float32)
-  DECL_CHANGE_V(TruncateFloat64ToFloat16RawBits, kJSFloat16TruncateWithBitcast,
-                kNoAssumption, Float64, Word32)
   DECL_CHANGE_V(ChangeFloat32ToFloat64, kFloatConversion, kNoAssumption,
                 Float32, Float64)
   DECL_CHANGE_V(JSTruncateFloat64ToWord32, kJSFloatTruncate, kNoAssumption,
@@ -4617,6 +4615,11 @@ class TurboshaftAssemblerOpInterface
     return ReduceIfReachableLoadStackArgument(base, index);
   }
 
+  V<Number> Float16Change(V<Number> input,
+                          Float16ChangeOp::ChangeOperation op) {
+    return ReduceIfReachableFloat16Change(input, op);
+  }
+
   void StoreTypedElement(OpIndex buffer, V<Object> base, V<WordPtr> external,
                          V<WordPtr> index, OpIndex value,
                          ExternalArrayType array_type) {
@@ -4674,6 +4677,18 @@ class TurboshaftAssemblerOpInterface
                                      V<turboshaft::FrameState> frame_state) {
     ReduceIfReachableCheckEqualsInternalizedString(expected, value,
                                                    frame_state);
+  }
+
+  V<Number> TruncateFloat64ToFloat16RawBits(V<Float64> input) {
+    return __ ReduceChange(input, ChangeOp::Kind::kJSFloat16TruncateWithBitcast,
+                           ChangeOp::Assumption::kNoAssumption, V<Float64>::rep,
+                           V<Word32>::rep);
+  }
+
+  V<Number> ChangeFloat16RawBitsToFloat64(V<Word32> input) {
+    return __ ReduceChange(input, ChangeOp::Kind::kJSFloat16ChangeWithBitcast,
+                           ChangeOp::Assumption::kNoAssumption, V<Word32>::rep,
+                           V<Float64>::rep);
   }
 
   V<Object> LoadMessage(V<WordPtr> offset) {
