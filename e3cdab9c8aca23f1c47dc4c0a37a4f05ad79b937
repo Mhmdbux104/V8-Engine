@@ -16,6 +16,24 @@
       "message": "Why?\nIf it is really needed line 426 should be updated accordingly.",
       "revId": "e3cdab9c8aca23f1c47dc4c0a37a4f05ad79b937",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3c6dc6f_561a9b70",
+        "filename": "src/compiler/machine-operator.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 0,
+      "message": "OMG I\u0027m sorry, it must be my mistake from changing from the initial patchset using `unsigned long long`. Really thanks for catching this!",
+      "parentUuid": "17edd05b_08802320",
+      "revId": "e3cdab9c8aca23f1c47dc4c0a37a4f05ad79b937",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

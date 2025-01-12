@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff6aec40_b6c90907",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d5ed4595_55d7072a",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72153fc8_1b390384",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4bb2a8e5_64254136",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72153fc8_1b390384",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22678780_e3f5d928",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-01-08T00:21:20Z",
       "side": 1,
       "message": "```suggestion\nimplemented in fp16.h if not.\n```",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fd3e4ef2_ea2936c5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "Um it seems no diffs...",
+      "parentUuid": "22678780_e3f5d928",
       "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +193,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "76fa1e44_ebf253d5",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "I was facing an issue [with c-linkage](https://chromium-review.googlesource.com/c/v8/v8/+/6043415?checksPatchset\u003d17\u0026checksRunsSelected\u003dv8_linux_arm_rel\u0026tab\u003dchecks) in calling float parameter or return type assertion in patchset 17. So I decided to use raw bits.\n\nIt seems ia32 and arm platform doesn\u0027t [supports float parameter](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/c-linkage.cc;l\u003d283-295;drc\u003d69a7bdd52307ffda36e6586dd79603d61fa8106c). Is it okay to call with different type between `GetSimplifiedCDescriptor`\u0027s and actual signature?",
+      "parentUuid": "be6cf9ea_2a9bd441",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8789c01_767ab9fd",
         "filename": "src/codegen/external-reference.cc",
         "patchSetId": 25
@@ -156,6 +228,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "dfc3efa8_69169d03",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "[ditto](https://chromium-review.googlesource.com/c/v8/v8/+/6043415/comment/be6cf9ea_2a9bd441/)",
+      "parentUuid": "e8789c01_767ab9fd",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1bbd2800_fd221bff",
         "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
         "patchSetId": 25
@@ -167,6 +257,24 @@
       "writtenOn": "2025-01-08T00:21:20Z",
       "side": 1,
       "message": "Is this supposed to be `tmp_dst.H()`?",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf88d173_a59878a3",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1935,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "It causes DCHECK failure with [bit size](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm64/assembler-arm64.cc;l\u003d2887;drc\u003d423bfeaf1c3ceed328cf0b44d678d86307b4ecc7\n).\n\nInputRegister32 seems to have a word size that matchs with .S()",
+      "parentUuid": "1bbd2800_fd221bff",
       "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -194,6 +302,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfd20f89_10ac760c",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 4790,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a4f7362_3ad6febc",
+      "range": {
+        "startLine": 4787,
+        "startChar": 0,
+        "endLine": 4790,
+        "endChar": 54
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d5c814a0_4c47235d",
@@ -207,6 +339,24 @@
       "writtenOn": "2025-01-08T16:54:49Z",
       "side": 1,
       "message": "Is there any specific reason an input should be in the unique register here?\nIIUC, it is safe to use `g.UseRegister` here.",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4865e810_9f1a4a1a",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3840,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "I\u0027ve tried it, but it caused [the check failure](https://ci.chromium.org/ui/p/v8/builders/try/v8_linux64_verify_csa_rel/b8725957570194863937/test-results?q\u003dExactID%3A%2F%2Fmjsunit%2Fcompiler%2Ffloat16-array%2F%2Fdefault+VHash%3Ab06e03813fdaf0c1\u0026clean\u003d\u0026sortby\u003d\u0026groupby\u003d) ... \nSo this may need to be kept.",
+      "parentUuid": "d5c814a0_4c47235d",
       "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -246,6 +396,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f610cca1_8bc9dd28",
+        "filename": "src/compiler/machine-operator.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1278,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "The answer is Yes! and I added the comment :)",
+      "parentUuid": "9853afc8_8b233c14",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2f77bbec_f4761c6d",
@@ -263,6 +431,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "59b9e9db_e0113595",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f77bbec_f4761c6d",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f71a5a4c_c4d3a071",
@@ -276,6 +462,24 @@
       "writtenOn": "2025-01-08T16:54:49Z",
       "side": 1,
       "message": "Please, capitalize sentences and end them with a period in comments.\n```suggestion\n  // If already output representation is float64, we don\u0027t need to further\n```",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bb37e55_43f74cc5",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 737,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f71a5a4c_c4d3a071",
       "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -299,6 +503,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b8ab6196_cb9a7ec2",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "If without this, it will cause `RepresentationChangeError: RepresentationChangerError: node #176:Float64Add of kRepFloat64 (PlainNumber) cannot be changed to kRepFloat64` \nSo, it is needs for correctness",
+      "parentUuid": "5cc93d33_0d6aee47",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14520a8b_00a4e9d6",
         "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
         "patchSetId": 25
@@ -310,6 +532,30 @@
       "writtenOn": "2025-01-08T09:57:51Z",
       "side": 1,
       "message": "`V\u003cWord32\u003e`",
+      "range": {
+        "startLine": 2445,
+        "startChar": 2,
+        "endLine": 2445,
+        "endChar": 9
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a810d6b0_e9b93108",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2445,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "I changed it `V\u003cNumber\u003e` due to the `REDUCE(Float16Change)`.",
+      "parentUuid": "14520a8b_00a4e9d6",
       "range": {
         "startLine": 2445,
         "startChar": 2,
@@ -343,6 +589,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "77fde3d4_7579516d",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2447,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8b212936_6f3dbbe6",
+      "range": {
+        "startLine": 2447,
+        "startChar": 13,
+        "endLine": 2447,
+        "endChar": 19
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6d2402ee_1825165f",
@@ -356,6 +626,30 @@
       "writtenOn": "2025-01-08T09:57:51Z",
       "side": 1,
       "message": "Introduce a helper in assembler.h for this.",
+      "range": {
+        "startLine": 2447,
+        "startChar": 19,
+        "endLine": 2449,
+        "endChar": 80
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e554362_9d2acd3d",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2449,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6d2402ee_1825165f",
       "range": {
         "startLine": 2447,
         "startChar": 19,
@@ -385,6 +679,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "ceff2f2f_52ebd85b",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2463,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "As [mentioned above](https://chromium-review.googlesource.com/c/v8/v8/+/6043415/comment/be6cf9ea_2a9bd441/), floating point parameters and a return value do not seem to be allowed for some architectures.",
+      "parentUuid": "86a32675_2481b206",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ee3bc4d7_5c3e3a00",
         "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
         "patchSetId": 25
@@ -396,6 +708,30 @@
       "writtenOn": "2025-01-08T09:57:51Z",
       "side": 1,
       "message": "`V\u003cFloat64\u003e`",
+      "range": {
+        "startLine": 2470,
+        "startChar": 2,
+        "endLine": 2470,
+        "endChar": 9
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f351099_e8deece6",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2470,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "ditto",
+      "parentUuid": "ee3bc4d7_5c3e3a00",
       "range": {
         "startLine": 2470,
         "startChar": 2,
@@ -429,6 +765,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "289140b1_7691b3be",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2472,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf094667_5bdb0de8",
+      "range": {
+        "startLine": 2472,
+        "startChar": 13,
+        "endLine": 2472,
+        "endChar": 19
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6481968b_5c8691db",
@@ -442,6 +802,30 @@
       "writtenOn": "2025-01-08T09:57:51Z",
       "side": 1,
       "message": "And a helper in assembler.h for this as well.",
+      "range": {
+        "startLine": 2472,
+        "startChar": 19,
+        "endLine": 2474,
+        "endChar": 80
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91693ab7_e7366878",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2474,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6481968b_5c8691db",
       "range": {
         "startLine": 2472,
         "startChar": 19,
@@ -477,6 +861,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b7fed195_8b11dcfb",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "PTAL :) and can I get some help or tip with test failure with `test-serialize/ContextSerializerContext` ?",
+      "parentUuid": "ba63a7e1_78c501c8",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 40
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3da26e7_4a0e362c",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 25
@@ -488,6 +896,30 @@
       "writtenOn": "2025-01-08T09:57:51Z",
       "side": 1,
       "message": "nit: it\u0027s a bit unclear",
+      "range": {
+        "startLine": 2150,
+        "startChar": 7,
+        "endLine": 2150,
+        "endChar": 53
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c36c1bb7_9158eb81",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2150,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "PTAL",
+      "parentUuid": "f3da26e7_4a0e362c",
       "range": {
         "startLine": 2150,
         "startChar": 7,
@@ -521,6 +953,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d804cee7_4002aa2e",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 6387,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a26561ca_af3616d7",
+      "range": {
+        "startLine": 6387,
+        "startChar": 2,
+        "endLine": 6387,
+        "endChar": 44
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4d7fb1b0_92876556",
@@ -534,6 +990,30 @@
       "writtenOn": "2025-01-08T09:57:51Z",
       "side": 1,
       "message": "You should omit empty `Validate` methods (only since a few weeks ago).",
+      "range": {
+        "startLine": 6408,
+        "startChar": 2,
+        "endLine": 6408,
+        "endChar": 44
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4eccf8e1_d5686fcb",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 6408,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4d7fb1b0_92876556",
       "range": {
         "startLine": 6408,
         "startChar": 2,
@@ -567,6 +1047,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "714ce944_d259d930",
+        "filename": "src/compiler/turboshaft/recreate-schedule.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1668,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5d4275e_fd016fb5",
+      "range": {
+        "startLine": 1658,
+        "startChar": 0,
+        "endLine": 1668,
+        "endChar": 1
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "098f6cc1_97de6621",
@@ -584,6 +1088,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "197223b3_c0a816d2",
+        "filename": "src/compiler/typed-optimization.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "Opps! Yes.. It is not used. Removed it! and ahh yes there is my mistake!\nDone",
+      "parentUuid": "098f6cc1_97de6621",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c9ba2ae_a5045c5e",
@@ -597,6 +1119,24 @@
       "writtenOn": "2025-01-08T00:21:20Z",
       "side": 1,
       "message": "Please expand the tests to also test the edge case values from this list: https://github.com/tc39/test262/blob/main/harness/byteConversionValues.js#L55-L69",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ea90cae_3ef875d4",
+        "filename": "test/mjsunit/compiler/float16-array.js",
+        "patchSetId": 25
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-12T12:26:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c9ba2ae_a5045c5e",
       "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
