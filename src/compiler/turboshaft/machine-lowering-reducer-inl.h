@@ -2478,6 +2478,61 @@ class MachineLoweringReducer : public Next {
     return {};
   }
 
+  V<Number> REDUCE(Float16Change)(V<Number> input,
+                                  Float16ChangeOp::ChangeOperation operation) {
+    if (operation == Float16ChangeOp::ChangeOperation::kToFloat16) {
+      if (SupportedOperations::float64_to_float16_raw_bits()) {
+        return V<Number>::Cast(
+            __ TruncateFloat64ToFloat16RawBits(V<Float64>::Cast(input)));
+      } else {
+        MachineSignature::Builder builder(__ graph_zone(), 1, 1);
+        builder.AddReturn(MachineType::Uint32());
+        builder.AddParam(MachineType::Uint32());
+        auto desc =
+            Linkage::GetSimplifiedCDescriptor(__ graph_zone(), builder.Get());
+        auto ts_desc = TSCallDescriptor::Create(
+            desc, CanThrow::kNo, LazyDeoptOnThrow::kNo, __ graph_zone());
+        OpIndex ieee754_fp32_raw_bits_to_fp16_raw_bits = __ ExternalConstant(
+            ExternalReference::ieee754_fp32_raw_bits_to_fp16_raw_bits());
+
+        V<Word32> result = V<Word32>::Cast(
+            __ Call(ieee754_fp32_raw_bits_to_fp16_raw_bits,
+                    {__ BitcastFloat32ToWord32(
+                        __ TruncateFloat64ToFloat32(V<Float64>::Cast(input)))},
+                    ts_desc));
+
+        return V<Number>::Cast(result);
+      }
+    }
+
+    if (operation == Float16ChangeOp::ChangeOperation::kToFloat64) {
+      if (SupportedOperations::float16_raw_bits_to_float64()) {
+        return V<Number>::Cast(
+            __ ChangeFloat16RawBitsToFloat64(V<Word32>::Cast(input)));
+
+      } else {
+        MachineSignature::Builder builder(__ graph_zone(), 1, 1);
+        builder.AddReturn(MachineType::Uint32());
+        builder.AddParam(MachineType::Uint32());
+        auto desc =
+            Linkage::GetSimplifiedCDescriptor(__ graph_zone(), builder.Get());
+        auto ts_desc = TSCallDescriptor::Create(
+            desc, CanThrow::kNo, LazyDeoptOnThrow::kNo, __ graph_zone());
+
+        OpIndex ieee754_fp16_raw_bits_to_fp32_raw_bits = __ ExternalConstant(
+            ExternalReference::ieee754_fp16_raw_bits_to_fp32_raw_bits());
+
+        V<Float64> result = __ ChangeFloat32ToFloat64(
+            __ BitcastWord32ToFloat32(V<Word32>::Cast(__ Call(
+                ieee754_fp16_raw_bits_to_fp32_raw_bits, {input}, ts_desc))));
+
+        return V<Number>::Cast(result);
+      }
+    }
+
+    UNREACHABLE();
+  }
+
   V<None> REDUCE(TransitionAndStoreArrayElement)(
       V<JSArray> array, V<WordPtr> index, OpIndex value,
       TransitionAndStoreArrayElementOp::Kind kind, MaybeHandle<Map> fast_map,
