@@ -56,10 +56,15 @@ size_t GetReservationSize(bool has_guard_regions, size_t byte_capacity,
 #if V8_TARGET_ARCH_64_BIT && V8_ENABLE_WEBASSEMBLY
   DCHECK_IMPLIES(is_wasm_memory64 && has_guard_regions,
                  v8_flags.wasm_memory64_trap_handling);
-  if (has_guard_regions && !is_wasm_memory64) {
-    static_assert(kFullGuardSize32 >= size_t{4} * GB);
-    DCHECK_LE(byte_capacity, size_t{4} * GB);
-    return kFullGuardSize32;
+  if (has_guard_regions) {
+    if (is_wasm_memory64) {
+      DCHECK_LE(byte_capacity, wasm::kMaxMemory64Size);
+      return wasm::kMaxMemory64Size;
+    } else {
+      static_assert(kFullGuardSize32 >= size_t{4} * GB);
+      DCHECK_LE(byte_capacity, size_t{4} * GB);
+      return kFullGuardSize32;
+    }
   }
 #else
   DCHECK(!has_guard_regions);
