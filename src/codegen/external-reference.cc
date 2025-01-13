@@ -678,6 +678,20 @@ ExternalReference ExternalReference::wasm_code_pointer_table() {
   return ExternalReference(wasm::GetProcessWideWasmCodePointerTable()->base());
 }
 
+namespace {
+void* allocate_buffer(uint32_t size) {
+  void* result = new uint32_t[size];
+  CHECK_NOT_NULL(result);
+  return result;
+}
+
+void deallocate_buffer(uint32_t buffer[]) { delete[] buffer; }
+}  // namespace
+
+FUNCTION_REFERENCE(wasm_AllocateBuffer, allocate_buffer)
+
+FUNCTION_REFERENCE(wasm_DeallocateBuffer, deallocate_buffer)
+
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 static void f64_acos_wrapper(Address data) {
