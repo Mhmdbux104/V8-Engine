@@ -188,14 +188,17 @@ class ConcurrentBaselineCompiler {
 
   explicit ConcurrentBaselineCompiler(Isolate* isolate) : isolate_(isolate) {
     if (v8_flags.concurrent_sparkplug) {
-      TaskPriority priority =
-          v8_flags.concurrent_sparkplug_high_priority_threads
-              ? TaskPriority::kUserBlocking
-              : TaskPriority::kUserVisible;
-      job_handle_ = V8::GetCurrentPlatform()->PostJob(
-          priority, std::make_unique<JobDispatcher>(isolate_, &incoming_queue_,
-                                                    &outgoing_queue_));
+      CreateJobHandle();
     }
+  }
+
+  void CreateJobHandle() {
+    TaskPriority priority = v8_flags.concurrent_sparkplug_high_priority_threads
+                                ? TaskPriority::kUserBlocking
+                                : TaskPriority::kUserVisible;
+    job_handle_ = V8::GetCurrentPlatform()->PostJob(
+        priority, std::make_unique<JobDispatcher>(isolate_, &incoming_queue_,
+                                                  &outgoing_queue_));
   }
 
   ~ConcurrentBaselineCompiler() {
@@ -212,6 +215,12 @@ class ConcurrentBaselineCompiler {
     incoming_queue_.Enqueue(std::make_unique<BaselineBatchCompilerJob>(
         isolate_, task_queue, batch_size));
     job_handle_->NotifyConcurrencyIncrease();
+
+    if (incoming_queue_.size() >=
+        static_cast<size_t>(v8_flags.concurrent_sparkplug_deadline.value())) {
+      job_handle_->Join();
+      CreateJobHandle();
+    }
   }
 
   void InstallBatch() {
