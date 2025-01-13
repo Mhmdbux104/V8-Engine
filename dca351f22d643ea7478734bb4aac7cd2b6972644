@@ -104,6 +104,23 @@
       "parentUuid": "990a24df_a7092301",
       "revId": "dca351f22d643ea7478734bb4aac7cd2b6972644",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0aac9264_aa5dc868",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-13T19:44:22Z",
+      "side": 1,
+      "message": "The bot failed again. This time the failures are same as failures on Attempts 1-4. I am not sure what is going on here. I suggest landing the CL and keep an eye on tree to revert it in case of tree closure. What do you think about it?",
+      "revId": "dca351f22d643ea7478734bb4aac7cd2b6972644",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
