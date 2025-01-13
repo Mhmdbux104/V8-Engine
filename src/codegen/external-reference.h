@@ -385,6 +385,8 @@ enum class IsolateFieldId : uint8_t;
   IF_WASM(V, wasm_WebAssemblyTableSet, "wasm::WebAssemblyTableSet")            \
   IF_WASM(V, wasm_WebAssemblyTag, "wasm::WebAssemblyTag")                      \
   IF_WASM(V, wasm_WebAssemblyValidate, "wasm::WebAssemblyValidate")            \
+  IF_WASM(V, wasm_AllocateBuffer, "AllocateBuffer")                            \
+  IF_WASM(V, wasm_DeallocateBuffer, "DeallocateBuffer")                        \
   V(address_of_wasm_i8x16_swizzle_mask, "wasm_i8x16_swizzle_mask")             \
   V(address_of_wasm_i8x16_popcnt_mask, "wasm_i8x16_popcnt_mask")               \
   V(address_of_wasm_i8x16_splat_0x01, "wasm_i8x16_splat_0x01")                 \
