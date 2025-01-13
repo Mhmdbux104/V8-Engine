@@ -139,6 +139,24 @@
       "parentUuid": "ea8e213c_d4f43d0a",
       "revId": "472e65542aa52175ebc2c6d37bd972f1a067f01f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "098b8f3f_03c6e75c",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-13T14:35:47Z",
+      "side": 1,
+      "message": "😄 yeah, that\u0027s a bug. Thanks! It should only be in the else branch.",
+      "parentUuid": "b6a1af73_1c769fee",
+      "revId": "472e65542aa52175ebc2c6d37bd972f1a067f01f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
