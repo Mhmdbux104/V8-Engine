@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d31db73c_6a13be70",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-13T17:21:53Z",
+      "side": 1,
+      "message": "The change here looks good % the stale changes that should not be there.\n\nCan you comment on Etienne\u0027s question? Making the call do more stuff explicitly is preferred to sending other (possibly unrelated) signals.",
+      "revId": "7ae701189edc47b982ca6d631449024863ee3d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ad56367_47540768",
+        "filename": "include/v8-version.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-13T17:21:53Z",
+      "side": 1,
+      "message": "Stale changes? Are you working from a Chromium tree?",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 23
+      },
+      "revId": "7ae701189edc47b982ca6d631449024863ee3d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
