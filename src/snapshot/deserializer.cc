@@ -1032,6 +1032,8 @@ int Deserializer<IsolateT>::ReadSingleBytecodeData(uint8_t data,
       return ReadInitializeSelfIndirectPointer(data, slot_accessor);
     case kAllocateJSDispatchEntry:
       return ReadAllocateJSDispatchEntry(data, slot_accessor);
+    case kJSDispatchEntry:
+      return ReadJSDispatchEntry(data, slot_accessor);
     case kProtectedPointerPrefix:
       return ReadProtectedPointerPrefix(data, slot_accessor);
     case CASE_RANGE(kRootArrayConstants, 32):
@@ -1490,18 +1492,41 @@ int Deserializer<IsolateT>::ReadAllocateJSDispatchEntry(
   DirectHandle<Code> code = Cast<Code>(ReadObject());
 
   JSDispatchHandle handle;
-  auto it = js_dispatch_entries_map_.find(entry_id);
-  if (it != js_dispatch_entries_map_.end()) {
-    handle = it->second;
-    DCHECK_EQ(parameter_count, jdt->GetParameterCount(handle));
-    DCHECK_EQ(*code, jdt->GetCode(handle));
+  if (js_dispatch_entries_.size() <= entry_id) {
+    js_dispatch_entries_.resize(entry_id + 1, kNullJSDispatchHandle);
   } else {
-    JSDispatchTable::Space* space =
-        isolate()->GetJSDispatchTableSpaceFor(host->address());
-    handle = jdt->AllocateAndInitializeEntry(space, parameter_count);
-    js_dispatch_entries_map_[entry_id] = handle;
-    jdt->SetCodeNoWriteBarrier(handle, *code);
+    DCHECK_EQ(js_dispatch_entries_[entry_id], kNullJSDispatchHandle);
   }
+  JSDispatchTable::Space* space =
+      isolate()->GetJSDispatchTableSpaceFor(host->address());
+  handle = jdt->AllocateAndInitializeEntry(space, parameter_count);
+  js_dispatch_entries_[entry_id] = handle;
+  jdt->SetCodeNoWriteBarrier(handle, *code);
+  host->Relaxed_WriteField<JSDispatchHandle::underlying_type>(
+      slot_accessor.offset(), handle.value());
+  JS_DISPATCH_HANDLE_WRITE_BARRIER(*host, handle);
+
+  return 1;
+#else
+  UNREACHABLE();
+#endif  // V8_ENABLE_SANDBOX
+}
+
+template <typename IsolateT>
+template <typename SlotAccessor>
+int Deserializer<IsolateT>::ReadJSDispatchEntry(uint8_t data,
+                                                SlotAccessor slot_accessor) {
+#ifdef V8_ENABLE_LEAPTIERING
+  DCHECK_NE(slot_accessor.object()->address(), kNullAddress);
+  DirectHandle<HeapObject> host = slot_accessor.object();
+  uint32_t entry_id = source_.GetUint30();
+  if (v8_flags.trace_deserialization) {
+    PrintF("%*sJSDispatchEntry [%u]\n", depth_, "", entry_id);
+  }
+
+  DCHECK_LT(entry_id, js_dispatch_entries_.size());
+  JSDispatchHandle handle = js_dispatch_entries_[entry_id];
+  DCHECK_NE(handle, kNullJSDispatchHandle);
 
   host->Relaxed_WriteField<JSDispatchHandle::underlying_type>(
       slot_accessor.offset(), handle.value());
