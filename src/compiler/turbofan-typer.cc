@@ -2418,6 +2418,10 @@ Type Typer::Visitor::TypeStringWrapperLength(Node* node) {
   return typer_->cache_->kStringLengthType;
 }
 
+Type Typer::Visitor::TypeTypedArrayLength(Node* node) {
+  return typer_->cache_->kJSTypedArrayLengthType;
+}
+
 Type Typer::Visitor::TypeStringSubstring(Node* node) { return Type::String(); }
 
 Type Typer::Visitor::TypeCheckBounds(Node* node) {
