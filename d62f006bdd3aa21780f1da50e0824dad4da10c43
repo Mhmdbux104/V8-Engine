@@ -22,6 +22,30 @@
       },
       "revId": "d62f006bdd3aa21780f1da50e0824dad4da10c43",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "02badee7_8d0fb443",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-13T14:52:46Z",
+      "side": 0,
+      "message": "Ack, but given the non-trivial buffer size computation above (both the hard-coded `18` as well as the dynamic computation), I wonder if we should try to keep it to avoid buffer overflows on either the stack or the C++ heap. Both would be pretty bad.",
+      "parentUuid": "0fc7a8bb_e67cba36",
+      "range": {
+        "startLine": 701,
+        "startChar": 1,
+        "endLine": 701,
+        "endChar": 42
+      },
+      "revId": "d62f006bdd3aa21780f1da50e0824dad4da10c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

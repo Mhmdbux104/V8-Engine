@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c209f969_ab20174f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-13T14:52:46Z",
+      "side": 1,
+      "message": "LGTM with questions.\n\n+Stephen for a quick security review. The summary is that we allocate a dynamically sized C++ buffer and hold the raw pointer in a torque builtin. It\u0027s then deallocated again before leaving the torque function. Any concerns about that?",
+      "revId": "425673d0aef6213de2c8a7669b072a1a9a993862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4cc6366d_bd443c43",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-13T14:52:46Z",
+      "side": 1,
+      "message": "Why 8? Is this the maximum across all platforms?",
+      "range": {
+        "startLine": 600,
+        "startChar": 23,
+        "endLine": 600,
+        "endChar": 46
+      },
+      "revId": "425673d0aef6213de2c8a7669b072a1a9a993862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad116576_54857482",
@@ -35,6 +75,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ec7ec2_975ff67d",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-13T14:52:46Z",
+      "side": 1,
+      "message": "Ack, the `ignore whitespace` setting in Gerrit makes this actually quite easy to review :)",
+      "parentUuid": "ad116576_54857482",
+      "revId": "425673d0aef6213de2c8a7669b072a1a9a993862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b3f8a178_e9c0deed",
@@ -48,6 +106,41 @@
       "writtenOn": "2025-01-13T13:13:35Z",
       "side": 1,
       "message": "This is the first line that changed in the try block.",
+      "revId": "425673d0aef6213de2c8a7669b072a1a9a993862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f516e25_2c3405b2",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-13T14:52:46Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b3f8a178_e9c0deed",
+      "revId": "425673d0aef6213de2c8a7669b072a1a9a993862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "210345eb_cad4d942",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13159,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-13T14:52:46Z",
+      "side": 1,
+      "message": "This mixes wasm-specific with generic names (`AllocateBuffer` and `wasm_AllocateBuffer`). As the functionality is not wasm-specific, WDYT about always providing the external references and removing any mention of `wasm`?",
       "revId": "425673d0aef6213de2c8a7669b072a1a9a993862",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
