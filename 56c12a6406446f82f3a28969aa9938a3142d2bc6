@@ -48,6 +48,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "de3df43c_2f4a2186",
+        "filename": "WATCHLISTS",
+        "patchSetId": 21
+      },
+      "lineNbr": 145,
+      "author": {
+        "id": 1437399
+      },
+      "writtenOn": "2025-01-13T18:04:35Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "07398ae9_0261ff9a",
+      "range": {
+        "startLine": 145,
+        "startChar": 6,
+        "endLine": 145,
+        "endChar": 35
+      },
+      "revId": "56c12a6406446f82f3a28969aa9938a3142d2bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38a80483_36265d4b",
@@ -103,6 +127,30 @@
       "side": 1,
       "message": "Does that fit the use case?\n\nWe can certainly make it do more if that avoids other signals that are more implicit.",
       "parentUuid": "38a80483_36265d4b",
+      "range": {
+        "startLine": 2381,
+        "startChar": 20,
+        "endLine": 2381,
+        "endChar": 21
+      },
+      "revId": "56c12a6406446f82f3a28969aa9938a3142d2bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7368039_879faea2",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 1437399
+      },
+      "writtenOn": "2025-01-13T18:04:35Z",
+      "side": 1,
+      "message": "I support doing this, but I think we want to split it out into a different CL, because there are also other related Chrome changes we\u0027d want to do, and this should be done in a separate experiment IMO.",
+      "parentUuid": "48ad9867_d4fb860f",
       "range": {
         "startLine": 2381,
         "startChar": 20,

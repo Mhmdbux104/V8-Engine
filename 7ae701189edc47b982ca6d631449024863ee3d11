@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfff1536_46b6fbaf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437399
+      },
+      "writtenOn": "2025-01-13T18:04:35Z",
+      "side": 1,
+      "message": "Done.",
+      "parentUuid": "d31db73c_6a13be70",
+      "revId": "7ae701189edc47b982ca6d631449024863ee3d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7ad56367_47540768",
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-13T17:21:53Z",
       "side": 1,
       "message": "Stale changes? Are you working from a Chromium tree?",
+      "range": {
+        "startLine": 13,
+        "startChar": 8,
+        "endLine": 13,
+        "endChar": 23
+      },
+      "revId": "7ae701189edc47b982ca6d631449024863ee3d11",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8830e96_3407be0d",
+        "filename": "include/v8-version.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1437399
+      },
+      "writtenOn": "2025-01-13T18:04:35Z",
+      "side": 1,
+      "message": "Yes, I\u0027ll remove these.",
+      "parentUuid": "7ad56367_47540768",
       "range": {
         "startLine": 13,
         "startChar": 8,
