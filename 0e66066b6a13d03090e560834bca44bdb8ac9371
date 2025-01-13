@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ca0a328_749d00ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-13T15:30:40Z",
+      "side": 1,
+      "message": "ptal.\nThis is a followup to crrev.com/c/6087917 to let Scavenger build a freelist for promoted pinned pages such that they can be used for allocating in old space (e.g in future scavenges).",
+      "revId": "0e66066b6a13d03090e560834bca44bdb8ac9371",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
