@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c5b66ab_07e32aab",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2386,
+      "author": {
+        "id": 1437399
+      },
+      "writtenOn": "2025-01-13T18:28:57Z",
+      "side": 1,
+      "message": "Should I check the feature I added here?",
+      "range": {
+        "startLine": 2381,
+        "startChar": 0,
+        "endLine": 2386,
+        "endChar": 5
+      },
+      "revId": "b1ff6683e03262ca12112b4fc035f81ffb7981b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
