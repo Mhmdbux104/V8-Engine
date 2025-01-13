@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b347d08_d191924b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-13T15:00:07Z",
+      "side": 1,
+      "message": "PTALA, I will look into the table size a bit more but other than that the comments should be addressed now.",
+      "revId": "afbfec6d8f72bffee1cb33b9a8ab17839b7219cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b01b074a_cadcfc6f",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 688,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-13T15:00:07Z",
+      "side": 1,
+      "message": "Here we can now DCHECK that task_state is empty/clear. We do this any time we start concurrent marking.",
+      "revId": "afbfec6d8f72bffee1cb33b9a8ab17839b7219cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

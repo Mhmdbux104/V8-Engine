@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1b9aedeb_52322c4f",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 538,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-13T15:00:07Z",
+      "side": 0,
+      "message": "These DCHECKs are now in TryScheduleJob.",
+      "revId": "cf40f28b07253c3c597268099a02eb55011041b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8adf8c40_370e6513",
+        "filename": "test/cctest/heap/test-concurrent-marking.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-13T15:00:07Z",
+      "side": 0,
+      "message": "Join() was also resetting ConcurrentMarking state. I\u0027ve added a JoinJobForTesting() which just joins the job and allows resuming concurrent marking.",
+      "revId": "cf40f28b07253c3c597268099a02eb55011041b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
