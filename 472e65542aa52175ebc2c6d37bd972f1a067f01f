@@ -33,6 +33,23 @@
       "message": "Thanks, LGTM",
       "revId": "472e65542aa52175ebc2c6d37bd972f1a067f01f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3aa1a9dd_1b95db31",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-13T12:44:15Z",
+      "side": 1,
+      "message": "Do we want to add quarantined object size for promoted objects as well here?",
+      "revId": "472e65542aa52175ebc2c6d37bd972f1a067f01f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
