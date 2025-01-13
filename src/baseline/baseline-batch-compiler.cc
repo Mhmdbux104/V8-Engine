@@ -212,6 +212,11 @@ class ConcurrentBaselineCompiler {
     incoming_queue_.Enqueue(std::make_unique<BaselineBatchCompilerJob>(
         isolate_, task_queue, batch_size));
     job_handle_->NotifyConcurrencyIncrease();
+
+    if (incoming_queue_.size() >=
+        static_cast<size_t>(v8_flags.concurrent_sparkplug_deadline.value())) {
+      job_handle_->Join();
+    }
   }
 
   void InstallBatch() {
