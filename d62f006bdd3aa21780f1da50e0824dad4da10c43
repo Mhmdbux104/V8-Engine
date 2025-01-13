@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0fc7a8bb_e67cba36",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-01-13T13:13:35Z",
+      "side": 0,
+      "message": "This line got deleted.",
+      "range": {
+        "startLine": 701,
+        "startChar": 1,
+        "endLine": 701,
+        "endChar": 42
+      },
+      "revId": "d62f006bdd3aa21780f1da50e0824dad4da10c43",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

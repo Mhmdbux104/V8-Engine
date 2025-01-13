@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb509977_8902eaa6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-01-13T13:13:35Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "425673d0aef6213de2c8a7669b072a1a9a993862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad116576_54857482",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-01-13T13:13:35Z",
+      "side": 1,
+      "message": "The code in the try block is mostly unchanged, except for the deallocation of the paramBuffer at the very end.",
+      "revId": "425673d0aef6213de2c8a7669b072a1a9a993862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3f8a178_e9c0deed",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-01-13T13:13:35Z",
+      "side": 1,
+      "message": "This is the first line that changed in the try block.",
+      "revId": "425673d0aef6213de2c8a7669b072a1a9a993862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
