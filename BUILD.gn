@@ -1257,7 +1257,7 @@ config("features") {
   if (v8_control_flow_integrity) {
     defines += [ "V8_ENABLE_CONTROL_FLOW_INTEGRITY" ]
   }
-  if (v8_enable_cet_shadow_stack) {
+  if (v8_enable_cet_compatible) {
     defines += [ "V8_ENABLE_CET_SHADOW_STACK" ]
   }
   if (v8_enable_cet_ibt) {
