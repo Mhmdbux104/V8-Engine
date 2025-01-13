@@ -1443,6 +1443,7 @@ enum class GarbageCollectionReason : int {
   kBackgroundAllocationFailure = 25,
   kFinalizeConcurrentMinorMS = 26,
   kCppHeapAllocationFailure = 27,
+  kFrozen = 28,
 
   NUM_REASONS,
 };
