@@ -22,6 +22,47 @@
       },
       "revId": "56c12a6406446f82f3a28969aa9938a3142d2bc6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38a80483_36265d4b",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 21
+      },
+      "lineNbr": 2381,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-01-13T15:27:28Z",
+      "side": 1,
+      "message": "Wdyt of calling StartIncrementalMarkingIfAllocationLimitIsReached() here, to check if GC was necessary (and then finish it); that should avoid the need for memory purge sending critical memory pressure.",
+      "range": {
+        "startLine": 2381,
+        "startChar": 20,
+        "endLine": 2381,
+        "endChar": 21
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "77ae3d95_2f1597f8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/execution/isolate.h",
+              "range": {
+                "startLine": 2382,
+                "startChar": 0,
+                "endLine": 2382,
+                "endChar": 0
+              },
+              "replacement": "      heap()-\u003eStartIncrementalMarkingIfAllocationLimitIsReached();\n"
+            }
+          ]
+        }
+      ],
+      "revId": "56c12a6406446f82f3a28969aa9938a3142d2bc6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
