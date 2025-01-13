@@ -363,6 +363,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a5e69d3c_871ff073",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3840,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-13T09:21:46Z",
+      "side": 1,
+      "message": "Here, you should be able to use `g.UseRegister`, but not for VisitTruncateFloat64ToFloat16RawBits above, because it can clash with `g.TempRegister` over there.\n(in Patchset 37 that you linked above you changed both, and I suspect that the other one cause the DCHECK failure, not this one)",
+      "parentUuid": "4865e810_9f1a4a1a",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c31e96b_eae92df6",
         "filename": "src/compiler/machine-operator.cc",
         "patchSetId": 25
@@ -556,6 +574,30 @@
       "side": 1,
       "message": "I changed it `V\u003cNumber\u003e` due to the `REDUCE(Float16Change)`.",
       "parentUuid": "14520a8b_00a4e9d6",
+      "range": {
+        "startLine": 2445,
+        "startChar": 2,
+        "endLine": 2445,
+        "endChar": 9
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f19c36b_28d77f1b",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2445,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-13T09:21:46Z",
+      "side": 1,
+      "message": "No, `Number` is defined as `Union\u003cSmi, HeapNumber\u003e` (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/common/globals.h;l\u003d1172;drc\u003dfcb6a4d3b7edba6596ac7668ab719d2892222a2e).\n\nEither use `Untagged` (https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/index.h;l\u003d537;drc\u003deb2baf3b209c48a2a15fa1de0c548e812f6f2aa8) or `UntaggedUnion\u003cFloat64, Word32\u003e` to be even more precise (if the latter, you could do `using Float64OrWord32 \u003d UntaggedUnion\u003cFloat64, Word32\u003e` in order to reuse it easily in operation.h and assembler.h).",
+      "parentUuid": "a810d6b0_e9b93108",
       "range": {
         "startLine": 2445,
         "startChar": 2,
@@ -885,6 +927,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "037c3b9e_f730d89a",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-13T09:21:46Z",
+      "side": 1,
+      "message": "Regarding the test-serialize/ContextSerializerContext failure: it seems that you are hitting one of these UNREACHABLE https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/instruction-selector.cc;l\u003d5945-5952;drc\u003da1d68547c1f7a78f5537e0ce7e8e653eab77d7b4. \nI\u0027d suggest to replace https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/backend/instruction-selector.cc;l\u003d5952;drc\u003da1d68547c1f7a78f5537e0ce7e8e653eab77d7b4 by `std::cout \u003c\u003c op \u003c\u003c \"\\n\"; UNREACHABLE()` and see what operation you have here that you shouldn\u0027t. If that not enough to figure out what\u0027s wrong, feel free to ping me again and I\u0027ll try to repro locally :)",
+      "parentUuid": "b7fed195_8b11dcfb",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 40
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3da26e7_4a0e362c",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 25
@@ -920,6 +986,30 @@
       "side": 1,
       "message": "PTAL",
       "parentUuid": "f3da26e7_4a0e362c",
+      "range": {
+        "startLine": 2150,
+        "startChar": 7,
+        "endLine": 2150,
+        "endChar": 53
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f7ffeceb_a0eb2e5a",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2150,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-13T09:21:46Z",
+      "side": 1,
+      "message": "Perfect, thanks :)",
+      "parentUuid": "c36c1bb7_9158eb81",
       "range": {
         "startLine": 2150,
         "startChar": 7,
