@@ -121,6 +121,24 @@
       "parentUuid": "7c4c08f9_3f802f83",
       "revId": "472e65542aa52175ebc2c6d37bd972f1a067f01f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b6a1af73_1c769fee",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-13T14:18:40Z",
+      "side": 1,
+      "message": "But aren\u0027t we adding promoted pages to `quarantined_objects_size` here? See this if:\n\n```\n    if (new_space.ShouldPageBePromoted(chunk-\u003eaddress())) {\n      quarantined_objects_size +\u003d quarantined_objects_size_on_page; \u003c--- Added but page is promoted, isn\u0027t it?\n      new_space.PromotePageToOldSpace(\n          static_cast\u003cPageMetadata*\u003e(chunk-\u003eMetadata()));\n```\n\nAnd then we invoke `new_space.SetQuarantinedSize(quarantined_objects_size);` at the end. I would have expected `quarantined_objects_size +\u003d quarantined_objects_size_on_page;` in the else branch.",
+      "parentUuid": "ea8e213c_d4f43d0a",
+      "revId": "472e65542aa52175ebc2c6d37bd972f1a067f01f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
