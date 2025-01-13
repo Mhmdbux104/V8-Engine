@@ -60,6 +60,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "53761e0d_a8ec13fb",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-01-13T15:53:47Z",
+      "side": 1,
+      "message": "Is this calculation different from below? I.e. below, there\u0027s GPs + FPs + params, but here it seems only params + fps, or do I misunderstand this?\nCould we just use the same calculation for both and then have an if (bufferSize \u003e kMaxStackBufferSize) {} else {}?",
+      "range": {
+        "startLine": 602,
+        "startChar": 21,
+        "endLine": 602,
+        "endChar": 24
+      },
+      "revId": "425673d0aef6213de2c8a7669b072a1a9a993862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ad116576_54857482",
         "filename": "src/builtins/js-to-wasm.tq",
         "patchSetId": 2
