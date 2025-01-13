@@ -4868,6 +4868,7 @@ size_t Heap::DefaultMaxSemiSpaceSize() {
 // static
 size_t Heap::OldGenerationToSemiSpaceRatio() {
   DCHECK(!v8_flags.minor_ms);
+  CHECK_LT(0u, v8_flags.scavenger_max_new_space_capacity_mb);
   // Compute a ration such that when old gen max capacity is set to the highest
   // supported value, young gen max capacity would also be set to the max.
   static size_t kMaxOldGenSizeToMaxYoungGenSizeRatio =
