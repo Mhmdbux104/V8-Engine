@@ -37,6 +37,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c8a9fe83_9e32d9b8",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-13T12:53:00Z",
+      "side": 1,
+      "message": "Nit: Can we add here a comment to explain the age mark case? My understanding is this: the mixed generation/page is only an issue if there is an object pinned in both the intermediate gen and the new gen part of that page. If only one object would be pinned in either one of them, we could still handle this by either promoting the page or keeping it in new space. But since this quite complicated and very very likely not worth it, we just always keep this page in new space.",
+      "revId": "472e65542aa52175ebc2c6d37bd972f1a067f01f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "3aa1a9dd_1b95db31",
         "filename": "src/heap/scavenger.cc",
         "patchSetId": 1
