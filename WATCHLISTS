@@ -51,7 +51,7 @@
     'baseline': {
       'filepath': 'src/baseline/',
     },
-    'flags': {
+    'feature_shipping_status': {
       'filepath': 'src/flags/flag-definitions.h',
     },
     'heap_changes': {
@@ -128,8 +128,8 @@
       'leszeks+watch@chromium.org',
       'verwaest+watch@chromium.org',
     ],
-    'flags': [
-      'v8-flag-updates@chromium.org',
+    'feature_shipping_status': [
+      'saelo+watch@chromium.org',
     ],
     'heap_changes': [
       'hpayer@chromium.org',
@@ -142,7 +142,7 @@
     ],
     'merges': [
       # Only enabled on branches created with tools/release/create_release.py
-      # 'v8-merges@googlegroups.com',
+      'v8-merges@googlegroups.com',
     ],
     'wasm': [
       'wasm-v8@google.com',
