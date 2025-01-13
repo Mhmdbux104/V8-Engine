@@ -168,6 +168,7 @@ class ConcurrentBaselineCompiler {
         job->Compile(&local_isolate);
         outgoing_queue_->Enqueue(std::move(job));
       }
+      batch_count_ = 0;
       isolate_->stack_guard()->RequestInstallBaselineCode();
     }
 
@@ -212,6 +213,11 @@ class ConcurrentBaselineCompiler {
     incoming_queue_.Enqueue(std::make_unique<BaselineBatchCompilerJob>(
         isolate_, task_queue, batch_size));
     job_handle_->NotifyConcurrencyIncrease();
+    batch_count_++;
+
+    if (batch_count_ > v8_flags.concurrent_sparkplug_deadline) {
+      job_handle_.Join();
+    }
   }
 
   void InstallBatch() {
@@ -225,6 +231,7 @@ class ConcurrentBaselineCompiler {
  private:
   Isolate* isolate_;
   std::unique_ptr<JobHandle> job_handle_ = nullptr;
+  std::atomic<uint32_t> batch_count_ = 0;
   LockedQueue<std::unique_ptr<BaselineBatchCompilerJob>> incoming_queue_;
   LockedQueue<std::unique_ptr<BaselineBatchCompilerJob>> outgoing_queue_;
 };
