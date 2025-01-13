@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1da858e4_29bc5ab0",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 2525,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-13T12:33:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cb9589a_ab645245",
+      "range": {
+        "startLine": 2525,
+        "startChar": 15,
+        "endLine": 2525,
+        "endChar": 39
+      },
+      "revId": "f17008efabf30e67c70f51265bb08891fc4bebd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be5d86fc_df810bc7",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-01-13T09:21:46Z",
       "side": 1,
       "message": "```suggestion\n  enum ChangeOperation : uint8_t { kToFloat64, kToFloat16 };\n```",
+      "range": {
+        "startLine": 6287,
+        "startChar": 22,
+        "endLine": 6287,
+        "endChar": 23
+      },
+      "revId": "f17008efabf30e67c70f51265bb08891fc4bebd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1dfd2c2_a68009d4",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 6287,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-13T12:33:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "be5d86fc_df810bc7",
       "range": {
         "startLine": 6287,
         "startChar": 22,
@@ -70,6 +118,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c73c182_0ecd4bc7",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 6303,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-13T12:33:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2812d8d8_eb206fa2",
+      "range": {
+        "startLine": 6303,
+        "startChar": 20,
+        "endLine": 6303,
+        "endChar": 26
+      },
+      "revId": "f17008efabf30e67c70f51265bb08891fc4bebd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "34d78021_31d61f35",
@@ -83,6 +155,30 @@
       "writtenOn": "2025-01-13T09:21:46Z",
       "side": 1,
       "message": "```suggestion\n  V\u003cUntagged\u003e input() const { return Base::input\u003cUntagged\u003e(0); }\n```",
+      "range": {
+        "startLine": 6306,
+        "startChar": 2,
+        "endLine": 6306,
+        "endChar": 60
+      },
+      "revId": "f17008efabf30e67c70f51265bb08891fc4bebd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa11fb8d_71c9d7c5",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 38
+      },
+      "lineNbr": 6306,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-13T12:33:20Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "34d78021_31d61f35",
       "range": {
         "startLine": 6306,
         "startChar": 2,
