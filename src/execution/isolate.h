@@ -2360,6 +2360,17 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   }
 #endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
+  bool IsFrozen() const { return is_frozen_; }
+
+  void Freeze(bool is_frozen) {
+    is_frozen_ = is_frozen;
+    if (IsFrozen()) {
+      heap()->FinalizeIncrementalMarkingAtomically(
+          i::GarbageCollectionReason::kFrozen);
+      sweeper_.FinishIfRunning();
+    }
+  }
+
  private:
   explicit Isolate(IsolateGroup* isolate_group);
   ~Isolate();
@@ -2858,6 +2869,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   ThreadId current_thread_id_;
   int current_thread_counter_ = 0;
 #endif
+
+  bool is_frozen_ = false;
 
   friend class heap::HeapTester;
   friend class GlobalSafepoint;
