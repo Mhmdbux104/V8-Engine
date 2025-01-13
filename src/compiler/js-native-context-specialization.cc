@@ -3041,6 +3041,13 @@ JSNativeContextSpecialization::BuildPropertyLoad(
   } else if (access_info.IsStringWrapperLength()) {
     value = graph()->NewNode(simplified()->StringWrapperLength(),
                              lookup_start_object);
+  } else if (access_info.IsTypedArrayLength()) {
+    const ZoneVector<MapRef> maps = access_info.lookup_start_object_maps();
+    DCHECK_EQ(maps.size(), 1);
+    int elements_kind_shift = ElementsKindToShiftSize(maps[0].elements_kind());
+    value =
+        graph()->NewNode(simplified()->TypedArrayLength(elements_kind_shift),
+                         lookup_start_object);
   } else {
     DCHECK(access_info.IsDataField() || access_info.IsFastDataConstant() ||
            access_info.IsDictionaryProtoDataConstant());

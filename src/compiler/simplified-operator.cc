@@ -2023,6 +2023,16 @@ const Operator* SimplifiedOperatorBuilder::RestLength(
       formal_parameter_count);         // parameter
 }
 
+const Operator* SimplifiedOperatorBuilder::TypedArrayLength(
+    int elements_kind_shift) {
+  return zone()->New<Operator1<int>>(                                // --
+      IrOpcode::kTypedArrayLength,                                   // opcode
+      Operator::kNoWrite | Operator::kNoThrow | Operator::kNoDeopt,  // flags
+      "TypedArrayLength",                                            // name
+      1, 0, 0, 1, 0, 0,                                              // counts
+      elements_kind_shift);  // parameter
+}
+
 int FormalParameterCountOf(const Operator* op) {
   DCHECK(op->opcode() == IrOpcode::kArgumentsLength ||
          op->opcode() == IrOpcode::kRestLength);
