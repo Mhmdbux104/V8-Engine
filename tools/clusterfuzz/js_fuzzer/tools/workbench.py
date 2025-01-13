@@ -71,7 +71,7 @@ class Stats(object):
     self.failure = 0
     self.dupe = 0
     self.failures = []
-    self.known_states = set()
+    self.known_states = {}
 
   def add(self, stats, failures):
     # Aggregate common stats.
@@ -82,10 +82,11 @@ class Stats(object):
     # Dedupe failures.
     for failure in failures:
       if failure['source'] in self.known_states:
+        self.known_states[failure['source']] += 1
         self.dupe += 1
         continue
 
-      self.known_states.add(failure['source'])
+      self.known_states[failure['source']] = 1
       self.failure += 1
       self.failures.append(failure)
 
@@ -121,5 +122,22 @@ print('Ran %(total)d test cases (%(timeout)d timeouts, '
       '%(crash)d crashes, %(failure)d failures, %(dupe)d dupes)'
       % all_stats.stats)
 
+
+failure_map = {}
 for failure in all_stats.failures:
-  print(failure)
+  failure_map[failure['source']] = failure
+
+#for failure in all_stats.failures:
+#  print(failure)
+
+for state, count in sorted(all_stats.known_states.items(), key=(lambda x: x[1]), reverse=True):
+  failure = failure_map[state]
+  print('**************************************************************************************')
+  print(f'State: {state}, Count: {count}')
+  print(f'Source: {failure["input"]}')
+  print('##########################################')
+  print('Output:')
+  print(failure['output'])
+  print('##########################################')
+  print('')
+
