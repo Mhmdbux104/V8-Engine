@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "4f37fd46_f3c01307",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-13T13:35:28Z",
+      "side": 1,
+      "message": "It was a sanity check, I will try to move this DCHECK to starting concurrent marking instead.",
+      "parentUuid": "8499b22e_8c2b1b70",
+      "range": {
+        "startLine": 346,
+        "startChar": 24,
+        "endLine": 346,
+        "endChar": 51
+      },
+      "revId": "52d83bf2b24aedb83581878d8df6b16c17fbc3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "21efbf3d_234bcced",
         "filename": "src/heap/concurrent-marking.cc",
         "patchSetId": 11
@@ -77,6 +101,30 @@
       "writtenOn": "2025-01-10T16:05:26Z",
       "side": 1,
       "message": "Can we instead assert that it\u0027s empty in the destructor of the map?",
+      "range": {
+        "startLine": 629,
+        "startChar": 14,
+        "endLine": 629,
+        "endChar": 41
+      },
+      "revId": "52d83bf2b24aedb83581878d8df6b16c17fbc3a2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68e7b38d_5ee77d02",
+        "filename": "src/heap/concurrent-marking.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 629,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-13T13:35:28Z",
+      "side": 1,
+      "message": "This is just keeping the same logic we already have on tip-of-tree. I tried moving it into the dtor but this doesn\u0027t seem to work because of tear down. This is also the only time we would call the dtor and therefore the DCHECK.\n\nI will try now to move these DCHECKs to starting of concurrent marking. This should ensure that the TaskStates do not contain left-over data from previous runs.",
+      "parentUuid": "21efbf3d_234bcced",
       "range": {
         "startLine": 629,
         "startChar": 14,
