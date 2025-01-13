@@ -161,6 +161,9 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
   ExternalEntityTable(const ExternalEntityTable&) = delete;
   ExternalEntityTable& operator=(const ExternalEntityTable&) = delete;
 
+  // Pre-allocate some space to allocate entries.
+  bool TryEnsureInitialFreelist(Space* space);
+
   // Allocates a new entry in the given space and return its index.
   //
   // If there are no free entries, then this will extend the space by
@@ -237,15 +240,11 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
   void TearDown();
 
   // Initializes the given space for use with this table.
-  void InitializeSpace(Space* space);
+  enum SpaceInitializtionKind { kInitializeFreelist, kEmpty, kReadOnly };
+  void InitializeSpace(Space* space, SpaceInitializtionKind kind = kEmpty);
 
   // Deallocates all segments owned by the given space.
   void TearDownSpace(Space* space);
-
-  // Attaches/detaches the given space to the internal read-only segment. Note
-  // the lifetime of the underlying segment itself is managed by the table.
-  void AttachSpaceToReadOnlySegment(Space* space);
-  void DetachSpaceFromReadOnlySegment(Space* space);
 
   // Use this scope to temporarily unseal the read-only segment (i.e. change
   // permissions to RW).
@@ -266,6 +265,11 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
   static constexpr uint32_t kInternalReadOnlySegmentOffset = 0;
   static constexpr uint32_t kInternalNullEntryIndex = 0;
   static constexpr uint32_t kEndOfInternalReadOnlySegment = kEntriesPerSegment;
+
+  // Attaches/detaches the given space to the internal read-only segment. Note
+  // the lifetime of the underlying segment itself is managed by the table.
+  void AttachSpaceToReadOnlySegment(Space* space);
+  void DetachSpaceFromReadOnlySegment(Space* space);
 
  private:
   // Required for Isolate::CheckIsolateLayout().

@@ -31,9 +31,6 @@ ReadOnlyHeap::~ReadOnlyHeap() {
 #endif
 #ifdef V8_ENABLE_LEAPTIERING
   JSDispatchTable* jdt = IsolateGroup::current()->js_dispatch_table();
-#if V8_STATIC_DISPATCH_HANDLES_BOOL
-  jdt->DetachSpaceFromReadOnlySegment(&js_dispatch_table_space_);
-#endif  // V8_STATIC_DISPATCH_HANDLES_BOOL
   jdt->TearDownSpace(&js_dispatch_table_space_);
 #endif
 }
@@ -184,13 +181,15 @@ ReadOnlyHeap::ReadOnlyHeap(ReadOnlySpace* ro_space)
 #endif  // V8_ENABLE_SANDBOX
 #ifdef V8_ENABLE_LEAPTIERING
   JSDispatchTable* jdt = IsolateGroup::current()->js_dispatch_table();
-  jdt->InitializeSpace(&js_dispatch_table_space_);
+  jdt->InitializeSpace(&js_dispatch_table_space_,
+                       V8_STATIC_DISPATCH_HANDLES_BOOL
+                           ? JSDispatchTable::kReadOnly
+                           : JSDispatchTable::kInitializeFreelist);
   // To avoid marking trying to write to these read-only cells they are
   // allocated black. Target code objects in the read-only dispatch table are
   // read-only code objects.
   js_dispatch_table_space_.set_allocate_black(true);
 #if V8_STATIC_DISPATCH_HANDLES_BOOL
-  jdt->AttachSpaceToReadOnlySegment(&js_dispatch_table_space_);
   jdt->PreAllocateEntries(&js_dispatch_table_space_,
                           JSBuiltinDispatchHandleRoot::kCount, true);
 #endif  // V8_STATIC_DISPATCH_HANDLES_BOOL

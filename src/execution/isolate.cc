@@ -4556,8 +4556,6 @@ void Isolate::Deinit() {
   external_pointer_table().TearDownSpace(
       heap()->young_external_pointer_space());
   external_pointer_table().TearDownSpace(heap()->old_external_pointer_space());
-  external_pointer_table().DetachSpaceFromReadOnlySegment(
-      heap()->read_only_external_pointer_space());
   external_pointer_table().TearDownSpace(
       heap()->read_only_external_pointer_space());
   external_pointer_table().TearDown();
@@ -5553,13 +5551,12 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 #ifdef V8_COMPRESS_POINTERS
     external_pointer_table().Initialize();
     external_pointer_table().InitializeSpace(
-        heap()->read_only_external_pointer_space());
-    external_pointer_table().AttachSpaceToReadOnlySegment(
-        heap()->read_only_external_pointer_space());
+        heap()->read_only_external_pointer_space(),
+        ExternalPointerTable::kReadOnly);
     external_pointer_table().InitializeSpace(
         heap()->young_external_pointer_space());
     external_pointer_table().InitializeSpace(
-        heap()->old_external_pointer_space());
+        heap()->old_external_pointer_space(), ExternalPointerTable::kEmpty);
     cpp_heap_pointer_table().Initialize();
     cpp_heap_pointer_table().InitializeSpace(heap()->cpp_heap_pointer_space());
 #endif  // V8_COMPRESS_POINTERS
@@ -5641,7 +5638,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 
 #ifdef V8_ENABLE_SANDBOX
   IsolateGroup::current()->code_pointer_table()->InitializeSpace(
-      heap()->code_pointer_space());
+      heap()->code_pointer_space(), CodePointerTable::kInitializeFreelist);
   if (owns_shareable_data()) {
     isolate_data_.shared_trusted_pointer_table_ = new TrustedPointerTable();
     shared_trusted_pointer_space_ = new TrustedPointerTable::Space();
@@ -5659,7 +5656,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 #endif  // V8_ENABLE_SANDBOX
 #ifdef V8_ENABLE_LEAPTIERING
   IsolateGroup::current()->js_dispatch_table()->InitializeSpace(
-      heap()->js_dispatch_table_space());
+      heap()->js_dispatch_table_space(), JSDispatchTable::kInitializeFreelist);
 #endif  // V8_ENABLE_LEAPTIERING
 
 #if V8_ENABLE_WEBASSEMBLY

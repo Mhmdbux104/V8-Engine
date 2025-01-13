@@ -75,17 +75,32 @@ void ExternalEntityTable<Entry, size>::TearDown() {
 }
 
 template <typename Entry, size_t size>
-void ExternalEntityTable<Entry, size>::InitializeSpace(Space* space) {
+void ExternalEntityTable<Entry, size>::InitializeSpace(
+    Space* space, SpaceInitializtionKind kind) {
 #ifdef DEBUG
   DCHECK_EQ(space->owning_table_, nullptr);
   space->owning_table_ = this;
 #endif
+  switch (kind) {
+    case SpaceInitializtionKind::kEmpty:
+      break;
+    case SpaceInitializtionKind::kInitializeFreelist:
+      // Try to pre-populate space to avoid contention on isolate startup.
+      TryEnsureInitialFreelist(space);
+      break;
+    case SpaceInitializtionKind::kReadOnly:
+      AttachSpaceToReadOnlySegment(space);
+      break;
+  }
 }
 
 template <typename Entry, size_t size>
 void ExternalEntityTable<Entry, size>::TearDownSpace(Space* space) {
   DCHECK(this->is_initialized());
   DCHECK(space->BelongsTo(this));
+  if (space->is_internal_read_only_space()) {
+    DetachSpaceFromReadOnlySegment(space);
+  }
   for (auto segment : space->segments_) {
     this->FreeTableSegment(segment);
   }
@@ -197,6 +212,24 @@ uint32_t ExternalEntityTable<Entry, size>::AllocateEntry(Space* space) {
   DCHECK(space->Contains(allocated_entry));
   DCHECK_IMPLIES(!space->is_internal_read_only_space(), allocated_entry != 0);
   return allocated_entry;
+}
+
+template <typename Entry, size_t size>
+bool ExternalEntityTable<Entry, size>::TryEnsureInitialFreelist(Space* space) {
+  DCHECK(this->is_initialized());
+  DCHECK(space->BelongsTo(this));
+
+  FreelistHead freelist = space->freelist_head_.load(std::memory_order_acquire);
+  if (!freelist.is_empty()) return true;
+  if (!space->mutex_.TryLock()) return false;
+
+  // Reload freelist head in case another thread already grew the table.
+  freelist = space->freelist_head_.load(std::memory_order_relaxed);
+  if (freelist.is_empty()) {
+    Extend(space);
+  }
+  space->mutex_.Unlock();
+  return true;
 }
 
 template <typename Entry, size_t size>
