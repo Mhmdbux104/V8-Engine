@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "211fc220_e3fdaa5e",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10008,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-13T16:18:44Z",
+      "side": 1,
+      "message": "Could you please double-check which changes are actually required for multi-cage mode?\n\nWe\u0027ve changed the way we access RO roots since this code was added and, for example, this particular scope is not required here anymore (we explicitly pass isolate pointer to IsBlah(..) predicates). I believe that\u0027s the case for most of the usages in `api.cc` and `isolate.cc`. \nWhile you are here, could you please try to remove unnecessary `PtrComprCageAccessScope` objects?",
+      "revId": "45b1af778ebeb48e0ae241773673df8e6981ca77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0a5798c_659e195d",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-13T16:18:44Z",
+      "side": 1,
+      "message": "Recently added `isolate_scope` already sets all the values, so this scope is not necessary anymore.",
+      "revId": "45b1af778ebeb48e0ae241773673df8e6981ca77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb4acf3c_765045b1",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-13T16:18:44Z",
+      "side": 1,
+      "message": "Please add the comment about this scope.",
+      "revId": "45b1af778ebeb48e0ae241773673df8e6981ca77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
