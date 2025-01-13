@@ -34,6 +34,24 @@
       "parentUuid": "497483dc_e54fdd74",
       "revId": "b8235a685c7d297d5b0137ecaf1f9774ee925ffb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba977ad9_700a816b",
+        "filename": "src/execution/microtask-queue.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-13T13:44:23Z",
+      "side": 1,
+      "message": "Ah, right. The last callback cannot be removed because we would have an empty cow vector.\n\nAdditional flag in Add/Remove or just making this an optional\u003cvector\u003e should do the trick. Essentially, empty is a valid state of the cow array.\n\nWill craft a fix.",
+      "parentUuid": "509e277d_aac70373",
+      "revId": "b8235a685c7d297d5b0137ecaf1f9774ee925ffb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
