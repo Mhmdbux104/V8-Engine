@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1f6fa5d_17de0f4f",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-13T13:54:44Z",
+      "side": 1,
+      "message": "Pretty much. We could keep a record of all pinned object on this one mixed page and at the end of pinning check if any are above the age mark, make a promotion job accordingly, and push all pinned objects on the page to right worklist (for promoted objects we also record old-to-new slots). But since this is just a single page, and any pinned objects on it will be either die or be promoted on the next GC (the mixed page will no longer be mixed on the next GC, so objects cannot remain in new space indefinitely), it doesn\u0027t seem worth the complexity to deal with this one edge case. As you noted, it\u0027s easier to just keep this page in new space.\nAdded a comment.",
+      "parentUuid": "c8a9fe83_9e32d9b8",
+      "revId": "472e65542aa52175ebc2c6d37bd972f1a067f01f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3aa1a9dd_1b95db31",
@@ -83,6 +101,24 @@
       "side": 1,
       "message": "I guess this would be slightly off in `SemiSpaceNewSpace::SizeOfObjects()`, wouldn\u0027t it?",
       "parentUuid": "3aa1a9dd_1b95db31",
+      "revId": "472e65542aa52175ebc2c6d37bd972f1a067f01f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea8e213c_d4f43d0a",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 636,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-13T13:54:44Z",
+      "side": 1,
+      "message": "No. `quarantined_objects_size` only accounts for objects in new space. Promoted pages are no longer in new space and are thus notadded to `quarantined_objects_size`. `SemiSpaceNewSpace::SizeOfObjects()` is also fine, since it accounts for all objects in new space.",
+      "parentUuid": "7c4c08f9_3f802f83",
       "revId": "472e65542aa52175ebc2c6d37bd972f1a067f01f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
