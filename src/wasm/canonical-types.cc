@@ -317,6 +317,13 @@ TypeCanonicalizer::CanonicalType TypeCanonicalizer::CanonicalizeTypeDef(
       return CanonicalType(array_type, supertype, type.is_final,
                            type.is_shared);
     }
+    case TypeDefinition::kCont: {
+      CanonicalValueType continued_type =
+          CanonicalizeValueType(type.cont_type->contfun_type());
+      CanonicalContType* cont_type =
+          zone_.New<CanonicalContType>(continued_type);
+      return CanonicalType(cont_type, supertype, type.is_final, type.is_shared);
+    }
   }
 }
 
