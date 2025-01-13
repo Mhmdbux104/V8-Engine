@@ -757,14 +757,21 @@ void MaglevPhiRepresentationSelector::UpdateUntaggingOfPhi(
   Opcode needed_conversion = GetOpcodeForConversion(
       from_repr, to_repr, conversion_is_truncating_float64);
 
-  if (CheckedNumberOrOddballToFloat64* number_untagging =
-          old_untagging->TryCast<CheckedNumberOrOddballToFloat64>()) {
-    if (from_repr == ValueRepresentation::kHoleyFloat64 &&
-        number_untagging->conversion_type() !=
+  if (from_repr == ValueRepresentation::kHoleyFloat64) {
+    if (CheckedNumberOrOddballToFloat64* checked_number_untagging =
+            old_untagging->TryCast<CheckedNumberOrOddballToFloat64>();
+        checked_number_untagging &&
+        checked_number_untagging->conversion_type() !=
             TaggedToFloat64ConversionType::kNumberOrOddball) {
       // {phi} is a HoleyFloat64 (and thus, it could be a hole), but the
       // original untagging did not allow holes.
       needed_conversion = Opcode::kCheckedHoleyFloat64ToFloat64;
+    } else if (old_untagging->Is<UncheckedNumberOrOddballToFloat64>()) {
+      // {phi} is a HoleyFloat64 that should be converted to Float64, but NaN
+      // holes (and other oddballs) are not checked --> this is just the
+      // identity.
+      old_untagging->OverwriteWith<Identity>();
+      return;
     }
   }
 
