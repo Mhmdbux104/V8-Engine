@@ -47,6 +47,10 @@ class SimdShuffleTest : public ::testing::Test {
                                   uint8_t* shuffle64x2) {
     return SimdShuffle::TryMatch64x2Shuffle(&shuffle[0], shuffle64x2);
   }
+  static bool TryMatch32x2Shuffle(const Shuffle<kSimd128Size>& shuffle,
+                                  uint8_t* shuffle32x2) {
+    return SimdShuffle::TryMatch32x2Shuffle(&shuffle[0], shuffle32x2);
+  }
   static bool TryMatch32x4Shuffle(const Shuffle<kSimd128Size>& shuffle,
                                   uint8_t* shuffle32x4) {
     return SimdShuffle::TryMatch32x4Shuffle(&shuffle[0], shuffle32x4);
@@ -61,6 +65,14 @@ class SimdShuffleTest : public ::testing::Test {
   static bool TryMatch32x4OneLaneSwizzle(const uint8_t* shuffle32x4,
                                          uint8_t* from, uint8_t* to) {
     return SimdShuffle::TryMatch32x4OneLaneSwizzle(shuffle32x4, from, to);
+  }
+  static bool TryMatch16x2Shuffle(const Shuffle<kSimd128Size>& shuffle,
+                                  uint8_t* shuffle16x2) {
+    return SimdShuffle::TryMatch16x2Shuffle(&shuffle[0], shuffle16x2);
+  }
+  static bool TryMatch16x4Shuffle(const Shuffle<kSimd128Size>& shuffle,
+                                  uint8_t* shuffle16x4) {
+    return SimdShuffle::TryMatch16x4Shuffle(&shuffle[0], shuffle16x4);
   }
   static bool TryMatch16x8Shuffle(const Shuffle<kSimd128Size>& shuffle,
                                   uint8_t* shuffle16x8) {
@@ -230,6 +242,24 @@ TEST_F(SimdShuffleTest, TryMatchConcat) {
       {{0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3, 0, 1, 2, 3}}, &offset));
 }
 
+TEST_F(SimdShuffleTest, TryMatch32x2Shuffle) {
+  uint8_t shuffle32x2[2];
+  EXPECT_TRUE(
+      TryMatch32x2Shuffle({{12, 13, 14, 15, 8, 9, 10, 11}}, shuffle32x2));
+  EXPECT_EQ(3, shuffle32x2[0]);
+  EXPECT_EQ(2, shuffle32x2[1]);
+
+  EXPECT_TRUE(TryMatch32x2Shuffle({{4, 5, 6, 7, 16, 17, 18, 19}}, shuffle32x2));
+  EXPECT_EQ(1, shuffle32x2[0]);
+  EXPECT_EQ(4, shuffle32x2[1]);
+
+  EXPECT_FALSE(
+      TryMatch32x2Shuffle({{3, 4, 5, 6, 16, 17, 18, 19}}, shuffle32x2));
+
+  EXPECT_FALSE(
+      TryMatch32x2Shuffle({{4, 5, 6, 7, 19, 18, 17, 16}}, shuffle32x2));
+}
+
 TEST_F(SimdShuffleTest, TryMatch32x4Shuffle) {
   uint8_t shuffle32x4[4];
   // Match if each group of 4 bytes is from the same 32 bit lane.
@@ -345,6 +375,53 @@ TEST_F(SimdShuffleTest, TryMatch32x4OneLaneSwizzle) {
   EXPECT_TRUE(TryMatch32x4OneLaneSwizzle(shuffle32x4, &from, &to));
   EXPECT_EQ(from, 1);
   EXPECT_EQ(to, 2);
+}
+
+TEST_F(SimdShuffleTest, TryMatch16x2Shuffle) {
+  uint8_t shuffle16x2[2];
+  // Match if each group of 2 bytes is from the same 16 bit lane.
+  EXPECT_TRUE(TryMatch16x2Shuffle({{12, 13, 30, 31}}, shuffle16x2));
+  EXPECT_EQ(6, shuffle16x2[0]);
+  EXPECT_EQ(15, shuffle16x2[1]);
+  EXPECT_TRUE(TryMatch16x2Shuffle({{8, 9, 26, 27}}, shuffle16x2));
+  EXPECT_EQ(4, shuffle16x2[0]);
+  EXPECT_EQ(13, shuffle16x2[1]);
+
+  EXPECT_TRUE(TryMatch16x2Shuffle({{4, 5, 22, 23}}, shuffle16x2));
+  EXPECT_EQ(2, shuffle16x2[0]);
+  EXPECT_EQ(11, shuffle16x2[1]);
+  EXPECT_TRUE(TryMatch16x2Shuffle({{16, 17, 2, 3}}, shuffle16x2));
+  EXPECT_EQ(8, shuffle16x2[0]);
+  EXPECT_EQ(1, shuffle16x2[1]);
+
+  // Bytes must be in order in the 16 bit lane.
+  EXPECT_FALSE(TryMatch16x2Shuffle({{12, 13, 11, 11}}, shuffle16x2));
+  // Each group must start with the first byte in the 16 bit lane.
+  EXPECT_FALSE(TryMatch16x2Shuffle({{1, 0, 3, 2}}, shuffle16x2));
+}
+
+TEST_F(SimdShuffleTest, TryMatch16x4Shuffle) {
+  uint8_t shuffle16x4[4];
+  // Match if each group of 2 bytes is from the same 16 bit lane.
+  EXPECT_TRUE(
+      TryMatch16x4Shuffle({{12, 13, 30, 31, 8, 9, 26, 27}}, shuffle16x4));
+  EXPECT_EQ(6, shuffle16x4[0]);
+  EXPECT_EQ(15, shuffle16x4[1]);
+  EXPECT_EQ(4, shuffle16x4[2]);
+  EXPECT_EQ(13, shuffle16x4[3]);
+
+  EXPECT_TRUE(TryMatch16x4Shuffle({{4, 5, 22, 23, 16, 17, 2, 3}}, shuffle16x4));
+  EXPECT_EQ(2, shuffle16x4[0]);
+  EXPECT_EQ(11, shuffle16x4[1]);
+  EXPECT_EQ(8, shuffle16x4[2]);
+  EXPECT_EQ(1, shuffle16x4[3]);
+
+  // Bytes must be in order in the 16 bit lane.
+  EXPECT_FALSE(
+      TryMatch16x4Shuffle({{12, 13, 30, 30, 8, 9, 26, 27}}, shuffle16x4));
+  // Each group must start with the first byte in the 16 bit lane.
+  EXPECT_FALSE(
+      TryMatch16x4Shuffle({{12, 13, 31, 30, 8, 9, 26, 27}}, shuffle16x4));
 }
 
 TEST_F(SimdShuffleTest, TryMatch16x8Shuffle) {
