@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "a178f068_9a31c654",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-13T13:46:44Z",
+      "side": 1,
+      "message": "We should add that there\u0027s no other explict mechanism available here to communicate this boost. (E.g., no lock, sempaphore, message loop.)",
+      "range": {
+        "startLine": 11,
+        "startChar": 69,
+        "endLine": 11,
+        "endChar": 70
+      },
+      "revId": "293af07f3143999e5ad40ccec02e978a45739c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "13f4f6e0_b963d698",
@@ -31,6 +54,23 @@
       "writtenOn": "2025-01-13T13:08:19Z",
       "side": 1,
       "message": "PTAL",
+      "revId": "293af07f3143999e5ad40ccec02e978a45739c38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a51da00e_e61509e5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-13T13:46:44Z",
+      "side": 1,
+      "message": "lgtm\n\nEtienne, fyi",
       "revId": "293af07f3143999e5ad40ccec02e978a45739c38",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
