@@ -1,6 +1,29 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f1110a4_0398d110",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-13T09:13:28Z",
+      "side": 1,
+      "message": "I don\u0027t think we want to necessarily replace the old API",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "2f7dbd9df2883eb21c9f041ab235096f32d04fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "b4d20f9f_9514cc36",
@@ -85,6 +108,24 @@
       "side": 1,
       "message": "I re-evaluated the performance of the new API from scratch using a more precise approach. The results show that it is 11.13% faster than the current implementation. Based on this, I believe the new API can replace the current one.\n\nHere is the raw data: https://docs.google.com/spreadsheets/d/1bjs9azTCjlIhEkRKH1gTDRXX66jATVQbS3jmmW649QI/edit?usp\u003dsharing",
       "parentUuid": "420b1c11_cb3cf5df",
+      "revId": "2f7dbd9df2883eb21c9f041ab235096f32d04fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a882cb2c_faa9f152",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-13T09:13:28Z",
+      "side": 1,
+      "message": "Could you please expand on that? I don\u0027t know how to read your raw data, and I\u0027m not sure whether it includes the comparison I asked for (that is, comparing this new API vs. using the existing API in a different way to the current implementation).",
+      "parentUuid": "0d3fa28a_815563d7",
       "revId": "2f7dbd9df2883eb21c9f041ab235096f32d04fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
