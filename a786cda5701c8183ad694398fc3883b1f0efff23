@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "779d1345_bb2dfb03",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-14T15:27:49Z",
+      "side": 1,
+      "message": "Actually don\u0027t, forgot to cc igor and reviewed anyway.",
+      "parentUuid": "2f1d5d50_702fc578",
+      "revId": "a786cda5701c8183ad694398fc3883b1f0efff23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "476290e1_d62f3d59",
@@ -166,6 +184,30 @@
       "side": 1,
       "message": "I\u0027m not convinced. What we want here is to collapes entries if both (`value` and `previous_value` are \"the same\"). Imagine that `previous_value` is `hole` and `value` is a quiet `NaN` (neither hole nor undefined), then we would consider them the same because `IsUndefinedNan(previous_value)` and `IsUndefinedNan(value)` are equal (both false). I\u0027m thinking about this as `previous_value` and `value` are identical iff for all predicates `p`, `p(previous_value) \u003d\u003d p(value)`.\n\nAm I missing something?",
       "parentUuid": "4f59c519_e29a839c",
+      "range": {
+        "startLine": 528,
+        "startChar": 64,
+        "endLine": 528,
+        "endChar": 66
+      },
+      "revId": "a786cda5701c8183ad694398fc3883b1f0efff23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e64c0c55_fd3d306e",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-14T15:27:49Z",
+      "side": 1,
+      "message": "you\u0027re right, I was misreading this as comparing values rather than comparing predicate results.\n\nThat said, if we instead read out `FixedDoubleArray::get_representation`, we could instead compare values bitwise and drop everything here except `previous_value \u003d\u003d value`",
+      "parentUuid": "348f6ebc_051dd6af",
       "range": {
         "startLine": 528,
         "startChar": 64,
