@@ -16,6 +16,46 @@
       "message": "PTAL; this is the short-term fix.",
       "revId": "29a72dac81c0d49e334f76b3f22866f85925f103",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23987494_230bfb64",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-14T15:57:59Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "29a72dac81c0d49e334f76b3f22866f85925f103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f33b05db_4b7254cf",
+        "filename": "test/mjsunit/regress/wasm/regress-387055479.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-14T15:57:59Z",
+      "side": 1,
+      "message": "nit: 2025 😊",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "29a72dac81c0d49e334f76b3f22866f85925f103",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
