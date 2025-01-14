@@ -13,6 +13,7 @@ type FastPackedSmiElements extends ElementsKind;
 type FastPackedObjectElements extends ElementsKind;
 type FastPackedDoubleElements extends ElementsKind;
 type FastSmiOrObjectElements extends ElementsKind;
+type FastInt32Elements extends ElementsKind;
 type FastDoubleElements extends ElementsKind;
 type DictionaryElements extends ElementsKind;
 

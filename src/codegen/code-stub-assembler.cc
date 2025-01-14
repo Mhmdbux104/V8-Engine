@@ -10,9 +10,11 @@
 #include <optional>
 
 #include "include/v8-internal.h"
+#include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/builtins/builtins-inl.h"
 #include "src/codegen/code-stub-assembler-inl.h"
+#include "src/codegen/machine-type.h"
 #include "src/codegen/tnode.h"
 #include "src/common/globals.h"
 #include "src/execution/frame-constants.h"
@@ -26,6 +28,7 @@
 #include "src/objects/api-callbacks.h"
 #include "src/objects/cell.h"
 #include "src/objects/descriptor-array.h"
+#include "src/objects/elements-kind.h"
 #include "src/objects/function-kind.h"
 #include "src/objects/heap-number.h"
 #include "src/objects/instance-type-checker.h"
@@ -1336,6 +1339,21 @@ TNode<BoolT> CodeStubAssembler::TaggedIsSmi(TNode<MaybeObject> a) {
       Word32And(TruncateIntPtrToInt32(BitcastTaggedToWordForTagAndSmiBits(a)),
                 Int32Constant(kSmiTagMask)),
       Int32Constant(0));
+}
+
+TNode<BoolT> CodeStubAssembler::Int32FitsSmi(TNode<Int32T> value) {
+#if defined(V8_HOST_ARCH_32_BIT) || defined(V8_31BIT_SMIS_ON_64BIT_ARCH)
+  Label done(this);
+  TVARIABLE(BoolT, result, Int32FalseConstant());
+  GotoIfNot(Int32LessThanOrEqual(value, Int32Constant(kSmiMaxValue)), &done);
+  GotoIfNot(Int32GreaterThanOrEqual(value, Int32Constant(kSmiMinValue)), &done);
+  result = Int32TrueConstant();
+  Goto(&done);
+  BIND(&done);
+  return result.value();
+#else
+  return Int32TrueConstant();
+#endif
 }
 
 TNode<BoolT> CodeStubAssembler::TaggedIsNotSmi(TNode<MaybeObject> a) {
@@ -3263,6 +3281,27 @@ TNode<MaybeObject> CodeStubAssembler::LoadWeakFixedArrayElement(
                           additional_offset);
 }
 
+TNode<Int32T> CodeStubAssembler::LoadFixedDoubleArrayElementAsInt32WithOffset(
+    TNode<FixedDoubleArray> array, TNode<IntPtrT> offset, Label* if_hole) {
+  if (if_hole != nullptr) {
+    GotoIf(IsDoubleHole(array, offset), if_hole);
+  }
+  return Load<Int32T>(
+      array, IntPtrAdd(offset, IntPtrConstant(kIeeeDoubleMantissaWordOffset)));
+}
+
+TNode<Int32T> CodeStubAssembler::LoadFixedDoubleArrayElementAsInt32(
+    TNode<FixedDoubleArray> array, TNode<IntPtrT> index, Label* if_hole) {
+  int32_t header_size = OFFSET_OF_DATA_START(FixedDoubleArray) - kHeapObjectTag;
+  TNode<IntPtrT> offset =
+      ElementOffsetFromIndex(index, HOLEY_INT32_ELEMENTS, header_size);
+  if (if_hole != nullptr) {
+    GotoIf(IsDoubleHole(array, offset), if_hole);
+  }
+  return Load<Int32T>(
+      array, IntPtrAdd(offset, IntPtrConstant(kIeeeDoubleMantissaWordOffset)));
+}
+
 TNode<Float64T> CodeStubAssembler::LoadFixedDoubleArrayElement(
     TNode<FixedDoubleArray> object, TNode<IntPtrT> index, Label* if_hole,
     MachineType machine_type) {
@@ -3280,8 +3319,9 @@ TNode<Object> CodeStubAssembler::LoadFixedArrayBaseElementAsTagged(
     TNode<FixedArrayBase> elements, TNode<IntPtrT> index,
     TNode<Int32T> elements_kind, Label* if_accessor, Label* if_hole) {
   TVARIABLE(Object, var_result);
-  Label done(this), if_packed(this), if_holey(this), if_packed_double(this),
-      if_holey_double(this), if_dictionary(this, Label::kDeferred);
+  Label done(this), if_packed(this), if_holey(this), if_int32(this),
+      if_packed_double(this), if_holey_double(this),
+      if_dictionary(this, Label::kDeferred);
 
   int32_t kinds[] = {
       // Handled by if_packed.
@@ -3290,6 +3330,8 @@ TNode<Object> CodeStubAssembler::LoadFixedArrayBaseElementAsTagged(
       // Handled by if_holey.
       HOLEY_SMI_ELEMENTS, HOLEY_ELEMENTS, HOLEY_NONEXTENSIBLE_ELEMENTS,
       HOLEY_SEALED_ELEMENTS, HOLEY_FROZEN_ELEMENTS,
+      // Handled by if packed_int32 or holey_int32.
+      PACKED_INT32_ELEMENTS, HOLEY_INT32_ELEMENTS,
       // Handled by if_packed_double.
       PACKED_DOUBLE_ELEMENTS,
       // Handled by if_holey_double.
@@ -3298,6 +3340,8 @@ TNode<Object> CodeStubAssembler::LoadFixedArrayBaseElementAsTagged(
                      &if_packed, &if_packed, &if_packed, &if_packed, &if_packed,
                      // HOLEY_{SMI,}_ELEMENTS
                      &if_holey, &if_holey, &if_holey, &if_holey, &if_holey,
+                     // PACKED_INT32_ELEMENTS, HOLEY_INT32_ELEMENTS,
+                     &if_int32, &if_int32,
                      // PACKED_DOUBLE_ELEMENTS
                      &if_packed_double,
                      // HOLEY_DOUBLE_ELEMENTS
@@ -3314,6 +3358,12 @@ TNode<Object> CodeStubAssembler::LoadFixedArrayBaseElementAsTagged(
   {
     var_result = LoadFixedArrayElement(CAST(elements), index);
     Branch(TaggedEqual(var_result.value(), TheHoleConstant()), if_hole, &done);
+  }
+
+  BIND(&if_int32);
+  {
+    var_result = LoadInt32Element(CAST(elements), index);
+    Goto(&done);
   }
 
   BIND(&if_packed_double);
@@ -4065,6 +4115,8 @@ void CodeStubAssembler::TryStoreArrayElement(ElementsKind kind, Label* bailout,
                                              TNode<Object> value) {
   if (IsSmiElementsKind(kind)) {
     GotoIf(TaggedIsNotSmi(value), bailout);
+  } else if (IsInt32ElementsKind(kind)) {
+    GotoIf(Int32TrueConstant(), bailout);
   } else if (IsDoubleElementsKind(kind)) {
     GotoIfNotNumber(value, bailout);
   }
@@ -4958,7 +5010,7 @@ CodeStubAssembler::AllocateUninitializedJSArrayWithElements(
     // needed because the upcoming JSArray allocation could trigger GC.
     elements = AllocateFixedArray(kind, capacity, allocation_flags);
 
-    if (IsDoubleElementsKind(kind)) {
+    if (IsInt32OrDoubleElementsKind(kind)) {
       FillEntireFixedDoubleArrayWithZero(CAST(elements.value()), capacity);
     } else {
       FillEntireFixedArrayWithSmiZero(kind, CAST(elements.value()), capacity);
@@ -4984,7 +5036,7 @@ CodeStubAssembler::AllocateUninitializedJSArrayWithElements(
 
     // Setup elements object.
     static_assert(FixedArrayBase::kHeaderSize == 2 * kTaggedSize);
-    RootIndex elements_map_index = IsDoubleElementsKind(kind)
+    RootIndex elements_map_index = IsInt32OrDoubleElementsKind(kind)
                                        ? RootIndex::kFixedDoubleArrayMap
                                        : RootIndex::kFixedArrayMap;
     DCHECK(RootsTable::IsImmortalImmovable(elements_map_index));
@@ -5157,6 +5209,72 @@ TNode<JSArray> CodeStubAssembler::CloneFastJSArray(
   return result;
 }
 
+TNode<Object> CodeStubAssembler::LoadInt32Element(TNode<FixedDoubleArray> array,
+                                                  TNode<Smi> index) {
+  int32_t header_size = OFFSET_OF_DATA_START(FixedDoubleArray) - kHeapObjectTag;
+  TNode<IntPtrT> offset =
+      ElementOffsetFromIndex(index, HOLEY_INT32_ELEMENTS, header_size);
+  return Select<Object>(
+      IsDoubleHole(array, offset),
+      [=, this] { return LoadRoot(RootIndex::kTheHoleValue); },
+      [=, this] {
+        TNode<Int32T> value = Load<Int32T>(
+            array,
+            IntPtrAdd(offset, IntPtrConstant(kIeeeDoubleMantissaWordOffset)));
+        return Select<Object>(
+            Int32FitsSmi(value),
+            [=, this] { return SmiTag(ChangeInt32ToIntPtr(value)); },
+            [=, this] {
+              return AllocateHeapNumberWithValue(ChangeInt32ToFloat64(value));
+            }, );
+      });
+}
+
+TNode<Object> CodeStubAssembler::LoadInt32Element(TNode<FixedDoubleArray> array,
+                                                  TNode<IntPtrT> index) {
+  int32_t header_size = OFFSET_OF_DATA_START(FixedDoubleArray) - kHeapObjectTag;
+  TNode<IntPtrT> offset =
+      ElementOffsetFromIndex(index, HOLEY_INT32_ELEMENTS, header_size);
+  return Select<Object>(
+      IsDoubleHole(array, offset),
+      [=, this] { return LoadRoot(RootIndex::kTheHoleValue); },
+      [=, this] {
+        TNode<Int32T> value = Load<Int32T>(
+            array,
+            IntPtrAdd(offset, IntPtrConstant(kIeeeDoubleMantissaWordOffset)));
+        return Select<Object>(
+            Int32FitsSmi(value),
+            [=, this] { return SmiTag(ChangeInt32ToIntPtr(value)); },
+            [=, this] {
+              return AllocateHeapNumberWithValue(ChangeInt32ToFloat64(value));
+            }, );
+      });
+}
+
+void CodeStubAssembler::StoreInt32Element(TNode<FixedDoubleArray> array,
+                                          TNode<Smi> index,
+                                          TNode<Object> value) {
+  Label unreachable(this), done(this);
+  int32_t header_size = OFFSET_OF_DATA_START(FixedDoubleArray) - kHeapObjectTag;
+  TNode<IntPtrT> offset =
+      ElementOffsetFromIndex(index, HOLEY_INT32_ELEMENTS, header_size);
+  TNode<IntPtrT> value_as_int32 = TryTaggedToInt32AsIntPtr(value, &unreachable);
+  StoreNoWriteBarrier(
+      MachineRepresentation::kWord32, array,
+      IntPtrAdd(offset, IntPtrConstant(kIeeeDoubleExponentWordOffset)),
+      IntPtrConstant(0));
+  StoreNoWriteBarrier(
+      MachineRepresentation::kWord32, array,
+      IntPtrAdd(offset, IntPtrConstant(kIeeeDoubleMantissaWordOffset)),
+      value_as_int32);
+  Goto(&done);
+
+  BIND(&unreachable);
+  Unreachable();
+
+  BIND(&done);
+}
+
 template <typename TIndex>
 TNode<FixedArrayBase> CodeStubAssembler::AllocateFixedArray(
     ElementsKind kind, TNode<TIndex> capacity, AllocationFlags flags,
@@ -5167,7 +5285,7 @@ TNode<FixedArrayBase> CodeStubAssembler::AllocateFixedArray(
   CSA_DCHECK(this,
              IntPtrOrSmiGreaterThan(capacity, IntPtrOrSmiConstant<TIndex>(0)));
 
-  const intptr_t kMaxLength = IsDoubleElementsKind(kind)
+  const intptr_t kMaxLength = IsInt32OrDoubleElementsKind(kind)
                                   ? FixedDoubleArray::kMaxLength
                                   : FixedArray::kMaxLength;
   intptr_t capacity_constant;
@@ -5189,7 +5307,8 @@ TNode<FixedArrayBase> CodeStubAssembler::AllocateFixedArray(
 
   TNode<IntPtrT> total_size = GetFixedArrayAllocationSize(capacity, kind);
 
-  if (IsDoubleElementsKind(kind)) flags |= AllocationFlag::kDoubleAlignment;
+  if (IsInt32OrDoubleElementsKind(kind))
+    flags |= AllocationFlag::kDoubleAlignment;
   TNode<HeapObject> array = Allocate(total_size, flags);
   if (fixed_array_map) {
     // Conservatively only skip the write barrier if there are no allocation
@@ -5204,7 +5323,7 @@ TNode<FixedArrayBase> CodeStubAssembler::AllocateFixedArray(
       StoreMap(array, *fixed_array_map);
     }
   } else {
-    RootIndex map_index = IsDoubleElementsKind(kind)
+    RootIndex map_index = IsInt32OrDoubleElementsKind(kind)
                               ? RootIndex::kFixedDoubleArrayMap
                               : RootIndex::kFixedArrayMap;
     DCHECK(RootsTable::IsImmortalImmovable(map_index));
@@ -5246,7 +5365,7 @@ TNode<FixedArray> CodeStubAssembler::ExtractToFixedArray(
   // If source_map is either FixedDoubleArrayMap, or FixedCOWArrayMap but
   // we can't just use COW, use FixedArrayMap as the target map. Otherwise, use
   // source_map as the target map.
-  if (IsDoubleElementsKind(from_kind)) {
+  if (IsInt32OrDoubleElementsKind(from_kind)) {
     CSA_DCHECK(this, IsFixedDoubleArrayMap(source_map));
     var_target_map = FixedArrayMapConstant();
     Goto(&new_space_handler);
@@ -5300,7 +5419,7 @@ TNode<FixedArray> CodeStubAssembler::ExtractToFixedArray(
 #endif
 
     if (convert_holes == HoleConversionMode::kDontConvert &&
-        !IsDoubleElementsKind(from_kind)) {
+        !IsInt32OrDoubleElementsKind(from_kind)) {
       // We can use CopyElements (memcpy) because we don't need to replace or
       // convert any values. Since {to_elements} is in new-space, CopyElements
       // will efficiently use memcpy.
@@ -5571,7 +5690,8 @@ void CodeStubAssembler::FillFixedArrayWithValue(ElementsKind kind,
   // on the {value_root_index} and the elements {kind}.
   TNode<Object> value = LoadRoot(value_root_index);
   TNode<Float64T> float_value;
-  if (IsDoubleElementsKind(kind)) {
+  if (IsInt32OrDoubleElementsKind(kind)) {
+    CHECK(value_root_index == RootIndex::kTheHoleValue);
     float_value = LoadHeapNumberValue(CAST(value));
   }
 
@@ -5579,7 +5699,7 @@ void CodeStubAssembler::FillFixedArrayWithValue(ElementsKind kind,
       array, kind, from_index, to_index,
       [this, value, float_value, kind](TNode<HeapObject> array,
                                        TNode<IntPtrT> offset) {
-        if (IsDoubleElementsKind(kind)) {
+        if (IsInt32OrDoubleElementsKind(kind)) {
           StoreNoWriteBarrier(MachineRepresentation::kFloat64, array, offset,
                               float_value);
         } else {
@@ -5712,7 +5832,7 @@ void CodeStubAssembler::MoveElements(ElementsKind kind,
 #ifdef V8_DISABLE_WRITE_BARRIERS
   const bool needs_barrier_check = false;
 #else
-  const bool needs_barrier_check = !IsDoubleElementsKind(kind);
+  const bool needs_barrier_check = !IsInt32OrDoubleElementsKind(kind);
 #endif  // V8_DISABLE_WRITE_BARRIERS
 
   DCHECK(IsFastElementsKind(kind));
@@ -5803,7 +5923,7 @@ void CodeStubAssembler::CopyElements(ElementsKind kind,
 #ifdef V8_DISABLE_WRITE_BARRIERS
   const bool needs_barrier_check = false;
 #else
-  const bool needs_barrier_check = !IsDoubleElementsKind(kind);
+  const bool needs_barrier_check = !IsInt32OrDoubleElementsKind(kind);
 #endif  // V8_DISABLE_WRITE_BARRIERS
 
   DCHECK(IsFastElementsKind(kind));
@@ -5922,12 +6042,16 @@ void CodeStubAssembler::CopyFixedArrayElements(
   DCHECK(!IsTypedArrayElementsKind(to_kind));
 
   Label done(this);
+  bool from_int32_elements = IsInt32ElementsKind(from_kind);
+  bool to_int32_elements = IsInt32ElementsKind(to_kind);
   bool from_double_elements = IsDoubleElementsKind(from_kind);
   bool to_double_elements = IsDoubleElementsKind(to_kind);
+  bool int32_to_objects_conversion =
+      IsInt32ElementsKind(from_kind) && IsObjectElementsKind(to_kind);
   bool doubles_to_objects_conversion =
       IsDoubleElementsKind(from_kind) && IsObjectElementsKind(to_kind);
   bool needs_write_barrier =
-      doubles_to_objects_conversion ||
+      int32_to_objects_conversion || doubles_to_objects_conversion ||
       (barrier_mode == UPDATE_WRITE_BARRIER && IsObjectElementsKind(to_kind));
   bool element_offset_matches =
       !needs_write_barrier &&
@@ -5948,7 +6072,7 @@ void CodeStubAssembler::CopyFixedArrayElements(
                             element_count, RootIndex::kUndefinedValue);
     FillFixedArrayWithValue(to_kind, to_array, element_count, capacity,
                             RootIndex::kTheHoleValue);
-  } else if (doubles_to_objects_conversion) {
+  } else if (int32_to_objects_conversion || doubles_to_objects_conversion) {
     // Pre-initialized the target with holes so later if we run into a hole in
     // the source we can just skip the writing to the target.
     FillFixedArrayWithValue(to_kind, to_array, IntPtrOrSmiConstant<TIndex>(0),
@@ -5988,18 +6112,22 @@ void CodeStubAssembler::CopyFixedArrayElements(
 
   BIND(&decrement);
   {
-    TNode<IntPtrT> from_offset = Signed(IntPtrSub(
-        var_from_offset.value(),
-        IntPtrConstant(from_double_elements ? kDoubleSize : kTaggedSize)));
+    TNode<IntPtrT> from_offset = Signed(
+        IntPtrSub(var_from_offset.value(),
+                  IntPtrConstant(from_int32_elements || from_double_elements
+                                     ? kDoubleSize
+                                     : kTaggedSize)));
     var_from_offset = from_offset;
 
     TNode<IntPtrT> to_offset;
     if (element_offset_matches) {
       to_offset = from_offset;
     } else {
-      to_offset = IntPtrSub(
-          var_to_offset.value(),
-          IntPtrConstant(to_double_elements ? kDoubleSize : kTaggedSize));
+      to_offset =
+          IntPtrSub(var_to_offset.value(),
+                    IntPtrConstant(to_int32_elements || to_double_elements
+                                       ? kDoubleSize
+                                       : kTaggedSize));
       var_to_offset = to_offset;
     }
 
@@ -6009,18 +6137,30 @@ void CodeStubAssembler::CopyFixedArrayElements(
       // The target elements array is already preinitialized with undefined
       // so we only need to signal that a hole was found and continue the loop.
       if_hole = &signal_hole;
-    } else if (doubles_to_objects_conversion) {
+    } else if (int32_to_objects_conversion || doubles_to_objects_conversion) {
       // The target elements array is already preinitialized with holes, so we
       // can just proceed with the next iteration.
       if_hole = &next_iter;
-    } else if (IsDoubleElementsKind(to_kind)) {
+    } else if (IsInt32OrDoubleElementsKind(to_kind)) {
       if_hole = &store_double_hole;
     } else {
       // In all the other cases don't check for holes and copy the data as is.
       if_hole = nullptr;
     }
 
-    if (to_double_elements) {
+    if (to_int32_elements) {
+      DCHECK(!needs_write_barrier);
+      TNode<Int32T> value = LoadElementAndPrepareForStore<Int32T>(
+          from_array, var_from_offset.value(), from_kind, to_kind, if_hole);
+      StoreNoWriteBarrier(
+          MachineRepresentation::kWord32, to_array_adjusted,
+          IntPtrAdd(to_offset, IntPtrConstant(kIeeeDoubleExponentWordOffset)),
+          IntPtrConstant(0));
+      StoreNoWriteBarrier(
+          MachineRepresentation::kWord32, to_array_adjusted,
+          IntPtrAdd(to_offset, IntPtrConstant(kIeeeDoubleMantissaWordOffset)),
+          value);
+    } else if (to_double_elements) {
       DCHECK(!needs_write_barrier);
       TNode<Float64T> value = LoadElementAndPrepareForStore<Float64T>(
           from_array, var_from_offset.value(), from_kind, to_kind, if_hole);
@@ -6155,8 +6295,12 @@ TNode<Object> CodeStubAssembler::LoadElementAndPrepareForStore(
     TNode<FixedArrayBase> array, TNode<IntPtrT> offset, ElementsKind from_kind,
     ElementsKind to_kind, Label* if_hole) {
   CSA_DCHECK(this, IsFixedArrayWithKind(array, from_kind));
-  DCHECK(!IsDoubleElementsKind(to_kind));
-  if (IsDoubleElementsKind(from_kind)) {
+  DCHECK(!IsInt32ElementsKind(to_kind));
+  if (IsInt32ElementsKind(from_kind)) {
+    TNode<Int32T> value = LoadFixedDoubleArrayElementAsInt32WithOffset(
+        CAST(array), offset, if_hole);
+    return AllocateHeapNumberWithValue(ChangeInt32ToFloat64(value));
+  } else if (IsDoubleElementsKind(from_kind)) {
     TNode<Float64T> value =
         LoadDoubleWithHoleCheck(array, offset, if_hole, MachineType::Float64());
     return AllocateHeapNumberWithValue(value);
@@ -6175,7 +6319,11 @@ TNode<Float64T> CodeStubAssembler::LoadElementAndPrepareForStore(
     ElementsKind to_kind, Label* if_hole) {
   CSA_DCHECK(this, IsFixedArrayWithKind(array, from_kind));
   DCHECK(IsDoubleElementsKind(to_kind));
-  if (IsDoubleElementsKind(from_kind)) {
+  if (IsInt32ElementsKind(from_kind)) {
+    TNode<Int32T> value = LoadFixedDoubleArrayElementAsInt32WithOffset(
+        CAST(array), offset, if_hole);
+    return ChangeInt32ToFloat64(value);
+  } else if (IsDoubleElementsKind(from_kind)) {
     return LoadDoubleWithHoleCheck(array, offset, if_hole,
                                    MachineType::Float64());
   } else {
@@ -6187,6 +6335,30 @@ TNode<Float64T> CodeStubAssembler::LoadElementAndPrepareForStore(
       return SmiToFloat64(CAST(value));
     }
     return LoadHeapNumberValue(CAST(value));
+  }
+}
+
+template <>
+TNode<Int32T> CodeStubAssembler::LoadElementAndPrepareForStore(
+    TNode<FixedArrayBase> array, TNode<IntPtrT> offset, ElementsKind from_kind,
+    ElementsKind to_kind, Label* if_hole) {
+  CSA_DCHECK(this, IsFixedArrayWithKind(array, from_kind));
+  DCHECK(IsInt32ElementsKind(to_kind));
+  if (IsInt32ElementsKind(from_kind)) {
+    return LoadFixedDoubleArrayElementAsInt32WithOffset(CAST(array), offset,
+                                                        if_hole);
+  } else if (IsDoubleElementsKind(from_kind)) {
+    return Signed(TruncateFloat64ToWord32(LoadDoubleWithHoleCheck(
+        array, offset, if_hole, MachineType::Float64())));
+  } else {
+    TNode<Object> value = Load<Object>(array, offset);
+    if (if_hole) {
+      GotoIf(TaggedEqual(value, TheHoleConstant()), if_hole);
+    }
+    if (IsSmiElementsKind(from_kind)) {
+      return SmiToInt32(CAST(value));
+    }
+    return TruncateHeapNumberValueToWord32(CAST(value));
   }
 }
 
@@ -8000,7 +8172,7 @@ TNode<BoolT> CodeStubAssembler::IsFixedArrayWithKindOrEmpty(
 
 TNode<BoolT> CodeStubAssembler::IsFixedArrayWithKind(TNode<HeapObject> object,
                                                      ElementsKind kind) {
-  if (IsDoubleElementsKind(kind)) {
+  if (IsInt32OrDoubleElementsKind(kind)) {
     return IsFixedDoubleArray(object);
   } else {
     DCHECK(IsSmiOrObjectElementsKind(kind) || IsSealedElementsKind(kind) ||
@@ -13423,8 +13595,11 @@ void CodeStubAssembler::EmitElementStore(
   // a smi before manipulating the backing store. Otherwise the backing store
   // may be left in an invalid state.
   std::optional<TNode<Float64T>> float_value;
+  std::optional<TNode<IntPtrT>> int32_value;
   if (IsSmiElementsKind(elements_kind)) {
     GotoIfNot(TaggedIsSmi(value), bailout);
+  } else if (IsInt32ElementsKind(elements_kind)) {
+    int32_value = TryTaggedToInt32AsIntPtr(value, bailout);
   } else if (IsDoubleElementsKind(elements_kind)) {
     float_value = TryTaggedToFloat64(value, bailout);
   }
@@ -13467,7 +13642,20 @@ void CodeStubAssembler::EmitElementStore(
   }
 
   CSA_DCHECK(this, Word32BinaryNot(IsFixedCOWArrayMap(LoadMap(elements))));
-  if (float_value) {
+  if (int32_value) {
+    int32_t header_size =
+        OFFSET_OF_DATA_START(FixedDoubleArray) - kHeapObjectTag;
+    TNode<IntPtrT> offset =
+        ElementOffsetFromIndex(intptr_key, HOLEY_INT32_ELEMENTS, header_size);
+    StoreNoWriteBarrier(
+        MachineRepresentation::kWord32, elements,
+        IntPtrAdd(offset, IntPtrConstant(kIeeeDoubleExponentWordOffset)),
+        IntPtrConstant(0));
+    StoreNoWriteBarrier(
+        MachineRepresentation::kWord32, elements,
+        IntPtrAdd(offset, IntPtrConstant(kIeeeDoubleMantissaWordOffset)),
+        int32_value.value());
+  } else if (float_value) {
     StoreElement(elements, elements_kind, intptr_key, float_value.value());
   } else {
     if (elements_kind == SHARED_ARRAY_ELEMENTS) {
@@ -14006,7 +14194,7 @@ void CodeStubAssembler::BuildFastArrayForEach(
                              OFFSET_OF_DATA_START(FixedArray) - kHeapObjectTag);
   if (direction == ForEachDirection::kReverse) std::swap(start, limit);
 
-  int increment = IsDoubleElementsKind(kind) ? kDoubleSize : kTaggedSize;
+  int increment = IsInt32OrDoubleElementsKind(kind) ? kDoubleSize : kTaggedSize;
   BuildFastLoop<IntPtrT>(
       start, limit, [&](TNode<IntPtrT> offset) { body(array, offset); },
       direction == ForEachDirection::kReverse ? -increment : increment,
@@ -17017,6 +17205,15 @@ TNode<BoolT> CodeStubAssembler::IsFastOrNonExtensibleOrSealedElementsKind(
                                Int32Constant(HOLEY_SEALED_ELEMENTS));
 }
 
+TNode<BoolT> CodeStubAssembler::IsInt32ElementsKind(
+    TNode<Int32T> elements_kind) {
+  static_assert(FIRST_ELEMENTS_KIND == FIRST_FAST_ELEMENTS_KIND);
+  static_assert((PACKED_INT32_ELEMENTS & 1) == 0);
+  static_assert(PACKED_INT32_ELEMENTS + 1 == HOLEY_INT32_ELEMENTS);
+  return Word32Equal(Word32Shr(elements_kind, Int32Constant(1)),
+                     Int32Constant(PACKED_INT32_ELEMENTS / 2));
+}
+
 TNode<BoolT> CodeStubAssembler::IsDoubleElementsKind(
     TNode<Int32T> elements_kind) {
   static_assert(FIRST_ELEMENTS_KIND == FIRST_FAST_ELEMENTS_KIND);
@@ -17024,6 +17221,16 @@ TNode<BoolT> CodeStubAssembler::IsDoubleElementsKind(
   static_assert(PACKED_DOUBLE_ELEMENTS + 1 == HOLEY_DOUBLE_ELEMENTS);
   return Word32Equal(Word32Shr(elements_kind, Int32Constant(1)),
                      Int32Constant(PACKED_DOUBLE_ELEMENTS / 2));
+}
+
+TNode<BoolT> CodeStubAssembler::IsInt32OrDoubleElementsKind(
+    TNode<Int32T> elements_kind) {
+  static_assert((PACKED_INT32_ELEMENTS & 0xFFFFFFFC) == 4);
+  static_assert((HOLEY_INT32_ELEMENTS & 0xFFFFFFFC) == 4);
+  static_assert((PACKED_DOUBLE_ELEMENTS & 0xFFFFFFFC) == 4);
+  static_assert((HOLEY_DOUBLE_ELEMENTS & 0xFFFFFFFC) == 4);
+  return Word32Equal(Word32And(elements_kind, Int32Constant(0xFFFFFFFC)),
+                     Int32Constant(4));
 }
 
 TNode<BoolT> CodeStubAssembler::IsFastSmiOrTaggedElementsKind(

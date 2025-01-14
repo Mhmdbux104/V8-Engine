@@ -9,6 +9,7 @@
 
 #include "src/api/api-arguments-inl.h"
 #include "src/api/api-natives.h"
+#include "src/base/logging.h"
 #include "src/common/assert-scope.h"
 #include "src/common/globals.h"
 #include "src/date/date.h"
@@ -30,6 +31,7 @@
 #include "src/objects/api-callbacks.h"
 #include "src/objects/arguments-inl.h"
 #include "src/objects/dictionary.h"
+#include "src/objects/elements-kind.h"
 #include "src/objects/elements.h"
 #include "src/objects/field-type.h"
 #include "src/objects/fixed-array.h"
@@ -4649,6 +4651,7 @@ bool JSObject::HasEnumerableElements() {
     case PACKED_FROZEN_ELEMENTS:
     case PACKED_SEALED_ELEMENTS:
     case PACKED_NONEXTENSIBLE_ELEMENTS:
+    case PACKED_INT32_ELEMENTS:
     case PACKED_DOUBLE_ELEMENTS:
     case SHARED_ARRAY_ELEMENTS: {
       int length = IsJSArray(object)
@@ -4671,6 +4674,7 @@ bool JSObject::HasEnumerableElements() {
       }
       return false;
     }
+    case HOLEY_INT32_ELEMENTS:
     case HOLEY_DOUBLE_ELEMENTS: {
       int length = IsJSArray(object)
                        ? Smi::ToInt(Cast<JSArray>(object)->length())
@@ -5512,7 +5516,12 @@ void JSObject::TransitionElementsKind(DirectHandle<JSObject> object,
   UpdateAllocationSite(object, to_kind);
   Isolate* isolate = object->GetIsolate();
   if (object->elements() == ReadOnlyRoots(isolate).empty_fixed_array() ||
-      IsDoubleElementsKind(from_kind) == IsDoubleElementsKind(to_kind)) {
+      IsInt32OrDoubleElementsKind(from_kind) ==
+          IsInt32OrDoubleElementsKind(to_kind)) {
+    if (IsInt32ElementsKind(from_kind) && IsDoubleElementsKind(to_kind)) {
+      // TODO: adapt the values?
+      UNREACHABLE();
+    }
     // No change is needed to the elements() buffer, the transition
     // only requires a map change.
     DirectHandle<Map> new_map = GetElementsTransitionMap(object, to_kind);
@@ -5522,8 +5531,10 @@ void JSObject::TransitionElementsKind(DirectHandle<JSObject> object,
       PrintElementsTransition(stdout, object, from_kind, elms, to_kind, elms);
     }
   } else {
-    DCHECK((IsSmiElementsKind(from_kind) && IsDoubleElementsKind(to_kind)) ||
-           (IsDoubleElementsKind(from_kind) && IsObjectElementsKind(to_kind)));
+    DCHECK((IsSmiElementsKind(from_kind) &&
+            IsInt32OrDoubleElementsKind(to_kind)) ||
+           (IsInt32OrDoubleElementsKind(from_kind) &&
+            IsObjectElementsKind(to_kind)));
     uint32_t c = static_cast<uint32_t>(object->elements()->length());
     if (ElementsAccessor::ForKind(to_kind)
             ->GrowCapacityAndConvert(object, c)
@@ -5556,6 +5567,7 @@ int JSObject::GetFastElementsUsage() {
   Tagged<FixedArrayBase> store = elements();
   switch (GetElementsKind()) {
     case PACKED_SMI_ELEMENTS:
+    case PACKED_INT32_ELEMENTS:
     case PACKED_DOUBLE_ELEMENTS:
     case PACKED_ELEMENTS:
     case PACKED_FROZEN_ELEMENTS:
@@ -5574,6 +5586,7 @@ int JSObject::GetFastElementsUsage() {
     case HOLEY_NONEXTENSIBLE_ELEMENTS:
     case FAST_STRING_WRAPPER_ELEMENTS:
       return HoleyElementsUsage(*this, Cast<FixedArray>(store));
+    case HOLEY_INT32_ELEMENTS:
     case HOLEY_DOUBLE_ELEMENTS:
       if (elements()->length() == 0) return 0;
       return HoleyElementsUsage(*this, Cast<FixedDoubleArray>(store));

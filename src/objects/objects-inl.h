@@ -735,11 +735,30 @@ Representation Object::OptimalRepresentation(Tagged<Object> obj,
   return Representation::HeapObject();
 }
 
+namespace {
+inline std::optional<int32_t> DoubleFitsInInt32(double value) {
+  constexpr double int32_min = std::numeric_limits<int32_t>::min();
+  constexpr double int32_max = std::numeric_limits<int32_t>::max();
+  // Check -0.0 first.
+  if (value == 0.0 && std::signbit(value)) return {};
+  double trunc_value = std::trunc(value);
+  if (int32_min <= value && value <= int32_max && value == trunc_value) {
+    return static_cast<int32_t>(trunc_value);
+  }
+  return {};
+}
+}  // namespace
+
 // static
 ElementsKind Object::OptimalElementsKind(Tagged<Object> obj,
                                          PtrComprCageBase cage_base) {
   if (IsSmi(obj)) return PACKED_SMI_ELEMENTS;
-  if (IsNumber(obj, cage_base)) return PACKED_DOUBLE_ELEMENTS;
+  if (IsNumber(obj, cage_base)) {
+    if (DoubleFitsInInt32(Cast<HeapNumber>(obj)->value())) {
+      return PACKED_INT32_ELEMENTS;
+    }
+    return PACKED_DOUBLE_ELEMENTS;
+  }
   return PACKED_ELEMENTS;
 }
 

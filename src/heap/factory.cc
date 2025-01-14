@@ -2517,7 +2517,7 @@ Handle<JSObject> Factory::CopyJSObjectWithAllocationSite(
     Tagged<FixedArrayBase> elem;
     if (elements->map() == *fixed_cow_array_map()) {
       elem = elements;
-    } else if (source->HasDoubleElements()) {
+    } else if (source->HasInt32Elements() || source->HasDoubleElements()) {
       elem = *CopyFixedDoubleArray(
           handle(Cast<FixedDoubleArray>(elements), isolate()));
     } else {
@@ -3277,7 +3277,7 @@ Handle<FixedArrayBase> Factory::NewJSArrayStorage(
     ElementsKind elements_kind, int capacity, ArrayStorageAllocationMode mode) {
   DCHECK_GT(capacity, 0);
   Handle<FixedArrayBase> elms;
-  if (IsDoubleElementsKind(elements_kind)) {
+  if (IsInt32OrDoubleElementsKind(elements_kind)) {
     if (mode == ArrayStorageAllocationMode::DONT_INITIALIZE_ARRAY_ELEMENTS) {
       elms = NewFixedDoubleArray(capacity);
     } else {

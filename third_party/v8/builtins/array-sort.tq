@@ -165,7 +165,12 @@ transitioning macro NewSortState(
     }
 
     const elementsKind: ElementsKind = map.elements_kind;
-    if (IsDoubleElementsKind(elementsKind)) {
+    if (IsInt32ElementsKind(elementsKind)) {
+      loadFn = Load<FastInt32Elements>;
+      storeFn = Store<FastInt32Elements>;
+      deleteFn = Delete<FastInt32Elements>;
+      canUseSameAccessorFn = CanUseSameAccessor<FastInt32Elements>;
+    } else if (IsDoubleElementsKind(elementsKind)) {
       loadFn = Load<FastDoubleElements>;
       storeFn = Store<FastDoubleElements>;
       deleteFn = Delete<FastDoubleElements>;
@@ -273,6 +278,13 @@ Load<FastObjectElements>(context: Context, sortState: SortState, index: Smi):
   return UnsafeCast<(JSAny | TheHole)>(elements.objects[index]);
 }
 
+Load<FastInt32Elements>(context: Context, sortState: SortState, index: Smi):
+    JSAny|TheHole {
+  const object = UnsafeCast<JSObject>(sortState.receiver);
+  const elements = UnsafeCast<FixedDoubleArray>(object.elements);
+  return LoadInt32Element(elements,index);
+}
+
 Load<FastDoubleElements>(context: Context, sortState: SortState, index: Smi):
     JSAny|TheHole {
   try {
@@ -305,6 +317,14 @@ Store<FastObjectElements>(
   const object = UnsafeCast<JSObject>(sortState.receiver);
   const elements = UnsafeCast<FixedArray>(object.elements);
   elements.objects[index] = value;
+  return kSuccess;
+}
+
+Store<FastInt32Elements>(
+    context: Context, sortState: SortState, index: Smi, value: JSAny): Smi {
+  const object = UnsafeCast<JSObject>(sortState.receiver);
+  const elements = UnsafeCast<FixedDoubleArray>(object.elements);
+  StoreInt32Element(elements, index, value);
   return kSuccess;
 }
 
@@ -343,6 +363,18 @@ Delete<FastObjectElements>(context: Context, sortState: SortState, index: Smi):
   const elements = UnsafeCast<FixedArray>(object.elements);
   elements.objects[index] = TheHole;
   return kSuccess;
+}
+
+Delete<FastInt32Elements>(_context: Context, _sortState: SortState, _index: Smi):
+    Smi {
+  // TODO:
+  unreachable;
+  // dcheck(IsHoleyFastElementsKind(sortState.receiver.map.elements_kind));
+
+  // const object = UnsafeCast<JSObject>(sortState.receiver);
+  // const elements = UnsafeCast<FixedDoubleArray>(object.elements);
+  // elements.values[index] = kDoubleHole;
+  // return kSuccess;
 }
 
 Delete<FastDoubleElements>(context: Context, sortState: SortState, index: Smi):

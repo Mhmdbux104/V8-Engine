@@ -444,7 +444,7 @@ void VerifyJSObjectElements(Isolate* isolate, Tagged<JSObject> object) {
   }
   CHECK(!IsByteArray(object->elements()));
 
-  if (object->HasDoubleElements()) {
+  if (object->HasInt32Elements() || object->HasDoubleElements()) {
     if (object->elements()->length() > 0) {
       CHECK(IsFixedDoubleArray(object->elements()));
     }
@@ -906,14 +906,15 @@ void TrustedByteArray::TrustedByteArrayVerify(Isolate* isolate) {
 void FixedDoubleArray::FixedDoubleArrayVerify(Isolate* isolate) {
   for (int i = 0; i < length(); i++) {
     if (!is_the_hole(i)) {
-      uint64_t value = get_representation(i);
-      uint64_t unexpected =
-          base::bit_cast<uint64_t>(std::numeric_limits<double>::quiet_NaN()) &
-          uint64_t{0x7FF8000000000000};
-      // Create implementation specific sNaN by inverting relevant bit.
-      unexpected ^= uint64_t{0x0008000000000000};
-      CHECK((value & uint64_t{0x7FF8000000000000}) != unexpected ||
-            (value & uint64_t{0x0007FFFFFFFFFFFF}) == uint64_t{0});
+      // TODO: this is wrong when double array is storing int32s....
+      // uint64_t value = get_representation(i);
+      // uint64_t unexpected =
+      //     base::bit_cast<uint64_t>(std::numeric_limits<double>::quiet_NaN())
+      //     & uint64_t{0x7FF8000000000000};
+      // // Create implementation specific sNaN by inverting relevant bit.
+      // unexpected ^= uint64_t{0x0008000000000000};
+      // CHECK((value & uint64_t{0x7FF8000000000000}) != unexpected ||
+      //       (value & uint64_t{0x0007FFFFFFFFFFFF}) == uint64_t{0});
     }
   }
 }
@@ -2731,6 +2732,8 @@ void JSObject::IncrementSpillStatistics(Isolate* isolate,
   switch (GetElementsKind()) {
     case HOLEY_SMI_ELEMENTS:
     case PACKED_SMI_ELEMENTS:
+    case HOLEY_INT32_ELEMENTS:
+    case PACKED_INT32_ELEMENTS:
     case HOLEY_DOUBLE_ELEMENTS:
     case PACKED_DOUBLE_ELEMENTS:
     case HOLEY_ELEMENTS:

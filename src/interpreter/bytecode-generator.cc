@@ -3871,6 +3871,7 @@ void BytecodeGenerator::VisitLiteral(Literal* expr) {
     case Literal::kSmi:
       builder()->LoadLiteral(expr->AsSmiLiteral());
       break;
+    case Literal::kInt32:
     case Literal::kHeapNumber:
       builder()->LoadLiteral(expr->AsNumber());
       break;

@@ -545,6 +545,11 @@ uint64_t FixedDoubleArray::get_representation(int index) {
   return values()[index].value_as_bits();
 }
 
+void FixedDoubleArray::set_representation(int index, uint64_t value) {
+  DCHECK(IsInBounds(index));
+  values()[index].set_value_as_bits(value);
+}
+
 Handle<Object> FixedDoubleArray::get(Tagged<FixedDoubleArray> array, int index,
                                      Isolate* isolate) {
   if (array->is_the_hole(index)) {
