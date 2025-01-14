@@ -34,6 +34,24 @@
       "parentUuid": "ecad3047_5558b99e",
       "revId": "612c3a9f6cab0b102ee9d7c15cac7ff8301e4039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e32617d8_f288f898",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-14T13:01:24Z",
+      "side": 1,
+      "message": "It would be great if we could remove these classes and replace it with a lambda instead - we are anyways using a single method only here.",
+      "parentUuid": "1a0ab90c_e9857a43",
+      "revId": "612c3a9f6cab0b102ee9d7c15cac7ff8301e4039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
