@@ -280,7 +280,9 @@ class MutablePageMetadata : public MemoryChunkMetadata {
     // the constructor where this field is set.
     return active_system_pages_.get() == nullptr;
   }
-
+  static constexpr intptr_t MarkingBitmapOffset() {
+    return offsetof(MutablePageMetadata, marking_bitmap_);
+  }
  protected:
   // Release all memory allocated by the chunk. Should be called when memory
   // chunk is about to be freed.
@@ -360,11 +362,8 @@ class MutablePageMetadata : public MemoryChunkMetadata {
   base::SpinningMutex mutex_;
   base::SharedMutex shared_mutex_;
 
- private:
-  static constexpr intptr_t MarkingBitmapOffset() {
-    return offsetof(MutablePageMetadata, marking_bitmap_);
-  }
 
+ private:
   static constexpr intptr_t SlotSetOffset(
       RememberedSetType remembered_set_type) {
     return offsetof(MutablePageMetadata, slot_set_) +

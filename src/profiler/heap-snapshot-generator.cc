@@ -17,6 +17,7 @@
 #include "src/heap/combined-heap.h"
 #include "src/heap/heap-layout-inl.h"
 #include "src/heap/heap.h"
+#include "src/heap/low-level-heap-snapshot.h"
 #include "src/heap/safepoint.h"
 #include "src/heap/visit-object.h"
 #include "src/numbers/conversions.h"
@@ -3164,7 +3165,7 @@ bool HeapSnapshotGenerator::GenerateSnapshot() {
   v8::base::ElapsedTimer timer;
   timer.Start();
 
-  IsolateSafepointScope scope(heap_);
+  SafepointScope scope(heap_->isolate(), SafepointKind::kIsolate);
 
   Isolate* isolate = heap_->isolate();
   auto temporary_global_object_tags =
