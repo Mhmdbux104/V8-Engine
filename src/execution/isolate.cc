@@ -8,6 +8,7 @@
 
 #include <atomic>
 #include <cstdint>
+#include <cstdio>
 #include <fstream>
 #include <memory>
 #include <optional>
@@ -5240,6 +5241,46 @@ void Isolate::AddCrashKeysForIsolateAndHeapPointers() {
                           ToHexString(v8_snapshot_checksum_expected));
 }
 
+void Isolate::AddCrashKeysForOutOfMemory(const HeapStats& heap_stats) {
+  if (!add_crash_key_value_callback_) {
+    return;
+  }
+
+  constexpr size_t kBufferSize = 32;
+  static char buffer[kBufferSize] = {};
+
+#define ADD_CRASH_KEY(key)                                     \
+  do {                                                         \
+    std::snprintf(buffer, kBufferSize, "%zu", heap_stats.key); \
+    add_crash_key_value_callback_("v8." #key, buffer);         \
+  } while (false);
+
+  ADD_CRASH_KEY(ro_space_size);
+  ADD_CRASH_KEY(ro_space_capacity);
+  ADD_CRASH_KEY(new_space_size);
+  ADD_CRASH_KEY(new_space_capacity);
+  ADD_CRASH_KEY(old_space_size);
+  ADD_CRASH_KEY(old_space_capacity);
+  ADD_CRASH_KEY(code_space_size);
+  ADD_CRASH_KEY(code_space_capacity);
+  // There is no map space at the moment.
+  // ADD_CRASH_KEY(map_space_size);
+  // ADD_CRASH_KEY(map_space_capacity);
+  ADD_CRASH_KEY(lo_space_size);
+  ADD_CRASH_KEY(code_lo_space_size);
+  ADD_CRASH_KEY(global_handle_count);
+  ADD_CRASH_KEY(weak_global_handle_count);
+  ADD_CRASH_KEY(pending_global_handle_count);
+  ADD_CRASH_KEY(near_death_global_handle_count);
+  ADD_CRASH_KEY(free_global_handle_count);
+  ADD_CRASH_KEY(memory_allocator_size);
+  ADD_CRASH_KEY(memory_allocator_capacity);
+  ADD_CRASH_KEY(malloced_memory);
+  ADD_CRASH_KEY(malloced_peak_memory);
+
+#undef ADD_CRASH_KEY
+}
+
 void Isolate::InitializeCodeRanges() {
   DCHECK_NULL(GetCodePages());
   MemoryRange embedded_range{
@@ -6775,6 +6816,13 @@ FilterETWSessionByURLResult Isolate::RunFilterETWSessionByURLCallback(
 
 void Isolate::SetAddCrashKeyCallback(AddCrashKeyCallback callback) {
   add_crash_key_callback_ = callback;
+
+  // Log the initial set of data.
+  AddCrashKeysForIsolateAndHeapPointers();
+}
+
+void Isolate::SetAddCrashKeyCallback(AddCrashKeyValueCallback callback) {
+  add_crash_key_value_callback_ = callback;
 
   // Log the initial set of data.
   AddCrashKeysForIsolateAndHeapPointers();
