@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc1e000f_9a3e9a64",
+        "filename": "test/fuzzer/wasm/deopt.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-14T14:05:22Z",
+      "side": 1,
+      "message": "Fine for me.",
+      "parentUuid": "c75a9203_2d6d6679",
+      "revId": "5df50b9e605e209b57b781fb1403779b19b4c3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c2bb6ec_0dc14dea",
