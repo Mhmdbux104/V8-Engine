@@ -53,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff49df25_074e5fc0",
+        "filename": "BUILD.gn",
+        "patchSetId": 39
+      },
+      "lineNbr": 4380,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "Removed.",
+      "parentUuid": "6d7c8c03_12c2bd17",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb07e597_9c9efb33",
@@ -70,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b19b7098_8adbd4af",
+        "filename": "DEPS",
+        "patchSetId": 39
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb07e597_9c9efb33",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cdbf7274_e64945fe",
@@ -83,6 +119,24 @@
       "writtenOn": "2025-01-10T00:26:01Z",
       "side": 1,
       "message": "There\u0027s a section for TypedArray already further down the file (search for `TypedArrayBaseConstructor`), so please put this in that section.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "819b1436_29c6b84e",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 39
+      },
+      "lineNbr": 685,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cdbf7274_e64945fe",
       "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -121,6 +175,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e88b924_468c9a65",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2257587e_deac9978",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fad807b6_3ade166c",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 328,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d7c477f0_dd915081",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "89ec9da9_43c374cb",
@@ -134,6 +224,24 @@
       "writtenOn": "2025-01-10T00:26:01Z",
       "side": 1,
       "message": "You can\u0027t assume that the input string is always one-byte. You need to check if `alphabet_content.IsOneByte()`, and otherwise use `ToUC16Vector()`. That is:\n\n```\nif (alphabet_content.IsOneByte()) {\n  if (CompareCharsEqual(alphabet_content.ToOneByteVector().begin(), ...)) {\n  } else if (...) {\n  }\n} else {\n  if (CompareCharsEqual(alphabet_content.ToUC16Vector().begin(), ...)) {\n  } else if (...) {\n  }\n}\n```",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4b465a5_fc464346",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 336,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "89ec9da9_43c374cb",
       "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -155,6 +263,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "780a203b_9963a693",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "That\u0027s a good point. Done.",
+      "parentUuid": "53984d84_50906aac",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f1115529_03dd917b",
@@ -172,6 +298,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a199b80_04906d6a",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f1115529_03dd917b",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c1df117d_cac418b8",
@@ -185,6 +329,24 @@
       "writtenOn": "2025-01-10T00:26:01Z",
       "side": 1,
       "message": "Same comments for `MapOptAlphabetToSimdAlphabet` applies here.\n\nProbably worth writing a utility function that takes a vector of `const char*, opt_value` pairs that does the manual string handling.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "409d6fd0_c0026e4a",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "The utility function is unclear to me. We discussed something in person but I bleive that was not the same as what is mentioned here. Can you clarify this? Thanks!",
+      "parentUuid": "c1df117d_cac418b8",
       "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -214,6 +376,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "84d2de59_ca171cc9",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "I did not fully understand your comment. Let me know if the changes are not what you expected to be.",
+      "parentUuid": "be1f9404_bd48f765",
+      "range": {
+        "startLine": 381,
+        "startChar": 16,
+        "endLine": 381,
+        "endChar": 40
+      },
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "19858eb0_5a1338d6",
         "filename": "src/builtins/builtins-typed-array.cc",
         "patchSetId": 39
@@ -225,6 +411,24 @@
       "writtenOn": "2025-01-10T00:26:01Z",
       "side": 1,
       "message": "Prefer `const char method_name[]` instead of `const char*`.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fc0b018_2839ee7f",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 399,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "19858eb0_5a1338d6",
       "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -246,6 +450,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbff8d0c_e9424b68",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 401,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e8387b69_07e48ada",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "54f0a502_1edf502d",
@@ -263,6 +485,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "668c59f1_3f1714d3",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 411,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "54f0a502_1edf502d",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9c375434_72ab2ca7",
@@ -276,6 +516,24 @@
       "writtenOn": "2025-01-10T00:26:01Z",
       "side": 1,
       "message": "Worth adding a well-known string for this.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a26e434_a3c489bd",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 422,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c375434_72ab2ca7",
       "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -299,6 +557,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9c29f38c_518da78b",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "To prevent converting objects to string, in case something other than string is passed as an option.",
+      "parentUuid": "1f198511_5ce0f196",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2ff8b762_04cc934c",
         "filename": "src/builtins/builtins-typed-array.cc",
         "patchSetId": 39
@@ -310,6 +586,24 @@
       "writtenOn": "2025-01-10T00:26:01Z",
       "side": 1,
       "message": "That spec saying isn\u0027t doing any `toString` conversion, but directly checking for the string values `\"base64\"` or `\"base64url\"`. In other words, you should throw if `!IsString(opt_alphabet)`. `Object::ToString` will try to convert objects to string, causing user code to run in e.g. `valueOf` hooks.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8062c1f1_f034f8ee",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "The reason I had `IsJSObject` check above is exactly this. I think `!IsString` check is more clear so I changed that.",
+      "parentUuid": "2ff8b762_04cc934c",
       "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -331,6 +625,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7e16334_78089fe7",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 449,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa16f9b4_bf7a88bb",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6915b016_d62810ba",
@@ -344,6 +656,24 @@
       "writtenOn": "2025-01-10T00:26:01Z",
       "side": 1,
       "message": "Ditto on what is this check for?",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95a98863_6f9003a7",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 455,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "Same as above.",
+      "parentUuid": "6915b016_d62810ba",
       "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -365,6 +695,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2890a561_7b4d3f19",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 484,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "Thanks for the explanation. Since the tests were passing I assumed casting all to char* would work. In the updated version of the code, we have two paths now.",
+      "parentUuid": "f5c6a41f_2f8454d7",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0720e4a5_777bc6bd",
@@ -378,6 +726,24 @@
       "writtenOn": "2025-01-10T00:26:01Z",
       "side": 1,
       "message": "`NewJSArrayBufferAndBackingStore` might fail with out-of-memory. You should propagate them instead of `ToHandleChecked()`.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b184f76b_8b1750a6",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 497,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0720e4a5_777bc6bd",
       "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -399,6 +765,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e190de5c_73766fd5",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fc2c06e8_3d7f3a72",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "962ead0a_9d9cb441",
@@ -416,6 +800,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "faf45661_cfb42bee",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 500,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "That\u0027s a good point. Removed it.",
+      "parentUuid": "962ead0a_9d9cb441",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "015af1ee_9a9e0401",
@@ -429,6 +831,24 @@
       "writtenOn": "2025-01-10T00:26:01Z",
       "side": 1,
       "message": "You can do a `std::bit_cast\u003cchar*\u003e` here instead of the two casts.",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "caaa2499_c6344a10",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 503,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:13:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "015af1ee_9a9e0401",
       "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
