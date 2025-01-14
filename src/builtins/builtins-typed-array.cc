@@ -2,13 +2,17 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/base/strings.h"
 #include "src/builtins/builtins-utils-inl.h"
 #include "src/builtins/builtins.h"
+#include "src/common/message-template.h"
 #include "src/logging/counters.h"
 #include "src/objects/elements.h"
 #include "src/objects/heap-number-inl.h"
 #include "src/objects/js-array-buffer-inl.h"
+#include "src/objects/js-array-buffer.h"
 #include "src/objects/objects-inl.h"
+#include "third_party/simdutf/simdutf.h"
 
 namespace v8 {
 namespace internal {
@@ -320,6 +324,304 @@ BUILTIN(TypedArrayPrototypeReverse) {
   ElementsAccessor* elements = array->GetElementsAccessor();
   elements->Reverse(*array);
   return *array;
+}
+
+namespace {
+
+Maybe<simdutf::base64_options> MapOptionAlphabetToSimdutfAlphabet(
+    Isolate* isolate, Handle<String> alphabet_string) {
+  size_t alphabet_length = alphabet_string->length();
+  if (alphabet_length != 6 && alphabet_length != 9) {
+    isolate->Throw(
+        *isolate->factory()->NewTypeError(MessageTemplate::kInvalidAlphabet));
+    return Nothing<simdutf::base64_options>();
+  }
+  alphabet_string = String::Flatten(isolate, alphabet_string);
+
+  {
+    DisallowGarbageCollection no_gc;
+    String::FlatContent alphabet_content =
+        alphabet_string->GetFlatContent(no_gc);
+
+    if (alphabet_content.IsOneByte()) {
+      const unsigned char* alphabet_string_to_compare =
+          alphabet_content.ToOneByteVector().data();
+
+      if (CompareCharsEqual(alphabet_string_to_compare, "base64",
+                            alphabet_length)) {
+        return Just<simdutf::base64_options>(simdutf::base64_default);
+      } else if (CompareCharsEqual(alphabet_string_to_compare, "base64url",
+                                   alphabet_length)) {
+        return Just<simdutf::base64_options>(simdutf::base64_url);
+      }
+    } else {
+      const base::uc16* alphabet_string_to_compare =
+          alphabet_content.ToUC16Vector().data();
+
+      if (CompareCharsEqual(alphabet_string_to_compare, "base64",
+                            alphabet_length)) {
+        return Just<simdutf::base64_options>(simdutf::base64_default);
+      } else if (CompareCharsEqual(alphabet_string_to_compare, "base64url",
+                                   alphabet_length)) {
+        return Just<simdutf::base64_options>(simdutf::base64_url);
+      }
+    }
+  }
+  isolate->Throw(
+      *isolate->factory()->NewTypeError(MessageTemplate::kInvalidAlphabet));
+  return Nothing<simdutf::base64_options>();
+}
+
+Maybe<simdutf::last_chunk_handling_options>
+MapOptionLastChunkHandlingToSimdutfLastChunkHandling(
+    Isolate* isolate, Handle<String> last_chunk_handling_string) {
+  size_t last_chunk_handling_length = last_chunk_handling_string->length();
+  if (last_chunk_handling_length != 5 && last_chunk_handling_length != 6 &&
+      last_chunk_handling_length != 19) {
+    isolate->Throw(*isolate->factory()->NewTypeError(
+        MessageTemplate::kInvalidLastChunkHandling));
+    return Nothing<simdutf::last_chunk_handling_options>();
+  }
+  last_chunk_handling_string =
+      String::Flatten(isolate, last_chunk_handling_string);
+  {
+    DisallowGarbageCollection no_gc;
+    String::FlatContent last_chunk_handling_content =
+        last_chunk_handling_string->GetFlatContent(no_gc);
+
+    if (last_chunk_handling_content.IsOneByte()) {
+      const unsigned char* last_chunk_handling_string_to_compare =
+          last_chunk_handling_content.ToOneByteVector().data();
+
+      if (CompareCharsEqual(last_chunk_handling_string_to_compare, "loose",
+                            last_chunk_handling_length)) {
+        return Just<simdutf::last_chunk_handling_options>(
+            simdutf::last_chunk_handling_options::loose);
+      } else if (CompareCharsEqual(last_chunk_handling_string_to_compare,
+                                   "strict", last_chunk_handling_length)) {
+        return Just<simdutf::last_chunk_handling_options>(
+            simdutf::last_chunk_handling_options::strict);
+      } else if (CompareCharsEqual(last_chunk_handling_string_to_compare,
+                                   "stop-before-partial",
+                                   last_chunk_handling_length)) {
+        return Just<simdutf::last_chunk_handling_options>(
+            simdutf::last_chunk_handling_options::stop_before_partial);
+      }
+    } else {
+      const base::uc16* last_chunk_handling_string_to_compare =
+          last_chunk_handling_content.ToUC16Vector().data();
+
+      if (CompareCharsEqual(last_chunk_handling_string_to_compare, "loose",
+                            last_chunk_handling_length)) {
+        return Just<simdutf::last_chunk_handling_options>(
+            simdutf::last_chunk_handling_options::loose);
+      } else if (CompareCharsEqual(last_chunk_handling_string_to_compare,
+                                   "strict", last_chunk_handling_length)) {
+        return Just<simdutf::last_chunk_handling_options>(
+            simdutf::last_chunk_handling_options::strict);
+      } else if (CompareCharsEqual(last_chunk_handling_string_to_compare,
+                                   "stop-before-partial",
+                                   last_chunk_handling_length)) {
+        return Just<simdutf::last_chunk_handling_options>(
+            simdutf::last_chunk_handling_options::stop_before_partial);
+      }
+    }
+  }
+  isolate->Throw(*isolate->factory()->NewTypeError(
+      MessageTemplate::kInvalidLastChunkHandling));
+  return Nothing<simdutf::last_chunk_handling_options>();
+}
+
+MessageTemplate MapSimdutfErrorCodeToMessageTemplate(
+    simdutf::error_code error) {
+  switch (error) {
+    case simdutf::error_code::INVALID_BASE64_CHARACTER:
+      return MessageTemplate::kInvalidBase64Character;
+    case simdutf::error_code::BASE64_INPUT_REMAINDER:
+      return MessageTemplate::kBase64InputRemainder;
+    case simdutf::error_code::BASE64_EXTRA_BITS:
+      return MessageTemplate::kBase64ExtraBits;
+    default:
+      // Unreachable.
+      return MessageTemplate::kUnsuccessfulFromBase64;
+  }
+}
+
+}  // namespace
+
+// https://tc39.es/proposal-arraybuffer-base64/spec/#sec-uint8array.frombase64
+BUILTIN(Uint8ArrayFromBase64) {
+  HandleScope scope(isolate);
+
+  const char method_name[] = "Uint8Array.fromBase64";
+  // 1. If string is not a String, throw a TypeError exception.
+  Handle<Object> input = args.atOrUndefined(isolate, 1);
+  if (!IsString(*input)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kArgumentIsNonString,
+                              isolate->factory()->NewStringFromAsciiChecked(
+                                  method_name)));
+  }
+
+  // Handle<String> input_string;
+  // ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, input_string,
+  //                                    Object::ToString(isolate, input));
+  Handle<String> input_string = String::Flatten(
+      isolate, Object::ToString(isolate, input).ToHandleChecked());
+
+  // 2. Let opts be ? GetOptionsObject(options).
+  Handle<Object> options = args.atOrUndefined(isolate, 2);
+
+  // 3. Let alphabet be ? Get(opts, "alphabet").
+  Handle<Object> opt_alphabet;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, opt_alphabet,
+      JSObject::ReadFromOptionsBag(
+          options, isolate->factory()->alphabet_string(), isolate));
+
+  // 4. If alphabet is undefined, set alphabet to "base64".
+  simdutf::base64_options alphabet;
+  if (IsUndefined(*opt_alphabet)) {
+    alphabet = simdutf::base64_default;
+  } else if (!IsString(*opt_alphabet)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kInvalidAlphabet));
+  } else {
+    // 5. If alphabet is neither "base64" nor "base64url", throw a TypeError
+    // exception.
+    Handle<String> alphabet_string;
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, alphabet_string,
+                                       Object::ToString(isolate, opt_alphabet));
+
+    Maybe<simdutf::base64_options> maybe_alphabet =
+        MapOptionAlphabetToSimdutfAlphabet(isolate, alphabet_string);
+    if (!maybe_alphabet.IsNothing()) {
+      alphabet = maybe_alphabet.FromJust();
+    } else {
+      return ReadOnlyRoots(isolate).exception();
+    }
+  }
+
+  // 6. Let lastChunkHandling be ? Get(opts, "lastChunkHandling").
+  Handle<Object> opt_last_chunk_handling;
+  ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+      isolate, opt_last_chunk_handling,
+      JSObject::ReadFromOptionsBag(
+          options, isolate->factory()->last_chunk_handling_string(), isolate));
+
+  // 7. If lastChunkHandling is undefined, set lastChunkHandling to "loose".
+  simdutf::last_chunk_handling_options last_chunk_handling;
+  if (IsUndefined(*opt_last_chunk_handling)) {
+    last_chunk_handling = simdutf::last_chunk_handling_options::loose;
+  } else if (!IsString(*opt_last_chunk_handling)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kInvalidLastChunkHandling));
+  } else {
+    // 8. If lastChunkHandling is not one of "loose", "strict", or
+    // "stop-before-partial", throw a TypeError exception.
+    Handle<String> last_chunk_handling_string;
+    ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
+        isolate, last_chunk_handling_string,
+        Object::ToString(isolate, opt_last_chunk_handling));
+
+    Maybe<simdutf::last_chunk_handling_options> maybe_last_chunk_handling =
+        MapOptionLastChunkHandlingToSimdutfLastChunkHandling(
+            isolate, last_chunk_handling_string);
+    if (!maybe_last_chunk_handling.IsNothing()) {
+      last_chunk_handling = maybe_last_chunk_handling.FromJust();
+    } else {
+      return ReadOnlyRoots(isolate).exception();
+    }
+  }
+
+  // 9. Let result be ? FromBase64(string, alphabet, lastChunkHandling).
+  size_t input_length;
+  size_t output_length;
+  simdutf::result simd_result;
+  MaybeHandle<JSArrayBuffer> result_buffer;
+  Handle<JSArrayBuffer> buffer;
+  {
+    DisallowGarbageCollection no_gc;
+    String::FlatContent input_content = input_string->GetFlatContent(no_gc);
+    if (input_content.IsOneByte()) {
+      const unsigned char* input_vector =
+          input_content.ToOneByteVector().data();
+      input_length = input_content.ToOneByteVector().size();
+
+      output_length = simdutf::maximal_binary_length_from_base64(
+          reinterpret_cast<const char*>(input_vector), input_length);
+
+      {
+        AllowGarbageCollection gc;
+        char* output = new char[output_length];
+        simd_result = simdutf::base64_to_binary_safe(
+            reinterpret_cast<const char*>(input_vector), input_length, output,
+            output_length, alphabet, last_chunk_handling);
+
+        result_buffer = isolate->factory()->NewJSArrayBufferAndBackingStore(
+            output_length, InitializedFlag::kUninitialized);
+
+        if (!result_buffer.ToHandle(&buffer)) {
+          THROW_NEW_ERROR_RETURN_FAILURE(
+              isolate,
+              NewRangeError(
+                  MessageTemplate::kOutOfMemory,
+                  isolate->factory()->NewStringFromAsciiChecked(method_name)));
+        }
+
+        for (size_t i = 0; i < output_length; i++) {
+          reinterpret_cast<char*>(buffer->backing_store())[i] = output[i];
+        }
+      }
+    } else {
+      const base::uc16* input_vector = input_content.ToUC16Vector().data();
+      input_length = input_content.ToUC16Vector().size();
+      output_length = simdutf::maximal_binary_length_from_base64(
+          reinterpret_cast<const char16_t*>(input_vector), input_length);
+
+      {
+        AllowGarbageCollection gc;
+        char* output = new char[output_length];
+
+        simd_result = simdutf::base64_to_binary_safe(
+            reinterpret_cast<const char16_t*>(input_vector), input_length,
+            output, output_length, alphabet, last_chunk_handling);
+
+        result_buffer = isolate->factory()->NewJSArrayBufferAndBackingStore(
+            output_length, InitializedFlag::kUninitialized);
+        if (!result_buffer.ToHandle(&buffer)) {
+          THROW_NEW_ERROR_RETURN_FAILURE(
+              isolate,
+              NewRangeError(
+                  MessageTemplate::kOutOfMemory,
+                  isolate->factory()->NewStringFromAsciiChecked(method_name)));
+        }
+
+        for (size_t i = 0; i < output_length; i++) {
+          reinterpret_cast<char*>(buffer->backing_store())[i] = output[i];
+        }
+      }
+    }
+  }
+
+  // 10. If result.[[Error]] is not none, then
+  //    a. Throw result.[[Error]].
+  if (simd_result.error != simdutf::error_code::SUCCESS) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewSyntaxError(
+                     MapSimdutfErrorCodeToMessageTemplate(simd_result.error)));
+  }
+
+  // 11. Let resultLength be the length of result.[[Bytes]].
+  // 12. Let ta be ? AllocateTypedArray("Uint8Array", %Uint8Array%,
+  // "%Uint8Array.prototype%", resultLength).
+  // 13. Set the value at each index of
+  // ta.[[ViewedArrayBuffer]].[[ArrayBufferData]] to the value at the
+  // corresponding index of result.[[Bytes]].
+  // 14. Return ta.
+  Handle<JSTypedArray> result_typed_array = isolate->factory()->NewJSTypedArray(
+      kExternalUint8Array, buffer, 0, output_length);
+  return *result_typed_array;
 }
 
 }  // namespace internal
