@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb5a261a_a0232703",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2025-01-14T19:39:26Z",
+      "side": 1,
+      "message": "Could you take a look? This CL is for enabling CET shadow stack build flag without marking executable as CET compatible. So, it\u0027s not going to change behaviors unless we explicitly enable CET in other ways or give a --cet-compatible flag.",
+      "revId": "89cf9577dd9ff351d3501483ef93d2502bd16730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
