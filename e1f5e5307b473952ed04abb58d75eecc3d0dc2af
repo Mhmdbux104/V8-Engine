@@ -16,6 +16,233 @@
       "message": "I forgot to change simdutf dependency and use copybara. I\u0027ll do that in the next patch.",
       "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12892790_7d3aa1cd",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T21:59:42Z",
+      "side": 1,
+      "message": "This is still unsafe in case `alphabet_length` is 9 here. The length check should be in the same `if`, i.e. `if (length \u003d\u003d 6 \u0026\u0026 CompareCharsEqual(...))`",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97a60713_437c08f0",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T21:59:42Z",
+      "side": 1,
+      "message": "Ditto here.",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98e589d3_0e20e26f",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T21:59:42Z",
+      "side": 1,
+      "message": "Ditto here on the cases with `last_chunk_handling_length` is larger than `strlen(\"loose\")`.",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f016bd_862d2340",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T21:59:42Z",
+      "side": 1,
+      "message": "If this is really unreachable it should be `UNREACHABLE()`.",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "475d1810_34d773c1",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T21:59:42Z",
+      "side": 1,
+      "message": "```suggestion\n                                  \"input\")));\n```",
+      "range": {
+        "startLine": 463,
+        "startChar": 34,
+        "endLine": 463,
+        "endChar": 45
+      },
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f26d5a4b_1f7ed5d2",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T21:59:42Z",
+      "side": 1,
+      "message": "Stale commented out code?",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85ea4388_18714f6a",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T21:59:42Z",
+      "side": 1,
+      "message": "```suggestion\n      isolate, Cast\u003cString\u003e(input));\n```\n\nNo reason to go through `Object::ToString` if there\u0027s no conversion.",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3b127bec_05aa36ee",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T21:59:42Z",
+      "side": 1,
+      "message": "You should be able to use the `MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION` macro here.",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e2d72b4_18e525dc",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T21:59:42Z",
+      "side": 1,
+      "message": "`MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION`",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4e9f217b_ff08f70e",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T21:59:42Z",
+      "side": 1,
+      "message": "This `AllowGarbageCollection` should be after the `base64_to_binary_safe` call. The point of the above `DisallowGarbageCollection` is so that the `input_vector` isn\u0027t accessed across GCs, so it would look the safest if `input_vector` isn\u0027t being touched at all in the `AllowGarbageCollection` scope.",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "919f40c6_4b7116b8",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T21:59:42Z",
+      "side": 1,
+      "message": "This buffer is being leaked. Please put it in a `unique_ptr`.",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16283fbd_f2b3af0d",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T21:59:42Z",
+      "side": 1,
+      "message": "This manual loop is inefficient, please use `memcpy`.",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d5156c4_a08b1837",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T21:59:42Z",
+      "side": 1,
+      "message": "`memcpy`.",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

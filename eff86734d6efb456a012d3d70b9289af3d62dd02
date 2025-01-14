@@ -353,6 +353,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f39033fa_d9d12976",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T21:59:42Z",
+      "side": 1,
+      "message": "THe functions that convert an option strong to an enum value have the same structure, and you can write a utility function that\u0027s generic.\n\nTheir current structure is:\n\n```\nMaybe\u003cEnumType\u003e MapOptionFooToSimdutfFoo(\n    Isolate* isolate, Handle\u003cString\u003e foo_string) {\n  foo_string \u003d Flatten(isolate, foo_string);\n  if (foo_string is 1-byte) {\n    if (length is 4 and foo_string\u0027s 1-byte value is \"bar1\") {\n      return Just\u003cEnumType::Bar1\u003e;\n    } else if (length is 4 and foo_string\u0027s 1-byte value is \"bar2\") {\n      return Just\u003cEnumType::Bar2\u003e;\n    }\n  } else {\n    // repeated for 2-byte\n  }\n  return Nothing\u003cEnumType\u003e();\n}\n```\n\nThis can be handled by a generic utility function:\n```\ntemplate\u003ctypename EnumType\u003e\nMaybe\u003cEnumType\u003e MapOptionToEnum(Isolate* isolate,\n    Handle\u003cString\u003e opt_string,\n    array\u003cpair\u003cconst char*, EnumType\u003e allowed_opts) {\n  opt_string \u003d Flatten(isolate, opt_string);\n  if (opt_string is 1-byte) {\n    for (auto\u0026 [str_val, enum_val] : allowed_opts) {\n      if (opt_string\u0027s length is same as str_val and\n          opt_string\u0027s 1-byte value is str_val) {\n        return enum_val;\n      }\n    }\n  } else {\n    // repeated for 2-byte\n  }\n  return Nothing\u003cEnumType\u003e();\n}\n```\n\nAnd then you use that the utility function instead of manually writing it for both kinds of options.",
+      "parentUuid": "409d6fd0_c0026e4a",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "be1f9404_bd48f765",
         "filename": "src/builtins/builtins-typed-array.cc",
         "patchSetId": 39
@@ -388,6 +406,30 @@
       "side": 1,
       "message": "I did not fully understand your comment. Let me know if the changes are not what you expected to be.",
       "parentUuid": "be1f9404_bd48f765",
+      "range": {
+        "startLine": 381,
+        "startChar": 16,
+        "endLine": 381,
+        "endChar": 40
+      },
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa5b75ce_5a7c00a5",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T21:59:42Z",
+      "side": 1,
+      "message": "I meant that functions that convert from `Foo` to `Bar` can usually just be named `ToBar` instead of `FooToBar`, because the type signature is `ToBar(const Foo\u0026 foo)`, the C++ compiler will error out if you try to pass a non-`Foo` value to `ToBar` anyway.\n\nThis is just a naming nit, I also don\u0027t mind if you prefer to leave the functions with their current names.",
+      "parentUuid": "84d2de59_ca171cc9",
       "range": {
         "startLine": 381,
         "startChar": 16,
@@ -604,6 +646,24 @@
       "side": 1,
       "message": "The reason I had `IsJSObject` check above is exactly this. I think `!IsString` check is more clear so I changed that.",
       "parentUuid": "2ff8b762_04cc934c",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9c61f0cf_acecc868",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T21:59:42Z",
+      "side": 1,
+      "message": "The `Object::ToString` itself is confusing because you\u0027re not doing any conversion from objects, please do a `Cast\u003cString\u003e` directly.\n\nAdditionally, `!IsJSObject` is incorrect from the spec\u0027s perspective, since the spec also disallows non-string primitives like numbers and booleans.",
+      "parentUuid": "8062c1f1_f034f8ee",
       "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
