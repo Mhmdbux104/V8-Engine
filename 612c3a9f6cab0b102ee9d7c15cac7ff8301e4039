@@ -16,6 +16,24 @@
       "message": "Since we do this in both cases, why not do this unconditionally in SweepQuarantinedPage directly?",
       "revId": "612c3a9f6cab0b102ee9d7c15cac7ff8301e4039",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a0ab90c_e9857a43",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-14T09:58:36Z",
+      "side": 1,
+      "message": "Zapping was missing before, so I had to add it as well. We could add both the zapping and filler creation directly to `SweepQuarantinedPage`, but I think it would anyway be preferable to split it off to a separate method or lambda (to make sure it\u0027s not missed again if changes are made in the future). Once I moved it to a seperate method, it made sense to me to have in this class. Wdyt?",
+      "parentUuid": "ecad3047_5558b99e",
+      "revId": "612c3a9f6cab0b102ee9d7c15cac7ff8301e4039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
