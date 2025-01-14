@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d23f110a_1e2bca0f",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-14T06:19:13Z",
+      "side": 1,
+      "message": "Nit: Explain fixes.",
+      "revId": "e0b59c7ca6b397fa14049263c1cfbcc489ff184f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "9e8bd827_980e37d1",
