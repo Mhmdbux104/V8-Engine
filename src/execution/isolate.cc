@@ -151,7 +151,6 @@
 #include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-code-pointer-table-inl.h"
 #include "src/wasm/wasm-engine.h"
-#include "src/wasm/wasm-linkage.h"
 #include "src/wasm/wasm-module.h"
 #include "src/wasm/wasm-objects.h"
 
@@ -3874,6 +3873,7 @@ wasm::WasmOrphanedGlobalHandle* Isolate::NewWasmOrphanedGlobalHandle() {
   return wasm::WasmEngine::NewOrphanedGlobalHandle(&wasm_orphaned_handle_);
 }
 
+<<<<<<< HEAD   (7913da Version 13.3.415.10)
 void Isolate::EnsureGenericJSToWasmWrapperParamBufferExists() {
   if (generic_js_to_wasm_wrapper_param_buffer_owner_) return;
 
@@ -3883,6 +3883,8 @@ void Isolate::EnsureGenericJSToWasmWrapperParamBufferExists() {
       generic_js_to_wasm_wrapper_param_buffer_owner_.get();
 }
 
+=======
+>>>>>>> CHANGE (14cbf9 [wasm] Use dynamically-allocated buffer in generic js-to-was)
 #endif  // V8_ENABLE_WEBASSEMBLY
 
 Isolate::PerIsolateThreadData::~PerIsolateThreadData() {
