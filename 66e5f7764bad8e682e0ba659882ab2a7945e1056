@@ -647,6 +647,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "63550c10_cff28c1a",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-14T12:45:12Z",
+      "side": 1,
+      "message": "Humm It seems to happen on  `SpeculativeToNumber` -\u003e  `NumberToFloat16RawBits `.. I will check it why it happens (I suspect maybe the type definition of the node).\n```\n\n#58:SpeculativeToNumber[NumberOrOddball, FeedbackSource(INVALID)](#2:Parameter, #88:AssertType, #50:JSCreateTypedArray)  [Type: Number]\n#59:NumberToFloat16RawBits(#58:SpeculativeToNumber)  [Type: Number]\n\n#\n# Fatal error in ../../src/compiler/representation-change.cc, line 1648\n# RepresentationChangerError: node #58:SpeculativeToNumber of kRepFloat64 (Number) cannot be changed to kRepFloat64\n```",
+      "parentUuid": "93957394_64585d2b",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14520a8b_00a4e9d6",
         "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
         "patchSetId": 25
