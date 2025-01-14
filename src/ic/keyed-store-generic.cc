@@ -470,6 +470,8 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
       MaybeUpdateLengthAndReturn(receiver, index, value, update_length);
 
       BIND(&non_smi_value);
+      // Print("KeyedStoreGenericAssembler::StoreElementWithCapacity
+      // [non_smi_value]");
     }
 
     // Check if we already have object elements; just do the store if so.
@@ -565,8 +567,9 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
         // can skip the hole check (and always assume the hole).
         if (update_length == kDontChangeLength) {
           Label found_hole(this);
-          LoadDoubleWithHoleCheck(elements, offset, &found_hole,
-                                  MachineType::None());
+          LoadDoubleWithUndefinedAndHoleCheck(elements, offset,
+                                              &hole_check_passed, &found_hole,
+                                              MachineType::None());
           Goto(&hole_check_passed);
           BIND(&found_hole);
         }
@@ -580,6 +583,8 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
     {
       Label non_number_value(this);
       Label undefined_value(this);
+      // Print("KeyedStoreGenericAssembler::StoreElementWithCapacity
+      // [hole_check_passed]");
       TNode<Float64T> double_value = TryTaggedToFloat64(value,
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
                                                         &undefined_value,
@@ -601,12 +606,16 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
       BIND(&undefined_value);
       // FIXME(nicohartmann): Unify with above.
+      //      Print("KeyedStoreGenericAssembler::StoreElementWithCapacity
+      //      [undefined_value]");
 
       // If we're about to introduce holes, ensure holey elements.
-      if (update_length == kBumpLengthWithGap) {
-        TryChangeToHoleyMap(receiver, receiver_map, elements_kind, context,
-                            PACKED_DOUBLE_ELEMENTS, slow);
-      }
+      //      if (update_length == kBumpLengthWithGap) {
+      //        Print("KeyedStoreGenericAssembler::StoreElementWithCapacity
+      //        [update_length == kBumpLengthWithGap]");
+      TryChangeToHoleyMap(receiver, receiver_map, elements_kind, context,
+                          PACKED_DOUBLE_ELEMENTS, slow);
+      //      }
       StoreNoWriteBarrier(MachineRepresentation::kWord64, elements, offset,
                           Uint64Constant(kUndefinedNanInt64));
       // double_value);
@@ -1200,6 +1209,8 @@ void KeyedStoreGenericAssembler::KeyedStoreGeneric(
   TVARIABLE(Name, var_unique);
   Label if_index(this, &var_index), if_unique_name(this),
       not_internalized(this), slow(this);
+
+  // Print("KeyedStoreGenericAssembler::KeyedStoreGeneric");
 
   GotoIf(TaggedIsSmi(receiver_maybe_smi), &slow);
   TNode<HeapObject> receiver = CAST(receiver_maybe_smi);
