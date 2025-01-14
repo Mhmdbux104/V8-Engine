@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40c9f1d0_efdb1039",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 413,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-14T16:16:49Z",
+      "side": 1,
+      "message": "Isn\u0027t this missing a mutex (`WasmEngine::mutex_`)?",
+      "revId": "d45eee8a6957b718abab3bd268015dca512c6671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26bfed43_e0f325ea",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 385,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-14T16:16:49Z",
+      "side": 1,
+      "message": "nit (if you need to upload a follow-up anyway): put this condition into the `for` loop above.",
+      "revId": "d45eee8a6957b718abab3bd268015dca512c6671",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
