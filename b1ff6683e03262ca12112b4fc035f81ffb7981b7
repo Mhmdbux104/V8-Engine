@@ -22,6 +22,30 @@
       },
       "revId": "b1ff6683e03262ca12112b4fc035f81ffb7981b7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2e4c5d1_dd641f7e",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2386,
+      "author": {
+        "id": 1218025
+      },
+      "writtenOn": "2025-01-14T21:05:45Z",
+      "side": 1,
+      "message": "I think checking memory_reducer_respects_frozen_state here makes sense yes.\nFWIW, it might be easier to have the feature on chrome side, to guard sending Freeze(); that avoids the extra plumbing, but I don\u0027t have a strong opinion.",
+      "parentUuid": "0c5b66ab_07e32aab",
+      "range": {
+        "startLine": 2381,
+        "startChar": 0,
+        "endLine": 2386,
+        "endChar": 5
+      },
+      "revId": "b1ff6683e03262ca12112b4fc035f81ffb7981b7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
