@@ -3603,7 +3603,9 @@ void WasmJs::Install(Isolate* isolate) {
   }
 
   // Initialize and install JSPI feature.
-  if (enabled_features.has_jspi()) {
+  // TODO(42201233): Remove checking --cet-compatible when stack switching is
+  // compatible with CET.
+  if (enabled_features.has_jspi() && !v8_flags.cet_compatible) {
     CHECK(native_context->is_wasm_jspi_installed() == Smi::zero());
     isolate->WasmInitJSPIFeature();
     InstallJSPromiseIntegration(isolate, native_context, webassembly);

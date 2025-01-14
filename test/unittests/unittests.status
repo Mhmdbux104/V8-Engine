@@ -344,6 +344,13 @@
 }],  # 'device_type == bullhead'
 
 ##############################################################################
+['cet_shadow_stack', {
+  # TODO(42201233): Remove this when stack switching is compatible with CET.
+  'ApiWasmTest.WasmInstallJSPI': [SKIP],
+  'ApiWasmTest.WasmEnableDisableJSPI': [SKIP],
+}],  # cet_shadow_stack
+
+##############################################################################
 
 ['variant == stress_pinning_scavenger', {
   'ExperimentalFlagImplication/ExperimentalFlagImplicationTest.TestExperimentalNotEnabled/*': [SKIP],
