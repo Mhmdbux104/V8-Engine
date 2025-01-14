@@ -147,6 +147,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d2cd834_9ac71881",
+        "filename": "src/builtins/torque-internal.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-01-14T16:42:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1b0ad3e8_4c2eec31",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 44
+      },
+      "revId": "a786cda5701c8183ad694398fc3883b1f0efff23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4f59c519_e29a839c",
@@ -208,6 +232,30 @@
       "side": 1,
       "message": "you\u0027re right, I was misreading this as comparing values rather than comparing predicate results.\n\nThat said, if we instead read out `FixedDoubleArray::get_representation`, we could instead compare values bitwise and drop everything here except `previous_value \u003d\u003d value`",
       "parentUuid": "348f6ebc_051dd6af",
+      "range": {
+        "startLine": 528,
+        "startChar": 64,
+        "endLine": 528,
+        "endChar": 66
+      },
+      "revId": "a786cda5701c8183ad694398fc3883b1f0efff23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "002d498f_c1ed6de1",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-01-14T16:42:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e64c0c55_fd3d306e",
       "range": {
         "startLine": 528,
         "startChar": 64,
