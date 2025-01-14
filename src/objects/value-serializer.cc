@@ -658,6 +658,9 @@ Maybe<bool> ValueSerializer::WriteJSReceiver(Handle<JSReceiver> receiver) {
       return WriteWasmMemory(Cast<WasmMemoryObject>(receiver));
 #endif  // V8_ENABLE_WEBASSEMBLY
     default:
+      if (InstanceTypeChecker::IsJSApiObject(instance_type)) {
+        return WriteHostObject(Cast<JSObject>(receiver));
+      }
       break;
   }
 

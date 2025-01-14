@@ -417,10 +417,9 @@ Type::bitset BitsetType::Lub(MapRefLike map, JSHeapBroker* broker) {
 #endif  // V8_ENABLE_WEBASSEMBLY
       return kOtherInternal;
 
-    // Remaining instance types are unsupported for now. If any of them do
-    // require bit set types, they should get kOtherInternal.
+    // API instance type
     default:
-      UNREACHABLE();
+      return kOtherInternal;
   }
   UNREACHABLE();
 }

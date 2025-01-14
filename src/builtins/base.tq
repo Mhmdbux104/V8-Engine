@@ -657,7 +657,7 @@ extern class JSApiObject extends JSAPIObjectWithEmbedderSlots
 
 // TODO(gsathya): This only exists to make JSApiObject instance type into a
 // range.
-@apiExposedInstanceTypeValue(0x80A)
+@apiExposedInstanceTypeValue(0xFFF)
 @doNotGenerateCast
 @highestInstanceTypeWithinParentClassRange
 extern class JSLastDummyApiObject extends JSApiObject
