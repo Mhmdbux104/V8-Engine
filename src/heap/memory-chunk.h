@@ -354,6 +354,12 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
   static void ClearMetadataPointer(MemoryChunkMetadata* metadata);
 #endif
 
+  V8_INLINE static MemoryChunkMetadata** MetadataTableAddress() {
+    return IsolateGroup::current()->metadata_pointer_table();
+  }
+
+  static uint32_t MetadataTableIndex(Address chunk_address);
+
  private:
   // Keep offsets and masks private to only expose them with matching friend
   // declarations.
@@ -375,11 +381,6 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
   }
 
   V8_INLINE static MemoryChunkMetadata* FromIndex(uint32_t index);
-  static uint32_t MetadataTableIndex(Address chunk_address);
-
-  V8_INLINE static MemoryChunkMetadata** MetadataTableAddress() {
-    return IsolateGroup::current()->metadata_pointer_table();
-  }
 
   // For MetadataIndexOffset().
   friend class debug_helper_internal::ReadStringVisitor;

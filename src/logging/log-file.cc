@@ -62,8 +62,10 @@ LogFile::LogFile(V8FileLogger* logger, std::string file_name)
 }
 
 void LogFile::WriteLogHeader() {
+#if 0
   LogFile::MessageBuilder msg(this);
   LogSeparator kNext = LogSeparator::kSeparator;
+
   msg << "v8-version" << kNext << Version::GetMajor() << kNext
       << Version::GetMinor() << kNext << Version::GetBuild() << kNext
       << Version::GetPatch();
@@ -74,6 +76,7 @@ void LogFile::WriteLogHeader() {
   msg.WriteToLogFile();
   msg << "v8-platform" << kNext << V8_OS_STRING << kNext << V8_TARGET_OS_STRING;
   msg.WriteToLogFile();
+#endif
 }
 
 std::unique_ptr<LogFile::MessageBuilder> LogFile::NewMessageBuilder() {

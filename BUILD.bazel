@@ -1718,6 +1718,8 @@ filegroup(
         "src/heap/local-heap.cc",
         "src/heap/local-heap.h",
         "src/heap/local-heap-inl.h",
+        "src/heap/low-level-heap-snapshot.h",
+        "src/heap/low-level-heap-snapshot.cc",
         "src/heap/main-allocator.cc",
         "src/heap/main-allocator.h",
         "src/heap/main-allocator-inl.h",

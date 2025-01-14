@@ -138,6 +138,8 @@ enum VisitorId {
 #undef VISITOR_ID_ENUM_DECL
 };
 
+const char* ToString(VisitorId visitor_id);
+
 enum class ObjectFields {
   kDataOnly,
   kMaybePointers,
