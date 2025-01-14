@@ -230,6 +230,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b5ba91f8_316c0d79",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T22:07:46Z",
+      "side": 1,
+      "message": "It\u0027s probably cleaner to refactor out the 1-byte and 2-byte paths to its own templatized helper, i.e. `template \u003ctypename CharT\u003e ArrayBufferFromBase64(...)`.",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5d5156c4_a08b1837",
         "filename": "src/builtins/builtins-typed-array.cc",
         "patchSetId": 40

@@ -615,6 +615,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "852f284f_49c68ad2",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 428,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T22:07:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9c29f38c_518da78b",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2ff8b762_04cc934c",
