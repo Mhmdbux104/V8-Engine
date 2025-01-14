@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0e6d5e96_229b2d5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 40
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-14T19:17:20Z",
+      "side": 1,
+      "message": "I forgot to change simdutf dependency and use copybara. I\u0027ll do that in the next patch.",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
