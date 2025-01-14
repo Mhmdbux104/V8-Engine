@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ecad3047_5558b99e",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 579,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-14T09:36:19Z",
+      "side": 1,
+      "message": "Since we do this in both cases, why not do this unconditionally in SweepQuarantinedPage directly?",
+      "revId": "612c3a9f6cab0b102ee9d7c15cac7ff8301e4039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
