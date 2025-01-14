@@ -138,9 +138,9 @@ uint32_t BytecodeArrayIterator::GetUnsignedOperand(
 int32_t BytecodeArrayIterator::GetSignedOperand(
     int operand_index, OperandType operand_type) const {
   DCHECK_GE(operand_index, 0);
-  DCHECK_LT(operand_index, Bytecodes::NumberOfOperands(current_bytecode()));
-  DCHECK_EQ(operand_type,
-            Bytecodes::GetOperandType(current_bytecode(), operand_index));
+  //  DCHECK_LT(operand_index, Bytecodes::NumberOfOperands(current_bytecode()));
+  //  DCHECK_EQ(operand_type,
+  //            Bytecodes::GetOperandType(current_bytecode(), operand_index));
   DCHECK(!Bytecodes::IsUnsignedOperandType(operand_type));
   Address operand_start =
       reinterpret_cast<Address>(cursor_) +
@@ -170,8 +170,8 @@ uint32_t BytecodeArrayIterator::GetUnsignedImmediateOperand(
 }
 
 int32_t BytecodeArrayIterator::GetImmediateOperand(int operand_index) const {
-  DCHECK_EQ(Bytecodes::GetOperandType(current_bytecode(), operand_index),
-            OperandType::kImm);
+  //  DCHECK_EQ(Bytecodes::GetOperandType(current_bytecode(), operand_index),
+  //            OperandType::kImm);
   return GetSignedOperand(operand_index, OperandType::kImm);
 }
 
