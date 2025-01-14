@@ -2010,9 +2010,17 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   bool HasPrepareStackTraceCallback() const;
 
   void SetAddCrashKeyCallback(AddCrashKeyCallback callback);
+  void SetAddCrashKeyCallback(AddCrashKeyValueCallback callback);
+
   void AddCrashKey(CrashKeyId id, const std::string& value) {
     if (add_crash_key_callback_) {
       add_crash_key_callback_(id, value);
+    }
+  }
+
+  void AddCrashKey(std::string_view key, std::string_view value) {
+    if (add_crash_key_value_callback_) {
+      add_crash_key_value_callback_(key, value);
     }
   }
 
@@ -2461,6 +2469,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   }
 
   void AddCrashKeysForIsolateAndHeapPointers();
+  void AddCrashKeysForOutOfMemory(const HeapStats& heap_stats);
 
 #if V8_ENABLE_WEBASSEMBLY
   bool IsOnCentralStack(Address addr);
@@ -2847,6 +2856,8 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // predefined set of data as crash keys to be used in postmortem debugging
   // in case of a crash.
   AddCrashKeyCallback add_crash_key_callback_ = nullptr;
+
+  AddCrashKeyValueCallback add_crash_key_value_callback_ = nullptr;
 
 #ifdef V8_ENABLE_WASM_SIMD256_REVEC
   compiler::turboshaft::WasmRevecVerifier* wasm_revec_verifier_for_test_ =
