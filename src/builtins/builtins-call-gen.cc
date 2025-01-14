@@ -247,8 +247,10 @@ void CallOrConstructBuiltinsAssembler::CallOrConstructWithArrayLike(
     static_assert(HOLEY_SMI_ELEMENTS == 1);
     static_assert(PACKED_ELEMENTS == 2);
     static_assert(HOLEY_ELEMENTS == 3);
-    static_assert(PACKED_DOUBLE_ELEMENTS == 4);
-    static_assert(HOLEY_DOUBLE_ELEMENTS == 5);
+    static_assert(PACKED_INT32_ELEMENTS == 4);
+    static_assert(HOLEY_INT32_ELEMENTS == 5);
+    static_assert(PACKED_DOUBLE_ELEMENTS == 6);
+    static_assert(HOLEY_DOUBLE_ELEMENTS == 7);
     static_assert(LAST_FAST_ELEMENTS_KIND == HOLEY_DOUBLE_ELEMENTS);
 
     Branch(Word32And(kind, Int32Constant(1)), &if_holey_array, &if_done);

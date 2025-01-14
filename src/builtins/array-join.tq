@@ -42,6 +42,17 @@ LoadJoinElement<array::FastSmiOrObjectElements>(
   return element == TheHole ? kEmptyString : UnsafeCast<JSAny>(element);
 }
 
+LoadJoinElement<array::FastInt32Elements>(
+    context: Context, receiver: JSReceiver, _k: uintptr): JSAny {
+  const array: JSArray = UnsafeCast<JSArray>(receiver);
+  const _fixedDoubleArray: FixedDoubleArray =
+      UnsafeCast<FixedDoubleArray>(array.elements);
+  unreachable;
+  // const element: float64 =
+  //     fixedDoubleArray.values[k].Value() otherwise return kEmptyString;
+  // return AllocateHeapNumberWithValue(element);
+}
+
 LoadJoinElement<array::FastDoubleElements>(
     context: Context, receiver: JSReceiver, k: uintptr): JSAny {
   const array: JSArray = UnsafeCast<JSArray>(receiver);
@@ -400,6 +411,9 @@ transitioning ArrayJoin<JSArray>(
 
     if (IsElementsKindLessThanOrEqual(kind, ElementsKind::HOLEY_ELEMENTS)) {
       loadFn = LoadJoinElement<array::FastSmiOrObjectElements>;
+    } else if (IsElementsKindLessThanOrEqual(
+                   kind, ElementsKind::HOLEY_INT32_ELEMENTS)) {
+      loadFn = LoadJoinElement<array::FastInt32Elements>;
     } else if (IsElementsKindLessThanOrEqual(
                    kind, ElementsKind::HOLEY_DOUBLE_ELEMENTS)) {
       loadFn = LoadJoinElement<array::FastDoubleElements>;

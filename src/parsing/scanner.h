@@ -385,8 +385,8 @@ class V8_EXPORT_PRIVATE Scanner {
   }
   MessageTemplate octal_message() const { return octal_message_; }
 
-  // Returns the value of the last smi that was scanned.
-  uint32_t smi_value() const { return current().smi_value; }
+  // Returns the value of the last int32 that was scanned.
+  uint32_t int32_value() const { return current().int32_value; }
 
   // Seek forward to the given position.  This operation does not
   // work in general, for instance when there are pushed back
@@ -466,7 +466,7 @@ class V8_EXPORT_PRIVATE Scanner {
     MessageTemplate invalid_template_escape_message = MessageTemplate::kNone;
     Location invalid_template_escape_location;
     NumberKind number_kind;
-    uint32_t smi_value = 0;
+    uint32_t int32_value = 0;
     bool after_line_terminator = false;
 
 #ifdef DEBUG
@@ -681,9 +681,9 @@ class V8_EXPORT_PRIVATE Scanner {
   bool ScanDigitsWithNumericSeparators(bool (*predicate)(base::uc32 ch),
                                        bool is_check_first_digit);
   bool ScanDecimalDigits(bool allow_numeric_separator);
-  // Optimized function to scan decimal number as Smi.
-  bool ScanDecimalAsSmi(uint64_t* value, bool allow_numeric_separator);
-  bool ScanDecimalAsSmiWithNumericSeparators(uint64_t* value);
+  // Optimized function to scan decimal number as Int32.
+  bool ScanDecimalAsInt32(uint64_t* value, bool allow_numeric_separator);
+  bool ScanDecimalAsInt32WithNumericSeparators(uint64_t* value);
   bool ScanHexDigits();
   bool ScanBinaryDigits();
   bool ScanSignedInteger();

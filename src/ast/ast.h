@@ -233,6 +233,9 @@ class Expression : public AstNode {
   // True iff the expression is a literal represented as a smi.
   bool IsSmiLiteral() const;
 
+  // True iff the expression is a literal represented as an int32.
+  bool IsInt32Literal() const;
+
   // True iff the expression is a literal represented as a number.
   V8_EXPORT_PRIVATE bool IsNumberLiteral() const;
 
@@ -943,6 +946,7 @@ class Literal final : public Expression {
  public:
   enum Type {
     kSmi,
+    kInt32,
     kHeapNumber,
     kBigInt,
     kString,
@@ -973,7 +977,12 @@ class Literal final : public Expression {
 
   Tagged<Smi> AsSmiLiteral() const {
     DCHECK_EQ(kSmi, type());
-    return Smi::FromInt(smi_);
+    return Smi::FromInt(int32_);
+  }
+
+  int32_t AsInt32Literal() const {
+    DCHECK(IsInt32());
+    return int32_;
   }
 
   bool AsBooleanLiteral() const {
@@ -981,13 +990,19 @@ class Literal final : public Expression {
     return boolean_;
   }
 
+  // Returns true if literal represents an int32.
+  bool IsInt32() const { return type() == kInt32 || type() == kSmi; }
+
   // Returns true if literal represents a Number.
-  bool IsNumber() const { return type() == kHeapNumber || type() == kSmi; }
+  bool IsNumber() const {
+    return type() == kHeapNumber || type() == kSmi || type() == kInt32;
+  }
   double AsNumber() const {
     DCHECK(IsNumber());
     switch (type()) {
       case kSmi:
-        return smi_;
+      case kInt32:
+        return int32_;
       case kHeapNumber:
         return number_;
       default:
@@ -1033,8 +1048,10 @@ class Literal final : public Expression {
 
   using TypeField = Expression::NextBitField<Type, 4>;
 
-  Literal(int smi, int position) : Expression(position, kLiteral), smi_(smi) {
-    bit_field_ = TypeField::update(bit_field_, kSmi);
+  Literal(int value, int position)
+      : Expression(position, kLiteral), int32_(value) {
+    bit_field_ =
+        TypeField::update(bit_field_, Smi::IsValid(value) ? kSmi : kInt32);
   }
 
   Literal(double number, int position)
@@ -1070,7 +1087,7 @@ class Literal final : public Expression {
   union {
     const AstRawString* string_;
     AstConsString* cons_string_;
-    int smi_;
+    int32_t int32_;
     double number_;
     AstBigInt bigint_;
     bool boolean_;
@@ -3224,7 +3241,7 @@ class AstNodeFactory final {
 
   Literal* NewNumberLiteral(double number, int pos);
 
-  Literal* NewSmiLiteral(int number, int pos) {
+  Literal* NewIntLiteral(int number, int pos) {
     return zone_->New<Literal>(number, pos);
   }
 

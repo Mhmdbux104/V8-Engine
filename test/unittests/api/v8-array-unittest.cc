@@ -27,6 +27,7 @@ TEST_F(ArrayTest, IterateEmpty) {
 TEST_F(ArrayTest, IterateOneElement) {
   HandleScope scope(isolate());
   Local<Array> smi_array = Array::New(isolate());
+  Local<Array> int32_array = Array::New(isolate());
   Local<Array> double_array = Array::New(isolate());
   Local<Array> object_array = Array::New(isolate());
   Local<Array> dictionary_array = Array::New(isolate());
@@ -55,6 +56,21 @@ TEST_F(ArrayTest, IterateOneElement) {
   };
   CHECK(smi_array->Iterate(context(), smi_callback, &data).IsJust());
   CHECK_EQ(kIndex + 1, data.invocation_count);
+
+  const Local<Value> kInt32 = Number::New(isolate(), 0x7efefefe);
+  CHECK(int32_array->Set(context(), kIndex, kInt32).FromJust());
+  Array::IterationCallback int32_callback =
+      [](uint32_t index, Local<Value> element, void* data) -> CbResult {
+    Data* d = reinterpret_cast<Data*>(data);
+    CHECK_EQ(42, d->sentinel);
+    if (index != kIndex) {
+      CHECK(element->IsUndefined());
+      return CbResult::kContinue;
+    }
+    CHECK_EQ(0x7efefefe, element->NumberValue(d->context).FromJust());
+    return CbResult::kContinue;
+  };
+  CHECK(int32_array->Iterate(context(), int32_callback, &data).IsJust());
 
   const Local<Value> kDouble = Number::New(isolate(), 1.5);
   CHECK(double_array->Set(context(), kIndex, kDouble).FromJust());
