@@ -249,6 +249,8 @@ enum class CrashKeyId {
 };
 
 using AddCrashKeyCallback = void (*)(CrashKeyId id, const std::string& value);
+using AddCrashKeyValueCallback = void (*)(const std::string_view key,
+                                          const std::string_view value);
 
 // --- Enter/Leave Script Callback ---
 using BeforeCallEnteredCallback = void (*)(Isolate*);
