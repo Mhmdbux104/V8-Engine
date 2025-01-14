@@ -108,6 +108,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "58a05ddb_0b329f0e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 25
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T00:28:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fd3e4ef2_ea2936c5",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "12e2b0ea_510bc3bf",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 25
@@ -211,6 +229,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "97e488f2_13377820",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T00:28:49Z",
+      "side": 1,
+      "message": "Ah, thank you for the pointer. I didn\u0027t know there was complexity involved in supporting fp parameters on 32bit archs. In that case it\u0027s fine to do these \"raw bits\" versions as you have here. Two things, please:\n\n- Use `std::bit_cast`.\n- Add a comment that these exist because fp parameters aren\u0027t supported for C-linkage functions on 32bit architectures.",
+      "parentUuid": "76fa1e44_ebf253d5",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "e8789c01_767ab9fd",
         "filename": "src/codegen/external-reference.cc",
         "patchSetId": 25
@@ -240,6 +276,24 @@
       "side": 1,
       "message": "[ditto](https://chromium-review.googlesource.com/c/v8/v8/+/6043415/comment/be6cf9ea_2a9bd441/)",
       "parentUuid": "e8789c01_767ab9fd",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbf8def6_87ee6a38",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T00:28:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dfc3efa8_69169d03",
       "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -275,6 +329,24 @@
       "side": 1,
       "message": "It causes DCHECK failure with [bit size](https://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/arm64/assembler-arm64.cc;l\u003d2887;drc\u003d423bfeaf1c3ceed328cf0b44d678d86307b4ecc7\n).\n\nInputRegister32 seems to have a word size that matchs with .S()",
       "parentUuid": "1bbd2800_fd221bff",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8429c0dc_f6a2aa55",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 1935,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T00:28:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf88d173_a59878a3",
       "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -557,6 +629,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "93957394_64585d2b",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T00:28:49Z",
+      "side": 1,
+      "message": "This still smells wrong to me. If this didn\u0027t originally handle Float64 -\u003e Float64, it suggests that those kind of changes are supposed to be filtered out ahead of time somehow. Do you know why this CL causes the compiler to try to change Float64 -\u003e Float64?",
+      "parentUuid": "b8ab6196_cb9a7ec2",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14520a8b_00a4e9d6",
         "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
         "patchSetId": 25
@@ -775,6 +865,24 @@
       "side": 1,
       "message": "As [mentioned above](https://chromium-review.googlesource.com/c/v8/v8/+/6043415/comment/be6cf9ea_2a9bd441/), floating point parameters and a return value do not seem to be allowed for some architectures.",
       "parentUuid": "86a32675_2481b206",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dbdc5066_577df4c4",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2463,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T00:28:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ceff2f2f_52ebd85b",
       "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
