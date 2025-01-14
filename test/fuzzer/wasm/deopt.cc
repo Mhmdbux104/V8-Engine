@@ -243,7 +243,21 @@ int FuzzIt(base::Vector<const uint8_t> data) {
   // Clear recursive groups: The fuzzer creates random types in every run. These
   // are saved as recursive groups as part of the type canonicalizer, but types
   // from previous runs just waste memory.
+  for (int i = 0; i < 2; i++) {
+    // Make sure that there are no NativeModules left referencing the canonical
+    // types. Collecting NativeModules can require two rounds of GC.
+
+    // We need to invoke GC without stack, otherwise the native module may
+    // survive.
+    DisableConservativeStackScanningScopeForTesting no_stack_scanning(
+        i_isolate->heap());
+    if (GetWasmEngine()->NativeModuleCount() != 0) {
+      isolate->RequestGarbageCollectionForTesting(
+          v8::Isolate::kFullGarbageCollection);
+    }
+  }
   GetTypeCanonicalizer()->EmptyStorageForTesting();
+
   TypeCanonicalizer::ClearWasmCanonicalTypesForTesting(i_isolate);
   AddDummyTypesToTypeCanonicalizer(i_isolate, &zone);
 
