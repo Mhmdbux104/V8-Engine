@@ -618,12 +618,24 @@ WASM_EXEC_TEST(Float64Unops) {
 }
 
 WASM_EXEC_TEST(Float32Neg) {
-  WasmRunner<float, float> r(execution_tier);
-  r.Build({WASM_F32_NEG(WASM_LOCAL_GET(0))});
+  WasmRunner<float> r(execution_tier);
+  enum { memory_elem_input = 0, memory_elem_output, memory_elem_count };
+  auto memory = r.builder().AddMemoryElems<float>(memory_elem_count);
+  r.Build({WASM_STORE_MEM_OFFSET(
+               MachineType::Float32(), memory_elem_output * sizeof(float),
+               WASM_ZERO,
+               WASM_F32_NEG(WASM_LOAD_MEM_OFFSET(
+                   MachineType::Float32(), memory_elem_input * sizeof(float),
+                   WASM_ZERO))),
+           WASM_LOAD_MEM(MachineType::Float32(), WASM_ZERO)});
 
   FOR_FLOAT32_INPUTS(i) {
-    CHECK_EQ(0x80000000,
-             base::bit_cast<uint32_t>(i) ^ base::bit_cast<uint32_t>(r.Call(i)));
+    r.builder().WriteMemory(&memory[memory_elem_input], i);
+    r.Call();
+    auto o = r.builder().ReadMemory(&memory[memory_elem_output]);
+    constexpr uint32_t float32_sign_bit = 0x8000'0000;
+    CHECK_EQ(float32_sign_bit,
+             base::bit_cast<uint32_t>(i) ^ base::bit_cast<uint32_t>(o));
   }
 }
 
@@ -3425,11 +3437,34 @@ WASM_EXEC_TEST(F64CopySign) {
 }
 
 WASM_EXEC_TEST(F32CopySign) {
-  WasmRunner<float, float, float> r(execution_tier);
-  r.Build({WASM_F32_COPYSIGN(WASM_LOCAL_GET(0), WASM_LOCAL_GET(1))});
+  WasmRunner<float> r(execution_tier);
+  enum {
+    memory_elem_input_1 = 0,
+    memory_elem_input_2,
+    memory_elem_output,
+    memory_elem_count
+  };
+  auto memory = r.builder().AddMemoryElems<float>(memory_elem_count);
+  r.Build({WASM_STORE_MEM_OFFSET(
+               MachineType::Float32(), memory_elem_output * sizeof(float),
+               WASM_ZERO,
+               WASM_F32_COPYSIGN(
+                   WASM_LOAD_MEM_OFFSET(MachineType::Float32(),
+                                        memory_elem_input_1 * sizeof(float),
+                                        WASM_ZERO),
+                   WASM_LOAD_MEM_OFFSET(MachineType::Float32(),
+                                        memory_elem_input_2 * sizeof(float),
+                                        WASM_ZERO))),
+           WASM_LOAD_MEM(MachineType::Float32(), WASM_ZERO)});
 
   FOR_FLOAT32_INPUTS(i) {
-    FOR_FLOAT32_INPUTS(j) { CHECK_FLOAT_EQ(copysignf(i, j), r.Call(i, j)); }
+    FOR_FLOAT32_INPUTS(j) {
+      r.builder().WriteMemory(&memory[memory_elem_input_1], i);
+      r.builder().WriteMemory(&memory[memory_elem_input_2], j);
+      r.Call();
+      auto o = r.builder().ReadMemory(&memory[memory_elem_output]);
+      CHECK_FLOAT_EQ(copysignf(i, j), o);
+    }
   }
 }
 
