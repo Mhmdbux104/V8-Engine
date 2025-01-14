@@ -87,6 +87,24 @@
       "parentUuid": "3ea58ca9_f953c55f",
       "revId": "e06c291c1b591d796e5459eef0b0156e04377955",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a59e460_30ccdad4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-01-14T10:23:21Z",
+      "side": 1,
+      "message": "Done, please stamp again.",
+      "parentUuid": "99f431f8_001ed124",
+      "revId": "e06c291c1b591d796e5459eef0b0156e04377955",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
