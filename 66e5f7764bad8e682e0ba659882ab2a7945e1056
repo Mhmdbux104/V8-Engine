@@ -683,6 +683,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "73374c30_f963ae85",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T19:57:49Z",
+      "side": 1,
+      "message": "Did some looking. The code in RepresentationSelector\u0027s visiting of `NumberToFloat16RawBits` and `Float16RawBitsToNumber` is wrong, I think. Will leave a comment there.",
+      "parentUuid": "63550c10_cff28c1a",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "14520a8b_00a4e9d6",
         "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
         "patchSetId": 25

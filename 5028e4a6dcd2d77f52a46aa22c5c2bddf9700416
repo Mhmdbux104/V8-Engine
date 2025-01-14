@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbe95388_91bfbb4f",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 3469,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T19:57:49Z",
+      "side": 1,
+      "message": "I think this is wrong and is causing the type representation assert you\u0027re seeing. The second parameter to `VisitUnop` is the _input_ type, so the input type for Float64 -\u003e Float16 raw bits should be a Float64 type, no?",
+      "range": {
+        "startLine": 3469,
+        "startChar": 27,
+        "endLine": 3469,
+        "endChar": 63
+      },
+      "revId": "5028e4a6dcd2d77f52a46aa22c5c2bddf9700416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c7ba987f_677f4e67",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 3476,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-14T19:57:49Z",
+      "side": 1,
+      "message": "Similarly here, the _input_ type shouldn\u0027t be a Float64, but actually a Word16.",
+      "revId": "5028e4a6dcd2d77f52a46aa22c5c2bddf9700416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
