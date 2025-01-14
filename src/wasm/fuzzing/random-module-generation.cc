@@ -4,6 +4,8 @@
 
 #include "src/wasm/fuzzing/random-module-generation.h"
 
+#include <sys/types.h>
+
 #include <algorithm>
 #include <array>
 #include <optional>
@@ -30,19 +32,21 @@ namespace {
 constexpr int kMaxArrays = 3;
 constexpr int kMaxStructs = 4;
 constexpr int kMaxStructFields = 4;
-constexpr int kMaxFunctions = 4;
 constexpr int kMaxGlobals = 64;
 constexpr uint32_t kMaxLocals = 32;
 constexpr int kMaxParameters = 15;
 constexpr int kMaxReturns = 15;
 constexpr int kMaxExceptions = 4;
-constexpr int kMaxTableSize = 32;
 constexpr int kMaxTables = 4;
 constexpr int kMaxMemories = 4;
 constexpr int kMaxArraySize = 20;
 constexpr int kMaxPassiveDataSegments = 2;
 constexpr uint32_t kMaxRecursionDepth = 64;
 constexpr int kMaxCatchCases = 6;
+const int kMaxTableSize =
+    std::min(static_cast<int>(v8_flags.wasm_max_table_size.value()), 32);
+const int kMaxFunctions =
+    std::min(static_cast<int>(v8_flags.max_wasm_functions.value()), 4);
 
 struct StringImports {
   uint32_t cast;
@@ -3632,8 +3636,9 @@ class ModuleGen {
       bool mem64 = v8_flags.experimental_wasm_memory64 && (random_byte & 1);
       bool has_maximum = random_byte & 2;
       static_assert(kV8MaxWasmMemory64Pages <= kMaxUInt32);
-      uint32_t max_supported_pages =
-          mem64 ? kV8MaxWasmMemory64Pages : kV8MaxWasmMemory32Pages;
+      uint32_t max_supported_pages = static_cast<uint32_t>(
+          std::min(static_cast<size_t>(v8_flags.wasm_max_mem_pages.value()),
+                   mem64 ? kV8MaxWasmMemory64Pages : kV8MaxWasmMemory32Pages));
       uint32_t min_pages =
           module_range_->get<uint32_t>() % (max_supported_pages + 1);
       if (has_maximum) {
@@ -4282,7 +4287,8 @@ base::Vector<uint8_t> GenerateRandomWasmModule(
   DataRange functions_range = module_range.split();
   std::vector<ModuleTypeIndex> function_signatures;
 
-  static_assert(kMaxFunctions >= 1, "need min. 1 function");
+  // At least 1 function is needed.
+  CHECK(kMaxFunctions >= 1);
   uint8_t num_functions = 1 + (module_range.get<uint8_t>() % kMaxFunctions);
 
   // In case of WasmGC expressions:
