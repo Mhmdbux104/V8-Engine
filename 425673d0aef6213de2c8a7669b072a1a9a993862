@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "63bcd26a_892cca69",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 600,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-01-14T13:00:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4cc6366d_bd443c43",
+      "range": {
+        "startLine": 600,
+        "startChar": 23,
+        "endLine": 600,
+        "endChar": 46
+      },
+      "revId": "425673d0aef6213de2c8a7669b072a1a9a993862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "53761e0d_a8ec13fb",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-01-13T15:53:47Z",
       "side": 1,
       "message": "Is this calculation different from below? I.e. below, there\u0027s GPs + FPs + params, but here it seems only params + fps, or do I misunderstand this?\nCould we just use the same calculation for both and then have an if (bufferSize \u003e kMaxStackBufferSize) {} else {}?",
+      "range": {
+        "startLine": 602,
+        "startChar": 21,
+        "endLine": 602,
+        "endChar": 24
+      },
+      "revId": "425673d0aef6213de2c8a7669b072a1a9a993862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2cdc7d5_13f19404",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 2
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-01-14T13:00:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "53761e0d_a8ec13fb",
       "range": {
         "startLine": 602,
         "startChar": 21,
@@ -164,6 +212,24 @@
       "writtenOn": "2025-01-13T14:52:46Z",
       "side": 1,
       "message": "This mixes wasm-specific with generic names (`AllocateBuffer` and `wasm_AllocateBuffer`). As the functionality is not wasm-specific, WDYT about always providing the external references and removing any mention of `wasm`?",
+      "revId": "425673d0aef6213de2c8a7669b072a1a9a993862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04eecc44_4302496b",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 13159,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-01-14T13:00:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "210345eb_cad4d942",
       "revId": "425673d0aef6213de2c8a7669b072a1a9a993862",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
