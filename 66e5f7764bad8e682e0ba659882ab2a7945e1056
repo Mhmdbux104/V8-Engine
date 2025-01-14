@@ -469,6 +469,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb5f811c_2152ee36",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 3840,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-14T15:55:55Z",
+      "side": 1,
+      "message": "I\u0027m afraid that the instruction selector and register allocator are about entirely undocumented :/",
+      "parentUuid": "85203d61_6bbc2c7a",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c31e96b_eae92df6",
@@ -952,6 +970,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd5ac049_9c772ea1",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 2470,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-14T15:55:55Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8f351099_e8deece6",
+      "range": {
+        "startLine": 2470,
+        "startChar": 2,
+        "endLine": 2470,
+        "endChar": 9
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cf094667_5bdb0de8",
@@ -1131,6 +1173,30 @@
       "side": 1,
       "message": "Oh I should have given the context.\n\nIt\u0027s Float16Change that we\u0027re introducing on `TURBOSHAFT_SIMPLIFIED_OPERATION_LIST`.\n\nBefore merging to Float16Change, I tried to put ChangeFloat16RawBitsToFloat64 and TruncateFloat64ToFloat16RawBits operations into TURBOSHAFT_SIMPLIFIED_OPERATION_LIST. But it caused the same test failure, so I switched to machine operations.\n\nThe output is:\n`Float16Change(#9939)[1]`\n\nI thought we reduce this in our reducer so it must be unreachable but cctest can...",
       "parentUuid": "037c3b9e_f730d89a",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 40
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8fec1192_c005cea8",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-14T15:55:55Z",
+      "side": 1,
+      "message": "Ah, that\u0027s unfortunate. The issue is that MachineLoweringReducer only runs in the JavaScript pipeline and not in the builtin pipeline.\n\nSo, my suggestion: create a new reducer that reduces only Float16Change (basically cut-paste what you\u0027ve put in MachineLoweringReducer). \nThen, we need to find a suitable place for this reducer. For JavaScript, this would be MachineLoweringPhase (machine-lowering-phase.cc). For builtins, I guess you could add it to CsaEarlyMachineOptimizationPhase (csa-optimize-phase.cc).\n\nLet me know if you need more details, happy to help :)",
+      "parentUuid": "628285bb_d1b172cb",
       "range": {
         "startLine": 326,
         "startChar": 0,
