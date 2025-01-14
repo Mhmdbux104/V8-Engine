@@ -16,6 +16,138 @@
       "message": "PTAL, thanks",
       "revId": "a786cda5701c8183ad694398fc3883b1f0efff23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f1d5d50_702fc578",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-14T12:47:02Z",
+      "side": 1,
+      "message": "Igor, PTAL",
+      "revId": "a786cda5701c8183ad694398fc3883b1f0efff23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "476290e1_d62f3d59",
+        "filename": "src/builtins/builtins-array-gen.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1221,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-14T12:47:02Z",
+      "side": 1,
+      "message": "please update these comments, including the difference between the labels passed to if_hole and if_undefined.",
+      "range": {
+        "startLine": 1221,
+        "startChar": 4,
+        "endLine": 1221,
+        "endChar": 64
+      },
+      "revId": "a786cda5701c8183ad694398fc3883b1f0efff23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0eeef94_c6b53950",
+        "filename": "src/builtins/torque-internal.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 326,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-14T12:47:02Z",
+      "side": 1,
+      "message": "the torque parser changes are to support these macro annotations? I think it\u0027s worth splitting the src/torque changes into a separate CL (and/or documenting what the torque changes are in the commit message).",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 326,
+        "endChar": 44
+      },
+      "revId": "a786cda5701c8183ad694398fc3883b1f0efff23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f59c519_e29a839c",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-14T12:47:02Z",
+      "side": 1,
+      "message": "I think this should be `||` (with appropriate parens)",
+      "range": {
+        "startLine": 528,
+        "startChar": 64,
+        "endLine": 528,
+        "endChar": 66
+      },
+      "revId": "a786cda5701c8183ad694398fc3883b1f0efff23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2b48209_76e5f767",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 543,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-14T12:47:02Z",
+      "side": 1,
+      "message": "I\u0027m not sure that special NaNs are guaranteed to survive across function calls, you might need `IsUndefinedNanAt` similar to `IsTheHoleAt` (or, feed FixedDoubleArray::get_representation into a Float64 and read out the bits here)",
+      "range": {
+        "startLine": 543,
+        "startChar": 15,
+        "endLine": 543,
+        "endChar": 29
+      },
+      "revId": "a786cda5701c8183ad694398fc3883b1f0efff23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "361fd35f_f9d90ffb",
+        "filename": "src/roots/roots.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-14T12:47:02Z",
+      "side": 1,
+      "message": "left over?",
+      "range": {
+        "startLine": 32,
+        "startChar": 1,
+        "endLine": 32,
+        "endChar": 2
+      },
+      "revId": "a786cda5701c8183ad694398fc3883b1f0efff23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
