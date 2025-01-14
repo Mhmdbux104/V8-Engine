@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c75a9203_2d6d6679",
+        "filename": "test/fuzzer/wasm/deopt.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-01-14T13:20:42Z",
+      "side": 1,
+      "message": "I moved the whole block into a `ResetTypeCanonicalizer` function. PTAL, I\u0027m also happy to change it to just do the GC part if you prefer.",
+      "parentUuid": "0ed85f03_80aba890",
+      "revId": "5df50b9e605e209b57b781fb1403779b19b4c3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "6c2bb6ec_0dc14dea",
         "filename": "test/fuzzer/wasm/deopt.cc",
         "patchSetId": 2
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-14T11:58:03Z",
       "side": 1,
       "message": "Nit: The `GetTypeCanonicalizer()-\u003eEmptyStorageForTesting();` and `TypeCanonicalizer::ClearWasmCanonicalTypesForTesting(i_isolate);` are very thightly coupled, you can\u0027t do one without doing the other without causing issues, so this new line shouldn\u0027t be there.",
+      "revId": "5df50b9e605e209b57b781fb1403779b19b4c3ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3902b7a4_93ab9f62",
+        "filename": "test/fuzzer/wasm/deopt.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 260,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-01-14T13:20:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6c2bb6ec_0dc14dea",
       "revId": "5df50b9e605e209b57b781fb1403779b19b4c3ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
