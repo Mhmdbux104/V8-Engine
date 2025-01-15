@@ -1287,6 +1287,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "d3a1efe8_26fa60ef",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-15T14:15:13Z",
+      "side": 1,
+      "message": "Cool that it works, but yea I wasn\u0027t suggesting to duplicate the lowering, but rather to move it to a separate reducer that would be included in 2 different phases.\n\nSo:\n\n 1. Create a new reducer (in a new file); something like float16-lowering.h, containing a reducer called Float16LoweringReducer. Draw inspiration from https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/select-lowering-reducer.h;l\u003d6?q\u003dselect\u0026sq\u003d\u0026ss\u003dchromium%2Fchromium%2Fsrc:v8%2Fsrc%2F to see how to create a new reducer.\n \n 2. In machine-lowering-phase.cc, add this new Float16LoweringReducer to this list of reducers: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/machine-lowering-phase.cc;l\u003d26-30;drc\u003d033ed071b5fee9d55f87ad88c10b4cc1aeee84b4\n \n 3. In csa-optimize-phase.cc, also add your reducer to a phase; the first one for instance: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/turboshaft/csa-optimize-phase.cc;l\u003d27-28;drc\u003d5abcfaa83a88a3f520cdd2f115c3adc77097956a",
+      "parentUuid": "f19e598e_c21fda66",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 40
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f3da26e7_4a0e362c",
         "filename": "src/compiler/turboshaft/operations.h",
         "patchSetId": 25
