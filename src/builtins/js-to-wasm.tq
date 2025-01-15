@@ -94,6 +94,8 @@ extern enum HeapType extends int32
   kNoFunc,
   kExn,
   kNoExn,
+  kCont,
+  kNoCont,
   ...
 }
 
