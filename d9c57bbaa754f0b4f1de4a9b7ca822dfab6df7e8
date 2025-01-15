@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f12c7ae_bd0d8636",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2025-01-15T13:29:50Z",
+      "side": 1,
+      "message": "Thanks, I added them as functions.",
+      "parentUuid": "70378d08_b5a22874",
+      "range": {
+        "startLine": 44,
+        "startChar": 0,
+        "endLine": 45,
+        "endChar": 73
+      },
+      "revId": "d9c57bbaa754f0b4f1de4a9b7ca822dfab6df7e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0e8e9e17_a407286f",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b807e3ab_48b4f3e2",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3639,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2025-01-15T13:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0e8e9e17_a407286f",
+      "range": {
+        "startLine": 3637,
+        "startChar": 0,
+        "endLine": 3639,
+        "endChar": 79
+      },
+      "revId": "d9c57bbaa754f0b4f1de4a9b7ca822dfab6df7e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e5f716d_f12b05e3",
@@ -77,6 +125,24 @@
       "writtenOn": "2025-01-15T12:02:35Z",
       "side": 1,
       "message": "nit: `CHECK_LE(1, kMaxFunctions);`, or (if you prefer that) `CHECK_GE(kMaxFunctions, 1);`. Or a variation of that after addressing the comment above :)",
+      "revId": "d9c57bbaa754f0b4f1de4a9b7ca822dfab6df7e8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56950070_638b131e",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4289,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2025-01-15T13:29:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5e5f716d_f12b05e3",
       "revId": "d9c57bbaa754f0b4f1de4a9b7ca822dfab6df7e8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
