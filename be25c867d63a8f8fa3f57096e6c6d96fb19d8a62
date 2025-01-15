@@ -103,6 +103,24 @@
       "parentUuid": "cedb105e_ace9da6a",
       "revId": "be25c867d63a8f8fa3f57096e6c6d96fb19d8a62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18132880_6c6354c3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-15T14:09:03Z",
+      "side": 1,
+      "message": "Ack, so it seems clang on Windows seems to be fine here.",
+      "parentUuid": "e527f4be_f5969868",
+      "revId": "be25c867d63a8f8fa3f57096e6c6d96fb19d8a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
