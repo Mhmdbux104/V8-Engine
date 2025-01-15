@@ -1485,8 +1485,9 @@ class MachineLoweringReducer : public Next {
               TruncateJSPrimitiveToUntaggedOrDeoptOp::UntaggedKind::kInt32);
     Label<Word32> done(this);
     // In the Smi case, just convert to int32.
-    GOTO_IF(LIKELY(__ ObjectIsSmi(input)), done,
-            __ UntagSmi(V<Smi>::Cast(input)));
+    IF (LIKELY(__ ObjectIsSmi(input))) {
+      GOTO(done, __ UntagSmi(V<Smi>::Cast(input)));
+    }
 
     // Otherwise, check that it's a heap number or oddball and truncate the
     // value to int32.
