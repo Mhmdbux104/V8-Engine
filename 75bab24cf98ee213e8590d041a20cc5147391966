@@ -16,6 +16,24 @@
       "message": "What\u0027s the call stack of the `IsolateGroup::current()` usage here?",
       "revId": "75bab24cf98ee213e8590d041a20cc5147391966",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54e24675_62d3e33b",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2340,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-01-15T17:59:31Z",
+      "side": 1,
+      "message": "1  v8::internal::SegmentedTable\u003cv8::internal::CodePointerTableEntry, 134217728ul\u003e::is_initialized                 segmented-table-inl.h       49   0x718e15c9b00a \n2  v8::internal::SegmentedTable\u003cv8::internal::CodePointerTableEntry, 134217728ul\u003e::base                           segmented-table-inl.h       55   0x718e15c9afbd \n3  v8::internal::CodePointerTable::base_address                                                                   code-pointer-table.h        191  0x718e15c9a2d5 \n4  v8::internal::ExternalReference::code_pointer_table_address                                                    external-reference.cc       341  0x718e15c930bd \n5  v8::internal::MacroAssembler::LoadCodeEntrypointViaCodePointer                                                 macro-assembler-x64.cc      679  0x718e17cb80e1 \n6  v8::internal::MacroAssembler::LoadCodeInstructionStart                                                         macro-assembler-x64.cc      3259 0x718e17cc672f \n7  v8::internal::compiler::CodeGenerator::AssembleArchInstruction                                                 code-generator-x64.cc       1497 0x718e194a3076 \n8  v8::internal::compiler::CodeGenerator::AssembleInstruction                                                     code-generator.cc           803  0x718e17f75456 \n9  v8::internal::compiler::CodeGenerator::AssembleBlock                                                           code-generator.cc           610  0x718e17f739bc \n10 v8::internal::compiler::CodeGenerator::AssembleCode                                                            code-generator.cc           351  0x718e17f72df6 \n11 v8::internal::compiler::turboshaft::AssembleCodePhase::Run                                                     register-allocation-phase.h 201  0x718e184c7958 \n12 _ZN2v88internal8compiler10turboshaft8Pipeline3RunITkNS2_15TurboshaftPhaseENS2_17AssembleCodePhaseEJEEEDaDpOT0_ pipelines.h                 76   0x718e184c72d9 \n13 v8::internal::compiler::turboshaft::Pipeline::AssembleCode                                                     pipelines.h                 491  0x718e1844cdfb \n14 v8::internal::compiler::(anonymous namespace)::GenerateCodeFromTurboshaftGraph                                 pipeline.cc                 527  0x718e184291d7 \n15 v8::internal::compiler::Pipeline::GenerateWasmCodeFromTurboshaftGraph                                          pipeline.cc                 3626 0x718e18431249 \n16 v8::internal::compiler::turboshaft::ExecuteTurboshaftWasmCompilation                                           wasm-turboshaft-compiler.cc 53   0x718e1985a39b \n17 v8::internal::wasm::WasmCompilationUnit::ExecuteCompilation                                                    function-compiler.cc        135  0x718e178ff566 \n18 v8::internal::wasm::(anonymous namespace)::ExecuteCompilationUnits                                             module-compiler.cc          2079 0x718e1795d1c6 \n19 v8::internal::wasm::(anonymous namespace)::BackgroundCompileJob::Run                                           module-compiler.cc          2336 0x718e1795c998 \n20 v8::platform::DefaultJobWorker::Run                                                                            default-job.h               147  0x718e0ed57b7e",
+      "parentUuid": "02f31bba_286d7084",
+      "revId": "75bab24cf98ee213e8590d041a20cc5147391966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
