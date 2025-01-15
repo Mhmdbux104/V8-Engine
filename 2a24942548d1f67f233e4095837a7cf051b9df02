@@ -16,6 +16,40 @@
       "message": "Thanks, could you take another look, please?",
       "revId": "2a24942548d1f67f233e4095837a7cf051b9df02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b707afcd_22a306e4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-15T13:33:36Z",
+      "side": 1,
+      "message": "LGTM with one more comment.",
+      "revId": "2a24942548d1f67f233e4095837a7cf051b9df02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "69d8a7b1_2b93ba31",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3642,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-15T13:33:36Z",
+      "side": 1,
+      "message": "That minimum is already computed insize `max_mem32_pages()` and `max_mem64_pages()`. So just use `mem64 ? max_mem64_pages() : max_mem32_pages()`.",
+      "revId": "2a24942548d1f67f233e4095837a7cf051b9df02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
