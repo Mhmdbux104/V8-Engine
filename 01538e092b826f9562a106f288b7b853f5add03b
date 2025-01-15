@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15ffbad0_78c36b01",
+        "filename": "BUILD.gn",
+        "patchSetId": 1
+      },
+      "lineNbr": 7007,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2025-01-15T13:44:05Z",
+      "side": 0,
+      "message": "This picks (and dedents) the first branch of this if, and removes the else. The diff doesn\u0027t show this very clearly.",
+      "revId": "01538e092b826f9562a106f288b7b853f5add03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
