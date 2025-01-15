@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13d3a9c6_6c0252c6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-15T12:49:16Z",
+      "side": 1,
+      "message": "ptal.\nI decide to remove the separate_gc_phases requirement in a separate CL.",
+      "revId": "dcb1f1595ca4c20163eb30eddd7fa2cc1b6b16b0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
