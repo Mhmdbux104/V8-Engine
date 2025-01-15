@@ -39,6 +39,30 @@
       },
       "revId": "cc54c516cee6f743b3e82c61747e10e0b2c5c545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d3a8697_da78b0ac",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-15T12:28:32Z",
+      "side": 1,
+      "message": "looks like yeah -- would be nice if we could inherit DEPS somehow... oh well.",
+      "parentUuid": "e870d810_a41282d9",
+      "range": {
+        "startLine": 715,
+        "startChar": 59,
+        "endLine": 715,
+        "endChar": 77
+      },
+      "revId": "cc54c516cee6f743b3e82c61747e10e0b2c5c545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
