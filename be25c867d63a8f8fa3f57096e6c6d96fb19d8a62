@@ -51,6 +51,23 @@
       "parentUuid": "79ed7ad6_cea8ae0e",
       "revId": "be25c867d63a8f8fa3f57096e6c6d96fb19d8a62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cedb105e_ace9da6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-15T14:00:32Z",
+      "side": 1,
+      "message": "Does `clang-cl.exe` understand the syntax in [1]. If not, then this essentially breaks MSVC builds now for realz because Oilpan and parts of V8 (in some configs) already depend on the conservative stack scanner.\n\n[1]: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/base/asm/arm64/push_registers_asm.cc;l\u003d19",
+      "revId": "be25c867d63a8f8fa3f57096e6c6d96fb19d8a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
