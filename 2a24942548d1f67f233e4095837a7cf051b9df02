@@ -50,6 +50,24 @@
       "message": "That minimum is already computed insize `max_mem32_pages()` and `max_mem64_pages()`. So just use `mem64 ? max_mem64_pages() : max_mem32_pages()`.",
       "revId": "2a24942548d1f67f233e4095837a7cf051b9df02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49daf517_026fa26f",
+        "filename": "src/wasm/fuzzing/random-module-generation.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3642,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2025-01-15T14:21:52Z",
+      "side": 1,
+      "message": "Ah, right, thanks!",
+      "parentUuid": "69d8a7b1_2b93ba31",
+      "revId": "2a24942548d1f67f233e4095837a7cf051b9df02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
