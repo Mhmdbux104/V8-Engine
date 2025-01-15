@@ -105,11 +105,11 @@ class V8_EXPORT_PRIVATE CompactibleExternalEntityTable
    public:
     Space() : start_of_evacuation_area_(kNotCompactingMarker) {}
 
+   private:
     // Determine if compaction is needed and if so start the compaction.
     // This is expected to be called at the start of the GC marking phase.
     void StartCompactingIfNeeded();
 
-   private:
     friend class CompactibleExternalEntityTable<Entry, size>;
     friend class ExternalPointerTable;
     friend class CppHeapPointerTable;
@@ -162,6 +162,8 @@ class V8_EXPORT_PRIVATE CompactibleExternalEntityTable
     // Mutex guarding access to the invalidated_fields_ set.
     base::SpinningMutex invalidated_fields_mutex_;
   };
+
+  void StartCompactingIfNeeded(Space* space);
 
   // Allocate an EPT entry from the space's freelist, or add a freshly-allocated
   // segment to the space and allocate there.  If the space is compacting but

@@ -406,9 +406,12 @@ void MarkCompactCollector::StartMarking() {
   }
 
 #ifdef V8_COMPRESS_POINTERS
-  heap_->young_external_pointer_space()->StartCompactingIfNeeded();
-  heap_->old_external_pointer_space()->StartCompactingIfNeeded();
-  heap_->cpp_heap_pointer_space()->StartCompactingIfNeeded();
+  heap_->isolate()->external_pointer_table().StartCompactingIfNeeded(
+      heap_->young_external_pointer_space());
+  heap_->isolate()->external_pointer_table().StartCompactingIfNeeded(
+      heap_->old_external_pointer_space());
+  heap_->isolate()->cpp_heap_pointer_table().StartCompactingIfNeeded(
+      heap_->cpp_heap_pointer_space());
 #endif  // V8_COMPRESS_POINTERS
 
   // CppHeap's marker must be initialized before the V8 marker to allow

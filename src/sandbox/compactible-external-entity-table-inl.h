@@ -176,6 +176,12 @@ void CompactibleExternalEntityTable<Entry, size>::Space::AddInvalidatedField(
 }
 
 template <typename Entry, size_t size>
+void CompactibleExternalEntityTable<Entry, size>::StartCompactingIfNeeded(
+    Space* space) {
+  space->StartCompactingIfNeeded();
+}
+
+template <typename Entry, size_t size>
 void CompactibleExternalEntityTable<Entry,
                                     size>::Space::StartCompactingIfNeeded() {
   // Take the lock so that we can be sure that no other thread modifies the

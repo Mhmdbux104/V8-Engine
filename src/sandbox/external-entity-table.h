@@ -5,6 +5,8 @@
 #ifndef V8_SANDBOX_EXTERNAL_ENTITY_TABLE_H_
 #define V8_SANDBOX_EXTERNAL_ENTITY_TABLE_H_
 
+#include <atomic>
+#include <cstdlib>
 #include <set>
 
 #include "include/v8-platform.h"
@@ -76,12 +78,6 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
     Space& operator=(const Space&) = delete;
     ~Space();
 
-    // Determines the number of entries currently on the freelist.
-    // As entries can be allocated from other threads, the freelist size may
-    // have changed by the time this method returns. As such, the returned
-    // value should only be treated as an approximation.
-    uint32_t freelist_length() const;
-
     // Returns the current number of segments currently associated with this
     // space.
     // The caller must lock the mutex.
@@ -115,8 +111,24 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
       return num_segments();
     }
 
+    uint32_t FreeEntriesForTesting() {
+      uint32_t len = freelist_length();
+      if (can_fast_alloc()) {
+        len += Segment(fast_alloc_segment_.load(std::memory_order_relaxed))
+                   .last_entry() +
+               1 - fast_alloc_next_.load(std::memory_order_relaxed);
+      }
+      return len;
+    }
+
    protected:
     friend class ExternalEntityTable<Entry, size>;
+
+    // Determines the number of entries currently on the freelist.
+    // As entries can be allocated from other threads, the freelist size may
+    // have changed by the time this method returns. As such, the returned
+    // value should only be treated as an approximation.
+    uint32_t freelist_length() const;
 
 #ifdef DEBUG
     // In debug builds we keep track of which table a space belongs to to be
@@ -124,6 +136,36 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
     // with the correct table.
     std::atomic<void*> owning_table_ = nullptr;
 #endif
+
+    bool can_fast_alloc() {
+      return fast_alloc_segment_.load(std::memory_order_acquire) != 0;
+    }
+    void set_fast_alloc(Segment segment) {
+      fast_alloc_next_.store(segment.first_entry(), std::memory_order_relaxed);
+      fast_alloc_segment_.store(segment.number(), std::memory_order_release);
+    }
+    void clear_fast_alloc() {
+      fast_alloc_segment_.store(0, std::memory_order_release);
+    }
+    std::optional<uint32_t> TryNextFastAllocIndex() {
+      uint32_t fast_alloc_segment =
+          fast_alloc_segment_.load(std::memory_order_acquire);
+      if (fast_alloc_segment == 0) return {};
+      uint32_t allocated_entry =
+          fast_alloc_next_.fetch_add(1, std::memory_order_relaxed);
+      DCHECK_EQ(fast_alloc_segment,
+                fast_alloc_segment_.load(std::memory_order_acquire));
+      // If the bump-pointer crossed a segment boundary it is no longer valid to
+      // bump pointer allocate and we need to allocate a new segment.
+      if (Segment::Containing(allocated_entry).number() != fast_alloc_segment) {
+        fast_alloc_segment_.store(0, std::memory_order_release);
+        return {};
+      }
+      return allocated_entry;
+    }
+    // Initially the space is bump pointer allocated.
+    std::atomic<uint32_t> fast_alloc_next_ = 0;
+    std::atomic<uint32_t> fast_alloc_segment_ = 0;
 
     // The freelist used by this space.
     // This contains both the index of the first entry in the freelist and the
@@ -187,7 +229,7 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
   // This should only be called when the freelist of the space is currently
   // empty. It will then refill the freelist with all entries in the newly
   // allocated segment.
-  FreelistHead Extend(Space* space);
+  void Extend(Space* space);
 
   // Sweeps the given space.
   //
@@ -277,7 +319,9 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
   void SealReadOnlySegment();
 
   // Extends the given space with the given segment.
-  void Extend(Space* space, Segment segment, FreelistHead freelist);
+  void Extend(Space* space, Segment segment);
+
+  std::optional<uint32_t> TryFastAllocateEntry(Space* space);
 };
 
 }  // namespace internal
