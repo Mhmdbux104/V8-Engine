@@ -78,6 +78,7 @@ class V8_EXPORT_PRIVATE WasmCodePointerTable
 #ifdef V8_ENABLE_SANDBOX
   static constexpr int kOffsetOfSignatureHash =
       offsetof(WasmCodePointerTableEntry, signature_hash_);
+  static constexpr size_t kMaxWasmCodePointers = kMaxCapacity;
 #endif
 
   using WriteScope = CFIMetadataWriteScope;
