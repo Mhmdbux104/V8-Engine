@@ -57,6 +57,30 @@
       ],
       "revId": "b9f9d0ee03aa2833aa54de99f674bbb63e487261",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32aa1fa4_1d967842",
+        "filename": "tools/testrunner/local/statusfile.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-15T13:36:35Z",
+      "side": 1,
+      "message": "```suggestion\n  test_extensions \u003d JS_TEST_EXTENSIONS.get(\n      basename, DEFAULT_JS_TEST_EXTENSIONS)\n```",
+      "parentUuid": "81f38511_de9a2035",
+      "range": {
+        "startLine": 328,
+        "startChar": 2,
+        "endLine": 330,
+        "endChar": 50
+      },
+      "revId": "b9f9d0ee03aa2833aa54de99f674bbb63e487261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
