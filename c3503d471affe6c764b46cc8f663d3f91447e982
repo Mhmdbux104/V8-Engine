@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "955d0676_17ac4fe3",
+        "filename": "src/api/api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-15T15:03:44Z",
+      "side": 0,
+      "message": "I don\u0027t think js_stacktrace was filled, so I dropped it.",
+      "revId": "c3503d471affe6c764b46cc8f663d3f91447e982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
