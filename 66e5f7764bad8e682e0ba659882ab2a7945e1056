@@ -245,6 +245,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe29b18_2299c582",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 457,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-15T14:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97e488f2_13377820",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e8789c01_767ab9fd",
@@ -695,6 +713,24 @@
       "side": 1,
       "message": "Did some looking. The code in RepresentationSelector\u0027s visiting of `NumberToFloat16RawBits` and `Float16RawBitsToNumber` is wrong, I think. Will leave a comment there.",
       "parentUuid": "63550c10_cff28c1a",
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45c91169_391a5a48",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 741,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-15T14:05:25Z",
+      "side": 1,
+      "message": "OH thank you!",
+      "parentUuid": "73374c30_f963ae85",
       "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -1215,6 +1251,30 @@
       "side": 1,
       "message": "Ah, that\u0027s unfortunate. The issue is that MachineLoweringReducer only runs in the JavaScript pipeline and not in the builtin pipeline.\n\nSo, my suggestion: create a new reducer that reduces only Float16Change (basically cut-paste what you\u0027ve put in MachineLoweringReducer). \nThen, we need to find a suitable place for this reducer. For JavaScript, this would be MachineLoweringPhase (machine-lowering-phase.cc). For builtins, I guess you could add it to CsaEarlyMachineOptimizationPhase (csa-optimize-phase.cc).\n\nLet me know if you need more details, happy to help :)",
       "parentUuid": "628285bb_d1b172cb",
+      "range": {
+        "startLine": 326,
+        "startChar": 0,
+        "endLine": 327,
+        "endChar": 40
+      },
+      "revId": "66e5f7764bad8e682e0ba659882ab2a7945e1056",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f19e598e_c21fda66",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 327,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-15T14:05:25Z",
+      "side": 1,
+      "message": "It seems to work!!! Yeah! \nIt was copy-paste duplicated code so to remove duplication how about putting a function in `assembler.h`? Name maybe..like `ProcessChangeFloat16`? (I\u0027m not sure it is the right place). It\u0027s also fine to leave it as-is.",
+      "parentUuid": "8fec1192_c005cea8",
       "range": {
         "startLine": 326,
         "startChar": 0,

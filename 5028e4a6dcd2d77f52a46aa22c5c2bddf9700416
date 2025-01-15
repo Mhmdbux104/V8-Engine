@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2a86adcc_e45808ba",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 3469,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-15T14:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bbe95388_91bfbb4f",
+      "range": {
+        "startLine": 3469,
+        "startChar": 27,
+        "endLine": 3469,
+        "endChar": 63
+      },
+      "revId": "5028e4a6dcd2d77f52a46aa22c5c2bddf9700416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c7ba987f_677f4e67",
@@ -37,6 +61,24 @@
       "writtenOn": "2025-01-14T19:57:49Z",
       "side": 1,
       "message": "Similarly here, the _input_ type shouldn\u0027t be a Float64, but actually a Word16.",
+      "revId": "5028e4a6dcd2d77f52a46aa22c5c2bddf9700416",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6cf41f54_8f418514",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 3476,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-15T14:05:25Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c7ba987f_677f4e67",
       "revId": "5028e4a6dcd2d77f52a46aa22c5c2bddf9700416",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
