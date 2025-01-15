@@ -170,6 +170,24 @@
       "parentUuid": "a882cb2c_faa9f152",
       "revId": "2f7dbd9df2883eb21c9f041ab235096f32d04fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b23759b5_3905531b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-15T10:21:25Z",
+      "side": 1,
+      "message": "I see -- could you please compare against calling the existing `frame-\u003eGetScriptNameOrSourceURL()` and `frame-\u003eGetSourcePosition()` methods, rather than comparing against `StackTrace::CurrentScriptNameOrSourceURL`? Clearly calling `StackTrace::CurrentScriptNameOrSourceURL` will be worse, since you\u0027ll traverse the stack twice, my question here is whether you need a new API function for the combined get `GetScriptSourceLocation` on `StackFrame`, or whether the existing `StackFrame` getters would be sufficient.",
+      "parentUuid": "5852a9f3_4995b5ea",
+      "revId": "2f7dbd9df2883eb21c9f041ab235096f32d04fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
