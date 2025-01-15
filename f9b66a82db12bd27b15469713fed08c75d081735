@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "611d449e_0af27e91",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2611,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-15T15:10:52Z",
+      "side": 1,
+      "message": "I was under the impression that `LSL` does a 32-bit shift, which is not the case, so I removed this. Thanks for flagging!\n\nI also made the `static_assert`s on x64 stronger, to verify that also the shifted value is still within 32-bit range.",
+      "parentUuid": "6519d954_55db0e4e",
+      "range": {
+        "startLine": 2611,
+        "startChar": 2,
+        "endLine": 2611,
+        "endChar": 56
+      },
+      "revId": "f9b66a82db12bd27b15469713fed08c75d081735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "61133302_0aef2d97",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-01-15T14:31:16Z",
       "side": 1,
       "message": "Perhaps this would be a nice place to guard with a `static_assert(sizeof(WasmCodePointer) \u003d\u003d kUInt32Size);`?",
+      "range": {
+        "startLine": 812,
+        "startChar": 71,
+        "endLine": 812,
+        "endChar": 75
+      },
+      "revId": "f9b66a82db12bd27b15469713fed08c75d081735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee4b57a2_1e9a7aaf",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-15T15:10:52Z",
+      "side": 1,
+      "message": "Ack, done.",
+      "parentUuid": "61133302_0aef2d97",
       "range": {
         "startLine": 812,
         "startChar": 71,
