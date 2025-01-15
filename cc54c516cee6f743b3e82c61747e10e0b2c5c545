@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "cc54c516cee6f743b3e82c61747e10e0b2c5c545",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e870d810_a41282d9",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 715,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-01-15T11:42:48Z",
+      "side": 1,
+      "message": "It looks like this change has to be separated and chromium/node-ci updated first?",
+      "range": {
+        "startLine": 715,
+        "startChar": 59,
+        "endLine": 715,
+        "endChar": 77
+      },
+      "revId": "cc54c516cee6f743b3e82c61747e10e0b2c5c545",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
