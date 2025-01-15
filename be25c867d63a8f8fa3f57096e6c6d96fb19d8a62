@@ -16,6 +16,41 @@
       "message": "I happened to look at v8/BUILD.gn. I hope you\u0027re a good reviewer here; if not please lmk who is 😊\n\nA few questions:\n\n1. Is there a bug for the msvc removal that I could reference?\n\n2. While grepping around, I noticed that BUILD.bazel also references the file\u0027s I\u0027m referencing. Is BUILD.bazel updated automatically based on the gn file, or is that manual? From what I can tell, there are only linux bazel builds; is the bazel build used at all on Windows? If so, I suppose I need to update BUILD.bazel too. I could just replace the file in the is_msvc_asm_ia32 entry I suppose? (I don\u0027t know bazel super well.)\n\n3. I noticed that https://ci.chromium.org/ui/p/v8/builders/ci/V8%20Win64%20-%20msvc%20-%20builder still exist (it\u0027s not on any consoles though). That should probably be removed?",
       "revId": "be25c867d63a8f8fa3f57096e6c6d96fb19d8a62",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6446b421_3b820b88",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-15T13:58:56Z",
+      "side": 1,
+      "message": "I don\u0027t happen to own all the files though...",
+      "revId": "be25c867d63a8f8fa3f57096e6c6d96fb19d8a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da428241_14fec9ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-15T13:58:56Z",
+      "side": 1,
+      "message": "1. https://issues.chromium.org/issues/40286021\n2. Bazel is adapted manually. Used on linux only.\n3. I\u0027ll drop it. It kept running experimentally somewhere with low prio to check when it really breaks. But it\u0027s broken since a while now.",
+      "parentUuid": "79ed7ad6_cea8ae0e",
+      "revId": "be25c867d63a8f8fa3f57096e6c6d96fb19d8a62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
