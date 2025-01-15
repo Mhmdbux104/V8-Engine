@@ -51,6 +51,24 @@
       "parentUuid": "4e9c89ee_0222e027",
       "revId": "187cadcae976377411d84fb37e260d04a30c48b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c95263d_d3120c5c",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3868,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-01-15T09:25:47Z",
+      "side": 1,
+      "message": "Discussed offline and added comments.",
+      "parentUuid": "0bf7586f_118455c8",
+      "revId": "187cadcae976377411d84fb37e260d04a30c48b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
