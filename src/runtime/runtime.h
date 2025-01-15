@@ -467,6 +467,7 @@ namespace internal {
   F(LoadLookupSlotInsideTypeof, 1, 1)              \
   F(LoadLookupSlotForCall_Baseline, 2, 1)          \
                                                    \
+  F(PostFastNewClosure, 1, 1)                      \
   F(NewClosure, 2, 1)                              \
   F(NewClosure_Tenured, 2, 1)                      \
   F(NewFunctionContext, 1, 1)                      \
