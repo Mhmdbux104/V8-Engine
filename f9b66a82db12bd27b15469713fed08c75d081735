@@ -16,6 +16,69 @@
       "message": "PTAL",
       "revId": "f9b66a82db12bd27b15469713fed08c75d081735",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab594471_28256b82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-15T14:31:16Z",
+      "side": 1,
+      "message": "LGTM with comments.",
+      "revId": "f9b66a82db12bd27b15469713fed08c75d081735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6519d954_55db0e4e",
+        "filename": "src/codegen/arm64/macro-assembler-arm64.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2611,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-15T14:31:16Z",
+      "side": 1,
+      "message": "Why is this relevant here?",
+      "range": {
+        "startLine": 2611,
+        "startChar": 2,
+        "endLine": 2611,
+        "endChar": 56
+      },
+      "revId": "f9b66a82db12bd27b15469713fed08c75d081735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "61133302_0aef2d97",
+        "filename": "src/wasm/baseline/liftoff-assembler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 812,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-15T14:31:16Z",
+      "side": 1,
+      "message": "Perhaps this would be a nice place to guard with a `static_assert(sizeof(WasmCodePointer) \u003d\u003d kUInt32Size);`?",
+      "range": {
+        "startLine": 812,
+        "startChar": 71,
+        "endLine": 812,
+        "endChar": 75
+      },
+      "revId": "f9b66a82db12bd27b15469713fed08c75d081735",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
