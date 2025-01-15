@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "d05cc34c_2fac14de",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 3429636
+      },
+      "writtenOn": "2025-01-15T04:44:39Z",
+      "side": 1,
+      "message": "I added the current API (`GetSourcePosition`) and want to replace it with `GetScriptSourceLocation()`, but we don\u0027t need to remove it for potential future use cases.",
+      "parentUuid": "1f1110a4_0398d110",
+      "range": {
+        "startLine": 13,
+        "startChar": 0,
+        "endLine": 14,
+        "endChar": 24
+      },
+      "revId": "2f7dbd9df2883eb21c9f041ab235096f32d04fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "b4d20f9f_9514cc36",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 4
@@ -126,6 +150,24 @@
       "side": 1,
       "message": "Could you please expand on that? I don\u0027t know how to read your raw data, and I\u0027m not sure whether it includes the comparison I asked for (that is, comparing this new API vs. using the existing API in a different way to the current implementation).",
       "parentUuid": "0d3fa28a_815563d7",
+      "revId": "2f7dbd9df2883eb21c9f041ab235096f32d04fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5852a9f3_4995b5ea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3429636
+      },
+      "writtenOn": "2025-01-15T04:44:39Z",
+      "side": 1,
+      "message": "I compared the performance of `CapturePartialSourceLocationFromStack()` and `CapturePartialSourceLocationFromStackImproved()`.\n\nhttps://chromium-review.googlesource.com/c/chromium/src/+/6162577/3/third_party/blink/renderer/bindings/core/v8/script_promise_resolver.cc\n\nEach column in the flag tab and flag_improved tab shows the performance of each function call, measured while loading the outlook.com page. I ran six tests for each case to ensure consistency and accuracy.\n\n* flag tab: `CapturePartialSourceLocationFromStack()` runs `StackTrace::CurrentScriptNameOrSourceURL` and `frame-\u003eGetSourcePosition()`.\n* flag_improved tab: `CapturePartialSourceLocationFromStackImproved()` runs `frame-\u003eGetScriptSourceLocation()`.",
+      "parentUuid": "a882cb2c_faa9f152",
       "revId": "2f7dbd9df2883eb21c9f041ab235096f32d04fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
