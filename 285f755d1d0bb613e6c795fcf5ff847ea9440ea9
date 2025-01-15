@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33c5ddd2_8bb3dbda",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-15T14:47:31Z",
+      "side": 1,
+      "message": "Overall CL looks good",
+      "revId": "285f755d1d0bb613e6c795fcf5ff847ea9440ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7f48f804_d8576188",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-15T14:47:31Z",
+      "side": 1,
+      "message": "As asked offline: Why only handles? Anything stack-related should be pinned here.",
+      "range": {
+        "startLine": 767,
+        "startChar": 8,
+        "endLine": 767,
+        "endChar": 16
+      },
+      "revId": "285f755d1d0bb613e6c795fcf5ff847ea9440ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
