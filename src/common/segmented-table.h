@@ -189,9 +189,7 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   Address base() const;
 
   // Allocate a new segment in this table.
-  //
-  // The segment is initialized with freelist entries.
-  std::pair<Segment, FreelistHead> AllocateAndInitializeSegment();
+  Segment AllocateAndInitializeSegment();
 
   // Initialize a table segment with a freelist.
   //
