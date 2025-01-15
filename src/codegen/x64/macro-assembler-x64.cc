@@ -3354,7 +3354,8 @@ void MacroAssembler::ResolveWasmCodePointer(Register target,
   Label fail, ok;
 
   static_assert(sizeof(wasm::WasmCodePointerTableEntry) == 16);
-  shlq(target, Immediate(4));
+  static_assert(sizeof(WasmCodePointer) == kUInt32Size);
+  shll(target, Immediate(4));
 
   cmpl(Operand(kScratchRegister, target, ScaleFactor::times_1,
                wasm::WasmCodePointerTable::kOffsetOfSignatureHash),
