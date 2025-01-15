@@ -81,6 +81,30 @@
       },
       "revId": "b9f9d0ee03aa2833aa54de99f674bbb63e487261",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9914d6f_d27e6353",
+        "filename": "tools/testrunner/local/statusfile.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-15T13:48:21Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "32aa1fa4_1d967842",
+      "range": {
+        "startLine": 328,
+        "startChar": 2,
+        "endLine": 330,
+        "endChar": 50
+      },
+      "revId": "b9f9d0ee03aa2833aa54de99f674bbb63e487261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
