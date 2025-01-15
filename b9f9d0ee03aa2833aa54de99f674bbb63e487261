@@ -16,6 +16,47 @@
       "message": "PTAL; Michael for the python change, Jakob for wasm.",
       "revId": "b9f9d0ee03aa2833aa54de99f674bbb63e487261",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81f38511_de9a2035",
+        "filename": "tools/testrunner/local/statusfile.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 330,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-15T13:34:51Z",
+      "side": 1,
+      "message": "Use get with default.  The AI suggestion is good, but might lack indentation for 80 chars...",
+      "range": {
+        "startLine": 328,
+        "startChar": 2,
+        "endLine": 330,
+        "endChar": 50
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "2404419d_ce293249",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/testrunner/local/statusfile.py",
+              "range": {
+                "startLine": 328,
+                "startChar": 0,
+                "endLine": 331,
+                "endChar": 0
+              },
+              "replacement": "  test_extensions \u003d JS_TEST_EXTENSIONS.get(basename, DEFAULT_JS_TEST_EXTENSIONS)\n"
+            }
+          ]
+        }
+      ],
+      "revId": "b9f9d0ee03aa2833aa54de99f674bbb63e487261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
