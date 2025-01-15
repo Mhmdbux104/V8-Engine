@@ -1,0 +1,56 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "584ac56f_1830066d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2025-01-15T14:03:06Z",
+      "side": 1,
+      "message": "Awesome, LGTM!",
+      "revId": "658d99820729bb5035343890d8090de3ff997b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "621e0521_ad7db9b9",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 558,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2025-01-15T14:03:06Z",
+      "side": 1,
+      "message": "Maybe add a comment, that this has to happen BEFORE the `TRACE_EVENTx` macro.",
+      "fixSuggestions": [
+        {
+          "fixId": "0b117c04_b8184166",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/inspector/v8-console.cc",
+              "range": {
+                "startLine": 558,
+                "startChar": 0,
+                "endLine": 558,
+                "endChar": 0
+              },
+              "replacement": "  // This has to happen BEFORE the `TRACE_EVENTx` macro.\n"
+            }
+          ]
+        }
+      ],
+      "revId": "658d99820729bb5035343890d8090de3ff997b8d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
