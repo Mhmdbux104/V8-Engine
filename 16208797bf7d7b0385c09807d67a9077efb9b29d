@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1ba1c8d_9b2c9a07",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2025-01-15T09:41:03Z",
+      "side": 1,
+      "message": "Hey Leszek! Could you take a quick look please?",
+      "revId": "16208797bf7d7b0385c09807d67a9077efb9b29d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
