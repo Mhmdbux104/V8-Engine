@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99c67349_5947a712",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 521,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-15T14:39:45Z",
+      "side": 1,
+      "message": "maybe in a followup we can even get rid of this wrapper entirely",
+      "range": {
+        "startLine": 521,
+        "startChar": 5,
+        "endLine": 521,
+        "endChar": 16
+      },
+      "revId": "7ce50888e5e960308048c11f7e776863ae0099d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
