@@ -43,6 +43,47 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "57ccffab_97e4c06b",
+        "filename": "include/v8-callbacks.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-15T18:13:20Z",
+      "side": 1,
+      "message": "I don\u0027t think so unfortunately. With that new API we can\u0027t update crash key values and we seem to do this here [0]. Not sure this is still necessary though. But this and the potential issue of \"leaking\" the crash key pointers (because we don\u0027t store it in static local variables) make me feel like we should keep it for now.\n\n0: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/heap/scavenger.cc;l\u003d385;drc\u003dc6e126c72251bf1066d793f49f2eb5cfda0a6ae0",
+      "parentUuid": "a5baac7e_8e9b269e",
+      "range": {
+        "startLine": 251,
+        "startChar": 6,
+        "endLine": 251,
+        "endChar": 25
+      },
+      "revId": "801ff78414c2a0074f943b8f7763faa5926b074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b16a1bc9_ca2f0435",
+        "filename": "include/v8-callbacks.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-15T18:13:20Z",
+      "side": 1,
+      "message": "We could make this callback return a void*. I believe we could use that return value in the future to update crash key values. We could also store it in static local variables similar to all the uses of AllocateCrashKey in Chromium do. Wdyt?",
+      "revId": "801ff78414c2a0074f943b8f7763faa5926b074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f06c6322_23760629",
         "filename": "src/heap/heap.h",
         "patchSetId": 12
@@ -54,6 +95,30 @@
       "writtenOn": "2025-01-15T17:15:19Z",
       "side": 1,
       "message": "\u003d0?",
+      "range": {
+        "startLine": 2472,
+        "startChar": 11,
+        "endLine": 2472,
+        "endChar": 23
+      },
+      "revId": "801ff78414c2a0074f943b8f7763faa5926b074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7ed087a_c3183201",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2472,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-15T18:13:20Z",
+      "side": 1,
+      "message": "You mean zeroing all fields of this struct? If so should we use zero-initialization in `FatalProcessOutOfMemory` to achieve basically the same thing?",
+      "parentUuid": "f06c6322_23760629",
       "range": {
         "startLine": 2472,
         "startChar": 11,

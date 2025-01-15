@@ -34,6 +34,24 @@
       "parentUuid": "955d0676_17ac4fe3",
       "revId": "c3503d471affe6c764b46cc8f663d3f91447e982",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e689bd1d_2d6b66f5",
+        "filename": "src/api/api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-15T18:13:20Z",
+      "side": 0,
+      "message": "Yes exactly. I saw we printed it but I don\u0027t see that we actually recorded the stack trace in it.",
+      "parentUuid": "c0fcbcf9_9f118a56",
+      "revId": "c3503d471affe6c764b46cc8f663d3f91447e982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
