@@ -2271,6 +2271,17 @@ void KeyedStoreIC::UpdateStoreElement(Handle<Map> receiver_map,
       monomorphic_map = new_receiver_map;
     }
     Handle<Object> handler = StoreElementHandler(monomorphic_map, store_mode);
+    if ((*receiver_map ==
+             isolate()->native_context()->js_array_holey_smi_elements_map() &&
+         *new_receiver_map ==
+             isolate()->native_context()->js_array_holey_elements_map()) ||
+        (*receiver_map ==
+             isolate()->native_context()->js_array_packed_smi_elements_map() &&
+         *new_receiver_map ==
+             isolate()->native_context()->js_array_packed_elements_map())) {
+      nexus()->vector()->set_smi_elements_to_non_smi_elements_state(
+          SmiElementsToNonSmiElementsState::kTrue);
+    }
     return ConfigureVectorState(DirectHandle<Name>(), monomorphic_map, handler);
   }
 

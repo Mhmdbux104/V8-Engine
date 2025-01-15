@@ -309,6 +309,7 @@ TF_BUILTIN(FastNewClosure, ConstructorBuiltinsAssembler) {
       HeapConstantNoHole(BUILTIN_CODE(isolate(), CompileLazy));
   StoreCodePointerField(result, JSFunction::kCodeOffset, lazy_builtin);
 #endif  // V8_ENABLE_LEAPTIERING
+  CallRuntime(Runtime::kPostFastNewClosure, context, result);
   Return(result);
 }
 
