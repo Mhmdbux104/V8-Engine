@@ -3277,7 +3277,8 @@ TNode<Float64T> CodeStubAssembler::LoadFixedDoubleArrayElement(
              IsOffsetInBounds(offset, LoadAndUntagFixedArrayBaseLength(object),
                               OFFSET_OF_DATA_START(FixedDoubleArray),
                               HOLEY_DOUBLE_ELEMENTS));
-  return LoadDoubleWithHoleCheck(object, offset, if_hole, machine_type);
+  return LoadDoubleWithUndefinedAndHoleCheck(object, offset, /*FIXME*/ nullptr,
+                                             if_hole, machine_type);
 }
 
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
@@ -3409,37 +3410,39 @@ TNode<BoolT> CodeStubAssembler::IsDoubleUndefined(TNode<Object> base,
 }
 
 TNode<BoolT> CodeStubAssembler::IsDoubleUndefined(TNode<Float64T> value) {
-  TNode<Int64T> bits = BitcastFloat64ToInt64(value);
-  return Word64Equal(bits, Int64Constant(kUndefinedNanInt64));
-}
-#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
-
-TNode<Float64T> CodeStubAssembler::LoadDoubleWithHoleCheck(
-    TNode<Object> base, TNode<IntPtrT> offset, Label* if_hole,
-    MachineType machine_type) {
-  if (if_hole) {
-    GotoIf(IsDoubleHole(base, offset), if_hole);
-  }
-  if (machine_type.IsNone()) {
-    // This means the actual value is not needed.
-    return TNode<Float64T>();
-#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+  if (Is64()) {
+    TNode<Int64T> bits = BitcastFloat64ToInt64(value);
+    return Word64Equal(bits, Int64Constant(kUndefinedNanInt64));
   } else {
-    CSA_DCHECK(this, Word32BinaryNot(IsDoubleUndefined(base, offset)));
-#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+    TNode<Uint32T> bits_upper = Float64ExtractHighWord32(value);
+    return Word32Equal(bits_upper, Int32Constant(kUndefinedNanUpper32));
   }
-  return UncheckedCast<Float64T>(Load(machine_type, base, offset));
 }
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
 
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
 TNode<Float64T> CodeStubAssembler::LoadDoubleWithUndefinedAndHoleCheck(
     TNode<Object> base, TNode<IntPtrT> offset, Label* if_undefined,
     Label* if_hole, MachineType machine_type) {
-  DCHECK_NOT_NULL(if_undefined);
   if (if_hole) {
     GotoIf(IsDoubleHole(base, offset), if_hole);
   }
-  GotoIf(IsDoubleUndefined(base, offset), if_undefined);
+  if (if_undefined) {
+    GotoIf(IsDoubleUndefined(base, offset), if_undefined);
+  }
+  if (machine_type.IsNone()) {
+    // This means the actual value is not needed.
+    return TNode<Float64T>();
+  }
+  return UncheckedCast<Float64T>(Load(machine_type, base, offset));
+}
+#else
+TNode<Float64T> CodeStubAssembler::LoadDoubleWithUndefinedAndHoleCheck(
+    TNode<Object> base, TNode<IntPtrT> offset, Label* if_undefined,
+    Label* if_hole, MachineType machine_type) {
+  if (if_hole) {
+    GotoIf(IsDoubleHole(base, offset), if_hole);
+  }
   if (machine_type.IsNone()) {
     // This means the actual value is not needed.
     return TNode<Float64T>();
@@ -5461,8 +5464,9 @@ TNode<FixedArrayBase> CodeStubAssembler::ExtractFixedDoubleArrayFillingHoles(
 
     Label if_hole(this);
 
-    TNode<Float64T> value = LoadDoubleWithHoleCheck(
-        from_array, var_from_offset.value(), &if_hole, MachineType::Float64());
+    TNode<Float64T> value = LoadDoubleWithUndefinedAndHoleCheck(
+        from_array, var_from_offset.value(), nullptr, &if_hole,
+        MachineType::Float64());
 
     StoreNoWriteBarrier(MachineRepresentation::kFloat64, to_array_adjusted,
                         to_offset, value);
@@ -6295,8 +6299,8 @@ TNode<Object> CodeStubAssembler::LoadElementAndPrepareForStore(
     BIND(&done);
     return result.value();
 #else
-    TNode<Float64T> value =
-        LoadDoubleWithHoleCheck(array, offset, if_hole, MachineType::Float64());
+    TNode<Float64T> value = LoadDoubleWithUndefinedAndHoleCheck(
+        array, offset, nullptr, if_hole, MachineType::Float64());
     return AllocateHeapNumberWithValue(value);
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
   } else {
@@ -6315,8 +6319,8 @@ TNode<Float64T> CodeStubAssembler::LoadElementAndPrepareForStore(
   CSA_DCHECK(this, IsFixedArrayWithKind(array, from_kind));
   DCHECK(IsDoubleElementsKind(to_kind));
   if (IsDoubleElementsKind(from_kind)) {
-    return LoadDoubleWithHoleCheck(array, offset, if_hole,
-                                   MachineType::Float64());
+    return LoadDoubleWithUndefinedAndHoleCheck(array, offset, nullptr, if_hole,
+                                               MachineType::Float64());
   } else {
     TNode<Object> value = Load<Object>(array, offset);
     if (if_hole) {
@@ -6485,8 +6489,11 @@ TNode<Float64T> CodeStubAssembler::TryTaggedToFloat64(
       TaggedIsSmi(value), [&]() { return SmiToFloat64(CAST(value)); },
       [&]() {
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+        // Print("TryTaggedToFloat64 [check for undefined]");
         if (if_valueisundefined) {
+          // Print("TryTaggedToFloat64 [check for undefined ->]");
           GotoIf(IsUndefined(value), if_valueisundefined);
+          // Print("TryTaggedToFloat64 [undefined check passed]");
         }
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
         GotoIfNot(IsHeapNumber(CAST(value)), if_valueisnotnumber);
