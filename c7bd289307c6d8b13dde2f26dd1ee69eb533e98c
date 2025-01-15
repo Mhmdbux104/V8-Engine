@@ -1,0 +1,130 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e75b357_d5e00f32",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-15T09:18:27Z",
+      "side": 1,
+      "message": "LGTM with a nit about auto.",
+      "revId": "c7bd289307c6d8b13dde2f26dd1ee69eb533e98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12490fa7_faec0584",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 623,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-15T09:18:27Z",
+      "side": 1,
+      "message": "`float*`?\nTry to avoid `auto` unless it is needed / provides benefits or the type is obvious (e.g. `auto z \u003d static_cast\u003cX\u003e(y)`)",
+      "range": {
+        "startLine": 623,
+        "startChar": 2,
+        "endLine": 623,
+        "endChar": 6
+      },
+      "revId": "c7bd289307c6d8b13dde2f26dd1ee69eb533e98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e769633_fd12cd2f",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 633,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-15T09:18:27Z",
+      "side": 1,
+      "message": "Nit: `float`.",
+      "range": {
+        "startLine": 633,
+        "startChar": 4,
+        "endLine": 633,
+        "endChar": 8
+      },
+      "revId": "c7bd289307c6d8b13dde2f26dd1ee69eb533e98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "376c7525_fa476486",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3444,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-15T09:18:27Z",
+      "side": 1,
+      "message": "Nice!",
+      "revId": "c7bd289307c6d8b13dde2f26dd1ee69eb533e98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "289437a4_53e724db",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3445,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-15T09:18:27Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 3445,
+        "startChar": 2,
+        "endLine": 3445,
+        "endChar": 6
+      },
+      "revId": "c7bd289307c6d8b13dde2f26dd1ee69eb533e98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12859e0c_ab70f32b",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 3460,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-15T09:18:27Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 3460,
+        "startChar": 6,
+        "endLine": 3460,
+        "endChar": 10
+      },
+      "revId": "c7bd289307c6d8b13dde2f26dd1ee69eb533e98c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
