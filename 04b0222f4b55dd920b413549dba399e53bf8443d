@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5cd8b345_61bec22f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1440073
+      },
+      "writtenOn": "2025-01-15T18:07:18Z",
+      "side": 1,
+      "message": "Can you take a look? I lost the rubber stamper again.\n\nI have to cherry pick two reverts:\nhttps://crrev.com/c/6172048 and https://crrev.com/c/6175164",
+      "revId": "04b0222f4b55dd920b413549dba399e53bf8443d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
