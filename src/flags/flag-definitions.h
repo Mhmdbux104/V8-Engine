@@ -2875,6 +2875,9 @@ DEFINE_BOOL_READONLY(expose_memory_corruption_api, false,
                      "--sandbox-testing and --sandbox-fuzzing.")
 #endif
 
+DEFINE_BOOL(fast_external_entity_table_alloc, true, "")
+DEFINE_BOOL(trace_fast_external_entity_table_alloc, false, "")
+
 #if defined(V8_OS_AIX) && defined(COMPONENT_BUILD)
 // FreezeFlags relies on mprotect() method, which does not work by default on
 // shared mem: https://www.ibm.com/docs/en/aix/7.2?topic=m-mprotect-subroutine

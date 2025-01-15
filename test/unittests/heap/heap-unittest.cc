@@ -724,7 +724,7 @@ TEST_F(HeapTest, Regress364396306) {
       v8::HandleScope scope(reinterpret_cast<v8::Isolate*>(iso));
       do {
         iso->factory()->NewExternal(external_int);
-      } while (space->freelist_length() > 1);
+      } while (space->FreeEntriesForTesting() > 1);
     }
     {
       v8::HandleScope scope(reinterpret_cast<v8::Isolate*>(iso));
