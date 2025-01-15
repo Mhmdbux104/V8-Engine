@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b287b23e_47081d4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-15T12:40:19Z",
+      "side": 1,
+      "message": "PTAL; Michael for the python change, Jakob for wasm.",
+      "revId": "b9f9d0ee03aa2833aa54de99f674bbb63e487261",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
