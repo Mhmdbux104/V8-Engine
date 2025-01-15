@@ -369,6 +369,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "591a2b75_8c480fe5",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-15T22:59:28Z",
+      "side": 1,
+      "message": "Makes sense. Thanks and done.",
+      "parentUuid": "f39033fa_d9d12976",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32bcaa0f_6984c615",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 378,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-15T22:59:28Z",
+      "side": 1,
+      "message": "base::vector for pairs and hard code the length.",
+      "parentUuid": "f39033fa_d9d12976",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "be1f9404_bd48f765",
@@ -430,6 +466,30 @@
       "side": 1,
       "message": "I meant that functions that convert from `Foo` to `Bar` can usually just be named `ToBar` instead of `FooToBar`, because the type signature is `ToBar(const Foo\u0026 foo)`, the C++ compiler will error out if you try to pass a non-`Foo` value to `ToBar` anyway.\n\nThis is just a naming nit, I also don\u0027t mind if you prefer to leave the functions with their current names.",
       "parentUuid": "84d2de59_ca171cc9",
+      "range": {
+        "startLine": 381,
+        "startChar": 16,
+        "endLine": 381,
+        "endChar": 40
+      },
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "38c9d305_f4ec506f",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 381,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-15T22:59:28Z",
+      "side": 1,
+      "message": "Got it. Done.",
+      "parentUuid": "aa5b75ce_5a7c00a5",
       "range": {
         "startLine": 381,
         "startChar": 16,
@@ -682,6 +742,24 @@
       "side": 1,
       "message": "The `Object::ToString` itself is confusing because you\u0027re not doing any conversion from objects, please do a `Cast\u003cString\u003e` directly.\n\nAdditionally, `!IsJSObject` is incorrect from the spec\u0027s perspective, since the spec also disallows non-string primitives like numbers and booleans.",
       "parentUuid": "8062c1f1_f034f8ee",
+      "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c8723ae3_b5d6f5ed",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 39
+      },
+      "lineNbr": 438,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-15T22:59:28Z",
+      "side": 1,
+      "message": "Got it. Thanks!",
+      "parentUuid": "9c61f0cf_acecc868",
       "revId": "eff86734d6efb456a012d3d70b9289af3d62dd02",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

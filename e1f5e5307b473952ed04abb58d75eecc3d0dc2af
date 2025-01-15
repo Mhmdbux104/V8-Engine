@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "067c2b75_32cec6ce",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 351,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-15T22:59:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12892790_7d3aa1cd",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97a60713_437c08f0",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-14T21:59:42Z",
       "side": 1,
       "message": "Ditto here.",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9c884c7c_7d346de4",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 362,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-15T22:59:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97a60713_437c08f0",
       "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -69,6 +105,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0c39381a_d2972c1d",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-15T22:59:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98e589d3_0e20e26f",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c42e75b_c398b26f",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 397,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-15T22:59:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "98e589d3_0e20e26f",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d0f016bd_862d2340",
@@ -82,6 +154,24 @@
       "writtenOn": "2025-01-14T21:59:42Z",
       "side": 1,
       "message": "If this is really unreachable it should be `UNREACHABLE()`.",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "acea91e6_e7e7175b",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-15T22:59:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d0f016bd_862d2340",
       "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +199,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1cd425a0_5992c7ca",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-15T22:59:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "475d1810_34d773c1",
+      "range": {
+        "startLine": 463,
+        "startChar": 34,
+        "endLine": 463,
+        "endChar": 45
+      },
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f26d5a4b_1f7ed5d2",
@@ -122,6 +236,24 @@
       "writtenOn": "2025-01-14T21:59:42Z",
       "side": 1,
       "message": "Stale commented out code?",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "711225c2_d4fbd1ef",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 468,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-15T22:59:28Z",
+      "side": 1,
+      "message": "oops sorry about that.",
+      "parentUuid": "f26d5a4b_1f7ed5d2",
       "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -143,6 +275,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ec925e5_1cef9044",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-15T22:59:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "85ea4388_18714f6a",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3b127bec_05aa36ee",
@@ -156,6 +306,24 @@
       "writtenOn": "2025-01-14T21:59:42Z",
       "side": 1,
       "message": "You should be able to use the `MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION` macro here.",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd17642a_aeccf3de",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-15T22:59:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3b127bec_05aa36ee",
       "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -177,6 +345,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "36bec918_cad1cc05",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-15T22:59:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7e2d72b4_18e525dc",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4e9f217b_ff08f70e",
@@ -194,6 +380,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7545982f_fbf22174",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 555,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-15T22:59:28Z",
+      "side": 1,
+      "message": "That\u0027s right. Previously I was creating `ArrayBuffer` to pass its backing_store to `base64_to_binary_safe` so I need the scope before it. After changing the approach to not pass the backing_store, I forgot to move `AllowGarbageCollection` scope. Thanks for catching it.",
+      "parentUuid": "4e9f217b_ff08f70e",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "919f40c6_4b7116b8",
@@ -207,6 +411,24 @@
       "writtenOn": "2025-01-14T21:59:42Z",
       "side": 1,
       "message": "This buffer is being leaked. Please put it in a `unique_ptr`.",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0996044f_5dcd2fbf",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 556,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-15T22:59:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "919f40c6_4b7116b8",
       "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -245,6 +467,42 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "91ae2752_0935fdcf",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-15T22:59:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16283fbd_f2b3af0d",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d52877e_dab658b9",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 574,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-15T22:59:28Z",
+      "side": 1,
+      "message": "I was able to rafactor part of it.",
+      "parentUuid": "b5ba91f8_316c0d79",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5d5156c4_a08b1837",
@@ -258,6 +516,24 @@
       "writtenOn": "2025-01-14T21:59:42Z",
       "side": 1,
       "message": "`memcpy`.",
+      "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "652673e3_af2aefbd",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 40
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-15T22:59:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5d5156c4_a08b1837",
       "revId": "e1f5e5307b473952ed04abb58d75eecc3d0dc2af",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
