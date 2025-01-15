@@ -16,6 +16,92 @@
       "message": "PTAL",
       "revId": "92673731d7c8844fa149726b79d72758dc5b9981",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73c73393_ebd11e9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-15T10:24:34Z",
+      "side": 1,
+      "message": "lgtm with suggestions",
+      "revId": "92673731d7c8844fa149726b79d72758dc5b9981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfd5e6cb_c7998c58",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-15T10:24:34Z",
+      "side": 1,
+      "message": "`size_t`?",
+      "range": {
+        "startLine": 154,
+        "startChar": 49,
+        "endLine": 154,
+        "endChar": 57
+      },
+      "revId": "92673731d7c8844fa149726b79d72758dc5b9981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "01fba83b_61c0b7c1",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 204,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-15T10:24:34Z",
+      "side": 1,
+      "message": "IIUC, accoring to the usages this supposed to be `size_t` too.",
+      "range": {
+        "startLine": 204,
+        "startChar": 49,
+        "endLine": 204,
+        "endChar": 57
+      },
+      "revId": "92673731d7c8844fa149726b79d72758dc5b9981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46515a40_ce8d2645",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 226,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-15T10:24:34Z",
+      "side": 1,
+      "message": "Here and in other places: how about defining count as `size_t` and avoid static casts?",
+      "range": {
+        "startLine": 226,
+        "startChar": 4,
+        "endLine": 226,
+        "endChar": 12
+      },
+      "revId": "92673731d7c8844fa149726b79d72758dc5b9981",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
