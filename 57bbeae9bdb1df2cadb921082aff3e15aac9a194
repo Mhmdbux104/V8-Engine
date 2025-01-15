@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "943e0fba_9e7526e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-15T14:45:38Z",
+      "side": 1,
+      "message": "LGTM.\n\nI also see some comments in `maglev-graph-building-phase.cc` referring to `v8_flags.trap_on_abort`.\n\nHopefully this won\u0027t make it more difficult to debug issues in production scenarios! We may have to revert it otherwise.",
+      "revId": "57bbeae9bdb1df2cadb921082aff3e15aac9a194",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
