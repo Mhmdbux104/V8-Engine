@@ -33,6 +33,24 @@
       "message": "Looks like this block was also processed for the is_clang case, right? I assume then these are all msvc flags, but clang also didn\u0027t complaing for getting those passed?",
       "revId": "01538e092b826f9562a106f288b7b853f5add03b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce569c20_0df8d063",
+        "filename": "BUILD.gn",
+        "patchSetId": 3
+      },
+      "lineNbr": 1635,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2025-01-15T14:04:36Z",
+      "side": 0,
+      "message": "Right, these were previously passed to clang-cl which ignored almost all of them silently. (I think it understands like 4, e.g. /wd4996 and maps them to -Wno-deprecated-declarations, but removing all the flags seems to not break anything, so that\u0027s what I went with.)",
+      "parentUuid": "d01f952a_fd1f79b0",
+      "revId": "01538e092b826f9562a106f288b7b853f5add03b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
