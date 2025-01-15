@@ -33,6 +33,24 @@
       "message": "Please add an explanation of why it\u0027s okay to discard to `flags` state of after `VisitLoopChoiceLoopNode`.",
       "revId": "187cadcae976377411d84fb37e260d04a30c48b9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0bf7586f_118455c8",
+        "filename": "src/regexp/regexp-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3868,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-01-15T08:54:14Z",
+      "side": 1,
+      "message": "Not 100% sure what you mean with that.\n`flags` state is set as if we visited `loop_node` before `continue_node`, which is the \"normal\" visitation order.",
+      "parentUuid": "4e9c89ee_0222e027",
+      "revId": "187cadcae976377411d84fb37e260d04a30c48b9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
