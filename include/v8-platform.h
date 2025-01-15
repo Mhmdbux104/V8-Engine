@@ -627,6 +627,11 @@ class PageAllocator {
    * and RemapSharedPages must also be overridden.
    */
   virtual bool CanAllocateSharedPages() { return false; }
+
+  /**
+   * Returns the number of allocated bytes by this PageAllocator instance.
+   */
+  virtual size_t AllocatedSize() { return 0; }
 };
 
 /**
