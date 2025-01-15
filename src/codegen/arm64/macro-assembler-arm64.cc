@@ -2608,6 +2608,7 @@ void MacroAssembler::ResolveWasmCodePointer(Register target,
   Mov(scratch, global_jump_table);
 #ifdef V8_ENABLE_SANDBOX
   static_assert(sizeof(wasm::WasmCodePointerTableEntry) == 16);
+  static_assert(sizeof(wasm::WasmCodePointer) == kUInt32Size);
   Add(target, scratch, Operand(target, LSL, 4));
   Ldr(scratch,
       MemOperand(target, wasm::WasmCodePointerTable::kOffsetOfSignatureHash));
