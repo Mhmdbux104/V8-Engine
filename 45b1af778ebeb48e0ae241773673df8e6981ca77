@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1aeae90_2fd4b8fd",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 10008,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-01-15T12:20:13Z",
+      "side": 1,
+      "message": "Thanks but in this case I think it is still required.\nI\u0027m observing this stack trace for the following command:\ninspector-test test/inspector/protocol-test.js test/inspector/runtime/regression-732717.js --random-seed\u003d1086644214 --nohard-abort --verify-heap --enable-slow-asserts --testing-d8-test-runner\n\nV8HeapCompressionSchemeImpl\u003cv8::internal::MainCage\u003e::DecompressTagged\u003cunsigned long\u003e\nReadOnlyRoots::address_at\nReadOnlyRoots::object_at\nReadOnlyRoots::CheckType_termination_exception\nReadOnlyRoots::termination_exception\nIsolate::is_execution_terminating\n\nUpdate: I\u0027ve moved isolate scope so this becomes not necessary.",
+      "parentUuid": "211fc220_e3fdaa5e",
+      "revId": "45b1af778ebeb48e0ae241773673df8e6981ca77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b0a5798c_659e195d",
@@ -35,6 +53,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "249a66fe_f18da53a",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-01-15T12:20:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b0a5798c_659e195d",
+      "revId": "45b1af778ebeb48e0ae241773673df8e6981ca77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb4acf3c_765045b1",
@@ -48,6 +84,24 @@
       "writtenOn": "2025-01-13T16:18:44Z",
       "side": 1,
       "message": "Please add the comment about this scope.",
+      "revId": "45b1af778ebeb48e0ae241773673df8e6981ca77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e2fce90_735fcb63",
+        "filename": "src/wasm/c-api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 953,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-01-15T12:20:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bb4acf3c_765045b1",
       "revId": "45b1af778ebeb48e0ae241773673df8e6981ca77",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
