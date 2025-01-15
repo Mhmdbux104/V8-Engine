@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "801ff78414c2a0074f943b8f7763faa5926b074d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5baac7e_8e9b269e",
+        "filename": "include/v8-callbacks.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-15T17:15:19Z",
+      "side": 1,
+      "message": "Can we deprecate the other API?",
+      "range": {
+        "startLine": 251,
+        "startChar": 6,
+        "endLine": 251,
+        "endChar": 25
+      },
+      "revId": "801ff78414c2a0074f943b8f7763faa5926b074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f06c6322_23760629",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2472,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-15T17:15:19Z",
+      "side": 1,
+      "message": "\u003d0?",
+      "range": {
+        "startLine": 2472,
+        "startChar": 11,
+        "endLine": 2472,
+        "endChar": 23
+      },
+      "revId": "801ff78414c2a0074f943b8f7763faa5926b074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

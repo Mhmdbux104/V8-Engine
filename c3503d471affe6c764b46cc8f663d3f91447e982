@@ -16,6 +16,24 @@
       "message": "I don\u0027t think js_stacktrace was filled, so I dropped it.",
       "revId": "c3503d471affe6c764b46cc8f663d3f91447e982",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0fcbcf9_9f118a56",
+        "filename": "src/api/api.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-15T17:15:19Z",
+      "side": 0,
+      "message": "I guess it was only ever used in prints on OOMs?",
+      "parentUuid": "955d0676_17ac4fe3",
+      "revId": "c3503d471affe6c764b46cc8f663d3f91447e982",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
