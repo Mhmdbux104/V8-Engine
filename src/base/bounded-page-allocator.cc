@@ -259,5 +259,10 @@ const char* BoundedPageAllocator::AllocationStatusToString(
   }
 }
 
+size_t BoundedPageAllocator::AllocatedSize() {
+  SpinningMutexGuard guard(&mutex_);
+  return size();
+}
+
 }  // namespace base
 }  // namespace v8
