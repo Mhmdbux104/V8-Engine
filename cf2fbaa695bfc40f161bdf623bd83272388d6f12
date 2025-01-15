@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68647d3f_63c92a3b",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 622,
+      "author": {
+        "id": 3296408
+      },
+      "writtenOn": "2025-01-15T08:04:45Z",
+      "side": 1,
+      "message": "There are a lot of enums across V8 code and here it\u0027s used in pretty natural way to introduce a seria of sequential indexes, but I\u0027ve fixed enum names accoringly to\n\nhttps://google.github.io/styleguide/cppguide.html#Enumerator_Names\n\nYes, I understand that the memory is allocated by pages, it just implies \"allocate a memory for at least X elements\" logic",
+      "parentUuid": "8c801dde_f542738c",
+      "revId": "cf2fbaa695bfc40f161bdf623bd83272388d6f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "402b8f88_9d32e06f",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-01-14T09:50:26Z",
       "side": 1,
       "message": "If you use `WasmRunner\u003cvoid\u003e`, you could avoid this load.",
+      "range": {
+        "startLine": 630,
+        "startChar": 11,
+        "endLine": 630,
+        "endChar": 59
+      },
+      "revId": "cf2fbaa695bfc40f161bdf623bd83272388d6f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11da310c_51a65292",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 630,
+      "author": {
+        "id": 3296408
+      },
+      "writtenOn": "2025-01-15T08:04:45Z",
+      "side": 1,
+      "message": "I thought about that but it requires for a couple of little changes to wasm-run-utils.h\n\nFixed",
+      "parentUuid": "402b8f88_9d32e06f",
       "range": {
         "startLine": 630,
         "startChar": 11,
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea39186_89d394cb",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3441,
+      "author": {
+        "id": 3296408
+      },
+      "writtenOn": "2025-01-15T08:04:45Z",
+      "side": 1,
+      "message": "Fixed enum names",
+      "parentUuid": "1e7334cf_65f26cf7",
+      "revId": "cf2fbaa695bfc40f161bdf623bd83272388d6f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8745fa53_7cd4d4ea",
@@ -88,6 +148,30 @@
       "writtenOn": "2025-01-14T09:50:26Z",
       "side": 1,
       "message": "Same here, just use `WasmRunner\u003cvoid\u003e` and avoid this line.",
+      "range": {
+        "startLine": 3458,
+        "startChar": 11,
+        "endLine": 3458,
+        "endChar": 59
+      },
+      "revId": "cf2fbaa695bfc40f161bdf623bd83272388d6f12",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "58c90075_16ae89c5",
+        "filename": "test/cctest/wasm/test-run-wasm.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 3458,
+      "author": {
+        "id": 3296408
+      },
+      "writtenOn": "2025-01-15T08:04:45Z",
+      "side": 1,
+      "message": "Fixed",
+      "parentUuid": "8745fa53_7cd4d4ea",
       "range": {
         "startLine": 3458,
         "startChar": 11,
