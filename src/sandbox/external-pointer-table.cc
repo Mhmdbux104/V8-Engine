@@ -105,6 +105,10 @@ uint32_t ExternalPointerTable::EvacuateAndSweepAndCompact(Space* space,
   space->freelist_head_.store(kEntryAllocationIsForbiddenMarker,
                               std::memory_order_relaxed);
 
+  uint32_t current_fast_alloc_next =
+      space->fast_alloc_next_.load(std::memory_order_relaxed);
+  space->fast_alloc_next_.store(0, std::memory_order_release);
+
   SegmentsIterator<Segment, CompactionResult> segments_iter;
   Histogram* counter = counters->external_pointer_table_compaction_outcome();
   CompactionResult space_compaction = FinishCompaction(space, counter);
@@ -128,6 +132,7 @@ uint32_t ExternalPointerTable::EvacuateAndSweepAndCompact(Space* space,
 
     FreelistHead empty_freelist;
     from_space->freelist_head_.store(empty_freelist, std::memory_order_relaxed);
+    from_space->clear_fast_alloc();
 
     for (Address field : from_space->invalidated_fields_)
       space->invalidated_fields_.push_back(field);
@@ -159,13 +164,18 @@ uint32_t ExternalPointerTable::EvacuateAndSweepAndCompact(Space* space,
         compaction.success &&
         segment.first_entry() >= compaction.start_of_evacuation_area;
 
+    bool is_fast_alloc_segment = current_fast_alloc_next != 0 &&
+                                 segment.Contains(current_fast_alloc_next);
+    uint32_t last_index = is_fast_alloc_segment ? current_fast_alloc_next - 1
+                                                : segment.last_entry();
+
     // Remember the state of the freelist before this segment in case this
     // segment turns out to be completely empty and we deallocate it.
     uint32_t previous_freelist_head = current_freelist_head;
     uint32_t previous_freelist_length = current_freelist_length;
 
     // Process every entry in this segment, again going top to bottom.
-    for (uint32_t i = segment.last_entry(); i >= segment.first_entry(); i--) {
+    for (uint32_t i = last_index; i >= segment.first_entry(); i--) {
       auto payload = at(i).GetRawPayload();
       if (payload.ContainsEvacuationEntry()) {
         // Segments that will be evacuated cannot contain evacuation entries
@@ -236,8 +246,14 @@ uint32_t ExternalPointerTable::EvacuateAndSweepAndCompact(Space* space,
     // Note: for segments that will be evacuated, we could avoid building up a
     // freelist, but it's probably not worth the effort.
     uint32_t free_entries = current_freelist_length - previous_freelist_length;
+    if (is_fast_alloc_segment) {
+      free_entries += segment.last_entry() - current_fast_alloc_next;
+    }
     bool segment_is_empty = free_entries == kEntriesPerSegment;
     if (segment_is_empty || segment_will_be_evacuated) {
+      if (is_fast_alloc_segment) {
+        current_fast_alloc_next = 0;
+      }
       segments_to_deallocate.push_back(segment);
       // Restore the state of the freelist before this segment.
       current_freelist_head = previous_freelist_head;
@@ -258,6 +274,7 @@ uint32_t ExternalPointerTable::EvacuateAndSweepAndCompact(Space* space,
     //  CHECK(!at(i).HasExternalPointer(kAnyExternalPointerTag));
     //}
 #endif
+    DCHECK(!segment.Contains(current_fast_alloc_next));
     FreeTableSegment(segment);
     space->segments_.erase(segment);
   }
@@ -267,6 +284,9 @@ uint32_t ExternalPointerTable::EvacuateAndSweepAndCompact(Space* space,
   FreelistHead new_freelist(current_freelist_head, current_freelist_length);
   space->freelist_head_.store(new_freelist, std::memory_order_release);
   DCHECK_EQ(space->freelist_length(), current_freelist_length);
+
+  space->fast_alloc_next_.store(current_fast_alloc_next,
+                                std::memory_order_release);
 
   uint32_t num_live_entries = space->capacity() - current_freelist_length;
   counters->external_pointers_count()->AddSample(num_live_entries);

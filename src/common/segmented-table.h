@@ -69,6 +69,10 @@ class V8_EXPORT_PRIVATE SegmentedTable {
     // Returns the segment containing the entry at the given index.
     static Segment Containing(uint32_t entry_index);
 
+    bool Contains(uint32_t entry_index) const {
+      return first_entry() <= entry_index && entry_index <= last_entry();
+    }
+
     // The segments of a table are numbered sequentially. This method returns
     // the number of this segment.
     uint32_t number() const { return number_; }
@@ -189,9 +193,7 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   Address base() const;
 
   // Allocate a new segment in this table.
-  //
-  // The segment is initialized with freelist entries.
-  std::pair<Segment, FreelistHead> AllocateAndInitializeSegment();
+  Segment AllocateAndInitializeSegment();
 
   // Initialize a table segment with a freelist.
   //

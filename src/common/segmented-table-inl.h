@@ -134,8 +134,7 @@ SegmentedTable<Entry, size>::InitializeFreeList(Segment segment,
 }
 
 template <typename Entry, size_t size>
-std::pair<typename SegmentedTable<Entry, size>::Segment,
-          typename SegmentedTable<Entry, size>::FreelistHead>
+typename SegmentedTable<Entry, size>::Segment
 SegmentedTable<Entry, size>::AllocateAndInitializeSegment() {
   Address start =
       vas_->AllocatePages(VirtualAddressSpace::kNoHint, kSegmentSize,
@@ -146,9 +145,7 @@ SegmentedTable<Entry, size>::AllocateAndInitializeSegment() {
   uint32_t offset = static_cast<uint32_t>((start - vas_->base()));
   Segment segment = Segment::At(offset);
 
-  FreelistHead freelist = InitializeFreeList(segment);
-
-  return {segment, freelist};
+  return segment;
 }
 
 template <typename Entry, size_t size>
