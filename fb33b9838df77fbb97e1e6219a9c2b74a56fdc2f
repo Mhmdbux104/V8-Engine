@@ -33,6 +33,24 @@
       "message": "Are we finally associating samples and trace events via an ID or will that happen later?",
       "revId": "fb33b9838df77fbb97e1e6219a9c2b74a56fdc2f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ac26309_44bdf0bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447167
+      },
+      "writtenOn": "2025-01-15T16:55:41Z",
+      "side": 1,
+      "message": "sorry for not giving more context.\n\ntl;dr we concluded we don\u0027t need the id after all because the timestamp taken with CollectSample\u0027s is aligned with the trace.\n\nthe timestamp assigned to the sample taken with CollectSample is aligned with perfetto\u0027s clock. So calling it before the call to the trace macro guarantees a sample will exist right before the trace event with the stacktrace at the point the trace event was dispatched, which was the intention with the original change sent for review.",
+      "parentUuid": "ed7f0965_3d248f18",
+      "revId": "fb33b9838df77fbb97e1e6219a9c2b74a56fdc2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
