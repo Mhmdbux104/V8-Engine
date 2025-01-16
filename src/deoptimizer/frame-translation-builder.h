@@ -80,6 +80,7 @@ class FrameTranslationBuilder {
   void StoreStackSlot(int index);
   void StoreInt32StackSlot(int index);
   void StoreInt64StackSlot(int index);
+  void StoreIntPtrStackSlot(int index);
   void StoreSignedBigInt64StackSlot(int index);
   void StoreUnsignedBigInt64StackSlot(int index);
   void StoreUint32StackSlot(int index);

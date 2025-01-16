@@ -470,6 +470,12 @@ void FrameTranslationBuilder::StoreInt32StackSlot(int index) {
   Add(opcode, SignedOperand(index));
 }
 
+void FrameTranslationBuilder::StoreIntPtrStackSlot(int index) {
+  auto opcode = (kSystemPointerSize == 4) ? TranslationOpcode::INT32_STACK_SLOT
+                                          : TranslationOpcode::INT64_STACK_SLOT;
+  Add(opcode, SignedOperand(index));
+}
+
 void FrameTranslationBuilder::StoreInt64StackSlot(int index) {
   auto opcode = TranslationOpcode::INT64_STACK_SLOT;
   Add(opcode, SignedOperand(index));
