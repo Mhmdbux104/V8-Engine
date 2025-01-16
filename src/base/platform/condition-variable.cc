@@ -81,6 +81,13 @@ void ConditionVariable::Wait(Mutex* mutex) {
   mutex->AssertUnheldAndMark();
 }
 
+void ConditionVariable::Wait(RecursiveMutex* mutex) {
+  int level = mutex->AssertHeldAndUnmark();
+  int result = pthread_cond_wait(&native_handle_, &mutex->native_handle());
+  DCHECK_EQ(0, result);
+  USE(result);
+  mutex->AssertUnheldAndMark(level);
+}
 
 bool ConditionVariable::WaitFor(Mutex* mutex, const TimeDelta& rel_time) {
   struct timespec ts;

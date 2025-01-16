@@ -45,6 +45,7 @@ class IsolateSafepoint final {
   void AssertActive() { local_heaps_mutex_.AssertHeld(); }
 
   V8_EXPORT_PRIVATE void AssertMainThreadIsOnlyThread();
+  V8_EXPORT_PRIVATE void WaitUntilThreadsStoppedForTermination();
 
  private:
   struct RunningLocalHeap {
@@ -116,6 +117,8 @@ class IsolateSafepoint final {
       IsolateSafepoint::RunningLocalHeaps& running_local_heaps);
   void ClearSafepointRequestedFlags(IncludeMainThread include_main_thread);
 
+  bool IsMainThreadOnlyThread() const;
+
   template <typename Callback>
   void AddLocalHeap(LocalHeap* local_heap, Callback callback) {
     // Safepoint holds this lock in order to stop threads from starting or
@@ -145,6 +148,8 @@ class IsolateSafepoint final {
       local_heap->prev_->next_ = local_heap->next_;
     else
       local_heaps_head_ = local_heap->next_;
+
+    local_heap_stopped_.NotifyAll();
   }
 
   Isolate* isolate() const;
@@ -156,6 +161,7 @@ class IsolateSafepoint final {
   // Mutex is used both for safepointing and adding/removing threads. A
   // RecursiveMutex is needed since we need to support nested SafepointScopes.
   base::RecursiveMutex local_heaps_mutex_;
+  base::ConditionVariable local_heap_stopped_;
   LocalHeap* local_heaps_head_ = nullptr;
 
   int active_safepoint_scopes_ = 0;
