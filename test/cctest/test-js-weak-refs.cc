@@ -3,6 +3,7 @@
 // found in the LICENSE file.
 
 #include "src/execution/isolate.h"
+#include "src/flags/flags.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/factory-inl.h"
 #include "src/heap/heap-inl.h"
@@ -935,7 +936,8 @@ TEST(JSWeakRefScavengedInWorklist) {
 
 TEST(JSWeakRefTenuredInWorklist) {
   if (!v8_flags.incremental_marking || v8_flags.single_generation ||
-      v8_flags.separate_gc_phases) {
+      v8_flags.separate_gc_phases ||
+      v8_flags.scavenger_precise_pinning_objects) {
     return;
   }
 

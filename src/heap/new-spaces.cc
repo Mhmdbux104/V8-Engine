@@ -419,6 +419,11 @@ void SemiSpace::MoveQuarantinedPage(MemoryChunk* chunk) {
   page->set_owner(this);
   AccountCommitted(PageMetadata::kPageSize);
   IncrementCommittedPhysicalMemory(page->CommittedPhysicalMemory());
+  ForAll<ExternalBackingStoreType>(
+      [this, page](ExternalBackingStoreType type, int index) {
+        IncrementExternalBackingStoreBytes(
+            type, page->ExternalBackingStoreBytes(type));
+      });
   DCHECK(!memory_chunk_list_.Empty());
   memory_chunk_list_.PushFront(page);
   quarantined_pages_count_++;
