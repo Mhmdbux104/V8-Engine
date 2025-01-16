@@ -34,6 +34,24 @@
       "parentUuid": "02f31bba_286d7084",
       "revId": "75bab24cf98ee213e8590d041a20cc5147391966",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3fef0783_f7b7d9c8",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2340,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-16T12:59:06Z",
+      "side": 1,
+      "message": "It seems unfair to require an Isolate/IsolateGroup when compiling an Isolate-independent code. \n\nI think the right way would be to redefine `ExternalReference::code_pointer_table_address()` to refer directly to the (yet to be added) code pointer table address copy in the IsolateData.\nSee `ExternalReference::jslimit_address()` and `ExternalReference::isolate_address()`. FYI, examples of the older version of the similar but slightly less efficient approach are `IsolateData::exception_offset()` and `IsolateData::jslimit_offset()`.",
+      "parentUuid": "54e24675_62d3e33b",
+      "revId": "75bab24cf98ee213e8590d041a20cc5147391966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
