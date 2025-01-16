@@ -39,6 +39,30 @@
       },
       "revId": "285f755d1d0bb613e6c795fcf5ff847ea9440ea9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f28769d1_6e483372",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 767,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-16T10:17:35Z",
+      "side": 1,
+      "message": "Done\nI wanted to reuse `Heap::IterateRoots` for the precise pinning but unfortunately it would require restructuring that method, so I\u0027m leaving it for a potential followup.",
+      "parentUuid": "7f48f804_d8576188",
+      "range": {
+        "startLine": 767,
+        "startChar": 8,
+        "endLine": 767,
+        "endChar": 16
+      },
+      "revId": "285f755d1d0bb613e6c795fcf5ff847ea9440ea9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
