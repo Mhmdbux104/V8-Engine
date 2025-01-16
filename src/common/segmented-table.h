@@ -69,6 +69,10 @@ class V8_EXPORT_PRIVATE SegmentedTable {
     // Returns the segment containing the entry at the given index.
     static Segment Containing(uint32_t entry_index);
 
+    bool Contains(uint32_t entry_index) const {
+      return first_entry() <= entry_index && entry_index <= last_entry();
+    }
+
     // The segments of a table are numbered sequentially. This method returns
     // the number of this segment.
     uint32_t number() const { return number_; }
@@ -82,6 +86,20 @@ class V8_EXPORT_PRIVATE SegmentedTable {
     // Return the index of the last entry in this segment.
     uint32_t last_entry() const {
       return first_entry() + kEntriesPerSegment - 1;
+    }
+
+    uint32_t last_initialized_entry(uint32_t current_fast_alloc_next) const {
+      if (Contains(current_fast_alloc_next)) {
+        return current_fast_alloc_next - 1;
+      }
+      return last_entry();
+    }
+
+    uint32_t uninitialized_entries(uint32_t current_fast_alloc_next) const {
+      if (Contains(current_fast_alloc_next)) {
+        return last_entry() + 1 - current_fast_alloc_next;
+      }
+      return 0;
     }
 
     // Segments are ordered by their id/offset.
@@ -189,14 +207,9 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   Address base() const;
 
   // Allocate a new segment in this table.
-  //
-  // The segment is initialized with freelist entries.
-  std::pair<Segment, FreelistHead> AllocateAndInitializeSegment();
+  Segment AllocateSegment();
 
   // Initialize a table segment with a freelist.
-  //
-  // Note that you don't need to call this function on segments allocated with
-  // `AllocateAndInitializeSegment()` since those already get initialized.
   FreelistHead InitializeFreeList(Segment segment, uint32_t start_offset = 0);
 
   // Free the specified segment of this table.
