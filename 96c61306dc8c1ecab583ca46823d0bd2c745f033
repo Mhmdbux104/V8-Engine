@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f53e4679_f437bea8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2025-01-16T15:31:49Z",
+      "side": 1,
+      "message": "Looking good, thanks! Just a few nits from me.",
+      "revId": "96c61306dc8c1ecab583ca46823d0bd2c745f033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "716f96d0_7ec13f79",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4735,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2025-01-16T15:31:49Z",
+      "side": 1,
+      "message": "Nit: I believe that this code is already within the v8::internal namespace (which has the short name `i`), so I think you can remove all of the `i::` throughout.",
+      "range": {
+        "startLine": 4735,
+        "startChar": 2,
+        "endLine": 4735,
+        "endChar": 5
+      },
+      "revId": "96c61306dc8c1ecab583ca46823d0bd2c745f033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6cfad875_f2576f65",
+        "filename": "src/objects/script.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2025-01-16T15:31:49Z",
+      "side": 1,
+      "message": "There\u0027s a V8 coding style that I don\u0027t think is explicitly documented anywhere: if a function might allocate other V8 heap objects, then it\u0027s static and takes a DirectHandle as the first parameter, but if it can never allocate other V8 heap objects, then it\u0027s non-static and operates on `this`. Since this function can\u0027t allocate on the V8 heap (which is enforced, at least in debug builds, by the HeapObjectIterator in the calling scope), these functions should be non-static.",
+      "range": {
+        "startLine": 253,
+        "startChar": 2,
+        "endLine": 253,
+        "endChar": 9
+      },
+      "revId": "96c61306dc8c1ecab583ca46823d0bd2c745f033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a732f88_1c2692d1",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2025-01-16T15:31:49Z",
+      "side": 1,
+      "message": "I think that HeapObjectIterator would be sufficient here. CombinedHeapObjectIterator also includes read-only objects (created during startup by V8 itself), and I don\u0027t think we\u0027ll find any Scripts in read-only space.",
+      "range": {
+        "startLine": 647,
+        "startChar": 6,
+        "endLine": 647,
+        "endChar": 33
+      },
+      "revId": "96c61306dc8c1ecab583ca46823d0bd2c745f033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
