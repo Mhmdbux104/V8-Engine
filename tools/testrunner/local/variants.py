@@ -35,7 +35,8 @@ ALL_VARIANT_FLAGS = {
         "--optimize-on-next-call-optimizes-to-maglev"
     ]],
     "stress_pinning_scavenger": [[
-        "--scavenger-pinning-objects", "--stress-scavenger-pinning-objects"
+        "--scavenger-conservative-pinning-objects",
+        "--stress-scavenger-conservative-pinning-objects"
     ]],
     # We test both the JS and Wasm Turboshaft pipelines under the same variant.
     # For extended Wasm Turboshaft coverage, we add --no-liftoff to the options.

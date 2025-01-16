@@ -779,7 +779,7 @@ TEST_F(HeapTest, Regress364396306) {
 TEST_F(HeapTest, PinningScavengerDoesntMoveObjectReachableFromStack) {
   if (v8_flags.single_generation) return;
   if (v8_flags.minor_ms) return;
-  if (!v8_flags.scavenger_pinning_objects) return;
+  if (!v8_flags.scavenger_conservative_pinning_objects) return;
   v8_flags.scavenger_precise_pinning_objects = false;
   ManualGCScope manual_gc_scope(isolate());
 
@@ -804,7 +804,7 @@ TEST_F(HeapTest, PinningScavengerDoesntMoveObjectReachableFromStack) {
 TEST_F(HeapTest, PinningScavengerObjectWithSelfReference) {
   if (v8_flags.single_generation) return;
   if (v8_flags.minor_ms) return;
-  if (!v8_flags.scavenger_pinning_objects) return;
+  if (!v8_flags.scavenger_conservative_pinning_objects) return;
   ManualGCScope manual_gc_scope(isolate());
 
   static constexpr int kArraySize = 10;

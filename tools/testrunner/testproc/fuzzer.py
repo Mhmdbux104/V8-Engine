@@ -57,7 +57,7 @@ EXTRA_FLAGS = [
     (0.1, '--turbo-instruction-scheduling'),
     (0.1, '--turbo-stress-instruction-scheduling'),
     (0.1, '--stress-wasm-memory-moving'),
-    (0.1, '--stress-scavenger-pinning-objects-random'),
+    (0.1, '--stress-scavenger-conservative-pinning-objects-random'),
 ]
 
 MIN_DEOPT = 1

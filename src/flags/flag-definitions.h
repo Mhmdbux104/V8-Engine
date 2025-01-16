@@ -482,20 +482,21 @@ DEFINE_BOOL_READONLY(direct_handle, V8_ENABLE_DIRECT_HANDLE_BOOL,
 // break the correctness of the GC.
 DEFINE_NEG_NEG_IMPLICATION(conservative_stack_scanning, direct_handle)
 
-DEFINE_EXPERIMENTAL_FEATURE(scavenger_pinning_objects,
+DEFINE_EXPERIMENTAL_FEATURE(scavenger_conservative_pinning_objects,
                             "Objects reachable from the native stack during "
                             "scavenge will be pinned and "
                             "won't move.")
-DEFINE_BOOL(stress_scavenger_pinning_objects, false,
+DEFINE_BOOL(stress_scavenger_conservative_pinning_objects, false,
             "Treat some precise refernces as conservative references to stress "
             "test object pinning in Scavenger")
-DEFINE_IMPLICATION(stress_scavenger_pinning_objects, scavenger_pinning_objects)
-DEFINE_BOOL(stress_scavenger_pinning_objects_random, false,
+DEFINE_IMPLICATION(stress_scavenger_conservative_pinning_objects,
+                   scavenger_conservative_pinning_objects)
+DEFINE_BOOL(stress_scavenger_conservative_pinning_objects_random, false,
             "Enables random stressing of object pinning in Scavenger, such "
             "that each GC would randomly pick a subset of the precise "
             "references to treat conservatively")
-DEFINE_IMPLICATION(stress_scavenger_pinning_objects_random,
-                   stress_scavenger_pinning_objects)
+DEFINE_IMPLICATION(stress_scavenger_conservative_pinning_objects_random,
+                   stress_scavenger_conservative_pinning_objects)
 
 DEFINE_EXPERIMENTAL_FEATURE(scavenger_precise_pinning_objects,
                             "Objects reachable from handles during "
