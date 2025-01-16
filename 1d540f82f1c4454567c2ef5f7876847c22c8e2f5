@@ -39,6 +39,30 @@
       },
       "revId": "1d540f82f1c4454567c2ef5f7876847c22c8e2f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "35998bec_b8772231",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-16T14:26:38Z",
+      "side": 1,
+      "message": "Mmmh indeed. Something like \n```\nif (static_cast\u003cint64_t\u003e(value_cst-\u003eword64()) \u003e\u003d Smi::kMinValue \u0026\u0026 \n    static_cast\u003cint64_t\u003e(value_cst-\u003eword64()) \u003c\u003d Smi::kMaxValue)\n```\n?",
+      "parentUuid": "0f56081c_95ff2e83",
+      "range": {
+        "startLine": 1541,
+        "startChar": 14,
+        "endLine": 1541,
+        "endChar": 71
+      },
+      "revId": "1d540f82f1c4454567c2ef5f7876847c22c8e2f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
