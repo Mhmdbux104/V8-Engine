@@ -50,6 +50,23 @@
       "message": "LGTM",
       "revId": "78068f467dda533b449eea5776f83bc4ede4e517",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f87de1d_99bce824",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-16T07:19:25Z",
+      "side": 1,
+      "message": "+ @mliedtke@chromium.org to get a second LGTM",
+      "revId": "78068f467dda533b449eea5776f83bc4ede4e517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
