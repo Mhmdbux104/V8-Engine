@@ -16,6 +16,52 @@
       "message": "PTAL.",
       "revId": "b8c839616ed618f076952da6fd3a00c35859ef4b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c6f25134_da6be35a",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-01-16T15:56:08Z",
+      "side": 1,
+      "message": "This change isn\u0027t correct IMO.\n`count` can be a negative value, as this function is used as \"optional\" padding. (`std::fill_n` can deal with negative counts).\nWith your change, we overflow the buffer now.\n\nI.e. in DoubleToPrecision (line 1205).",
+      "range": {
+        "startLine": 101,
+        "startChar": 36,
+        "endLine": 101,
+        "endChar": 42
+      },
+      "revId": "b8c839616ed618f076952da6fd3a00c35859ef4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "06d3aab6_8f74789e",
+        "filename": "src/numbers/conversions.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 569,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-01-16T15:56:08Z",
+      "side": 1,
+      "message": "nit: While you are here: `constexpr` here and below for `kBufferSize`.",
+      "range": {
+        "startLine": 569,
+        "startChar": 4,
+        "endLine": 569,
+        "endChar": 9
+      },
+      "revId": "b8c839616ed618f076952da6fd3a00c35859ef4b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
