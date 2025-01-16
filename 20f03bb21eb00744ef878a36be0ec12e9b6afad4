@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76bc91af_2351d201",
+        "filename": "src/compiler/turboshaft/assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 5147,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-16T14:21:02Z",
+      "side": 1,
+      "message": "This is not quite correct: in most cases, this goes \"nowhere\" and just creates an operation that later gets reduced by a REDUCE method. What about something like this:\n\n```\nWith an empty reducer stack, `Asm().Reduce##Op` will just create a new `Op` operation (defined in operations.h).\nTo figure out where this operation is lowered or optimized (if anywhere), search for `REDUCE(\u003cyour operation\u003e)`. Then, to know when this lowering actually happens, search for phases that are instantiated with that reducer.\nYou can also look in operation.h where the opcode is declared: operations declared in TURBOSHAFT_SIMPLIFIED_OPERATION_LIST are typically lowered in machine-lowering-reducer-inl.h, and operations in TURBOSHAFT_MACHINE_OPERATION_LIST are typically not lowered before reaching instruction-selector.h.\n```",
+      "range": {
+        "startLine": 5147,
+        "startChar": 49,
+        "endLine": 5147,
+        "endChar": 50
+      },
+      "revId": "20f03bb21eb00744ef878a36be0ec12e9b6afad4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
