@@ -143,6 +143,12 @@ void V8::Initialize() {
   AdvanceStartupState(V8StartupState::kV8Initializing);
   CHECK(platform_);
 
+  if (base::OS::IsHardwareEnforcedShadowStacksEnabled() &&
+      !v8_flags.force_no_cet_compatible) {
+    // If CET is enabled, we should execute CET compatible code.
+    v8_flags.cet_compatible = true;
+  }
+
   FlagList::EnforceFlagImplications();
 
   // Initialize the default FlagList::Hash.

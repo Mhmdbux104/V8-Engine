@@ -2884,14 +2884,12 @@ DEFINE_BOOL(freeze_flags_after_init, true,
             "Disallow changes to flag values after initializing V8")
 #endif  // defined(V8_OS_AIX) && defined(COMPONENT_BUILD)
 
-#if V8_ENABLE_CET_SHADOW_STACK
-#define V8_CET_SHADOW_STACK_BOOL true
-#else
-#define V8_CET_SHADOW_STACK_BOOL false
-#endif
-DEFINE_BOOL(cet_compatible, V8_CET_SHADOW_STACK_BOOL,
-            "Generate Intel CET compatible code")
+DEFINE_BOOL(cet_compatible, false,
+            "Generate code compatible with CET even if CET is disabled.")
 DEFINE_NEG_IMPLICATION(cet_compatible, compact_code_space_with_stack)
+DEFINE_BOOL(force_no_cet_compatible, false,
+            "Force generating non-CET compatible code for testing.")
+DEFINE_NEG_IMPLICATION(force_no_cet_compatible, cet_compatible)
 
 // mksnapshot.cc
 DEFINE_STRING(embedded_src, nullptr,
