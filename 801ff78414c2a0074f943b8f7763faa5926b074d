@@ -84,6 +84,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "b6c72499_0d23fb73",
+        "filename": "include/v8-callbacks.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-16T09:21:50Z",
+      "side": 1,
+      "message": "Somewhat related to the other comment: Can we somehow make the updating work as well and then deprecate the other version?",
+      "parentUuid": "b16a1bc9_ca2f0435",
+      "revId": "801ff78414c2a0074f943b8f7763faa5926b074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "f06c6322_23760629",
         "filename": "src/heap/heap.h",
         "patchSetId": 12
@@ -119,6 +137,30 @@
       "side": 1,
       "message": "You mean zeroing all fields of this struct? If so should we use zero-initialization in `FatalProcessOutOfMemory` to achieve basically the same thing?",
       "parentUuid": "f06c6322_23760629",
+      "range": {
+        "startLine": 2472,
+        "startChar": 11,
+        "endLine": 2472,
+        "endChar": 23
+      },
+      "revId": "801ff78414c2a0074f943b8f7763faa5926b074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "26a66af1_b8c9e5a8",
+        "filename": "src/heap/heap.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 2472,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-16T09:21:50Z",
+      "side": 1,
+      "message": "Compilers will optimize away any double writes and I think it\u0027s nice to have defined values for empty structs. So, yeah, I think we should just put `\u003d0` here in addition to whatever the caller does.",
+      "parentUuid": "e7ed087a_c3183201",
       "range": {
         "startLine": 2472,
         "startChar": 11,
