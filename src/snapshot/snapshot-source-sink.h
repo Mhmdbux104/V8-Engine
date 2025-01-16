@@ -140,6 +140,7 @@ class SnapshotByteSink {
   void PutUint32(uint32_t integer, const char* description) {
     PutRaw(reinterpret_cast<uint8_t*>(&integer), sizeof(integer), description);
   }
+  void PatchUint32(int position, uint32_t integer);
   void PutRaw(const uint8_t* data, int number_of_bytes,
               const char* description);
 

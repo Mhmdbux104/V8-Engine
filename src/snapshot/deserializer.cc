@@ -6,6 +6,8 @@
 
 #include <inttypes.h>
 
+#include <algorithm>
+
 #include "src/base/logging.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/reloc-info-inl.h"
@@ -1030,8 +1032,12 @@ int Deserializer<IsolateT>::ReadSingleBytecodeData(uint8_t data,
       return ReadIndirectPointerPrefix(data, slot_accessor);
     case kInitializeSelfIndirectPointer:
       return ReadInitializeSelfIndirectPointer(data, slot_accessor);
+    case kNumberOfJSDispatchEntries:
+      return ReadNumberOfJSDispatchEntries(data, slot_accessor);
     case kAllocateJSDispatchEntry:
       return ReadAllocateJSDispatchEntry(data, slot_accessor);
+    case kJSDispatchEntry:
+      return ReadJSDispatchEntry(data, slot_accessor);
     case kProtectedPointerPrefix:
       return ReadProtectedPointerPrefix(data, slot_accessor);
     case CASE_RANGE(kRootArrayConstants, 32):
@@ -1471,6 +1477,26 @@ int Deserializer<IsolateT>::ReadInitializeSelfIndirectPointer(
 
 template <typename IsolateT>
 template <typename SlotAccessor>
+int Deserializer<IsolateT>::ReadNumberOfJSDispatchEntries(
+    uint8_t data, SlotAccessor slot_accessor) {
+#ifdef V8_ENABLE_LEAPTIERING
+  uint32_t number_of_entries = source_.GetUint32();
+
+  if (v8_flags.trace_deserialization) {
+    PrintF("%*sNumberOfJSDispatchEntries [%u]\n", depth_, "",
+           number_of_entries);
+  }
+  DCHECK_EQ(js_dispatch_entries_.size(), 0);
+  js_dispatch_entries_.resize(number_of_entries);
+
+  return 0;
+#else
+  UNREACHABLE();
+#endif  // V8_ENABLE_SANDBOX
+}
+
+template <typename IsolateT>
+template <typename SlotAccessor>
 int Deserializer<IsolateT>::ReadAllocateJSDispatchEntry(
     uint8_t data, SlotAccessor slot_accessor) {
 #ifdef V8_ENABLE_LEAPTIERING
@@ -1489,19 +1515,37 @@ int Deserializer<IsolateT>::ReadAllocateJSDispatchEntry(
 
   DirectHandle<Code> code = Cast<Code>(ReadObject());
 
-  JSDispatchHandle handle;
-  auto it = js_dispatch_entries_map_.find(entry_id);
-  if (it != js_dispatch_entries_map_.end()) {
-    handle = it->second;
-    DCHECK_EQ(parameter_count, jdt->GetParameterCount(handle));
-    DCHECK_EQ(*code, jdt->GetCode(handle));
-  } else {
-    JSDispatchTable::Space* space =
-        isolate()->GetJSDispatchTableSpaceFor(host->address());
-    handle = jdt->AllocateAndInitializeEntry(space, parameter_count);
-    js_dispatch_entries_map_[entry_id] = handle;
-    jdt->SetCodeNoWriteBarrier(handle, *code);
+  JSDispatchTable::Space* space =
+      isolate()->GetJSDispatchTableSpaceFor(host->address());
+  JSDispatchHandle handle =
+      jdt->AllocateAndInitializeEntry(space, parameter_count);
+  js_dispatch_entries_[entry_id] = handle;
+  jdt->SetCodeNoWriteBarrier(handle, *code);
+  host->Relaxed_WriteField<JSDispatchHandle::underlying_type>(
+      slot_accessor.offset(), handle.value());
+  JS_DISPATCH_HANDLE_WRITE_BARRIER(*host, handle);
+
+  return 1;
+#else
+  UNREACHABLE();
+#endif  // V8_ENABLE_SANDBOX
+}
+
+template <typename IsolateT>
+template <typename SlotAccessor>
+int Deserializer<IsolateT>::ReadJSDispatchEntry(uint8_t data,
+                                                SlotAccessor slot_accessor) {
+#ifdef V8_ENABLE_LEAPTIERING
+  DCHECK_NE(slot_accessor.object()->address(), kNullAddress);
+  DirectHandle<HeapObject> host = slot_accessor.object();
+  uint32_t entry_id = source_.GetUint30();
+  if (v8_flags.trace_deserialization) {
+    PrintF("%*sJSDispatchEntry [%u]\n", depth_, "", entry_id);
   }
+
+  DCHECK_LT(entry_id, js_dispatch_entries_.size());
+  JSDispatchHandle handle = js_dispatch_entries_[entry_id];
+  DCHECK_NE(handle, kNullJSDispatchHandle);
 
   host->Relaxed_WriteField<JSDispatchHandle::underlying_type>(
       slot_accessor.offset(), handle.value());

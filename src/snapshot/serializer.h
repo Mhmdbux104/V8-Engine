@@ -407,6 +407,7 @@ class Serializer : public SerializerDeserializer {
 
   // Used to provide deterministic IDs to the serialized dispatch handles.
   std::unordered_map<JSDispatchHandle, uint32_t> dispatch_handle_map_;
+  int number_of_dispatch_handle_position_ = -1;
 
   // Objects which have started being serialized, but haven't yet been allocated
   // with the allocator, are considered "pending". References to them don't have

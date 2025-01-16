@@ -40,6 +40,18 @@ void SnapshotByteSink::PutRaw(const uint8_t* data, int number_of_bytes,
   data_.insert(data_.end(), data, data + number_of_bytes);
 }
 
+void SnapshotByteSink::PatchUint32(int position, uint32_t integer) {
+  auto in = reinterpret_cast<uint8_t*>(&integer);
+  auto end = in + sizeof(integer);
+  auto out = data_.begin() + position;
+  while (in < end) {
+    DCHECK_EQ(*out, 0);
+    *out = *in;
+    out++;
+    in++;
+  }
+}
+
 void SnapshotByteSink::Append(const SnapshotByteSink& other) {
   data_.insert(data_.end(), other.data_.begin(), other.data_.end());
 }
