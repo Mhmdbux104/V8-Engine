@@ -39,6 +39,30 @@
       },
       "revId": "e3e9d16f248e08cb1b3c7c710467d07675310cd5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1308c29f_b1825258",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-16T14:48:03Z",
+      "side": 1,
+      "message": "I assume you mean have a method that calls both.\nIdeally we will just call `Heap::IterateRoots` with appropriate SkipRoot set. Unfortunately atm we can\u0027t do that yet as `Heap::IterateRoots` will visit more than just the stack roots and handles.\nIn a followup I plan to look into restructuring it such that `Heap::IterateRoots` can be reused here.",
+      "parentUuid": "695048b3_0084f80e",
+      "range": {
+        "startLine": 804,
+        "startChar": 26,
+        "endLine": 805,
+        "endChar": 27
+      },
+      "revId": "e3e9d16f248e08cb1b3c7c710467d07675310cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
