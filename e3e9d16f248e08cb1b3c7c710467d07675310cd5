@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1282c8cf_6e80813f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-16T14:43:23Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e3e9d16f248e08cb1b3c7c710467d07675310cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "695048b3_0084f80e",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 805,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-16T14:43:23Z",
+      "side": 1,
+      "message": "For a follow up: Should that be combined?",
+      "range": {
+        "startLine": 804,
+        "startChar": 26,
+        "endLine": 805,
+        "endChar": 27
+      },
+      "revId": "e3e9d16f248e08cb1b3c7c710467d07675310cd5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
