@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d52dee67_b665b63f",
+        "filename": "src/compiler/turboshaft/float16-lowering-reducer.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-16T21:32:18Z",
+      "side": 1,
+      "message": "The software fallback algorithm is incorrect. The reason we need a f64-\u003ef16 conversion operator at all is because it is _not_ equivalent to f64-\u003ef32-\u003ef16. Please use `DoubleToFloat16` in `conversions-inl.h` as the fallback.",
+      "revId": "f341c538e6a276cde8d3908b15e386ed9658f361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c24ac73c_7d013531",
+        "filename": "test/mjsunit/compiler/float16-array.js",
+        "patchSetId": 45
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-16T21:32:18Z",
+      "side": 1,
+      "message": "The edge cases for float16 should be exact, not up to epsilon, right?",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 20
+      },
+      "revId": "f341c538e6a276cde8d3908b15e386ed9658f361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
