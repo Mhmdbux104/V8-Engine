@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "67ca57c6_c54dd68a",
+        "filename": "DEPS",
+        "patchSetId": 42
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-16T18:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ba0d2950_aab6359c",
+      "revId": "9e3bbbd67e3162aa22bf2bbbf8c6fef611f8074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4ab4c0b2_6156f5c4",
@@ -75,6 +93,48 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ea438b3_26b35af7",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-16T18:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4ab4c0b2_6156f5c4",
+      "revId": "9e3bbbd67e3162aa22bf2bbbf8c6fef611f8074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af512a2f_c61a7186",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-16T18:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "afac294d_01a10e43",
+      "range": {
+        "startLine": 334,
+        "startChar": 16,
+        "endLine": 334,
+        "endChar": 60
+      },
+      "revId": "9e3bbbd67e3162aa22bf2bbbf8c6fef611f8074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5de76fcf_836d5fb6",
@@ -92,6 +152,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7bb22489_4a8a9b48",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-16T18:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5de76fcf_836d5fb6",
+      "revId": "9e3bbbd67e3162aa22bf2bbbf8c6fef611f8074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3da27890_513412b7",
@@ -105,6 +183,24 @@
       "writtenOn": "2025-01-16T00:32:14Z",
       "side": 1,
       "message": "I think with fancy new C++ you can do something like the following instead of manually pushing:\n\n```\nstd::vector\u003c...\u003e alphabet_vector \u003d {\n { \"base64\", 6, ... },\n { \"base64url\", 9, ... }\n};\n```",
+      "revId": "9e3bbbd67e3162aa22bf2bbbf8c6fef611f8074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c75378c_5b0cdc03",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-16T18:51:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3da27890_513412b7",
       "revId": "9e3bbbd67e3162aa22bf2bbbf8c6fef611f8074d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
