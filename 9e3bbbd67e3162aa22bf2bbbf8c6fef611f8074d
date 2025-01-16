@@ -1,0 +1,112 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b8668d9c_8db03c91",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 42
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-16T00:32:14Z",
+      "side": 1,
+      "message": "lgtm! % comments for the C++-isms.",
+      "revId": "9e3bbbd67e3162aa22bf2bbbf8c6fef611f8074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ba0d2950_aab6359c",
+        "filename": "DEPS",
+        "patchSetId": 42
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-16T00:32:14Z",
+      "side": 1,
+      "message": "This CL still has the directory `third_party/simdutf` and all the files in it, but should be removed now that it\u0027s using the dep.",
+      "revId": "9e3bbbd67e3162aa22bf2bbbf8c6fef611f8074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ab4c0b2_6156f5c4",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-16T00:32:14Z",
+      "side": 1,
+      "message": "This is doing a copy of the `std::vector`, please use `const std::vector\u003c...\u003e\u0026`",
+      "revId": "9e3bbbd67e3162aa22bf2bbbf8c6fef611f8074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "afac294d_01a10e43",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 334,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-16T00:32:14Z",
+      "side": 1,
+      "message": "In this case you can use `std::tuple`, which can have an arbitrary (compile-time) number of elements.",
+      "range": {
+        "startLine": 334,
+        "startChar": 16,
+        "endLine": 334,
+        "endChar": 60
+      },
+      "revId": "9e3bbbd67e3162aa22bf2bbbf8c6fef611f8074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5de76fcf_836d5fb6",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 368,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-16T00:32:14Z",
+      "side": 1,
+      "message": "This is clever, nice trick. I think it\u0027d be more direct if you passed in the `MessageTemplate` for the \"invalid option\" error as an argument, though.",
+      "revId": "9e3bbbd67e3162aa22bf2bbbf8c6fef611f8074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da27890_513412b7",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 42
+      },
+      "lineNbr": 463,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-16T00:32:14Z",
+      "side": 1,
+      "message": "I think with fancy new C++ you can do something like the following instead of manually pushing:\n\n```\nstd::vector\u003c...\u003e alphabet_vector \u003d {\n { \"base64\", 6, ... },\n { \"base64url\", 9, ... }\n};\n```",
+      "revId": "9e3bbbd67e3162aa22bf2bbbf8c6fef611f8074d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
