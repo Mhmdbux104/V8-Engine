@@ -39,6 +39,30 @@
       },
       "revId": "89cf9577dd9ff351d3501483ef93d2502bd16730",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f38c4fd7_9f1aa2cd",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2887,
+      "author": {
+        "id": 1423652
+      },
+      "writtenOn": "2025-01-16T17:02:43Z",
+      "side": 1,
+      "message": "Done. Updated the description.",
+      "parentUuid": "ffb7a60d_c116cb01",
+      "range": {
+        "startLine": 2887,
+        "startChar": 12,
+        "endLine": 2887,
+        "endChar": 26
+      },
+      "revId": "89cf9577dd9ff351d3501483ef93d2502bd16730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
