@@ -5138,13 +5138,14 @@ class TurboshaftAssemblerOpInterface
     return result;                                                       \
   }
 #else
-#define REDUCE_OP(Op)                                             \
-  template <class... Args>                                        \
-  V8_INLINE OpIndex ReduceIfReachable##Op(Args... args) {         \
-    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) { \
-      return OpIndex::Invalid();                                  \
-    }                                                             \
-    return Asm().Reduce##Op(args...);                             \
+#define REDUCE_OP(Op)                                              \
+  template <class... Args>                                         \
+  V8_INLINE OpIndex ReduceIfReachable##Op(Args... args) {          \
+    if (V8_UNLIKELY(Asm().generating_unreachable_operations())) {  \
+      return OpIndex::Invalid();                                   \
+    }                                                              \
+    /* Search for REDUCE(SomeOperation) to find where this goes.*/ \
+    return Asm().Reduce##Op(args...);                              \
   }
 #endif
   TURBOSHAFT_OPERATION_LIST(REDUCE_OP)
