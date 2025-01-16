@@ -16,6 +16,24 @@
       "message": "This shouldn\u0027t be needed because the `-inl.h` version is already included.",
       "revId": "bbb2a35e3fead43f232ac7b3ca093e9c76d3ffb2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94a3e14f_d62a205f",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 43
+      },
+      "lineNbr": 13,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-16T22:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "33715079_874f755c",
+      "revId": "bbb2a35e3fead43f232ac7b3ca093e9c76d3ffb2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

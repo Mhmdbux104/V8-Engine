@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4c85b36_e19be10e",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 6009,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-16T22:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8f777e45_cc544cf3",
+      "range": {
+        "startLine": 6009,
+        "startChar": 19,
+        "endLine": 6009,
+        "endChar": 38
+      },
+      "revId": "fa2ea2019d382d20d0175bb3a7509ad123583e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "59e89ad9_09329d2f",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-01-16T19:37:18Z",
       "side": 1,
       "message": "Please also add some 2-byte values (some emojis or something).",
+      "revId": "fa2ea2019d382d20d0175bb3a7509ad123583e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "08e43cd4_3e16f981",
+        "filename": "test/test262/local-tests/test/staging/Uint8Array/fromBase64/invalid-options.js",
+        "patchSetId": 45
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-16T22:28:42Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59e89ad9_09329d2f",
       "revId": "fa2ea2019d382d20d0175bb3a7509ad123583e25",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
