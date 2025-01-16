@@ -129,8 +129,6 @@ class V8_EXPORT_PRIVATE CppHeap final
   void AttachIsolate(Isolate* isolate);
   void DetachIsolate();
 
-  void Terminate();
-
   void CollectCustomSpaceStatisticsAtLastGC(
       std::vector<cppgc::CustomSpaceIndex>,
       std::unique_ptr<CustomSpaceStatisticsReceiver>);
@@ -208,6 +206,8 @@ class V8_EXPORT_PRIVATE CppHeap final
   bool IsCurrentThread(int thread_id) const final;
 
  private:
+  void Terminate();
+
   void UpdateGCCapabilitiesFromFlags();
 
   void FinalizeIncrementalGarbageCollectionIfNeeded(

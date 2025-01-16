@@ -1180,14 +1180,7 @@ class V8_EXPORT Isolate {
       "Set the heap on Isolate creation using CreateParams instead.")
   void AttachCppHeap(CppHeap*);
 
-  /**
-   * Detaches a managed C++ heap if one was attached using `AttachCppHeap()`.
-   *
-   * If a CppHeap is set via CreateParams, then this call is a noop.
-   */
-  V8_DEPRECATE_SOON(
-      "Set the heap on Isolate creation using CreateParams instead.")
-  void DetachCppHeap();
+  std::unique_ptr<CppHeap> ReleaseCppHeapForTesting();
 
   /**
    * \returns the C++ heap managed by V8. Only available if such a heap has been

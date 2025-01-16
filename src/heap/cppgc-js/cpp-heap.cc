@@ -115,8 +115,6 @@ cppgc::HeapHandle& CppHeap::GetHeapHandle() {
   return *internal::CppHeap::From(this);
 }
 
-void CppHeap::Terminate() { internal::CppHeap::From(this)->Terminate(); }
-
 cppgc::HeapStatistics CppHeap::CollectStatistics(
     cppgc::HeapStatistics::DetailLevel detail_level) {
   return internal::CppHeap::From(this)->AsBase().CollectStatistics(
@@ -478,11 +476,7 @@ CppHeap::CppHeap(
 #endif  // V8_ENABLE_ALLOCATION_TIMEOUT
 }
 
-CppHeap::~CppHeap() {
-  if (isolate_) {
-    isolate_->heap()->DetachCppHeap();
-  }
-}
+CppHeap::~CppHeap() { Terminate(); }
 
 void CppHeap::Terminate() {
   // Must not be attached to a heap when invoking termination GCs.
