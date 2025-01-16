@@ -33,6 +33,24 @@
       "message": "LGTM. Looks like it was a good idea to keep the bounds checks in place :)",
       "revId": "05d4826694f8567ab3ee5821d29f916f7de7cc59",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fac5ba2_cadb6eca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-01-16T11:32:17Z",
+      "side": 1,
+      "message": "Yes, it was a good idea.",
+      "parentUuid": "28e00ab7_23efe8b1",
+      "revId": "05d4826694f8567ab3ee5821d29f916f7de7cc59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
