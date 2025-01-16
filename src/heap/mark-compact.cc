@@ -287,6 +287,7 @@ MarkCompactCollector::MarkCompactCollector(Heap* heap)
 #endif
       uses_shared_heap_(heap_->isolate()->has_shared_space()),
       is_shared_space_isolate_(heap_->isolate()->is_shared_space_isolate()),
+      weak_objects_(heap_),
       marking_state_(heap_->marking_state()),
       non_atomic_marking_state_(heap_->non_atomic_marking_state()),
       sweeper_(heap_->sweeper()) {

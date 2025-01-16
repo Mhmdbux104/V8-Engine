@@ -77,7 +77,9 @@ Address ConservativeStackVisitorBase<ConcreteVisitor>::FindBasePtr(
   const MemoryChunkMetadata* chunk_metadata = chunk->Metadata();
   DCHECK(chunk_metadata->Contains(maybe_inner_ptr));
 
-  if (!ConcreteVisitor::FilterPage(chunk)) {
+  const ConcreteVisitor& concrete_visitor =
+      *static_cast<const ConcreteVisitor*>(this);
+  if (!concrete_visitor.FilterPage(chunk)) {
     return kNullAddress;
   }
 
@@ -88,7 +90,7 @@ Address ConservativeStackVisitorBase<ConcreteVisitor>::FindBasePtr(
     Tagged<HeapObject> obj(
         static_cast<const LargePageMetadata*>(chunk_metadata)->GetObject());
     MapWord map_word = obj->map_word(cage_base, kRelaxedLoad);
-    return (!ConcreteVisitor::FilterLargeObject(obj, map_word) ||
+    return (!concrete_visitor.FilterLargeObject(obj, map_word) ||
             InstanceTypeChecker::IsFreeSpaceOrFiller(map_word.ToMap()))
                ? kNullAddress
                : obj.address();
@@ -105,13 +107,13 @@ Address ConservativeStackVisitorBase<ConcreteVisitor>::FindBasePtr(
   while (true) {
     Tagged<HeapObject> obj(HeapObject::FromAddress(base_ptr));
     MapWord map_word = obj->map_word(cage_base, kRelaxedLoad);
-    if (!ConcreteVisitor::FilterNormalObject(obj, map_word)) {
+    if (!concrete_visitor.FilterNormalObject(obj, map_word)) {
       return kNullAddress;
     }
     const int size = obj->SizeFromMap(map_word.ToMap());
     DCHECK_LT(0, size);
     if (maybe_inner_ptr < base_ptr + size) {
-      ConcreteVisitor::HandleObjectFound(obj, size);
+      concrete_visitor.HandleObjectFound(obj, size);
       return IsFreeSpaceOrFiller(obj, cage_base) ? kNullAddress : base_ptr;
     }
     base_ptr += ALIGN_TO_ALLOCATION_ALIGNMENT(size);
