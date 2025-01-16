@@ -10,7 +10,6 @@ assertEquals([undefined, 2], [...a]);
 assertTrue([...a].hasOwnProperty(0));
 assertTrue([2, ...a].hasOwnProperty(1));
 
-
 class MyArray1 extends Array {
   constructor(a) {
     super(...a);
@@ -19,7 +18,6 @@ class MyArray1 extends Array {
 var myarr1 = new MyArray1(a);
 assertEquals(undefined, myarr1[0]);
 assertTrue(myarr1.hasOwnProperty(0));
-
 
 class MyArray2 extends Array {
   constructor(a) {
