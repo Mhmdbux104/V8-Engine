@@ -104,6 +104,30 @@
       },
       "revId": "1d540f82f1c4454567c2ef5f7876847c22c8e2f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "24b62c35_09a16430",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-16T16:00:10Z",
+      "side": 1,
+      "message": "In the end I went for something else; what do you think?",
+      "parentUuid": "d573f141_5ba1ba5b",
+      "range": {
+        "startLine": 1541,
+        "startChar": 14,
+        "endLine": 1541,
+        "endChar": 71
+      },
+      "revId": "1d540f82f1c4454567c2ef5f7876847c22c8e2f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
