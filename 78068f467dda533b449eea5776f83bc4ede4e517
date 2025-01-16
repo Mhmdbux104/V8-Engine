@@ -33,6 +33,23 @@
       "message": "+bpastene in case there are better ways to fix it.",
       "revId": "78068f467dda533b449eea5776f83bc4ede4e517",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b6f6d9c_32c5471f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-16T07:18:35Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "78068f467dda533b449eea5776f83bc4ede4e517",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
