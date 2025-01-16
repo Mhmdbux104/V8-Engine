@@ -73,7 +73,7 @@ class V8_EXPORT_PRIVATE ConservativeStackVisitorBase
   MemoryAllocator* const allocator_;
 };
 
-class V8_EXPORT_PRIVATE ConservativeStackVisitor
+class V8_EXPORT_PRIVATE ConservativeStackVisitor final
     : public ConservativeStackVisitorBase<ConservativeStackVisitor> {
  public:
   ConservativeStackVisitor(Isolate* isolate, RootVisitor* root_visitor)
@@ -82,12 +82,12 @@ class V8_EXPORT_PRIVATE ConservativeStackVisitor
  private:
   static constexpr bool kOnlyVisitMainV8Cage = false;
 
-  static bool FilterPage(const MemoryChunk* chunk) {
+  bool FilterPage(const MemoryChunk* chunk) const {
     return v8_flags.sticky_mark_bits || !chunk->IsFromPage();
   }
-  static bool FilterLargeObject(Tagged<HeapObject>, MapWord) { return true; }
-  static bool FilterNormalObject(Tagged<HeapObject>, MapWord) { return true; }
-  static void HandleObjectFound(Tagged<HeapObject>, size_t) {}
+  bool FilterLargeObject(Tagged<HeapObject>, MapWord) const { return true; }
+  bool FilterNormalObject(Tagged<HeapObject>, MapWord) const { return true; }
+  void HandleObjectFound(Tagged<HeapObject>, size_t) const {}
 
   friend class ConservativeStackVisitorBase<ConservativeStackVisitor>;
 };
