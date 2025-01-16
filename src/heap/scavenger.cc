@@ -70,7 +70,7 @@ class IterateAndScavengePromotedObjectsVisitor final
       // Surviving new large objects and pinned objects have forwarding pointers
       // in the map word.
       DCHECK(MemoryChunk::FromHeapObject(host)->InNewLargeObjectSpace() ||
-             v8_flags.scavenger_pinning_objects ||
+             v8_flags.scavenger_conservative_pinning_objects ||
              v8_flags.scavenger_precise_pinning_objects);
       return;
     }
@@ -416,7 +416,7 @@ class YoungGenerationConservativeStackVisitor final
         isolate_(isolate),
         incremental_marking_in_progress_(
             isolate_->heap()->incremental_marking()->IsMajorMarking()) {
-    DCHECK(v8_flags.scavenger_pinning_objects);
+    DCHECK(v8_flags.scavenger_conservative_pinning_objects);
     DCHECK(!v8_flags.minor_ms);
     DCHECK(!v8_flags.sticky_mark_bits);
     DCHECK(std::all_of(
@@ -609,9 +609,10 @@ class TreatConservativelyVisitor final : public RootVisitor {
       : RootVisitor(),
         stack_visitor_(v),
         rng_(heap->isolate()->fuzzer_rng()),
-        stressing_threshold_(v8_flags.stress_scavenger_pinning_objects_random
-                                 ? rng_->NextDouble()
-                                 : 0) {}
+        stressing_threshold_(
+            v8_flags.stress_scavenger_conservative_pinning_objects_random
+                ? rng_->NextDouble()
+                : 0) {}
 
   void VisitRootPointer(Root root, const char* description,
                         FullObjectSlot p) final {
@@ -867,7 +868,7 @@ void ScavengerCollector::CollectGarbage() {
             }
           });
 
-      if (v8_flags.scavenger_pinning_objects &&
+      if (v8_flags.scavenger_conservative_pinning_objects &&
           heap_->IsGCWithMainThreadStack()) {
         // Pinning objects must be the first step and must happen before
         // scavenging any objects. Specifically we must all pin all objects
@@ -886,7 +887,8 @@ void ScavengerCollector::CollectGarbage() {
             isolate_, &conservative_pinning_visitor);
         // Marker was already set by Heap::CollectGarbage.
         heap_->stack().IteratePointersUntilMarker(&stack_visitor);
-        if (V8_UNLIKELY(v8_flags.stress_scavenger_pinning_objects)) {
+        if (V8_UNLIKELY(
+                v8_flags.stress_scavenger_conservative_pinning_objects)) {
           TreatConservativelyVisitor handles_visitor(&stack_visitor, heap_);
           isolate_->handle_scope_implementer()->Iterate(&handles_visitor);
         }

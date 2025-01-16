@@ -262,7 +262,7 @@ TEST(ArrayBuffer_NonLivePromotion) {
 TEST(ArrayBuffer_LivePromotion) {
   if (!v8_flags.incremental_marking || v8_flags.separate_gc_phases) return;
   v8_flags.concurrent_array_buffer_sweeping = false;
-  v8_flags.scavenger_pinning_objects = false;
+  v8_flags.scavenger_conservative_pinning_objects = false;
   ManualGCScope manual_gc_scope;
   // The test verifies that the marking state is preserved when promoting
   // a buffer to old space.
