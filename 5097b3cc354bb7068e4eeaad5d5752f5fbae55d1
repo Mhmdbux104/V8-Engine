@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fea06357_afd1eec6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-01-16T15:14:51Z",
+      "side": 1,
+      "message": "PTAL! So that I can use Andreas next time I change something in this file.",
+      "revId": "5097b3cc354bb7068e4eeaad5d5752f5fbae55d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
