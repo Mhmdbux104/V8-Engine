@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "148036c0_0fd3e8fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 45
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-16T19:37:18Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "fa2ea2019d382d20d0175bb3a7509ad123583e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8f777e45_cc544cf3",
+        "filename": "src/init/bootstrapper.cc",
+        "patchSetId": 45
+      },
+      "lineNbr": 6009,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-16T19:37:18Z",
+      "side": 1,
+      "message": "```suggestion\n  Handle\u003cJSObject\u003e uint8array_function \u003d\n```",
+      "range": {
+        "startLine": 6009,
+        "startChar": 19,
+        "endLine": 6009,
+        "endChar": 38
+      },
+      "revId": "fa2ea2019d382d20d0175bb3a7509ad123583e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59e89ad9_09329d2f",
+        "filename": "test/test262/local-tests/test/staging/Uint8Array/fromBase64/invalid-options.js",
+        "patchSetId": 45
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-16T19:37:18Z",
+      "side": 1,
+      "message": "Please also add some 2-byte values (some emojis or something).",
+      "revId": "fa2ea2019d382d20d0175bb3a7509ad123583e25",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
