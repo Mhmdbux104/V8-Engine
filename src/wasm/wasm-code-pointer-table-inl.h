@@ -134,7 +134,8 @@ WasmCodePointer WasmCodePointerTable::AllocateUninitializedEntry() {
     }
 
     // Freelist is (still) empty so extend this space by another segment.
-    auto [segment, freelist] = AllocateAndInitializeSegment();
+    auto segment = AllocateSegment();
+    auto freelist = InitializeFreeList(segment);
 
     // Take out the first entry before we link it to the freelist_head.
     allocated_entry = AllocateEntryFromFreelistNonAtomic(&freelist);
