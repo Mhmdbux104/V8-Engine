@@ -175,6 +175,21 @@ void RestLength::GenerateCode(MaglevAssembler* masm,
 
 int CheckedObjectToIndex::MaxCallStackArgs() const { return 0; }
 
+void CheckedIntPtrToInt32::SetValueLocationConstraints() {
+  UseRegister(input());
+  DefineSameAsFirst(this);
+}
+
+void CheckedIntPtrToInt32::GenerateCode(MaglevAssembler* masm,
+                                        const ProcessingState& state) {
+  Register input_reg = ToRegister(input());
+
+  // Copy input(32 bit) to scratch. Is input equal(64 bit) to scratch?
+  __ LoadS32(r0, input_reg);
+  __ CmpS64(r0, input_reg);
+  __ EmitEagerDeoptIf(ne, DeoptimizeReason::kNotInt32, this);
+}
+
 void Int32AddWithOverflow::SetValueLocationConstraints() {
   UseRegister(left_input());
   UseRegister(right_input());
