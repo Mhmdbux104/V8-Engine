@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e3d474c_f68f20d4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 28
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-16T19:55:37Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "08475a5904dc9ddec30cd9b2be7d2e237537b534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f545f40_31fa42ec",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 28
+      },
+      "lineNbr": 2378,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-16T19:55:37Z",
+      "side": 1,
+      "message": "Let\u0027s add a comment here that we will either finalize an ongoing GC, or just simply do a GC here to reclaim any unreachable memory.",
+      "range": {
+        "startLine": 2378,
+        "startChar": 14,
+        "endLine": 2378,
+        "endChar": 50
+      },
+      "revId": "08475a5904dc9ddec30cd9b2be7d2e237537b534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
