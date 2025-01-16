@@ -621,7 +621,8 @@ class ExceptionHandlerTrampolineBuilder {
 
       switch (source->properties().value_representation()) {
         case ValueRepresentation::kIntPtr:
-          UNREACHABLE();
+          materialising_moves->emplace_back(target, source);
+          break;
         case ValueRepresentation::kTagged:
           direct_moves->RecordMove(
               source, source->allocation(),
@@ -1436,7 +1437,8 @@ class MaglevFrameTranslationBuilder {
                                ValueRepresentation repr) {
     switch (repr) {
       case ValueRepresentation::kIntPtr:
-        UNREACHABLE();
+        translation_array_builder_->StoreRegister(operand.GetRegister());
+        break;
       case ValueRepresentation::kTagged:
         translation_array_builder_->StoreRegister(operand.GetRegister());
         break;
@@ -1462,7 +1464,8 @@ class MaglevFrameTranslationBuilder {
     int stack_slot = DeoptStackSlotFromStackSlot(operand);
     switch (repr) {
       case ValueRepresentation::kIntPtr:
-        UNREACHABLE();
+        translation_array_builder_->StoreStackSlot(stack_slot);
+        break;
       case ValueRepresentation::kTagged:
         translation_array_builder_->StoreStackSlot(stack_slot);
         break;
