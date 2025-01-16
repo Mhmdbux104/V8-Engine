@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3c18033_a5e157e6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-01-16T11:42:59Z",
+      "side": 1,
+      "message": "LGTM % comment on BUILD.bazel\nVictor, can you please check?",
+      "revId": "e334b4a72212273f9446e3742dffc2b33ac3092d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "90a9a3f6_662e5602",
+        "filename": "BUILD.bazel",
+        "patchSetId": 2
+      },
+      "lineNbr": 4346,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-01-16T11:42:59Z",
+      "side": 1,
+      "message": "Not 100% sure if this is the correct way to add a dep to a library that we also have in google3.\nWe usually have them defined as local repositories in the `WORKSPACE` file and then it\u0027s replaced by copy-bara when the v8 build file is copied in.\nNo idea if this approach of directly referring to `third_party` will cause any issues when importing to google3.\n\nVictor: Can you clarify please?",
+      "range": {
+        "startLine": 4346,
+        "startChar": 11,
+        "endLine": 4346,
+        "endChar": 22
+      },
+      "revId": "e334b4a72212273f9446e3742dffc2b33ac3092d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
