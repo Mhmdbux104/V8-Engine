@@ -2729,52 +2729,6 @@ void Heap::UpdateExternalString(Tagged<String> string, size_t old_payload,
   }
 }
 
-Tagged<String> Heap::UpdateYoungReferenceInExternalStringTableEntry(
-    Heap* heap, FullObjectSlot p) {
-  // This is only used for Scavenger.
-  DCHECK(!v8_flags.minor_ms);
-
-  PtrComprCageBase cage_base(heap->isolate());
-  Tagged<HeapObject> obj = Cast<HeapObject>(*p);
-  MapWord first_word = obj->map_word(cage_base, kRelaxedLoad);
-
-  Tagged<String> new_string;
-
-  if (InFromPage(obj)) {
-    if (!first_word.IsForwardingAddress()) {
-      // Unreachable external string can be finalized.
-      Tagged<String> string = Cast<String>(obj);
-      if (!IsExternalString(string, cage_base)) {
-        // Original external string has been internalized.
-        DCHECK(IsThinString(string, cage_base));
-        return Tagged<String>();
-      }
-      heap->FinalizeExternalString(string);
-      return Tagged<String>();
-    }
-    new_string = Cast<String>(first_word.ToForwardingAddress(obj));
-  } else {
-    new_string = Cast<String>(obj);
-  }
-
-  // String is still reachable.
-  if (IsThinString(new_string, cage_base)) {
-    // Filtering Thin strings out of the external string table.
-    return Tagged<String>();
-  } else if (IsExternalString(new_string, cage_base)) {
-    MutablePageMetadata::MoveExternalBackingStoreBytes(
-        ExternalBackingStoreType::kExternalString,
-        PageMetadata::FromAddress((*p).ptr()),
-        PageMetadata::FromHeapObject(new_string),
-        Cast<ExternalString>(new_string)->ExternalPayloadSize());
-    return new_string;
-  }
-
-  // Internalization can replace external strings with non-external strings.
-  return IsExternalString(new_string, cage_base) ? new_string
-                                                 : Tagged<String>();
-}
-
 void Heap::ExternalStringTable::VerifyYoung() {
 #ifdef DEBUG
   std::set<Tagged<String>> visited_map;
@@ -2837,7 +2791,8 @@ void Heap::ExternalStringTable::UpdateYoungReferences(
 
     if (target.is_null()) continue;
 
-    DCHECK(IsExternalString(target));
+    DCHECK(HeapLayout::IsSelfForwarded(target, heap_->isolate()) ||
+           IsExternalString(target));
 
     if (HeapLayout::InYoungGeneration(target)) {
       // String is still in new space. Update the table entry.

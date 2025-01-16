@@ -8,6 +8,7 @@
 #include "src/flags/flags.h"
 #include "src/heap/array-buffer-sweeper.h"
 #include "src/heap/heap-inl.h"
+#include "src/heap/heap-layout.h"
 #include "src/heap/spaces.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/objects-inl.h"
@@ -261,6 +262,7 @@ TEST(ArrayBuffer_NonLivePromotion) {
 TEST(ArrayBuffer_LivePromotion) {
   if (!v8_flags.incremental_marking || v8_flags.separate_gc_phases) return;
   v8_flags.concurrent_array_buffer_sweeping = false;
+  v8_flags.scavenger_pinning_objects = false;
   ManualGCScope manual_gc_scope;
   // The test verifies that the marking state is preserved when promoting
   // a buffer to old space.

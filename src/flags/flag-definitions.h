@@ -486,7 +486,6 @@ DEFINE_EXPERIMENTAL_FEATURE(scavenger_pinning_objects,
                             "Objects reachable from the native stack during "
                             "scavenge will be pinned and "
                             "won't move.")
-DEFINE_IMPLICATION(scavenger_pinning_objects, separate_gc_phases)
 DEFINE_BOOL(stress_scavenger_pinning_objects, false,
             "Treat some precise refernces as conservative references to stress "
             "test object pinning in Scavenger")

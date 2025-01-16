@@ -27,6 +27,7 @@
 #include "src/heap/large-page-metadata-inl.h"
 #include "src/heap/mark-compact-inl.h"
 #include "src/heap/mark-compact.h"
+#include "src/heap/marking.h"
 #include "src/heap/memory-chunk-layout.h"
 #include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-metadata-inl.h"
@@ -402,14 +403,18 @@ namespace {
 
 // A conservative stack scanning visitor implementation that:
 // 1) Filters out non-young objects, and
-// 2) Use the marking bitmap as a temporary object start bitmap.
-class YoungGenerationConservativeStackVisitor
+// 2) If not during incremental marking, uses the marking bitmap as a temporary
+//    object start bitmap.
+class YoungGenerationConservativeStackVisitor final
     : public ConservativeStackVisitorBase<
           YoungGenerationConservativeStackVisitor> {
  public:
   YoungGenerationConservativeStackVisitor(Isolate* isolate,
                                           RootVisitor* root_visitor)
-      : ConservativeStackVisitorBase(isolate, root_visitor), isolate_(isolate) {
+      : ConservativeStackVisitorBase(isolate, root_visitor),
+        isolate_(isolate),
+        incremental_marking_in_progress_(
+            isolate_->heap()->incremental_marking()->IsMajorMarking()) {
     DCHECK(v8_flags.scavenger_pinning_objects);
     DCHECK(!v8_flags.minor_ms);
     DCHECK(!v8_flags.sticky_mark_bits);
@@ -419,15 +424,20 @@ class YoungGenerationConservativeStackVisitor
         [](const PageMetadata* page) {
           return page->marking_bitmap()->IsClean();
         }));
-    DCHECK(std::all_of(
-        isolate_->heap()->semi_space_new_space()->from_space().begin(),
-        isolate_->heap()->semi_space_new_space()->from_space().end(),
-        [](const PageMetadata* page) {
-          return page->marking_bitmap()->IsClean();
-        }));
+    DCHECK_IMPLIES(
+        !incremental_marking_in_progress_,
+        std::all_of(
+            isolate_->heap()->semi_space_new_space()->from_space().begin(),
+            isolate_->heap()->semi_space_new_space()->from_space().end(),
+            [](const PageMetadata* page) {
+              return page->marking_bitmap()->IsClean();
+            }));
   }
 
   ~YoungGenerationConservativeStackVisitor() {
+    if (incremental_marking_in_progress_) {
+      return;
+    }
     DCHECK(std::all_of(
         isolate_->heap()->semi_space_new_space()->to_space().begin(),
         isolate_->heap()->semi_space_new_space()->to_space().end(),
@@ -443,29 +453,36 @@ class YoungGenerationConservativeStackVisitor
  private:
   static constexpr bool kOnlyVisitMainV8Cage [[maybe_unused]] = true;
 
-  static bool FilterPage(const MemoryChunk* chunk) {
+  bool FilterPage(const MemoryChunk* chunk) const {
     return chunk->IsFromPage();
   }
 
-  static bool FilterLargeObject(Tagged<HeapObject> object, MapWord map_word) {
+  bool FilterLargeObject(Tagged<HeapObject> object, MapWord map_word) const {
     DCHECK_EQ(map_word, object->map_word(kRelaxedLoad));
     return HeapLayout::IsSelfForwarded(object, map_word);
   }
 
-  static bool FilterNormalObject(Tagged<HeapObject> object, MapWord map_word) {
+  bool FilterNormalObject(Tagged<HeapObject> object, MapWord map_word) const {
     DCHECK_EQ(map_word, object->map_word(kRelaxedLoad));
     if (map_word.IsForwardingAddress()) {
       DCHECK(HeapLayout::IsSelfForwarded(object));
-      DCHECK(MarkingBitmap::MarkBitFromAddress(object->address()).Get());
+      DCHECK_IMPLIES(
+          !incremental_marking_in_progress_,
+          MarkingBitmap::MarkBitFromAddress(object->address()).Get());
       return false;
     }
-    MarkingBitmap::MarkBitFromAddress(object->address())
-        .Set<AccessMode::NON_ATOMIC>();
+    if (!incremental_marking_in_progress_) {
+      MarkingBitmap::MarkBitFromAddress(object->address())
+          .Set<AccessMode::NON_ATOMIC>();
+    }
     return true;
   }
 
-  static void HandleObjectFound(Tagged<HeapObject> object, size_t object_size) {
+  void HandleObjectFound(Tagged<HeapObject> object, size_t object_size) const {
     DCHECK_EQ(object_size, object->Size());
+    if (incremental_marking_in_progress_) {
+      return;
+    }
     Address object_address = object->address();
     if (object_address + object_size <
         PageMetadata::FromHeapObject(object)->area_end()) {
@@ -475,6 +492,7 @@ class YoungGenerationConservativeStackVisitor
   }
 
   Isolate* const isolate_;
+  const bool incremental_marking_in_progress_;
 
   friend class ConservativeStackVisitorBase<
       YoungGenerationConservativeStackVisitor>;
@@ -622,31 +640,44 @@ class TreatConservativelyVisitor final : public RootVisitor {
 template <typename FreeSpaceHandler>
 size_t SweepQuarantinedPage(
     FreeSpaceHandler& free_space_handler, MemoryChunk* chunk,
-    std::vector<std::pair<Address, size_t>>& pinned_objects_and_sizes) {
-  MemoryChunkMetadata* metadata = chunk->Metadata();
+    std::vector<std::pair<Address, size_t>>& pinned_objects_and_sizes,
+    const bool incremental_marking_in_progress) {
+  MutablePageMetadata* metadata =
+      static_cast<MutablePageMetadata*>(chunk->Metadata());
   Address start = metadata->area_start();
   std::sort(pinned_objects_and_sizes.begin(), pinned_objects_and_sizes.end());
   size_t quarantined_objects_size = 0;
+  size_t marked_bytes = 0;
   for (const auto& [object, size] : pinned_objects_and_sizes) {
     DCHECK_LE(start, object);
     if (start != object) {
-      free_space_handler(start, object - start);
+      free_space_handler(metadata, start, object - start);
+    }
+    if (incremental_marking_in_progress &&
+        MarkingBitmap::MarkBitFromAddress(object).Get()) {
+      marked_bytes += 0;
     }
     quarantined_objects_size += size;
     start = object + size;
   }
   Address end = metadata->area_end();
   if (start != end) {
-    free_space_handler(start, end - start);
+    free_space_handler(metadata, start, end - start);
   }
-  DCHECK(
-      static_cast<MutablePageMetadata*>(metadata)->marking_bitmap()->IsClean());
+  if (incremental_marking_in_progress) {
+    metadata->SetLiveBytes(marked_bytes);
+  }
+  DCHECK_IMPLIES(!incremental_marking_in_progress,
+                 metadata->marking_bitmap()->IsClean());
   DCHECK_LT(0, quarantined_objects_size);
   return quarantined_objects_size;
 }
 
 void RestoreAndQuarantinePinnedObjects(SemiSpaceNewSpace& new_space,
                                        const PinnedObjects& pinned_objects) {
+  Heap* const heap = new_space.heap();
+  const bool incremental_marking_in_progress =
+      heap->incremental_marking()->IsMajorMarking();
   std::unordered_map<MemoryChunk*, std::vector<std::pair<Address, size_t>>,
                      base::hash<const MemoryChunk*>>
       pages_with_pinned_objects;
@@ -665,16 +696,23 @@ void RestoreAndQuarantinePinnedObjects(SemiSpaceNewSpace& new_space,
   }
   DCHECK_EQ(0, new_space.QuarantinedPageCount());
   // Sweep quarantined pages to make them iterable.
-  Heap* const heap = new_space.heap();
-  auto create_filler = [heap](Address address, size_t size) {
+  auto create_filler = [heap, incremental_marking_in_progress](
+                           MutablePageMetadata* metadata, Address address,
+                           size_t size) {
     if (heap::ShouldZapGarbage()) {
       heap::ZapBlock(address, size, heap::ZapValue());
     }
     heap->CreateFillerObjectAt(address, static_cast<int>(size));
+    if (incremental_marking_in_progress) {
+      metadata->marking_bitmap()->ClearRange<AccessMode::NON_ATOMIC>(
+          MarkingBitmap::AddressToIndex(address),
+          MarkingBitmap::AddressToIndex(address + size));
+    }
   };
   auto create_filler_and_add_to_freelist = [heap, create_filler](
+                                               MutablePageMetadata* metadata,
                                                Address address, size_t size) {
-    create_filler(address, size);
+    create_filler(metadata, address, size);
     PageMetadata* page = PageMetadata::FromAddress(address);
     DCHECK_EQ(OLD_SPACE, page->owner()->identity());
     DCHECK(page->SweepingDone());
@@ -697,16 +735,72 @@ void RestoreAndQuarantinePinnedObjects(SemiSpaceNewSpace& new_space,
           static_cast<PageMetadata*>(chunk->Metadata()));
       DCHECK(!chunk->InYoungGeneration());
       SweepQuarantinedPage(create_filler_and_add_to_freelist, chunk,
-                           pinned_objects_and_sizes);
+                           pinned_objects_and_sizes,
+                           incremental_marking_in_progress);
     } else {
       new_space.MoveQuarantinedPage(chunk);
       DCHECK(!chunk->IsFromPage());
       DCHECK(chunk->IsToPage());
       quarantined_objects_size +=
-          SweepQuarantinedPage(create_filler, chunk, pinned_objects_and_sizes);
+          SweepQuarantinedPage(create_filler, chunk, pinned_objects_and_sizes,
+                               incremental_marking_in_progress);
     }
   }
   new_space.SetQuarantinedSize(quarantined_objects_size);
+}
+
+Tagged<String> UpdateYoungReferenceInExternalStringTableEntry(
+    Heap* heap, FullObjectSlot p, PinnedObjects& pinned_objects) {
+  // This is only used for Scavenger.
+  DCHECK(!v8_flags.minor_ms);
+
+  PtrComprCageBase cage_base(heap->isolate());
+  Tagged<HeapObject> obj = Cast<HeapObject>(*p);
+  MapWord first_word = obj->map_word(cage_base, kRelaxedLoad);
+
+  Tagged<String> new_string;
+
+  if (Heap::InFromPage(obj)) {
+    if (!first_word.IsForwardingAddress()) {
+      // Unreachable external string can be finalized.
+      Tagged<String> string = Cast<String>(obj);
+      if (!IsExternalString(string, cage_base)) {
+        // Original external string has been internalized.
+        DCHECK(IsThinString(string, cage_base));
+        return Tagged<String>();
+      }
+      heap->FinalizeExternalString(string);
+      return Tagged<String>();
+    }
+    new_string = GCSafeCast<String>(first_word.ToForwardingAddress(obj), heap);
+  } else {
+    new_string = Cast<String>(obj);
+  }
+
+  const Tagged<Map> map =
+      !HeapLayout::IsSelfForwarded(new_string, cage_base)
+          ? new_string->map()
+          : std::find_if(pinned_objects.begin(), pinned_objects.end(),
+                         [new_string](std::pair<Address, MapWord>& pair) {
+                           return pair.first == new_string->address();
+                         })
+                ->second.ToMap();
+  // String is still reachable.
+  if (InstanceTypeChecker::IsThinString(map)) {
+    // Filtering Thin strings out of the external string table.
+    return Tagged<String>();
+  } else if (InstanceTypeChecker::IsExternalString(map)) {
+    MutablePageMetadata::MoveExternalBackingStoreBytes(
+        ExternalBackingStoreType::kExternalString,
+        PageMetadata::FromAddress((*p).ptr()),
+        PageMetadata::FromHeapObject(new_string),
+        Cast<ExternalString>(new_string)->ExternalPayloadSize());
+    return new_string;
+  }
+
+  // Internalization can replace external strings with non-external strings.
+  return InstanceTypeChecker::IsExternalString(map) ? new_string
+                                                    : Tagged<String>();
 }
 
 }  // namespace
@@ -887,7 +981,10 @@ void ScavengerCollector::CollectGarbage() {
     // Update references into new space
     TRACE_GC(heap_->tracer(), GCTracer::Scope::SCAVENGER_SCAVENGE_UPDATE_REFS);
     heap_->UpdateYoungReferencesInExternalStringTable(
-        &Heap::UpdateYoungReferenceInExternalStringTableEntry);
+        [&pinned_objects](Heap* heap, FullObjectSlot p) {
+          return UpdateYoungReferenceInExternalStringTableEntry(heap, p,
+                                                                pinned_objects);
+        });
 
     heap_->incremental_marking()->UpdateMarkingWorklistAfterScavenge();
     heap_->incremental_marking()->UpdateExternalPointerTableAfterScavenge();
@@ -897,6 +994,10 @@ void ScavengerCollector::CollectGarbage() {
     }
   }
 
+  ProcessWeakReferences(&ephemeron_table_list);
+
+  RestoreAndQuarantinePinnedObjects(*new_space, pinned_objects);
+
   if (v8_flags.concurrent_marking) {
     // Ensure that concurrent marker does not track pages that are
     // going to be unmapped.
@@ -905,10 +1006,6 @@ void ScavengerCollector::CollectGarbage() {
       heap_->concurrent_marking()->ClearMemoryChunkData(p);
     }
   }
-
-  ProcessWeakReferences(&ephemeron_table_list);
-
-  RestoreAndQuarantinePinnedObjects(*new_space, pinned_objects);
 
   // Need to free new space LAB that was allocated during scavenge.
   heap_->allocator()->new_space_allocator()->FreeLinearAllocationArea();
@@ -1222,7 +1319,7 @@ void ScavengerCollector::ClearYoungEphemerons(
       if (IsUnscavengedHeapObject(heap_, key)) {
         table->RemoveEntry(i);
       } else {
-        Tagged<HeapObject> forwarded = ForwardingAddress(key);
+        Tagged<HeapObject> forwarded = ForwardingAddress(key, heap_);
         key_slot.StoreHeapObject(forwarded);
       }
     }
@@ -1246,7 +1343,7 @@ void ScavengerCollector::ClearOldEphemerons() {
         table->RemoveEntry(InternalIndex(*iti));
         iti = indices.erase(iti);
       } else {
-        Tagged<HeapObject> forwarded = ForwardingAddress(key);
+        Tagged<HeapObject> forwarded = ForwardingAddress(key, heap_);
         key_slot.StoreHeapObject(forwarded);
         if (!HeapLayout::InYoungGeneration(forwarded)) {
           iti = indices.erase(iti);
