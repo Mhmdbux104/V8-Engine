@@ -5144,6 +5144,7 @@ class TurboshaftAssemblerOpInterface
     if (V8_UNLIKELY(Asm().generating_unreachable_operations())) { \
       return OpIndex::Invalid();                                  \
     }                                                             \
+    // Search for REDUCE(SomeOperation) to find where this goes.  \
     return Asm().Reduce##Op(args...);                             \
   }
 #endif
