@@ -16,6 +16,29 @@
       "message": "PTAL! :)",
       "revId": "1d540f82f1c4454567c2ef5f7876847c22c8e2f5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f56081c_95ff2e83",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1541,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-01-16T12:54:03Z",
+      "side": 1,
+      "message": "I\u0027m not convinced that this is correct (or as general as can be) when considering signedness. What is with negative numbers, e.g.?",
+      "range": {
+        "startLine": 1541,
+        "startChar": 14,
+        "endLine": 1541,
+        "endChar": 71
+      },
+      "revId": "1d540f82f1c4454567c2ef5f7876847c22c8e2f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
