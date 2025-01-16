@@ -115,6 +115,8 @@ class WeakObjects final {
 #undef DECLARE_WORKLIST
   };
 
+  explicit WeakObjects(const Heap* heap) : heap_(heap) {}
+
 #define DECLARE_WORKLIST(Type, name, _) WeakObjectWorklist<Type> name;
   WEAK_OBJECT_WORKLISTS(DECLARE_WORKLIST)
 #undef DECLARE_WORKLIST
@@ -124,7 +126,7 @@ class WeakObjects final {
 
  private:
 #define DECLARE_UPDATE_METHODS(Type, _, Name) \
-  static void Update##Name(WeakObjectWorklist<Type>&);
+  static void Update##Name(WeakObjectWorklist<Type>&, const Heap*);
   WEAK_OBJECT_WORKLISTS(DECLARE_UPDATE_METHODS)
 #undef DECLARE_UPDATE_METHODS
 
@@ -132,6 +134,8 @@ class WeakObjects final {
   template <typename Type>
   static bool ContainsYoungObjects(WeakObjectWorklist<Tagged<Type>>& worklist);
 #endif
+
+  const Heap* const heap_;
 };
 
 }  // namespace internal

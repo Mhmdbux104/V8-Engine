@@ -7,6 +7,7 @@
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap-layout-inl.h"
 #include "src/heap/heap.h"
+#include "src/objects/casting-inl.h"
 #include "src/objects/hash-table.h"
 #include "src/objects/heap-object.h"
 #include "src/objects/js-function.h"
@@ -34,7 +35,7 @@ void WeakObjects::Local::Publish() {
 }
 
 void WeakObjects::UpdateAfterScavenge() {
-#define INVOKE_UPDATE(_, name, Name) Update##Name(name);
+#define INVOKE_UPDATE(_, name, Name) Update##Name(name, heap_);
   WEAK_OBJECT_WORKLISTS(INVOKE_UPDATE)
 #undef INVOKE_UPDATE
 }
@@ -47,17 +48,19 @@ void WeakObjects::Clear() {
 
 // static
 void WeakObjects::UpdateTransitionArrays(
-    WeakObjectWorklist<Tagged<TransitionArray>>& transition_arrays) {
+    WeakObjectWorklist<Tagged<TransitionArray>>& transition_arrays,
+    const Heap* heap) {
   DCHECK(!ContainsYoungObjects(transition_arrays));
 }
 
 // static
 void WeakObjects::UpdateEphemeronHashTables(
-    WeakObjectWorklist<Tagged<EphemeronHashTable>>& ephemeron_hash_tables) {
+    WeakObjectWorklist<Tagged<EphemeronHashTable>>& ephemeron_hash_tables,
+    const Heap* heap) {
   ephemeron_hash_tables.Update(
-      [](Tagged<EphemeronHashTable> slot_in,
-         Tagged<EphemeronHashTable>* slot_out) -> bool {
-        Tagged<EphemeronHashTable> forwarded = ForwardingAddress(slot_in);
+      [heap](Tagged<EphemeronHashTable> slot_in,
+             Tagged<EphemeronHashTable>* slot_out) -> bool {
+        Tagged<EphemeronHashTable> forwarded = ForwardingAddress(slot_in, heap);
 
         if (!forwarded.is_null()) {
           *slot_out = forwarded;
@@ -69,11 +72,12 @@ void WeakObjects::UpdateEphemeronHashTables(
 }
 
 namespace {
-bool EphemeronUpdater(Ephemeron slot_in, Ephemeron* slot_out) {
+bool EphemeronUpdater(Ephemeron slot_in, Ephemeron* slot_out,
+                      const Heap* heap) {
   Tagged<HeapObject> key = slot_in.key;
   Tagged<HeapObject> value = slot_in.value;
-  Tagged<HeapObject> forwarded_key = ForwardingAddress(key);
-  Tagged<HeapObject> forwarded_value = ForwardingAddress(value);
+  Tagged<HeapObject> forwarded_key = ForwardingAddress(key, heap);
+  Tagged<HeapObject> forwarded_value = ForwardingAddress(value, heap);
 
   if (!forwarded_key.is_null() && !forwarded_value.is_null()) {
     *slot_out = Ephemeron{forwarded_key, forwarded_value};
@@ -86,29 +90,35 @@ bool EphemeronUpdater(Ephemeron slot_in, Ephemeron* slot_out) {
 
 // static
 void WeakObjects::UpdateCurrentEphemerons(
-    WeakObjectWorklist<Ephemeron>& current_ephemerons) {
-  current_ephemerons.Update(EphemeronUpdater);
+    WeakObjectWorklist<Ephemeron>& current_ephemerons, const Heap* heap) {
+  current_ephemerons.Update([heap](Ephemeron slot_in, Ephemeron* slot_out) {
+    return EphemeronUpdater(slot_in, slot_out, heap);
+  });
 }
 
 // static
 void WeakObjects::UpdateNextEphemerons(
-    WeakObjectWorklist<Ephemeron>& next_ephemerons) {
-  next_ephemerons.Update(EphemeronUpdater);
+    WeakObjectWorklist<Ephemeron>& next_ephemerons, const Heap* heap) {
+  next_ephemerons.Update([heap](Ephemeron slot_in, Ephemeron* slot_out) {
+    return EphemeronUpdater(slot_in, slot_out, heap);
+  });
 }
 
 // static
 void WeakObjects::UpdateDiscoveredEphemerons(
-    WeakObjectWorklist<Ephemeron>& discovered_ephemerons) {
-  discovered_ephemerons.Update(EphemeronUpdater);
+    WeakObjectWorklist<Ephemeron>& discovered_ephemerons, const Heap* heap) {
+  discovered_ephemerons.Update([heap](Ephemeron slot_in, Ephemeron* slot_out) {
+    return EphemeronUpdater(slot_in, slot_out, heap);
+  });
 }
 
 namespace {
 template <typename TSlot>
 void UpdateWeakReferencesHelper(
-    WeakObjects::WeakObjectWorklist<TSlot>& weak_references) {
-  weak_references.Update([](TSlot slot_in, TSlot* slot_out) -> bool {
+    WeakObjects::WeakObjectWorklist<TSlot>& weak_references, const Heap* heap) {
+  weak_references.Update([heap](TSlot slot_in, TSlot* slot_out) -> bool {
     Tagged<HeapObject> heap_obj = slot_in.heap_object;
-    Tagged<HeapObject> forwarded = ForwardingAddress(heap_obj);
+    Tagged<HeapObject> forwarded = ForwardingAddress(heap_obj, heap);
 
     if (!forwarded.is_null()) {
       ptrdiff_t distance_to_slot =
@@ -126,35 +136,37 @@ void UpdateWeakReferencesHelper(
 
 // static
 void WeakObjects::UpdateWeakReferencesTrivial(
-    WeakObjectWorklist<HeapObjectAndSlot>& weak_references) {
-  UpdateWeakReferencesHelper(weak_references);
+    WeakObjectWorklist<HeapObjectAndSlot>& weak_references, const Heap* heap) {
+  UpdateWeakReferencesHelper(weak_references, heap);
 }
 
 // static
 void WeakObjects::UpdateWeakReferencesTrusted(
-    WeakObjectWorklist<TrustedObjectAndSlot>& weak_references) {
-  UpdateWeakReferencesHelper(weak_references);
+    WeakObjectWorklist<TrustedObjectAndSlot>& weak_references,
+    const Heap* heap) {
+  UpdateWeakReferencesHelper(weak_references, heap);
 }
 
 // static
 void WeakObjects::UpdateWeakReferencesNonTrivial(
-    WeakObjectWorklist<HeapObjectAndSlot>& weak_references) {
-  UpdateWeakReferencesHelper(weak_references);
+    WeakObjectWorklist<HeapObjectAndSlot>& weak_references, const Heap* heap) {
+  UpdateWeakReferencesHelper(weak_references, heap);
 }
 
 // static
 void WeakObjects::UpdateWeakReferencesNonTrivialUnmarked(
-    WeakObjectWorklist<HeapObjectAndSlot>& weak_references) {
-  UpdateWeakReferencesHelper(weak_references);
+    WeakObjectWorklist<HeapObjectAndSlot>& weak_references, const Heap* heap) {
+  UpdateWeakReferencesHelper(weak_references, heap);
 }
 
 // static
 void WeakObjects::UpdateWeakObjectsInCode(
-    WeakObjectWorklist<HeapObjectAndCode>& weak_objects_in_code) {
+    WeakObjectWorklist<HeapObjectAndCode>& weak_objects_in_code,
+    const Heap* heap) {
   weak_objects_in_code.Update(
-      [](HeapObjectAndCode slot_in, HeapObjectAndCode* slot_out) -> bool {
+      [heap](HeapObjectAndCode slot_in, HeapObjectAndCode* slot_out) -> bool {
         Tagged<HeapObject> heap_obj = slot_in.heap_object;
-        Tagged<HeapObject> forwarded = ForwardingAddress(heap_obj);
+        Tagged<HeapObject> forwarded = ForwardingAddress(heap_obj, heap);
 
         if (!forwarded.is_null()) {
           slot_out->heap_object = forwarded;
@@ -168,10 +180,10 @@ void WeakObjects::UpdateWeakObjectsInCode(
 
 // static
 void WeakObjects::UpdateJSWeakRefs(
-    WeakObjectWorklist<Tagged<JSWeakRef>>& js_weak_refs) {
-  js_weak_refs.Update([](Tagged<JSWeakRef> js_weak_ref_in,
-                         Tagged<JSWeakRef>* js_weak_ref_out) -> bool {
-    Tagged<JSWeakRef> forwarded = ForwardingAddress(js_weak_ref_in);
+    WeakObjectWorklist<Tagged<JSWeakRef>>& js_weak_refs, const Heap* heap) {
+  js_weak_refs.Update([heap](Tagged<JSWeakRef> js_weak_ref_in,
+                             Tagged<JSWeakRef>* js_weak_ref_out) -> bool {
+    Tagged<JSWeakRef> forwarded = ForwardingAddress(js_weak_ref_in, heap);
 
     if (!forwarded.is_null()) {
       *js_weak_ref_out = forwarded;
@@ -184,23 +196,25 @@ void WeakObjects::UpdateJSWeakRefs(
 
 // static
 void WeakObjects::UpdateWeakCells(
-    WeakObjectWorklist<Tagged<WeakCell>>& weak_cells) {
+    WeakObjectWorklist<Tagged<WeakCell>>& weak_cells, const Heap* heap) {
   // TODO(syg, marja): Support WeakCells in the young generation.
   DCHECK(!ContainsYoungObjects(weak_cells));
 }
 
 // static
 void WeakObjects::UpdateCodeFlushingCandidates(
-    WeakObjectWorklist<Tagged<SharedFunctionInfo>>& code_flushing_candidates) {
+    WeakObjectWorklist<Tagged<SharedFunctionInfo>>& code_flushing_candidates,
+    const Heap* heap) {
   DCHECK(!ContainsYoungObjects(code_flushing_candidates));
 }
 
 // static
 void WeakObjects::UpdateFlushedJSFunctions(
-    WeakObjectWorklist<Tagged<JSFunction>>& flushed_js_functions) {
+    WeakObjectWorklist<Tagged<JSFunction>>& flushed_js_functions,
+    const Heap* heap) {
   flushed_js_functions.Update(
-      [](Tagged<JSFunction> slot_in, Tagged<JSFunction>* slot_out) -> bool {
-        Tagged<JSFunction> forwarded = ForwardingAddress(slot_in);
+      [heap](Tagged<JSFunction> slot_in, Tagged<JSFunction>* slot_out) -> bool {
+        Tagged<JSFunction> forwarded = ForwardingAddress(slot_in, heap);
 
         if (!forwarded.is_null()) {
           *slot_out = forwarded;
@@ -215,10 +229,11 @@ void WeakObjects::UpdateFlushedJSFunctions(
 
 // static
 void WeakObjects::UpdateBaselineFlushingCandidates(
-    WeakObjectWorklist<Tagged<JSFunction>>& baseline_flush_candidates) {
+    WeakObjectWorklist<Tagged<JSFunction>>& baseline_flush_candidates,
+    const Heap* heap) {
   baseline_flush_candidates.Update(
-      [](Tagged<JSFunction> slot_in, Tagged<JSFunction>* slot_out) -> bool {
-        Tagged<JSFunction> forwarded = ForwardingAddress(slot_in);
+      [heap](Tagged<JSFunction> slot_in, Tagged<JSFunction>* slot_out) -> bool {
+        Tagged<JSFunction> forwarded = ForwardingAddress(slot_in, heap);
 
         if (!forwarded.is_null()) {
           *slot_out = forwarded;
