@@ -1132,9 +1132,6 @@ class Heap final {
   // data and clearing the resource pointer.
   inline void FinalizeExternalString(Tagged<String> string);
 
-  static Tagged<String> UpdateYoungReferenceInExternalStringTableEntry(
-      Heap* heap, FullObjectSlot pointer);
-
   // ===========================================================================
   // Methods checking/returning the space of a given object/address. ===========
   // ===========================================================================
@@ -1636,7 +1633,7 @@ class Heap final {
   class AllocationTrackerForDebugging;
 
   using ExternalStringTableUpdaterCallback =
-      Tagged<String> (*)(Heap* heap, FullObjectSlot pointer);
+      std::function<Tagged<String>(Heap* heap, FullObjectSlot pointer)>;
 
   // External strings table is a place where all external strings are
   // registered.  We need to keep track of such strings to properly
@@ -2647,7 +2644,7 @@ class HeapObjectAllocationTracker {
 };
 
 template <typename T>
-inline Tagged<T> ForwardingAddress(Tagged<T> heap_obj);
+inline Tagged<T> ForwardingAddress(Tagged<T> heap_obj, const Heap* heap);
 
 // Specialized strong root allocator for blocks of Addresses, retained
 // as strong references.
