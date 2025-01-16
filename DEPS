@@ -510,6 +510,7 @@ include_rules = [
   '+include',
   '+unicode',
   '+third_party/fast_float/src/include',
+  '+third_party/dragonbox/src/include',
   '+third_party/fdlibm',
   '+third_party/fp16/src/include',
   '+third_party/fuzztest',
