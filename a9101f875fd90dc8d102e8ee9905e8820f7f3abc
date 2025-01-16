@@ -33,6 +33,46 @@
       "message": "routing to jkummerow since gm.py is \u0027his\u0027",
       "revId": "a9101f875fd90dc8d102e8ee9905e8820f7f3abc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e2bf08_ebb7d887",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-16T14:11:24Z",
+      "side": 1,
+      "message": "LGTM with a comment. Thanks for improving `gm.py`!",
+      "revId": "a9101f875fd90dc8d102e8ee9905e8820f7f3abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f58f0870_a79d59e8",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-16T14:11:24Z",
+      "side": 1,
+      "message": "Isn\u0027t that a bit spammy if the loop ever executes for a nontrivial number of iterations? How about sleeping for, say, 100ms after the `print`?",
+      "range": {
+        "startLine": 338,
+        "startChar": 6,
+        "endLine": 338,
+        "endChar": 24
+      },
+      "revId": "a9101f875fd90dc8d102e8ee9905e8820f7f3abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
