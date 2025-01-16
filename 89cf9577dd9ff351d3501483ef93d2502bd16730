@@ -16,6 +16,29 @@
       "message": "Could you take a look? This CL is for enabling CET shadow stack build flag without marking executable as CET compatible. So, it\u0027s not going to change behaviors unless we explicitly enable CET in other ways or give a --cet-compatible flag.",
       "revId": "89cf9577dd9ff351d3501483ef93d2502bd16730",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffb7a60d_c116cb01",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2887,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-01-16T11:50:25Z",
+      "side": 1,
+      "message": "Maybe there\u0027s a more expressive name, since --cet-compatible\u003dfalse doesn\u0027t actually disable the cet compatible code now.\nMaybe --always-cet-compatible or so?\nOr at least we could update the flag description to explain the behavior?",
+      "range": {
+        "startLine": 2887,
+        "startChar": 12,
+        "endLine": 2887,
+        "endChar": 26
+      },
+      "revId": "89cf9577dd9ff351d3501483ef93d2502bd16730",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
