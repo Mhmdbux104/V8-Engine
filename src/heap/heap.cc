@@ -6040,7 +6040,7 @@ void Heap::StartTearDown() {
   if (owning_cpp_heap_) {
     // Release the pointer. The non-owning pointer is still set which allows
     // DetachCppHeap() to work properly.
-    auto* cpp_heap = owning_cpp_heap_.release();
+    auto cpp_heap = std::move(owning_cpp_heap_);
     DetachCppHeap();
     // Termination will free up all managed C++ memory and invoke destructors.
     cpp_heap->Terminate();
