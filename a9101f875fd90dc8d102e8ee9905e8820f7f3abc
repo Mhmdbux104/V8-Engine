@@ -73,6 +73,30 @@
       },
       "revId": "a9101f875fd90dc8d102e8ee9905e8820f7f3abc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a556802_9b59f2fa",
+        "filename": "tools/dev/gm.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 338,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-01-16T14:18:45Z",
+      "side": 1,
+      "message": "Actually this should never execute. The stdout/sterr pipes should close with the main process being terminated and thus I expect poll to always succeed. If I am wrong then the print is essentially a yield that allows the build to still succeed while alerting us to the problem.",
+      "parentUuid": "f58f0870_a79d59e8",
+      "range": {
+        "startLine": 338,
+        "startChar": 6,
+        "endLine": 338,
+        "endChar": 24
+      },
+      "revId": "a9101f875fd90dc8d102e8ee9905e8820f7f3abc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
