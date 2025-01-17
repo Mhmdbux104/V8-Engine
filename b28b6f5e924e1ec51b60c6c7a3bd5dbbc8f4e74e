@@ -33,6 +33,24 @@
       "message": "LGTM. Please check whether this function behaves reasonably when command-line flags disable one or the other compiler.",
       "revId": "b28b6f5e924e1ec51b60c6c7a3bd5dbbc8f4e74e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "23163c10_2d6dd51d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-17T17:01:29Z",
+      "side": 1,
+      "message": "Tested locally, seems to work just fine with either `--liftoff-only` and `--no-liftoff`. If the fuzzers still find some difference or crash based on flags, I can fix it in a follow-up.",
+      "parentUuid": "a2b8ef73_23f7a57a",
+      "revId": "b28b6f5e924e1ec51b60c6c7a3bd5dbbc8f4e74e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
