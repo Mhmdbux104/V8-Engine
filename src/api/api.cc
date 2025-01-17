@@ -11475,8 +11475,9 @@ void* CpuProfilingOptions::raw_filter_context() const {
 void CpuProfiler::Dispose() { delete reinterpret_cast<i::CpuProfiler*>(this); }
 
 // static
-void CpuProfiler::CollectSample(Isolate* v8_isolate) {
-  i::CpuProfiler::CollectSample(reinterpret_cast<i::Isolate*>(v8_isolate));
+void CpuProfiler::CollectSample(Isolate* v8_isolate, const char* trace_id) {
+  i::CpuProfiler::CollectSample(reinterpret_cast<i::Isolate*>(v8_isolate),
+                                trace_id);
 }
 
 void CpuProfiler::SetSamplingInterval(int us) {
