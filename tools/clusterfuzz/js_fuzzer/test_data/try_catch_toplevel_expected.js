@@ -5,9 +5,7 @@
 // Original: try_catch.js
 function blah() {
   try {
-    try {
-      var a = 10;
-    } catch (e) {}
+    var a = __wrapTC(() => 10);
 
     try {
       console.log(a);
@@ -52,7 +50,7 @@ try {
   }
 } catch (e) {}
 
-let a = 0;
+let a = __wrapTC(() => 0);
 
 try {
   switch (a) {
@@ -67,8 +65,4 @@ try {
   }
 } catch (e) {}
 
-let module = function () {
-  try {
-    return new WebAssembly.Module(builder.toBuffer());
-  } catch (e) {}
-}();
+let module = __wrapTC(() => new WebAssembly.Module(builder.toBuffer()));

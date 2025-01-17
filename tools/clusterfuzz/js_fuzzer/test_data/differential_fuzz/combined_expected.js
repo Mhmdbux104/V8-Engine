@@ -26,9 +26,7 @@ try {
 print("v8-foozzie source: v8/differential_fuzz/input1.js");
 
 // Original: v8/differential_fuzz/input1.js
-try {
-  var __v_0 = 0;
-} catch (e) {}
+var __v_0 = __wrapTC(() => 0);
 
 try {
   /* DifferentialFuzzMutator: Pretty printing */
@@ -46,7 +44,7 @@ try {
 print("v8-foozzie source: v8/differential_fuzz/input2.js");
 
 // Original: v8/differential_fuzz/input2.js
-let __v_1 = 1;
+let __v_1 = __wrapTC(() => 1);
 
 /* DifferentialFuzzMutator: Print variables and exceptions from section */
 try {
