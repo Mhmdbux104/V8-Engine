@@ -85,6 +85,7 @@ StartupSerializer::StartupSerializer(
   }
   sink_.PutUint30(ExternalReferenceTable::kSizeIsolateIndependent,
                   "end of deduplicated reference indices");
+  Begin();
 }
 
 StartupSerializer::~StartupSerializer() {
@@ -163,7 +164,7 @@ void StartupSerializer::SerializeWeakReferencesAndDeferred() {
   isolate()->heap()->IterateWeakRoots(
       this, base::EnumSet<SkipRoot>{SkipRoot::kUnserializable});
   SerializeDeferredObjects();
-  Pad();
+  Finalize();
 }
 
 void StartupSerializer::SerializeStrongReferences(

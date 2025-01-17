@@ -45,6 +45,7 @@ SharedHeapSerializer::SharedHeapSerializer(Isolate* isolate,
   if (ShouldReconstructSharedHeapObjectCacheForTesting()) {
     ReconstructSharedHeapObjectCacheForTesting();
   }
+  Begin();
 }
 
 SharedHeapSerializer::~SharedHeapSerializer() {
@@ -63,7 +64,7 @@ void SharedHeapSerializer::FinalizeSerialization() {
   // internalizable-in-place strings are in the shared heap.
   SerializeStringTable(isolate()->string_table());
   SerializeDeferredObjects();
-  Pad();
+  Finalize();
 
 #ifdef DEBUG
   // Check that all serialized object are in shared heap and not RO. RO objects

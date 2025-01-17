@@ -283,9 +283,10 @@ class Serializer : public SerializerDeserializer {
   bool SerializeReadOnlyObjectReference(Tagged<HeapObject> obj,
                                         SnapshotByteSink* sink);
 
-  // GetInt reads 4 bytes at once, requiring padding at the end.
-  // Use padding_offset to specify the space you want to use after padding.
-  void Pad(int padding_offset = 0);
+  // Begin and Finalize must be called before and after serializing any object
+  // content.
+  void Begin();
+  void Finalize(int padding_offset = 0);
 
   // We may not need the code address map for logging for every instance
   // of the serializer.  Initialize it on demand.
@@ -315,6 +316,9 @@ class Serializer : public SerializerDeserializer {
   void PopStack();
   void PrintStack();
   void PrintStack(std::ostream&);
+
+  bool begin_called_ = false;
+  bool finalize_called_ = false;
 #endif  // DEBUG
 
   SerializerReferenceMap* reference_map() { return &reference_map_; }
@@ -404,6 +408,9 @@ class Serializer : public SerializerDeserializer {
   GlobalHandleVector<HeapObject>
       deferred_objects_;  // To handle stack overflow.
   int num_back_refs_ = 0;
+
+  // Where the kMetadataHeader bytecode was emitted.
+  int metadata_header_pos_ = -1;
 
   // Used to provide deterministic IDs to the serialized dispatch handles.
   std::unordered_map<JSDispatchHandle, uint32_t> dispatch_handle_map_;

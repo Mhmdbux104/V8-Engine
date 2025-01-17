@@ -83,6 +83,7 @@ ScriptCompiler::CachedData* CodeSerializer::Serialize(
                                                    script->origin_options()));
   DisallowGarbageCollection no_gc;
 
+  cs.Begin();
 #ifndef DEBUG
   cs.reference_map()->AddAttachedReference(*source);
 #endif
@@ -110,7 +111,7 @@ AlignedCachedData* CodeSerializer::SerializeSharedFunctionInfo(
   VisitRootPointer(Root::kHandleScope, nullptr,
                    FullObjectSlot(info.location()));
   SerializeDeferredObjects();
-  Pad();
+  Finalize();
 
   SerializedCodeData data(sink_.data(), this);
 

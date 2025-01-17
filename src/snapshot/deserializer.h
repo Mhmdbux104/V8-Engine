@@ -246,6 +246,7 @@ class Deserializer : public SerializerDeserializer {
   int ReadFixedRawData(uint8_t data, SlotAccessor slot_accessor);
   template <typename SlotAccessor>
   int ReadFixedRepeatRoot(uint8_t data, SlotAccessor slot_accessor);
+  int ReadMetadataHeader(uint8_t data);
 
   // A helper function for ReadData for reading external references.
   inline Address ReadExternalReferenceCase();
@@ -294,10 +295,17 @@ class Deserializer : public SerializerDeserializer {
   GlobalHandleVector<DescriptorArray> new_descriptor_arrays_;
 
   // Vector of allocated objects that can be accessed by a backref, by index.
-  std::vector<IndirectHandle<HeapObject>> back_refs_;
+  std::unique_ptr<IndirectHandle<HeapObject>[]> back_refs_;
+  size_t back_ref_id_ = 0;
 
   // Vector of already allocated JSDispatchTable entries.
-  std::vector<JSDispatchHandle> js_dispatch_entries_;
+  std::unique_ptr<JSDispatchHandle[]> js_dispatch_entries_;
+  size_t js_dispatch_entry_id_ = 0;
+
+#ifdef DEBUG
+  size_t num_back_refs_ = 0;
+  size_t num_js_dispatch_entries_ = 0;
+#endif
 
   // Unresolved forward references (registered with kRegisterPendingForwardRef)
   // are collected in order as (object, field offset) pairs. The subsequent

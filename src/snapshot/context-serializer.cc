@@ -81,6 +81,8 @@ ContextSerializer::~ContextSerializer() {
 
 void ContextSerializer::Serialize(Tagged<Context>* o,
                                   const DisallowGarbageCollection& no_gc) {
+  Begin();
+
   context_ = *o;
   DCHECK(IsNativeContext(context_));
 
@@ -123,7 +125,7 @@ void ContextSerializer::Serialize(Tagged<Context>* o,
     sink_.Put(kSynchronize, "Finished with api wrapper fields data");
   }
 
-  Pad();
+  Finalize();
 }
 
 v8::StartupData InternalFieldSerializeWrapper(

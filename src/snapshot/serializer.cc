@@ -420,7 +420,27 @@ void Serializer::ResolvePendingObject(Tagged<HeapObject> obj) {
   }
 }
 
-void Serializer::Pad(int padding_offset) {
+void Serializer::Begin() {
+  DCHECK(!begin_called_);
+  // These value need to be patched at the end of serialization.
+  sink_.Put(kMetadataHeader, "MetadataHeader");
+  metadata_header_pos_ = sink_.Position();
+  sink_.PutUint32(0, "NumberOfBackRefs");
+  sink_.PutUint32(0, "NumberOfDispatchHandles");
+#ifdef DEBUG
+  begin_called_ = true;
+#endif
+}
+
+void Serializer::Finalize(int padding_offset) {
+  DCHECK(begin_called_);
+  DCHECK(!finalize_called_);
+  DCHECK_GE(metadata_header_pos_, 0);
+  // Update the header with presizing information for the deserializer.
+  sink_.PatchUint32(metadata_header_pos_, num_back_refs_);
+  sink_.PatchUint32(metadata_header_pos_ + sizeof(uint32_t),
+                    static_cast<uint32_t>(dispatch_handle_map_.size()));
+
   // The non-branching GetInt will read up to 3 bytes too far, so we need
   // to pad the snapshot to make sure we don't read over the end.
   for (unsigned i = 0; i < sizeof(int32_t) - 1; i++) {
@@ -430,6 +450,9 @@ void Serializer::Pad(int padding_offset) {
   while (!IsAligned(sink_.Position() + padding_offset, kPointerAlignment)) {
     sink_.Put(kNop, "Padding");
   }
+#ifdef DEBUG
+  finalize_called_ = true;
+#endif
 }
 
 void Serializer::InitializeCodeAddressMap() {
@@ -545,6 +568,7 @@ void Serializer::ObjectSerializer::SerializePrologue(SnapshotSpace space,
   // Mark this object as already serialized, and add it to the reference map so
   // that it can be accessed by backreference by future objects.
   serializer_->num_back_refs_++;
+  DCHECK_GE(serializer_->metadata_header_pos_, 0);
 #ifdef DEBUG
   serializer_->back_refs_.Push(*object_);
   DCHECK_EQ(serializer_->back_refs_.size(), serializer_->num_back_refs_);
@@ -1308,6 +1332,7 @@ void Serializer::ObjectSerializer::VisitJSDispatchTableEntry(
 #endif  // COMPRESS_POINTERS
   bytes_processed_so_far_ += RoundUp(kJSDispatchHandleSize, kTaggedSize);
 
+  DCHECK_GE(serializer_->metadata_header_pos_, 0);
   auto it = serializer_->dispatch_handle_map_.find(handle);
   if (it == serializer_->dispatch_handle_map_.end()) {
     auto id = static_cast<uint32_t>(serializer_->dispatch_handle_map_.size());

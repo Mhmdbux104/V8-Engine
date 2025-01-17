@@ -338,9 +338,6 @@ Deserializer<IsolateT>::Deserializer(IsolateT* isolate,
   static_assert(kEmptyBackingStoreRefSentinel == 0);
   backing_stores_.push_back({});
 
-  back_refs_.reserve(2048);
-  js_dispatch_entries_.reserve(512);
-
 #ifdef DEBUG
   num_api_references_ = GetNumApiReferences(isolate);
 #endif  // DEBUG
@@ -726,10 +723,14 @@ Handle<HeapObject> Deserializer<IsolateT>::GetBackReferencedObject(
 template <typename IsolateT>
 DirectHandle<HeapObject> Deserializer<IsolateT>::ReadObject() {
   DirectHandle<HeapObject> ret;
-  CHECK_EQ(ReadSingleBytecodeData(
-               source_.Get(), SlotAccessorForHandle<IsolateT>(&ret, isolate())),
-           1);
-  return ret;
+  while (true) {
+    int count = ReadSingleBytecodeData(
+        source_.Get(), SlotAccessorForHandle<IsolateT>(&ret, isolate()));
+    DCHECK_LE(count, 1);
+    if (count != 0) {
+      return ret;
+    }
+  }
 }
 
 namespace {
@@ -840,10 +841,11 @@ Handle<HeapObject> Deserializer<IsolateT>::ReadObject(SnapshotSpace space) {
 #endif
 
   Handle<HeapObject> obj = handle(raw_obj, isolate());
-  back_refs_.push_back(obj);
+  DCHECK_NOT_NULL(back_refs_);
+  DCHECK_LT(back_ref_id_, num_back_refs_);
+  back_refs_[back_ref_id_++] = obj;
   if (v8_flags.trace_deserialization) {
-    PrintF("   %*s(set obj backref %u)\n", depth_, "",
-           static_cast<int>(back_refs_.size() - 1));
+    PrintF("   %*s(set obj backref %zu)\n", depth_, "", back_ref_id_ - 1);
   }
 
   ReadData(obj, 1, size_in_tagged);
@@ -879,10 +881,11 @@ Handle<HeapObject> Deserializer<IsolateT>::ReadMetaMap(SnapshotSpace space) {
   DCHECK(raw_obj->CheckRequiredAlignment(isolate()));
 
   Handle<HeapObject> obj = handle(raw_obj, isolate());
-  back_refs_.push_back(obj);
+  DCHECK_NOT_NULL(back_refs_);
+  DCHECK_LT(back_ref_id_, num_back_refs_);
+  back_refs_[back_ref_id_++] = obj;
   if (v8_flags.trace_deserialization) {
-    PrintF("   %*s(set obj backref %u)\n", depth_, "",
-           static_cast<int>(back_refs_.size() - 1));
+    PrintF("   %*s(set obj backref %zu)\n", depth_, "", back_ref_id_ - 1);
   }
 
   // Set the instance-type manually, to allow backrefs to read it.
@@ -1047,6 +1050,8 @@ int Deserializer<IsolateT>::ReadSingleBytecodeData(uint8_t data,
       return ReadFixedRawData(data, slot_accessor);
     case CASE_RANGE(kFixedRepeatRoot, 16):
       return ReadFixedRepeatRoot(data, slot_accessor);
+    case kMetadataHeader:
+      return ReadMetadataHeader(data);
 
 #ifdef DEBUG
 #define UNUSED_CASE(byte_code) \
@@ -1486,17 +1491,21 @@ int Deserializer<IsolateT>::ReadAllocateJSDispatchEntry(
   uint32_t parameter_count = source_.GetUint30();
   DCHECK_LE(parameter_count, kMaxUInt16);
 
-  if (v8_flags.trace_deserialization) {
-    PrintF("%*sAllocateJSDispatchEntry [%u]\n", depth_, "", parameter_count);
-  }
-
   DirectHandle<Code> code = Cast<Code>(ReadObject());
 
   JSDispatchTable::Space* space =
       isolate()->GetJSDispatchTableSpaceFor(host->address());
   JSDispatchHandle handle =
       jdt->AllocateAndInitializeEntry(space, parameter_count);
-  js_dispatch_entries_.push_back(handle);
+  DCHECK_NOT_NULL(js_dispatch_entries_);
+  DCHECK_LT(js_dispatch_entry_id_, num_js_dispatch_entries_);
+  js_dispatch_entries_[js_dispatch_entry_id_++] = handle;
+
+  if (v8_flags.trace_deserialization) {
+    PrintF("%*sAllocateJSDispatchEntry [%u, %zu]\n", depth_, "",
+           parameter_count, js_dispatch_entry_id_);
+  }
+
   jdt->SetCodeNoWriteBarrier(handle, *code);
   host->Relaxed_WriteField<JSDispatchHandle::underlying_type>(
       slot_accessor.offset(), handle.value());
@@ -1516,14 +1525,15 @@ int Deserializer<IsolateT>::ReadJSDispatchEntry(uint8_t data,
   DCHECK_NE(slot_accessor.object()->address(), kNullAddress);
   DirectHandle<HeapObject> host = slot_accessor.object();
   uint32_t entry_id = source_.GetUint30();
-  DCHECK_LT(entry_id, js_dispatch_entries_.size());
+  DCHECK_NOT_NULL(js_dispatch_entries_);
+  DCHECK_LT(entry_id, num_js_dispatch_entries_);
+
+  JSDispatchHandle handle = js_dispatch_entries_[entry_id];
+  DCHECK_NE(handle, kNullJSDispatchHandle);
 
   if (v8_flags.trace_deserialization) {
     PrintF("%*sJSDispatchEntry [%u]\n", depth_, "", entry_id);
   }
-
-  JSDispatchHandle handle = js_dispatch_entries_[entry_id];
-  DCHECK_NE(handle, kNullJSDispatchHandle);
 
   host->Relaxed_WriteField<JSDispatchHandle::underlying_type>(
       slot_accessor.offset(), handle.value());
@@ -1625,6 +1635,26 @@ int Deserializer<IsolateT>::ReadFixedRepeatRoot(uint8_t data,
     PrintF("\n");
   }
   return ret;
+}
+
+template <typename IsolateT>
+int Deserializer<IsolateT>::ReadMetadataHeader(uint8_t data) {
+  uint32_t num_back_refs = source_.GetUint32();
+  uint32_t num_js_dispatch_entries = source_.GetUint32();
+
+  back_refs_.reset(new IndirectHandle<HeapObject>[num_back_refs]);
+  js_dispatch_entries_.reset(new JSDispatchHandle[num_js_dispatch_entries]);
+
+#ifdef DEBUG
+  num_back_refs_ = num_back_refs;
+  num_js_dispatch_entries_ = num_js_dispatch_entries;
+#endif
+
+  if (v8_flags.trace_deserialization) {
+    PrintF("%*sReadMetadataHeader [%u, %u] : ", depth_, "", num_back_refs,
+           num_js_dispatch_entries);
+  }
+  return 0;
 }
 
 #undef CASE_RANGE_ALL_SPACES
