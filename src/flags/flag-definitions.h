@@ -1023,6 +1023,14 @@ DEFINE_BOOL(trace_track_allocation_sites, false,
 DEFINE_BOOL(trace_migration, false, "trace object migration")
 DEFINE_BOOL(trace_generalization, false, "trace map generalization")
 
+<<<<<<< HEAD   (0fac63 Version 13.3.415.11)
+=======
+DEFINE_BOOL(reuse_scope_infos, false,
+            "reuse scope infos from previous compiles")
+
+DEFINE_IMPLICATION(fuzzing, reuse_scope_infos)
+
+>>>>>>> CHANGE (0e5b43 [scopes] Disable --reuse_scope_infos flag)
 // Flags for Sparkplug
 #undef FLAG
 #if V8_ENABLE_SPARKPLUG
