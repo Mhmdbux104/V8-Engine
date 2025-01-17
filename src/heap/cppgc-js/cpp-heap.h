@@ -127,6 +127,7 @@ class V8_EXPORT_PRIVATE CppHeap final
   const HeapBase& AsBase() const { return *this; }
 
   void AttachIsolate(Isolate* isolate);
+  void StartDetachingIsolate();
   void DetachIsolate();
 
   void Terminate();
