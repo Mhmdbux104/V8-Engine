@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "81b02f42_2d50384a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-17T14:35:40Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "0117a98d87d0e37105bfef1cea912103155f347d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b28acbe_0f3331c0",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/try_catch.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-17T14:35:40Z",
+      "side": 1,
+      "message": "Not sure if that\u0027d bring benefit. But the fuzzer doesn\u0027t understand this syntax yet without adding a new babel plugin.",
+      "range": {
+        "startLine": 26,
+        "startChar": 20,
+        "endLine": 26,
+        "endChar": 45
+      },
+      "revId": "0117a98d87d0e37105bfef1cea912103155f347d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ead9fb79_99ad947c",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/try_catch.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-17T14:35:40Z",
+      "side": 1,
+      "message": "These are some new skipped try-catches. This affects a few `var` declarations in the test data.",
+      "range": {
+        "startLine": 44,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 45
+      },
+      "revId": "0117a98d87d0e37105bfef1cea912103155f347d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ee359db_a80930d3",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/try_catch.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 42,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-17T14:35:40Z",
+      "side": 1,
+      "message": "More complex input data that should all be affected by the new wrapping. The nested cases below only in some of the tests.",
+      "revId": "0117a98d87d0e37105bfef1cea912103155f347d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a1523c_743f4bd0",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/try_catch_expected.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-17T14:35:40Z",
+      "side": 1,
+      "message": "This test data is configured to apply the wrapping on top-level and nested.",
+      "revId": "0117a98d87d0e37105bfef1cea912103155f347d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "498e504a_3efc1101",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/try_catch_toplevel_expected.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-17T14:35:40Z",
+      "side": 1,
+      "message": "In this test we configure the probabilities to only apply at top-level, hence the nested declarations remain unwrapped.",
+      "revId": "0117a98d87d0e37105bfef1cea912103155f347d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

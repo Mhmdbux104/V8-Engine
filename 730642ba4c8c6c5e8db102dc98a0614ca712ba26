@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a43e1490_4009b41a",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/try_catch.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-17T14:35:40Z",
+      "side": 0,
+      "message": "Removed the special case, which is now covered by the new replacement. \n\nE.g. previously covered:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/regress/wasm/regress-1189454.js;l\u003d31\n\nIt generalizes now also to things like:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/test/mjsunit/sandbox/wasm-table-wasmjsfunction.js;l\u003d84",
+      "revId": "730642ba4c8c6c5e8db102dc98a0614ca712ba26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da92c4fc_73f3e018",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/differential_fuzz/combined_expected.js",
+        "patchSetId": 8
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-17T14:35:40Z",
+      "side": 0,
+      "message": "A consequence of not wrapping literals any longer.",
+      "range": {
+        "startLine": 30,
+        "startChar": 14,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "730642ba4c8c6c5e8db102dc98a0614ca712ba26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
