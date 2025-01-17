@@ -16,6 +16,41 @@
       "message": "Ping :-)",
       "revId": "d0dd109b334ac832615b6d52fe8ee022e312a858",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ddd780e_9c6d4122",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-17T10:24:05Z",
+      "side": 1,
+      "message": "Please note that uploading a new patchset does not send notifications to the reviewers. You need to either reply to some comment, or send some other note like this ping. As you sent is with some delay I assume you expected us to see the new patchset earlier, hence this FYI :)",
+      "parentUuid": "7be6a194_d77c75a8",
+      "revId": "d0dd109b334ac832615b6d52fe8ee022e312a858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3911171e_7131926e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-17T10:24:05Z",
+      "side": 1,
+      "message": "Thanks, LGTM.",
+      "revId": "d0dd109b334ac832615b6d52fe8ee022e312a858",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
