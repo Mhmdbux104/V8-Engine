@@ -1,0 +1,159 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe26a3e6_53437137",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 50
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-17T10:19:32Z",
+      "side": 1,
+      "message": "src/compiler LGTM % comment",
+      "revId": "e78d03ce795278934e603bba6c244c2a0bdf73e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf8cda3e_b27664c0",
+        "filename": "BUILD.bazel",
+        "patchSetId": 50
+      },
+      "lineNbr": 3341,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-17T10:19:32Z",
+      "side": 1,
+      "message": "Also add this to BUILD.gn",
+      "range": {
+        "startLine": 3341,
+        "startChar": 0,
+        "endLine": 3341,
+        "endChar": 61
+      },
+      "revId": "e78d03ce795278934e603bba6c244c2a0bdf73e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "97dda2b6_3082b762",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 3961,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-17T10:19:32Z",
+      "side": 1,
+      "message": "```suggestion\n      } else if (external_array_type \u003d\u003d kExternalFloat16Array) {\n```",
+      "range": {
+        "startLine": 3959,
+        "startChar": 5,
+        "endLine": 3961,
+        "endChar": 9
+      },
+      "revId": "e78d03ce795278934e603bba6c244c2a0bdf73e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cf34eada_0d15b874",
+        "filename": "src/compiler/turboshaft/csa-optimize-phase.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-17T10:19:32Z",
+      "side": 1,
+      "message": "Swap these 2 reducers (cf comment on machine-lowering-phase.cc for explanation).",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 65
+      },
+      "revId": "e78d03ce795278934e603bba6c244c2a0bdf73e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f97c1714_df678d95",
+        "filename": "src/compiler/turboshaft/machine-lowering-phase.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-17T10:19:32Z",
+      "side": 1,
+      "message": "Swap the order, it\u0027s better to have MachineOptimizationReducer at the bottom.\n\n(in this specific case it doesn\u0027t change anything since you\u0027re not called `Next::ReduceXXX`, but that\u0027s still good practice to have MachineOptimizationReducer at the bottom of this stack)",
+      "range": {
+        "startLine": 30,
+        "startChar": 38,
+        "endLine": 31,
+        "endChar": 37
+      },
+      "revId": "e78d03ce795278934e603bba6c244c2a0bdf73e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2e4e90e0_df15ee7f",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 6288,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-17T10:19:32Z",
+      "side": 1,
+      "message": "```suggestion\n  enum Kind : uint8_t { kToFloat64, kToFloat16 };\n  Kind kind;\n```\n(to be more uniform with other operations)",
+      "range": {
+        "startLine": 6287,
+        "startChar": 0,
+        "endLine": 6288,
+        "endChar": 28
+      },
+      "revId": "e78d03ce795278934e603bba6c244c2a0bdf73e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "04e602bb_091dc8d0",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 6305,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-17T10:19:32Z",
+      "side": 1,
+      "message": "```suggestion\n  Float16ChangeOp(V\u003cFloat64OrWord32\u003e input, Kind kind)\n      : Base(input), kind(kind) {}\n\n```",
+      "range": {
+        "startLine": 6303,
+        "startChar": 0,
+        "endLine": 6305,
+        "endChar": 0
+      },
+      "revId": "e78d03ce795278934e603bba6c244c2a0bdf73e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
