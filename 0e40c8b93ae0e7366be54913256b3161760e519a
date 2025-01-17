@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3de21aa1_26efdf9b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 54
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-17T23:03:39Z",
+      "side": 1,
+      "message": "Just noticed this is missing the Bug: field.",
+      "revId": "0e40c8b93ae0e7366be54913256b3161760e519a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
