@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e24e4d4_8dc01b63",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-01-17T11:49:51Z",
+      "side": 1,
+      "message": "darius, are you up for more typed array length reading fun? ptal!",
+      "revId": "3b1e031f64f01d1db19edb1347dcf17530eff182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
