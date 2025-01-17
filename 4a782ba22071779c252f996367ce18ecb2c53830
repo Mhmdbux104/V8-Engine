@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4b2e54a_29d43a9d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-01-17T10:08:37Z",
+      "side": 1,
+      "message": "PTAL\nPS1 is the original gerrit cherry-pick, with rebase issues,\nPS2 has the rebase issues resolved, and\nPS3 contains the fixes of https://chromium-review.googlesource.com/c/v8/v8/+/6176748 as well.\n\nJakob, I need your owner stamp for execution/*. PTAL",
+      "revId": "4a782ba22071779c252f996367ce18ecb2c53830",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
