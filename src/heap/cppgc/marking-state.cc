@@ -9,6 +9,10 @@
 #include "src/heap/cppgc/heap-base.h"
 #include "src/heap/cppgc/stats-collector.h"
 
+#if ABSL_OPTION_USE_INLINE_NAMESPACE == 1
+#error "wat"
+#endif
+
 namespace cppgc {
 namespace internal {
 
