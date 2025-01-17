@@ -16,6 +16,24 @@
       "message": "Thanks for fixing this, Paolo!\n\nThe fix itself looks good, but I think we should clean up the \"retry with smaller maximum\" logic now. The `byte_capacity` computed in `TryAllocateAndPartiallyCommitMemory` is not used for anything any more after this change, but we still record it in the backing store. And we try to reserve the same size multiple times now, because the reduced `maximum_pages` is not used for anything any more.\nCan you try to clean that up a bit? Maybe the retry-logic should just be disabled if we have trap handlers enabled.\n\nAnd sorry for the delay, feel free to ping earlier next time!",
       "revId": "e9fdecf127f4c6b774c737c5d2d7e6184516b8b8",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6122969e_8755d377",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1472029
+      },
+      "writtenOn": "2025-01-17T09:47:10Z",
+      "side": 1,
+      "message": "I think the best solution is to disable the retry logic when the trap handling is enabled but leave the `byte_capacity` in the `BackingStore` class, because it is still used in non-Wasm or non-trap-handling cases.",
+      "parentUuid": "821968f6_ea19018b",
+      "revId": "e9fdecf127f4c6b774c737c5d2d7e6184516b8b8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
