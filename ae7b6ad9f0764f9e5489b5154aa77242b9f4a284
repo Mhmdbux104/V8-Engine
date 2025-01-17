@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03f83288_08421493",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-01-17T15:08:26Z",
+      "side": 1,
+      "message": "Hi Victor,\n\nI noticed this issue as a few tests started failing on s390x. \nOur gp and fp register numbers on index 0 of the array are different from each other (2 vs 1):\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/codegen/s390/interface-descriptors-s390-inl.h;l\u003d23\n\nOn other platforms they seem to be the same (both are 0) which is why they had no failures.",
+      "revId": "ae7b6ad9f0764f9e5489b5154aa77242b9f4a284",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
