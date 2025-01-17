@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "90d0e65c_b953ef87",
+        "filename": "src/compiler/turboshaft/float16-lowering-reducer.h",
+        "patchSetId": 45
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-17T12:41:18Z",
+      "side": 1,
+      "message": "Oh thank you! I changed function target in external reference to `DoubleToFloat16 ` for fp64 to fp16. And another test failure.. It seems strange. mac-arm64-rel and dev both passed, but I have no idea why linux-arm64 failed. I unable to reproduce this on my machine (Mac M1). Can I learn something about debugging in this case?",
+      "parentUuid": "d52dee67_b665b63f",
+      "revId": "f341c538e6a276cde8d3908b15e386ed9658f361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c24ac73c_7d013531",
         "filename": "test/mjsunit/compiler/float16-array.js",
         "patchSetId": 45
@@ -31,6 +49,30 @@
       "writtenOn": "2025-01-16T21:32:18Z",
       "side": 1,
       "message": "The edge cases for float16 should be exact, not up to epsilon, right?",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 20
+      },
+      "revId": "f341c538e6a276cde8d3908b15e386ed9658f361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa16eed7_b38f3afd",
+        "filename": "test/mjsunit/compiler/float16-array.js",
+        "patchSetId": 45
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-17T12:41:18Z",
+      "side": 1,
+      "message": "Humm. Yeah! I think those values are expected to be exact values.\nI\u0027ve moved them to edgeCases which will are tested by assertEquals. PTAL",
+      "parentUuid": "c24ac73c_7d013531",
       "range": {
         "startLine": 69,
         "startChar": 2,

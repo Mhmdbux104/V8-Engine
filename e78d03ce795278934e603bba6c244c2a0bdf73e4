@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69965d4a_de826687",
+        "filename": "BUILD.bazel",
+        "patchSetId": 50
+      },
+      "lineNbr": 3341,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-17T12:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf8cda3e_b27664c0",
+      "range": {
+        "startLine": 3341,
+        "startChar": 0,
+        "endLine": 3341,
+        "endChar": 61
+      },
+      "revId": "e78d03ce795278934e603bba6c244c2a0bdf73e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "97dda2b6_3082b762",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-01-17T10:19:32Z",
       "side": 1,
       "message": "```suggestion\n      } else if (external_array_type \u003d\u003d kExternalFloat16Array) {\n```",
+      "range": {
+        "startLine": 3959,
+        "startChar": 5,
+        "endLine": 3961,
+        "endChar": 9
+      },
+      "revId": "e78d03ce795278934e603bba6c244c2a0bdf73e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d16b0fe_d54f63a5",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 3961,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-17T12:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "97dda2b6_3082b762",
       "range": {
         "startLine": 3959,
         "startChar": 5,
@@ -87,6 +135,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "860f7feb_5b67a74b",
+        "filename": "src/compiler/turboshaft/csa-optimize-phase.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-17T12:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf34eada_0d15b874",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 65
+      },
+      "revId": "e78d03ce795278934e603bba6c244c2a0bdf73e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8475e806_5a69d9c2",
+        "filename": "src/compiler/turboshaft/csa-optimize-phase.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-17T12:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cf34eada_0d15b874",
+      "range": {
+        "startLine": 28,
+        "startChar": 15,
+        "endLine": 28,
+        "endChar": 65
+      },
+      "revId": "e78d03ce795278934e603bba6c244c2a0bdf73e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f97c1714_df678d95",
@@ -100,6 +196,30 @@
       "writtenOn": "2025-01-17T10:19:32Z",
       "side": 1,
       "message": "Swap the order, it\u0027s better to have MachineOptimizationReducer at the bottom.\n\n(in this specific case it doesn\u0027t change anything since you\u0027re not called `Next::ReduceXXX`, but that\u0027s still good practice to have MachineOptimizationReducer at the bottom of this stack)",
+      "range": {
+        "startLine": 30,
+        "startChar": 38,
+        "endLine": 31,
+        "endChar": 37
+      },
+      "revId": "e78d03ce795278934e603bba6c244c2a0bdf73e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c78d6727_1e7e1548",
+        "filename": "src/compiler/turboshaft/machine-lowering-phase.cc",
+        "patchSetId": 50
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-17T12:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f97c1714_df678d95",
       "range": {
         "startLine": 30,
         "startChar": 38,
@@ -133,6 +253,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20d2b353_ecb41333",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 6288,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-17T12:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2e4e90e0_df15ee7f",
+      "range": {
+        "startLine": 6287,
+        "startChar": 0,
+        "endLine": 6288,
+        "endChar": 28
+      },
+      "revId": "e78d03ce795278934e603bba6c244c2a0bdf73e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "04e602bb_091dc8d0",
@@ -146,6 +290,30 @@
       "writtenOn": "2025-01-17T10:19:32Z",
       "side": 1,
       "message": "```suggestion\n  Float16ChangeOp(V\u003cFloat64OrWord32\u003e input, Kind kind)\n      : Base(input), kind(kind) {}\n\n```",
+      "range": {
+        "startLine": 6303,
+        "startChar": 0,
+        "endLine": 6305,
+        "endChar": 0
+      },
+      "revId": "e78d03ce795278934e603bba6c244c2a0bdf73e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c48360ee_f566e03f",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 50
+      },
+      "lineNbr": 6305,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-17T12:41:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "04e602bb_091dc8d0",
       "range": {
         "startLine": 6303,
         "startChar": 0,
