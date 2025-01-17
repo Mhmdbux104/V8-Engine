@@ -2,16 +2,16 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "include/v8-function.h"
+#include "include/v8-primitive-object.h"
 #include "src/api/api-inl.h"
 #include "src/init/v8.h"
-
 #include "src/wasm/streaming-decoder.h"
 #include "src/wasm/wasm-code-manager.h"
 #include "src/wasm/wasm-engine.h"
 #include "src/wasm/wasm-module-builder.h"
-
 #include "test/cctest/cctest.h"
-
+#include "test/cctest/wasm/wasm-run-utils.h"
 #include "test/common/wasm/test-signatures.h"
 #include "test/common/wasm/wasm-macro-gen.h"
 
@@ -96,19 +96,22 @@ std::shared_ptr<NativeModule> SyncCompile(base::Vector<const uint8_t> bytes) {
 
 // Shared prefix.
 constexpr uint8_t kPrefix[] = {
-    WASM_MODULE_HEADER,                // module header
-    kTypeSectionCode,                  // section code
-    U32V_1(1 + SIZEOF_SIG_ENTRY_v_v),  // section size
-    U32V_1(1),                         // type count
-    SIG_ENTRY_v_v,                     // signature entry
-    kFunctionSectionCode,              // section code
-    U32V_1(2),                         // section size
-    U32V_1(1),                         // functions count
-    0,                                 // signature index
-    kCodeSectionCode,                  // section code
-    U32V_1(7),                         // section size
-    U32V_1(1),                         // functions count
-    5,                                 // body size
+    WASM_MODULE_HEADER,      // module header
+    SECTION(Type,            // type code
+            U32V_1(1),       // type count
+            SIG_ENTRY_v_v),  // signature entry
+    SECTION(Function,        // section function
+            U32V_1(1),       // functions count
+            0),              // signature index
+    SECTION(Export,
+            ENTRY_COUNT(1),                 // 1 export
+            ADD_COUNT('m', 'a', 'i', 'n'),  // exported name "main"
+            kExternalFunction,
+            FUNC_INDEX(0)),  // index 0
+    kCodeSectionCode,        // section code
+    U32V_1(7),               // section size
+    U32V_1(1),               // functions count
+    U32V_1(5),               // body size
 };
 
 constexpr uint8_t kFunctionA[] = {
@@ -304,6 +307,85 @@ UNINITIALIZED_TEST(TwoIsolatesShareNativeModuleWithPku) {
   v8_flags.wasm_lazy_compilation = false;
   v8_flags.memory_protection_keys = true;
   TestModuleSharingBetweenIsolates();
+}
+
+static Local<ArrayBuffer> toArrayBuffer(v8::Isolate* isolate,
+                                        const uint8_t* data, size_t len) {
+  auto buffer = ArrayBuffer::New(isolate, len);
+  memcpy(buffer->Data(), data, len);
+  return buffer;
+}
+
+// Run cctest test-compilation-cache/RunWasmLiftoff_ManyIsolatesCacheModule
+// with and without --no-flush-liftoff-code to see the difference in reported
+// external memory.
+UNINITIALIZED_WASM_EXEC_TEST(ManyIsolatesCacheModule) {
+  v8_flags.liftoff_only = true;
+  v8_flags.wasm_tier_up = false;
+  v8_flags.wasm_dynamic_tiering = false;
+  class CacheModuleThread : public base::Thread {
+   public:
+    CacheModuleThread(const char* name, int repeats)
+        : base::Thread(base::Thread::Options{name}), repeats_(repeats) {}
+
+    void Run() override {
+      IsolateScope isolate_scope;
+      auto isolate = isolate_scope.isolate();
+      LocalContext current(isolate);
+      Isolate* i_isolate = reinterpret_cast<Isolate*>(isolate);
+      i::HandleScope handle_scope(i_isolate);
+
+      // Low memory notification to trigger liftoff cache purging.
+      isolate->LowMemoryNotification();
+
+      const char* source =
+          "(header, bytecodes, repeats) => {\n"
+          "  var moduleBytes = new Uint8Array(header.byteLength + "
+          "bytecodes.byteLength);\n"
+          "  moduleBytes.set(new Uint8Array(header), 0);\n"
+          "  moduleBytes.set(new Uint8Array(bytecodes), header.byteLength);\n"
+          "  var module = new WebAssembly.Module(moduleBytes);\n"
+          "  var instance =\n"
+          "      new WebAssembly.Instance(module);\n"
+          "  var fn = instance.exports.main;\n"
+          "  var zero = 0;\n"
+          "  for (var i = 0; i < repeats; i++) {\n"
+          "    zero += fn();\n"
+          "  }\n"
+          "  return zero;\n"
+          "}";
+      Local<Value> result = CompileRun(source);
+      Local<Value> args[] = {
+          toArrayBuffer(isolate, kPrefix, kPrefixSize),
+          toArrayBuffer(isolate, kFunctionA, kFunctionSize),
+          NumberObject::New(isolate, repeats_),
+      };
+      auto fn = Local<v8::Function>::Cast(result);
+      auto returnValue = fn->Call(isolate,
+                                  current.local(),    // Context.
+                                  current->Global(),  // Receiver.
+                                  arraysize(args), args);
+      int externalK =
+          static_cast<int>((i_isolate->heap()->external_memory() >> 10));
+      printf("External: %dk\n", externalK);
+      CHECK_LE(externalK, 300);
+      sleep(4);
+      USE(returnValue);
+    }
+
+   private:
+    int repeats_;
+  };
+  constexpr int THREADS = 2000;
+  CacheModuleThread* threads[THREADS];
+  for (int i = 0; i < THREADS; i++) {
+    int repeats = i < 10 ? 1 : 1;
+    threads[i] = new CacheModuleThread("CacheModuleThread", repeats);
+    CHECK(threads[i]->Start());
+  }
+  for (int i = 0; i < THREADS; i++) {
+    threads[i]->Join();
+  }
 }
 
 }  // namespace wasm
