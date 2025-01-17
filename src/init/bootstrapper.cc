@@ -5407,6 +5407,9 @@ void Genesis::InitializeCallSiteBuiltins() {
       {"getScriptNameOrSourceURL",
        Builtin::kCallSitePrototypeGetScriptNameOrSourceURL},
       {"getScriptHash", Builtin::kCallSitePrototypeGetScriptHash},
+#if V8_ENABLE_WEBASSEMBLY
+      {"getWasmModuleBuildId", Builtin::kCallSitePrototypeGetWasmModuleBuildId},
+#endif  // V8_ENABLE_WEBASSEMBLY
       {"getThis", Builtin::kCallSitePrototypeGetThis},
       {"getTypeName", Builtin::kCallSitePrototypeGetTypeName},
       {"isAsync", Builtin::kCallSitePrototypeIsAsync},

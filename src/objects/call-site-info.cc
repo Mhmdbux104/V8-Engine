@@ -10,6 +10,7 @@
 #include "src/objects/call-site-info-inl.h"
 #include "src/objects/shared-function-info.h"
 #include "src/strings/string-builder-inl.h"
+#include "src/utils/hex-format.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/debug/debug-wasm-objects.h"
@@ -561,6 +562,34 @@ Handle<Object> CallSiteInfo::GetWasmModuleName(
     }
   }
   return isolate->factory()->null_value();
+}
+
+// static
+Handle<String> CallSiteInfo::GetWasmModuleBuildId(
+    DirectHandle<CallSiteInfo> info) {
+  Isolate* isolate = info->GetIsolate();
+  if (info->IsWasm()) {
+    auto module_object =
+        direct_handle(info->GetWasmInstance()->module_object(), isolate);
+    const wasm::NativeModule* native_module = module_object->native_module();
+    const wasm::WasmModule* wasm_module = native_module->module();
+    const wasm::WireBytesRef& build_id = wasm_module->build_id;
+    if (build_id.is_empty()) {
+      return isolate->factory()->empty_string();
+    }
+
+    std::unique_ptr<char[]> formatted_build_id(
+        new char[2 * build_id.length() + 1]);
+    FormatBytesToHex(formatted_build_id.get(), 2 * build_id.length() + 1,
+                     native_module->wire_bytes().begin() + build_id.offset(),
+                     build_id.length());
+    formatted_build_id[2 * build_id.length()] = '\0';
+
+    Handle<String> result =
+        isolate->factory()->NewStringFromAsciiChecked(formatted_build_id.get());
+    return result;
+  }
+  return isolate->factory()->empty_string();
 }
 #endif  // V8_ENABLE_WEBASSEMBLY
 

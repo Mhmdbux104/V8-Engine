@@ -136,6 +136,14 @@ BUILTIN(CallSitePrototypeGetScriptHash) {
   return *CallSiteInfo::GetScriptHash(frame);
 }
 
+#if V8_ENABLE_WEBASSEMBLY
+BUILTIN(CallSitePrototypeGetWasmModuleBuildId) {
+  HandleScope scope(isolate);
+  CHECK_CALLSITE(frame, "getWasmModuleBuildId");
+  return *CallSiteInfo::GetWasmModuleBuildId(frame);
+}
+#endif  // V8_ENABLE_WEBASSEMBLY
+
 BUILTIN(CallSitePrototypeGetScriptNameOrSourceURL) {
   HandleScope scope(isolate);
   CHECK_CALLSITE(frame, "getScriptNameOrSourceUrl");

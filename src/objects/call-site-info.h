@@ -88,6 +88,7 @@ class CallSiteInfo : public TorqueGeneratedCallSiteInfo<CallSiteInfo, Struct> {
   uint32_t GetWasmFunctionIndex() const;
   Tagged<WasmInstanceObject> GetWasmInstance() const;
   static Handle<Object> GetWasmModuleName(DirectHandle<CallSiteInfo> info);
+  static Handle<String> GetWasmModuleBuildId(DirectHandle<CallSiteInfo> info);
 #endif  // V8_ENABLE_WEBASSEMBLY
 
   // Returns the 0-based source position, which is the offset into the
