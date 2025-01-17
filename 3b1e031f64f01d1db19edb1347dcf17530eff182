@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42004a05_f63e797c",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 2321,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-01-17T14:19:46Z",
+      "side": 1,
+      "message": "I\u0027m just being realistic about who\u0027s potentially going to do it 😄\n\n(It\u0027s copy-paste from above.)",
+      "parentUuid": "819694f0_58abbe37",
+      "range": {
+        "startLine": 2321,
+        "startChar": 12,
+        "endLine": 2321,
+        "endChar": 22
+      },
+      "revId": "3b1e031f64f01d1db19edb1347dcf17530eff182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "06abde54_78142947",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-01-17T13:54:58Z",
       "side": 1,
       "message": "```\nHeapObjectMatcher m(input);\nif (m.HasResolvedValue() \u0026\u0026 m.Ref(broker()).IsJSTypedArray() {\n```\n(\u003d\u003d\u003e you don\u0027t need to check the opcode of the input first, just use HasResolvedValue)",
+      "range": {
+        "startLine": 785,
+        "startChar": 0,
+        "endLine": 789,
+        "endChar": 45
+      },
+      "revId": "3b1e031f64f01d1db19edb1347dcf17530eff182",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ff167f08_8964ccec",
+        "filename": "src/compiler/typed-optimization.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 789,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-01-17T14:19:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "06abde54_78142947",
       "range": {
         "startLine": 785,
         "startChar": 0,
