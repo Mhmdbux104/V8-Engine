@@ -2668,8 +2668,10 @@ void Scope::AllocateScopeInfosRecursively(
     scope_info_ = ScopeInfo::Create(isolate, zone(), this, outer_scope);
 #ifdef DEBUG
     // Mark this ID as being used.
-    scope_infos_to_reuse[UniqueIdInScript()] = {};
-    DCHECK_EQ(UniqueIdInScript(), scope_info_->UniqueIdInScript());
+    if (v8_flags.reuse_scope_infos) {
+      scope_infos_to_reuse[UniqueIdInScript()] = {};
+      DCHECK_EQ(UniqueIdInScript(), scope_info_->UniqueIdInScript());
+    }
 #endif
   }
 
@@ -2688,10 +2690,17 @@ void Scope::AllocateScopeInfosRecursively(
         scope->AsDeclarationScope()->ShouldEagerCompile()) {
       scope->AllocateScopeInfosRecursively(isolate, next_outer_scope,
                                            scope_infos_to_reuse);
+<<<<<<< PATCH SET (a66058 Revert "[scopes] Remove always-on reuse_scope_info flag")
+    } else if (v8_flags.reuse_scope_infos) {
+      auto it = scope_infos_to_reuse.find(scope->UniqueIdInScript());
+      if (it != scope_infos_to_reuse.end()) {
+        scope->scope_info_ = it->second;
+=======
     } else {
       auto scope_it = scope_infos_to_reuse.find(scope->UniqueIdInScript());
       if (scope_it != scope_infos_to_reuse.end()) {
         scope->scope_info_ = scope_it->second;
+>>>>>>> BASE      (b85455 [wasm] Fixes for 32-bit WasmCodePointer)
 #ifdef DEBUG
         // Consume the scope info
         scope_it->second = {};
@@ -2773,11 +2782,18 @@ void DeclarationScope::AllocateScopeInfos(ParseInfo* parse_info,
 
   Tagged<WeakFixedArray> infos = script->infos();
   std::unordered_map<int, Handle<ScopeInfo>> scope_infos_to_reuse;
+<<<<<<< PATCH SET (a66058 Revert "[scopes] Remove always-on reuse_scope_info flag")
+  if (v8_flags.reuse_scope_infos && infos->length() != 0) {
+    Tagged<SharedFunctionInfo> sfi = *info->literal()->shared_function_info();
+    Tagged<ScopeInfo> outer = sfi->HasOuterScopeInfo()
+                                  ? sfi->GetOuterScopeInfo()
+=======
   if (infos->length() != 0) {
     Tagged<SharedFunctionInfo> parse_info_sfi =
         *parse_info->literal()->shared_function_info();
     Tagged<ScopeInfo> outer = parse_info_sfi->HasOuterScopeInfo()
                                   ? parse_info_sfi->GetOuterScopeInfo()
+>>>>>>> BASE      (b85455 [wasm] Fixes for 32-bit WasmCodePointer)
                                   : Tagged<ScopeInfo>();
     // Look at all inner functions whether they have scope infos that we should
     // reuse. Also look at the compiled function itself, and reuse its function
