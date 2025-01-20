@@ -51,6 +51,24 @@
       "parentUuid": "d3a1f953_61e73bbb",
       "revId": "f734c0ed9fe0866df82f66efbd071ffe7b73235c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b3615811_28a5cb5d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-20T18:25:42Z",
+      "side": 1,
+      "message": "All the `is_incremental_marking` branches are soon dead code while at the same time we miss something here. I really don\u0027t think it\u0027s worth it, given there\u0027s a likelyhood that there\u0027s actually stuff wrong in there.\n\nThe bug found is for accounting, right? As you said, that seems pretty much GC timing related.",
+      "parentUuid": "02d22f1a_cf15f597",
+      "revId": "f734c0ed9fe0866df82f66efbd071ffe7b73235c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
