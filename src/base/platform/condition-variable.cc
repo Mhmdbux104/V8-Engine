@@ -81,6 +81,13 @@ void ConditionVariable::Wait(Mutex* mutex) {
   mutex->AssertUnheldAndMark();
 }
 
+void ConditionVariable::Wait(RecursiveMutex* mutex) {
+  int level = mutex->AssertHeldAndUnmark();
+  int result = pthread_cond_wait(&native_handle_, &mutex->native_handle());
+  DCHECK_EQ(0, result);
+  USE(result);
+  mutex->AssertUnheldAndMark(level);
+}
 
 bool ConditionVariable::WaitFor(Mutex* mutex, const TimeDelta& rel_time) {
   struct timespec ts;
@@ -146,6 +153,12 @@ void ConditionVariable::Wait(Mutex* mutex) {
   mutex->AssertUnheldAndMark();
 }
 
+void ConditionVariable::Wait(RecursiveMutex* mutex) {
+  int level = mutex->AssertHeldAndUnmark();
+  SleepConditionVariableCS(V8ToWindowsType(&native_handle_),
+                           V8ToWindowsType(&mutex->native_handle()), INFINITE);
+  mutex->AssertUnheldAndMark(level);
+}
 
 bool ConditionVariable::WaitFor(Mutex* mutex, const TimeDelta& rel_time) {
   int64_t msec = rel_time.InMilliseconds();

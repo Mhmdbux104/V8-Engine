@@ -374,6 +374,15 @@ using LazySpinningMutex =
 
 class V8_BASE_EXPORT RecursiveMutex final {
  public:
+  // The implementation-defined native handle type.
+#if V8_OS_POSIX
+  using NativeHandle = pthread_mutex_t;
+#elif V8_OS_WIN
+  using NativeHandle = V8_CRITICAL_SECTION;
+#elif V8_OS_STARBOARD
+  using NativeHandle = starboard::RecursiveMutex;
+#endif
+
   RecursiveMutex();
   RecursiveMutex(const RecursiveMutex&) = delete;
   RecursiveMutex& operator=(const RecursiveMutex&) = delete;
@@ -405,16 +414,33 @@ class V8_BASE_EXPORT RecursiveMutex final {
     DCHECK_LT(0, level_);
   }
 
- private:
-  // The implementation-defined native handle type.
-#if V8_OS_POSIX
-  using NativeHandle = pthread_mutex_t;
-#elif V8_OS_WIN
-  using NativeHandle = V8_CRITICAL_SECTION;
-#elif V8_OS_STARBOARD
-  using NativeHandle = starboard::RecursiveMutex;
+  V8_INLINE int AssertHeldAndUnmark() {
+#ifdef DEBUG
+    // If this access results in a race condition being detected by TSan, this
+    // means that you in fact did *not* hold the mutex.
+    DCHECK_LT(0, level_);
+    int level = level_;
+    level_ = 0;
+    return level;
+#else
+    return 0;
 #endif
+  }
 
+  V8_INLINE void AssertUnheldAndMark(int level) {
+#ifdef DEBUG
+    // This is only invoked *after* actually getting the mutex, so should not
+    // result in race conditions.
+    DCHECK_EQ(0, level_);
+    DCHECK_LT(0, level);
+    level_ = level;
+#endif
+  }
+
+  NativeHandle& native_handle() { return native_handle_; }
+  const NativeHandle& native_handle() const { return native_handle_; }
+
+ private:
   NativeHandle native_handle_;
 #ifdef DEBUG
   // This is being used for Assert* methods. Accesses are only allowed if you
@@ -488,7 +514,7 @@ class V8_BASE_EXPORT SharedMutex final {
   // Tries to lock the {SharedMutex} in shared mode. Returns immediately. On
   // successful lock acquisition returns true, otherwise returns false.
   // This function is allowed to fail spuriously and return false even if the
-  // mutex is not currenly exclusively locked by any other thread.
+  // mutex is not currently exclusively locked by any other thread.
   // If it is called by a thread that already owns the mutex in any mode
   // (shared or exclusive), the behavior is undefined, and outright fails with
   // dchecks on.

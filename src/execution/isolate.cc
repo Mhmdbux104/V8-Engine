@@ -4400,8 +4400,6 @@ void Isolate::Deinit() {
 
   if (concurrent_recompilation_enabled()) {
     optimizing_compile_dispatcher_->Stop();
-    delete optimizing_compile_dispatcher_;
-    optimizing_compile_dispatcher_ = nullptr;
   }
 
   if (v8_flags.print_deopt_stress) {
@@ -4439,6 +4437,14 @@ void Isolate::Deinit() {
   if (lazy_compile_dispatcher_) {
     lazy_compile_dispatcher_->AbortAll();
     lazy_compile_dispatcher_.reset();
+  }
+
+  // Wait until concurrent threads stopped.
+  heap_.safepoint()->WaitUntilThreadsStoppedForTermination();
+
+  if (concurrent_recompilation_enabled()) {
+    delete optimizing_compile_dispatcher_;
+    optimizing_compile_dispatcher_ = nullptr;
   }
 
   // At this point there are no more background threads left in this isolate.
@@ -4853,7 +4859,7 @@ void Isolate::NotifyExceptionPropagationCallback() {
     UNREACHABLE();
   }
 
-  // There were no crossings of "C++ -> Api callback" bondary or they
+  // There were no crossings of "C++ -> Api callback" boundary or they
   // happened before crossing the "C++ -> JS" boundary.
   // In this case all the data about Api callback is available in the
   // topmost "JS -> Api callback" frame (ApiCallbackExitFrame or
@@ -6238,7 +6244,7 @@ void Isolate::UpdateStringWrapperToPrimitiveProtectorOnSetPrototype(
 
   // We can have a custom @@toPrimitive on a string wrapper also if we subclass
   // String and the subclass (or one of its subclasses) defines its own
-  // @@toPrimive. Thus we invalidate the protector whenever we detect
+  // @@toPrimitive. Thus we invalidate the protector whenever we detect
   // subclassing String - it should be reasonably rare.
   if (IsStringWrapper(*object) || IsStringWrapper(*new_prototype)) {
     Protectors::InvalidateStringWrapperToPrimitive(this);

@@ -302,8 +302,22 @@ void IsolateSafepoint::Iterate(RootVisitor* visitor) {
 }
 
 void IsolateSafepoint::AssertMainThreadIsOnlyThread() {
-  DCHECK_EQ(local_heaps_head_, heap_->main_thread_local_heap());
-  DCHECK_NULL(heap_->main_thread_local_heap()->next_);
+  DCHECK(IsMainThreadOnlyThread());
+}
+
+void IsolateSafepoint::WaitUntilThreadsStoppedForTermination() {
+  base::RecursiveMutexGuard guard(&local_heaps_mutex_);
+  CHECK(!is_terminating_);
+  is_terminating_ = true;
+
+  if (!IsMainThreadOnlyThread()) {
+    local_heap_stopped_.Wait(&local_heaps_mutex_);
+  }
+}
+
+bool IsolateSafepoint::IsMainThreadOnlyThread() const {
+  return local_heaps_head_ == heap_->main_thread_local_heap() &&
+         heap_->main_thread_local_heap()->next_ == nullptr;
 }
 
 Isolate* IsolateSafepoint::isolate() const { return heap_->isolate(); }
