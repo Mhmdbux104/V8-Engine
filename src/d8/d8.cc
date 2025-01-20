@@ -4968,6 +4968,9 @@ SourceGroup::IsolateThread::IsolateThread(SourceGroup* group)
 void SourceGroup::ExecuteInThread() {
   Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = Shell::array_buffer_allocator;
+  create_params.cpp_heap =
+      v8::CppHeap::Create(i::V8::GetCurrentPlatform(), CppHeapCreateParams{{}})
+          .release();
   Isolate* isolate = Isolate::New(create_params);
 
   {
@@ -5264,6 +5267,9 @@ Worker* Worker::GetCurrentWorker() { return current_worker_; }
 void Worker::ExecuteInThread() {
   Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = Shell::array_buffer_allocator;
+  create_params.cpp_heap =
+      v8::CppHeap::Create(i::V8::GetCurrentPlatform(), CppHeapCreateParams{{}})
+          .release();
   isolate_ = Isolate::New(create_params);
 
   // Make the Worker instance available to the whole thread.
@@ -6466,6 +6472,7 @@ int Shell::Main(int argc, char* argv[]) {
     V8::SetFlagsFromString("--redirect-code-traces-to=code.asm");
   }
   v8::V8::InitializePlatform(g_platform.get());
+  cppgc::InitializeProcess(g_platform->GetPageAllocator());
 
   // Disable flag freezing if we are producing a code cache, because for that we
   // modify v8_flags.hash_seed (below).
@@ -6522,6 +6529,10 @@ int Shell::Main(int argc, char* argv[]) {
     create_params.create_histogram_callback = CreateHistogram;
     create_params.add_histogram_sample_callback = AddHistogramSample;
   }
+
+  create_params.cpp_heap =
+      v8::CppHeap::Create(i::V8::GetCurrentPlatform(), CppHeapCreateParams{{}})
+          .release();
 
 #if V8_ENABLE_WEBASSEMBLY
   if (V8_TRAP_HANDLER_SUPPORTED && options.wasm_trap_handler) {
@@ -6624,6 +6635,10 @@ int Shell::Main(int argc, char* argv[]) {
               Isolate::CreateParams create_params2;
               create_params2.array_buffer_allocator =
                   Shell::array_buffer_allocator;
+              create_params2.cpp_heap =
+                  v8::CppHeap::Create(i::V8::GetCurrentPlatform(),
+                                      CppHeapCreateParams{{}})
+                      .release();
               // Use a different hash seed.
               i::v8_flags.hash_seed = i::v8_flags.hash_seed ^ 1337;
               Isolate* isolate2 = Isolate::New(create_params2);
@@ -6731,6 +6746,8 @@ int Shell::Main(int argc, char* argv[]) {
     CollectGarbage(isolate);
   }
   OnExit(isolate, true);
+
+  cppgc::ShutdownProcess();
 
   // Delete the platform explicitly here to write the tracing output to the
   // tracing file.
