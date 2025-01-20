@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "05f20917_41fcedb0",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 54
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-20T13:44:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3de21aa1_26efdf9b",
+      "revId": "0e40c8b93ae0e7366be54913256b3161760e519a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "244f8c55_81e6cb5c",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-01-17T23:08:40Z",
       "side": 1,
       "message": "```suggestion\nFUNCTION_REFERENCE_WITH_TYPE(ieee754_fp64_to_fp16_raw_bits, fp64_to_fp16_raw_bits, BUILTIN_INT_FP_CALL)\n```\n\nAfter https://chromium-review.googlesource.com/c/v8/v8/+/6182389 lands, the ARM simulator correctness issues should be fixed.",
+      "revId": "0e40c8b93ae0e7366be54913256b3161760e519a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "764397d1_9099a0c4",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 54
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1438488
+      },
+      "writtenOn": "2025-01-20T13:44:15Z",
+      "side": 1,
+      "message": "Awesome!",
+      "parentUuid": "244f8c55_81e6cb5c",
       "revId": "0e40c8b93ae0e7366be54913256b3161760e519a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
