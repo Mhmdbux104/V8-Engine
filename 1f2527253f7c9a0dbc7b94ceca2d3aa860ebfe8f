@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80f7cd6e_53dd4d18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447167
+      },
+      "writtenOn": "2025-01-20T18:08:39Z",
+      "side": 1,
+      "message": "PTAL. I was able to use V8::CollectSample to reliably get a sample right before a trace event in v8, however doing in Blink didn\u0027t end up with the same results. As such I decided to give it a shot at passing an id to the manually collected sample as a more robust way to assign stack traces to trace events",
+      "revId": "1f2527253f7c9a0dbc7b94ceca2d3aa860ebfe8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
