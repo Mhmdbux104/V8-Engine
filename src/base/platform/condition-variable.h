@@ -55,6 +55,7 @@ class V8_BASE_EXPORT ConditionVariable {
   // unblocked, regardless of the reason, the lock on the mutex is reacquired
   // and |Wait()| exits.
   void Wait(Mutex* mutex);
+  void Wait(RecursiveMutex* mutex);
 
   // Atomically releases the mutex, blocks the current executing thread, and
   // adds it to the list of threads waiting on this condition variable. The
