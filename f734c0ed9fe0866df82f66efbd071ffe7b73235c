@@ -33,6 +33,24 @@
       "message": "Is this really necessary and benficial. It seems to me that we are very close to removing the separate phases and we should keep this assumption in here.",
       "revId": "f734c0ed9fe0866df82f66efbd071ffe7b73235c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "02d22f1a_cf15f597",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-20T18:10:36Z",
+      "side": 1,
+      "message": "As I mentioned in the CL description, I think this has value for correctness even if we don\u0027t ship pinning (precise or conservative) without shipping separate gc phases first. Some of the issues identified by this exercise and fixed in this CL are in paths that are used even when `v8_flags.separate_gc_phases` is enabled, but we just didn\u0027t observe so far in unittests/benchmarks. I think this is likely due to the different GC timing (whenever incremental marking is active we\u0027ll get no scavenges, reducing the number of GCs with stacks). These could have been crashes in the wild. Perhaps fuzzers can find even more such issues.",
+      "parentUuid": "d3a1f953_61e73bbb",
+      "revId": "f734c0ed9fe0866df82f66efbd071ffe7b73235c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
