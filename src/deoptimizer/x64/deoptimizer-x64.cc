@@ -5,6 +5,8 @@
 #if V8_TARGET_ARCH_X64
 
 #include "src/deoptimizer/deoptimizer.h"
+#include "src/deoptimizer/deopt-frame-dumper.h"
+
 #include "src/execution/isolate-data.h"
 
 namespace v8 {
@@ -27,6 +29,9 @@ const int Deoptimizer::kLazyDeoptExitSize = 8;
 #else
 const int Deoptimizer::kLazyDeoptExitSize = 4;
 #endif
+
+const int DeoptFrameDumper::kEagerDeoptExitSize = 4;
+// const int DeoptFrameDumper::kLazyDeoptExitSize = 4;
 
 Float32 RegisterValues::GetFloatRegister(unsigned n) const {
   return Float32::FromBits(

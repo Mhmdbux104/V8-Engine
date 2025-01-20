@@ -121,6 +121,7 @@ class CompilationStatistics;
 class Counters;
 class Debug;
 class Deoptimizer;
+class DeoptFrameDumper;
 class DescriptorLookupCache;
 class EmbeddedFileWriterInterface;
 class EternalHandles;
@@ -1275,6 +1276,17 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     DCHECK_NOT_NULL(deoptimizer);
     current_deoptimizer_ = deoptimizer;
   }
+  DeoptFrameDumper* GetAndClearCurrentDeoptFrameDumper() {
+    DeoptFrameDumper* result = current_deopt_frame_dumper_;
+    CHECK_NOT_NULL(result);
+    current_deopt_frame_dumper_ = nullptr;
+    return result;
+  }
+  void set_current_deopt_frame_dumper(DeoptFrameDumper* deopt_frame_dumper) {
+    DCHECK_NULL(current_deopt_frame_dumper_);
+    DCHECK_NOT_NULL(deopt_frame_dumper);
+    current_deopt_frame_dumper_ = deopt_frame_dumper;
+  }
   bool deoptimizer_lazy_throw() const { return deoptimizer_lazy_throw_; }
   void set_deoptimizer_lazy_throw(bool value) {
     deoptimizer_lazy_throw_ = value;
@@ -2243,6 +2255,119 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     battery_saver_mode_enabled_ = battery_saver_mode_enabled;
   }
 
+  void SetDumpPositionFilename(const char *full_file_name);
+  void RecordDumpPosition(Tagged<JSFunction> function, unsigned int bytecode_offset);
+  bool IsAllowedInterpreterDumpPosition(Tagged<JSFunction> function, unsigned int bytecode_offset);
+
+  unsigned int GetFunctionId(Tagged<JSFunction> function);
+
+  void SetHeapAllocationAllowedWithoutGC(bool is_allowed);
+  bool IsHeapAllocationAllowedWithoutGC();
+  void SetDumpingSeed(unsigned int seed) {
+    DCHECK_NE(seed, 0);
+    dumping_seed = seed;
+  }
+
+  void SetIsolateDumpDislabed() {
+    isolate_dumping_disabled = true;
+  }
+
+  bool IsIsolateDumpDislabed() const {
+    return isolate_dumping_disabled;
+  }
+
+  void SetInScriptDumpingEnabled(bool is_enabled) {
+    in_script_dumping_enabled = is_enabled;
+  }
+
+  bool AnyDumpingFlagsSet() const {
+    return v8_flags.turbofan_dumping || v8_flags.interpreter_dumping || v8_flags.maglev_dumping || v8_flags.sparkplug_dumping;
+  }
+
+  bool IsInScriptDumpingEnabled() const {
+    return (in_script_dumping_enabled || v8_flags.overwrite_temporary_script_dumping_deactivation) && AnyDumpingFlagsSet();
+  }
+
+  bool IsDumpingEnabled() const {
+    return !IsIsolateDumpDislabed() && IsInScriptDumpingEnabled();
+  }
+
+  bool DumpNextInterpreterFrame() const {
+    return dump_next_interpreter_frame && v8_flags.jit_return_dump;
+  }
+
+  void SetDumpNextInterpreterFrame(bool dump_next) {
+    dump_next_interpreter_frame = dump_next;
+  }
+
+  std::string GetDumpPositionFilename();
+  std::string GetDumpOutFilename();
+
+  void WriteAndResetDumpOut();
+  void AppendDumpOut(std::string data);
+  void ReadDumpPositionFromFile(std::string filename, bool remove_file_after = true);
+  void WriteDumpPositionToFile(std::string filename);
+  void ClearDumpPositionCache();
+
+  void WriteDumpPositionToFile() {
+    WriteDumpPositionToFile(GetDumpPositionFilename());
+  }
+
+  void ReadDumpPositionFromFile(bool remove_file_after = true) {
+    ReadDumpPositionFromFile(GetDumpPositionFilename(), remove_file_after);
+  }
+
+  typedef enum JITType {
+    kTurbofan = 1 << 0,
+    kMaglev = 1 << 1,
+    kSparkplug = 1 << 2
+  } JITType;
+
+  uint8_t GetJITState() {
+    uint8_t tmp = current_run_jit_state;
+    // reset jit state to not brick in repl
+    current_run_jit_state = 0;
+    return tmp;
+  }
+
+  void RecordJITUsage(JITType type) {
+    current_run_jit_state |= type;
+  }
+
+  template<typename T>
+  std::optional<std::string> DumpValue(T value, T& last_value);
+
+  template<typename T>
+  std::optional<std::string> DumpValuePlain(T value, T& last_value);
+
+  std::optional<std::string> DumpBytecodeOffset(int bytecode_offset);
+
+  std::optional<std::string> DumpFunctionId(int function_id);
+
+  std::optional<std::string> DumpArgCount(int arg_count);
+
+  std::optional<std::string> DumpRegCount(int reg_count);
+
+  std::optional<std::string> DumpAcc(std::string acc);
+
+  std::optional<std::string> DumpArg(unsigned int index, std::string arg);
+
+  std::optional<std::string> DumpReg(unsigned int index, std::string reg);
+
+  void ClearLastFrame() {
+    last_frame = {-1,
+                  "NOT GONNA HAPPEN123",
+                  -1,
+                  std::vector<std::string>(64),
+                  -1,
+                  std::vector<std::string>(128),
+                  -1};
+  }
+  
+  void DiffPrintClear() {
+    ClearLastFrame();
+  }
+
  private:
   explicit Isolate(IsolateGroup* isolate_group);
   ~Isolate();
@@ -2392,6 +2517,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   StubCache* store_stub_cache_ = nullptr;
   StubCache* define_own_stub_cache_ = nullptr;
   Deoptimizer* current_deoptimizer_ = nullptr;
+  DeoptFrameDumper* current_deopt_frame_dumper_ = nullptr;
   bool deoptimizer_lazy_throw_ = false;
   MaterializedObjectStore* materialized_object_store_ = nullptr;
   bool capture_stack_trace_for_uncaught_exceptions_ = false;
@@ -2727,6 +2853,47 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // Delete new/delete operators to ensure that Isolate::New() and
   // Isolate::Delete() are used for Isolate creation and deletion.
   void* operator new(size_t, void* ptr) { return ptr; }
+
+  struct DumpPosition {
+    std::set<unsigned int, std::greater<unsigned int>> to_bytecode_offsets;
+  };
+
+  std::unordered_map<unsigned int, DumpPosition> func_dumping_position_cache;
+
+  long long prev_function_id = -1;
+
+  bool is_heap_allocation_allowed_without_gc = false;
+
+  unsigned int dumping_seed;
+
+  bool isolate_dumping_disabled = false;
+  bool in_script_dumping_enabled = false;
+  bool dump_next_interpreter_frame = false;
+
+  uint8_t current_run_jit_state = 0;
+
+  struct LastFrame {
+    int bytecode_offset;
+    std::string acc;
+    int arg_count;
+    std::vector<std::string> args;
+    int reg_count;
+    std::vector<std::string> regs;
+    int function_id;
+  };
+
+  // initialize struct and reserve 64 elements in args
+  LastFrame last_frame = {-1,
+                          "NOT GONNA HAPPEN123",
+                          -1,
+                          std::vector<std::string>(64),
+                          -1,
+                          std::vector<std::string>(128),
+                          -1};
+
+  std::string dump_output;
+
+
 
 #if USE_SIMULATOR
   SimulatorData* simulator_data_ = nullptr;

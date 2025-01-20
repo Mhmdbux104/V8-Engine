@@ -749,6 +749,8 @@ enum class CallApiCallbackMode {
   kOptimized,
 };
 
+constexpr int kFrameDumpRegRestoreBase = 0x13370000;
+
 // This constant is used as an undefined value when passing source positions.
 constexpr int kNoSourcePosition = -1;
 

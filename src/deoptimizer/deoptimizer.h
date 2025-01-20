@@ -72,6 +72,16 @@ class Deoptimizer : public Malloced {
     return bytecode_offset_in_outermost_frame_;
   }
 
+  BytecodeOffset bytecode_offset_in_innermost_frame() const {
+    return bytecode_offset_in_innermost_frame_;
+  }
+
+  bool TopFrameIsUnoptimized() const { return top_frame_is_unoptimized_; }
+
+  unsigned int deopt_exit_index() const {
+    return deopt_exit_index_;
+  }
+
   static Deoptimizer* New(Address raw_function, DeoptimizeKind kind,
                           Address from, int fp_to_sp_delta, Isolate* isolate);
   static Deoptimizer* Grab(Isolate* isolate);
@@ -205,11 +215,14 @@ class Deoptimizer : public Malloced {
 
   bool is_restart_frame() const { return restart_frame_index_ >= 0; }
 
+
   Isolate* isolate_;
   Tagged<JSFunction> function_;
   Tagged<Code> compiled_code_;
   unsigned deopt_exit_index_;
   BytecodeOffset bytecode_offset_in_outermost_frame_ = BytecodeOffset::None();
+  BytecodeOffset bytecode_offset_in_innermost_frame_ = BytecodeOffset::None();
+  bool top_frame_is_unoptimized_ = false;
   DeoptimizeKind deopt_kind_;
   Address from_;
   int fp_to_sp_delta_;

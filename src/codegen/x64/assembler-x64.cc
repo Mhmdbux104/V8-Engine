@@ -1110,6 +1110,12 @@ void Assembler::call(Label* L) {
   }
 }
 
+void Assembler::syscall() {
+  EnsureSpace ensure_space(this);
+  emit(0xf);
+  emit(0x5);
+}
+
 void Assembler::call(Handle<Code> target, RelocInfo::Mode rmode) {
   DCHECK(RelocInfo::IsCodeTarget(rmode));
   EnsureSpace ensure_space(this);

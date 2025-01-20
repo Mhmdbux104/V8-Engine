@@ -315,6 +315,8 @@ class V8_EXPORT_PRIVATE CodeGenerator final : public GapResolver::Assembler {
   void AssembleReturn(InstructionOperand* pop);
 
   void AssembleDeconstructFrame();
+  void AssembleDumpFrame();
+  void AssembleFunctionEntryPrint();
 
   // Generates code to manipulate the stack in preparation for a tail call.
   void AssemblePrepareTailCall();

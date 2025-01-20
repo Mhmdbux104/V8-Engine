@@ -48,6 +48,13 @@ InterpreterAssembler::InterpreterAssembler(CodeAssemblerState* state,
 #ifdef V8_TRACE_UNOPTIMIZED
   TraceBytecode(Runtime::kTraceUnoptimizedBytecodeEntry);
 #endif
+  // we cant do this generally for temporary enable/disable
+  // since we might have produced bytecode before the dumping
+  // is enabled in the same function
+  // this will introduce a little bit of overhead but its fine
+  if (!isolate()->IsIsolateDumpDislabed()) {
+    GenerateInterpreterDumpingHandler();
+  }
   RegisterCallGenerationCallbacks([this] { CallPrologue(); },
                                   [this] { CallEpilogue(); });
 
@@ -66,6 +73,10 @@ InterpreterAssembler::~InterpreterAssembler() {
   DCHECK_EQ(implicit_register_use_,
             Bytecodes::GetImplicitRegisterUse(bytecode_));
   UnregisterCallGenerationCallbacks();
+}
+
+void InterpreterAssembler::GenerateInterpreterDumpingHandler() {
+  TraceBytecode(Runtime::kTraceSmileyface);
 }
 
 TNode<RawPtrT> InterpreterAssembler::GetInterpretedFramePointer() {
@@ -1254,6 +1265,7 @@ void InterpreterAssembler::InlineShortStar(TNode<WordT> target_bytecode) {
 #ifdef V8_TRACE_UNOPTIMIZED
   TraceBytecode(Runtime::kTraceUnoptimizedBytecodeEntry);
 #endif
+  GenerateInterpreterDumpingHandler();
 
   StoreRegisterForShortStar(GetAccumulator(), target_bytecode);
 

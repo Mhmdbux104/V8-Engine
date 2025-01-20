@@ -1239,6 +1239,14 @@ void CodeGenerator::AssembleDeconstructFrame() {
   __ popq(rbp);
 }
 
+void CodeGenerator::AssembleDumpFrame() {
+  __ CallBuiltin(Builtin::kDumpTurboFrame);
+}
+
+void CodeGenerator::AssembleFunctionEntryPrint() {
+  __ CallBuiltin(Builtin::kFunctionEntryPrint);
+}
+
 void CodeGenerator::AssemblePrepareTailCall() {
   if (frame_access_state()->has_frame()) {
     __ movq(rbp, MemOperand(rbp, 0));

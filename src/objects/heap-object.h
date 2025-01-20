@@ -418,6 +418,7 @@ class HeapObject : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   void Print();
   static void Print(Tagged<Object> obj);
   static void Print(Tagged<Object> obj, std::ostream& os);
+  void HeapObjectDifferentialFuzzingPrint(std::ostream& os, int depth);
 #ifdef OBJECT_PRINT
   void PrintHeader(std::ostream& os, const char* id);
 #endif

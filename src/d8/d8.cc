@@ -2,6 +2,9 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/common/globals.h"
+
+
 #include <errno.h>
 #include <stdlib.h>
 #include <string.h>
@@ -1781,7 +1784,9 @@ int PerIsolateData::RealmIndexOrThrow(
 // When v8_flags.verify_predictable mode is enabled it returns result of
 // v8::Platform::MonotonicallyIncreasingTime().
 double Shell::GetTimestamp() {
-  if (i::v8_flags.verify_predictable) {
+  if (i::v8_flags.predictable) {
+    return 1.1;
+  } else if (i::v8_flags.verify_predictable) {
     return g_platform->MonotonicallyIncreasingTime();
   } else {
     base::TimeDelta delta = base::TimeTicks::Now() - kInitialTicks;
@@ -4346,7 +4351,9 @@ bool ends_with(const char* input, const char* suffix) {
 
 bool SourceGroup::Execute(Isolate* isolate) {
   bool success = true;
+  // convert to internal isolate
 #ifdef V8_FUZZILLI
+  v8::internal::Isolate *internal_isolate = reinterpret_cast<v8::internal::Isolate*>(isolate);
   if (fuzzilli_reprl) {
     HandleScope handle_scope(isolate);
     Local<String> file_name =
@@ -4354,7 +4361,18 @@ bool SourceGroup::Execute(Isolate* isolate) {
             .ToLocalChecked();
 
     size_t script_size;
+    unsigned int source_pos_dump_seed;
+    CHECK_EQ(read(REPRL_CRFD, &source_pos_dump_seed, sizeof(source_pos_dump_seed)), sizeof(source_pos_dump_seed));
+
+    internal_isolate->SetDumpingSeed(source_pos_dump_seed);
+
+    if (i::v8_flags.load_dump_positions) {
+      internal_isolate->ClearDumpPositionCache();
+      internal_isolate->ReadDumpPositionFromFile();
+    }
+
     CHECK_EQ(read(REPRL_CRFD, &script_size, 8), 8);
+
     char* buffer = new char[script_size + 1];
     char* ptr = buffer;
     size_t remaining = script_size;
@@ -4719,6 +4737,9 @@ void Worker::ExecuteInThread() {
   Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = Shell::array_buffer_allocator;
   isolate_ = Isolate::New(create_params);
+
+  v8::internal::Isolate *internal_isolate = reinterpret_cast<v8::internal::Isolate*>(isolate_);
+  internal_isolate->SetIsolateDumpDislabed();
 
   // Make the Worker instance available to the whole thread.
   SetCurrentWorker(this);
@@ -5750,7 +5771,19 @@ void d8_install_sigterm_handler() {
 
 }  // namespace
 
+constexpr size_t kFrameDumpRegRestoreBase = 0x13370000;
+constexpr size_t kPageSize = 0x1000;
+
+
 int Shell::Main(int argc, char* argv[]) {
+  void* res = mmap((void *)kFrameDumpRegRestoreBase, 10 * kPageSize, PROT_READ | PROT_WRITE,
+                   MAP_ANONYMOUS | MAP_PRIVATE, -1, 0);
+  if (res != (void*)kFrameDumpRegRestoreBase) {
+    return 1;
+  }
+
+  setvbuf(stdout, NULL, _IONBF, 0);
+
   v8::base::EnsureConsoleOutput();
   if (!SetOptions(argc, argv)) return 1;
   if (!i::v8_flags.fuzzing) d8_install_sigterm_handler();
@@ -5958,12 +5991,12 @@ int Shell::Main(int argc, char* argv[]) {
             ->GetCoverageBitmap(reinterpret_cast<i::Isolate*>(isolate))
             .size()));
   }
-  char helo[] = "HELO";
+  char helo[] = "XDXD";
   if (write(REPRL_CWFD, helo, 4) != 4 || read(REPRL_CRFD, helo, 4) != 4) {
     fuzzilli_reprl = false;
   }
 
-  if (memcmp(helo, "HELO", 4) != 0) {
+  if (memcmp(helo, "XDXD", 4) != 0) {
     FATAL("REPRL: Invalid response from parent");
   }
 #endif  // V8_FUZZILLI
@@ -6098,7 +6131,28 @@ int Shell::Main(int argc, char* argv[]) {
 #ifdef V8_FUZZILLI
       // Send result to parent (fuzzilli) and reset edge guards.
       if (fuzzilli_reprl) {
+        // Write source_pos_dump file if possible
+        v8::internal::Isolate *internal_isolate = reinterpret_cast<v8::internal::Isolate*>(isolate);
+
+        if (internal_isolate->IsDumpingEnabled()) {
+          internal_isolate->WriteAndResetDumpOut();
+
+          if (i::v8_flags.generate_dump_positions) internal_isolate->WriteDumpPositionToFile(); 
+        }
+
         int status = result << 8;
+        uint8_t jit_state = internal_isolate->GetJITState();
+
+        #pragma pack(1)
+        struct {
+            int status;
+            uint8_t jit_state;
+        } s;
+        s.status = status;
+        s.jit_state = jit_state;
+
+        const size_t ssize = 5;
+
         std::vector<bool> bitmap;
         if (options.fuzzilli_enable_builtins_coverage) {
           bitmap = i::BasicBlockProfiler::Get()->GetCoverageBitmap(
@@ -6121,8 +6175,12 @@ int Shell::Main(int argc, char* argv[]) {
         // to be flushed after every execution
         fflush(stdout);
         fflush(stderr);
-        CHECK_EQ(write(REPRL_CWFD, &status, 4), 4);
+        CHECK_EQ(write(REPRL_CWFD, &s, ssize), ssize);
         sanitizer_cov_reset_edgeguards();
+
+        internal_isolate->DiffPrintClear();
+        internal_isolate->SetInScriptDumpingEnabled(false);
+
         if (options.fuzzilli_enable_builtins_coverage) {
           i::BasicBlockProfiler::Get()->ResetCounts(
               reinterpret_cast<i::Isolate*>(isolate));

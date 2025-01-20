@@ -841,6 +841,12 @@ inline void MaglevAssembler::JumpToDeopt(Label* target) {
   jmp(target);
 }
 
+inline void MaglevAssembler::EmitDumpMaglevFrame(Label* target) {
+  DCHECK(v8_flags.maglev_dumping);
+
+  CallBuiltin(Builtin::kDumpTurboFrame);
+}
+
 inline void MaglevAssembler::EmitEagerDeoptStress(Label* target) {
   if (V8_LIKELY(v8_flags.deopt_every_n_times <= 0)) {
     return;
@@ -881,6 +887,9 @@ inline void MaglevAssembler::JumpIf(Condition cond, Label* target,
   }
   DCHECK_IMPLIES(IsDeoptLabel(target), distance == Label::kFar);
   j(cond, target, distance);
+  if (v8_flags.maglev_dumping && IsDeoptLabel(target) && IsTopFrameJavascript(target) && !isolate()->IsIsolateDumpDislabed()) {
+    EmitDumpMaglevFrame(target);
+  }
 }
 
 inline void MaglevAssembler::JumpIfRoot(Register with, RootIndex index,

@@ -207,6 +207,8 @@ bool Runtime::IsAllowListedForFuzzing(FunctionId id) {
     case Runtime::kGetUndetectable:
     case Runtime::kNeverOptimizeFunction:
     case Runtime::kOptimizeFunctionOnNextCall:
+    case Runtime::kEnableFrameDumping:
+    case Runtime::kDisableFrameDumping:
     case Runtime::kOptimizeMaglevOnNextCall:
     case Runtime::kOptimizeOsr:
     case Runtime::kPrepareFunctionForOptimization:
@@ -219,10 +221,11 @@ bool Runtime::IsAllowListedForFuzzing(FunctionId id) {
     case Runtime::kNotifyIsolateForeground:
     case Runtime::kNotifyIsolateBackground:
     case Runtime::kIsEfficiencyModeEnabled:
+    return true;
 #if V8_ENABLE_WEBASSEMBLY && !defined(OFFICIAL_BUILD)
     case Runtime::kWasmGenerateRandomModule:
+      return !v8_flags.allow_natives_for_differential_fuzzing;
 #endif  // V8_ENABLE_WEBASSEMBLY
-      return true;
     // Runtime functions only permitted for non-differential fuzzers.
     // This list may contain functions performing extra checks or returning
     // different values in the context of different flags passed to V8.

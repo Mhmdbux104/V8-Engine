@@ -85,6 +85,9 @@ namespace internal {
   /* Calls */                                                                  \
   /* ES6 section 9.2.1 [[Call]] ( thisArgument, argumentsList) */              \
   ASM(CallFunction_ReceiverIsNullOrUndefined, CallTrampoline)                  \
+  /* Frame dumping */                                                          \
+  ASM(DumpTurboFrame, Void)                                                    \
+  ASM(FunctionEntryPrint, Void)                                                \
   ASM(CallFunction_ReceiverIsNotNullOrUndefined, CallTrampoline)               \
   ASM(CallFunction_ReceiverIsAny, CallTrampoline)                              \
   /* ES6 section 9.4.1.1 [[Call]] ( thisArgument, argumentsList) */            \
@@ -221,6 +224,7 @@ namespace internal {
   TFC(CompileLazyDeoptimizedCode, JSTrampoline)                                \
   TFC(InstantiateAsmJs, JSTrampoline)                                          \
   ASM(NotifyDeoptimized, Void)                                                 \
+  ASM(NotifyDumpFrame, Void)                                                   \
                                                                                \
   /* Trampolines called when returning from a deoptimization that expects   */ \
   /* to continue in a JavaScript builtin to finish the functionality of a   */ \

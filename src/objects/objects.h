@@ -688,6 +688,13 @@ inline bool IsShared(Tagged<Object> obj);
 inline bool IsApiCallResultType(Tagged<Object> obj);
 #endif  // DEBUG
 
+//? We want an informative printout for differential fuzzing without inconsistencies such as addresses
+V8_EXPORT_PRIVATE void DifferentialFuzzingPrint(Tagged<Object> obj, FILE* out = stdout);
+V8_EXPORT_PRIVATE void DifferentialFuzzingPrint(Tagged<Object> obj, std::ostream& os);
+V8_EXPORT_PRIVATE void DifferentialFuzzingPrint(Tagged<Object> obj, StringStream* accumulator);
+
+std::string DifferentialFuzzingPrintObject(Tagged<Object> obj, int depth);
+
 // Prints this object without details.
 V8_EXPORT_PRIVATE void ShortPrint(Tagged<Object> obj, FILE* out = stdout);
 

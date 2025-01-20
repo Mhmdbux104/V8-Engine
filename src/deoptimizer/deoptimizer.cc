@@ -825,6 +825,7 @@ void Deoptimizer::DoComputeOutputFrames() {
 
   // Do the input frame to output frame(s) translation.
   size_t count = translated_state_.frames().size();
+
   if (is_restart_frame()) {
     // If the debugger requested to restart a particular frame, only materialize
     // up to that frame.
@@ -849,12 +850,21 @@ void Deoptimizer::DoComputeOutputFrames() {
   output_ = new FrameDescription* [count] {};
   output_count_ = static_cast<int>(count);
 
+  bytecode_offset_in_innermost_frame_ =
+    translated_state_.frames()[output_count_ - 1].bytecode_offset();
+
+
   // Translate each output frame.
   int frame_index = 0;
   size_t total_output_frame_size = 0;
   for (size_t i = 0; i < count; ++i, ++frame_index) {
     TranslatedFrame* translated_frame = &(translated_state_.frames()[i]);
     const bool handle_exception = deoptimizing_throw_ && i == count - 1;
+
+    if (i == count - 1) {
+      top_frame_is_unoptimized_ = (translated_frame->kind() == TranslatedFrame::kUnoptimizedFunction);
+    }
+
     switch (translated_frame->kind()) {
       case TranslatedFrame::kUnoptimizedFunction:
         DoComputeUnoptimizedFrame(translated_frame, frame_index,

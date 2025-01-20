@@ -802,6 +802,17 @@ CodeGenerator::CodeGenResult CodeGenerator::AssembleInstruction(
       branch.fallthru = true;
       AssembleArchDeoptBranch(instr, &branch);
       masm()->bind(exit->continue_label());
+      if (v8_flags.turbofan_dumping) {
+        FrameStateDescriptor* descriptor =
+        GetDeoptimizationEntry(instr, frame_state_offset).descriptor();
+        // here we insert even if currently dumping is temporarily disabled
+        // should not matter for our usecase
+        if (descriptor->type() == FrameStateType::kUnoptimizedFunction && !isolate()->IsIsolateDumpDislabed()) {
+          // Only insert dumping when we know there is an equivalent frame on interpreter side and
+          // we are not in a worker
+          AssembleDumpFrame();
+        }
+      }
       break;
     }
     case kFlags_set: {

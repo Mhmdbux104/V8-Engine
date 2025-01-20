@@ -17,6 +17,7 @@
 #include "src/objects/property-descriptor.h"
 #include "src/objects/property-details.h"
 #include "src/objects/swiss-name-dictionary-inl.h"
+#include "src/objects/dumping.h"
 #include "src/runtime/runtime.h"
 
 namespace v8 {
