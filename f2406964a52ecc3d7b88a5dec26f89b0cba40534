@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "027f7d38_893fb497",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_differential_fuzz.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 196,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-20T09:20:39Z",
+      "side": 1,
+      "message": "We already wrap Math.random before each test cases. Wrapping twice resulted in an error. It coincidentially also chose the fuzzilli runner with the pseudo-random Marh.random, but for the sake of this test that\u0027s a bit brittle. I keep it stable now by stubbing the next higher method in the chain.",
+      "range": {
+        "startLine": 196,
+        "startChar": 17,
+        "endLine": 196,
+        "endChar": 23
+      },
+      "revId": "f2406964a52ecc3d7b88a5dec26f89b0cba40534",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
