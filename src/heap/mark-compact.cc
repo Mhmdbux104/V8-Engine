@@ -287,6 +287,7 @@ MarkCompactCollector::MarkCompactCollector(Heap* heap)
 #endif
       uses_shared_heap_(heap_->isolate()->has_shared_space()),
       is_shared_space_isolate_(heap_->isolate()->is_shared_space_isolate()),
+      weak_objects_(heap_),
       marking_state_(heap_->marking_state()),
       non_atomic_marking_state_(heap_->non_atomic_marking_state()),
       sweeper_(heap_->sweeper()) {
@@ -4385,13 +4386,13 @@ class PointersUpdatingVisitor final : public ObjectVisitorWithCageBases,
 
   void VisitCodeTarget(Tagged<InstructionStream> host,
                        RelocInfo* rinfo) override {
-    // This visitor nevers visits code objects.
+    // This visitor never visits code objects.
     UNREACHABLE();
   }
 
   void VisitEmbeddedPointer(Tagged<InstructionStream> host,
                             RelocInfo* rinfo) override {
-    // This visitor nevers visits code objects.
+    // This visitor never visits code objects.
     UNREACHABLE();
   }
 
@@ -6026,7 +6027,7 @@ namespace {
 bool ShouldPostponeFreeingEmptyPages(LargeObjectSpace* space) {
   // Delay releasing dead old large object pages until after pointer updating is
   // done because dead old space objects may have old-to-new slots (which
-  // were possibly later overriden with old-to-old references) that are
+  // were possibly later overridden with old-to-old references) that are
   // pointing to these pages and will need to be updated.
   if (space->identity() == LO_SPACE) return true;
   // Old-to-new slots may also point to shared spaces. Delay releasing so that
