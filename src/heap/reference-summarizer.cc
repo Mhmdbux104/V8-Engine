@@ -20,9 +20,11 @@ namespace {
 // marking visitor.
 class ReferenceSummarizerMarkingState final {
  public:
-  explicit ReferenceSummarizerMarkingState(Tagged<HeapObject> object)
+  explicit ReferenceSummarizerMarkingState(Tagged<HeapObject> object,
+                                           const Heap* heap)
       : primary_object_(object),
         local_marking_worklists_(&marking_worklists_),
+        weak_objects_(heap),
         local_weak_objects_(&weak_objects_) {}
 
   ~ReferenceSummarizerMarkingState() {
@@ -140,7 +142,7 @@ class ReferenceSummarizerMarkingVisitor
 
 ReferenceSummary ReferenceSummary::SummarizeReferencesFrom(
     Heap* heap, Tagged<HeapObject> obj) {
-  ReferenceSummarizerMarkingState marking_state(obj);
+  ReferenceSummarizerMarkingState marking_state(obj, heap);
 
   ReferenceSummarizerMarkingVisitor visitor(heap, &marking_state);
   visitor.Visit(obj->map(heap->isolate()), obj);
