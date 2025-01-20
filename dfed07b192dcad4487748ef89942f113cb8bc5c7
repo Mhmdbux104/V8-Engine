@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37f81464_c5d294c2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-20T16:06:35Z",
+      "side": 1,
+      "message": "ptal, I am keeping the actual perf changes for a follow up change",
+      "revId": "dfed07b192dcad4487748ef89942f113cb8bc5c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b676115_1be36d44",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-20T16:06:35Z",
+      "side": 1,
+      "message": "Maybe this is interesting: We first try to bail out before we check in-construction and only then unmark (in case we have marked before in the Dijkstra branch). It was already there but I was not aware of it anymore.",
+      "range": {
+        "startLine": 247,
+        "startChar": 3,
+        "endLine": 247,
+        "endChar": 4
+      },
+      "revId": "dfed07b192dcad4487748ef89942f113cb8bc5c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

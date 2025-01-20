@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6d388ab3_3f01dfb8",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 866,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-20T16:06:35Z",
+      "side": 0,
+      "message": "This bypassed the write barrier worklist. I don\u0027t think it had any big effects but we should create a unified path if we want to use a hook there.",
+      "range": {
+        "startLine": 866,
+        "startChar": 2,
+        "endLine": 866,
+        "endChar": 9
+      },
+      "revId": "b8ffcca4835e3de512d8eac50079acf270527510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
