@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "f734c0ed9fe0866df82f66efbd071ffe7b73235c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d3a1f953_61e73bbb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-20T15:12:13Z",
+      "side": 1,
+      "message": "Is this really necessary and benficial. It seems to me that we are very close to removing the separate phases and we should keep this assumption in here.",
+      "revId": "f734c0ed9fe0866df82f66efbd071ffe7b73235c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
