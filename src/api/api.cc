@@ -9980,9 +9980,9 @@ void Isolate::AttachCppHeap(CppHeap* cpp_heap) {
   i_isolate->heap()->AttachCppHeap(cpp_heap);
 }
 
-void Isolate::DetachCppHeap() {
+std::unique_ptr<CppHeap> Isolate::ReleaseCppHeapForTesting() {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(this);
-  i_isolate->heap()->DetachCppHeap();
+  return i_isolate->heap()->ReleaseCppHeapForTesting();
 }
 
 CppHeap* Isolate::GetCppHeap() const {

@@ -87,6 +87,8 @@ class V8_EXPORT CppHeap {
    *
    * After this call, object allocation is prohibited.
    */
+  V8_DEPRECATE_SOON(
+      "Terminate gets automatically called in the CppHeap destructor")
   void Terminate();
 
   /**
