@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a513d913_d46cb426",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-20T18:33:30Z",
+      "side": 1,
+      "message": "non-owner\u0027s lgtm from my side.\n\nAlternative idea: we could introduce `OnStartTracing`/`OnFinishTracing` callbacks that a CPPGC marking job could call to avoid penalties for multi-cage mode. Michael, WDYT?",
+      "revId": "795c0a748c7c814cfd28363023630ad29c8265c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
