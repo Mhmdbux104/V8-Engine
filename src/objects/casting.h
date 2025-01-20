@@ -47,9 +47,9 @@ inline bool Is(Tagged<U> value) {
   return CastTraits<T>::AllowFrom(value);
 }
 template <typename T, typename U>
-inline bool Is(Handle<U> value);
+inline bool Is(IndirectHandle<U> value);
 template <typename T, typename U>
-inline bool Is(MaybeHandle<U> value);
+inline bool Is(MaybeIndirectHandle<U> value);
 template <typename T, typename U>
 inline bool Is(DirectHandle<U> value);
 template <typename T, typename U>
@@ -62,9 +62,9 @@ inline Tagged<To> UncheckedCast(Tagged<From> value) {
   return Tagged<To>(value.ptr());
 }
 template <typename To, typename From>
-inline Handle<To> UncheckedCast(Handle<From> value);
+inline IndirectHandle<To> UncheckedCast(IndirectHandle<From> value);
 template <typename To, typename From>
-inline MaybeHandle<To> UncheckedCast(MaybeHandle<From> value);
+inline MaybeIndirectHandle<To> UncheckedCast(MaybeIndirectHandle<From> value);
 template <typename To, typename From>
 inline DirectHandle<To> UncheckedCast(DirectHandle<From> value);
 template <typename To, typename From>
@@ -80,13 +80,13 @@ inline bool TryCast(Tagged<From> value, Tagged<To>* out) {
   return true;
 }
 template <typename To, typename From>
-inline bool TryCast(Handle<From> value, Handle<To>* out) {
+inline bool TryCast(IndirectHandle<From> value, IndirectHandle<To>* out) {
   if (!Is<To>(value)) return false;
   *out = UncheckedCast<To>(value);
   return true;
 }
 template <typename To, typename From>
-inline bool TryCast(Handle<From> value, DirectHandle<To>* out) {
+inline bool TryCast(IndirectHandle<From> value, DirectHandle<To>* out) {
   if (!Is<To>(value)) return false;
   *out = UncheckedCast<To>(value);
   return true;
@@ -98,13 +98,15 @@ inline bool TryCast(DirectHandle<From> value, DirectHandle<To>* out) {
   return true;
 }
 template <typename To, typename From>
-inline bool TryCast(MaybeHandle<From> value, MaybeHandle<To>* out) {
+inline bool TryCast(MaybeIndirectHandle<From> value,
+                    MaybeIndirectHandle<To>* out) {
   if (!Is<To>(value)) return false;
   *out = UncheckedCast<To>(value);
   return true;
 }
 template <typename To, typename From>
-inline bool TryCast(MaybeHandle<From> value, MaybeDirectHandle<To>* out) {
+inline bool TryCast(MaybeIndirectHandle<From> value,
+                    MaybeDirectHandle<To>* out) {
   if (!Is<To>(value)) return false;
   *out = UncheckedCast<To>(value);
   return true;
@@ -152,8 +154,9 @@ inline Tagged<To> Cast(Tagged<From> value, const v8::SourceLocation& loc =
   return UncheckedCast<To>(value);
 }
 template <typename To, typename From>
-inline Handle<To> Cast(Handle<From> value, const v8::SourceLocation& loc =
-                                               INIT_SOURCE_LOCATION_IN_DEBUG) {
+inline IndirectHandle<To> Cast(
+    IndirectHandle<From> value,
+    const v8::SourceLocation& loc = INIT_SOURCE_LOCATION_IN_DEBUG) {
   DCHECK_WITH_MSG_AND_LOC(Is<To>(value),
                           V8_PRETTY_FUNCTION_VALUE_OR("Cast type check"), loc);
   return UncheckedCast<To>(value);
@@ -167,8 +170,8 @@ inline DirectHandle<To> Cast(
   return UncheckedCast<To>(value);
 }
 template <typename To, typename From>
-inline MaybeHandle<To> Cast(
-    MaybeHandle<From> value,
+inline MaybeIndirectHandle<To> Cast(
+    MaybeIndirectHandle<From> value,
     const v8::SourceLocation& loc = INIT_SOURCE_LOCATION_IN_DEBUG) {
   DCHECK_WITH_MSG_AND_LOC(Is<To>(value),
                           V8_PRETTY_FUNCTION_VALUE_OR("Cast type check"), loc);

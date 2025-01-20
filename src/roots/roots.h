@@ -578,11 +578,12 @@ class RootsTable {
   // handle otherwise.
   IndirectHandle<HeapNumber> FindHeapNumber(double value);
 
-#define ROOT_ACCESSOR(Type, name, CamelName) V8_INLINE Handle<Type> name();
+#define ROOT_ACCESSOR(Type, name, CamelName) \
+  V8_INLINE IndirectHandle<Type> name();
   ROOT_LIST(ROOT_ACCESSOR)
 #undef ROOT_ACCESSOR
 
-  V8_INLINE Handle<Object> handle_at(RootIndex root_index);
+  V8_INLINE IndirectHandle<Object> handle_at(RootIndex root_index);
 
   Address const& operator[](RootIndex root_index) const {
     size_t index = static_cast<size_t>(root_index);
