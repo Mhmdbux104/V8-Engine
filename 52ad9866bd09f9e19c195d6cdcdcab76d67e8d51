@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "52ad9866bd09f9e19c195d6cdcdcab76d67e8d51",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b8382d3_e9e315e6",
+        "filename": "tools/clusterfuzz/js_fuzzer/exceptions.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1551842
+      },
+      "writtenOn": "2025-01-20T20:58:19Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"conjuction\" is a possible misspelling of \"conjunction\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"conjuction\" is a possible misspelling of \"conjunction\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 134,
+        "startChar": 27,
+        "endLine": 134,
+        "endChar": 37
+      },
+      "revId": "52ad9866bd09f9e19c195d6cdcdcab76d67e8d51",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
