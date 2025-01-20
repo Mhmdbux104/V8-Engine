@@ -26,6 +26,7 @@
 #include "src/objects/allocation-site-inl.h"
 #include "src/objects/api-callbacks.h"
 #include "src/objects/arguments-inl.h"
+#include "src/objects/descriptor-array.h"
 #include "src/objects/dictionary.h"
 #include "src/objects/elements.h"
 #include "src/objects/field-type.h"
@@ -88,6 +89,7 @@
 #include "src/strings/string-builder-inl.h"
 #include "src/strings/string-stream.h"
 #include "src/utils/ostreams.h"
+#include "src/json/json-stringifier.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/debug/debug-wasm-objects.h"
@@ -2787,6 +2789,394 @@ void JSObject::SetNormalizedElement(Handle<JSObject> object, uint32_t index,
       NumberDictionary::Set(isolate, dictionary, index, value, object, details);
   object->set_elements(*dictionary);
 }
+
+std::string StringShortPrint(Tagged<String> s) {
+  std::stringstream out;
+  static const int kMaxShortPrintLength = 1024;
+
+  if (!s->LooksValid()) {
+    out << "<Invalid String>";
+    return out.str();
+  }
+
+  const int len = s->length();
+  out << std::format("<String[{}]: ", len);
+  
+  if (len > kMaxShortPrintLength) {
+    out << "...<truncated>>>";
+    return out.str();
+  }
+
+  for (int i = 0; i < len; i++) {
+    out << (char)s->Get(i);
+  }
+  out << '>';
+  return out.str();
+}
+
+void JSObject::JSObjectDifferentialFuzzingPrintInternalIndexRange(StringStream *accumulator, int depth, bool is_fast_object) {
+  Isolate* isolate = GetIsolate();
+
+  HandleScope scope(isolate);
+  Tagged<DescriptorArray> descriptors = map()->instance_descriptors(isolate);
+
+  InternalIndex::Range index_range(0);
+
+  std::optional<Tagged<NameDictionary>> dict;
+  std::optional<ReadOnlyRoots> roots;
+
+  if (is_fast_object) {
+    index_range = map()->IterateOwnDescriptors();
+  } else {
+    dict = property_dictionary();
+    roots = dict.value()->GetReadOnlyRoots();
+
+    index_range = dict.value()->IterateEntries();
+  }
+
+  accumulator->Add("{");
+
+  // property_name => full property acc
+  // this is sorts by property name!
+  std::map<std::string, std::string> property_string_cache;
+
+  for (InternalIndex i : index_range) {
+    std::stringstream property_acc;
+
+    Handle<String> key_name;
+
+    PropertyDetails details = PropertyDetails::Empty();
+    {
+      DisallowGarbageCollection no_gc;
+      if (is_fast_object) {
+        Tagged<Name> name;
+        name = descriptors->GetKey(i);
+        if (!IsString(name)) continue;
+        key_name = handle(String::cast(name), isolate);
+      } else {
+        Tagged<Object> k;
+        if (!dict.value()->ToKey(roots.value(), i, &k)) continue;
+        if (!IsString(k)) continue;
+        key_name = handle(String::cast(k), isolate);
+      }
+
+      if (is_fast_object) {
+        details = descriptors->GetDetails(i);
+      } else {
+        details = dict.value()->DetailsAt(i);
+      }
+    }
+
+    std::string key_name_str = StringShortPrint(*key_name);
+    property_acc << key_name_str;
+
+    if (details.IsReadOnly()) property_acc << "[ro]";
+    if (details.IsConfigurable()) property_acc << "[c]";
+    if (details.IsEnumerable()) property_acc << "[e]";
+
+    if (is_fast_object) {
+      switch (details.location()) {
+        case PropertyLocation::kField: {
+          FieldIndex field_index = FieldIndex::ForDetails(map(), details);
+          property_acc << DifferentialFuzzingPrintObject(RawFastPropertyAt(field_index), depth - 1).c_str();
+          break;
+        }
+        case PropertyLocation::kDescriptor:
+          property_acc << DifferentialFuzzingPrintObject(descriptors->GetStrongValue(i), depth - 1).c_str();
+          break;
+      }
+    } else {
+      property_acc << DifferentialFuzzingPrintObject(dict.value()->ValueAt(i), depth - 1).c_str();
+    }
+
+    property_string_cache[key_name_str] = property_acc.str();
+  }
+
+  int i = 0;
+  for (const auto& [_, value] : property_string_cache) {
+    accumulator->Add(value.c_str());
+    if (i != ((int)property_string_cache.size()) - 1) {
+      accumulator->Add(", ");
+    }
+    i += 1;
+    if (i >= v8_flags.dumpling_prop_count) break;
+  }
+
+  accumulator->Add("}");
+}
+
+void JSObject::JSObjectDifferentialFuzzingPrintFastProperties(StringStream *accumulator, int depth) {
+  uint number_of_own_descriptors = map()->NumberOfOwnDescriptors();
+  if (number_of_own_descriptors == 0) {
+    accumulator->Add("{}");
+  } else {
+    JSObjectDifferentialFuzzingPrintInternalIndexRange(accumulator, depth, true);
+  }
+}
+
+void JSObject::JSObjectDifferentialFuzzingPrintDictProperties(StringStream *accumulator, int depth) {
+  if (IsJSGlobalObject(*this)) {
+    
+  } else {
+    if (property_dictionary()->Capacity() == 0) {
+      accumulator->Add("{}");
+    } else {
+      JSObjectDifferentialFuzzingPrintInternalIndexRange(accumulator, depth, false);
+    }
+  }
+}
+
+void JSObject::JSObjectDifferentialFuzzingPrintEnumCache(StringStream *accumulator) {
+  Isolate* isolate = GetIsolate();
+
+  Tagged<DescriptorArray> descriptors = map()->instance_descriptors(isolate);
+  Tagged<EnumCache> enum_cache = descriptors->enum_cache();
+
+  if (enum_cache->keys()->length() != 0) {
+    accumulator->Add("(");
+    accumulator->Add(std::to_string(enum_cache->keys()->length()).c_str());
+    accumulator->Add(")");
+  }
+}
+
+void JSObject::JSObjectDifferentialFuzzingPrintPrototype(StringStream *accumulator, int depth) {
+  Isolate* isolate = GetIsolate();
+
+  Tagged<Object> proto = map()->prototype();
+
+  // skip Object.prototype
+  if (isolate->IsInAnyContext(proto, Context::INITIAL_OBJECT_PROTOTYPE_INDEX)) {
+    return;
+  } 
+  accumulator->Add("{p:");
+  accumulator->Add(DifferentialFuzzingPrintObject(proto, depth - 1).c_str());
+  accumulator->Add("}");
+}
+
+void JSObject::JSObjectDifferentialFuzzingPrintJSArray(StringStream *accumulator, int depth) {
+  Isolate* isolate = GetIsolate();
+  HandleScope scope(isolate);
+
+  DCHECK(!AllowGarbageCollection::IsAllowed());
+
+  Handle<JSArray> array = handle(JSArray::cast(*this), isolate);
+  int length = IsUndefined(array->length())
+               ? 0
+               : static_cast<int>(Object::Number(array->length()));
+
+  if (length == 0) return;
+
+  int dump_len = std::min((int)v8_flags.dumpling_prop_count, length);
+  accumulator->Add("[");
+
+  ElementsKind elements_kind = array->GetElementsKind();
+
+  if (elements_kind == PACKED_SMI_ELEMENTS || elements_kind == HOLEY_SMI_ELEMENTS || elements_kind == PACKED_ELEMENTS || elements_kind == HOLEY_ELEMENTS) {
+    Tagged<FixedArray> elements = FixedArray::cast(array->elements());
+
+    for (int i = 0; i < dump_len; i++) {
+      int cur_len = IsUndefined(array->length())
+                    ? 0
+                    : static_cast<int>(Object::Number(array->length()));
+      DCHECK(cur_len == length);
+      if (elements->is_the_hole(isolate, i)) {
+        accumulator->Add("<undefined>");
+      } else {
+        accumulator->Add(DifferentialFuzzingPrintObject(elements->get(i), depth - 1).c_str());
+      }
+      if (i != dump_len - 1) {
+        accumulator->Add(", ");
+      }
+    }
+  } else if (elements_kind == PACKED_DOUBLE_ELEMENTS || elements_kind == HOLEY_DOUBLE_ELEMENTS) {
+    Tagged<FixedDoubleArray> elements = FixedDoubleArray::cast(array->elements());
+
+    for (int i = 0; i < dump_len; i++) {
+      int cur_len = IsUndefined(array->length())
+                    ? 0
+                    : static_cast<int>(Object::Number(array->length()));
+      DCHECK(cur_len == length);
+      if (elements->is_the_hole(i)) {
+        accumulator->Add("<undefined>");
+      } else {
+        static const int kBufferSize = 100;
+        char chars[kBufferSize] = { 0 };
+        base::Vector<char> buffer(chars, kBufferSize);
+        accumulator->Add(DoubleToCString(elements->get_scalar(i), buffer));
+      }
+      if (i != dump_len - 1) {
+        accumulator->Add(", ");
+      }
+    }
+  }
+    
+  accumulator->Add("]");
+}
+
+void JSObject::JSObjectDifferentialFuzzingPrint(StringStream *accumulator, int depth) {
+  InstanceType instance_type = map()->instance_type();
+
+  switch (instance_type) {
+    case JS_ARRAY_TYPE: {
+      /*
+      // backing store length is not exposed to users so no guarantees on consistency
+      double length = IsUndefined(JSArray::cast(*this)->length())
+                      ? 0
+                      : Object::Number(JSArray::cast(*this)->length());
+      */
+      accumulator->Add("<JSArray>");
+      break;
+    }
+    case JS_BOUND_FUNCTION_TYPE: {
+      // Tagged<JSBoundFunction> bound_function = JSBoundFunction::cast(*this);
+      accumulator->Add("<JSBoundFunction>");
+      break;
+    }
+    case JS_WEAK_MAP_TYPE: {
+      accumulator->Add("<JSWeakMap>");
+      break;
+    }
+    case JS_WEAK_SET_TYPE: {
+      accumulator->Add("<JSWeakSet>");
+      break;
+    }
+    case JS_REG_EXP_TYPE: {
+      accumulator->Add("<JSRegExp");
+      Tagged<JSRegExp> regexp = JSRegExp::cast(*this);
+      if (IsString(regexp->source())) {
+        accumulator->Add(" ");
+        String::cast(regexp->source())->StringShortPrint(accumulator, false);
+      }
+      accumulator->Add(">");
+
+      break;
+    }
+    case JS_PROMISE_CONSTRUCTOR_TYPE:
+    case JS_REG_EXP_CONSTRUCTOR_TYPE:
+    case JS_ARRAY_CONSTRUCTOR_TYPE:
+#define TYPED_ARRAY_CONSTRUCTORS_SWITCH(Type, type, TYPE, Ctype) \
+  case TYPE##_TYPED_ARRAY_CONSTRUCTOR_TYPE:
+    TYPED_ARRAYS(TYPED_ARRAY_CONSTRUCTORS_SWITCH)
+#undef TYPED_ARRAY_CONSTRUCTORS_SWITCH
+    case JS_CLASS_CONSTRUCTOR_TYPE:
+    case JS_FUNCTION_TYPE: {
+      Tagged<JSFunction> function = JSFunction::cast(*this);
+      std::unique_ptr<char[]> fun_name = function->shared()->DebugNameCStr();
+      if (fun_name[0] != '\0') {
+        accumulator->Add("<JSFunction ");
+        accumulator->Add(fun_name.get());
+      } else {
+        accumulator->Add("<JSFunction");
+      }
+      // if (v8_flags.trace_file_names) {
+      //   Tagged<Object> source_name =
+      //       Script::cast(function->shared()->script())->name();
+      //   if (IsString(source_name)) {
+      //     Tagged<String> str = String::cast(source_name);
+      //     if (str->length() > 0) {
+      //       accumulator->Add(" <");
+      //       accumulator->Put(str);
+      //       accumulator->Add(">");
+      //     }
+      //   }
+      // }
+      accumulator->Put('>');
+      break;
+    }
+    case JS_GENERATOR_OBJECT_TYPE: {
+      accumulator->Add("<JSGenerator>");
+      break;
+    }
+    case JS_ASYNC_FUNCTION_OBJECT_TYPE: {
+      accumulator->Add("<JSAsyncFunctionObject>");
+      break;
+    }
+    case JS_ASYNC_GENERATOR_OBJECT_TYPE: {
+      accumulator->Add("<JS AsyncGenerator>");
+      break;
+    }
+    case JS_SHARED_ARRAY_TYPE:
+      accumulator->Add("<JSSharedArray>");
+      break;
+    case JS_SHARED_STRUCT_TYPE:
+      accumulator->Add("<JSSharedStruct>");
+      break;
+    case JS_MESSAGE_OBJECT_TYPE:
+      accumulator->Add("<JSMessageObject>");
+      break;
+    case JS_EXTERNAL_OBJECT_TYPE:
+      accumulator->Add("<JSExternalObject>");
+      break;
+
+    default: {
+      Tagged<Map> map_of_this = map();
+      Heap* heap = GetHeap();
+      Tagged<Object> constructor = map_of_this->GetConstructor();
+      bool printed = false;
+      if (IsHeapObject(constructor) &&
+          !heap->Contains(HeapObject::cast(constructor))) {
+        accumulator->Add("!!!INVALID CONSTRUCTOR!!!");
+      } else {
+        bool is_global_proxy = IsJSGlobalProxy(*this);
+        if (IsJSFunction(constructor)) {
+          Tagged<SharedFunctionInfo> sfi =
+              JSFunction::cast(constructor)->shared();
+          if (!InReadOnlySpace(sfi) && !heap->Contains(sfi)) {
+            accumulator->Add("!!!INVALID SHARED ON CONSTRUCTOR!!!");
+          } else {
+            Tagged<String> constructor_name = sfi->Name();
+            if (constructor_name->length() > 0) {
+              accumulator->Add(is_global_proxy ? "<GlobalObject " : "<");
+              accumulator->Put(constructor_name);
+              // accumulator->Add(map_of_this->is_deprecated() ? " deprecated" : "");
+              printed = true;
+            }
+          }
+        } else if (IsFunctionTemplateInfo(constructor)) {
+          accumulator->Add("<RemoteObject>");
+          printed = true;
+        }
+        if (!printed) {
+          accumulator->Add("<JS");
+          if (is_global_proxy) {
+            accumulator->Add("GlobalProxy");
+          } else if (IsJSGlobalObject(*this)) {
+            accumulator->Add("GlobalObject");
+          } else {
+            // Objects are serialized right now so we should't need to extra print
+            // accumulator->Add("Object");
+          }
+        }
+      }
+      if (IsJSPrimitiveWrapper(*this)) {
+        accumulator->Add(" value = ");
+        accumulator->Add(DifferentialFuzzingPrintObject(JSPrimitiveWrapper::cast(*this)->value(), depth - 1).c_str());
+      }
+      accumulator->Put('>');
+      break;
+    }
+  }
+
+  Isolate* isolate = GetIsolate();
+
+  if (depth > 0 && !IsUninitialized(*this, isolate)) {
+    if (instance_type == JS_OBJECT_TYPE) {
+      // stringify (we are not going for valid JSON here)
+      // just needs to be consistent and we are good
+      if (HasFastProperties()) {
+        JSObjectDifferentialFuzzingPrintFastProperties(accumulator, depth);
+      } else {
+        JSObjectDifferentialFuzzingPrintDictProperties(accumulator, depth);
+      }
+      JSObjectDifferentialFuzzingPrintEnumCache(accumulator);
+      JSObjectDifferentialFuzzingPrintPrototype(accumulator, depth);
+    } else if (instance_type == JS_ARRAY_TYPE) {
+      JSObjectDifferentialFuzzingPrintJSArray(accumulator, depth);
+    }
+  }
+
+}
+
 
 void JSObject::JSObjectShortPrint(StringStream* accumulator) {
   switch (map()->instance_type()) {

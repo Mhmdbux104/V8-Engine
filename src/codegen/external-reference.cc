@@ -13,6 +13,7 @@
 #include "src/date/date.h"
 #include "src/debug/debug.h"
 #include "src/deoptimizer/deoptimizer.h"
+#include "src/deoptimizer/deopt-frame-dumper.h"
 #include "src/execution/encoded-c-signature.h"
 #include "src/execution/isolate-utils.h"
 #include "src/execution/isolate.h"
@@ -482,6 +483,11 @@ FUNCTION_REFERENCE(new_deoptimizer_function, Deoptimizer::New)
 
 FUNCTION_REFERENCE(compute_output_frames_function,
                    Deoptimizer::ComputeOutputFrames)
+
+FUNCTION_REFERENCE(new_dumper_function, DeoptFrameDumper::New)
+FUNCTION_REFERENCE(dump_output_frames_function, DeoptFrameDumper::ComputeOutputFrames)
+
+
 
 #ifdef V8_ENABLE_WEBASSEMBLY
 FUNCTION_REFERENCE(wasm_sync_stack_limit, wasm::sync_stack_limit)

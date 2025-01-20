@@ -78,6 +78,7 @@
 #include "src/objects/property-details.h"
 #include "src/roots/roots.h"
 #include "src/snapshot/deserializer.h"
+#include "src/utils/boxed-float.h"
 #include "src/utils/identity-map.h"
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/js-break-iterator.h"
@@ -1823,6 +1824,56 @@ bool Object::IsCodeLike(Tagged<Object> obj, Isolate* isolate) {
   return IsJSReceiver(obj) && JSReceiver::cast(obj)->IsCodeLike(isolate);
 }
 
+void DifferentialFuzzingPrint(Tagged<Object> obj, FILE* out) {
+  OFStream os(out);
+  os << DifferentialFuzzingPrintObject(obj, v8_flags.dumpling_depth);
+}
+
+void DifferentialFuzzingPrint(Tagged<Object> obj, std::ostream& os) {
+  os << DifferentialFuzzingPrintObject(obj, v8_flags.dumpling_depth);
+}
+
+void DifferentialFuzzingPrint(Tagged<Object> obj, StringStream* accumulator) {
+  std::ostringstream os;
+  os << DifferentialFuzzingPrintObject(obj, v8_flags.dumpling_depth);
+  accumulator->Add(os.str().c_str());
+}
+
+std::string DifferentialFuzzingPrintObject(Tagged<Object> obj, int depth) {
+  std::ostringstream os;
+
+  Tagged<HeapObject> heap_object;
+
+  DCHECK(!obj.IsCleared());
+
+  if (IsNumber(obj)) {
+    static const int kBufferSize = 100;
+    char chars[kBufferSize];
+    base::Vector<char> buffer(chars, kBufferSize);
+    if (IsSmi(obj)) {
+      os << IntToCString(obj.ToSmi().value(), buffer);
+    }
+    else {
+      double number = HeapNumber::cast(obj)->value();
+      os << DoubleToCString(number, buffer);
+    }
+  } else if (obj.GetHeapObjectIfWeak(&heap_object)) {
+    os << "[weak] ";
+    heap_object->HeapObjectDifferentialFuzzingPrint(os, depth);
+  } else if (obj.GetHeapObjectIfStrong(&heap_object)) {
+    heap_object->HeapObjectDifferentialFuzzingPrint(os, depth);
+  } else {
+    UNREACHABLE();
+  }
+
+  std::string output = os.str();
+  std::string::size_type pos = 0;
+  while ((pos = output.find("\n",pos)) != std::string::npos) {
+      output.erase(pos, 1);
+  }
+  return output;
+}
+
 void ShortPrint(Tagged<Object> obj, FILE* out) {
   OFStream os(out);
   os << Brief(obj);
@@ -1868,6 +1919,7 @@ std::ostream& operator<<(std::ostream& os, const Brief& v) {
   }
   return os;
 }
+
 
 // static
 void Smi::SmiPrint(Tagged<Smi> smi, std::ostream& os) { os << smi.value(); }

@@ -2266,6 +2266,11 @@ void MacroAssembler::JumpIfNotSmi(Register src, Label* on_not_smi,
   j(NegateCondition(smi), on_not_smi, near_jump);
 }
 
+void MacroAssembler::Syscall(int num) {
+  movq(rax, Immediate(num));
+  syscall();
+}
+
 void MacroAssembler::JumpIfNotSmi(Operand src, Label* on_not_smi,
                                   Label::Distance near_jump) {
   Condition smi = CheckSmi(src);

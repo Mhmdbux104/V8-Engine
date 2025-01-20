@@ -1466,6 +1466,8 @@ bool GCCallbacksScope::CheckReenter() const {
 }
 
 void Heap::HandleGCRequest() {
+  if (isolate()->IsHeapAllocationAllowedWithoutGC()) return;
+
   if (IsStressingScavenge() && stress_scavenge_observer_->HasRequestedGC()) {
     CollectGarbage(NEW_SPACE, GarbageCollectionReason::kTesting);
     stress_scavenge_observer_->RequestedGCDone();
@@ -1515,6 +1517,8 @@ void Heap::StartMinorMSIncrementalMarkingIfNeeded() {
 void Heap::CollectAllGarbage(GCFlags gc_flags,
                              GarbageCollectionReason gc_reason,
                              const v8::GCCallbackFlags gc_callback_flags) {
+  if (isolate()->IsHeapAllocationAllowedWithoutGC()) return;
+
   current_gc_flags_ = gc_flags;
   CollectGarbage(OLD_SPACE, gc_reason, gc_callback_flags);
   DCHECK_EQ(GCFlags(GCFlag::kNoFlags), current_gc_flags_);
@@ -1582,6 +1586,8 @@ void ReportDuplicates(int size, std::vector<Tagged<HeapObject>>* objects) {
 }  // anonymous namespace
 
 void Heap::CollectAllAvailableGarbage(GarbageCollectionReason gc_reason) {
+  if (isolate()->IsHeapAllocationAllowedWithoutGC()) return;
+
   // Min and max number of attempts for GC. The method will continue with more
   // GCs until the root set is stable.
   static constexpr int kMaxNumberOfAttempts = 7;
@@ -1774,6 +1780,8 @@ void Heap::ResetOldGenerationAndGlobalAllocationLimit() {
 void Heap::CollectGarbage(AllocationSpace space,
                           GarbageCollectionReason gc_reason,
                           const v8::GCCallbackFlags gc_callback_flags) {
+  if (isolate()->IsHeapAllocationAllowedWithoutGC()) return;
+  
   if (V8_UNLIKELY(!deserialization_complete_)) {
     // During isolate initialization heap always grows. GC is only requested
     // if a new page allocation fails. In such a case we should crash with
@@ -2217,6 +2225,8 @@ bool Heap::CollectionRequested() {
 }
 
 void Heap::CollectGarbageForBackground(LocalHeap* local_heap) {
+  if (isolate()->IsHeapAllocationAllowedWithoutGC()) return;
+
   CHECK(local_heap->is_main_thread());
   CollectAllGarbage(current_gc_flags_,
                     GarbageCollectionReason::kBackgroundAllocationFailure,
@@ -2502,6 +2512,8 @@ void Heap::ResumeConcurrentThreadsInClients(
 
 bool Heap::CollectGarbageShared(LocalHeap* local_heap,
                                 GarbageCollectionReason gc_reason) {
+  if (isolate()->IsHeapAllocationAllowedWithoutGC()) return true; // ignored
+
   CHECK(deserialization_complete());
   DCHECK(isolate()->has_shared_space());
 
@@ -2512,6 +2524,10 @@ bool Heap::CollectGarbageShared(LocalHeap* local_heap,
 
 bool Heap::CollectGarbageFromAnyThread(LocalHeap* local_heap,
                                        GarbageCollectionReason gc_reason) {
+  if (isolate()->IsHeapAllocationAllowedWithoutGC()) {
+    return isolate() == local_heap->heap()->isolate() && local_heap->is_main_thread();
+  }
+  
   DCHECK(local_heap->IsRunning());
 
   if (isolate() == local_heap->heap()->isolate() &&
@@ -4234,6 +4250,8 @@ void Heap::CheckMemoryPressure() {
 }
 
 void Heap::CollectGarbageOnMemoryPressure() {
+  if (isolate()->IsHeapAllocationAllowedWithoutGC()) return;
+
   const int kGarbageThresholdInBytes = 8 * MB;
   const double kGarbageThresholdAsFractionOfTotalMemory = 0.1;
   // This constant is the maximum response time in RAIL performance model.

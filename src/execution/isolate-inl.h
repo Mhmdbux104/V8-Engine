@@ -23,6 +23,7 @@
 namespace v8 {
 namespace internal {
 
+
 // static
 V8_INLINE Isolate::PerIsolateThreadData*
 Isolate::CurrentPerIsolateThreadData() {

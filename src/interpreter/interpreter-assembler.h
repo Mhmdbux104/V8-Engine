@@ -24,6 +24,8 @@ class V8_EXPORT_PRIVATE InterpreterAssembler : public CodeStubAssembler {
   InterpreterAssembler(const InterpreterAssembler&) = delete;
   InterpreterAssembler& operator=(const InterpreterAssembler&) = delete;
 
+  void GenerateInterpreterDumpingHandler();
+
   // Returns the 32-bit unsigned count immediate for bytecode operand
   // |operand_index| in the current bytecode.
   TNode<Uint32T> BytecodeOperandCount(int operand_index);

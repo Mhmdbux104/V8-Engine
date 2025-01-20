@@ -517,6 +517,10 @@ void BaselineCompiler::VisitSingleBytecode() {
 
   VerifyFrame();
 
+  if (v8_flags.sparkplug_dumping) {
+    TraceBytecode(Runtime::kTraceSmileyface);
+  }
+
 #ifdef V8_TRACE_UNOPTIMIZED
   TraceBytecode(Runtime::kTraceUnoptimizedBytecodeEntry);
 #endif
@@ -576,20 +580,21 @@ void BaselineCompiler::VerifyFrame() {
   }
 }
 
-#ifdef V8_TRACE_UNOPTIMIZED
 void BaselineCompiler::TraceBytecode(Runtime::FunctionId function_id) {
-  if (!v8_flags.trace_baseline_exec) return;
+  if (!v8_flags.sparkplug_dumping) return;
+
+  #ifdef V8_TRACE_UNOPTIMIZED
   ASM_CODE_COMMENT_STRING(&masm_,
                           function_id == Runtime::kTraceUnoptimizedBytecodeEntry
                               ? "Trace bytecode entry"
                               : "Trace bytecode exit");
+  #endif
   SaveAccumulatorScope accumulator_scope(this, &basm_);
   CallRuntime(function_id, bytecode_,
               Smi::FromInt(BytecodeArray::kHeaderSize - kHeapObjectTag +
                            iterator().current_offset()),
               kInterpreterAccumulatorRegister);
 }
-#endif
 
 #define DECLARE_VISITOR(name, ...) void Visit##name();
 BYTECODE_LIST(DECLARE_VISITOR)
@@ -685,7 +690,9 @@ template <typename... Args>
 void BaselineCompiler::CallRuntime(Runtime::FunctionId function, Args... args) {
 #ifdef DEBUG
   effect_state_.CheckEffect();
-  effect_state_.MayDeopt();
+  if (function != Runtime::kTraceSmileyface) {
+    effect_state_.MayDeopt();
+  }
 #endif
   __ LoadContext(kContextRegister);
   int nargs = __ Push(args...);

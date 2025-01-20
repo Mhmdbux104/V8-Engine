@@ -12,6 +12,7 @@
 #include "src/api/api-inl.h"
 #include "src/base/macros.h"
 #include "src/base/numbers/double.h"
+#include "src/interpreter/bytecode-decoder.h"
 #include "src/codegen/compiler.h"
 #include "src/codegen/pending-optimization-table.h"
 #include "src/compiler-dispatcher/lazy-compile-dispatcher.h"
@@ -30,6 +31,7 @@
 #include "src/ic/stub-cache.h"
 #include "src/objects/bytecode-array.h"
 #include "src/objects/js-collection-inl.h"
+#include "src/objects/dumping.h"
 #include "src/utils/utils.h"
 #ifdef V8_ENABLE_MAGLEV
 #include "src/maglev/maglev-concurrent-dispatcher.h"
@@ -50,10 +52,15 @@
 #include "src/wasm/wasm-engine.h"
 #endif  // V8_ENABLE_WEBASSEMBLY
 
+#include "src/execution/isolate.h"
+
+
 namespace v8 {
 namespace internal {
 
 namespace {
+
+
 V8_WARN_UNUSED_RESULT Tagged<Object> CrashUnlessFuzzing(Isolate* isolate) {
   CHECK(v8_flags.fuzzing);
   return ReadOnlyRoots(isolate).undefined_value();
@@ -236,6 +243,149 @@ RUNTIME_FUNCTION(Runtime_LeakHole) {
   // could make this function take a number as argument and return the nth hole
   // value, or a random hole if the argument is undefined.
   return ReadOnlyRoots(isolate).the_hole_value();
+}
+
+void PrintRegisterRange(UnoptimizedFrame* frame, std::ostream& os,
+                        interpreter::BytecodeArrayIterator& bytecode_iterator,
+                        const int& reg_field_width, const char* arrow_direction,
+                        interpreter::Register first_reg, int range) {
+  for (int reg_index = first_reg.index(); reg_index < first_reg.index() + range;
+       reg_index++) {
+    Tagged<Object> reg_object = frame->ReadInterpreterRegister(reg_index);
+    os << "      [ " << std::setw(reg_field_width)
+       << interpreter::Register(reg_index).ToString() << arrow_direction;
+    ShortPrint(reg_object, os);
+    os << " ]" << std::endl;
+  }
+}
+
+void PrintRegisters(UnoptimizedFrame* frame, std::ostream& os, bool is_input,
+                    interpreter::BytecodeArrayIterator& bytecode_iterator,
+                    Handle<Object> accumulator) {
+  static const char kAccumulator[] = "accumulator";
+  static const int kRegFieldWidth = static_cast<int>(sizeof(kAccumulator) - 1);
+  interpreter::Bytecode bytecode = bytecode_iterator.current_bytecode();
+  const char* kArrowDirection = is_input ? " -> " : " <- ";
+  // Print accumulator.
+  os << "      [ " << kAccumulator << kArrowDirection;
+  ShortPrint(*accumulator, os);
+  os << " ]" << std::endl;
+
+  os << bytecode << std::endl;
+
+
+  // Print the registers.
+  int operand_count = interpreter::Bytecodes::NumberOfOperands(bytecode);
+  for (int operand_index = 0; operand_index < operand_count; operand_index++) {
+    interpreter::OperandType operand_type =
+        interpreter::Bytecodes::GetOperandType(bytecode, operand_index);
+    bool should_print =
+        is_input
+            ? interpreter::Bytecodes::IsRegisterInputOperandType(operand_type)
+            : interpreter::Bytecodes::IsRegisterOutputOperandType(operand_type);
+    if (should_print) {
+      interpreter::Register first_reg =
+          bytecode_iterator.GetRegisterOperand(operand_index);
+      int range = bytecode_iterator.GetRegisterOperandRange(operand_index);
+      PrintRegisterRange(frame, os, bytecode_iterator, kRegFieldWidth,
+                         kArrowDirection, first_reg, range);
+    }
+  }
+  if (!is_input && interpreter::Bytecodes::IsShortStar(bytecode)) {
+    PrintRegisterRange(frame, os, bytecode_iterator, kRegFieldWidth,
+                       kArrowDirection,
+                       interpreter::Register::FromShortStar(bytecode), 1);
+  }
+}
+
+void AdvanceToOffsetForTracing(
+    interpreter::BytecodeArrayIterator& bytecode_iterator, int offset) {
+  while (bytecode_iterator.current_offset() +
+             bytecode_iterator.current_bytecode_size() <=
+         offset) {
+    bytecode_iterator.Advance();
+  }
+  DCHECK(bytecode_iterator.current_offset() == offset ||
+         ((bytecode_iterator.current_offset() + 1) == offset &&
+          bytecode_iterator.current_operand_scale() >
+              interpreter::OperandScale::kSingle));
+}
+
+
+RUNTIME_FUNCTION(Runtime_TraceSmileyface) {
+
+  if (!isolate->IsDumpingEnabled()) return ReadOnlyRoots(isolate).undefined_value();
+  DCHECK_EQ(3, args.length());
+
+  SealHandleScope shs(isolate);
+
+  DisallowGarbageCollection no_gc;
+
+  JavaScriptStackFrameIterator frame_iterator(isolate);
+  UnoptimizedFrame* frame =
+    reinterpret_cast<UnoptimizedFrame*>(frame_iterator.frame());
+
+  Tagged<JSFunction> function = frame->function();
+  bool is_sparkplug = frame->is_baseline();
+  bool is_interpreter = !is_sparkplug;
+
+  // bypass interpreter_dumping flag in case we want to dump only the next interpreter frame (returns from JIT)
+  bool dump_next_interpreter_frame = isolate->DumpNextInterpreterFrame();
+  if (dump_next_interpreter_frame) {
+    DCHECK(!v8_flags.interpreter_dumping);
+    DCHECK(v8_flags.jit_return_dump);
+    isolate->SetDumpNextInterpreterFrame(false);
+  }
+
+  if ((is_sparkplug && !v8_flags.sparkplug) || (is_interpreter && !v8_flags.interpreter_dumping && !dump_next_interpreter_frame)) return ReadOnlyRoots(isolate).undefined_value();
+
+  Handle<BytecodeArray> bytecode_array = args.at<BytecodeArray>(0);
+  int bytecode_offset = args.smi_value_at(1);
+
+  Handle<Object> accumulator = args.at(2);
+
+  int offset = bytecode_offset - BytecodeArray::kHeaderSize + kHeapObjectTag;
+  interpreter::BytecodeArrayIterator bytecode_iterator(bytecode_array);
+  AdvanceToOffsetForTracing(bytecode_iterator, offset);
+
+  interpreter::Bytecode bytecode = bytecode_iterator.current_bytecode();
+
+  if (offset != bytecode_iterator.current_offset()) return ReadOnlyRoots(isolate).undefined_value();
+
+  const uint8_t* base_address = reinterpret_cast<const uint8_t*>(
+    bytecode_array->GetFirstBytecodeAddress());
+  const uint8_t* bytecode_address = base_address + offset;
+
+  int function_local_bytecode_offset = bytecode_iterator.current_offset();
+
+
+  DCHECK_GE(function_local_bytecode_offset, 0);
+
+  bool is_consistent_dump_position_with_compiler =
+    isolate->IsAllowedInterpreterDumpPosition(function, static_cast<unsigned int>(function_local_bytecode_offset));
+  bool consider_only_compiler_consistent_dump_positions = v8_flags.load_dump_positions;
+
+  if ((v8_flags.generate_dump_positions && is_sparkplug) || dump_next_interpreter_frame) {
+    isolate->RecordDumpPosition(function, static_cast<unsigned int>(function_local_bytecode_offset));
+  }
+
+  if (consider_only_compiler_consistent_dump_positions && !is_consistent_dump_position_with_compiler) {
+    DCHECK(!v8_flags.generate_dump_positions);
+    return ReadOnlyRoots(isolate).undefined_value();
+  }
+
+  DumpFrameType frame_dump_type;
+  if (dump_next_interpreter_frame) {
+    frame_dump_type = kReturnJITFrame;
+  } else if (is_sparkplug) {
+    frame_dump_type = kSparkplugFrame;
+  } else {
+    frame_dump_type = kInterpreterFrame;
+  }
+
+  DoPrint(frame, function, isolate, function_local_bytecode_offset, bytecode_address, -1, frame_dump_type, bytecode_array, accumulator, bytecode);
+
+  return ReadOnlyRoots(isolate).undefined_value();
 }
 
 RUNTIME_FUNCTION(Runtime_RunningInSimulator) {
@@ -535,6 +685,16 @@ RUNTIME_FUNCTION(Runtime_IsMaglevEnabled) {
 RUNTIME_FUNCTION(Runtime_IsTurbofanEnabled) {
   DCHECK_EQ(args.length(), 0);
   return isolate->heap()->ToBoolean(v8_flags.turbofan);
+}
+
+RUNTIME_FUNCTION(Runtime_EnableFrameDumping) {
+  isolate->SetInScriptDumpingEnabled(true);
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
+RUNTIME_FUNCTION(Runtime_DisableFrameDumping) {
+  isolate->SetInScriptDumpingEnabled(false);
+  return ReadOnlyRoots(isolate).undefined_value();
 }
 
 RUNTIME_FUNCTION(Runtime_CurrentFrameIsTurbofan) {
@@ -1523,6 +1683,7 @@ RUNTIME_FUNCTION(Runtime_DisassembleFunction) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
+/*
 namespace {
 
 int StackSize(Isolate* isolate) {
@@ -1541,28 +1702,49 @@ void PrintIndentation(int stack_size) {
 }
 
 }  // namespace
+*/
 
 RUNTIME_FUNCTION(Runtime_TraceEnter) {
+  DisallowGarbageCollection no_gc;
+
   SealHandleScope shs(isolate);
   if (args.length() != 0) {
     return CrashUnlessFuzzing(isolate);
   }
+  /*
   PrintIndentation(StackSize(isolate));
   JavaScriptFrame::PrintTop(isolate, stdout, true, false);
   PrintF(" {\n");
+  */
+  if (V8_LIKELY(isolate->IsDumpingEnabled())) {
+    isolate->AppendDumpOut(">\n");
+  }
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
 RUNTIME_FUNCTION(Runtime_TraceExit) {
+  DisallowGarbageCollection no_gc;
+
   SealHandleScope shs(isolate);
   if (args.length() != 1) {
     return CrashUnlessFuzzing(isolate);
   }
   Tagged<Object> obj = args[0];
-  PrintIndentation(StackSize(isolate));
-  PrintF("} -> ");
-  ShortPrint(obj);
-  PrintF("\n");
+
+  if (V8_LIKELY(isolate->IsDumpingEnabled())) {
+    isolate->AppendDumpOut("<\n");
+
+    if (V8_LIKELY(v8_flags.jit_return_dump)) {
+      JavaScriptStackFrameIterator frame_iterator(isolate);
+      JavaScriptFrame *frame = frame_iterator.frame();
+      Tagged<JSFunction> function = frame->function();
+      Tagged<Code> code = function->code(isolate);
+      if (code->is_turbofanned() || code->is_maglevved()) {
+        isolate->SetDumpNextInterpreterFrame(true);
+      }
+    }
+  }
+
   return obj;  // return TOS
 }
 

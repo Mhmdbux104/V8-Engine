@@ -398,6 +398,8 @@ bool DebugEvaluate::IsSideEffectFreeIntrinsic(Runtime::FunctionId id) {
   /* Test */                             \
   V(GetOptimizationStatus)               \
   V(OptimizeFunctionOnNextCall)          \
+  V(EnableFrameDumping)                  \
+  V(DisableFrameDumping)                 \
   V(OptimizeOsr)
 
 // Intrinsics with inline versions have to be allowlisted here a second time.

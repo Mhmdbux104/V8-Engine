@@ -132,6 +132,7 @@ class StatsCounter;
   V(check_object_type, "check_object_type")                                    \
   V(compute_integer_hash, "ComputeSeededHash")                                 \
   V(compute_output_frames_function, "Deoptimizer::ComputeOutputFrames()")      \
+  V(dump_output_frames_function, "DeoptFrameDumper::ComputeOutputFrames()")    \
   V(copy_fast_number_jsarray_elements_to_typed_array,                          \
     "copy_fast_number_jsarray_elements_to_typed_array")                        \
   V(copy_typed_array_elements_slice, "copy_typed_array_elements_slice")        \
@@ -222,6 +223,7 @@ class StatsCounter;
   V(mutable_big_int_right_shift_and_canonicalize_function,                     \
     "MutableBigInt_RightShiftAndCanonicalize")                                 \
   V(new_deoptimizer_function, "Deoptimizer::New()")                            \
+  V(new_dumper_function, "DeoptFrameDumper::New()")                            \
   V(orderedhashmap_gethash_raw, "orderedhashmap_gethash_raw")                  \
   V(printf_function, "printf")                                                 \
   V(refill_math_random, "MathRandom::RefillCache")                             \

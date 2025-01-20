@@ -122,6 +122,7 @@ namespace internal {
   F(FunctionLogNextExecution, 1, 1)             \
   F(InstantiateAsmJs, 4, 1)                     \
   F(NotifyDeoptimized, 0, 1)                    \
+  F(NotifyDumpFrame, 0, 1)                      \
   F(ObserveNode, 1, 1)                          \
   F(ResolvePossiblyDirectEval, 6, 1)            \
   F(VerifyType, 1, 1)                           \
@@ -591,6 +592,8 @@ namespace internal {
   F(NotifyIsolateBackground, 0, 1)            \
   F(OptimizeMaglevOnNextCall, 1, 1)           \
   F(OptimizeFunctionOnNextCall, -1, 1)        \
+  F(EnableFrameDumping, -1, 1)                \
+  F(DisableFrameDumping, -1, 1)               \
   F(OptimizeOsr, -1, 1)                       \
   F(PrepareFunctionForOptimization, -1, 1)    \
   F(PretenureAllocationSite, 1, 1)            \
@@ -622,7 +625,8 @@ namespace internal {
   F(TypedArraySpeciesProtector, 0, 1)         \
   F(WaitForBackgroundOptimization, 0, 1)      \
   I(DeoptimizeNow, 0, 1)                      \
-  F(LeakHole, 0, 1)
+  F(LeakHole, 0, 1)                           \
+  F(TraceSmileyface, 3, 1)
 
 #define FOR_EACH_INTRINSIC_TYPEDARRAY(F, I)    \
   F(ArrayBufferDetach, -1, 1)                  \

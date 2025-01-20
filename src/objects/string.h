@@ -474,7 +474,7 @@ V8_OBJECT class String : public Name {
   //   such as the string heap object address, may truncate long strings, etc.
   const char* PrefixForDebugPrint() const;
   const char* SuffixForDebugPrint() const;
-  void StringShortPrint(StringStream* accumulator);
+  void StringShortPrint(StringStream* accumulator, bool full_debug_print = true);
   void PrintUC16(std::ostream& os, int start = 0, int end = -1);
   void PrintUC16(StringStream* accumulator, int start, int end);
 

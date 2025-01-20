@@ -2,6 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <iomanip>
+#include <string>
+#include <vector>
+
 #include "src/asmjs/asm-js.h"
 #include "src/codegen/compilation-cache.h"
 #include "src/codegen/compiler.h"
@@ -9,12 +13,18 @@
 #include "src/common/globals.h"
 #include "src/common/message-template.h"
 #include "src/deoptimizer/deoptimizer.h"
+#include "src/deoptimizer/deopt-frame-dumper.h"
 #include "src/execution/arguments-inl.h"
 #include "src/execution/frames-inl.h"
 #include "src/execution/isolate-inl.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/objects-inl.h"
 #include "src/objects/shared-function-info.h"
+#include "src/interpreter/bytecode-decoder.h"
+#include "src/objects/bytecode-array.h"
+#include "src/objects/dumping.h"
+#include "src/execution/isolate.h"
+
 
 namespace v8 {
 namespace internal {
@@ -249,6 +259,7 @@ bool TryGetOptimizedOsrCode(Isolate* isolate, Tagged<FeedbackVector> vector,
 //      }  // Type b: deopt exit < loop start < OSR backedge
 //    } // Type c: loop start < deopt exit < OSR backedge
 //  }  // The outermost loop
+
 void DeoptAllOsrLoopsContainingDeoptExit(Isolate* isolate,
                                          Tagged<JSFunction> function,
                                          BytecodeOffset deopt_exit_offset) {
@@ -334,6 +345,235 @@ void DeoptAllOsrLoopsContainingDeoptExit(Isolate* isolate,
 
 }  // namespace
 
+
+V8_INLINE void MaybePrint(std::string short_name,
+                std::string debug_name,
+                std::optional<std::string> maybe_value,
+                std::ostream &os) {
+  if (maybe_value.has_value()) {
+    if (V8_UNLIKELY(v8_flags.dumping_debug)) {
+      os << debug_name << maybe_value.value() << "\n";
+    } else {
+      os << short_name << maybe_value.value() << "\n";
+    }
+  }
+}
+
+void DoPrint(UnoptimizedFrame* frame, Tagged<JSFunction> function,
+    Isolate* isolate,
+    int bytecode_offset,
+    const uint8_t* bytecode_address, int deopt_point_id,
+    DumpFrameType frame_dump_type,
+    Handle<BytecodeArray> bytecode_array,
+    Handle<Object> accumulator,
+    interpreter::Bytecode bytecode) {
+  std::stringstream os;
+  std::stringstream header;
+
+  switch (frame_dump_type) {
+    case DumpFrameType::kInterpreterFrame:
+      header << "---I" << '\n';
+      break;
+    case DumpFrameType::kMaglevFrame:
+      header << "---M" << '\n';
+      break;
+    case DumpFrameType::kTurbofanFrame:
+      header << "---T" << '\n';
+      break;
+    case DumpFrameType::kSparkplugFrame:
+      header << "---S" << '\n';
+      break;
+    case DumpFrameType::kDeoptFrame:
+      header << "---D" << '\n';
+      break;
+    case DumpFrameType::kReturnJITFrame:
+      header << "---R" << '\n';
+      break;
+    default:
+      UNREACHABLE();
+  }
+
+  MaybePrint("b:", "Bytecode offset: ",
+             isolate->DumpBytecodeOffset(bytecode_offset), os);
+
+
+  if (V8_UNLIKELY(v8_flags.dumping_debug)) {
+    interpreter::BytecodeDecoder::Decode(os, bytecode_address);
+    os << std::endl;
+
+    int invocation_count = function->feedback_vector()->invocation_count();
+
+    os << "Invocation count: " << invocation_count << '\n';
+    os << "DeoptPoint ID: " << deopt_point_id << '\n';
+  }
+
+  unsigned int function_id = isolate->GetFunctionId(function);
+
+  MaybePrint("f:", "Function ID: ", isolate->DumpFunctionId(function_id), os);
+
+  int param_count = bytecode_array->parameter_count() - 1;
+  MaybePrint("n:", "Arg count: ", isolate->DumpArgCount(param_count), os);
+  int register_count = bytecode_array->register_count();
+  MaybePrint("m:", "Reg count: ", isolate->DumpRegCount(register_count), os);
+
+  // Print registers
+  std::stringstream check_acc;
+  DifferentialFuzzingPrint(*accumulator, check_acc);
+
+  MaybePrint("x:", "Accumulator: ", isolate->DumpAcc(check_acc.str()), os);
+
+  for (int i = 0; i < param_count; i++) {
+    std::stringstream check_arg;
+    Tagged<Object> arg_object = frame->GetParameter(i);
+    DifferentialFuzzingPrint(arg_object, check_arg);
+    std::string label = "a" + std::to_string(i) + ":";
+    MaybePrint(label, label, isolate->DumpArg(i, check_arg.str()), os);
+  }
+
+  for (int i = 0; i < register_count; i++) {
+    std::stringstream check_reg;
+    Tagged<Object> reg_object = frame->ReadInterpreterRegister(i);
+    DifferentialFuzzingPrint(reg_object, check_reg);
+    std::string label = "r" + std::to_string(i) + ":";
+    MaybePrint(label, label, isolate->DumpReg(i, check_reg.str()), os);
+  }
+
+  /*
+  Tagged<Object> context = frame->context();
+  os << "context" << ": ";
+  DifferentialFuzzingPrint(context, os);
+  os << '\n';
+
+  //////////////
+  Tagged<Object> receiver = frame->receiver();
+  os << "receiver" << ": ";
+  DifferentialFuzzingPrint(receiver, os);
+  os << '\n';
+
+  //////////////
+  os << "function" << ": ";
+  DifferentialFuzzingPrint(function, os);
+  os << '\n';
+  */
+
+
+  /*
+  std::tie(diff_print_updated, diff_print_str) = isolate->DiffPrintUpdateContributingValues(contributing_values);
+  // always print contributing_values
+  header << diff_print_str << "\n";
+  */
+
+  os << std::endl;
+
+  isolate->AppendDumpOut(header.str());
+  isolate->AppendDumpOut(os.str());
+}
+
+void PrintDumpedFrame(UnoptimizedFrame* frame, Tagged<JSFunction> function,
+    Isolate* isolate,
+    int bytecode_offset, int deopt_point_id,
+    DumpFrameType frame_dump_type) {
+
+  isolate->SetHeapAllocationAllowedWithoutGC(true);
+
+  Handle<BytecodeArray> bytecode_array(
+    function->shared()->GetBytecodeArray(isolate), isolate);
+
+
+  // accumulator is located directly after the registers in the stack frame
+  int accumulator_reg_idx = bytecode_array->register_count();
+  Tagged<Object> accumulator_t = frame->ReadInterpreterRegister(accumulator_reg_idx);
+  Handle<Object> accumulator(accumulator_t, isolate);
+
+  interpreter::BytecodeArrayIterator bytecode_iterator(bytecode_array);
+  while (bytecode_iterator.current_offset() +
+             bytecode_iterator.current_bytecode_size() <=
+         bytecode_offset) {
+    bytecode_iterator.Advance();
+  }
+
+  interpreter::Bytecode bytecode = bytecode_iterator.current_bytecode();
+
+  const uint8_t* base_address = reinterpret_cast<const uint8_t*>(
+      bytecode_array->GetFirstBytecodeAddress());
+  const uint8_t* bytecode_address = base_address + bytecode_offset;
+
+  DoPrint(frame, function, isolate, bytecode_offset, bytecode_address, deopt_point_id, frame_dump_type, bytecode_array, accumulator, bytecode);
+
+  isolate->SetHeapAllocationAllowedWithoutGC(false);
+}
+
+
+RUNTIME_FUNCTION(Runtime_NotifyDumpFrame) {
+  HandleScope scope(isolate);
+
+  DeoptFrameDumper* dumper = DeoptFrameDumper::Grab(isolate);
+  CHECK(!AllowGarbageCollection::IsAllowed());
+  CHECK(isolate->context().is_null());
+  CHECK_NOT_NULL(dumper);
+
+  // TODO(turbofan): We currently need the native context to materialize
+  // the arguments object, but only to get to its map.
+  Tagged<Context> saved_context = isolate->context();
+
+  isolate->set_context(dumper->function()->native_context());
+
+  // dumper->ReenableGC();
+  // Make sure to materialize objects before causing any allocation.
+  isolate->SetHeapAllocationAllowedWithoutGC(true);
+  dumper->MaterializeHeapObjects();
+  isolate->SetHeapAllocationAllowedWithoutGC(false);
+
+  JavaScriptStackFrameIterator frame_iterator(isolate);
+
+  UnoptimizedFrame *frame =
+      static_cast<UnoptimizedFrame*>(frame_iterator.frame());
+
+  // figure out if we reached this from turbofan or maglev
+  DumpFrameType dump_frame_type;
+  Handle<Code> compiled_code = dumper->compiled_code();
+
+  if (compiled_code->is_maglevved()) {
+    dump_frame_type = DumpFrameType::kMaglevFrame;
+  } else {
+    DCHECK(compiled_code->is_turbofanned());
+    dump_frame_type = DumpFrameType::kTurbofanFrame;
+  }
+
+  DCHECK(v8_flags.turbofan_dumping || v8_flags.maglev_dumping);
+
+  if (isolate->IsDumpingEnabled()) {
+    const BytecodeOffset deopt_exit_offset =
+      dumper->bytecode_offset_in_innermost_frame();
+
+    unsigned int deopt_point_id = dumper->deopt_exit_index();
+
+    int bytecode_offset = deopt_exit_offset.ToInt();
+
+    Tagged<JSFunction> function = frame->function();
+    if (v8_flags.generate_dump_positions) {
+      isolate->RecordDumpPosition(function, static_cast<unsigned int>(bytecode_offset));
+    }
+
+    Tagged<DeoptimizationData> deopt_data =
+      DeoptimizationData::cast(compiled_code->deoptimization_data());
+
+    unsigned int f1 = isolate->GetFunctionId(function);
+    unsigned int f2 = isolate->GetFunctionId(*dumper->function());
+    DCHECK(f1 == f2 || deopt_data->InlinedFunctionCount().value() != 0);
+
+    PrintDumpedFrame(frame, function, isolate,
+      bytecode_offset, deopt_point_id, dump_frame_type);
+  }
+
+  isolate->set_context(saved_context);
+  dumper->ReenableGC();
+  CHECK(AllowGarbageCollection::IsAllowed());
+  delete dumper;
+  return ReadOnlyRoots(isolate).undefined_value();
+}
+
+
 RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
   HandleScope scope(isolate);
   DCHECK_EQ(0, args.length());
@@ -344,17 +584,16 @@ RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
 
   TimerEventScope<TimerEventDeoptimizeCode> timer(isolate);
   TRACE_EVENT0("v8", "V8.DeoptimizeCode");
+  // isolate->SetDeoptimizeInProgress(true);
+
   Handle<JSFunction> function = deoptimizer->function();
-  if (v8_flags.profile_guided_optimization) {
-    function->shared()->set_cached_tiering_decision(
-        CachedTieringDecision::kNormal);
-  }
   // For OSR the optimized code isn't installed on the function, so get the
   // code object from deoptimizer.
   Handle<Code> optimized_code = deoptimizer->compiled_code();
   const DeoptimizeKind deopt_kind = deoptimizer->deopt_kind();
+  Deoptimizer::DeoptInfo deopt_info = deoptimizer->GetDeoptInfo();
   const DeoptimizeReason deopt_reason =
-      deoptimizer->GetDeoptInfo().deopt_reason;
+      deopt_info.deopt_reason;
 
   // TODO(turbofan): We currently need the native context to materialize
   // the arguments object, but only to get to its map.
@@ -371,11 +610,30 @@ RUNTIME_FUNCTION(Runtime_NotifyDeoptimized) {
   JavaScriptFrame* top_frame = top_it.frame();
   isolate->set_context(Context::cast(top_frame->context()));
 
+  if (V8_LIKELY(v8_flags.jit_return_dump)) isolate->SetDumpNextInterpreterFrame(false);
+
   // Lazy deopts don't invalidate the underlying optimized code since the code
   // object itself is still valid (as far as we know); the called function
   // caused the deopt, not the function we're currently looking at.
   if (deopt_kind == DeoptimizeKind::kLazy) {
     return ReadOnlyRoots(isolate).undefined_value();
+  }
+
+  if (v8_flags.turbofan_dumping_print_deopt_frames && deoptimizer->TopFrameIsUnoptimized() && isolate->IsDumpingEnabled()) {
+    DisallowGarbageCollection no_gc;
+    unsigned int deopt_point_id = deoptimizer->deopt_exit_index();
+
+    int bytecode_offset = deoptimizer->bytecode_offset_in_innermost_frame().ToInt();
+
+    UnoptimizedFrame* frame = static_cast<UnoptimizedFrame*>(top_frame);
+    Tagged<JSFunction> frame_function = frame->function();
+
+    if (v8_flags.generate_dump_positions) {
+      isolate->RecordDumpPosition(frame_function, static_cast<unsigned int>(bytecode_offset));
+    }
+
+    PrintDumpedFrame(frame, frame_function, isolate,
+        bytecode_offset, deopt_point_id, DumpFrameType::kDeoptFrame);
   }
 
   // Some eager deopts also don't invalidate InstructionStream (e.g. when

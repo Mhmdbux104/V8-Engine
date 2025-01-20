@@ -49,14 +49,7 @@ class V8_EXPORT_PRIVATE LocalHeap {
 
   // Frequently invoked by local thread to check whether safepoint was requested
   // from the main thread.
-  void Safepoint() {
-    DCHECK(AllowSafepoints::IsAllowed());
-    ThreadState current = state_.load_relaxed();
-
-    if (V8_UNLIKELY(current.IsRunningWithSlowPathFlag())) {
-      SafepointSlowPath();
-    }
-  }
+  void Safepoint();
 
   LocalHandles* handles() { return handles_.get(); }
 

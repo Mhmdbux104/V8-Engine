@@ -46,6 +46,10 @@ class MemoryMeasurementResultBuilder {
     other_.push_back(NewResult(estimate, lower_bound, upper_bound));
   }
   void AddWasm(size_t code, size_t metadata) {
+    if (v8_flags.predictable) {
+      code = 0;
+      metadata = 1;
+    }
     Handle<JSObject> wasm = NewJSObject();
     AddProperty(wasm, factory_->NewStringFromAsciiChecked("code"),
                 NewNumber(code));
@@ -70,6 +74,11 @@ class MemoryMeasurementResultBuilder {
  private:
   Handle<JSObject> NewResult(size_t estimate, size_t lower_bound,
                              size_t upper_bound) {
+    if (v8_flags.predictable) {
+      estimate = 1;
+      lower_bound = 1;
+      upper_bound = 1;
+    }
     Handle<JSObject> result = NewJSObject();
     Handle<Object> estimate_obj = NewNumber(estimate);
     AddProperty(result, factory_->jsMemoryEstimate_string(), estimate_obj);

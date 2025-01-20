@@ -104,7 +104,9 @@ namespace internal {
   V(kInvalidReceiver, "Expected JS object or primitive object")                \
   V(kUnexpectedInstanceType, "Unexpected instance type encountered")           \
   V(kTurboshaftTypeAssertionFailed,                                            \
-    "A type assertion failed in Turboshaft-generated code")
+    "A type assertion failed in Turboshaft-generated code")                    \
+  V(kDumpingStackFrameToLargeToSave,                                           \
+    "# Aborting on encounter of stack frame during dumping that is to large to be saved")
 
 #define BAILOUT_MESSAGES_LIST(V)                                             \
   V(kNoReason, "no reason")                                                  \

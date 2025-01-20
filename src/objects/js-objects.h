@@ -806,6 +806,14 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
 
   // Dispatched behavior.
   void JSObjectShortPrint(StringStream* accumulator);
+  void JSObjectDifferentialFuzzingPrint(StringStream *accumulator, int depth);
+  void JSObjectDifferentialFuzzingPrintFastProperties(StringStream *accumulator, int depth);
+  void JSObjectDifferentialFuzzingPrintDictProperties(StringStream *accumulator, int depth);
+  void JSObjectDifferentialFuzzingPrintInternalIndexRange(StringStream *accumulator, int depth, bool is_fast_object);
+  void JSObjectDifferentialFuzzingPrintEnumCache(StringStream *accumulator);
+  void JSObjectDifferentialFuzzingPrintPrototype(StringStream *accumulator, int depth);
+  void JSObjectDifferentialFuzzingPrintJSArray(StringStream *accumulator, int depth);
+
   DECL_PRINTER(JSObject)
   DECL_VERIFIER(JSObject)
 #ifdef OBJECT_PRINT

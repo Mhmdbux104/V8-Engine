@@ -649,7 +649,7 @@ const char* String::SuffixForDebugPrint() const {
   return "\"";
 }
 
-void String::StringShortPrint(StringStream* accumulator) {
+void String::StringShortPrint(StringStream* accumulator, bool full_debug_print) {
   if (!LooksValid()) {
     accumulator->Add("<Invalid String>");
     return;
@@ -657,17 +657,17 @@ void String::StringShortPrint(StringStream* accumulator) {
 
   const int len = length();
   accumulator->Add("<String[%u]: ", len);
-  accumulator->Add(PrefixForDebugPrint());
+  if (full_debug_print) accumulator->Add(PrefixForDebugPrint());
 
   if (len > kMaxShortPrintLength) {
     accumulator->Add("...<truncated>>");
-    accumulator->Add(SuffixForDebugPrint());
+    if (full_debug_print) accumulator->Add(SuffixForDebugPrint());
     accumulator->Put('>');
     return;
   }
 
   PrintUC16(accumulator, 0, len);
-  accumulator->Add(SuffixForDebugPrint());
+  if (full_debug_print) accumulator->Add(SuffixForDebugPrint());
   accumulator->Put('>');
 }
 

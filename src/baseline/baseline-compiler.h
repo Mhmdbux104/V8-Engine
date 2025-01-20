@@ -144,9 +144,7 @@ class BaselineCompiler {
   template <ConvertReceiverMode kMode, typename... Args>
   void BuildCall(uint32_t slot, uint32_t arg_count, Args... args);
 
-#ifdef V8_TRACE_UNOPTIMIZED
   void TraceBytecode(Runtime::FunctionId function_id);
-#endif
 
   // Single bytecode visitors.
 #define DECLARE_VISITOR(name, ...) void Visit##name();

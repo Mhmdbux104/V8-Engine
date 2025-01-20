@@ -4746,6 +4746,242 @@ VirtualMemoryCage* Isolate::GetPtrComprCodeCageForTesting() {
                                      : isolate_group_->GetPtrComprCage();
 }
 
+void Isolate::SetHeapAllocationAllowedWithoutGC(bool is_allowed) {
+  is_heap_allocation_allowed_without_gc = is_allowed;
+}
+
+bool Isolate::IsHeapAllocationAllowedWithoutGC() {
+  return is_heap_allocation_allowed_without_gc;
+}
+
+std::string Isolate::GetDumpPositionFilename() {
+  DCHECK_NE(dumping_seed, 0);
+
+  std::ostringstream os;
+  os << dumping_seed << "_position_dump.json";
+
+  return os.str();
+}
+
+std::string Isolate::GetDumpOutFilename() {
+  DCHECK_NE(dumping_seed, 0);
+
+  std::ostringstream os;
+  os << dumping_seed << "_output_dump.txt";
+
+  return os.str();
+}
+
+unsigned int Isolate::GetFunctionId(Tagged<JSFunction> function) {
+  Tagged<Script> script = Script::cast(function->shared()->script());
+
+  int token_pos = function->shared()->function_token_position();
+  DCHECK_NE(token_pos, kNoSourcePosition);
+
+  unsigned int line_num = (unsigned int)(script->GetLineNumber(token_pos));
+  unsigned int col_num = (unsigned int)(script->GetColumnNumber(token_pos));
+
+  DCHECK(line_num < kMaxUInt16);
+  DCHECK(col_num < kMaxUInt16);
+
+  return (col_num << 16) | (line_num);
+}
+
+void Isolate::RecordDumpPosition(Tagged<JSFunction> function, unsigned int bytecode_offset) {
+  DCHECK(IsDumpingEnabled());
+
+  DCHECK(v8_flags.generate_dump_positions);
+
+  unsigned int func_id = GetFunctionId(function);
+
+  func_dumping_position_cache[func_id].to_bytecode_offsets.insert(bytecode_offset);
+}
+
+bool Isolate::IsAllowedInterpreterDumpPosition(Tagged<JSFunction> function, unsigned int bytecode_offset) {
+  DCHECK(IsDumpingEnabled());
+  unsigned int func_id = GetFunctionId(function);
+
+  if (!func_dumping_position_cache.contains(func_id)) {
+    // encountered function that did not get compiled!
+    // no valid dump position since no turbofan dumps can exist here!
+    return false;
+  }
+
+  DumpPosition dump_position = func_dumping_position_cache[func_id];
+
+  return (dump_position.to_bytecode_offsets.contains(bytecode_offset));
+}
+
+void Isolate::WriteAndResetDumpOut() {
+  DCHECK(IsDumpingEnabled());
+  std::string fpath = "/tmp/" + GetDumpOutFilename();
+  std::ofstream ofs(fpath, std::ofstream::out);
+
+  ofs << dump_output;
+  ofs.close();
+
+  dump_output.clear();
+}
+
+
+template<typename T>
+std::optional<std::string> Isolate::DumpValue(T value, T& last_value) {
+    if (value == last_value) {
+        return {};
+    }
+    last_value = value;
+    return std::to_string(value);
+}
+
+template<typename T>
+std::optional<std::string> Isolate::DumpValuePlain(T value, T& last_value) {
+    if (value == last_value) {
+        return {};
+    }
+    last_value = value;
+    return value;
+}
+
+std::optional<std::string> Isolate::DumpBytecodeOffset(int bytecode_offset) {
+  return DumpValue(bytecode_offset, last_frame.bytecode_offset);
+}
+
+std::optional<std::string> Isolate::DumpFunctionId(int function_id) {
+  return DumpValue(function_id, last_frame.function_id);
+}
+
+std::optional<std::string> Isolate::DumpArgCount(int arg_count) {
+  return DumpValue(arg_count, last_frame.arg_count);
+}
+
+std::optional<std::string> Isolate::DumpRegCount(int reg_count) {
+  return DumpValue(reg_count, last_frame.reg_count);
+}
+
+std::optional<std::string> Isolate::DumpAcc(std::string acc) {
+  if (acc == last_frame.acc) {
+      return {};
+  }
+  last_frame.acc = acc;
+  return acc;
+}
+
+std::optional<std::string> Isolate::DumpArg(unsigned int index, std::string arg) {
+  if (index >= last_frame.args.size()) {
+    last_frame.args.resize(index + 1);
+  }
+  return DumpValuePlain(arg, last_frame.args[index]);
+}
+
+std::optional<std::string> Isolate::DumpReg(unsigned int index, std::string reg) {
+  if (index >= last_frame.regs.size()) {
+    last_frame.regs.resize(index + 1);
+  }
+  return DumpValuePlain(reg, last_frame.regs[index]);
+}
+
+void Isolate::AppendDumpOut(std::string data) {
+  dump_output.append(data);
+}
+
+void Isolate::WriteDumpPositionToFile(std::string filename) {
+  DCHECK(IsDumpingEnabled());
+
+  if (func_dumping_position_cache.size() == 0) return;
+
+  std::string fpath = "/tmp/" + filename;
+  std::ofstream ofs(fpath, std::ofstream::out);
+
+  ofs << '{';
+  size_t func_idx = 0;
+  size_t func_count = func_dumping_position_cache.size();
+  for (auto& [func_id, dump_position]: func_dumping_position_cache) {
+    ofs << '"' << func_id << "\": ";
+
+    size_t to_idx = 0;
+    size_t to_count = func_dumping_position_cache[func_id].to_bytecode_offsets.size();
+
+    ofs << "[";
+    for (unsigned int to_i: func_dumping_position_cache[func_id].to_bytecode_offsets) {
+      if (to_idx != to_count - 1) {
+        ofs << to_i << ", ";
+      } else {
+        ofs << to_i;
+      }
+      to_idx += 1;
+    }
+    ofs << "]";
+
+    if (func_idx != func_count - 1) {
+      ofs << ", ";
+    }
+    func_idx += 1;
+  }
+  ofs << '}';
+  ofs << '\n';
+  ofs.close();
+
+  // We expect the cache to be cleared after we write
+  // it out to a file
+  ClearDumpPositionCache();
+  DCHECK_EQ(func_dumping_position_cache.size(), 0);
+}
+
+void Isolate::ReadDumpPositionFromFile(std::string filename, bool remove_file_after) {
+  DCHECK_EQ(func_dumping_position_cache.size(), 0);
+  DCHECK(!IsIsolateDumpDislabed());
+
+  std::string fpath = "/tmp/" + filename;
+
+  std::ifstream ifs(fpath);
+  DCHECK(ifs.is_open());
+
+  std::stringstream buffer;
+  buffer << ifs.rdbuf();
+  ifs.close();
+
+  std::string json_str = buffer.str();
+  size_t start_pos = json_str.find('{');
+  size_t end_pos = json_str.rfind('}');
+  std::string data = json_str.substr(start_pos, end_pos - start_pos + 1);
+
+  size_t pos = 0;
+  while ((pos = data.find('"', pos)) != std::string::npos) {
+      pos += 1;
+      std::string func_id_str;
+      unsigned int func_id;
+      while (data[pos] != '"') {
+          func_id_str += data[pos];
+          pos += 1;
+      }
+
+      func_id = std::stoi(func_id_str);
+
+      // Parse "to"
+      pos = data.find('[', pos);
+      pos += 1;
+      while (data[pos] != ']') {
+          std::string num_str;
+          while (data[pos] != ',' && data[pos] != ']') {
+              num_str += data[pos];
+              pos += 1;
+          }
+
+          unsigned int to_value = std::stoi(num_str);
+          func_dumping_position_cache[func_id].to_bytecode_offsets.insert(to_value);
+
+          if (data[pos] != ']') pos += 2;
+      }
+  }
+  if (remove_file_after) {
+    DCHECK_EQ(std::remove(fpath.c_str()), 0);
+  }
+}
+
+void Isolate::ClearDumpPositionCache() {
+  func_dumping_position_cache.clear();
+}
+
 void Isolate::VerifyStaticRoots() {
 #if V8_STATIC_ROOTS_BOOL
   static_assert(ReadOnlyHeap::IsReadOnlySpaceShared(),
@@ -5237,6 +5473,10 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
 
   isolate_data_.continuation_preserved_embedder_data_ =
       *factory()->undefined_value();
+  if (v8_flags.load_dump_positions && v8_flags.dumping_seed != 0 && (!IsIsolateDumpDislabed())) {
+    SetDumpingSeed(v8_flags.dumping_seed);
+    ReadDumpPositionFromFile();
+  }
 
   {
     HandleScope scope(this);
@@ -5480,6 +5720,18 @@ void Isolate::DumpAndResetStats() {
     // v8_enable_builtins_profiling=true
     CHECK_NULL(v8_flags.turbo_profiling_output);
   }
+
+  if (IsDumpingEnabled()) {
+    if (v8_flags.dumping_seed != 0) {
+      // if the flag was not set during fuzzing in the repl than
+      // we assume that the flag is present
+      SetDumpingSeed(v8_flags.dumping_seed);
+    }
+
+    WriteAndResetDumpOut();
+
+    if (v8_flags.generate_dump_positions) WriteDumpPositionToFile();
+  } 
 }
 
 void Isolate::IncreaseConcurrentOptimizationPriority(
@@ -5558,6 +5810,7 @@ bool Isolate::NeedsSourcePositions() const {
       v8_flags.print_maglev_code || v8_flags.perf_prof || v8_flags.log_maps ||
       v8_flags.log_ic || v8_flags.log_function_events ||
       v8_flags.heap_snapshot_on_oom ||
+      v8_flags.turbofan_dumping || v8_flags.maglev_dumping || v8_flags.sparkplug_dumping || v8_flags.interpreter_dumping ||
       // Dynamic conditions; changing any of these conditions triggers source
       // position collection for the entire heap
       // (CollectSourcePositionsForAllBytecodeArrays).

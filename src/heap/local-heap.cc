@@ -157,6 +157,15 @@ void LocalHeap::SetUpSharedMarking() {
   }
 }
 
+void LocalHeap::Safepoint() {
+  DCHECK(AllowSafepoints::IsAllowed() || heap()->isolate()->IsHeapAllocationAllowedWithoutGC());
+  ThreadState current = state_.load_relaxed();
+
+  if (V8_UNLIKELY(current.IsRunningWithSlowPathFlag())) {
+    SafepointSlowPath();
+  }
+}
+
 void LocalHeap::EnsurePersistentHandles() {
   if (!persistent_handles_) {
     persistent_handles_ = heap_->isolate()->NewPersistentHandles();
