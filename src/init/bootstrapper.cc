@@ -5407,6 +5407,7 @@ void Genesis::InitializeCallSiteBuiltins() {
       {"getScriptNameOrSourceURL",
        Builtin::kCallSitePrototypeGetScriptNameOrSourceURL},
       {"getScriptHash", Builtin::kCallSitePrototypeGetScriptHash},
+      {"getScriptId", Builtin::kCallSitePrototypeGetScriptId},
       {"getThis", Builtin::kCallSitePrototypeGetThis},
       {"getTypeName", Builtin::kCallSitePrototypeGetTypeName},
       {"isAsync", Builtin::kCallSitePrototypeIsAsync},

@@ -90,6 +90,8 @@ class CallSiteInfo : public TorqueGeneratedCallSiteInfo<CallSiteInfo, Struct> {
   static Handle<Object> GetWasmModuleName(DirectHandle<CallSiteInfo> info);
 #endif  // V8_ENABLE_WEBASSEMBLY
 
+  static Handle<Object> GetScriptId(DirectHandle<CallSiteInfo> info);
+
   // Returns the 0-based source position, which is the offset into the
   // Script in case of JavaScript and Asm.js, and the wire byte offset
   // in the module in case of actual Wasm. In case of async promise

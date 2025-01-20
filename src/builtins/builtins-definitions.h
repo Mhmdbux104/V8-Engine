@@ -550,6 +550,7 @@ namespace internal {
   CPP(CallSitePrototypeGetPosition, JSParameterCount(0))                       \
   CPP(CallSitePrototypeGetPromiseIndex, JSParameterCount(0))                   \
   CPP(CallSitePrototypeGetScriptHash, JSParameterCount(0))                     \
+  CPP(CallSitePrototypeGetScriptId, JSParameterCount(0))                       \
   CPP(CallSitePrototypeGetScriptNameOrSourceURL, JSParameterCount(0))          \
   CPP(CallSitePrototypeGetThis, JSParameterCount(0))                           \
   CPP(CallSitePrototypeGetTypeName, JSParameterCount(0))                       \

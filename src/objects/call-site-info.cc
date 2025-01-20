@@ -10,6 +10,7 @@
 #include "src/objects/call-site-info-inl.h"
 #include "src/objects/shared-function-info.h"
 #include "src/strings/string-builder-inl.h"
+#include "src/utils/hex-format.h"
 
 #if V8_ENABLE_WEBASSEMBLY
 #include "src/debug/debug-wasm-objects.h"
@@ -563,6 +564,34 @@ Handle<Object> CallSiteInfo::GetWasmModuleName(
   return isolate->factory()->null_value();
 }
 #endif  // V8_ENABLE_WEBASSEMBLY
+
+// static
+Handle<Object> CallSiteInfo::GetScriptId(DirectHandle<CallSiteInfo> info) {
+  Isolate* isolate = info->GetIsolate();
+  if (info->IsWasm()) {
+    auto module_object =
+        direct_handle(info->GetWasmInstance()->module_object(), isolate);
+    const wasm::NativeModule* native_module = module_object->native_module();
+    const wasm::WasmModule* wasm_module = native_module->module();
+    const wasm::WireBytesRef& build_id = wasm_module->build_id;
+    if (build_id.is_empty()) {
+      return isolate->factory()->null_value();
+    }
+
+    std::string formatted_build_id;
+    formatted_build_id.resize(2 * build_id.length());
+    FormatBytesToHex(formatted_build_id.data(), formatted_build_id.size() + 1,
+                     native_module->wire_bytes().begin() + build_id.offset(),
+                     build_id.length());
+    DCHECK_EQ(formatted_build_id[formatted_build_id.size()], '\0');
+
+    Handle<String> result = isolate->factory()->NewStringFromAsciiChecked(
+        formatted_build_id.c_str());
+    return result;
+  } else {
+    return GetScriptHash(info);
+  }
+}
 
 // static
 int CallSiteInfo::GetSourcePosition(DirectHandle<CallSiteInfo> info) {

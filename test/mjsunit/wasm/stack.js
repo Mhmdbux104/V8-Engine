@@ -13,14 +13,18 @@ function stripPath(s) {
 
 function verifyStack(frames, expected) {
   assertEquals(expected.length, frames.length, "number of frames mismatch");
-  expected.forEach(function(exp, i) {
+  expected.forEach(function (exp, i) {
     assertEquals(exp[1], frames[i].getFunctionName(),
         "["+i+"].getFunctionName()");
     assertEquals(exp[2], frames[i].getLineNumber(), "["+i+"].getLineNumber()");
-    if (exp[0])
+    if (exp[0]) {
       assertEquals(exp[3], frames[i].getPosition(),
-          "["+i+"].getPosition()");
-    assertContains(exp[4], frames[i].getFileName(), "["+i+"].getFileName()");
+        "[" + i + "].getPosition()");
+    }
+    assertContains(exp[4], frames[i].getFileName(), "[" + i + "].getFileName()");
+    if (exp[7]) {
+      assertEquals(exp[7], frames[i].getScriptId(), "[" + i + "].getScriptId()");
+    }
     var toString;
     if (exp[0]) {
       toString = exp[4] + ":wasm-function[" + exp[6] + "]:" + exp[5];
@@ -63,15 +67,25 @@ builder.addFunction("call_mem_out_of_bounds", kSig_i_v)
   .addBody([kExprCallFunction, mem_oob_func.index])
   .exportAs("call_mem_out_of_bounds");
 
+function generateBuildIdSection(bytes) {
+  const size = bytes.length;
+  let section = [...wasmUnsignedLeb(size)].concat(bytes);
+  return new Uint8Array(section);
+}
+
+builder.addCustomSection('build_id', generateBuildIdSection([
+  0x00, 0x01, 0x02, 0x03, 0x04, 0x05, 0x06, 0x07,
+  0x08, 0x09, 0x0a, 0x0b, 0x0c, 0x0d, 0x0e, 0x0f]));
+
 var module = builder.instantiate({mod: {func: STACK}});
 
 (function testSimpleStack() {
   var expected_string = 'Error\n' +
       // The line numbers below will change as this test gains / loses lines..
-      '    at STACK (stack.js:38:11)\n' +                            // --
-      '    at main (wasm://wasm/862e1cf6:wasm-function[1]:0x72)\n' + // --
-      '    at testSimpleStack (stack.js:76:18)\n' +                  // --
-      '    at stack.js:78:3';                                        // --
+      '    at STACK (stack.js:42:11)\n' +                            // --
+      '    at main (wasm://wasm/97bf42fa:wasm-function[1]:0x72)\n' + // --
+      '    at testSimpleStack (stack.js:90:18)\n' +                  // --
+      '    at stack.js:92:3';                                        // --
 
   module.exports.main();
   assertEquals(expected_string, stripPath(stack));
@@ -84,14 +98,15 @@ Error.prepareStackTrace = function(error, frames) {
 };
 
 (function testStackFrames() {
+  print("testStackFrames");
   module.exports.main();
 
   verifyStack(stack, [
-      // isWasm           function   line   pos                    file  offset funcIndex
-      [   false,           "STACK",    38,    0,             "stack.js"],
-      [    true,            "main",     1, 0x72, "wasm://wasm/862e1cf6", '0x72',        1],
-      [   false, "testStackFrames",    87,    0,             "stack.js"],
-      [   false,              null,    96,    0,             "stack.js"]
+      // isWasm           function   line   pos                    file  offset funcIndex, buildId
+      [   false,           "STACK",    42,    0,             "stack.js"],
+      [    true,            "main",     1, 0x72, "wasm://wasm/97bf42fa", '0x72',        1, "000102030405060708090a0b0c0d0e0f"],
+      [   false, "testStackFrames",   102,    0,             "stack.js"],
+      [   false,              null,   111,    0,             "stack.js"]
   ]);
 })();
 
@@ -103,9 +118,9 @@ Error.prepareStackTrace = function(error, frames) {
     assertContains("unreachable", e.message);
     verifyStack(e.stack, [
         // isWasm               function   line  pos                    file  offset funcIndex
-        [    true,    "exec_unreachable",    1, 0x77, "wasm://wasm/862e1cf6", '0x77',        2],
-        [   false, "testWasmUnreachable",  100,    0,             "stack.js"],
-        [   false,                  null,  111,    0,             "stack.js"]
+        [    true,    "exec_unreachable",    1, 0x77, "wasm://wasm/97bf42fa", '0x77',        2],
+        [   false, "testWasmUnreachable",  115,    0,             "stack.js"],
+        [   false,                  null,  126,    0,             "stack.js"]
     ]);
   }
 })();
@@ -118,10 +133,10 @@ Error.prepareStackTrace = function(error, frames) {
     assertContains("out of bounds", e.message);
     verifyStack(e.stack, [
         // isWasm                  function   line   pos                    file  offset funcIndex
-        [    true,                     null,     1, 0x7d, "wasm://wasm/862e1cf6", '0x7d',        3],
-        [    true, "call_mem_out_of_bounds",     1, 0x83, "wasm://wasm/862e1cf6", '0x83',        4],
-        [   false, "testWasmMemOutOfBounds",   115,    0,             "stack.js"],
-        [   false,                     null,   127,    0,             "stack.js"]
+        [    true,                     null,     1, 0x7d, "wasm://wasm/97bf42fa", '0x7d',        3],
+        [    true, "call_mem_out_of_bounds",     1, 0x83, "wasm://wasm/97bf42fa", '0x83',        4],
+        [   false, "testWasmMemOutOfBounds",   130,    0,             "stack.js"],
+        [   false,                     null,   142,    0,             "stack.js"]
     ]);
   }
 })();
@@ -176,8 +191,8 @@ Error.prepareStackTrace = function(error, frames) {
     verifyStack(e.stack, [
       // isWasm         function line                     pos                    file     offset funcIndex
       [    true,          'main',   1, unreachable_pos + 0x25, 'wasm://wasm/000600e6', hexOffset,        0],
-      [   false, 'testBigOffset', 171,                      0,             'stack.js'],
-      [   false,            null, 183,                      0,             'stack.js']
+      [   false, 'testBigOffset', 186,                      0,             'stack.js'],
+      [   false,            null, 198,                      0,             'stack.js']
     ]);
   }
 })();

@@ -136,6 +136,12 @@ BUILTIN(CallSitePrototypeGetScriptHash) {
   return *CallSiteInfo::GetScriptHash(frame);
 }
 
+BUILTIN(CallSitePrototypeGetScriptId) {
+  HandleScope scope(isolate);
+  CHECK_CALLSITE(frame, "getScriptdId");
+  return *CallSiteInfo::GetScriptId(frame);
+}
+
 BUILTIN(CallSitePrototypeGetScriptNameOrSourceURL) {
   HandleScope scope(isolate);
   CHECK_CALLSITE(frame, "getScriptNameOrSourceUrl");
