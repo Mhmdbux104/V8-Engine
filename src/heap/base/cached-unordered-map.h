@@ -5,8 +5,23 @@
 #ifndef V8_HEAP_BASE_CACHED_UNORDERED_MAP_H_
 #define V8_HEAP_BASE_CACHED_UNORDERED_MAP_H_
 
+#define _XYZSTR(x) #x
+#define XYZSTR(x) _XYZSTR(x)
+
+#ifdef ABSL_LTS_RELEASE_VERSION
+#error "wat release"
+#pragma message("ABSL_LTS_RELEASE_VERSION: " XYZSTR(ABSL_LTS_RELEASE_VERSION))
+#endif
+
+#if ABSL_OPTION_USE_INLINE_NAMESPACE == 1
+#error "wat"
+#pragma message("ABSL_OPTION_INLINE_NAMESPACE_NAME: " XYZSTR( \
+    ABSL_OPTION_INLINE_NAMESPACE_NAME))
+#endif
+
 #include <unordered_map>
 
+#include "absl/container/flat_hash_map.h"
 #include "src/base/hashing.h"
 
 namespace heap::base {
@@ -14,7 +29,7 @@ namespace heap::base {
 // A cached map that speeds up `operator[]` if used in LRU fashion.
 template <typename _Key, typename _Value, typename _Hash = v8::base::hash<_Key>>
 class CachedUnorderedMap final {
-  using MapT = std::unordered_map<_Key, _Value, _Hash>;
+  using MapT = absl::flat_hash_map<_Key, _Value, _Hash>;
 
  public:
   using Key = typename MapT::key_type;
