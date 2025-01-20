@@ -3410,6 +3410,8 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   template <typename Dictionary>
   TNode<HeapObject> LoadName(TNode<HeapObject> key);
 
+  TNode<IntPtrT> CoefficientForBigHashTables(TNode<IntPtrT> capacity);
+
   // Looks up an entry in a NameDictionaryBase successor.
   // If the entry is found control goes to {if_found} and {var_name_index}
   // contains an index of the key field of the entry found.

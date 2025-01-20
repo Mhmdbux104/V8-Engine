@@ -2638,27 +2638,14 @@ TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::EntryMask(
   return IntPtrSub(capacity, IntPtrConstant(1));
 }
 
-TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::Coefficient(
-    TNode<IntPtrT> capacity) {
-  TVARIABLE(IntPtrT, coeff, IntPtrConstant(1));
-  Label done(this, &coeff);
-  GotoIf(IntPtrLessThan(capacity,
-                        IntPtrConstant(1 << PropertyArray::HashField::kSize)),
-         &done);
-  coeff = Signed(
-      WordShr(capacity, IntPtrConstant(PropertyArray::HashField::kSize)));
-  Goto(&done);
-  BIND(&done);
-  return coeff.value();
-}
-
 TNode<IntPtrT> WeakCollectionsBuiltinsAssembler::FindKeyIndex(
     TNode<HeapObject> table, TNode<IntPtrT> key_hash, TNode<IntPtrT> capacity,
     const KeyComparator& key_compare) {
   // See HashTable::FirstProbe().
   TNode<IntPtrT> entry_mask = EntryMask(capacity);
   TVARIABLE(IntPtrT, var_entry,
-            WordAnd(IntPtrMul(key_hash, Coefficient(capacity)), entry_mask));
+            WordAnd(IntPtrMul(key_hash, CoefficientForBigHashTables(capacity)),
+                    entry_mask));
   TVARIABLE(IntPtrT, var_count, IntPtrConstant(0));
 
   Label loop(this, {&var_count, &var_entry}), if_found(this);

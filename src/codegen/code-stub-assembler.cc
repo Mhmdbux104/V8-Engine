@@ -10260,6 +10260,20 @@ TNode<IntPtrT> CodeStubAssembler::NameToIndexHashTableLookup(
   return SmiToIntPtr(value);
 }
 
+TNode<IntPtrT> CodeStubAssembler::CoefficientForBigHashTables(
+    TNode<IntPtrT> capacity) {
+  TVARIABLE(IntPtrT, coeff, IntPtrConstant(1));
+  Label done(this, &coeff);
+  GotoIf(IntPtrLessThan(capacity,
+                        IntPtrConstant(1 << PropertyArray::HashField::kSize)),
+         &done);
+  coeff = Signed(
+      WordShr(capacity, IntPtrConstant(PropertyArray::HashField::kSize)));
+  Goto(&done);
+  BIND(&done);
+  return coeff.value();
+}
+
 template <typename Dictionary>
 void CodeStubAssembler::NameDictionaryLookup(
     TNode<Dictionary> dictionary, TNode<Name> unique_name, Label* if_found,
@@ -10282,9 +10296,11 @@ void CodeStubAssembler::NameDictionaryLookup(
   TNode<UintPtrT> hash =
       ChangeUint32ToWord(LoadNameHash(unique_name, &if_not_computed));
 
-  // See Dictionary::FirstProbe().
+  // See HashTable::FirstProbe().
+  TNode<IntPtrT> coeff = CoefficientForBigHashTables(capacity);
+
   TNode<IntPtrT> count = IntPtrConstant(0);
-  TNode<IntPtrT> initial_entry = Signed(WordAnd(hash, mask));
+  TNode<IntPtrT> initial_entry = Signed(WordAnd(IntPtrMul(hash, coeff), mask));
   TNode<Undefined> undefined = UndefinedConstant();
 
   // Appease the variable merging algorithm for "Goto(&loop)" below.
@@ -10447,9 +10463,10 @@ void CodeStubAssembler::NumberDictionaryLookup(
   TNode<UintPtrT> hash = ChangeUint32ToWord(ComputeSeededHash(intptr_index));
   TNode<Float64T> key_as_float64 = RoundIntPtrToFloat64(intptr_index);
 
-  // See Dictionary::FirstProbe().
+  // See HashTable::FirstProbe().
+  TNode<IntPtrT> coeff = CoefficientForBigHashTables(capacity);
   TNode<IntPtrT> count = IntPtrConstant(0);
-  TNode<IntPtrT> initial_entry = Signed(WordAnd(hash, mask));
+  TNode<IntPtrT> initial_entry = Signed(WordAnd(IntPtrMul(hash, coeff), mask));
 
   TNode<Undefined> undefined = UndefinedConstant();
   TNode<Hole> the_hole = TheHoleConstant();
