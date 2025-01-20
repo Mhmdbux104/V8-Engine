@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "53b5c2eb_25957602",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 2732,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-20T14:04:30Z",
+      "side": 0,
+      "message": "This method moved to `scavenger.cc`",
+      "range": {
+        "startLine": 2732,
+        "startChar": 21,
+        "endLine": 2732,
+        "endChar": 67
+      },
+      "revId": "a4c6bff517b8a137eebe7b66104e168e3f9359ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
