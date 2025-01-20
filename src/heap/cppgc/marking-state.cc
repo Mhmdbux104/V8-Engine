@@ -2,7 +2,23 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#ifdef ABSL_LTS_RELEASE_VERSION
+#error "wat release"
+#endif
+
+#if ABSL_OPTION_USE_INLINE_NAMESPACE == 1
+#error "wat"
+#endif
+
 #include "src/heap/cppgc/marking-state.h"
+
+#ifdef ABSL_LTS_RELEASE_VERSION
+#error "wat release"
+#endif
+
+#if ABSL_OPTION_USE_INLINE_NAMESPACE == 1
+#error "wat"
+#endif
 
 #include <unordered_set>
 
