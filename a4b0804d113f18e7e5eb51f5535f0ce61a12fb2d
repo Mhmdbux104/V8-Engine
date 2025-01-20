@@ -33,6 +33,24 @@
       "message": "I have a gut feeling that this way we\u0027ll be flipping the values way too often. I\u0027d suggest to consider moving this up the call stack.\n\nMaybe as a quick fix we could do this here only for `V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES` case. Michael, WDYT?",
       "revId": "a4b0804d113f18e7e5eb51f5535f0ce61a12fb2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2d1aef3_2f337bf8",
+        "filename": "src/heap/marking-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-01-20T17:57:28Z",
+      "side": 1,
+      "message": "Thanks Igor, I\u0027ve checked this and moved the initialization of the isolate group as soon as possible.\n\nA bit of context here:\nSo, the `WrapperWithTracedReferenceData` test allocates a `cppgc::Persistent\u003cWrappedData\u003e` that wraps the `v8::String` value which is a managed object and runs GC.\n\nDuring garbage collecting we run into user-defined `Trace(cppgc::Visitor* visitor)` method and then since the underlying value inside the wrapper is `v8::Private` we go to `JSVisitor::trace` (it is between cppgc and v8) and then go into `UnifiedHeapMarkingVisitorBase::trace`.\n\nThe problem is that in these threads that cppgc is using inside `cppgc::Platform` there is no knowledge about IsolateGroups and that feels right because threads belong to cppgc, so posting jobs to initialize IsolateGropu value once is a bad idea IMHO.\n\nI think the only place where it is appropriate to initialize IsolateGroup is on the border between cppgc and v8 and one of the first calls is `UnifiedHeapMarkingVisitorBase::trace` and that is why I put it there.\n\nUnfortunately, it will set IsolateGroup each time we trace cppgc object that has `v8::Private` underlying data but I think it is OK because since we call a user-defined trace method one additional store to thread local value is not that important.\n\nAlso, it won\u0027t affect performance of the V8\u0027s main configuration.",
+      "parentUuid": "2ed2a2e1_37017aa6",
+      "revId": "a4b0804d113f18e7e5eb51f5535f0ce61a12fb2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
