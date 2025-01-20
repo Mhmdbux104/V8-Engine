@@ -7,6 +7,7 @@
 
 #include "src/base/build_config.h"
 #include "src/base/macros.h"
+#include "src/common/ptr-compr.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/marking.h"
 #include "src/heap/memory-chunk-layout.h"
@@ -343,6 +344,9 @@ bool MarkingHelper::TryMarkAndPush(Heap* heap,
                                    MarkingState* marking_state,
                                    WorklistTarget target_worklist,
                                    Tagged<HeapObject> object) {
+  // This method might be called on a thread that's not bound to any Isolate
+  // and thus pointer compression schemes might have cage base value unset.
+  PtrComprCageAccessScope ptr_compr_cage_access_scope(heap->isolate());
   DCHECK(heap->Contains(object));
   if (marking_state->TryMark(object)) {
     if (V8_LIKELY(target_worklist == WorklistTarget::kRegular)) {
