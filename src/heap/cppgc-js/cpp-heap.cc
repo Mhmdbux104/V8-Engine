@@ -478,13 +478,13 @@ CppHeap::CppHeap(
 #endif  // V8_ENABLE_ALLOCATION_TIMEOUT
 }
 
-CppHeap::~CppHeap() {
-  if (isolate_) {
-    isolate_->heap()->DetachCppHeap();
-  }
-}
+CppHeap::~CppHeap() { Terminate(); }
 
 void CppHeap::Terminate() {
+  // TODO(ahaas): Remove `already_terminated_` once the V8 API
+  // CppHeap::Terminate has been removed.
+  if (already_terminated_) return;
+  already_terminated_ = true;
   // Must not be attached to a heap when invoking termination GCs.
   CHECK(!isolate_);
   // Gracefully terminate the C++ heap invoking destructors.
