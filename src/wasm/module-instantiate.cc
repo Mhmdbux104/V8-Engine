@@ -51,11 +51,11 @@ uint8_t* raw_buffer_ptr(MaybeDirectHandle<JSArrayBuffer> buffer, int offset) {
          offset;
 }
 
-Handle<Map> CreateStructMap(Isolate* isolate, const WasmModule* module,
-                            ModuleTypeIndex struct_index,
-                            Handle<Map> opt_rtt_parent,
-                            DirectHandle<WasmTrustedInstanceData> trusted_data,
-                            DirectHandle<WasmInstanceObject> instance) {
+DirectHandle<Map> CreateStructMap(
+    Isolate* isolate, const WasmModule* module, ModuleTypeIndex struct_index,
+    Handle<Map> opt_rtt_parent,
+    DirectHandle<WasmTrustedInstanceData> trusted_data,
+    DirectHandle<WasmInstanceObject> instance) {
   const wasm::StructType* type = module->struct_type(struct_index);
   const int inobject_properties = 0;
   // We have to use the variable size sentinel because the instance size
@@ -67,7 +67,7 @@ Handle<Map> CreateStructMap(Isolate* isolate, const WasmModule* module,
   DirectHandle<WasmTypeInfo> type_info = isolate->factory()->NewWasmTypeInfo(
       reinterpret_cast<Address>(type), opt_rtt_parent, trusted_data,
       struct_index);
-  Handle<Map> map = isolate->factory()->NewContextfulMap(
+  DirectHandle<Map> map = isolate->factory()->NewContextfulMap(
       instance, instance_type, map_instance_size, elements_kind,
       inobject_properties);
   map->set_wasm_type_info(*type_info);
@@ -80,11 +80,11 @@ Handle<Map> CreateStructMap(Isolate* isolate, const WasmModule* module,
   return map;
 }
 
-Handle<Map> CreateArrayMap(Isolate* isolate, const WasmModule* module,
-                           ModuleTypeIndex array_index,
-                           Handle<Map> opt_rtt_parent,
-                           DirectHandle<WasmTrustedInstanceData> trusted_data,
-                           DirectHandle<WasmInstanceObject> instance) {
+DirectHandle<Map> CreateArrayMap(
+    Isolate* isolate, const WasmModule* module, ModuleTypeIndex array_index,
+    Handle<Map> opt_rtt_parent,
+    DirectHandle<WasmTrustedInstanceData> trusted_data,
+    DirectHandle<WasmInstanceObject> instance) {
   const wasm::ArrayType* type = module->array_type(array_index);
   const int inobject_properties = 0;
   const int instance_size = kVariableSizeSentinel;
@@ -93,7 +93,7 @@ Handle<Map> CreateArrayMap(Isolate* isolate, const WasmModule* module,
   DirectHandle<WasmTypeInfo> type_info = isolate->factory()->NewWasmTypeInfo(
       reinterpret_cast<Address>(type), opt_rtt_parent, trusted_data,
       array_index);
-  Handle<Map> map = isolate->factory()->NewContextfulMap(
+  DirectHandle<Map> map = isolate->factory()->NewContextfulMap(
       instance, instance_type, instance_size, elements_kind,
       inobject_properties);
   map->set_wasm_type_info(*type_info);
@@ -233,7 +233,7 @@ bool IsSupportedWasmFastApiFunction(Isolate* isolate,
   // C functions only have one return value.
   if (expected_sig->return_count() > 1) {
     // Here and below, we log when the function we call is declared as an Api
-    // function but we cannot optimize the call, which might be unxepected. In
+    // function but we cannot optimize the call, which might be unexpected. In
     // that case we use the "slow" path making a normal Wasm->JS call and
     // calling the "slow" callback specified in FunctionTemplate::New().
     log_imported_function_mismatch(0, "too many return values");
@@ -920,7 +920,7 @@ class InstanceBuilder {
   void SanitizeImports();
 
   // Allocate the memory.
-  MaybeHandle<WasmMemoryObject> AllocateMemory(uint32_t memory_index);
+  MaybeDirectHandle<WasmMemoryObject> AllocateMemory(uint32_t memory_index);
 
   // Processes a single imported function.
   bool ProcessImportedFunction(
@@ -978,7 +978,7 @@ class InstanceBuilder {
       Handle<WasmTrustedInstanceData> shared_trusted_instance_data);
 
   // Creates new tags. Note that some tags might already exist if they were
-  // imported, those tags will be re-used.
+  // imported, those tags will be reused.
   void InitializeTags(
       DirectHandle<WasmTrustedInstanceData> trusted_instance_data);
 };
@@ -1902,7 +1902,7 @@ bool InstanceBuilder::ProcessImportedFunction(
             wasm_code->reloc_info().length());
       }
 
-      // We re-use the SetCompiledWasmToJs infrastructure because it passes the
+      // We reuse the SetCompiledWasmToJs infrastructure because it passes the
       // callable to the wrapper, which we need to get the function data.
       imported_entry.SetCompiledWasmToJs(isolate_, js_receiver, wasm_code,
                                          kNoSuspend, expected_sig, sig_index);
@@ -2465,7 +2465,7 @@ void InstanceBuilder::InitGlobals(
 }
 
 // Allocate memory for a module instance as a new JSArrayBuffer.
-MaybeHandle<WasmMemoryObject> InstanceBuilder::AllocateMemory(
+MaybeDirectHandle<WasmMemoryObject> InstanceBuilder::AllocateMemory(
     uint32_t memory_index) {
   const WasmMemory& memory = module_->memories[memory_index];
   int initial_pages = static_cast<int>(memory.initial_pages);
@@ -2474,8 +2474,9 @@ MaybeHandle<WasmMemoryObject> InstanceBuilder::AllocateMemory(
                           : WasmMemoryObject::kNoMaximum;
   auto shared = memory.is_shared ? SharedFlag::kShared : SharedFlag::kNotShared;
 
-  MaybeHandle<WasmMemoryObject> maybe_memory_object = WasmMemoryObject::New(
-      isolate_, initial_pages, maximum_pages, shared, memory.address_type);
+  MaybeDirectHandle<WasmMemoryObject> maybe_memory_object =
+      WasmMemoryObject::New(isolate_, initial_pages, maximum_pages, shared,
+                            memory.address_type);
   if (maybe_memory_object.is_null()) {
     thrower_->RangeError(
         "Out of memory: Cannot allocate Wasm memory for new instance");
