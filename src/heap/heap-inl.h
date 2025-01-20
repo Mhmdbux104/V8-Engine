@@ -43,11 +43,11 @@ namespace v8 {
 namespace internal {
 
 template <typename T>
-Tagged<T> ForwardingAddress(Tagged<T> heap_obj) {
+Tagged<T> ForwardingAddress(Tagged<T> heap_obj, const Heap* heap) {
   MapWord map_word = Cast<HeapObject>(heap_obj)->map_word(kRelaxedLoad);
 
   if (map_word.IsForwardingAddress()) {
-    return Cast<T>(map_word.ToForwardingAddress(heap_obj));
+    return GCSafeCast<T>(map_word.ToForwardingAddress(heap_obj), heap);
   } else if (Heap::InFromPage(heap_obj)) {
     DCHECK(!v8_flags.minor_ms);
     return Tagged<T>();
