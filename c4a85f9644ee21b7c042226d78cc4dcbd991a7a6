@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d8250e3_cf979fea",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-20T18:21:45Z",
+      "side": 1,
+      "message": "Could you please consider a slightly different and hopefully simpler approach ...\n1) defining both Generic and ISX builtin versions and respective builtin IDs explicitly,\n2) enabling respective CPU features for ISX builtins generation,\n3) switching from Generic to ISX by patching respective Generic builtin\u0027s Code::builtin_id values during Code object deserialization.\n\nThe advantage of such an approach is that it requires no special handling of the ISX builtins in builtin\u0027s layout descriptors, relocations, code lookup by PC and in other places. It should also work with builtins-PGO, we\u0027d just need to ensure we collect profiles for both generic and ISX modes.\n\nI haven\u0027t thought this idea through yet but at a first glance it should work.\n\nWill there be any non-TFH or Torque builtins requiring the ISX version?\n\nThinking out loud...\n\nIt would be nice if we could define ISX builtins in the builtins list in a way that works for all sorts of TFH/TFS/TFJ macros and be friendly to Torque-generated builtins:\n```\n#define BUILTIN_LIST_BASE_TIER1(CPP, TSJ, TFJ, TSC, TFC, TFS, TFH, ASM) \\\n  ...\n  WITH_ISX(TFH, StoreFastElementIC_InBounds, StoreWithVector) \\\n  WITH_ISX(TFS, CopyDataProperties, NeedsContext::kYes, kTarget, kSource) \\\n  ...\n```\nwhere `WITH_ISX(V, NAME, ...)` would expand to either\n```\n  V(NAME, __VA_ARGS__)\n```\nor to\n```\n  V(NAME, __VA_ARGS__) \\\n  V(NAME##_ISX, __VA_ARGS__)\n```\n\nAnd in order to generate ISX builtins we could have defined TF_BUITLIN_ISX which is either empty when ISX is disabled or does something like this\n```\n#define TF_BUILTIN_ISX(Name, AssemblerBase)           \\\n  /* Use regular macro to define an ISX builtin */    \\\n  TF_BUILTIN(Name##_ISX, AssemblerBase) {             \\\n    /* Enable ISX and reuse the respective generic */ \\\n    /* builtin\u0027s generator implementation. */         \\\n    InstructionSetExtensionScope enable_isx;          \\\n    Name##Assembler::Generate##Name##Impl();          \\\n  }\n```\n\nor we could generate both versions with just one macro by something along the lines of:\n```\n#define TF_BUILTIN_WITH_ISX(Name, AssemblerBase)      \\\n  /* Define ISX version builtin enabling the CPU */   \\\n  /* features and reusing the respective generic */   \\\n  /* generator implementation.                   */   \\\n  TF_BUILTIN(Name##_ISX, AssemblerBase) {             \\\n    InstructionSetExtensionScope enable_isx;          \\\n    Name##Assembler::Generate##Name##Impl();          \\\n  }                                                   \\\n                                                      \\\n  TF_BUILTIN(Name, AssemblerBase)\n```\n\nWenqin, WDYT?",
+      "revId": "c4a85f9644ee21b7c042226d78cc4dcbd991a7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "15d2e457_0da0bc59",
