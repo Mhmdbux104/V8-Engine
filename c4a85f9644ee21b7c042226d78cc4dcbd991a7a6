@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "896ce348_aa2779a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 31
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-01-20T08:56:56Z",
+      "side": 1,
+      "message": "Hi igor!\n\nThis CL introduce the builtin ISX which we discussed in the design doc by dispatching ISX at runtime with `LayoutDescriptionForISX`, PTAL, thanks!\n\nThere is another issue about the multiple thread compilation, which may cause some fake data race detection, I will address it later if you think this approach for diapatching at runtime makes sense,",
+      "revId": "c4a85f9644ee21b7c042226d78cc4dcbd991a7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15d2e457_0da0bc59",
+        "filename": "src/snapshot/embedded/embedded-data-inl.h",
+        "patchSetId": 31
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1531727
+      },
+      "writtenOn": "2025-01-20T08:56:56Z",
+      "side": 1,
+      "message": "We dispatch to ISX builtin at here.",
+      "revId": "c4a85f9644ee21b7c042226d78cc4dcbd991a7a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
