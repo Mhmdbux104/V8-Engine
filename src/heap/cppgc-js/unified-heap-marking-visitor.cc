@@ -11,6 +11,10 @@
 #include "src/heap/mark-compact.h"
 #include "src/heap/minor-mark-sweep.h"
 
+#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+#include "src/common/ptr-compr-inl.h"
+#endif
+
 namespace v8 {
 namespace internal {
 
@@ -102,6 +106,12 @@ void UnifiedHeapMarkingVisitorBase::HandleMovableReference(const void** slot) {
 }
 
 void UnifiedHeapMarkingVisitorBase::Visit(const TracedReferenceBase& ref) {
+#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+  // This method might be called on a thread that's not bound to any Isolate
+  // and thus pointer compression schemes might have cage base value unset.
+  PtrComprCageAccessScope ptr_compr_cage_access_scope(
+      unified_heap_marking_state_.isolate());
+#endif
   unified_heap_marking_state_.MarkAndPush(ref);
 }
 

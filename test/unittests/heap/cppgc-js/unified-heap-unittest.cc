@@ -20,6 +20,7 @@
 #include "include/v8-traced-handle.h"
 #include "src/api/api-inl.h"
 #include "src/common/globals.h"
+#include "src/common/ptr-compr-inl.h"
 #include "src/flags/flags.h"
 #include "src/heap/cppgc-js/cpp-heap.h"
 #include "src/heap/cppgc/heap-object-header.h"
@@ -726,6 +727,7 @@ class WrappedData final : public cppgc::GarbageCollected<WrappedData> {
  public:
   WrappedData(v8::Isolate* isolate, v8::Local<v8::Private> data) {
     data_.Reset(isolate, data);
+    isolate_ = isolate;
   }
 
   void Trace(cppgc::Visitor* visitor) const { visitor->Trace(data_); }
@@ -736,6 +738,7 @@ class WrappedData final : public cppgc::GarbageCollected<WrappedData> {
 
  private:
   TracedReference<v8::Private> data_;
+  v8::Isolate* isolate_;
 };
 }  // namespace
 
