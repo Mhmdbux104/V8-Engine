@@ -12,6 +12,7 @@
 #include "include/v8-profiler.h"
 #include "src/base/lazy-instance.h"
 #include "src/base/macros.h"
+#include "src/base/platform/time.h"
 #include "src/debug/debug-interface.h"
 #include "src/inspector/injected-script.h"
 #include "src/inspector/inspected-context.h"
@@ -555,13 +556,19 @@ void V8Console::runTask(const v8::FunctionCallbackInfo<v8::Value>& info) {
 
   v8::Local<v8::External> taskExternal = maybeTaskExternal.As<v8::External>();
   TaskInfo* taskInfo = reinterpret_cast<TaskInfo*>(taskExternal->Value());
-  // This has to happen BEFORE the `TRACE_EVENTx` macro.
-  v8::CpuProfiler::CpuProfiler::CollectSample(isolate);
+
+  uint64_t task_id = reinterpret_cast<uint64_t>(taskInfo->Id());
+  uint64_t timestamp = v8::base::TimeTicks::Now().ToInternalValue();
+  uint64_t id_hash = std::hash<uint64_t>{}(task_id);
+  uint64_t timestamp_hash = std::hash<uint64_t>{}(timestamp);
+  uint64_t hash = v8::base::hash_combine(id_hash, timestamp_hash);
+
+  v8::CpuProfiler::CpuProfiler::CollectSample(isolate, hash);
 
   m_inspector->asyncTaskStarted(taskInfo->Id());
   {
-    TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.inspector"),
-                 "V8Console::runTask");
+    TRACE_EVENT(TRACE_DISABLED_BY_DEFAULT("v8.inspector"), "V8Console::runTask",
+                "sampleTraceId", std::to_string(hash));
     v8::Local<v8::Value> result;
     if (function
             ->Call(isolate->GetCurrentContext(), v8::Undefined(isolate), 0, {})
