@@ -663,7 +663,7 @@ void TestStringCharacterStream(BuildString build, int test_cases) {
     HandleScope inner_scope(isolate);
     AlwaysAllocateScopeForTesting always_allocate(isolate->heap());
     // Build flat version of cons string.
-    Handle<String> flat_string = build(i, &data);
+    DirectHandle<String> flat_string = build(i, &data);
     ConsStringStats flat_string_stats;
     AccumulateStats(flat_string, &flat_string_stats);
     // Flatten string.
@@ -690,8 +690,8 @@ void TestStringCharacterStream(BuildString build, int test_cases) {
 
 static const int kCharacterStreamNonRandomCases = 8;
 
-static Handle<String> BuildEdgeCaseConsString(int test_case,
-                                              ConsStringGenerationData* data) {
+static DirectHandle<String> BuildEdgeCaseConsString(
+    int test_case, ConsStringGenerationData* data) {
   Isolate* isolate = CcTest::i_isolate();
   Factory* factory = isolate->factory();
   data->Reset();
@@ -835,8 +835,8 @@ static void InitializeGenerationData(int test_case,
       0.03 * static_cast<double>(test_case % kEmptyLeaves);
 }
 
-static Handle<String> BuildRandomConsString(int test_case,
-                                            ConsStringGenerationData* data) {
+static DirectHandle<String> BuildRandomConsString(
+    int test_case, ConsStringGenerationData* data) {
   InitializeGenerationData(test_case, data);
   return ConstructRandomString(data, 200);
 }

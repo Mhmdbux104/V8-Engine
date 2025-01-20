@@ -209,9 +209,9 @@ BUILTIN(DateTimeFormatPrototypeFormatRangeToParts) {
 
 namespace {
 
-Handle<JSFunction> CreateBoundFunction(Isolate* isolate,
-                                       DirectHandle<JSObject> object,
-                                       Builtin builtin, int len) {
+DirectHandle<JSFunction> CreateBoundFunction(Isolate* isolate,
+                                             DirectHandle<JSObject> object,
+                                             Builtin builtin, int len) {
   DirectHandle<NativeContext> native_context(
       isolate->context()->native_context(), isolate);
   DirectHandle<Context> context = isolate->factory()->NewBuiltinContext(
@@ -532,8 +532,9 @@ BUILTIN(NumberFormatInternalFormatNumber) {
 }
 
 // Common code for NumberFormatPrototypeFormtRange(|ToParts)
-template <class T, MaybeHandle<T> (*F)(Isolate*, DirectHandle<JSNumberFormat>,
-                                       Handle<Object>, Handle<Object>)>
+template <class T,
+          MaybeDirectHandle<T> (*F)(Isolate*, DirectHandle<JSNumberFormat>,
+                                    Handle<Object>, Handle<Object>)>
 V8_WARN_UNUSED_RESULT Tagged<Object> NumberFormatRange(
     BuiltinArguments args, Isolate* isolate, const char* const method_name) {
   // 1. Let nf be this value.

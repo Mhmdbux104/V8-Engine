@@ -558,7 +558,7 @@ MaybeDirectHandle<SharedFunctionInfo> CodeSerializer::Deserialize(
   return scope.CloseAndEscape(result);
 }
 
-Handle<Script> CodeSerializer::OffThreadDeserializeData::GetOnlyScript(
+DirectHandle<Script> CodeSerializer::OffThreadDeserializeData::GetOnlyScript(
     LocalHeap* heap) {
   std::unique_ptr<PersistentHandles> previous_persistent_handles =
       heap->DetachPersistentHandles();
@@ -566,7 +566,7 @@ Handle<Script> CodeSerializer::OffThreadDeserializeData::GetOnlyScript(
 
   DCHECK_EQ(scripts.size(), 1);
   // Make a non-persistent handle to return.
-  Handle<Script> script = handle(*scripts[0], heap);
+  DirectHandle<Script> script = direct_handle(*scripts[0], heap);
   DCHECK_EQ(*script, maybe_result.ToHandleChecked()->script());
 
   persistent_handles = heap->DetachPersistentHandles();

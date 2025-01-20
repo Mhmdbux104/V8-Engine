@@ -48,7 +48,7 @@ BUILTIN(BigIntAsUintN) {
       isolate, bits,
       Object::ToIndex(isolate, bits_obj, MessageTemplate::kInvalidIndex));
 
-  Handle<BigInt> bigint;
+  DirectHandle<BigInt> bigint;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, bigint,
                                      BigInt::FromObject(isolate, bigint_obj));
 
@@ -66,7 +66,7 @@ BUILTIN(BigIntAsIntN) {
       isolate, bits,
       Object::ToIndex(isolate, bits_obj, MessageTemplate::kInvalidIndex));
 
-  Handle<BigInt> bigint;
+  DirectHandle<BigInt> bigint;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, bigint,
                                      BigInt::FromObject(isolate, bigint_obj));
 

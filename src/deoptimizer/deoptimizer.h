@@ -67,8 +67,8 @@ class Deoptimizer : public Malloced {
 
   static const char* MessageFor(DeoptimizeKind kind);
 
-  Handle<JSFunction> function() const;
-  Handle<Code> compiled_code() const;
+  DirectHandle<JSFunction> function() const;
+  DirectHandle<Code> compiled_code() const;
   DeoptimizeKind deopt_kind() const { return deopt_kind_; }
   int output_count() const { return output_count_; }
 

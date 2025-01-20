@@ -69,7 +69,7 @@ class TemplateInfo
   static void CacheTemplateInstantiation(
       Isolate* isolate, DirectHandle<NativeContext> native_context,
       DirectHandle<TemplateInfoType> data, CachingMode caching_mode,
-      Handle<InstantiationType> object);
+      DirectHandle<InstantiationType> object);
 
   template <typename TemplateInfoType>
   static void UncacheTemplateInstantiation(
@@ -309,10 +309,10 @@ class DictionaryTemplateInfo
  public:
   class BodyDescriptor;
 
-  static Handle<DictionaryTemplateInfo> Create(
+  static DirectHandle<DictionaryTemplateInfo> Create(
       Isolate* isolate, const v8::MemorySpan<const std::string_view>& names);
 
-  static Handle<JSObject> NewInstance(
+  static DirectHandle<JSObject> NewInstance(
       DirectHandle<NativeContext> context,
       DirectHandle<DictionaryTemplateInfo> self,
       const MemorySpan<MaybeLocal<Value>>& property_values);

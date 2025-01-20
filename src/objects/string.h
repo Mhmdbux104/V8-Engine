@@ -375,7 +375,7 @@ V8_OBJECT class String : public Name {
   // the result.
   // A {start_index} can be passed to specify where to start scanning the
   // replacement string.
-  V8_WARN_UNUSED_RESULT static MaybeHandle<String> GetSubstitution(
+  V8_WARN_UNUSED_RESULT static MaybeDirectHandle<String> GetSubstitution(
       Isolate* isolate, Match* match, Handle<String> replacement,
       uint32_t start_index = 0);
 

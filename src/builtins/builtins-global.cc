@@ -94,7 +94,7 @@ BUILTIN(GlobalEval) {
   // Run embedder pre-checks before executing eval. If the argument is a
   // non-String (or other object the embedder doesn't know to handle), then
   // return it directly.
-  MaybeHandle<String> source;
+  MaybeDirectHandle<String> source;
   bool unhandled_object;
   std::tie(source, unhandled_object) =
       Compiler::ValidateDynamicCompilationSource(
