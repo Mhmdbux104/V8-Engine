@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1f04d94_65d9f5ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 7
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-20T15:22:41Z",
+      "side": 1,
+      "message": "Tracking bug",
+      "revId": "cc80a1dc35fd756ad169da646997080a61662773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a978af9d_c9263dab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-20T15:22:41Z",
+      "side": 1,
+      "message": "lg from my side. Omer for a second pair of eyes",
+      "revId": "cc80a1dc35fd756ad169da646997080a61662773",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
