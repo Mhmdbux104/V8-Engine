@@ -16,6 +16,23 @@
       "message": "leszeks, wdyt about this quick and dirty fix? I think it was a mistake to make HashTableBase know about the problems with too-short-hashes in objects to begin with... this fixes the bug but tries to be minimal in terms of refactoring (we\u0027ll need to merge this)",
       "revId": "ef217e302745f61c464d07d9792856f65dbdc5fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ea734a4_c31efd5c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-01-20T15:19:08Z",
+      "side": 1,
+      "message": "ah, nevermind, looks like this is not even correct, I\u0027ll need to look into it",
+      "revId": "ef217e302745f61c464d07d9792856f65dbdc5fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
