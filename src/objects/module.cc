@@ -269,7 +269,8 @@ bool Module::FinishInstantiate(Isolate* isolate, Handle<Module> module,
   }
 }
 
-MaybeHandle<Object> Module::Evaluate(Isolate* isolate, Handle<Module> module) {
+MaybeDirectHandle<Object> Module::Evaluate(Isolate* isolate,
+                                           Handle<Module> module) {
 #ifdef DEBUG
   PrintStatusMessage(*module, "Evaluating module ");
 #endif  // DEBUG
@@ -281,13 +282,13 @@ MaybeHandle<Object> Module::Evaluate(Isolate* isolate, Handle<Module> module) {
     // rejected, and return it here. Otherwise create a new promise and
     // reject it with the module's exception.
     if (IsJSPromise(module->top_level_capability())) {
-      Handle<JSPromise> top_level_capability(
+      DirectHandle<JSPromise> top_level_capability(
           Cast<JSPromise>(module->top_level_capability()), isolate);
       DCHECK(top_level_capability->status() == Promise::kRejected &&
              top_level_capability->result() == module->exception());
       return top_level_capability;
     }
-    Handle<JSPromise> capability = isolate->factory()->NewJSPromise();
+    DirectHandle<JSPromise> capability = isolate->factory()->NewJSPromise();
     JSPromise::Reject(capability, direct_handle(module->exception(), isolate));
     return capability;
   }
@@ -308,7 +309,8 @@ MaybeHandle<Object> Module::Evaluate(Isolate* isolate, Handle<Module> module) {
   // 4. If module.[[TopLevelCapability]] is not EMPTY, then
   //    a. Return module.[[TopLevelCapability]].[[Promise]].
   if (IsJSPromise(module->top_level_capability())) {
-    return handle(Cast<JSPromise>(module->top_level_capability()), isolate);
+    return direct_handle(Cast<JSPromise>(module->top_level_capability()),
+                         isolate);
   }
   DCHECK(IsUndefined(module->top_level_capability()));
 
@@ -399,14 +401,14 @@ bool JSModuleNamespace::HasExport(Isolate* isolate, DirectHandle<String> name) {
   return !IsTheHole(*object, isolate);
 }
 
-MaybeHandle<Object> JSModuleNamespace::GetExport(Isolate* isolate,
-                                                 DirectHandle<String> name) {
+MaybeDirectHandle<Object> JSModuleNamespace::GetExport(
+    Isolate* isolate, DirectHandle<String> name) {
   DirectHandle<Object> object(module()->exports()->Lookup(name), isolate);
   if (IsTheHole(*object, isolate)) {
     return isolate->factory()->undefined_value();
   }
 
-  Handle<Object> value(Cast<Cell>(*object)->value(), isolate);
+  DirectHandle<Object> value(Cast<Cell>(*object)->value(), isolate);
   if (IsTheHole(*value, isolate)) {
     // According to https://tc39.es/ecma262/#sec-InnerModuleLinking
     // step 10 and

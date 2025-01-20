@@ -440,7 +440,7 @@ void SharedFunctionInfo::DiscardCompiled(
 }
 
 // static
-Handle<Object> SharedFunctionInfo::GetSourceCode(
+DirectHandle<Object> SharedFunctionInfo::GetSourceCode(
     Isolate* isolate, DirectHandle<SharedFunctionInfo> shared) {
   if (!shared->HasSourceCode()) return isolate->factory()->undefined_value();
   Handle<String> source(Cast<String>(Cast<Script>(shared->script())->source()),
@@ -607,7 +607,7 @@ template <typename IsolateT>
 void SharedFunctionInfo::CreateAndSetUncompiledData(IsolateT* isolate,
                                                     FunctionLiteral* lit) {
   DCHECK(!lit->shared_function_info()->HasUncompiledData());
-  Handle<UncompiledData> data;
+  DirectHandle<UncompiledData> data;
   ProducedPreparseData* scope_data = lit->produced_preparse_data();
   if (scope_data != nullptr) {
     Handle<PreparseData> preparse_data = scope_data->Serialize(isolate);

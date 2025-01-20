@@ -3380,9 +3380,9 @@ class TypedElementsAccessor
     return ToHandle(isolate, elem);
   }
 
-  static Handle<Object> GetImpl(Isolate* isolate,
-                                Tagged<FixedArrayBase> backing_store,
-                                InternalIndex entry) {
+  static DirectHandle<Object> GetImpl(Isolate* isolate,
+                                      Tagged<FixedArrayBase> backing_store,
+                                      InternalIndex entry) {
     UNREACHABLE();
   }
 
@@ -5347,9 +5347,9 @@ class StringWrapperElementsAccessor
                                          entry.adjust_down(length));
   }
 
-  static Handle<Object> GetImpl(Isolate* isolate,
-                                Tagged<FixedArrayBase> elements,
-                                InternalIndex entry) {
+  static DirectHandle<Object> GetImpl(Isolate* isolate,
+                                      Tagged<FixedArrayBase> elements,
+                                      InternalIndex entry) {
     UNREACHABLE();
   }
 

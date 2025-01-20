@@ -926,7 +926,7 @@ bool Shell::ExecuteString(Isolate* isolate, Local<String> source,
   if (i_isolate->is_execution_terminating()) return true;
   if (i::v8_flags.parse_only) {
     i::VMState<PARSER> state(i_isolate);
-    i::Handle<i::String> str = Utils::OpenHandle(*(source));
+    i::DirectHandle<i::String> str = Utils::OpenDirectHandle(*(source));
 
     // Set up ParseInfo.
     i::UnoptimizedCompileState compile_state;

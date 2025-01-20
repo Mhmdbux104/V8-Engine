@@ -2491,8 +2491,8 @@ TranslatedValue* TranslatedState::GetResolvedSlotAndAdvance(
   return slot;
 }
 
-Handle<Object> TranslatedState::GetValueAndAdvance(TranslatedFrame* frame,
-                                                   int* value_index) {
+DirectHandle<Object> TranslatedState::GetValueAndAdvance(TranslatedFrame* frame,
+                                                         int* value_index) {
   TranslatedValue* slot = GetResolvedSlot(frame, *value_index);
   SkipSlots(1, frame, value_index);
   return slot->GetValue();

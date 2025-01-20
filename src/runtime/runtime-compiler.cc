@@ -810,17 +810,15 @@ RUNTIME_FUNCTION(Runtime_LogOrTraceOptimizedOSREntry) {
   return ReadOnlyRoots(isolate).undefined_value();
 }
 
-static Tagged<Object> CompileGlobalEval(Isolate* isolate,
-                                        Handle<i::Object> source_object,
-                                        Handle<SharedFunctionInfo> outer_info,
-                                        LanguageMode language_mode,
-                                        int eval_scope_info_index,
-                                        int eval_position) {
+static Tagged<Object> CompileGlobalEval(
+    Isolate* isolate, Handle<i::Object> source_object,
+    DirectHandle<SharedFunctionInfo> outer_info, LanguageMode language_mode,
+    int eval_scope_info_index, int eval_position) {
   DirectHandle<NativeContext> native_context = isolate->native_context();
 
   // Check if native context allows code generation from
   // strings. Throw an exception if it doesn't.
-  MaybeHandle<String> source;
+  MaybeDirectHandle<String> source;
   bool unknown_object;
   std::tie(source, unknown_object) = Compiler::ValidateDynamicCompilationSource(
       isolate, native_context, source_object);
@@ -873,8 +871,8 @@ RUNTIME_FUNCTION(Runtime_ResolvePossiblyDirectEval) {
 
   DCHECK(is_valid_language_mode(args.smi_value_at(3)));
   LanguageMode language_mode = static_cast<LanguageMode>(args.smi_value_at(3));
-  Handle<SharedFunctionInfo> outer_info(args.at<JSFunction>(2)->shared(),
-                                        isolate);
+  DirectHandle<SharedFunctionInfo> outer_info(args.at<JSFunction>(2)->shared(),
+                                              isolate);
   return CompileGlobalEval(isolate, args.at<Object>(1), outer_info,
                            language_mode, args.smi_value_at(4),
                            args.smi_value_at(5));

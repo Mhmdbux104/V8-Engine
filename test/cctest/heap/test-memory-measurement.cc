@@ -14,10 +14,10 @@ namespace internal {
 namespace heap {
 
 namespace {
-Handle<NativeContext> GetNativeContext(Isolate* isolate,
-                                       v8::Local<v8::Context> v8_context) {
+DirectHandle<NativeContext> GetNativeContext(
+    Isolate* isolate, v8::Local<v8::Context> v8_context) {
   DirectHandle<Context> context = v8::Utils::OpenDirectHandle(*v8_context);
-  return handle(context->native_context(), isolate);
+  return direct_handle(context->native_context(), isolate);
 }
 }  // anonymous namespace
 

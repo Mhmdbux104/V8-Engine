@@ -28,21 +28,27 @@ using ElementsKindTest = TestWithContext;
 
 namespace {
 
-template <typename T, typename M>
-bool EQUALS(Isolate* isolate, Handle<T> left, Handle<M> right) {
+template <typename T, typename M, template <typename> typename HandleType1,
+          template <typename> typename HandleType2>
+  requires(
+      std::conjunction_v<std::is_convertible<HandleType1<T>, DirectHandle<T>>,
+                         std::is_convertible<HandleType2<M>, DirectHandle<M>>>)
+bool EQUALS(Isolate* isolate, HandleType1<T> left, HandleType2<M> right) {
   if (*left == *right) return true;
   return Object::Equals(isolate, Cast<Object>(left), Cast<Object>(right))
       .FromJust();
 }
 
-template <typename T, typename M>
-bool EQUALS(Isolate* isolate, Handle<T> left, M right) {
-  return EQUALS(isolate, left, handle(right, isolate));
+template <typename T, typename M, template <typename> typename HandleType>
+  requires(std::is_convertible_v<HandleType<T>, DirectHandle<T>>)
+bool EQUALS(Isolate* isolate, HandleType<T> left, M right) {
+  return EQUALS(isolate, left, direct_handle(right, isolate));
 }
 
-template <typename T, typename M>
-bool EQUALS(Isolate* isolate, T left, Handle<M> right) {
-  return EQUALS(isolate, handle(left, isolate), right);
+template <typename T, typename M, template <typename> typename HandleType>
+  requires(std::is_convertible_v<HandleType<M>, DirectHandle<M>>)
+bool EQUALS(Isolate* isolate, T left, HandleType<M> right) {
+  return EQUALS(isolate, direct_handle(left, isolate), right);
 }
 
 bool ElementsKindIsHoleyElementsKindForRead(ElementsKind kind) {
