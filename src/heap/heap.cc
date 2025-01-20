@@ -6010,6 +6010,7 @@ void Heap::DetachCppHeap() {
     return;
   }
 
+  CppHeap::From(cpp_heap_)->StartDetachingIsolate();
   CppHeap::From(cpp_heap_)->DetachIsolate();
   cpp_heap_ = nullptr;
 }
@@ -6037,15 +6038,9 @@ const ::heap::base::Stack& Heap::stack() const {
 }
 
 void Heap::StartTearDown() {
-  if (owning_cpp_heap_) {
-    // Release the pointer. The non-owning pointer is still set which allows
-    // DetachCppHeap() to work properly.
-    auto* cpp_heap = owning_cpp_heap_.release();
-    DetachCppHeap();
-    // Termination will free up all managed C++ memory and invoke destructors.
-    cpp_heap->Terminate();
+  if (cpp_heap_) {
+    CppHeap::From(cpp_heap_)->StartDetachingIsolate();
   }
-
   // Finish any ongoing sweeping to avoid stray background tasks still accessing
   // the heap during teardown.
   CompleteSweepingFull();
@@ -6111,6 +6106,15 @@ void Heap::TearDown() {
     }
   }
 
+  if (cpp_heap_) {
+    CppHeap::From(cpp_heap_)->DetachIsolate();
+    cpp_heap_ = nullptr;
+    if (owning_cpp_heap_) {
+      auto cpp_heap = std::move(owning_cpp_heap_);
+      cpp_heap->Terminate();
+    }
+  }
+
   minor_gc_job_.reset();
 
   if (need_to_remove_stress_concurrent_allocation_observer_) {
@@ -6158,11 +6162,6 @@ void Heap::TearDown() {
   dead_object_stats_.reset();
 
   embedder_roots_handler_ = nullptr;
-
-  if (cpp_heap_) {
-    CppHeap::From(cpp_heap_)->DetachIsolate();
-    cpp_heap_ = nullptr;
-  }
 
   tracer_.reset();
 
