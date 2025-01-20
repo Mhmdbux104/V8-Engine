@@ -907,7 +907,8 @@ class Heap::AllocationTrackerForDebugging final
   }
 
   void PrintAllocationsHash() {
-    uint32_t hash = raw_allocations_hash_.Finalize();
+    uint32_t hash = StringHasher::ConvertRawHashToUsableHash(
+        raw_allocations_hash_.Finalize());
     PrintF("\n### Allocations = %zu, hash = 0x%08x\n",
            allocations_count_.load(std::memory_order_relaxed), hash);
   }
