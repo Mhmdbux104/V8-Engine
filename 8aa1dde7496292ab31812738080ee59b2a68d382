@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbca18d6_fe65bc2b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-20T16:58:30Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "8aa1dde7496292ab31812738080ee59b2a68d382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "43002a8f_9aaff786",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1305,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-20T16:58:30Z",
+      "side": 1,
+      "message": "How about `SBXCHECK(false)` instead, just to guard against someone at some point experimenting with possible performance improvements from compiling out `UNREACHABLE` in Release mode?",
+      "range": {
+        "startLine": 1305,
+        "startChar": 2,
+        "endLine": 1305,
+        "endChar": 13
+      },
+      "revId": "8aa1dde7496292ab31812738080ee59b2a68d382",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
