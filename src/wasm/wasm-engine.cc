@@ -247,7 +247,9 @@ class WeakScriptHandle {
 
   WeakScriptHandle(WeakScriptHandle&&) V8_NOEXCEPT = default;
 
-  Handle<Script> handle() const { return Handle<Script>(*location_); }
+  DirectHandle<Script> handle() const {
+    return IndirectHandle<Script>(*location_);
+  }
 
   // Called by ~IsolateInfo. When the Isolate is shutting down, cleaning
   // up properly is both no longer necessary and no longer safe to do.
@@ -747,7 +749,7 @@ void WasmEngine::AsyncInstantiate(
     Handle<WasmModuleObject> module_object, MaybeHandle<JSReceiver> imports) {
   ErrorThrower thrower(isolate, "WebAssembly.instantiate()");
   TRACE_EVENT0("v8.wasm", "wasm.AsyncInstantiate");
-  // Instantiate a TryCatch so that caught exceptions won't progagate out.
+  // Instantiate a TryCatch so that caught exceptions won't propagate out.
   // They will still be set as exceptions on the isolate.
   // TODO(clemensb): Avoid TryCatch, use Execution::TryCall internally to invoke
   // start function and report thrown exception explicitly via out argument.
