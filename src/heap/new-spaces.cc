@@ -419,6 +419,11 @@ void SemiSpace::MoveQuarantinedPage(MemoryChunk* chunk) {
   page->set_owner(this);
   AccountCommitted(PageMetadata::kPageSize);
   IncrementCommittedPhysicalMemory(page->CommittedPhysicalMemory());
+  ForAll<ExternalBackingStoreType>(
+      [this, page](ExternalBackingStoreType type, int index) {
+        IncrementExternalBackingStoreBytes(
+            type, page->ExternalBackingStoreBytes(type));
+      });
   DCHECK(!memory_chunk_list_.Empty());
   memory_chunk_list_.PushFront(page);
   quarantined_pages_count_++;
@@ -762,7 +767,7 @@ void SemiSpaceNewSpace::GarbageCollectionPrologue() {
 
   // We need to commit from space here to be able to check for from/to space
   // pages later on in the GC. We need to commit before sweeping starts to avoid
-  // empty pages being reused for commiting from space and thus ending up with
+  // empty pages being reused for committing from space and thus ending up with
   // remembered set entries that point to from space instead of freed memory.
   if (!from_space_.Commit()) {
     heap_->FatalProcessOutOfMemory("Committing semi space failed.");

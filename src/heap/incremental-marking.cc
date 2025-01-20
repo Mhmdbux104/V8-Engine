@@ -21,6 +21,7 @@
 #include "src/heap/gc-tracer.h"
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap-layout-inl.h"
+#include "src/heap/heap-layout.h"
 #include "src/heap/heap-visitor-inl.h"
 #include "src/heap/heap-visitor.h"
 #include "src/heap/heap.h"
@@ -503,7 +504,9 @@ void IncrementalMarking::UpdateMarkingWorklistAfterScavenge() {
       // this code path.
       DCHECK(!Heap::IsLargeObject(obj));
       Tagged<HeapObject> dest = map_word.ToForwardingAddress(obj);
-      DCHECK_IMPLIES(marking_state->IsUnmarked(obj), IsFreeSpaceOrFiller(obj));
+      DCHECK_IMPLIES(marking_state->IsUnmarked(obj),
+                     !HeapLayout::IsSelfForwarded(obj, map_word) &&
+                         IsFreeSpaceOrFiller(obj));
       if (HeapLayout::InWritableSharedSpace(dest) &&
           !isolate()->is_shared_space_isolate()) {
         // Object got promoted into the shared heap. Drop it from the client
@@ -514,7 +517,11 @@ void IncrementalMarking::UpdateMarkingWorklistAfterScavenge() {
       // increments live bytes as the marked state cannot distinguish fully
       // processed from to-be-processed. Decrement the counter for such objects
       // here.
-      if (!IsDescriptorArray(dest)) {
+      // For self forwarding objects on pinned pages incrementing live bytes is
+      // not needed since live bytes will be fixed when sweeping the pinned
+      // page.
+      if (!HeapLayout::IsSelfForwarded(obj, map_word) &&
+          !IsDescriptorArray(dest)) {
         MutablePageMetadata::FromHeapObject(dest)->IncrementLiveBytesAtomically(
             -ALIGN_TO_ALLOCATION_ALIGNMENT(dest->Size()));
       }
@@ -551,7 +558,7 @@ void IncrementalMarking::UpdateExternalPointerTableAfterScavenge() {
         // 1) Resolve object start from the marking bitmap. Note that it's safe
         //    since there is no black allocation for the young space (and hence
         //    no range or page marking).
-        // 2) Get a relocated object from the forwaring reference stored in the
+        // 2) Get a relocated object from the forwarding reference stored in the
         //    map.
         // 3) Compute offset from the original object start to the handle
         //    location.
@@ -588,6 +595,11 @@ void IncrementalMarking::UpdateExternalPointerTableAfterScavenge() {
           DCHECK_LT(old_handle_location, object.address() + object_size);
 #endif  // DEBUG
           return kNullAddress;
+        }
+
+        if (HeapLayout::IsSelfForwarded(object, map_word)) {
+          DCHECK(Heap::InFromPage(object) || Heap::IsLargeObject(object));
+          return old_handle_location;
         }
 
         Tagged<HeapObject> moved_object = map_word.ToForwardingAddress(object);
