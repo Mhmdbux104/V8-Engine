@@ -4132,7 +4132,8 @@ Isolate::Isolate(IsolateGroup* isolate_group)
 #if defined(V8_ENABLE_ETW_STACK_WALKING)
       ,
       etw_tracing_enabled_(false),
-      etw_trace_interpreted_frames_(v8_flags.interpreted_frames_native_stack)
+      etw_trace_interpreted_frames_(v8_flags.interpreted_frames_native_stack),
+      etw_in_rundown_(false)
 #endif  // V8_ENABLE_ETW_STACK_WALKING
 {
   TRACE_ISOLATE(constructor);
@@ -4704,14 +4705,10 @@ Isolate::~Isolate() {
 
 void Isolate::InitializeThreadLocal() {
   thread_local_top()->Initialize(this);
-#ifdef DEBUG
   // This method might be called on a thread that's not bound to any Isolate
   // and thus pointer compression schemes might have cage base value unset.
-  // Read-only roots accessors contain type DCHECKs which require access to
-  // V8 heap in order to check the object type. So, allow heap access here
-  // to let the checks work.
+  // So, allow heap access here to let the checks work.
   i::PtrComprCageAccessScope ptr_compr_cage_access_scope(this);
-#endif  // DEBUG
   clear_exception();
   clear_pending_message();
 }
@@ -6791,6 +6788,7 @@ void Isolate::RunAtomicsWaitCallback(v8::Isolate::AtomicsWaitEvent event,
                                      size_t offset_in_bytes, int64_t value,
                                      double timeout_in_ms,
                                      AtomicsWaitWakeHandle* stop_handle) {
+  START_ALLOW_USE_DEPRECATED()
   DCHECK(array_buffer->is_shared());
   if (atomics_wait_callback_ == nullptr) return;
   HandleScope handle_scope(this);
@@ -6799,6 +6797,7 @@ void Isolate::RunAtomicsWaitCallback(v8::Isolate::AtomicsWaitEvent event,
       timeout_in_ms,
       reinterpret_cast<v8::Isolate::AtomicsWaitWakeHandle*>(stop_handle),
       atomics_wait_callback_data_);
+  END_ALLOW_USE_DEPRECATED()
 }
 
 void Isolate::SetPromiseHook(PromiseHook hook) {
