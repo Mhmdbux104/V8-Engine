@@ -142,8 +142,9 @@ InternalIndex HashTable<Derived, Shape>::FindEntry(PtrComprCageBase cage_base,
   Tagged<Object> the_hole = roots.the_hole_value();
   DCHECK_EQ(TodoShape::Hash(roots, key), static_cast<uint32_t>(hash));
   // EnsureCapacity will guarantee the hash table is never full.
-  for (InternalIndex entry = FirstProbe(hash, capacity);;
-       entry = NextProbe(entry, count++, capacity)) {
+  for (InternalIndex entry =
+           FirstProbe(hash, capacity, Shape::kUseHashCoefficient);
+       ; entry = NextProbe(entry, count++, capacity)) {
     Tagged<Object> element = KeyAt(cage_base, entry);
     // Empty entry. Uses raw unchecked accessors because it is called by the
     // string table during bootstrapping.

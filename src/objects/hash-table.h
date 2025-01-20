@@ -112,8 +112,10 @@ class V8_EXPORT_PRIVATE HashTableBase : public NON_EXPORTED_BASE(FixedArray) {
   inline void SetNumberOfDeletedElements(int nod);
 
   // Returns probe entry.
-  inline static InternalIndex FirstProbe(uint32_t hash, uint32_t size) {
-    if (size <= (1 << PropertyArray::HashField::kSize)) {
+  inline static InternalIndex FirstProbe(uint32_t hash, uint32_t size,
+                                         bool use_hash_coefficient) {
+    if (!use_hash_coefficient ||
+        size <= (1 << PropertyArray::HashField::kSize)) {
       return InternalIndex(hash & (size - 1));
     }
     // The hash stored in JSReceiver (see PropertyArray::HashField) only has 20
@@ -354,6 +356,7 @@ class ObjectHashTableShape : public BaseShape<DirectHandle<Object>> {
   static const int kEntryValueIndex = 1;
   static const int kEntrySize = 2;
   static const bool kMatchNeedsHoleCheck = false;
+  static const bool kUseHashCoefficient = true;
 };
 
 template <typename Derived, typename Shape>
@@ -509,6 +512,7 @@ class NameToIndexShape : public BaseShape<DirectHandle<Name>> {
   static const int kEntryValueIndex = 1;
   static const int kEntrySize = 2;
   static const bool kMatchNeedsHoleCheck = false;
+  static const bool kUseHashCoefficient = false;
 };
 
 class V8_EXPORT_PRIVATE NameToIndexHashTable
@@ -551,6 +555,7 @@ class RegisteredSymbolTableShape : public BaseShape<DirectHandle<String>> {
   static const int kEntryValueIndex = 1;
   static const int kEntrySize = 2;
   static const bool kMatchNeedsHoleCheck = false;
+  static const bool kUseHashCoefficient = false;
 };
 
 class RegisteredSymbolTable

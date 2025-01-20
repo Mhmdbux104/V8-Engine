@@ -5340,7 +5340,7 @@ InternalIndex HashTable<Derived, Shape>::EntryForProbe(ReadOnlyRoots roots,
                                                        InternalIndex expected) {
   uint32_t hash = TodoShape::HashForObject(roots, k);
   uint32_t capacity = this->Capacity();
-  InternalIndex entry = FirstProbe(hash, capacity);
+  InternalIndex entry = FirstProbe(hash, capacity, Shape::kUseHashCoefficient);
   for (int i = 1; i < probe; i++) {
     if (entry == expected) return expected;
     entry = NextProbe(entry, i, capacity);
@@ -5510,8 +5510,9 @@ InternalIndex HashTable<Derived, Shape>::FindInsertionEntry(
   uint32_t capacity = Capacity();
   uint32_t count = 1;
   // EnsureCapacity will guarantee the hash table is never full.
-  for (InternalIndex entry = FirstProbe(hash, capacity);;
-       entry = NextProbe(entry, count++, capacity)) {
+  for (InternalIndex entry =
+           FirstProbe(hash, capacity, Shape::kUseHashCoefficient);
+       ; entry = NextProbe(entry, count++, capacity)) {
     if (!IsKey(roots, KeyAt(cage_base, entry))) return entry;
   }
 }
@@ -5534,8 +5535,9 @@ GlobalDictionary::TryFindPropertyCellForConcurrentLookupIterator(
   Tagged<Object> undefined = roots.undefined_value();
   Tagged<Object> the_hole = roots.the_hole_value();
   // EnsureCapacity will guarantee the hash table is never full.
-  for (InternalIndex entry = FirstProbe(hash, capacity);;
-       entry = NextProbe(entry, count++, capacity)) {
+  for (InternalIndex entry =
+           FirstProbe(hash, capacity, Shape::kUseHashCoefficient);
+       ; entry = NextProbe(entry, count++, capacity)) {
     Tagged<Object> element = KeyAt(cage_base, entry, kRelaxedLoad);
     if (isolate->heap()->IsPendingAllocation(element)) return {};
     if (element == undefined) return {};
