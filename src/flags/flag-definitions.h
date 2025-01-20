@@ -498,6 +498,12 @@ DEFINE_BOOL(stress_scavenger_pinning_objects_random, false,
 DEFINE_IMPLICATION(stress_scavenger_pinning_objects_random,
                    stress_scavenger_pinning_objects)
 
+DEFINE_EXPERIMENTAL_FEATURE(scavenger_precise_pinning_objects,
+                            "Objects reachable from handles during "
+                            "scavenge will be pinned and "
+                            "won't move.")
+DEFINE_IMPLICATION(scavenger_precise_pinning_objects, separate_gc_phases)
+
 #ifdef V8_ENABLE_LOCAL_OFF_STACK_CHECK
 #define V8_ENABLE_LOCAL_OFF_STACK_CHECK_BOOL true
 #else
@@ -1036,6 +1042,10 @@ DEFINE_BOOL(trace_track_allocation_sites, false,
 DEFINE_BOOL(trace_migration, false, "trace object migration")
 DEFINE_BOOL(trace_generalization, false, "trace map generalization")
 
+DEFINE_BOOL(reuse_scope_infos, true, "reuse scope infos from previous compiles")
+
+DEFINE_IMPLICATION(fuzzing, reuse_scope_infos)
+
 // Flags for Sparkplug
 #undef FLAG
 #if V8_ENABLE_SPARKPLUG
@@ -1509,6 +1519,10 @@ DEFINE_NEG_IMPLICATION(turbolev, maglev_inline_api_calls)
 DEFINE_BOOL(turboshaft_csa, true, "run the CSA pipeline with turboshaft")
 DEFINE_IMPLICATION(turboshaft_csa, turboshaft_load_elimination)
 
+DEFINE_EXPERIMENTAL_FEATURE(
+    typed_array_length_loading,
+    "Enable specializing loading the TypedArray length in Maglev / Turbofan")
+
 #if V8_ENABLE_WEBASSEMBLY
 DEFINE_NEG_IMPLICATION(experimental_wasm_shared, liftoff)
 #endif
@@ -1863,8 +1877,7 @@ DEFINE_BOOL(trace_wasm_revectorize, false, "trace wasm revectorize")
 #endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
 #if V8_TARGET_ARCH_ARM64 || V8_TARGET_ARCH_X64
-// TODO(388290793): Fix trap handling for memory64, or remove it altogether.
-DEFINE_BOOL(wasm_memory64_trap_handling, false,
+DEFINE_BOOL(wasm_memory64_trap_handling, true,
             "Use trap handling for Wasm memory64 bounds checks")
 #else
 DEFINE_BOOL_READONLY(wasm_memory64_trap_handling, false,
