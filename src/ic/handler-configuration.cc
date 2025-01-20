@@ -26,7 +26,7 @@ Tagged<Smi> SetBitFieldValue(Isolate* isolate, Tagged<Smi> smi_handler,
 // TODO(ishell): Remove templatezation once we move common bits from
 // Load/StoreHandler to the base class.
 template <typename ICHandler, bool fill_handler = true>
-int InitPrototypeChecksImpl(Isolate* isolate, Handle<ICHandler> handler,
+int InitPrototypeChecksImpl(Isolate* isolate, DirectHandle<ICHandler> handler,
                             Tagged<Smi>* smi_handler,
                             DirectHandle<Map> lookup_start_object_map,
                             MaybeObjectHandle data1,
@@ -91,18 +91,18 @@ int InitPrototypeChecksImpl(Isolate* isolate, Handle<ICHandler> handler,
 // checked.
 template <typename ICHandler>
 int GetHandlerDataSize(Isolate* isolate, Tagged<Smi>* smi_handler,
-                       Handle<Map> lookup_start_object_map,
+                       DirectHandle<Map> lookup_start_object_map,
                        MaybeObjectHandle data1,
                        MaybeObjectHandle maybe_data2 = MaybeObjectHandle()) {
   DCHECK_NOT_NULL(smi_handler);
   return InitPrototypeChecksImpl<ICHandler, false>(
-      isolate, Handle<ICHandler>(), smi_handler, lookup_start_object_map, data1,
-      maybe_data2);
+      isolate, DirectHandle<ICHandler>(), smi_handler, lookup_start_object_map,
+      data1, maybe_data2);
 }
 
 template <typename ICHandler>
-void InitPrototypeChecks(Isolate* isolate, Handle<ICHandler> handler,
-                         Handle<Map> lookup_start_object_map,
+void InitPrototypeChecks(Isolate* isolate, DirectHandle<ICHandler> handler,
+                         DirectHandle<Map> lookup_start_object_map,
                          MaybeObjectHandle data1,
                          MaybeObjectHandle maybe_data2 = MaybeObjectHandle()) {
   InitPrototypeChecksImpl<ICHandler, true>(
@@ -113,7 +113,7 @@ void InitPrototypeChecks(Isolate* isolate, Handle<ICHandler> handler,
 
 // static
 Handle<Object> LoadHandler::LoadFromPrototype(
-    Isolate* isolate, Handle<Map> lookup_start_object_map,
+    Isolate* isolate, DirectHandle<Map> lookup_start_object_map,
     Handle<JSReceiver> holder, Tagged<Smi> smi_handler,
     MaybeObjectHandle maybe_data1, MaybeObjectHandle maybe_data2) {
   MaybeObjectHandle data1;
@@ -140,10 +140,9 @@ Handle<Object> LoadHandler::LoadFromPrototype(
 }
 
 // static
-Handle<Object> LoadHandler::LoadFullChain(Isolate* isolate,
-                                          Handle<Map> lookup_start_object_map,
-                                          const MaybeObjectHandle& holder,
-                                          Handle<Smi> smi_handler_handle) {
+Handle<Object> LoadHandler::LoadFullChain(
+    Isolate* isolate, DirectHandle<Map> lookup_start_object_map,
+    const MaybeObjectHandle& holder, Handle<Smi> smi_handler_handle) {
   Tagged<Smi> smi_handler = *smi_handler_handle;
   MaybeObjectHandle data1 = holder;
   int data_size = GetHandlerDataSize<LoadHandler>(
@@ -311,7 +310,7 @@ MaybeObjectHandle StoreHandler::StoreTransition(Isolate* isolate,
 
 // static
 Handle<Object> StoreHandler::StoreThroughPrototype(
-    Isolate* isolate, Handle<Map> receiver_map, Handle<JSReceiver> holder,
+    Isolate* isolate, DirectHandle<Map> receiver_map, Handle<JSReceiver> holder,
     Tagged<Smi> smi_handler, MaybeObjectHandle maybe_data1,
     MaybeObjectHandle maybe_data2) {
   MaybeObjectHandle data1;
@@ -342,7 +341,7 @@ MaybeObjectHandle StoreHandler::StoreGlobal(Handle<PropertyCell> cell) {
 
 // static
 Handle<Object> StoreHandler::StoreProxy(Isolate* isolate,
-                                        Handle<Map> receiver_map,
+                                        DirectHandle<Map> receiver_map,
                                         Handle<JSProxy> proxy,
                                         DirectHandle<JSReceiver> receiver) {
   Handle<Smi> smi_handler = StoreProxy(isolate);

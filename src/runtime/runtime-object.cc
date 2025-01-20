@@ -342,7 +342,7 @@ RUNTIME_FUNCTION(Runtime_ObjectCreate) {
   HandleScope scope(isolate);
   DirectHandle<Object> maybe_prototype = args.at(0);
   DirectHandle<Object> properties = args.at(1);
-  Handle<JSObject> obj;
+  DirectHandle<JSObject> obj;
   // 1. If Type(O) is neither Object nor Null, throw a TypeError exception.
   DirectHandle<JSPrototype> prototype;
   if (!TryCast(maybe_prototype, &prototype)) {
@@ -1471,9 +1471,8 @@ Maybe<bool> FindPrivateMembersFromReceiver(Isolate* isolate,
 }
 }  // namespace
 
-MaybeHandle<Object> Runtime::GetPrivateMember(Isolate* isolate,
-                                              DirectHandle<JSReceiver> receiver,
-                                              Handle<String> desc) {
+MaybeDirectHandle<Object> Runtime::GetPrivateMember(
+    Isolate* isolate, DirectHandle<JSReceiver> receiver, Handle<String> desc) {
   PrivateMember result;
   MAYBE_RETURN_NULL(FindPrivateMembersFromReceiver(
       isolate, receiver, desc, MessageTemplate::kInvalidPrivateMemberRead,
@@ -1501,10 +1500,9 @@ MaybeHandle<Object> Runtime::GetPrivateMember(Isolate* isolate,
   }
 }
 
-MaybeHandle<Object> Runtime::SetPrivateMember(Isolate* isolate,
-                                              DirectHandle<JSReceiver> receiver,
-                                              Handle<String> desc,
-                                              DirectHandle<Object> value) {
+MaybeDirectHandle<Object> Runtime::SetPrivateMember(
+    Isolate* isolate, DirectHandle<JSReceiver> receiver, Handle<String> desc,
+    DirectHandle<Object> value) {
   PrivateMember result;
   MAYBE_RETURN_NULL(FindPrivateMembersFromReceiver(
       isolate, receiver, desc, MessageTemplate::kInvalidPrivateMemberRead,

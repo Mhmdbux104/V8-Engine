@@ -1099,7 +1099,7 @@ class MaterializedLiteral : public Expression {
 // Node for capturing a regexp literal.
 class RegExpLiteral final : public MaterializedLiteral {
  public:
-  Handle<String> pattern() const { return pattern_->string(); }
+  DirectHandle<String> pattern() const { return pattern_->string(); }
   const AstRawString* raw_pattern() const { return pattern_; }
   int flags() const { return flags_; }
 
@@ -1154,8 +1154,8 @@ class LiteralBoilerplateBuilder {
   // Otherwise, return undefined literal as the placeholder
   // in the object literal boilerplate.
   template <typename IsolateT>
-  static Handle<Object> GetBoilerplateValue(Expression* expression,
-                                            IsolateT* isolate);
+  static DirectHandle<Object> GetBoilerplateValue(Expression* expression,
+                                                  IsolateT* isolate);
 
   bool is_shallow() const { return depth() == kShallow; }
   bool needs_initial_allocation_site() const {
@@ -1498,7 +1498,7 @@ class VariableProxy final : public Expression {
  public:
   bool IsValidReferenceExpression() const { return !is_new_target(); }
 
-  Handle<String> name() const { return raw_name()->string(); }
+  DirectHandle<String> name() const { return raw_name()->string(); }
   const AstRawString* raw_name() const {
     return is_resolved() ? var_->raw_name() : raw_name_;
   }
@@ -2765,7 +2765,7 @@ class ClassLiteral final : public Expression {
 
 class NativeFunctionLiteral final : public Expression {
  public:
-  Handle<String> name() const { return name_->string(); }
+  DirectHandle<String> name() const { return name_->string(); }
   const AstRawString* raw_name() const { return name_; }
   v8::Extension* extension() const { return extension_; }
 

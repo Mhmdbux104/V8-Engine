@@ -2325,7 +2325,7 @@ class ValueNode : public Node {
   void LoadToRegister(MaglevAssembler*, DoubleRegister);
   void DoLoadToRegister(MaglevAssembler*, Register);
   void DoLoadToRegister(MaglevAssembler*, DoubleRegister);
-  Handle<Object> Reify(LocalIsolate* isolate) const;
+  DirectHandle<Object> Reify(LocalIsolate* isolate) const;
 
   size_t GetInputLocationsArraySize() const;
 
@@ -6990,7 +6990,7 @@ class PolymorphicAccessInfo {
 
   const ZoneVector<compiler::MapRef>& maps() const { return maps_; }
 
-  Handle<Object> constant() const {
+  DirectHandle<Object> constant() const {
     DCHECK_EQ(kind_, kConstant);
     return constant_.object();
   }
@@ -7000,7 +7000,7 @@ class PolymorphicAccessInfo {
     return constant_double_.get_scalar();
   }
 
-  Handle<Cell> cell() const {
+  DirectHandle<Cell> cell() const {
     DCHECK_EQ(kind_, kModuleExport);
     return constant_.AsCell().object();
   }

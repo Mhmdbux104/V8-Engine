@@ -29,7 +29,7 @@ using ElementsKindTest = TestWithContext;
 namespace {
 
 template <typename T, typename M>
-bool EQUALS(Isolate* isolate, Handle<T> left, Handle<M> right) {
+bool EQUALS(Isolate* isolate, DirectHandle<T> left, DirectHandle<M> right) {
   if (*left == *right) return true;
   return Object::Equals(isolate, Cast<Object>(left), Cast<Object>(right))
       .FromJust();

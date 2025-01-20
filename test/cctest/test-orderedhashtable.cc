@@ -59,7 +59,7 @@ Handle<OrderedNameDictionary> Add(Isolate* isolate,
 // version for
 // OrderedHashMap, OrderedHashSet
 template <typename T>
-bool HasKey(Isolate* isolate, Handle<T> table, Tagged<Object> key) {
+bool HasKey(Isolate* isolate, DirectHandle<T> table, Tagged<Object> key) {
   return T::HasKey(isolate, *table, key);
 }
 

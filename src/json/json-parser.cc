@@ -276,7 +276,7 @@ bool JsonParseInternalizer::RecurseAndApply(Handle<JSReceiver> holder,
                                             Handle<Object> snapshot) {
   STACK_CHECK(isolate_, false);
   DCHECK(IsCallable(*reviver_));
-  Handle<Object> result;
+  DirectHandle<Object> result;
   ASSIGN_RETURN_ON_EXCEPTION_VALUE(
       isolate_, result,
       InternalizeJsonProperty<with_source>(holder, name, val_node, snapshot),
@@ -550,8 +550,8 @@ MaybeHandle<Object> JsonParser<Char>::ParseJson(DirectHandle<Object> reviver) {
   return result;
 }
 
-MaybeHandle<Object> InternalizeJsonProperty(Handle<JSObject> holder,
-                                            Handle<String> key);
+MaybeDirectHandle<Object> InternalizeJsonProperty(Handle<JSObject> holder,
+                                                  Handle<String> key);
 
 namespace {
 template <typename Char>
@@ -791,7 +791,7 @@ class JSDataObjectBuilder {
       }
     }
 
-    Handle<FixedArrayBase> elements;
+    DirectHandle<FixedArrayBase> elements;
     if (!maybe_elements.ToHandle(&elements)) {
       elements = isolate_->factory()->empty_fixed_array();
     }
@@ -799,7 +799,7 @@ class JSDataObjectBuilder {
 
     // Slow path: define remaining named properties.
     for (; !it.Done(); it.Advance()) {
-      Handle<String> key;
+      DirectHandle<String> key;
       if (!failed_property_add_key.is_null()) {
         key = std::exchange(failed_property_add_key, {});
       } else {
@@ -1221,7 +1221,7 @@ class NamedPropertyValueIterator {
     return *this;
   }
 
-  Handle<Object> operator*() { return it_->value; }
+  DirectHandle<Object> operator*() { return it_->value; }
 
   bool operator!=(const NamedPropertyValueIterator& other) const {
     return it_ != other.it_;
@@ -1875,10 +1875,10 @@ MaybeHandle<Object> JsonParser<Char>::ParseJsonValue() {
                 ObjectTwoHashTable::New(isolate(), num_properties);
             for (int i = 0; i < num_properties; i++) {
               const JsonProperty& property = property_stack_[start + i];
-              Handle<Object> property_val_node =
+              DirectHandle<Object> property_val_node =
                   property_val_node_stack[start + i];
-              Handle<Object> property_snapshot = property.value;
-              Handle<String> key;
+              DirectHandle<Object> property_snapshot = property.value;
+              DirectHandle<String> key;
               if (property.string.is_index()) {
                 key = factory()->Uint32ToString(property.string.index());
               } else {
