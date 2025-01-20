@@ -247,7 +247,8 @@ void SamplingEventsProcessor::SymbolizeAndAddToProfiles(
       tick_sample.update_stats_, tick_sample.sampling_interval_,
       tick_sample.state, tick_sample.embedder_state,
       reinterpret_cast<Address>(tick_sample.context),
-      reinterpret_cast<Address>(tick_sample.embedder_context));
+      reinterpret_cast<Address>(tick_sample.embedder_context),
+      tick_sample.trace_id_);
 }
 
 ProfilerEventsProcessor::SampleProcessingResult
@@ -593,6 +594,9 @@ void CpuProfiler::AdjustSamplingInterval() {
 }
 
 // static
+// |trace_id| is an optional identifier stored in the sample record used
+// to associate the sample with a trace event. Defaults to 0, which
+// means no identifier has been set.
 void CpuProfiler::CollectSample(Isolate* isolate, const uint64_t trace_id) {
   GetProfilersManager()->CallCollectSample(isolate, trace_id);
 }
