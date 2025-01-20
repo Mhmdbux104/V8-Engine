@@ -8,6 +8,7 @@
 #include "src/builtins/profile-data-reader.h"
 #include "src/codegen/assembler-inl.h"
 #include "src/codegen/compiler.h"
+#include "src/codegen/cpu-features.h"
 #include "src/codegen/interface-descriptors.h"
 #include "src/codegen/macro-assembler-inl.h"
 #include "src/codegen/macro-assembler.h"
@@ -46,6 +47,29 @@ namespace {
 
 using BuiltinCompilationScheduler =
     compiler::CodeAssembler::BuiltinCompilationScheduler;
+
+#if V8_ENABLE_ISX_BUILTIN
+
+class InstructionSetExtensionScope {
+ public:
+  InstructionSetExtensionScope() {
+    old_features_ = CpuFeatures::supported_features();
+    CpuFeatures::SetSupported(SSE4_1);
+    initialized_ = true;
+  }
+
+  ~InstructionSetExtensionScope() {
+    if (initialized_) {
+      CpuFeatures::set_supported_features(old_features_);
+    }
+  }
+
+ private:
+  bool initialized_ = false;
+  unsigned old_features_ = 0;
+};
+
+#endif  // V8_ENABLE_ISX_BUILTIN
 
 const int kBufferSize = 128 * KB;
 
@@ -469,10 +493,11 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   // is enabled, allocations needs to be deterministic. Having main-thread
   // generated builtins in the middle of the list breaks determinism.
   BUILTIN_LIST(BUILD_CPP_WITHOUT_JOB, BUILD_TSJ_WITHOUT_JOB, NOP,
-               BUILD_TSC_WITHOUT_JOB, NOP, NOP, NOP, NOP,
-               BUILD_ASM_WITHOUT_JOB);
+               BUILD_TSC_WITHOUT_JOB, NOP, NOP, NOP, NOP, BUILD_ASM_WITHOUT_JOB,
+               NOP);
   BUILTIN_LIST(NOP, NOP, BUILD_TFJ_WITH_JOB, NOP, BUILD_TFC_WITH_JOB,
-               BUILD_TFS_WITH_JOB, BUILD_TFH_WITH_JOB, BUILD_BCH_WITH_JOB, NOP)
+               BUILD_TFS_WITH_JOB, BUILD_TFH_WITH_JOB, BUILD_BCH_WITH_JOB, NOP,
+               BUILD_TFH_WITH_JOB)
 
 #undef BUILD_CPP_WITHOUT_JOB
 #undef BUILD_TSJ_WITHOUT_JOB
@@ -485,9 +510,35 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
 #undef BUILD_ASM_WITHOUT_JOB
 #undef NOP
 
+#if V8_ENABLE_ISX_BUILTIN
+
+  InstructionSetExtensionScope isx_scope;
+
+  auto post_process_generated_isx_builtin =
+      [&builtins, isolate](Builtin builtin, Handle<Code> code) {
+        DCHECK_EQ(ThreadId::Current(), isolate->thread_id());
+        USE(isolate);
+        USE(builtin);
+        builtins->isx_builtins().push_back(*code);
+      };
+
+#define BUILD_ISX_TFH(Name, InterfaceDescriptor)                               \
+  /* Return size is from the provided CallInterfaceDescriptor. */              \
+  CompileCSLinkageCodeStubBuiltin(isolate, Builtin::k##Name,                   \
+                                  &Builtins::Generate_##Name,                  \
+                                  post_process_generated_isx_builtin,          \
+                                  CallDescriptors::InterfaceDescriptor, #Name, \
+                                  job_creation_order++, scheduler);
+
+  ISX_BUILTIN_LIST(BUILD_ISX_TFH);
+
+#undef BUILD_ISX_TFH
+#endif  // V8_ENABLE_ISX_BUILTIN
+
   scheduler.AwaitAndFinalizeCurrentBatch(isolate);
-  CHECK_EQ(Builtins::kBuiltinCount, builtins_built_without_job_count +
-                                        scheduler.builtins_installed_count());
+  CHECK_EQ(
+      Builtins::kBuiltinCount + Builtins::kISXBuiltinCount,
+      builtins_built_without_job_count + scheduler.builtins_installed_count());
 
   // Add the generated builtins to the isolate.
   for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
