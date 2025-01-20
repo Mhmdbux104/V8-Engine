@@ -47,7 +47,8 @@ namespace internal {
 
 namespace {
 
-static constexpr size_t kMajorGCYoungGenerationAllocationObserverStep = 64 * KB;
+static constexpr size_t kMajorGCYoungGenerationAllocationObserverStep =
+    256 * KB;
 static constexpr size_t kMajorGCOldGenerationAllocationObserverStep = 256 * KB;
 
 static constexpr v8::base::TimeDelta kMaxStepSizeOnTask =

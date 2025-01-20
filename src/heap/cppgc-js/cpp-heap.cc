@@ -298,6 +298,8 @@ class UnifiedHeapMarker final : public cppgc::internal::MarkerBase {
     return conservative_marking_visitor_;
   }
 
+  void AdvanceMarkingOnAllocationImpl() final;
+
  protected:
   cppgc::Visitor& visitor() final { return *marking_visitor_; }
   ::heap::base::StackVisitor& stack_visitor() final {
@@ -305,6 +307,7 @@ class UnifiedHeapMarker final : public cppgc::internal::MarkerBase {
   }
 
  private:
+  Heap* v8_heap_;
   UnifiedHeapMarkingState mutator_unified_heap_marking_state_;
   std::unique_ptr<MutatorUnifiedHeapMarkingVisitor> marking_visitor_;
   UnifiedHeapConservativeMarkingVisitor conservative_marking_visitor_;
@@ -315,6 +318,7 @@ UnifiedHeapMarker::UnifiedHeapMarker(Heap* v8_heap,
                                      cppgc::Platform* platform,
                                      cppgc::internal::MarkingConfig config)
     : cppgc::internal::MarkerBase(heap, platform, config),
+      v8_heap_(v8_heap),
       mutator_unified_heap_marking_state_(v8_heap, nullptr,
                                           config.collection_type),
       marking_visitor_(std::make_unique<MutatorUnifiedHeapMarkingVisitor>(
@@ -324,6 +328,10 @@ UnifiedHeapMarker::UnifiedHeapMarker(Heap* v8_heap,
   concurrent_marker_ = std::make_unique<UnifiedHeapConcurrentMarker>(
       heap_, v8_heap, marking_worklists_, *schedule_, platform_,
       mutator_unified_heap_marking_state_, config.collection_type);
+}
+
+void UnifiedHeapMarker::AdvanceMarkingOnAllocationImpl() {
+  v8_heap_->incremental_marking()->AdvanceOnAllocation();
 }
 
 void CppHeap::MetricRecorderAdapter::AddMainThreadEvent(
@@ -863,12 +871,9 @@ void CppHeap::ReEnableConcurrentMarking() {
 }
 
 void CppHeap::WriteBarrier(void* object) {
-  isolate()
-      ->heap()
-      ->mark_compact_collector()
-      ->local_marking_worklists()
-      ->cpp_marking_state()
-      ->MarkAndPush(object);
+  auto& header = cppgc::internal::HeapObjectHeader::FromObject(object);
+  marker_->WriteBarrierForObject<
+      cppgc::internal::MarkerBase::WriteBarrierType::kDijkstra>(header);
 }
 
 namespace {
