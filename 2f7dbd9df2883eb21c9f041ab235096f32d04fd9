@@ -223,6 +223,24 @@
       "message": "Here is a CL for Blink: https://chromium-review.googlesource.com/c/chromium/src/+/6139347",
       "revId": "2f7dbd9df2883eb21c9f041ab235096f32d04fd9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4936a7d_b0380583",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-20T09:16:34Z",
+      "side": 1,
+      "message": "Good to know, thanks for checking! Using separate getters rather than a combined getter sounds like the cleaner approach then, if there\u0027s no performance difference.",
+      "parentUuid": "f13eb8cf_032f6649",
+      "revId": "2f7dbd9df2883eb21c9f041ab235096f32d04fd9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
