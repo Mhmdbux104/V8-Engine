@@ -16,6 +16,24 @@
       "message": "Hello again! I still have to learn how gerrit",
       "revId": "ffb4f29815eddae32a2357866bf3dab42e5fee06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "157fd93d_3b8b01dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3781270
+      },
+      "writtenOn": "2025-01-20T11:16:49Z",
+      "side": 1,
+      "message": "\u003e Hello again! I still have to learn how gerrit\n...works! I saw the \"Ready to submit\" button, began to write this comment because I did not know what to do and then found the \"Submit to CQ\" button, which automatically sent the previous message! Hopefully it\u0027s all correct now.",
+      "parentUuid": "d3fcecd6_039ffc2e",
+      "revId": "ffb4f29815eddae32a2357866bf3dab42e5fee06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
