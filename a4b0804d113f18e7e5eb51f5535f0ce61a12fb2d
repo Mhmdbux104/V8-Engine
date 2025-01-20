@@ -69,6 +69,24 @@
       "parentUuid": "f2d1aef3_2f337bf8",
       "revId": "a4b0804d113f18e7e5eb51f5535f0ce61a12fb2d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cf05ae1e_217b1159",
+        "filename": "src/heap/marking-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-20T18:33:11Z",
+      "side": 1,
+      "message": "The CL is okay because that mode is not used for Chrome. However, that\u0027s really a quickfix here as we should not be switching modes per edge (\u003d\u003d reference) in the graph. This will always tank performance when actually being used.\n\nThis should probably move somewhere into the top method of concurrent marking and store the current group via TLS or similar.",
+      "parentUuid": "ffe9d47a_19d5b6b2",
+      "revId": "a4b0804d113f18e7e5eb51f5535f0ce61a12fb2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
