@@ -33,6 +33,8 @@ class V8_EXPORT_PRIVATE ConcurrentMarkerBase {
   void NotifyIncrementalMutatorStepCompleted();
   void NotifyOfWorkIfNeeded(cppgc::TaskPriority priority);
 
+  void RestartIfNoWorkersAreRunning();
+
   bool IsActive() const;
 
   HeapBase& heap() const { return heap_; }
