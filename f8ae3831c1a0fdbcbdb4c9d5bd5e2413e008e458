@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a0b76b41_a12c62b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-21T08:19:09Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "f8ae3831c1a0fdbcbdb4c9d5bd5e2413e008e458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc1fde5d_1c841bfc",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-21T08:19:09Z",
+      "side": 1,
+      "message": "This is now within the loop and measures a single compilation.",
+      "revId": "f8ae3831c1a0fdbcbdb4c9d5bd5e2413e008e458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffda33f7_5ee1f378",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 40,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-21T08:19:09Z",
+      "side": 1,
+      "message": "This is now within the loop and measures a single compilation. So the counter changed meaning.",
+      "revId": "f8ae3831c1a0fdbcbdb4c9d5bd5e2413e008e458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77169fae_3ad74e42",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-21T08:19:09Z",
+      "side": 1,
+      "message": "We could try to reuse the LocalIsolate as well. I suspect the overhead of creating LocalIsolates/LocalHeaps is relatively small and hopefully negligible relative to the Turbofan compilation.",
+      "revId": "f8ae3831c1a0fdbcbdb4c9d5bd5e2413e008e458",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

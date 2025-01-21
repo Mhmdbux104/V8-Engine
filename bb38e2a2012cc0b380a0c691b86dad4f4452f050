@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5aa6d47c_b4685a4b",
+        "filename": "src/codegen/compiler.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 469,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-21T08:19:09Z",
+      "side": 1,
+      "message": "Initially I tried to use the isolate in OptimizedCompilationInfo - but that can be nullptr in mksnapshot.",
+      "revId": "bb38e2a2012cc0b380a0c691b86dad4f4452f050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dfd013c_47efecaa",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-21T08:19:09Z",
+      "side": 1,
+      "message": "I named this TurbofanTask to be uniform with MaglevTask.",
+      "revId": "bb38e2a2012cc0b380a0c691b86dad4f4452f050",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
