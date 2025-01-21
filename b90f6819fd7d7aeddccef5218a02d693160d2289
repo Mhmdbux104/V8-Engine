@@ -16,6 +16,41 @@
       "message": "Is this a larger effort or a one off? \n\nThere\u0027s been a few discussions lately around the desire to switch more things to enum classes. Can you file a tracking bug?",
       "revId": "b90f6819fd7d7aeddccef5218a02d693160d2289",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b09d6151_1d45f264",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-01-21T10:54:35Z",
+      "side": 1,
+      "message": "This was enough to make my compiler happy.  I don\u0027t personally plan to convert every single enum to an enum class.",
+      "parentUuid": "dca7f90d_8e4dfd0d",
+      "revId": "b90f6819fd7d7aeddccef5218a02d693160d2289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "295a76cb_42512e6a",
+        "filename": "src/common/globals.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1816,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-01-21T10:54:35Z",
+      "side": 1,
+      "message": "There\u0027s another enum that has a kNone member, and clang is getting more strict with warnings about such situations.  Making it an enum class fixes this, but brings a few more strict rules for example around doing maths with enums.",
+      "revId": "b90f6819fd7d7aeddccef5218a02d693160d2289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
