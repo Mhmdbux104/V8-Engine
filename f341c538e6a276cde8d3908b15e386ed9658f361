@@ -117,6 +117,30 @@
       },
       "revId": "f341c538e6a276cde8d3908b15e386ed9658f361",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b56e3ff_af43f243",
+        "filename": "test/mjsunit/compiler/float16-array.js",
+        "patchSetId": 45
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-21T21:44:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa16eed7_b38f3afd",
+      "range": {
+        "startLine": 69,
+        "startChar": 2,
+        "endLine": 69,
+        "endChar": 20
+      },
+      "revId": "f341c538e6a276cde8d3908b15e386ed9658f361",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f6c5728_a910c13f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 56
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-21T21:44:06Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "6e015d86814efda989780e48c8929340da58e90b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8bd9c9d_6c77f469",
+        "filename": "src/compiler/turboshaft/float16-lowering-reducer.h",
+        "patchSetId": 56
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-21T21:44:06Z",
+      "side": 1,
+      "message": "```suggestion\n          OpIndex ieee754_fp64_to_fp16_raw_bits \u003d __ ExternalConstant(\n```",
+      "range": {
+        "startLine": 35,
+        "startChar": 18,
+        "endLine": 35,
+        "endChar": 56
+      },
+      "revId": "6e015d86814efda989780e48c8929340da58e90b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
