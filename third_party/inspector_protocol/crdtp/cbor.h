@@ -127,7 +127,7 @@ class EnvelopeHeader {
   EnvelopeHeader() = default;
   ~EnvelopeHeader() = default;
 
-  // Parse envelope. Implies that `in` accomodates the entire size of envelope.
+  // Parse envelope. Implies that `in` accommodates the entire size of envelope.
   static StatusOr<EnvelopeHeader> Parse(span<uint8_t> in);
   // Parse envelope, but allow `in` to only include the beginning of the
   // envelope.

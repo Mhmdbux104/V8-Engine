@@ -394,7 +394,7 @@ class V8_EXPORT_PRIVATE CpuProfiler {
   void EnableLogging();
   void DisableLogging();
 
-  // Computes a sampling interval sufficient to accomodate attached profiles.
+  // Computes a sampling interval sufficient to accommodate attached profiles.
   base::TimeDelta ComputeSamplingInterval();
   // Dynamically updates the sampler to use a sampling interval sufficient for
   // child profiles.
