@@ -1226,7 +1226,7 @@ void SlicedString::SlicedStringVerify(Isolate* isolate) {
   if (!isolate->has_turbofan_string_builders()) {
     // Turbofan's string builder optimization can introduce SlicedString that
     // are less than SlicedString::kMinLength characters. Their live range and
-    // scope are pretty limitted, but they can be visible to the GC, which
+    // scope are pretty limited, but they can be visible to the GC, which
     // shouldn't treat them as invalid.
     CHECK_GE(length(), SlicedString::kMinLength);
   }

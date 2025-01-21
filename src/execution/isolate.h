@@ -1502,7 +1502,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   // Turbofan's string builder optimization can introduce SlicedString that are
   // less than SlicedString::kMinLength characters. Their live range and scope
-  // are pretty limitted, but they can be visible to the GC, which shouldn't
+  // are pretty limited, but they can be visible to the GC, which shouldn't
   // treat them as invalid. When such short SlicedString are introduced,
   // Turbofan will set has_turbofan_string_builders_ to true, which
   // SlicedString::SlicedStringVerify will check when verifying SlicedString to
