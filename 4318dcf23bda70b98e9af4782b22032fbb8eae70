@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92f2e4f9_b8667d1b",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4971,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-01-21T14:18:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "bfcb1e95_bda03639",
+      "range": {
+        "startLine": 4971,
+        "startChar": 16,
+        "endLine": 4971,
+        "endChar": 24
+      },
+      "revId": "4318dcf23bda70b98e9af4782b22032fbb8eae70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "877aaac1_5ee31e01",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5f764a5_6aa32c3e",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 604,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-01-21T14:18:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "877aaac1_5ee31e01",
+      "range": {
+        "startLine": 604,
+        "startChar": 14,
+        "endLine": 604,
+        "endChar": 35
+      },
+      "revId": "4318dcf23bda70b98e9af4782b22032fbb8eae70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "781d01c7_d1aa734a",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-01-21T10:22:58Z",
       "side": 1,
       "message": "What prevent background threads from triggering another GC is the v8 heap going into the `TEAR_DOWN` state, right?",
+      "range": {
+        "startLine": 611,
+        "startChar": 22,
+        "endLine": 611,
+        "endChar": 58
+      },
+      "revId": "4318dcf23bda70b98e9af4782b22032fbb8eae70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93f3b512_b3982ac8",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 611,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-01-21T14:18:56Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "781d01c7_d1aa734a",
       "range": {
         "startLine": 611,
         "startChar": 22,
