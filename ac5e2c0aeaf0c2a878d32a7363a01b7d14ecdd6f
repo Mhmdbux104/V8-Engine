@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d9573e2_46624c43",
+        "filename": "src/wasm/wasm-engine.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 421,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-21T16:01:09Z",
+      "side": 1,
+      "message": "Ack, I extended the comment on the field to mention this.\n\nI am not aware of any multi-threaded fuzzing or testing.",
+      "parentUuid": "283e5b1b_06256bcb",
+      "range": {
+        "startLine": 421,
+        "startChar": 5,
+        "endLine": 421,
+        "endChar": 76
+      },
+      "revId": "ac5e2c0aeaf0c2a878d32a7363a01b7d14ecdd6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9194ebe2_5821ec12",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-01-21T15:32:55Z",
       "side": 1,
       "message": "This should be hit in cases where Turbofan fails to grow the memory but liftoff was able to, as your change already changes that the nondeterminism flag is set if growing in Turbofan fails but it doesn\u0027t change reading and resetting that flag in the fuzzer yet?\n\nI\u0027d propose to only add the `DCHECK` in the follow-up CL that treats the nondeterminism during optimized execution.",
+      "range": {
+        "startLine": 154,
+        "startChar": 0,
+        "endLine": 155,
+        "endChar": 21
+      },
+      "revId": "ac5e2c0aeaf0c2a878d32a7363a01b7d14ecdd6f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b02f78ee_1d50da65",
+        "filename": "test/fuzzer/wasm/deopt.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 155,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-21T16:01:09Z",
+      "side": 1,
+      "message": "Oh, right. I commented this `DCHECK` out now, with a TODO to enable it with the next CL.",
+      "parentUuid": "9194ebe2_5821ec12",
       "range": {
         "startLine": 154,
         "startChar": 0,
