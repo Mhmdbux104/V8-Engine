@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e020ef2a_9bcd76db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-21T12:40:29Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "dfed07b192dcad4487748ef89942f113cb8bc5c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0b676115_1be36d44",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-01-20T16:06:35Z",
       "side": 1,
       "message": "Maybe this is interesting: We first try to bail out before we check in-construction and only then unmark (in case we have marked before in the Dijkstra branch). It was already there but I was not aware of it anymore.",
+      "range": {
+        "startLine": 247,
+        "startChar": 3,
+        "endLine": 247,
+        "endChar": 4
+      },
+      "revId": "dfed07b192dcad4487748ef89942f113cb8bc5c7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea1898d6_53922601",
+        "filename": "src/heap/cppgc/marker.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-21T12:40:29Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "0b676115_1be36d44",
       "range": {
         "startLine": 247,
         "startChar": 3,
