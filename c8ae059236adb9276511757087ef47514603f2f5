@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69ada54f_d9891c75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-01-21T12:27:28Z",
+      "side": 1,
+      "message": "We hit an unreachable in our use of this, so I reverted a change that went from throwing to unreachable.\n\nIt\u0027s a general problem that the max wasm array size is not limited. I want to address that in a separate change, or I could add it to this change - let me know what you think. My feeling is that this change is big enough.",
+      "revId": "c8ae059236adb9276511757087ef47514603f2f5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

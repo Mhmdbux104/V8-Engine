@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "5115506f_e215daf5",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 13
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-01-21T12:27:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "10349a0b_f00618a7",
+      "revId": "7954109230d0c46b4ba0f7161879574d35a52086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5941d19f_59acced7",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 13
@@ -58,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e8e6432_2fc20d32",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 195,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-01-21T12:27:28Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c3264bec_7c71e420",
+      "range": {
+        "startLine": 195,
+        "startChar": 22,
+        "endLine": 195,
+        "endChar": 30
+      },
+      "revId": "7954109230d0c46b4ba0f7161879574d35a52086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "744abc32_322dc25a",
@@ -71,6 +113,30 @@
       "writtenOn": "2025-01-08T15:17:52Z",
       "side": 1,
       "message": "Do we need to make kMaxByteLength protected or public so that embedders can check it themselves?",
+      "range": {
+        "startLine": 197,
+        "startChar": 53,
+        "endLine": 197,
+        "endChar": 67
+      },
+      "revId": "7954109230d0c46b4ba0f7161879574d35a52086",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9265d269_5a81e632",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 197,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-01-21T12:27:28Z",
+      "side": 1,
+      "message": "Made public (it\u0027s in ArrayBuffer, not in the allocator, so protected would not work).",
+      "parentUuid": "744abc32_322dc25a",
       "range": {
         "startLine": 197,
         "startChar": 53,
