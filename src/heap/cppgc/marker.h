@@ -161,11 +161,15 @@ class V8_EXPORT_PRIVATE MarkerBase {
   static constexpr v8::base::TimeDelta kMaximumIncrementalStepDuration =
       v8::base::TimeDelta::FromMilliseconds(2);
 
+  static constexpr size_t kWriteBarrierInterrupt =
+      MarkingWorklists::WriteBarrierWorklist::kMinSegmentSize;
+
   MarkerBase(HeapBase&, cppgc::Platform*, MarkingConfig);
 
   virtual cppgc::Visitor& visitor() = 0;
   virtual ConservativeTracingVisitor& conservative_visitor() = 0;
   virtual heap::base::StackVisitor& stack_visitor() = 0;
+  virtual void AdvanceMarkingOnAllocationImpl() = 0;
 
   // Processes the worklists with given deadlines. The deadlines are only
   // checked every few objects.
@@ -206,6 +210,8 @@ class V8_EXPORT_PRIVATE MarkerBase {
 
   bool main_marking_disabled_for_testing_{false};
   bool visited_cross_thread_persistents_in_atomic_pause_{false};
+
+  size_t write_barrier_interrupt_ = kWriteBarrierInterrupt;
 };
 
 class V8_EXPORT_PRIVATE Marker final : public MarkerBase {
@@ -220,6 +226,7 @@ class V8_EXPORT_PRIVATE Marker final : public MarkerBase {
   heap::base::StackVisitor& stack_visitor() final {
     return conservative_marking_visitor_;
   }
+  void AdvanceMarkingOnAllocationImpl() final;
 
  private:
   MutatorMarkingVisitor marking_visitor_;
@@ -260,6 +267,12 @@ void MarkerBase::WriteBarrierForObject(HeapObjectHeader& header) {
   switch (type) {
     case MarkerBase::WriteBarrierType::kDijkstra:
       mutator_marking_state_.write_barrier_worklist().Push(&header);
+      if (V8_UNLIKELY(--write_barrier_interrupt_ == 0)) {
+        // Crossing the interrupt threshold means that at least one segment has
+        // been published.
+        concurrent_marker_->RestartIfNoWorkersAreRunning();
+        write_barrier_interrupt_ = kWriteBarrierInterrupt;
+      }
       break;
     case MarkerBase::WriteBarrierType::kSteele:
       mutator_marking_state_.retrace_marked_objects_worklist().Push(&header);

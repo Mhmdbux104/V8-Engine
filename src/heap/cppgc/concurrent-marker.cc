@@ -224,6 +224,12 @@ void ConcurrentMarkerBase::NotifyIncrementalMutatorStepCompleted() {
   }
 }
 
+void ConcurrentMarkerBase::RestartIfNoWorkersAreRunning() {
+  if (!concurrent_marking_handle_->IsActive()) {
+    concurrent_marking_handle_->NotifyConcurrencyIncrease();
+  }
+}
+
 void ConcurrentMarkerBase::NotifyOfWorkIfNeeded(cppgc::TaskPriority priority) {
   if (HasWorkForConcurrentMarking(marking_worklists_)) {
     concurrent_marking_handle_->UpdatePriority(priority);
