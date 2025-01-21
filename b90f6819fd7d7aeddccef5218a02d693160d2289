@@ -38,6 +38,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "192ec86b_c35fcfdf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-21T11:53:06Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "b09d6151_1d45f264",
+      "revId": "b90f6819fd7d7aeddccef5218a02d693160d2289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "295a76cb_42512e6a",
         "filename": "src/common/globals.h",
         "patchSetId": 1
