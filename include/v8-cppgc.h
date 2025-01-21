@@ -146,6 +146,9 @@ class JSVisitor : public cppgc::Visitor {
     Visit(ref);
   }
 
+  void OnStartTracing() override {}
+  void OnFinishTracing() override {}
+
  protected:
   using cppgc::Visitor::Visit;
 

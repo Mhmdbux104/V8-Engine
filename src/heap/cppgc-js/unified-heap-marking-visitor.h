@@ -60,10 +60,18 @@ class V8_EXPORT_PRIVATE UnifiedHeapMarkingVisitorBase : public JSVisitor {
   // JS handling.
   void Visit(const TracedReferenceBase& ref) override;
 
+  void OnStartTracing() override;
+  void OnFinishTracing() override;
+
   cppgc::internal::BasicMarkingState& marking_state_;
   UnifiedHeapMarkingState& unified_heap_marking_state_;
 
   friend class UnifiedHeapMarker;
+
+#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+ private:
+  IsolateGroup* saved_isolate_group_ = nullptr;
+#endif
 };
 
 class V8_EXPORT_PRIVATE MutatorUnifiedHeapMarkingVisitor

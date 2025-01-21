@@ -105,6 +105,22 @@ void UnifiedHeapMarkingVisitorBase::Visit(const TracedReferenceBase& ref) {
   unified_heap_marking_state_.MarkAndPush(ref);
 }
 
+void UnifiedHeapMarkingVisitorBase::OnStartTracing() {
+#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+  // This method might be called on a thread that's not bound to any Isolate
+  // and thus IsolateGroup::current could be unset.
+  saved_isolate_group_ = IsolateGroup::current();
+  IsolateGroup::set_current(
+      unified_heap_marking_state_.isolate()->isolate_group());
+#endif
+}
+
+void UnifiedHeapMarkingVisitorBase::OnFinishTracing() {
+#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+  IsolateGroup::set_current(saved_isolate_group_);
+#endif
+}
+
 MutatorUnifiedHeapMarkingVisitor::MutatorUnifiedHeapMarkingVisitor(
     HeapBase& heap, MutatorMarkingState& marking_state,
     UnifiedHeapMarkingState& unified_heap_marking_state)

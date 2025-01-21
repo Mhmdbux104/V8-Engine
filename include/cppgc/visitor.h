@@ -66,6 +66,16 @@ class V8_EXPORT Visitor {
   virtual ~Visitor() = default;
 
   /**
+   * Setup method for any runtime before tracing.
+   */
+  virtual void OnStartTracing() {}
+
+  /**
+   * Complement method for OnStartTracing.
+   */
+  virtual void OnFinishTracing() {}
+
+  /**
    * Trace method for Member.
    *
    * \param member Member reference retaining an object.
