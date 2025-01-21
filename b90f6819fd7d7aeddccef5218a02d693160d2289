@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dca7f90d_8e4dfd0d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-21T09:41:43Z",
+      "side": 1,
+      "message": "Is this a larger effort or a one off? \n\nThere\u0027s been a few discussions lately around the desire to switch more things to enum classes. Can you file a tracking bug?",
+      "revId": "b90f6819fd7d7aeddccef5218a02d693160d2289",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
