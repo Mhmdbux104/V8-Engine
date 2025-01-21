@@ -250,6 +250,12 @@ void ExecuteAgainstReference(Isolate* isolate,
   int32_t result = testing::CallWasmFunctionForTesting(
       isolate, instance, "main", base::VectorOf(compiled_args), &exception);
 
+  // Also the second run can hit nondeterminism which was not hit before (when
+  // growing memory). In that case, do not compare results.
+  // TODO(384781857): Due to nondeterminism, the second run could even not
+  // terminate. If this happens often enough we should do something about this.
+  if (WasmEngine::clear_nondeterminism()) return;
+
   if ((exception_ref != nullptr) != (exception != nullptr)) {
     FATAL("Exception mismatch! Expected: <%s>; got: <%s>",
           exception_ref ? exception_ref.get() : "<no exception>",
