@@ -37,7 +37,7 @@ TEST_F(PointerTableTest, ExternalPointerTableCompaction) {
 
     // Allocate one segment worth of external pointer table entries and keep the
     // host objects in a FixedArray so they and their entries are kept alive.
-    uint32_t num_entries = space->freelist_length();
+    uint32_t num_entries = space->NumberOfFreeEntriesForTesting();
     DirectHandle<FixedArray> array = iso->factory()->NewFixedArray(num_entries);
     {
       v8::HandleScope inner_scope(reinterpret_cast<v8::Isolate*>(iso));
@@ -46,7 +46,7 @@ TEST_F(PointerTableTest, ExternalPointerTableCompaction) {
             iso->factory()->NewExternal(external_1, AllocationType::kOld);
         array->set(i, *obj);
       }
-      CHECK_EQ(0, space->freelist_length());
+      CHECK_EQ(0, space->NumberOfFreeEntriesForTesting());
       CHECK_EQ(1, space->NumSegmentsForTesting());
     }
 
