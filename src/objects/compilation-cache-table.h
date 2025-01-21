@@ -45,6 +45,7 @@ class CompilationCacheShape : public BaseShape<HashTableKey*> {
   // Why 3 slots? Because of the eval cache.
   static const int kEntrySize = 3;
   static const bool kMatchNeedsHoleCheck = true;
+  static constexpr const char* kName = "CompilationCacheShape";
 };
 
 class InfoCellPair {
