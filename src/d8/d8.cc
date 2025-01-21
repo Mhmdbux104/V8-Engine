@@ -5823,7 +5823,7 @@ int Shell::RunMain(v8::Isolate* isolate, bool last_run) {
         WaitForRunningWorkers(parked);
       });
 
-  // Other threads have terminated, we can now run the artifical
+  // Other threads have terminated, we can now run the artificial
   // serialize-deserialize pass (which destructively mutates heap state).
   if (success && last_run && i::v8_flags.stress_snapshot) {
     HandleScope handle_scope(isolate);

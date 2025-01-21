@@ -3363,7 +3363,7 @@ Maybe<DateTimeRecordWithCalendar> ParseISODateTime(
     Isolate* isolate, Handle<String> iso_string,
     const ParsedISO8601Result& parsed);
 // Note: We split ParseISODateTime to two function because the spec text
-// repeates some parsing unnecessary. If a function is calling ParseISODateTime
+// repeats some parsing unnecessarily. If a function is calling ParseISODateTime
 // from a AO which already call ParseText() for TemporalDateTimeString,
 // TemporalInstantString, TemporalMonthDayString, TemporalTimeString,
 // TemporalYearMonthString, TemporalZonedDateTimeString. But for the usage in
@@ -3743,7 +3743,7 @@ inline double IfEmptyReturnZero(double value) {
 Maybe<DurationRecord> ParseTemporalDurationString(Isolate* isolate,
                                                   Handle<String> iso_string) {
   TEMPORAL_ENTER_FUNC();
-  // In this funciton, we use 'double' as type for all mathematical values
+  // In this function, we use 'double' as type for all mathematical values
   // because in
   // https://tc39.es/proposal-temporal/#sec-properties-of-temporal-duration-instances
   // they are "A float64-representable integer representing the number" in the
@@ -5521,7 +5521,7 @@ Maybe<NanosecondsToDaysResult> NanosecondsToDays(
   auto relative_to = Cast<JSTemporalZonedDateTime>(relative_to_obj);
   // 5. Let startNs be ℝ(relativeTo.[[Nanoseconds]]).
   DirectHandle<BigInt> start_ns(relative_to->nanoseconds(), isolate);
-  // 6. Let startInstant be ! CreateTemporalInstant(ℤ(sartNs)).
+  // 6. Let startInstant be ! CreateTemporalInstant(ℤ(startNs)).
   DirectHandle<JSTemporalInstant> start_instant =
       temporal::CreateTemporalInstant(
           isolate, direct_handle(relative_to->nanoseconds(), isolate))
@@ -11398,7 +11398,7 @@ MaybeHandle<JSTemporalPlainDate> JSTemporalPlainDate::WithCalendar(
 }
 
 // Template for common code shared by
-// Temporal.PlainDate(Timne)?.prototype.toPlain(YearMonth|MonthDay)
+// Temporal.PlainDate(Time)?.prototype.toPlain(YearMonth|MonthDay)
 // #sec-temporal.plaindate.prototype.toplainmonthday
 // #sec-temporal.plaindate.prototype.toplainyearmonth
 // #sec-temporal.plaindatetime.prototype.toplainmonthday
@@ -17465,7 +17465,7 @@ MaybeHandle<JSTemporalInstant> JSTemporalZonedDateTime::ToInstant(
 
 namespace {
 
-// Function implment shared steps of toplaindate, toplaintime, toplaindatetime
+// Function implement shared steps of toplaindate, toplaintime, toplaindatetime
 MaybeHandle<JSTemporalPlainDateTime> ZonedDateTimeToPlainDateTime(
     Isolate* isolate, DirectHandle<JSTemporalZonedDateTime> zoned_date_time,
     const char* method_name) {
@@ -18509,7 +18509,7 @@ MaybeHandle<JSTemporalCalendar> GetBuiltinCalendar(Isolate* isolate,
 }
 
 // A simple conviention function to avoid the need to unnecessarily exposing
-// the definiation of enum Disambiguation.
+// the definition of enum Disambiguation.
 MaybeHandle<JSTemporalInstant> BuiltinTimeZoneGetInstantForCompatible(
     Isolate* isolate, DirectHandle<JSReceiver> time_zone,
     DirectHandle<JSTemporalPlainDateTime> date_time, const char* method_name) {
