@@ -1183,6 +1183,19 @@ struct ObjectTraits<ExternalString> {
                 Internals::kStringResourceOffset);
 };
 
+#ifdef V8_ENABLE_MEMORY_CORRUPTION_API
+// Under the sandbox security model we allow an attacker to read oob of an
+// external string. To allow fuzzers to make progress we want to trap only on
+// oob writes. However, asan traps on all oob accesses outside of the sandbox.
+// To get around this limitation we copy the string data into a r/o buffer as
+// large as the corrupted in-sandbox size of the external string.
+struct OOBReadableStringForFuzzing {
+  template <typename T>
+  static inline const T* Get(const T* data, size_t actual_length,
+                             size_t corrupted_length);
+};
+#endif  // V8_ENABLE_MEMORY_CORRUPTION_API
+
 // The ExternalOneByteString class is an external string backed by an
 // one-byte string.
 V8_OBJECT class ExternalOneByteString : public ExternalString {

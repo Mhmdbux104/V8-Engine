@@ -74,7 +74,13 @@ namespace heap::base {
 class Stack;
 }
 
-namespace v8::base {
+namespace v8 {
+
+namespace internal {
+struct OOBReadableStringForFuzzing;
+}
+
+namespace base {
 
 // ----------------------------------------------------------------------------
 // Fast TLS support
@@ -366,6 +372,7 @@ class V8_BASE_EXPORT OS {
   friend class v8::base::PageAllocator;
   friend class v8::base::VirtualAddressSpace;
   friend class v8::base::VirtualAddressSubspace;
+  friend struct v8::internal::OOBReadableStringForFuzzing;
   FRIEND_TEST(OS, RemapPages);
 
   static size_t AllocatePageSize();
@@ -704,6 +711,7 @@ class V8_BASE_EXPORT Stack {
 V8_BASE_EXPORT void SetJitWriteProtected(int enable);
 #endif
 
-}  // namespace v8::base
+}  // namespace base
+}  // namespace v8
 
 #endif  // V8_BASE_PLATFORM_PLATFORM_H_

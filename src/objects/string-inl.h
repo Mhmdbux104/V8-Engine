@@ -1341,6 +1341,45 @@ void ExternalOneByteString::set_resource(
   if (resource != nullptr) update_data_cache(isolate);
 }
 
+#ifdef V8_ENABLE_MEMORY_CORRUPTION_API
+// static
+template <typename T>
+const T* OOBReadableStringForFuzzing::Get(const T* data, size_t actual_length,
+                                          size_t corrupted_length) {
+  if (actual_length >= corrupted_length) {
+    return data;
+  }
+  // TODO(olivf): Make this more efficient by sharing the R/O pages.
+  static constexpr int kBytes = sizeof(T);
+  size_t corrupted_size = corrupted_length * kBytes;
+  static base::LeakyObject<
+      std::unordered_map<const void*, std::pair<void*, size_t>>>
+      cached_buffers;
+  auto cached = cached_buffers.get()->find(data);
+  if (cached != cached_buffers.get()->end()) {
+    if (std::get<size_t>(cached->second) >= corrupted_size) {
+      return reinterpret_cast<T*>(std::get<void*>(cached->second));
+    }
+    // Previously allocated buffer is too small. Re-do it.
+    base::OS::Free(std::get<void*>(cached->second),
+                   std::get<size_t>(cached->second));
+    cached_buffers.get()->erase(cached);
+  }
+  size_t actual_size = actual_length * kBytes;
+  size_t buffer_size = RoundUp(corrupted_size, base::OS::AllocatePageSize());
+  void* buffer =
+      base::OS::Allocate(nullptr, buffer_size, base::OS::AllocatePageSize(),
+                         base::OS::MemoryPermission::kReadWrite);
+  ASAN_UNPOISON_MEMORY_REGION(buffer, buffer_size);
+  memcpy(buffer, data, actual_size);
+  // Any writing to external strings (be it in or out of bounds) is disallowed.
+  CHECK(base::OS::SetPermissions(buffer, buffer_size,
+                                 base::OS::MemoryPermission::kRead));
+  (*cached_buffers.get())[data] = {buffer, buffer_size};
+  return reinterpret_cast<T*>(buffer);
+}
+#endif  // V8_ENABLE_MEMORY_CORRUPTION_API
+
 const uint8_t* ExternalOneByteString::GetChars() const {
   DisallowGarbageCollection no_gc;
   auto res = resource();
@@ -1361,7 +1400,14 @@ const uint8_t* ExternalOneByteString::GetChars() const {
 #endif
   }
 
-  return reinterpret_cast<const uint8_t*>(res->data());
+  DCHECK_EQ(length(), res->length());
+  auto data = reinterpret_cast<const uint8_t*>(res->data());
+#ifdef V8_ENABLE_MEMORY_CORRUPTION_API
+  if (v8_flags.sandbox_fuzzing) {
+    return OOBReadableStringForFuzzing::Get(data, res->length(), length());
+  }
+#endif
+  return data;
 }
 
 uint8_t ExternalOneByteString::Get(
@@ -1424,6 +1470,13 @@ const uint16_t* ExternalTwoByteString::GetChars() const {
 #endif
   }
 
+  DCHECK_EQ(length(), res->length());
+#ifdef V8_ENABLE_MEMORY_CORRUPTION_API
+  if (v8_flags.sandbox_fuzzing) {
+    return OOBReadableStringForFuzzing::Get(res->data(), res->length(),
+                                            length());
+  }
+#endif
   return res->data();
 }
 
