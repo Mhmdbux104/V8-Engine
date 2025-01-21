@@ -1163,12 +1163,19 @@ bool CompileTurbofan_Concurrent(Isolate* isolate,
     return false;
   }
 
+  // The background recompile will own this job.
+  if (!isolate->optimizing_compile_dispatcher()->QueueForOptimization(job)) {
+    if (v8_flags.trace_concurrent_recompilation) {
+      PrintF("  ** Compilation queue full, will retry optimizing ");
+      ShortPrint(*function);
+      PrintF(" later.\n");
+    }
+    return false;
+  }
+
   if (V8_LIKELY(!compilation_info->discard_result_for_testing())) {
     function->SetTieringInProgress(true, compilation_info->osr_offset());
   }
-
-  // The background recompile will own this job.
-  isolate->optimizing_compile_dispatcher()->QueueForOptimization(job.release());
 
   if (v8_flags.trace_concurrent_recompilation) {
     PrintF("  ** Queued ");
