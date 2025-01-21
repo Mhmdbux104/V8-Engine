@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c42c505_0d6ee466",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-21T12:31:36Z",
+      "side": 1,
+      "message": "lgtm\n\nPlease fix the other spellchecker comments in this CL. Thanks!",
+      "revId": "a4193905b125476edad9e330e8cf29398d82476f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
