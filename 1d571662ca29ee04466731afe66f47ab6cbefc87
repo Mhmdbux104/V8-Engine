@@ -16,6 +16,40 @@
       "message": "And a little follow-up fix.",
       "revId": "1d571662ca29ee04466731afe66f47ab6cbefc87",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "155af8c9_170c17f1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-21T15:38:37Z",
+      "side": 1,
+      "message": "LGTM with a comment",
+      "revId": "1d571662ca29ee04466731afe66f47ab6cbefc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f608815_b4ef4343",
+        "filename": "test/fuzzer/wasm/fuzzer-common.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 257,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-21T15:38:37Z",
+      "side": 1,
+      "message": "We need the same for the deopt fuzzer:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/test/fuzzer/wasm/deopt.cc;l\u003d353;drc\u003dd45eee8a6957b718abab3bd268015dca512c6671\nAdding this line there with `return -1;` (-1 to not add the test case to the corpus) should do the trick.\n\nI think this is pretty cool in the deopt fuzzer: The fuzzer might execute `memory.grow` both in optimized code before the deopt point as well as in Liftoff code after the deopt point and because the mechanism is now independent of the compiler, this will be transparent to the fuzzer where the failing `memory.grow` was. 😊",
+      "revId": "1d571662ca29ee04466731afe66f47ab6cbefc87",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
