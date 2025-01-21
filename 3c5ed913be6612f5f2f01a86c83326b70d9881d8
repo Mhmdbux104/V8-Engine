@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ece6518b_da2ccb1e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-21T15:09:19Z",
+      "side": 1,
+      "message": "PTAL. I\u0027ll upload another CL to fix typos.",
+      "revId": "3c5ed913be6612f5f2f01a86c83326b70d9881d8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
