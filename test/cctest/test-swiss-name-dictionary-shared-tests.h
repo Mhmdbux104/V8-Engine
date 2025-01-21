@@ -60,7 +60,7 @@ struct SharedSwissTableTests {
   static const int kBigModulus = (1 << 22);
   static_assert(SwissNameDictionary::IsValidCapacity(kBigModulus));
 
-  // Returns elements from TS::distinct_property_details in a determinstic
+  // Returns elements from TS::distinct_property_details in a deterministic
   // order. Subsequent calls with increasing |index| (and the same |offset|)
   // will return pairwise different values until |index| has risen by more than
   // {TS::distinct_property_details.size()}.

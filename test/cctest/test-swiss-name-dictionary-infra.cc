@@ -78,7 +78,7 @@ Handle<Name> CreateKeyWithHash(Isolate* isolate, KeyCache& keys,
 
         // We cannot override h1 with 0 unless we also override h2 with a
         // non-zero value. Otherwise, the overall hash may become 0 (which is
-        // forbidden) based on the (nondeterminstic) choice of h2.
+        // forbidden) based on the (nondeterministic) choice of h2.
         CHECK_IMPLIES(override_with == 0,
                       key.h2_override && key.h2_override.value().value != 0);
 
