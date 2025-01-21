@@ -7,12 +7,14 @@
 
 #include <optional>
 
+#include "absl/synchronization/mutex.h"
+#ifdef ABSL_LTS_RELEASE_VERSION
+#error "wat release"
+#endif
 #include "include/v8config.h"
 
 #if V8_OS_DARWIN
 #include <os/lock.h>
-
-#include "absl/synchronization/mutex.h"
 #endif
 
 #if V8_OS_POSIX
@@ -74,22 +76,6 @@ class V8_BASE_EXPORT Mutex final {
   // Note: Instead of `DCHECK(!mutex.TryLock())` use `mutex.AssertHeld()`.
   bool TryLock() V8_WARN_UNUSED_RESULT;
 
-  // The implementation-defined native handle type.
-#if V8_OS_POSIX
-  using NativeHandle = pthread_mutex_t;
-#elif V8_OS_WIN
-  using NativeHandle = V8_SRWLOCK;
-#elif V8_OS_STARBOARD
-  using NativeHandle = SbMutex;
-#endif
-
-  NativeHandle& native_handle() {
-    return native_handle_;
-  }
-  const NativeHandle& native_handle() const {
-    return native_handle_;
-  }
-
   V8_INLINE void AssertHeld() const {
     // If this access results in a race condition being detected by TSan, this
     // means that you in fact did *not* hold the mutex.
@@ -123,7 +109,7 @@ class V8_BASE_EXPORT Mutex final {
 
   friend class ConditionVariable;
 
-  NativeHandle native_handle_;
+  absl::Mutex native_handle_;
 };
 
 /*
@@ -504,21 +490,7 @@ class V8_BASE_EXPORT SharedMutex final {
   bool TryLockExclusive() V8_WARN_UNUSED_RESULT;
 
  private:
-  // The implementation-defined native handle type.
-#if V8_OS_DARWIN
-  // pthread_rwlock_t is broken on MacOS when signals are being sent to the
-  // process (see https://crbug.com/v8/11399).
-  // We thus use std::shared_mutex on MacOS, which does not have this problem.
-  using NativeHandle = absl::Mutex;
-#elif V8_OS_POSIX
-  using NativeHandle = pthread_rwlock_t;
-#elif V8_OS_WIN
-  using NativeHandle = V8_SRWLOCK;
-#elif V8_OS_STARBOARD
-  using NativeHandle = starboard::RWLock;
-#endif
-
-  NativeHandle native_handle_;
+  absl::Mutex native_handle_;
 };
 
 // LockGuard
