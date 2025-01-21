@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3f1b58ac_d845f004",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3296408
+      },
+      "writtenOn": "2025-01-21T06:55:32Z",
+      "side": 1,
+      "message": "@yahan@iscas.ac.cn @qiuji@iscas.ac.cn\n\nGuys, may I humbly ask you to CC us (@alexey.pavlyutkin@syntacore.com, @yuri.gaevsky@syntacore.com, @vladimir.kempik@syntacore.com, @ilya.gavrilin@syntacore.com) to all RISC-V reivews just to avoid double job on the same issue. I had not got any Gerrit notification and prepared exactly the same port, run full tests on real H/W, spent some time for that, and found this one only trying to rebase my changes before upload. And unfortunately this is very usual situation. We have a lot of things to do, so let\u0027s save time of each other, please keep us informed if you do some job. Thank you",
+      "revId": "b8ffcca4835e3de512d8eac50079acf270527510",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
