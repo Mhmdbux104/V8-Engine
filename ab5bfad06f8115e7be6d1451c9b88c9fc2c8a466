@@ -16,6 +16,23 @@
       "message": "I changed the list of changed files and lost the +1. PTAL",
       "revId": "ab5bfad06f8115e7be6d1451c9b88c9fc2c8a466",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c99b08a_f38d5f6c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-21T14:48:11Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "ab5bfad06f8115e7be6d1451c9b88c9fc2c8a466",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
