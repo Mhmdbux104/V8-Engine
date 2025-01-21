@@ -517,9 +517,9 @@ class CompilationUnitQueues {
 };
 
 size_t CompilationUnitQueues::EstimateCurrentMemoryConsumption() const {
-  UPDATE_WHEN_CLASS_CHANGES(CompilationUnitQueues, 152);
-  UPDATE_WHEN_CLASS_CHANGES(QueueImpl, 96);
-  UPDATE_WHEN_CLASS_CHANGES(BigUnitsQueue, 72);
+  UPDATE_WHEN_CLASS_CHANGES(CompilationUnitQueues, 160);
+  UPDATE_WHEN_CLASS_CHANGES(QueueImpl, 104);
+  UPDATE_WHEN_CLASS_CHANGES(BigUnitsQueue, 80);
   // Not including sizeof(CompilationUnitQueues) because that's included in
   // sizeof(CompilationStateImpl).
   size_t result = 0;
@@ -834,7 +834,7 @@ CompilationStateImpl* BackgroundCompileScope::compilation_state() const {
 }
 
 size_t CompilationStateImpl::EstimateCurrentMemoryConsumption() const {
-  UPDATE_WHEN_CLASS_CHANGES(CompilationStateImpl, 408);
+  UPDATE_WHEN_CLASS_CHANGES(CompilationStateImpl, 424);
   size_t result = sizeof(CompilationStateImpl);
 
   {
