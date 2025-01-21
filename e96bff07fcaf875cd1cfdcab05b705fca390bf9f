@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c717df46_9a18431c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-21T12:45:58Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "e96bff07fcaf875cd1cfdcab05b705fca390bf9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0efb5c8e_a772afa7",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/variable_or_object_mutation.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 31,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-21T12:45:58Z",
+      "side": 1,
+      "message": "This is called a bit awkwardly so that it can be stubbed in the tests.",
+      "range": {
+        "startLine": 31,
+        "startChar": 6,
+        "endLine": 31,
+        "endChar": 33
+      },
+      "revId": "e96bff07fcaf875cd1cfdcab05b705fca390bf9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

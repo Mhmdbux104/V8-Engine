@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1a25616_a9ff0e58",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/mutate_var_or_obj_expected.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-21T12:45:58Z",
+      "side": 0,
+      "message": "With the new test stub, every other __callGC call is removed. In production output only 30% will remain.",
+      "range": {
+        "startLine": 10,
+        "startChar": 74,
+        "endLine": 10,
+        "endChar": 82
+      },
+      "revId": "8031639c3c27c5513939077447e25a409906fc26",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
