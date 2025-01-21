@@ -10,6 +10,7 @@
 #include "src/base/iterator.h"
 #include "src/common/assert-scope.h"
 #include "src/common/segmented-table-inl.h"
+#include "src/flags/flags.h"
 #include "src/sandbox/external-entity-table.h"
 #include "src/utils/allocation.h"
 
@@ -105,8 +106,8 @@ void ExternalEntityTable<Entry, size>::AttachSpaceToReadOnlySegment(
   UnsealReadOnlySegmentScope unseal_scope(this);
 
   // Physically attach the segment.
-  FreelistHead freelist;
   {
+    FreelistHead freelist;
     base::SpinningMutexGuard guard(&space->mutex_);
     DCHECK_EQ(space->segments_.size(), 0);
     Segment segment = Segment::At(kInternalReadOnlySegmentOffset);
@@ -115,13 +116,19 @@ void ExternalEntityTable<Entry, size>::AttachSpaceToReadOnlySegment(
     // For the internal read-only segment, index 0 is reserved for the `null`
     // entry, so start the freelist at offset 1.
     freelist = Base::InitializeFreeList(segment, 1);
+    Extend(space, segment);
 
-    Extend(space, segment, freelist);
+    // For simplicity the read-only segment never participates in fast
+    // allocation. This allows us to (1) use kInternalNullEntryIndex as a
+    // sentinel in fast_alloc_next_ and (2) simplifies lifetime management since
+    // the segment is finally detached from the space.
+    DCHECK(!freelist.is_empty());
+    DCHECK_EQ(freelist.next(), kInternalNullEntryIndex + 1);
+    space->freelist_head_.store(freelist, std::memory_order_release);
   }
-
-  DCHECK(!freelist.is_empty());
-  DCHECK_EQ(freelist.next(), kInternalNullEntryIndex + 1);
-  DCHECK(space->Contains(freelist.next()));
+  CHECK(space->Contains(kInternalNullEntryIndex + 1));
+  static_assert(kNoFastAllocEqualsInternalNullEntryIndex);
+  CHECK(!space->can_fast_alloc());
 }
 
 template <typename Entry, size_t size>
@@ -153,50 +160,97 @@ void ExternalEntityTable<Entry, size>::SealReadOnlySegment() {
 }
 
 template <typename Entry, size_t size>
+uint32_t ExternalEntityTable<Entry, size>::TryAllocateEntry(Space* space,
+                                                            bool& space_full) {
+  FreelistHead freelist = space->freelist_head_.load(std::memory_order_acquire);
+  if (!freelist.is_empty()) {
+    if (V8_LIKELY(TryAllocateEntryFromFreelist(space, freelist))) {
+      DCHECK_NE(freelist.next(), kInternalNullEntryIndex);
+      return freelist.next();
+    }
+  }
+
+  uint32_t fast_alloc = kNoFastAlloc;
+  if (v8_flags.fast_external_entity_table_alloc) {
+    fast_alloc = space->fast_alloc_next_.load(std::memory_order_acquire);
+    if (fast_alloc != kNoFastAlloc) {
+      // In case we are at the end of the segment clear fast_alloc_next_.
+      uint32_t fast_alloc_next =
+          Segment::Containing(fast_alloc).last_entry() == fast_alloc
+              ? kNoFastAlloc
+              : fast_alloc + 1;
+      if (V8_LIKELY(space->fast_alloc_next_.compare_exchange_strong(
+              fast_alloc, fast_alloc_next, std::memory_order_release))) {
+        static_assert(kNoFastAllocEqualsInternalNullEntryIndex);
+        DCHECK(Segment::Containing(fast_alloc).number() !=
+               kInternalReadOnlySegmentOffset);
+        DCHECK_NE(fast_alloc, kInternalNullEntryIndex);
+        return fast_alloc;
+      }
+    }
+  }
+
+  if (V8_UNLIKELY(freelist.is_empty() && fast_alloc == kNoFastAlloc)) {
+    space_full = true;
+  }
+  return kInternalNullEntryIndex;
+}
+
+template <typename Entry, size_t size>
 uint32_t ExternalEntityTable<Entry, size>::AllocateEntry(Space* space) {
   DCHECK(this->is_initialized());
   DCHECK(space->BelongsTo(this));
 
   // We currently don't want entry allocation to trigger garbage collection as
   // this may cause seemingly harmless pointer field assignments to trigger
-  // garbage collection. This is especially true for lazily-initialized
-  // external pointer slots which will typically only allocate the external
-  // pointer table entry when the pointer is first set to a non-null value.
+  // garbage collection. This is especially true for lazily-initialized external
+  // pointer slots which will typically only allocate the external pointer table
+  // entry when the pointer is first set to a non-null value.
   DisallowGarbageCollection no_gc;
 
-  FreelistHead freelist;
+  // This is essentially DCLP (see
+  // https://preshing.com/20130930/double-checked-locking-is-fixed-in-cpp11/)
+  // and so requires an acquire load as well as a release store in Grow() to
+  // prevent reordering of memory accesses, which could for example cause one
+  // thread to read a freelist entry before it has been properly initialized.
+
+  bool space_full = false;
+  uint32_t allocated;
   for (;;) {
-    // This is essentially DCLP (see
-    // https://preshing.com/20130930/double-checked-locking-is-fixed-in-cpp11/)
-    // and so requires an acquire load as well as a release store in Grow() to
-    // prevent reordering of memory accesses, which could for example cause one
-    // thread to read a freelist entry before it has been properly initialized.
-    freelist = space->freelist_head_.load(std::memory_order_acquire);
-    if (V8_UNLIKELY(freelist.is_empty())) {
-      // Freelist is empty. Need to take the lock, then attempt to allocate a
-      // new segment if no other thread has done it in the meantime.
+    allocated = TryAllocateEntry(space, space_full);
+    if (allocated != kInternalNullEntryIndex) {
+      break;
+    }
+    if (space_full) {
+      // Failed to allocate. This means there was no free space. Take a mutex to
+      // extend our segment.
       base::SpinningMutexGuard guard(&space->mutex_);
 
-      // Reload freelist head in case another thread already grew the table.
-      freelist = space->freelist_head_.load(std::memory_order_relaxed);
-
-      if (freelist.is_empty()) {
-        // Freelist is (still) empty so extend this space by another segment.
-        freelist = Extend(space);
-        // Extend() adds one segment to the space and so to its freelist.
-        DCHECK_EQ(freelist.length(), kEntriesPerSegment);
+      // Once we got the mutex, try again to allocate in case another thread
+      // already grew the table.
+      space_full = false;
+      allocated = TryAllocateEntry(space, space_full);
+      if (allocated != kInternalNullEntryIndex) {
+        break;
       }
-    }
+      if (!space_full) {
+        continue;
+      }
 
-    if (V8_LIKELY(TryAllocateEntryFromFreelist(space, freelist))) {
-      break;
+      // The space is still reported full while we hold the lock. All segments
+      // must be full. Let's extend the space.
+      DCHECK(space->freelist_head_.load(std::memory_order_acquire).is_empty());
+      DCHECK(!space->can_fast_alloc());
+
+      Extend(space);
+      DCHECK_EQ(v8_flags.fast_external_entity_table_alloc,
+                space->can_fast_alloc());
     }
   }
 
-  uint32_t allocated_entry = freelist.next();
-  DCHECK(space->Contains(allocated_entry));
-  DCHECK_IMPLIES(!space->is_internal_read_only_space(), allocated_entry != 0);
-  return allocated_entry;
+  DCHECK(space->Contains(allocated));
+  DCHECK_NE(allocated, kInternalNullEntryIndex);
+  return allocated;
 }
 
 template <typename Entry, size_t size>
@@ -244,24 +298,30 @@ bool ExternalEntityTable<Entry, size>::TryAllocateEntryFromFreelist(
 }
 
 template <typename Entry, size_t size>
-typename ExternalEntityTable<Entry, size>::FreelistHead
-ExternalEntityTable<Entry, size>::Extend(Space* space) {
+void ExternalEntityTable<Entry, size>::Extend(Space* space) {
   // Freelist should be empty when calling this method.
   DCHECK_EQ(space->freelist_length(), 0);
+  DCHECK(!space->can_fast_alloc());
   // The caller must lock the space's mutex before extending it.
   space->mutex_.AssertHeld();
   // The read-only space must never be extended with a newly-allocated segment.
   DCHECK(!space->is_internal_read_only_space());
 
   // Allocate the new segment.
-  auto [segment, freelist_head] = this->AllocateAndInitializeSegment();
-  Extend(space, segment, freelist_head);
-  return freelist_head;
+  auto segment = this->AllocateSegment();
+  Extend(space, segment);
+
+  DCHECK(!space->can_fast_alloc());
+  if (v8_flags.fast_external_entity_table_alloc) {
+    space->set_fast_alloc(segment);
+  } else {
+    space->freelist_head_.store(Base::InitializeFreeList(segment),
+                                std::memory_order_release);
+  }
 }
 
 template <typename Entry, size_t size>
-void ExternalEntityTable<Entry, size>::Extend(Space* space, Segment segment,
-                                              FreelistHead freelist) {
+void ExternalEntityTable<Entry, size>::Extend(Space* space, Segment segment) {
   // Freelist should be empty when calling this method.
   DCHECK_EQ(space->freelist_length(), 0);
   // The caller must lock the space's mutex before extending it.
@@ -285,11 +345,6 @@ void ExternalEntityTable<Entry, size>::Extend(Space* space, Segment segment,
     CHECK_EQ(memcmp(&this->at(first), kNullBytes, kEntrySize), 0);
 #endif  // DEBUG
   }
-
-  // This must be a release store to prevent reordering of  of earlier stores to
-  // the freelist (for example during initialization of the segment) from being
-  // reordered past this store. See AllocateEntry() for more details.
-  space->freelist_head_.store(freelist, std::memory_order_release);
 }
 
 template <typename Entry, size_t size>
@@ -314,6 +369,10 @@ uint32_t ExternalEntityTable<Entry, size>::GenericSweep(Space* space,
   space->freelist_head_.store(kEntryAllocationIsForbiddenMarker,
                               std::memory_order_relaxed);
 
+  uint32_t current_fast_alloc_next =
+      space->fast_alloc_next_.load(std::memory_order_relaxed);
+  space->fast_alloc_next_.store(kNoFastAlloc, std::memory_order_release);
+
   // Here we can iterate over the segments collection without taking a lock
   // because no other thread can currently allocate entries in this space.
   uint32_t current_freelist_head = 0;
@@ -326,8 +385,10 @@ uint32_t ExternalEntityTable<Entry, size>::GenericSweep(Space* space,
     uint32_t previous_freelist_head = current_freelist_head;
     uint32_t previous_freelist_length = current_freelist_length;
 
+    uint32_t last_index =
+        segment.last_initialized_entry(current_fast_alloc_next);
     // Process every entry in this segment, again going top to bottom.
-    for (WriteIterator it = this->iter_at(segment.last_entry());
+    for (WriteIterator it = this->iter_at(last_index);
          it.index() >= segment.first_entry(); --it) {
       if (!it->IsMarked()) {
         it->MakeFreelistEntry(current_freelist_head);
@@ -340,9 +401,14 @@ uint32_t ExternalEntityTable<Entry, size>::GenericSweep(Space* space,
     }
 
     // If a segment is completely empty, free it.
-    uint32_t free_entries = current_freelist_length - previous_freelist_length;
+    uint32_t free_entries =
+        current_freelist_length - previous_freelist_length +
+        segment.uninitialized_entries(current_fast_alloc_next);
     bool segment_is_empty = free_entries == kEntriesPerSegment;
     if (segment_is_empty) {
+      if (segment.Contains(current_fast_alloc_next)) {
+        current_fast_alloc_next = kNoFastAlloc;
+      }
       segments_to_deallocate.push_back(segment);
       // Restore the state of the freelist before this segment.
       current_freelist_head = previous_freelist_head;
@@ -363,6 +429,9 @@ uint32_t ExternalEntityTable<Entry, size>::GenericSweep(Space* space,
   space->freelist_head_.store(new_freelist, std::memory_order_release);
   DCHECK_EQ(space->freelist_length(), current_freelist_length);
 
+  space->fast_alloc_next_.store(current_fast_alloc_next,
+                                std::memory_order_release);
+
   uint32_t num_live_entries = space->capacity() - current_freelist_length;
   return num_live_entries;
 }
@@ -374,8 +443,11 @@ void ExternalEntityTable<Entry, size>::IterateEntriesIn(Space* space,
   DCHECK(space->BelongsTo(this));
 
   base::SpinningMutexGuard guard(&space->mutex_);
+  uint32_t current_fast_alloc_next =
+      space->fast_alloc_next_.load(std::memory_order_relaxed);
   for (auto segment : space->segments_) {
-    for (uint32_t i = segment.first_entry(); i <= segment.last_entry(); i++) {
+    for (uint32_t i = segment.first_entry();
+         i <= segment.last_initialized_entry(current_fast_alloc_next); i++) {
       callback(i);
     }
   }
