@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a07fd271_d6c3458a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-21T14:57:00Z",
+      "side": 1,
+      "message": "non-owner\u0027s lgtm, I hope Michael will like it ))",
+      "revId": "12c76f51e4b32801832df1b98cb36e9e690204d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
