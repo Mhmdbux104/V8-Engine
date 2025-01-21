@@ -210,6 +210,7 @@ void IsolateGroup::ClearSharedSpaceIsolate() {
 
 void IsolateGroup::ClearReadOnlyArtifacts() {
   DCHECK_EQ(0, IsolateCount());
+  base::SpinningMutexGuard guard(read_only_heap_creation_mutex());
   read_only_artifacts_.reset();
 }
 

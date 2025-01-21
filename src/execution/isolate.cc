@@ -4485,7 +4485,14 @@ void Isolate::Deinit() {
   DumpAndResetStats();
 
   heap_.TearDown();
-  ReadOnlyHeap::TearDown(this);
+
+  if (isolate_group_->DecrementIsolateCount() == 0) {
+    isolate_group_->ClearReadOnlyArtifacts();
+
+    if (is_shared_space_isolate()) {
+      isolate_group_->ClearSharedSpaceIsolate();
+    }
+  }
 
   delete inner_pointer_to_code_cache_;
   inner_pointer_to_code_cache_ = nullptr;

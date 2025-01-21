@@ -80,16 +80,6 @@ void ReadOnlyHeap::SetUp(Isolate* isolate,
   }
 }
 
-// static
-void ReadOnlyHeap::TearDown(Isolate* isolate) {
-  IsolateGroup* group = isolate->isolate_group();
-  if (group->DecrementIsolateCount() == 0) {
-    base::SpinningMutexGuard guard(group->read_only_heap_creation_mutex());
-    if (isolate->is_shared_space_isolate()) group->ClearSharedSpaceIsolate();
-    group->ClearReadOnlyArtifacts();
-  }
-}
-
 void ReadOnlyHeap::DeserializeIntoIsolate(Isolate* isolate,
                                           SnapshotData* read_only_snapshot_data,
                                           bool can_rehash) {

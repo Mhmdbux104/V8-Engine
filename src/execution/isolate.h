@@ -2494,6 +2494,7 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   bool is_shared_space_isolate_{false};
 
   IsolateGroup* isolate_group_;
+
   Heap heap_;
   ReadOnlyHeap* read_only_heap_ = nullptr;
 
