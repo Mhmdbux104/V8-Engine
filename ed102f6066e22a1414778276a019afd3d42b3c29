@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5f17d3a4_c1df9736",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-01-21T22:17:52Z",
+      "side": 1,
+      "message": "This CL focuses on introducing the continuation types that are required for core\nstack switching. Using the name wasmfx as the \u0027brand\u0027 since that is already well \nknown in the community.",
+      "revId": "ed102f6066e22a1414778276a019afd3d42b3c29",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
