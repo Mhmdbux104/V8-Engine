@@ -82,11 +82,13 @@ void ConcurrentMarkingTask::Run(JobDelegate* job_delegate) {
   std::unique_ptr<Visitor> concurrent_marking_visitor =
       concurrent_marker_.CreateConcurrentMarkingVisitor(
           concurrent_marking_state);
+  concurrent_marking_visitor->OnStartTracing();
   ProcessWorklists(job_delegate, concurrent_marking_state,
                    *concurrent_marking_visitor);
   concurrent_marker_.incremental_marking_schedule().AddConcurrentlyMarkedBytes(
       concurrent_marking_state.RecentlyMarkedBytes());
   concurrent_marking_state.Publish();
+  concurrent_marking_visitor->OnFinishTracing();
 }
 
 size_t ConcurrentMarkingTask::GetMaxConcurrency(
