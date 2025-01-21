@@ -17,6 +17,18 @@ const mutator = require('./mutator.js');
 
 const MAX_MUTATION_RECURSION_DEPTH = 5;
 
+
+/**
+ * Append a GC call to an expression with a probability.
+ */
+function maybeGCTemplate(expression) {
+  let templ = expression;
+  if (random.choose(0.3)) {
+    templ += ', __callGC()';
+  }
+  return babelTemplate(templ);
+}
+
 class VariableOrObjectMutator extends mutator.Mutator {
   constructor(settings) {
     super();
@@ -56,22 +68,19 @@ class VariableOrObjectMutator extends mutator.Mutator {
     const mutations = new Array();
 
     if (probability < 0.4) {
-      const template = babelTemplate(
-          'delete IDENTIFIER[PROPERTY], __callGC()')
+      const template = maybeGCTemplate('delete IDENTIFIER[PROPERTY]')
       mutations.push(template({
         IDENTIFIER: randVarOrObject,
         PROPERTY: randProperty
       }));
     } else if (probability < 0.5) {
-      const template = babelTemplate(
-          'IDENTIFIER[PROPERTY], __callGC()')
+      const template = maybeGCTemplate('IDENTIFIER[PROPERTY]')
       mutations.push(template({
         IDENTIFIER: randVarOrObject,
         PROPERTY: randProperty
       }));
     } else if (probability < 0.6) {
-      const template = babelTemplate(
-          'IDENTIFIER[PROPERTY] = RANDOM, __callGC()')
+      const template = maybeGCTemplate('IDENTIFIER[PROPERTY] = RANDOM')
       mutations.push(template({
         IDENTIFIER: randVarOrObject,
         PROPERTY: randProperty,
@@ -82,8 +91,7 @@ class VariableOrObjectMutator extends mutator.Mutator {
           babelTypes.expressionStatement(
               common.callRandomFunction(path, randVarOrObject)));
     } else if (probability < 0.8) {
-      const template = babelTemplate(
-          'VAR = IDENTIFIER, __callGC()')
+      const template = maybeGCTemplate('VAR = IDENTIFIER')
       var randomVar = common.randomVariable(path);
       if (!randomVar) {
         return mutations;
