@@ -6,9 +6,11 @@
 
 #include "src/base/bounded-page-allocator.h"
 #include "src/base/platform/memory.h"
+#include "src/base/platform/mutex.h"
 #include "src/common/ptr-compr-inl.h"
 #include "src/execution/isolate.h"
 #include "src/heap/code-range.h"
+#include "src/heap/read-only-heap.h"
 #include "src/heap/read-only-spaces.h"
 #include "src/heap/trusted-range.h"
 #include "src/sandbox/code-pointer-table-inl.h"
@@ -67,7 +69,7 @@ struct PtrComprCageReservationParams
 IsolateGroup::IsolateGroup() {}
 IsolateGroup::~IsolateGroup() {
   DCHECK_EQ(reference_count_.load(), 0);
-  DCHECK_EQ(isolate_count_.load(), 0);
+  DCHECK_EQ(isolate_count_, 0);
   // If pointer compression is enabled but the external code space is disabled,
   // the pointer cage's page allocator is used for the CodeRange, whose
   // destructor calls it via VirtualMemory::Free.  Therefore we explicitly clear
@@ -202,21 +204,30 @@ CodeRange* IsolateGroup::EnsureCodeRange(size_t requested_size) {
   return code_range_.get();
 }
 
-void IsolateGroup::ClearSharedSpaceIsolate() {
-  DCHECK_EQ(0, IsolateCount());
-  DCHECK(has_shared_space_isolate());
-  shared_space_isolate_ = nullptr;
-}
-
-void IsolateGroup::ClearReadOnlyArtifacts() {
-  DCHECK_EQ(0, IsolateCount());
-  read_only_artifacts_.reset();
-}
-
 ReadOnlyArtifacts* IsolateGroup::InitializeReadOnlyArtifacts() {
   DCHECK(!read_only_artifacts_);
   read_only_artifacts_ = std::make_unique<ReadOnlyArtifacts>();
   return read_only_artifacts_.get();
+}
+
+void IsolateGroup::AddIsolate(Isolate* isolate,
+                              SnapshotData* read_only_snapshot_data,
+                              bool can_rehash) {
+  base::SpinningMutexGuard guard(&mutex_);
+  ++isolate_count_;
+  ReadOnlyHeap::SetUp(isolate, read_only_snapshot_data, can_rehash);
+}
+
+void IsolateGroup::RemoveIsolate(Isolate* isolate) {
+  base::SpinningMutexGuard guard(&mutex_);
+
+  if (--isolate_count_ == 0) {
+    read_only_artifacts_.reset();
+
+    if (has_shared_space_isolate()) {
+      shared_space_isolate_ = nullptr;
+    }
+  }
 }
 
 // static

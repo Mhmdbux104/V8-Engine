@@ -4139,8 +4139,6 @@ Isolate::Isolate(IsolateGroup* isolate_group)
   TRACE_ISOLATE(constructor);
   CheckIsolateLayout();
 
-  isolate_group->IncrementIsolateCount();
-
   // ThreadManager is initialized early to support locking an isolate
   // before it is entered.
   thread_manager_ = new ThreadManager(this);
@@ -4485,7 +4483,7 @@ void Isolate::Deinit() {
   DumpAndResetStats();
 
   heap_.TearDown();
-  ReadOnlyHeap::TearDown(this);
+  isolate_group()->RemoveIsolate(this);
 
   delete inner_pointer_to_code_cache_;
   inner_pointer_to_code_cache_ = nullptr;
@@ -5555,7 +5553,7 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
     trusted_pointer_table().InitializeSpace(heap()->trusted_pointer_space());
 #endif  // V8_ENABLE_SANDBOX
   }
-  ReadOnlyHeap::SetUp(this, read_only_snapshot_data, can_rehash);
+  isolate_group()->AddIsolate(this, read_only_snapshot_data, can_rehash);
   heap_.SetUpSpaces(isolate_data_.new_allocation_info_,
                     isolate_data_.old_allocation_info_);
 
