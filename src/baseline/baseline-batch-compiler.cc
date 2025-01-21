@@ -263,6 +263,9 @@ void BaselineBatchCompiler::EnqueueFunction(DirectHandle<JSFunction> function) {
                               &is_compiled_scope);
     return;
   }
+  IsCompiledScope is_compiled_scope = shared->is_compiled_scope(isolate_);
+  DCHECK(is_compiled_scope->is_compiled());
+  JSFunction::EnsureFeedbackVector(isolate_, function, &is_compiled_scope);
   if (ShouldCompileBatch(*shared)) {
     if (concurrent()) {
       CompileBatchConcurrent(*shared);
