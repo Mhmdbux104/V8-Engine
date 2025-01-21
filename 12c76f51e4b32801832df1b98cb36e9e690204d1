@@ -117,6 +117,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "059deb2a_d6fdffab",
+        "filename": "include/v8-cppgc.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-01-21T18:28:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "61d24af3_1193c71b",
+      "range": {
+        "startLine": 150,
+        "startChar": 7,
+        "endLine": 150,
+        "endChar": 22
+      },
+      "revId": "12c76f51e4b32801832df1b98cb36e9e690204d1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "c9201b99_ef90c15f",
