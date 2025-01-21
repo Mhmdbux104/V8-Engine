@@ -346,6 +346,7 @@ class ObjectHashTableShape : public BaseShape<DirectHandle<Object>> {
   static const int kEntryValueIndex = 1;
   static const int kEntrySize = 2;
   static const bool kMatchNeedsHoleCheck = false;
+  static constexpr const char* kName = "ObjectHashTableShape";
 };
 
 template <typename Derived, typename Shape>
@@ -501,6 +502,7 @@ class NameToIndexShape : public BaseShape<DirectHandle<Name>> {
   static const int kEntryValueIndex = 1;
   static const int kEntrySize = 2;
   static const bool kMatchNeedsHoleCheck = false;
+  static constexpr const char* kName = "NameToIndexShape";
 };
 
 class V8_EXPORT_PRIVATE NameToIndexHashTable
@@ -543,6 +545,7 @@ class RegisteredSymbolTableShape : public BaseShape<DirectHandle<String>> {
   static const int kEntryValueIndex = 1;
   static const int kEntrySize = 2;
   static const bool kMatchNeedsHoleCheck = false;
+  static constexpr const char* kName = "RegisteredSymbolTableShape";
 };
 
 class RegisteredSymbolTable

@@ -172,6 +172,7 @@ class NameDictionaryShape : public BaseNameDictionaryShape {
   static const int kPrefixSize = 3;
   static const int kEntrySize = 3;
   static const bool kMatchNeedsHoleCheck = false;
+  static constexpr const char* kName = "NameDictionaryShape";
 };
 
 template <typename Derived, typename Shape>
@@ -277,6 +278,8 @@ class V8_EXPORT_PRIVATE GlobalDictionaryShape : public BaseNameDictionaryShape {
                                        Tagged<Object> object);
 
   static const bool kMatchNeedsHoleCheck = true;
+  static constexpr const char* kName = "GlobalDictionaryShape";
+
   static const int kPrefixSize = 2;
   static const int kEntrySize = 1;
 
@@ -333,6 +336,8 @@ class NumberDictionaryBaseShape : public BaseDictionaryShape<uint32_t> {
                                        Tagged<Object> object);
 
   static const bool kMatchNeedsHoleCheck = true;
+  static constexpr const char* kName = "NumberDictionaryBaseShape";
+
 };
 
 class NumberDictionaryShape : public NumberDictionaryBaseShape {

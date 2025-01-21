@@ -5493,6 +5493,8 @@ InternalIndex HashTable<Derived, Shape>::FindInsertionEntry(
     PtrComprCageBase cage_base, ReadOnlyRoots roots, uint32_t hash) {
   uint32_t capacity = Capacity();
   uint32_t count = 1;
+  printf("FindInsertionEntry, shape name: %s\n", Shape::kName);
+  // gdb: break objects.cc:5497
   // EnsureCapacity will guarantee the hash table is never full.
   for (InternalIndex entry = FirstProbe(hash, capacity);;
        entry = NextProbe(entry, count++, capacity)) {

@@ -207,6 +207,7 @@ class TaggedArrayShape final : public AllStatic {
   using CompressionScheme = V8HeapCompressionScheme;
   static constexpr RootIndex kMapRootIndex = RootIndex::kFixedArrayMap;
   static constexpr bool kLengthEqualsCapacity = true;
+  static constexpr const char* kName = "TaggedArrayShape lol!";
 };
 
 // FixedArray describes fixed-sized arrays with element type Object.
