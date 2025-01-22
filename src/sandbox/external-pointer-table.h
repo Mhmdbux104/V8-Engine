@@ -325,7 +325,7 @@ class V8_EXPORT_PRIVATE ExternalPointerTable
   using EvacuateMarkMode = ExternalPointerTableEntry::EvacuateMarkMode;
 
   // Size of an ExternalPointerTable, for layout computation in IsolateData.
-  static constexpr int kSize = 2 * kSystemPointerSize;
+  static constexpr int kSize = 0x58;
 
   ExternalPointerTable() = default;
   ExternalPointerTable(const ExternalPointerTable&) = delete;

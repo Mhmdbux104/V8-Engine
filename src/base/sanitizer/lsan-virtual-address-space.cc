@@ -35,6 +35,12 @@ Address LsanVirtualAddressSpace::AllocatePages(Address hint, size_t size,
   return result;
 }
 
+Address LsanVirtualAddressSpace::AllocatePageArray(
+    Address hint, size_t size, size_t count, size_t alignment,
+    PagePermissions permissions) {
+  UNREACHABLE();
+}
+
 void LsanVirtualAddressSpace::FreePages(Address address, size_t size) {
   vas_->FreePages(address, size);
 #if defined(LEAK_SANITIZER)
