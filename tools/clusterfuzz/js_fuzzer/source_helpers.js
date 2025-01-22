@@ -198,6 +198,13 @@ function resolveLoads(originalFilePath, ast) {
       // Add the dependency path.
       dependencies.push(resolvedPath);
     }
+
+    MemberExpression(path) {
+      const object = path.node.object;
+      if (babelTypes.isIdentifier(object) && object.name == 'Sandbox') {
+        
+      }
+    }
   });
   return dependencies;
 }
