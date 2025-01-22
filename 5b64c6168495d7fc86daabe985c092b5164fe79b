@@ -88,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ca8de58_c313ac0e",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-22T19:01:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa6b297c_c63a1685",
+      "range": {
+        "startLine": 83,
+        "startChar": 17,
+        "endLine": 83,
+        "endChar": 23
+      },
+      "revId": "5b64c6168495d7fc86daabe985c092b5164fe79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0aa4b536_2e19f7b8",
@@ -101,6 +125,30 @@
       "writtenOn": "2025-01-22T17:11:39Z",
       "side": 1,
       "message": "nit: move above `WaitUntilTasksStoppedForIsolate` since it\u0027s an implementation of `OptimizingCompileDispatcherQueue`, not `OptimizingCompileDispatcher`",
+      "range": {
+        "startLine": 176,
+        "startChar": 58,
+        "endLine": 176,
+        "endChar": 65
+      },
+      "revId": "5b64c6168495d7fc86daabe985c092b5164fe79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8c8ecbe9_3f8844aa",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-22T19:01:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "0aa4b536_2e19f7b8",
       "range": {
         "startLine": 176,
         "startChar": 58,
@@ -181,6 +229,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "168dc9b2_a41f41fd",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-22T19:01:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ed72c9ef_d0abea60",
+      "range": {
+        "startLine": 180,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 31
+      },
+      "revId": "5b64c6168495d7fc86daabe985c092b5164fe79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa7389fa_6c3e515f",
@@ -194,6 +266,30 @@
       "writtenOn": "2025-01-22T17:11:39Z",
       "side": 1,
       "message": "this deserves a comment",
+      "range": {
+        "startLine": 26,
+        "startChar": 15,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "5b64c6168495d7fc86daabe985c092b5164fe79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "062ec466_3a62ef92",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-22T19:01:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "fa7389fa_6c3e515f",
       "range": {
         "startLine": 26,
         "startChar": 15,
