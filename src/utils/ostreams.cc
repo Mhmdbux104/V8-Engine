@@ -177,7 +177,7 @@ std::ostream& operator<<(std::ostream& os, const AsHex& hex) {
   DCHECK_GE(sizeof(hex.value) * 2, hex.min_width);
   static constexpr size_t kMaxHexLength = 3 + sizeof(hex.value) * 2;
   char buf[kMaxHexLength];
-  snprintf(buf, kMaxHexLength, "%s%.*" PRIx64, hex.with_prefix ? "0x" : "",
+  snprintf(buf, sizeof(buf), "%s%.*" PRIx64, hex.with_prefix ? "0x" : "",
            hex.min_width, hex.value);
   return os << buf;
 }
