@@ -4,6 +4,7 @@
 
 from testrunner.local import testsuite
 from testrunner.objects import testcase
+from testrunner.outproc import base
 
 SUB_TESTS = [
     'inspector',
@@ -22,6 +23,17 @@ SUB_TESTS = [
     'wasm/init_expr',
     'wasm/streaming',
 ]
+
+
+class OutProc(base.OutProc):
+  """
+  Fuzzers are allowed to return -1 or 0 (see
+  https://llvm.org/docs/LibFuzzer.html#rejecting-unwanted-inputs).
+  """
+
+  def _is_failure_output(self, output):
+    # -1 gets converted to 255.
+    return output.exit_code != 0 and output.exit_code != 255
 
 class VariantsGenerator(testsuite.VariantsGenerator):
   def _get_variants(self, test):
@@ -49,7 +61,6 @@ class TestSuite(testsuite.TestSuite):
   def _variants_gen_class(self):
     return VariantsGenerator
 
-
 class TestCase(testcase.TestCase):
   def _get_files_params(self):
     return [self.suite.root / self.path]
@@ -66,3 +77,7 @@ class TestCase(testcase.TestCase):
   def get_shell(self):
     fuzzer_name = '_'.join(self.path.parts[:-1])
     return f'v8_simple_{fuzzer_name}_fuzzer'
+
+  @property
+  def output_proc(self):
+    return OutProc(self.expected_outcomes)
