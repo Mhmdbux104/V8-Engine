@@ -2343,10 +2343,12 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
 
   void set_battery_saver_mode_enabled(bool battery_saver_mode_enabled) {
     battery_saver_mode_enabled_ = battery_saver_mode_enabled;
+    heap()->NotifyPriorityUpdate();
   }
 
   void set_memory_saver_mode_enabled(bool memory_saver_mode_enabled) {
     memory_saver_mode_enabled_ = memory_saver_mode_enabled;
+    heap()->NotifyPriorityUpdate();
   }
 
   std::list<std::unique_ptr<detail::WaiterQueueNode>>&
