@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b59be98a_85d56599",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-22T17:32:44Z",
+      "side": 1,
+      "message": "Ignore, I missed that the input queue was drained already.",
+      "parentUuid": "11394e3e_2e15b3e2",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 9
+      },
+      "revId": "5b64c6168495d7fc86daabe985c092b5164fe79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fa6b297c_c63a1685",
@@ -100,6 +124,30 @@
       "writtenOn": "2025-01-22T17:11:39Z",
       "side": 1,
       "message": "why notify here? I would expect that we only ever increase the amount of running tasks with Dequeue, so it wouldn\u0027t help the `IsTaskRunningForIsolate` pass",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 29
+      },
+      "revId": "5b64c6168495d7fc86daabe985c092b5164fe79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7a6550d_1c5f3aea",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-22T17:32:44Z",
+      "side": 1,
+      "message": "Ignore, discussed offline that this is in fact decrementing the active tasks.",
+      "parentUuid": "badd5e27_bc018ef1",
       "range": {
         "startLine": 179,
         "startChar": 2,
