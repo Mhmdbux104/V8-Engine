@@ -5240,6 +5240,8 @@ Handle<Object> JSPromise::TriggerPromiseReactions(
   return isolate->factory()->undefined_value();
 }
 
+uint32_t EphemeronHashTableShape::kHashBits = PropertyArray::HashField::kSize;
+
 template <typename Derived, typename Shape>
 void HashTable<Derived, Shape>::IteratePrefix(ObjectVisitor* v) {
   BodyDescriptorBase::IteratePointers(this, 0, kElementsStartOffset, v);
@@ -5324,7 +5326,8 @@ InternalIndex HashTable<Derived, Shape>::EntryForProbe(ReadOnlyRoots roots,
                                                        InternalIndex expected) {
   uint32_t hash = TodoShape::HashForObject(roots, k);
   uint32_t capacity = this->Capacity();
-  InternalIndex entry = FirstProbe(hash, capacity);
+  InternalIndex entry = FirstProbe(hash, capacity, TodoShape::kDoHashSpreading,
+                                   TodoShape::kHashBits);
   for (int i = 1; i < probe; i++) {
     if (entry == expected) return expected;
     entry = NextProbe(entry, i, capacity);
@@ -5494,8 +5497,9 @@ InternalIndex HashTable<Derived, Shape>::FindInsertionEntry(
   uint32_t capacity = Capacity();
   uint32_t count = 1;
   // EnsureCapacity will guarantee the hash table is never full.
-  for (InternalIndex entry = FirstProbe(hash, capacity);;
-       entry = NextProbe(entry, count++, capacity)) {
+  for (InternalIndex entry = FirstProbe(
+           hash, capacity, TodoShape::kDoHashSpreading, TodoShape::kHashBits);
+       ; entry = NextProbe(entry, count++, capacity)) {
     if (!IsKey(roots, KeyAt(cage_base, entry))) return entry;
   }
 }
@@ -5518,8 +5522,9 @@ GlobalDictionary::TryFindPropertyCellForConcurrentLookupIterator(
   Tagged<Object> undefined = roots.undefined_value();
   Tagged<Object> the_hole = roots.the_hole_value();
   // EnsureCapacity will guarantee the hash table is never full.
-  for (InternalIndex entry = FirstProbe(hash, capacity);;
-       entry = NextProbe(entry, count++, capacity)) {
+  for (InternalIndex entry = FirstProbe(
+           hash, capacity, TodoShape::kDoHashSpreading, TodoShape::kHashBits);
+       ; entry = NextProbe(entry, count++, capacity)) {
     Tagged<Object> element = KeyAt(cage_base, entry, kRelaxedLoad);
     if (isolate->heap()->IsPendingAllocation(element)) return {};
     if (element == undefined) return {};
@@ -6014,7 +6019,7 @@ void RehashObjectHashTableAndGCIfNeeded(Isolate* isolate, HandleType<T> table) {
   // isn't enough to avoid a crash.
   if (!table->HasSufficientCapacityToAdd(1)) {
     int nof = table->NumberOfElements() + 1;
-    int capacity = T::ComputeCapacity(nof * 2);
+    int capacity = T::ComputeCapacity(nof);
     if (capacity > T::kMaxCapacity) {
       for (size_t i = 0; i < 2; ++i) {
         isolate->heap()->CollectAllGarbage(
@@ -6748,7 +6753,8 @@ EXTERN_DEFINE_HASH_TABLE(NameToIndexHashTable, NameToIndexShape)
 EXTERN_DEFINE_HASH_TABLE(RegisteredSymbolTable, RegisteredSymbolTableShape)
 
 EXTERN_DEFINE_OBJECT_BASE_HASH_TABLE(ObjectHashTable, ObjectHashTableShape)
-EXTERN_DEFINE_OBJECT_BASE_HASH_TABLE(EphemeronHashTable, ObjectHashTableShape)
+EXTERN_DEFINE_OBJECT_BASE_HASH_TABLE(EphemeronHashTable,
+                                     EphemeronHashTableShape)
 
 EXTERN_DEFINE_MULTI_OBJECT_BASE_HASH_TABLE(ObjectTwoHashTable, 2)
 
