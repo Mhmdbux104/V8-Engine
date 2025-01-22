@@ -29,5 +29,7 @@ void UnifiedHeapMarkingState::Update(
   DCHECK_NOT_NULL(heap_);
 }
 
+Isolate* UnifiedHeapMarkingState::isolate() { return heap_->isolate(); }
+
 }  // namespace internal
 }  // namespace v8

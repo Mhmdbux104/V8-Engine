@@ -28,6 +28,8 @@ class UnifiedHeapMarkingState final {
 
   V8_INLINE void MarkAndPush(const TracedReferenceBase&);
 
+  Isolate* isolate();
+
  private:
   Heap* const heap_;
   MarkingState* const marking_state_;
