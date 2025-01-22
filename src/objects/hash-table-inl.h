@@ -142,8 +142,9 @@ InternalIndex HashTable<Derived, Shape>::FindEntry(PtrComprCageBase cage_base,
   Tagged<Object> the_hole = roots.the_hole_value();
   DCHECK_EQ(TodoShape::Hash(roots, key), static_cast<uint32_t>(hash));
   // EnsureCapacity will guarantee the hash table is never full.
-  for (InternalIndex entry = FirstProbe(hash, capacity);;
-       entry = NextProbe(entry, count++, capacity)) {
+  for (InternalIndex entry = FirstProbe(
+           hash, capacity, TodoShape::kDoHashSpreading, TodoShape::kHashBits);
+       ; entry = NextProbe(entry, count++, capacity)) {
     Tagged<Object> element = KeyAt(cage_base, entry);
     // Empty entry. Uses raw unchecked accessors because it is called by the
     // string table during bootstrapping.
@@ -255,8 +256,8 @@ bool ObjectHashSet::Has(Isolate* isolate, DirectHandle<Object> key) {
       .is_found();
 }
 
-bool ObjectHashTableShape::IsMatch(DirectHandle<Object> key,
-                                   Tagged<Object> other) {
+bool ObjectHashTableShapeBase::IsMatch(DirectHandle<Object> key,
+                                       Tagged<Object> other) {
   return Object::SameValue(*key, other);
 }
 
@@ -289,13 +290,13 @@ uint32_t NameToIndexShape::Hash(ReadOnlyRoots roots, DirectHandle<Name> key) {
   return key->hash();
 }
 
-uint32_t ObjectHashTableShape::Hash(ReadOnlyRoots roots,
-                                    DirectHandle<Object> key) {
+uint32_t ObjectHashTableShapeBase::Hash(ReadOnlyRoots roots,
+                                        DirectHandle<Object> key) {
   return Smi::ToInt(Object::GetHash(*key));
 }
 
-uint32_t ObjectHashTableShape::HashForObject(ReadOnlyRoots roots,
-                                             Tagged<Object> other) {
+uint32_t ObjectHashTableShapeBase::HashForObject(ReadOnlyRoots roots,
+                                                 Tagged<Object> other) {
   return Smi::ToInt(Object::GetHash(other));
 }
 

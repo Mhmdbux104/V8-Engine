@@ -111,8 +111,20 @@ class V8_EXPORT_PRIVATE HashTableBase : public NON_EXPORTED_BASE(FixedArray) {
   inline void SetNumberOfDeletedElements(int nod);
 
   // Returns probe entry.
-  inline static InternalIndex FirstProbe(uint32_t hash, uint32_t size) {
-    return InternalIndex(hash & (size - 1));
+  inline static InternalIndex FirstProbe(uint32_t hash, uint32_t size,
+                                         bool do_hash_spreading,
+                                         uint32_t hash_bits) {
+    if (!do_hash_spreading || size <= (1 << hash_bits)) {
+      return InternalIndex(hash & (size - 1));
+    }
+    // If the hash only has N bits and size is large, the hashes will all be
+    // clustered at the beginning of the hash table. This distributes the
+    // items more evenly and makes the lookup chains shorter.
+    DCHECK_GE(hash_bits, 1);
+    DCHECK_LE(hash_bits, 32);
+    uint32_t coefficient = size >> hash_bits;
+    DCHECK_GE(coefficient, 2);
+    return InternalIndex((hash * coefficient) & (size - 1));
   }
 
   inline static InternalIndex NextProbe(InternalIndex last, uint32_t number,
@@ -335,7 +347,7 @@ class HashTableKey {
   uint32_t hash_ = 0;
 };
 
-class ObjectHashTableShape : public BaseShape<DirectHandle<Object>> {
+class ObjectHashTableShapeBase : public BaseShape<DirectHandle<Object>> {
  public:
   static inline bool IsMatch(DirectHandle<Object> key, Tagged<Object> other);
   static inline uint32_t Hash(ReadOnlyRoots roots, DirectHandle<Object> key);
@@ -346,6 +358,18 @@ class ObjectHashTableShape : public BaseShape<DirectHandle<Object>> {
   static const int kEntryValueIndex = 1;
   static const int kEntrySize = 2;
   static const bool kMatchNeedsHoleCheck = false;
+};
+
+class ObjectHashTableShape : public ObjectHashTableShapeBase {
+ public:
+  static const bool kDoHashSpreading = false;
+  static const uint32_t kHashBits = 0;
+};
+
+class EphemeronHashTableShape : public ObjectHashTableShapeBase {
+ public:
+  static const bool kDoHashSpreading = true;
+  static const uint32_t kHashBits;
 };
 
 template <typename Derived, typename Shape>
@@ -405,14 +429,15 @@ class V8_EXPORT_PRIVATE ObjectHashTable
   DECL_PRINTER(ObjectHashTable)
 };
 
-EXTERN_DECLARE_OBJECT_BASE_HASH_TABLE(EphemeronHashTable, ObjectHashTableShape)
+EXTERN_DECLARE_OBJECT_BASE_HASH_TABLE(EphemeronHashTable,
+                                      EphemeronHashTableShape)
 
 // EphemeronHashTable is similar to ObjectHashTable but gets special treatment
 // by the GC. The GC treats its entries as ephemerons: both key and value are
 // weak references, however if the key is strongly reachable its corresponding
 // value is also kept alive.
 class V8_EXPORT_PRIVATE EphemeronHashTable
-    : public ObjectHashTableBase<EphemeronHashTable, ObjectHashTableShape> {
+    : public ObjectHashTableBase<EphemeronHashTable, EphemeronHashTableShape> {
  public:
   static inline Handle<Map> GetMap(RootsTable& roots);
 
@@ -423,8 +448,8 @@ class V8_EXPORT_PRIVATE EphemeronHashTable
   friend class MarkCompactCollector;
   friend class MinorMarkSweepCollector;
   friend class ScavengerCollector;
-  friend class HashTable<EphemeronHashTable, ObjectHashTableShape>;
-  friend class ObjectHashTableBase<EphemeronHashTable, ObjectHashTableShape>;
+  friend class HashTable<EphemeronHashTable, EphemeronHashTableShape>;
+  friend class ObjectHashTableBase<EphemeronHashTable, EphemeronHashTableShape>;
   inline void set_key(int index, Tagged<Object> value);
   inline void set_key(int index, Tagged<Object> value, WriteBarrierMode mode);
 };
@@ -501,6 +526,8 @@ class NameToIndexShape : public BaseShape<DirectHandle<Name>> {
   static const int kEntryValueIndex = 1;
   static const int kEntrySize = 2;
   static const bool kMatchNeedsHoleCheck = false;
+  static const bool kDoHashSpreading = false;
+  static const uint32_t kHashBits = 0;
 };
 
 class V8_EXPORT_PRIVATE NameToIndexHashTable
@@ -543,6 +570,8 @@ class RegisteredSymbolTableShape : public BaseShape<DirectHandle<String>> {
   static const int kEntryValueIndex = 1;
   static const int kEntrySize = 2;
   static const bool kMatchNeedsHoleCheck = false;
+  static const bool kDoHashSpreading = false;
+  static const uint32_t kHashBits = 0;
 };
 
 class RegisteredSymbolTable
