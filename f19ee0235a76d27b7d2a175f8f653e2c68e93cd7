@@ -16,6 +16,23 @@
       "message": "PTAL.\nMichael for the change in `test/fuzzer/testcfg.py`. Matthias for the rest.",
       "revId": "f19ee0235a76d27b7d2a175f8f653e2c68e93cd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1dbcdf2_b9efa086",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-22T10:13:55Z",
+      "side": 1,
+      "message": "LGTM on the test runner. Would it also be possible to discard slow runs as uninteresting? To discourage a run to become slower and slower? Do we have the possibility to internally do our own measurement of the timing and then set a maximum beyond which we could return -1?",
+      "revId": "f19ee0235a76d27b7d2a175f8f653e2c68e93cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
