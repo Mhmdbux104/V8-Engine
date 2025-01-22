@@ -936,7 +936,7 @@ V8_OBJECT
 template <class T>
 class TrustedPodArray : public PodArrayBase<T, TrustedByteArray> {
  public:
-  static Handle<TrustedPodArray<T>> New(Isolate* isolate, int length);
+  static DirectHandle<TrustedPodArray<T>> New(Isolate* isolate, int length);
   static DirectHandle<TrustedPodArray<T>> New(LocalIsolate* isolate,
                                               int length);
 } V8_OBJECT_END;
