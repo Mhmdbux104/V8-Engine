@@ -1273,7 +1273,8 @@ void Scavenger::Finalize() {
       local_pretenuring_feedback_);
   for (const auto& it : local_ephemeron_remembered_set_) {
     DCHECK_IMPLIES(!MemoryChunk::FromHeapObject(it.first)->IsLargePage(),
-                   !HeapLayout::InYoungGeneration(it.first));
+                   !HeapLayout::InYoungGeneration(it.first) ||
+                       HeapLayout::IsSelfForwarded(it.first));
     heap()->ephemeron_remembered_set()->RecordEphemeronKeyWrites(
         it.first, std::move(it.second));
   }
