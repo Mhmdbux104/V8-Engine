@@ -66,6 +66,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "81ab9912_35e01c5f",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-01-22T18:36:36Z",
+      "side": 1,
+      "message": "There should be no such restriction.",
+      "parentUuid": "9e02fd3b_1d81399d",
+      "range": {
+        "startLine": 263,
+        "startChar": 55,
+        "endLine": 263,
+        "endChar": 75
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "970497bb_169a81f2",
         "filename": "src/wasm/canonical-types.h",
         "patchSetId": 10
@@ -204,6 +228,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "12893562_ef7a4d60",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-01-22T18:36:36Z",
+      "side": 1,
+      "message": "I think it would be better to support shared continuation types (but not values!) from the start. The shared-everything threads proposal uniformly allows all abstract and declared heap types to have both shared and non-shared versions, and making exceptions to that blanket rule introduces more complexity and edge cases than it\u0027s worth.",
+      "parentUuid": "9a273fbf_2f7abab4",
+      "range": {
+        "startLine": 392,
+        "startChar": 44,
+        "endLine": 393,
+        "endChar": 50
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b18829e4_8610fe7d",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 10
@@ -261,6 +309,30 @@
       "writtenOn": "2025-01-22T15:30:06Z",
       "side": 1,
       "message": "`cont` types never have a nontrivial supertype, right? Why do we need this parameter?\nSame question for `is_final` and `is_shared`.",
+      "range": {
+        "startLine": 477,
+        "startChar": 49,
+        "endLine": 477,
+        "endChar": 74
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2723c3c_7e277027",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1155467
+      },
+      "writtenOn": "2025-01-22T18:36:36Z",
+      "side": 1,
+      "message": "Continuation types can be final and shared and have a declared supertype just like any other heap type definition.",
+      "parentUuid": "1c2a7718_e991cfe6",
       "range": {
         "startLine": 477,
         "startChar": 49,
