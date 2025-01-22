@@ -16,6 +16,46 @@
       "message": "PTAL.\nYet another huge but very simple CL, almost all automatic migrations (patchset #1)\nand very few other changes, minor fixes and rebases (remaining patchsets).\nAgain, the `DUMMY_indirect_handle` conversions are not shown.",
       "revId": "34bfa7b30126be70f2f37c82283eecb506981f57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e325d4a_2df6af82",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-22T19:39:42Z",
+      "side": 1,
+      "message": "lgtm % question",
+      "revId": "34bfa7b30126be70f2f37c82283eecb506981f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c28be041_6a1c7385",
+        "filename": "src/heap/local-factory-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-22T19:39:42Z",
+      "side": 1,
+      "message": "If we previously could return `DirectHandle` here, why do we now need to return an `IndirectHandle`?",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "34bfa7b30126be70f2f37c82283eecb506981f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
