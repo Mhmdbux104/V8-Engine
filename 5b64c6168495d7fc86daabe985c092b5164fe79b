@@ -16,6 +16,144 @@
       "message": "PTAL",
       "revId": "5b64c6168495d7fc86daabe985c092b5164fe79b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11394e3e_2e15b3e2",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-22T17:11:39Z",
+      "side": 1,
+      "message": "I think there is a race here between this thread starting, `WaitUntilTasksStoppedForIsolate` being called, and then the NextInput for that isolate being dequeued. I think `WaitUntilTasksStoppedForIsolate` would have to also drain the input queue for the isolate.",
+      "range": {
+        "startLine": 34,
+        "startChar": 4,
+        "endLine": 34,
+        "endChar": 9
+      },
+      "revId": "5b64c6168495d7fc86daabe985c092b5164fe79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa6b297c_c63a1685",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-22T17:11:39Z",
+      "side": 1,
+      "message": "since this is the only place this resizes, it could be a `base::OwnedVector` rather than a `std::vector`, to make explicit the fact that it doesn\u0027t change.",
+      "range": {
+        "startLine": 83,
+        "startChar": 17,
+        "endLine": 83,
+        "endChar": 23
+      },
+      "revId": "5b64c6168495d7fc86daabe985c092b5164fe79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0aa4b536_2e19f7b8",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-22T17:11:39Z",
+      "side": 1,
+      "message": "nit: move above `WaitUntilTasksStoppedForIsolate` since it\u0027s an implementation of `OptimizingCompileDispatcherQueue`, not `OptimizingCompileDispatcher`",
+      "range": {
+        "startLine": 176,
+        "startChar": 58,
+        "endLine": 176,
+        "endChar": 65
+      },
+      "revId": "5b64c6168495d7fc86daabe985c092b5164fe79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "badd5e27_bc018ef1",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 179,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-22T17:11:39Z",
+      "side": 1,
+      "message": "why notify here? I would expect that we only ever increase the amount of running tasks with Dequeue, so it wouldn\u0027t help the `IsTaskRunningForIsolate` pass",
+      "range": {
+        "startLine": 179,
+        "startChar": 2,
+        "endLine": 179,
+        "endChar": 29
+      },
+      "revId": "5b64c6168495d7fc86daabe985c092b5164fe79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed72c9ef_d0abea60",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-22T17:11:39Z",
+      "side": 1,
+      "message": "maybe this should be a DCHECK, we shouldn\u0027t expect a live task_state to be passed in here. I realise that we don\u0027t clear it elsewhere, but that currently means that we can \"leak\" an isolate task as still running because of `delegate-\u003eShouldYield()`",
+      "range": {
+        "startLine": 180,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 31
+      },
+      "revId": "5b64c6168495d7fc86daabe985c092b5164fe79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa7389fa_6c3e515f",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-22T17:11:39Z",
+      "side": 1,
+      "message": "this deserves a comment",
+      "range": {
+        "startLine": 26,
+        "startChar": 15,
+        "endLine": 26,
+        "endChar": 40
+      },
+      "revId": "5b64c6168495d7fc86daabe985c092b5164fe79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
