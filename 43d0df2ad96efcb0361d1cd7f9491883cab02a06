@@ -16,6 +16,52 @@
       "message": "PTAL",
       "revId": "43d0df2ad96efcb0361d1cd7f9491883cab02a06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bea712eb_84f01bf3",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 1171,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-22T09:40:38Z",
+      "side": 1,
+      "message": "how about `TryQueueForOptimization`?",
+      "range": {
+        "startLine": 1171,
+        "startChar": 49,
+        "endLine": 1171,
+        "endChar": 69
+      },
+      "revId": "43d0df2ad96efcb0361d1cd7f9491883cab02a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3bffcf2_7a517a56",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-22T09:40:38Z",
+      "side": 1,
+      "message": "I\u0027m wondering if this (both here and in QueueForOpt) should be `\u0026` or `\u0026\u0026` -- neither is wrong, I don\u0027t think, so it\u0027s more a question of aesthetics and consistency.",
+      "range": {
+        "startLine": 56,
+        "startChar": 54,
+        "endLine": 56,
+        "endChar": 55
+      },
+      "revId": "43d0df2ad96efcb0361d1cd7f9491883cab02a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
