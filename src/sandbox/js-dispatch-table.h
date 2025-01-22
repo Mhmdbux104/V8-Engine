@@ -175,7 +175,7 @@ class V8_EXPORT_PRIVATE JSDispatchTable
 
  public:
   // Size of a JSDispatchTable, for layout computation in IsolateData.
-  static constexpr int kSize = 2 * kSystemPointerSize;
+  static constexpr int kSize = 2 * kSystemPointerSize + 0x48;
 
 #ifdef V8_ENABLE_SANDBOX
   static_assert(kMaxJSDispatchEntries == kMaxCapacity);
