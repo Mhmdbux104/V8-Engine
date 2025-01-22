@@ -16,15 +16,19 @@
 namespace array {
 class SortState extends HeapObject {
   macro Compare(implicit context: Context)(x: JSAny, y: JSAny): Number {
-    const sortCompare: CompareBuiltinFn = this.sortComparePtr;
+    let sortCompare: CompareBuiltinFn;
+    if(this.userCmpFn != Undefined) {
+      sortCompare = SortCompareUserFn;
+    } else {
+      sortCompare = SortCompareDefault;
+    }
     return sortCompare(context, this.userCmpFn, x, y);
   }
 
   macro CheckAccessor(implicit context: Context)(): void labels Bailout {
     if (!IsFastJSArray(this.receiver, context)) goto Bailout;
 
-    const canUseSameAccessorFn: CanUseSameAccessorFn =
-        this.canUseSameAccessorFn;
+    const canUseSameAccessorFn = this.GetCanUseSameAccessorFn();
 
     if (!canUseSameAccessorFn(
             context, this.receiver, this.initialReceiverMap,
@@ -33,14 +37,83 @@ class SortState extends HeapObject {
     }
   }
 
-  macro ResetToGenericAccessor(isToSorted: constexpr bool): void {
-    if constexpr (isToSorted) {
-      this.loadFn = LoadNoHasPropertyCheck<GenericElementsAccessor>;
-    } else {
-      this.loadFn = Load<GenericElementsAccessor>;
+  macro ResetToGenericAccessor(_isToSorted: constexpr bool): void {
+    this.isResetToGeneric = True;
+  }
+
+  macro GetLoadFn(implicit context: Context)(isToSorted: constexpr bool): LoadFn {
+    try {
+      if (this.isResetToGeneric == True) goto Slow;
+      Cast<FastJSArray>(this.receiver) otherwise Slow;
+
+      const elementsKind: ElementsKind = this.receiver.map.elements_kind;
+      if (IsDoubleElementsKind(elementsKind)) {
+        return Load<FastDoubleElements>;
+      } else if (IsFastSmiElementsKind(elementsKind)) {
+        return Load<FastSmiElements>;
+      } else {
+        return Load<FastObjectElements>;
+      }
+    } label Slow {
+      if constexpr (isToSorted) {
+        return LoadNoHasPropertyCheck<GenericElementsAccessor>;
+      } else {
+        return Load<GenericElementsAccessor>;
+      }
     }
-    this.storeFn = Store<GenericElementsAccessor>;
-    this.deleteFn = Delete<GenericElementsAccessor>;
+  }
+
+  macro GetStoreFn(implicit context: Context)(): StoreFn {
+    try {
+      if (this.isResetToGeneric == True) goto Slow;
+      Cast<FastJSArray>(this.receiver) otherwise Slow;
+
+      const elementsKind: ElementsKind = this.receiver.map.elements_kind;
+      if (IsDoubleElementsKind(elementsKind)) {
+        return Store<FastDoubleElements>;
+      } else if (IsFastSmiElementsKind(elementsKind)) {
+        return Store<FastSmiElements>;
+      } else {
+        return Store<FastObjectElements>;
+      }
+    } label Slow {
+      return Store<GenericElementsAccessor>;
+    }
+  }
+
+  macro GetDeleteFn(implicit context: Context)(): DeleteFn {
+    try {
+      if (this.isResetToGeneric == True) goto Slow;
+      Cast<FastJSArray>(this.receiver) otherwise Slow;
+
+      const elementsKind: ElementsKind = this.receiver.map.elements_kind;
+      if (IsDoubleElementsKind(elementsKind)) {
+        return Delete<FastDoubleElements>;
+      } else if (IsFastSmiElementsKind(elementsKind)) {
+        return Delete<FastSmiElements>;
+      } else {
+        return Delete<FastObjectElements>;
+      }
+    } label Slow {
+      return Delete<GenericElementsAccessor>;
+    }
+  }
+
+  macro GetCanUseSameAccessorFn(implicit context: Context)(): CanUseSameAccessorFn {
+    try {
+      Cast<FastJSArray>(this.receiver) otherwise Slow;
+
+      const elementsKind: ElementsKind = this.receiver.map.elements_kind;
+      if (IsDoubleElementsKind(elementsKind)) {
+        return CanUseSameAccessor<FastDoubleElements>;
+      } else if (IsFastSmiElementsKind(elementsKind)) {
+        return CanUseSameAccessor<FastSmiElements>;
+      } else {
+        return CanUseSameAccessor<FastObjectElements>;
+      }
+    } label Slow {
+      return CanUseSameAccessor<GenericElementsAccessor>;
+    }
   }
 
   // The receiver of the Array.p.sort call.
@@ -55,18 +128,7 @@ class SortState extends HeapObject {
   // If the user provided a comparison function, it is stored here.
   userCmpFn: Undefined|Callable;
 
-  // Function pointer to the comparison function. This can either be a builtin
-  // that calls the user-provided comparison function or "SortDefault", which
-  // uses ToString and a lexicographical compare.
-  sortComparePtr: CompareBuiltinFn;
-
-  // The following four function pointer represent an Accessor/Path.
-  // These are used to Load/Store/Delete elements and to check whether
-  // to bail to the baseline GenericElementsAccessor.
-  loadFn: LoadFn;
-  storeFn: StoreFn;
-  deleteFn: DeleteFn;
-  canUseSameAccessorFn: CanUseSameAccessorFn;
+  isResetToGeneric: Boolean;
 
   // This controls when we get *into* galloping mode. It's initialized to
   // kMinGallop. mergeLow and mergeHigh tend to nudge it higher for random
@@ -146,16 +208,10 @@ transitioning macro NewSortState(
     implicit context: Context)(receiver: JSReceiver,
     comparefn: Undefined|Callable, initialReceiverLength: Number,
     isToSorted: constexpr bool): SortState {
-  const sortComparePtr =
-      comparefn != Undefined ? SortCompareUserFn : SortCompareDefault;
   const map = receiver.map;
-  let loadFn: LoadFn;
-  let storeFn: StoreFn;
-  let deleteFn: DeleteFn;
-  let canUseSameAccessorFn: CanUseSameAccessorFn;
 
-  try {
-    const a: FastJSArray = Cast<FastJSArray>(receiver) otherwise Slow;
+  if (Is<FastJSArray>(receiver)) {
+    const a = UnsafeCast<FastJSArray>(receiver);
 
     if constexpr (!isToSorted) {
       // Copy copy-on-write (COW) arrays if we're doing Array.prototype.sort,
@@ -163,33 +219,6 @@ transitioning macro NewSortState(
       // by copy.
       array::EnsureWriteableFastElements(a);
     }
-
-    const elementsKind: ElementsKind = map.elements_kind;
-    if (IsDoubleElementsKind(elementsKind)) {
-      loadFn = Load<FastDoubleElements>;
-      storeFn = Store<FastDoubleElements>;
-      deleteFn = Delete<FastDoubleElements>;
-      canUseSameAccessorFn = CanUseSameAccessor<FastDoubleElements>;
-    } else if (IsFastSmiElementsKind(elementsKind)) {
-      loadFn = Load<FastSmiElements>;
-      storeFn = Store<FastSmiElements>;
-      deleteFn = Delete<FastSmiElements>;
-      canUseSameAccessorFn = CanUseSameAccessor<FastSmiElements>;
-    } else {
-      loadFn = Load<FastObjectElements>;
-      storeFn = Store<FastObjectElements>;
-      deleteFn = Delete<FastObjectElements>;
-      canUseSameAccessorFn = CanUseSameAccessor<FastObjectElements>;
-    }
-  } label Slow {
-    if constexpr (isToSorted) {
-      loadFn = LoadNoHasPropertyCheck<GenericElementsAccessor>;
-    } else {
-      loadFn = Load<GenericElementsAccessor>;
-    }
-    storeFn = Store<GenericElementsAccessor>;
-    deleteFn = Delete<GenericElementsAccessor>;
-    canUseSameAccessorFn = CanUseSameAccessor<GenericElementsAccessor>;
   }
 
   const workArrayLength =
@@ -200,11 +229,7 @@ transitioning macro NewSortState(
     initialReceiverMap: map,
     initialReceiverLength,
     userCmpFn: comparefn,
-    sortComparePtr,
-    loadFn,
-    storeFn,
-    deleteFn,
-    canUseSameAccessorFn,
+    isResetToGeneric: False,
     minGallop: kMinGallopWins,
     pendingRunsSize: 0,
     pendingRuns: AllocateZeroedFixedArray(Convert<intptr>(kMaxMergePending)),
@@ -1323,7 +1348,7 @@ transitioning macro CompactReceiverElementsIntoWorkArray(
     length: 0
   };
 
-  const loadFn = sortState.loadFn;
+  const loadFn = sortState.GetLoadFn(isToSorted);
 
   // TODO(szuend): Implement full range sorting, not only up to MaxSmi.
   //               https://crbug.com/v8/7970.
@@ -1375,7 +1400,7 @@ transitioning macro CompactReceiverElementsIntoWorkArray(
 transitioning macro CopyWorkArrayToReceiver(
     implicit context: Context, sortState: SortState)(
     numberOfNonUndefined: Smi): void {
-  const storeFn = sortState.storeFn;
+  const storeFn = sortState.GetStoreFn();
   const workArray = sortState.workArray;
 
   dcheck(numberOfNonUndefined <= workArray.length);
@@ -1401,7 +1426,7 @@ transitioning macro CopyWorkArrayToReceiver(
   }
 
   const end: Smi = sortState.sortLength;
-  const deleteFn = sortState.deleteFn;
+  const deleteFn = sortState.GetDeleteFn();
   for (; index < end; ++index) {
     deleteFn(context, sortState, index);
   }
