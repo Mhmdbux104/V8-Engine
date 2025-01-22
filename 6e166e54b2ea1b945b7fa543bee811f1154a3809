@@ -16,6 +16,24 @@
       "message": "LGTM, thanks for applying this change to all the fuzzers!\nI was a bit worried about doing that for the fuzzers that also produce and fuzz invalid inputs but I agree that mutations will do that for us and it might even lead us to more test cases that are \"close to valid but not quite valid\".",
       "revId": "6e166e54b2ea1b945b7fa543bee811f1154a3809",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e4e3e18_b3da5ba4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-22T15:04:45Z",
+      "side": 1,
+      "message": "Yes, I was a bit unsure about this myself, but came to the same conclusion.",
+      "parentUuid": "b58ba3b7_4f7cf0c3",
+      "revId": "6e166e54b2ea1b945b7fa543bee811f1154a3809",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
