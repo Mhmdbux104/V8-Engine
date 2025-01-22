@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fbc8d171_9ff6b6b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-22T15:09:21Z",
+      "side": 1,
+      "message": "FYI, Lutz: Rubber-stamper was so kind to stamp this (just needed to add it as a reviewer), as it\u0027s a clean cherry-pick. Additionally I have set the O-O label to bypass ownership. This should also work for release managers in principle.\n\nThis has landed now in a previous canary branch.",
+      "revId": "ff9f2f5ff8bbc39d515927bc3f40e3fe7dd937bb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
