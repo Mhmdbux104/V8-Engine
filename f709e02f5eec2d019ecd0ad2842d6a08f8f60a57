@@ -16,6 +16,29 @@
       "message": "lgtm",
       "revId": "f709e02f5eec2d019ecd0ad2842d6a08f8f60a57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d2284f17_ab688e31",
+        "filename": "src/utils/ostreams.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-22T19:28:18Z",
+      "side": 1,
+      "message": "Can you also add `static_assert(sieof(buf) \u003d\u003d kMaxHexLength);`?",
+      "range": {
+        "startLine": 180,
+        "startChar": 16,
+        "endLine": 180,
+        "endChar": 22
+      },
+      "revId": "f709e02f5eec2d019ecd0ad2842d6a08f8f60a57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
