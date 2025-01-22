@@ -16,6 +16,23 @@
       "message": "The compiler errors were due to the original CL being automatically merged with https://crrev.com/c/6026354, when it landed.\nI added some more trivial H-\u003eDH migrations in Rezvan\u0027s new code.\nPlease, stamp again.",
       "revId": "1ddf747095d41519726e73170ede6c23df3e34cf",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d480224d_fbfdcb52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-22T08:37:24Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "1ddf747095d41519726e73170ede6c23df3e34cf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
