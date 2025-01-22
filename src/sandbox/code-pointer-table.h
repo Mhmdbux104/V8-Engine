@@ -124,7 +124,7 @@ class V8_EXPORT_PRIVATE CodePointerTable
 
  public:
   // Size of a CodePointerTable, for layout computation in IsolateData.
-  static constexpr int kSize = 2 * kSystemPointerSize;
+  static constexpr int kSize = 104;
 
   static_assert(kMaxCodePointers == kMaxCapacity);
   static_assert(!kSupportsCompaction);
