@@ -252,6 +252,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c33fafc8_02fe4b3b",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T20:01:09Z",
+      "side": 1,
+      "message": "I\u0027m fine with supporting shared `cont` types right away, but then we should support them properly. I do insist that a half-baked state (having a comment that says \"this can\u0027t happen\" and also having code that does something non-sensible such as returning `kBottom` when it does happen) is undesirable.",
+      "parentUuid": "12893562_ef7a4d60",
+      "range": {
+        "startLine": 392,
+        "startChar": 44,
+        "endLine": 393,
+        "endChar": 50
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b18829e4_8610fe7d",
         "filename": "src/wasm/value-type.h",
         "patchSetId": 10
@@ -343,6 +367,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7c4ccf96_4f4fba94",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T20:01:09Z",
+      "side": 1,
+      "message": "Ah, then I misunderstood. Nvm.",
+      "parentUuid": "a2723c3c_7e277027",
+      "range": {
+        "startLine": 477,
+        "startChar": 49,
+        "endLine": 477,
+        "endChar": 74
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "de0c71e2_00bdf00d",
@@ -366,6 +414,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6416bd7_ba997fdb",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T20:01:09Z",
+      "side": 1,
+      "message": "Nvm, they can have supertypes.",
+      "parentUuid": "de0c71e2_00bdf00d",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 1
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "40563d39_b8764328",
@@ -379,6 +451,30 @@
       "writtenOn": "2025-01-22T15:30:06Z",
       "side": 1,
       "message": "I think this should be `UNREACHABLE()` instead.",
+      "range": {
+        "startLine": 206,
+        "startChar": 6,
+        "endLine": 207,
+        "endChar": 74
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5407b3b6_ca3cffec",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T20:01:09Z",
+      "side": 1,
+      "message": "Nvm.",
+      "parentUuid": "40563d39_b8764328",
       "range": {
         "startLine": 206,
         "startChar": 6,
@@ -435,6 +531,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9f30ae8_40db0266",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T20:01:09Z",
+      "side": 1,
+      "message": "Nvm.",
+      "parentUuid": "dc7096c2_c2d299b3",
+      "range": {
+        "startLine": 498,
+        "startChar": 4,
+        "endLine": 498,
+        "endChar": 68
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "22c5853d_833430a4",
@@ -458,6 +578,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "25b2c342_e2e2ac82",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T20:01:09Z",
+      "side": 1,
+      "message": "Nvm.",
+      "parentUuid": "22c5853d_833430a4",
+      "range": {
+        "startLine": 537,
+        "startChar": 10,
+        "endLine": 537,
+        "endChar": 59
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91cfedab_7a72db0e",
@@ -471,6 +615,30 @@
       "writtenOn": "2025-01-22T15:30:06Z",
       "side": 1,
       "message": "`DCHECK(!is_shared)`, and then just return `HeapType::kCont` here.",
+      "range": {
+        "startLine": 796,
+        "startChar": 19,
+        "endLine": 796,
+        "endChar": 58
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12947974_a3c0a2f3",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T20:01:09Z",
+      "side": 1,
+      "message": "In light of Thomas\u0027 comments, it\u0027s up to you: either support shared `cont` types everywhere, or drop support entirely (as my previous comment here suggested).",
+      "parentUuid": "91cfedab_7a72db0e",
       "range": {
         "startLine": 796,
         "startChar": 19,
@@ -517,6 +685,30 @@
       "writtenOn": "2025-01-22T15:30:06Z",
       "side": 1,
       "message": "It never makes sense to pass anything else here, right? So why have the parameters?",
+      "range": {
+        "startLine": 68,
+        "startChar": 16,
+        "endLine": 68,
+        "endChar": 79
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a3e8570_394a2277",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T20:01:09Z",
+      "side": 1,
+      "message": "OK, so it does make sense to have supertypes, so there should be tests that do create cont types with supertypes.",
+      "parentUuid": "54387161_273f3f85",
       "range": {
         "startLine": 68,
         "startChar": 16,
