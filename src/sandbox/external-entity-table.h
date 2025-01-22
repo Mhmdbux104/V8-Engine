@@ -54,6 +54,7 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
   static constexpr size_t kSegmentSize = Base::kSegmentSize;
   static constexpr size_t kEntriesPerSegment = Base::kEntriesPerSegment;
   static constexpr size_t kEntrySize = Base::kEntrySize;
+  static constexpr size_t kSize = Base::kSize;
 
   // A collection of segments in an external entity table.
   //
