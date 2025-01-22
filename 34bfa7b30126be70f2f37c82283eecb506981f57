@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0ef499a4_bc8767ff",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-01-22T17:15:47Z",
+      "side": 1,
+      "message": "PTAL.\nYet another huge but very simple CL, almost all automatic migrations (patchset #1)\nand very few other changes, minor fixes and rebases (remaining patchsets).\nAgain, the `DUMMY_indirect_handle` conversions are not shown.",
+      "revId": "34bfa7b30126be70f2f37c82283eecb506981f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
