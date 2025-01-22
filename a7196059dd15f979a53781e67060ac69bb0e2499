@@ -1,0 +1,186 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4db8998_4f4dde08",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 3
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-22T13:49:16Z",
+      "side": 1,
+      "message": "Please mention why.",
+      "revId": "a7196059dd15f979a53781e67060ac69bb0e2499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de4c3711_033259a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-22T13:49:16Z",
+      "side": 1,
+      "message": "looks good, just nits and suggestions",
+      "revId": "a7196059dd15f979a53781e67060ac69bb0e2499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a33ac015_33505344",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5403,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-22T13:49:16Z",
+      "side": 1,
+      "message": "How about reordering these lines:\n```\n  isolate_group()-\u003eAddIsolate(this);\n  \n  Isolate* use_shared_space_isolate \u003d isolate_group()-\u003eshared_space_isolate();\n```",
+      "revId": "a7196059dd15f979a53781e67060ac69bb0e2499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "80800f1c_becaf9ae",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-22T13:49:16Z",
+      "side": 1,
+      "message": "`mutex_.AssertHeld();`\nIt\u0027s not supported for spinning mutex, but maybe we can change it back to recursive one since it\u0027s not performance critical.",
+      "revId": "a7196059dd15f979a53781e67060ac69bb0e2499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "327861e1_afcdf02e",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-22T13:49:16Z",
+      "side": 1,
+      "message": "Maybe for sanity: `DCHECK_EQ(isolate-\u003eisolate_group(), this);`.",
+      "revId": "a7196059dd15f979a53781e67060ac69bb0e2499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7224785_a7cd8096",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-22T13:49:16Z",
+      "side": 1,
+      "message": "It would be nice to `AssertHeld()` this mutex from `ReadOnlyHeap::SetUp(..)` just to ensure that we are not calling it directly.",
+      "range": {
+        "startLine": 217,
+        "startChar": 2,
+        "endLine": 217,
+        "endChar": 21
+      },
+      "revId": "a7196059dd15f979a53781e67060ac69bb0e2499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff0a17fe_2daa6268",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-22T13:49:16Z",
+      "side": 1,
+      "message": "`DCHECK_EQ(isolate-\u003eisolate_group(), this);`",
+      "revId": "a7196059dd15f979a53781e67060ac69bb0e2499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1ae9a00_3fac494f",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-22T13:49:16Z",
+      "side": 1,
+      "message": "`DCHECK_EQ(isolate-\u003eisolate_group(), this);`",
+      "revId": "a7196059dd15f979a53781e67060ac69bb0e2499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a462bd4c_2ab89bee",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-22T13:49:16Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be `isolate-\u003eis_shared_space_isolate()`?",
+      "range": {
+        "startLine": 244,
+        "startChar": 8,
+        "endLine": 244,
+        "endChar": 32
+      },
+      "revId": "a7196059dd15f979a53781e67060ac69bb0e2499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "079d86b6_1688d119",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-22T13:49:16Z",
+      "side": 1,
+      "message": "Please update this comment (it guards Isolate registration/deregistration).",
+      "revId": "a7196059dd15f979a53781e67060ac69bb0e2499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
