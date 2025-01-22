@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "049d8860_f008a231",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-22T09:54:26Z",
+      "side": 1,
+      "message": "PTAL.\nMichael for the change in `test/fuzzer/testcfg.py`. Matthias for the rest.",
+      "revId": "f19ee0235a76d27b7d2a175f8f653e2c68e93cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
