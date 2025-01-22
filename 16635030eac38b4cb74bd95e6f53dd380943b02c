@@ -1,0 +1,573 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e0d1a38b_5af9f484",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 10
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "Nit: I guess one of these tags would be enough? Or perhaps `[wasm-fx]` for readability?\n\n(For comparison, most of the WasmGC CLs were tagged `[wasm-gc]`.)",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 7,
+        "endChar": 14
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "758b6b80_6f7f2b2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "Some comments, most which fall into two broad groups:\n- things that can\u0027t happen (subtyping, sharing) shouldn\u0027t be implemented, just make them `UNREACHABLE`.\n- more test coverage please.\n\nOn a high level, I\u0027m still having some difficulty understanding why `cont` types need to be in the type section, whereas `exn` and `tag` types can just reference signature types without being in the type section themselves. Is it so that the `cont.new` instruction can return a `(ref $something)` that\u0027s accepted by `resume` but not by `call_ref`?",
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e02fd3b_1d81399d",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 263,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "Please add `DCHECK(recgroup.Contains(cont_type.contfun_typeindex()))` to this function. And I think then you\u0027ll also need to actually enforce this condition in the module decoder. Or, if there is no restriction for the index to come from the same recgroup, make this code here more flexible to handle both cases.",
+      "range": {
+        "startLine": 263,
+        "startChar": 55,
+        "endLine": 263,
+        "endChar": 75
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "970497bb_169a81f2",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "This needs to use `EqualTypeIndex`. Your tests should flush out that with this code as written, identical recgroups at different positions in their respective type sections (e.g. two consecutive recgroups in the same type section) erroneously won\u0027t be recognized as canonically identical.",
+      "range": {
+        "startLine": 367,
+        "startChar": 13,
+        "endLine": 367,
+        "endChar": 68
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c5aeb2b8_7a96dc7d",
+        "filename": "src/wasm/function-body-decoder-impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 355,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "`has_wasmfx`, again below (line 364)",
+      "range": {
+        "startLine": 355,
+        "startChar": 28,
+        "endLine": 355,
+        "endChar": 38
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6ddfe094_fe351a60",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 612,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "I don\u0027t think this is safe: if the wire bytes encoded e.g. `(cont anyref)`, then `hp.is_index()` would be `false` (because `anyref` isn\u0027t an indexed type) but `ok()` would be `true` (because `anyref` is a perfectly valid result of `consume_heap_type()`).\n\nYou\u0027ll need to produce your own error here, something like:\n```\nconst uint8_t* pos \u003d pc();\nHeapType hp \u003d consume_heap_type();\nif (!hp.is_index()) {\n  error(pos, \"cont type must refer to a signature index\");\n  return {};\n}\n```",
+      "range": {
+        "startLine": 612,
+        "startChar": 10,
+        "endLine": 612,
+        "endChar": 23
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f695844b_6c77443a",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "There\u0027s no reason why `Zone::New` would ever return `nullptr`, so this check is unnecessary.\n\nBut you\u0027ll need to check that `hp.ref_index()` is a signature index, and call `error(...)` otherwise. That needs to happen after you\u0027re done with the current recgroup though, because it could be a \"forward-looking\" index within that group, so when parsing `cont $idx` we can\u0027t know yet whether there\u0027ll be a signature at `$idx`. (`ValidateHeapType`, which you call below in `consume_heap_type`, only checks that the index isn\u0027t out of bounds.)\n\nPlease also add decoder tests (in `module-decoder-unittest.cc`) for all these cases (including the invalid cases), either in this CL or very soon in a follow-up.",
+      "range": {
+        "startLine": 618,
+        "startChar": 8,
+        "endLine": 618,
+        "endChar": 30
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bed5231f_4d818ef1",
+        "filename": "src/wasm/struct-types.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 314,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "Just drop this, it serves no purpose.",
+      "range": {
+        "startLine": 311,
+        "startChar": 0,
+        "endLine": 314,
+        "endChar": 2
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a273fbf_2f7abab4",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 393,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "Then why isn\u0027t there a `DCHECK(!is_shared)` here? We shouldn\u0027t attempt to silently handle cases that don\u0027t make sense, it\u0027s better to fail early and loudly.",
+      "range": {
+        "startLine": 392,
+        "startChar": 44,
+        "endLine": 393,
+        "endChar": 50
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b18829e4_8610fe7d",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "Same.",
+      "range": {
+        "startLine": 425,
+        "startChar": 40,
+        "endLine": 425,
+        "endChar": 72
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "23d107db_d9180d0d",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "why not just `fx`? The resulting flag name `--experimental-wasm-fx` would be shorter and sufficiently descriptive, I think.",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 10
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1c2a7718_e991cfe6",
+        "filename": "src/wasm/wasm-module.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 477,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "`cont` types never have a nontrivial supertype, right? Why do we need this parameter?\nSame question for `is_final` and `is_shared`.",
+      "range": {
+        "startLine": 477,
+        "startChar": 49,
+        "endLine": 477,
+        "endChar": 74
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "de0c71e2_00bdf00d",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "Why do we need this? Cont types have no supertypes; they don\u0027t even have the ability to encode a supertype in the binary format. So I don\u0027t think we have a need to check whether they\u0027re declaring a _valid_ supertype.",
+      "range": {
+        "startLine": 98,
+        "startChar": 1,
+        "endLine": 108,
+        "endChar": 1
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40563d39_b8764328",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 207,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "I think this should be `UNREACHABLE()` instead.",
+      "range": {
+        "startLine": 206,
+        "startChar": 6,
+        "endLine": 207,
+        "endChar": 74
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42ee68d3_b96cb853",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 361,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "This now needs `!super_module-\u003ehas_conttype(super_heap.ref_index())`. It\u0027s probably better at this point to switch to a positive list, i.e. rather than `!has_signature \u0026\u0026 !has_conttype` make it `has_struct || has_array`.\n\n(Maybe improve test coverage first, see my comments there. If your tests don\u0027t flush out this bug, your tests are insufficient.)",
+      "range": {
+        "startLine": 361,
+        "startChar": 15,
+        "endLine": 361,
+        "endChar": 68
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc7096c2_c2d299b3",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 498,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "Cont types will always return here, all `case kCont:` below are `UNREACHABLE()`.",
+      "range": {
+        "startLine": 498,
+        "startChar": 4,
+        "endLine": 498,
+        "endChar": 68
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "22c5853d_833430a4",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 537,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "Besides cont types having no supertypes, they\u0027re also never shared, so if this wasn\u0027t `UNREACHABLE` anyway, it should have been:\n```\nDCHECK(!both_shared);\nreturn HeapType::kCont;\n```",
+      "range": {
+        "startLine": 537,
+        "startChar": 10,
+        "endLine": 537,
+        "endChar": 59
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91cfedab_7a72db0e",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 796,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "`DCHECK(!is_shared)`, and then just return `HeapType::kCont` here.",
+      "range": {
+        "startLine": 796,
+        "startChar": 19,
+        "endLine": 796,
+        "endChar": 58
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d600f258_28294b2d",
+        "filename": "test/common/wasm/test-signatures.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "Do you really need these signatures often enough to add them here? So far, I don\u0027t see even a single use. With the huge variety of signatures that Wasm can define nowadays, predefined signatures for predefined types don\u0027t make anywhere near as much sense any more as they used to in the MVP days where Wasm only had four types {i,f}{32,64}. So I\u0027d just drop these unless/until they\u0027re actually commonly needed.",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 41
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "54387161_273f3f85",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "It never makes sense to pass anything else here, right? So why have the parameters?",
+      "range": {
+        "startLine": 68,
+        "startChar": 16,
+        "endLine": 68,
+        "endChar": 79
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0f015a8_2862943e",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 74,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "This, especially with the `\u003d true` default value, is at odds with the explicit 4-element recgroup you\u0027re creating in line 175.\n(In fact, perhaps we should go as far as adding DCHECKs to ensure that nobody uses `...ForTesting` methods to create nested recgroups.)",
+      "range": {
+        "startLine": 72,
+        "startChar": 2,
+        "endLine": 74,
+        "endChar": 3
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37376e42_181eefc8",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 174,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "How about defining some tests for these types below, such as the union of `ref(44)` and `ref(45)` being `kWasmContRef` while their intersection is `kWasmNullContRef`? And also checking that various pairs of types are properly classified as subtypes or not-subtypes of each other?",
+      "range": {
+        "startLine": 174,
+        "startChar": 4,
+        "endLine": 174,
+        "endChar": 12
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f1753b2_56174383",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "I guess this list should also contain some indexed contrefs (and exnrefs and perhaps even more). This test is the place where we test what happens when someone tries to cast an `externref` to a `ref(44)` or vice versa.",
+      "range": {
+        "startLine": 180,
+        "startChar": 22,
+        "endLine": 180,
+        "endChar": 31
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59e9545c_0d2ec720",
+        "filename": "tools/wasm/mjsunit-module-disassembler-impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 283,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "nit: please keep this list alphabetically sorted.",
+      "range": {
+        "startLine": 283,
+        "startChar": 4,
+        "endLine": 283,
+        "endChar": 9
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dda952e0_733a0685",
+        "filename": "tools/wasm/mjsunit-module-disassembler-impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 289,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-22T15:30:06Z",
+      "side": 1,
+      "message": "here too, \"kNoCont\" \u003c \"kNoExn\".",
+      "range": {
+        "startLine": 289,
+        "startChar": 4,
+        "endLine": 289,
+        "endChar": 11
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
