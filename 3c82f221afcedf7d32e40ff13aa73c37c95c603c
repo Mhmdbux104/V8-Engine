@@ -39,6 +39,30 @@
       },
       "revId": "3c82f221afcedf7d32e40ff13aa73c37c95c603c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e1cc2be_8419f7fc",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 575,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-01-22T12:51:03Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aea0ee8c_ae67f5a1",
+      "range": {
+        "startLine": 575,
+        "startChar": 2,
+        "endLine": 575,
+        "endChar": 17
+      },
+      "revId": "3c82f221afcedf7d32e40ff13aa73c37c95c603c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
