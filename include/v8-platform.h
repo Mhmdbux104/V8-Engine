@@ -843,6 +843,12 @@ class VirtualAddressSpace {
   AllocatePages(Address hint, size_t size, size_t alignment,
                 PagePermissions permissions) = 0;
 
+  virtual V8_WARN_UNUSED_RESULT Address
+  AllocatePageArray(Address hint, size_t page_size, size_t count,
+                    size_t alignment, PagePermissions permissions) {
+    return 0;
+  }
+
   /**
    * Frees previously allocated pages.
    *
