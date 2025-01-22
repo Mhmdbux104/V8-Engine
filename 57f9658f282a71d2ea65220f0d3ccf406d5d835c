@@ -1,0 +1,842 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd261197_b661f7bf",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "I\u0027m not familiar with the performance characteristics of SIMD operations. Is this going to be faster emitting a 64x1Shuffle vs. a 64x2Shuffle or is the main advantage smaller instructions?",
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b17f25ee_da10765e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "This CL is huge and afaict this is just a small step in a larger project to improve the generated code for wasm SIMD operations?\nI think we\u0027ll need a design doc for that with some goals, ideas what it should achieve etc.\n(We\u0027ll probably need some good motivation to ship thousands of lines of optimization code, so if we already have some SIMD workloads in mind that we\u0027d hope to see getting faster once this feature is implemented, that would help a lot I think.)\n\nEdit: I just reviewed about half of the non-testing code before seeing https://chromium-review.googlesource.com/c/v8/v8/+/6162739/comments/8d4661b1_79849abb (that\u0027s on me).\nStill, let\u0027s put the document into the commit message, so it\u0027s more visible, also after merging.\nIdeally, allow everyone with the link to add comments to the doc (\"Reviewer\").\nThe doc is a nice write-up of what this CL tries to achieve, I still think we should create a design doc for the larger picture.",
+      "range": {
+        "startLine": 32,
+        "startChar": 27,
+        "endLine": 32,
+        "endChar": 55
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9b3a3b4_3b7c9672",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "Hi Sam, thanks a lot for putting in all the work, as you might see by the amount of comments, I was struggling quite a bit reviewing this huge CL.",
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "310f6c0b_1bd63796",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 808,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "I have difficulties mapping this comment to the code below. \"we only use src0\" is not very clear if in this case we just re-assign the variable `src0` to `temp`, so now `src0` is a different register and we used in the end two registers (one is the original input register and the second one is the temp register that will be a different register than the `dst` and `src1` register?",
+      "range": {
+        "startLine": 808,
+        "startChar": 5,
+        "endLine": 808,
+        "endChar": 76
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4734745_189b6106",
+        "filename": "src/compiler/backend/arm64/code-generator-arm64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 858,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "So, let\u0027s say I have an `I32x4` shuffle with lanes `[1, 1, 2, 1]`.\nThis optimization converts that to:\n1) a dup which copies lane `1` (the duplicate lane) into all lanes in the destination registers.\n2) Then we emit a single `vmov` of lane 2 into lane 2 of the target register.\nIs that correct? Can we slightly extend this comment to make this more obvious (fine to use an example there).",
+      "range": {
+        "startLine": 856,
+        "startChar": 0,
+        "endLine": 858,
+        "endChar": 11
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e0704b4_d3f756aa",
+        "filename": "src/compiler/backend/arm64/instruction-selector-arm64.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 8297,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "Super-tiny nit: Swap the order of the two lines for a more consistent order with the x4 and the if-elses below. (It\u0027s already so difficult to pattern-match these \"the same concept but slightly more complicated due to extra lanes\" functions.)",
+      "range": {
+        "startLine": 8296,
+        "startChar": 0,
+        "endLine": 8297,
+        "endChar": 37
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f8c006e_da6a3f2a",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 3612,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "Nit: Remove the check for `turboshaft_wasm_instruction_selection_staged`.\nInstead let\u0027s add one of the two:\n\n- An implication from `experimental_wasm_simd_opt` to `turboshaft_wasm_instruction_selection_staged`.\n- A neg-neg-implication from `turboshaft_wasm_instruction_selection_staged` to `experimental_wasm_simd_opt`.\n\nIn both cases, calling d8 with `--experimental-wasm-simd --no-turboshaft-wasm-instruction-selection-staged` should lead to an error.",
+      "range": {
+        "startLine": 3611,
+        "startChar": 6,
+        "endLine": 3612,
+        "endChar": 62
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d9f4fef6_84c3074e",
+        "filename": "src/compiler/turboshaft/machine-optimization-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 2074,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "Have you done a code search for other places where `Simd128ShuffleOp` might be assuming that it\u0027s the `i8x16` shuffle op?",
+      "range": {
+        "startLine": 2074,
+        "startChar": 31,
+        "endLine": 2074,
+        "endChar": 47
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3be809cc_7dd5d835",
+        "filename": "src/compiler/turboshaft/operations.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1780,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "You\u0027ll need to close that bracket after line 1795, otherwise it\u0027s going to look a bit funky I guess. 😊",
+      "range": {
+        "startLine": 1780,
+        "startChar": 2,
+        "endLine": 1780,
+        "endChar": 12
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c5e1ffb_dcf2bddc",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 8226,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "Do we really need to cache this? Can we just move the switch case from the constructor into a helper function `GetLaneCount()` or something like that?\n\nIf it\u0027s accessed a decent amount of time outside the constructor, we should make both the `count` and the `kind` `const`. (Ideally operations don\u0027t get modified after being created but I think we have already multiple exceptions from that rule.)",
+      "range": {
+        "startLine": 8226,
+        "startChar": 2,
+        "endLine": 8226,
+        "endChar": 20
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20146a1f_b19f7f2d",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1215,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "Nit: `shuffle_op0`",
+      "range": {
+        "startLine": 1215,
+        "startChar": 12,
+        "endLine": 1215,
+        "endChar": 18
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e5b01476_ed1ea9d7",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 1216,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "Nit: Please use `const auto\u0026` or ideally we\u0027d make `op0` and `op1` const but I think there is probably some reason why that isn\u0027t possible? (It\u0027s mostly an anti-pattern to modify an operation inside a graph in Turboshaft, so these explicit const specifiers are more relevant than in other cases.)",
+      "range": {
+        "startLine": 1216,
+        "startChar": 6,
+        "endLine": 1216,
+        "endChar": 11
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37349b26_72c64632",
+        "filename": "src/compiler/turboshaft/wasm-revec-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 989,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "Nit:\n```suggestion\n    DCHECK_EQ(op.kind, Simd128ShuffleOp::Kind::kI8x16);\n```",
+      "range": {
+        "startLine": 989,
+        "startChar": 4,
+        "endLine": 989,
+        "endChar": 54
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4667f44_cda6d2d5",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "So this is recursive as `AddOrUpdateUnaryOp` and `AddOrUpdateBinaryOp` themselves can call `RecordOrUpdateOp` on their inputs, correct?\n1) Why do we need this recursion? Doesn\u0027t the analyzer visit blocks in a way that we would always visit inputs first and then their usages? So do we really need to \"go backwards\"?\n2) If we do, we need to protect against stack overflows, I guess, it\u0027s easy to just chain a few thousand unary simd operations together that qualify for this and we should end up crashing. This can either be done by replacing it with an iterative implementation or we could have a nesting depth and just stop (anything larger than 10 is probably anyways unrealistic in any real program?)",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 23
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "437a36aa_0a1a052c",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "Given that the analysis checks for the use count being 1 for all these operations, in which caess do we even need to update an operation inside this vector?",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 28
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bcb77cc6_db1a0693",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "This might explain some of the need for the recursion above, though block indices should still follow the rule that a block with a higher index can\u0027t dominate a block with a lower index afaik.\n@dmercadier@chromium.org: Any reasons not to use the `AnalyzerIterator` in cases where we don\u0027t care about loops? Is the loop detection logic expensive? (We wouldn\u0027t be doing the marking for revisitation.)",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a791970e_86e2a169",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "If we aren\u0027t going to use the `AnalyzerIterator`, this needs to happen after the for loop, otherwise it\u0027s very confusing that `current_block` already points to the next block.",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 55
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "106fcfcf_0072c4d8",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "Nit: Maybe `inclusive range`. (same below)",
+      "range": {
+        "startLine": 150,
+        "startChar": 66,
+        "endLine": 150,
+        "endChar": 71
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c935aaf5_a6626126",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 175,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "I don\u0027t know in how many places we have such pointer arithmetics to access the begin and end pointer for either the low or the high half.\nWould it be worthwhile to have a convenience struct that offers these, so that one could use `std::none_of(shuffle.high().begin(), shuffle.high.end(), ...)` etc. in these cases?\n(Either the convenience struct would be a wrapper around the array or it would just take the array as input and store the pointer to it to provide the accessors, whatever feels more natural in these cases.)",
+      "range": {
+        "startLine": 175,
+        "startChar": 24,
+        "endLine": 175,
+        "endChar": 67
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "12d38205_e4df003c",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "How is it guaranteed that this cannot happen?",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 53
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcc88138_55ec25dc",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "I\u0027m not quite sure what this is, is it some kind of lazy \"materialization\" of shuffles?\nIn either way, can we have a comment on the top of this file explaining what the analyzer and the reducer do?",
+      "range": {
+        "startLine": 45,
+        "startChar": 28,
+        "endLine": 45,
+        "endChar": 45
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "575b26de_cdffde5f",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "Nit:\n```suggestion\n  Zone* phase_zone_;\n  const Graph\u0026 input_graph_;\n  DemandedElementMap demanded_elements_{phase_zone_};\n```",
+      "range": {
+        "startLine": 50,
+        "startChar": 0,
+        "endLine": 52,
+        "endChar": 52
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a8ec8c8_5770f8a3",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 75,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "Nit: Please insert empty lines between different functions. (I think it\u0027s fine to leave them out if functions are single-lines.)",
+      "range": {
+        "startLine": 74,
+        "startChar": 0,
+        "endLine": 75,
+        "endChar": 7
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c409525f_b5ee9ff8",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 118,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "```suggestion\n  Zone* phase_zone_;\n  const Graph\u0026 input_graph_;\n  DemandedElementAnalysis demanded_element_analysis{phase_zone_, input_graph_};\n  SmallZoneVector\u003cconst Simd128ShuffleOp*, 8\u003e shift_shuffles_{phase_zone_};\n  SmallZoneVector\u003cconst Simd128ShuffleOp*, 8\u003e low_half_shuffles_{phase_zone_};\n  SmallZoneVector\u003cconst Simd128ShuffleOp*, 8\u003e high_half_shuffles_{phase_zone_};\n```",
+      "range": {
+        "startLine": 113,
+        "startChar": 0,
+        "endLine": 118,
+        "endChar": 78
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "748920d4_1b8ec54a",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 136,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "nit: `shuffle_op`",
+      "range": {
+        "startLine": 136,
+        "startChar": 69,
+        "endLine": 136,
+        "endChar": 74
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0767a218_f230462e",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "I don\u0027t understand this condition. What does `IsLowHalfShuffle` mean exactly?\nIs it `IsLeftInputShuffle` / `IsRightInputShuffle` plus some extra condition on how the input shuffles need to look like exactly?",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 47
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae6e9a62_60ad361d",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 157,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "`shf1`?",
+      "range": {
+        "startLine": 157,
+        "startChar": 48,
+        "endLine": 157,
+        "endChar": 52
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f8640a9_1ac317a9",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "So what do we achieve with this? That we don\u0027t need the upper lanes any more and then we can map this into one of the \"smaller\" shuffles that you added in this CL?",
+      "range": {
+        "startLine": 161,
+        "startChar": 9,
+        "endLine": 161,
+        "endChar": 36
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "64e41366_eaf531e3",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 164,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "Same as above.",
+      "range": {
+        "startLine": 164,
+        "startChar": 48,
+        "endLine": 164,
+        "endChar": 52
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd51196_c4259534",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "Also just to make sure I understood it correctly: The \"shifting\" of the lanes has already happened for `shf0` and `shf1` and now we need to adapt this shuffle\u0027s lanes to remap to the new lane indices?",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 170,
+        "endChar": 69
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cd9eefd0_a7f2424a",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "So the condition now checks only for a low half shuffle but the comments still seem to assume 2 shuffles as inputs? I feel like I\u0027m missing some detail here about the semantics.\nFrom my understanding all of these conditions are something like:\n1) both inputs are shuffles.\n2) IsLowHalfShuffle: the low half is additionally a shuffle that got \"shifted\".\n3) IsHighHalfShuffle: the high half input is additionally a shuffle that got \"shifted\".\n\nThe names are either misleading or my naive assumptions what they might mean is wrong (I haven\u0027t checked the code yet that decides which operations end up in these lists that are used in the implementation of these conditions.)",
+      "range": {
+        "startLine": 176,
+        "startChar": 8,
+        "endLine": 176,
+        "endChar": 43
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f47f97f_eb8c79d5",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "These are 3 times almost the same thing.\nIf my understanding is correct, would something like this be clearer?\n(if yes, please adapt your comments and keep them as explanation.)\n```\nbool is_low_input_shifted \u003d analyzer_-\u003eIsLowHalfShuffle(\u0026shfop);\nbool is_high_input_shifted \u003d analyzer_-\u003eIsHighHalfShuffle(\u0026shfop);\nif (is_low_input_shifted || is_high_input_shifted) {\n  std::copy(shfop.shuffle, shfop.shuffle + kSimd128Size, shuffle.begin());\n  if (is_low_input_shifted) {\n    std::transform(shuffle.begin(), shuffle.begin() + half_lanes,\n                   shuffle.begin(),\n                   [](uint8_t lane) { return lane - half_lanes; });\n  }\n  if (is_high_input_shifted) {\n    std::transform(shuffle.begin() + half_lanes, shuffle.end(),\n                   shuffle.begin() + half_lanes,\n                   [](uint8_t lane) { return lane - half_lanes; });\n  }\n  return __ Simd128Shuffle(og_left, og_right,\n                           Simd128ShuffleOp::Kind::kI8x16, shuffle.data());\n}\n```",
+      "range": {
+        "startLine": 225,
+        "startChar": 4,
+        "endLine": 225,
+        "endChar": 5
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "243bada4_cda08af6",
+        "filename": "src/wasm/simd-shuffle.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "It doesn\u0027t seem to added any hash map to this header, nor can I find a hash_map in the existing code of it?",
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14dd0445_ef7ecc35",
+        "filename": "test/mjsunit/wasm/redundant-shuffle-lanes.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "Just to confirm: All the locals for the simd values are for readability, there isn\u0027t any ordering constraint that these splat instructions couldn\u0027t appear between the shuffles, right?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 65
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c50a117b_83593f6e",
+        "filename": "test/unittests/compiler/turboshaft/wasm-shuffle-reducer-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "Can you add a `TODO(mliedtke): Remove this flag.`, please?\nWe don\u0027t really support this any more (it\u0027s untested nowadays).",
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48a35621_788fdb9e",
+        "filename": "test/unittests/compiler/turboshaft/wasm-shuffle-reducer-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "Nit: Please make these comments full sentences.",
+      "range": {
+        "startLine": 27,
+        "startChar": 56,
+        "endLine": 28,
+        "endChar": 71
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2720badf_46c11619",
+        "filename": "test/unittests/compiler/turboshaft/wasm-shuffle-reducer-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "Please add a `SCOPED_TRACE(kind)`. While the kind value is probably not super-obvious, it at least allows us to map it back to the kind to figure out which iteration failed in case any of the expectations below fail.\n\nPlease do the same in all the tests below with a loop. In those cases where the test input is more than one value, consider adding a short name to the input and put that test case name in the `SCOPED_TRACE`.",
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "074dccd1_0387a370",
+        "filename": "test/unittests/wasm/simd-shuffle-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-22T13:49:11Z",
+      "side": 1,
+      "message": "Is there a particular reason why only a few of the shuffles are tested here but not e.g. `64x1`? Totally fine, if the answer is no.\nHowever, I didn\u0027t see these shuffles in any of the other test cases.\nI don\u0027t think we need test cases on all the different levels for all of these shuffles but we should have some coverage for each of them.",
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
