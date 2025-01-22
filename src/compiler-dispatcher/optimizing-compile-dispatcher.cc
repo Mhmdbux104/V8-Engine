@@ -5,6 +5,7 @@
 #include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
 
 #include "src/base/atomicops.h"
+#include "src/base/platform/mutex.h"
 #include "src/codegen/compiler.h"
 #include "src/codegen/optimized-compilation-info.h"
 #include "src/execution/isolate.h"
@@ -31,7 +32,8 @@ class OptimizingCompileDispatcher::CompileTask : public v8::JobTask {
     TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.TurbofanTask");
 
     while (!delegate->ShouldYield()) {
-      TurbofanCompilationJob* job = dispatcher_->NextInput();
+      TurbofanCompilationJob* job =
+          dispatcher_->NextInput(delegate->GetTaskId());
       if (!job) break;
       TRACE_EVENT_WITH_FLOW0(
           TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.OptimizeBackground",
@@ -56,16 +58,34 @@ class OptimizingCompileDispatcher::CompileTask : public v8::JobTask {
 
   size_t GetMaxConcurrency(size_t worker_count) const override {
     size_t num_tasks = dispatcher_->input_queue_.Length() + worker_count;
-    size_t max_threads = v8_flags.concurrent_turbofan_max_threads;
-    if (max_threads > 0) {
-      return std::min(max_threads, num_tasks);
-    }
-    return num_tasks;
+    return std::min(num_tasks, dispatcher_->task_states_.size());
   }
 
  private:
   OptimizingCompileDispatcher* dispatcher_;
 };
+
+OptimizingCompileDispatcher::OptimizingCompileDispatcher(Isolate* isolate)
+    : isolate_(isolate),
+      input_queue_(v8_flags.concurrent_recompilation_queue_length),
+      recompilation_delay_(v8_flags.concurrent_recompilation_delay) {
+  if (v8_flags.concurrent_recompilation ||
+      (v8_flags.concurrent_builtin_generation &&
+       isolate->IsGeneratingEmbeddedBuiltins())) {
+    int max_tasks;
+
+    if (v8_flags.concurrent_turbofan_max_threads == 0) {
+      max_tasks = V8::GetCurrentPlatform()->NumberOfWorkerThreads();
+    } else {
+      max_tasks = v8_flags.concurrent_turbofan_max_threads;
+    }
+
+    task_states_.resize(max_tasks);
+
+    job_handle_ = V8::GetCurrentPlatform()->PostJob(
+        kTaskPriority, std::make_unique<CompileTask>(this));
+  }
+}
 
 OptimizingCompileDispatcher::~OptimizingCompileDispatcher() {
   DCHECK_EQ(0, input_queue_.Length());
@@ -74,10 +94,17 @@ OptimizingCompileDispatcher::~OptimizingCompileDispatcher() {
     // pointers are safe.
     job_handle_->Cancel();
   }
+
+  FlushOutputQueue();
+
+  DCHECK_EQ(input_queue_.Length(), 0);
+  DCHECK_EQ(output_queue_.size(), 0);
 }
 
-TurbofanCompilationJob* OptimizingCompileDispatcher::NextInput() {
-  return input_queue_.Dequeue();
+TurbofanCompilationJob* OptimizingCompileDispatcher::NextInput(
+    uint8_t task_id) {
+  DCHECK_LT(task_id, task_states_.size());
+  return input_queue_.Dequeue(task_states_[task_id]);
 }
 
 void OptimizingCompileDispatcher::CompileNext(TurbofanCompilationJob* job,
@@ -115,7 +142,7 @@ void OptimizingCompileDispatcher::FlushOutputQueue() {
 }
 
 void OptimizingCompileDispatcherQueue::Flush(Isolate* isolate) {
-  base::SpinningMutexGuard access(&mutex_);
+  base::MutexGuard access(&mutex_);
   while (length_ > 0) {
     std::unique_ptr<TurbofanCompilationJob> job(queue_[QueueIndex(0)]);
     DCHECK_NOT_NULL(job);
@@ -123,6 +150,41 @@ void OptimizingCompileDispatcherQueue::Flush(Isolate* isolate) {
     length_--;
     Compiler::DisposeTurbofanCompilationJob(isolate, job.get());
   }
+}
+
+void OptimizingCompileDispatcher::WaitUntilTasksStoppedForIsolate(
+    Isolate* isolate) {
+  base::MutexGuard guard(&input_queue_.mutex_);
+
+  while (IsTaskRunningForIsolate(isolate)) {
+    input_queue_.task_finished_.Wait(&input_queue_.mutex_);
+  }
+}
+
+bool OptimizingCompileDispatcher::IsTaskRunningForIsolate(Isolate* isolate) {
+  input_queue_.mutex_.AssertHeld();
+
+  for (auto& task_state : task_states_) {
+    if (task_state.isolate == isolate) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+TurbofanCompilationJob* OptimizingCompileDispatcherQueue::Dequeue(
+    OptimizingCompileTaskState& task_state) {
+  base::MutexGuard access(&mutex_);
+  task_finished_.NotifyAll();
+  task_state.isolate = nullptr;
+  if (length_ == 0) return nullptr;
+  TurbofanCompilationJob* job = queue_[QueueIndex(0)];
+  DCHECK_NOT_NULL(job);
+  shift_ = QueueIndex(1);
+  length_--;
+  task_state.isolate = job->isolate();
+  return job;
 }
 
 void OptimizingCompileDispatcher::FlushInputQueue() {
@@ -163,10 +225,7 @@ void OptimizingCompileDispatcher::Flush(BlockingBehavior blocking_behavior) {
 
 void OptimizingCompileDispatcher::Stop() {
   HandleScope handle_scope(isolate_);
-  FlushQueues(BlockingBehavior::kBlock);
-  // At this point the optimizing compiler thread's event loop has stopped.
-  // There is no need for a mutex when reading input_queue_length_.
-  DCHECK_EQ(input_queue_.Length(), 0);
+  FlushQueues(BlockingBehavior::kDontBlock);
 }
 
 void OptimizingCompileDispatcher::InstallOptimizedFunctions() {
@@ -255,7 +314,7 @@ bool OptimizingCompileDispatcher::TryQueueForOptimization(
 
 void OptimizingCompileDispatcherQueue::Prioritize(
     Tagged<SharedFunctionInfo> function) {
-  base::SpinningMutexGuard access(&mutex_);
+  base::MutexGuard access(&mutex_);
   if (length_ > 1) {
     for (int i = length_ - 1; i > 1; --i) {
       if (*queue_[QueueIndex(i)]->compilation_info()->shared_info() ==
@@ -270,18 +329,6 @@ void OptimizingCompileDispatcherQueue::Prioritize(
 void OptimizingCompileDispatcher::Prioritize(
     Tagged<SharedFunctionInfo> function) {
   input_queue_.Prioritize(function);
-}
-
-OptimizingCompileDispatcher::OptimizingCompileDispatcher(Isolate* isolate)
-    : isolate_(isolate),
-      input_queue_(v8_flags.concurrent_recompilation_queue_length),
-      recompilation_delay_(v8_flags.concurrent_recompilation_delay) {
-  if (v8_flags.concurrent_recompilation ||
-      (v8_flags.concurrent_builtin_generation &&
-       isolate->IsGeneratingEmbeddedBuiltins())) {
-    job_handle_ = V8::GetCurrentPlatform()->PostJob(
-        kTaskPriority, std::make_unique<CompileTask>(this));
-  }
 }
 
 }  // namespace internal
