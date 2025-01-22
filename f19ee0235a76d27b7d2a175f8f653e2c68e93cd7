@@ -33,6 +33,24 @@
       "message": "LGTM on the test runner. Would it also be possible to discard slow runs as uninteresting? To discourage a run to become slower and slower? Do we have the possibility to internally do our own measurement of the timing and then set a maximum beyond which we could return -1?",
       "revId": "f19ee0235a76d27b7d2a175f8f653e2c68e93cd7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f5c50b12_7993908e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-22T11:04:43Z",
+      "side": 1,
+      "message": "Yes, that would be possible, but much harder to do. The timeout would probably have to depend on the build (ASan / TSan / debug / simulator). It\u0027s a bit unclear what a good upper limit would be. So I would say: Maybe later?",
+      "parentUuid": "b1dbcdf2_b9efa086",
+      "revId": "f19ee0235a76d27b7d2a175f8f653e2c68e93cd7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
