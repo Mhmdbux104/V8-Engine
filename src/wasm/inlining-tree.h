@@ -212,7 +212,8 @@ void InliningTree::Inline() {
   const FunctionTypeFeedback& feedback = feedback_it->second;
   if (feedback.call_targets.empty()) return;
   if (feedback.feedback_vector.size() != feedback.call_targets.size()) return;
-  const std::vector<CallSiteFeedback>& type_feedback = feedback.feedback_vector;
+  base::Vector<CallSiteFeedback> type_feedback =
+      feedback.feedback_vector.as_vector();
   feedback_found_ = true;
   function_calls_ =
       data_->zone->AllocateVector<CasesPerCallSite>(type_feedback.size());
