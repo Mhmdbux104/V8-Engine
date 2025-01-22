@@ -155,9 +155,9 @@ class BaseDictionaryShape : public BaseShape<Key> {
 class BaseNameDictionaryShape : public BaseDictionaryShape<DirectHandle<Name>> {
  public:
   static inline bool IsMatch(DirectHandle<Name> key, Tagged<Object> other);
-  static inline uint32_t Hash(ReadOnlyRoots roots, DirectHandle<Name> key);
+  static inline uint32_t Hash(ReadOnlyRoots roots, DirectHandle<Name> key, int capacity);
   static inline uint32_t HashForObject(ReadOnlyRoots roots,
-                                       Tagged<Object> object);
+                                       Tagged<Object> object, int capacity);
   template <AllocationType allocation = AllocationType::kYoung>
   static inline DirectHandle<Object> AsHandle(Isolate* isolate,
                                               DirectHandle<Name> key);
@@ -274,7 +274,7 @@ class V8_EXPORT_PRIVATE GlobalDictionaryShape : public BaseNameDictionaryShape {
  public:
   static inline bool IsMatch(DirectHandle<Name> key, Tagged<Object> other);
   static inline uint32_t HashForObject(ReadOnlyRoots roots,
-                                       Tagged<Object> object);
+                                       Tagged<Object> object, int capacity);
 
   static const bool kMatchNeedsHoleCheck = true;
   static const int kPrefixSize = 2;
@@ -328,9 +328,9 @@ class NumberDictionaryBaseShape : public BaseDictionaryShape<uint32_t> {
   static inline DirectHandle<Object> AsHandle(LocalIsolate* isolate,
                                               uint32_t key);
 
-  static inline uint32_t Hash(ReadOnlyRoots roots, uint32_t key);
+  static inline uint32_t Hash(ReadOnlyRoots roots, uint32_t key, int capacity);
   static inline uint32_t HashForObject(ReadOnlyRoots roots,
-                                       Tagged<Object> object);
+                                       Tagged<Object> object, int capacity);
 
   static const bool kMatchNeedsHoleCheck = true;
 };

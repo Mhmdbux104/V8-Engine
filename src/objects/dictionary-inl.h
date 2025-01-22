@@ -285,12 +285,12 @@ bool NumberDictionaryBaseShape::IsMatch(uint32_t key, Tagged<Object> other) {
   return key == static_cast<uint32_t>(Object::NumberValue(Cast<Number>(other)));
 }
 
-uint32_t NumberDictionaryBaseShape::Hash(ReadOnlyRoots roots, uint32_t key) {
+uint32_t NumberDictionaryBaseShape::Hash(ReadOnlyRoots roots, uint32_t key, int capacity) {
   return ComputeSeededHash(key, HashSeed(roots));
 }
 
 uint32_t NumberDictionaryBaseShape::HashForObject(ReadOnlyRoots roots,
-                                                  Tagged<Object> other) {
+                                                  Tagged<Object> other, int capacity) {
   DCHECK(IsNumber(other));
   return ComputeSeededHash(
       static_cast<uint32_t>(Object::NumberValue(Cast<Number>(other))),
@@ -325,13 +325,13 @@ bool BaseNameDictionaryShape::IsMatch(DirectHandle<Name> key,
 }
 
 uint32_t BaseNameDictionaryShape::Hash(ReadOnlyRoots roots,
-                                       DirectHandle<Name> key) {
+                                       DirectHandle<Name> key, int capacity) {
   DCHECK(IsUniqueName(*key));
   return key->hash();
 }
 
 uint32_t BaseNameDictionaryShape::HashForObject(ReadOnlyRoots roots,
-                                                Tagged<Object> other) {
+                                                Tagged<Object> other, int capacity) {
   DCHECK(IsUniqueName(other));
   return Cast<Name>(other)->hash();
 }
@@ -344,7 +344,7 @@ bool GlobalDictionaryShape::IsMatch(DirectHandle<Name> key,
 }
 
 uint32_t GlobalDictionaryShape::HashForObject(ReadOnlyRoots roots,
-                                              Tagged<Object> other) {
+                                              Tagged<Object> other, int capacity) {
   return Cast<PropertyCell>(other)->name()->hash();
 }
 

@@ -16,9 +16,9 @@ namespace internal {
 class StringSetShape : public BaseShape<Tagged<String>> {
  public:
   static inline bool IsMatch(Tagged<String> key, Tagged<Object> value);
-  static inline uint32_t Hash(ReadOnlyRoots roots, Tagged<String> key);
+  static inline uint32_t Hash(ReadOnlyRoots roots, Tagged<String> key, int capacity);
   static inline uint32_t HashForObject(ReadOnlyRoots roots,
-                                       Tagged<Object> object);
+                                       Tagged<Object> object, int capacity);
 
   static const int kPrefixSize = 0;
   static const int kEntrySize = 1;

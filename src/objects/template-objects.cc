@@ -54,8 +54,6 @@ Handle<JSArray> TemplateObjectDescription::GetTemplateObject(
   // Check the template weakmap to see if the template object already exists.
   DirectHandle<Script> script(Cast<Script>(shared_info->script(isolate)),
                               isolate);
-  int32_t hash =
-      EphemeronHashTable::TodoShape::Hash(ReadOnlyRoots(isolate), script);
   MaybeHandle<ArrayList> maybe_cached_templates;
 
   if (!IsUndefined(native_context->template_weakmap(), isolate)) {
@@ -66,6 +64,8 @@ Handle<JSArray> TemplateObjectDescription::GetTemplateObject(
     ReadOnlyRoots roots(isolate);
     Tagged<EphemeronHashTable> template_weakmap =
         Cast<EphemeronHashTable>(native_context->template_weakmap());
+    int32_t hash =
+      EphemeronHashTable::TodoShape::Hash(ReadOnlyRoots(isolate), script, template_weakmap->Capacity());
     Tagged<Object> cached_templates_lookup =
         template_weakmap->Lookup(isolate, script, hash);
     if (!IsTheHole(cached_templates_lookup, roots)) {
@@ -116,6 +116,8 @@ Handle<JSArray> TemplateObjectDescription::GetTemplateObject(
       template_weakmap =
           handle(Cast<EphemeronHashTable>(maybe_template_weakmap), isolate);
     }
+    int32_t hash =
+     EphemeronHashTable::TodoShape::Hash(ReadOnlyRoots(isolate), script, template_weakmap->Capacity());
     template_weakmap = EphemeronHashTable::Put(isolate, template_weakmap,
                                                script, cached_templates, hash);
     native_context->set_template_weakmap(*template_weakmap);
@@ -124,7 +126,7 @@ Handle<JSArray> TemplateObjectDescription::GetTemplateObject(
   // Check that the list is in the appropriate location on the weakmap, and
   // that the appropriate entry is in the right location in this list.
   DCHECK_EQ(Cast<EphemeronHashTable>(native_context->template_weakmap())
-                ->Lookup(isolate, script, hash),
+                ->Lookup(isolate, script, EphemeronHashTable::TodoShape::Hash(ReadOnlyRoots(isolate), script, Cast<EphemeronHashTable>(native_context->template_weakmap())->Capacity())),
             *cached_templates);
   DCHECK_EQ(cached_templates->get(cached_templates->length() - 1),
             *template_object);

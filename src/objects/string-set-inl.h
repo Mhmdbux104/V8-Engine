@@ -19,12 +19,12 @@ bool StringSetShape::IsMatch(Tagged<String> key, Tagged<Object> value) {
   return key->Equals(Cast<String>(value));
 }
 
-uint32_t StringSetShape::Hash(ReadOnlyRoots roots, Tagged<String> key) {
+uint32_t StringSetShape::Hash(ReadOnlyRoots roots, Tagged<String> key, int capacity) {
   return key->EnsureHash();
 }
 
 uint32_t StringSetShape::HashForObject(ReadOnlyRoots roots,
-                                       Tagged<Object> object) {
+                                       Tagged<Object> object, int capacity) {
   return Cast<String>(object)->EnsureHash();
 }
 

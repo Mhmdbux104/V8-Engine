@@ -127,7 +127,7 @@ template <typename Derived, typename Shape>
 template <typename IsolateT>
 InternalIndex HashTable<Derived, Shape>::FindEntry(IsolateT* isolate, Key key) {
   ReadOnlyRoots roots(isolate);
-  return FindEntry(isolate, roots, key, TodoShape::Hash(roots, key));
+  return FindEntry(isolate, roots, key, TodoShape::Hash(roots, key, Capacity()));
 }
 
 // Find entry for key otherwise return kNotFound.
@@ -140,7 +140,7 @@ InternalIndex HashTable<Derived, Shape>::FindEntry(PtrComprCageBase cage_base,
   uint32_t count = 1;
   Tagged<Object> undefined = roots.undefined_value();
   Tagged<Object> the_hole = roots.the_hole_value();
-  DCHECK_EQ(TodoShape::Hash(roots, key), static_cast<uint32_t>(hash));
+  DCHECK_EQ(TodoShape::Hash(roots, key, capacity), static_cast<uint32_t>(hash));
   // EnsureCapacity will guarantee the hash table is never full.
   for (InternalIndex entry = FirstProbe(hash, capacity);;
        entry = NextProbe(entry, count++, capacity)) {
@@ -267,12 +267,12 @@ bool RegisteredSymbolTableShape::IsMatch(DirectHandle<String> key,
 }
 
 uint32_t RegisteredSymbolTableShape::Hash(ReadOnlyRoots roots,
-                                          DirectHandle<String> key) {
+                                          DirectHandle<String> key, int capacity) {
   return key->EnsureHash();
 }
 
 uint32_t RegisteredSymbolTableShape::HashForObject(ReadOnlyRoots roots,
-                                                   Tagged<Object> object) {
+                                                   Tagged<Object> object, int capacity) {
   return Cast<String>(object)->EnsureHash();
 }
 
@@ -281,22 +281,56 @@ bool NameToIndexShape::IsMatch(DirectHandle<Name> key, Tagged<Object> other) {
 }
 
 uint32_t NameToIndexShape::HashForObject(ReadOnlyRoots roots,
-                                         Tagged<Object> other) {
+                                         Tagged<Object> other, int capacity) {
   return Cast<Name>(other)->hash();
 }
 
-uint32_t NameToIndexShape::Hash(ReadOnlyRoots roots, DirectHandle<Name> key) {
+uint32_t NameToIndexShape::Hash(ReadOnlyRoots roots, DirectHandle<Name> key, int capacity) {
   return key->hash();
 }
 
 uint32_t ObjectHashTableShape::Hash(ReadOnlyRoots roots,
-                                    DirectHandle<Object> key) {
+                                    DirectHandle<Object> key, int capacity) {
   return Smi::ToInt(Object::GetHash(*key));
 }
 
 uint32_t ObjectHashTableShape::HashForObject(ReadOnlyRoots roots,
-                                             Tagged<Object> other) {
+                                             Tagged<Object> other, int capacity) {
   return Smi::ToInt(Object::GetHash(other));
+}
+
+uint32_t ObjectHashTableShape::GetOrCreateHash(Isolate* isolate,
+                                    DirectHandle<Object> key, int capacity) {
+  return Object::GetOrCreateHash(*key, isolate).value();
+}
+
+namespace {
+
+uint32_t CapacityCorrectHash(int hash, int size) {
+  if (size <= (1 << PropertyArray::HashField::kSize)) {
+    return hash;
+  }
+  // The hash stored in JSReceiver (see PropertyArray::HashField) only has 20
+  // bits. This is suboptimal, if the hash table size is larger than 1 << 20.
+  // This distributes the probes more evenly even in that case.
+  return hash * (size >> PropertyArray::HashField::kSize);
+}
+
+}  // namespace
+
+uint32_t EphemeronHashTableShape::Hash(ReadOnlyRoots roots,
+                                    DirectHandle<Object> key, int capacity) {
+  return CapacityCorrectHash(Smi::ToInt(Object::GetHash(*key)), capacity);
+}
+
+uint32_t EphemeronHashTableShape::HashForObject(ReadOnlyRoots roots,
+                                             Tagged<Object> other, int capacity) {
+  return CapacityCorrectHash(Smi::ToInt(Object::GetHash(other)), capacity);
+}
+
+uint32_t EphemeronHashTableShape::GetOrCreateHash(Isolate* isolate,
+                                    DirectHandle<Object> key, int capacity) {
+  return CapacityCorrectHash(Object::GetOrCreateHash(*key, isolate).value(), capacity);
 }
 
 template <typename IsolateT>

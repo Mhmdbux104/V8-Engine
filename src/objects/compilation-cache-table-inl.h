@@ -128,7 +128,7 @@ uint32_t CompilationCacheShape::EvalHash(Tagged<String> source,
 }
 
 uint32_t CompilationCacheShape::HashForObject(ReadOnlyRoots roots,
-                                              Tagged<Object> object) {
+                                              Tagged<Object> object, int capacity) {
   // Eval: The key field contains the hash as a Number.
   if (IsNumber(object))
     return static_cast<uint32_t>(Object::NumberValue(object));

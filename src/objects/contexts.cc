@@ -59,7 +59,7 @@ Handle<NameToIndexHashTable> AddLocalNamesFromContext(
   for (auto it : ScopeInfo::IterateLocalNames(scope_info)) {
     DirectHandle<Name> name(it->name(), isolate);
     if (ignore_duplicates) {
-      int32_t hash = NameToIndexShape::Hash(roots, name);
+      int32_t hash = NameToIndexShape::Hash(roots, name, names_table->Capacity());
       if (names_table->FindEntry(isolate, roots, name, hash).is_found()) {
         continue;
       }

@@ -5305,7 +5305,7 @@ void HashTable<Derived, Shape>::Rehash(PtrComprCageBase cage_base,
     uint32_t from_index = EntryToIndex(i);
     Tagged<Object> k = this->get(from_index);
     if (!IsKey(roots, k)) continue;
-    uint32_t hash = TodoShape::HashForObject(roots, k);
+    uint32_t hash = TodoShape::HashForObject(roots, k, new_table->Capacity());
     uint32_t insertion_index =
         EntryToIndex(new_table->FindInsertionEntry(cage_base, roots, hash));
     new_table->set_key(insertion_index, get(from_index), mode);
@@ -5322,8 +5322,8 @@ InternalIndex HashTable<Derived, Shape>::EntryForProbe(ReadOnlyRoots roots,
                                                        Tagged<Object> k,
                                                        int probe,
                                                        InternalIndex expected) {
-  uint32_t hash = TodoShape::HashForObject(roots, k);
   uint32_t capacity = this->Capacity();
+  uint32_t hash = TodoShape::HashForObject(roots, k, capacity);
   InternalIndex entry = FirstProbe(hash, capacity);
   for (int i = 1; i < probe; i++) {
     if (entry == expected) return expected;
@@ -5512,8 +5512,8 @@ GlobalDictionary::TryFindPropertyCellForConcurrentLookupIterator(
   DisallowGarbageCollection no_gc;
   PtrComprCageBase cage_base{isolate};
   ReadOnlyRoots roots(isolate);
-  const int32_t hash = TodoShape::Hash(roots, name);
   const uint32_t capacity = Capacity();
+  const int32_t hash = TodoShape::Hash(roots, name, capacity);
   uint32_t count = 1;
   Tagged<Object> undefined = roots.undefined_value();
   Tagged<Object> the_hole = roots.the_hole_value();
@@ -5538,7 +5538,7 @@ Handle<StringSet> StringSet::Add(Isolate* isolate, Handle<StringSet> stringset,
                                  DirectHandle<String> name) {
   if (!stringset->Has(isolate, name)) {
     stringset = EnsureCapacity(isolate, stringset);
-    uint32_t hash = TodoShape::Hash(ReadOnlyRoots(isolate), *name);
+    uint32_t hash = TodoShape::Hash(ReadOnlyRoots(isolate), *name, stringset->Capacity());
     InternalIndex entry = stringset->FindInsertionEntry(isolate, hash);
     stringset->set(EntryToIndex(entry), *name);
     stringset->ElementAdded();
@@ -5557,7 +5557,7 @@ Handle<RegisteredSymbolTable> RegisteredSymbolTable::Add(
   SLOW_DCHECK(table->FindEntry(isolate, key).is_not_found());
 
   table = EnsureCapacity(isolate, table);
-  uint32_t hash = TodoShape::Hash(ReadOnlyRoots(isolate), key);
+  uint32_t hash = TodoShape::Hash(ReadOnlyRoots(isolate), key, table->Capacity());
   InternalIndex entry = table->FindInsertionEntry(isolate, hash);
   table->set(EntryToIndex(entry), *key);
   table->set(EntryToValueIndex(entry), *symbol);
@@ -5714,11 +5714,11 @@ HandleType<Derived> Dictionary<Derived, Shape>::Add(
     DirectHandle<Object> value, PropertyDetails details,
     InternalIndex* entry_out) {
   ReadOnlyRoots roots(isolate);
-  uint32_t hash = TodoShape::Hash(roots, key);
   // Validate that the key is absent.
   SLOW_DCHECK(dictionary->FindEntry(isolate, key).is_not_found());
   // Check whether the dictionary should be extended.
   dictionary = Derived::EnsureCapacity(isolate, dictionary);
+  uint32_t hash = TodoShape::Hash(roots, key, dictionary->Capacity());
 
   // Compute the key object.
   DirectHandle<Object> k =
@@ -5743,11 +5743,11 @@ void Dictionary<Derived, Shape>::UncheckedAdd(IsolateT* isolate,
                                               DirectHandle<Object> value,
                                               PropertyDetails details) {
   ReadOnlyRoots roots(isolate);
-  uint32_t hash = TodoShape::Hash(roots, key);
   // Validate that the key is absent and we capacity is sufficient.
   SLOW_DCHECK(dictionary->FindEntry(isolate, key).is_not_found());
   DCHECK(dictionary->HasSufficientCapacityToAdd(1));
 
+  uint32_t hash = TodoShape::Hash(roots, key, dictionary->Capacity());
   // Compute the key object.
   DirectHandle<Object> k =
       TodoShape::template AsHandle<key_allocation>(isolate, key);
@@ -5986,21 +5986,6 @@ int NameToIndexHashTable::IndexAt(InternalIndex entry) {
   return -1;
 }
 
-template <typename Derived, typename Shape>
-Handle<Derived> ObjectHashTableBase<Derived, Shape>::Put(
-    Handle<Derived> table, DirectHandle<Object> key,
-    DirectHandle<Object> value) {
-  Isolate* isolate = Heap::FromWritableHeapObject(*table)->isolate();
-  DCHECK(table->IsKey(ReadOnlyRoots(isolate), *key));
-  DCHECK(!IsTheHole(*value, ReadOnlyRoots(isolate)));
-
-  // Make sure the key object has an identity hash code.
-  int32_t hash = Object::GetOrCreateHash(*key, isolate).value();
-
-  return ObjectHashTableBase<Derived, Shape>::Put(isolate, table, key, value,
-                                                  hash);
-}
-
 namespace {
 
 template <typename T, template <typename> typename HandleType>
@@ -6014,7 +5999,7 @@ void RehashObjectHashTableAndGCIfNeeded(Isolate* isolate, HandleType<T> table) {
   // isn't enough to avoid a crash.
   if (!table->HasSufficientCapacityToAdd(1)) {
     int nof = table->NumberOfElements() + 1;
-    int capacity = T::ComputeCapacity(nof * 2);
+    int capacity = T::ComputeCapacity(nof);
     if (capacity > T::kMaxCapacity) {
       for (size_t i = 0; i < 2; ++i) {
         isolate->heap()->CollectAllGarbage(
@@ -6026,6 +6011,24 @@ void RehashObjectHashTableAndGCIfNeeded(Isolate* isolate, HandleType<T> table) {
 }
 
 }  // namespace
+
+template <typename Derived, typename Shape>
+Handle<Derived> ObjectHashTableBase<Derived, Shape>::Put(
+    Handle<Derived> table, DirectHandle<Object> key,
+    DirectHandle<Object> value) {
+  Isolate* isolate = Heap::FromWritableHeapObject(*table)->isolate();
+  DCHECK(table->IsKey(ReadOnlyRoots(isolate), *key));
+  DCHECK(!IsTheHole(*value, ReadOnlyRoots(isolate)));
+
+  // We need to check whether the table should be extended before computing the hash.  
+  RehashObjectHashTableAndGCIfNeeded(isolate, table);
+  table = Derived::EnsureCapacity(isolate, table);
+
+  uint32_t hash = Shape::GetOrCreateHash(isolate, *key, table->Capacity());
+
+  return ObjectHashTableBase<Derived, Shape>::Put(isolate, table, key, value,
+                                                  hash);
+}
 
 template <typename Derived, typename Shape>
 Handle<Derived> ObjectHashTableBase<Derived, Shape>::Put(
@@ -6043,10 +6046,6 @@ Handle<Derived> ObjectHashTableBase<Derived, Shape>::Put(
     return table;
   }
 
-  RehashObjectHashTableAndGCIfNeeded(isolate, table);
-
-  // Check whether the hash table should be extended.
-  table = Derived::EnsureCapacity(isolate, table);
   table->AddEntry(table->FindInsertionEntry(isolate, hash), *key, *value);
   return table;
 }

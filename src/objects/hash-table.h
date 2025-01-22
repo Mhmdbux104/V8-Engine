@@ -338,9 +338,26 @@ class HashTableKey {
 class ObjectHashTableShape : public BaseShape<DirectHandle<Object>> {
  public:
   static inline bool IsMatch(DirectHandle<Object> key, Tagged<Object> other);
-  static inline uint32_t Hash(ReadOnlyRoots roots, DirectHandle<Object> key);
+  static inline uint32_t Hash(ReadOnlyRoots roots, DirectHandle<Object> key, int capacity);
   static inline uint32_t HashForObject(ReadOnlyRoots roots,
-                                       Tagged<Object> object);
+                                       Tagged<Object> object, int capacity);
+  static inline uint32_t GetOrCreateHash(Isolate* isolate, DirectHandle<Object> key, int capacity);
+
+  static inline DirectHandle<Object> AsHandle(DirectHandle<Object> key);
+  static const int kPrefixSize = 0;
+  static const int kEntryValueIndex = 1;
+  static const int kEntrySize = 2;
+  static const bool kMatchNeedsHoleCheck = false;
+};
+
+class EphemeronHashTableShape : public ObjectHashTableShape {
+ public:
+  static inline bool IsMatch(DirectHandle<Object> key, Tagged<Object> other);
+  static inline uint32_t Hash(ReadOnlyRoots roots, DirectHandle<Object> key, int capacity);
+  static inline uint32_t HashForObject(ReadOnlyRoots roots,
+                                       Tagged<Object> object, int capacity);
+  static inline uint32_t GetOrCreateHash(Isolate* isolate, DirectHandle<Object> key, int capacity);
+
   static inline DirectHandle<Object> AsHandle(DirectHandle<Object> key);
   static const int kPrefixSize = 0;
   static const int kEntryValueIndex = 1;
@@ -412,7 +429,7 @@ EXTERN_DECLARE_OBJECT_BASE_HASH_TABLE(EphemeronHashTable, ObjectHashTableShape)
 // weak references, however if the key is strongly reachable its corresponding
 // value is also kept alive.
 class V8_EXPORT_PRIVATE EphemeronHashTable
-    : public ObjectHashTableBase<EphemeronHashTable, ObjectHashTableShape> {
+    : public ObjectHashTableBase<EphemeronHashTable, EphemeronHashTableShape> {
  public:
   static inline Handle<Map> GetMap(RootsTable& roots);
 
@@ -493,9 +510,9 @@ class V8_EXPORT_PRIVATE ObjectHashSet
 class NameToIndexShape : public BaseShape<DirectHandle<Name>> {
  public:
   static inline bool IsMatch(DirectHandle<Name> key, Tagged<Object> other);
-  static inline uint32_t Hash(ReadOnlyRoots roots, DirectHandle<Name> key);
+  static inline uint32_t Hash(ReadOnlyRoots roots, DirectHandle<Name> key, int capacity);
   static inline uint32_t HashForObject(ReadOnlyRoots roots,
-                                       Tagged<Object> object);
+                                       Tagged<Object> object, int capacity);
   static inline DirectHandle<Object> AsHandle(DirectHandle<Name> key);
   static const int kPrefixSize = 0;
   static const int kEntryValueIndex = 1;
@@ -536,9 +553,9 @@ class V8_EXPORT_PRIVATE NameToIndexHashTable
 class RegisteredSymbolTableShape : public BaseShape<DirectHandle<String>> {
  public:
   static inline bool IsMatch(DirectHandle<String> key, Tagged<Object> other);
-  static inline uint32_t Hash(ReadOnlyRoots roots, DirectHandle<String> key);
+  static inline uint32_t Hash(ReadOnlyRoots roots, DirectHandle<String> key, int capacity);
   static inline uint32_t HashForObject(ReadOnlyRoots roots,
-                                       Tagged<Object> object);
+                                       Tagged<Object> object, int capacity);
   static const int kPrefixSize = 0;
   static const int kEntryValueIndex = 1;
   static const int kEntrySize = 2;

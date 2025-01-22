@@ -25,7 +25,7 @@ class CompilationCacheShape : public BaseShape<HashTableKey*> {
     return key->IsMatch(value);
   }
 
-  static inline uint32_t Hash(ReadOnlyRoots roots, HashTableKey* key) {
+  static inline uint32_t Hash(ReadOnlyRoots roots, HashTableKey* key, int capacity) {
     return key->Hash();
   }
 
@@ -36,7 +36,7 @@ class CompilationCacheShape : public BaseShape<HashTableKey*> {
                                   LanguageMode language_mode, int position);
 
   static inline uint32_t HashForObject(ReadOnlyRoots roots,
-                                       Tagged<Object> object);
+                                       Tagged<Object> object, int capacity);
 
   static const int kPrefixSize = 0;
   // An 'entry' is essentially a grouped collection of slots. Entries are used
