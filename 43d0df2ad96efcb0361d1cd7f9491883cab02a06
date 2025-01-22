@@ -110,6 +110,30 @@
       },
       "revId": "43d0df2ad96efcb0361d1cd7f9491883cab02a06",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7a38115e_34a3890a",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-22T13:37:02Z",
+      "side": 1,
+      "message": "I think the consensus, talking to others, is that the current version is more readable, so LGTM as-is",
+      "parentUuid": "679efa5f_99d28923",
+      "range": {
+        "startLine": 56,
+        "startChar": 54,
+        "endLine": 56,
+        "endChar": 55
+      },
+      "revId": "43d0df2ad96efcb0361d1cd7f9491883cab02a06",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
