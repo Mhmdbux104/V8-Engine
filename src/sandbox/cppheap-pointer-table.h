@@ -220,7 +220,7 @@ class V8_EXPORT_PRIVATE CppHeapPointerTable
 
  public:
   // Size of an CppHeapPointerTable, for layout computation in IsolateData.
-  static int constexpr kSize = 2 * kSystemPointerSize;
+  static int constexpr kSize = 104;
 
   CppHeapPointerTable() = default;
   CppHeapPointerTable(const CppHeapPointerTable&) = delete;

@@ -93,6 +93,12 @@ Address EmulatedVirtualAddressSubspace::AllocatePages(
   return kNullAddress;
 }
 
+Address EmulatedVirtualAddressSubspace::AllocatePageArray(
+    Address hint, size_t size, size_t count, size_t alignment,
+    PagePermissions permissions) {
+  UNREACHABLE();
+}
+
 void EmulatedVirtualAddressSubspace::FreePages(Address address, size_t size) {
   if (MappedRegionContains(address, size)) {
     SpinningMutexGuard guard(&mutex_);
