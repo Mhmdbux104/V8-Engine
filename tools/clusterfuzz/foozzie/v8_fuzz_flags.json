@@ -35,5 +35,8 @@
   [0.1, "--shared-string-table"],
   [0.1, "--shared-heap"],
   [0.1, "--stress-wasm-memory-moving"],
-  [0.1, "--stress-scavenger-pinning-objects-random"]
+  [0.1, "--stress-scavenger-pinning-objects-random"],
+  [0.5, "--harmony"],
+  [0.5, "--js-staging"],
+  [0.25, "--wasm-staging"]
 ]
