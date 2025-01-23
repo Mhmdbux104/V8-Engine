@@ -33,6 +33,24 @@
       "message": "LGTM (I checked the added lines. On the removed lines I\u0027ll happily rely on the bots. 😊)",
       "revId": "124facd6938d3005fd2da4a601e9be450c517d20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f20008f_fbecad52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-23T15:18:04Z",
+      "side": 1,
+      "message": "Ack, thanks!\nThere\u0027s only very few actually modified or added lines; most should be moved lines.",
+      "parentUuid": "d7088f02_ce27f375",
+      "revId": "124facd6938d3005fd2da4a601e9be450c517d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
