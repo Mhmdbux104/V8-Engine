@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2f1bf4b6_a2fa89b5",
+        "filename": "test/unittests/heap/gc-tracer-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 134,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-01-23T09:04:13Z",
+      "side": 1,
+      "message": "I thought about it now for a bit, but I think it\u0027s better not to detach in `GCTracerTest`. Detaching the CppHeap makes the test less realistic, so I think we should only do it in those tests where it\u0027s necessary.",
+      "parentUuid": "57ef1a10_f0f5b989",
+      "range": {
+        "startLine": 134,
+        "startChar": 7,
+        "endLine": 134,
+        "endChar": 19
+      },
+      "revId": "2eaa346023ad7a1a35623e2f69e9d6b1cc3e617a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bb52d908_58eeae32",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-01-22T19:19:29Z",
       "side": 1,
       "message": "Do we need to release as well? I assumed we can just leave it detached and it will die when the isolate dies.",
+      "range": {
+        "startLine": 138,
+        "startChar": 23,
+        "endLine": 138,
+        "endChar": 47
+      },
+      "revId": "2eaa346023ad7a1a35623e2f69e9d6b1cc3e617a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b00ebdb_75572812",
+        "filename": "test/unittests/heap/gc-tracer-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-01-23T09:04:13Z",
+      "side": 1,
+      "message": "Another good question. I think for future changes of code people may have the assumption that if the CppHeap is owned by the heap, it will also have a pointer to the heap. So I feel like releasing the CppHeap here as well is the more robust option.",
+      "parentUuid": "bb52d908_58eeae32",
       "range": {
         "startLine": 138,
         "startChar": 23,
