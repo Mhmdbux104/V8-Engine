@@ -127,6 +127,30 @@
       },
       "revId": "2eaa346023ad7a1a35623e2f69e9d6b1cc3e617a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d52266a_ac9cc0ff",
+        "filename": "test/unittests/heap/gc-tracer-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-23T09:55:48Z",
+      "side": 1,
+      "message": "Fair, but in that case it sounds to me that we should be calling `ReleaseCppHeapForTesting` from `DetachCppHeapForTesting` if the assumption is that they\u0027re always called together.\nMaybe also rename it to `DetachAndReleaseCppHeapForTesting`?",
+      "parentUuid": "2b00ebdb_75572812",
+      "range": {
+        "startLine": 138,
+        "startChar": 23,
+        "endLine": 138,
+        "endChar": 47
+      },
+      "revId": "2eaa346023ad7a1a35623e2f69e9d6b1cc3e617a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
