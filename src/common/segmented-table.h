@@ -53,7 +53,8 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   // For managing the table's backing memory, the table is partitioned into
   // segments of this size. Segments can then be allocated and freed using the
   // AllocateAndInitializeSegment() and FreeTableSegment() routines.
-  static constexpr size_t kSegmentSize = 64 * KB;
+  static constexpr size_t kSegmentSize = 16 * KB;
+  static constexpr size_t kSegmentPoolSize = 16;
   static constexpr size_t kEntriesPerSegment = kSegmentSize / kEntrySize;
 
   // Struct representing a segment of the table.
@@ -68,6 +69,10 @@ class V8_EXPORT_PRIVATE SegmentedTable {
 
     // Returns the segment containing the entry at the given index.
     static Segment Containing(uint32_t entry_index);
+
+    bool Contains(uint32_t entry_index) const {
+      return first_entry() <= entry_index && entry_index <= last_entry();
+    }
 
     // The segments of a table are numbered sequentially. This method returns
     // the number of this segment.
@@ -84,6 +89,20 @@ class V8_EXPORT_PRIVATE SegmentedTable {
       return first_entry() + kEntriesPerSegment - 1;
     }
 
+    uint32_t last_initialized_entry(uint32_t current_fast_alloc_next) const {
+      if (Contains(current_fast_alloc_next)) {
+        return current_fast_alloc_next - 1;
+      }
+      return last_entry();
+    }
+
+    uint32_t uninitialized_entries(uint32_t current_fast_alloc_next) const {
+      if (Contains(current_fast_alloc_next)) {
+        return last_entry() + 1 - current_fast_alloc_next;
+      }
+      return 0;
+    }
+
     // Segments are ordered by their id/offset.
     bool operator<(const Segment& other) const {
       return number_ < other.number_;
@@ -94,6 +113,9 @@ class V8_EXPORT_PRIVATE SegmentedTable {
     // of the table divided by the segment size.
     const uint32_t number_;
   };
+
+  static constexpr size_t kSize =
+      2 * kSystemPointerSize + sizeof(std::vector<Segment>);
 
   // Struct representing the head of the freelist.
   //
@@ -190,13 +212,9 @@ class V8_EXPORT_PRIVATE SegmentedTable {
 
   // Allocate a new segment in this table.
   //
-  // The segment is initialized with freelist entries.
-  std::pair<Segment, FreelistHead> AllocateAndInitializeSegment();
+  Segment AllocateSegment();
 
   // Initialize a table segment with a freelist.
-  //
-  // Note that you don't need to call this function on segments allocated with
-  // `AllocateAndInitializeSegment()` since those already get initialized.
   FreelistHead InitializeFreeList(Segment segment, uint32_t start_offset = 0);
 
   // Free the specified segment of this table.
@@ -221,6 +239,9 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   // This is used to manage the underlying OS pages, in particular to allocate
   // and free the segments that make up the table.
   VirtualAddressSpace* vas_ = nullptr;
+
+  base::Mutex segment_pool_mutex_;
+  std::vector<Segment> segment_pool_;
 };
 
 }  // namespace internal

@@ -54,6 +54,7 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
   static constexpr size_t kSegmentSize = Base::kSegmentSize;
   static constexpr size_t kEntriesPerSegment = Base::kEntriesPerSegment;
   static constexpr size_t kEntrySize = Base::kEntrySize;
+  static constexpr size_t kSize = Base::kSize;
 
   // A collection of segments in an external entity table.
   //
@@ -75,12 +76,6 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
     Space(const Space&) = delete;
     Space& operator=(const Space&) = delete;
     ~Space();
-
-    // Determines the number of entries currently on the freelist.
-    // As entries can be allocated from other threads, the freelist size may
-    // have changed by the time this method returns. As such, the returned
-    // value should only be treated as an approximation.
-    uint32_t freelist_length() const;
 
     // Returns the current number of segments currently associated with this
     // space.
@@ -115,8 +110,25 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
       return num_segments();
     }
 
+    uint32_t NumberOfFreeEntriesForTesting() {
+      uint32_t len = freelist_length();
+      uint32_t current_fast_alloc_next =
+          fast_alloc_next_.load(std::memory_order_relaxed);
+      if (current_fast_alloc_next != kNoFastAlloc) {
+        len += Segment::Containing(current_fast_alloc_next)
+                   .uninitialized_entries(current_fast_alloc_next);
+      }
+      return len;
+    }
+
    protected:
     friend class ExternalEntityTable<Entry, size>;
+
+    // Determines the number of entries currently on the freelist.
+    // As entries can be allocated from other threads, the freelist size may
+    // have changed by the time this method returns. As such, the returned
+    // value should only be treated as an approximation.
+    uint32_t freelist_length() const;
 
 #ifdef DEBUG
     // In debug builds we keep track of which table a space belongs to to be
@@ -124,6 +136,19 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
     // with the correct table.
     std::atomic<void*> owning_table_ = nullptr;
 #endif
+
+    // Bump pointer allocation for freshly allocated segments.
+    bool can_fast_alloc() {
+      return fast_alloc_next_.load(std::memory_order_acquire) != kNoFastAlloc;
+    }
+    void set_fast_alloc(Segment segment) {
+      DCHECK_NE(segment.number(), kInternalReadOnlySegmentOffset);
+      fast_alloc_next_.store(segment.first_entry(), std::memory_order_release);
+    }
+    void clear_fast_alloc() {
+      fast_alloc_next_.store(kNoFastAlloc, std::memory_order_release);
+    }
+    std::atomic<uint32_t> fast_alloc_next_ = kNoFastAlloc;
 
     // The freelist used by this space.
     // This contains both the index of the first entry in the freelist and the
@@ -184,10 +209,10 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
 
   // Allocate a new segment and add it to the given space.
   //
-  // This should only be called when the freelist of the space is currently
-  // empty. It will then refill the freelist with all entries in the newly
-  // allocated segment.
-  FreelistHead Extend(Space* space);
+  // This should only be called when the fast allocation and freelist of the
+  // space is currently empty. It will set up the new segment for allocating
+  // entries.
+  void Extend(Space* space);
 
   // Sweeps the given space.
   //
@@ -267,6 +292,11 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
   static constexpr uint32_t kInternalNullEntryIndex = 0;
   static constexpr uint32_t kEndOfInternalReadOnlySegment = kEntriesPerSegment;
 
+  static constexpr uint32_t kNoFastAlloc = kInternalNullEntryIndex;
+
+  static constexpr uint32_t kNoFastAllocEqualsInternalNullEntryIndex =
+      kNoFastAlloc == kInternalNullEntryIndex;
+
  private:
   // Required for Isolate::CheckIsolateLayout().
   friend class Isolate;
@@ -276,8 +306,10 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
   void UnsealReadOnlySegment();
   void SealReadOnlySegment();
 
+  V8_INLINE uint32_t TryAllocateEntry(Space* space, bool& space_full);
+
   // Extends the given space with the given segment.
-  void Extend(Space* space, Segment segment, FreelistHead freelist);
+  void Extend(Space* space, Segment segment);
 };
 
 }  // namespace internal

@@ -134,25 +134,37 @@ SegmentedTable<Entry, size>::InitializeFreeList(Segment segment,
 }
 
 template <typename Entry, size_t size>
-std::pair<typename SegmentedTable<Entry, size>::Segment,
-          typename SegmentedTable<Entry, size>::FreelistHead>
-SegmentedTable<Entry, size>::AllocateAndInitializeSegment() {
-  Address start =
-      vas_->AllocatePages(VirtualAddressSpace::kNoHint, kSegmentSize,
-                          kSegmentSize, PagePermissions::kReadWrite);
-  if (!start) {
-    V8::FatalProcessOutOfMemory(nullptr, "SegmentedTable::AllocateSegment");
+typename SegmentedTable<Entry, size>::Segment
+SegmentedTable<Entry, size>::AllocateSegment() {
+  base::MutexGuard guard(segment_pool_mutex_);
+  if (segment_pool_.empty()) {
+    Address start = vas_->AllocatePageArray(
+        VirtualAddressSpace::kNoHint, kSegmentSize, kSegmentPoolSize,
+        kSegmentSize, PagePermissions::kReadWrite);
+    if (!start) {
+      V8::FatalProcessOutOfMemory(nullptr, "SegmentedTable::AllocateSegment");
+    }
+
+    for (int i = kSegmentPoolSize - 1; i >= 0; i--) {
+      Address segment_address = start + i * kSegmentSize;
+      uint32_t offset = static_cast<uint32_t>((segment_address - vas_->base()));
+      segment_pool_.push_back(Segment::At(offset));
+    }
   }
-  uint32_t offset = static_cast<uint32_t>((start - vas_->base()));
-  Segment segment = Segment::At(offset);
-
-  FreelistHead freelist = InitializeFreeList(segment);
-
-  return {segment, freelist};
+  Segment segment = segment_pool_.back();
+  segment_pool_.pop_back();
+  return segment;
 }
 
 template <typename Entry, size_t size>
 void SegmentedTable<Entry, size>::FreeTableSegment(Segment segment) {
+  {
+    base::MutexGuard guard(segment_pool_mutex_);
+    if (segment_pool_.size() < kSegmentPoolSize) {
+      segment_pool_.push_back(segment);
+      return;
+    }
+  }
   Address segment_start = vas_->base() + segment.offset();
   vas_->FreePages(segment_start, kSegmentSize);
 }

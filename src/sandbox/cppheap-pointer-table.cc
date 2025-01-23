@@ -31,6 +31,9 @@ uint32_t CppHeapPointerTable::SweepAndCompact(Space* space,
   // easily catch any violation of this requirement.
   space->freelist_head_.store(kEntryAllocationIsForbiddenMarker,
                               std::memory_order_relaxed);
+  uint32_t current_fast_alloc_next =
+      space->fast_alloc_next_.load(std::memory_order_relaxed);
+  space->fast_alloc_next_.store(kNoFastAlloc, std::memory_order_release);
 
   // When compacting, we can compute the number of unused segments at the end of
   // the table and skip those during sweeping.
@@ -76,8 +79,10 @@ uint32_t CppHeapPointerTable::SweepAndCompact(Space* space,
     uint32_t previous_freelist_head = current_freelist_head;
     uint32_t previous_freelist_length = current_freelist_length;
 
+    uint32_t last_index =
+        segment.last_initialized_entry(current_fast_alloc_next);
     // Process every entry in this segment, again going top to bottom.
-    for (uint32_t i = segment.last_entry(); i >= segment.first_entry(); i--) {
+    for (uint32_t i = last_index; i >= segment.first_entry(); i--) {
       auto payload = at(i).GetRawPayload();
       if (payload.ContainsEvacuationEntry()) {
         // Segments that will be evacuated cannot contain evacuation entries
@@ -129,9 +134,14 @@ uint32_t CppHeapPointerTable::SweepAndCompact(Space* space,
     // evacuated out of it at the end of this loop, free the segment.
     // Note: for segments that will be evacuated, we could avoid building up a
     // freelist, but it's probably not worth the effort.
-    uint32_t free_entries = current_freelist_length - previous_freelist_length;
+    uint32_t free_entries =
+        current_freelist_length - previous_freelist_length +
+        segment.uninitialized_entries(current_fast_alloc_next);
     bool segment_is_empty = free_entries == kEntriesPerSegment;
     if (segment_is_empty || segment_will_be_evacuated) {
+      if (segment.Contains(current_fast_alloc_next)) {
+        current_fast_alloc_next = kNoFastAlloc;
+      }
       segments_to_deallocate.push_back(segment);
       // Restore the state of the freelist before this segment.
       current_freelist_head = previous_freelist_head;
@@ -148,6 +158,9 @@ uint32_t CppHeapPointerTable::SweepAndCompact(Space* space,
   FreelistHead new_freelist(current_freelist_head, current_freelist_length);
   space->freelist_head_.store(new_freelist, std::memory_order_release);
   DCHECK_EQ(space->freelist_length(), current_freelist_length);
+
+  space->fast_alloc_next_.store(current_fast_alloc_next,
+                                std::memory_order_release);
 
   uint32_t num_live_entries = space->capacity() - current_freelist_length;
   counters->cppheap_pointers_count()->AddSample(num_live_entries);
