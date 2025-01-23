@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a1b347b_e55ee36e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-01-23T12:08:44Z",
+      "side": 1,
+      "message": "Sorry briefly forgot about suggesting edits. Should be easier to accept now.",
+      "revId": "ad4525ffb026b2fd263edbf1edff61edbdf0e765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bf2de6cb_605ce401",
@@ -53,6 +70,52 @@
         "startChar": 41,
         "endLine": 792,
         "endChar": 47
+      },
+      "revId": "ad4525ffb026b2fd263edbf1edff61edbdf0e765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae56b03c_d490f900",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 792,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-01-23T12:08:44Z",
+      "side": 1,
+      "message": "```suggestion\n            [\u0026](Tagged\u003cSeqOneByteString\u003e str) {\n```",
+      "range": {
+        "startLine": 792,
+        "startChar": 41,
+        "endLine": 792,
+        "endChar": 47
+      },
+      "revId": "ad4525ffb026b2fd263edbf1edff61edbdf0e765",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "626156fe_17053a90",
+        "filename": "src/objects/string.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 793,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-01-23T12:08:44Z",
+      "side": 1,
+      "message": "```suggestion\n              CopyChars(sink, str-\u003eGetChars(no_gc, access_guard) + start,\n```",
+      "range": {
+        "startLine": 793,
+        "startChar": 30,
+        "endLine": 793,
+        "endChar": 36
       },
       "revId": "ad4525ffb026b2fd263edbf1edff61edbdf0e765",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
