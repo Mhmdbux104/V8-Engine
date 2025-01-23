@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7814464f_17ff6722",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-23T08:27:39Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "d8001596e16601e79ee2387037782ee1916685dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0697d9f7_a3fc9a96",
+        "filename": "tools/clusterfuzz/js_fuzzer/source_helpers.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 205,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-23T08:27:39Z",
+      "side": 1,
+      "message": "Example:\nhttps://astexplorer.net/#/gist/1ff0fd8217fb21d64982a4f4138330e7/f81f7c5947da4404318ada8a6ea46573c40c499e",
+      "range": {
+        "startLine": 205,
+        "startChar": 4,
+        "endLine": 205,
+        "endChar": 20
+      },
+      "revId": "d8001596e16601e79ee2387037782ee1916685dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
