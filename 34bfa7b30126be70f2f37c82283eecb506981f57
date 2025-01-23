@@ -170,6 +170,30 @@
       },
       "revId": "34bfa7b30126be70f2f37c82283eecb506981f57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "580ed001_afd87817",
+        "filename": "src/heap/local-factory-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-01-23T13:16:16Z",
+      "side": 1,
+      "message": "We need something that takes a slot address (`Address*`) and returns a `DirectHandle`. The only `UncheckedCast` that I see which returns a `DirectHandle` is the one that expects a `DirectHandle` parameter. So, I suppose I have not understood the suggestion. Let\u0027s discuss it offline.",
+      "parentUuid": "a6176e96_1b55c619",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "34bfa7b30126be70f2f37c82283eecb506981f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
