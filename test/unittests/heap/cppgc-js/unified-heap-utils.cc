@@ -28,6 +28,12 @@ UnifiedHeapTest::UnifiedHeapTest(
   // --stress-incremental-marking may have started an incremental GC at this
   // point already.
   InvokeAtomicMajorGC();
+  // We first have to remove the automatically generated CppHeap, so that we can
+  // then attach one configured for this test. Ideally we could create the
+  // isolate immediately with the correct CppHeap, but the isolate is set up in
+  // a base test class and cannot be easily changed here.
+  isolate()->heap()->DetachCppHeapForTesting();
+  isolate()->heap()->ReleaseCppHeapForTesting();
   isolate()->heap()->AttachCppHeap(cpp_heap_.get());
 }
 

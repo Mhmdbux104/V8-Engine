@@ -152,7 +152,14 @@ TEST_F(UnifiedHeapDetachedTest, AllocationBeforeConfigureHeap) {
       cppgc::MakeGarbageCollected<Wrappable>(heap->GetAllocationHandle());
   cppgc::WeakPersistent<Wrappable> weak_holder{object};
 
-  auto& js_heap = *isolate()->heap();
+  Heap& js_heap = *isolate()->heap();
+  // We first have to remove the automatically generated CppHeap, so that we can
+  // then attach one configured for this test. Ideally we could create the
+  // isolate immediately with the correct CppHeap, but the isolate is set up in
+  // a base test class and cannot be easily changed here.
+  js_heap.DetachCppHeapForTesting();
+  js_heap.ReleaseCppHeapForTesting();
+
   js_heap.AttachCppHeap(heap.get());
   auto& cpp_heap = *CppHeap::From(isolate()->heap()->cpp_heap());
   {
