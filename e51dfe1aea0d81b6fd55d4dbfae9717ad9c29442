@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0873528d_1899a164",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3429636
+      },
+      "writtenOn": "2025-01-23T22:27:51Z",
+      "side": 1,
+      "message": "By retrieving the sourceLine and sourceColumn in a single call, we could enhance performance in the LoAF API and other development tools.",
+      "revId": "e51dfe1aea0d81b6fd55d4dbfae9717ad9c29442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
