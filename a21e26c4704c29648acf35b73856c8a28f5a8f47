@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c97cc695_27a01787",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-23T13:24:47Z",
+      "side": 1,
+      "message": "Yeah, the spell checker was only recently enabled so it still finds lots of random misspellings.\n\nThanks for fixing these!",
+      "revId": "a21e26c4704c29648acf35b73856c8a28f5a8f47",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
