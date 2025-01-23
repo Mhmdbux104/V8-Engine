@@ -80,6 +80,30 @@
       },
       "revId": "7e9d36dd0bb209b4f3bee9ea506c1f1e69b214b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e6f03a00_5ba1c0f7",
+        "filename": "tools/clusterfuzz/js_fuzzer/exceptions.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-23T10:44:28Z",
+      "side": 1,
+      "message": "Nice, so the inner parentheses were indeed not needed.",
+      "parentUuid": "54d6c0ca_8bc27ecd",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 37
+      },
+      "revId": "7e9d36dd0bb209b4f3bee9ea506c1f1e69b214b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
