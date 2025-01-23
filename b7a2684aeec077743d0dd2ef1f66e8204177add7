@@ -33,6 +33,24 @@
       "message": "This is quite awkwared but I wrote it this way because once ShouldYield() returned true, the API does not allow me to invoke it again.",
       "revId": "b7a2684aeec077743d0dd2ef1f66e8204177add7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "25da838a_50571f92",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 77,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-23T09:48:09Z",
+      "side": 1,
+      "message": "this whole double loop is a bit awkward frankly -- I feel like the majority of the complexity here is to avoid having two queue mutex locks per job (one for dequeue, one for cleaing the task state), which doesn\u0027t seem worth it compared to compilation cost.\n\nFWIW you don\u0027t need this complexity for limiting the `LocalIsolate` lifetime, braces around the `LocalIsolate` use would be enough for that:\n```\nwhile (...) {\n  TurbofanCompilationJob* job \u003d dispatcher_-\u003eNextInput(task_state);\n  ...\n  {\n    LocalIsolate local_isolate(job-\u003eisolate());\n    ...\n  }\n  dispatcher_-\u003eClearTaskState(task_state);\n}\n```",
+      "parentUuid": "7f9ffa19_959cefca",
+      "revId": "b7a2684aeec077743d0dd2ef1f66e8204177add7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
