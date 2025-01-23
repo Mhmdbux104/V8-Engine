@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebc7e29a_880efde8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-23T09:53:38Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "a438ff68e4ba7622fedd31a51f85f9433ffdae15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ec83b0b_9193239c",
+        "filename": "src/wasm/inlining-tree.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-23T09:53:38Z",
+      "side": 1,
+      "message": "Note: I changed a condition into a `DCHECK` here. Seeing this possibility made me come up with the whole idea to switch to a `base::OwnedVector`.",
+      "revId": "a438ff68e4ba7622fedd31a51f85f9433ffdae15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
