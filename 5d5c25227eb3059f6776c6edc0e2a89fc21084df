@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09cb9a7c_2ad3d048",
+        "filename": "tools/clusterfuzz/js_fuzzer/exceptions.js",
+        "patchSetId": 5
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-23T09:54:43Z",
+      "side": 1,
+      "message": "Not sure if this shipping flag is ever used... guess shipped flags are just on by default? But it sounds like we should not exclude it.\n\nSame for --js-staging and --js-shipping below.",
+      "range": {
+        "startLine": 108,
+        "startChar": 20,
+        "endLine": 108,
+        "endChar": 28
+      },
+      "revId": "5d5c25227eb3059f6776c6edc0e2a89fc21084df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c64c53e_d465519d",
+        "filename": "tools/clusterfuzz/trials/clusterfuzz_trials_config.json",
+        "patchSetId": 5
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-23T09:54:43Z",
+      "side": 1,
+      "message": "This was clearly under-tested until now.",
+      "range": {
+        "startLine": 10,
+        "startChar": 4,
+        "endLine": 10,
+        "endChar": 71
+      },
+      "revId": "5d5c25227eb3059f6776c6edc0e2a89fc21084df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
