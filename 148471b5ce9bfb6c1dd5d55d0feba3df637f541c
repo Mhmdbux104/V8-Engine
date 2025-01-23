@@ -16,6 +16,92 @@
       "message": "Thanks for the reviews! I think I have addressed the comments again. PTALA",
       "revId": "148471b5ce9bfb6c1dd5d55d0feba3df637f541c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fc733c85_ea7bd2b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-23T13:19:29Z",
+      "side": 1,
+      "message": "can you run jetstream+speedometer pinpoints to verify that the locking changes aren\u0027t regressing (since we did introduce spinning mutex here for performance reasons)",
+      "revId": "148471b5ce9bfb6c1dd5d55d0feba3df637f541c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1bb642b7_48dfd7f7",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-23T13:19:29Z",
+      "side": 1,
+      "message": "maybe (D)CHECK after this loop that task_state.isolate \u003d\u003d nullptr, in case we introduce bugs in the future",
+      "range": {
+        "startLine": 76,
+        "startChar": 3,
+        "endLine": 76,
+        "endChar": 5
+      },
+      "revId": "148471b5ce9bfb6c1dd5d55d0feba3df637f541c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad4c1ef8_0be09943",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-23T13:19:29Z",
+      "side": 1,
+      "message": "we don\u0027t flush the output queue after `WaitUntilTasksStoppedForIsolate` -- is this going to cause any issues?",
+      "range": {
+        "startLine": 244,
+        "startChar": 2,
+        "endLine": 244,
+        "endChar": 18
+      },
+      "revId": "148471b5ce9bfb6c1dd5d55d0feba3df637f541c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "91bf47fe_82558e3f",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-23T13:19:29Z",
+      "side": 1,
+      "message": "maybe we should remove this `Stop` function entirely, and make `Deinit` call `Flush`/`FlushQueues` explicitly.",
+      "range": {
+        "startLine": 259,
+        "startChar": 32,
+        "endLine": 259,
+        "endChar": 42
+      },
+      "revId": "148471b5ce9bfb6c1dd5d55d0feba3df637f541c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
