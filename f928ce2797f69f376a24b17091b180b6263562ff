@@ -1,0 +1,118 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1b17f1d3_92184783",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-23T19:33:56Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "f928ce2797f69f376a24b17091b180b6263562ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6fc98283_3788dc03",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_regressions.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 137,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-23T19:33:56Z",
+      "side": 1,
+      "message": "FYI: This is what we test:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/tools/clusterfuzz/js_fuzzer/mutators/crossover_mutator.js\n\nUsing a DB built with:\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/tools/clusterfuzz/js_fuzzer/db.js",
+      "range": {
+        "startLine": 137,
+        "startChar": 24,
+        "endLine": 137,
+        "endChar": 40
+      },
+      "revId": "f928ce2797f69f376a24b17091b180b6263562ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a27ef81_38825f23",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/regress/super/call_expected.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-23T19:33:56Z",
+      "side": 1,
+      "message": "All insertions but this one are bugs.",
+      "range": {
+        "startLine": 28,
+        "startChar": 4,
+        "endLine": 28,
+        "endChar": 12
+      },
+      "revId": "f928ce2797f69f376a24b17091b180b6263562ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "20337819_d310c2c3",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/regress/super/input.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-23T19:33:56Z",
+      "side": 1,
+      "message": "The cross-over insertion triggers at each of these console.log statements. Which are within a class context. The expectation files show the broken outcomes.",
+      "revId": "f928ce2797f69f376a24b17091b180b6263562ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b04771ab_095e7eaa",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/regress/super/member_expected.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-23T19:33:56Z",
+      "side": 1,
+      "message": "The insertions in the root class are bugs.",
+      "revId": "f928ce2797f69f376a24b17091b180b6263562ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a73e418d_0dfbe114",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/regress/super/super_call_db/index.json",
+        "patchSetId": 3
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-23T19:33:56Z",
+      "side": 1,
+      "message": "Built the minimum snippet DB for these tests. One super and one normal statement in each of the DBs. One has a super() call and the other has a super.x member expression.",
+      "revId": "f928ce2797f69f376a24b17091b180b6263562ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
