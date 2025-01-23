@@ -146,6 +146,30 @@
       },
       "revId": "34bfa7b30126be70f2f37c82283eecb506981f57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a6176e96_1b55c619",
+        "filename": "src/heap/local-factory-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-23T12:55:37Z",
+      "side": 1,
+      "message": "for the future -- I think you could replace this with an `UncheckedCast\u003cType\u003e` now that this exists.",
+      "parentUuid": "c28be041_6a1c7385",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "34bfa7b30126be70f2f37c82283eecb506981f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
