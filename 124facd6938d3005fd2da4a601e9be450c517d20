@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "124facd6938d3005fd2da4a601e9be450c517d20",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7088f02_ce27f375",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-23T13:58:56Z",
+      "side": 1,
+      "message": "LGTM (I checked the added lines. On the removed lines I\u0027ll happily rely on the bots. 😊)",
+      "revId": "124facd6938d3005fd2da4a601e9be450c517d20",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
