@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa358030_b00784a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-01-23T10:04:33Z",
+      "side": 1,
+      "message": "This does not work. Use the chromium third_party files directly should be good enough.\n\nOtherwise you can create a library:\n```\ncc_library(\n  name \u003d \"simdutf\",\n  srcs \u003d [\"third_party/simdutf/simdutf.cpp\"],\n  hdrs \u003d [\"third_party/simdutf/simdutf.h\"],\n)\n```\nand depend on the library \":simdutf\".\n\nThis should be the cleanest solution.",
+      "revId": "dcea0824667298137b768068fccd199530b40904",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
