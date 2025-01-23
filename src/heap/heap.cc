@@ -5992,6 +5992,13 @@ void Heap::DetachCppHeap() {
   cpp_heap_ = nullptr;
 }
 
+void Heap::ReplaceCppHeapForTesting(std::unique_ptr<v8::CppHeap> cpp_heap) {
+  DetachCppHeap();
+  ReleaseCppHeapForTesting();
+  AttachCppHeap(cpp_heap.get());
+  owning_cpp_heap_.reset(CppHeap::From(cpp_heap.release()));
+}
+
 std::unique_ptr<v8::CppHeap> Heap::ReleaseCppHeapForTesting() {
   return std::move(owning_cpp_heap_);
 }

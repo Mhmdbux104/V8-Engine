@@ -152,8 +152,8 @@ TEST_F(UnifiedHeapDetachedTest, AllocationBeforeConfigureHeap) {
       cppgc::MakeGarbageCollected<Wrappable>(heap->GetAllocationHandle());
   cppgc::WeakPersistent<Wrappable> weak_holder{object};
 
-  auto& js_heap = *isolate()->heap();
-  js_heap.AttachCppHeap(heap.get());
+  Heap& js_heap = *isolate()->heap();
+  js_heap.ReplaceCppHeapForTesting(std::move(heap));
   auto& cpp_heap = *CppHeap::From(isolate()->heap()->cpp_heap());
   {
     InvokeMajorGC();

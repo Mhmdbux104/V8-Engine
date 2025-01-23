@@ -1096,6 +1096,8 @@ class Heap final {
   V8_EXPORT_PRIVATE void AttachCppHeap(v8::CppHeap* cpp_heap);
   V8_EXPORT_PRIVATE void DetachCppHeap();
 
+  V8_EXPORT_PRIVATE void ReplaceCppHeapForTesting(
+      std::unique_ptr<v8::CppHeap> cpp_heap);
   V8_EXPORT_PRIVATE std::unique_ptr<v8::CppHeap> ReleaseCppHeapForTesting();
 
   v8::CppHeap* cpp_heap() const { return cpp_heap_; }

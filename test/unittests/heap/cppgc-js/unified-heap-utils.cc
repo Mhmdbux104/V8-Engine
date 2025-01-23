@@ -21,14 +21,12 @@ UnifiedHeapTest::UnifiedHeapTest()
     : UnifiedHeapTest(std::vector<std::unique_ptr<cppgc::CustomSpaceBase>>()) {}
 
 UnifiedHeapTest::UnifiedHeapTest(
-    std::vector<std::unique_ptr<cppgc::CustomSpaceBase>> custom_spaces)
-    : cpp_heap_(
-          v8::CppHeap::Create(V8::GetCurrentPlatform(),
-                              CppHeapCreateParams{std::move(custom_spaces)})) {
+    std::vector<std::unique_ptr<cppgc::CustomSpaceBase>> custom_spaces) {
   // --stress-incremental-marking may have started an incremental GC at this
   // point already.
   InvokeAtomicMajorGC();
-  isolate()->heap()->AttachCppHeap(cpp_heap_.get());
+  isolate()->heap()->ReplaceCppHeapForTesting(v8::CppHeap::Create(
+      V8::GetCurrentPlatform(), CppHeapCreateParams{std::move(custom_spaces)}));
 }
 
 void UnifiedHeapTest::CollectGarbageWithEmbedderStack(

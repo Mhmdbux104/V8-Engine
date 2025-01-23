@@ -41,9 +41,6 @@ class UnifiedHeapTest : public TestWithHeapInternalsAndContext {
 
   CppHeap& cpp_heap() const;
   cppgc::AllocationHandle& allocation_handle();
-
- private:
-  std::unique_ptr<v8::CppHeap> cpp_heap_;
 };
 
 // Helpers for managed wrappers using a single header field.
