@@ -534,6 +534,17 @@ const SnapshotObjectId HeapObjectsMap::kFirstAvailableObjectId =
     static_cast<int>(Root::kNumberOfRoots) * HeapObjectsMap::kObjectIdStep;
 const SnapshotObjectId HeapObjectsMap::kFirstAvailableNativeId = 2;
 
+namespace {
+
+int SizeForSnapshot(Tagged<HeapObject> object, PtrComprCageBase cage_base) {
+  // Since read-only space can be shared among Isolates, and JS developers have
+  // no control over the size of read-only space, we represent read-only objects
+  // as having zero size.
+  return HeapLayout::InReadOnlySpace(object) ? 0 : object->Size(cage_base);
+}
+
+}  // namespace
+
 HeapObjectsMap::HeapObjectsMap(Heap* heap)
     : next_id_(kFirstAvailableObjectId),
       next_native_id_(kFirstAvailableNativeId),
@@ -667,9 +678,9 @@ void HeapObjectsMap::UpdateHeapObjectsMap() {
   CombinedHeapObjectIterator iterator(heap_);
   for (Tagged<HeapObject> obj = iterator.Next(); !obj.is_null();
        obj = iterator.Next()) {
-    int object_size = obj->Size(cage_base);
-    FindOrAddEntry(obj.address(), object_size);
+    FindOrAddEntry(obj.address(), SizeForSnapshot(obj, cage_base));
     if (v8_flags.heap_profiler_trace_objects) {
+      int object_size = obj->Size(cage_base);
       PrintF("Update object      : %p %6d. Next address is %p\n",
              reinterpret_cast<void*>(obj.address()), object_size,
              reinterpret_cast<void*>(obj.address() + object_size));
@@ -951,7 +962,7 @@ HeapEntry* V8HeapExplorer::AddEntry(Tagged<HeapObject> object) {
     Tagged<Foreign> foreign = Cast<Foreign>(object);
     ExternalPointerTag tag = foreign->GetTag();
 
-    size_t size = object->Size();
+    size_t size = SizeForSnapshot(object, cage_base);
     const char* name = nullptr;
     // TODO(saelo): consider creating a global mapping of ExternalPointerTags
     // for Managed objects to their name if we need this anywhere else.
@@ -1024,7 +1035,8 @@ HeapEntry* V8HeapExplorer::AddEntry(Tagged<HeapObject> object) {
 HeapEntry* V8HeapExplorer::AddEntry(Tagged<HeapObject> object,
                                     HeapEntry::Type type, const char* name) {
   PtrComprCageBase cage_base(isolate());
-  return AddEntry(object.address(), type, name, object->Size(cage_base));
+  return AddEntry(object.address(), type, name,
+                  SizeForSnapshot(object, cage_base));
 }
 
 HeapEntry* V8HeapExplorer::AddEntry(Address address, HeapEntry::Type type,
