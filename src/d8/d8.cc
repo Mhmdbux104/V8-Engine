@@ -19,6 +19,8 @@
 #include <utility>
 #include <vector>
 
+#include "cppgc/platform.h"
+
 #ifdef ENABLE_VTUNE_JIT_INTERFACE
 #include "third_party/vtune/v8-vtune.h"
 #endif
@@ -6466,6 +6468,7 @@ int Shell::Main(int argc, char* argv[]) {
     V8::SetFlagsFromString("--redirect-code-traces-to=code.asm");
   }
   v8::V8::InitializePlatform(g_platform.get());
+  cppgc::InitializeProcess(g_platform->GetPageAllocator());
 
   // Disable flag freezing if we are producing a code cache, because for that we
   // modify v8_flags.hash_seed (below).
@@ -6731,6 +6734,7 @@ int Shell::Main(int argc, char* argv[]) {
     CollectGarbage(isolate);
   }
   OnExit(isolate, true);
+  cppgc::ShutdownProcess();
 
   // Delete the platform explicitly here to write the tracing output to the
   // tracing file.

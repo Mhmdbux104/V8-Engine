@@ -865,10 +865,9 @@ class ThreadUsingV8Locker final : public v8::base::Thread {
 }  // anonymous namespace
 
 TEST_F(UnifiedHeapMinimalTest, UsingV8Locker) {
-  auto heap =
-      CppHeap::Create(V8::GetCurrentPlatform(), CppHeapCreateParams{{}});
   Isolate* isolate = reinterpret_cast<Isolate*>(v8_isolate());
-  isolate->heap()->AttachCppHeap(heap.get());
+  isolate->heap()->ReplaceCppHeapForTesting(
+      CppHeap::Create(V8::GetCurrentPlatform(), CppHeapCreateParams{{}}));
   auto* cpp_heap = CppHeap::From(isolate->heap()->cpp_heap());
 
   // The use of v8::Locker in this test should suppress DCHECKs and CHECKS
