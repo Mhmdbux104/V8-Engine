@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "6b6099ae19cb025ee4422dd811958ad279e0681f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e4966f6e_9b6fba25",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-23T13:37:42Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "6b6099ae19cb025ee4422dd811958ad279e0681f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50fef93c_ca4ee6ac",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5995,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-23T13:37:42Z",
+      "side": 1,
+      "message": "I\u0027m not excited about adding this as another just-for-testing method, but I see why you chose this path so ok.",
+      "range": {
+        "startLine": 5995,
+        "startChar": 11,
+        "endLine": 5995,
+        "endChar": 35
+      },
+      "revId": "6b6099ae19cb025ee4422dd811958ad279e0681f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
