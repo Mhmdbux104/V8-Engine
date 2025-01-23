@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "850896cc74bf9c20f464d7469280450224ebcd16",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f7fbf29_8c17f20b",
+        "filename": "src/objects/lookup-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 299,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-01-23T11:53:46Z",
+      "side": 1,
+      "message": "If this isn\u0027t supposed to happen, what about making this either a DCHECK or a CHECK?",
+      "revId": "850896cc74bf9c20f464d7469280450224ebcd16",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
