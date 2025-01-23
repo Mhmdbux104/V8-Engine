@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "7bf6464c7d6eb91df825c67e5fefd54bd857f4d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9e4092f_4bc449d5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-23T09:48:56Z",
+      "side": 1,
+      "message": "Thanks, LGTM with one nit",
+      "revId": "7bf6464c7d6eb91df825c67e5fefd54bd857f4d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f235d42b_07650e5b",
+        "filename": "src/heap/scavenger.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1277,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-23T09:48:56Z",
+      "side": 1,
+      "message": "Nit: Can we also make sure that the page is getting promoted here? AFAIU IsSelfForwarded() alone doesn\u0027t autotomatically imply promotion, does it? But not sure it is worth the effort.",
+      "revId": "7bf6464c7d6eb91df825c67e5fefd54bd857f4d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
