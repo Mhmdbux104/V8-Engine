@@ -5,6 +5,9 @@
 #include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
 
 #include "src/base/atomicops.h"
+#include "src/base/logging.h"
+#include "src/base/platform/mutex.h"
+#include "src/base/vector.h"
 #include "src/codegen/compiler.h"
 #include "src/codegen/optimized-compilation-info.h"
 #include "src/execution/isolate.h"
@@ -29,43 +32,101 @@ class OptimizingCompileDispatcher::CompileTask : public v8::JobTask {
 
   void Run(JobDelegate* delegate) override {
     TRACE_EVENT0(TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.TurbofanTask");
+    DCHECK_LT(delegate->GetTaskId(), dispatcher_->task_states_.size());
+    OptimizingCompileTaskState& task_state =
+        dispatcher_->task_states_[delegate->GetTaskId()];
+    bool should_yield = delegate->ShouldYield();
 
-    while (!delegate->ShouldYield()) {
-      TurbofanCompilationJob* job = dispatcher_->NextInput();
+    while (!should_yield) {
+      // NextInput() both clears the isolate of the current task state (if
+      // already set by the last iteration) but also sets it to job->isolate()
+      // for the next job.
+      TurbofanCompilationJob* job = dispatcher_->NextInput(task_state);
       if (!job) break;
-      TRACE_EVENT_WITH_FLOW0(
-          TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.OptimizeBackground",
-          job->trace_id(),
-          TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
-      TimerEventScope<TimerEventRecompileConcurrent> timer(job->isolate());
 
-      if (dispatcher_->recompilation_delay_ != 0) {
-        base::OS::Sleep(base::TimeDelta::FromMilliseconds(
-            dispatcher_->recompilation_delay_));
-      }
+      Isolate* const isolate = job->isolate();
 
-      LocalIsolate local_isolate(job->isolate(), ThreadKind::kBackground);
-      DCHECK(local_isolate.heap()->IsParked());
+      do {
+        DCHECK_EQ(job->isolate(), isolate);
 
-      RCS_SCOPE(&local_isolate,
-                RuntimeCallCounterId::kOptimizeBackgroundTurbofan);
+#if DEBUG
+        {
+          base::MutexGuard guard(dispatcher_->input_queue_.mutex_);
+          DCHECK_EQ(task_state.isolate, isolate);
+        }
+#endif  // DEBUG
 
-      dispatcher_->CompileNext(job, &local_isolate);
+        TRACE_EVENT_WITH_FLOW0(
+            TRACE_DISABLED_BY_DEFAULT("v8.compile"), "V8.OptimizeBackground",
+            job->trace_id(),
+            TRACE_EVENT_FLAG_FLOW_IN | TRACE_EVENT_FLAG_FLOW_OUT);
+        TimerEventScope<TimerEventRecompileConcurrent> timer(isolate);
+
+        if (dispatcher_->recompilation_delay_ != 0) {
+          base::OS::Sleep(base::TimeDelta::FromMilliseconds(
+              dispatcher_->recompilation_delay_));
+        }
+
+        // Note that LocalIsolate's lifetime is shorter than the isolate value
+        // in task_state which is only changed in NextInput() after this
+        // LocalIsolate instance was destroyed.
+        LocalIsolate local_isolate(isolate, ThreadKind::kBackground);
+        DCHECK(local_isolate.heap()->IsParked());
+
+        RCS_SCOPE(&local_isolate,
+                  RuntimeCallCounterId::kOptimizeBackgroundTurbofan);
+
+        dispatcher_->CompileNext(job, &local_isolate);
+
+        // We've already created a LocalIsolate, try to reuse it for the next
+        // job. However, we still need to yield if requested.
+        should_yield = delegate->ShouldYield();
+        if (should_yield) break;
+
+        // Pop the next job from the worklist only if they have the same
+        // isolate. If no job exists or the job has a different isolate, the
+        // task state is left unchanged. This is necessary such that the
+        // LocalIsolate's lifetime does not outlive the isolate value in the
+        // task state.
+        job = dispatcher_->NextInputIfIsolateMatches(task_state);
+      } while (job);
     }
+
+    // Reset the isolate in the task state to nullptr. This is necessary in the
+    // case that the loop exits because of ShouldYield().
+    dispatcher_->ClearTaskState(task_state);
   }
 
   size_t GetMaxConcurrency(size_t worker_count) const override {
     size_t num_tasks = dispatcher_->input_queue_.Length() + worker_count;
-    size_t max_threads = v8_flags.concurrent_turbofan_max_threads;
-    if (max_threads > 0) {
-      return std::min(max_threads, num_tasks);
-    }
-    return num_tasks;
+    return std::min(num_tasks, dispatcher_->task_states_.size());
   }
 
  private:
   OptimizingCompileDispatcher* dispatcher_;
 };
+
+OptimizingCompileDispatcher::OptimizingCompileDispatcher(Isolate* isolate)
+    : isolate_(isolate),
+      input_queue_(v8_flags.concurrent_recompilation_queue_length),
+      recompilation_delay_(v8_flags.concurrent_recompilation_delay) {
+  if (v8_flags.concurrent_recompilation ||
+      (v8_flags.concurrent_builtin_generation &&
+       isolate->IsGeneratingEmbeddedBuiltins())) {
+    int max_tasks;
+
+    if (v8_flags.concurrent_turbofan_max_threads == 0) {
+      max_tasks = V8::GetCurrentPlatform()->NumberOfWorkerThreads();
+    } else {
+      max_tasks = v8_flags.concurrent_turbofan_max_threads;
+    }
+
+    task_states_ =
+        base::OwnedVector<OptimizingCompileTaskState>::New(max_tasks);
+    job_handle_ = V8::GetCurrentPlatform()->PostJob(
+        kTaskPriority, std::make_unique<CompileTask>(this));
+  }
+}
 
 OptimizingCompileDispatcher::~OptimizingCompileDispatcher() {
   DCHECK_EQ(0, input_queue_.Length());
@@ -74,10 +135,29 @@ OptimizingCompileDispatcher::~OptimizingCompileDispatcher() {
     // pointers are safe.
     job_handle_->Cancel();
   }
+
+  FlushOutputQueue();
+
+  DCHECK_EQ(input_queue_.Length(), 0);
+  DCHECK_EQ(output_queue_.size(), 0);
 }
 
-TurbofanCompilationJob* OptimizingCompileDispatcher::NextInput() {
-  return input_queue_.Dequeue();
+TurbofanCompilationJob* OptimizingCompileDispatcher::NextInput(
+    OptimizingCompileTaskState& task_state) {
+  return input_queue_.Dequeue(
+      task_state, OptimizingCompileDispatcherQueue::IsolateMatchRequired::kNo);
+}
+
+TurbofanCompilationJob* OptimizingCompileDispatcher::NextInputIfIsolateMatches(
+    OptimizingCompileTaskState& task_state) {
+  return input_queue_.Dequeue(
+      task_state, OptimizingCompileDispatcherQueue::IsolateMatchRequired::kYes);
+}
+
+void OptimizingCompileDispatcher::ClearTaskState(
+    OptimizingCompileTaskState& task_state) {
+  base::MutexGuard guard(&input_queue_.mutex_);
+  task_state.isolate = nullptr;
 }
 
 void OptimizingCompileDispatcher::CompileNext(TurbofanCompilationJob* job,
@@ -115,7 +195,7 @@ void OptimizingCompileDispatcher::FlushOutputQueue() {
 }
 
 void OptimizingCompileDispatcherQueue::Flush(Isolate* isolate) {
-  base::SpinningMutexGuard access(&mutex_);
+  base::MutexGuard access(&mutex_);
   while (length_ > 0) {
     std::unique_ptr<TurbofanCompilationJob> job(queue_[QueueIndex(0)]);
     DCHECK_NOT_NULL(job);
@@ -123,6 +203,60 @@ void OptimizingCompileDispatcherQueue::Flush(Isolate* isolate) {
     length_--;
     Compiler::DisposeTurbofanCompilationJob(isolate, job.get());
   }
+}
+
+TurbofanCompilationJob* OptimizingCompileDispatcherQueue::Dequeue(
+    OptimizingCompileTaskState& task_state,
+    IsolateMatchRequired isolate_match) {
+  base::MutexGuard access(&mutex_);
+  task_finished_.NotifyAll();
+  Isolate* previous_isolate = task_state.isolate;
+  DCHECK_IMPLIES(isolate_match == IsolateMatchRequired::kYes, previous_isolate);
+  if (length_ == 0) {
+    // Avoid resetting the isolate if isolate match is required (the
+    // LocalIsolate for it still exists). See CompileTask::Run().
+    if (isolate_match != IsolateMatchRequired::kYes) {
+      task_state.isolate = nullptr;
+    }
+
+    return nullptr;
+  }
+  TurbofanCompilationJob* job = queue_[QueueIndex(0)];
+  DCHECK_NOT_NULL(job);
+  // Only return the job if it matches the previous job's isolate.
+  if (isolate_match == IsolateMatchRequired::kYes &&
+      previous_isolate != job->isolate()) {
+    return nullptr;
+  }
+  shift_ = QueueIndex(1);
+  length_--;
+  task_state.isolate = job->isolate();
+  return job;
+}
+
+void OptimizingCompileDispatcher::WaitUntilTasksStoppedForIsolate(
+    Isolate* isolate) {
+  // Once we have ensured that no task is working on the given isolate, we also
+  // know that there are no more LocalHeaps for this isolate from CompileTask.
+  // This is because CompileTask::Run() only updates the isolate once the
+  // LocalIsolate/LocalHeap for it was destroyed.
+  base::MutexGuard guard(&input_queue_.mutex_);
+
+  while (IsTaskRunningForIsolate(isolate)) {
+    input_queue_.task_finished_.Wait(&input_queue_.mutex_);
+  }
+}
+
+bool OptimizingCompileDispatcher::IsTaskRunningForIsolate(Isolate* isolate) {
+  input_queue_.mutex_.AssertHeld();
+
+  for (auto& task_state : task_states_) {
+    if (task_state.isolate == isolate) {
+      return true;
+    }
+  }
+
+  return false;
 }
 
 void OptimizingCompileDispatcher::FlushInputQueue() {
@@ -163,10 +297,7 @@ void OptimizingCompileDispatcher::Flush(BlockingBehavior blocking_behavior) {
 
 void OptimizingCompileDispatcher::Stop() {
   HandleScope handle_scope(isolate_);
-  FlushQueues(BlockingBehavior::kBlock);
-  // At this point the optimizing compiler thread's event loop has stopped.
-  // There is no need for a mutex when reading input_queue_length_.
-  DCHECK_EQ(input_queue_.Length(), 0);
+  FlushQueues(BlockingBehavior::kDontBlock);
 }
 
 void OptimizingCompileDispatcher::InstallOptimizedFunctions() {
@@ -255,7 +386,7 @@ bool OptimizingCompileDispatcher::TryQueueForOptimization(
 
 void OptimizingCompileDispatcherQueue::Prioritize(
     Tagged<SharedFunctionInfo> function) {
-  base::SpinningMutexGuard access(&mutex_);
+  base::MutexGuard access(&mutex_);
   if (length_ > 1) {
     for (int i = length_ - 1; i > 1; --i) {
       if (*queue_[QueueIndex(i)]->compilation_info()->shared_info() ==
@@ -270,18 +401,6 @@ void OptimizingCompileDispatcherQueue::Prioritize(
 void OptimizingCompileDispatcher::Prioritize(
     Tagged<SharedFunctionInfo> function) {
   input_queue_.Prioritize(function);
-}
-
-OptimizingCompileDispatcher::OptimizingCompileDispatcher(Isolate* isolate)
-    : isolate_(isolate),
-      input_queue_(v8_flags.concurrent_recompilation_queue_length),
-      recompilation_delay_(v8_flags.concurrent_recompilation_delay) {
-  if (v8_flags.concurrent_recompilation ||
-      (v8_flags.concurrent_builtin_generation &&
-       isolate->IsGeneratingEmbeddedBuiltins())) {
-    job_handle_ = V8::GetCurrentPlatform()->PostJob(
-        kTaskPriority, std::make_unique<CompileTask>(this));
-  }
 }
 
 }  // namespace internal
