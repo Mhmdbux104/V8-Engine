@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1c293ef_ec7a84ce",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-23T14:55:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1bb642b7_48dfd7f7",
+      "range": {
+        "startLine": 76,
+        "startChar": 3,
+        "endLine": 76,
+        "endChar": 5
+      },
+      "revId": "148471b5ce9bfb6c1dd5d55d0feba3df637f541c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad4c1ef8_0be09943",
@@ -83,6 +107,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "f46f3da3_97801f62",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-23T14:55:06Z",
+      "side": 1,
+      "message": "We were flushing the output queue again in the destructor. I have also added a DCHECK to the dtor to make sure the output queue is empty. So this shouldn\u0027t really cause any issues.",
+      "parentUuid": "ad4c1ef8_0be09943",
+      "range": {
+        "startLine": 244,
+        "startChar": 2,
+        "endLine": 244,
+        "endChar": 18
+      },
+      "revId": "148471b5ce9bfb6c1dd5d55d0feba3df637f541c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "91bf47fe_82558e3f",
         "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
         "patchSetId": 13
@@ -94,6 +142,30 @@
       "writtenOn": "2025-01-23T13:19:29Z",
       "side": 1,
       "message": "maybe we should remove this `Stop` function entirely, and make `Deinit` call `Flush`/`FlushQueues` explicitly.",
+      "range": {
+        "startLine": 259,
+        "startChar": 32,
+        "endLine": 259,
+        "endChar": 42
+      },
+      "revId": "148471b5ce9bfb6c1dd5d55d0feba3df637f541c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c4fb0e9_9076c7ea",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-23T14:55:06Z",
+      "side": 1,
+      "message": "I mean we could but not sure we should. There are other callers of `Stop()` and those would need to flush queues as well.\n\nI think conceptually we only need two methods in `Isolate::Deinit`: `StartTearDown` and `FinishTearDown`.\n\nStartTearDown would flush the input queue - which means no new tasks should start anymore.\n\nFinishTearDown waits until tasks for that isolate stopped and then flushes the output queue.\n\nI have updated the CL to do this. Wdyt?",
+      "parentUuid": "91bf47fe_82558e3f",
       "range": {
         "startLine": 259,
         "startChar": 32,
