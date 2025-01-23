@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "c001e771_fd69471a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-23T10:36:06Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "a438ff68e4ba7622fedd31a51f85f9433ffdae15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5ec83b0b_9193239c",
         "filename": "src/wasm/inlining-tree.h",
         "patchSetId": 3
@@ -31,6 +48,52 @@
       "writtenOn": "2025-01-23T09:53:38Z",
       "side": 1,
       "message": "Note: I changed a condition into a `DCHECK` here. Seeing this possibility made me come up with the whole idea to switch to a `base::OwnedVector`.",
+      "revId": "a438ff68e4ba7622fedd31a51f85f9433ffdae15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c3a3f48_1c44b5f9",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-23T10:36:06Z",
+      "side": 1,
+      "message": "nit: trailing underscore please_",
+      "range": {
+        "startLine": 1502,
+        "startChar": 6,
+        "endLine": 1502,
+        "endChar": 16
+      },
+      "revId": "a438ff68e4ba7622fedd31a51f85f9433ffdae15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7c83558_68eea255",
+        "filename": "src/wasm/std-object-sizes.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-23T10:36:06Z",
+      "side": 1,
+      "message": "We do?",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 24
+      },
       "revId": "a438ff68e4ba7622fedd31a51f85f9433ffdae15",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
