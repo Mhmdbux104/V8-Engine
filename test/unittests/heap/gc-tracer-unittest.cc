@@ -133,6 +133,8 @@ TEST_F(GCTracerTest, PerGenerationAllocationThroughput) {
 
 TEST_F(GCTracerTest, RegularScope) {
   if (v8_flags.stress_incremental_marking) return;
+  // Remove CppHeap from the system, as it interferes with this test.
+  i_isolate()->heap()->DetachAndReleaseCppHeapForTesting();
   GCTracer* tracer = i_isolate()->heap()->tracer();
   tracer->ResetForTesting();
 
@@ -152,6 +154,8 @@ TEST_F(GCTracerTest, RegularScope) {
 
 TEST_F(GCTracerTest, IncrementalScope) {
   if (v8_flags.stress_incremental_marking) return;
+  // Remove CppHeap from the system, as it interferes with this test.
+  i_isolate()->heap()->DetachAndReleaseCppHeapForTesting();
   GCTracer* tracer = i_isolate()->heap()->tracer();
   tracer->ResetForTesting();
 
@@ -171,6 +175,8 @@ TEST_F(GCTracerTest, IncrementalScope) {
 
 TEST_F(GCTracerTest, IncrementalMarkingDetails) {
   if (v8_flags.stress_incremental_marking) return;
+  // Remove CppHeap from the system, as it interferes with this test.
+  i_isolate()->heap()->DetachAndReleaseCppHeapForTesting();
   GCTracer* tracer = i_isolate()->heap()->tracer();
   tracer->ResetForTesting();
 
@@ -226,6 +232,8 @@ TEST_F(GCTracerTest, IncrementalMarkingDetails) {
 
 TEST_F(GCTracerTest, IncrementalMarkingSpeed) {
   if (v8_flags.stress_incremental_marking) return;
+  // Remove CppHeap from the system, as it interferes with this test.
+  i_isolate()->heap()->DetachAndReleaseCppHeapForTesting();
   GCTracer* tracer = i_isolate()->heap()->tracer();
   tracer->ResetForTesting();
   tracer->previous_mark_compact_end_time_ = base::TimeTicks();
@@ -363,6 +371,8 @@ TEST_F(GCTracerTest, BackgroundMinorMSScope) {
 
 TEST_F(GCTracerTest, BackgroundMajorMCScope) {
   if (v8_flags.stress_incremental_marking) return;
+  // Remove CppHeap from the system, as it interferes with this test.
+  i_isolate()->heap()->DetachAndReleaseCppHeapForTesting();
   GCTracer* tracer = i_isolate()->heap()->tracer();
   tracer->ResetForTesting();
   StartTracing(tracer, GarbageCollector::MARK_COMPACTOR,

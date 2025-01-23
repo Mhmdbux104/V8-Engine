@@ -5992,6 +5992,13 @@ void Heap::DetachCppHeap() {
   cpp_heap_ = nullptr;
 }
 
+void Heap::DetachAndReleaseCppHeapForTesting() {
+  // Just call DetachCppHeap for now, eventually, when DetachCppHeap gets
+  // removed, just inline the code of DetachCppHeap here.
+  DetachCppHeap();
+  ReleaseCppHeapForTesting();
+}
+
 std::unique_ptr<v8::CppHeap> Heap::ReleaseCppHeapForTesting() {
   return std::move(owning_cpp_heap_);
 }
