@@ -52,6 +52,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a2e68b32_05d6a0cf",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-23T17:03:41Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ve moved the conditions up.",
+      "revId": "5ea84a314d2e9e0a75d7960c4463a67eea273407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ad217913_00045e07",
@@ -75,6 +92,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0d514a96_3dc4a32b",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-23T17:03:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ad217913_00045e07",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 11
+      },
+      "revId": "5ea84a314d2e9e0a75d7960c4463a67eea273407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9d284fe9_7e7df25f",
@@ -88,6 +129,30 @@
       "writtenOn": "2025-01-23T15:32:55Z",
       "side": 1,
       "message": "not a blocker, but what\u0027s the reason for splitting the teardown like this? Just reducing potential blocking time?",
+      "range": {
+        "startLine": 4406,
+        "startChar": 36,
+        "endLine": 4406,
+        "endChar": 49
+      },
+      "revId": "5ea84a314d2e9e0a75d7960c4463a67eea273407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea0b7dd7_654603fd",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4406,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-23T17:03:41Z",
+      "side": 1,
+      "message": "Exactly. Right now tear down often works like Cancel+Wait A, Cancel+Wait B and so on. It would be a bit better if we would structure it more like Cancel A, Cancel B,.., Wait A, Wait B and so on.",
+      "parentUuid": "9d284fe9_7e7df25f",
       "range": {
         "startLine": 4406,
         "startChar": 36,
