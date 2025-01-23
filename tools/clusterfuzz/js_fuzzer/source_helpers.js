@@ -152,7 +152,7 @@ function _findDependentCodePath(filePath, baseDirectory, caseSensitive=true) {
  * @param {AST} ast Babel AST of the sources.
  */
 function resolveLoads(originalFilePath, ast) {
-  const dependencies = [];
+  const dependencies = new Set();
 
   babelTraverse(ast, {
     CallExpression(path) {
@@ -196,10 +196,18 @@ function resolveLoads(originalFilePath, ast) {
       }
 
       // Add the dependency path.
-      dependencies.push(resolvedPath);
+      dependencies.add(resolvedPath);
+    },
+
+    MemberExpression(path) {
+      const object = path.node.object;
+      if (babelTypes.isIdentifier(object) && object.name == 'Sandbox') {
+        dependencies.add(
+            fsPath.join(__dirname, 'resources', 'sandbox.js'));
+      }
     }
   });
-  return dependencies;
+  return Array.from(dependencies);
 }
 
 function isStrictDirective(directive) {
