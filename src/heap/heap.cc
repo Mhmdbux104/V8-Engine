@@ -7341,6 +7341,26 @@ int Heap::NextScriptId() {
         Cast<Smi>(last_script_id_slot.Relaxed_CompareAndSwap(last_id, new_id));
   } while (last_id != last_id_before_cas);
 
+  if (!isolate_->context().is_null() && new_id.value() < 4096) {
+    Tagged<NativeContext> native_context = isolate_->raw_native_context();
+    if (native_context->extension() !=
+        *isolate_->factory()->undefined_value()) {
+      Tagged<FixedArray> closures = native_context->closures();
+      if (new_id.value() >= closures->length()) {
+        int length = closures->length();
+        Handle<FixedArray> new_closures =
+            isolate_->factory()->NewFixedArrayWithHoles(length * 2);
+        if (!(*new_closures).is_null()) {
+          for (int i = 0; i < length; i++) {
+            new_closures->set(i, closures->get(i));
+          }
+          native_context->set_closures(*new_closures);
+        }
+      }
+      native_context->closures()->set(
+          new_id.value(), ReadOnlyRoots(isolate_).empty_weak_fixed_array());
+    }
+  }
   return new_id.value();
 }
 

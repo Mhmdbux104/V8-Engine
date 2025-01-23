@@ -2774,6 +2774,15 @@ void Debug::ProcessCompileEvent(bool has_compile_error,
   // Attach the correct debug id to the script. The debug id is used by the
   // inspector to filter scripts by native context.
   script->set_context_data(isolate_->native_context()->debug_context_id());
+  if (script->id() >= 0 && script->id() < 4096) {
+    Handle<WeakFixedArray> closures(isolate_->factory()->NewWeakFixedArray(
+        script->infos()->length(), AllocationType::kOld));
+    Tagged<NativeContext> native_context = isolate_->raw_native_context();
+    native_context->closures()->set(script->id(), *closures);
+    for (int i = 0, length = closures->length(); i < length; i++) {
+      closures->set(i, MakeStrong(*isolate_->factory()->undefined_value()));
+    }
+  }
   if (ignore_events()) return;
   if (!script->IsSubjectToDebugging()) return;
   if (!debug_delegate_) return;
