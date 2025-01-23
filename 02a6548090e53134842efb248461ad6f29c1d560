@@ -16,6 +16,41 @@
       "message": "lgtm",
       "revId": "02a6548090e53134842efb248461ad6f29c1d560",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb6e029b_c5b76e8d",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2025-01-23T00:07:09Z",
+      "side": 1,
+      "message": "Nit: Could you add a feature title comment like the other stages flags for Growable stacks?",
+      "fixSuggestions": [
+        {
+          "fixId": "48cea973_e7967de4",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/wasm/wasm-feature-flags.h",
+              "range": {
+                "startLine": 110,
+                "startChar": 0,
+                "endLine": 110,
+                "endChar": 0
+              },
+              "replacement": "  /* Growable stacks proposal. */                                              \\\n  /* https://github.com/WebAssembly/growable-stacks */                         \\\n"
+            }
+          ]
+        }
+      ],
+      "revId": "02a6548090e53134842efb248461ad6f29c1d560",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
