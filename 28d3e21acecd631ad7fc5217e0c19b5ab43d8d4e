@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7942d23_deb219b4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-23T18:08:41Z",
+      "side": 1,
+      "message": "PTAL. Step 1 of 5 😊",
+      "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dc247167_cb3fc3c2",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 374,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-23T18:08:41Z",
+      "side": 1,
+      "message": "Drive-by fix: `continue` here wasn\u0027t really useful, because without performing `DecodeNameMapInternal` (line 376) the decoder is in an unexpected position and will essentially decode random garbage next. We could try to be smarter if we had a reason to try to make as much sense as possible of half-broken name sections.",
+      "range": {
+        "startLine": 374,
+        "startChar": 48,
+        "endLine": 374,
+        "endChar": 53
+      },
+      "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c53d49b9_55a36903",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 388,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-23T18:08:41Z",
+      "side": 1,
+      "message": "Inverting this check and reducing indentation below is the only change to this function.",
+      "range": {
+        "startLine": 388,
+        "startChar": 6,
+        "endLine": 388,
+        "endChar": 7
+      },
+      "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "15a17dc0_51ed70a0",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2018,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-23T18:08:41Z",
+      "side": 1,
+      "message": "This is caused by the `TypeCanonicalizer` getting a bit smaller.",
+      "range": {
+        "startLine": 2018,
+        "startChar": 40,
+        "endLine": 2018,
+        "endChar": 43
+      },
+      "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
