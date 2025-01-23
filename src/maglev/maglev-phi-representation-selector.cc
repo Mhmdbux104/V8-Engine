@@ -122,8 +122,12 @@ MaglevPhiRepresentationSelector::ProcessPhi(Phi* node) {
       DCHECK_EQ(input->value_representation(), ValueRepresentation::kTagged);
       // If we want to untag {node}, then we'll drop the conversion and use its
       // input instead.
-      input_reprs.Add(
-          input->input(0).node()->properties().value_representation());
+      ValueRepresentation input_repr =
+          input->input(0).node()->properties().value_representation();
+      if (input_repr == ValueRepresentation::kIntPtr) {
+        return ProcessPhiResult::kNone;
+      }
+      input_reprs.Add(input_repr);
     } else if (Phi* input_phi = input->TryCast<Phi>()) {
       if (input_phi->value_representation() != ValueRepresentation::kTagged) {
         input_reprs.Add(input_phi->value_representation());
