@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da537f2d_e68a9b38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-23T13:33:10Z",
+      "side": 1,
+      "message": "PTAL, looks weakly positive on JS2 and neutral on S3",
+      "revId": "ab7160d0b315ec99e2aa3f1864c747bd4e97708f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
