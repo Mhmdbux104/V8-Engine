@@ -37,6 +37,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "617e4249_41463c4c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-23T11:24:25Z",
+      "side": 1,
+      "message": "Yep. The sample only used an embedded fuzzilli.js, which only uses a small part of this API. But at lest it looked working.",
+      "parentUuid": "ec907460_70d482c1",
+      "revId": "d8001596e16601e79ee2387037782ee1916685dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "0697d9f7_a3fc9a96",
         "filename": "tools/clusterfuzz/js_fuzzer/source_helpers.js",
         "patchSetId": 4
