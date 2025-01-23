@@ -53,7 +53,8 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   // For managing the table's backing memory, the table is partitioned into
   // segments of this size. Segments can then be allocated and freed using the
   // AllocateAndInitializeSegment() and FreeTableSegment() routines.
-  static constexpr size_t kSegmentSize = 64 * KB;
+  static constexpr size_t kSegmentSize = 16 * KB;
+  static constexpr size_t kSegmentPoolSize = 2;
   static constexpr size_t kEntriesPerSegment = kSegmentSize / kEntrySize;
 
   // Struct representing a segment of the table.
@@ -94,6 +95,9 @@ class V8_EXPORT_PRIVATE SegmentedTable {
     // of the table divided by the segment size.
     const uint32_t number_;
   };
+
+  static constexpr size_t kSize =
+      2 * kSystemPointerSize + sizeof(std::vector<Segment>);
 
   // Struct representing the head of the freelist.
   //
@@ -192,6 +196,7 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   //
   // The segment is initialized with freelist entries.
   std::pair<Segment, FreelistHead> AllocateAndInitializeSegment();
+  Segment AllocateSegment();
 
   // Initialize a table segment with a freelist.
   //
@@ -221,6 +226,9 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   // This is used to manage the underlying OS pages, in particular to allocate
   // and free the segments that make up the table.
   VirtualAddressSpace* vas_ = nullptr;
+
+  base::Mutex segment_pool_mutex_;
+  std::vector<Segment> segment_pool_;
 };
 
 }  // namespace internal

@@ -93,6 +93,8 @@ class V8_BASE_EXPORT RegionAllocator final {
   // specified address but fall back to allocating the region elsewhere if
   // necessary.
   Address AllocateRegion(Address hint, size_t size, size_t alignment);
+  Address AllocateRegionArray(Address hint, size_t size, size_t count,
+                              size_t alignment);
 
   // Frees region at given |address|, returns the size of the region.
   // There must be a used region starting at given address otherwise nothing

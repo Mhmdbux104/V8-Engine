@@ -47,6 +47,9 @@ class V8_BASE_EXPORT EmulatedVirtualAddressSubspace final
 
   Address AllocatePages(Address hint, size_t size, size_t alignment,
                         PagePermissions permissions) override;
+  Address AllocatePageArray(Address hint, size_t size, size_t count,
+                            size_t alignment,
+                            PagePermissions permissions) override;
 
   void FreePages(Address address, size_t size) override;
 
