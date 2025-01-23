@@ -50,6 +50,23 @@
       "message": "irezvov@, dmercadier@ Friendly Ping!",
       "revId": "82b16f3e3c76991a86bbfdb2f008fdc9d160490c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b401fe4a_25d12347",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 57
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-01-23T22:33:16Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "82b16f3e3c76991a86bbfdb2f008fdc9d160490c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
