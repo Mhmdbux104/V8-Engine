@@ -80,6 +80,30 @@
       },
       "revId": "34bfa7b30126be70f2f37c82283eecb506981f57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e6c2582a_eb04f314",
+        "filename": "src/heap/local-factory-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-23T09:53:39Z",
+      "side": 1,
+      "message": "Let\u0027s then just deref the `Address*`. I think it will be less confusing. Thanks.",
+      "parentUuid": "1603663b_93cf9c78",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "34bfa7b30126be70f2f37c82283eecb506981f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
