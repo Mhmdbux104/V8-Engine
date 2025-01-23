@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "7e9d36dd0bb209b4f3bee9ea506c1f1e69b214b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "600131c8_78983473",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-23T10:37:04Z",
+      "side": 1,
+      "message": "LGTM with one comment.",
+      "revId": "7e9d36dd0bb209b4f3bee9ea506c1f1e69b214b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48b349f2_c620016f",
+        "filename": "tools/clusterfuzz/js_fuzzer/exceptions.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-23T10:37:04Z",
+      "side": 1,
+      "message": "Why so many parentheses? The most simple way to write this would be `(?!shipping)` and `(?!(staging|shipping))` (not sure if the inner parentheses in the second expression are needed, but it does not hurt to have them).",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 37
+      },
+      "revId": "7e9d36dd0bb209b4f3bee9ea506c1f1e69b214b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
