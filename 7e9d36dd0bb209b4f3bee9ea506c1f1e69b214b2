@@ -56,6 +56,30 @@
       },
       "revId": "7e9d36dd0bb209b4f3bee9ea506c1f1e69b214b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "54d6c0ca_8bc27ecd",
+        "filename": "tools/clusterfuzz/js_fuzzer/exceptions.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-23T10:41:59Z",
+      "side": 1,
+      "message": "Done. It was indeed overly defensive.\n\nI never trust my regexp skills and try out all regexps in a shell. Which I did now again for the resulting expressions here.",
+      "parentUuid": "48b349f2_c620016f",
+      "range": {
+        "startLine": 108,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 37
+      },
+      "revId": "7e9d36dd0bb209b4f3bee9ea506c1f1e69b214b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
