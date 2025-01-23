@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b51a5dbd_7c6e9957",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 5403,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-23T09:35:41Z",
+      "side": 1,
+      "message": "Much better indeed!",
+      "parentUuid": "a33ac015_33505344",
+      "revId": "a7196059dd15f979a53781e67060ac69bb0e2499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "80800f1c_becaf9ae",
@@ -69,6 +87,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ea7c7cb_1527e04a",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 208,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-23T09:35:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "80800f1c_becaf9ae",
+      "revId": "a7196059dd15f979a53781e67060ac69bb0e2499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "327861e1_afcdf02e",
@@ -82,6 +118,24 @@
       "writtenOn": "2025-01-22T13:49:16Z",
       "side": 1,
       "message": "Maybe for sanity: `DCHECK_EQ(isolate-\u003eisolate_group(), this);`.",
+      "revId": "a7196059dd15f979a53781e67060ac69bb0e2499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2825b83_0896dff9",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 216,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-23T09:35:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "327861e1_afcdf02e",
       "revId": "a7196059dd15f979a53781e67060ac69bb0e2499",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -109,6 +163,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "56077876_299be07d",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 217,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-23T09:35:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f7224785_a7cd8096",
+      "range": {
+        "startLine": 217,
+        "startChar": 2,
+        "endLine": 217,
+        "endChar": 21
+      },
+      "revId": "a7196059dd15f979a53781e67060ac69bb0e2499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff0a17fe_2daa6268",
@@ -126,6 +204,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d81e906a_b2522f2a",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-23T09:35:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff0a17fe_2daa6268",
+      "revId": "a7196059dd15f979a53781e67060ac69bb0e2499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1ae9a00_3fac494f",
@@ -139,6 +235,24 @@
       "writtenOn": "2025-01-22T13:49:16Z",
       "side": 1,
       "message": "`DCHECK_EQ(isolate-\u003eisolate_group(), this);`",
+      "revId": "a7196059dd15f979a53781e67060ac69bb0e2499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fccb5ddf_a398408c",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 240,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-23T09:35:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d1ae9a00_3fac494f",
       "revId": "a7196059dd15f979a53781e67060ac69bb0e2499",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -166,6 +280,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9ed6b7a_4680560b",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-23T09:35:41Z",
+      "side": 1,
+      "message": "I think they are equivalent. I have changed this condition and added a DCHECK_EQ to ensure this is indeed the case.",
+      "parentUuid": "a462bd4c_2ab89bee",
+      "range": {
+        "startLine": 244,
+        "startChar": 8,
+        "endLine": 244,
+        "endChar": 32
+      },
+      "revId": "a7196059dd15f979a53781e67060ac69bb0e2499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "079d86b6_1688d119",
@@ -179,6 +317,24 @@
       "writtenOn": "2025-01-22T13:49:16Z",
       "side": 1,
       "message": "Please update this comment (it guards Isolate registration/deregistration).",
+      "revId": "a7196059dd15f979a53781e67060ac69bb0e2499",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72cba737_6af65db0",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 230,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-23T09:35:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "079d86b6_1688d119",
       "revId": "a7196059dd15f979a53781e67060ac69bb0e2499",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
