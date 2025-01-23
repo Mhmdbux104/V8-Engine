@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7001f81f_dcfde6a4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-23T11:09:13Z",
+      "side": 1,
+      "message": "lgtm with suggestions",
+      "revId": "f5b8d1dde3e54a216bf571adcba8d1601d047d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6f4c2fe5_f9d53067",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5408,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-23T11:09:13Z",
+      "side": 1,
+      "message": "This is the only use of the `shared_space_isolate()`, it might be just nicer to remove the DCHECK from there and let it return nullptr to simplify things. Or add a `try_get_shared_space_isolate()` without a DCHECK.",
+      "revId": "f5b8d1dde3e54a216bf571adcba8d1601d047d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "056eca15_808fb732",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-23T11:09:13Z",
+      "side": 1,
+      "message": "Could you please add a comment explaining what are we meaning here. Maybe we need an opposite DCHECK in the else part that we didn\u0027t try to remove the shared one too early?",
+      "revId": "f5b8d1dde3e54a216bf571adcba8d1601d047d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
