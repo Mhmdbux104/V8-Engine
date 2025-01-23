@@ -104,6 +104,30 @@
       },
       "revId": "34bfa7b30126be70f2f37c82283eecb506981f57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dea823d2_2c4d18fe",
+        "filename": "src/heap/local-factory-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-01-23T12:46:07Z",
+      "side": 1,
+      "message": "I tried this but I had missed that what I described above is true only in the case of \"real\" direct handles. In production builds, with \"fake\" direct handles, we cannot immediately dereference the `Address*`, as a fake `DirectHandle` contains a `Handle`, which should contain the `Address*` itself. So I\u0027m afraid it will have to stay like this for now.\n\nThe alternative would be to introduce a `DirectHandle::FromSlot(Address*)` that would do the dereferencing for real direct handles, or just use the slot for fake direct handles. As we discussed offline, I\u0027m leaving this for a separate CL.",
+      "parentUuid": "e6c2582a_eb04f314",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "34bfa7b30126be70f2f37c82283eecb506981f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
