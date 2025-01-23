@@ -194,6 +194,30 @@
       },
       "revId": "34bfa7b30126be70f2f37c82283eecb506981f57",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1322ebb4_fbff9676",
+        "filename": "src/heap/local-factory-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-23T13:21:31Z",
+      "side": 1,
+      "message": "In this particular case, you could have UncheckedCast the root_handle instead of the Address* of the location",
+      "parentUuid": "580ed001_afd87817",
+      "range": {
+        "startLine": 19,
+        "startChar": 11,
+        "endLine": 19,
+        "endChar": 25
+      },
+      "revId": "34bfa7b30126be70f2f37c82283eecb506981f57",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
