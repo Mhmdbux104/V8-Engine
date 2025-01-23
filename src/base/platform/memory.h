@@ -82,7 +82,9 @@ inline void* AlignedAlloc(size_t size, size_t alignment) {
   DCHECK_LE(alignof(void*), alignment);
   DCHECK(base::bits::IsPowerOfTwo(alignment));
 #if V8_OS_WIN
-  return _aligned_malloc(size, alignment);
+  void* result = _aligned_malloc(size, alignment);
+  if (errno == ENOMEM) return nullptr;
+  return result;
 #elif V8_LIBC_BIONIC
   // posix_memalign is not exposed in some Android versions, so we fall back to
   // memalign. See http://code.google.com/p/android/issues/detail?id=35391.
