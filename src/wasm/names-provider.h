@@ -100,6 +100,37 @@ class V8_EXPORT_PRIVATE NamesProvider {
   std::map<uint32_t, std::string> import_export_tag_names_;
 };
 
+// Specialized version for canonical type names.
+class TypeNamesProvider {
+ public:
+  TypeNamesProvider() = default;
+
+  void DecodeNameSections();
+  void DecodeNames(NativeModule* native_module);
+
+  void PrintTypeName(StringBuilder& out, CanonicalTypeIndex type_index,
+                     NamesProvider::IndexAsComment index_as_comment =
+                         NamesProvider::kDontPrintIndex);
+  void PrintValueType(StringBuilder& out, CanonicalValueType type);
+
+  void PrintFieldName(StringBuilder& out, CanonicalTypeIndex struct_index,
+                      uint32_t field_index);
+
+  size_t EstimateCurrentMemoryConsumption() const {
+    return sizeof(this) + payload_size_estimate_ +
+           type_names_.capacity() * sizeof(std::string);
+  }
+
+ private:
+  size_t DetectInlineStringThreshold();
+
+  std::vector<std::string> type_names_;
+  std::map<uint32_t, std::vector<std::string>> field_names_;
+  mutable base::SpinningMutex mutex_;
+  size_t payload_size_estimate_{0};
+  size_t inline_string_threshold_{~size_t{0}};
+};
+
 }  // namespace wasm
 }  // namespace internal
 }  // namespace v8

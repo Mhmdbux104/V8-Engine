@@ -389,6 +389,8 @@ class V8_EXPORT_PRIVATE WasmEngine {
 
   TypeCanonicalizer* type_canonicalizer() { return &type_canonicalizer_; }
 
+  void DecodeAllNameSections(TypeNamesProvider* target);
+
   compiler::WasmCallDescriptors* call_descriptors() {
     return &call_descriptors_;
   }

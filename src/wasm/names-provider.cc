@@ -5,9 +5,12 @@
 #include "src/wasm/names-provider.h"
 
 #include "src/strings/unicode-decoder.h"
+#include "src/wasm/canonical-types.h"
 #include "src/wasm/module-decoder.h"
 #include "src/wasm/std-object-sizes.h"
 #include "src/wasm/string-builder.h"
+#include "src/wasm/wasm-code-manager.h"
+#include "src/wasm/wasm-engine.h"
 
 namespace v8 {
 namespace internal {
@@ -453,6 +456,103 @@ size_t NamesProvider::EstimateCurrentMemoryConsumption() const {
     PrintF("NamesProvider: %zu\n", result);
   }
   return result;
+}
+
+void TypeNamesProvider::DecodeNameSections() {
+  base::SpinningMutexGuard lock(&mutex_);
+  if (inline_string_threshold_ == ~size_t{0}) {
+    inline_string_threshold_ = DetectInlineStringThreshold();
+  }
+  type_names_.resize(GetTypeCanonicalizer()->GetCurrentNumberOfTypes());
+  GetWasmEngine()->DecodeAllNameSections(this);
+}
+
+void TypeNamesProvider::DecodeNames(NativeModule* native_module) {
+  const WasmModule* module = native_module->module();
+  if (module->canonical_typenames_decoded) return;
+  module->canonical_typenames_decoded = true;
+  base::Vector<const uint8_t> wire_bytes = native_module->wire_bytes();
+  WireBytesRef name_section = module->name_section;
+  if (name_section.is_empty()) return;
+  size_t added_size = 0;
+  DecodeCanonicalTypeNames(wire_bytes, module, inline_string_threshold_,
+                           type_names_, field_names_, &added_size);
+  payload_size_estimate_ += added_size;
+}
+
+void TypeNamesProvider::PrintTypeName(
+    StringBuilder& out, CanonicalTypeIndex type_index,
+    NamesProvider::IndexAsComment index_as_comment) {
+  uint32_t index = type_index.index;
+  if (index > type_names_.size() || type_names_[index].empty()) {
+    DecodeNameSections();
+  }
+  if (index < type_names_.size() && !type_names_[index].empty()) {
+    std::string& name = type_names_[index];
+    out << '$';
+    out.write(name.data(), name.length());
+    return MaybeAddComment(out, index, index_as_comment);
+  }
+  out << "$type" << index;
+}
+
+void TypeNamesProvider::PrintValueType(StringBuilder& out,
+                                       CanonicalValueType type) {
+  switch (type.kind()) {
+    case kRef:
+    case kRefNull:
+      if (type.encoding_needs_heap_type()) {
+        out << (type.kind() == kRef ? "(ref " : "(ref null ");
+        if (type.has_index()) {
+          PrintTypeName(out, type.ref_index());
+        } else {
+          out << type.name();
+        }
+        out << ')';
+      } else {
+        out << type.name();
+      }
+      break;
+    case kRtt:
+      out << "(rtt ";
+      PrintTypeName(out, type.ref_index());
+      out << ')';
+      break;
+    default:
+      out << wasm::name(type.kind());
+  }
+}
+
+void TypeNamesProvider::PrintFieldName(StringBuilder& out,
+                                       CanonicalTypeIndex struct_index,
+                                       uint32_t field_index) {
+  uint32_t index = struct_index.index;
+  if (index > type_names_.size()) DecodeNameSections();
+
+  auto per_type = field_names_.find(index);
+  if (per_type != field_names_.end()) {
+    std::vector<std::string>& field_names = per_type->second;
+    if (field_index < field_names.size() && !field_names[field_index].empty()) {
+      std::string& name = field_names[field_index];
+      out << '$';
+      out.write(name.data(), name.size());
+      return;
+    }
+  }
+  out << "$field" << field_index;
+}
+
+// At the time of this writing, different std::string implementations
+// support 15 to 23 characters for inline storage. For accurate tracking
+// of memory consumption, dynamically determine this threshold.
+size_t TypeNamesProvider::DetectInlineStringThreshold() {
+  for (size_t i = 0; i < 32; i++) {
+    std::string s(i, 'c');
+    Address str = reinterpret_cast<Address>(&s);
+    Address data = reinterpret_cast<Address>(s.data());
+    if (data < str || data >= str + sizeof(s)) return i;
+  }
+  return 32;
 }
 
 }  // namespace wasm
