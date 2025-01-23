@@ -39,6 +39,30 @@
       },
       "revId": "b3889d1ddf24bcc08784e94b95468e93550e183c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9fbfcf3_1cc5ba5c",
+        "filename": "test/unittests/heap/gc-tracer-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 69,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-01-23T12:39:06Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7f2d71df_970b629b",
+      "range": {
+        "startLine": 69,
+        "startChar": 39,
+        "endLine": 69,
+        "endChar": 45
+      },
+      "revId": "b3889d1ddf24bcc08784e94b95468e93550e183c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
