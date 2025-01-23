@@ -16,6 +16,69 @@
       "message": "I\u0027ve updated the CL. PTALA",
       "revId": "5ea84a314d2e9e0a75d7960c4463a67eea273407",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2b21f77_9c67a70d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-23T15:32:55Z",
+      "side": 1,
+      "message": "Some final comments but this looks good, thanks for your patience with my review 😊",
+      "revId": "5ea84a314d2e9e0a75d7960c4463a67eea273407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ad217913_00045e07",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-23T15:32:55Z",
+      "side": 1,
+      "message": "with our other preconditions, I think the output queue might be empty here already?",
+      "range": {
+        "startLine": 116,
+        "startChar": 2,
+        "endLine": 116,
+        "endChar": 11
+      },
+      "revId": "5ea84a314d2e9e0a75d7960c4463a67eea273407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d284fe9_7e7df25f",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 4406,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-23T15:32:55Z",
+      "side": 1,
+      "message": "not a blocker, but what\u0027s the reason for splitting the teardown like this? Just reducing potential blocking time?",
+      "range": {
+        "startLine": 4406,
+        "startChar": 36,
+        "endLine": 4406,
+        "endChar": 49
+      },
+      "revId": "5ea84a314d2e9e0a75d7960c4463a67eea273407",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

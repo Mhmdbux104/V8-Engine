@@ -129,6 +129,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d61ebb39_95a26c15",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-23T15:32:55Z",
+      "side": 1,
+      "message": "Ok, and I guess in the future we\u0027ll have the output queue owned by the isolate anyway, so the isolate will be responsible for flushing and clearing the output.",
+      "parentUuid": "f46f3da3_97801f62",
+      "range": {
+        "startLine": 244,
+        "startChar": 2,
+        "endLine": 244,
+        "endChar": 18
+      },
+      "revId": "148471b5ce9bfb6c1dd5d55d0feba3df637f541c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "91bf47fe_82558e3f",
@@ -166,6 +190,30 @@
       "side": 1,
       "message": "I mean we could but not sure we should. There are other callers of `Stop()` and those would need to flush queues as well.\n\nI think conceptually we only need two methods in `Isolate::Deinit`: `StartTearDown` and `FinishTearDown`.\n\nStartTearDown would flush the input queue - which means no new tasks should start anymore.\n\nFinishTearDown waits until tasks for that isolate stopped and then flushes the output queue.\n\nI have updated the CL to do this. Wdyt?",
       "parentUuid": "91bf47fe_82558e3f",
+      "range": {
+        "startLine": 259,
+        "startChar": 32,
+        "endLine": 259,
+        "endChar": 42
+      },
+      "revId": "148471b5ce9bfb6c1dd5d55d0feba3df637f541c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ce5bd03_4366bc55",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 259,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-23T15:32:55Z",
+      "side": 1,
+      "message": "LG, I appreciate that this is now more explicit.",
+      "parentUuid": "7c4fb0e9_9076c7ea",
       "range": {
         "startLine": 259,
         "startChar": 32,
