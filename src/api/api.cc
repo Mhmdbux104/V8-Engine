@@ -5729,6 +5729,22 @@ int Function::GetScriptColumnNumber() const {
   return kLineOffsetNotFound;
 }
 
+Location Function::GetScriptLocation() const {
+  auto self = *Utils::OpenDirectHandle(this);
+  if (!IsJSFunction(self)) {
+    return {-1, -1};
+  }
+  auto func = i::Cast<i::JSFunction>(self);
+  if (i::IsScript(func->shared()->script())) {
+    i::DirectHandle<i::Script> script(
+        i::Cast<i::Script>(func->shared()->script()), func->GetIsolate());
+    return {
+        i::Script::GetLineNumber(script, func->shared()->StartPosition()),
+        i::Script::GetColumnNumber(script, func->shared()->StartPosition())};
+  }
+  return {-1, -1};
+}
+
 int Function::GetScriptStartPosition() const {
   auto self = *Utils::OpenDirectHandle(this);
   if (!IsJSFunction(self)) {
