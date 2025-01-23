@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1efe2ad6_ec70f59a",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-23T13:14:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2c3a3f48_1c44b5f9",
+      "range": {
+        "startLine": 1502,
+        "startChar": 6,
+        "endLine": 1502,
+        "endChar": 16
+      },
+      "revId": "a438ff68e4ba7622fedd31a51f85f9433ffdae15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b7c83558_68eea255",
@@ -88,6 +112,30 @@
       "writtenOn": "2025-01-23T10:36:06Z",
       "side": 1,
       "message": "We do?",
+      "range": {
+        "startLine": 36,
+        "startChar": 5,
+        "endLine": 36,
+        "endChar": 24
+      },
+      "revId": "a438ff68e4ba7622fedd31a51f85f9433ffdae15",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c0c0d397_81869600",
+        "filename": "src/wasm/std-object-sizes.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-23T13:14:04Z",
+      "side": 1,
+      "message": "Argh, of course not, fixed.",
+      "parentUuid": "b7c83558_68eea255",
       "range": {
         "startLine": 36,
         "startChar": 5,
