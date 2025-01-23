@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "74d2c354_2b97f9b7",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 5408,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-23T12:08:58Z",
+      "side": 1,
+      "message": "Good point. I have removed the DCHECK for now. I guess this was done this way to be uniform with `Isolate::shared_space_isolate()` but we don\u0027t need to for IsolateGroup. Happy to change if you disagree.",
+      "parentUuid": "6f4c2fe5_f9d53067",
+      "revId": "f5b8d1dde3e54a216bf571adcba8d1601d047d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "056eca15_808fb732",
         "filename": "src/init/isolate-group.cc",
         "patchSetId": 8
@@ -48,6 +66,24 @@
       "writtenOn": "2025-01-23T11:09:13Z",
       "side": 1,
       "message": "Could you please add a comment explaining what are we meaning here. Maybe we need an opposite DCHECK in the else part that we didn\u0027t try to remove the shared one too early?",
+      "revId": "f5b8d1dde3e54a216bf571adcba8d1601d047d7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bd3d16c4_7a6f597b",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 244,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-01-23T12:08:58Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "056eca15_808fb732",
       "revId": "f5b8d1dde3e54a216bf571adcba8d1601d047d7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
