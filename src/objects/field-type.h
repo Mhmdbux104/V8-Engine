@@ -22,6 +22,9 @@ class FieldType : public AllStatic {
 
   V8_EXPORT_PRIVATE static Tagged<FieldType> None();
   V8_EXPORT_PRIVATE static Tagged<FieldType> Any();
+  // Poison is unequal to any other field type and must transition to Any next.
+  // It's a transitionary value to force triggering field type dependencies.
+  V8_EXPORT_PRIVATE static Tagged<FieldType> Poison();
   V8_EXPORT_PRIVATE static Handle<FieldType> None(Isolate* isolate);
   V8_EXPORT_PRIVATE static Handle<FieldType> Any(Isolate* isolate);
   V8_EXPORT_PRIVATE static Tagged<FieldType> Class(Tagged<Map> map);
@@ -49,6 +52,9 @@ class FieldType : public AllStatic {
 bool IsClass(Tagged<FieldType> obj);
 inline bool IsNone(Tagged<FieldType> obj) { return obj == FieldType::None(); }
 inline bool IsAny(Tagged<FieldType> obj) { return obj == FieldType::Any(); }
+inline bool IsPoison(Tagged<FieldType> obj) {
+  return obj == FieldType::Poison();
+}
 
 }  // namespace internal
 }  // namespace v8

@@ -514,11 +514,12 @@ void JSObject::JSObjectVerify(Isolate* isolate) {
         Tagged<FieldType> field_type = descriptors->GetFieldType(i);
         bool type_is_none = IsNone(field_type);
         bool type_is_any = IsAny(field_type);
+        bool type_is_poison = IsPoison(field_type);
         if (r.IsNone()) {
           CHECK(type_is_none);
         } else if (r.IsHeapObject()) {
           CHECK(!type_is_none);
-          if (!type_is_any) {
+          if (!type_is_any && !type_is_poison) {
             CHECK_IMPLIES(FieldType::NowStable(field_type),
                           map()->is_deprecated() ||
                               FieldType::NowContains(field_type, value));
@@ -996,6 +997,7 @@ void DescriptorArray::DescriptorArrayVerify(Isolate* isolate) {
       if (details.location() == PropertyLocation::kField) {
         CHECK_EQ(details.field_index(), expected_field_index);
         CHECK(value == FieldType::None() || value == FieldType::Any() ||
+              value == FieldType::Poison() ||
               IsMap(value.GetHeapObjectAssumeWeak()));
         expected_field_index += details.field_width_in_words();
       } else {

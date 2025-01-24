@@ -3310,9 +3310,13 @@ bool MarkCompactCollector::SpecialClearMapSlot(Tagged<HeapObject> host,
     // (1) we check the stability of the dead map.
     MaybeObjectSlot location(slot);
     if (map->is_stable() && FieldType::kFieldTypesCanBeClearedOnGC) {
+      // Start from scratch. Poisoning is not needed since dependencies are
+      // triggered when a new value is stored.
       location.store(FieldType::None());
     } else {
-      location.store(FieldType::Any());
+      // Poison this field type to force dependent code to be deoptimized when
+      // it is updated the next time.
+      location.store(FieldType::Poison());
     }
     return true;
   }

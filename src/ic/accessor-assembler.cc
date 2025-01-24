@@ -1706,8 +1706,11 @@ void AccessorAssembler::CheckFieldType(TNode<DescriptorArray> descriptors,
     // maybe weak field type as is against a weak map ptr.
 #ifdef DEBUG
     {
-      // Check the field type is None or a weak map.
+      // Check the field type is None, Poison or a weak map.
       Label check_done(this);
+      GotoIf(TaggedEqual(field_type, BitcastWordToTagged(IntPtrConstant(
+                                         FieldType::Poison().ptr()))),
+             &check_done);
       GotoIf(TaggedEqual(field_type, BitcastWordToTagged(IntPtrConstant(
                                          FieldType::None().ptr()))),
              &check_done);
@@ -2255,6 +2258,9 @@ void AccessorAssembler::CheckHeapObjectTypeMatchesDescriptor(
       Label check_done(this);
       GotoIf(TaggedEqual(field_type, BitcastWordToTagged(IntPtrConstant(
                                          FieldType::None().ptr()))),
+             &check_done);
+      GotoIf(TaggedEqual(field_type, BitcastWordToTagged(IntPtrConstant(
+                                         FieldType::Poison().ptr()))),
              &check_done);
       CSA_DCHECK(this, IsMap(GetHeapObjectAssumeWeak(field_type)));
       Goto(&check_done);

@@ -259,7 +259,7 @@ template <>
 struct CastTraits<FieldType> {
   static inline bool AllowFrom(Tagged<Object> value) {
     return value == FieldType::None() || value == FieldType::Any() ||
-           IsMap(value);
+           value == FieldType::Poison() || IsMap(value);
   }
   static inline bool AllowFrom(Tagged<HeapObject> value) {
     return IsMap(value);

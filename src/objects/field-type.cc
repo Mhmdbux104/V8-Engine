@@ -24,6 +24,11 @@ Tagged<FieldType> FieldType::Any() {
 }
 
 // static
+Tagged<FieldType> FieldType::Poison() {
+  return Tagged<FieldType>(Smi::FromInt(3).ptr());
+}
+
+// static
 Handle<FieldType> FieldType::None(Isolate* isolate) {
   return handle(None(), isolate);
 }
@@ -65,6 +70,7 @@ bool FieldType::NowStable(Tagged<FieldType> type) {
 
 // static
 bool FieldType::NowIs(Tagged<FieldType> type, Tagged<FieldType> other) {
+  if (IsPoison(type) || IsPoison(other)) return false;
   if (IsAny(other)) return true;
   if (IsNone(type)) return true;
   if (IsNone(other)) return false;
@@ -76,6 +82,7 @@ bool FieldType::NowIs(Tagged<FieldType> type, Tagged<FieldType> other) {
 
 // static
 bool FieldType::Equals(Tagged<FieldType> type, Tagged<FieldType> other) {
+  if (IsPoison(type) || IsPoison(other)) return false;
   if (IsAny(type) && IsAny(other)) return true;
   if (IsNone(type) && IsNone(other)) return true;
   if (IsClass(type) && IsClass(other)) {
@@ -95,6 +102,8 @@ void FieldType::PrintTo(Tagged<FieldType> type, std::ostream& os) {
     os << "Any";
   } else if (IsNone(type)) {
     os << "None";
+  } else if (IsPoison(type)) {
+    os << "Poison";
   } else {
     DCHECK(IsClass(type));
     os << "Class(" << reinterpret_cast<void*>(AsClass(type).ptr()) << ")";
@@ -103,6 +112,7 @@ void FieldType::PrintTo(Tagged<FieldType> type, std::ostream& os) {
 
 // static
 bool FieldType::NowContains(Tagged<FieldType> type, Tagged<Object> value) {
+  if (type == Poison()) return false;
   if (type == Any()) return true;
   if (type == None()) return false;
   if (!IsHeapObject(value)) return false;
