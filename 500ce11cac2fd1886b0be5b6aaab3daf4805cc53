@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3afc388_966272f0",
+        "filename": "src/strings/string-hasher-inl.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-24T11:03:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "86000041_c5bdcc2e",
+      "range": {
+        "startLine": 44,
+        "startChar": 7,
+        "endLine": 44,
+        "endChar": 15
+      },
+      "revId": "500ce11cac2fd1886b0be5b6aaab3daf4805cc53",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "581815d6_438380b4",
