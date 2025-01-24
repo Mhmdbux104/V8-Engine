@@ -497,8 +497,19 @@ class TurbofanCompilationJob : public OptimizedCompilationJob {
 
   Isolate* isolate() const { return isolate_; }
 
+  OptimizingCompileDispatcher* optimizing_compile_dispatcher() const {
+    return optimizing_compile_dispatcher_;
+  }
+
+  void set_optimizing_compile_dispatcher(
+      OptimizingCompileDispatcher* dispatcher) {
+    DCHECK_NULL(optimizing_compile_dispatcher_);
+    optimizing_compile_dispatcher_ = dispatcher;
+  }
+
  private:
   Isolate* const isolate_;
+  OptimizingCompileDispatcher* optimizing_compile_dispatcher_ = nullptr;
   OptimizedCompilationInfo* const compilation_info_;
   uint64_t trace_id_;
 };

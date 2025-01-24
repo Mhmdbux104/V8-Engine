@@ -54,18 +54,11 @@ class V8_EXPORT OptimizingCompileDispatcherQueue {
   TurbofanCompilationJob* Dequeue(OptimizingCompileTaskState& task_state);
   TurbofanCompilationJob* DequeueIfIsolateMatches(Isolate* isolate);
 
-  bool Enqueue(std::unique_ptr<TurbofanCompilationJob>& job) {
-    base::MutexGuard access(&mutex_);
-    if (length_ < capacity_) {
-      queue_[QueueIndex(length_)] = job.release();
-      length_++;
-      return true;
-    } else {
-      return false;
-    }
-  }
+  bool Enqueue(std::unique_ptr<TurbofanCompilationJob>& job,
+               OptimizingCompileDispatcher* dispatcher);
 
   void Flush(Isolate* isolate);
+  bool HasJobForIsolate(Isolate* isolate);
 
   void Prioritize(Tagged<SharedFunctionInfo> function);
 
@@ -84,6 +77,46 @@ class V8_EXPORT OptimizingCompileDispatcherQueue {
   base::Mutex mutex_;
   base::ConditionVariable task_finished_;
 
+  friend class GlobalOptimizingCompileDispatcher;
+};
+
+class GlobalOptimizingCompileDispatcher {
+ public:
+  explicit GlobalOptimizingCompileDispatcher(
+      bool is_generating_embedded_builtins);
+  ~GlobalOptimizingCompileDispatcher();
+
+  void CompileNext(LocalIsolate& local_isolate, TurbofanCompilationJob* job);
+  TurbofanCompilationJob* NextInput(OptimizingCompileTaskState& task_state);
+  TurbofanCompilationJob* NextInputIfIsolateMatches(Isolate* isolate);
+  bool IsTaskRunningForIsolate(Isolate* isolate);
+  void ClearTaskState(OptimizingCompileTaskState& task_state);
+  bool TryQueueForOptimization(std::unique_ptr<TurbofanCompilationJob>& job,
+                               OptimizingCompileDispatcher* dispatcher);
+  void AwaitCompileTasksForIsolate(Isolate* isolate);
+  void ProcessCompilationJobsForIsolate(Isolate* isolate);
+  bool HasCompilationJobsForIsolate(Isolate* isolate);
+
+ private:
+  class CompileTask;
+
+  static constexpr TaskPriority kTaskPriority = TaskPriority::kUserVisible;
+  static constexpr TaskPriority kEfficiencyTaskPriority =
+      TaskPriority::kBestEffort;
+
+  OptimizingCompileDispatcherQueue input_queue_;
+
+  // Copy of v8_flags.concurrent_recompilation_delay that will be used from the
+  // background thread.
+  //
+  // Since flags might get modified while the background thread is running, it
+  // is not safe to access them directly.
+  int recompilation_delay_;
+
+  std::unique_ptr<JobHandle> job_handle_;
+
+  base::OwnedVector<OptimizingCompileTaskState> task_states_;
+
   friend class OptimizingCompileDispatcher;
 };
 
@@ -96,7 +129,7 @@ class V8_EXPORT_PRIVATE OptimizingCompileDispatcher {
   void Flush(BlockingBehavior blocking_behavior);
   // Takes ownership of |job|.
   bool TryQueueForOptimization(std::unique_ptr<TurbofanCompilationJob>& job);
-  void AwaitCompileTasks();
+  void ProcessAllJobs();
   void InstallOptimizedFunctions();
 
   // Install generated builtins in the output queue in contiguous finalization
@@ -104,7 +137,7 @@ class V8_EXPORT_PRIVATE OptimizingCompileDispatcher {
   // last job that was finalized.
   int InstallGeneratedBuiltins(int installed_count);
 
-  inline bool IsQueueAvailable() { return input_queue_.IsAvailable(); }
+  inline bool IsQueueAvailable() { return input_queue().IsAvailable(); }
 
   static bool Enabled() { return v8_flags.concurrent_recompilation; }
 
@@ -127,43 +160,30 @@ class V8_EXPORT_PRIVATE OptimizingCompileDispatcher {
   void StartTearDown();
   void FinishTearDown();
 
- private:
-  class CompileTask;
+  void QueueFinishedJob(TurbofanCompilationJob* job);
 
+ private:
   enum ModeFlag { COMPILE, FLUSH };
-  static constexpr TaskPriority kTaskPriority = TaskPriority::kUserVisible;
-  static constexpr TaskPriority kEfficiencyTaskPriority =
-      TaskPriority::kBestEffort;
 
   void FlushQueues(BlockingBehavior blocking_behavior);
   void FlushInputQueue();
   void FlushOutputQueue();
-  void CompileNext(TurbofanCompilationJob* job, LocalIsolate* local_isolate);
-  TurbofanCompilationJob* NextInput(OptimizingCompileTaskState& task_state);
-  TurbofanCompilationJob* NextInputIfIsolateMatches(Isolate* isolate);
-  void ClearTaskState(OptimizingCompileTaskState& task_state);
-  bool IsTaskRunningForIsolate(Isolate* isolate);
+
+  OptimizingCompileDispatcherQueue& input_queue() {
+    return global_.input_queue_;
+  }
+
+  int recompilation_delay() const { return global_.recompilation_delay_; }
 
   Isolate* isolate_;
 
-  OptimizingCompileDispatcherQueue input_queue_;
+  GlobalOptimizingCompileDispatcher global_;
 
   // Queue of recompilation tasks ready to be installed (excluding OSR).
   std::deque<TurbofanCompilationJob*> output_queue_;
   // Used for job based recompilation which has multiple producers on
   // different threads.
   base::SpinningMutex output_queue_mutex_;
-
-  std::unique_ptr<JobHandle> job_handle_;
-
-  base::OwnedVector<OptimizingCompileTaskState> task_states_;
-
-  // Copy of v8_flags.concurrent_recompilation_delay that will be used from the
-  // background thread.
-  //
-  // Since flags might get modified while the background thread is running, it
-  // is not safe to access them directly.
-  int recompilation_delay_;
 
   bool finalize_ = true;
 };
