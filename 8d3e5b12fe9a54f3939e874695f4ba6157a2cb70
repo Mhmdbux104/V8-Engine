@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2726ee4b_496754f6",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 8284,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-24T13:11:25Z",
+      "side": 1,
+      "message": "Nit: I guess we can `DCHECK_NE(count, 0);` to make sure a case was taken?",
+      "revId": "8d3e5b12fe9a54f3939e874695f4ba6157a2cb70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af35017d_c0a679a1",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-24T13:11:25Z",
+      "side": 1,
+      "message": "Thank you, this naming is much better!",
+      "range": {
+        "startLine": 94,
+        "startChar": 7,
+        "endLine": 94,
+        "endChar": 32
+      },
+      "revId": "8d3e5b12fe9a54f3939e874695f4ba6157a2cb70",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

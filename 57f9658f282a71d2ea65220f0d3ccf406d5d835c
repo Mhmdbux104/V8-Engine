@@ -612,6 +612,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e1f8c910_8cd1b340",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-24T13:11:25Z",
+      "side": 1,
+      "message": "Reverse order visiting (in the analysis part) should be something that we already have (not with the `AnalyzerIterator` but you shouldn\u0027t care about loops anyways), @dmercadier@chromium.org: Do you have a pointer to an analysis that does that?)",
+      "parentUuid": "22371bb4_b6b5e447",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 23
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "437a36aa_0a1a052c",
         "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
         "patchSetId": 9
@@ -647,6 +671,30 @@
       "side": 1,
       "message": "When we recurse after visting a later operation.",
       "parentUuid": "437a36aa_0a1a052c",
+      "range": {
+        "startLine": 72,
+        "startChar": 6,
+        "endLine": 72,
+        "endChar": 28
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "372ec279_4ebe2fb5",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 72,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-24T13:11:25Z",
+      "side": 1,
+      "message": "See comment above, ideally we\u0027d visit in the \"correct\" order (i.e. reverse in this case) and not having to recursively \"update\" inputs, as I guess, this would also not be `O(n)` in case of long input chains?",
+      "parentUuid": "9560d42b_eb1c9d48",
       "range": {
         "startLine": 72,
         "startChar": 6,
@@ -834,6 +882,30 @@
       "side": 1,
       "message": "Really, this is just checking that the calculations for shf_into_low/high_half are correct. They should never be equal, I\u0027ll remove the comment.",
       "parentUuid": "12d38205_e4df003c",
+      "range": {
+        "startLine": 186,
+        "startChar": 2,
+        "endLine": 186,
+        "endChar": 53
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "da5f2f32_ae55c403",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 186,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-24T13:11:25Z",
+      "side": 1,
+      "message": "Ah, yeah, looking at the operations above again, makes sense 😊)",
+      "parentUuid": "667a910d_ca5e5a30",
       "range": {
         "startLine": 186,
         "startChar": 2,
@@ -1102,6 +1174,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "37721a11_b01a8538",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 152,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-24T13:11:25Z",
+      "side": 1,
+      "message": "Thank you, those changed names really help a lot. 😊",
+      "parentUuid": "cbcf6fc5_cfbc6520",
+      "range": {
+        "startLine": 151,
+        "startChar": 0,
+        "endLine": 152,
+        "endChar": 47
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae6e9a62_60ad361d",
@@ -1186,6 +1282,30 @@
       "side": 1,
       "message": "Yep, we\u0027ll have two I8x8 shuffles being used by one I8x16.",
       "parentUuid": "5f8640a9_1ac317a9",
+      "range": {
+        "startLine": 161,
+        "startChar": 9,
+        "endLine": 161,
+        "endChar": 36
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d07d6007_38602bbd",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 161,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-24T13:11:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7cd0d181_e6dc2978",
       "range": {
         "startLine": 161,
         "startChar": 9,
@@ -1290,6 +1410,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "44a8ff4f_d5cbf41b",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 170,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-24T13:11:25Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "2baaf8ea_38e3b958",
+      "range": {
+        "startLine": 168,
+        "startChar": 6,
+        "endLine": 170,
+        "endChar": 69
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cd9eefd0_a7f2424a",
@@ -1327,6 +1471,30 @@
       "side": 1,
       "message": "Agreed that the naming is confusing. These actually don\u0027t specify anything about a shift, it\u0027s just trying to describe that the shuffle is writing to the low/high of its result using one of its operands. I\u0027ve now renamed these to DoesShuffleInto***Half, hopefully this is a better description.",
       "parentUuid": "cd9eefd0_a7f2424a",
+      "range": {
+        "startLine": 176,
+        "startChar": 8,
+        "endLine": 176,
+        "endChar": 43
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d4c4a4d_89a356d9",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-24T13:11:25Z",
+      "side": 1,
+      "message": "I thought that this required the input shuffle to be a shuffle rewritten to shuffle into the low half (what previously was called `IsShiftShuffle` IIUC), but it could also be an \"original\" (unmodified) shuffle that was already shuffling into the lower half?",
+      "parentUuid": "479476f1_dfb2e246",
       "range": {
         "startLine": 176,
         "startChar": 8,
