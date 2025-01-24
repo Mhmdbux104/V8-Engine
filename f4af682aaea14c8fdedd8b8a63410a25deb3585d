@@ -16,6 +16,23 @@
       "message": "Hi Simon, would you please review this change? Thanks!",
       "revId": "f4af682aaea14c8fdedd8b8a63410a25deb3585d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9ff33fe2_24103baa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-01-24T05:18:43Z",
+      "side": 1,
+      "message": "Thanks!",
+      "revId": "f4af682aaea14c8fdedd8b8a63410a25deb3585d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
