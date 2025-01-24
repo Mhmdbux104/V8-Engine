@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "072ffe7b_8edd8aab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-01-24T12:29:30Z",
+      "side": 1,
+      "message": "LGTM. Using a python API instead of spawning a new process to kill another one looks better anyway!",
+      "revId": "4fbd80400e229f83310e2b3a6f34f5c4353cb8b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
