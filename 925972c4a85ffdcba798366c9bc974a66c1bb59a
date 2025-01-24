@@ -33,6 +33,24 @@
       "message": "I don\u0027t know enough about the sandbox testing code, which seems to use SIGABRT handlers. If that\u0027s not an issue then lgtm.",
       "revId": "925972c4a85ffdcba798366c9bc974a66c1bb59a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19259811_a9ff1ad4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-01-24T19:33:14Z",
+      "side": 1,
+      "message": "Sandbox testing on linux is possibly enough? We can discuss this later with the security folks. It seems like raise() by default will cause exit() causing the same issues I saw elsewhere. Maybe security folks have a good alternatively. First let\u0027s see if this gets rid of the flakes.",
+      "parentUuid": "947c169a_bc43236d",
+      "revId": "925972c4a85ffdcba798366c9bc974a66c1bb59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
