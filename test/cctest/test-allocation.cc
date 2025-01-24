@@ -65,23 +65,32 @@ size_t GetHugeMemoryAmount() {
   return huge_memory;
 }
 
-void OnMallocedOperatorNewOOM(const char* location, const char* message) {
+[[noreturn]] void OnMallocedOperatorNewOOM(const char* location,
+                                           const char* message) {
   // exit(0) if the OOM callback was called and location matches expectation.
-  if (DidCallOnCriticalMemoryPressure())
-    exit(strcmp(location, "Malloced operator new"));
-  exit(1);
+  if (DidCallOnCriticalMemoryPressure()) {
+    _exit(strcmp(location, "Malloced operator new"));
+  } else {
+    _exit(1);
+  }
 }
 
-void OnNewArrayOOM(const char* location, const char* message) {
+[[noreturn]] void OnNewArrayOOM(const char* location, const char* message) {
   // exit(0) if the OOM callback was called and location matches expectation.
-  if (DidCallOnCriticalMemoryPressure()) exit(strcmp(location, "NewArray"));
-  exit(1);
+  if (DidCallOnCriticalMemoryPressure()) {
+    _exit(strcmp(location, "NewArray"));
+  } else {
+    _exit(1);
+  }
 }
 
-void OnAlignedAllocOOM(const char* location, const char* message) {
+[[noreturn]] void OnAlignedAllocOOM(const char* location, const char* message) {
   // exit(0) if the OOM callback was called and location matches expectation.
-  if (DidCallOnCriticalMemoryPressure()) exit(strcmp(location, "AlignedAlloc"));
-  exit(1);
+  if (DidCallOnCriticalMemoryPressure()) {
+    _exit(strcmp(location, "AlignedAlloc"));
+  } else {
+    _exit(1);
+  }
 }
 
 }  // namespace
@@ -131,9 +140,8 @@ TEST_WITH_PLATFORM(MallocedOperatorNewOOM, AllocationPlatform) {
   CcTest::isolate()->SetFatalErrorHandler(OnMallocedOperatorNewOOM);
   // On failure, this won't return, since a Malloced::New failure is fatal.
   // In that case, behavior is checked in OnMallocedOperatorNewOOM before exit.
-  void* result = v8::internal::Malloced::operator new(GetHugeMemoryAmount());
-  // On a few systems, allocation somehow succeeds.
-  CHECK_EQ(result == nullptr, platform.oom_callback_called);
+  v8::internal::Malloced::operator new(GetHugeMemoryAmount());
+  UNREACHABLE();
 }
 
 TEST_WITH_PLATFORM(NewArrayOOM, AllocationPlatform) {
@@ -141,9 +149,8 @@ TEST_WITH_PLATFORM(NewArrayOOM, AllocationPlatform) {
   CcTest::isolate()->SetFatalErrorHandler(OnNewArrayOOM);
   // On failure, this won't return, since a NewArray failure is fatal.
   // In that case, behavior is checked in OnNewArrayOOM before exit.
-  int8_t* result = v8::internal::NewArray<int8_t>(GetHugeMemoryAmount());
-  // On a few systems, allocation somehow succeeds.
-  CHECK_EQ(result == nullptr, platform.oom_callback_called);
+  v8::internal::NewArray<int8_t>(GetHugeMemoryAmount());
+  UNREACHABLE();
 }
 
 TEST_WITH_PLATFORM(AlignedAllocOOM, AllocationPlatform) {
@@ -151,10 +158,9 @@ TEST_WITH_PLATFORM(AlignedAllocOOM, AllocationPlatform) {
   CcTest::isolate()->SetFatalErrorHandler(OnAlignedAllocOOM);
   // On failure, this won't return, since an AlignedAlloc failure is fatal.
   // In that case, behavior is checked in OnAlignedAllocOOM before exit.
-  void* result = v8::internal::AlignedAllocWithRetry(
-      GetHugeMemoryAmount(), v8::internal::AllocatePageSize());
-  // On a few systems, allocation somehow succeeds.
-  CHECK_EQ(result == nullptr, platform.oom_callback_called);
+  v8::internal::AlignedAllocWithRetry(GetHugeMemoryAmount(),
+                                      v8::internal::AllocatePageSize());
+  UNREACHABLE();
 }
 
 TEST_WITH_PLATFORM(AllocVirtualMemoryOOM, AllocationPlatform) {
