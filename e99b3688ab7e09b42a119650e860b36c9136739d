@@ -83,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a55f2ac4_9ae6c37a",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2643,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-24T12:03:45Z",
+      "side": 1,
+      "message": "Ah, because they\u0027re const but not constexpr. Ok, sg, something for a future low prio cleanup.",
+      "parentUuid": "d127d00f_50a91ef8",
+      "range": {
+        "startLine": 2643,
+        "startChar": 2,
+        "endLine": 2643,
+        "endChar": 8
+      },
+      "revId": "e99b3688ab7e09b42a119650e860b36c9136739d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6c7dc218_fa6b5d58",
