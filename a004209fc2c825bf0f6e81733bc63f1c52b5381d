@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ac050e09_8cbc4453",
+        "filename": "tools/clusterfuzz/js_fuzzer/db.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 470,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-24T14:27:40Z",
+      "side": 0,
+      "message": "The DB has a couple of snippets with super, and many snippets without super. But the old code chose the few super snippets with 50% probability, just because the insertion is surrounded by a class. Also, the \"all\" list also contains the super snippets as well... making the likelihood even higher...",
+      "range": {
+        "startLine": 470,
+        "startChar": 16,
+        "endLine": 470,
+        "endChar": 36
+      },
+      "revId": "a004209fc2c825bf0f6e81733bc63f1c52b5381d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
