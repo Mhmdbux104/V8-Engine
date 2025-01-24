@@ -255,11 +255,10 @@ def taskkill_windows(process, verbose=False, force=True):
       stderr=subprocess.PIPE,
   )
   stdout, stderr = tk.communicate()
-  if verbose:
-    logging.info('Taskkill results for %d', process.pid)
-    logging.info(stdout.decode('utf-8', errors='ignore'))
-    logging.info(stderr.decode('utf-8', errors='ignore'))
-    logging.info('Return code: %d', tk.returncode)
+  logging.info('Taskkill results for %d', process.pid)
+  logging.info(stdout.decode('utf-8', errors='ignore'))
+  logging.info(stderr.decode('utf-8', errors='ignore'))
+  logging.info('Return code: %d', tk.returncode)
 
 
 class IOSCommand(BaseCommand):
