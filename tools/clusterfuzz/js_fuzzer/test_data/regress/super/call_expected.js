@@ -6,16 +6,10 @@
 class A {
   constructor() {
     console.log(42);
-
-    /* CrossOverMutator: Crossover from foo */
-    super();
   }
 
   method() {
     console.log(42);
-
-    /* CrossOverMutator: Crossover from foo */
-    super();
   }
 
 }
@@ -30,9 +24,6 @@ class B extends A {
 
   method() {
     console.log(42);
-
-    /* CrossOverMutator: Crossover from foo */
-    super();
   }
 
 }
