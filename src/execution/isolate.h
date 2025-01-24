@@ -1704,6 +1704,11 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     DCHECK_NOT_NULL(optimizing_compile_dispatcher_);
     return optimizing_compile_dispatcher_;
   }
+
+  OptimizingCompileDispatcher* optimizing_compile_dispatcher_or_null() {
+    return optimizing_compile_dispatcher_;
+  }
+
   // Flushes all pending concurrent optimization jobs from the optimizing
   // compile dispatcher's queue.
   void AbortConcurrentOptimization(BlockingBehavior blocking_behavior);

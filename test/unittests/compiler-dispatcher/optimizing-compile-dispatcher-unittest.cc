@@ -30,8 +30,11 @@ namespace {
 
 class BlockingCompilationJob : public TurbofanCompilationJob {
  public:
-  BlockingCompilationJob(Isolate* isolate, Handle<JSFunction> function)
-      : TurbofanCompilationJob(isolate, &info_, State::kReadyToExecute),
+  BlockingCompilationJob(Isolate* isolate,
+                         OptimizingCompileDispatcher* dispatcher,
+                         Handle<JSFunction> function)
+      : TurbofanCompilationJob(isolate, &info_, State::kReadyToExecute,
+                               dispatcher),
         shared_(function->shared(), isolate),
         zone_(isolate->allocator(), ZONE_NAME),
         info_(&zone_, isolate, shared_, function, CodeKind::TURBOFAN_JS),
@@ -79,9 +82,10 @@ TEST_F(OptimizingCompileDispatcherTest, NonBlockingFlush) {
   IsCompiledScope is_compiled_scope;
   ASSERT_TRUE(Compiler::Compile(i_isolate(), fun, Compiler::CLEAR_EXCEPTION,
                                 &is_compiled_scope));
-  BlockingCompilationJob* job = new BlockingCompilationJob(i_isolate(), fun);
-
   OptimizingCompileDispatcher dispatcher(i_isolate());
+  BlockingCompilationJob* job =
+      new BlockingCompilationJob(i_isolate(), &dispatcher, fun);
+
   ASSERT_TRUE(OptimizingCompileDispatcher::Enabled());
   ASSERT_TRUE(dispatcher.IsQueueAvailable());
   std::unique_ptr<TurbofanCompilationJob> compilation_job(job);

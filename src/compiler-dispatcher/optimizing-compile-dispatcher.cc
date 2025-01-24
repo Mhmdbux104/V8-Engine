@@ -25,9 +25,9 @@
 namespace v8 {
 namespace internal {
 
-class OptimizingCompileDispatcher::CompileTask : public v8::JobTask {
+class GlobalOptimizingCompileDispatcher::CompileTask : public v8::JobTask {
  public:
-  explicit CompileTask(OptimizingCompileDispatcher* dispatcher)
+  explicit CompileTask(GlobalOptimizingCompileDispatcher* dispatcher)
       : dispatcher_(dispatcher) {}
 
   void Run(JobDelegate* delegate) override {
@@ -92,7 +92,7 @@ class OptimizingCompileDispatcher::CompileTask : public v8::JobTask {
     RCS_SCOPE(&local_isolate,
               RuntimeCallCounterId::kOptimizeBackgroundTurbofan);
 
-    dispatcher_->CompileNext(job, &local_isolate);
+    dispatcher_->CompileNext(local_isolate, job);
   }
 
   size_t GetMaxConcurrency(size_t worker_count) const override {
@@ -101,16 +101,16 @@ class OptimizingCompileDispatcher::CompileTask : public v8::JobTask {
   }
 
  private:
-  OptimizingCompileDispatcher* dispatcher_;
+  GlobalOptimizingCompileDispatcher* dispatcher_;
 };
 
-OptimizingCompileDispatcher::OptimizingCompileDispatcher(Isolate* isolate)
-    : isolate_(isolate),
-      input_queue_(v8_flags.concurrent_recompilation_queue_length),
+GlobalOptimizingCompileDispatcher::GlobalOptimizingCompileDispatcher(
+    bool is_generating_embedded_builtins)
+    : input_queue_(v8_flags.concurrent_recompilation_queue_length),
       recompilation_delay_(v8_flags.concurrent_recompilation_delay) {
   if (v8_flags.concurrent_recompilation ||
       (v8_flags.concurrent_builtin_generation &&
-       isolate->IsGeneratingEmbeddedBuiltins())) {
+       is_generating_embedded_builtins)) {
     int max_tasks;
 
     if (v8_flags.concurrent_turbofan_max_threads == 0) {
@@ -126,9 +126,8 @@ OptimizingCompileDispatcher::OptimizingCompileDispatcher(Isolate* isolate)
   }
 }
 
-OptimizingCompileDispatcher::~OptimizingCompileDispatcher() {
-  DCHECK_EQ(0, input_queue_.Length());
-  DCHECK_EQ(output_queue_.size(), 0);
+GlobalOptimizingCompileDispatcher::~GlobalOptimizingCompileDispatcher() {
+  DCHECK_EQ(input_queue_.Length(), 0);
 
   if (job_handle_ && job_handle_->IsValid()) {
     // Wait for the job handle to complete, so that we know the queue
@@ -137,32 +136,112 @@ OptimizingCompileDispatcher::~OptimizingCompileDispatcher() {
   }
 }
 
-TurbofanCompilationJob* OptimizingCompileDispatcher::NextInput(
+TurbofanCompilationJob* GlobalOptimizingCompileDispatcher::NextInput(
     OptimizingCompileTaskState& task_state) {
   return input_queue_.Dequeue(task_state);
 }
 
-TurbofanCompilationJob* OptimizingCompileDispatcher::NextInputIfIsolateMatches(
-    Isolate* isolate) {
+TurbofanCompilationJob*
+GlobalOptimizingCompileDispatcher::NextInputIfIsolateMatches(Isolate* isolate) {
   return input_queue_.DequeueIfIsolateMatches(isolate);
 }
 
-void OptimizingCompileDispatcher::ClearTaskState(
+void GlobalOptimizingCompileDispatcher::CompileNext(
+    LocalIsolate& local_isolate, TurbofanCompilationJob* job) {
+  DCHECK_NOT_NULL(job);
+
+  // The function may have already been optimized by OSR.  Simply continue.
+  CompilationJob::Status status =
+      job->ExecuteJob(local_isolate.runtime_call_stats(), &local_isolate);
+  USE(status);  // Prevent an unused-variable error.
+
+  job->optimizing_compile_dispatcher()->QueueFinishedJob(job);
+}
+
+bool GlobalOptimizingCompileDispatcher::IsTaskRunningForIsolate(
+    Isolate* isolate) {
+  input_queue_.mutex_.AssertHeld();
+
+  for (auto& task_state : task_states_) {
+    if (task_state.isolate == isolate) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
+bool GlobalOptimizingCompileDispatcher::HasCompilationJobsForIsolate(
+    Isolate* isolate) {
+  base::MutexGuard guard(input_queue_.mutex_);
+  return input_queue_.HasJobForIsolate(isolate) ||
+         IsTaskRunningForIsolate(isolate);
+}
+
+void GlobalOptimizingCompileDispatcher::ClearTaskState(
     OptimizingCompileTaskState& task_state) {
-  base::MutexGuard guard(&input_queue_.mutex_);
+  base::MutexGuard guard(input_queue_.mutex_);
   DCHECK_NOT_NULL(task_state.isolate);
   task_state.isolate = nullptr;
   input_queue_.task_finished_.NotifyAll();
 }
 
-void OptimizingCompileDispatcher::CompileNext(TurbofanCompilationJob* job,
-                                              LocalIsolate* local_isolate) {
-  if (!job) return;
+bool GlobalOptimizingCompileDispatcher::TryQueueForOptimization(
+    std::unique_ptr<TurbofanCompilationJob>& job) {
+  Isolate* isolate = job->isolate();
+  DCHECK_NOT_NULL(isolate);
 
-  // The function may have already been optimized by OSR.  Simply continue.
-  CompilationJob::Status status =
-      job->ExecuteJob(local_isolate->runtime_call_stats(), local_isolate);
-  USE(status);  // Prevent an unused-variable error.
+  if (input_queue_.Enqueue(job)) {
+    if (job_handle_->UpdatePriorityEnabled()) {
+      job_handle_->UpdatePriority(isolate->EfficiencyModeEnabledForTiering()
+                                      ? kEfficiencyTaskPriority
+                                      : kTaskPriority);
+    }
+    job_handle_->NotifyConcurrencyIncrease();
+    return true;
+  } else {
+    return false;
+  }
+}
+
+void GlobalOptimizingCompileDispatcher::ProcessCompilationJobsForIsolate(
+    Isolate* isolate) {
+  // Once we have ensured that no task is working on the given isolate, we also
+  // know that there are no more LocalHeaps for this isolate from CompileTask.
+  // This is because CompileTask::Run() only updates the isolate once the
+  // LocalIsolate/LocalHeap for it was destroyed.
+  base::MutexGuard guard(&input_queue_.mutex_);
+
+  while (input_queue_.HasJobForIsolate(isolate) ||
+         IsTaskRunningForIsolate(isolate)) {
+    input_queue_.task_finished_.Wait(&input_queue_.mutex_);
+  }
+}
+
+void GlobalOptimizingCompileDispatcher::AwaitCompileTasksForIsolate(
+    Isolate* isolate) {
+  // Once we have ensured that no task is working on the given isolate, we also
+  // know that there are no more LocalHeaps for this isolate from CompileTask.
+  // This is because CompileTask::Run() only updates the isolate once the
+  // LocalIsolate/LocalHeap for it was destroyed.
+  base::MutexGuard guard(&input_queue_.mutex_);
+
+  while (IsTaskRunningForIsolate(isolate)) {
+    input_queue_.task_finished_.Wait(&input_queue_.mutex_);
+  }
+}
+
+OptimizingCompileDispatcher::OptimizingCompileDispatcher(Isolate* isolate)
+    : isolate_(isolate), global_(isolate->IsGeneratingEmbeddedBuiltins()) {}
+
+OptimizingCompileDispatcher::~OptimizingCompileDispatcher() {
+  DCHECK_EQ(0, input_queue().Length());
+  DCHECK_EQ(output_queue_.size(), 0);
+}
+
+void OptimizingCompileDispatcher::QueueFinishedJob(
+    TurbofanCompilationJob* job) {
+  DCHECK_EQ(isolate_, job->isolate());
 
   {
     // The function may have already been optimized by OSR.  Simply continue.
@@ -191,13 +270,33 @@ void OptimizingCompileDispatcher::FlushOutputQueue() {
 
 void OptimizingCompileDispatcherQueue::Flush(Isolate* isolate) {
   base::MutexGuard access(&mutex_);
-  while (length_ > 0) {
-    std::unique_ptr<TurbofanCompilationJob> job(queue_[QueueIndex(0)]);
+  int target = 0;
+  int initial_length = length_;
+  for (int i = 0; i < initial_length; ++i) {
+    TurbofanCompilationJob* job = queue_[QueueIndex(i)];
     DCHECK_NOT_NULL(job);
-    shift_ = QueueIndex(1);
-    length_--;
-    Compiler::DisposeTurbofanCompilationJob(isolate, job.get());
+    if (job->isolate() == isolate) {
+      Compiler::DisposeTurbofanCompilationJob(isolate, job);
+      delete job;
+      length_--;
+      queue_[QueueIndex(target)] = nullptr;
+    } else {
+      queue_[QueueIndex(target)] = job;
+      target++;
+    }
   }
+}
+
+bool OptimizingCompileDispatcherQueue::HasJobForIsolate(Isolate* isolate) {
+  mutex_.AssertHeld();
+  for (int i = 0; i < length_; i++) {
+    TurbofanCompilationJob* job = queue_[QueueIndex(0)];
+    DCHECK_NOT_NULL(job);
+    if (job->isolate() == isolate) {
+      return true;
+    }
+  }
+  return false;
 }
 
 TurbofanCompilationJob* OptimizingCompileDispatcherQueue::Dequeue(
@@ -225,58 +324,39 @@ OptimizingCompileDispatcherQueue::DequeueIfIsolateMatches(Isolate* isolate) {
   return job;
 }
 
-void OptimizingCompileDispatcher::FinishTearDown() {
-  // Once we have ensured that no task is working on the given isolate, we also
-  // know that there are no more LocalHeaps for this isolate from CompileTask.
-  // This is because CompileTask::Run() only updates the isolate once the
-  // LocalIsolate/LocalHeap for it was destroyed.
-  {
-    base::MutexGuard guard(&input_queue_.mutex_);
-
-    while (IsTaskRunningForIsolate(isolate_)) {
-      input_queue_.task_finished_.Wait(&input_queue_.mutex_);
-    }
+bool OptimizingCompileDispatcherQueue::Enqueue(
+    std::unique_ptr<TurbofanCompilationJob>& job) {
+  base::MutexGuard access(&mutex_);
+  if (length_ < capacity_) {
+    queue_[QueueIndex(length_)] = job.release();
+    length_++;
+    return true;
+  } else {
+    return false;
   }
+}
+
+void OptimizingCompileDispatcher::FinishTearDown() {
+  global_.AwaitCompileTasksForIsolate(isolate_);
 
   HandleScope handle_scope(isolate_);
   FlushOutputQueue();
 }
 
-bool OptimizingCompileDispatcher::IsTaskRunningForIsolate(Isolate* isolate) {
-  input_queue_.mutex_.AssertHeld();
-
-  for (auto& task_state : task_states_) {
-    if (task_state.isolate == isolate) {
-      return true;
-    }
-  }
-
-  return false;
-}
-
 void OptimizingCompileDispatcher::FlushInputQueue() {
-  input_queue_.Flush(isolate_);
+  input_queue().Flush(isolate_);
 }
 
-void OptimizingCompileDispatcher::AwaitCompileTasks() {
-  {
-    AllowGarbageCollection allow_before_parking;
-    isolate_->main_thread_local_isolate()->ExecuteMainThreadWhileParked(
-        [this]() { job_handle_->Join(); });
-  }
-  // Join kills the job handle, so drop it and post a new one.
-  job_handle_ = V8::GetCurrentPlatform()->PostJob(
-      kTaskPriority, std::make_unique<CompileTask>(this));
-
-#ifdef DEBUG
-  CHECK_EQ(input_queue_.Length(), 0);
-#endif  // DEBUG
+void OptimizingCompileDispatcher::ProcessAllJobs() {
+  AllowGarbageCollection allow_before_parking;
+  isolate_->main_thread_local_isolate()->ExecuteMainThreadWhileParked(
+      [this]() { global_.ProcessCompilationJobsForIsolate(isolate_); });
 }
 
 void OptimizingCompileDispatcher::FlushQueues(
     BlockingBehavior blocking_behavior) {
   FlushInputQueue();
-  if (blocking_behavior == BlockingBehavior::kBlock) AwaitCompileTasks();
+  if (blocking_behavior == BlockingBehavior::kBlock) ProcessAllJobs();
   FlushOutputQueue();
 }
 
@@ -361,22 +441,16 @@ int OptimizingCompileDispatcher::InstallGeneratedBuiltins(int installed_count) {
 
 bool OptimizingCompileDispatcher::HasJobs() {
   DCHECK_EQ(ThreadId::Current(), isolate_->thread_id());
-  return job_handle_->IsActive() || !output_queue_.empty();
+  if (global_.HasCompilationJobsForIsolate(isolate_)) {
+    return true;
+  }
+
+  return !output_queue_.empty();
 }
 
 bool OptimizingCompileDispatcher::TryQueueForOptimization(
     std::unique_ptr<TurbofanCompilationJob>& job) {
-  if (input_queue_.Enqueue(job)) {
-    if (job_handle_->UpdatePriorityEnabled()) {
-      job_handle_->UpdatePriority(isolate_->EfficiencyModeEnabledForTiering()
-                                      ? kEfficiencyTaskPriority
-                                      : kTaskPriority);
-    }
-    job_handle_->NotifyConcurrencyIncrease();
-    return true;
-  } else {
-    return false;
-  }
+  return global_.TryQueueForOptimization(job);
 }
 
 void OptimizingCompileDispatcherQueue::Prioritize(
@@ -395,7 +469,7 @@ void OptimizingCompileDispatcherQueue::Prioritize(
 
 void OptimizingCompileDispatcher::Prioritize(
     Tagged<SharedFunctionInfo> function) {
-  input_queue_.Prioritize(function);
+  input_queue().Prioritize(function);
 }
 
 }  // namespace internal
