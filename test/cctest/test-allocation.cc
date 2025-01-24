@@ -68,20 +68,21 @@ size_t GetHugeMemoryAmount() {
 void OnMallocedOperatorNewOOM(const char* location, const char* message) {
   // exit(0) if the OOM callback was called and location matches expectation.
   if (DidCallOnCriticalMemoryPressure())
-    exit(strcmp(location, "Malloced operator new"));
-  exit(1);
+    _exit(strcmp(location, "Malloced operator new"));
+  _exit(1);
 }
 
 void OnNewArrayOOM(const char* location, const char* message) {
   // exit(0) if the OOM callback was called and location matches expectation.
-  if (DidCallOnCriticalMemoryPressure()) exit(strcmp(location, "NewArray"));
-  exit(1);
+  if (DidCallOnCriticalMemoryPressure()) _exit(strcmp(location, "NewArray"));
+  _exit(1);
 }
 
 void OnAlignedAllocOOM(const char* location, const char* message) {
   // exit(0) if the OOM callback was called and location matches expectation.
-  if (DidCallOnCriticalMemoryPressure()) exit(strcmp(location, "AlignedAlloc"));
-  exit(1);
+  if (DidCallOnCriticalMemoryPressure())
+    _exit(strcmp(location, "AlignedAlloc"));
+  _exit(1);
 }
 
 }  // namespace
