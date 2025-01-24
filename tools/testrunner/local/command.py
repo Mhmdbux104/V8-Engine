@@ -248,6 +248,7 @@ class PosixCommand(DesktopCommand):
 
 
 def taskkill_windows(process, verbose=False, force=True):
+  logging.warning('Initiating taskkill')
   force_flag = ' /F' if force else ''
   tk = subprocess.Popen(
       'taskkill /T%s /PID %d' % (force_flag, process.pid),
@@ -255,11 +256,10 @@ def taskkill_windows(process, verbose=False, force=True):
       stderr=subprocess.PIPE,
   )
   stdout, stderr = tk.communicate()
-  if verbose:
-    logging.info('Taskkill results for %d', process.pid)
-    logging.info(stdout.decode('utf-8', errors='ignore'))
-    logging.info(stderr.decode('utf-8', errors='ignore'))
-    logging.info('Return code: %d', tk.returncode)
+  logging.warning('Taskkill results for %d', process.pid)
+  logging.warning(stdout.decode('utf-8', errors='ignore'))
+  logging.warning(stderr.decode('utf-8', errors='ignore'))
+  logging.warning('Return code: %d', tk.returncode)
 
 
 class IOSCommand(BaseCommand):
