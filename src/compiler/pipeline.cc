@@ -1704,6 +1704,9 @@ struct InstructionSelectionPhase {
 
   std::optional<BailoutReason> Run(TFPipelineData* data, Zone* temp_zone,
                                    Linkage* linkage) {
+#ifdef V8_TARGET_ARCH_X64
+    UNREACHABLE();
+#else
     InstructionSelector selector = InstructionSelector::ForTurbofan(
         temp_zone, data->graph()->NodeCount(), linkage, data->sequence(),
         data->schedule(), data->source_positions(), data->frame(),
@@ -1738,6 +1741,7 @@ struct InstructionSelectionPhase {
               << "},\n";
     }
     return std::nullopt;
+#endif
   }
 };
 

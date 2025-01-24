@@ -12,7 +12,11 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+#ifdef V8_TARGET_ARCH_X64
+using FlagsContinuation = FlagsContinuationT;
+#else
 using FlagsContinuation = FlagsContinuationT<TurbofanAdapter>;
+#endif
 
 // Create InstructionBlocks with a single block.
 InstructionBlocks* CreateSingleBlock(Zone* zone) {
@@ -75,10 +79,16 @@ TEST(DeoptInMiddleOfBasicBlock) {
 
   tester.StartBlock();
   InstructionCode jmp_opcode = kArchJmp;
+#ifdef V8_TARGET_ARCH_X64
+  FlagsContinuation cont = FlagsContinuation::ForDeoptimizeForTesting(
+      kEqual, DeoptimizeReason::kUnknown, 0, FeedbackSource{},
+      turboshaft::OpIndex{});
+#else
   Node* dummy_frame_state = Node::New(zone, 0, nullptr, 0, nullptr, false);
   FlagsContinuation cont = FlagsContinuation::ForDeoptimizeForTesting(
       kEqual, DeoptimizeReason::kUnknown, dummy_frame_state->id(),
       FeedbackSource{}, dummy_frame_state);
+#endif
   jmp_opcode = cont.Encode(jmp_opcode);
   Instruction* jmp_inst = Instruction::New(zone, jmp_opcode);
   tester.CheckIsDeopt(jmp_inst);
