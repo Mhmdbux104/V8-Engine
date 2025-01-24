@@ -253,6 +253,7 @@ INCOMPATIBLE_FLAGS_PER_BUILD_VARIABLE = {
     "!gdbjit": ["--gdbjit", "--gdbjit_full", "--gdbjit_dump"],
     "!has_maglev": ["--maglev"],
     "!has_turbofan": kIncompatibleFlagsForNoTurbofan,
+    "has_turbofan": ["--disable-optimizing-compilers"],
     "has_jitless": INCOMPATIBLE_FLAGS_PER_VARIANT["jitless"],
     "lite_mode": INCOMPATIBLE_FLAGS_PER_VARIANT["jitless"],
     "verify_predictable": [

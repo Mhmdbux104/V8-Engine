@@ -316,7 +316,11 @@
   'test-serialize/StartupSerializerTwiceRunScript': [SKIP],
   'test-serialize/StaticRootsPredictableSnapshot': [SKIP],
   'test-serialize/StartupSerializerTwice': [SKIP],
-
+  # BUG(391899139).
+  'test-allocation/NewArrayOOM': [SKIP],
+  'test-allocation/AlignedAllocOOM': [SKIP],
+  'test-allocation/MallocedOperatorNewOOM': [SKIP],
+  'test-api/SealHandleScope': [SKIP],
 }],  # 'system == windows and arch == x64 and mode == debug'
 
 ##############################################################################
