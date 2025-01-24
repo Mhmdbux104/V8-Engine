@@ -549,7 +549,7 @@ void OS::ExitProcess(int exit_code) {
   // static destructors.
   fflush(stdout);
   fflush(stderr);
-  TerminateProcess(GetCurrentProcess(), exit_code);
+  TerminateProcess(GetCurrentProcessId(), exit_code);
   // Termination the current process does not return. {TerminateProcess} is not
   // marked [[noreturn]] though, since it can also be used to terminate another
   // process.
@@ -1245,9 +1245,9 @@ void OS::Abort() {
 
   switch (g_abort_mode) {
     case AbortMode::kExitWithSuccessAndIgnoreDcheckFailures:
-      _exit(0);
+      ExitProcess(0);
     case AbortMode::kExitWithFailureAndIgnoreDcheckFailures:
-      _exit(-1);
+      ExitProcess(-1);
     case AbortMode::kImmediateCrash:
       IMMEDIATE_CRASH();
     case AbortMode::kDefault:
