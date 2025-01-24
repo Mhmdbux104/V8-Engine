@@ -6013,6 +6013,11 @@ void Genesis::InitializeGlobal_js_base_64() {
                          .ToHandleChecked());
   SimpleInstallFunction(isolate(), uint8array_function, "fromBase64",
                         Builtin::kUint8ArrayFromBase64, 1, kDontAdapt);
+
+  DirectHandle<JSObject> typed_array_prototype =
+      isolate()->typed_array_prototype();
+  SimpleInstallFunction(isolate(), typed_array_prototype, "toBase64",
+                        Builtin::kUint8ArrayToBase64, 0, kDontAdapt);
 }
 
 void Genesis::InitializeGlobal_regexp_linear_flag() {
