@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "925972c4a85ffdcba798366c9bc974a66c1bb59a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "947c169a_bc43236d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-24T19:24:48Z",
+      "side": 1,
+      "message": "I don\u0027t know enough about the sandbox testing code, which seems to use SIGABRT handlers. If that\u0027s not an issue then lgtm.",
+      "revId": "925972c4a85ffdcba798366c9bc974a66c1bb59a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
