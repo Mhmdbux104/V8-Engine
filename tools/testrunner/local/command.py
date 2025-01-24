@@ -14,6 +14,8 @@ import sys
 import threading
 import time
 
+import _winapi
+
 from ..local.android import (Driver, CommandFailedException, TimeoutException)
 from ..local.pool import AbortException
 from ..objects import output
@@ -351,7 +353,10 @@ class WindowsCommand(DesktopCommand):
     return subprocess.list2cmdline(self._to_args_list())
 
   def _kill_process(self, process):
-    taskkill_windows(process, self.verbose)
+    handle = _winapi.OpenProcess(
+        _winapi.PROCESS_ALL_ACCESS, False, process.pid)
+    _winapi.TerminateProcess(handle, 1)
+    _winapi.CloseHandle(handle)
 
 
 class AndroidCommand(BaseCommand):
