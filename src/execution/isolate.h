@@ -1495,7 +1495,13 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   }
 
   Logger* logger() const { return logger_; }
+
   HeapProfiler* heap_profiler() const { return heap_profiler_; }
+
+  void set_heap_profiler(HeapProfiler* heap_profiler) {
+    DCHECK_NULL(heap_profiler_);
+    heap_profiler_ = heap_profiler;
+  }
 
 #ifdef DEBUG
   static size_t non_disposed_isolates() { return non_disposed_isolates_; }

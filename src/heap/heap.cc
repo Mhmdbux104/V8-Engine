@@ -5018,6 +5018,7 @@ void Heap::ConfigureHeap(const v8::ResourceConstraints& constraints,
 
   code_range_size_ = constraints.code_range_size_in_bytes();
 
+  isolate_->set_heap_profiler(new HeapProfiler(this));
   if (cpp_heap) {
     AttachCppHeap(cpp_heap);
     owning_cpp_heap_.reset(CppHeap::From(cpp_heap));
