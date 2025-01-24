@@ -636,6 +636,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "bbdf7c8c_3b279528",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-01-24T16:14:22Z",
+      "side": 1,
+      "message": "Sounds good!",
+      "parentUuid": "e1f8c910_8cd1b340",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 23
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "437a36aa_0a1a052c",
         "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
         "patchSetId": 9
@@ -1495,6 +1519,30 @@
       "side": 1,
       "message": "I thought that this required the input shuffle to be a shuffle rewritten to shuffle into the low half (what previously was called `IsShiftShuffle` IIUC), but it could also be an \"original\" (unmodified) shuffle that was already shuffling into the lower half?",
       "parentUuid": "479476f1_dfb2e246",
+      "range": {
+        "startLine": 176,
+        "startChar": 8,
+        "endLine": 176,
+        "endChar": 43
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a4be2fc1_0aec9f3f",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-01-24T16:14:22Z",
+      "side": 1,
+      "message": "Sorry, you\u0027re right, the input does have to come from the high half of the input. I\u0027ve updated the comments and added some DCHECKs in.",
+      "parentUuid": "8d4c4a4d_89a356d9",
       "range": {
         "startLine": 176,
         "startChar": 8,
