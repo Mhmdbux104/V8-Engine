@@ -16,6 +16,93 @@
       "message": "I moved FirstProbe, that ended up working okay, wdyt?",
       "revId": "e99b3688ab7e09b42a119650e860b36c9136739d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3da030d6_fc06d0c4",
+        "filename": "src/builtins/builtins-collections-gen.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2643,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-24T08:04:15Z",
+      "side": 1,
+      "message": "static_assert for these three",
+      "range": {
+        "startLine": 2643,
+        "startChar": 2,
+        "endLine": 2643,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "ff2e4863_890d454e",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/builtins/builtins-collections-gen.cc",
+              "range": {
+                "startLine": 2643,
+                "startChar": 0,
+                "endLine": 2646,
+                "endChar": 0
+              },
+              "replacement": "  static_assert(EphemeronHashTableShape::kDoHashSpreading);\n  static_assert(EphemeronHashTableShape::kHashBits \u003e\u003d 1);\n  static_assert(EphemeronHashTableShape::kHashBits \u003c\u003d 32);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e99b3688ab7e09b42a119650e860b36c9136739d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6c7dc218_fa6b5d58",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 363,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-24T08:04:15Z",
+      "side": 1,
+      "message": "why not for non-weak object maps? worth a comment whatever the reply is.",
+      "range": {
+        "startLine": 363,
+        "startChar": 20,
+        "endLine": 363,
+        "endChar": 36
+      },
+      "revId": "e99b3688ab7e09b42a119650e860b36c9136739d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "10abc81c_980da9bf",
+        "filename": "src/objects/hash-table.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 369,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-24T08:04:15Z",
+      "side": 1,
+      "message": "add a comment explaining why this is necessary",
+      "range": {
+        "startLine": 369,
+        "startChar": 20,
+        "endLine": 369,
+        "endChar": 36
+      },
+      "revId": "e99b3688ab7e09b42a119650e860b36c9136739d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
