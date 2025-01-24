@@ -1517,6 +1517,14 @@ DEFINE_EXPERIMENTAL_FEATURE(turboshaft_typed_optimizations,
 DEFINE_BOOL(turboshaft_wasm_instruction_selection_staged, true,
             "run instruction selection on Turboshaft IR directly for wasm, on "
             "architectures where we are staging the feature")
+#if V8_TARGET_ARCH_ARM64
+DEFINE_EXPERIMENTAL_FEATURE(experimental_wasm_simd_opt,
+                            "enable optimizations for Webassembly SIMD")
+// wasm_simd_opt is only supported with Turboshaft isel.
+DEFINE_NEG_NEG_IMPLICATION(turboshaft_wasm_instruction_selection_staged,
+                           experimental_wasm_simd_opt)
+#endif  // V8_TARGET_ARCH_ARM64
+
 DEFINE_EXPERIMENTAL_FEATURE(turbolev, "use Maglev as a frontend for Turboshaft")
 // inline_api_calls are not supported by the Turboshaft->Maglev translation.
 DEFINE_NEG_IMPLICATION(turbolev, maglev_inline_api_calls)
