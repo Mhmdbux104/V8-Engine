@@ -14,6 +14,8 @@ import sys
 import threading
 import time
 
+import _winapi
+
 from ..local.android import (Driver, CommandFailedException, TimeoutException)
 from ..local.pool import AbortException
 from ..objects import output
@@ -247,21 +249,6 @@ class PosixCommand(DesktopCommand):
     os.killpg(process.pid, signal.SIGKILL)
 
 
-def taskkill_windows(process, verbose=False, force=True):
-  force_flag = ' /F' if force else ''
-  tk = subprocess.Popen(
-      'taskkill /T%s /PID %d' % (force_flag, process.pid),
-      stdout=subprocess.PIPE,
-      stderr=subprocess.PIPE,
-  )
-  stdout, stderr = tk.communicate()
-  if verbose:
-    logging.info('Taskkill results for %d', process.pid)
-    logging.info(stdout.decode('utf-8', errors='ignore'))
-    logging.info(stderr.decode('utf-8', errors='ignore'))
-    logging.info('Return code: %d', tk.returncode)
-
-
 class IOSCommand(BaseCommand):
 
   def __init__(self,
@@ -351,7 +338,13 @@ class WindowsCommand(DesktopCommand):
     return subprocess.list2cmdline(self._to_args_list())
 
   def _kill_process(self, process):
-    taskkill_windows(process, self.verbose)
+    try:
+      handle = _winapi.OpenProcess(
+          _winapi.PROCESS_ALL_ACCESS, False, process.pid)
+      _winapi.TerminateProcess(handle, 1)
+      _winapi.CloseHandle(handle)
+    except Exception:
+      logging.exception('Problem terminating process %s', process.pid)
 
 
 class AndroidCommand(BaseCommand):
