@@ -327,6 +327,12 @@
 }],  # system == windows
 
 ##############################################################################
+['system == windows and mode == debug', {
+  # Bug: issues.chromium.org/391899139
+  'MacroAssemblerX64Test.TestCheck': [SKIP],
+}],
+
+##############################################################################
 ['system == android', {
   # https://crbug.com/v8/14545
   'LogAllTest.LogAll': [SKIP],
