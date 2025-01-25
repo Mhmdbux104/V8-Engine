@@ -2,7 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
-// Flags: --turbofan --no-always-turbofan --js-float16array
+// Flags: --turbofan --no-always-turbofan --js-staging
 
 function storeAndLoad (x) {
   var a = new Float16Array(1)
