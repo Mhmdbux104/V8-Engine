@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e94bdb1c_c408a0bb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-25T00:55:27Z",
+      "side": 1,
+      "message": "machenbach@, PTAL. FYI I don\u0027t know Python, in case the script reads weird.",
+      "revId": "f5999a75e15eec1a4d28e68b45210e504125fd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
