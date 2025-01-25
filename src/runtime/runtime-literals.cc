@@ -521,7 +521,7 @@ MaybeDirectHandle<JSObject> CreateLiteral(Isolate* isolate,
                                           Handle<HeapObject> maybe_vector,
                                           int literals_index,
                                           Handle<HeapObject> description,
-                                          int flags) {
+                                          int flags, bool only_site) {
   if (!IsFeedbackVector(*maybe_vector)) {
     DCHECK(IsUndefined(*maybe_vector));
     return CreateLiteralWithoutAllocationSite<LiteralHelper>(
@@ -545,6 +545,7 @@ MaybeDirectHandle<JSObject> CreateLiteral(Isolate* isolate,
     if (!needs_initial_allocation_site &&
         IsUninitializedLiteralSite(*literal_site)) {
       PreInitializeLiteralSite(vector, literals_slot);
+      if (only_site) return MaybeHandle<JSObject>();
       return CreateLiteralWithoutAllocationSite<LiteralHelper>(
           isolate, description, flags);
     } else {
@@ -559,6 +560,7 @@ MaybeDirectHandle<JSObject> CreateLiteral(Isolate* isolate,
 
     vector->SynchronizedSet(literals_slot, *site);
   }
+  if (only_site) return MaybeHandle<JSObject>();
 
   static_assert(static_cast<int>(ObjectLiteral::kDisableMementos) ==
                 static_cast<int>(ArrayLiteral::kDisableMementos));
@@ -574,6 +576,24 @@ MaybeDirectHandle<JSObject> CreateLiteral(Isolate* isolate,
 
 }  // namespace
 
+void PreInstallObjectAllocationSite(Isolate* isolate,
+                                    Handle<HeapObject> maybe_vector,
+                                    int literals_index,
+                                    Handle<HeapObject> description, int flags) {
+  CreateLiteral<ObjectLiteralHelper>(isolate, maybe_vector, literals_index,
+                                     description, flags, true);
+  CreateLiteral<ObjectLiteralHelper>(isolate, maybe_vector, literals_index,
+                                     description, flags, true);
+}
+
+void PreInstallArrayAllocationSite(Isolate* isolate,
+                                   Handle<HeapObject> maybe_vector,
+                                   int literals_index,
+                                   Handle<HeapObject> description, int flags) {
+  CreateLiteral<ArrayLiteralHelper>(isolate, maybe_vector, literals_index,
+                                    description, flags, true);
+}
+
 RUNTIME_FUNCTION(Runtime_CreateObjectLiteral) {
   HandleScope scope(isolate);
   DCHECK_EQ(4, args.length());
@@ -582,9 +602,9 @@ RUNTIME_FUNCTION(Runtime_CreateObjectLiteral) {
   Handle<ObjectBoilerplateDescription> description =
       args.at<ObjectBoilerplateDescription>(2);
   int flags = args.smi_value_at(3);
-  RETURN_RESULT_OR_FAILURE(
-      isolate, CreateLiteral<ObjectLiteralHelper>(
-                   isolate, maybe_vector, literals_index, description, flags));
+  RETURN_RESULT_OR_FAILURE(isolate, CreateLiteral<ObjectLiteralHelper>(
+                                        isolate, maybe_vector, literals_index,
+                                        description, flags, false));
 }
 
 RUNTIME_FUNCTION(Runtime_CreateArrayLiteral) {
@@ -595,9 +615,9 @@ RUNTIME_FUNCTION(Runtime_CreateArrayLiteral) {
   Handle<ArrayBoilerplateDescription> elements =
       args.at<ArrayBoilerplateDescription>(2);
   int flags = args.smi_value_at(3);
-  RETURN_RESULT_OR_FAILURE(
-      isolate, CreateLiteral<ArrayLiteralHelper>(
-                   isolate, maybe_vector, literals_index, elements, flags));
+  RETURN_RESULT_OR_FAILURE(isolate, CreateLiteral<ArrayLiteralHelper>(
+                                        isolate, maybe_vector, literals_index,
+                                        elements, flags, false));
 }
 
 RUNTIME_FUNCTION(Runtime_CreateRegExpLiteral) {
