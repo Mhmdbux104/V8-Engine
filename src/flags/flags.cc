@@ -743,6 +743,13 @@ int FlagList::SetFlagsFromCommandLine(int* argc, char** argv, bool remove_flags,
     }
   }
 
+  if (v8_flags.print_js_feature_flags_json) {
+    PrintJSFeatureFlagsJSON();
+    if (help_options.ShouldExit()) {
+      exit(0);
+    }
+  }
+
   if (remove_flags) {
     // Shrink the argument list.
     int j = 1;
@@ -860,6 +867,123 @@ void FlagList::PrintValues() {
   for (const Flag& f : flags) {
     os << f << "\n";
   }
+}
+
+namespace {
+
+template <typename T>
+constexpr bool IsTrueBool(const T&) {
+  return false;
+}
+template <>
+constexpr bool IsTrueBool<bool>(const bool& v) {
+  return v;
+}
+
+// Collect the flag names immediately implied (i.e. not a transitive closure) by
+// premise_name.
+struct ImmediatelyImpliedFlagsCollector {
+  explicit ImmediatelyImpliedFlagsCollector(
+      std::function<bool(const char*)> premise_matcher)
+      : premise_matcher(premise_matcher) {
+    bool changed = false;
+#define FLAG_MODE_DEFINE_IMPLICATIONS
+#include "src/flags/flag-definitions.h"  // NOLINT(build/include)
+#undef FLAG_MODE_DEFINE_IMPLICATIONS
+    USE(changed);
+  }
+
+  void AddFlagIfImplied(const char* premise_name, const char* conclusion_name) {
+    if (premise_matcher(premise_name) && !premise_matcher(conclusion_name)) {
+      implied_flags.insert(conclusion_name);
+    }
+  }
+
+  // Called from {DEFINE_*_IMPLICATION} in flag-definitions.h.
+  template <class T>
+  bool TriggerImplication(bool premise, const char* premise_name,
+                          FlagValue<T>* conclusion_value,
+                          const char* conclusion_name, T value,
+                          bool weak_implication) {
+    if (IsTrueBool<T>(value)) {
+      AddFlagIfImplied(premise_name, conclusion_name);
+    }
+    return false;
+  }
+
+  template <class T>
+  bool TriggerImplication(bool premise, const char* premise_name,
+                          const FlagValue<T>* conclusion_value,
+                          const char* conclusion_name, T value,
+                          bool weak_implication) {
+    if (IsTrueBool<T>(value)) {
+      AddFlagIfImplied(premise_name, conclusion_name);
+    }
+    return false;
+  }
+
+  std::function<bool(const char*)> premise_matcher;
+  std::set<std::string> implied_flags;
+};
+
+void PrintFlagElements(std::ostream& os, const std::set<std::string>& flags) {
+  bool first = true;
+  for (const auto& flag : flags) {
+    if (!first) os << ",\n";
+    os << "    \"" << flag << "\"";
+    first = false;
+  }
+  os << "\n";
+}
+
+}  // namespace
+
+// static
+void FlagList::PrintJSFeatureFlagsJSON() {
+  // Shipped flags are those with a default bool value of true.
+  std::set<std::string> js_shipped_flags;
+  // Staged flags are those with a default bool value of false, and are implied
+  // by one of the flags below.
+  ImmediatelyImpliedFlagsCollector js_staged_flags(
+      [](const char* premise_name) {
+        return strcmp(premise_name, "js_staging") == 0 ||
+               strcmp(premise_name, "harmony") == 0;
+      });
+  // In-progress flags are those with a default bool value of false, and are not
+  // staged.
+  std::set<std::string> js_inprogress_flags;
+
+  // JS feature flags are those prefixed with js_ or harmony_.
+#define FLAG_MODE_APPLY(ftype, ctype, nam, def, cmt)                   \
+  {                                                                    \
+    std::string flag_name(#nam);                                       \
+    if ((flag_name.starts_with("js_") && flag_name != "js_shipping" && \
+         flag_name != "js_staging") ||                                 \
+        (flag_name.starts_with("harmony_") &&                          \
+         flag_name != "harmony_shipping")) {                           \
+      if constexpr (IsTrueBool<ctype>(def)) {                          \
+        js_shipped_flags.insert(flag_name);                            \
+      } else if (!js_staged_flags.implied_flags.contains(flag_name)) { \
+        js_inprogress_flags.insert(flag_name);                         \
+      }                                                                \
+    }                                                                  \
+  }
+#include "src/flags/flag-definitions.h"  // NOLINT(build/include)
+#undef FLAG_MODE_APPLY
+
+  StdoutStream os;
+
+  os << "{\n" << "  \"in-progress\": [\n";
+  PrintFlagElements(os, js_inprogress_flags);
+  os << "  ],\n";
+
+  os << "  \"staged\": [\n";
+  PrintFlagElements(os, js_staged_flags.implied_flags);
+  os << "  ],\n";
+
+  os << "  \"shipped\": [\n";
+  PrintFlagElements(os, js_shipped_flags);
+  os << "  ]\n" << "}\n";
 }
 
 namespace {
