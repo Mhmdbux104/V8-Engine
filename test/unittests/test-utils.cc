@@ -24,6 +24,8 @@ namespace {
 CounterMap* kCurrentCounterMap = nullptr;
 }  // namespace
 
+std::unique_ptr<CppHeap> IsolateWrapper::cpp_heap_;
+
 IsolateWrapper::IsolateWrapper(CountersMode counters_mode)
     : array_buffer_allocator_(
           v8::ArrayBuffer::Allocator::NewDefaultAllocator()) {
@@ -31,6 +33,7 @@ IsolateWrapper::IsolateWrapper(CountersMode counters_mode)
 
   v8::Isolate::CreateParams create_params;
   create_params.array_buffer_allocator = array_buffer_allocator_.get();
+  create_params.cpp_heap = cpp_heap_.release();
 
   if (counters_mode == kEnableCounters) {
     counter_map_ = std::make_unique<CounterMap>();
