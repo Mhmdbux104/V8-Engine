@@ -33,6 +33,69 @@
       "message": "Adding Darius, since he wrote the representation selector, but LGTM!",
       "revId": "0750ca5b85136f025b5eb3424a596464b8ecee78",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "66622014_7dcc3b52",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 128,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-27T08:41:06Z",
+      "side": 1,
+      "message": "This is probably wrong because you\u0027re not calling `EnsurePhiInputsTagged`.\n\n(cf next comment for suggested fix)",
+      "range": {
+        "startLine": 128,
+        "startChar": 8,
+        "endLine": 128,
+        "endChar": 39
+      },
+      "revId": "0750ca5b85136f025b5eb3424a596464b8ecee78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "efb4f3af_8f7c09c4",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 222,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-27T08:41:06Z",
+      "side": 1,
+      "message": "Add IntPtr to this list.",
+      "range": {
+        "startLine": 222,
+        "startChar": 52,
+        "endLine": 222,
+        "endChar": 53
+      },
+      "revId": "0750ca5b85136f025b5eb3424a596464b8ecee78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "277f9521_b8e59e39",
+        "filename": "src/maglev/maglev-phi-representation-selector.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-27T08:41:06Z",
+      "side": 1,
+      "message": "And to this one as well.",
+      "revId": "0750ca5b85136f025b5eb3424a596464b8ecee78",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
