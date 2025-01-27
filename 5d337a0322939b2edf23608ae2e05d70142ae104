@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16437a3d_36be9010",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1438,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-27T18:43:58Z",
+      "side": 0,
+      "message": "Not used anywhere, so I just removed it in this CL as well.",
+      "range": {
+        "startLine": 1427,
+        "startChar": 0,
+        "endLine": 1438,
+        "endChar": 2
+      },
+      "revId": "5d337a0322939b2edf23608ae2e05d70142ae104",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddb6859e_3193553e",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-27T18:43:58Z",
+      "side": 0,
+      "message": "I first thought that there was only the wasm flag left, so I did most of the work before seing that.\n@nicohartmann@chromium.org, @dmercadier@chromium.org: Any reason you\u0027d want to keep the js flag for a bit longer? Given that you have been on the new ISel for even longer, I guess, not? 😊",
+      "revId": "bbdec94fe48e6261716f5fa71c2b55151d293238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
