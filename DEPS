@@ -124,7 +124,7 @@ vars = {
 
 deps = {
   'build':
-    Var('chromium_url') + '/chromium/src/build.git' + '@' + 'af048a16d26ca22ae0570eae162501c685650d1f',
+    Var('chromium_url') + '/chromium/src/build.git' + '@' + '35db765eba1de116b1ffd64623d52e86c6a79ab7',
   'buildtools':
     Var('chromium_url') + '/chromium/src/buildtools.git' + '@' + 'a660247d3c14a172b74b8e832ba1066b30183c97',
   'buildtools/linux64': {
