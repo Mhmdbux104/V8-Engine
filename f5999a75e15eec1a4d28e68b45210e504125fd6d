@@ -16,6 +16,174 @@
       "message": "machenbach@, PTAL. FYI I don\u0027t know Python, in case the script reads weird.",
       "revId": "f5999a75e15eec1a4d28e68b45210e504125fd6d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fc8ef96_8a8149f6",
+        "filename": "tools/dev/clean-up-feature-flags-in-tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-27T15:40:33Z",
+      "side": 1,
+      "message": "nit: alphabetically sort imports.",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8dd0e68e_c964ea8d",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/dev/clean-up-feature-flags-in-tests.py",
+              "range": {
+                "startLine": 7,
+                "startChar": 0,
+                "endLine": 8,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "tools/dev/clean-up-feature-flags-in-tests.py",
+              "range": {
+                "startLine": 9,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": "import json\n"
+            },
+            {
+              "path": "tools/dev/clean-up-feature-flags-in-tests.py",
+              "range": {
+                "startLine": 10,
+                "startChar": 0,
+                "endLine": 11,
+                "endChar": 0
+              },
+              "replacement": "from pathlib import Path\n"
+            },
+            {
+              "path": "tools/dev/clean-up-feature-flags-in-tests.py",
+              "range": {
+                "startLine": 12,
+                "startChar": 0,
+                "endLine": 12,
+                "endChar": 0
+              },
+              "replacement": "import subprocess\n"
+            },
+            {
+              "path": "tools/dev/clean-up-feature-flags-in-tests.py",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 14,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f5999a75e15eec1a4d28e68b45210e504125fd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9f209e12_020d933f",
+        "filename": "tools/dev/clean-up-feature-flags-in-tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-27T15:40:33Z",
+      "side": 1,
+      "message": "Note that python `sets` might not preserve the insertion orders while dicts do. This could lead to some order changes of the original flags if there are multiple. Probably happens rarly though... so just FYI.",
+      "range": {
+        "startLine": 60,
+        "startChar": 21,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "revId": "f5999a75e15eec1a4d28e68b45210e504125fd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3192f5eb_521a2d74",
+        "filename": "tools/dev/clean-up-feature-flags-in-tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-27T15:40:33Z",
+      "side": 1,
+      "message": "nit: maybe remove",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "69637d08_1d12da10",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "tools/dev/clean-up-feature-flags-in-tests.py",
+              "range": {
+                "startLine": 87,
+                "startChar": 0,
+                "endLine": 88,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "f5999a75e15eec1a4d28e68b45210e504125fd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "579cda89_0f292f32",
+        "filename": "tools/dev/clean-up-feature-flags-in-tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-27T15:40:33Z",
+      "side": 1,
+      "message": "Does d8 only print the js features or also harmony? I though it\u0027d be both. In this case, wouldn\u0027t we now set --js-staging in places where it should be --harmony?",
+      "range": {
+        "startLine": 100,
+        "startChar": 42,
+        "endLine": 100,
+        "endChar": 56
+      },
+      "revId": "f5999a75e15eec1a4d28e68b45210e504125fd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
