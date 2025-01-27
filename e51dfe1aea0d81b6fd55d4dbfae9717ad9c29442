@@ -94,6 +94,30 @@
       ],
       "revId": "e51dfe1aea0d81b6fd55d4dbfae9717ad9c29442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "07aba5de_050e501b",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5737,
+      "author": {
+        "id": 3429636
+      },
+      "writtenOn": "2025-01-27T23:26:29Z",
+      "side": 1,
+      "message": "We still need the func variable here to call func-\u003eGetIsolate(). Therefore, I will keep the func variable in the updated CL.",
+      "parentUuid": "e2b6c44b_54df8bdd",
+      "range": {
+        "startLine": 5737,
+        "startChar": 7,
+        "endLine": 5737,
+        "endChar": 11
+      },
+      "revId": "e51dfe1aea0d81b6fd55d4dbfae9717ad9c29442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
