@@ -48,22 +48,17 @@ void ConservativeTracingVisitor::TraceConservatively(
     MSAN_MEMORY_IS_INITIALIZED(&maybe_full_ptr, sizeof(maybe_full_ptr));
     // First, check the full pointer.
     if (maybe_full_ptr > SentinelPointer::kSentinelValue)
+#if defined(CPPGC_POINTER_COMPRESSION)
+      CompressedPointer::IteratePossiblePointers(
+          reinterpret_cast<void*>(maybe_full_ptr), CageBaseGlobal::Get(),
+          [this](void* raw_pointer) {
+            this->TraceConservativelyIfNeeded(
+                reinterpret_cast<Address>(raw_pointer));
+          });
+#else
       this->TraceConservativelyIfNeeded(
           reinterpret_cast<Address>(maybe_full_ptr));
-#if defined(CPPGC_POINTER_COMPRESSION)
-    // Then, check for compressed pointers.
-    auto decompressed_low = reinterpret_cast<Address>(
-        CompressedPointer::Decompress(static_cast<uint32_t>(maybe_full_ptr)));
-    if (decompressed_low >
-        reinterpret_cast<void*>(SentinelPointer::kSentinelValue))
-      this->TraceConservativelyIfNeeded(decompressed_low);
-    auto decompressed_high = reinterpret_cast<Address>(
-        CompressedPointer::Decompress(static_cast<uint32_t>(
-            maybe_full_ptr >> (sizeof(uint32_t) * CHAR_BIT))));
-    if (decompressed_high >
-        reinterpret_cast<void*>(SentinelPointer::kSentinelValue))
-      this->TraceConservativelyIfNeeded(decompressed_high);
-#endif  // !defined(CPPGC_POINTER_COMPRESSION)
+#endif  // defined(CPPGC_POINTER_COMPRESSION)
   }
 }
 
@@ -90,35 +85,17 @@ void ConservativeTracingVisitor::TryTracePointerConservatively(
 
 void ConservativeTracingVisitor::TraceConservativelyIfNeeded(
     const void* address) {
+#if defined(CPPGC_POINTER_COMPRESSION)
+  CompressedPointer::IteratePossiblePointers(
+      address, CageBaseGlobal::Get(), [this](const void* raw_pointer) {
+        auto ptr = reinterpret_cast<Address>(const_cast<void*>(raw_pointer));
+        if (ptr > reinterpret_cast<Address>(SentinelPointer::kSentinelValue)) {
+          TryTracePointerConservatively(ptr);
+        }
+      });
+#else
   auto pointer = reinterpret_cast<Address>(const_cast<void*>(address));
   TryTracePointerConservatively(pointer);
-#if defined(CPPGC_POINTER_COMPRESSION)
-  auto try_trace = [this](Address ptr) {
-    if (ptr > reinterpret_cast<Address>(SentinelPointer::kSentinelValue))
-      TryTracePointerConservatively(ptr);
-  };
-  // If pointer compression enabled, we may have random compressed pointers on
-  // stack (e.g. due to inlined collections). Extract, decompress and trace both
-  // halfwords.
-  auto decompressed_low = static_cast<Address>(CompressedPointer::Decompress(
-      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pointer))));
-  try_trace(decompressed_low);
-  auto decompressed_high = static_cast<Address>(CompressedPointer::Decompress(
-      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pointer) >>
-                            (sizeof(uint32_t) * CHAR_BIT))));
-  try_trace(decompressed_high);
-  // In addition, check half-compressed halfwords, since the compiler is free to
-  // spill intermediate results of compression/decompression onto the stack.
-  const uintptr_t base = CagedHeapBase::GetBase();
-  DCHECK(base);
-  auto intermediate_decompressed_low = reinterpret_cast<Address>(
-      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pointer)) | base);
-  try_trace(intermediate_decompressed_low);
-  auto intermediate_decompressed_high = reinterpret_cast<Address>(
-      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(pointer) >>
-                            (sizeof(uint32_t) * CHAR_BIT)) |
-      base);
-  try_trace(intermediate_decompressed_high);
 #endif  // defined(CPPGC_POINTER_COMPRESSION)
 }
 

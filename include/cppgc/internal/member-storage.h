@@ -10,6 +10,7 @@
 #include <type_traits>
 
 #include "cppgc/internal/api-constants.h"
+#include "cppgc/internal/caged-heap.h"
 #include "cppgc/internal/logging.h"
 #include "cppgc/sentinel-pointer.h"
 #include "v8config.h"  // NOLINT(build/include_directory)
@@ -177,6 +178,14 @@ class V8_TRIVIAL_ABI CompressedPointer final {
     return reinterpret_cast<void*>(mask & base);
   }
 
+  // For a given memory `address`, this method iterates all possible pointers
+  // that can be reasonably recovered with the current compression scheme and
+  // passes them to `callback`.
+  template <typename Callback>
+  static V8_INLINE void IteratePossiblePointers(const void* address,
+                                                uintptr_t base,
+                                                Callback callback);
+
  private:
   static constexpr IntegralType kCompressedSentinel =
       SentinelPointer::kSentinelValue >>
@@ -186,6 +195,55 @@ class V8_TRIVIAL_ABI CompressedPointer final {
   // of the constructor is used.
   IntegralType value_;
 };
+
+template <typename Callback>
+// static
+void CompressedPointer::IteratePossiblePointers(const void* address,
+                                                uintptr_t base,
+                                                Callback callback) {
+  CPPGC_DCHECK(base);
+  CPPGC_DCHECK(base == CagedHeapBase::GetBase());
+  // Basic case: Full pointer.
+  callback(address);
+  // We may have random compressed pointers on stack (e.g. due to inlined
+  // collections). These could be present in both halfwords.
+  const uint32_t compressed_low =
+      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(address));
+  callback(CompressedPointer::Decompress(compressed_low, base));
+  const uint32_t compressed_high = static_cast<uint32_t>(
+      reinterpret_cast<uintptr_t>(address) >> (sizeof(uint32_t) * CHAR_BIT));
+  callback(CompressedPointer::Decompress(compressed_high, base));
+  // Iterate possible intermediate values, see `Decompress`. The intermediate
+  // value of decompressing as a 34-bit value that may be torn apart. We assume
+  // that compilers at least always leave the lower 32-bit intact somehow.
+
+  // We assume the higher bits are stored somewhere else and just have to try
+  // the 4 cases for the 2 bits.
+  constexpr uintptr_t k00Mask = uintptr_t{0b00} << 32;
+  constexpr uintptr_t k01Mask = uintptr_t{0b01} << 32;
+  constexpr uintptr_t k10Mask = uintptr_t{0b10} << 32;
+  constexpr uintptr_t k11Mask = uintptr_t{0b11} << 32;
+  const uintptr_t intermediate_half_compressed_low = static_cast<uintptr_t>(
+      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(address)));
+  callback(reinterpret_cast<void*>(intermediate_half_compressed_low | k00Mask |
+                                   base));
+  callback(reinterpret_cast<void*>(intermediate_half_compressed_low | k01Mask |
+                                   base));
+  callback(reinterpret_cast<void*>(intermediate_half_compressed_low | k10Mask |
+                                   base));
+  callback(reinterpret_cast<void*>(intermediate_half_compressed_low | k11Mask |
+                                   base));
+  const uintptr_t intermediate_half_compressed_high = static_cast<uintptr_t>(
+      static_cast<uint32_t>(reinterpret_cast<uintptr_t>(address)));
+  callback(reinterpret_cast<void*>(intermediate_half_compressed_high | k00Mask |
+                                   base));
+  callback(reinterpret_cast<void*>(intermediate_half_compressed_high | k01Mask |
+                                   base));
+  callback(reinterpret_cast<void*>(intermediate_half_compressed_high | k10Mask |
+                                   base));
+  callback(reinterpret_cast<void*>(intermediate_half_compressed_high | k11Mask |
+                                   base));
+}
 
 #endif  // defined(CPPGC_POINTER_COMPRESSION)
 
