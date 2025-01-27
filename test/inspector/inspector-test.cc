@@ -8,6 +8,7 @@
 #include <string>
 #include <vector>
 
+#include "cppgc/platform.h"
 #include "include/libplatform/libplatform.h"
 #include "include/v8-exception.h"
 #include "include/v8-initialization.h"
@@ -847,6 +848,7 @@ int InspectorTestMain(int argc, char* argv[]) {
   v8::V8::InitializeICUDefaultLocation(argv[0]);
   std::unique_ptr<Platform> platform(platform::NewDefaultPlatform());
   v8::V8::InitializePlatform(platform.get());
+  cppgc::InitializeProcess(platform->GetPageAllocator());
   v8_flags.abort_on_contradictory_flags = true;
   v8::V8::SetFlagsFromCommandLine(&argc, argv, true);
   v8::V8::InitializeExternalStartupData(argv[0]);
