@@ -660,6 +660,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e0bf2780_d6e627b3",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-27T07:03:17Z",
+      "side": 1,
+      "message": "store-store-elimination-reducer-inl.h and decompression-optimization.cc both analyze the graph backwards.",
+      "parentUuid": "bbdf7c8c_3b279528",
+      "range": {
+        "startLine": 68,
+        "startChar": 4,
+        "endLine": 68,
+        "endChar": 23
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "437a36aa_0a1a052c",
         "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
         "patchSetId": 9
@@ -742,6 +766,30 @@
       "writtenOn": "2025-01-22T13:49:11Z",
       "side": 1,
       "message": "This might explain some of the need for the recursion above, though block indices should still follow the rule that a block with a higher index can\u0027t dominate a block with a lower index afaik.\n@dmercadier@chromium.org: Any reasons not to use the `AnalyzerIterator` in cases where we don\u0027t care about loops? Is the loop detection logic expensive? (We wouldn\u0027t be doing the marking for revisitation.)",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "620b9eef_64025079",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-27T07:03:17Z",
+      "side": 1,
+      "message": "The loop logic is a little bit expensive because LoopFinder needs to find loops (that\u0027s just linear-ish, but still not free).\nWe could adapt AnalyzerIterator to make LoopFinder optional.",
+      "parentUuid": "bcb77cc6_db1a0693",
       "range": {
         "startLine": 83,
         "startChar": 0,
