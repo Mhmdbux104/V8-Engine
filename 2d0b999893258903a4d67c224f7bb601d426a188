@@ -93,6 +93,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a6ac0c7a_01520324",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-01-27T15:24:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6e4047ff_79369027",
+      "range": {
+        "startLine": 594,
+        "startChar": 7,
+        "endLine": 594,
+        "endChar": 13
+      },
+      "revId": "2d0b999893258903a4d67c224f7bb601d426a188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "fc3eaac1_2629f94e",
@@ -130,6 +154,30 @@
       "side": 1,
       "message": "I know! There goes my afternoon 😄",
       "parentUuid": "fc3eaac1_2629f94e",
+      "range": {
+        "startLine": 610,
+        "startChar": 12,
+        "endLine": 610,
+        "endChar": 13
+      },
+      "revId": "2d0b999893258903a4d67c224f7bb601d426a188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "975c7cfc_5bf3eb3d",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-01-27T15:24:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "03f61403_e05bdb5d",
       "range": {
         "startLine": 610,
         "startChar": 12,
@@ -209,6 +257,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5af620b_10b50795",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-01-27T15:24:01Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cb7fffcb_1ac4a831",
+      "range": {
+        "startLine": 702,
+        "startChar": 22,
+        "endLine": 702,
+        "endChar": 43
+      },
+      "revId": "2d0b999893258903a4d67c224f7bb601d426a188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d1b41227_3443981c",
@@ -222,6 +294,30 @@
       "writtenOn": "2025-01-27T09:34:07Z",
       "side": 1,
       "message": "maybe we should actually add these, `HeapNumberOrOddball` has a cheap ToNumber operation which skips the Smi check and loads from the value offset.",
+      "range": {
+        "startLine": 68,
+        "startChar": 7,
+        "endLine": 68,
+        "endChar": 26
+      },
+      "revId": "2d0b999893258903a4d67c224f7bb601d426a188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "882ab7cc_c0b504e2",
+        "filename": "test/unittests/maglev/node-type-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-01-27T15:24:01Z",
+      "side": 1,
+      "message": "Since it drags in a number of new entries, let\u0027s keep this CL as is for now. I\u0027ll keep it in mind for later.",
+      "parentUuid": "d1b41227_3443981c",
       "range": {
         "startLine": 68,
         "startChar": 7,
