@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "43d5c8dd_16c9f30b",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2231,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-01-27T14:56:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcb7d778_7f5b720e",
+      "range": {
+        "startLine": 2231,
+        "startChar": 11,
+        "endLine": 2231,
+        "endChar": 32
+      },
+      "revId": "48ea0a78f7076c6cee42d02062510c15a0deb452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a5e91d91_2055c142",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-01-27T13:17:21Z",
       "side": 1,
       "message": "`UintPtrLessThanOrEqual`",
+      "range": {
+        "startLine": 4145,
+        "startChar": 11,
+        "endLine": 4145,
+        "endChar": 32
+      },
+      "revId": "48ea0a78f7076c6cee42d02062510c15a0deb452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e3be949_ca715793",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4145,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-01-27T14:56:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a5e91d91_2055c142",
       "range": {
         "startLine": 4145,
         "startChar": 11,
@@ -100,6 +148,30 @@
       "writtenOn": "2025-01-27T13:17:21Z",
       "side": 1,
       "message": "`UintPtrLessThanOrEqual`",
+      "range": {
+        "startLine": 4170,
+        "startChar": 11,
+        "endLine": 4170,
+        "endChar": 32
+      },
+      "revId": "48ea0a78f7076c6cee42d02062510c15a0deb452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "197878bb_d036628a",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4170,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-01-27T14:56:15Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "59fdc41f_8cf47d2a",
       "range": {
         "startLine": 4170,
         "startChar": 11,
