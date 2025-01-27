@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "8828a00eeb5459e99cb29b74ce8e5596d7ba8d58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c91b6486_de45ed44",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-27T14:48:39Z",
+      "side": 1,
+      "message": "Maybe wait with landing though to also include the new bot...",
+      "revId": "8828a00eeb5459e99cb29b74ce8e5596d7ba8d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7aa999c9_836d0768",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5249,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-27T14:48:39Z",
+      "side": 1,
+      "message": "Just out of curiosity: How large was this? I.e. how much smaller is this getting now?",
+      "range": {
+        "startLine": 5249,
+        "startChar": 30,
+        "endLine": 5249,
+        "endChar": 35
+      },
+      "revId": "8828a00eeb5459e99cb29b74ce8e5596d7ba8d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
