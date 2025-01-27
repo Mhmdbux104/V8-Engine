@@ -16,6 +16,24 @@
       "message": "Hi Ilya,\n\nppc/s390 don\u0027t yet support growable stacks (jspi is also not enabled yet on s390) and this is causing a large number of wasm failures after this CL. Is it possible to disable this feature on said platforms?",
       "revId": "9c8ef569e378b4df21edcea9b27352058cd21726",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "99cace2d_6bfcd273",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-01-27T15:40:30Z",
+      "side": 1,
+      "message": "fyi, I\u0027ve ported the feature here https://crrev.com/c/6199930, tho I\u0027m assuming it will not run on s390x as jspi is not ported yet.",
+      "parentUuid": "dd4153ee_839c0797",
+      "revId": "9c8ef569e378b4df21edcea9b27352058cd21726",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
