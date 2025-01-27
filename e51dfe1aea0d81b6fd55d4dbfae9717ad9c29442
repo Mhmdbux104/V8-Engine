@@ -16,6 +16,84 @@
       "message": "By retrieving the sourceLine and sourceColumn in a single call, we could enhance performance in the LoAF API and other development tools.",
       "revId": "e51dfe1aea0d81b6fd55d4dbfae9717ad9c29442",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d00ae754_a439cea9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-01-27T09:53:31Z",
+      "side": 1,
+      "message": "lgtm with nit",
+      "revId": "e51dfe1aea0d81b6fd55d4dbfae9717ad9c29442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2b6c44b_54df8bdd",
+        "filename": "src/api/api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 5737,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-01-27T09:53:31Z",
+      "side": 1,
+      "message": "perf nit: maybe instad of keeping `func` here, you could use `shared` and potentially avoid a few more loads below.",
+      "range": {
+        "startLine": 5737,
+        "startChar": 7,
+        "endLine": 5737,
+        "endChar": 11
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "480d3e57_c475173f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/api/api.cc",
+              "range": {
+                "startLine": 5737,
+                "startChar": 0,
+                "endLine": 5739,
+                "endChar": 0
+              },
+              "replacement": "  auto shared \u003d i::Cast\u003ci::JSFunction\u003e(self)-\u003eshared();\n  if (i::IsScript(shared-\u003escript())) {\n"
+            },
+            {
+              "path": "src/api/api.cc",
+              "range": {
+                "startLine": 5740,
+                "startChar": 0,
+                "endLine": 5741,
+                "endChar": 0
+              },
+              "replacement": "        i::Cast\u003ci::Script\u003e(shared-\u003escript()), shared-\u003eGetIsolate());\n"
+            },
+            {
+              "path": "src/api/api.cc",
+              "range": {
+                "startLine": 5742,
+                "startChar": 0,
+                "endLine": 5744,
+                "endChar": 0
+              },
+              "replacement": "        i::Script::GetLineNumber(script, shared-\u003eStartPosition()),\n        i::Script::GetColumnNumber(script, shared-\u003eStartPosition())};\n"
+            }
+          ]
+        }
+      ],
+      "revId": "e51dfe1aea0d81b6fd55d4dbfae9717ad9c29442",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
