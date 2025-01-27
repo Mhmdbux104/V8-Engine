@@ -73,6 +73,30 @@
       },
       "revId": "8828a00eeb5459e99cb29b74ce8e5596d7ba8d58",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88b87765_08d613bb",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5249,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-01-27T14:52:41Z",
+      "side": 1,
+      "message": "It\u0027s 20 now. Experimentally, putting it to 10 and re-introducing the hash table bug made a bunch of existing tests fail. It doesn\u0027t make sense to put this much lower than the slow object threshold anyway, since it won\u0027t have an effect. (That threshold is not modified by the lower limits mode.. and maybe it doesn\u0027t need to be, since dictionary mode objects should be well  tested enough?)",
+      "parentUuid": "7aa999c9_836d0768",
+      "range": {
+        "startLine": 5249,
+        "startChar": 30,
+        "endLine": 5249,
+        "endChar": 35
+      },
+      "revId": "8828a00eeb5459e99cb29b74ce8e5596d7ba8d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
