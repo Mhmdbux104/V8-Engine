@@ -88,6 +88,23 @@
       "parentUuid": "170b1dd6_56452a0a",
       "revId": "b2f6abc234f4715fe4159c064bbbb1cc04c08a49",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5c208fd_9459835a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3562289
+      },
+      "writtenOn": "2025-01-27T10:25:42Z",
+      "side": 1,
+      "message": "The bug was approved for M126 LTS. PTAL.",
+      "revId": "b2f6abc234f4715fe4159c064bbbb1cc04c08a49",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
