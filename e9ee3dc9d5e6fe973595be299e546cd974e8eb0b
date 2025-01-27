@@ -16,6 +16,24 @@
       "message": "I had to delete the HeapProfiler already during `Heap::TearDown()`, otherwise a node test would fail in the destructor of `HeapProfiler`.",
       "revId": "e9ee3dc9d5e6fe973595be299e546cd974e8eb0b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56d60658_b14d4eae",
+        "filename": "src/heap/heap.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 6173,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-27T14:40:11Z",
+      "side": 1,
+      "message": "Ack",
+      "parentUuid": "31fc32f1_4c303205",
+      "revId": "e9ee3dc9d5e6fe973595be299e546cd974e8eb0b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
