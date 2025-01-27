@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ace91df7_0a08978b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-27T14:49:24Z",
+      "side": 1,
+      "message": "You could add to the CL desc footer to enforce the new bot:\nCq-Include-Trybots: luci.v8.try:v8_linux64_lower_limits_rel",
+      "revId": "8828a00eeb5459e99cb29b74ce8e5596d7ba8d58",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7aa999c9_836d0768",
