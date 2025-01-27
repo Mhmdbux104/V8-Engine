@@ -16,6 +16,29 @@
       "message": "Leszek, PTAL.",
       "revId": "d7f35b43f9260908da8ca53f9f752060abdc989a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "052136e1_c672e5f2",
+        "filename": "src/flags/flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 936,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-27T09:17:50Z",
+      "side": 1,
+      "message": "not a big deal, but this will print a new line for an empty flags array, so you\u0027ll get the output:\n\n```\n  \"in-progress\": [\n  \n  ]\n```\nYour call if you care about these aethetics 😊",
+      "range": {
+        "startLine": 936,
+        "startChar": 2,
+        "endLine": 936,
+        "endChar": 13
+      },
+      "revId": "d7f35b43f9260908da8ca53f9f752060abdc989a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
