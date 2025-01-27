@@ -52,3 +52,10 @@ console.log(
 REPLACED);
 
 __f_0();
+
+let __v_10 = __v_0;
+let {
+  prop:
+  /* VariableMutator: Replaced __v_11 with REPLACED */
+  REPLACED
+} = {};
