@@ -37,6 +37,87 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "29400594_c3b80a99",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-27T09:34:07Z",
+      "side": 1,
+      "message": "This is a nice cleanup for something that is conceptually quite difficult, thanks",
+      "revId": "2d0b999893258903a4d67c224f7bb601d426a188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e4047ff_79369027",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 594,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-27T09:34:07Z",
+      "side": 1,
+      "message": "nit: Boolean",
+      "range": {
+        "startLine": 594,
+        "startChar": 7,
+        "endLine": 594,
+        "endChar": 13
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "9c5d7613_3944425f",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-ir.h",
+              "range": {
+                "startLine": 594,
+                "startChar": 0,
+                "endLine": 595,
+                "endChar": 0
+              },
+              "replacement": " *     Boolean \u003d Oddball \u0026 NumberOrBoolean\n"
+            }
+          ]
+        }
+      ],
+      "revId": "2d0b999893258903a4d67c224f7bb601d426a188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fc3eaac1_2629f94e",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 610,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-27T09:34:07Z",
+      "side": 1,
+      "message": "optional: you know, this diagram could be planar if Oddball and Boolean were on the other side of Number 😇",
+      "range": {
+        "startLine": 610,
+        "startChar": 12,
+        "endLine": 610,
+        "endChar": 13
+      },
+      "revId": "2d0b999893258903a4d67c224f7bb601d426a188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "bad29ff5_bf1f8101",
         "filename": "src/maglev/maglev-ir.h",
         "patchSetId": 2
@@ -99,6 +180,29 @@
         "startChar": 22,
         "endLine": 702,
         "endChar": 43
+      },
+      "revId": "2d0b999893258903a4d67c224f7bb601d426a188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d1b41227_3443981c",
+        "filename": "test/unittests/maglev/node-type-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 68,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-27T09:34:07Z",
+      "side": 1,
+      "message": "maybe we should actually add these, `HeapNumberOrOddball` has a cheap ToNumber operation which skips the Smi check and loads from the value offset.",
+      "range": {
+        "startLine": 68,
+        "startChar": 7,
+        "endLine": 68,
+        "endChar": 26
       },
       "revId": "2d0b999893258903a4d67c224f7bb601d426a188",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
