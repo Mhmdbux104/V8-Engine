@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "853121da_bf5581da",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 315,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-01-27T09:43:26Z",
+      "side": 1,
+      "message": "Can we add a basic unittest for this",
+      "range": {
+        "startLine": 315,
+        "startChar": 0,
+        "endLine": 315,
+        "endChar": 58
+      },
+      "revId": "d4ef2ca21d8494d26da670ab9d9dd75831820722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e769e63e_e473b004",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 565,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-01-27T09:43:26Z",
+      "side": 1,
+      "message": "nit: maybe worth to move to separate `ExternalStringSizeForSnapshot` method?",
+      "range": {
+        "startLine": 548,
+        "startChar": 0,
+        "endLine": 565,
+        "endChar": 26
+      },
+      "revId": "d4ef2ca21d8494d26da670ab9d9dd75831820722",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
