@@ -1733,7 +1733,10 @@
 
   # kInitialMaxFastElementArray is different on ppc which
   # leads to not deopting where we should.
-  'turboshaft/maglev-frontend/new-array': [SKIP]
+  'turboshaft/maglev-frontend/new-array': [SKIP],
+
+  # Maglev not supported yet.
+  'turboshaft/maglev-frontend/typed-array-length-iteration-large': [SKIP],
 }],  # 'arch == ppc64'
 
 ##############################################################################
