@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d3836e6_573aaa3f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-01-27T11:16:03Z",
+      "side": 1,
+      "message": "LGTM after Jakob\u0027s comments are addressed and the merge conflict is resolved, just a few minor comments.",
+      "revId": "bf93f8e4db48d3d1d398286402fda2720ce2d2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4ef88de3_9ebf6ce9",
+        "filename": "src/builtins/js-to-wasm.tq",
+        "patchSetId": 11
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-01-27T11:16:03Z",
+      "side": 1,
+      "message": "It does not hurt to explicitly add the cont types here, but I don\u0027t think it is needed unless they are used in this file.",
+      "range": {
+        "startLine": 97,
+        "startChar": 0,
+        "endLine": 99,
+        "endChar": 0
+      },
+      "revId": "bf93f8e4db48d3d1d398286402fda2720ce2d2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7878e47e_0ccbb48d",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 732,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-01-27T11:16:03Z",
+      "side": 1,
+      "message": "We should make sure that cont types are disallowed at the JS boundary (imports, exports, tables, globals, exception unpacking), in particular because this type uses `wasm_null` to represent the null value and this value should not leak to JS for security reasons. I think there are only three places that need to be changed: `IsJSCompatibleSignature`, `WasmObjectToJSReturnValue` and `JSToWasmObject`, but it can also be done as a follow-up.",
+      "revId": "bf93f8e4db48d3d1d398286402fda2720ce2d2ff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
