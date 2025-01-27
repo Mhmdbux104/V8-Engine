@@ -1,0 +1,113 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e080c34_5d574df0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-27T13:17:21Z",
+      "side": 1,
+      "message": "LGTM % comments, thanks! :)",
+      "revId": "48ea0a78f7076c6cee42d02062510c15a0deb452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dcb7d778_7f5b720e",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2231,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-27T13:17:21Z",
+      "side": 1,
+      "message": "`UintPtrLessThanOrEqual`",
+      "range": {
+        "startLine": 2231,
+        "startChar": 11,
+        "endLine": 2231,
+        "endChar": 32
+      },
+      "revId": "48ea0a78f7076c6cee42d02062510c15a0deb452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5e91d91_2055c142",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4145,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-27T13:17:21Z",
+      "side": 1,
+      "message": "`UintPtrLessThanOrEqual`",
+      "range": {
+        "startLine": 4145,
+        "startChar": 11,
+        "endLine": 4145,
+        "endChar": 32
+      },
+      "revId": "48ea0a78f7076c6cee42d02062510c15a0deb452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c35bd6d_8b208066",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4149,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-27T13:17:21Z",
+      "side": 1,
+      "message": "Well spotted, I would have forgotten it :o",
+      "range": {
+        "startLine": 4149,
+        "startChar": 20,
+        "endLine": 4149,
+        "endChar": 42
+      },
+      "revId": "48ea0a78f7076c6cee42d02062510c15a0deb452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "59fdc41f_8cf47d2a",
+        "filename": "src/compiler/turboshaft/maglev-graph-building-phase.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 4170,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-27T13:17:21Z",
+      "side": 1,
+      "message": "`UintPtrLessThanOrEqual`",
+      "range": {
+        "startLine": 4170,
+        "startChar": 11,
+        "endLine": 4170,
+        "endChar": 32
+      },
+      "revId": "48ea0a78f7076c6cee42d02062510c15a0deb452",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
