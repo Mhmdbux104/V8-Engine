@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb4d0c8_92f1d312",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-27T20:13:41Z",
+      "side": 1,
+      "message": "Leszek, PTAL again. Turns out it\u0027s much simpler to use the macros from flag-definitions directly instead of the weird implication logic. Not sure why I didn\u0027t think that was possible before. (I\u0027m not very smart).",
+      "revId": "6822f5b10cd965eaca7dd0ffedd33214c0c059ed",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
