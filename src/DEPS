@@ -99,7 +99,8 @@ specific_include_rules = {
     "+include/libplatform/libplatform.h",
     "+include/libplatform/v8-tracing.h",
     "+perfetto/tracing/track_event.h",
-    "+perfetto/tracing/track_event_legacy.h"
+    "+perfetto/tracing/track_event_legacy.h",
+    "+cppgc/platform.h"
   ],
   "d8-platforms\.cc": [
     "+include/libplatform/libplatform.h",

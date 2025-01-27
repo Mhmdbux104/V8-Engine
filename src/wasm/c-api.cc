@@ -445,6 +445,7 @@ WASM_EXPORT auto Engine::make(own<Config>&& config) -> own<Engine> {
                          : v8::platform::NewDefaultPlatform(
                                i::v8_flags.wasm_capi_thread_pool_size);
   v8::V8::InitializePlatform(engine->platform.get());
+  cppgc::InitializeProcess(engine->platform->GetPageAllocator());
   v8::V8::Initialize();
 
   if (i::v8_flags.prof) {
