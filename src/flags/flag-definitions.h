@@ -1513,9 +1513,6 @@ DEFINE_WEAK_IMPLICATION(future, turboshaft_string_concat_escape_analysis)
 DEFINE_EXPERIMENTAL_FEATURE(turboshaft_typed_optimizations,
                             "enable an additional Turboshaft phase that "
                             "performs optimizations based on type information")
-DEFINE_BOOL(turboshaft_wasm_instruction_selection_staged, true,
-            "run instruction selection on Turboshaft IR directly for wasm, on "
-            "architectures where we are staging the feature")
 DEFINE_EXPERIMENTAL_FEATURE(turbolev, "use Maglev as a frontend for Turboshaft")
 // inline_api_calls are not supported by the Turboshaft->Maglev translation.
 DEFINE_NEG_IMPLICATION(turbolev, maglev_inline_api_calls)

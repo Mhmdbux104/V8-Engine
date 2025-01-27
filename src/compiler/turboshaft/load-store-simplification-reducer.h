@@ -187,9 +187,7 @@ class LoadStoreSimplificationReducer : public Next,
   }
 
   bool lowering_enabled_ =
-      __ data() -> is_wasm()
-          ? v8_flags.turboshaft_wasm_instruction_selection_staged
-          : v8_flags.turboshaft_instruction_selection;
+      __ data() -> is_wasm() ? true : v8_flags.turboshaft_instruction_selection;
   OperationMatcher matcher_{__ output_graph()};
 };
 
