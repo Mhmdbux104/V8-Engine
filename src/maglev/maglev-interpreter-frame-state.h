@@ -832,7 +832,7 @@ class MergePointInterpreterFrameState {
                  InterpreterFrameState& loop_end_state,
                  BasicBlock* loop_end_block);
   void set_loop_effects(LoopEffects* loop_effects);
-  const LoopEffects* loop_effects();
+  LoopEffects* loop_effects();
   // Merges a frame-state that might not be mergable, in which case we need to
   // re-compile the loop again. Calls FinishBlock only if the merge succeeded.
   bool TryMergeLoop(MaglevGraphBuilder* graph_builder,
@@ -1104,35 +1104,37 @@ class MergePointInterpreterFrameState {
 
   struct LoopMetadata {
     const compiler::LoopInfo* loop_info;
-    const LoopEffects* loop_effects;
+    LoopEffects* loop_effects;
   };
   std::optional<LoopMetadata> loop_metadata_ = std::nullopt;
 };
 
 struct LoopEffects {
-  explicit LoopEffects(int loop_header, Zone* zone)
-      :
-#ifdef DEBUG
-        loop_header(loop_header),
-#endif
+  explicit LoopEffects(BasicBlock* loop_header, Zone* zone)
+      : loop_header(loop_header),
         context_slot_written(zone),
         objects_written(zone),
         keys_cleared(zone),
-        allocations(zone) {
-  }
-#ifdef DEBUG
-  int loop_header;
-#endif
+        allocations(zone),
+        unstable_aspects_cleared(zone) {}
+  BasicBlock* loop_header;
   ZoneSet<KnownNodeAspects::LoadedContextSlotsKey> context_slot_written;
   ZoneSet<ValueNode*> objects_written;
   ZoneSet<KnownNodeAspects::LoadedPropertyMapKey> keys_cleared;
   ZoneSet<InlinedAllocation*> allocations;
-  bool unstable_aspects_cleared = false;
+  static constexpr int kMaxUnstableAspectsClearedTracking = 5;
+  ZoneSet<Node*> unstable_aspects_cleared;
+  Node* single_check = nullptr;
   bool may_have_aliasing_contexts = false;
-  void Merge(const LoopEffects* other) {
-    if (!unstable_aspects_cleared) {
-      unstable_aspects_cleared = other->unstable_aspects_cleared;
+  void NodeClearedUnstableAspects(Node* node) {
+    if (unstable_aspects_cleared.size() < kMaxUnstableAspectsClearedTracking) {
+      unstable_aspects_cleared.insert(node);
     }
+  }
+  bool all_unstable_aspects_clearing_known() {
+    return unstable_aspects_cleared.size() < kMaxUnstableAspectsClearedTracking;
+  }
+  void Merge(const LoopEffects* other) {
     if (!may_have_aliasing_contexts) {
       may_have_aliasing_contexts = other->may_have_aliasing_contexts;
     }
@@ -1142,6 +1144,8 @@ struct LoopEffects {
                            other->objects_written.end());
     keys_cleared.insert(other->keys_cleared.begin(), other->keys_cleared.end());
     allocations.insert(other->allocations.begin(), other->allocations.end());
+    unstable_aspects_cleared.insert(other->unstable_aspects_cleared.begin(),
+                                    other->unstable_aspects_cleared.end());
   }
 };
 

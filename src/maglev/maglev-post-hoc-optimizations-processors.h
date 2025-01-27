@@ -22,71 +22,167 @@ namespace v8::internal::maglev {
 class LoopOptimizationProcessor {
  public:
   explicit LoopOptimizationProcessor(MaglevGraphBuilder* builder)
-      : zone(builder->zone()) {
-    was_deoptimized =
-        builder->compilation_unit()->feedback().was_once_deoptimized();
+      : zone_(builder->zone()) {
+    was_deoptimized_ =
+        builder->compilation_unit()->feedback().deoptimized_in_hoisted_check();
   }
+
+  ~LoopOptimizationProcessor() { DCHECK(needs_hoisting.empty()); }
 
   void PreProcessGraph(Graph* graph) {}
   void PostPhiProcessing() {}
 
   BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
-    current_block = block;
-    if (current_block->is_loop()) {
-      loop_effects = current_block->state()->loop_effects();
-      if (loop_effects) return BlockProcessResult::kContinue;
-    } else {
-      // TODO(olivf): Some dominance analysis would allow us to keep loop
-      // effects longer than just the first block of the loop.
-      loop_effects = nullptr;
+    current_loop_ = nullptr;
+    current_block_ = block;
+    checkpoint_ = nullptr;
+    if (current_block_->in_loop()) {
+      if (!current_block_->AlwaysExecutedInLoop()) {
+        return BlockProcessResult::kSkip;
+      }
+      current_loop_ = current_block_->loop_header();
+      loop_effects_ = current_loop_->state()->loop_effects();
+      if (loop_effects_) {
+        // TODO(olivf): We should enforce loops having a unique entry block at
+        // graph building time.
+        if (current_loop_->predecessor_count() != 2)
+          return BlockProcessResult::kSkip;
+        BasicBlock* loop_entry = current_loop_->predecessor_at(0);
+        if (loop_entry->successors().size() != 1) {
+          return BlockProcessResult::kSkip;
+        }
+        // Only the first block of the loop contains unconditionally executed
+        // instructions.
+        guarded_ = current_block_ != current_loop_;
+        // Hoisting a check out of a loop can cause it to trigger more than
+        // actually needed (i.e., if the loop is executed 0 times). This could
+        // lead to deoptimization loops as there is no feedback to learn here.
+        // Thus, we abort this optimization if the function deoptimized
+        // previously due to any hoisting.
+        // TODO(olivf): We should also not hoist Checks if they are not executed
+        // on every iteration of the loop (i.e., if they are behind a branch).
+        if (!was_deoptimized_) {
+          checkpoint_ = loop_entry->control_node()->TryCast<CheckpointedJump>();
+        }
+        // Only when we are at the loop entry block. Check if all unstable
+        // aspects clearing instructions can be hoisted out of the loop. If so,
+        // mark the loop as being free of them.
+        if (current_block_ == current_loop_ &&
+            loop_effects_->all_unstable_aspects_clearing_known()) {
+          bool all_blocking_instructions_can_be_hoisted = true;
+          for (Node* n : loop_effects_->unstable_aspects_cleared) {
+            if (!CanHoist(n) || !n->owner()->AlwaysExecutedInLoop()) {
+              all_blocking_instructions_can_be_hoisted = false;
+              break;
+            }
+          }
+          if (all_blocking_instructions_can_be_hoisted) {
+            loop_effects_->unstable_aspects_cleared.clear();
+#ifdef DEBUG
+            needs_hoisting.insert(
+                loop_effects_->unstable_aspects_cleared.begin(),
+                loop_effects_->unstable_aspects_cleared.end());
+#endif  // DEBUG
+          }
+        }
+        return BlockProcessResult::kContinue;
+      }
     }
     return BlockProcessResult::kSkip;
   }
 
   bool IsLoopPhi(Node* input) {
-    DCHECK(current_block->is_loop());
     if (auto phi = input->TryCast<Phi>()) {
-      if (phi->is_loop_phi() && phi->merge_state() == current_block->state()) {
+      if (phi->is_loop_phi() && phi->merge_state() == current_loop_->state()) {
         return true;
       }
     }
     return false;
   }
 
-  bool CanHoist(Node* candidate) {
-    DCHECK_EQ(candidate->input_count(), 1);
-    DCHECK(current_block->is_loop());
-    ValueNode* input = candidate->input(0).node();
-    DCHECK(!IsLoopPhi(input));
-    // For hoisting an instruction we need:
-    // * A unique loop entry block.
-    // * Inputs live before the loop (i.e., not defined inside the loop).
-    // * No hoisting over checks (done eagerly by clearing loop_effects).
-    // TODO(olivf): We should enforce loops having a unique entry block at graph
-    // building time.
-    if (current_block->predecessor_count() != 2) return false;
-    BasicBlock* loop_entry = current_block->predecessor_at(0);
-    if (loop_entry->successors().size() != 1) {
+  template <typename NodeT>
+  ProcessResult SkipNode(NodeT* node) {
+    if (NodeT::kProperties.can_eager_deopt()) {
+      guarded_ = true;
+    }
+    return ProcessResult::kContinue;
+  }
+
+  bool CanHoist(const Node* candidate) {
+    DCHECK(current_loop_ && current_loop_->is_loop());
+    DCHECK(loop_effects_);
+
+    if (candidate->properties().can_lazy_deopt() ||
+        candidate->properties().can_throw()) {
       return false;
     }
-    if (IsConstantNode(input->opcode())) return true;
-    return input->owner() != current_block;
+
+    if (candidate->opcode() != Opcode::kCheckMapsWithMigration &&
+        candidate->opcode() != Opcode::kTransitionElementsKindOrCheckMap &&
+        candidate->properties().can_write()) {
+      return false;
+    }
+
+    // Inputs must be live before the loop (i.e., not defined inside the loop).
+    for (int i = 0; i < candidate->input_count(); ++i) {
+      ValueNode* input = candidate->input_node(i);
+      if (IsLoopPhi(input)) {
+        return false;
+      }
+      if (!IsConstantNode(input->opcode())) {
+        BasicBlock* in_block = input->owner();
+        if (in_block->in_loop() && in_block->loop_header() == current_loop_) {
+          return false;
+        }
+      }
+    }
+
+    if (candidate->properties().can_eager_deopt() && !checkpoint_) {
+      return false;
+    }
+
+    return true;
+  }
+
+  ProcessResult TryHoist(Node* candidate) {
+    DCHECK(!candidate->properties().can_lazy_deopt());
+    DCHECK((candidate->opcode() == Opcode::kCheckMapsWithMigration ||
+            candidate->opcode() == Opcode::kTransitionElementsKindOrCheckMap ||
+            !candidate->properties().can_write()));
+    DCHECK(!candidate->properties().can_throw());
+
+    if (!CanHoist(candidate)) {
+      return SkipNode(candidate);
+    }
+
+    if (candidate->properties().can_eager_deopt()) {
+      DCHECK_NOT_NULL(checkpoint_);
+      // Update deopt info.
+      candidate->SetEagerDeoptInfo(
+          zone_, checkpoint_->eager_deopt_info()->top_frame(),
+          candidate->eager_deopt_info()->feedback_to_update());
+      candidate->eager_deopt_info()->set_reason(
+          DeoptimizeReason::kHoistedCheck);
+    }
+#ifdef DEBUG
+    needs_hoisting.erase(candidate);
+#endif
+    return ProcessResult::kHoist;
   }
 
   ProcessResult Process(LoadTaggedFieldForContextSlot* ltf,
                         const ProcessingState& state) {
-    DCHECK(loop_effects);
+    if (guarded_ || !loop_effects_) {
+      return SkipNode(ltf);
+    }
     ValueNode* object = ltf->object_input().node();
-    if (IsLoopPhi(object)) {
-      return ProcessResult::kContinue;
-    }
     auto key = std::tuple{object, ltf->offset()};
-    if (!loop_effects->may_have_aliasing_contexts &&
-        !loop_effects->unstable_aspects_cleared &&
-        !loop_effects->context_slot_written.count(key) && CanHoist(ltf)) {
-      return ProcessResult::kHoist;
+    if (!loop_effects_->may_have_aliasing_contexts &&
+        loop_effects_->unstable_aspects_cleared.empty() &&
+        !loop_effects_->context_slot_written.count(key)) {
+      return TryHoist(ltf);
     }
-    return ProcessResult::kContinue;
+    return SkipNode(ltf);
   }
 
   ProcessResult Process(LoadTaggedFieldForProperty* ltf,
@@ -107,62 +203,76 @@ class LoopOptimizationProcessor {
         KnownNodeAspects::LoadedPropertyMapKey::TypedArrayLength());
   }
 
-  ProcessResult ProcessNamedLoad(Node* load, ValueNode* object,
+  template <typename NodeT>
+  ProcessResult ProcessNamedLoad(NodeT* load, ValueNode* object,
                                  KnownNodeAspects::LoadedPropertyMapKey name) {
     DCHECK(!load->properties().can_deopt());
-    if (!loop_effects) return ProcessResult::kContinue;
-    if (IsLoopPhi(object)) {
-      return ProcessResult::kContinue;
+    if (guarded_ || !loop_effects_) {
+      return SkipNode(load);
     }
-    if (!loop_effects->unstable_aspects_cleared &&
-        !loop_effects->keys_cleared.count(name) &&
-        !loop_effects->objects_written.count(object) && CanHoist(load)) {
-      return ProcessResult::kHoist;
+    if (loop_effects_->unstable_aspects_cleared.empty() &&
+        !loop_effects_->keys_cleared.count(name) &&
+        !loop_effects_->objects_written.count(object)) {
+      return TryHoist(load);
     }
-    return ProcessResult::kContinue;
+    return SkipNode(load);
+  }
+
+  ProcessResult Process(TransitionElementsKindOrCheckMap* maps,
+                        const ProcessingState& state) {
+    if (loop_effects_ && loop_effects_->unstable_aspects_cleared.empty()) {
+      return TryHoist(maps);
+    }
+    return SkipNode(maps);
   }
 
   ProcessResult Process(CheckMaps* maps, const ProcessingState& state) {
-    DCHECK(loop_effects);
-    // Hoisting a check out of a loop can cause it to trigger more than actually
-    // needed (i.e., if the loop is executed 0 times). This could lead to
-    // deoptimization loops as there is no feedback to learn here. Thus, we
-    // abort this optimization if the function deoptimized previously. Also, if
-    // hoisting of this check fails we need to abort (and not continue) to
-    // ensure we are not hoisting other instructions over it.
-    if (was_deoptimized) return ProcessResult::kSkipBlock;
-    ValueNode* object = maps->receiver_input().node();
-    if (IsLoopPhi(object)) {
-      return ProcessResult::kSkipBlock;
+    if (!loop_effects_ || !loop_effects_->unstable_aspects_cleared.empty()) {
+      DCHECK(!loop_effects_->unstable_aspects_cleared.count(maps));
+      return SkipNode(maps);
     }
-    if (!loop_effects->unstable_aspects_cleared && CanHoist(maps)) {
-      if (auto j = current_block->predecessor_at(0)
-                       ->control_node()
-                       ->TryCast<CheckpointedJump>()) {
-        maps->SetEagerDeoptInfo(zone, j->eager_deopt_info()->top_frame(),
-                                maps->eager_deopt_info()->feedback_to_update());
-        return ProcessResult::kHoist;
-      }
+    ProcessResult res = TryHoist(maps);
+    if (res == ProcessResult::kHoist) {
+      // Hoisting this check could hoist it over a dependent CheckSmi.
+      maps->ensure_check_heap_object();
     }
-    return ProcessResult::kSkipBlock;
+    return res;
+  }
+
+  ProcessResult Process(CheckMapsWithMigration* maps,
+                        const ProcessingState& state) {
+    if (!loop_effects_ || !loop_effects_->unstable_aspects_cleared.empty()) {
+      return SkipNode(maps);
+    }
+    ProcessResult res = TryHoist(maps);
+    if (res == ProcessResult::kHoist) {
+      // Hoisting this check could hoist it over a dependent CheckSmi.
+      maps->ensure_check_heap_object();
+    }
+    return res;
   }
 
   template <typename NodeT>
   ProcessResult Process(NodeT* node, const ProcessingState& state) {
     // Ensure we are not hoisting over checks.
     if (node->properties().can_eager_deopt()) {
-      loop_effects = nullptr;
-      return ProcessResult::kSkipBlock;
+      guarded_ = true;
     }
-    return ProcessResult::kContinue;
+    return SkipNode(node);
   }
 
   void PostProcessGraph(Graph* graph) {}
 
-  Zone* zone;
-  BasicBlock* current_block;
-  const LoopEffects* loop_effects;
-  bool was_deoptimized;
+  Zone* zone_;
+  BasicBlock* current_block_;
+  BasicBlock* current_loop_;
+  LoopEffects* loop_effects_;
+  CheckpointedJump* checkpoint_;
+  bool was_deoptimized_;
+  bool guarded_;
+#ifdef DEBUG
+  std::unordered_set<Node*> needs_hoisting;
+#endif
 };
 
 template <typename NodeT>

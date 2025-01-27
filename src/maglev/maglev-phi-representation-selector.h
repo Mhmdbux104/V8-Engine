@@ -29,7 +29,10 @@ class MaglevPhiRepresentationSelector {
   explicit MaglevPhiRepresentationSelector(MaglevGraphBuilder* builder)
       : builder_(builder),
         phi_taggings_(builder->zone()),
-        predecessors_(builder->zone()) {}
+        predecessors_(builder->zone()),
+        deoptimized_in_hoisted_check(builder->compilation_unit()
+                                         ->feedback()
+                                         .deoptimized_in_hoisted_check()) {}
 
   void PreProcessGraph(Graph* graph) {
     if (v8_flags.trace_maglev_phi_untagging) {
@@ -222,6 +225,8 @@ class MaglevPhiRepresentationSelector {
   // {predecessors_} is used during merging, but we use an instance variable for
   // it, in order to save memory and not reallocate it for each merge.
   ZoneVector<Snapshot> predecessors_;
+
+  bool deoptimized_in_hoisted_check;
 
 #ifdef DEBUG
   std::unordered_set<NodeBase*> new_nodes_;
