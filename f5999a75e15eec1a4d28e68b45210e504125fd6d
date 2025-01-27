@@ -99,6 +99,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "966cdda9_0cd10df0",
+        "filename": "tools/dev/clean-up-feature-flags-in-tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-27T23:08:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fc8ef96_8a8149f6",
+      "range": {
+        "startLine": 7,
+        "startChar": 0,
+        "endLine": 12,
+        "endChar": 10
+      },
+      "revId": "f5999a75e15eec1a4d28e68b45210e504125fd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "9f209e12_020d933f",
@@ -136,6 +160,30 @@
       "side": 1,
       "message": "Happened 2-3 times in the follow up CL, e.g. in test/mjsunit/maglev/typedarray-resizablearraybuffer.js - but probably doesn\u0027t matter.",
       "parentUuid": "9f209e12_020d933f",
+      "range": {
+        "startLine": 60,
+        "startChar": 21,
+        "endLine": 60,
+        "endChar": 24
+      },
+      "revId": "f5999a75e15eec1a4d28e68b45210e504125fd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be286ccc_87b89a43",
+        "filename": "tools/dev/clean-up-feature-flags-in-tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 60,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-27T23:08:21Z",
+      "side": 1,
+      "message": "Yeah, I saw that. I also don\u0027t think it matters, since the script itself doesn\u0027t care about the order of the flags. So there\u0027s no situation where running the script multiple times would have unstable results (i.e. always making a change).",
+      "parentUuid": "52d390f5_25d67cec",
       "range": {
         "startLine": 60,
         "startChar": 21,
@@ -187,6 +235,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cdbf3fd_3f64432b",
+        "filename": "tools/dev/clean-up-feature-flags-in-tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-27T23:08:21Z",
+      "side": 1,
+      "message": "Oops, accidentally left in from debugging.",
+      "parentUuid": "3192f5eb_521a2d74",
+      "range": {
+        "startLine": 87,
+        "startChar": 2,
+        "endLine": 87,
+        "endChar": 15
+      },
+      "revId": "f5999a75e15eec1a4d28e68b45210e504125fd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "579cda89_0f292f32",
@@ -224,6 +296,30 @@
       "side": 1,
       "message": "OK, in the follow up CL I only see js stuff, so I assume this does not do anything for harmony or there are no harmony flags anywhere to be cleaned up?",
       "parentUuid": "579cda89_0f292f32",
+      "range": {
+        "startLine": 100,
+        "startChar": 42,
+        "endLine": 100,
+        "endChar": 56
+      },
+      "revId": "f5999a75e15eec1a4d28e68b45210e504125fd6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50ff4f50_06888076",
+        "filename": "tools/dev/clean-up-feature-flags-in-tests.py",
+        "patchSetId": 2
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-27T23:08:21Z",
+      "side": 1,
+      "message": "Good catch. I had misremembered the direction of the implication: I thought `--js-staging` implied `--harmony` but it\u0027s actually the other way around.\n\nI\u0027ve updated the d8 feature to categorize flags by `js`, `harmony`, and `wasm`, and updated the script to apply the right staging flag.",
+      "parentUuid": "fc25fe4c_9681eb05",
       "range": {
         "startLine": 100,
         "startChar": 42,
