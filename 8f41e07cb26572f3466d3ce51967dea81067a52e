@@ -22,6 +22,30 @@
       },
       "revId": "8f41e07cb26572f3466d3ce51967dea81067a52e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32f76b15_e0f99c57",
+        "filename": "src/compiler/turboshaft/graph-builder.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 56,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-27T06:56:54Z",
+      "side": 1,
+      "message": "Oh whups indeed, this should have been `return false`, not `return c`... I\u0027m a bit surprised that this hasn\u0027t caused any issues... I guess that the only times we store a Word64Constant as a Tagged value, then it\u0027s a Smi.",
+      "parentUuid": "45284aca_c430a3ab",
+      "range": {
+        "startLine": 56,
+        "startChar": 2,
+        "endLine": 56,
+        "endChar": 31
+      },
+      "revId": "8f41e07cb26572f3466d3ce51967dea81067a52e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
