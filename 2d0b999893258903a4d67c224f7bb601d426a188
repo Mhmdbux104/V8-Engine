@@ -16,6 +16,92 @@
       "message": "ptal",
       "revId": "2d0b999893258903a4d67c224f7bb601d426a188",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "712ee84d_073414dd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-01-27T08:22:59Z",
+      "side": 1,
+      "message": "Really nice! LGTM!",
+      "revId": "2d0b999893258903a4d67c224f7bb601d426a188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bad29ff5_bf1f8101",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 621,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-01-27T08:22:59Z",
+      "side": 1,
+      "message": "Nice diagram! ❤️",
+      "range": {
+        "startLine": 607,
+        "startChar": 0,
+        "endLine": 621,
+        "endChar": 2
+      },
+      "revId": "2d0b999893258903a4d67c224f7bb601d426a188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "377b7605_e09b10cd",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-01-27T08:22:59Z",
+      "side": 1,
+      "message": "+1",
+      "range": {
+        "startLine": 626,
+        "startChar": 0,
+        "endLine": 626,
+        "endChar": 38
+      },
+      "revId": "2d0b999893258903a4d67c224f7bb601d426a188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cb7fffcb_1ac4a831",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 702,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-01-27T08:22:59Z",
+      "side": 1,
+      "message": "Nit: The name of this function is a bit confusing. Something like VerifyNodeTypeConsistency or CheckConflictingNodeTypes might be clearer.\n\nAfaik, an \"uninhabited\" type refers to an empty type. Here, you are actually checking whether a type belongs to two contradictory classes. While I understand that under this invariant, the resulting type should indeed be empty, the current name could be misleading.\n\nIn any case, I would suggest at least renaming it to something like IsNodeUninhabited instead. The current name makes it seem like you are evaluating a property of the NodeTypeIs predicate itself, rather than node types.",
+      "range": {
+        "startLine": 702,
+        "startChar": 22,
+        "endLine": 702,
+        "endChar": 43
+      },
+      "revId": "2d0b999893258903a4d67c224f7bb601d426a188",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
