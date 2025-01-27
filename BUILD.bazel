@@ -2537,10 +2537,9 @@ filegroup(
         "third_party/siphash/halfsiphash.cc",
         "third_party/siphash/halfsiphash.h",
         "third_party/utf8-decoder/utf8-decoder.h",
-        "third_party/simdutf/simdutf.cpp",
-        "third_party/simdutf/simdutf.h",
         ":cppgc_base_files",
         ":generated_bytecode_builtins_list",
+        ":simdutf",
         ":v8_bigint",
         ":v8_heap_base_files",
     ] + select({
@@ -4306,6 +4305,12 @@ cc_library(
         ":torque_base_headers",
         ":v8_libbase",
     ],
+)
+
+cc_library(
+  name = "simdutf",
+  srcs = ["third_party/simdutf/simdutf.cpp"],
+  hdrs = ["third_party/simdutf/simdutf.h"],
 )
 
 v8_library(
