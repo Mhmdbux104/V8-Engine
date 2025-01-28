@@ -700,5 +700,13 @@ TEST_F(MemberTest, CompressDecompress) {
 
 #endif  // V8_ENABLE_CHECKS
 
+#if defined(CPPGC_CAGED_HEAP)
+
+TEST(MemberTest, ConservativeStackScanDecompressionResults) {
+  // TODO
+}
+
+#endif  // defined(CPPGC_CAGED_HEAP)
+
 }  // namespace internal
 }  // namespace cppgc
