@@ -136,7 +136,7 @@ class BufferedRawMachineAssemblerTester
       // generate full-word store here.
       Store(MachineType::PointerRepresentation(),
             RawMachineAssembler::Parameter(return_parameter_index_),
-            BitcastTaggedToWord(input), kNoWriteBarrier);
+            /*BitcastTaggedToWord(input)*/ input, kNoWriteBarrier);
 
     } else {
       Store(MachineTypeForC<ReturnType>().representation(),
