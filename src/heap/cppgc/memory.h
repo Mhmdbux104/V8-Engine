@@ -73,8 +73,37 @@ V8_INLINE void SetMemoryAccessible(void* address, size_t size) {}
 V8_INLINE void CheckMemoryIsInaccessible(const void* address, size_t size) {}
 constexpr bool CheckMemoryIsInaccessibleIsNoop() { return true; }
 
+#if V8_HOST_ARCH_ARM64
+V8_INLINE void NonTemporalClear(void* address, size_t size) {
+  asm(".p2align 4\n"
+      ".loop%=:\n"
+      "dc zva, %0\n"
+      "add %0, %0, 64\n"
+      "subs %1, %1, 64\n"
+      "b.hi .loop%=\n" ::"r"(address),
+      "r"(size));
+}
+#endif  // V8_HOST_ARCH_ARM64
+
 V8_INLINE void SetMemoryInaccessible(void* address, size_t size) {
+#if V8_HOST_ARCH_ARM64
+  if (size > 128) {
+    uintptr_t address_aligned =
+        (reinterpret_cast<uintptr_t>(address) + 63) & ~63;
+    size_t head_size = address_aligned - reinterpret_cast<uintptr_t>(address);
+    __builtin_memset(address, 0, head_size);
+    size_t tail_size = (size - head_size) % 64;
+    NonTemporalClear(reinterpret_cast<void*>(address_aligned),
+                     (size - head_size) & 63);
+    __builtin_memset(
+        reinterpret_cast<void*>(address_aligned + size - head_size), 0,
+        tail_size);
+  } else {
+    memset(address, 0, size);
+  }
+#else  // V8_HOST_ARCH_ARM64
   memset(address, 0, size);
+#endif  // V8_HOST_ARCH_ARM64
 }
 
 #endif
