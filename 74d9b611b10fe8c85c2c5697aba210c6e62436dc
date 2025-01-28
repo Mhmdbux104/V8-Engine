@@ -56,6 +56,30 @@
       },
       "revId": "74d9b611b10fe8c85c2c5697aba210c6e62436dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d0b63876_7faafa0a",
+        "filename": "src/compiler/turboshaft/string-escape-analysis-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-28T10:09:45Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72504b04_79d3e74c",
+      "range": {
+        "startLine": 55,
+        "startChar": 45,
+        "endLine": 55,
+        "endChar": 52
+      },
+      "revId": "74d9b611b10fe8c85c2c5697aba210c6e62436dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
