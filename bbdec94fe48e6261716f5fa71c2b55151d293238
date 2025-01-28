@@ -57,6 +57,24 @@
       "parentUuid": "ddb6859e_3193553e",
       "revId": "bbdec94fe48e6261716f5fa71c2b55151d293238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8d69064a_ddbb49fa",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-01-28T09:13:51Z",
+      "side": 0,
+      "message": "I\u0027m currently in the middle of a larger CL changing a bunch of pipeline things, doing some cleanup and migrating the remaining jobs (e.g. `WasmHeapStubCompilationJob`) to turboshaft backend. I can take care of cleaning this up afterwards. I\u0027d ask you to not land too many additional changes until I\u0027m done or I will end up in rebasing hell. Thanks!",
+      "parentUuid": "eef1b08f_844b69e2",
+      "revId": "bbdec94fe48e6261716f5fa71c2b55151d293238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
