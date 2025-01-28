@@ -724,11 +724,6 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   // Mutex for serializing access to break control structures.
   base::RecursiveMutex* break_access() { return &break_access_; }
 
-  // Shared mutex for allowing thread-safe concurrent reads of FeedbackVectors.
-  base::SharedMutex* feedback_vector_access() {
-    return &feedback_vector_access_;
-  }
-
   // Shared mutex for allowing thread-safe concurrent reads of
   // InternalizedStrings.
   base::SharedMutex* internalized_string_access() {
@@ -2518,7 +2513,6 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   CompilationCache* compilation_cache_ = nullptr;
   std::shared_ptr<Counters> async_counters_;
   base::RecursiveMutex break_access_;
-  base::SharedMutex feedback_vector_access_;
   base::SharedMutex internalized_string_access_;
   base::SharedMutex full_transition_array_access_;
   base::SharedMutex shared_function_info_access_;

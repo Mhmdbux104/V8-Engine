@@ -559,19 +559,20 @@ void NexusConfig::SetFeedbackPair(Tagged<FeedbackVector> vector,
                                   WriteBarrierMode mode_extra) const {
   CHECK(can_write());
   CHECK_GT(vector->length(), start_slot.WithOffset(1).ToInt());
-  base::SharedMutexGuard<base::kExclusive> shared_mutex_guard(
-      isolate()->feedback_vector_access());
-  vector->Set(start_slot, feedback, mode);
-  vector->Set(start_slot.WithOffset(1), feedback_extra, mode_extra);
+  vector->SynchronizedSet(start_slot, feedback, mode);
+  vector->SynchronizedSet(start_slot.WithOffset(1), feedback_extra, mode_extra);
 }
 
 std::pair<Tagged<MaybeObject>, Tagged<MaybeObject>>
 NexusConfig::GetFeedbackPair(Tagged<FeedbackVector> vector,
                              FeedbackSlot slot) const {
-  base::SharedMutexGuardIf<base::kShared> scope(
-      isolate()->feedback_vector_access(), mode() == BackgroundThread);
-  Tagged<MaybeObject> feedback = vector->Get(slot);
-  Tagged<MaybeObject> feedback_extra = vector->Get(slot.WithOffset(1));
+  Tagged<MaybeObject> feedback;
+  Tagged<MaybeObject> feedback_extra;
+  do {
+    feedback = vector->SynchronizedGet(slot);
+    feedback_extra = vector->SynchronizedGet(slot.WithOffset(1));
+  } while (mode() != BackgroundThread &&
+           feedback != vector->SynchronizedGet(slot));
   return std::make_pair(feedback, feedback_extra);
 }
 
