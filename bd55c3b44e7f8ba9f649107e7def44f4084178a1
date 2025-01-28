@@ -16,6 +16,46 @@
       "message": "PTAL, this is an alternative to https://chromium-review.googlesource.com/c/v8/v8/+/6190816, which would introduce `ReplaceCppHeapForTesting` to solve the same issue.",
       "revId": "bd55c3b44e7f8ba9f649107e7def44f4084178a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0283a721_eceddeb2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-28T09:37:16Z",
+      "side": 1,
+      "message": "lgtm, thanks for cleaning this up\n\nAlso, see the suggestion below as I think this may work but I am not sure how readable it is.",
+      "revId": "bd55c3b44e7f8ba9f649107e7def44f4084178a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31e832de_5f73f93c",
+        "filename": "test/unittests/heap/cppgc-js/unified-heap-snapshot-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-28T09:37:16Z",
+      "side": 1,
+      "message": "Since this is \"just\" a way to pass a parameter: Here\u0027s an idea that may work or fail because it\u0027s too convoluted.\n\nWe could add a template varargs parameter to each mixin. In case of not having another ctor (or only default) the varargs ctor ould just forward. In case there\u0027s specific ctors they can take an argument and forward the rest. (tl;dr: partial application of params in ctors.)",
+      "range": {
+        "startLine": 253,
+        "startChar": 4,
+        "endLine": 253,
+        "endChar": 18
+      },
+      "revId": "bd55c3b44e7f8ba9f649107e7def44f4084178a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
