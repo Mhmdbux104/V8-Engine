@@ -158,6 +158,9 @@ class V8_TRIVIAL_ABI CompressedPointer final {
 
   static V8_INLINE void* Decompress(IntegralType ptr) {
     CPPGC_DCHECK(CageBaseGlobal::IsSet());
+    if (!ptr) {
+      return nullptr;
+    }
     const uintptr_t base = CageBaseGlobal::Get();
     return Decompress(ptr, base);
   }
