@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0256a499_23e056a4",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-28T10:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4536b375_1fcf9f6a",
+      "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55f7a06f_e747cb1a",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-01-24T13:50:02Z",
       "side": 1,
       "message": "Same here.",
+      "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a339191_e061e32c",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 231,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-28T10:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55f7a06f_e747cb1a",
       "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e8a9bc6_46f3e307",
+        "filename": "src/wasm/canonical-types.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 377,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-28T10:47:21Z",
+      "side": 1,
+      "message": "Done.\n(Yeah, that was an artifact from an earlier version of the CL where I thought I\u0027d only allocate the names provider on first use. Obsolete now, after the move to `WasmGlobalState` per your other comment.)",
+      "parentUuid": "ab788914_cf663fca",
+      "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b9eee4f4_e4d52e5d",
@@ -99,6 +153,24 @@
       "writtenOn": "2025-01-24T13:50:02Z",
       "side": 1,
       "message": "Why is this a pointer and not a direct field? Or even a process-global static thing, stored in the `GlobalWasmState`?",
+      "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee93b579_5bdcdeca",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 430,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-28T10:47:21Z",
+      "side": 1,
+      "message": "Done.\n(It was a pointer to avoid the header-to-header #include.)",
+      "parentUuid": "b9eee4f4_e4d52e5d",
       "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -166,6 +238,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "28efc1ee_2702f1b3",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 452,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-28T10:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "72d1b8a0_7a12791a",
+      "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e49b0764_34be66c6",
@@ -183,6 +273,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "551f8151_d65a3858",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 453,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-28T10:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e49b0764_34be66c6",
+      "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0bb76c4a_7031aea0",
@@ -196,6 +304,24 @@
       "writtenOn": "2025-01-24T13:50:02Z",
       "side": 1,
       "message": "Wouldn\u0027t this initially be empty, and we need to resize it to the `struct_type-\u003efield_count()`? Otherwise the assignment in line 492 can write OOB.",
+      "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dabfdc38_bc0a6e8e",
+        "filename": "src/wasm/module-decoder.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 478,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-28T10:47:21Z",
+      "side": 1,
+      "message": "Done. Great catch, thanks!",
+      "parentUuid": "0bb76c4a_7031aea0",
       "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -225,6 +351,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "f86ea23f_15d87804",
+        "filename": "src/wasm/names-provider.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-28T10:47:21Z",
+      "side": 1,
+      "message": "Obsolete after the switch to `base::OwnedVector` per your other comment.",
+      "parentUuid": "8b171dec_b127f9ca",
+      "range": {
+        "startLine": 463,
+        "startChar": 0,
+        "endLine": 465,
+        "endChar": 3
+      },
+      "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "19a59bba_0f45c6e1",
         "filename": "src/wasm/names-provider.cc",
         "patchSetId": 1
@@ -236,6 +386,24 @@
       "writtenOn": "2025-01-24T13:50:02Z",
       "side": 1,
       "message": "Oh oh, I already see lock order inversion problems coming in...\n(not yet, but maybe later)",
+      "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26e79013_9401e5d1",
+        "filename": "src/wasm/names-provider.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 467,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-28T10:47:21Z",
+      "side": 1,
+      "message": "Yeah, I\u0027m also worried about needing too many fine-grained locks. Perhaps we want a `Scope` thingie that can group multiple operations behind a single lock acquisition, similar to `WasmImportWrapperCache::ModificationScope`.",
+      "parentUuid": "19a59bba_0f45c6e1",
       "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -253,6 +421,24 @@
       "writtenOn": "2025-01-24T13:50:02Z",
       "side": 1,
       "message": "Wouldn\u0027t it be easier if you invert this condition so it\u0027s the same as above, and put `out \u003c\u003c \"$type\" \u003c\u003c index; return` in the body?",
+      "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4db4b955_31ca7d3a",
+        "filename": "src/wasm/names-provider.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 490,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-28T10:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "704bb07f_1f3f81b4",
       "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -280,6 +466,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "529dd926_a82161c0",
+        "filename": "src/wasm/names-provider.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 104,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-28T10:47:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5897e06_a1856237",
+      "range": {
+        "startLine": 103,
+        "startChar": 0,
+        "endLine": 104,
+        "endChar": 25
+      },
+      "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f4aaecce_08c2f477",
@@ -293,6 +503,24 @@
       "writtenOn": "2025-01-24T13:50:02Z",
       "side": 1,
       "message": "We don\u0027t really need the flexibility of `std::string` here, of if we want to save some storage we could just store e.g. `base::OwnedVector\u003cchar\u003e` here, or even Zone-allocated `base::Vector\u003cchar\u003e`. Also memory accounting would be simpler if we had a zone.",
+      "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9ab075f_f1e16a72",
+        "filename": "src/wasm/names-provider.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 127,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-28T10:47:21Z",
+      "side": 1,
+      "message": "Done.\nI\u0027ve switched to `base::OwnedVector\u003cchar\u003e` for now, leaving the potential switch to Zone allocation for a follow-up.",
+      "parentUuid": "f4aaecce_08c2f477",
       "revId": "28d3e21acecd631ad7fc5217e0c19b5ab43d8d4e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
