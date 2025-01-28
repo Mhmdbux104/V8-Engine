@@ -26,7 +26,7 @@ namespace compiler {
                                                                  \
     RawMachineAssemblerTester<ctype> m;                          \
     Node* base = m.PointerConstant(&buffer[0]);                  \
-    Node* index = m.Int32Constant(0);                            \
+    Node* index = m.PointerConstant(0);                          \
     AtomicLoadParameters params(mach_type, order);               \
     if (mach_type.MemSize() == 8) {                              \
       m.Return(m.AtomicLoad64(params, base, index));             \
@@ -187,7 +187,7 @@ TEST(SeqCstLoadTagged) {
     BufferedRawMachineAssemblerTester<int32_t> m(mach_type);                  \
     Node* value = m.Parameter(0);                                             \
     Node* base = m.PointerConstant(&buffer[0]);                               \
-    Node* index = m.Int32Constant(0);                                         \
+    Node* index = m.PointerConstant(0);                                       \
     AtomicStoreParameters params(mach_type.representation(), kNoWriteBarrier, \
                                  order);                                      \
     if (mach_type.MemSize() == 8) {                                           \
