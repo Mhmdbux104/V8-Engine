@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3cb33e7_0ee4e199",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-28T09:26:35Z",
+      "side": 0,
+      "message": "Oops, I think I misread it. 😊 Done.",
+      "parentUuid": "75716f9a_3d1eae2a",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 80
+      },
+      "revId": "bbdec94fe48e6261716f5fa71c2b55151d293238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ddb6859e_3193553e",
@@ -73,6 +97,24 @@
       "side": 0,
       "message": "I\u0027m currently in the middle of a larger CL changing a bunch of pipeline things, doing some cleanup and migrating the remaining jobs (e.g. `WasmHeapStubCompilationJob`) to turboshaft backend. I can take care of cleaning this up afterwards. I\u0027d ask you to not land too many additional changes until I\u0027m done or I will end up in rebasing hell. Thanks!",
       "parentUuid": "eef1b08f_844b69e2",
+      "revId": "bbdec94fe48e6261716f5fa71c2b55151d293238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b23fe619_c48a1662",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-28T09:26:35Z",
+      "side": 0,
+      "message": "Sure. 😊",
+      "parentUuid": "8d69064a_ddbb49fa",
       "revId": "bbdec94fe48e6261716f5fa71c2b55151d293238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
