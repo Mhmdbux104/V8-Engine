@@ -402,6 +402,24 @@ class MachineLoweringReducer : public Next {
         BIND(done, result);
         return result;
       }
+      case ObjectIsOp::Kind::kNumberOrUndefined: {
+        Label<Word32> done(this);
+
+        // Check for Smi if necessary.
+        if (NeedsHeapObjectCheck(input_assumptions)) {
+          GOTO_IF(__ IsSmi(input), done, 1);
+        }
+
+        V<Map> map = __ LoadMapField(input);
+        GOTO_IF(
+            __ TaggedEqual(map, __ HeapConstant(factory_->heap_number_map())),
+            done, 1);
+        GOTO(done,
+             __ TaggedEqual(map, __ HeapConstant(factory_->undefined_map())));
+
+        BIND(done, result);
+        return result;
+      }
       case ObjectIsOp::Kind::kNumberFitsInt32: {
         Label<Word32> done(this);
 
@@ -786,84 +804,74 @@ class MachineLoweringReducer : public Next {
       case ConvertUntaggedToJSPrimitiveOp::JSPrimitiveKind::kNumber: {
         if (input_rep == RegisterRepresentation::Word32()) {
           V<Word32> input_w32 = V<Word32>::Cast(input);
-          switch (input_interpretation) {
-            case ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kSigned: {
-              if (SmiValuesAre32Bits()) {
-                return __ TagSmi(input_w32);
-              }
-              DCHECK(SmiValuesAre31Bits());
-
-              Label<Number> done(this);
-              Label<> overflow(this);
-
-              TagSmiOrOverflow(input_w32, &overflow, &done);
-
-              if (BIND(overflow)) {
-                GOTO(done,
-                     AllocateHeapNumber(__ ChangeInt32ToFloat64(input_w32)));
-              }
-
-              BIND(done, result);
-              return result;
+          if (input_interpretation ==
+              ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kSigned) {
+            if (SmiValuesAre32Bits()) {
+              return __ TagSmi(input_w32);
             }
-            case ConvertUntaggedToJSPrimitiveOp::InputInterpretation::
-                kUnsigned: {
-              Label<Number> done(this);
+            DCHECK(SmiValuesAre31Bits());
 
-              GOTO_IF(__ Uint32LessThanOrEqual(input_w32, Smi::kMaxValue), done,
-                      __ TagSmi(input_w32));
+            Label<Number> done(this);
+            Label<> overflow(this);
+
+            TagSmiOrOverflow(input_w32, &overflow, &done);
+
+            if (BIND(overflow)) {
               GOTO(done,
-                   AllocateHeapNumber(__ ChangeUint32ToFloat64(input_w32)));
-
-              BIND(done, result);
-              return result;
+                   AllocateHeapNumber(__ ChangeInt32ToFloat64(input_w32)));
             }
-            case ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kCharCode:
-            case ConvertUntaggedToJSPrimitiveOp::InputInterpretation::
-                kCodePoint:
-              UNREACHABLE();
+
+            BIND(done, result);
+            return result;
+          } else {
+            DCHECK_EQ(
+                input_interpretation,
+                ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kUnsigned);
+            Label<Number> done(this);
+
+            GOTO_IF(__ Uint32LessThanOrEqual(input_w32, Smi::kMaxValue), done,
+                    __ TagSmi(input_w32));
+            GOTO(done, AllocateHeapNumber(__ ChangeUint32ToFloat64(input_w32)));
+
+            BIND(done, result);
+            return result;
           }
         } else if (input_rep == RegisterRepresentation::Word64()) {
           V<Word64> input_w64 = V<Word64>::Cast(input);
-          switch (input_interpretation) {
-            case ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kSigned: {
-              Label<Number> done(this);
-              Label<> outside_smi_range(this);
+          if (input_interpretation ==
+              ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kSigned) {
+            Label<Number> done(this);
+            Label<> outside_smi_range(this);
 
-              V<Word32> v32 = __ TruncateWord64ToWord32(input_w64);
-              V<Word64> v64 = __ ChangeInt32ToInt64(v32);
-              GOTO_IF_NOT(__ Word64Equal(v64, input_w64), outside_smi_range);
+            V<Word32> v32 = __ TruncateWord64ToWord32(input_w64);
+            V<Word64> v64 = __ ChangeInt32ToInt64(v32);
+            GOTO_IF_NOT(__ Word64Equal(v64, input_w64), outside_smi_range);
 
-              if constexpr (SmiValuesAre32Bits()) {
-                GOTO(done, __ TagSmi(v32));
-              } else {
-                TagSmiOrOverflow(v32, &outside_smi_range, &done);
-              }
-
-              if (BIND(outside_smi_range)) {
-                GOTO(done,
-                     AllocateHeapNumber(__ ChangeInt64ToFloat64(input_w64)));
-              }
-
-              BIND(done, result);
-              return result;
+            if constexpr (SmiValuesAre32Bits()) {
+              GOTO(done, __ TagSmi(v32));
+            } else {
+              TagSmiOrOverflow(v32, &outside_smi_range, &done);
             }
-            case ConvertUntaggedToJSPrimitiveOp::InputInterpretation::
-                kUnsigned: {
-              Label<Number> done(this);
 
-              GOTO_IF(__ Uint64LessThanOrEqual(input_w64, Smi::kMaxValue), done,
-                      __ TagSmi(__ TruncateWord64ToWord32(input_w64)));
+            if (BIND(outside_smi_range)) {
               GOTO(done,
                    AllocateHeapNumber(__ ChangeInt64ToFloat64(input_w64)));
-
-              BIND(done, result);
-              return result;
             }
-            case ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kCharCode:
-            case ConvertUntaggedToJSPrimitiveOp::InputInterpretation::
-                kCodePoint:
-              UNREACHABLE();
+
+            BIND(done, result);
+            return result;
+          } else {
+            DCHECK_EQ(
+                input_interpretation,
+                ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kUnsigned);
+            Label<Number> done(this);
+
+            GOTO_IF(__ Uint64LessThanOrEqual(input_w64, Smi::kMaxValue), done,
+                    __ TagSmi(__ TruncateWord64ToWord32(input_w64)));
+            GOTO(done, AllocateHeapNumber(__ ChangeInt64ToFloat64(input_w64)));
+
+            BIND(done, result);
+            return result;
           }
         } else {
           DCHECK_EQ(input_rep, RegisterRepresentation::Float64());
@@ -904,7 +912,7 @@ class MachineLoweringReducer : public Next {
       case ConvertUntaggedToJSPrimitiveOp::JSPrimitiveKind::kHeapNumber: {
         DCHECK_EQ(input_rep, RegisterRepresentation::Float64());
         DCHECK_EQ(input_interpretation,
-                  ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kSigned);
+                  ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kDouble);
         return AllocateHeapNumber(V<Float64>::Cast(input));
       }
       case ConvertUntaggedToJSPrimitiveOp::JSPrimitiveKind::
@@ -912,7 +920,12 @@ class MachineLoweringReducer : public Next {
         DCHECK_EQ(input_rep, RegisterRepresentation::Float64());
         V<Float64> input_f64 = V<Float64>::Cast(input);
         DCHECK_EQ(input_interpretation,
-                  ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kSigned);
+                  any_of(ConvertUntaggedToJSPrimitiveOp::InputInterpretation::
+                             kDoubleOrHole,
+                         ConvertUntaggedToJSPrimitiveOp::InputInterpretation::
+                             kDoubleOrUndefined,
+                         ConvertUntaggedToJSPrimitiveOp::InputInterpretation::
+                             kDoubleOrUndefinedOrHole));
         Label<Union<HeapNumber, Undefined>> done(this);
         Label<> allocate_heap_number(this);
 
@@ -920,9 +933,32 @@ class MachineLoweringReducer : public Next {
         IF (UNLIKELY(__ Float64IsNaN(input_f64))) {
           // ...and only if {input} is a NaN, perform the expensive signaling
           // NaN bit check. See http://crbug.com/v8/8264 for details.
-          GOTO_IF_NOT(__ Word32Equal(__ Float64ExtractHighWord32(input_f64),
-                                     kHoleNanUpper32),
-                      allocate_heap_number);
+          if (input_interpretation == ConvertUntaggedToJSPrimitiveOp::
+                                          InputInterpretation::kDoubleOrHole) {
+            GOTO_IF_NOT(__ Word32Equal(__ Float64ExtractHighWord32(input_f64),
+                                       kHoleNanUpper32),
+                        allocate_heap_number);
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+          } else if (input_interpretation ==
+                     ConvertUntaggedToJSPrimitiveOp::InputInterpretation::
+                         kDoubleOrUndefined) {
+            GOTO_IF_NOT(__ Word32Equal(__ Float64ExtractHighWord32(input_f64),
+                                       kUndefinedNanUpper32),
+                        allocate_heap_number);
+          } else if (input_interpretation ==
+                     ConvertUntaggedToJSPrimitiveOp::InputInterpretation::
+                         kDoubleOrUndefinedOrHole) {
+            V<Word32> hi = __ Float64ExtractHighWord32(input_f64);
+            GOTO_IF_NOT(
+                __ Word32BitwiseOr(__ Word32Equal(hi, kUndefinedNanUpper32),
+                                   __ Word32Equal(hi, kHoleNanUpper32)),
+                allocate_heap_number);
+          }
+#else
+          } else {
+            UNREACHABLE();
+          }
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
           GOTO(done, __ HeapConstant(factory_->undefined_value()));
         } ELSE {
           GOTO(allocate_heap_number);
