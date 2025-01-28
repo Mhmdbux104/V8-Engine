@@ -20,6 +20,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6ddb1846_3e10bae9",
+        "filename": "src/codegen/code-stub-assembler-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 94,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-28T13:43:12Z",
+      "side": 1,
+      "message": "There\u0027s `JumpIfPointersFromHereAreInteresting` doing the same thing. How about combining the two?",
+      "revId": "57fb086e5c083342e9ee5392f70b14596e340360",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "88b8e297_514d6377",
         "filename": "src/codegen/code-stub-assembler-inl.h",
         "patchSetId": 4
