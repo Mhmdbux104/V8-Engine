@@ -16,6 +16,46 @@
       "message": "PTAL! :)",
       "revId": "74d9b611b10fe8c85c2c5697aba210c6e62436dc",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea5725ff_1559471b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-01-28T09:04:59Z",
+      "side": 1,
+      "message": "LGTM % nit",
+      "revId": "74d9b611b10fe8c85c2c5697aba210c6e62436dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "72504b04_79d3e74c",
+        "filename": "src/compiler/turboshaft/string-escape-analysis-reducer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-01-28T09:04:59Z",
+      "side": 1,
+      "message": "nit: `V\u003cFrameState\u003e` (the cast below is not necessary then)",
+      "range": {
+        "startLine": 55,
+        "startChar": 45,
+        "endLine": 55,
+        "endChar": 52
+      },
+      "revId": "74d9b611b10fe8c85c2c5697aba210c6e62436dc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
