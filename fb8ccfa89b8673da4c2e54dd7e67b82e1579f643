@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dcfcd52_ffd4a6ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-28T15:36:32Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "fb8ccfa89b8673da4c2e54dd7e67b82e1579f643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a8e2f08_c1ddf034",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-28T15:36:32Z",
+      "side": 1,
+      "message": "nit: Lets call this *Mode for consistency.",
+      "range": {
+        "startLine": 28,
+        "startChar": 11,
+        "endLine": 28,
+        "endChar": 32
+      },
+      "revId": "fb8ccfa89b8673da4c2e54dd7e67b82e1579f643",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
