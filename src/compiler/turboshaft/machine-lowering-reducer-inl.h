@@ -22,6 +22,7 @@
 #include "src/compiler/turboshaft/copying-phase.h"
 #include "src/compiler/turboshaft/index.h"
 #include "src/compiler/turboshaft/operations.h"
+#include "src/compiler/turboshaft/opmasks.h"
 #include "src/compiler/turboshaft/phase.h"
 #include "src/compiler/turboshaft/reducer-traits.h"
 #include "src/compiler/turboshaft/representations.h"
@@ -1558,34 +1559,68 @@ class MachineLoweringReducer : public Next {
     UNREACHABLE();
   }
 
+  enum class OneOrTwoByte { kOneByte, kTwoByte, kUnknown };
+  OneOrTwoByte StringIsOneOrTwoBytes(V<String> string) {
+    const ConstantOp* constant =
+        __ Get(string).template TryCast<Opmask::kHeapConstant>();
+    if (!constant) return OneOrTwoByte::kUnknown;
+
+    UnparkedScopeIfNeeded unpark(broker_);
+    HeapObjectRef ref = MakeRef(broker_, constant->handle());
+    CHECK(ref.IsString());
+
+    return ref.AsString().IsOneByteRepresentation() ? OneOrTwoByte::kOneByte
+                                                    : OneOrTwoByte::kTwoByte;
+  }
+
   V<ConsString> REDUCE(NewConsString)(V<Word32> length, V<String> first,
                                       V<String> second) {
-    // Determine the instance types of {first} and {second}.
-    V<Map> first_map = __ LoadMapField(first);
-    V<Word32> first_type = __ LoadInstanceTypeField(first_map);
-    V<Map> second_map = __ LoadMapField(second);
-    V<Word32> second_type = __ LoadInstanceTypeField(second_map);
+    ScopedVar<Map> map(this);
 
-    Label<Map> allocate_string(this);
+    // Determine the instance types of {first} and {second}.
+    OneOrTwoByte first_one_two_byte = StringIsOneOrTwoBytes(first);
+    OneOrTwoByte second_one_two_byte = StringIsOneOrTwoBytes(second);
+
     // Determine the proper map for the resulting ConsString.
-    // If both {first} and {second} are one-byte strings, we
-    // create a new ConsOneByteString, otherwise we create a
-    // new ConsString instead.
-    static_assert(kOneByteStringTag != 0);
-    static_assert(kTwoByteStringTag == 0);
-    V<Word32> instance_type = __ Word32BitwiseAnd(first_type, second_type);
-    V<Word32> encoding =
-        __ Word32BitwiseAnd(instance_type, kStringEncodingMask);
-    IF (__ Word32Equal(encoding, kTwoByteStringTag)) {
-      GOTO(allocate_string,
-           __ HeapConstant(factory_->cons_two_byte_string_map()));
-    } ELSE {
-      GOTO(allocate_string,
-           __ HeapConstant(factory_->cons_one_byte_string_map()));
+    // If either of {first} or {second} is a 2-byte string, then we create a
+    // 2-byte string. If both {first} and {second} are one-byte strings, we
+    // create a new 1-byte string.
+    if (first_one_two_byte == OneOrTwoByte::kTwoByte ||
+        second_one_two_byte == OneOrTwoByte::kTwoByte) {
+      map = __ HeapConstant(factory_->cons_two_byte_string_map());
+    } else if (first_one_two_byte == OneOrTwoByte::kOneByte &&
+               second_one_two_byte == OneOrTwoByte::kOneByte) {
+      map = __ HeapConstant(factory_->cons_one_byte_string_map());
+    } else {
+      V<Word32> first_type, second_type;
+      if (first_one_two_byte == OneOrTwoByte::kUnknown) {
+        V<Map> first_map = __ LoadMapField(first);
+        first_type = __ LoadInstanceTypeField(first_map);
+      } else {
+        DCHECK_EQ(first_one_two_byte, OneOrTwoByte::kOneByte);
+        first_type = __ Word32Constant(-1);
+      }
+      if (second_one_two_byte == OneOrTwoByte::kUnknown) {
+        V<Map> second_map = __ LoadMapField(second);
+        second_type = __ LoadInstanceTypeField(second_map);
+      } else {
+        DCHECK_EQ(second_one_two_byte, OneOrTwoByte::kOneByte);
+        second_type = __ Word32Constant(-1);
+      }
+
+      static_assert(kOneByteStringTag != 0);
+      static_assert(kTwoByteStringTag == 0);
+      V<Word32> instance_type = __ Word32BitwiseAnd(first_type, second_type);
+      V<Word32> encoding =
+          __ Word32BitwiseAnd(instance_type, kStringEncodingMask);
+      IF (__ Word32Equal(encoding, kTwoByteStringTag)) {
+        map = __ HeapConstant(factory_->cons_two_byte_string_map());
+      } ELSE {
+        map = __ HeapConstant(factory_->cons_one_byte_string_map());
+      }
     }
 
     // Allocate the resulting ConsString.
-    BIND(allocate_string, map);
     auto string = __ template Allocate<ConsString>(
         __ IntPtrConstant(sizeof(ConsString)), AllocationType::kYoung);
     __ InitializeField(string, AccessBuilder::ForMap(), map);
