@@ -86,6 +86,24 @@
       "parentUuid": "c66b90e5_709598c5",
       "revId": "eba62086614a98f2152760d9a07cbe719cfa88c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "858240fd_8ca8eb37",
+        "filename": "src/codegen/code-stub-assembler-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-28T13:41:28Z",
+      "side": 1,
+      "message": "The from and to masks are indeed the things to check from generated code. They are properly updated when GC starts.",
+      "parentUuid": "5cacba49_33a0a961",
+      "revId": "eba62086614a98f2152760d9a07cbe719cfa88c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
