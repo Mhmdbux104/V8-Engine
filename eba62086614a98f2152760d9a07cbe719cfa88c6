@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "eba62086614a98f2152760d9a07cbe719cfa88c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "107535c3_0e8571d5",
+        "filename": "src/codegen/code-stub-assembler-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 91,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-28T11:41:37Z",
+      "side": 1,
+      "message": "There\u0027s some code in `WriteBarrierCodeStubAssembler`\u0027s `InYoungGeneration()` about `v8_flags.sticky_mark_bits`. Might be relevant here too.\nIt would be nice to unify this code with `WriteBarrierCodeStubAssembler` somehow. Maybe consider moving this code to `WriteBarrierCodeStubAssembler`?",
+      "revId": "eba62086614a98f2152760d9a07cbe719cfa88c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c66b90e5_709598c5",
+        "filename": "src/codegen/code-stub-assembler-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 101,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-28T11:41:37Z",
+      "side": 1,
+      "message": "These two checks can be combined into one:\n```\n  mask \u003d kIsInYoungGenerationMask | kIncrementalMarking;\n  if ((flags \u0026 mask) \u003d\u003d kIncrementalMarking) {\n    ...\n  }\n```",
+      "revId": "eba62086614a98f2152760d9a07cbe719cfa88c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
