@@ -696,7 +696,7 @@ DecodedNameSection::DecodedNameSection(base::Vector<const uint8_t> wire_bytes,
         break;
       case kLocalCode:
         static_assert(kV8MaxWasmTotalFunctions <= IndirectNameMap::kMaxKey);
-        static_assert(kV8MaxWasmFunctionLocals <= NameMap::kMaxKey);
+        CHECK(max_wasm_function_locals() <= NameMap::kMaxKey);
         DecodeIndirectNameMap(local_names_, decoder, name_payload_len);
         break;
       case kLabelCode:

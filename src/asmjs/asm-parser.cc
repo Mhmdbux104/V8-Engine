@@ -807,7 +807,7 @@ void AsmJsParser::ValidateFunction() {
   }
 
   // Check against limit on number of local variables.
-  if (locals.size() + function_temp_locals_used_ > kV8MaxWasmFunctionLocals) {
+  if (locals.size() + function_temp_locals_used_ > max_wasm_function_locals()) {
     FAIL("Number of local variables exceeds internal limit");
   }
 

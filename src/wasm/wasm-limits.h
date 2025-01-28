@@ -113,6 +113,7 @@ constexpr size_t kMaxMemory64Size =
 
 V8_EXPORT_PRIVATE uint32_t max_table_size();
 V8_EXPORT_PRIVATE uint32_t max_table_init_entries();
+V8_EXPORT_PRIVATE uint32_t max_wasm_function_locals();
 V8_EXPORT_PRIVATE size_t max_module_size();
 
 }  // namespace v8::internal::wasm
