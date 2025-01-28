@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50ebb9a7_ec4a0f78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-28T14:08:13Z",
+      "side": 1,
+      "message": "The diff algorithm seems to have a hard time on this one and makes it look like the changes are bigger than what they really are. In this CL, I mostly replaced `Node*` with `OpIndex`, `\u0026RawMachineAssembler` by `TSBinop`, shuffled around a few inputs to match what the Turboshaft assembler expects, added a few `V\u003cWord32\u003e::Cast` for Branch inputs, and similar small changes to make things work.\n\nI didn\u0027t disable/remove any test (except one, cf the comment) or change the behavior of any test.",
+      "revId": "2555557a3c3c76ce60ba6bd42425a41d40c26235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e854289_c63c9076",
+        "filename": "test/unittests/compiler/arm/turboshaft-instruction-selector-arm-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-28T14:08:13Z",
+      "side": 1,
+      "message": "This is the only test that I disabled in this CL; I\u0027ll fix it in the next CL.",
+      "range": {
+        "startLine": 939,
+        "startChar": 0,
+        "endLine": 988,
+        "endChar": 6
+      },
+      "revId": "2555557a3c3c76ce60ba6bd42425a41d40c26235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
