@@ -2179,11 +2179,6 @@ static void VisitBinop(InstructionSelectorT<Adapter>* selector,
     }
   }
 
-  if (cont->IsBranch()) {
-    inputs[input_count++] = g.Label(cont->true_block());
-    inputs[input_count++] = g.Label(cont->false_block());
-  }
-
   outputs[output_count++] = g.DefineSameAsFirst(node);
 
   DCHECK_NE(0u, input_count);
@@ -4946,8 +4941,7 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitWordCompareZero(
         // of the actual value, or was already defined, which means it is
         // scheduled *AFTER* this branch).
         OpIndex node = projection->input();
-        OpIndex result = FindProjection(node, 0);
-        if (!result.valid() || IsDefined(result)) {
+        if (CanDoBranchIfOverflowFusion(node)) {
           if (const OverflowCheckedBinopOp* binop =
                   this->TryCast<OverflowCheckedBinopOp>(node)) {
             const bool is64 = binop->rep == WordRepresentation::Word64();
