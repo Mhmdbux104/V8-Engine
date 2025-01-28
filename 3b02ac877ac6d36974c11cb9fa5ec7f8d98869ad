@@ -77,6 +77,30 @@
       ],
       "revId": "3b02ac877ac6d36974c11cb9fa5ec7f8d98869ad",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfac52da_ce6f8b9b",
+        "filename": "include/cppgc/internal/member-storage.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-28T15:39:49Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55a4a189_cfc0c7d7",
+      "range": {
+        "startLine": 185,
+        "startChar": 24,
+        "endLine": 185,
+        "endChar": 47
+      },
+      "revId": "3b02ac877ac6d36974c11cb9fa5ec7f8d98869ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
