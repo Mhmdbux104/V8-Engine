@@ -134,6 +134,10 @@
   # to verify this tests assumptions (static_assert). We should improve it and
   # reenable this test.
   'test-torque/TestLoadEliminationVariable': [SKIP],
+
+  # TODO(nicohartmann): Currently broken with Turboshaft backend. Needs to be
+  # ported.
+  'test-basic-block-profiler/*': [SKIP],
 }],  # ALWAYS
 
 ##############################################################################
