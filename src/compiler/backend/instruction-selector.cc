@@ -465,6 +465,49 @@ turboshaft::OpIndex InstructionSelectorT<TurboshaftAdapter>::FindProjection(
   return OpIndex::Invalid();
 }
 
+template <>
+bool InstructionSelectorT<TurbofanAdapter>::CanDoBranchIfOverflowFusion(
+    Node* node) {
+  // This function is only called in the Turboshaft ISEL.
+  UNREACHABLE();
+}
+
+template <>
+bool InstructionSelectorT<TurboshaftAdapter>::CanDoBranchIfOverflowFusion(
+    turboshaft::OpIndex node) {
+  using namespace turboshaft;  // NOLINT(build/namespaces)
+  const turboshaft::Graph* graph = this->turboshaft_graph();
+
+  // This function really only cares about the 1st projection of the operation.
+
+  // Projections are always emitted right after the operation, in ascending
+  // order.
+  OpIndex projection0_index = graph->NextIndex(node);
+  const ProjectionOp& projection0 =
+      graph->Get(projection0_index).Cast<ProjectionOp>();
+  DCHECK_EQ(projection0.index, 0);
+  if (projection0.saturated_use_count.IsOne()) {
+    // If the projection has a single use, it is the following tuple, so we
+    // don't care about the value, and can do branch-if-overflow fusion.
+    DCHECK(turboshaft_uses(projection0_index).size() == 1 &&
+           graph->Get(turboshaft_uses(projection0_index)[0]).Is<TupleOp>());
+    return true;
+  }
+
+  for (OpIndex use : turboshaft_uses(projection0_index)) {
+    if (this->Get(use).template Is<turboshaft::TupleOp>()) continue;
+    if (!IsDefined(use) && this->block(schedule_, use) == current_block_ &&
+        !this->Get(use).template Is<turboshaft::PhiOp>()) {
+      // The projection has a use inside the current block that isn't defined
+      // ==> we can't define the projection now, and thus can't do the fusion.
+      return false;
+    }
+  }
+
+  MarkAsDefined(projection0_index);
+  return true;
+}
+
 template <typename Adapter>
 void InstructionSelectorT<Adapter>::UpdateRenames(Instruction* instruction) {
   for (size_t i = 0; i < instruction->InputCount(); i++) {

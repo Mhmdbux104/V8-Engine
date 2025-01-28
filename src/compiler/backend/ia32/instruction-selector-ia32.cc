@@ -2601,8 +2601,7 @@ void InstructionSelectorT<TurboshaftAdapter>::VisitWordCompareZero(
         // of the actual value, or was already defined, which means it is
         // scheduled *AFTER* this branch).
         OpIndex node = projection->input();
-        OpIndex result = FindProjection(node, 0);
-        if (!result.valid() || IsDefined(result)) {
+        if (CanDoBranchIfOverflowFusion(node)) {
           if (const OverflowCheckedBinopOp* binop =
                   this->TryCast<OverflowCheckedBinopOp>(node)) {
             DCHECK_EQ(binop->rep, WordRepresentation::Word32());
