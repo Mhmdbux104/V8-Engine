@@ -87,6 +87,27 @@ TNode<Object> CodeStubAssembler::CallFunction(TNode<Context> context,
                       args...);
 }
 
+void CodeStubAssembler::GotoIfNeedsWriteBarrier(TNode<Object> object,
+                                                Label* if_needs_write_barrier) {
+  TNode<IntPtrT> header = MemoryChunkFromAddress(BitcastTaggedToWord(object));
+  TNode<IntPtrT> flags =
+      UncheckedCast<IntPtrT>(Load(MachineType::Pointer(), header,
+                                  IntPtrConstant(MemoryChunk::FlagsOffset())));
+  TNode<BoolT> not_in_young_gen = WordEqual(
+      WordAnd(flags, IntPtrConstant(MemoryChunk::kIsInYoungGenerationMask)),
+      IntPtrConstant(0));
+  TNode<BoolT> is_marking = WordNotEqual(
+      WordAnd(flags, IntPtrConstant(MemoryChunk::kIncrementalMarking)),
+      IntPtrConstant(0));
+  GotoIf(Word32Or(is_marking, not_in_young_gen), if_needs_write_barrier);
+
+  GotoIf(not_in_young_gen, if_needs_write_barrier);
+
+  CSA_DCHECK(this, TaggedEqual(CallRuntime(Runtime::kIsNoWriteBarrierNeeded,
+                                           NoContextConstant(), object),
+                               TrueConstant()));
+}
+
 template <typename Function>
 TNode<Object> CodeStubAssembler::FastCloneJSObject(
     TNode<HeapObject> object, TNode<Map> source_map, TNode<Map> target_map,
@@ -214,9 +235,8 @@ TNode<Object> CodeStubAssembler::FastCloneJSObject(
     Label if_no_write_barrier(this),
         if_needs_write_barrier(this, Label::kDeferred);
 
-    TNode<BoolT> needs_write_barrier = IsPageFlagReset(
-        BitcastTaggedToWord(target), MemoryChunk::kIsInYoungGenerationMask);
-    Branch(needs_write_barrier, &if_needs_write_barrier, &if_no_write_barrier);
+    GotoIfNeedsWriteBarrier(target, &if_needs_write_barrier);
+    Goto(&if_no_write_barrier);
 
     BIND(&if_needs_write_barrier);
     EmitCopyLoop(true);
