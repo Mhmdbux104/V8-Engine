@@ -875,6 +875,9 @@ class V8_EXPORT_PRIVATE RawMachineAssembler {
     return AddNode(machine()->TruncateFloat64ToFloat16RawBits().placeholder(),
                    a);
   }
+  Node* ChangeFloat16RawBitsToFloat64(Node* a) {
+    return AddNode(machine()->ChangeFloat16RawBitsToFloat64().placeholder(), a);
+  }
   Node* TruncateInt64ToInt32(Node* a) {
     return AddNode(machine()->TruncateInt64ToInt32(), a);
   }
