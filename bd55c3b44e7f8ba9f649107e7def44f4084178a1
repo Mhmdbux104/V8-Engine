@@ -56,6 +56,30 @@
       },
       "revId": "bd55c3b44e7f8ba9f649107e7def44f4084178a1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ce4a91b4_2ec4acef",
+        "filename": "test/unittests/heap/cppgc-js/unified-heap-snapshot-unittest.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-01-28T10:16:59Z",
+      "side": 1,
+      "message": "As discussed offline, using std::forward does not work here. The reason is that the CppHeap has to be created after the platform but before the isolate. The platform, however, gets created in the constructor of the base class `WithDefaultPlatformMixin`, which is called after any parameter gets created. The `CppHeap` therefore has to be created by a Mixin which has  `WithDefaultPlatformMixin` as a base class and `WithIsolateMixin` as a derived class. This Mixin, however, cannot add additional parameters to the constructor call of its derived class.",
+      "parentUuid": "31e832de_5f73f93c",
+      "range": {
+        "startLine": 253,
+        "startChar": 4,
+        "endLine": 253,
+        "endChar": 18
+      },
+      "revId": "bd55c3b44e7f8ba9f649107e7def44f4084178a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
