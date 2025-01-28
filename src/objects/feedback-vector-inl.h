@@ -193,14 +193,12 @@ void FeedbackVector::set_interrupt_budget_reset_by_ic_change(bool value) {
   set_flags(InterruptBudgetResetByIcChangeBit::update(flags(), value));
 }
 
-bool FeedbackVector::was_once_deoptimized() const {
-  return invocation_count_before_stable(kRelaxedLoad) ==
-         kInvocationCountBeforeStableDeoptSentinel;
+bool FeedbackVector::deoptimized_in_hoisted_check() const {
+  return DeoptimizedInHoistedCheckBit::decode(flags());
 }
 
-void FeedbackVector::set_was_once_deoptimized() {
-  set_invocation_count_before_stable(kInvocationCountBeforeStableDeoptSentinel,
-                                     kRelaxedStore);
+void FeedbackVector::set_deoptimized_in_hoisted_check() {
+  set_flags(DeoptimizedInHoistedCheckBit::update(flags(), true));
 }
 
 #ifdef V8_ENABLE_LEAPTIERING

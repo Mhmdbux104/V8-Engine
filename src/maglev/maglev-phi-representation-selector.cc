@@ -150,7 +150,8 @@ MaglevPhiRepresentationSelector::ProcessPhi(Phi* node) {
       if (builder_->graph()->is_osr() &&
           v8_flags.maglev_hoist_osr_value_phi_untagging &&
           input->Is<InitialValue>() &&
-          CanHoistUntaggingTo(*builder_->graph()->begin())) {
+          CanHoistUntaggingTo(*builder_->graph()->begin()) &&
+          !deoptimized_in_hoisted_check) {
         hoist_untagging[i] = HoistType::kPrologue;
         continue;
       }
@@ -170,12 +171,8 @@ MaglevPhiRepresentationSelector::ProcessPhi(Phi* node) {
             continue;
           }
 
-          // TODO(olivf): Unless we untag OSR values, speculatively untagging
-          // could end us in deopt loops. To enable this by default we need to
-          // add some feedback to be able to back off. Or, ideally find the
-          // respective checked conversion from within the loop to wire up the
-          // feedback collection.
-          if (v8_flags.maglev_speculative_hoist_phi_untagging) {
+          if (!deoptimized_in_hoisted_check &&
+              v8_flags.maglev_speculative_hoist_phi_untagging) {
             // TODO(olivf): Currently there is no hard guarantee that the phi
             // merge state has a checkpointed jump.
             if (pred->control_node()->Is<CheckpointedJump>()) {
@@ -631,10 +628,14 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
                     builder_->zone(), {input},
                     TaggedToFloat64ConversionType::kOnlyNumber),
                 block, deopt_frame);
+            untagged->eager_deopt_info()->set_reason(
+                DeoptimizeReason::kHoistedCheck);
             untagged =
                 AddNodeAtBlockEnd(NodeBase::New<CheckedTruncateFloat64ToInt32>(
                                       builder_->zone(), {untagged}),
                                   block, deopt_frame);
+            untagged->eager_deopt_info()->set_reason(
+                DeoptimizeReason::kHoistedCheck);
           }
           break;
         case ValueRepresentation::kFloat64:
@@ -656,11 +657,15 @@ void MaglevPhiRepresentationSelector::ConvertTaggedPhiTo(
                     builder_->zone(), {input},
                     TaggedToFloat64ConversionType::kOnlyNumber),
                 block, deopt_frame);
+            untagged->eager_deopt_info()->set_reason(
+                DeoptimizeReason::kHoistedCheck);
             if (repr != ValueRepresentation::kHoleyFloat64) {
               untagged =
                   AddNodeAtBlockEnd(NodeBase::New<CheckedHoleyFloat64ToFloat64>(
                                         builder_->zone(), {untagged}),
                                     block, deopt_frame);
+              untagged->eager_deopt_info()->set_reason(
+                  DeoptimizeReason::kHoistedCheck);
             }
           }
           break;

@@ -238,6 +238,39 @@ class BasicBlock {
   bool is_deferred() const { return deferred_; }
   void set_deferred(bool deferred) { deferred_ = deferred; }
 
+  BasicBlock* loop_header() {
+    DCHECK(loop_header_set_);
+    DCHECK(in_loop());
+    if (is_loop()) return this;
+    DCHECK(loop_header_ && loop_header_->is_loop());
+    return loop_header_;
+  }
+  bool in_loop() const {
+    DCHECK(loop_header_set_);
+    return is_loop() || (loop_header_ && loop_header_->is_loop());
+  }
+  bool AlwaysExecutedInLoop() const {
+    DCHECK(in_loop());
+    const BasicBlock* cur = this;
+    while (cur != loop_header_) {
+      if (cur->has_state()) {
+        if (cur->predecessor_count() != 1) return false;
+        cur = cur->predecessor_at(0);
+      } else {
+        cur = cur->predecessor();
+      }
+      if (!cur) return false;
+    }
+    return true;
+  }
+  void set_loop_header(BasicBlock* block) {
+    DCHECK_IMPLIES(block, block->is_loop());
+#ifdef DEBUG
+    loop_header_set_ = true;
+#endif
+    loop_header_ = block;
+  }
+
  private:
   bool HasPhisOrRegisterMerges() const {
     if (!has_state()) {
@@ -298,6 +331,12 @@ class BasicBlock {
   MaybeSnapshot snapshot_;
   BasicBlock* real_jump_target_cache_ = nullptr;
   bool deferred_ = false;
+#ifdef DEBUG
+  // For optimizations we rely on every loop dominated by a loop header to have
+  // `in_loop` return true. Thus we verify that it is set on each block.
+  bool loop_header_set_ = false;
+#endif
+  BasicBlock* loop_header_;
 };
 
 inline base::SmallVector<BasicBlock*, 2> BasicBlock::successors() const {

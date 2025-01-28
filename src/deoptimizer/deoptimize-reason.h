@@ -21,6 +21,7 @@ namespace internal {
   V(DeoptimizeNow, "%_DeoptimizeNow")                                          \
   V(DivisionByZero, "division by zero")                                        \
   V(Hole, "hole")                                                              \
+  V(HoistedCheck, "deoptimization in loop-hoisted instruction")                \
   V(InstanceMigrationFailed, "instance migration failed")                      \
   V(InsufficientTypeFeedbackForCall, "Insufficient type feedback for call")    \
   V(InsufficientTypeFeedbackForConstruct,                                      \
@@ -149,6 +150,11 @@ constexpr bool IsDeoptimizationWithoutCodeInvalidation(
   // not be invalidated s.t. we may reenter it in the future.
   return reason == DeoptimizeReason::kPrepareForOnStackReplacement ||
          reason == DeoptimizeReason::kOSREarlyExit;
+}
+
+constexpr bool AlwaysKeepDeoptimizationReason(DeoptimizeReason reason) {
+  return IsDeoptimizationWithoutCodeInvalidation(reason) ||
+         reason == DeoptimizeReason::kHoistedCheck;
 }
 
 }  // namespace internal

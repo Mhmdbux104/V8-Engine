@@ -972,12 +972,16 @@ inline Label* MaglevAssembler::GetDeoptLabel(NodeT* node,
                                              DeoptimizeReason reason) {
   static_assert(NodeT::kProperties.can_eager_deopt());
   EagerDeoptInfo* deopt_info = node->eager_deopt_info();
-  if (deopt_info->reason() != DeoptimizeReason::kUnknown) {
-    DCHECK_EQ(deopt_info->reason(), reason);
+  if (deopt_info->reason() == DeoptimizeReason::kHoistedCheck) {
+    DCHECK(!AlwaysKeepDeoptimizationReason(reason));
+  } else {
+    if (deopt_info->reason() != DeoptimizeReason::kUnknown) {
+      DCHECK_EQ(deopt_info->reason(), reason);
+    }
+    deopt_info->set_reason(reason);
   }
   if (deopt_info->deopt_entry_label()->is_unused()) {
     code_gen_state()->PushEagerDeopt(deopt_info);
-    deopt_info->set_reason(reason);
   }
   return node->eager_deopt_info()->deopt_entry_label();
 }

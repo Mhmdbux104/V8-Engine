@@ -473,8 +473,6 @@ void TieringManager::NotifyICChanged(Tagged<FeedbackVector> vector) {
     if (v8_flags.profile_guided_optimization &&
         shared->cached_tiering_decision() <=
             CachedTieringDecision::kEarlySparkplug) {
-      DCHECK_LT(v8_flags.invocation_count_for_early_optimization,
-                FeedbackVector::kInvocationCountBeforeStableDeoptSentinel);
       if (vector->invocation_count_before_stable() <
           v8_flags.invocation_count_for_early_optimization) {
         // Record how many invocation count were consumed before the last IC
@@ -499,7 +497,7 @@ void TieringManager::NotifyICChanged(Tagged<FeedbackVector> vector) {
           new_invocation_count_before_stable =
               std::ceil(static_cast<float>(total_consumed_budget) / bytecodes);
         }
-        if (new_invocation_count_before_stable >=
+        if (new_invocation_count_before_stable >
             v8_flags.invocation_count_for_early_optimization) {
           vector->set_invocation_count_before_stable(
               v8_flags.invocation_count_for_early_optimization, kRelaxedStore);

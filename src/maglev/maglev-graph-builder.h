@@ -788,13 +788,13 @@ class MaglevGraphBuilder {
         ProcessMergePoint(offset, preserve_known_node_aspects);
       }
 
-      if (is_loop_effect_tracking_enabled() && merge_state->is_loop()) {
-        BeginLoopEffects(offset);
-      }
       // We pass nullptr for the `predecessor` argument of StartNewBlock because
       // this block is guaranteed to have a merge_state_, and hence to not have
       // a `predecessor_` field.
       StartNewBlock(offset, /*predecessor*/ nullptr);
+      if (is_loop_effect_tracking_enabled() && merge_state->is_loop()) {
+        BeginLoopEffects(current_block_);
+      }
     } else if (V8_UNLIKELY(current_block_ == nullptr)) {
       // If we don't have a current block, the bytecode must be dead (because of
       // some earlier deopt). Mark this bytecode dead too and return.
@@ -1727,7 +1727,7 @@ class MaglevGraphBuilder {
       // part of emitting the store.
       node->ClearUnstableNodeAspects(known_node_aspects());
       if (is_loop_effect_tracking()) {
-        loop_effects_->unstable_aspects_cleared = true;
+        loop_effects_->NodeClearedUnstableAspects(node);
       }
     }
 
@@ -1854,6 +1854,13 @@ class MaglevGraphBuilder {
     // stores within known_node_aspects. For this we could use a stack of
     // stores, which we push on split and pop on merge.
     unobserved_context_slot_stores_.clear();
+
+    BasicBlock* loop_header_block = nullptr;
+    if (is_loop_effect_tracking() && loop_effects_->loop_header &&
+        loop_effects_->loop_header->is_loop()) {
+      loop_header_block = loop_effects_->loop_header;
+    }
+    current_block_->set_loop_header(loop_header_block);
 
     BasicBlock* block = current_block_;
     current_block_ = nullptr;
@@ -2570,7 +2577,7 @@ class MaglevGraphBuilder {
                                     const Function& GetResult);
   MaybeReduceResult TryReduceTypeOf(ValueNode* value);
 
-  void BeginLoopEffects(int loop_header);
+  void BeginLoopEffects(BasicBlock* loop_header);
   void EndLoopEffects(int loop_header);
   void MergeIntoFrameState(BasicBlock* block, int target);
   void MergeDeadIntoFrameState(int target);

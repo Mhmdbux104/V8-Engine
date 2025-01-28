@@ -145,7 +145,7 @@ KnownNodeAspects::KnownNodeAspects(const KnownNodeAspects& other,
     }
 #endif
   } else if (optimistic_initial_state &&
-             !loop_effects->unstable_aspects_cleared) {
+             loop_effects->unstable_aspects_cleared.empty()) {
     node_infos = other.node_infos;
     any_map_for_any_node_is_unstable = other.any_map_for_any_node_is_unstable;
   } else {
@@ -154,7 +154,8 @@ KnownNodeAspects::KnownNodeAspects(const KnownNodeAspects& other,
                          NodeInfo::ClearUnstableMapsOnCopy{it.second});
     }
   }
-  if (optimistic_initial_state && !loop_effects->unstable_aspects_cleared) {
+  if (optimistic_initial_state &&
+      loop_effects->unstable_aspects_cleared.empty()) {
     // IMPORTANT: Whatever we clone here needs to be checked for consistency
     // in when we try to terminate the loop in `IsCompatibleWithLoopHeader`.
     if (loop_effects->objects_written.empty() &&
@@ -853,7 +854,7 @@ void MergePointInterpreterFrameState::set_loop_effects(
   loop_metadata_->loop_effects = loop_effects;
 }
 
-const LoopEffects* MergePointInterpreterFrameState::loop_effects() {
+LoopEffects* MergePointInterpreterFrameState::loop_effects() {
   DCHECK(is_loop());
   DCHECK(loop_metadata_.has_value());
   return loop_metadata_->loop_effects;

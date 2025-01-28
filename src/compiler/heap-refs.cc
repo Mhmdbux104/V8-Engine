@@ -1766,8 +1766,8 @@ ObjectRef FeedbackCellRef::value(JSHeapBroker* broker) const {
   return MakeRefAssumeMemoryFence(broker, object()->value(kAcquireLoad));
 }
 
-bool FeedbackVectorRef::was_once_deoptimized() const {
-  return object()->was_once_deoptimized();
+bool FeedbackVectorRef::deoptimized_in_hoisted_check() const {
+  return object()->deoptimized_in_hoisted_check();
 }
 
 OptionalObjectRef MapRef::GetStrongValue(JSHeapBroker* broker,
