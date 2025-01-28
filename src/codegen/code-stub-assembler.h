@@ -4761,6 +4761,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   void EmitElementStoreTypedArrayUpdateValue(
       TNode<Object> value, ElementsKind elements_kind,
       TNode<TValue> converted_value, TVariable<Object>* maybe_converted_value);
+
+  inline void TrySkipWriteBarrier(TNode<Object> object,
+                                  Label* if_needs_write_barrier);
 };
 
 class V8_EXPORT_PRIVATE CodeStubArguments {

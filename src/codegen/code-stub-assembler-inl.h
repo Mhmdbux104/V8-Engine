@@ -87,6 +87,19 @@ TNode<Object> CodeStubAssembler::CallFunction(TNode<Context> context,
                       args...);
 }
 
+void CodeStubAssembler::TrySkipWriteBarrier(TNode<Object> object,
+                                            Label* if_needs_write_barrier) {
+  TNode<BoolT> may_need_write_barrier =
+      IsPageFlagSet(BitcastTaggedToWord(object),
+                    MemoryChunk::kPointersFromHereAreInterestingMask);
+  // TODO(olivf): Also check the mark bit with V8_ENABLE_STICKY_MARK_BITS.
+  GotoIf(may_need_write_barrier, if_needs_write_barrier);
+
+  CSA_DCHECK(this, TaggedEqual(CallRuntime(Runtime::kIsNoWriteBarrierNeeded,
+                                           NoContextConstant(), object),
+                               TrueConstant()));
+}
+
 template <typename Function>
 TNode<Object> CodeStubAssembler::FastCloneJSObject(
     TNode<HeapObject> object, TNode<Map> source_map, TNode<Map> target_map,
@@ -214,9 +227,8 @@ TNode<Object> CodeStubAssembler::FastCloneJSObject(
     Label if_no_write_barrier(this),
         if_needs_write_barrier(this, Label::kDeferred);
 
-    TNode<BoolT> needs_write_barrier = IsPageFlagReset(
-        BitcastTaggedToWord(target), MemoryChunk::kIsInYoungGenerationMask);
-    Branch(needs_write_barrier, &if_needs_write_barrier, &if_no_write_barrier);
+    TrySkipWriteBarrier(target, &if_needs_write_barrier);
+    Goto(&if_no_write_barrier);
 
     BIND(&if_needs_write_barrier);
     EmitCopyLoop(true);
