@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "75716f9a_3d1eae2a",
+        "filename": "src/compiler/turboshaft/operations.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 116,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-28T08:06:01Z",
+      "side": 0,
+      "message": "This part is still true.",
+      "range": {
+        "startLine": 116,
+        "startChar": 5,
+        "endLine": 116,
+        "endChar": 80
+      },
+      "revId": "bbdec94fe48e6261716f5fa71c2b55151d293238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "ddb6859e_3193553e",
         "filename": "src/flags/flag-definitions.h",
         "patchSetId": 5
@@ -14,6 +37,24 @@
       "writtenOn": "2025-01-27T18:43:58Z",
       "side": 0,
       "message": "I first thought that there was only the wasm flag left, so I did most of the work before seing that.\n@nicohartmann@chromium.org, @dmercadier@chromium.org: Any reason you\u0027d want to keep the js flag for a bit longer? Given that you have been on the new ISel for even longer, I guess, not? 😊",
+      "revId": "bbdec94fe48e6261716f5fa71c2b55151d293238",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eef1b08f_844b69e2",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1503,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-28T08:06:01Z",
+      "side": 0,
+      "message": "As far as JS is concerned, I think that we indeed don\u0027t care about recreate-schedule anymore (and we haven\u0027t cared for a long time).\n\nAs far as builtins are concerned, recreate-schedule is anyways broken, because the new Float16 were not added to recreate-schedule, so I think that it makes sense to get rid of it.\n\n(not marking as \"resolved\" so that @nicohartmann@chromium.org can confirm)",
+      "parentUuid": "ddb6859e_3193553e",
       "revId": "bbdec94fe48e6261716f5fa71c2b55151d293238",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
