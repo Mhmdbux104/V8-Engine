@@ -1,0 +1,82 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0a2bc978_747b10cc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-01-28T15:30:46Z",
+      "side": 1,
+      "message": "lgtm, thanks for fixing this tricky issue",
+      "revId": "3b02ac877ac6d36974c11cb9fa5ec7f8d98869ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55a4a189_cfc0c7d7",
+        "filename": "include/cppgc/internal/member-storage.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 185,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-01-28T15:30:46Z",
+      "side": 1,
+      "message": "nit: perhaps Visit*, as discussed.",
+      "range": {
+        "startLine": 185,
+        "startChar": 24,
+        "endLine": 185,
+        "endChar": 47
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "c7c92a3a_bb841524",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "include/cppgc/internal/member-storage.h",
+              "range": {
+                "startLine": 185,
+                "startChar": 0,
+                "endLine": 188,
+                "endChar": 0
+              },
+              "replacement": "  static V8_INLINE void VisitPossiblePointers(const void* address, uintptr_t base,\n                                              Callback callback);\n"
+            },
+            {
+              "path": "include/cppgc/internal/member-storage.h",
+              "range": {
+                "startLine": 201,
+                "startChar": 0,
+                "endLine": 204,
+                "endChar": 0
+              },
+              "replacement": "void CompressedPointer::VisitPossiblePointers(const void* address, uintptr_t base,\n                                              Callback callback) {\n"
+            },
+            {
+              "path": "include/cppgc/internal/member-storage.h",
+              "range": {
+                "startLine": 285,
+                "startChar": 0,
+                "endLine": 287,
+                "endChar": 0
+              },
+              "replacement": "  static V8_INLINE void VisitPossiblePointers(const void* address, uintptr_t,\n                                              Callback callback) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3b02ac877ac6d36974c11cb9fa5ec7f8d98869ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
