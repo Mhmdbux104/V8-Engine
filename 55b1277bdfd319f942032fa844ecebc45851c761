@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7614a4dc_d80c08b8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-28T17:56:25Z",
+      "side": 1,
+      "message": "Hey arm folks, could you please take a look? Am I correct to assume that there isn\u0027t anything wrong with having 16 bytes stores and these shift optimizations should also be fine in those cases?",
+      "revId": "55b1277bdfd319f942032fa844ecebc45851c761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
