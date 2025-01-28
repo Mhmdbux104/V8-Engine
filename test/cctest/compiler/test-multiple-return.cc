@@ -286,11 +286,11 @@ void ReturnLastValue(MachineType type) {
 
     OptimizedCompilationInfo info(base::ArrayVector("testing"),
                                   handles.main_zone(), CodeKind::WASM_FUNCTION);
+    auto options = AssemblerOptions::Default(handles.main_isolate());
+    options.is_wasm = true;
     DirectHandle<Code> code =
-        Pipeline::GenerateCodeForTesting(
-            &info, handles.main_isolate(), desc, m.graph(),
-            AssemblerOptions::Default(handles.main_isolate()),
-            m.ExportForTest())
+        Pipeline::GenerateCodeForTesting(&info, handles.main_isolate(), desc,
+                                         m.graph(), options, m.ExportForTest())
             .ToHandleChecked();
 
     std::shared_ptr<wasm::NativeModule> module =
