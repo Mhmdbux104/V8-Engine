@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c85e1b07_13c156cc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-28T07:48:42Z",
+      "side": 1,
+      "message": "Please add a bug here and describe what you are going to do. Maybe this is also useful for Blink in a coulple of places.",
+      "revId": "efad4e0b7f2c16915204933ba795b3083c651b84",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
