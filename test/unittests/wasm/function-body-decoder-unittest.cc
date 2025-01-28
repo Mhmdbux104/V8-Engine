@@ -476,22 +476,45 @@ TEST_F(FunctionBodyDecoderTest, GetLocal_off_end) {
 }
 
 TEST_F(FunctionBodyDecoderTest, NumLocalBelowLimit) {
-  AddLocals(kWasmI32, kV8MaxWasmFunctionLocals - 1);
+  AddLocals(kWasmI32, max_wasm_function_locals() - 1);
   ExpectValidates(sigs.v_v(), {WASM_NOP});
 }
 
 TEST_F(FunctionBodyDecoderTest, NumLocalAtLimit) {
-  AddLocals(kWasmI32, kV8MaxWasmFunctionLocals);
+  AddLocals(kWasmI32, max_wasm_function_locals());
   ExpectValidates(sigs.v_v(), {WASM_NOP});
 }
 
 TEST_F(FunctionBodyDecoderTest, NumLocalAboveLimit) {
-  AddLocals(kWasmI32, kV8MaxWasmFunctionLocals + 1);
+  AddLocals(kWasmI32, max_wasm_function_locals() + 1);
   ExpectFailure(sigs.v_v(), {WASM_NOP});
 }
 
+TEST_F(FunctionBodyDecoderTest, NumLocalIncreaseLimit) {
+  uint32_t num_locals = 200'000;
+  v8_flags.wasm_max_function_locals = num_locals;
+
+  EXPECT_EQ(num_locals, max_wasm_function_locals());
+  AddLocals(kWasmI32, num_locals);
+  ExpectValidates(sigs.v_v(), {WASM_NOP});
+
+  AddLocals(kWasmI32, max_wasm_function_locals() + 1);
+  ExpectFailure(sigs.v_v(), {WASM_NOP});
+}
+
+TEST_F(FunctionBodyDecoderTest, NumLocalRuntimeIncreaseLimit) {
+  const uint32_t default_max_locals = max_wasm_function_locals();
+
+  AddLocals(kWasmI32, default_max_locals + 1);
+  ExpectFailure(sigs.v_v(), {WASM_NOP});
+
+  v8_flags.wasm_max_function_locals = 2 * (default_max_locals + 1);
+  AddLocals(kWasmI32, default_max_locals + 1);
+  ExpectValidates(sigs.v_v(), {WASM_NOP});
+}
+
 TEST_F(FunctionBodyDecoderTest, GetLocal_varint) {
-  const int kMaxLocals = kV8MaxWasmFunctionLocals - 1;
+  const int kMaxLocals = max_wasm_function_locals() - 1;
   AddLocals(kWasmI32, kMaxLocals);
 
   ExpectValidates(sigs.i_i(), {kExprLocalGet, U32V_1(66)});
@@ -512,7 +535,7 @@ TEST_F(FunctionBodyDecoderTest, GetLocal_varint) {
 }
 
 TEST_F(FunctionBodyDecoderTest, GetLocal_toomany) {
-  AddLocals(kWasmI32, kV8MaxWasmFunctionLocals - 100);
+  AddLocals(kWasmI32, max_wasm_function_locals() - 100);
   AddLocals(kWasmI32, 100);
 
   ExpectValidates(sigs.i_v(), {kExprLocalGet, U32V_1(66)});
@@ -3274,7 +3297,7 @@ TEST_F(FunctionBodyDecoderTest, IfParam) {
 }
 
 TEST_F(FunctionBodyDecoderTest, Regression709741) {
-  AddLocals(kWasmI32, kV8MaxWasmFunctionLocals - 1);
+  AddLocals(kWasmI32, max_wasm_function_locals() - 1);
   ExpectValidates(sigs.v_v(), {WASM_NOP});
   uint8_t code[] = {WASM_NOP, WASM_END};
 

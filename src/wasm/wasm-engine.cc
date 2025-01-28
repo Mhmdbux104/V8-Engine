@@ -2172,6 +2172,10 @@ uint32_t max_table_init_entries() {
                   v8_flags.wasm_max_table_size.value());
 }
 
+uint32_t max_wasm_function_locals() {
+  return v8_flags.wasm_max_function_locals.value();
+}
+
 // {max_module_size} is declared in wasm-limits.h.
 size_t max_module_size() {
   // Clamp the value of --wasm-max-module-size between 16 and the maximum

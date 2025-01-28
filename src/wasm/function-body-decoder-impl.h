@@ -1555,8 +1555,8 @@ class WasmDecoder : public Decoder {
         DecodeError(pc + total_length, "invalid local count");
         return 0;
       }
-      DCHECK_LE(num_locals_, kV8MaxWasmFunctionLocals);
-      if (!VALIDATE(count <= kV8MaxWasmFunctionLocals - num_locals_)) {
+      DCHECK_LE(num_locals_, max_wasm_function_locals());
+      if (!VALIDATE(count <= max_wasm_function_locals() - num_locals_)) {
         DecodeError(pc + total_length, "local count too large");
         return 0;
       }

@@ -1608,6 +1608,8 @@ DEFINE_BOOL(wasm_native_module_cache, true, "enable the native module cache")
 // The actual value used at runtime is clamped to kV8MaxWasmMemory{32,64}Pages.
 DEFINE_UINT(wasm_max_mem_pages, kMaxUInt32,
             "maximum number of 64KiB memory pages per wasm memory")
+DEFINE_UINT(wasm_max_function_locals, 50'000,
+            "maximum number of locals in a wasm function")
 DEFINE_UINT(wasm_max_table_size, wasm::kV8MaxWasmTableSize,
             "maximum table size of a wasm instance")
 DEFINE_UINT(wasm_max_committed_code_mb, kMaxCommittedWasmCodeMB,
