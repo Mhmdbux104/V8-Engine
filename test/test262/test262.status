@@ -2576,8 +2576,6 @@
   'staging/sm/TypedArray/toReversed-detached': [FAIL],
   'staging/sm/TypedArray/toSorted-detached': [FAIL],
   'staging/sm/TypedArray/toString': [FAIL],
-  'staging/sm/TypedArray/with': [FAIL],
-  'staging/sm/TypedArray/with-detached': [FAIL],
 }],
 # end import test262@d49db639a89df9cc2b6c02554beb41acaec95c38
 ####
@@ -2585,8 +2583,6 @@
 ####
 # Roll-watcher patch
 [ALWAYS, {
-  'built-ins/TypedArray/prototype/with/order-of-evaluation': [SKIP],
-  'built-ins/TypedArray/prototype/with/valid-typedarray-index-checked-after-coercions': [SKIP],
   'intl402/DurationFormat/prototype/format/digital-style-with-hours-display-auto-with-zero-hour': [SKIP],
   'staging/sm/Temporal/PlainDate/from-indian': [SKIP],
   'staging/sm/Temporal/PlainDate/from-islamic-umalqura': [SKIP],
