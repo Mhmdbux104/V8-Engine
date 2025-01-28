@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10910d78_c12beb9d",
+        "filename": "test/unittests/test-utils.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-01-28T09:22:16Z",
+      "side": 1,
+      "message": "This is a side channel to allow a mixin without parameter to set up a custom CppHeap. It\u0027s a bit ugly, but I could not come up with a better solution.",
+      "revId": "22df7d0e41ec87ef7c99cdfdcb0e8259f9cd9b92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf85f60c_ca568321",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-01-28T09:22:16Z",
+      "side": 1,
+      "message": "PTAL, this is an alternative to https://chromium-review.googlesource.com/c/v8/v8/+/6190816, which would introduce `ReplaceCppHeapForTesting` to solve the same issue.",
+      "revId": "bd55c3b44e7f8ba9f649107e7def44f4084178a1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
