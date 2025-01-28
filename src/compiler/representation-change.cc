@@ -573,7 +573,8 @@ Node* RepresentationChanger::GetTaggedRepresentationFor(
       // low 32 bits (so we can pick uint32 safely).
       op = simplified()->ChangeUint32ToTagged();
     } else if (node->op()->opcode() ==
-               IrOpcode::kTruncateFloat64ToFloat16RawBits) {
+                   IrOpcode::kTruncateFloat64ToFloat16RawBits ||
+               output_type.Is(cache_->kFloat16)) {
       // Handled in DoFloat16RawBitsToNumber. Case For Float16
       op = simplified()->ChangeUint32ToTagged();
     } else {
