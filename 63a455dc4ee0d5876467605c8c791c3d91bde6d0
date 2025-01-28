@@ -16,6 +16,23 @@
       "message": "PTAL, I (actually mlippautz) found a better solution.",
       "revId": "63a455dc4ee0d5876467605c8c791c3d91bde6d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "495f30a4_cbb20929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-28T15:19:41Z",
+      "side": 1,
+      "message": "Much nicer fix, thanks! 😊",
+      "revId": "63a455dc4ee0d5876467605c8c791c3d91bde6d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
