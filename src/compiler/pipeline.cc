@@ -158,8 +158,10 @@ namespace v8 {
 namespace internal {
 namespace compiler {
 
+#if 0
 static constexpr char kMachineGraphVerifierZoneName[] =
     "machine-graph-verifier-zone";
+#endif
 static constexpr char kPipelineCompilationJobZoneName[] =
     "pipeline-compilation-job-zone";
 
@@ -187,8 +189,10 @@ class PipelineImpl final {
   void Revectorize();
 #endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
+#if 0
   // Substep B.2. Select instructions from a scheduled graph.
   bool SelectInstructions(Linkage* linkage);
+#endif
 
   // Substep B.3. Run register allocation on the instruction sequence.
   bool AllocateRegisters(CallDescriptor* call_descriptor,
@@ -208,8 +212,10 @@ class PipelineImpl final {
 
   void VerifyGeneratedCodeIsIdempotent();
   void RunPrintAndVerify(const char* phase, bool untyped = false);
+#if 0
   bool SelectInstructionsAndAssemble(CallDescriptor* call_descriptor);
   MaybeHandle<Code> GenerateCode(CallDescriptor* call_descriptor);
+#endif
   void AllocateRegisters(const RegisterConfiguration* config,
                          CallDescriptor* call_descriptor, bool run_verifier);
 
@@ -524,6 +530,8 @@ TurbofanPipelineStatistics* CreatePipelineStatistics(
     turboshaft_pipeline.AssembleCode(linkage);
     return true;
   } else {
+    UNREACHABLE();
+#if 0
     // Otherwise, reconstruct a Turbofan graph. Note that this will
     // automatically release {turboshaft_data}'s graph component.
     turboshaft_pipeline.RecreateTurbofanGraph(turbofan_pipeline->data(),
@@ -533,6 +541,7 @@ TurbofanPipelineStatistics* CreatePipelineStatistics(
     if (!turbofan_pipeline->SelectInstructions(linkage)) return false;
     turbofan_pipeline->AssembleCode(linkage);
     return true;
+#endif
   }
 }
 
@@ -1699,6 +1708,7 @@ struct RevectorizePhase {
 };
 #endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
+#if 0
 struct InstructionSelectionPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(SelectInstructions)
 
@@ -1740,6 +1750,7 @@ struct InstructionSelectionPhase {
     return std::nullopt;
   }
 };
+#endif
 
 struct BitcastElisionPhase {
   DECL_PIPELINE_PHASE_CONSTANTS(BitcastElision)
@@ -2011,6 +2022,12 @@ class WasmHeapStubCompilationJob final : public TurbofanCompilationJob {
         zone_stats_(zone->allocator()),
         zone_(std::move(zone)),
         graph_(graph),
+        turboshaft_data_(
+            &zone_stats_,
+            // wrapper_info_.code_kind == CodeKind::JS_TO_WASM_FUNCTION
+            //                ? turboshaft::TurboshaftPipelineKind::kJSToWasm :
+            turboshaft::TurboshaftPipelineKind::kWasm, isolate, &info_,
+            options),
         data_(&zone_stats_, &info_, isolate, wasm::GetWasmEngine()->allocator(),
               graph_, nullptr, nullptr, nullptr,
               zone_->New<NodeOriginTable>(graph_), nullptr, options, nullptr),
@@ -2033,6 +2050,7 @@ class WasmHeapStubCompilationJob final : public TurbofanCompilationJob {
   ZoneStats zone_stats_;
   const std::unique_ptr<Zone> zone_;
   Graph* const graph_;
+  turboshaft::PipelineData turboshaft_data_;
   TFPipelineData data_;
   PipelineImpl pipeline_;
 };
@@ -2256,16 +2274,51 @@ CompilationJob::Status WasmHeapStubCompilationJob::ExecuteJobImpl(
   pipeline_.RunPrintAndVerify("V8.WasmMachineCode", true);
   pipeline_.Run<MemoryOptimizationPhase>();
   pipeline_.ComputeScheduledGraph();
-  if (pipeline_.SelectInstructionsAndAssemble(call_descriptor_)) {
-    return CompilationJob::SUCCEEDED;
+
+  // if (pipeline_.SelectInstructionsAndAssemble(call_descriptor_)) {
+  //   return CompilationJob::SUCCEEDED;
+  // }
+  // return CompilationJob::FAILED;
+
+  // TODO(nicohartmann): This only works here because source positions are not
+  // actually allocated inside the graph zone of TFPipelineData. We should
+  // properly allocate source positions inside Turboshaft's graph zone right
+  // from the beginning.
+  // turboshaft_data_.InitializeGraphComponent(data_.source_positions());
+
+  // Zone printing_zone(&allocator, ZONE_NAME);
+  // turboshaft::PrintTurboshaftGraph(&turboshaft_data_, &printing_zone,
+  //                                  code_tracer, "Graph generation");
+
+  // data.BeginPhaseKind("V8.WasmOptimization");
+  turboshaft::Pipeline turboshaft_pipeline(&turboshaft_data_);
+
+  // turboshaft_data_.InitializeBrokerAndDependencies(data_.broker_ptr(),
+  //                                                  data_.dependencies());
+
+  // We convert the turbofan graph to turboshaft.
+  Linkage linkage(call_descriptor_);
+  if (!turboshaft_pipeline.CreateGraphFromTurbofan(&data_, &linkage)) {
+    // data_.EndPhaseKind();
+    return FAILED;
   }
-  return CompilationJob::FAILED;
+
+  // We need to run simplification to normalize some patterns for instruction
+  // selection (e.g. loads and stores).
+  turboshaft_pipeline.RunSimplificationAndNormalizationPhase();
+
+  const bool success = GenerateCodeFromTurboshaftGraph(
+      v8_flags.turboshaft_instruction_selection, &linkage, turboshaft_pipeline,
+      &pipeline_, data_.osr_helper_ptr());
+  return success ? SUCCEEDED : FAILED;
 }
 
 CompilationJob::Status WasmHeapStubCompilationJob::FinalizeJobImpl(
     Isolate* isolate) {
   return FinalizeWrapperCompilation(
-      &pipeline_, &info_, call_descriptor_, isolate,
+      &turboshaft_data_, &info_, call_descriptor_, isolate,
+      //  return FinalizeWrapperCompilation(
+      //      &pipeline_, &info_, call_descriptor_, isolate,
       "WasmHeapStubCompilationJob::FinalizeJobImpl");
 }
 
@@ -2800,6 +2853,7 @@ PipelineCompilationJob::Status CodeAssemblerCompilationJob::FinalizeJobImpl(
   return SUCCEEDED;
 }
 
+#if 0
 class CodeAssemblerTurbofanCompilationJob final
     : public CodeAssemblerCompilationJob {
  public:
@@ -2902,6 +2956,7 @@ Handle<Code> CodeAssemblerTurbofanCompilationJob::FinalizeCode(
     return second_pipeline_->pipeline.FinalizeCode().ToHandleChecked();
   }
 }
+#endif
 
 class CodeAssemblerTurboshaftCompilationJob final
     : public CodeAssemblerCompilationJob {
@@ -2994,10 +3049,13 @@ Pipeline::NewCSLinkageCodeStubBuiltinCompilationJob(
         get_call_descriptor, CodeKind::BUILTIN, name, profile_data,
         finalize_order);
   } else {
+    UNREACHABLE();
+#if 0
     return std::make_unique<CodeAssemblerTurbofanCompilationJob>(
         isolate, builtin, generator, installer, assembler_options,
         get_call_descriptor, CodeKind::BUILTIN, name, profile_data,
         finalize_order);
+#endif
   }
 }
 
@@ -3018,10 +3076,13 @@ Pipeline::NewJSLinkageCodeStubBuiltinCompilationJob(
         get_call_descriptor, CodeKind::BUILTIN, name, profile_data,
         finalize_order);
   } else {
+    UNREACHABLE();
+#if 0
     return std::make_unique<CodeAssemblerTurbofanCompilationJob>(
         isolate, builtin, generator, installer, assembler_options,
         get_call_descriptor, CodeKind::BUILTIN, name, profile_data,
         finalize_order);
+#endif
   }
 }
 
@@ -3045,10 +3106,13 @@ Pipeline::NewBytecodeHandlerCompilationJob(
         get_call_descriptor, CodeKind::BYTECODE_HANDLER, name, profile_data,
         finalize_order);
   } else {
+    UNREACHABLE();
+#if 0
     return std::make_unique<CodeAssemblerTurbofanCompilationJob>(
         isolate, builtin, generator, installer, assembler_options,
         get_call_descriptor, CodeKind::BYTECODE_HANDLER, name, profile_data,
         finalize_order);
+#endif
   }
 }
 
@@ -3065,9 +3129,12 @@ CodeAssemblerCompilationJob::NewJobForTesting(
         isolate, builtin, generator, installer, assembler_options,
         get_call_descriptor, code_kind, name, nullptr, -1);
   } else {
+    UNREACHABLE();
+#if 0
     return std::make_unique<CodeAssemblerTurbofanCompilationJob>(
         isolate, builtin, generator, installer, assembler_options,
         get_call_descriptor, code_kind, name, nullptr, -1);
+#endif
   }
 }
 
@@ -3216,11 +3283,30 @@ wasm::WasmCompilationResult Pipeline::GenerateCodeForWasmNativeStub(
   pipeline.ComputeScheduledGraph();
 
   Linkage linkage(call_descriptor);
-  CHECK(pipeline.SelectInstructions(&linkage));
-  pipeline.AssembleCode(&linkage);
 
-  auto result = WrapperCompilationResult(pipeline.code_generator(),
+  // CHECK(pipeline.SelectInstructions(&linkage));
+  // pipeline.AssembleCode(&linkage);
+
+  // FIXME: Is this the right pipeline kind?
+  turboshaft::PipelineData turboshaft_data(
+      &zone_stats, turboshaft::TurboshaftPipelineKind::kWasm, nullptr, &info,
+      options);
+  turboshaft::Pipeline turboshaft_pipeline(&turboshaft_data);
+
+  CHECK(turboshaft_pipeline.CreateGraphFromTurbofan(&data, &linkage));
+  // We need to run simplification to normalize some patterns for instruction
+  // selection (e.g. loads and stores).
+  turboshaft_pipeline.RunSimplificationAndNormalizationPhase();
+
+  CHECK(GenerateCodeFromTurboshaftGraph(
+      v8_flags.turboshaft_instruction_selection, &linkage, turboshaft_pipeline,
+      &pipeline, data.osr_helper_ptr()));
+
+  // auto result = WrapperCompilationResult(pipeline.code_generator(),
+  //                                        call_descriptor, kind);
+  auto result = WrapperCompilationResult(turboshaft_data.code_generator(),
                                          call_descriptor, kind);
+
   DCHECK(result.succeeded());
   CodeTracer* code_tracer = nullptr;
   if (info.trace_turbo_json() || info.trace_turbo_graph()) {
@@ -3704,6 +3790,9 @@ MaybeHandle<Code> Pipeline::GenerateCodeForTesting(
   TFPipelineData data(&zone_stats, info, isolate, isolate->allocator(), graph,
                       nullptr, schedule, nullptr, node_positions, nullptr,
                       options, nullptr);
+  turboshaft::PipelineData turboshaft_data(
+      &zone_stats, turboshaft::TurboshaftPipelineKind::kCSA, isolate, info,
+      options);
   PipelineJobScope scope(&data, isolate->counters()->runtime_call_stats());
   std::unique_ptr<TurbofanPipelineStatistics> pipeline_statistics;
   if (v8_flags.turbo_stats || v8_flags.turbo_stats_nvp) {
@@ -3713,6 +3802,7 @@ MaybeHandle<Code> Pipeline::GenerateCodeForTesting(
   }
 
   PipelineImpl pipeline(&data);
+  turboshaft::Pipeline turboshaft_pipeline(&turboshaft_data);
 
   if (info->trace_turbo_json()) {
     TurboJsonFile json_of(info, std::ios_base::trunc);
@@ -3727,12 +3817,40 @@ MaybeHandle<Code> Pipeline::GenerateCodeForTesting(
     pipeline.ComputeScheduledGraph();
   }
 
-  Handle<Code> code;
-  if (pipeline.GenerateCode(call_descriptor).ToHandle(&code) &&
-      pipeline.CommitDependencies(code)) {
-    return code;
+  if (v8_flags.turboshaft_instruction_selection) {
+    Linkage linkage(call_descriptor);
+
+    // We convert the turbofan graph to turboshaft.
+    if (!turboshaft_pipeline.CreateGraphFromTurbofan(&data, &linkage)) {
+      return {};
+    }
+
+    // We need to run simplification to normalize some patterns for instruction
+    // selection (e.g. loads and stores).
+    turboshaft_pipeline.RunSimplificationAndNormalizationPhase();
+
+    if (!GenerateCodeFromTurboshaftGraph(true, &linkage, turboshaft_pipeline,
+                                         nullptr, data.osr_helper_ptr())) {
+      return {};
+    }
+
+    MaybeHandle<Code> maybe_code = turboshaft_pipeline.FinalizeCode();
+    Handle<Code> code;
+    if (maybe_code.ToHandle(&code)) {
+      return code;
+    }
+    return {};
+  } else {
+    UNREACHABLE();
+#if 0
+    Handle<Code> code;
+    if (pipeline.GenerateCode(call_descriptor).ToHandle(&code) &&
+        pipeline.CommitDependencies(code)) {
+      return code;
+    }
+    return {};
+#endif
   }
-  return {};
 }
 
 // static
@@ -3822,6 +3940,7 @@ void PipelineImpl::ComputeScheduledGraph() {
 void PipelineImpl::Revectorize() { Run<RevectorizePhase>(); }
 #endif  // V8_ENABLE_WASM_SIMD256_REVEC
 
+#if 0
 bool PipelineImpl::SelectInstructions(Linkage* linkage) {
   auto call_descriptor = linkage->GetIncomingDescriptor();
   TFPipelineData* data = this->data_;
@@ -3922,6 +4041,7 @@ bool PipelineImpl::SelectInstructions(Linkage* linkage) {
 
   return AllocateRegisters(call_descriptor, true);
 }
+#endif
 
 bool PipelineImpl::AllocateRegisters(CallDescriptor* call_descriptor,
                                      bool has_dummy_end_block) {
@@ -4073,6 +4193,7 @@ MaybeHandle<Code> PipelineImpl::FinalizeCode(bool retire_broker) {
   return code;
 }
 
+#if 0
 bool PipelineImpl::SelectInstructionsAndAssemble(
     CallDescriptor* call_descriptor) {
   Linkage linkage(call_descriptor);
@@ -4091,6 +4212,7 @@ MaybeHandle<Code> PipelineImpl::GenerateCode(CallDescriptor* call_descriptor) {
   }
   return FinalizeCode();
 }
+#endif
 
 bool PipelineImpl::CommitDependencies(Handle<Code> code) {
   return data_->dependencies() == nullptr ||
