@@ -16,6 +16,86 @@
       "message": "Addressed the comments!",
       "revId": "64d7aa0167b0de433c03083547fc3c80a8565582",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb0aaaca_08762b5e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2025-01-29T23:54:35Z",
+      "side": 1,
+      "message": "Looking good! Just a few more small comments.",
+      "revId": "64d7aa0167b0de433c03083547fc3c80a8565582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5d61a58_91ef4f2f",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4471,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2025-01-29T23:54:35Z",
+      "side": 1,
+      "message": "Sorry I missed this in the previous iteration, but we can\u0027t do `NewSubString` here, because `TraceScriptRundownSources` is called while iterating the heap with a `HeapObjectIterator`. Any allocation on the Isolate\u0027s heap could cause garbage collection to run, which would move around existing objects and break the in-progress heap iteration. I think that the simple solution would be to start by calling ToCString() on the original `source` string, and then using the `std::string(const char*, size_t)` constructor to build substrings.",
+      "range": {
+        "startLine": 4471,
+        "startChar": 32,
+        "endLine": 4471,
+        "endChar": 44
+      },
+      "revId": "64d7aa0167b0de433c03083547fc3c80a8565582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13ae3e24_5a27f520",
+        "filename": "src/objects/script.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2025-01-29T23:54:35Z",
+      "side": 1,
+      "message": "nit: remember to remove these static declarations",
+      "revId": "64d7aa0167b0de433c03083547fc3c80a8565582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "abcfa4d9_1818d1d8",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2025-01-29T23:54:35Z",
+      "side": 1,
+      "message": "Nit: within a block of code where garbage collection is disallowed (such as while iterating the heap), it\u0027s a little more efficient to use Tagged\u003cT\u003e instead of DirectHandle\u003cT\u003e. So you could just do `Tagged\u003cScript\u003e \u003d Cast\u003cScript\u003e(obj)`.",
+      "range": {
+        "startLine": 649,
+        "startChar": 8,
+        "endLine": 649,
+        "endChar": 20
+      },
+      "revId": "64d7aa0167b0de433c03083547fc3c80a8565582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
