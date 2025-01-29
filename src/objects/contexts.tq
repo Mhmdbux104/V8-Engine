@@ -301,6 +301,7 @@ macro StoreScriptContextAndUpdateSlotProperty(
       Cast<FixedArray>(sideData) otherwise return;
   if (sideDataFixedArray.length == 0) {
     // No side data (maybe the const tracking let flag is not on).
+    c.elements[index] = newValue;
     return;
   }
 
