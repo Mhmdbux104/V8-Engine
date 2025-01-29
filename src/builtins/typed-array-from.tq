@@ -164,7 +164,9 @@ transitioning javascript builtin TypedArrayFrom(
       const length = GetLengthProperty(arrayLike);
 
       try {
-        finalLength = ChangeSafeIntegerNumberToUintPtr(length)
+        // Memory inside the sandbox might be corrputed -> we cannot assume the
+        // value is a safe integer.
+        finalLength = ChangeNumberToUintPtrCrashIfNotSafe(length)
             otherwise IfInvalidLength;
         finalSource = arrayLike;
       } label IfInvalidLength deferred {

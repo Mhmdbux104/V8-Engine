@@ -115,8 +115,9 @@ macro CalculateWorkArrayLength(
   //               https://crbug.com/v8/7970.
   let clampedReceiverLength: uintptr;
   try {
+    // Memory inside the sandbox might be corrputed -> we cannot assume the value is a safe integer.
     clampedReceiverLength =
-        ChangeSafeIntegerNumberToUintPtr(initialReceiverLength)
+        ChangeNumberToUintPtrCrashIfNotSafe(initialReceiverLength)
         otherwise UIntPtrOverflow;
     if (clampedReceiverLength > kSmiMaxValue) {
       clampedReceiverLength = kSmiMaxValue;

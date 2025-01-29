@@ -1754,6 +1754,17 @@ macro ChangeSafeIntegerNumberToUintPtr(value: Number):
   }
 }
 
+@export
+macro ChangeNumberToUintPtrCrashIfNotSafe(value: Number):
+    uintptr labels IfUIntPtrOverflow {
+  try {
+    return TryNumberToUintPtr(value, kModeValueIsAnyNumber)
+        otherwise InvalidValue, IfUIntPtrOverflow, InvalidValue;
+  } label InvalidValue {
+    unreachable;
+  }
+}
+
 transitioning macro ToUintPtr(implicit context: Context)(value: JSAny):
     uintptr labels IfLessThanZero, IfUIntPtrOverflow, IfSafeIntegerOverflow {
   if (value == Undefined) return 0;

@@ -123,8 +123,12 @@ transitioning macro TypedArrayPrototypeSetArray(
 
   // 7. If srcLength + targetOffset > targetLength, throw a RangeError
   //   exception.
-  const srcLength = ChangeSafeIntegerNumberToUintPtr(srcLengthNum)
+
+  // Memory inside the sandbox might be corrputed -> we cannot assume the value
+  // is a safe integer.
+  const srcLength = ChangeNumberToUintPtrCrashIfNotSafe(srcLengthNum)
       otherwise IfOffsetOutOfBounds;
+
   CheckIntegerIndexAdditionOverflow(srcLength, targetOffset, targetLength)
       otherwise IfOffsetOutOfBounds;
 
