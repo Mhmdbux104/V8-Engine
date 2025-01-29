@@ -297,12 +297,16 @@ macro StoreScriptContextAndUpdateSlotProperty(
   const sideData: Object = *ContextSlot(
       scriptContext, ContextSlot::CONTEXT_SIDE_TABLE_PROPERTY_INDEX);
 
-  const sideDataFixedArray: FixedArray =
-      Cast<FixedArray>(sideData) otherwise return;
-  if (sideDataFixedArray.length == 0) {
-    // No side data (maybe the const tracking let flag is not on).
+  if (sideData == kEmptyFixedArray) {
+    // No side data (maybe the context was created while the side data
+    // collection was disabled).
+    c.elements[index] = newValue;
     return;
   }
+
+  dcheck(Is<FixedArray>(sideData));
+  const sideDataFixedArray: FixedArray = UnsafeCast<FixedArray>(sideData);
+  dcheck(sideDataFixedArray.length > 0);
 
   const oldValue = c.elements[index];
   if (oldValue == TheHole) {
@@ -489,12 +493,15 @@ macro TryLoadMutableHeapNumber(
   const sideData: Object = *ContextSlot(
       scriptContext, ContextSlot::CONTEXT_SIDE_TABLE_PROPERTY_INDEX);
 
-  const sideDataFixedArray: FixedArray =
-      Cast<FixedArray>(sideData) otherwise return val;
-  if (sideDataFixedArray.length == 0) {
-    // No side data (maybe the const tracking let flag is not on).
+  if (sideData == kEmptyFixedArray) {
+    // No side data (maybe the context was created while the side data
+    // collection was disabled).
     return val;
   }
+
+  dcheck(Is<FixedArray>(sideData));
+  const sideDataFixedArray: FixedArray = UnsafeCast<FixedArray>(sideData);
+  dcheck(sideDataFixedArray.length > 0);
 
   let property: intptr;
   typeswitch (sideDataFixedArray.objects[sideDataIndex]) {
