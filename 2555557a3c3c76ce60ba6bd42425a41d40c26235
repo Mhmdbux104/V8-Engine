@@ -18,6 +18,64 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a9e9fdca_f47eecaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-29T09:20:03Z",
+      "side": 1,
+      "message": "Thanks, looking fine, thanks for porting this over! 😊",
+      "parentUuid": "50ebb9a7_ec4a0f78",
+      "revId": "2555557a3c3c76ce60ba6bd42425a41d40c26235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f6cfef6_3c6490ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-29T09:20:03Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "2555557a3c3c76ce60ba6bd42425a41d40c26235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "191ca509_4db41121",
+        "filename": "test/unittests/compiler/arm/turboshaft-instruction-selector-arm-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 236,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-29T09:20:03Z",
+      "side": 1,
+      "message": "Yay, my all time favorite, comma separated variable definitions for pointer-typed variables. 😂\n(Though totally fine here in these tests, no action required.)",
+      "range": {
+        "startLine": 236,
+        "startChar": 25,
+        "endLine": 236,
+        "endChar": 29
+      },
+      "revId": "2555557a3c3c76ce60ba6bd42425a41d40c26235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7e854289_c63c9076",
@@ -31,6 +89,30 @@
       "writtenOn": "2025-01-28T14:08:13Z",
       "side": 1,
       "message": "This is the only test that I disabled in this CL; I\u0027ll fix it in the next CL.",
+      "range": {
+        "startLine": 939,
+        "startChar": 0,
+        "endLine": 988,
+        "endChar": 6
+      },
+      "revId": "2555557a3c3c76ce60ba6bd42425a41d40c26235",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1c66e061_9d471495",
+        "filename": "test/unittests/compiler/arm/turboshaft-instruction-selector-arm-unittest.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 988,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-29T09:20:03Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "7e854289_c63c9076",
       "range": {
         "startLine": 939,
         "startChar": 0,
