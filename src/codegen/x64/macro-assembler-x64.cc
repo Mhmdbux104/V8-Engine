@@ -657,7 +657,7 @@ void MacroAssembler::ResolveCodePointerHandle(Register destination,
                                               Register handle) {
   DCHECK(!AreAliased(handle, destination));
   Register table = destination;
-  LoadAddress(table, ExternalReference::code_pointer_table_address());
+  Load(table, ExternalReference::code_pointer_table_base_address());
   shrl(handle, Immediate(kCodePointerHandleShift));
   // The code pointer table entry size is 16 bytes, so we have to do an
   // explicit shift first (times_16 doesn't exist).
@@ -675,8 +675,7 @@ void MacroAssembler::LoadCodeEntrypointViaCodePointer(Register destination,
   DCHECK(!AreAliased(destination, kScratchRegister));
   DCHECK(!field_operand.AddressUsesRegister(kScratchRegister));
   DCHECK_NE(tag, kInvalidEntrypointTag);
-  LoadAddress(kScratchRegister,
-              ExternalReference::code_pointer_table_address());
+  Load(kScratchRegister, ExternalReference::code_pointer_table_base_address());
   movl(destination, field_operand);
   shrl(destination, Immediate(kCodePointerHandleShift));
   shll(destination, Immediate(kCodePointerTableEntrySizeLog2));

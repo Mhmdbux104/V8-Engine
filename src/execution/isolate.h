@@ -2248,6 +2248,10 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     return reinterpret_cast<Address>(
         &isolate_data_.shared_trusted_pointer_table_);
   }
+
+  Address code_pointer_table_base_address() {
+    return isolate_data_.code_pointer_table_base_address_;
+  }
 #endif  // V8_ENABLE_SANDBOX
 
   Address continuation_preserved_embedder_data_address() {

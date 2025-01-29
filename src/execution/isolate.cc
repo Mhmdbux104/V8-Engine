@@ -4267,6 +4267,10 @@ void Isolate::CheckIsolateLayout() {
   CHECK_EQ(static_cast<int>(
                OFFSET_OF(Isolate, isolate_data_.shared_trusted_pointer_table_)),
            Internals::kIsolateSharedTrustedPointerTableAddressOffset);
+
+  CHECK_EQ(static_cast<int>(OFFSET_OF(
+               Isolate, isolate_data_.code_pointer_table_base_address_)),
+           Internals::kIsolateCodePointerTableBaseAddressOffset);
 #endif
   CHECK_EQ(static_cast<int>(
                OFFSET_OF(Isolate, isolate_data_.api_callback_thunk_argument_)),
