@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f4227d8_39527e58",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 602,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-29T00:35:14Z",
+      "side": 1,
+      "message": "I first implemented `ToBoolean` but then found this method that seems to be the equivalent to what we want, so I removed my copy.",
+      "range": {
+        "startLine": 602,
+        "startChar": 6,
+        "endLine": 602,
+        "endChar": 26
+      },
+      "revId": "7febfdc894a1482e7053d6f94b7eb43c84627254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "74cbf6d2_9dcaeef9",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 609,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-29T00:35:14Z",
+      "side": 1,
+      "message": "This part is added to pass the following test `test262/data/test/built-ins/Uint8Array/prototype/toBase64/detached-buffer.js`",
+      "range": {
+        "startLine": 609,
+        "startChar": 6,
+        "endLine": 609,
+        "endChar": 43
+      },
+      "revId": "7febfdc894a1482e7053d6f94b7eb43c84627254",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

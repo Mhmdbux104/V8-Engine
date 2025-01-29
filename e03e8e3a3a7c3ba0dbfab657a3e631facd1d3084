@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "911d8f15_f9a0173b",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-29T00:35:14Z",
+      "side": 1,
+      "message": "Added because we cannnot call `NewRawOneByteString` with length 0 and the result will be an empty string, so better to return sooner.",
+      "range": {
+        "startLine": 624,
+        "startChar": 2,
+        "endLine": 626,
+        "endChar": 3
+      },
+      "revId": "e03e8e3a3a7c3ba0dbfab657a3e631facd1d3084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
