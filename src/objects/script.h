@@ -236,6 +236,9 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
 
   bool IsUserJavaScript() const;
 
+  void TraceScriptRundown();
+  void TraceScriptRundownSources();
+
   // Wrappers for GetPositionInfo
   static int GetColumnNumber(DirectHandle<Script> script, int code_offset);
   int GetColumnNumber(int code_pos) const;
@@ -249,6 +252,10 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
   static MaybeHandle<SharedFunctionInfo> FindSharedFunctionInfo(
       DirectHandle<Script> script, IsolateT* isolate,
       FunctionLiteral* function_literal);
+
+  static void TraceScriptRundown(DirectHandle<Script> script, Isolate* isolate);
+  static void TraceScriptRundownSources(DirectHandle<Script> script,
+                                        Isolate* isolate);
 
   // Iterate over all script objects on the heap.
   class V8_EXPORT_PRIVATE Iterator {
