@@ -10582,6 +10582,12 @@ void Isolate::AtomicsWaitWakeHandle::Wake() {
   reinterpret_cast<i::AtomicsWaitWakeHandle*>(this)->Wake();
 }
 
+void Isolate::SetReleaseCppHeapCallbackForTesting(
+    ReleaseCppHeapCallback callback) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(this);
+  i_isolate->SetReleaseCppHeapCallback(callback);
+}
+
 void Isolate::SetAtomicsWaitCallback(AtomicsWaitCallback callback, void* data) {
   i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(this);
   i_isolate->SetAtomicsWaitCallback(callback, data);

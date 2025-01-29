@@ -6097,7 +6097,7 @@ void Heap::TearDown() {
   if (cpp_heap_) {
     CppHeap::From(cpp_heap_)->DetachIsolate();
     cpp_heap_ = nullptr;
-    owning_cpp_heap_.reset();
+    isolate_->RunReleaseCppHeapCallback(std::move(owning_cpp_heap_));
   }
 
   minor_gc_job_.reset();
