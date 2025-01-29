@@ -24,23 +24,6 @@ load(":bazel/v8-non-pointer-compression.bzl", "v8_binary_non_pointer_compression
 # Flags
 # =================================================
 
-# V8 GN flags not currently supported:
-# v8_custom_deps
-# v8_embed_script
-# v8_embedder_string
-# v8_array_buffer_internal_field_count
-# v8_array_buffer_view_internal_field_count
-# v8_promise_internal_field_count
-# v8_enable_vtunetracemark
-# v8_enable_fast_torque
-# v8_win64_unwinding_info
-# v8_enable_31bit_smis_on_64bit_arch
-# v8_enable_trace_unoptimized
-# v8_enable_trace_ignition
-# v8_enable_trace_baseline_exec
-# v8_enable_trace_feedback_updates
-# v8_enable_atomic_object_field_writes
-# v8_enable_concurrent_marking
 # v8_enable_conservative_stack_scanning
 # v8_enable_direct_handle
 # v8_enable_local_off_stack_check
