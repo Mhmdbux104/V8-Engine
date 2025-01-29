@@ -1397,6 +1397,10 @@ class Heap final {
   // Returns the global amount of bytes after the last MarkCompact GC.
   V8_EXPORT_PRIVATE size_t GlobalConsumedBytesAtLastGC() const;
 
+  // Returns the size of objects held by the EmbedderHeapTracer after the last
+  // MarkCompact GC.
+  V8_EXPORT_PRIVATE size_t EmbedderSizeOfObjectsAtLastGc() const;
+
   // We allow incremental marking to overshoot the V8 and global allocation
   // limit for performance reasons. If the overshoot is too large then we are
   // more eager to finalize incremental marking.
@@ -1902,6 +1906,8 @@ class Heap final {
   V8_EXPORT_PRIVATE bool ShouldOptimizeForLoadTime() const;
   void NotifyLoadingStarted();
   void NotifyLoadingEnded();
+  void NotifyPriorityUpdate();
+  void RecomputeSqrtAllocationLimits();
 
   size_t old_generation_allocation_limit() const {
     return old_generation_allocation_limit_.load(std::memory_order_relaxed);

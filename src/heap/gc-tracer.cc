@@ -1304,7 +1304,7 @@ GCTracer::FinalIncrementalMarkCompactSpeedInBytesPerMillisecond() const {
 
 std::optional<double> GCTracer::OldGenerationSpeedInBytesPerMillisecond() {
   if (v8_flags.gc_speed_uses_counters) {
-    return BoundedAverageSpeed(recorded_major_totals_);
+    return BoundedAverageSpeed(recorded_old_gen_totals_);
   }
 
   const double kMinimumMarkingSpeed = 0.5;
@@ -1330,6 +1330,10 @@ std::optional<double> GCTracer::OldGenerationSpeedInBytesPerMillisecond() {
     combined_mark_compact_speed_cache_ = speed1 * speed2 / (speed1 + speed2);
   }
   return combined_mark_compact_speed_cache_;
+}
+
+std::optional<double> GCTracer::MajorSpeedInBytesPerMillisecond() const {
+  return BoundedAverageSpeed(recorded_major_totals_);
 }
 
 double GCTracer::NewSpaceAllocationThroughputInBytesPerMillisecond() const {
@@ -1444,8 +1448,15 @@ void GCTracer::RecordGCSumCounters() {
         background_scopes_[Scope::MC_BACKGROUND_MARKING];
   }
 
-  recorded_major_totals_.Push(
+  const base::TimeDelta incremental_marking_start_stop_wall_clock_duration =
+      (current_.start_time - current_.incremental_marking_start_time);
+
+  recorded_old_gen_totals_.Push(
       BytesAndDuration(current_.end_object_size, overall_duration));
+  recorded_major_totals_.Push(
+      BytesAndDuration(current_.end_object_size,
+                       atomic_pause_duration +
+                           incremental_marking_start_stop_wall_clock_duration));
 
   // Emit trace event counters.
   TRACE_EVENT_INSTANT2(
