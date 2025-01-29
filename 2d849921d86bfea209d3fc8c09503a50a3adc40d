@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d5a31d4_7f55617e",
+        "filename": "tools/dev/clean-up-feature-flags-in-tests.py",
+        "patchSetId": 1
+      },
+      "lineNbr": 105,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-29T13:21:04Z",
+      "side": 1,
+      "message": "side nit: I guess we typically dilligently use the --no-* version. But I think also the --no* version is allowed technically. But I think we don\u0027t really need to deal with that, so feel free to ignore.",
+      "range": {
+        "startLine": 105,
+        "startChar": 24,
+        "endLine": 105,
+        "endChar": 26
+      },
+      "revId": "2d849921d86bfea209d3fc8c09503a50a3adc40d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
