@@ -4493,12 +4493,19 @@ v8_binary(
     ],
 )
 
+v8_library(
+    name = "partition_alloc",
+    srcs = [ "src/partition_alloc/support.cc" ],
+    hdrs = [ "src/partition_alloc/support.h" ],
+)
+
 v8_binary(
     name = "d8",
     srcs = [":d8_files"],
     copts = ["-Wno-implicit-fallthrough"],
     icu_deps = [":icu/v8"],
     noicu_deps = [":noicu/v8"],
+    deps = [ ":partition_alloc" ],
 )
 
 # This target forces torque to be compiled without pointer compression.

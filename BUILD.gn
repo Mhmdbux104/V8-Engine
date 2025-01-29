@@ -7110,6 +7110,7 @@ if (v8_check_header_includes) {
       ":wee8",
       "src/inspector:inspector",
       "src/inspector:inspector_string_conversions",
+      "src/partition_alloc",
     ]
   }
 }
@@ -7636,6 +7637,7 @@ v8_executable("d8") {
     ":v8_libbase",
     ":v8_libplatform",
     ":v8_tracing",
+    "src/partition_alloc",
     "//build/win:default_exe_manifest",
   ]
 
