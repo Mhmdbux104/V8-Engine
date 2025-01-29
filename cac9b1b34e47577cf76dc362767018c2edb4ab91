@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8999ea1f_c4a1e96b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-01-29T09:48:46Z",
+      "side": 1,
+      "message": "PTAL. The new API gets used in https://chromium-review.googlesource.com/c/chromium/src/+/6179405.",
+      "revId": "cac9b1b34e47577cf76dc362767018c2edb4ab91",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
