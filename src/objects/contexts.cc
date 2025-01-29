@@ -575,7 +575,8 @@ DirectHandle<Object> Context::LoadScriptContextElement(
 void Context::StoreScriptContextAndUpdateSlotProperty(
     DirectHandle<Context> script_context, int index,
     DirectHandle<Object> new_value, Isolate* isolate) {
-  DCHECK(v8_flags.const_tracking_let);
+  DCHECK(v8_flags.script_context_mutable_heap_number ||
+         v8_flags.const_tracking_let);
   DCHECK(script_context->IsScriptContext());
 
   DirectHandle<Object> old_value(script_context->get(index), isolate);
