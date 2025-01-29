@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "17652f63_2503932b",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 4735,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2025-01-29T20:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "716f96d0_7ec13f79",
+      "range": {
+        "startLine": 4735,
+        "startChar": 2,
+        "endLine": 4735,
+        "endChar": 5
+      },
+      "revId": "96c61306dc8c1ecab583ca46823d0bd2c745f033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6cfad875_f2576f65",
@@ -64,6 +88,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9e82dca1_c27e04fc",
+        "filename": "src/objects/script.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 253,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2025-01-29T20:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6cfad875_f2576f65",
+      "range": {
+        "startLine": 253,
+        "startChar": 2,
+        "endLine": 253,
+        "endChar": 9
+      },
+      "revId": "96c61306dc8c1ecab583ca46823d0bd2c745f033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "4a732f88_1c2692d1",
@@ -77,6 +125,30 @@
       "writtenOn": "2025-01-16T15:31:49Z",
       "side": 1,
       "message": "I think that HeapObjectIterator would be sufficient here. CombinedHeapObjectIterator also includes read-only objects (created during startup by V8 itself), and I don\u0027t think we\u0027ll find any Scripts in read-only space.",
+      "range": {
+        "startLine": 647,
+        "startChar": 6,
+        "endLine": 647,
+        "endChar": 33
+      },
+      "revId": "96c61306dc8c1ecab583ca46823d0bd2c745f033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "154885c2_be675011",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 647,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2025-01-29T20:16:17Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "4a732f88_1c2692d1",
       "range": {
         "startLine": 647,
         "startChar": 6,
