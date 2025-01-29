@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1946dd01_e6c939c8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2025-01-29T16:52:04Z",
+      "side": 1,
+      "message": "Hello @leszeks@chromium.org,\n\nHere is the result. I still have two errors:\n1. Two tests are failing:\n  - [`//mjsunit/wasm/memory_1gb_oob//stress_concurrent_allocation`](https://ci.chromium.org/ui/p/v8/builders/try/v8_linux64_dbg/b8724395195769924689/overview)\n  - [`//mjsunit/wasm/memory_2gb_oob//stress_concurrent_allocation`](https://ci.chromium.org/ui/p/v8/builders/try/v8_linux64_dbg/b8724395195769924689/overview)\n  I guess we \"learned\" something... Now it is unclear to me what are the consequence and how we want to resolve it.\n2. The bot [`node_ci_linux64_rel`](https://ci.chromium.org/ui/p/node-ci/builders/try/node_ci_linux64_rel/b8724395126486067681/overview) doesn\u0027t run `gclient sync`  and node.js isn\u0027t build with `build_with_v8_embedder \u003d true` either. Does it exist a flag that would better represent V8 being built as a standalone project. In Dawn they have `dawn_standalone` for instance.",
+      "revId": "1c28b783c5b3cb243a842b68d8fa8613bedfed41",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
