@@ -16,6 +16,23 @@
       "message": "PTAL. If we ever really discover any bug with that, bisecection will only go back until this build, but that\u0027s unavoidable.",
       "revId": "c9b8cf7cde14695577dd50a759fce860462f04b6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78ae2d57_bf277033",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-29T15:37:36Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "c9b8cf7cde14695577dd50a759fce860462f04b6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
