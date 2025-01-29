@@ -1,0 +1,27 @@
+# Copyright 2025 The Chromium Authors. All rights reserved.
+# Use of this source code is governed by a BSD-style license that can be
+# found in the LICENSE file.
+
+import("../../gni/v8.gni")
+
+declare_args() {
+  # Enables the use of partition_alloc as the default allocator for standalone
+  # V8. This should be used for benchmarking and testing purposes to more
+  # closely mimic in-browser behavior.
+  v8_enable_partition_alloc = true
+}
+
+v8_source_set("partition_alloc") {
+  # This target encapsulate partition_alloc. This allow to keep the compiler
+  # define V8_USE_PARTITION_ALLOC within this target, as opposed to having the
+  # need to define it globally.
+  configs = []
+  public = [ "support.h" ]
+  sources = [ "support.cc" ]
+
+  if (v8_enable_partition_alloc) {
+    defines = [ "V8_USE_PARTITION_ALLOC" ]
+    import("//build_overrides/partition_alloc.gni")
+    deps = [ "//third_party/partition_alloc" ]
+  }
+}

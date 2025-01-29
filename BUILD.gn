@@ -7636,6 +7636,7 @@ v8_executable("d8") {
     ":v8_libbase",
     ":v8_libplatform",
     ":v8_tracing",
+    "src/partition_alloc",
     "//build/win:default_exe_manifest",
   ]
 
