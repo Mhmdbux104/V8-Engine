@@ -89,6 +89,11 @@ vars = {
   'fuchsia_version': 'version:26.20250117.5.1',
 
   # Three lines of non-changing comments so that
+  # the commit queue can handle CLs rolling partition_alloc_version
+  # and whatever else without interference from each other.
+  'partition_alloc_version': 'a004bba90aa8ac07a7071dbf1a09d0e4e99513bc',
+
+  # Three lines of non-changing comments so that
   # the commit queue can handle CLs rolling android_sdk_build-tools_version
   # and whatever else without interference from each other.
   'android_sdk_build-tools_version': 'DxwAZ3hD551Neu6ycuW5CPnXFrdleRBd93oX1eB_m9YC',
@@ -461,6 +466,8 @@ deps = {
     'dep_type': 'cipd',
     'condition': 'host_cpu != "s390" and host_os != "zos" and host_cpu != "ppc"'
   },
+  'third_party/partition_alloc':
+    Var('chromium_url') + '/chromium/src/base/allocator/partition_allocator.git@' + Var('partition_alloc_version'),
   'third_party/perfetto':
     Var('android_url') + '/platform/external/perfetto.git' + '@' + '1f88cb6f9d12ed49526914cb91b707c46ed860f1',
   'third_party/protobuf':
