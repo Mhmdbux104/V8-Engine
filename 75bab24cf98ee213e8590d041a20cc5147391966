@@ -70,6 +70,24 @@
       "parentUuid": "3fef0783_f7b7d9c8",
       "revId": "75bab24cf98ee213e8590d041a20cc5147391966",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0a59c65_a1bb0c9c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2340,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-29T17:00:00Z",
+      "side": 1,
+      "message": "Thank your for the data. Let me think.\n\nAh, indeed, switching all CPT address loads to indirect loads might impact performance. Could you please run pinpoint jobs for Speedometer2/3/JetStream2 on arm64/x64 for this CL?\n\nI think it\u0027s an oversight that we don\u0027t allow using root register in baseline code. Let me double-check what\u0027s going on there.",
+      "parentUuid": "85bd6e9c_03ad88d7",
+      "revId": "75bab24cf98ee213e8590d041a20cc5147391966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
