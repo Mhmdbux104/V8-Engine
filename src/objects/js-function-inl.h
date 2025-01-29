@@ -263,7 +263,7 @@ bool JSFunction::tiering_in_progress() const {
 #endif
 }
 
-bool JSFunction::IsTieringRequestedOrInProgress(Isolate* isolate) const {
+bool JSFunction::IsTieringRequestedOrInProgress() const {
 #ifdef V8_ENABLE_LEAPTIERING
   if (!has_feedback_vector()) return false;
   return tiering_in_progress() ||
@@ -363,10 +363,10 @@ std::optional<CodeKind> JSFunction::GetRequestedOptimizationIfAny(
   return {};
 }
 
-void JSFunction::ResetTieringRequests(Isolate* isolate) {
+void JSFunction::ResetTieringRequests() {
 #ifdef V8_ENABLE_LEAPTIERING
   IsolateGroup::current()->js_dispatch_table()->ResetTieringRequest(
-      dispatch_handle(), isolate);
+      dispatch_handle());
 #else
   if (has_feedback_vector() && !tiering_in_progress()) {
     feedback_vector()->reset_tiering_state();
@@ -527,13 +527,19 @@ bool JSFunction::NeedsResetDueToFlushedBytecode(IsolateForSandbox isolate) {
   Tagged<Code> code = Cast<Code>(maybe_code);
 
   Tagged<SharedFunctionInfo> shared = Cast<SharedFunctionInfo>(maybe_shared);
-  return !shared->is_compiled() && code->builtin_id() != Builtin::kCompileLazy;
+  return !shared->is_compiled() &&
+         (code->builtin_id() != Builtin::kCompileLazy ||
+          IsTieringRequestedOrInProgress());
 }
+
+#ifndef V8_ENABLE_LEAPTIERING
 
 bool JSFunction::NeedsResetDueToFlushedBaselineCode(IsolateForSandbox isolate) {
   return code(isolate)->kind() == CodeKind::BASELINE &&
          !shared()->HasBaselineCode();
 }
+
+#endif  // V8_ENABLE_LEAPTIERING
 
 void JSFunction::ResetIfCodeFlushed(
     Isolate* isolate,
@@ -546,16 +552,22 @@ void JSFunction::ResetIfCodeFlushed(
       v8_flags.flush_baseline_code || v8_flags.stress_snapshot;
   if (!kBytecodeCanFlush && !kBaselineCodeCanFlush) return;
 
+#ifdef V8_ENABLE_LEAPTIERING
+  DCHECK(code(isolate)->kind() != CodeKind::BASELINE ||
+         shared()->HasBaselineCode());
+#endif  // V8_ENABLE_LEAPTIERING
+
   DCHECK_IMPLIES(NeedsResetDueToFlushedBytecode(isolate), kBytecodeCanFlush);
   if (kBytecodeCanFlush && NeedsResetDueToFlushedBytecode(isolate)) {
     // Bytecode was flushed and function is now uncompiled, reset JSFunction
     // by setting code to CompileLazy and clearing the feedback vector.
-    ResetTieringRequests(isolate);
+    ResetTieringRequests();
     UpdateCode(*BUILTIN_CODE(isolate, CompileLazy));
     raw_feedback_cell()->reset_feedback_vector(gc_notify_updated_slot);
     return;
   }
 
+#ifndef V8_ENABLE_LEAPTIERING
   DCHECK_IMPLIES(NeedsResetDueToFlushedBaselineCode(isolate),
                  kBaselineCodeCanFlush);
   if (kBaselineCodeCanFlush && NeedsResetDueToFlushedBaselineCode(isolate)) {
@@ -563,6 +575,7 @@ void JSFunction::ResetIfCodeFlushed(
     ResetTieringRequests(isolate);
     UpdateCode(*BUILTIN_CODE(isolate, InterpreterEntryTrampoline));
   }
+#endif  // V8_ENABLE_LEAPTIERING
 }
 
 }  // namespace v8::internal
