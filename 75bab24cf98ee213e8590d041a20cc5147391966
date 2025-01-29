@@ -52,6 +52,24 @@
       "parentUuid": "54e24675_62d3e33b",
       "revId": "75bab24cf98ee213e8590d041a20cc5147391966",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "85bd6e9c_03ad88d7",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2340,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-01-29T16:37:54Z",
+      "side": 1,
+      "message": "Thanks Igor, it worked but that way we need one additional load for CPT, I don\u0027t know if it is OK or a blocker, WDYT?\n\nAlso, I found out that there are 2 rare cases when root register is not available with the following stack trace:\n11 v8::internal::MacroAssembler::ResolveCodePointerHandle                        \n12 v8::internal::MacroAssembler::ResolveIndirectPointerHandle                    \n13 v8::internal::MacroAssembler::LoadIndirectPointerField                        \n14 v8::internal::MacroAssembler::LoadTrustedPointerField                         \n15 v8::internal::MacroAssembler::LoadCodePointerField                            \n16 v8::internal::MacroAssembler::TryLoadOptimizedOsrCode                         \n17 v8::internal::baseline::BaselineAssembler::TryLoadOptimizedOsrCode            \n18 v8::internal::baseline::BaselineCompiler::VisitJumpLoop                       \n19 v8::internal::baseline::BaselineCompiler::VisitSingleBytecode                 \n20 v8::internal::baseline::BaselineCompiler::GenerateCode                        \n21 v8::internal::GenerateBaselineCode                                            \n22 v8::internal::Compiler::CompileSharedWithBaseline                             \n23 v8::internal::Compiler::CompileBaseline                                       \n24 v8::internal::baseline::BaselineBatchCompiler::EnqueueFunction                \n25 v8::internal::TieringManager::OnInterruptTick                                 \n26 v8::internal::(anonymous namespace)::BytecodeBudgetInterruptWithStackCheck    \n27 v8::internal::__RT_impl_Runtime_BytecodeBudgetInterruptWithStackCheck_Ignition\n28 v8::internal::Runtime_BytecodeBudgetInterruptWithStackCheck_Ignition\n\nbut in these 2 cases IsolateGroup::current() is available so I\u0027m thinking of creating a mix of two approaches:\nif IsolateGroup::current() is available -\u003e using ERT::CPT_constante()\nelse using root register\nWDYT?",
+      "parentUuid": "3fef0783_f7b7d9c8",
+      "revId": "75bab24cf98ee213e8590d041a20cc5147391966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
