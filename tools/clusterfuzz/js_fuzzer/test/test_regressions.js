@@ -127,6 +127,15 @@ describe('Regression tests', () => {
     assert.deepEqual(['--flag1'], flags);
   });
 
+  it('does not drop flags', () => {
+    const {file, flags} = createFuzzTest(
+        'test_data/regress/empty_db',
+        this.settings,
+        ['v8/regress/all_flags/input1.js',
+         'v8/regress/all_flags/input2.js']);
+    assert.deepEqual(['--no-turbofan', '--wasm-staging'], flags);
+  });
+
   function testSuper(settings, db_path, expected) {
     // Enforce mutations at every possible location.
     settings['MUTATE_CROSSOVER_INSERT'] = 1.0;
