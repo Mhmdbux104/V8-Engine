@@ -504,6 +504,10 @@ Tagged<ContextSidePropertyCell> Context::GetOrCreateContextSidePropertyCell(
 
 std::optional<ContextSidePropertyCell::Property>
 Context::GetScriptContextSideProperty(size_t index) const {
+  if (!v8_flags.script_context_mutable_heap_number &&
+      !v8_flags.const_tracking_let)
+    return {};
+
   DCHECK(v8_flags.script_context_mutable_heap_number ||
          v8_flags.const_tracking_let);
   DCHECK(IsScriptContext());

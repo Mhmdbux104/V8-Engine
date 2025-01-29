@@ -928,7 +928,8 @@ void Context::ContextVerify(Isolate* isolate) {
     Tagged<Object> side_data = get(CONTEXT_SIDE_TABLE_PROPERTY_INDEX);
     CHECK(IsFixedArray(side_data));
     Tagged<FixedArray> side_data_array = Cast<FixedArray>(side_data);
-    if (v8_flags.const_tracking_let) {
+    if (v8_flags.const_tracking_let ||
+        v8_flags.script_context_mutable_heap_number) {
       for (int i = 0; i < side_data_array->length(); i++) {
         Tagged<Object> element = side_data_array->get(i);
         if (IsSmi(element)) {

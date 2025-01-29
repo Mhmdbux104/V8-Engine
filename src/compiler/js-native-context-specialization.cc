@@ -1322,16 +1322,18 @@ Reduction JSNativeContextSpecialization::ReduceJSLoadGlobal(Node* node) {
     Node* script_context =
         jsgraph()->ConstantNoHole(feedback.script_context(), broker());
     Node* value;
-    if (feedback.immutable()) {
-      value = effect = graph()->NewNode(
-          javascript()->LoadContext(0, feedback.slot_index(), true),
-          script_context, effect);
+    if (feedback.immutable() || v8_flags.const_tracking_let) {
+      value = effect =
+          graph()->NewNode(javascript()->LoadContext(0, feedback.slot_index(),
+                                                     feedback.immutable()),
+                           script_context, effect);
+      ReplaceWithValue(node, value, effect);
     } else {
       value = effect = graph()->NewNode(
           javascript()->LoadScriptContext(0, feedback.slot_index()),
           script_context, effect, control);
+      ReplaceWithValue(node, value, effect, control);
     }
-    ReplaceWithValue(node, value, effect, control);
     return Replace(value);
   } else if (feedback.IsPropertyCell()) {
     return ReduceGlobalAccess(node, nullptr, nullptr, nullptr, p.name(),
@@ -1360,9 +1362,15 @@ Reduction JSNativeContextSpecialization::ReduceJSStoreGlobal(Node* node) {
     Node* control = n.control();
     Node* script_context =
         jsgraph()->ConstantNoHole(feedback.script_context(), broker());
-    effect = control = graph()->NewNode(
-        javascript()->StoreScriptContext(0, feedback.slot_index()), value,
-        script_context, effect, control);
+    if (v8_flags.const_tracking_let) {
+      effect = control = graph()->NewNode(
+          javascript()->StoreScriptContext(0, feedback.slot_index()), value,
+          script_context, effect, control);
+    } else {
+      effect =
+          graph()->NewNode(javascript()->StoreContext(0, feedback.slot_index()),
+                           value, script_context, effect, control);
+    }
     ReplaceWithValue(node, value, effect, control);
     return Replace(value);
   } else if (feedback.IsPropertyCell()) {
