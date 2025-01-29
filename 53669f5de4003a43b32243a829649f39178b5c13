@@ -16,6 +16,23 @@
       "message": "lgtm",
       "revId": "53669f5de4003a43b32243a829649f39178b5c13",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8607c01_e50c4e3d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-01-29T15:18:16Z",
+      "side": 1,
+      "message": "Leszek PTAL",
+      "revId": "53669f5de4003a43b32243a829649f39178b5c13",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
