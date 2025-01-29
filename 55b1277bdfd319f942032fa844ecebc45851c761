@@ -33,6 +33,24 @@
       "message": "Oh wow, I see 128bit loads and store were added back in 2017, I\u0027m surprised this asserts hasn\u0027t been caught for so long!\n\nThe CL looks good to me, I would suggest to add an entry to cover 128-bit loads here, assuming the tests would just work https://source.chromium.org/chromium/chromium/src/+/main:v8/test/unittests/compiler/arm64/instruction-selector-arm64-unittest.cc;l\u003d3423;drc\u003db6f5fcfbebf8c4ee780efc168cce96f6790c8f0c\n\nThanks,",
       "revId": "55b1277bdfd319f942032fa844ecebc45851c761",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c2402bd1_cd45745c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-29T13:05:24Z",
+      "side": 1,
+      "message": "I think you added this assertion like 9 years ago, that\u0027s what the vs code git plugin said when I removed it. 😊\nIt\u0027s very surprising that our compile fuzzers didn\u0027t find it (it was found by the code fuzzer that just uses libfuzzer bytes as a function body), I\u0027ll need to take a look at that.\n\nI tried to extend the unittests (the turboshaft one, the other one will be gone in a few days or weeks) but it\u0027s failing with things like the immediate count being higher or the addressing mode being `MRR` instead of `MRI` in another case.\n\nCould you or Sam take a quick look? You might have a much better understanding of all these things, I\u0027d probably need to read up a lot on the ISel and what it does for these loads/stores.",
+      "parentUuid": "35e320a6_7b75e675",
+      "revId": "55b1277bdfd319f942032fa844ecebc45851c761",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
