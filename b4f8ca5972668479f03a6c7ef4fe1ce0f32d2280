@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "531089a5_247cff7b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-29T22:21:43Z",
+      "side": 1,
+      "message": "Another small bug pointed out by recent test262 roll.",
+      "revId": "b4f8ca5972668479f03a6c7ef4fe1ce0f32d2280",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
