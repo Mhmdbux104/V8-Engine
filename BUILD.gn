@@ -483,6 +483,11 @@ declare_args() {
 
   # Experimental testing mode where various limits are artificially set lower.
   v8_lower_limits_mode = false
+
+  # Enables the use of partition_alloc as the default allocator for standalone
+  # V8. This should be used for benchmarking and testing purposes to more
+  # closely mimic in-browser behavior.
+  v8_enable_partition_alloc = true
 }
 
 # Derived defaults.
@@ -7656,6 +7661,11 @@ v8_executable("d8") {
   }
   if (current_os == "zos" && is_component_build) {
     deps += [ ":zoslib" ]
+  }
+
+  if (v8_enable_partition_alloc) {
+    defines += [ "V8_ENABLE_PARTITION_ALLOC" ]
+    deps += [ "//third_party/partition_alloc" ]
   }
 }
 
