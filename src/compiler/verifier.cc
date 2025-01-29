@@ -1259,7 +1259,7 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       CheckTypeIs(node, TypeCache::Get()->kStringLengthType);
       break;
     case IrOpcode::kTypedArrayLength:
-      CheckValueInputIs(node, 0, Type::Object());
+      CheckValueInputIs(node, 0, Type::TypedArray());
       CheckTypeIs(node, TypeCache::Get()->kJSTypedArrayLengthType);
       break;
     case IrOpcode::kStringToLowerCaseIntl:
