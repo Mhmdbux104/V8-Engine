@@ -250,6 +250,10 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
       DirectHandle<Script> script, IsolateT* isolate,
       FunctionLiteral* function_literal);
 
+  static void TraceScriptRundown(DirectHandle<Script> script, Isolate* isolate);
+  static void TraceScriptRundownSources(DirectHandle<Script> script,
+                                        Isolate* isolate);
+
   // Iterate over all script objects on the heap.
   class V8_EXPORT_PRIVATE Iterator {
    public:
