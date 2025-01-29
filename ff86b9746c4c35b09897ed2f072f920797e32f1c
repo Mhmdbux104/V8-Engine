@@ -75,6 +75,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b67c0edb_a10227c3",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1325,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-29T16:43:57Z",
+      "side": 1,
+      "message": "Good catch!\nI think it should be `||` instead of `\u0026\u0026`. I swaped if/else to make the logic more readable.",
+      "parentUuid": "d631a414_4c3ba783",
+      "range": {
+        "startLine": 1325,
+        "startChar": 32,
+        "endLine": 1325,
+        "endChar": 60
+      },
+      "revId": "ff86b9746c4c35b09897ed2f072f920797e32f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dcdb4e12_c58632ef",
@@ -88,6 +112,30 @@
       "writtenOn": "2025-01-29T15:56:57Z",
       "side": 1,
       "message": "Shouldn\u0027t be `|| v8_flags.script_context_mutable_heap_number`?",
+      "range": {
+        "startLine": 1364,
+        "startChar": 17,
+        "endLine": 1364,
+        "endChar": 35
+      },
+      "revId": "ff86b9746c4c35b09897ed2f072f920797e32f1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "78749d2c_50b9ad3e",
+        "filename": "src/compiler/js-native-context-specialization.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 1364,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-29T16:43:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dcdb4e12_c58632ef",
       "range": {
         "startLine": 1364,
         "startChar": 17,
