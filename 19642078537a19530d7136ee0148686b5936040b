@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "640f1d24_844fb237",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-29T11:00:33Z",
+      "side": 1,
+      "message": "Quick note: you forgot to update verifier.cc to check TypedArray rather than Object for the input of TypedArrayLength :)",
+      "revId": "19642078537a19530d7136ee0148686b5936040b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
