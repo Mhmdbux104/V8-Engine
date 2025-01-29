@@ -244,11 +244,11 @@ class JSFunction : public TorqueGeneratedJSFunction<
 
   inline bool tiering_in_progress() const;
   // NB: Tiering includes Optimization and Logging requests.
-  inline bool IsTieringRequestedOrInProgress(Isolate* isolate) const;
+  inline bool IsTieringRequestedOrInProgress() const;
 
   inline void SetTieringInProgress(
       bool in_progress, BytecodeOffset osr_offset = BytecodeOffset::None());
-  inline void ResetTieringRequests(Isolate* isolate);
+  inline void ResetTieringRequests();
 
   inline bool osr_tiering_in_progress();
 
@@ -317,9 +317,11 @@ class JSFunction : public TorqueGeneratedJSFunction<
                              Tagged<HeapObject> target)>>
           gc_notify_updated_slot = std::nullopt);
 
+#ifndef V8_ENABLE_LEAPTIERING
   // Returns if the closure's code field has to be updated because it has
   // stale baseline code.
   inline bool NeedsResetDueToFlushedBaselineCode(IsolateForSandbox isolate);
+#endif  // V8_ENABLE_LEAPTIERING
 
   // Returns if baseline code is a candidate for flushing. This method is called
   // from concurrent marking so we should be careful when accessing data fields.
