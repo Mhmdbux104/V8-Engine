@@ -142,6 +142,36 @@ class MachineLoweringReducer : public Next {
 
         return ui32;
       }
+      case ChangeOrDeoptOp::Kind::kFloat64ToInt52: {
+        V<Float64> f64_input = V<Float64>::Cast(input);
+        V<Word64> i64 = __ TruncateFloat64ToInt64OverflowToMin(f64_input);
+        __ DeoptimizeIfNot(
+            __ Float64Equal(__ ChangeInt64ToFloat64(i64), f64_input),
+            frame_state, DeoptimizeReason::kLostPrecisionOrNaN, feedback);
+
+        if (minus_zero_mode == CheckForMinusZeroMode::kCheckForMinusZero) {
+          // Check if {value} is -0.
+          IF (UNLIKELY(__ Word64Equal(i64, 0))) {
+            // In case of 0, we need to check the high bits for the IEEE -0
+            // pattern.
+            V<Word32> check_negative =
+                __ Int32LessThan(__ Float64ExtractHighWord32(f64_input), 0);
+            __ DeoptimizeIf(check_negative, frame_state,
+                            DeoptimizeReason::kMinusZero, feedback);
+          }
+        }
+
+        // Check the value actually fits in Int52.
+        // (value - kMinInt52) >> 52 == 0.
+        V<Word32> check_is_zero =
+            __ Word64Equal(__ Word64ShiftRightArithmetic(
+                               __ Word64Sub(i64, kMinInt52), kInt52BitLength),
+                           0);
+        __ DeoptimizeIfNot(check_is_zero, frame_state,
+                           DeoptimizeReason::kNotInt52, feedback);
+
+        return i64;
+      }
       case ChangeOrDeoptOp::Kind::kFloat64ToInt64: {
         V<Float64> f64_input = V<Float64>::Cast(input);
         V<Word64> i64 = __ TruncateFloat64ToInt64OverflowToMin(f64_input);
@@ -1193,6 +1223,29 @@ class MachineLoweringReducer : public Next {
           BIND(done, result);
           return result;
         }
+      }
+      case ConvertJSPrimitiveToUntaggedOrDeoptOp::UntaggedKind::kInt52: {
+        DCHECK_EQ(
+            from_kind,
+            ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind::kNumber);
+        Label<Word64> done(this);
+
+        IF (LIKELY(__ ObjectIsSmi(object))) {
+          GOTO(done, __ ChangeInt32ToInt64(__ UntagSmi(V<Smi>::Cast(object))));
+        } ELSE {
+          V<Map> map = __ LoadMapField(object);
+          __ DeoptimizeIfNot(
+              __ TaggedEqual(map, __ HeapConstant(factory_->heap_number_map())),
+              frame_state, DeoptimizeReason::kNotAHeapNumber, feedback);
+          V<Float64> heap_number_value =
+              __ LoadHeapNumberValue(V<HeapNumber>::Cast(object));
+          GOTO(done,
+               __ ChangeFloat64ToInt52OrDeopt(heap_number_value, frame_state,
+                                              minus_zero_mode, feedback));
+        }
+
+        BIND(done, result);
+        return result;
       }
       case ConvertJSPrimitiveToUntaggedOrDeoptOp::UntaggedKind::kInt64: {
         DCHECK_EQ(

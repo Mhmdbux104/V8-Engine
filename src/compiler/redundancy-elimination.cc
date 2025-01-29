@@ -247,8 +247,10 @@ Subsumption CheckSubsumes(Node const* a, Node const* b,
         case IrOpcode::kCheckedUint64ToTaggedSigned:
           break;
         case IrOpcode::kCheckedFloat64ToInt32:
+        case IrOpcode::kCheckedFloat64ToInt52:
         case IrOpcode::kCheckedFloat64ToInt64:
         case IrOpcode::kCheckedTaggedToInt32:
+        case IrOpcode::kCheckedTaggedToInt52:
         case IrOpcode::kCheckedTaggedToInt64: {
           const CheckMinusZeroParameters& ap =
               CheckMinusZeroParametersOf(a->op());

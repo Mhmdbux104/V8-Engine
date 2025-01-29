@@ -296,6 +296,8 @@
   V(CheckedUint32Mod)                 \
   V(CheckedInt32Mul)                  \
   V(CheckedInt64Add)                  \
+  V(CheckedInt52Add)                  \
+  V(CheckedInt52Sub)                  \
   V(CheckedInt64Sub)                  \
   V(CheckedInt64Mul)                  \
   V(CheckedInt64Div)                  \
@@ -312,11 +314,13 @@
   V(CheckedUint64ToTaggedSigned)      \
   V(CheckedFloat64ToInt32)            \
   V(CheckedFloat64ToInt64)            \
+  V(CheckedFloat64ToInt52)            \
   V(CheckedTaggedSignedToInt32)       \
   V(CheckedTaggedToInt32)             \
   V(CheckedTaggedToArrayIndex)        \
   V(CheckedTruncateTaggedToWord32)    \
   V(CheckedTaggedToFloat64)           \
+  V(CheckedTaggedToInt52)             \
   V(CheckedTaggedToInt64)             \
   V(CheckedTaggedToTaggedSigned)      \
   V(CheckedTaggedToTaggedPointer)

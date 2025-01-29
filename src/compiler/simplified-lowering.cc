@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "include/v8-fast-api-calls.h"
+#include "src/base/logging.h"
 #include "src/base/small-vector.h"
 #include "src/codegen/callable.h"
 #include "src/codegen/machine-type.h"
@@ -16,6 +17,7 @@
 #include "src/compiler/common-operator.h"
 #include "src/compiler/compiler-source-position-table.h"
 #include "src/compiler/diamond.h"
+#include "src/compiler/feedback-source.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/linkage.h"
 #include "src/compiler/node-matchers.h"
@@ -28,6 +30,7 @@
 #include "src/compiler/simplified-operator.h"
 #include "src/compiler/turbofan-graph-visualizer.h"
 #include "src/compiler/type-cache.h"
+#include "src/flags/flags.h"
 #include "src/numbers/conversions-inl.h"
 #include "src/objects/objects.h"
 
@@ -111,6 +114,7 @@ UseInfo CheckedUseInfoAsWord32FromHint(
     case NumberOperationHint::kSignedSmall:
     case NumberOperationHint::kSignedSmallInputs:
       return UseInfo::CheckedSignedSmallAsWord32(identify_zeros, feedback);
+    case NumberOperationHint::kInt52:
     case NumberOperationHint::kNumber:
       DCHECK_EQ(identify_zeros, kIdentifyZeros);
       return UseInfo::CheckedNumberAsWord32(feedback);
@@ -132,6 +136,7 @@ UseInfo CheckedUseInfoAsFloat64FromHint(
     case NumberOperationHint::kSignedSmallInputs:
       // Not used currently.
       UNREACHABLE();
+    case NumberOperationHint::kInt52:
     case NumberOperationHint::kNumber:
       return UseInfo::CheckedNumberAsFloat64(identify_zeros, feedback);
     case NumberOperationHint::kNumberOrBoolean:
@@ -1515,6 +1520,10 @@ class RepresentationSelector {
     return changer_->Int32OverflowOperatorFor(node->opcode());
   }
 
+  const Operator* Int52OverflowOp(Node* node) {
+    return changer_->Int52OverflowOperatorFor(node->opcode());
+  }
+
   const Operator* Int64Op(Node* node) {
     return changer_->Int64OperatorFor(node->opcode());
   }
@@ -1734,16 +1743,49 @@ class RepresentationSelector {
     }
   }
 
+  bool CanSpeculateInt52(Node* node) {
+    if (!v8_flags.enable_int52_feedback) return false;
+    if (NumberOperationHintOf(node->op()) != NumberOperationHint::kInt52) {
+      return false;
+    }
+    DCHECK_EQ(2, node->op()->ValueInputCount());
+    Node* lhs = node->InputAt(0);
+    Node* rhs = node->InputAt(0);
+    // Only speculate Int52 if one of the sides are already known to be in the
+    // Int52 range, since the check is relatively expensive.
+    return GetUpperBound(lhs).Is(type_cache_->kInt52) ||
+           GetUpperBound(rhs).Is(type_cache_->kInt52);
+  }
+
   template <Phase T>
   void VisitSpeculativeAdditiveOp(Node* node, Truncation truncation,
                                   SimplifiedLowering* lowering) {
-    if (BothInputsAre(node, type_cache_->kAdditiveSafeIntegerOrMinusZero) &&
-        (GetUpperBound(node).Is(Type::Signed32()) ||
-         GetUpperBound(node).Is(Type::Unsigned32()) ||
-         truncation.IsUsedAsWord32())) {
-      // => Int32Add/Sub
-      VisitWord32TruncatingBinop<T>(node);
-      if (lower<T>()) ChangeToPureOp(node, Int32Op(node));
+    if (GetUpperBound(node).Is(Type::Signed32()) ||
+        GetUpperBound(node).Is(Type::Unsigned32()) ||
+        truncation.IsUsedAsWord32()) {
+      if (BothInputsAre(node, type_cache_->kAdditiveSafeIntegerOrMinusZero)) {
+        // => Int32Add/Sub
+        VisitBinop<T>(node, UseInfo::TruncatingWord32(),
+                      MachineRepresentation::kWord32);
+        if (lower<T>()) ChangeToPureOp(node, Int32Op(node));
+        return;
+      }
+
+      if (CanSpeculateInt52(node)) {
+        // Checks value fits in Int52, then truncates it.
+        // => Int32Add/Sub
+        VisitBinop<T>(node, UseInfo::CheckedSafeIntAsWord32(FeedbackSource{}),
+                      MachineRepresentation::kWord32);
+        if (lower<T>()) ChangeOp(node, Int32Op(node));
+        return;
+      }
+    }
+
+    if (CanSpeculateInt52(node)) {
+      // => Int52Add/Sub
+      VisitBinop<T>(node, UseInfo::CheckedSafeIntAsWord64(FeedbackSource{}),
+                    MachineRepresentation::kWord64, type_cache_->kInt52);
+      if (lower<T>()) ChangeOp(node, Int52OverflowOp(node));
       return;
     }
 
@@ -2689,6 +2731,7 @@ class RepresentationSelector {
             }
             return;
           case NumberOperationHint::kSignedSmallInputs:
+          case NumberOperationHint::kInt52:
             // This doesn't make sense for compare operations.
             UNREACHABLE();
           case NumberOperationHint::kNumberOrOddball:
@@ -4164,6 +4207,7 @@ class RepresentationSelector {
                              p.hint(), kDistinguishZeros, p.feedback()),
                          MachineRepresentation::kWord32, Type::Signed32());
             break;
+          case NumberOperationHint::kInt52:
           case NumberOperationHint::kNumber:
           case NumberOperationHint::kNumberOrBoolean:
           case NumberOperationHint::kNumberOrOddball:

@@ -16,6 +16,7 @@
 #include "src/base/vector.h"
 #include "src/codegen/bailout-reason.h"
 #include "src/codegen/machine-type.h"
+#include "src/common/globals.h"
 #include "src/compiler/common-operator.h"
 #include "src/compiler/compiler-source-position-table.h"
 #include "src/compiler/fast-api-calls.h"
@@ -1060,6 +1061,15 @@ OpIndex GraphBuilder::Process(
                               params.mode(), params.feedback());
     }
 
+    case IrOpcode::kCheckedFloat64ToInt52: {
+      DCHECK(dominating_frame_state.valid());
+      const CheckMinusZeroParameters& params =
+          CheckMinusZeroParametersOf(node->op());
+      return __ ChangeOrDeopt(Map(node->InputAt(0)), dominating_frame_state,
+                              ChangeOrDeoptOp::Kind::kFloat64ToInt52,
+                              params.mode(), params.feedback());
+    }
+
     case IrOpcode::kCheckedFloat64ToInt64: {
       DCHECK(dominating_frame_state.valid());
       const CheckMinusZeroParameters& params =
@@ -1077,6 +1087,17 @@ OpIndex GraphBuilder::Process(
           Map(node->InputAt(0)), dominating_frame_state,
           ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind::kNumber,
           ConvertJSPrimitiveToUntaggedOrDeoptOp::UntaggedKind::kInt32,
+          params.mode(), params.feedback());
+    }
+
+    case IrOpcode::kCheckedTaggedToInt52: {
+      DCHECK(dominating_frame_state.valid());
+      const CheckMinusZeroParameters& params =
+          CheckMinusZeroParametersOf(node->op());
+      return __ ConvertJSPrimitiveToUntaggedOrDeopt(
+          Map(node->InputAt(0)), dominating_frame_state,
+          ConvertJSPrimitiveToUntaggedOrDeoptOp::JSPrimitiveKind::kNumber,
+          ConvertJSPrimitiveToUntaggedOrDeoptOp::UntaggedKind::kInt52,
           params.mode(), params.feedback());
     }
 
@@ -1662,6 +1683,24 @@ OpIndex GraphBuilder::Process(
     case IrOpcode::kLoadFieldByIndex:
       return __ LoadFieldByIndex(Map(node->InputAt(0)), Map(node->InputAt(1)));
 
+    case IrOpcode::kCheckedInt52Add: {
+      DCHECK(Is64());
+      DCHECK(dominating_frame_state.valid());
+      auto shifted_lhs = __ Word64ShiftLeft(Map(node->InputAt(0)), kInt52Shift);
+      auto shifted_rhs = __ Word64ShiftLeft(Map(node->InputAt(1)), kInt52Shift);
+      auto shifted_result = __ Word64SignedAddDeoptOnOverflow(
+          shifted_lhs, shifted_rhs, dominating_frame_state, FeedbackSource{});
+      return __ Word64ShiftRightArithmetic(shifted_result, kInt52Shift);
+    }
+    case IrOpcode::kCheckedInt52Sub: {
+      DCHECK(Is64());
+      DCHECK(dominating_frame_state.valid());
+      auto shifted_lhs = __ Word64ShiftLeft(Map(node->InputAt(0)), kInt52Shift);
+      auto shifted_rhs = __ Word64ShiftLeft(Map(node->InputAt(1)), kInt52Shift);
+      auto shifted_result = __ Word64SignedSubDeoptOnOverflow(
+          shifted_lhs, shifted_rhs, dominating_frame_state, FeedbackSource{});
+      return __ Word64ShiftRightArithmetic(shifted_result, kInt52Shift);
+    }
     case IrOpcode::kCheckedInt64Add:
       DCHECK(Is64());
       DCHECK(dominating_frame_state.valid());

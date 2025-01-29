@@ -6,6 +6,7 @@
 
 #include "src/common/globals.h"
 #include "src/execution/protectors.h"
+#include "src/flags/flags.h"
 #include "src/objects/property-cell.h"
 
 namespace v8 {
@@ -23,6 +24,8 @@ inline bool IsBigInt64OpSupported(BinaryOpAssembler* assembler, Operation op) {
 
 }  // namespace
 
+// TODO(victorgomes): this does not check if the output of the add has overflow,
+// but it is enought for now.
 TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
     const LazyNode<Context>& context, TNode<Object> lhs, TNode<Object> rhs,
     TNode<UintPtrT> slot_id, const LazyNode<HeapObject>& maybe_feedback_vector,
@@ -48,6 +51,11 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
                        rhs_known_smi ? Label::kDeferred : Label::kNonDeferred);
   Branch(TaggedIsNotSmi(lhs), &if_lhsisnotsmi, &if_lhsissmi);
 
+  auto IsInt52 = [&](TNode<Float64T> value) {
+    if (!v8_flags.enable_int52_feedback) return BoolConstant(false);
+    return Float64FitsInt52(value);
+  };
+
   BIND(&if_lhsissmi);
   {
     Comment("lhs is Smi");
@@ -65,6 +73,9 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
 
         var_fadd_lhs = SmiToFloat64(lhs_smi);
         var_fadd_rhs = LoadHeapNumberValue(rhs_heap_object);
+        var_type_feedback = SelectSmiConstant(IsInt52(var_fadd_rhs.value()),
+                                              BinaryOperationFeedback::kInt52,
+                                              BinaryOperationFeedback::kNumber);
         Goto(&do_fadd);
       }
 
@@ -94,6 +105,7 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
       {
         var_fadd_lhs = SmiToFloat64(lhs_smi);
         var_fadd_rhs = SmiToFloat64(rhs_smi);
+        var_type_feedback = SmiConstant(BinaryOperationFeedback::kInt52);
         Goto(&do_fadd);
       }
     }
@@ -118,6 +130,10 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
 
         var_fadd_lhs = LoadHeapNumberValue(lhs_heap_object);
         var_fadd_rhs = LoadHeapNumberValue(rhs_heap_object);
+        var_type_feedback = SmiConstant(BinaryOperationFeedback::kNumber);
+        GotoIfNot(IsInt52(var_fadd_lhs.value()), &do_fadd);
+        GotoIfNot(IsInt52(var_fadd_rhs.value()), &do_fadd);
+        var_type_feedback = SmiConstant(BinaryOperationFeedback::kInt52);
         Goto(&do_fadd);
       }
 
@@ -126,19 +142,35 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
     {
       var_fadd_lhs = LoadHeapNumberValue(lhs_heap_object);
       var_fadd_rhs = SmiToFloat64(CAST(rhs));
+      var_type_feedback = SelectSmiConstant(IsInt52(var_fadd_lhs.value()),
+                                            BinaryOperationFeedback::kInt52,
+                                            BinaryOperationFeedback::kNumber);
       Goto(&do_fadd);
     }
   }
 
   BIND(&do_fadd);
   {
-    var_type_feedback = SmiConstant(BinaryOperationFeedback::kNumber);
-    UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(), slot_id,
-                   update_feedback_mode);
     TNode<Float64T> value =
         Float64Add(var_fadd_lhs.value(), var_fadd_rhs.value());
     TNode<HeapNumber> result = AllocateHeapNumberWithValue(value);
     var_result = result;
+
+    if (v8_flags.enable_int52_feedback) {
+      Label int52_overflow_check_done(this);
+
+      GotoIfNot(SmiEqual(var_type_feedback.value(),
+                         SmiConstant(BinaryOperationFeedback::kInt52)),
+                &int52_overflow_check_done);
+      GotoIf(IsInt52(value), &int52_overflow_check_done);
+      var_type_feedback = SmiConstant(BinaryOperationFeedback::kNumber);
+
+      Goto(&int52_overflow_check_done);
+      BIND(&int52_overflow_check_done);
+    }
+
+    UpdateFeedback(var_type_feedback.value(), maybe_feedback_vector(), slot_id,
+                   update_feedback_mode);
     Goto(&end);
   }
 
