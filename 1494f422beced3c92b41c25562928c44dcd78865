@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "684f2b85_c89409f6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-30T18:15:39Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "1494f422beced3c92b41c25562928c44dcd78865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc6d4a6e_c9cb9b00",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_corpus.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-30T18:15:39Z",
+      "side": 1,
+      "message": "This test needed changing as it\u0027s only a unittest of loading from a corpus. Previously, flags were already filtered at that point. Now we filter later in the process. There are a few other tests that cover the whole flow and check flag contents. These tests remain unchanged.",
+      "range": {
+        "startLine": 160,
+        "startChar": 4,
+        "endLine": 166,
+        "endChar": 6
+      },
+      "revId": "1494f422beced3c92b41c25562928c44dcd78865",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
