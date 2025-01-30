@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d27f66df_1bbc6119",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-01-30T14:52:35Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "d7ddc2a02dd1e3b5374961d2ea3b1d034068c5e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9777baca_6d9aab88",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-01-30T14:52:35Z",
+      "side": 1,
+      "message": "The naming is not very pleasent, can we maybe use something else? String (`string.h`) uses `Encoding` for that. Maybe we can even reuse that?",
+      "range": {
+        "startLine": 1581,
+        "startChar": 4,
+        "endLine": 1581,
+        "endChar": 35
+      },
+      "revId": "d7ddc2a02dd1e3b5374961d2ea3b1d034068c5e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5130a792_5cfb7ae6",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1601,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-01-30T14:52:35Z",
+      "side": 1,
+      "message": "Is this to use a all 1s mask? Maybe give it a name?",
+      "range": {
+        "startLine": 1601,
+        "startChar": 39,
+        "endLine": 1601,
+        "endChar": 41
+      },
+      "revId": "d7ddc2a02dd1e3b5374961d2ea3b1d034068c5e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
