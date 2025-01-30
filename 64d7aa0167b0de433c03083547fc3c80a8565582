@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c48c6cda_a71c1ff2",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 4471,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2025-01-30T23:18:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b5d61a58_91ef4f2f",
+      "range": {
+        "startLine": 4471,
+        "startChar": 32,
+        "endLine": 4471,
+        "endChar": 44
+      },
+      "revId": "64d7aa0167b0de433c03083547fc3c80a8565582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13ae3e24_5a27f520",
@@ -75,6 +99,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f25d9338_cd24b135",
+        "filename": "src/objects/script.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 256,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2025-01-30T23:18:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "13ae3e24_5a27f520",
+      "revId": "64d7aa0167b0de433c03083547fc3c80a8565582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "abcfa4d9_1818d1d8",
@@ -88,6 +130,30 @@
       "writtenOn": "2025-01-29T23:54:35Z",
       "side": 1,
       "message": "Nit: within a block of code where garbage collection is disallowed (such as while iterating the heap), it\u0027s a little more efficient to use Tagged\u003cT\u003e instead of DirectHandle\u003cT\u003e. So you could just do `Tagged\u003cScript\u003e \u003d Cast\u003cScript\u003e(obj)`.",
+      "range": {
+        "startLine": 649,
+        "startChar": 8,
+        "endLine": 649,
+        "endChar": 20
+      },
+      "revId": "64d7aa0167b0de433c03083547fc3c80a8565582",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ba0d498_754ee19c",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2025-01-30T23:18:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "abcfa4d9_1818d1d8",
       "range": {
         "startLine": 649,
         "startChar": 8,

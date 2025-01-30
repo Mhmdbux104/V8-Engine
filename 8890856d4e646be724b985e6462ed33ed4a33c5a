@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9d3be79_eeb02259",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2025-01-30T23:18:24Z",
+      "side": 1,
+      "message": "Hi all, \n\nThis CL is a follow up patch for DevTools Enhanced Traces script rundown traces from https://chromium-review.googlesource.com/c/v8/v8/+/5417443.\nIn profiling session, we want to capture all the scripts available to rehydrate an exported performance trace. In the previous CL, we captured the script via scriptParsed and we\u0027re able to rehydrate the profiling session if it was recorded from blank page. However, for normal recording, we need a way to catch up on previously parsed scripts, so this patch is aiming to achieve that by iterating through heap to capture all the already-parsed script in order to complete the script rundown.",
+      "revId": "8890856d4e646be724b985e6462ed33ed4a33c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
