@@ -292,6 +292,7 @@ class ExceptionHandlerInfo;
   V(ToObject)                                       \
   V(ToString)                                       \
   V(TransitionElementsKind)                         \
+  V(Float64ToString)                                \
   V(NumberToString)                                 \
   V(UpdateJSArrayLength)                            \
   V(VirtualObject)                                  \
@@ -5004,6 +5005,26 @@ class NumberToString : public FixedInputValueNodeT<1, NumberToString> {
       OpProperties::Call() | OpProperties::LazyDeopt();
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
+
+  Input& value_input() { return Node::input(0); }
+
+  int MaxCallStackArgs() const { return 0; }
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class Float64ToString : public FixedInputValueNodeT<1, Float64ToString> {
+  using Base = FixedInputValueNodeT<1, Float64ToString>;
+
+ public:
+  explicit Float64ToString(uint64_t bitfield) : Base(bitfield) {}
+
+  static constexpr OpProperties kProperties = OpProperties::Call() |
+                                              OpProperties::LazyDeopt() |
+                                              OpProperties::CanAllocate();
+  static constexpr
+      typename Base::InputTypes kInputTypes{ValueRepresentation::kFloat64};
 
   Input& value_input() { return Node::input(0); }
 

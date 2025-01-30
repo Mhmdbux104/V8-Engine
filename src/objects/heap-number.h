@@ -16,6 +16,7 @@ namespace internal {
 
 namespace maglev {
 class MaglevGraphBuilder;
+class Float64ToString;
 }  // namespace maglev
 
 namespace compiler {
@@ -54,6 +55,7 @@ V8_OBJECT class HeapNumber : public PrimitiveHeapObject {
  private:
   friend struct OffsetsForDebug;
   friend class CodeStubAssembler;
+  friend class maglev::Float64ToString;
   friend class AccessorAssembler;
   friend class maglev::MaglevAssembler;
   friend class maglev::MaglevGraphBuilder;

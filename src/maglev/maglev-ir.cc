@@ -5498,6 +5498,50 @@ void NumberToString::GenerateCode(MaglevAssembler* masm,
   masm->DefineLazyDeoptPoint(this->lazy_deopt_info());
 }
 
+void Float64ToString::SetValueLocationConstraints() {
+  UseRegister(value_input());
+  DefineAsFixed(this, kReturnRegister0);
+  set_temporaries_needed(2);
+}
+void Float64ToString::GenerateCode(MaglevAssembler* masm,
+                                   const ProcessingState& state) {
+  Register res = ToRegister(result());
+  DoubleRegister in = ToDoubleRegister(value_input());
+  MaglevAssembler::TemporaryRegisterScope temps(masm);
+  Register cache_scratch = temps.Acquire();
+  __ LoadRoot(cache_scratch, RootIndex::kNumberStringCache);
+  __ LoadTaggedField(
+      cache_scratch,
+      FieldOperand(cache_scratch, FixedArrayBase::kLengthOffset));
+  __ shrl(cache_scratch, Immediate(1));
+  __ subl(cache_scratch, Immediate(1));
+
+  Register scratch = temps.Acquire();
+
+  __ movq(res, in);
+  __ movl(scratch, res);
+  __ shrq(res, Immediate(32));
+  __ xorq(res, scratch);
+  __ andq(res, cache_scratch);
+  __ addq(res, res);
+  __ LoadRoot(cache_scratch, RootIndex::kNumberStringCache);
+  __ LoadFixedArrayElement(scratch, cache_scratch, res);
+  __ movq(res, in);
+  __ cmpq(res, FieldOperand(scratch, offsetof(HeapNumber, value_)));
+
+  Label if_miss, done;
+  __ JumpIf(kNotEqual, &if_miss, Label::kNear);
+  __ addq(res, Immediate(1));
+  __ LoadFixedArrayElement(res, cache_scratch, res);
+  __ Jump(&done, Label::kNear);
+
+  __ bind(&if_miss);
+  __ AllocateHeapNumber(register_snapshot(), res, in);
+  __ CallBuiltin<Builtin::kNumberToString>(res);
+  masm->DefineLazyDeoptPoint(lazy_deopt_info());
+  __ bind(&done);
+}
+
 int ThrowReferenceErrorIfHole::MaxCallStackArgs() const { return 1; }
 void ThrowReferenceErrorIfHole::SetValueLocationConstraints() {
   UseAny(value());

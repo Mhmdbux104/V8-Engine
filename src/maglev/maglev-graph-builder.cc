@@ -4212,6 +4212,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
       return NodeType::kUnknown;
     case Opcode::kToString:
     case Opcode::kNumberToString:
+    case Opcode::kFloat64ToString:
     case Opcode::kStringConcat:
     case Opcode::kStringWrapperConcat:
       return NodeType::kString;
@@ -11715,7 +11716,14 @@ ValueNode* MaglevGraphBuilder::BuildToString(ValueNode* value,
   if (CheckType(value, NodeType::kString)) return value;
   // TODO(victorgomes): Add fast path for constant primitives.
   if (CheckType(value, NodeType::kNumber)) {
-    // TODO(verwaest): Float64ToString if float.
+    if (value->value_representation() == ValueRepresentation::kFloat64) {
+      return AddNewNode<Float64ToString>({value});
+    }
+    if (auto info = known_node_aspects().TryGetInfoFor(value)) {
+      if (info->alternative().float64()) {
+        return AddNewNode<Float64ToString>({info->alternative().float64()});
+      }
+    }
     return AddNewNode<NumberToString>({value});
   }
   return AddNewNode<ToString>({GetContext(), value}, mode);

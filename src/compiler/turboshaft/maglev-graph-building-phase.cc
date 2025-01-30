@@ -2792,6 +2792,14 @@ class GraphBuildingNodeProcessor {
     SetMap(node, result);
     return maglev::ProcessResult::kContinue;
   }
+  maglev::ProcessResult Process(maglev::Float64ToString* node,
+                                const maglev::ProcessingState& state) {
+    NoThrowingScopeRequired no_throws(node);
+
+    SetMap(node,
+           __ CallBuiltin_NumberToString(isolate_, Map(node->value_input())));
+    return maglev::ProcessResult::kContinue;
+  }
   maglev::ProcessResult Process(maglev::NumberToString* node,
                                 const maglev::ProcessingState& state) {
     NoThrowingScopeRequired no_throws(node);
