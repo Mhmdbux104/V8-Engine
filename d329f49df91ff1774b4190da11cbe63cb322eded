@@ -34,6 +34,24 @@
       "parentUuid": "181444ac_6aa33f12",
       "revId": "d329f49df91ff1774b4190da11cbe63cb322eded",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "67f8ef6d_d299ced8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-01-30T13:50:45Z",
+      "side": 1,
+      "message": "d8 and inspector-test failures mainly due to hashes not matching or values not matching (i.e Failure: expected \u003c\"a\"\u003e found \u003cundefined\u003e) , no segfaults or crashes.\n\nI\u0027ve changed Read64, Read32 and ReadSmall under both src/strings/string-hasher.cc and third_party/rapidhash-v8/rapidhash.h to reverse bytes and got failures down to only 1 failure. Do you expect such changes?",
+      "parentUuid": "0bc32155_4196cb53",
+      "revId": "d329f49df91ff1774b4190da11cbe63cb322eded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
