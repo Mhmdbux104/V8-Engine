@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f3ed413_8fbf4c64",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-30T00:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ffdc3aa4_afc19d18",
+      "revId": "9ec1db00b6836850d3a2e2197cb494c2388b378a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "68f152ec_a4756576",
@@ -65,6 +83,24 @@
       "writtenOn": "2025-01-30T00:07:29Z",
       "side": 1,
       "message": "```suggestion\n  /* proposal-arraybuffer-base64 #sec-uint8array.prototype.tobase64 */          \\\n```",
+      "revId": "9ec1db00b6836850d3a2e2197cb494c2388b378a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75b54020_b496a71a",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-30T00:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "68f152ec_a4756576",
       "revId": "9ec1db00b6836850d3a2e2197cb494c2388b378a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -86,6 +122,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e658dec_6e69e8db",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-30T00:30:38Z",
+      "side": 1,
+      "message": "oops. done",
+      "parentUuid": "92a48dc5_cede8701",
+      "revId": "9ec1db00b6836850d3a2e2197cb494c2388b378a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ce294338_b6bda9b7",
@@ -103,6 +157,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42dd07c4_bbdd804c",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-30T00:30:38Z",
+      "side": 1,
+      "message": "That\u0027s a good point. done",
+      "parentUuid": "ce294338_b6bda9b7",
+      "revId": "9ec1db00b6836850d3a2e2197cb494c2388b378a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2d9d9274_59cd2a96",
@@ -116,6 +188,30 @@
       "writtenOn": "2025-01-30T00:07:29Z",
       "side": 1,
       "message": "Please move these steps above the call to `binary_to_base64`, since that call performs these steps.",
+      "range": {
+        "startLine": 644,
+        "startChar": 0,
+        "endLine": 654,
+        "endChar": 45
+      },
+      "revId": "9ec1db00b6836850d3a2e2197cb494c2388b378a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fec80f0b_aabf5606",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-01-30T00:30:38Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2d9d9274_59cd2a96",
       "range": {
         "startLine": 644,
         "startChar": 0,
