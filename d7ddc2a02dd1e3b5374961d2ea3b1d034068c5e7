@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "023f4ba4_3afbeb8f",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1581,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-30T15:09:18Z",
+      "side": 1,
+      "message": "Good idea, done.",
+      "parentUuid": "9777baca_6d9aab88",
+      "range": {
+        "startLine": 1581,
+        "startChar": 4,
+        "endLine": 1581,
+        "endChar": 35
+      },
+      "revId": "d7ddc2a02dd1e3b5374961d2ea3b1d034068c5e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5130a792_5cfb7ae6",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-01-30T14:52:35Z",
       "side": 1,
       "message": "Is this to use a all 1s mask? Maybe give it a name?",
+      "range": {
+        "startLine": 1601,
+        "startChar": 39,
+        "endLine": 1601,
+        "endChar": 41
+      },
+      "revId": "d7ddc2a02dd1e3b5374961d2ea3b1d034068c5e7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "04be8fcc_c3afa7a1",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1601,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-30T15:09:18Z",
+      "side": 1,
+      "message": "Yes, done.",
+      "parentUuid": "5130a792_5cfb7ae6",
       "range": {
         "startLine": 1601,
         "startChar": 39,
