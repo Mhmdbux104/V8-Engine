@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4f3239a_e4447415",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-30T19:38:28Z",
+      "side": 1,
+      "message": "Nico, PTAL. The byteLength accessor doesn\u0027t have this problem because the byte length is stored on the ArrayBuffer (unlike length, which is on the TypedArray), and detaching an AB sets its byte length to 0.",
+      "revId": "a3f7d97a56740f96bd9b14c1f5ecda81076a742d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
