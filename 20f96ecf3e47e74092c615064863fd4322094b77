@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c16d6177_366c6dc3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-01-30T08:45:56Z",
+      "side": 1,
+      "message": "LGTM with nits",
+      "revId": "20f96ecf3e47e74092c615064863fd4322094b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f055b5e_9d371257",
+        "filename": "test/cctest/test-heap-profiler.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 673,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-01-30T08:45:56Z",
+      "side": 1,
+      "message": "nit: we have the v8_str helper macro for simple string creation",
+      "range": {
+        "startLine": 673,
+        "startChar": 0,
+        "endLine": 673,
+        "endChar": 62
+      },
+      "revId": "20f96ecf3e47e74092c615064863fd4322094b77",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
