@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00f871b8_583190da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-30T00:11:44Z",
+      "side": 1,
+      "message": "Recapping an off-line convo: this changes some inline assembly to a C function call, and we should measure it. Inlining the conversion code in JIT code is usually a bad idea because there could be many individual reads and writes from a Float16Array. But a builtin generally has fewer accesses, so inlining is a better default to trade space for speed. It would be simplify the CSA if it\u0027s just as performant (or even faster), so let\u0027s measure it.",
+      "revId": "65aaa3b1442bacc32a0105a597ecd6040b03544a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
