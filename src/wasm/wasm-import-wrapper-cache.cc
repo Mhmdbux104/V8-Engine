@@ -21,7 +21,9 @@ namespace v8::internal::wasm {
 
 WasmCode* WasmImportWrapperCache::ModificationScope::operator[](
     const CacheKey& key) {
-  return cache_->entry_map_[key];
+  WasmCode* code = cache_->entry_map_[key];
+  if (!code || code->is_dying()) return nullptr;
+  return code;
 }
 
 // The wrapper cache is shared per-process; but it is initialized on demand, and
@@ -146,6 +148,7 @@ WasmCode* WasmImportWrapperCache::FindWrapper(WasmCodePointer call_target) {
       GetProcessWideWasmCodePointerTable()->GetEntrypointWithoutSignatureCheck(
           call_target));
   if (iter == codes_.end()) return nullptr;
+  if (iter->second->is_dying()) return nullptr;
   return iter->second;
 }
 
@@ -226,6 +229,7 @@ WasmCode* WasmImportWrapperCache::MaybeGet(ImportCallKind kind,
 
   auto it = entry_map_.find({kind, type_index, expected_arity, suspend});
   if (it == entry_map_.end()) return nullptr;
+  if (it->second->is_dying()) return nullptr;
   WasmCodeRefScope::AddRef(it->second);
   return it->second;
 }
