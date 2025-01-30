@@ -133,10 +133,17 @@ describe('Fuzzilli corpus', () => {
     sandbox.restore();
   });
 
-  it('loads sources with flags', () => {
+  it('loads sources with all flags', () => {
     const fuzzilli = corpus.create(helpers.BASE_DIR, 'fuzzilli');
     const source = sourceHelpers.loadSource(
         fuzzilli, 'fuzzilli/fuzzdir-1/corpus/program_1.js');
-    assert.deepEqual(['--fuzzilli-flag1', '--fuzzilli-flag2'], source.flags);
+    const expectedFlags = [
+      '--expose-gc',
+      '--fuzzing',
+      '--fuzzilli-flag1',
+      '--random-seed=123',
+      '--fuzzilli-flag2'
+    ];
+    assert.deepEqual(expectedFlags, source.flags);
   });
 });
