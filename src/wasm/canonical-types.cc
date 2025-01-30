@@ -289,6 +289,7 @@ bool TypeCanonicalizer::IsHeapSubtype(CanonicalValueType sub,
       super.heap_representation_non_shared();
   switch (sub_repr_non_shared) {
     case HeapType::kFunc:
+    case HeapType::kCont:
     case HeapType::kAny:
     case HeapType::kExtern:
     case HeapType::kExn:
@@ -313,10 +314,11 @@ bool TypeCanonicalizer::IsHeapSubtype(CanonicalValueType sub,
     case HeapType::kTop:
       UNREACHABLE();
     case HeapType::kNone:
-      // none is a subtype of every non-func, non-extern and non-exn reference
-      // type under wasm-gc.
+      // none is a subtype of every non-func, non-cont, non-extern and non-exn
+      // reference type under wasm-gc.
       if (super.has_index()) {
-        return get(super)->kind != CanonicalType::kFunction;
+        return get(super)->kind != CanonicalType::kFunction &&
+               get(super)->kind != CanonicalType::kCont;
       }
       return super_repr_non_shared == HeapType::kAny ||
              super_repr_non_shared == HeapType::kEq ||
@@ -342,6 +344,13 @@ bool TypeCanonicalizer::IsHeapSubtype(CanonicalValueType sub,
       }
       return super_repr_non_shared == HeapType::kNoFunc ||
              super_repr_non_shared == HeapType::kFunc;
+    case HeapType::kNoCont:
+      // nocont is a subtype of every continuation type.
+      if (super.has_index()) {
+        return get(super)->kind == CanonicalType::kCont;
+      }
+      return super_repr_non_shared == HeapType::kNoCont ||
+             super_repr_non_shared == HeapType::kCont;
     default:
       break;
   }
@@ -352,6 +361,8 @@ bool TypeCanonicalizer::IsHeapSubtype(CanonicalValueType sub,
   switch (super_repr_non_shared) {
     case HeapType::kFunc:
       return get(sub_index)->kind == CanonicalType::kFunction;
+    case HeapType::kCont:
+      return get(sub_index)->kind == CanonicalType::kCont;
     case HeapType::kStruct:
       return get(sub_index)->kind == CanonicalType::kStruct;
     case HeapType::kEq:
@@ -371,6 +382,7 @@ bool TypeCanonicalizer::IsHeapSubtype(CanonicalValueType sub,
     case HeapType::kNoExtern:
     case HeapType::kNoFunc:
     case HeapType::kNoExn:
+    case HeapType::kNoCont:
       return false;
     case HeapType::kBottom:
     case HeapType::kTop:
@@ -464,6 +476,14 @@ TypeCanonicalizer::CanonicalType TypeCanonicalizer::CanonicalizeTypeDef(
       CanonicalArrayType* array_type = zone_.New<CanonicalArrayType>(
           element_type, type.array_type->mutability());
       return CanonicalType(array_type, supertype, type.is_final,
+                           type.is_shared);
+    }
+    case TypeDefinition::kCont: {
+      CanonicalTypeIndex canonical_index =
+          CanonicalizeTypeIndex(type.cont_type->contfun_typeindex());
+      CanonicalContType* canonical_cont =
+          zone_.New<CanonicalContType>(canonical_index);
+      return CanonicalType(canonical_cont, supertype, type.is_final,
                            type.is_shared);
     }
   }

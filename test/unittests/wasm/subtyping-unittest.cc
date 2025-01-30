@@ -64,6 +64,16 @@ void DefineSignature(WasmModule* module,
   }
 }
 
+void DefineCont(WasmModule* module, ModuleTypeIndex cont,
+                ModuleTypeIndex supertype = kNoSuperType, bool is_final = false,
+                bool is_shared = false, bool in_singleton_rec_group = true) {
+  module->AddContTypeForTesting(module->signature_zone.New<ContType>(cont),
+                                supertype, is_final, is_shared);
+  if (in_singleton_rec_group) {
+    GetTypeCanonicalizer()->AddRecursiveSingletonGroup(module);
+  }
+}
+
 TEST_F(WasmSubtypingTest, Subtyping) {
   v8::internal::AccountingAllocator allocator;
   WasmModule module1_;
@@ -154,6 +164,19 @@ TEST_F(WasmSubtypingTest, Subtyping) {
     /* 40 */ DefineStruct(module, {mut(kWasmI32)}, kNoSuperType, false, true);
     /* 41 */ DefineSignature(module, {kWasmI32}, {kWasmI32}, kNoSuperType,
                              false, true, true);
+
+    // Continuation types (switching group)
+    /* 42 */ DefineSignature(module, {kWasmI32}, {refNull(45)}, kNoSuperType,
+                             false, false, false);
+    /* 43 */ DefineSignature(module, {refNull(44)}, {kWasmI32}, kNoSuperType,
+                             false, false, false);
+    /* 44 */ DefineCont(module, ModuleTypeIndex{42});
+    /* 45 */ DefineCont(module, ModuleTypeIndex{43});
+    GetTypeCanonicalizer()->AddRecursiveGroup(module, 4);
+    // Continuation types, functions outside the group
+    /* 46 */ DefineCont(module, ModuleTypeIndex{42});
+    /* 47 */ DefineCont(module, ModuleTypeIndex{43});
+    GetTypeCanonicalizer()->AddRecursiveGroup(module, 2);
   }
 
   constexpr ValueType numeric_types[] = {kWasmI32, kWasmI64, kWasmF32, kWasmF64,
@@ -164,12 +187,15 @@ TEST_F(WasmSubtypingTest, Subtyping) {
       kWasmExternRef,   kWasmNullExternRef, kWasmNullRef,
       kWasmNullFuncRef, kWasmStringRef,     kWasmStringViewIter,
       kWasmExnRef,      kWasmNullExnRef,    kWasmRefNullExternString,
+      kWasmContRef,     kWasmNullContRef,
       refNull(0),   // struct
       ref(0),       // struct
       refNull(2),   // array
       ref(2),       // array
       refNull(11),  // signature
-      ref(11)       // signature
+      ref(11),      // signature
+      refNull(44),  // continuation
+      ref(44)       // continuation
   };
 
 // Some macros to help managing types and modules.
@@ -234,6 +260,9 @@ TEST_F(WasmSubtypingTest, Subtyping) {
       const bool is_string_view = ref_type == kWasmStringViewIter ||
                                   ref_type == kWasmStringViewWtf8 ||
                                   ref_type == kWasmStringViewWtf16;
+      const bool is_any_cont = ref_type == kWasmContRef ||
+                               ref_type == kWasmNullContRef ||
+                               ref_type == refNull(44) || ref_type == ref(44);
       const bool is_exn =
           ref_type == kWasmExnRef || ref_type == kWasmNullExnRef;
       SCOPED_TRACE("ref_type: " + ref_type.name());
@@ -241,7 +270,8 @@ TEST_F(WasmSubtypingTest, Subtyping) {
       // of eqref, externref/funcref/anyref/exnref/functions are not.
       SUBTYPE_IFF(ref_type, kWasmEqRef,
                   ref_type != kWasmAnyRef && !is_any_func && !is_extern &&
-                      !is_string_view && ref_type != kWasmStringRef && !is_exn);
+                      !is_string_view && ref_type != kWasmStringRef &&
+                      !is_exn && !is_any_cont);
       // Struct types are subtypes of structref.
       SUBTYPE_IFF(ref_type, kWasmStructRef,
                   ref_type == kWasmStructRef || ref_type == kWasmNullRef ||
@@ -257,7 +287,8 @@ TEST_F(WasmSubtypingTest, Subtyping) {
       // Each non-func, non-extern, non-string-view, non-string-iter reference
       // type is a subtype of anyref.
       SUBTYPE_IFF(ref_type, kWasmAnyRef,
-                  !is_any_func && !is_extern && !is_string_view && !is_exn);
+                  !is_any_func && !is_extern && !is_string_view && !is_exn &&
+                      !is_any_cont);
       // Only anyref is a subtype of anyref.
       SUBTYPE_IFF(kWasmAnyRef, ref_type, ref_type == kWasmAnyRef);
       // Only externref and nullexternref are subtypes of externref.
@@ -266,9 +297,9 @@ TEST_F(WasmSubtypingTest, Subtyping) {
       SUBTYPE_IFF(ref_type, kWasmNullExternRef, ref_type == kWasmNullExternRef);
       // Each nullable non-func, non-extern reference type is a supertype of
       // nullref.
-      SUBTYPE_IFF(
-          kWasmNullRef, ref_type,
-          ref_type.is_nullable() && !is_any_func && !is_extern && !is_exn);
+      SUBTYPE_IFF(kWasmNullRef, ref_type,
+                  ref_type.is_nullable() && !is_any_func && !is_extern &&
+                      !is_exn && !is_any_cont);
       // Only nullref is a subtype of nullref.
       SUBTYPE_IFF(ref_type, kWasmNullRef, ref_type == kWasmNullRef);
       // Only nullable funcs are supertypes of nofunc.
@@ -343,6 +374,12 @@ TEST_F(WasmSubtypingTest, Subtyping) {
     // Identical types are subtype-related.
     VALID_SUBTYPE(ref(10), ref(10));
     VALID_SUBTYPE(ref(11), ref(11));
+
+    // Continuation subtyping:
+    VALID_SUBTYPE(ref(44), ref(44));
+    NOT_VALID_SUBTYPE(ref(44), ref(45));
+    VALID_SUBTYPE(ref(45), ref(45));
+    NOT_VALID_SUBTYPE(ref(45), ref(44));
 
     // Canonicalization tests.
 
@@ -437,26 +474,28 @@ TEST_F(WasmSubtypingTest, Subtyping) {
         // String views aren't subtypes of any nor supertypes of null.
         INTERSECTION(type, kWasmAnyRef, kWasmBottom);
         INTERSECTION(type, kWasmNullRef, kWasmBottom);
-        continue;
-      }
-      if (type == kWasmFuncRef || type == kWasmNullFuncRef || type == ref(11) ||
-          type == refNull(11) || type == kWasmExternRef ||
-          type == kWasmNullExternRef || type == kWasmRefNullExternString) {
-        // func and extern types don't share the same type hierarchy as anyref.
+      } else if (type == kWasmFuncRef || type == kWasmNullFuncRef ||
+                 type == ref(11) || type == refNull(11) ||
+                 type == kWasmExternRef || type == kWasmNullExternRef ||
+                 type == kWasmRefNullExternString || type == kWasmContRef ||
+                 type == kWasmNullContRef || type == refNull(44) ||
+                 type == ref(44)) {
+        // func, cont and extern types don't share the same type hierarchy as
+        // anyref.
         INTERSECTION(type, kWasmAnyRef, kWasmBottom);
-        continue;
+      } else {
+        bool is_exn = type == kWasmExnRef || type == kWasmNullExnRef;
+        UNION(kWasmAnyRef, type, is_exn ? kWasmTop : kWasmAnyRef);
+        INTERSECTION(kWasmAnyRef, type, is_exn ? kWasmBottom : type);
+        UNION(kWasmAnyRef.AsNonNull(), type,
+              is_exn               ? kWasmTop
+              : type.is_nullable() ? kWasmAnyRef
+                                   : kWasmAnyRef.AsNonNull());
+        INTERSECTION(kWasmAnyRef.AsNonNull(), type,
+                     is_exn                 ? kWasmBottom
+                     : type != kWasmNullRef ? type.AsNonNull()
+                                            : kWasmBottom);
       }
-      bool is_exn = type == kWasmExnRef || type == kWasmNullExnRef;
-      UNION(kWasmAnyRef, type, is_exn ? kWasmTop : kWasmAnyRef);
-      INTERSECTION(kWasmAnyRef, type, is_exn ? kWasmBottom : type);
-      UNION(kWasmAnyRef.AsNonNull(), type,
-            is_exn               ? kWasmTop
-            : type.is_nullable() ? kWasmAnyRef
-                                 : kWasmAnyRef.AsNonNull());
-      INTERSECTION(kWasmAnyRef.AsNonNull(), type,
-                   is_exn                 ? kWasmBottom
-                   : type != kWasmNullRef ? type.AsNonNull()
-                                          : kWasmBottom);
     }
 
     // Abstract types vs abstract types.
