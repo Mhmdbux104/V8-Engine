@@ -165,7 +165,7 @@ class FuzzilliCorpus extends Corpus {
     if (flags == undefined) {
       assert(fs.existsSync(settingsPath));
       const settings = JSON.parse(fs.readFileSync(settingsPath, 'utf-8'));
-      flags = exceptions.filterFlags(settings["processArguments"]);
+      flags = settings["processArguments"];
       this.flagMap.set(settingsPath, flags);
     }
     return flags;
@@ -186,7 +186,7 @@ class V8Corpus extends Corpus {
       if (!match) {
         continue;
       }
-      for (const flag of exceptions.filterFlags(match[1].split(/\s+/))) {
+      for (const flag of match[1].split(/\s+/)){
         result.push(flag);
       }
     }
