@@ -52,6 +52,24 @@
       "parentUuid": "0bc32155_4196cb53",
       "revId": "d329f49df91ff1774b4190da11cbe63cb322eded",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "012a2868_0fe7d00b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-30T14:08:59Z",
+      "side": 1,
+      "message": "Ah yeah, probably it\u0027s this adaptor from two byte to one byte strings not matching, and needing to pass in the data in the opposite order. Do you need help with the fix? Otherwise, send it to me once it\u0027s ready",
+      "parentUuid": "67f8ef6d_d299ced8",
+      "revId": "d329f49df91ff1774b4190da11cbe63cb322eded",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
