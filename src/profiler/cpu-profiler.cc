@@ -630,8 +630,32 @@ CpuProfilingResult CpuProfiler::StartProfiling(
     TRACE_EVENT0("v8", "CpuProfiler::StartProfiling");
     AdjustSamplingInterval();
     StartProcessorIfNotStarted();
-  }
 
+    // Collect script rundown at the start of profiling if trace category is
+    // turned on
+    bool source_rundown_trace_enabled;
+    bool source_rundown_sources_trace_enabled;
+    TRACE_EVENT_CATEGORY_GROUP_ENABLED(
+        TRACE_DISABLED_BY_DEFAULT("devtools.v8-source-rundown"),
+        &source_rundown_trace_enabled);
+    TRACE_EVENT_CATEGORY_GROUP_ENABLED(
+        TRACE_DISABLED_BY_DEFAULT("devtools.v8-source-rundown-sources"),
+        &source_rundown_sources_trace_enabled);
+    if (source_rundown_trace_enabled || source_rundown_sources_trace_enabled) {
+      HeapObjectIterator iterator(isolate_->heap());
+      for (Tagged<HeapObject> obj = iterator.Next(); !obj.is_null();
+           obj = iterator.Next()) {
+        if (!IsScript(obj)) continue;
+        Tagged<Script> script(Cast<Script>(obj));
+        if (source_rundown_trace_enabled) {
+          script->TraceScriptRundown();
+        }
+        if (source_rundown_sources_trace_enabled) {
+          script->TraceScriptRundownSources();
+        }
+      }
+    }
+  }
   return result;
 }
 
