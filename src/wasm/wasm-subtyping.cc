@@ -95,6 +95,18 @@ bool ValidFunctionSubtypeDefinition(ModuleTypeIndex subtype_index,
   return true;
 }
 
+bool ValidContinuationSubtypeDefinition(ModuleTypeIndex subtype_index,
+                                        ModuleTypeIndex supertype_index,
+                                        const WasmModule* sub_module,
+                                        const WasmModule* super_module) {
+  const ContType* sub_cont = sub_module->type(subtype_index).cont_type;
+  const ContType* super_cont = super_module->type(supertype_index).cont_type;
+
+  return ValidSubtypeDefinition(sub_cont->contfun_typeindex(),
+                                super_cont->contfun_typeindex(), sub_module,
+                                super_module);
+}
+
 HeapType::Representation NullSentinelImpl(HeapType type,
                                           const WasmModule* module) {
   switch (type.representation()) {
@@ -119,6 +131,9 @@ HeapType::Representation NullSentinelImpl(HeapType type,
     case HeapType::kFunc:
     case HeapType::kNoFunc:
       return HeapType::kNoFunc;
+    case HeapType::kCont:
+    case HeapType::kNoCont:
+      return HeapType::kNoCont;
     case HeapType::kI31Shared:
     case HeapType::kNoneShared:
     case HeapType::kEqShared:
@@ -144,7 +159,11 @@ HeapType::Representation NullSentinelImpl(HeapType type,
       bool is_shared = module->type(type.ref_index()).is_shared;
       return module->has_signature(type.ref_index())
                  ? (is_shared ? HeapType::kNoFuncShared : HeapType::kNoFunc)
-                 : (is_shared ? HeapType::kNoneShared : HeapType::kNone);
+                 : (module->has_conttype(type.ref_index())
+                        ? (is_shared ? HeapType::kNoContShared
+                                     : HeapType::kNoCont)
+                        : (is_shared ? HeapType::kNoneShared
+                                     : HeapType::kNone));
     }
   }
 }
@@ -159,6 +178,7 @@ bool IsNullSentinel(HeapType type) {
     case HeapType::kNoExternShared:
     case HeapType::kNoFuncShared:
     case HeapType::kNoExnShared:
+    case HeapType::kNoCont:
       return true;
     default:
       return false;
@@ -186,6 +206,9 @@ bool ValidSubtypeDefinition(ModuleTypeIndex subtype_index,
     case TypeDefinition::kArray:
       return ValidArraySubtypeDefinition(subtype_index, supertype_index,
                                          sub_module, super_module);
+    case TypeDefinition::kCont:
+      return ValidContinuationSubtypeDefinition(subtype_index, supertype_index,
+                                                sub_module, super_module);
   }
 }
 
@@ -314,6 +337,7 @@ V8_NOINLINE V8_EXPORT_PRIVATE bool IsHeapSubtypeOfImpl(
     case HeapType::kAny:
     case HeapType::kExtern:
     case HeapType::kExn:
+    case HeapType::kCont:
     case HeapType::kStringViewWtf8:
     case HeapType::kStringViewWtf16:
     case HeapType::kStringViewIter:
@@ -335,10 +359,11 @@ V8_NOINLINE V8_EXPORT_PRIVATE bool IsHeapSubtypeOfImpl(
     case HeapType::kTop:
       UNREACHABLE();
     case HeapType::kNone:
-      // none is a subtype of every non-func, non-extern and non-exn reference
-      // type under wasm-gc.
+      // none is a subtype of every non-func, non-extern, non-cont and non-exn
+      // reference type under wasm-gc.
       if (super_heap.is_index()) {
-        return !super_module->has_signature(super_heap.ref_index());
+        return !super_module->has_signature(super_heap.ref_index()) &&
+               !super_module->has_conttype(super_heap.ref_index());
       }
       return super_repr_non_shared == HeapType::kAny ||
              super_repr_non_shared == HeapType::kEq ||
@@ -364,6 +389,13 @@ V8_NOINLINE V8_EXPORT_PRIVATE bool IsHeapSubtypeOfImpl(
       }
       return super_repr_non_shared == HeapType::kNoFunc ||
              super_repr_non_shared == HeapType::kFunc;
+    case HeapType::kNoCont:
+      // nocont is a subtype of every continuation type.
+      if (super_heap.is_index()) {
+        return super_module->has_conttype(super_heap.ref_index());
+      }
+      return super_repr_non_shared == HeapType::kNoCont ||
+             super_repr_non_shared == HeapType::kCont;
     default:
       break;
   }
@@ -377,9 +409,12 @@ V8_NOINLINE V8_EXPORT_PRIVATE bool IsHeapSubtypeOfImpl(
       return sub_module->has_signature(sub_index);
     case HeapType::kStruct:
       return sub_module->has_struct(sub_index);
+    case HeapType::kCont:
+      return sub_module->has_conttype(sub_index);
     case HeapType::kEq:
     case HeapType::kAny:
-      return !sub_module->has_signature(sub_index);
+      return !sub_module->has_signature(sub_index) &&
+             !sub_module->has_conttype(sub_index);
     case HeapType::kArray:
       return sub_module->has_array(sub_index);
     case HeapType::kI31:
@@ -394,6 +429,7 @@ V8_NOINLINE V8_EXPORT_PRIVATE bool IsHeapSubtypeOfImpl(
     case HeapType::kNoExtern:
     case HeapType::kNoFunc:
     case HeapType::kNoExn:
+    case HeapType::kNoCont:
       return false;
     case HeapType::kBottom:
     case HeapType::kTop:
@@ -473,11 +509,13 @@ HeapType::Representation CommonAncestor(ModuleTypeIndex type_index1,
           return MaybeShared(HeapType::kFunc, both_shared);
         case TypeDefinition::kStruct:
         case TypeDefinition::kArray:
+        case TypeDefinition::kCont:
           return HeapType::kTop;
       }
     case TypeDefinition::kStruct:
       switch (kind2) {
         case TypeDefinition::kFunction:
+        case TypeDefinition::kCont:
           return HeapType::kTop;
         case TypeDefinition::kStruct:
           return MaybeShared(HeapType::kStruct, both_shared);
@@ -487,11 +525,21 @@ HeapType::Representation CommonAncestor(ModuleTypeIndex type_index1,
     case TypeDefinition::kArray:
       switch (kind2) {
         case TypeDefinition::kFunction:
+        case TypeDefinition::kCont:
           return HeapType::kTop;
         case TypeDefinition::kStruct:
           return MaybeShared(HeapType::kEq, both_shared);
         case TypeDefinition::kArray:
           return MaybeShared(HeapType::kArray, both_shared);
+      }
+    case TypeDefinition::kCont:
+      switch (kind2) {
+        case TypeDefinition::kFunction:
+        case TypeDefinition::kStruct:
+        case TypeDefinition::kArray:
+          return HeapType::kTop;
+        case TypeDefinition::kCont:
+          return MaybeShared(HeapType::kCont, both_shared);
       }
   }
 }
@@ -546,9 +594,12 @@ HeapType::Representation CommonAncestorWithAbstract(HeapType heap1,
         case HeapType::kStringViewWtf16:
         case HeapType::kExn:
         case HeapType::kNoExn:
+        case HeapType::kCont:
+        case HeapType::kNoCont:
           return HeapType::kTop;
         default:
-          return module2->has_signature(heap2.ref_index())
+          return (module2->has_signature(heap2.ref_index()) ||
+                  module2->has_conttype(heap2.ref_index()))
                      ? HeapType::kTop
                      : MaybeShared(HeapType::kAny, is_shared);
       }
@@ -574,9 +625,12 @@ HeapType::Representation CommonAncestorWithAbstract(HeapType heap1,
         case HeapType::kStringViewWtf16:
         case HeapType::kExn:
         case HeapType::kNoExn:
+        case HeapType::kCont:
+        case HeapType::kNoCont:
           return HeapType::kTop;
         default:
-          return module2->has_signature(heap2.ref_index())
+          return (module2->has_signature(heap2.ref_index()) ||
+                  module2->has_conttype(heap2.ref_index()))
                      ? HeapType::kTop
                      : MaybeShared(HeapType::kEq, is_shared);
       }
@@ -603,9 +657,12 @@ HeapType::Representation CommonAncestorWithAbstract(HeapType heap1,
         case HeapType::kStringViewWtf16:
         case HeapType::kExn:
         case HeapType::kNoExn:
+        case HeapType::kCont:
+        case HeapType::kNoCont:
           return HeapType::kTop;
         default:
-          return module2->has_signature(heap2.ref_index())
+          return (module2->has_signature(heap2.ref_index()) ||
+                  module2->has_conttype(heap2.ref_index()))
                      ? HeapType::kTop
                      : MaybeShared(HeapType::kEq, is_shared);
       }
@@ -631,6 +688,8 @@ HeapType::Representation CommonAncestorWithAbstract(HeapType heap1,
         case HeapType::kStringViewWtf16:
         case HeapType::kExn:
         case HeapType::kNoExn:
+        case HeapType::kCont:
+        case HeapType::kNoCont:
           return HeapType::kTop;
         default:
           return module2->has_struct(heap2.ref_index())
@@ -661,6 +720,8 @@ HeapType::Representation CommonAncestorWithAbstract(HeapType heap1,
         case HeapType::kStringViewWtf16:
         case HeapType::kExn:
         case HeapType::kNoExn:
+        case HeapType::kCont:
+        case HeapType::kNoCont:
           return HeapType::kTop;
         default:
           return module2->has_array(heap2.ref_index())
@@ -689,9 +750,12 @@ HeapType::Representation CommonAncestorWithAbstract(HeapType heap1,
         case HeapType::kStringViewWtf16:
         case HeapType::kExn:
         case HeapType::kNoExn:
+        case HeapType::kCont:
+        case HeapType::kNoCont:
           return HeapType::kTop;
         default:
-          return module2->has_signature(heap2.ref_index())
+          return (module2->has_signature(heap2.ref_index()) ||
+                  module2->has_conttype(heap2.ref_index()))
                      ? HeapType::kTop
                      : heap2.representation();
       }
@@ -730,6 +794,22 @@ HeapType::Representation CommonAncestorWithAbstract(HeapType heap1,
                      repr_non_shared2 == HeapType::kNoExn
                  ? MaybeShared(HeapType::kExn, is_shared)
                  : HeapType::kTop;
+    case HeapType::kNoCont:
+      return repr_non_shared2 == HeapType::kNoCont ||
+                     repr_non_shared2 == HeapType::kCont ||
+                     (heap2.is_index() &&
+                      module2->has_conttype(heap2.ref_index()))
+                 ? heap2.representation()
+                 : HeapType::kTop;
+    case HeapType::kCont: {
+      if (repr_non_shared2 == HeapType::kCont ||
+          repr_non_shared2 == HeapType::kNoCont ||
+          (heap2.is_index() && module2->has_conttype(heap2.ref_index()))) {
+        return MaybeShared(HeapType::kCont, is_shared);
+      } else {
+        return HeapType::kTop;
+      }
+    }
     case HeapType::kString: {
       switch (repr_non_shared2) {
         case HeapType::kI31:
@@ -751,9 +831,12 @@ HeapType::Representation CommonAncestorWithAbstract(HeapType heap1,
         case HeapType::kStringViewWtf16:
         case HeapType::kExn:
         case HeapType::kNoExn:
+        case HeapType::kCont:
+        case HeapType::kNoCont:
           return HeapType::kTop;
         default:
-          return module2->has_signature(heap2.ref_index())
+          return (module2->has_signature(heap2.ref_index()) ||
+                  module2->has_conttype(heap2.ref_index()))
                      ? HeapType::kTop
                      : MaybeShared(HeapType::kAny, is_shared);
       }
