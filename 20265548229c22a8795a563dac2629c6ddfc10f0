@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0b4fe612_6f8bc0c6",
+        "filename": "src/heap/new-spaces.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-30T13:02:56Z",
+      "side": 0,
+      "message": "This comment is also stale. We allocate the freelist if/when we move the pages to old space.",
+      "range": {
+        "startLine": 76,
+        "startChar": 6,
+        "endLine": 76,
+        "endChar": 8
+      },
+      "revId": "20265548229c22a8795a563dac2629c6ddfc10f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
