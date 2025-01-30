@@ -540,6 +540,7 @@ void WasmTableObject::UpdateDispatchTables(
   IsAWrapper is_a_wrapper =
       func->imported ? IsAWrapper::kMaybe : IsAWrapper::kNo;
 
+<<<<<<< HEAD   (1ed6cc Version 13.2.152.38)
   for (int i = 0, len = uses->length(); i < len; i += TableUses::kNumElements) {
     int table_index = Cast<Smi>(uses->get(i + TableUses::kIndexOffset)).value();
     DirectHandle<WasmInstanceObject> instance_object(
@@ -556,6 +557,52 @@ void WasmTableObject::UpdateDispatchTables(
       } else {
         WasmImportData::SetCrossInstanceTableIndexAsCallOrigin(
             isolate, new_import_data, instance_object, entry_index);
+=======
+  if (v8_flags.wasm_generic_wrapper && IsWasmImportData(*implicit_arg)) {
+    auto import_data = Cast<WasmImportData>(implicit_arg);
+    DirectHandle<WasmImportData> new_import_data =
+        isolate->factory()->NewWasmImportData(import_data);
+    new_import_data->set_call_origin(*dispatch_table);
+    new_import_data->set_table_slot(entry_index);
+    implicit_arg = new_import_data;
+  }
+  if (target_instance_data->dispatch_table_for_imports()->IsAWrapper(
+          func->func_index)) {
+    wasm::WasmCodeRefScope code_ref_scope;
+    uint64_t signature_hash = wasm::GetTypeCanonicalizer()
+                                  ->LookupFunctionSignature(sig_id)
+                                  ->signature_hash();
+    dispatch_table->SetForWrapper(
+        entry_index, *implicit_arg,
+        wasm::GetProcessWideWasmCodePointerTable()->GetEntrypoint(
+            call_target, signature_hash),
+        sig_id, signature_hash,
+#if V8_ENABLE_DRUMBRAKE
+        target_func_index,
+#endif
+        wasm::GetWasmImportWrapperCache()->FindWrapper(call_target),
+        WasmDispatchTable::kExistingEntry);
+  } else {
+    dispatch_table->SetForNonWrapper(entry_index, *implicit_arg, call_target,
+                                     sig_id,
+#if V8_ENABLE_DRUMBRAKE
+                                     target_func_index,
+#endif
+                                     WasmDispatchTable::kExistingEntry);
+  }
+
+#if V8_ENABLE_DRUMBRAKE
+  if (v8_flags.wasm_jitless) {
+    Tagged<ProtectedWeakFixedArray> uses = dispatch_table->protected_uses();
+    int used_length = GetUsedLength(uses);
+    for (int i = kReservedSlotOffset; i < used_length; i += 2) {
+      if (uses->get(i).IsCleared()) continue;
+      Tagged<WasmTrustedInstanceData> instance = GetInstance(uses, i);
+      if (instance->has_interpreter_object()) {
+        int table_index = GetTableIndex(uses, i);
+        wasm::WasmInterpreterRuntime::UpdateIndirectCallTable(
+            isolate, handle(instance->instance_object(), isolate), table_index);
+>>>>>>> CHANGE (33ca4f [wasm] Replace {dead_code_} set with {is_dying_} bit)
       }
       implicit_arg = new_import_data;
     }
@@ -2248,11 +2295,25 @@ void WasmDispatchTable::Set(int index, Tagged<Object> implicit_arg,
   WriteField<uint32_t>(offset + kSigBias, sig_id.index);
 }
 
+<<<<<<< HEAD   (1ed6cc Version 13.2.152.38)
 void WasmDispatchTable::SetForImport(int index,
                                      Tagged<TrustedObject> implicit_arg,
                                      WasmCodePointer call_target,
                                      wasm::WasmCode* wrapper_if_known,
                                      IsAWrapper contextual_knowledge) {
+=======
+void WasmDispatchTable::SetForWrapper(int index, Tagged<Object> implicit_arg,
+                                      Address call_target,
+                                      wasm::CanonicalTypeIndex sig_id,
+                                      uint64_t signature_hash,
+#if V8_ENABLE_DRUMBRAKE
+                                      uint32_t function_index,
+#endif  // V8_ENABLE_DRUMBRAKE
+                                      wasm::WasmCode* compiled_wrapper,
+                                      NewOrExistingEntry new_or_existing) {
+  DCHECK_NE(implicit_arg, Smi::zero());
+  SBXCHECK(!compiled_wrapper || !compiled_wrapper->is_dying());
+>>>>>>> CHANGE (33ca4f [wasm] Replace {dead_code_} set with {is_dying_} bit)
   SBXCHECK_BOUNDS(index, length());
   DCHECK(IsWasmImportData(implicit_arg) ||
          IsWasmTrustedInstanceData(implicit_arg));
@@ -2336,8 +2397,41 @@ Handle<WasmDispatchTable> WasmDispatchTable::Grow(
   new_table->WriteField<int>(kLengthOffset, new_length);
   for (int i = 0; i < old_length; ++i) {
     WasmCodePointer call_target = old_table->target(i);
+<<<<<<< HEAD   (1ed6cc Version 13.2.152.38)
     new_table->Set(i, old_table->implicit_arg(i), call_target,
                    old_table->sig(i),
+=======
+    // Update any stored call origins, so that future compiled wrappers
+    // get installed into the new dispatch table.
+    Tagged<Object> implicit_arg = old_table->implicit_arg(i);
+    if (IsWasmImportData(implicit_arg)) {
+      Tagged<WasmImportData> import_data = Cast<WasmImportData>(implicit_arg);
+      // After installing a compiled wrapper, we don't set or update
+      // call origins any more.
+      if (import_data->has_call_origin()) {
+        if (import_data->call_origin() == *old_table) {
+          import_data->set_call_origin(*new_table);
+        } else {
+#if DEBUG
+          wasm::WasmCodeRefScope code_ref_scope;
+          DCHECK_NOT_NULL(
+              wasm::GetWasmImportWrapperCache()->FindWrapper(call_target));
+#endif  // DEBUG
+        }
+      }
+    }
+
+    if (implicit_arg == Smi::zero()) {
+      new_table->Clear(i, kNewEntry);
+      continue;
+    }
+
+    const int offset = OffsetOf(i);
+    if (!v8_flags.wasm_jitless) {
+      new_table->WriteField<uint32_t>(offset + kTargetBias,
+                                      call_target.value());
+    } else {
+>>>>>>> CHANGE (33ca4f [wasm] Replace {dead_code_} set with {is_dying_} bit)
 #if V8_ENABLE_DRUMBRAKE
                    old_table->function_index(i),
 #endif  // V8_ENABLE_DRUMBRAKE
