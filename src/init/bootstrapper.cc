@@ -6020,6 +6020,8 @@ void Genesis::InitializeGlobal_js_base_64() {
       isolate());
   SimpleInstallFunction(isolate(), uint8_array_prototype, "toBase64",
                         Builtin::kUint8ArrayToBase64, 0, kDontAdapt);
+  SimpleInstallFunction(isolate(), uint8_array_prototype, "toHex",
+                        Builtin::kUint8ArrayToHex, 0, kDontAdapt);
 }
 
 void Genesis::InitializeGlobal_regexp_linear_flag() {
