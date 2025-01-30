@@ -16,6 +16,114 @@
       "message": "Shu, this CL is ready for review. Please take a look. Thanks!",
       "revId": "9ec1db00b6836850d3a2e2197cb494c2388b378a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "495ac07b_0dd491fc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-30T00:07:29Z",
+      "side": 1,
+      "message": "This looks great!",
+      "revId": "9ec1db00b6836850d3a2e2197cb494c2388b378a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ffdc3aa4_afc19d18",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1100,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-30T00:07:29Z",
+      "side": 1,
+      "message": "```suggestion\n  /* proposal-arraybuffer-base64 #sec-uint8array.frombase64 */                  \\\n```",
+      "revId": "9ec1db00b6836850d3a2e2197cb494c2388b378a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "68f152ec_a4756576",
+        "filename": "src/builtins/builtins-definitions.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 1102,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-30T00:07:29Z",
+      "side": 1,
+      "message": "```suggestion\n  /* proposal-arraybuffer-base64 #sec-uint8array.prototype.tobase64 */          \\\n```",
+      "revId": "9ec1db00b6836850d3a2e2197cb494c2388b378a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "92a48dc5_cede8701",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 550,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-30T00:07:29Z",
+      "side": 1,
+      "message": "```suggestion\n  const char method_name[] \u003d \"Uint8Array.prototype.toBase64\";\n```",
+      "revId": "9ec1db00b6836850d3a2e2197cb494c2388b378a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ce294338_b6bda9b7",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 590,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-30T00:07:29Z",
+      "side": 1,
+      "message": "Since the alphabet option handling code is common to both toBase64 and fromBase64, maybe worth a refactor?",
+      "revId": "9ec1db00b6836850d3a2e2197cb494c2388b378a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2d9d9274_59cd2a96",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 654,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-30T00:07:29Z",
+      "side": 1,
+      "message": "Please move these steps above the call to `binary_to_base64`, since that call performs these steps.",
+      "range": {
+        "startLine": 644,
+        "startChar": 0,
+        "endLine": 654,
+        "endChar": 45
+      },
+      "revId": "9ec1db00b6836850d3a2e2197cb494c2388b378a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

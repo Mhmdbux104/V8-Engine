@@ -22,6 +22,30 @@
       },
       "revId": "e03e8e3a3a7c3ba0dbfab657a3e631facd1d3084",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6adbc372_a1db3fe9",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 626,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-30T00:07:29Z",
+      "side": 1,
+      "message": "Ack. This is a nice optimization anyhow.",
+      "parentUuid": "911d8f15_f9a0173b",
+      "range": {
+        "startLine": 624,
+        "startChar": 2,
+        "endLine": 626,
+        "endChar": 3
+      },
+      "revId": "e03e8e3a3a7c3ba0dbfab657a3e631facd1d3084",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
