@@ -33,6 +33,24 @@
       "message": "Hi Darius,\n\nAs s390 is the only platform to support Word Abs with overflow, should we also add this fix here? i.e:\n```\nif(const OverflowCheckedUnaryOp* unop \u003d\n                       TryCast\u003cOverflowCheckedUnaryOp\u003e(node);\nunop \u0026\u0026 CanDoBranchIfOverflowFusion(node))\n```",
       "revId": "3e37fa26f7924b3dd3edcbd2c948e81e2cc0f5e3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fcdd2f2a_50f87fcd",
+        "filename": "src/compiler/backend/s390/instruction-selector-s390.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2917,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-01-30T11:27:04Z",
+      "side": 1,
+      "message": "Ah yea indeed definitely! I think that CanDoBranchIfOverflowFusion should work with OverflowCheckedUnaryOp (except for the initial DCHECK that checks that the input is an binop, but you can change that :) )",
+      "parentUuid": "1a224b82_92d2749c",
+      "revId": "3e37fa26f7924b3dd3edcbd2c948e81e2cc0f5e3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
