@@ -16,6 +16,23 @@
       "message": "Can we get this merged in?",
       "revId": "552faa88ad4eb2f12e96081f96fe07d9c2324ea6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "597c669c_a27ba48d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-01-30T09:42:38Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "552faa88ad4eb2f12e96081f96fe07d9c2324ea6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
