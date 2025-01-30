@@ -16,6 +16,23 @@
       "message": "Only a few trivial H-\u003eDH migrations here.",
       "revId": "e9b00d9eb3fcac26848217c7014f53a6ea7e4322",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d497c8c2_b7f82dde",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-30T09:37:34Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "e9b00d9eb3fcac26848217c7014f53a6ea7e4322",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
