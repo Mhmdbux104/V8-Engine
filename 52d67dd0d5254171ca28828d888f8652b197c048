@@ -62,6 +62,30 @@
       },
       "revId": "52d67dd0d5254171ca28828d888f8652b197c048",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d7f7327_f8d2fbde",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-31T14:02:35Z",
+      "side": 1,
+      "message": "Yes, I\u0027m very much in favor of the separate function! 👍\nThe name plus it being a void function that you can\u0027t return any failure from should make it very obvious.",
+      "parentUuid": "2300222c_c6ac5da2",
+      "range": {
+        "startLine": 1500,
+        "startChar": 2,
+        "endLine": 1502,
+        "endChar": 22
+      },
+      "revId": "52d67dd0d5254171ca28828d888f8652b197c048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
