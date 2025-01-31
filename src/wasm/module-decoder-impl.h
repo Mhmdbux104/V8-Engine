@@ -549,6 +549,7 @@ class ModuleDecoderImpl : public Decoder {
       case kWasmFunctionTypeCode:    return "func";
       case kWasmStructTypeCode:      return "struct";
       case kWasmArrayTypeCode:       return "array";
+      case kWasmContTypeCode:        return "cont";
       default:                       return "unknown";
         // clang-format on
     }
@@ -597,6 +598,24 @@ class ModuleDecoderImpl : public Decoder {
           CHECK(!ok());
           return {};
         }
+        return {type, kNoSuperType, is_final, shared};
+      }
+      case kWasmContTypeCode: {
+        if (!enabled_features_.has_wasmfx()) {
+          error(pc() - 1,
+                "core stack switching not enabled (enable with "
+                "--experimental-wasm-wasmfx)");
+        }
+
+        auto pos = pc();
+        HeapType hp = consume_heap_type();
+
+        if (!hp.is_index()) {
+          error(pos, "cont type must refer to a signature index");
+          return {};
+        }
+
+        ContType* type = module_->signature_zone.New<ContType>(hp.ref_index());
         return {type, kNoSuperType, is_final, shared};
       }
       default:
@@ -1931,6 +1950,10 @@ class ModuleDecoderImpl : public Decoder {
     return consume_index("function", &module->functions, func);
   }
 
+  uint32_t consume_type_index(WasmModule* module, TypeDefinition** type) {
+    return consume_index("type", &module->types, type);
+  }
+
   uint32_t consume_global_index(WasmModule* module, WasmGlobal** global) {
     return consume_index("global", &module->globals, global);
   }
@@ -2295,6 +2318,23 @@ class ModuleDecoderImpl : public Decoder {
     }
     consume_bytes(length, "value type");
     return result;
+  }
+
+  HeapType consume_heap_type() {
+    auto [heap_type, length] =
+        value_type_reader::read_heap_type<FullValidationTag>(
+            this, pc_,
+            module_->origin == kWasmOrigin ? enabled_features_
+                                           : WasmEnabledFeatures::None());
+
+    value_type_reader::ValidateHeapType<FullValidationTag>(
+        this, pc_, module_.get(), heap_type);
+    if (tracer_) {
+      tracer_->Bytes(pc_, length);
+      tracer_->Description(heap_type);
+    }
+    consume_bytes(length, "heap type");
+    return heap_type;
   }
 
   ValueType consume_storage_type() {
