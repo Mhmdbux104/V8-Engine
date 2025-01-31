@@ -13,12 +13,12 @@ namespace internal {
 
 // static
 void ObjectLock::Lock(Tagged<HeapObject> heap_object) {
-  MutablePageMetadata::FromHeapObject(heap_object)->mutex().Lock();
+  MutablePageMetadata::FromHeapObject(heap_object)->object_mutex().Lock();
 }
 
 // static
 void ObjectLock::Unlock(Tagged<HeapObject> heap_object) {
-  MutablePageMetadata::FromHeapObject(heap_object)->mutex().Unlock();
+  MutablePageMetadata::FromHeapObject(heap_object)->object_mutex().Unlock();
 }
 
 }  // namespace internal
