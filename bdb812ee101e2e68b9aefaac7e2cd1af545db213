@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e1e783f_b1af8b90",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-31T13:59:25Z",
+      "side": 1,
+      "message": "+Stephen for src/sandbox (which should fix no-sandbox builds).",
+      "revId": "bdb812ee101e2e68b9aefaac7e2cd1af545db213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
