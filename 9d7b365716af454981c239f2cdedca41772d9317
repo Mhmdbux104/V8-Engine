@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a795d2_71b848f9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-01-31T12:19:26Z",
+      "side": 1,
+      "message": "Sorry for the delay. It looks like the world moved beneath me too, TS isel is the only option now..?",
+      "revId": "9d7b365716af454981c239f2cdedca41772d9317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16554749_1c410b8b",
@@ -24,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bacef0e6_93ae62a4",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 86,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-01-31T12:19:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "16554749_1c410b8b",
+      "range": {
+        "startLine": 85,
+        "startChar": 0,
+        "endLine": 86,
+        "endChar": 11
+      },
+      "revId": "9d7b365716af454981c239f2cdedca41772d9317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a7e85c74_3c3ce1c6",
@@ -37,6 +78,30 @@
       "writtenOn": "2025-01-27T11:21:27Z",
       "side": 1,
       "message": "I guess, this should be some kind of unordered set to prevent quadratic behavior for the `Visited` that we all on every unary and binary op?\n(We have `ZoneUnorderedSet`, I\u0027m not sure if we\u0027d prefer that over `std::unordered_set` here.)",
+      "range": {
+        "startLine": 62,
+        "startChar": 2,
+        "endLine": 62,
+        "endChar": 17
+      },
+      "revId": "9d7b365716af454981c239f2cdedca41772d9317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "565b0c85_962daa53",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 62,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-01-31T12:19:26Z",
+      "side": 1,
+      "message": "I\u0027ve gone for the Zone version.",
+      "parentUuid": "a7e85c74_3c3ce1c6",
       "range": {
         "startLine": 62,
         "startChar": 2,
