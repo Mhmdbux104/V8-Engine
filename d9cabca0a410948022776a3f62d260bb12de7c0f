@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0d0e3dd_08f3a1bd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-31T22:48:27Z",
+      "side": 1,
+      "message": "Darius, PTAL.",
+      "revId": "d9cabca0a410948022776a3f62d260bb12de7c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cae5f1a1_1f5edd20",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 586,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-31T22:48:27Z",
+      "side": 1,
+      "message": "Darius, the compiler is smart enough to fold redundant `ChangeFloat16RawBitsToFloat64` nodes on the same input, right?",
+      "revId": "d9cabca0a410948022776a3f62d260bb12de7c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
