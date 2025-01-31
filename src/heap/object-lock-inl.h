@@ -12,29 +12,13 @@ namespace v8 {
 namespace internal {
 
 // static
-void ExclusiveObjectLock::Lock(Tagged<HeapObject> heap_object) {
-  MutablePageMetadata::FromHeapObject(heap_object)
-      ->shared_mutex()
-      .LockExclusive();
+void ObjectLock::Lock(Tagged<HeapObject> heap_object) {
+  MutablePageMetadata::FromHeapObject(heap_object)->object_mutex().Lock();
 }
 
 // static
-void ExclusiveObjectLock::Unlock(Tagged<HeapObject> heap_object) {
-  MutablePageMetadata::FromHeapObject(heap_object)
-      ->shared_mutex()
-      .UnlockExclusive();
-}
-
-// static
-void SharedObjectLock::Lock(Tagged<HeapObject> heap_object) {
-  MutablePageMetadata::FromHeapObject(heap_object)->shared_mutex().LockShared();
-}
-
-// static
-void SharedObjectLock::Unlock(Tagged<HeapObject> heap_object) {
-  MutablePageMetadata::FromHeapObject(heap_object)
-      ->shared_mutex()
-      .UnlockShared();
+void ObjectLock::Unlock(Tagged<HeapObject> heap_object) {
+  MutablePageMetadata::FromHeapObject(heap_object)->object_mutex().Unlock();
 }
 
 }  // namespace internal
