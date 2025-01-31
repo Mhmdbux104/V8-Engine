@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "72a2d4cb_85688498",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/try_catch.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 79,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-31T17:16:06Z",
+      "side": 1,
+      "message": "The top-level skip probability is now a bit lower, but still location dependent. I.e. slightly higher towards the end.",
+      "range": {
+        "startLine": 79,
+        "startChar": 22,
+        "endLine": 79,
+        "endChar": 46
+      },
+      "revId": "18502f7e84a2f7a7a8c2b3717f989d37b06a6e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3172352a_7245b51a",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/try_catch.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-31T17:16:06Z",
+      "side": 1,
+      "message": "If this low prob (5%) for changing the default kicks in, I don\u0027t think we should ever nearly skip all try catches. That\u0027d typically result in just poor cases.",
+      "range": {
+        "startLine": 110,
+        "startChar": 50,
+        "endLine": 110,
+        "endChar": 56
+      },
+      "revId": "18502f7e84a2f7a7a8c2b3717f989d37b06a6e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6f3bd850_fcf245be",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/try_catch_distribution_expected.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 53,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-31T17:16:06Z",
+      "side": 1,
+      "message": "Git is not really helpful here. Due to so many similarities it looks as if some code was removed/added. But it\u0027s only added/removed try catches and the diff shifting a bit weirdly.",
+      "revId": "18502f7e84a2f7a7a8c2b3717f989d37b06a6e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "52b242fb_5215f3b0",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/try_catch.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-31T17:16:06Z",
+      "side": 1,
+      "message": "Not really sure why I added that in the first place. I don\u0027t think it\u0027s useful to have a different behavior of skipping further nested try catches, depending on the location in the sources.",
+      "range": {
+        "startLine": 82,
+        "startChar": 64,
+        "endLine": 82,
+        "endChar": 75
+      },
+      "revId": "ff4326b8a09fd87aebcce0d21cdd8fed14133085",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
