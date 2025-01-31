@@ -334,8 +334,10 @@ class V8_EXPORT_PRIVATE StatsCollector final {
   void SetMetricRecorder(std::unique_ptr<MetricRecorder> histogram_recorder) {
     metric_recorder_ = std::move(histogram_recorder);
   }
-
   MetricRecorder* GetMetricRecorder() const { return metric_recorder_.get(); }
+
+  void NotifyProcessGlobalLockAcquired();
+  void NotifyProcessGlobalLockReleased();
 
  private:
   enum class GarbageCollectionState : uint8_t {
@@ -396,6 +398,10 @@ class V8_EXPORT_PRIVATE StatsCollector final {
 
   // |platform_| is used by the TRACE_EVENT_* macros.
   Platform* platform_;
+
+#if defined(V8_USE_PERFETTO)
+  perfetto::ThreadTrack parent_track_;
+#endif
 };
 
 template <typename Callback>

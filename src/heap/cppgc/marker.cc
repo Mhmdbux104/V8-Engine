@@ -388,6 +388,7 @@ void MarkerBase::ProcessWeakness() {
   g_process_mutex.Get().AssertHeld();
   CHECK(visited_cross_thread_persistents_in_atomic_pause_);
   heap().GetWeakCrossThreadPersistentRegion().Iterate(root_marking_visitor);
+  heap().stats_collector()->NotifyProcessGlobalLockReleased();
   g_process_mutex.Pointer()->Unlock();
 
   // Launch the parallel job before anything else to provide the maximum time
@@ -513,6 +514,7 @@ void MarkerBase::VisitCrossThreadRoots() {
   // converted into a CrossThreadPersistent which requires that the handle
   // is either cleared or the object is retained.
   g_process_mutex.Pointer()->Lock();
+  heap().stats_collector()->NotifyProcessGlobalLockAcquired();
   RootMarkingVisitor root_marking_visitor(mutator_marking_state_);
   heap().GetStrongCrossThreadPersistentRegion().Iterate(root_marking_visitor);
   visited_cross_thread_persistents_in_atomic_pause_ = true;

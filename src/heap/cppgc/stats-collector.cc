@@ -19,7 +19,13 @@ namespace internal {
 // static
 constexpr size_t StatsCollector::kAllocationThresholdBytes;
 
-StatsCollector::StatsCollector(Platform* platform) : platform_(platform) {
+StatsCollector::StatsCollector(Platform* platform)
+    : platform_(platform)
+#if defined(V8_USE_PERFETTO)
+      ,
+      parent_track_(perfetto::ThreadTrack::Current())
+#endif
+{
   USE(platform_);
 }
 
@@ -397,6 +403,20 @@ void StatsCollector::RecordHistogramSample(ScopeId scope_id_,
     default:
       break;
   }
+}
+
+void StatsCollector::NotifyProcessGlobalLockAcquired() {
+#if defined(V8_USE_PERFETTO)
+  TRACE_EVENT_BEGIN(TRACE_DISABLED_BY_DEFAULT("cppgc"), "LockAcquired",
+                    perfetto::NamedTrack("CppGC.ProcessGlobalLock"));
+#endif
+}
+
+void StatsCollector::NotifyProcessGlobalLockReleased() {
+#if defined(V8_USE_PERFETTO)
+  TRACE_EVENT_END(TRACE_DISABLED_BY_DEFAULT("cppgc"),
+                  perfetto::NamedTrack("CppGC.ProcessGlobalLock"));
+#endif
 }
 
 }  // namespace internal
