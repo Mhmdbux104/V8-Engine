@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d469452_7f546455",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-31T13:23:18Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "1c0696eb60728046013bbdcf9f15227e9086299a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49c553c6_b2a0ed4e",
+        "filename": "src/heap/cppgc/process-heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-31T13:23:18Z",
+      "side": 1,
+      "message": "Why do you only want these in debug builds? I assume the main usecase is to visualize the lock contention in which case we\u0027ll need all scopes.",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 12
+      },
+      "revId": "1c0696eb60728046013bbdcf9f15227e9086299a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7bba5619_d1ec5921",
+        "filename": "src/heap/cppgc/process-heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-31T13:23:18Z",
+      "side": 1,
+      "message": "Can we somehow associate this with which thread is trying to obtain the lock?",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 25
+      },
+      "revId": "1c0696eb60728046013bbdcf9f15227e9086299a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
