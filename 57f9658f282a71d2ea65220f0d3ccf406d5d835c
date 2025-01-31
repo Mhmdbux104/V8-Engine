@@ -74,6 +74,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "fe78cf93_a68556ac",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-01-31T14:40:34Z",
+      "side": 1,
+      "message": "I\u0027ve kept the *x1 shuffles, and they\u0027re codegen\u0027d using a DUP. This is faster than, say 64x2 which can require copying to a temporary register and then two lane copy operations (which have to read the register contents before writing).",
+      "parentUuid": "37990a17_a4b5770b",
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b17f25ee_da10765e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
