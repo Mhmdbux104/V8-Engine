@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "68e16b06_5a390db7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-01-31T14:19:44Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ace8aade_89250714",
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b17f25ee_da10765e",
@@ -1107,6 +1125,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0bced24c_a50abdbc",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 45,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-01-31T14:19:44Z",
+      "side": 1,
+      "message": "Added a high-level description.",
+      "parentUuid": "fcc88138_55ec25dc",
+      "range": {
+        "startLine": 45,
+        "startChar": 28,
+        "endLine": 45,
+        "endChar": 45
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "575b26de_cdffde5f",
@@ -1785,6 +1827,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "88d5060f_a08a3cda",
+        "filename": "src/wasm/simd-shuffle.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-01-31T14:19:44Z",
+      "side": 1,
+      "message": "Not the first time this change has crept in! Removed.",
+      "parentUuid": "243bada4_cda08af6",
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "14dd0445_ef7ecc35",
@@ -1798,6 +1858,30 @@
       "writtenOn": "2025-01-22T13:49:11Z",
       "side": 1,
       "message": "Just to confirm: All the locals for the simd values are for readability, there isn\u0027t any ordering constraint that these splat instructions couldn\u0027t appear between the shuffles, right?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 65
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "32162300_a11a38b6",
+        "filename": "test/mjsunit/wasm/redundant-shuffle-lanes.js",
+        "patchSetId": 9
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-01-31T14:19:44Z",
+      "side": 1,
+      "message": "Indeed it\u0027s all for readability.",
+      "parentUuid": "14dd0445_ef7ecc35",
       "range": {
         "startLine": 26,
         "startChar": 0,
@@ -1885,6 +1969,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6096a204_141fd6ba",
+        "filename": "test/unittests/compiler/turboshaft/wasm-shuffle-reducer-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-01-31T14:19:44Z",
+      "side": 1,
+      "message": "I\u0027ve added the SCOPE_TRACE(kind) to the tests. I\u0027m not really sure what you mean by test inputs, all the tests generate input vectors with constants and they don\u0027t vary, so I assume it wouldn\u0027t be useful to TRACE them. Am I misunderstanding the request?",
+      "parentUuid": "2720badf_46c11619",
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "074dccd1_0387a370",
         "filename": "test/unittests/wasm/simd-shuffle-unittest.cc",
         "patchSetId": 9
@@ -1896,6 +1998,24 @@
       "writtenOn": "2025-01-22T13:49:11Z",
       "side": 1,
       "message": "Is there a particular reason why only a few of the shuffles are tested here but not e.g. `64x1`? Totally fine, if the answer is no.\nHowever, I didn\u0027t see these shuffles in any of the other test cases.\nI don\u0027t think we need test cases on all the different levels for all of these shuffles but we should have some coverage for each of them.",
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71901b30_f86f2a94",
+        "filename": "test/unittests/wasm/simd-shuffle-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 426,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-01-31T14:19:44Z",
+      "side": 1,
+      "message": "I\u0027ve added tests for 16x1, 32x1 and 64x1.",
+      "parentUuid": "074dccd1_0387a370",
       "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
