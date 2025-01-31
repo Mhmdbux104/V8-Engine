@@ -110,6 +110,30 @@
       },
       "revId": "1c0696eb60728046013bbdcf9f15227e9086299a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa95cede_78776c87",
+        "filename": "src/heap/cppgc/process-heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-31T13:28:53Z",
+      "side": 1,
+      "message": "That\u0027s for the `kForGC` case. I was thinking more about the `kForCrossThreadHandleCreation` and figuring out which non-main thread is either waiting or holding the lock.",
+      "parentUuid": "e73ea276_1ea84f8a",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 25
+      },
+      "revId": "1c0696eb60728046013bbdcf9f15227e9086299a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
