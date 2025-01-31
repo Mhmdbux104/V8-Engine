@@ -73,8 +73,38 @@ V8_INLINE void SetMemoryAccessible(void* address, size_t size) {}
 V8_INLINE void CheckMemoryIsInaccessible(const void* address, size_t size) {}
 constexpr bool CheckMemoryIsInaccessibleIsNoop() { return true; }
 
+#if V8_HOST_ARCH_ARM64
+V8_EXPORT_PRIVATE void NonTemporalClear(void* address, size_t size);
+#endif  // V8_HOST_ARCH_ARM64
+
 V8_INLINE void SetMemoryInaccessible(void* address, size_t size) {
+#if V8_HOST_ARCH_ARM64
+  if (size > 128) {
+    static constexpr size_t kCacheLineSize = 64;
+    const uintptr_t address_aligned =
+        (reinterpret_cast<uintptr_t>(address) + kCacheLineSize - 1) &
+        ~(kCacheLineSize - 1);
+    const size_t head_size =
+        address_aligned - reinterpret_cast<uintptr_t>(address);
+    // CHECK_LT(head_size, 64);
+    __builtin_memset(address, 0, head_size);
+    const size_t block_size = (size - head_size) & ~(kCacheLineSize - 1);
+    const size_t tail_size = (size - head_size) & (kCacheLineSize - 1);
+    // CHECK_LT(tail_size, 64);
+    // CHECK_EQ(tail_size + head_size + block_size, size);
+    // if (block_size > 0) {
+    // CHECK_EQ(block_size % 64, 0);
+    NonTemporalClear(reinterpret_cast<void*>(address_aligned), block_size);
+    //__builtin_memset(reinterpret_cast<void*>(address_aligned), 0, block_size);
+    //}
+    __builtin_memset(reinterpret_cast<void*>(address_aligned + block_size), 0,
+                     tail_size);
+  } else {
+    memset(address, 0, size);
+  }
+#else  // V8_HOST_ARCH_ARM64
   memset(address, 0, size);
+#endif  // V8_HOST_ARCH_ARM64
 }
 
 #endif
