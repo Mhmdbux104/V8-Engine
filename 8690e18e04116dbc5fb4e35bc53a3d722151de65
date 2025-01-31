@@ -63,6 +63,30 @@
       },
       "revId": "8690e18e04116dbc5fb4e35bc53a3d722151de65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4e77f6f2_6e7a3aa2",
+        "filename": "third_party/rapidhash-v8/rapidhash.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-01-31T13:13:49Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9e2be22d_f8b4c12e",
+      "range": {
+        "startLine": 112,
+        "startChar": 7,
+        "endLine": 112,
+        "endChar": 27
+      },
+      "revId": "8690e18e04116dbc5fb4e35bc53a3d722151de65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
