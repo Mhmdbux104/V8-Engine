@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc55d757_681853e2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-31T10:39:56Z",
+      "side": 1,
+      "message": "LGTM, @dmercadier@chromium.org for second +1.",
+      "revId": "d433eaed83db9f87a67aa094dabb56dc42855e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a91faa5d_499a8738",
+        "filename": "test/unittests/compiler/arm64/turboshaft-instruction-selector-arm64-unittest.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 3832,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-31T10:39:56Z",
+      "side": 1,
+      "message": "That was the thing that confused me, thanks for investigating and updating the test cases!",
+      "revId": "d433eaed83db9f87a67aa094dabb56dc42855e3d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
