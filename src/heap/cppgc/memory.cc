@@ -89,5 +89,20 @@ void CheckMemoryIsInaccessible(const void* address, size_t size) {
 
 #endif
 
+#if V8_HOST_ARCH_ARM64
+V8_EXPORT_PRIVATE void NonTemporalClear(void* address, size_t size) {
+  asm(".p2align 4\n"
+      ".loop:\n"
+      "dc zva, %0\n"
+      "add %0, %0, 64\n"
+      "subs %1, %1, 64\n"
+      "b.hi .loop\n"
+      : "+r"(address)
+      : "r"(size)
+      : "memory");
+}
+#endif
+
+
 }  // namespace internal
 }  // namespace cppgc
