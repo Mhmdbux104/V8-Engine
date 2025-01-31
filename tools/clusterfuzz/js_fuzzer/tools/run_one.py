@@ -19,17 +19,18 @@ import subprocess
 import sys
 
 BASE_PATH = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FOOZZIE = os.path.join(BASE_PATH, 'workdir', 'app_dir', 'v8_foozzie.py')
+D8 = os.path.join(BASE_PATH, 'workdir', 'app_dir', 'd8')
 TEST_CASES = os.path.join(BASE_PATH, 'workdir', 'output')
 
-assert os.path.exists(FOOZZIE)
+# Flags used on all fuzz jobs.
+DEFAULT_FLAGS = (
+  '--fuzzing --expose-gc --allow-natives-syntax --debug-code --harmony '
+  '--disable-abortjs --omit-quit --disable-in-process-stack-traces '
+  '--invoke-weak-callbacks --enable-slow-asserts --verify-heap'
+)
+DEFAULT_FLAGS = DEFAULT_FLAGS.split()
 
-# Output pattern from foozzie.py when it finds a failure.
-FAILURE_RE = re.compile(
-    r'# V8 correctness failure.'
-    r'# V8 correctness configs: (?P<configs>.*).'
-    r'# V8 correctness sources: (?P<source>.*).'
-    r'# V8 correctness suppression:.*', re.S)
+assert os.path.exists(D8)
 
 assert(len(sys.argv) > 1)
 dir_number = int(sys.argv[1])
@@ -38,8 +39,136 @@ assert(dir_number >= 0)
 test_dir = os.path.join(TEST_CASES, 'dir-%d' % dir_number)
 assert os.path.exists(test_dir)
 
+ERROR_CLASSES = {
+  # Reference errors:
+  'Sandbox-ReferenceError':
+    r':(\d+): ReferenceError: Sandbox is not defined',
+  'gcparam-ReferenceError':
+    r':(\d+): ReferenceError: gcparam is not defined',
+  'drainMicrotasks-ReferenceError':
+    r':(\d+): drainMicrotasks is not defined',
+  'waitForReport-ReferenceError':
+    r':(\d+): ReferenceError: waitForReport is not defined',
+  'test-ReferenceError':
+    r':(\d+): ReferenceError: test is not defined',
+  'Temporal-ReferenceError':
+    r':(\d+): ReferenceError: Temporal is not defined',
+  'Definition-ReferenceError':
+    r':(\d+): ReferenceError: .* is not defined',
+  'Access-ReferenceError':
+    r':(\d+): ReferenceError: Cannot access',
+  'ReferenceError':
+    r':(\d+): ReferenceError:',
+  # Compile errors:
+  'Wasm-CompileError-Body':
+    r':(\d+): CompileError: WebAssembly.Module(): Compiling function .* failed: function body must end with "end" opcode',
+  'Wasm-CompileError-Index':
+    r':(\d+): CompileError: WebAssembly.Module(): Compiling function .* failed: invalid local index',
+  'Wasm-CompileError-Expected':
+    r':(\d+): CompileError: WebAssembly.compile(): expected',
+  'Wasm-CompileError-Exceeds':
+    r':(\d+): CompileError: WebAssembly.Module(): Compiling function .* failed: memory index .* exceeds number of declared memories',
+  'Wasm-CompileError':
+    r':(\d+): CompileError: WebAssembly.Module():',
+  'CompileError':
+    r':(\d+): CompileError:',
+  # Syntax errors:
+  'Declaration-SyntaxError':
+    r':(\d+): SyntaxError: Identifier .* has already been declared',
+  'Super-SyntaxError':
+    r':(\d+): SyntaxError: \'super\' keyword unexpected here',
+  'Unary-SyntaxError':
+    r':(\d+): SyntaxError: Unary operator used immediately before exponentiation expression',
+  'Delete-Unqualified-SyntaxError':
+    r':(\d+): SyntaxError: Delete of an unqualified identifier in strict mode',
+  'Missing-Parenthesis-SyntaxError':
+    r':(\d+): SyntaxError: missing \)',
+  'SyntaxError':
+    r':(\d+): SyntaxError:',
+  # Range errors:
+  'ArrayBuffer-RangeError':
+    r':(\d+): RangeError: Invalid array buffer length',
+  'Callstack-RangeError':
+    r':(\d+): RangeError: Maximum call stack size exceeded',
+  'String-RangeError':
+    r':(\d+): RangeError: Invalid string length',
+  'RangeError':
+    r':(\d+): RangeError:',
+  # Type errors:
+  'Wasm-TypeError':
+    r':(\d+): TypeError: WebAssembly.Instance():',
+  'Atomics-TypeError':
+    r':(\d+): TypeError: Atomics.Mutex is not a constructor',
+  'Constructor-TypeError':
+    r':(\d+): TypeError: .* is not a constructor',
+  'Function-TypeError':
+    r':(\d+): TypeError: .* is not a function',
+  'Iterable-TypeError':
+    r':(\d+): TypeError: function is not iterable',
+  'Reflect-TypeError':
+    r':(\d+): TypeError: Reflect\.set called on non-object',
+  'Undefined-Exports-TypeError':
+    r':(\d+): TypeError: Cannot read properties of undefined \(reading \'exports\'\)',
+  'Undefined-TypeError':
+    r':(\d+): TypeError: Cannot read properties of undefined',
+  'TypeError':
+    r':(\d+): TypeError:',
+  # Misc:
+  'Thrown-Object':
+    r':(\d+): \[object Object\]',
+  'Wasm-Body-Error':
+    r':(\d+): Error: invalid body',
+  'Error':
+    r':(\d+): Error:',
+  'Thrown-Error':
+    r':(\d+): Error',
+  'Failure':
+    r':(\d+): Failure:',
+}
+
+def find_source_file(input_file, line_num):
+  """Find the section comment pointing to the original source file used
+  for fuzzing, before a particular line number.
+  """
+  assert line_num
+  with open(input_file) as f:
+    lines = list(f.read().splitlines())[:line_num]
+    for line in reversed(lines):
+      match = re.search(r'// Original: (.*)', line)
+      if match:
+        return match.group(1)
+    return None
+
+
+def search_failure_state(stdout, input_file):
+  """Returns a tuple (state, filename) with state being one of the
+  ERROR_CLASSES above and filename being the name of the original file
+  used to build the section that raised the error.
+  """
+  for source, regexp in ERROR_CLASSES.items():
+    match = re.search(regexp, stdout)
+    if not match:
+      continue
+    if match.groups() and int(match.group(1)):
+      # We have a line number
+      return source, find_source_file(input_file, int(match.group(1)))
+    else:
+      # No line number
+      return source, None
+  return 'Other', None
+
 def failure_state(command, stdout):
-  return dict(FAILURE_RE.search(stdout).groupdict(), command=command)
+  """Returns a dict with a state key that can be used to dedupe similar
+  cases. The remaining entries are metadata to support a manual analysis.
+  """
+  input_file = command.split()[-1]
+  state, source = search_failure_state(stdout, input_file)
+  return dict(
+      {'state': state, 'source': source},
+      command=command,
+      input=input_file,
+      output=stdout,
+  )
 
 def random_seed():
   """Returns random, non-zero seed."""
@@ -48,17 +177,27 @@ def random_seed():
     seed = random.SystemRandom().randint(-2147483648, 2147483647)
   return seed
 
+def decode(output):
+  try:
+    return output.decode('utf-8')
+  except UnicodeDecodeError:
+    return output.decode('latin-1')
+
 def run(fuzz_file, flag_file):
-  """Executes the differential-fuzzing harness foozzie with one fuzz test."""
-  with open(flag_file) as f:
-    flags = f.read().split(' ')
-  args = [FOOZZIE, '--random-seed=%d' % random_seed()] + flags + [fuzz_file]
+  """Executes d8 with one fuzz test."""
+  flags = []
+  if os.path.exists(flag_file):
+    with open(flag_file) as f:
+      flags = f.read().split(' ')
+  args = [D8, '--random-seed=%d' % random_seed()] + DEFAULT_FLAGS + flags + [fuzz_file]
   cmd = ' '.join(args)
   try:
-    output = subprocess.check_output(cmd, stderr=subprocess.PIPE, shell=True)
-    return (cmd, output.decode('utf-8'))
+    output = subprocess.check_output(args, stderr=subprocess.PIPE, timeout=10)
+    return (cmd, decode(output), 0, 0)
+  except subprocess.TimeoutExpired as e:
+    return (cmd, '', 0, 1)
   except Exception as e:
-    return (cmd, e.output.decode('utf-8'))
+    return (cmd, decode(e.output), 1, 0)
 
 
 def list_tests():
@@ -79,18 +218,14 @@ failures = []
 # Execute all tests in the given directory. Interpret foozzie's output and add
 # it to the statistics.
 for fuzz_file, flag_file in list_tests():
-  cmd, output = run(fuzz_file, flag_file)
+  cmd, output, failed, timeout = run(fuzz_file, flag_file)
   count += 1
-  if '# V8 correctness - pass' in output:
-    continue
-  if '# V8 correctness - T-I-M-E-O-U-T' in output:
+  if timeout:
     count_timeout += 1
     continue
-  if '# V8 correctness - C-R-A-S-H' in output:
-    count_crash += 1
-    continue
-  count_failure += 1
-  failures.append(failure_state(cmd, output))
+  if failed:
+    count_failure += 1
+    failures.append(failure_state(cmd, output))
 
 with open(os.path.join(test_dir, 'failures.json'), 'w') as f:
   json.dump(failures, f)
