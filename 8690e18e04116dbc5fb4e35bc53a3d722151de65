@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cdb2f7e9_b52acfe0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-31T08:28:57Z",
+      "side": 1,
+      "message": "lgtm with a comment",
+      "revId": "8690e18e04116dbc5fb4e35bc53a3d722151de65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0f64ab88_a86bdb4f",
+        "filename": "third_party/rapidhash-v8/rapidhash.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-01-31T08:28:57Z",
+      "side": 1,
+      "message": "note that this will be a performance cost on big endian, since the memory can\u0027t be read directly. The important thing for correctness is for the one- and two-byte hashes to match -- it might be preferable to change Read32/Read64 in the two-byte case, rather than the one-byte case, since the latter is more common. Of course, then any tests which test exact hash values would need to also be fixed (or skipped) on big endian.",
+      "range": {
+        "startLine": 112,
+        "startChar": 7,
+        "endLine": 112,
+        "endChar": 27
+      },
+      "revId": "8690e18e04116dbc5fb4e35bc53a3d722151de65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
