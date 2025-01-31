@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c93d8163_6783e787",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-01-31T10:20:06Z",
+      "side": 1,
+      "message": "Once the Blink CL is landed, we should land this CL so that we can remove the API functions quickly.",
+      "revId": "4a7e0554e0f487d1f6b335c4e45ba5ccb7311cf4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
