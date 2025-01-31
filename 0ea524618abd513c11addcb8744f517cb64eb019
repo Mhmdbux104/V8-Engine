@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d82cac49_44ff01ce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-31T17:48:10Z",
+      "side": 1,
+      "message": "I had to make the GC robust to unpublished TPT entries: while objects with such fields are generally unreachable, the GC might have picked them up before we decided to discard them. Stephen, do you think this approach is okay?",
+      "revId": "0ea524618abd513c11addcb8744f517cb64eb019",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
