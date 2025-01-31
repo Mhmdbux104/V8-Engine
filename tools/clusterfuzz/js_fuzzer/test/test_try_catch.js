@@ -82,4 +82,12 @@ describe('Try catch', () => {
 
     testTryCatch(source, 'try_catch_alternate_expected.js');
   });
+
+  // General distribution with pseudo-random execution.
+  it('distributes', () => {
+    helpers.deterministicRandom(sandbox);
+    const source = helpers.loadTestData('try_catch_distribution.js');
+    common.setSourceLoc(source, 1, 2);
+    testTryCatch(source, 'try_catch_distribution_expected.js');
+  });
 });
