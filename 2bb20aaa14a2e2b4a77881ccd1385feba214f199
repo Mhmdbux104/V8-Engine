@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae78ca59_7e1802ee",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 2403,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-31T16:58:13Z",
+      "side": 1,
+      "message": "I think you can instead use\n```\nheap()-\u003e CollectAllGarbage(i::GCFlags::kReduceMemoryFootprint, i::GarbageCollectionReason::kFrozen, kNoGCCallbackFlags );\n```\n\nThis will either finalize a GC or perform a fresh GC here.",
+      "range": {
+        "startLine": 2403,
+        "startChar": 6,
+        "endLine": 2403,
+        "endChar": 10
+      },
+      "revId": "2bb20aaa14a2e2b4a77881ccd1385feba214f199",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
