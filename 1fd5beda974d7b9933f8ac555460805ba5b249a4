@@ -16,6 +16,23 @@
       "message": "LGTM with one clarification question.",
       "revId": "1fd5beda974d7b9933f8ac555460805ba5b249a4",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "18c77703_5f16586d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-31T14:44:28Z",
+      "side": 1,
+      "message": "I guess you should now be able to +2 this change yourself. 😎🎉",
+      "revId": "1fd5beda974d7b9933f8ac555460805ba5b249a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
