@@ -1040,6 +1040,9 @@ class Heap final {
   V8_EXPORT_PRIVATE void FinalizeIncrementalMarkingAtomically(
       GarbageCollectionReason gc_reason);
 
+  V8_EXPORT_PRIVATE void MaybeFinalizeIncrementalMarkingAtomically(
+      GarbageCollectionReason gc_reason);
+
   V8_EXPORT_PRIVATE void CompleteSweepingFull();
   void CompleteSweepingYoung();
 

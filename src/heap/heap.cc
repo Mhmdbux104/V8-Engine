@@ -3877,6 +3877,12 @@ void Heap::FinalizeIncrementalMarkingAtomically(
   CollectAllGarbage(current_gc_flags_, gc_reason, current_gc_callback_flags_);
 }
 
+void Heap::MaybeFinalizeIncrementalMarkingAtomically(
+    GarbageCollectionReason gc_reason) {
+  if (!incremental_marking()->IsStopped())
+    FinalizeIncrementalMarkingAtomically(gc_reason);
+}
+
 void Heap::InvokeIncrementalMarkingPrologueCallbacks() {
   AllowGarbageCollection allow_allocation;
   VMState<EXTERNAL> state(isolate_);
