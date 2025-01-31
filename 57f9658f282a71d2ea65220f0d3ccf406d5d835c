@@ -61,6 +61,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "1c663a20_3a56df02",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-31T12:31:57Z",
+      "side": 1,
+      "message": "Resolved.",
+      "parentUuid": "b17f25ee_da10765e",
+      "range": {
+        "startLine": 32,
+        "startChar": 27,
+        "endLine": 32,
+        "endChar": 55
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "c9b3a3b4_3b7c9672",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 9
@@ -824,6 +848,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6a94ed3b_6953dcd4",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-31T12:31:57Z",
+      "side": 1,
+      "message": "Replaced with backwards-iteration.",
+      "parentUuid": "620b9eef_64025079",
+      "range": {
+        "startLine": 83,
+        "startChar": 0,
+        "endLine": 84,
+        "endChar": 31
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a791970e_86e2a169",
@@ -837,6 +885,30 @@
       "writtenOn": "2025-01-22T13:49:11Z",
       "side": 1,
       "message": "If we aren\u0027t going to use the `AnalyzerIterator`, this needs to happen after the for loop, otherwise it\u0027s very confusing that `current_block` already points to the next block.",
+      "range": {
+        "startLine": 87,
+        "startChar": 4,
+        "endLine": 87,
+        "endChar": 55
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34ea1673_5dd4b60c",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-31T12:31:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a791970e_86e2a169",
       "range": {
         "startLine": 87,
         "startChar": 4,
@@ -1625,6 +1697,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f97f8a31_64031188",
+        "filename": "src/compiler/turboshaft/wasm-shuffle-reducer.h",
+        "patchSetId": 9
+      },
+      "lineNbr": 176,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-31T12:31:57Z",
+      "side": 1,
+      "message": "Thanks!",
+      "parentUuid": "a4be2fc1_0aec9f3f",
+      "range": {
+        "startLine": 176,
+        "startChar": 8,
+        "endLine": 176,
+        "endChar": 43
+      },
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5f47f97f_eb8c79d5",
@@ -1725,6 +1821,24 @@
       "writtenOn": "2025-01-22T13:49:11Z",
       "side": 1,
       "message": "Can you add a `TODO(mliedtke): Remove this flag.`, please?\nWe don\u0027t really support this any more (it\u0027s untested nowadays).",
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c9843dff_9f82da7a",
+        "filename": "test/unittests/compiler/turboshaft/wasm-shuffle-reducer-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-31T12:31:57Z",
+      "side": 1,
+      "message": "Resolved.",
+      "parentUuid": "c50a117b_83593f6e",
       "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },

@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "82b637e6_910c172c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-31T12:31:57Z",
+      "side": 1,
+      "message": "Yes, I just removed `RecreateSchedule` a few days ago. 😊\n(The turbofan ISel code still exists but @nicohartmann@chromium.org has already planned the removal.)",
+      "parentUuid": "b5a795d2_71b848f9",
+      "revId": "9d7b365716af454981c239f2cdedca41772d9317",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "16554749_1c410b8b",
