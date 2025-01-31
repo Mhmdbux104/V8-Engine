@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be0e2972_b61c2029",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-31T10:39:13Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "a7e9d60548658050b3e6925b80d099fd397232a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5a705d3_c275e716",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-31T10:39:13Z",
+      "side": 1,
+      "message": "This is the key change; the rest of the CL is just simplification thanks to not needing `instance` (as \"creation_context_holder\") any more.",
+      "range": {
+        "startLine": 70,
+        "startChar": 46,
+        "endLine": 70,
+        "endChar": 63
+      },
+      "revId": "a7e9d60548658050b3e6925b80d099fd397232a8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
