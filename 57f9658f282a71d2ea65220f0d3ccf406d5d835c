@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "37990a17_a4b5770b",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 9
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-31T14:33:44Z",
+      "side": 1,
+      "message": "What\u0027s the state here now? The *x1 shuffles are still in this CL, right?\nDo you plan on removing them as a follow-up or did I misinterpret what your previous comment meant? 😊",
+      "parentUuid": "68e16b06_5a390db7",
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "b17f25ee_da10765e",
         "filename": "/COMMIT_MSG",
         "patchSetId": 9
@@ -1981,6 +1999,24 @@
       "side": 1,
       "message": "I\u0027ve added the SCOPE_TRACE(kind) to the tests. I\u0027m not really sure what you mean by test inputs, all the tests generate input vectors with constants and they don\u0027t vary, so I assume it wouldn\u0027t be useful to TRACE them. Am I misunderstanding the request?",
       "parentUuid": "2720badf_46c11619",
+      "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9fb1c27_b04db0b5",
+        "filename": "test/unittests/compiler/turboshaft/wasm-shuffle-reducer-unittest.cc",
+        "patchSetId": 9
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-31T14:33:44Z",
+      "side": 1,
+      "message": "Ah, sorry, yeah, with those two inputs it\u0027s just easiest to add two `SCOPED_TRACE`.\nI just wanted to say, if there are many inputs, you could add a `const char*` to the test cases, e.g.\n```\nstd::array\u003c...\u003e test_list \u003d {\n  {\"some test name to be printed\", val1, val2, ... },\n  ...\n}\n```\nbut it\u0027s anyways just 2 inputs, so no need for that. 😊",
+      "parentUuid": "6096a204_141fd6ba",
       "revId": "57f9658f282a71d2ea65220f0d3ccf406d5d835c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
