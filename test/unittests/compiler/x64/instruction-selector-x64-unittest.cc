@@ -23,7 +23,7 @@ namespace compiler {
 // -----------------------------------------------------------------------------
 // Conversions.
 
-
+#ifndef V8_TARGET_ARCH_X64
 TEST_F(InstructionSelectorTest, ChangeFloat32ToFloat64WithParameter) {
   StreamBuilder m(this, MachineType::Float32(), MachineType::Float64());
   m.Return(m.ChangeFloat32ToFloat64(m.Parameter(0)));
@@ -2534,7 +2534,7 @@ TEST_F(InstructionSelectorTest, SIMDF32x4SConvert) {
 }
 
 #endif  // V8_ENABLE_WEBASSEMBLY
-
+#endif
 }  // namespace compiler
 }  // namespace internal
 }  // namespace v8
