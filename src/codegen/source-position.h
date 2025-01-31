@@ -182,7 +182,7 @@ struct WasmInliningPosition {
 
 struct SourcePositionInfo {
   SourcePositionInfo(Isolate* isolate, SourcePosition pos,
-                     Handle<SharedFunctionInfo> f);
+                     DirectHandle<SharedFunctionInfo> f);
 
   SourcePosition position;
   Handle<SharedFunctionInfo> shared;

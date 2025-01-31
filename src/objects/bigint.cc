@@ -993,9 +993,9 @@ typename HandleType<BigInt>::MaybeType BigInt::FromObject(
         constexpr uint32_t kMaxRenderedLength = 1000;
         if (str->length() > kMaxRenderedLength) {
           Factory* factory = isolate->factory();
-          Handle<String> prefix =
+          DirectHandle<String> prefix =
               factory->NewProperSubString(str, 0, kMaxRenderedLength);
-          Handle<SeqTwoByteString> ellipsis =
+          DirectHandle<SeqTwoByteString> ellipsis =
               factory->NewRawTwoByteString(1).ToHandleChecked();
           ellipsis->SeqTwoByteStringSet(0, 0x2026);
           str = factory->NewConsString(prefix, ellipsis).ToHandleChecked();
