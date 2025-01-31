@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aaf5ed2d_7d45ca05",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-31T13:36:34Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "52d67dd0d5254171ca28828d888f8652b197c048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e387f8aa_84c408db",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1126,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-31T13:36:34Z",
+      "side": 1,
+      "message": "This scope (and one call each to `.MarkFailure()` and `.MarkSuccess()` below) is the only new code in this CL. Everything else is just shuffled around.",
+      "range": {
+        "startLine": 1126,
+        "startChar": 2,
+        "endLine": 1126,
+        "endChar": 73
+      },
+      "revId": "52d67dd0d5254171ca28828d888f8652b197c048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2300222c_c6ac5da2",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1502,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-01-31T13:36:34Z",
+      "side": 1,
+      "message": "`Build_Phase1_Infallible` is only factored out into a function to make this \"atomic\" sequence obvious: assume success, run infallible stuff, return. We could also inline it here and have a big fat comment saying \"no failures from here on\", but I thought a separate function would be clearer.",
+      "range": {
+        "startLine": 1500,
+        "startChar": 2,
+        "endLine": 1502,
+        "endChar": 22
+      },
+      "revId": "52d67dd0d5254171ca28828d888f8652b197c048",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
