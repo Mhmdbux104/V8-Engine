@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "73bb4da4_ebd5283b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-31T11:50:14Z",
+      "side": 1,
+      "message": "lgtm modulo redness",
+      "revId": "5fd088fe30b3adc0b31fc981e89d4c419d151504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e86a00e2_857df020",
+        "filename": "src/objects/instance-type-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 488,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-01-31T11:50:14Z",
+      "side": 1,
+      "message": "`#if V8_ENABLE_WEBASSEMBLY`.",
+      "revId": "5fd088fe30b3adc0b31fc981e89d4c419d151504",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
