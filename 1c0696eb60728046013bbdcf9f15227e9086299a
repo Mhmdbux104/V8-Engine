@@ -134,6 +134,30 @@
       },
       "revId": "1c0696eb60728046013bbdcf9f15227e9086299a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7c275d6f_4b95c2fb",
+        "filename": "src/heap/cppgc/process-heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-31T13:31:36Z",
+      "side": 1,
+      "message": "Even if we add the slice, we\u0027d still need another annotation to figure out the thread.\n\nI don\u0027t want to slow down the CTP operations unnecessarily given that their most prominent usage is audio code.",
+      "parentUuid": "fa95cede_78776c87",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 25
+      },
+      "revId": "1c0696eb60728046013bbdcf9f15227e9086299a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
