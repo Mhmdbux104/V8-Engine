@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "029ec1ee_71d89f27",
+        "filename": "test/mjsunit/regress/regress-88591.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-01-31T13:12:02Z",
+      "side": 0,
+      "message": "Well, this exists now...",
+      "range": {
+        "startLine": 37,
+        "startChar": 6,
+        "endLine": 37,
+        "endChar": 10
+      },
+      "revId": "96cc9aa718c0e722055021cf528a2747629ff1cb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
