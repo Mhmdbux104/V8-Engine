@@ -2400,8 +2400,9 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
     if (v8_flags.memory_reducer_respects_frozen_state && IsFrozen()) {
       // We will either finalize an ongoing GC, or simply do a GC to reclaim
       // any unreachable memory.
-      heap()->FinalizeIncrementalMarkingAtomically(
-          i::GarbageCollectionReason::kFrozen);
+      heap()->CollectAllGarbage(i::GCFlags::kReduceMemoryFootprint,
+                                i::GarbageCollectionReason::kFrozen,
+                                kNoGCCallbackFlags);
       heap()->EnsureSweepingCompleted(
           Heap::SweepingForcedFinalizationMode::kUnifiedHeap);
     }
