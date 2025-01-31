@@ -39,6 +39,30 @@
       },
       "revId": "8690e18e04116dbc5fb4e35bc53a3d722151de65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e2be22d_f8b4c12e",
+        "filename": "third_party/rapidhash-v8/rapidhash.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-01-31T13:13:16Z",
+      "side": 1,
+      "message": "Thanks Laszek,\n\nChainging Read32/Read64 in the two-byte case instead is currently failing 39 d8 and inspector tests. I\u0027ll create an issue so we can fix them and move byte swapping to string-hasher.cc .",
+      "parentUuid": "0f64ab88_a86bdb4f",
+      "range": {
+        "startLine": 112,
+        "startChar": 7,
+        "endLine": 112,
+        "endChar": 27
+      },
+      "revId": "8690e18e04116dbc5fb4e35bc53a3d722151de65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
