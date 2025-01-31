@@ -264,6 +264,7 @@ using Variable = SnapshotTable<OpIndex, VariableData>::Key;
   V(StringAt)                                   \
   V(StringComparison)                           \
   V(StringConcat)                               \
+  V(StringEncoding)                             \
   V(StringFromCodePointAt)                      \
   V(StringIndexOf)                              \
   V(StringLength)                               \
@@ -5123,7 +5124,7 @@ struct ConvertJSPrimitiveToObjectOp
   auto options() const { return std::tuple{mode}; }
 };
 
-struct NewConsStringOp : FixedArityOperationT<3, NewConsStringOp> {
+struct NewConsStringOp : FixedArityOperationT<4, NewConsStringOp> {
   static constexpr OpEffects effects =
       OpEffects()
           // Strings are conceptually immutable and don't have identity.
@@ -5140,15 +5141,18 @@ struct NewConsStringOp : FixedArityOperationT<3, NewConsStringOp> {
       ZoneVector<MaybeRegisterRepresentation>& storage) const {
     return MaybeRepVector<MaybeRegisterRepresentation::Word32(),
                           MaybeRegisterRepresentation::Tagged(),
-                          MaybeRegisterRepresentation::Tagged()>();
+                          MaybeRegisterRepresentation::Tagged(),
+                          MaybeRegisterRepresentation::Word32()>();
   }
 
   V<Word32> length() const { return Base::input<Word32>(0); }
   V<String> first() const { return Base::input<String>(1); }
   V<String> second() const { return Base::input<String>(2); }
+  V<Word32> encoding() const { return Base::input<Word32>(3); }
 
-  NewConsStringOp(V<Word32> length, V<String> first, V<String> second)
-      : Base(length, first, second) {}
+  NewConsStringOp(V<Word32> length, V<String> first, V<String> second,
+                  V<Word32> encoding)
+      : Base(length, first, second, encoding) {}
 
   auto options() const { return std::tuple{}; }
 };
@@ -5518,6 +5522,27 @@ struct StringLengthOp : FixedArityOperationT<1, StringLengthOp> {
 
   explicit StringLengthOp(V<String> string) : Base(string) {}
 
+  auto options() const { return std::tuple{}; }
+};
+
+struct StringEncodingOp : FixedArityOperationT<1, StringEncodingOp> {
+  static constexpr OpEffects effects =
+      // String content is immutable, so this operation is pure.
+      OpEffects()
+          // We rely on the input being a string.
+          .CanDependOnChecks();
+  base::Vector<const RegisterRepresentation> outputs_rep() const {
+    return RepVector<RegisterRepresentation::Word32()>();
+  }
+
+  base::Vector<const MaybeRegisterRepresentation> inputs_rep(
+      ZoneVector<MaybeRegisterRepresentation>& storage) const {
+    return MaybeRepVector<MaybeRegisterRepresentation::Tagged()>();
+  }
+
+  V<String> string() const { return Base::input<String>(0); }
+
+  explicit StringEncodingOp(V<String> string) : Base(string) {}
 
   auto options() const { return std::tuple{}; }
 };

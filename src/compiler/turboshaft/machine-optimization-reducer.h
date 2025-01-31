@@ -1161,6 +1161,16 @@ class MachineOptimizationReducer : public Next {
       }
     }
 
+    if (kind == WordBinopOp::Kind::kBitwiseAnd) {
+      if (const WordBinopOp* left_and =
+              matcher_.Get(left).TryCast<Opmask::kBitwiseAnd>();
+          left_and && left_and->right() == right) {
+        DCHECK_EQ(left_and->rep, rep);
+        // (x & y) & y   ==>   x & y
+        return left;
+      }
+    }
+
     if (std::optional<V<Word>> ror = TryReduceToRor(left, right, kind, rep)) {
       return *ror;
     }

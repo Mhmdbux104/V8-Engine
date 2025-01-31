@@ -27,29 +27,44 @@ const TSCallDescriptor* CreateAllocateBuiltinDescriptor(Zone* zone,
                                                         Isolate* isolate);
 
 inline bool ValueNeedsWriteBarrier(const Graph* graph, const Operation& value,
-                                   Isolate* isolate) {
+                                   Isolate* isolate, JSHeapBroker* broker) {
   if (value.Is<Opmask::kBitcastWordPtrToSmi>()) {
     return false;
-  } else if (const ConstantOp* constant = value.TryCast<ConstantOp>()) {
-    if (constant->kind == ConstantOp::Kind::kHeapObject) {
-      RootIndex root_index;
-      if (isolate->roots_table().IsRootHandle(constant->handle(),
-                                              &root_index) &&
-          RootsTable::IsImmortalImmovable(root_index)) {
-        return false;
-      }
+  } else if (const ConstantOp* constant =
+                 value.TryCast<Opmask::kHeapConstant>()) {
+    RootIndex root_index;
+    if (isolate->roots_table().IsRootHandle(constant->handle(), &root_index) &&
+        RootsTable::IsImmortalImmovable(root_index)) {
+      return false;
     }
+
+    if (ReadOnlyHeap::Contains(*constant->handle())) {
+      return false;
+    }
+
+    // UnparkedScopeIfNeeded unpark(broker);
+    // HeapObjectRef ref = MakeRef(broker, constant->handle());
+    // if (ref.IsString()) {
+    //   constant->handle()->Print();
+    //   if (!ReadOnlyHeap::Contains(*constant->handle())) {
+    //     std::cout << "It's not in RO heap\n";
+    //   }
+    // } else {
+    //   std::cout << "Not a string: " << graph->Index(value) << "\n";
+    // }
   } else if (const PhiOp* phi = value.TryCast<PhiOp>()) {
     if (phi->rep == RegisterRepresentation::Tagged()) {
-      return base::any_of(phi->inputs(), [graph, isolate](OpIndex input) {
-        const Operation& input_op = graph->Get(input);
-        // If we have a Phi as the Phi's input, we give up to avoid infinite
-        // recursion.
-        if (input_op.Is<PhiOp>()) return true;
-        return ValueNeedsWriteBarrier(graph, input_op, isolate);
-      });
+      return base::any_of(
+          phi->inputs(), [graph, isolate, broker](OpIndex input) {
+            const Operation& input_op = graph->Get(input);
+            // If we have a Phi as the Phi's input, we give up to avoid infinite
+            // recursion.
+            if (input_op.Is<PhiOp>()) return true;
+            return ValueNeedsWriteBarrier(graph, input_op, isolate, broker);
+          });
     }
   }
+
   return true;
 }
 
@@ -141,7 +156,8 @@ struct MemoryAnalyzer {
       if (ShouldSkipOptimizationStep()) return false;
     }
     if (IsPartOfLastAllocation(&object)) return true;
-    if (!ValueNeedsWriteBarrier(&input_graph, value, isolate_)) return true;
+    if (!ValueNeedsWriteBarrier(&input_graph, value, isolate_, data->broker()))
+      return true;
     if (v8_flags.disable_write_barriers) return true;
     if (write_barrier_kind == WriteBarrierKind::kAssertNoWriteBarrier) {
       std::stringstream str;

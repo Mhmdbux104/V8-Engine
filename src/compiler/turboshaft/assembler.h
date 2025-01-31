@@ -4388,8 +4388,8 @@ class TurboshaftAssemblerOpInterface
   }
 
   V<ConsString> NewConsString(V<Word32> length, V<String> first,
-                              V<String> second) {
-    return ReduceIfReachableNewConsString(length, first, second);
+                              V<String> second, V<Word32> encoding) {
+    return ReduceIfReachableNewConsString(length, first, second, encoding);
   }
   V<AnyFixedArray> NewArray(V<WordPtr> length, NewArrayOp::Kind kind,
                             AllocationType allocation_type) {
@@ -4555,6 +4555,10 @@ class TurboshaftAssemblerOpInterface
   V<WordPtr> TypedArrayLength(V<JSTypedArray> typed_array,
                               ElementsKind elements_kind) {
     return ReduceIfReachableTypedArrayLength(typed_array, elements_kind);
+  }
+
+  V<Word32> StringEncoding(V<String> string) {
+    return ReduceIfReachableStringEncoding(string);
   }
 
   V<Smi> StringIndexOf(V<String> string, V<String> search, V<Smi> position) {

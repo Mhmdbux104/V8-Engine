@@ -1559,69 +1559,19 @@ class MachineLoweringReducer : public Next {
     UNREACHABLE();
   }
 
-  enum class StringEncoding { kOneByte, kTwoByte, kUnknown };
-  StringEncoding GetStringEncoding(V<String> string) {
-    const ConstantOp* constant =
-        __ Get(string).template TryCast<Opmask::kHeapConstant>();
-    if (!constant) return StringEncoding::kUnknown;
-
-    UnparkedScopeIfNeeded unpark(broker_);
-    HeapObjectRef ref = MakeRef(broker_, constant->handle());
-    CHECK(ref.IsString());
-
-    return ref.AsString().IsOneByteRepresentation() ? StringEncoding::kOneByte
-                                                    : StringEncoding::kTwoByte;
-  }
-
   V<ConsString> REDUCE(NewConsString)(V<Word32> length, V<String> first,
-                                      V<String> second) {
-    ScopedVar<Map> map(this);
+                                      V<String> second, V<Word32> encoding) {
+    V<Map> one_byte_map = __ HeapConstant(factory_->cons_one_byte_string_map());
+    V<Map> two_byte_map = __ HeapConstant(factory_->cons_two_byte_string_map());
 
-    // Determine the instance types of {first} and {second}.
-    StringEncoding first_encoding = GetStringEncoding(first);
-    StringEncoding second_encoding = GetStringEncoding(second);
+    // We try to keep this as a Select so that it can be GVNed rather than
+    // branch-eliminated (which would lead to cloning more things that
+    // necessary).
+    V<Map> map =
+        __ Select(__ Word32Equal(encoding, kTwoByteStringTag), two_byte_map,
+                  one_byte_map, RegisterRepresentation::Tagged(),
+                  BranchHint::kNone, SelectOp::Implementation::kCMove);
 
-    // Determine the proper map for the resulting ConsString.
-    // If either of {first} or {second} is a 2-byte string, then we create a
-    // 2-byte string. If both {first} and {second} are one-byte strings, we
-    // create a new 1-byte string.
-    if (first_encoding == StringEncoding::kTwoByte ||
-        second_encoding == StringEncoding::kTwoByte) {
-      map = __ HeapConstant(factory_->cons_two_byte_string_map());
-    } else if (first_encoding == StringEncoding::kOneByte &&
-               second_encoding == StringEncoding::kOneByte) {
-      map = __ HeapConstant(factory_->cons_one_byte_string_map());
-    } else {
-      V<Word32> first_type, second_type;
-      constexpr int kAllOnesMask = -1;
-      if (first_encoding == StringEncoding::kUnknown) {
-        V<Map> first_map = __ LoadMapField(first);
-        first_type = __ LoadInstanceTypeField(first_map);
-      } else {
-        DCHECK_EQ(first_encoding, StringEncoding::kOneByte);
-        first_type = __ Word32Constant(kAllOnesMask);
-      }
-      if (second_encoding == StringEncoding::kUnknown) {
-        V<Map> second_map = __ LoadMapField(second);
-        second_type = __ LoadInstanceTypeField(second_map);
-      } else {
-        DCHECK_EQ(second_encoding, StringEncoding::kOneByte);
-        second_type = __ Word32Constant(kAllOnesMask);
-      }
-
-      static_assert(kOneByteStringTag != 0);
-      static_assert(kTwoByteStringTag == 0);
-      V<Word32> instance_type = __ Word32BitwiseAnd(first_type, second_type);
-      V<Word32> encoding =
-          __ Word32BitwiseAnd(instance_type, kStringEncodingMask);
-      IF (__ Word32Equal(encoding, kTwoByteStringTag)) {
-        map = __ HeapConstant(factory_->cons_two_byte_string_map());
-      } ELSE {
-        map = __ HeapConstant(factory_->cons_one_byte_string_map());
-      }
-    }
-
-    // Allocate the resulting ConsString.
     auto string = __ template Allocate<ConsString>(
         __ IntPtrConstant(sizeof(ConsString)), AllocationType::kYoung);
     __ InitializeField(string, AccessBuilder::ForMap(), map);
@@ -2343,6 +2293,12 @@ class MachineLoweringReducer : public Next {
     }
 
     UNREACHABLE();
+  }
+
+  V<Word32> REDUCE(StringEncoding)(V<String> string) {
+    V<Map> map = __ LoadMapField(string);
+    V<Word32> instance_type = __ LoadInstanceTypeField(map);
+    return __ Word32BitwiseAnd(instance_type, kStringEncodingMask);
   }
 
   V<Word32> REDUCE(StringLength)(V<String> string) {
