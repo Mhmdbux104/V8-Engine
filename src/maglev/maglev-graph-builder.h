@@ -2206,6 +2206,8 @@ class MaglevGraphBuilder {
                                    std::forward<Args>(args)...);
   }
 
+  void PretenureNode(ValueNode* node);
+
   Node* BuildStoreTaggedField(ValueNode* object, ValueNode* value, int offset,
                               StoreTaggedMode store_mode);
   void BuildStoreTaggedFieldNoWriteBarrier(ValueNode* object, ValueNode* value,

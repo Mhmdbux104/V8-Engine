@@ -5147,6 +5147,35 @@ void StringConcat::GenerateCode(MaglevAssembler* masm,
   DCHECK_EQ(kReturnRegister0, ToRegister(result()));
 }
 
+void NewConsString::SetValueLocationConstraints() {
+  using D = NewConsStringDescriptor;
+  static_assert(static_cast<int>(D::kLeft) ==
+                static_cast<int>(NewConsString_OldDescriptor::kLeft));
+  static_assert(static_cast<int>(D::kRight) ==
+                static_cast<int>(NewConsString_OldDescriptor::kRight));
+  UseFixed(lhs(), D::GetRegisterParameter(D::kLeft));
+  UseFixed(rhs(), D::GetRegisterParameter(D::kRight));
+  DefineAsFixed(this, kReturnRegister0);
+}
+void NewConsString::GenerateCode(MaglevAssembler* masm,
+                                 const ProcessingState& state) {
+  if (allocation_type() == AllocationType::kOld) {
+    __ CallBuiltin<Builtin::kNewConsString_Old>(
+        masm->native_context().object(),  // context
+        lhs(),                            // left
+        rhs()                             // right
+    );
+  } else {
+    __ CallBuiltin<Builtin::kNewConsString>(
+        masm->native_context().object(),  // context
+        lhs(),                            // left
+        rhs()                             // right
+    );
+  }
+  masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
+  DCHECK_EQ(kReturnRegister0, ToRegister(result()));
+}
+
 void StringWrapperConcat::SetValueLocationConstraints() {
   using D = StringAdd_CheckNoneDescriptor;
   UseFixed(lhs(), D::GetRegisterParameter(D::kLeft));

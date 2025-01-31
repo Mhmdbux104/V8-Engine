@@ -135,8 +135,13 @@ class StringBuiltinsAssembler : public CodeStubAssembler {
     return SmiLessThan(value, SmiConstant(0));
   }
 
-  TNode<String> AllocateConsString(TNode<Uint32T> length, TNode<String> left,
-                                   TNode<String> right);
+  TNode<String> AllocateConsString(
+      TNode<Uint32T> length, TNode<String> left, TNode<String> right,
+      AllocationType allocation_type = AllocationType::kYoung);
+  TNode<String> AllocateConsString(
+      TNode<ContextOrEmptyContext> context, TNode<String> left,
+      TNode<String> right,
+      AllocationType allocation_type = AllocationType::kYoung);
 
   TNode<String> StringAdd(TNode<ContextOrEmptyContext> context,
                           TNode<String> left, TNode<String> right);

@@ -278,6 +278,7 @@ class ExceptionHandlerInfo;
   V(StringEqual)                                    \
   V(StringLength)                                   \
   V(StringConcat)                                   \
+  V(NewConsString)                                  \
   V(StringWrapperConcat)                            \
   V(ToBoolean)                                      \
   V(ToBooleanLogicalNot)                            \
@@ -5854,6 +5855,12 @@ class AllocateElementsArray
 
   AllocationType allocation_type() const { return allocation_type_; }
 
+  bool Pretenure() {
+    if (allocation_type_ == AllocationType::kOld) return false;
+    allocation_type_ = AllocationType::kOld;
+    return true;
+  }
+
  private:
   AllocationType allocation_type_;
 };
@@ -8532,6 +8539,42 @@ class StringConcat : public FixedInputValueNodeT<2, StringConcat> {
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
   void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+};
+
+class NewConsString : public FixedInputValueNodeT<2, NewConsString> {
+  using Base = FixedInputValueNodeT<2, NewConsString>;
+
+ public:
+  explicit NewConsString(uint64_t bitfield, AllocationType allocation_type)
+      : Base(bitfield), allocation_type_(allocation_type) {}
+
+  static constexpr OpProperties kProperties = OpProperties::Call() |
+                                              OpProperties::LazyDeopt() |
+                                              OpProperties::CanThrow();
+
+  static constexpr typename Base::InputTypes kInputTypes{
+      ValueRepresentation::kTagged, ValueRepresentation::kTagged};
+
+  // TODO(olivf): Support consuming AllocationBlock as input for folding.
+  Input& lhs() { return Node::input(0); }
+  Input& rhs() { return Node::input(1); }
+
+  auto options() const { return std::tuple{allocation_type_}; }
+
+  int MaxCallStackArgs() const { return 0; }
+  void SetValueLocationConstraints();
+  void GenerateCode(MaglevAssembler*, const ProcessingState&);
+  void PrintParams(std::ostream&, MaglevGraphLabeller*) const {}
+  AllocationType allocation_type() const { return allocation_type_; }
+
+  bool Pretenure() {
+    if (allocation_type_ == AllocationType::kOld) return false;
+    allocation_type_ = AllocationType::kOld;
+    return true;
+  }
+
+ private:
+  AllocationType allocation_type_;
 };
 
 class StringWrapperConcat

@@ -2679,6 +2679,12 @@ class GraphBuildingNodeProcessor {
     V<String> right = Map(node->rhs());
     return StringConcatHelper(node, left, right);
   }
+  maglev::ProcessResult Process(maglev::NewConsString* node,
+                                const maglev::ProcessingState& state) {
+    V<String> left = Map(node->lhs());
+    V<String> right = Map(node->rhs());
+    return StringConcatHelper(node, left, right);
+  }
   maglev::ProcessResult Process(maglev::StringWrapperConcat* node,
                                 const maglev::ProcessingState& state) {
     V<HeapObject> left_string_or_wrapper = Map(node->lhs());

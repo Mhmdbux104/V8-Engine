@@ -433,9 +433,52 @@ TNode<String> StringBuiltinsAssembler::StringFromSingleUTF16EncodedCodePoint(
   return var_result.value();
 }
 
-TNode<String> StringBuiltinsAssembler::AllocateConsString(TNode<Uint32T> length,
-                                                          TNode<String> left,
-                                                          TNode<String> right) {
+TNode<String> StringBuiltinsAssembler::AllocateConsString(
+    TNode<ContextOrEmptyContext> context, TNode<String> left,
+    TNode<String> right, AllocationType allocation_type) {
+  Label done(this), check_right(this), cons(this), runtime(this);
+  TVARIABLE(String, result);
+
+  TNode<Uint32T> left_length = LoadStringLengthAsWord32(left);
+  GotoIfNot(Word32Equal(left_length, Uint32Constant(0)), &check_right);
+  result = right;
+  Goto(&done);
+
+  BIND(&check_right);
+  TNode<Uint32T> right_length = LoadStringLengthAsWord32(right);
+  GotoIfNot(Word32Equal(right_length, Uint32Constant(0)), &cons);
+  result = left;
+  Goto(&done);
+
+  BIND(&cons);
+  {
+    TNode<Uint32T> new_length = Uint32Add(left_length, right_length);
+
+    // If new length is greater than String::kMaxLength, goto runtime to
+    // throw. Note: we also need to invalidate the string length protector, so
+    // can't just throw here directly.
+    GotoIf(Uint32GreaterThan(new_length, Uint32Constant(String::kMaxLength)),
+           &runtime);
+
+    CSA_DCHECK(this, Uint32GreaterThanOrEqual(
+                         new_length, Uint32Constant(ConsString::kMinLength)));
+    result = AllocateConsString(new_length, left, right, allocation_type);
+    Goto(&done);
+  }
+
+  BIND(&runtime);
+  {
+    result = CAST(CallRuntime(Runtime::kStringAdd, context, left, right));
+    Goto(&done);
+  }
+
+  BIND(&done);
+  return result.value();
+}
+
+TNode<String> StringBuiltinsAssembler::AllocateConsString(
+    TNode<Uint32T> length, TNode<String> left, TNode<String> right,
+    AllocationType allocation_type) {
   // Added string can be a cons string.
   Comment("Allocating ConsString");
   TVARIABLE(String, first, left);
@@ -469,15 +512,27 @@ TNode<String> StringBuiltinsAssembler::AllocateConsString(TNode<Uint32T> length,
       IsSetWord32(combined_instance_type, kStringEncodingMask),
       [=, this] { return ConsOneByteStringMapConstant(); },
       [=, this] { return ConsTwoByteStringMapConstant(); }));
-  TNode<HeapObject> result = AllocateInNewSpace(sizeof(ConsString));
-  StoreMapNoWriteBarrier(result, result_map);
+  TNode<HeapObject> result =
+      allocation_type == AllocationType::kOld
+          ? Allocate(sizeof(ConsString), AllocationFlag::kPretenured)
+          : AllocateInNewSpace(sizeof(ConsString));
+  if (allocation_type == AllocationType::kOld) {
+    StoreMap(result, result_map);
+  } else {
+    StoreMapNoWriteBarrier(result, result_map);
+  }
   StoreObjectFieldNoWriteBarrier(result, offsetof(ConsString, length_), length);
   StoreObjectFieldNoWriteBarrier(result, offsetof(ConsString, raw_hash_field_),
                                  Int32Constant(String::kEmptyHashField));
-  StoreObjectFieldNoWriteBarrier(result, offsetof(ConsString, first_),
-                                 first.value());
-  StoreObjectFieldNoWriteBarrier(result, offsetof(ConsString, second_),
-                                 second.value());
+  if (allocation_type == AllocationType::kOld) {
+    StoreObjectField(result, offsetof(ConsString, first_), first.value());
+    StoreObjectField(result, offsetof(ConsString, second_), second.value());
+  } else {
+    StoreObjectFieldNoWriteBarrier(result, offsetof(ConsString, first_),
+                                   first.value());
+    StoreObjectFieldNoWriteBarrier(result, offsetof(ConsString, second_),
+                                   second.value());
+  }
   return CAST(result);
 }
 
@@ -669,6 +724,24 @@ TNode<String> StringBuiltinsAssembler::DerefIndirectString(
   static_assert(static_cast<int>(offsetof(ThinString, actual_)) ==
                 static_cast<int>(offsetof(ConsString, first_)));
   return LoadObjectField<String>(string, offsetof(ThinString, actual_));
+}
+
+TF_BUILTIN(NewConsString, StringBuiltinsAssembler) {
+  auto left = Parameter<String>(Descriptor::kLeft);
+  auto right = Parameter<String>(Descriptor::kRight);
+  TNode<ContextOrEmptyContext> context =
+      UncheckedParameter<ContextOrEmptyContext>(Descriptor::kContext);
+  CSA_DCHECK(this, IsZeroOrContext(context));
+  Return(AllocateConsString(context, left, right));
+}
+
+TF_BUILTIN(NewConsString_Old, StringBuiltinsAssembler) {
+  auto left = Parameter<String>(Descriptor::kLeft);
+  auto right = Parameter<String>(Descriptor::kRight);
+  TNode<ContextOrEmptyContext> context =
+      UncheckedParameter<ContextOrEmptyContext>(Descriptor::kContext);
+  CSA_DCHECK(this, IsZeroOrContext(context));
+  Return(AllocateConsString(context, left, right, AllocationType::kOld));
 }
 
 TF_BUILTIN(StringAdd_CheckNone, StringBuiltinsAssembler) {

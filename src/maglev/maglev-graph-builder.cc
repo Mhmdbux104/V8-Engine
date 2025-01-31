@@ -2613,7 +2613,19 @@ ReduceResult MaglevGraphBuilder::VisitBinaryOperation() {
         }
         BuildCheckString(left);
         BuildCheckString(right);
-        SetAccumulator(AddNewNode<StringConcat>({left, right}));
+        uint32_t min_len = 0;
+        if (auto c = left->TryCast<Constant>()) {
+          min_len += c->object().AsString().length();
+        }
+        if (auto c = right->TryCast<Constant>()) {
+          min_len += c->object().AsString().length();
+        }
+        if (min_len >= ConsString::kMinLength) {
+          SetAccumulator(
+              AddNewNode<NewConsString>({left, right}, AllocationType::kYoung));
+        } else {
+          SetAccumulator(AddNewNode<StringConcat>({left, right}));
+        }
         return ReduceResult::Done();
       }
       break;
@@ -4213,6 +4225,7 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kToString:
     case Opcode::kNumberToString:
     case Opcode::kStringConcat:
+    case Opcode::kNewConsString:
     case Opcode::kStringWrapperConcat:
       return NodeType::kString;
     case Opcode::kCheckedInternalizedString:
@@ -5134,8 +5147,27 @@ Node* MaglevGraphBuilder::BuildStoreTaggedField(ValueNode* object,
     return AddNewNode<StoreTaggedFieldNoWriteBarrier>({object, value}, offset,
                                                       store_mode);
   } else {
+    if (auto alloc = object->TryCast<InlinedAllocation>()) {
+      if (alloc->allocation_block()
+              .node()
+              ->Cast<AllocationBlock>()
+              ->allocation_type() == AllocationType::kOld) {
+        PretenureNode(value);
+      }
+    }
     return AddNewNode<StoreTaggedFieldWithWriteBarrier>({object, value}, offset,
                                                         store_mode);
+  }
+}
+
+void MaglevGraphBuilder::PretenureNode(ValueNode* node) {
+  if (auto consstr = node->TryCast<NewConsString>()) {
+    if (!consstr->Pretenure()) return;
+  } else {
+    return;
+  }
+  for (int i = 0; i < node->input_count(); ++i) {
+    PretenureNode(node->input(i).node());
   }
 }
 
