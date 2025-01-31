@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c89a08e1_73b94ca9",
+        "filename": "src/heap/cppgc/process-heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-31T13:26:21Z",
+      "side": 1,
+      "message": "This may be really contended (creating a reference) and I don\u0027t want to slow down things unnecessarily for tracing reasons.",
+      "parentUuid": "49c553c6_b2a0ed4e",
+      "range": {
+        "startLine": 36,
+        "startChar": 0,
+        "endLine": 36,
+        "endChar": 12
+      },
+      "revId": "1c0696eb60728046013bbdcf9f15227e9086299a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7bba5619_d1ec5921",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-01-31T13:23:18Z",
       "side": 1,
       "message": "Can we somehow associate this with which thread is trying to obtain the lock?",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 25
+      },
+      "revId": "1c0696eb60728046013bbdcf9f15227e9086299a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e73ea276_1ea84f8a",
+        "filename": "src/heap/cppgc/process-heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-31T13:26:21Z",
+      "side": 1,
+      "message": "I was thinking about flow event but that is not supported with BEGIN/END.\n\nWhen using it it was very obvious though which thread because you really need to just scroll through the renderers and you will find a GC that perfectly aligns.",
+      "parentUuid": "7bba5619_d1ec5921",
       "range": {
         "startLine": 37,
         "startChar": 8,
