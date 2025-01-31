@@ -33,6 +33,29 @@
       "message": "LGTM 😊",
       "revId": "bdb812ee101e2e68b9aefaac7e2cd1af545db213",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fe3cdba2_b333a928",
+        "filename": "src/sandbox/tagged-payload.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-01-31T18:06:36Z",
+      "side": 1,
+      "message": "So why was this apparently needed before (even with a large comment above) even though the `tag` shoud probably only contain set bits in the `kTagMask` range and not in the `kMarkBit` and isn\u0027t needed now any more?",
+      "range": {
+        "startLine": 36,
+        "startChar": 30,
+        "endLine": 36,
+        "endChar": 62
+      },
+      "revId": "bdb812ee101e2e68b9aefaac7e2cd1af545db213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
