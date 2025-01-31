@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5d081a37_efd9a626",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-01-31T00:06:56Z",
+      "side": 1,
+      "message": "Ilya, PTAL. Float16 is aliased to Float64, but this operation actually returns a Word16.",
+      "revId": "d6edb0a49896dfbd42f845579598cc063830d0cc",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
