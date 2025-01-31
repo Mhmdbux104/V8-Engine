@@ -5,8 +5,6 @@
 #ifndef V8_TRACING_TRACE_CATEGORIES_H_
 #define V8_TRACING_TRACE_CATEGORIES_H_
 
-#include "src/base/macros.h"
-
 #if defined(V8_USE_PERFETTO)
 
 // For now most of v8 uses legacy trace events.
