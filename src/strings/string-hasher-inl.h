@@ -141,7 +141,7 @@ uint32_t StringHasher::HashSequentialString(const char_t* chars_raw,
           if (!IsDecimalDigit(c)) {
             // If there is a non-decimal digit, we can skip doing anything
             // else and emit a non-index hash.
-            goto non_index_hash;
+            goto small_non_index_hash;
           }
           index = (10 * index) + (c - '0');
         }
@@ -159,7 +159,7 @@ uint32_t StringHasher::HashSequentialString(const char_t* chars_raw,
         if (!IsDecimalDigit(c)) {
           // If there is a non-decimal digit, we can skip doing anything
           // else and emit a non-index hash.
-          goto non_index_hash;
+          goto small_non_index_hash;
         }
         if (TryAddArrayIndexChar(&index, c)) {
           return MakeArrayIndexHash(index, length);
@@ -179,41 +179,58 @@ uint32_t StringHasher::HashSequentialString(const char_t* chars_raw,
       // been all digits and therefore a valid in-range integer index.
       // Check if there are any remaining non-digit characters, and if
       // we fit inside the overflow.
-      uint64_t index_big = index;
-      for (; i < length; i++) {
-        char_t c = chars[i];
-        if (!IsDecimalDigit(c)) {
-          // If there is a non-decimal digit, we can skip doing anything
-          // else and emit a non-index hash.
-          goto non_index_hash;
-        }
-        // We should never be anywhere near overflowing, so we can just do
-        // one range check at the end.
-        static_assert(kMaxSafeIntegerUint64 < (kMaxUInt64 / 100));
-        DCHECK_LT(index_big, kMaxUInt64 / 100);
+      {
+        uint64_t index_big = index;
+        for (; i < length; i++) {
+          char_t c = chars[i];
+          if (!IsDecimalDigit(c)) {
+            // If there is a non-decimal digit, we can skip doing anything
+            // else and emit a non-index hash.
+            goto small_non_index_hash;
+          }
+          // We should never be anywhere near overflowing, so we can just do
+          // one range check at the end.
+          static_assert(kMaxSafeIntegerUint64 < (kMaxUInt64 / 100));
+          DCHECK_LT(index_big, kMaxUInt64 / 100);
 
-        index_big = (10 * index_big) + (c - '0');
-      }
-      if (index_big <= kMaxSafeIntegerUint64) {
-        uint32_t hash = String::CreateHashFieldValue(
-            GetUsableRapidHash(chars, length, seed),
-            String::HashFieldType::kIntegerIndex);
-        if (Name::ContainsCachedArrayIndex(hash)) {
-          // The hash accidentally looks like a cached index. Fix that by
-          // setting a bit that looks like a longer-than-cacheable string
-          // length.
-          hash |= (String::kMaxCachedArrayIndexLength + 1)
-                  << String::ArrayIndexLengthBits::kShift;
+          index_big = (10 * index_big) + (c - '0');
         }
-        DCHECK(!Name::ContainsCachedArrayIndex(hash));
-        return hash;
+        if (index_big <= kMaxSafeIntegerUint64) {
+          uint32_t hash = String::CreateHashFieldValue(
+              GetUsableRapidHash(chars, length, seed),
+              String::HashFieldType::kIntegerIndex);
+          if (Name::ContainsCachedArrayIndex(hash)) {
+            // The hash accidentally looks like a cached index. Fix that by
+            // setting a bit that looks like a longer-than-cacheable string
+            // length.
+            hash |= (String::kMaxCachedArrayIndexLength + 1)
+                    << String::ArrayIndexLengthBits::kShift;
+          }
+          DCHECK(!Name::ContainsCachedArrayIndex(hash));
+          return hash;
+        }
       }
       // If the range check fails, this falls through into the non-index
       // hash case.
-      // TODO(leszeks): Since we've bounded the length here to 16 or less,
-      // we could consider calling rapidhash directly, as it special cases
-      // small strings.
+#else
+      static_assert(kMaxArrayIndexSize == kMaxIntegerIndexSize);
 #endif
+    small_non_index_hash:
+      if constexpr (sizeof(char_t) == 1) {
+        // For one-byte strings, include a separate callsite to rapidhash from
+        // the main one at the end of the function, because we have an upper
+        // bound of the string byte length of 16, and rapidhash has a fast path
+        // for length <= 16 that can get inlined here.
+        static_assert(sizeof(char_t) * String::kMaxIntegerIndexSize <= 16);
+        return String::CreateHashFieldValue(
+            GetUsableRapidHash(chars, length, seed),
+            String::HashFieldType::kHash);
+      } else {
+        // For two-byte strings, our length guarantee is 32 bytes, which would
+        // give us a less optimial inlined rapidhash; and on top of that, we'd
+        // still have to do the IsOnly8Bit check. It's probably better to just
+        // fall through into the unknown length rapidhash here.
+      }
     } else if (length > String::kMaxHashCalcLength) {
       // We should never go down this path if we might have an index value.
       static_assert(String::kMaxHashCalcLength > String::kMaxIntegerIndexSize);
@@ -222,7 +239,6 @@ uint32_t StringHasher::HashSequentialString(const char_t* chars_raw,
     }
   }
 
-non_index_hash:
   // Non-index hash.
   return String::CreateHashFieldValue(GetUsableRapidHash(chars, length, seed),
                                       String::HashFieldType::kHash);
