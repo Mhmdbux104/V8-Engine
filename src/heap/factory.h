@@ -735,7 +735,7 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   Handle<WasmDispatchTable> NewWasmDispatchTable(
       int length, wasm::CanonicalValueType table_type);
   DirectHandle<WasmTypeInfo> NewWasmTypeInfo(
-      Address type_address, Handle<Map> opt_parent,
+      Address type_address, DirectHandle<Map> opt_parent,
       DirectHandle<WasmTrustedInstanceData> opt_instance,
       wasm::ModuleTypeIndex type_index);
   DirectHandle<WasmInternalFunction> NewWasmInternalFunction(
@@ -788,8 +788,8 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
   // Returns a handle to a WasmArray if successful, or a Smi containing a
   // {MessageTemplate} if computing the array's elements leads to an error.
   Handle<Object> NewWasmArrayFromElementSegment(
-      Handle<WasmTrustedInstanceData> trusted_instance_data,
-      Handle<WasmTrustedInstanceData> shared_trusted_instance_data,
+      DirectHandle<WasmTrustedInstanceData> trusted_instance_data,
+      DirectHandle<WasmTrustedInstanceData> shared_trusted_instance_data,
       uint32_t segment_index, uint32_t start_offset, uint32_t length,
       DirectHandle<Map> map);
   DirectHandle<WasmContinuationObject> NewWasmContinuationObject(

@@ -179,18 +179,19 @@ class TestResolver : public CompilationResultResolver {
  public:
   TestResolver(i::Isolate* isolate, CompilationState* state,
                std::string* error_message,
-               Handle<WasmModuleObject>* module_object)
+               DirectHandle<WasmModuleObject>* module_object)
       : isolate_(isolate),
         state_(state),
         error_message_(error_message),
         module_object_(module_object) {}
 
-  void OnCompilationSucceeded(i::Handle<i::WasmModuleObject> module) override {
+  void OnCompilationSucceeded(
+      i::DirectHandle<i::WasmModuleObject> module) override {
     *state_ = CompilationState::kFinished;
     *module_object_ = isolate_->global_handles()->Create(*module);
   }
 
-  void OnCompilationFailed(i::Handle<i::Object> error_reason) override {
+  void OnCompilationFailed(i::DirectHandle<i::Object> error_reason) override {
     *state_ = CompilationState::kFailed;
     DirectHandle<String> str =
         Object::ToString(isolate_, error_reason).ToHandleChecked();
@@ -204,7 +205,7 @@ class TestResolver : public CompilationResultResolver {
   i::Isolate* isolate_;
   CompilationState* const state_;
   std::string* const error_message_;
-  Handle<WasmModuleObject>* const module_object_;
+  DirectHandle<WasmModuleObject>* const module_object_;
 };
 
 class StreamTester {
@@ -217,7 +218,7 @@ class StreamTester {
     WasmEnabledFeatures features = WasmEnabledFeatures::FromIsolate(i_isolate);
     stream_ = GetWasmEngine()->StartStreamingCompilation(
         i_isolate, features, CompileTimeImports{},
-        v8::Utils::OpenHandle(*context), "WebAssembly.compileStreaming()",
+        v8::Utils::OpenDirectHandle(*context), "WebAssembly.compileStreaming()",
         std::make_shared<TestResolver>(i_isolate, &state_, &error_message_,
                                        &module_object_));
   }
@@ -225,7 +226,7 @@ class StreamTester {
   std::shared_ptr<StreamingDecoder> stream() const { return stream_; }
 
   // Compiled module object, valid after successful compile.
-  Handle<WasmModuleObject> module_object() const {
+  DirectHandle<WasmModuleObject> module_object() const {
     CHECK(!module_object_.is_null());
     return module_object_;
   }
@@ -268,7 +269,7 @@ class StreamTester {
   Zone zone_;
   CompilationState state_ = CompilationState::kPending;
   std::string error_message_;
-  Handle<WasmModuleObject> module_object_;
+  DirectHandle<WasmModuleObject> module_object_;
   std::shared_ptr<StreamingDecoder> stream_;
 };
 }  // namespace
@@ -339,7 +340,7 @@ ZoneBuffer GetValidCompiledModuleBytes(v8::Isolate* isolate, Zone* zone,
   CHECK(!thrower.error());
 
   // Call the exported functions repeatedly until they are all tiered up.
-  std::vector<Handle<WasmExportedFunction>> exported_functions;
+  DirectHandleVector<WasmExportedFunction> exported_functions(i_isolate);
   for (const char* export_name : kExportNames) {
     exported_functions.push_back(
         testing::GetExportedFunction(i_isolate, instance, export_name)
@@ -1271,7 +1272,7 @@ STREAM_TEST(TestIncrementalCaching) {
   Isolate* i_isolate = reinterpret_cast<i::Isolate*>(isolate);
   DirectHandle<Script> script = GetWasmEngine()->GetOrCreateScript(
       i_isolate, tester.shared_native_module(), kNoSourceUrl);
-  Handle<WasmModuleObject> module_object =
+  DirectHandle<WasmModuleObject> module_object =
       WasmModuleObject::New(i_isolate, tester.shared_native_module(), script);
   ErrorThrower thrower(i_isolate, "Instantiation");
   // We instantiated before, so the second instantiation must also succeed:
@@ -1461,7 +1462,7 @@ STREAM_TEST(TestMoreFunctionsCanBeSerializedCallback) {
           .ToHandleChecked();
   CHECK(!thrower.error());
 
-  Handle<WasmExportedFunction> exported_functions[]{
+  DirectHandle<WasmExportedFunction> exported_functions[]{
       testing::GetExportedFunction(i_isolate, instance, "a").ToHandleChecked(),
       testing::GetExportedFunction(i_isolate, instance, "b").ToHandleChecked(),
       testing::GetExportedFunction(i_isolate, instance, "c").ToHandleChecked()};
@@ -1591,7 +1592,7 @@ STREAM_TEST(TestMoreFunctionsCanBeSerializedCallbackWithTimeout) {
 
   // Now execute the other two functions 100 times and validate that this
   // triggers another event (but not two).
-  Handle<WasmExportedFunction> func_b_and_c[]{
+  DirectHandle<WasmExportedFunction> func_b_and_c[]{
       testing::GetExportedFunction(i_isolate, instance, "b").ToHandleChecked(),
       testing::GetExportedFunction(i_isolate, instance, "c").ToHandleChecked()};
   for (int i = 0; i < 100; ++i) {
