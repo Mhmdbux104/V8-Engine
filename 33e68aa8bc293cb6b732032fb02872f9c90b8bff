@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "948d5e2b_a3649dec",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-31T12:56:38Z",
+      "side": 1,
+      "message": "There\u0027s no concrete reason here. I thought it\u0027s a bit safer to leave the other stuff in place as I don\u0027t know if any Oilpan custom weak callbacks somehow depend on the V8 weakness clearing. They shouldn\u0027t but this is really hard to see. \n\nMaybe we move the whole phase (and simplify code again) as a follow up?",
+      "range": {
+        "startLine": 19,
+        "startChar": 3,
+        "endLine": 19,
+        "endChar": 8
+      },
+      "revId": "33e68aa8bc293cb6b732032fb02872f9c90b8bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cc53ae56_7d356665",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-01-31T12:56:38Z",
+      "side": 1,
+      "message": "ptal",
+      "revId": "33e68aa8bc293cb6b732032fb02872f9c90b8bff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
