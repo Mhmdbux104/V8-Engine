@@ -500,23 +500,23 @@ var prettyPrinted;
 
   assertSame = function assertSame(expected, found, name_opt) {
     if (Object.is(expected, found)) return;
-    fail(prettyPrinted(expected), found, name_opt);
+    this.fail(prettyPrinted(expected), found, name_opt);
   };
 
   assertNotSame = function assertNotSame(expected, found, name_opt) {
     if (!Object.is(expected, found)) return;
-    fail("not same as " + prettyPrinted(expected), found, name_opt);
+    this.fail("not same as " + prettyPrinted(expected), found, name_opt);
   }
 
   assertEquals = function assertEquals(expected, found, name_opt) {
     if (!deepEquals(found, expected)) {
-      fail(prettyPrinted(expected), found, name_opt);
+      this.fail(prettyPrinted(expected), found, name_opt);
     }
   };
 
   assertNotEquals = function assertNotEquals(expected, found, name_opt) {
     if (deepEquals(found, expected)) {
-      fail("not equals to " + prettyPrinted(expected), found, name_opt);
+      this.fail("not equals to " + prettyPrinted(expected), found, name_opt);
     }
   };
 
@@ -524,7 +524,7 @@ var prettyPrinted;
   assertEqualsDelta =
       function assertEqualsDelta(expected, found, delta, name_opt) {
     if (Math.abs(expected - found) > delta) {
-      fail(prettyPrinted(expected) + " +- " + prettyPrinted(delta), found, name_opt);
+      this.fail(prettyPrinted(expected) + " +- " + prettyPrinted(delta), found, name_opt);
     }
   };
 
@@ -548,7 +548,7 @@ var prettyPrinted;
                                                          name_opt) {
     // Check properties only.
     if (!deepObjectEquals(expected, found)) {
-      fail(expected, found, name_opt);
+      this.fail(expected, found, name_opt);
     }
   };
 
@@ -556,7 +556,7 @@ var prettyPrinted;
   assertToStringEquals = function assertToStringEquals(expected, found,
                                                        name_opt) {
     if (expected !== String(found)) {
-      fail(expected, found, name_opt);
+      this.fail(expected, found, name_opt);
     }
   };
 
@@ -573,21 +573,21 @@ var prettyPrinted;
 
   assertNull = function assertNull(value, name_opt) {
     if (value !== null) {
-      fail("null", value, name_opt);
+      this.fail("null", value, name_opt);
     }
   };
 
 
   assertNotNull = function assertNotNull(value, name_opt) {
     if (value === null) {
-      fail("not null", value, name_opt);
+      this.fail("not null", value, name_opt);
     }
   };
 
   function executeCode(code) {
     if (typeof code === 'function') return code();
     if (typeof code === 'string') return eval(code);
-    failWithMessage(
+    this.failWithMessage(
         'Given code is neither function nor string, but ' + (typeof code) +
         ': <' + prettyPrinted(code) + '>');
   }
@@ -606,10 +606,10 @@ var prettyPrinted;
 
   assertThrows = function assertThrows(code, type_opt, cause_opt) {
     if (arguments.length > 1 && type_opt === undefined) {
-      failWithMessage('invalid use of assertThrows, unknown type_opt given');
+      this.failWithMessage('invalid use of assertThrows, unknown type_opt given');
     }
     if (type_opt !== undefined && typeof type_opt !== 'function') {
-      failWithMessage(
+      this.failWithMessage(
           'invalid use of assertThrows, maybe you want assertThrowsEquals');
     }
     try {
@@ -621,7 +621,7 @@ var prettyPrinted;
     let msg = 'Did not throw exception';
     if (type_opt !== undefined && type_opt.name !== undefined)
       msg += ', expected ' + type_opt.name;
-    failWithMessage(msg);
+    this.failWithMessage(msg);
   };
 
   assertThrowsEquals = function assertThrowsEquals(fun, val) {
@@ -631,15 +631,15 @@ var prettyPrinted;
       assertSame(val, e);
       return;
     }
-    failWithMessage('Did not throw exception, expected ' + prettyPrinted(val));
+    this.failWithMessage('Did not throw exception, expected ' + prettyPrinted(val));
   };
 
   assertThrowsAsync = function assertThrowsAsync(promise, type_opt, cause_opt) {
     if (arguments.length > 1 && type_opt === undefined) {
-      failWithMessage('invalid use of assertThrows, unknown type_opt given');
+      this.failWithMessage('invalid use of assertThrows, unknown type_opt given');
     }
     if (type_opt !== undefined && typeof type_opt !== 'function') {
-      failWithMessage(
+      this.failWithMessage(
           'invalid use of assertThrows, maybe you want assertThrowsEquals');
     }
     let msg = 'Promise did not throw exception';
@@ -649,7 +649,7 @@ var prettyPrinted;
         promise,
         // Use setTimeout to throw the error again to get out of the promise
         // chain.
-        res => setTimeout(_ => fail('<throw>', res, msg), 0),
+        res => setTimeout(_ => this.fail('<throw>', res, msg), 0),
         e => assertException(e, type_opt, cause_opt));
   };
 
@@ -660,7 +660,7 @@ var prettyPrinted;
       assertException(e, SyntaxError);
       return;
     }
-    failWithMessage('Did not throw exception while parsing');
+    this.failWithMessage('Did not throw exception while parsing');
   }
 
   assertThrowsAtRuntime = function assertThrowsAtRuntime(code, type_opt) {
@@ -679,7 +679,7 @@ var prettyPrinted;
       if (typeof actualConstructor === 'function') {
         actualTypeName = actualConstructor.name || String(actualConstructor);
       }
-      failWithMessage(
+      this.failWithMessage(
           'Object <' + prettyPrinted(obj) + '> is not an instance of <' +
           (type.name || type) + '>' +
           (actualTypeName ? ' but of <' + actualTypeName + '>' : ''));
@@ -691,7 +691,7 @@ var prettyPrinted;
       executeCode(code);
     } catch (e) {
       if (e instanceof MjsUnitAssertionError) throw e;
-      failWithMessage("threw an exception: " + (e.message || e));
+      this.failWithMessage("threw an exception: " + (e.message || e));
     }
   };
 
@@ -701,12 +701,12 @@ var prettyPrinted;
     if (name_opt) {
       message += " - " + name_opt;
     }
-    failWithMessage(message);
+    this.failWithMessage(message);
   };
 
   assertContains = function(sub, value, name_opt) {
     if (value == null ? (sub != null) : value.indexOf(sub) == -1) {
-      fail("contains '" + String(sub) + "'", value, name_opt);
+      this.fail("contains '" + String(sub) + "'", value, name_opt);
     }
   };
 
@@ -715,7 +715,7 @@ var prettyPrinted;
       regexp = new RegExp(regexp);
     }
     if (!str.match(regexp)) {
-      fail("should match '" + regexp + "'", str, name_opt);
+      this.fail("should match '" + regexp + "'", str, name_opt);
     }
   };
 
@@ -753,7 +753,7 @@ var prettyPrinted;
         result => {
           try {
             if (fail === undefined) throw result;
-            fail(result);
+            this.fail(result);
           } catch (e) {
             // Use setTimeout to throw the error again to get out of the promise
             // chain.
