@@ -17,6 +17,7 @@ const common = require('./common.js');
 const random = require('../random.js');
 const mutator = require('./mutator.js');
 const sourceHelpers = require('../source_helpers.js');
+const tryCatch = require('./try_catch.js');
 
 const BABYLON_RELAXED_SUPER_OPTIONS = Object.assign(
     {}, sourceHelpers.BABYLON_OPTIONS);
@@ -53,6 +54,28 @@ function validateSuper(path, source) {
   const surroundingClass = surroundingMethod.findParent(x => x.isClass());
   return surroundingClass && surroundingClass.node.superClass &&
          (!call || surroundingMethod.node.kind == 'constructor');
+}
+
+/**
+ * Checks if the expression contains a member expression with an identifier.
+ *
+ * These get extra try-catch wrapping as such accesses are often wrong out of
+ * context. The try-catch mutator doesn't always wrap all expressions.
+ */
+function needsTryCatch(source) {
+  const ast = babylon.parse(source, BABYLON_RELAXED_SUPER_OPTIONS);
+
+  // TODO(389069288): We could precalculate this and store it in the DB
+  // together with the snippets.
+  let member = false;
+  babelTraverse(ast, {
+    MemberExpression(path) {
+      if (babelTypes.isIdentifier(path.node.property)) {
+        member = true;
+      }
+    },
+  });
+  return member;
 }
 
 class CrossOverMutator extends mutator.Mutator {
@@ -106,6 +129,10 @@ class CrossOverMutator extends mutator.Mutator {
           console.log('ERROR: Failed to parse:', randomExpression.source);
           console.log(e);
           return;
+        }
+
+        if (needsTryCatch(randomExpression.source)) {
+          toInsert = tryCatch.wrapTryCatch(toInsert);
         }
 
         thisMutator.annotate(
