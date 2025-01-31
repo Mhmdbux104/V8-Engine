@@ -482,6 +482,10 @@ V8_INLINE constexpr bool IsNativeContextSpecific(InstanceType instance_type) {
   } else if (InstanceTypeChecker::IsAlwaysSharedSpaceJSObject(instance_type)) {
     // JSObjects allocated in shared space are never tied to a native context.
     return false;
+
+  } else if (InstanceTypeChecker::IsWasmObject(instance_type)) {
+    // Wasm structs/arrays are not tied to a native context.
+    return false;
   }
   return true;
 }
