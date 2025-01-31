@@ -976,7 +976,7 @@ size_t SnapshotCreatorImpl::AddData(DirectHandle<NativeContext> context,
   DCHECK(!created());
   HandleScope scope(isolate_);
   DirectHandle<Object> obj(Tagged<Object>(object), isolate_);
-  Handle<ArrayList> list;
+  DirectHandle<ArrayList> list;
   if (!IsArrayList(context->serialized_objects())) {
     list = ArrayList::New(isolate_, 1);
   } else {
@@ -994,7 +994,7 @@ size_t SnapshotCreatorImpl::AddData(Address object) {
   DCHECK(!created());
   HandleScope scope(isolate_);
   DirectHandle<Object> obj(Tagged<Object>(object), isolate_);
-  Handle<ArrayList> list;
+  DirectHandle<ArrayList> list;
   if (!IsArrayList(isolate_->heap()->serialized_objects())) {
     list = ArrayList::New(isolate_, 1);
   } else {
