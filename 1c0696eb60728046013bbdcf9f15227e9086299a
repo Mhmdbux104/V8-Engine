@@ -158,6 +158,30 @@
       },
       "revId": "1c0696eb60728046013bbdcf9f15227e9086299a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ba13470_1eb6d547",
+        "filename": "src/heap/cppgc/process-heap.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 37,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-01-31T13:42:03Z",
+      "side": 1,
+      "message": "I was thinking of something like the thread\u0027s track id (or name) as an arg to the scope, but I\u0027m not actually sure how to do that so it might be better to leave that for a followup.",
+      "parentUuid": "7c275d6f_4b95c2fb",
+      "range": {
+        "startLine": 37,
+        "startChar": 8,
+        "endLine": 37,
+        "endChar": 25
+      },
+      "revId": "1c0696eb60728046013bbdcf9f15227e9086299a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
