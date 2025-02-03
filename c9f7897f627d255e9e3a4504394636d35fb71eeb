@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "09b22658_a875787f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-03T07:58:16Z",
+      "side": 1,
+      "message": "LGTM, thanks for the cleanup! :)",
+      "revId": "c9f7897f627d255e9e3a4504394636d35fb71eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50cc30d8_c56076b5",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-03T07:58:16Z",
+      "side": 1,
+      "message": "Given that we\u0027re going to adapt this CL to other architectures one by one, could you create a special macro like `#define TARGET_ARCH_HAS_TF_ISEL (!defined(V8_TARGET_ARCH_X64))`, and we can then just add architectures one by one to this list rather than going through this file and figuring out which `#ifdef V8_TARGET_ARCH_X64` are to disable the old ISEL, and which are just because something is x64-specific ?",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 25
+      },
+      "revId": "c9f7897f627d255e9e3a4504394636d35fb71eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44d48db1_534514d3",
+        "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 2232,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-03T07:58:16Z",
+      "side": 1,
+      "message": "Out of the scope of this CL, but this is probably unreachable, given that `x - cst` is transformed by MachineOptimizationReducer to `x + -cst`.\nEDIT: I ran `checkall` and JetStream2, and this wasn\u0027t reached. We could consider removing this in a future CL.",
+      "range": {
+        "startLine": 2228,
+        "startChar": 6,
+        "endLine": 2232,
+        "endChar": 61
+      },
+      "revId": "c9f7897f627d255e9e3a4504394636d35fb71eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e2cc363a_a390bd95",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-03T07:58:16Z",
+      "side": 1,
+      "message": "Do you need this in addition to the `#if 0` you put in test-instruction-scheduler.cc?",
+      "range": {
+        "startLine": 144,
+        "startChar": 3,
+        "endLine": 144,
+        "endChar": 31
+      },
+      "revId": "c9f7897f627d255e9e3a4504394636d35fb71eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
