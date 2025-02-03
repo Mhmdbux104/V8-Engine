@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fe735c3_9cf4b235",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-03T12:34:51Z",
+      "side": 1,
+      "message": "That\u0027s useful when dealing with Uint32Arrays, since feedback from following operations is typically Float64, and so having Float64 phis in those cases rather than Tagged phis is nice :)\n\nPTAL!",
+      "revId": "64a6b773950b02e182fc5ee3c758ba21bf8a6fc8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
