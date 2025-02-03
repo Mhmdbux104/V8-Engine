@@ -141,15 +141,20 @@ class EXPORT_TEMPLATE_DECLARE(V8_EXPORT_PRIVATE) HashTable
 
   // Returns probe entry.
   inline static InternalIndex FirstProbe(uint32_t hash, uint32_t size) {
-    if (!TodoShape::kDoHashSpreading || size <= (1 << TodoShape::kHashBits)) {
+#ifdef V8_LOWER_LIMITS_MODE
+    const uint32_t bits = 10;
+#else
+    const uint32_t bits = 20;
+#endif  // V8_LOWER_LIMITS_MODE
+    if (size <= (1 << bits)) {
       return InternalIndex(hash & (size - 1));
     }
     // If the hash only has N bits and size is large, the hashes will all be
     // clustered at the beginning of the hash table. This distributes the
     // items more evenly and makes the lookup chains shorter.
-    DCHECK_GE(TodoShape::kHashBits, 1);
-    DCHECK_LE(TodoShape::kHashBits, 32);
-    uint32_t coefficient = size >> TodoShape::kHashBits;
+    DCHECK_GE(bits, 1);
+    DCHECK_LE(bits, 32);
+    uint32_t coefficient = size >> bits;
     DCHECK_GE(coefficient, 2);
     return InternalIndex((hash * coefficient) & (size - 1));
   }
