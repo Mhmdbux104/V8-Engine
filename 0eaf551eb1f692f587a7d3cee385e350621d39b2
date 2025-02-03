@@ -16,6 +16,24 @@
       "message": "mohamedaomar@: The bot status was changed to `approved`. So we need to merge this patch to M126.",
       "revId": "0eaf551eb1f692f587a7d3cee385e350621d39b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4eeea4c_51719214",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1447768
+      },
+      "writtenOn": "2025-02-03T08:21:21Z",
+      "side": 1,
+      "message": "I think only V8 owners can approve it. Chrome/OS don\u0027t have voting permission here.",
+      "parentUuid": "2575b17b_422ce1c2",
+      "revId": "0eaf551eb1f692f587a7d3cee385e350621d39b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
