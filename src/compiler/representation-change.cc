@@ -580,10 +580,12 @@ Node* RepresentationChanger::GetTaggedRepresentationFor(
       op = simplified()->ChangeUint32ToTagged();
     } else if (output_type.Is(Type::Number()) &&
                IsLoadTypedOrDataViewElement(node)) {
-      // Float16Array elements are loaded as raw bits in a word16 then converted
-      // to float64, since architectures have spotty support for fp16.
-      node = jsgraph()->graph()->NewNode(
-          machine()->ChangeFloat16RawBitsToFloat64().placeholder(), node);
+      if (machine()->ChangeFloat16RawBitsToFloat64().IsSupported()) {
+        node = jsgraph()->graph()->NewNode(
+            machine()->ChangeFloat16RawBitsToFloat64().op(), node);
+      } else {
+        node = InsertChangeFloat16RawBitsToFloat64Fallback(node);
+      }
       op = simplified()->ChangeFloat64ToTagged(
           output_type.Maybe(Type::MinusZero())
               ? CheckForMinusZeroMode::kCheckForMinusZero
@@ -767,9 +769,11 @@ Node* RepresentationChanger::GetFloat64RepresentationFor(
       op = machine()->ChangeUint32ToFloat64();
     } else if (output_rep == MachineRepresentation::kWord16 &&
                IsLoadTypedOrDataViewElement(node)) {
-      // Float16Array elements are loaded as raw bits in a word16 then converted
-      // to float64, since architectures still have spotty support for fp16.
-      op = machine()->ChangeFloat16RawBitsToFloat64().placeholder();
+      if (machine()->ChangeFloat16RawBitsToFloat64().IsSupported()) {
+        op = machine()->ChangeFloat16RawBitsToFloat64().op();
+      } else {
+        return InsertChangeFloat16RawBitsToFloat64Fallback(node);
+      }
     }
   } else if (output_rep == MachineRepresentation::kBit) {
     CHECK(output_type.Is(Type::Boolean()));
@@ -1702,6 +1706,44 @@ Node* RepresentationChanger::InsertCheckedFloat64ToInt32(
     Node* use_node) {
   return InsertConversion(
       node, simplified()->CheckedFloat64ToInt32(check, feedback), use_node);
+}
+
+Node* RepresentationChanger::Ieee754Fp16RawBitsToFp32RawBitsCode() {
+  if (!ieee754_fp16_raw_bits_to_fp32_raw_bits_code_.is_set()) {
+    ieee754_fp16_raw_bits_to_fp32_raw_bits_code_.set(
+        jsgraph()->ExternalConstant(
+            ExternalReference::ieee754_fp16_raw_bits_to_fp32_raw_bits()));
+  }
+  return ieee754_fp16_raw_bits_to_fp32_raw_bits_code_.get();
+}
+
+Operator const*
+RepresentationChanger::Ieee754Fp16RawBitsToFp32RawBitsOperator() {
+  if (!ieee754_fp16_raw_bits_to_fp32_raw_bits_operator_.is_set()) {
+    Zone* graph_zone = jsgraph()->zone();
+    MachineSignature::Builder builder(graph_zone, 1, 1);
+    builder.AddReturn(MachineType::Uint32());
+    builder.AddParam(MachineType::Uint32());
+    auto desc = Linkage::GetSimplifiedCDescriptor(
+        graph_zone, builder.Get(), CallDescriptor::kNoFlags, Operator::kPure);
+    ieee754_fp16_raw_bits_to_fp32_raw_bits_operator_.set(
+        jsgraph()->common()->Call(desc));
+  }
+  return ieee754_fp16_raw_bits_to_fp32_raw_bits_operator_.get();
+}
+
+Node* RepresentationChanger::InsertChangeFloat16RawBitsToFloat64Fallback(
+    Node* node) {
+  // Replace the op directly if the underlying architecture has support.
+  DCHECK(!machine()->ChangeFloat16RawBitsToFloat64().IsSupported());
+  // On architectures that don't have fp16 support, Float16Array elements are
+  // loaded as raw bits in a word16, converted to float32 in software, then
+  // converted to float64.
+  Node* float32_raw_bits =
+      jsgraph()->graph()->NewNode(Ieee754Fp16RawBitsToFp32RawBitsOperator(),
+                                  Ieee754Fp16RawBitsToFp32RawBitsCode(), node);
+  return InsertChangeFloat32ToFloat64(jsgraph()->graph()->NewNode(
+      machine()->BitcastInt32ToFloat32(), float32_raw_bits));
 }
 
 Node* RepresentationChanger::InsertTypeOverrideForVerifier(const Type& type,
