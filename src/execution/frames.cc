@@ -1080,6 +1080,13 @@ StackFrame::Type StackFrameIteratorForProfiler::ComputeStackFrameType(
   MSAN_MEMORY_IS_INITIALIZED(
       state->fp + CommonFrameConstants::kContextOrFrameTypeOffset,
       kSystemPointerSize);
+  if (!IsAligned(state->fp + CommonFrameConstants::kContextOrFrameTypeOffset,
+                 alignof(intptr_t))) {
+    printf("ptr: %p\n",
+           reinterpret_cast<void*>(
+               state->fp + CommonFrameConstants::kContextOrFrameTypeOffset));
+    printf("alignof: %lu\n", alignof(intptr_t));
+  }
   const intptr_t marker = Memory<intptr_t>(
       state->fp + CommonFrameConstants::kContextOrFrameTypeOffset);
   if (StackFrame::IsTypeMarker(marker)) {
