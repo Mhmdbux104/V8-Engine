@@ -36,6 +36,7 @@ template <typename Char>
 bool TryAddArrayIndexChar(uint32_t* index, Char c) {
   DCHECK(IsDecimalDigit(c));
   int d = c - '0';
+  static_assert(String::kMaxArrayIndex == 4294967294u);
   // The maximum index is 4294967294; for the computation below to not
   // exceed that, the previous index value must be <= 429496729 if d <= 4,
   // or <= 429496728 if d >= 5. The (d+3)>>3 computation is a branch-free
