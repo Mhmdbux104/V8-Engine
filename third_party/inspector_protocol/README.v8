@@ -2,8 +2,16 @@ Name: inspector protocol
 Short Name: inspector_protocol
 URL: https://chromium.googlesource.com/deps/inspector_protocol/
 Version: N/A
+<<<<<<< PATCH SET (790d1b Roll inspector_protocol to 940abfc668be2591483f7132145593c6a)
+Revision: 940abfc668be2591483f7132145593c6a047f3cf
+License: BSD
+||||||| BASE
+Revision: 69d69ddf3aa698b171886551a4a672c5af1ad902
+License: BSD
+=======
 Revision: 69d69ddf3aa698b171886551a4a672c5af1ad902
 License: BSD-3-Clause
+>>>>>>> BASE      (3f2162 Check length in encodeURI)
 License File: LICENSE
 Security Critical: yes
 Shipped: yes
