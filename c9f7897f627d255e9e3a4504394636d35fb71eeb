@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b735b172_07093957",
+        "filename": "src/compiler/backend/instruction-selector.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-03T10:26:00Z",
+      "side": 1,
+      "message": "Yes, I was planning to do that. But then I thought I can just this part of my next CL (for the next architecture) where I have to revisit most of these places anyway.",
+      "parentUuid": "50cc30d8_c56076b5",
+      "range": {
+        "startLine": 36,
+        "startChar": 7,
+        "endLine": 36,
+        "endChar": 25
+      },
+      "revId": "c9f7897f627d255e9e3a4504394636d35fb71eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "44d48db1_534514d3",
         "filename": "src/compiler/backend/x64/instruction-selector-x64.cc",
         "patchSetId": 3
@@ -77,6 +101,30 @@
       "writtenOn": "2025-02-03T07:58:16Z",
       "side": 1,
       "message": "Do you need this in addition to the `#if 0` you put in test-instruction-scheduler.cc?",
+      "range": {
+        "startLine": 144,
+        "startChar": 3,
+        "endLine": 144,
+        "endChar": 31
+      },
+      "revId": "c9f7897f627d255e9e3a4504394636d35fb71eeb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3cdcf0db_db795ee6",
+        "filename": "test/cctest/cctest.status",
+        "patchSetId": 3
+      },
+      "lineNbr": 144,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-03T10:26:00Z",
+      "side": 1,
+      "message": "Maybe not, but at least this way it\u0027s more obvious that this is currently skipped and I need to revisit.",
+      "parentUuid": "e2cc363a_a390bd95",
       "range": {
         "startLine": 144,
         "startChar": 3,
