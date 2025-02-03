@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c50779ad_2c994300",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-03T13:59:17Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "2675f90f7c41c4515cfc024c29d5282735cd42f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65698290_2e605ae8",
+        "filename": "tools/clusterfuzz/js_fuzzer/source_helpers.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 268,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-03T13:59:17Z",
+      "side": 1,
+      "message": "Here in the super class we initialize sloppy with the data from the exceptions file.",
+      "revId": "2675f90f7c41c4515cfc024c29d5282735cd42f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5bfd98e_291c597c",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_regressions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 87,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-03T13:59:17Z",
+      "side": 1,
+      "message": "This is an input file with a with statement.",
+      "range": {
+        "startLine": 87,
+        "startChar": 59,
+        "endLine": 87,
+        "endChar": 69
+      },
+      "revId": "2675f90f7c41c4515cfc024c29d5282735cd42f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4f3107c6_eed2833d",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_regressions.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 108,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-03T13:59:17Z",
+      "side": 1,
+      "message": "This is an input file with an unqualified delete.",
+      "range": {
+        "startLine": 108,
+        "startChar": 59,
+        "endLine": 108,
+        "endChar": 71
+      },
+      "revId": "2675f90f7c41c4515cfc024c29d5282735cd42f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
