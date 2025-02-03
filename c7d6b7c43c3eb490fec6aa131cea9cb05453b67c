@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "c7d6b7c43c3eb490fec6aa131cea9cb05453b67c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "af96c170_5149259f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-03T13:05:47Z",
+      "side": 1,
+      "message": "Skipping the regular merge approval process since this only missed the branch point by an hour or so. LGTM.",
+      "revId": "c7d6b7c43c3eb490fec6aa131cea9cb05453b67c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
