@@ -1433,7 +1433,7 @@ class InlinedArgumentsDeoptFrame : public DeoptFrame {
                              BytecodeOffset bytecode_position,
                              ValueNode* closure,
                              base::Vector<ValueNode*> arguments,
-                             DeoptFrame* parent)
+                             DeoptFrame* parent = nullptr)
       : DeoptFrame(InlinedArgumentsFrameData{unit, bytecode_position, closure,
                                              arguments},
                    parent) {}

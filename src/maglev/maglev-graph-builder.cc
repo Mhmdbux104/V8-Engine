@@ -902,13 +902,16 @@ void MaglevGraphBuilder::MaglevSubGraphBuilder::MergeIntoLabel(
   }
 }
 
-MaglevGraphBuilder::MaglevGraphBuilder(
-    LocalIsolate* local_isolate, MaglevCompilationUnit* compilation_unit,
-    Graph* graph, float call_frequency, BytecodeOffset caller_bytecode_offset,
-    bool caller_is_inside_loop, int inlining_id, MaglevGraphBuilder* parent)
+MaglevGraphBuilder::MaglevGraphBuilder(LocalIsolate* local_isolate,
+                                       MaglevCompilationUnit* compilation_unit,
+                                       Graph* graph, float call_frequency,
+                                       BytecodeOffset caller_bytecode_offset,
+                                       bool caller_is_inside_loop,
+                                       int inlining_id,
+                                       MaglevCallerDetails* caller_details)
     : local_isolate_(local_isolate),
       compilation_unit_(compilation_unit),
-      parent_(parent),
+      caller_details_(caller_details),
       graph_(graph),
       bytecode_analysis_(bytecode().object(), zone(),
                          compilation_unit->osr_offset(), true),
@@ -932,10 +935,10 @@ MaglevGraphBuilder::MaglevGraphBuilder(
           bytecode().length() + 1)),
       current_interpreter_frame_(
           *compilation_unit_,
-          is_inline() ? parent->current_interpreter_frame_.known_node_aspects()
+          is_inline() ? caller_details->node_aspects
                       : compilation_unit_->zone()->New<KnownNodeAspects>(
                             compilation_unit_->zone()),
-          is_inline() ? parent->current_interpreter_frame_.virtual_objects()
+          is_inline() ? caller_details->virtual_objects
                       : VirtualObject::List()),
       caller_bytecode_offset_(caller_bytecode_offset),
       caller_is_inside_loop_(caller_is_inside_loop),
@@ -954,18 +957,19 @@ MaglevGraphBuilder::MaglevGraphBuilder(
   }
 
   if (is_inline()) {
-    DCHECK_NOT_NULL(parent_);
+    DCHECK_NOT_NULL(caller_details);
     DCHECK_GT(compilation_unit->inlining_depth(), 0);
     // The allocation/initialisation logic here relies on inline_exit_offset
     // being the offset one past the end of the bytecode.
     DCHECK_EQ(inline_exit_offset(), bytecode().length());
     merge_states_[inline_exit_offset()] = nullptr;
     new (&jump_targets_[inline_exit_offset()]) BasicBlockRef();
-    if (parent_->loop_effects_) {
-      loop_effects_ = parent->loop_effects_;
+    if (caller_details->loop_effects) {
+      loop_effects_ = caller_details->loop_effects;
       loop_effects_stack_.push_back(loop_effects_);
     }
-    unobserved_context_slot_stores_ = parent_->unobserved_context_slot_stores_;
+    unobserved_context_slot_stores_ =
+        caller_details->unobserved_context_slot_stores;
   }
 
   CHECK_IMPLIES(compilation_unit_->is_osr(), graph_->is_osr());
@@ -1277,8 +1281,9 @@ bool MaglevGraphBuilder::HasOutputRegister(interpreter::Register reg) const {
 #endif
 
 DeoptFrame* MaglevGraphBuilder::GetParentDeoptFrame() {
-  if (parent_ == nullptr) return nullptr;
-  if (parent_deopt_frame_ == nullptr) {
+  // TODO(victorgomes): This should be computed eagerly in non-greedy inlining.
+  if (!is_inline()) return nullptr;
+  if (caller_details_->deopt_frame == nullptr) {
     // The parent resumes after the call, which is roughly equivalent to a lazy
     // deopt. Use the helper function directly so that we can mark the
     // accumulator as dead (since it'll be overwritten by this function's
@@ -1288,26 +1293,26 @@ DeoptFrame* MaglevGraphBuilder::GetParentDeoptFrame() {
     // isn't. We may need to store the relevant overwritten register in
     // LazyDeoptFrameScope.
     DCHECK(interpreter::Bytecodes::WritesAccumulator(
-        parent_->iterator_.current_bytecode()));
+        caller_details_->builder->iterator_.current_bytecode()));
 
-    parent_deopt_frame_ =
-        zone()->New<DeoptFrame>(parent_->GetDeoptFrameForLazyDeoptHelper(
+    caller_details_->deopt_frame = zone()->New<DeoptFrame>(
+        caller_details_->builder->GetDeoptFrameForLazyDeoptHelper(
             interpreter::Register::invalid_value(), 0,
-            parent_->current_deopt_scope_, true));
+            caller_details_->builder->current_deopt_scope_, true));
     // Only create InlinedArgumentsDeoptFrame if we have a mismatch between
     // formal parameter and arguments count.
     if (HasMismatchedArgumentAndParameterCount()) {
-      parent_deopt_frame_ = zone()->New<InlinedArgumentsDeoptFrame>(
+      caller_details_->deopt_frame = zone()->New<InlinedArgumentsDeoptFrame>(
           *compilation_unit_, caller_bytecode_offset_, GetClosure(),
-          inlined_arguments_, parent_deopt_frame_);
+          inlined_arguments_);
       AddDeoptUse(GetClosure());
       for (ValueNode* arg :
-           parent_deopt_frame_->as_inlined_arguments().arguments()) {
+           caller_details_->deopt_frame->as_inlined_arguments().arguments()) {
         AddDeoptUse(arg);
       }
     }
   }
-  return parent_deopt_frame_;
+  return caller_details_->deopt_frame;
 }
 
 DeoptFrame MaglevGraphBuilder::GetLatestCheckpointedFrame() {
@@ -1456,7 +1461,7 @@ DeoptFrame MaglevGraphBuilder::GetDeoptFrameForLazyDeoptHelper(
 InterpretedDeoptFrame MaglevGraphBuilder::GetDeoptFrameForEntryStackCheck() {
   if (entry_stack_check_frame_) return *entry_stack_check_frame_;
   DCHECK_EQ(iterator_.current_offset(), entrypoint_);
-  DCHECK_NULL(parent_);
+  DCHECK(!is_inline());
   entry_stack_check_frame_.emplace(
       *compilation_unit_,
       zone()->New<CompactInterpreterFrameState>(
@@ -4061,7 +4066,7 @@ ReduceResult MaglevGraphBuilder::VisitLdaLookupGlobalSlot() {
     ValueNode* depth =
         GetTaggedIndexConstant(iterator_.GetUnsignedImmediateOperand(2));
     ValueNode* result;
-    if (parent_) {
+    if (is_inline()) {
       ValueNode* vector = GetConstant(feedback());
       result = BuildCallBuiltin<Builtin::kLookupGlobalIC>(
           {name_node, depth, slot, vector});
@@ -4113,7 +4118,7 @@ ReduceResult MaglevGraphBuilder::VisitLdaLookupGlobalSlotInsideTypeof() {
   ValueNode* depth =
       GetTaggedIndexConstant(iterator_.GetUnsignedImmediateOperand(2));
   ValueNode* result;
-  if (parent_) {
+  if (is_inline()) {
     ValueNode* vector = GetConstant(feedback());
     result = BuildCallBuiltin<Builtin::kLookupGlobalICInsideTypeof>(
         {name, depth, slot, vector});
@@ -8004,6 +8009,18 @@ bool MaglevGraphBuilder::ShouldInlineCall(
   return true;
 }
 
+MaglevCompilationUnit* MaglevGraphBuilder::GetTopLevelCompilationUnit() const {
+  if (!is_inline()) return compilation_unit_;
+  return caller_details()->builder->GetTopLevelCompilationUnit();
+}
+
+bool MaglevGraphBuilder::TopLevelFunctionPassMaglevPrintFilter() {
+  return GetTopLevelCompilationUnit()
+      ->shared_function_info()
+      .object()
+      ->PassesFilter(v8_flags.maglev_print_filter);
+}
+
 MaybeReduceResult MaglevGraphBuilder::TryBuildInlinedCall(
     ValueNode* context, ValueNode* function, ValueNode* new_target,
     compiler::SharedFunctionInfoRef shared,
@@ -8046,15 +8063,6 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildInlinedCall(
   }
   int inlining_id = static_cast<int>(graph()->inlined_functions().size() - 1);
 
-  // Create a new compilation unit and graph builder for the inlined
-  // function.
-  MaglevCompilationUnit* inner_unit = MaglevCompilationUnit::NewInner(
-      zone(), compilation_unit_, shared, feedback_vector.value());
-  MaglevGraphBuilder inner_graph_builder(
-      local_isolate_, inner_unit, graph_, call_frequency,
-      BytecodeOffset(iterator_.current_offset()), IsInsideLoop(), inlining_id,
-      this);
-
   // Merge catch block state if needed.
   CatchBlockDetails catch_block = GetCurrentTryCatchBlock();
   if (catch_block.ref && catch_block.state->exception_handler_was_used()) {
@@ -8065,10 +8073,31 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildInlinedCall(
         current_interpreter_frame_.virtual_objects());
   }
 
-  // Propagate catch block.
-  inner_graph_builder.parent_catch_ = catch_block;
-  inner_graph_builder.parent_catch_deopt_frame_distance_ =
-      1 + (IsInsideTryBlock() ? 0 : parent_catch_deopt_frame_distance_);
+  int parent_catch_deopt_frame_distance =
+      1 +
+      (IsInsideTryBlock()
+           ? 0
+           : (is_inline() ? caller_details()->catch_deopt_frame_distance : 0));
+
+  // Propagate details.
+  MaglevCallerDetails caller_details{
+      this,
+      nullptr,
+      current_interpreter_frame_.known_node_aspects(),
+      current_interpreter_frame_.virtual_objects(),
+      loop_effects_,
+      unobserved_context_slot_stores_,
+      catch_block,
+      parent_catch_deopt_frame_distance};
+
+  // Create a new compilation unit and graph builder for the inlined
+  // function.
+  MaglevCompilationUnit* inner_unit = MaglevCompilationUnit::NewInner(
+      zone(), compilation_unit_, shared, feedback_vector.value());
+  MaglevGraphBuilder inner_graph_builder(
+      local_isolate_, inner_unit, graph_, call_frequency,
+      BytecodeOffset(iterator_.current_offset()), IsInsideLoop(), inlining_id,
+      &caller_details);
 
   // Set the inner graph builder to build in the current block.
   inner_graph_builder.current_block_ = current_block_;
