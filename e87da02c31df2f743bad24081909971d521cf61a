@@ -16,6 +16,23 @@
       "message": "doh, now actually adding dmercadier@, pls see the message above",
       "revId": "e87da02c31df2f743bad24081909971d521cf61a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ea8b727_f66e7a57",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 11
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-03T13:14:38Z",
+      "side": 1,
+      "message": "LGTM, thanks! :)",
+      "revId": "e87da02c31df2f743bad24081909971d521cf61a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
