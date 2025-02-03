@@ -56,6 +56,30 @@
       },
       "revId": "bdb812ee101e2e68b9aefaac7e2cd1af545db213",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e542432_dc31c0ff",
+        "filename": "src/sandbox/tagged-payload.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 36,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-03T13:38:41Z",
+      "side": 1,
+      "message": "I assume it was needed at some point in the past; the whole mechanism has gone through some amount of refactoring over the last year. I added the `static_assert` on line 20 to prove that it\u0027s not needed any more.",
+      "parentUuid": "fe3cdba2_b333a928",
+      "range": {
+        "startLine": 36,
+        "startChar": 30,
+        "endLine": 36,
+        "endChar": 62
+      },
+      "revId": "bdb812ee101e2e68b9aefaac7e2cd1af545db213",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
