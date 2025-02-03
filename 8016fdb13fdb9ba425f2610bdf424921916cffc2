@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "16ffa66a_892bee05",
+        "filename": "src/heap/cppgc/concurrent-marker.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 251,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-03T17:01:46Z",
+      "side": 0,
+      "message": "The way this was written before would mean that if concurrent marking didn\u0027t make progress immediately we would have a `0` timetick here and immediately update the priority.\n\nI am assuming this was not intended, and working by accident?",
+      "range": {
+        "startLine": 251,
+        "startChar": 4,
+        "endLine": 251,
+        "endChar": 42
+      },
+      "revId": "8016fdb13fdb9ba425f2610bdf424921916cffc2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
