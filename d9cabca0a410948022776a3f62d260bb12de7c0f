@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6d665225_e103052f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-03T18:06:45Z",
+      "side": 1,
+      "message": "This is covered by mjsunit/harmony/typed-array-to-sorted under Numfuzz, which passes `--assert-types` (this is issue 392661402).",
+      "parentUuid": "0285b866_afc48f8e",
+      "revId": "d9cabca0a410948022776a3f62d260bb12de7c0f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "cae5f1a1_1f5edd20",
