@@ -21,10 +21,10 @@ TrustedPointerPublishingScope::TrustedPointerPublishingScope(
 TrustedPointerPublishingScope::~TrustedPointerPublishingScope() {
   if (state_ == State::kFailure) {
     if (storage_ == Storage::kSingleton) {
-      singleton_->MakeZappedEntry();
+      singleton_->OverwriteTag(kUnpublishedIndirectPointerTag);
     } else if (storage_ == Storage::kVector) {
       for (TrustedPointerTableEntry* entry : *vector_) {
-        entry->MakeZappedEntry();
+        entry->OverwriteTag(kUnpublishedIndirectPointerTag);
       }
       delete vector_;
     }
