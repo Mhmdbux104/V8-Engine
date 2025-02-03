@@ -71,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c821d1a_6de84d31",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/try_catch.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-03T12:46:04Z",
+      "side": 1,
+      "message": "My comment was referring to the IGNORE_DEFAULT_PROB which is 5%. I.e. the probability to enter this behaviral difference here. With the aim of getting the bail-outs below 25%, this is a bit of a problem, because these 5% bail our most of the time. With the change above, it reduces the poor cases a bit.\n\nAlternatively I could have also kept it as it is and lowered the IGNORE_DEFAULT_PROB further.",
+      "parentUuid": "8e13abf7_07df8f47",
+      "range": {
+        "startLine": 110,
+        "startChar": 50,
+        "endLine": 110,
+        "endChar": 56
+      },
+      "revId": "18502f7e84a2f7a7a8c2b3717f989d37b06a6e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "6f3bd850_fcf245be",
