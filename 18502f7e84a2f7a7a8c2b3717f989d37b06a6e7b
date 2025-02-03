@@ -97,6 +97,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "a7c3ff16_1bd35e64",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/try_catch.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1551842
+      },
+      "writtenOn": "2025-02-03T13:40:42Z",
+      "side": 1,
+      "message": "ah okay, I see.",
+      "parentUuid": "2c821d1a_6de84d31",
+      "range": {
+        "startLine": 110,
+        "startChar": 50,
+        "endLine": 110,
+        "endChar": 56
+      },
+      "revId": "18502f7e84a2f7a7a8c2b3717f989d37b06a6e7b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6f3bd850_fcf245be",
         "filename": "tools/clusterfuzz/js_fuzzer/test_data/try_catch_distribution_expected.js",
         "patchSetId": 4
