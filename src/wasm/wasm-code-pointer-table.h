@@ -73,8 +73,8 @@ class V8_EXPORT_PRIVATE WasmCodePointerTable
   WasmCodePointerTable(const WasmCodePointerTable&) = delete;
   WasmCodePointerTable& operator=(const WasmCodePointerTable&) = delete;
 
-  using Handle = uint32_t;
-  static constexpr Handle kInvalidHandle = -1;
+  using DirectHandle = uint32_t;
+  static constexpr DirectHandle kInvalidHandle = -1;
 #ifdef V8_ENABLE_SANDBOX
   static constexpr int kOffsetOfSignatureHash =
       offsetof(WasmCodePointerTableEntry, signature_hash_);
