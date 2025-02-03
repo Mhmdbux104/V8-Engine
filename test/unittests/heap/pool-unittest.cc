@@ -272,7 +272,7 @@ class TrackingPageAllocator : public ::v8::PageAllocator {
   const size_t allocate_page_size_;
   const size_t commit_page_size_;
   // Region allocator tracks page allocation/deallocation requests.
-  base::RegionAllocator region_allocator_;
+  base::RegionAllocator<> region_allocator_;
   // This map keeps track of allocated pages' permissions.
   PagePermissionsMap page_permissions_;
 };

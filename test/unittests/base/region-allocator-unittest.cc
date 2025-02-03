@@ -10,8 +10,8 @@
 namespace v8 {
 namespace base {
 
-using Address = RegionAllocator::Address;
-using RegionState = RegionAllocator::RegionState;
+using Address = RegionAllocator<>::Address;
+using RegionState = RegionAllocator<>::RegionState;
 using v8::internal::KB;
 using v8::internal::MB;
 
@@ -22,7 +22,7 @@ TEST(RegionAllocatorTest, SimpleAllocateRegionAt) {
   const Address kBegin = static_cast<Address>(kPageSize * 153);
   const Address kEnd = kBegin + kSize;
 
-  RegionAllocator ra(kBegin, kSize, kPageSize);
+  RegionAllocator<> ra(kBegin, kSize, kPageSize);
 
   // Allocate the whole region.
   for (Address address = kBegin; address < kEnd; address += kPageSize) {
@@ -32,7 +32,7 @@ TEST(RegionAllocatorTest, SimpleAllocateRegionAt) {
 
   // No free regions left, the allocation should fail.
   CHECK_EQ(ra.free_size(), 0);
-  CHECK_EQ(ra.AllocateRegion(kPageSize), RegionAllocator::kAllocationFailure);
+  CHECK_EQ(ra.AllocateRegion(kPageSize), RegionAllocator<>::kAllocationFailure);
 
   // Free one region and then the allocation should succeed.
   CHECK_EQ(ra.FreeRegion(kBegin), kPageSize);
@@ -56,19 +56,19 @@ TEST(RegionAllocatorTest, SimpleAllocateRegion) {
   const Address kBegin = static_cast<Address>(kPageSize * 153);
   const Address kEnd = kBegin + kSize;
 
-  RegionAllocator ra(kBegin, kSize, kPageSize);
+  RegionAllocator<> ra(kBegin, kSize, kPageSize);
 
   // Allocate the whole region.
   for (size_t i = 0; i < kPageCount; i++) {
     CHECK_EQ(ra.free_size(), kSize - kPageSize * i);
     Address address = ra.AllocateRegion(kPageSize);
-    CHECK_NE(address, RegionAllocator::kAllocationFailure);
+    CHECK_NE(address, RegionAllocator<>::kAllocationFailure);
     CHECK_EQ(address, kBegin + kPageSize * i);
   }
 
   // No free regions left, the allocation should fail.
   CHECK_EQ(ra.free_size(), 0);
-  CHECK_EQ(ra.AllocateRegion(kPageSize), RegionAllocator::kAllocationFailure);
+  CHECK_EQ(ra.AllocateRegion(kPageSize), RegionAllocator<>::kAllocationFailure);
 
   // Try to free one page and ensure that we are able to allocate it again.
   for (Address address = kBegin; address < kEnd; address += kPageSize) {
@@ -84,7 +84,7 @@ TEST(RegionAllocatorTest, SimpleAllocateAlignedRegion) {
   const size_t kSize = kPageSize * kPageCount;
   const Address kBegin = static_cast<Address>(kPageSize * 153);
 
-  RegionAllocator ra(kBegin, kSize, kPageSize);
+  RegionAllocator<> ra(kBegin, kSize, kPageSize);
 
   // Allocate regions with different alignments and verify that they are
   // correctly aligned.
@@ -93,7 +93,7 @@ TEST(RegionAllocatorTest, SimpleAllocateAlignedRegion) {
                                kPageSize * 4, kPageSize * 2};
   for (auto alignment : alignments) {
     Address address = ra.AllocateAlignedRegion(kPageSize, alignment);
-    CHECK_NE(address, RegionAllocator::kAllocationFailure);
+    CHECK_NE(address, RegionAllocator<>::kAllocationFailure);
     CHECK(IsAligned(address, alignment));
   }
   CHECK_EQ(ra.free_size(), 8 * kPageSize);
@@ -108,7 +108,7 @@ TEST(RegionAllocatorTest, AllocateRegionRandom) {
   const Address kEnd = kBegin + kSize;
 
   base::RandomNumberGenerator rng(GTEST_FLAG_GET(random_seed));
-  RegionAllocator ra(kBegin, kSize, kPageSize);
+  RegionAllocator<> ra(kBegin, kSize, kPageSize);
 
   std::set<Address> allocated_pages;
   // The page addresses must be randomized this number of allocated pages.
@@ -120,7 +120,7 @@ TEST(RegionAllocatorTest, AllocateRegionRandom) {
 
   for (size_t i = 0; i < kPageCount; i++) {
     Address address = ra.AllocateRegion(&rng, kPageSize);
-    CHECK_NE(address, RegionAllocator::kAllocationFailure);
+    CHECK_NE(address, RegionAllocator<>::kAllocationFailure);
     CHECK(IsAligned(address, kPageSize));
     CHECK_LE(kBegin, address);
     CHECK_LT(address, kEnd);
@@ -140,7 +140,7 @@ TEST(RegionAllocatorTest, AllocateRegionRandom) {
 
   // No free regions left, the allocation should fail.
   CHECK_EQ(ra.free_size(), 0);
-  CHECK_EQ(ra.AllocateRegion(kPageSize), RegionAllocator::kAllocationFailure);
+  CHECK_EQ(ra.AllocateRegion(kPageSize), RegionAllocator<>::kAllocationFailure);
 }
 
 TEST(RegionAllocatorTest, AllocateBigRegions) {
@@ -150,18 +150,18 @@ TEST(RegionAllocatorTest, AllocateBigRegions) {
   const size_t kSize = kPageSize * kPageCount;
   const Address kBegin = static_cast<Address>(kPageSize * 153);
 
-  RegionAllocator ra(kBegin, kSize, kPageSize);
+  RegionAllocator<> ra(kBegin, kSize, kPageSize);
 
   // Allocate the whole region.
   for (size_t i = 0; i < kPageCountLog; i++) {
     Address address = ra.AllocateRegion(kPageSize * (size_t{1} << i));
-    CHECK_NE(address, RegionAllocator::kAllocationFailure);
+    CHECK_NE(address, RegionAllocator<>::kAllocationFailure);
     CHECK_EQ(address, kBegin + kPageSize * ((size_t{1} << i) - 1));
   }
 
   // No free regions left, the allocation should fail.
   CHECK_EQ(ra.free_size(), 0);
-  CHECK_EQ(ra.AllocateRegion(kPageSize), RegionAllocator::kAllocationFailure);
+  CHECK_EQ(ra.AllocateRegion(kPageSize), RegionAllocator<>::kAllocationFailure);
 
   // Try to free one page and ensure that we are able to allocate it again.
   for (size_t i = 0; i < kPageCountLog; i++) {
@@ -180,20 +180,20 @@ TEST(RegionAllocatorTest, MergeLeftToRightCoalecsingRegions) {
   const size_t kSize = kPageSize * kPageCount;
   const Address kBegin = static_cast<Address>(kPageSize * 153);
 
-  RegionAllocator ra(kBegin, kSize, kPageSize);
+  RegionAllocator<> ra(kBegin, kSize, kPageSize);
 
   // Allocate the whole region using the following page size pattern:
   // |0|1|22|3333|...
   CHECK_EQ(ra.AllocateRegion(kPageSize), kBegin);
   for (size_t i = 0; i < kPageCountLog; i++) {
     Address address = ra.AllocateRegion(kPageSize * (size_t{1} << i));
-    CHECK_NE(address, RegionAllocator::kAllocationFailure);
+    CHECK_NE(address, RegionAllocator<>::kAllocationFailure);
     CHECK_EQ(address, kBegin + kPageSize * (size_t{1} << i));
   }
 
   // No free regions left, the allocation should fail.
   CHECK_EQ(ra.free_size(), 0);
-  CHECK_EQ(ra.AllocateRegion(kPageSize), RegionAllocator::kAllocationFailure);
+  CHECK_EQ(ra.AllocateRegion(kPageSize), RegionAllocator<>::kAllocationFailure);
 
   // Try to free two coalescing regions and ensure the new page of bigger size
   // can be allocated.
@@ -215,18 +215,18 @@ TEST(RegionAllocatorTest, MergeRightToLeftCoalecsingRegions) {
   const size_t kSize = kPageSize * kPageCount;
   const Address kBegin = static_cast<Address>(kPageSize * 153);
 
-  RegionAllocator ra(kBegin, kSize, kPageSize);
+  RegionAllocator<> ra(kBegin, kSize, kPageSize);
 
   // Allocate the whole region.
   for (size_t i = 0; i < kPageCount; i++) {
     Address address = ra.AllocateRegion(kPageSize);
-    CHECK_NE(address, RegionAllocator::kAllocationFailure);
+    CHECK_NE(address, RegionAllocator<>::kAllocationFailure);
     CHECK_EQ(address, kBegin + kPageSize * i);
   }
 
   // No free regions left, the allocation should fail.
   CHECK_EQ(ra.free_size(), 0);
-  CHECK_EQ(ra.AllocateRegion(kPageSize), RegionAllocator::kAllocationFailure);
+  CHECK_EQ(ra.AllocateRegion(kPageSize), RegionAllocator<>::kAllocationFailure);
 
   // Free pages with even indices left-to-right.
   for (size_t i = 0; i < kPageCount; i += 2) {
@@ -242,7 +242,7 @@ TEST(RegionAllocatorTest, MergeRightToLeftCoalecsingRegions) {
     CHECK_EQ(ra.AllocateRegion(kPageSize * 2), address - kPageSize);
     // .. but there's a window for only one such page.
     CHECK_EQ(ra.AllocateRegion(kPageSize * 2),
-             RegionAllocator::kAllocationFailure);
+             RegionAllocator<>::kAllocationFailure);
   }
 
   // Free all the double-sized pages.
@@ -262,18 +262,18 @@ TEST(RegionAllocatorTest, Fragmentation) {
   const size_t kSize = kPageSize * kPageCount;
   const Address kBegin = static_cast<Address>(kPageSize * 153);
 
-  RegionAllocator ra(kBegin, kSize, kPageSize);
+  RegionAllocator<> ra(kBegin, kSize, kPageSize);
 
   // Allocate the whole region.
   for (size_t i = 0; i < kPageCount; i++) {
     Address address = ra.AllocateRegion(kPageSize);
-    CHECK_NE(address, RegionAllocator::kAllocationFailure);
+    CHECK_NE(address, RegionAllocator<>::kAllocationFailure);
     CHECK_EQ(address, kBegin + kPageSize * i);
   }
 
   // No free regions left, the allocation should fail.
   CHECK_EQ(ra.free_size(), 0);
-  CHECK_EQ(ra.AllocateRegion(kPageSize), RegionAllocator::kAllocationFailure);
+  CHECK_EQ(ra.AllocateRegion(kPageSize), RegionAllocator<>::kAllocationFailure);
 
   // Free pages in the following order and check the freed size.
   struct {
@@ -310,7 +310,7 @@ TEST(RegionAllocatorTest, FindRegion) {
   const Address kBegin = static_cast<Address>(kPageSize * 153);
   const Address kEnd = kBegin + kSize;
 
-  RegionAllocator ra(kBegin, kSize, kPageSize);
+  RegionAllocator<> ra(kBegin, kSize, kPageSize);
 
   // Allocate the whole region.
   for (Address address = kBegin; address < kEnd; address += kPageSize) {
@@ -320,7 +320,7 @@ TEST(RegionAllocatorTest, FindRegion) {
 
   // No free regions left, the allocation should fail.
   CHECK_EQ(ra.free_size(), 0);
-  CHECK_EQ(ra.AllocateRegion(kPageSize), RegionAllocator::kAllocationFailure);
+  CHECK_EQ(ra.AllocateRegion(kPageSize), RegionAllocator<>::kAllocationFailure);
 
   // The out-of region requests must return end iterator.
   CHECK_EQ(ra.FindRegion(kBegin - 1), ra.all_regions_.end());
@@ -331,10 +331,10 @@ TEST(RegionAllocatorTest, FindRegion) {
   CHECK_EQ(ra.FindRegion(kEnd * 2), ra.all_regions_.end());
 
   for (Address address = kBegin; address < kEnd; address += kPageSize / 4) {
-    RegionAllocator::AllRegionsSet::iterator region_iter =
+    RegionAllocator<>::AllRegionsSet::iterator region_iter =
         ra.FindRegion(address);
     CHECK_NE(region_iter, ra.all_regions_.end());
-    RegionAllocator::Region* region = *region_iter;
+    RegionAllocator<>::Region* region = *region_iter;
     Address region_start = RoundDown(address, kPageSize);
     CHECK_EQ(region->begin(), region_start);
     CHECK_LE(region->begin(), address);
@@ -348,7 +348,7 @@ TEST(RegionAllocatorTest, TrimRegion) {
   const size_t kSize = kPageSize * kPageCount;
   const Address kBegin = static_cast<Address>(kPageSize * 153);
 
-  RegionAllocator ra(kBegin, kSize, kPageSize);
+  RegionAllocator<> ra(kBegin, kSize, kPageSize);
 
   Address address = kBegin + 13 * kPageSize;
   size_t size = 37 * kPageSize;
@@ -378,7 +378,7 @@ TEST(RegionAllocatorTest, AllocateExcluded) {
   const size_t kSize = kPageSize * kPageCount;
   const Address kBegin = static_cast<Address>(kPageSize * 153);
 
-  RegionAllocator ra(kBegin, kSize, kPageSize);
+  RegionAllocator<> ra(kBegin, kSize, kPageSize);
 
   Address address = kBegin + 13 * kPageSize;
   size_t size = 37 * kPageSize;
