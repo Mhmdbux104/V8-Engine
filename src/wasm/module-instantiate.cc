@@ -783,8 +783,18 @@ ImportCallKind ResolvedWasmImport::ComputeKind(
     if (!js_function_data->MatchesSignature(expected_sig_id)) {
       return ImportCallKind::kLinkError;
     }
+    Tagged<JSReceiver> callable = js_function_data->GetCallable();
+    // Flatten nested WasmJSFunctions. Otherwise we end up validating the
+    // signature again during wrapper tier-up, but on the wrong (inner)
+    // WasmJSFunction object.
+    while (IsJSFunction(callable) &&
+           IsWasmJSFunctionData(Cast<JSFunction>(callable)->shared())) {
+      js_function_data =
+          Cast<JSFunction>(callable)->shared()->wasm_js_function_data();
+      callable = js_function_data->GetCallable();
+    }
     // Resolve the short-cut to the underlying callable and continue.
-    SetCallable(isolate, js_function_data->GetCallable());
+    SetCallable(isolate, callable);
   }
   if (WasmCapiFunction::IsWasmCapiFunction(*callable_)) {
     // TODO(jkummerow): Update this to follow the style of the other kinds of
