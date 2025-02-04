@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4b85a92c_e69ad64c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-04T10:00:19Z",
+      "side": 1,
+      "message": "PTAL. I don\u0027t think it\u0027s currently realistic converting this into a regression test given that triggering a gc exactly when allocating the exception for the out of bounds trap sounds difficult?",
+      "revId": "f37e27288d146f7d94f977bbd8a25f264deca9ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
