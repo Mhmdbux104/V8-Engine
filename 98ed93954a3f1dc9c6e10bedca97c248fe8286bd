@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd07191e_739cfd5f",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1378407
+      },
+      "writtenOn": "2025-02-04T19:01:23Z",
+      "side": 1,
+      "message": "(earlier discussion[1] about the performance overhead of this, for other reviewers)\n\nIf you take a look at the constructor[2], you\u0027ll see this still calls TimeTicks::Now (or perhaps reads from /dev/urandom) on every instantiation.\n\nThis could be made into a local static variable to avoid this overhead.\n\nThere\u0027s still the potential for collisions based on the intial seed value being the same if a process is contructed in the same TimeTick. `base::trace_event::GetNextGlobalTraceId` (what you pointed out earier) avoids that issue by xor\u0027ing a per-process random number via base::RandUint64 (which I suppose is not reliant on any clock) w/ an per-process atomic sequence [3]. Is it possible to do the same here?\n\n[1] https://docs.google.com/document/d/1XTCUflYvxjHitBbnHeTzQQjipPIY4hilQ8iG06BilRk/edit?tab\u003dt.0\u0026disco\u003dAAABc4-L5BI#heading\u003dh.8u8o7fxkvpht\n\n[2] https://source.chromium.org/chromium/chromium/src/+/main:v8/src/base/utils/random-number-generator.cc;l\u003d35?q\u003dsrc%2Fbase%2Futils%2Frandom-number-generator.h\u0026ss\u003dchromium\n\n[3] https://source.chromium.org/chromium/chromium/src/+/main:base/trace_event/trace_id_helper.cc;l\u003d12?q\u003dbase::trace_event::GetNextGlobalTraceId\u0026ss\u003dchromium",
+      "revId": "98ed93954a3f1dc9c6e10bedca97c248fe8286bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
