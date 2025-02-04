@@ -51,6 +51,24 @@
       "message": "lgtm",
       "revId": "824ab9e8580e9b1c7ffeb3c4e25188ebadb01e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9e4b06c1_35b26dc4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-02-04T23:13:26Z",
+      "side": 1,
+      "message": "I think it\u0027s the other way around. IIUC, the `arm64` cannot support the old constructor after the CL that I metnioned, because now it needs a zone. The allocator parameter (which provides the zone) has been added to the `x64` constructor, for compatibility, although it is ignored there. But the old constructor was not removed from `x64` (and possibly from other architectures that do not need the allocator).\n\nIf we want to make this uniform again, I think we should remove the old constructor from all architectures and make sure that nothing breaks.",
+      "parentUuid": "aa39062c_ab478c2a",
+      "revId": "824ab9e8580e9b1c7ffeb3c4e25188ebadb01e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
