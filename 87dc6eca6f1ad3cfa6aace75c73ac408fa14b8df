@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6bdddc5b_565ae7b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-02-04T21:25:16Z",
+      "side": 1,
+      "message": "This was landed overriding the CQ, because the `linux-rel` trybot is flaky.  \nDo not hesitate to revert if problems arise.",
+      "revId": "87dc6eca6f1ad3cfa6aace75c73ac408fa14b8df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
