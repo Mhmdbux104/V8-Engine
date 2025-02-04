@@ -22,6 +22,30 @@
       },
       "revId": "ce196cab5a3566536d62e43720a1928397296475",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b313bd4e_a628ec65",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3473,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-04T14:51:13Z",
+      "side": 0,
+      "message": "Good question. Might have been intentional for efficiency; might have been an oversight. It does look brittle.",
+      "parentUuid": "ef807c0f_40f2e411",
+      "range": {
+        "startLine": 3473,
+        "startChar": 31,
+        "endLine": 3473,
+        "endChar": 67
+      },
+      "revId": "ce196cab5a3566536d62e43720a1928397296475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
