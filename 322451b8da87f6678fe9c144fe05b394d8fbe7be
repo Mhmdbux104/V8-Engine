@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6996bdf3_62db5d76",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-04T10:56:12Z",
+      "side": 1,
+      "message": "ptal again, I had to change the marked bytes logic for the mutator as we have some paths (stack scan) that marked bytes without forwarding it. I fixed this by just reusing the `RecentlyMarkedBytes()` approach for the concurrent marker. Mutator and concurrent marker now work the same way.",
+      "revId": "322451b8da87f6678fe9c144fe05b394d8fbe7be",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
