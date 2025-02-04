@@ -16,6 +16,46 @@
       "message": "PTAL.\n\nNo regression test because the only repro I know is extremely slow, and it\u0027s not a severe issue anyway.",
       "revId": "df05407674af3d3934a585f9989098f23d09cb9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5914ded3_f988ad7e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-04T15:56:13Z",
+      "side": 1,
+      "message": "LGTM with a nit",
+      "revId": "df05407674af3d3934a585f9989098f23d09cb9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4192ebe3_92035c0d",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2372,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-04T15:56:13Z",
+      "side": 1,
+      "message": "Do I understand it correctly that in line 2364 this counts the two values as 1 entry and now we reuse the same variable and count each value on its own?\nNit: Use two different variables as this is confusing. 😊",
+      "range": {
+        "startLine": 2372,
+        "startChar": 2,
+        "endLine": 2372,
+        "endChar": 29
+      },
+      "revId": "df05407674af3d3934a585f9989098f23d09cb9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
