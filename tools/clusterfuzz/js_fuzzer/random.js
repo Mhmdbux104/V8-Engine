@@ -88,8 +88,26 @@ function twoBucketSample(lowProbArray, highProbArray, factor, count) {
   return result;
 }
 
+/**
+ * Returns a single random element from an array.
+ */
 function single(array) {
   return array[randInt(0, array.length - 1)];
+}
+
+/**
+ * Returns an array with a sample of two distinct elements from an array.
+ */
+function double(array) {
+  assert(array.length >= 2);
+
+  const first = randInt(0, array.length - 1);
+  let second = randInt(1, array.length - 1);
+  if (first == second) {
+    // On a collission, we simulate a swap.
+    second = 0;
+  }
+  return [array[first], array[second]];
 }
 
 function shuffle(array) {
@@ -103,6 +121,7 @@ function shuffle(array) {
 
 module.exports = {
   choose: choose,
+  double: double,
   randInt: randInt,
   random: random,
   sample: sample,

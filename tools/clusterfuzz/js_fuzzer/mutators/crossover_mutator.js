@@ -114,7 +114,7 @@ class CrossOverMutator extends mutator.Mutator {
 
         if (randomExpression.dependencies) {
           const variables = common.availableVariables(path);
-          if (!variables.length) {
+          if (variables.length < randomExpression.dependencies) {
             return;
           }
           for (const dependency of randomExpression.dependencies) {
