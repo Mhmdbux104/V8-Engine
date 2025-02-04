@@ -50,6 +50,24 @@
       "message": "I have the gut feeling that there is a good chance we will miss to extend this when we add something to the `FrameStateInfo`. Do you think it makes sense to `static_assert` on the current size here (with a comment), so that we get an error when we extend it without updating this place? Another option could be to put this (or an `Equals` function) onto the `FrameStateInfo` and `FrameStateFunctionInfo` directly, so that at least it\u0027s close together.",
       "revId": "18e9024acd3bcc44a40d9d5047ce956187ea657f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "357f6967_af685c4b",
+        "filename": "src/compiler/frame-states.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-04T13:34:34Z",
+      "side": 1,
+      "message": "Good idea, I added the static_assert + comment.",
+      "parentUuid": "cff15634_80d5727f",
+      "revId": "18e9024acd3bcc44a40d9d5047ce956187ea657f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
