@@ -184,6 +184,7 @@ struct CatchBlockDetails {
 struct MaglevCallerDetails {
   // TODO(victorgomes): Remove access to this field for non-greedy inlining.
   MaglevGraphBuilder* builder;
+  MaglevCompilationUnit* callee;
   // TODO(victorgomes): If deopt_frame is not computed lazily, we can get rid of
   // this field.
   BytecodeOffset bytecode_offset;
@@ -197,6 +198,10 @@ struct MaglevCallerDetails {
   int catch_deopt_frame_distance;
   bool is_inside_loop;
   float call_frequency;
+  // Only available if non-greedy inlining, otherwise nullptr.
+  CallKnownJSFunction* generic_call_node;
+  base::Vector<ValueNode*> arguments;
+  BasicBlock* current_block;
 };
 
 class MaglevGraphBuilder {
@@ -251,8 +256,9 @@ class MaglevGraphBuilder {
     BuildBody();
   }
 
-  ReduceResult BuildInlined(ValueNode* context, ValueNode* function,
-                            ValueNode* new_target, const CallArguments& args);
+  ReduceResult BuildInlineFunction(ValueNode* context, ValueNode* function,
+                                   ValueNode* new_target,
+                                   base::Vector<ValueNode*> args);
 
   void StartPrologue();
   void SetArgument(int i, ValueNode* value);
@@ -408,6 +414,10 @@ class MaglevGraphBuilder {
     }
   }
 
+  // TODO(victorgomes): this should be private, figure it out a better way?
+  BasicBlock* current_block() { return current_block_; }
+  void set_current_block(BasicBlock* block) { current_block_ = block; }
+
  private:
   // Helper class for building a subgraph with its own control flow, that is not
   // attached to any bytecode.
@@ -560,6 +570,7 @@ class MaglevGraphBuilder {
     }
   }
 
+ public:
   void ProcessMergePoint(int offset, bool preserve_known_node_aspects) {
     // First copy the merge state to be the current state.
     MergePointInterpreterFrameState& merge_state = *merge_states_[offset];
@@ -569,6 +580,7 @@ class MaglevGraphBuilder {
     ProcessMergePointPredecessors(merge_state, jump_targets_[offset]);
   }
 
+ private:
   // Splits incoming critical edges and labels predecessors.
   void ProcessMergePointPredecessors(
       MergePointInterpreterFrameState& merge_state,
@@ -1708,6 +1720,9 @@ class MaglevGraphBuilder {
 #endif
 
   DeoptFrame* GetCallerDeoptFrame();
+  DeoptFrame* GetDeoptFrameForCall(const MaglevCompilationUnit* unit,
+                                   ValueNode* closure,
+                                   base::Vector<ValueNode*> args);
   DeoptFrame GetDeoptFrameForLazyDeopt(interpreter::Register result_location,
                                        int result_size);
   DeoptFrame GetDeoptFrameForLazyDeoptHelper(
@@ -1796,10 +1811,12 @@ class MaglevGraphBuilder {
     return bytecode_analysis().GetOutLivenessFor(offset);
   }
 
+ public:
   void StartNewBlock(int offset, BasicBlock* predecessor) {
     StartNewBlock(predecessor, merge_states_[offset], jump_targets_[offset]);
   }
 
+ private:
   void StartNewBlock(BasicBlock* predecessor,
                      MergePointInterpreterFrameState* merge_state,
                      BasicBlockRef& refs_to_block) {
@@ -1858,6 +1875,45 @@ class MaglevGraphBuilder {
         i++;
       }
     }
+  }
+
+  template <typename ControlNodeT, typename... Args>
+  BasicBlock* FinishPrologueBlock(
+      std::initializer_list<ValueNode*> control_inputs, Args&&... args) {
+    ControlNodeT* control_node = NodeBase::New<ControlNodeT>(
+        zone(), control_inputs.size(), std::forward<Args>(args)...);
+    SetNodeInputs(control_node, control_inputs);
+    AttachEagerDeoptInfo(control_node);
+    AttachDeoptCheckpoint(control_node);
+    static_assert(!ControlNodeT::kProperties.can_lazy_deopt());
+    static_assert(!ControlNodeT::kProperties.can_throw());
+    static_assert(!ControlNodeT::kProperties.can_write());
+    control_node->set_owner(current_block_);
+    current_block_->set_control_node(control_node);
+    // Clear unobserved context slot stores when there is any controlflow.
+    // TODO(olivf): More precision could be achieved by tracking dominating
+    // stores within known_node_aspects. For this we could use a stack of
+    // stores, which we push on split and pop on merge.
+    unobserved_context_slot_stores_.clear();
+
+    BasicBlock* block = current_block_;
+    current_block_ = nullptr;
+
+    // graph()->Add(block);
+    if (has_graph_labeller()) {
+      graph_labeller()->RegisterNode(control_node, compilation_unit_,
+                                     BytecodeOffset(iterator_.current_offset()),
+                                     current_source_position_);
+      // graph_labeller()->RegisterBasicBlock(block);
+      if (v8_flags.trace_maglev_graph_building) {
+        bool kSkipTargets = true;
+        std::cout << "  " << control_node << "  "
+                  << PrintNodeLabel(graph_labeller(), control_node) << ": "
+                  << PrintNode(graph_labeller(), control_node, kSkipTargets)
+                  << std::endl;
+      }
+    }
+    return block;
   }
 
   template <typename ControlNodeT, typename... Args>
@@ -1928,6 +1984,8 @@ class MaglevGraphBuilder {
 
   ValueNode* GetConvertReceiver(compiler::SharedFunctionInfoRef shared,
                                 const CallArguments& args);
+  base::Vector<ValueNode*> GetArgumentsAsArrayOfValueNodes(
+      compiler::SharedFunctionInfoRef shared, const CallArguments& args);
 
   compiler::OptionalHeapObjectRef TryGetConstant(
       ValueNode* node, ValueNode** constant_node = nullptr);
@@ -2023,6 +2081,14 @@ class MaglevGraphBuilder {
       compiler::JSFunctionRef target, compiler::SharedFunctionInfoRef shared,
       CallArguments& args, const compiler::FeedbackSource& feedback_source);
   bool TargetIsCurrentCompilingUnit(compiler::JSFunctionRef target);
+  CallKnownJSFunction* BuildCallKnownJSFunction(
+      ValueNode* context, ValueNode* function, ValueNode* new_target,
+#ifdef V8_ENABLE_LEAPTIERING
+      JSDispatchHandle dispatch_handle,
+#endif
+      compiler::SharedFunctionInfoRef shared,
+      compiler::OptionalFeedbackVectorRef feedback_vector, CallArguments& args,
+      const compiler::FeedbackSource& feedback_source);
   MaybeReduceResult TryBuildCallKnownJSFunction(
       compiler::JSFunctionRef function, ValueNode* new_target,
       CallArguments& args, const compiler::FeedbackSource& feedback_source);
@@ -2034,11 +2100,20 @@ class MaglevGraphBuilder {
       compiler::SharedFunctionInfoRef shared,
       compiler::OptionalFeedbackVectorRef feedback_vector, CallArguments& args,
       const compiler::FeedbackSource& feedback_source);
-  bool ShouldInlineCall(compiler::SharedFunctionInfoRef shared,
-                        compiler::OptionalFeedbackVectorRef feedback_vector,
-                        float call_frequency);
-  MaybeReduceResult TryBuildInlinedCall(
+  bool CanInlineCall(compiler::SharedFunctionInfoRef shared,
+                     compiler::BytecodeArrayRef bytecode, float call_frequency);
+  bool ShouldGreedyInlineCall(compiler::SharedFunctionInfoRef shared,
+                              compiler::BytecodeArrayRef bytecode);
+  ReduceResult BuildEagerInlineCall(
       ValueNode* context, ValueNode* function, ValueNode* new_target,
+      compiler::SharedFunctionInfoRef shared,
+      compiler::OptionalFeedbackVectorRef feedback_vector, CallArguments& args,
+      float call_frequency);
+  MaybeReduceResult TryBuildInlineCall(
+      ValueNode* context, ValueNode* function, ValueNode* new_target,
+#ifdef V8_ENABLE_LEAPTIERING
+      JSDispatchHandle dispatch_handle,
+#endif
       compiler::SharedFunctionInfoRef shared,
       compiler::OptionalFeedbackVectorRef feedback_vector, CallArguments& args,
       const compiler::FeedbackSource& feedback_source);
@@ -2913,10 +2988,6 @@ class MaglevGraphBuilder {
   }
   int argument_count_without_receiver() const { return argument_count() - 1; }
 
-  bool HasMismatchedArgumentAndParameterCount() {
-    return is_inline() && (argument_count() != parameter_count());
-  }
-
   bool IsInsideLoop() const {
     if (is_inline() && caller_details()->is_inside_loop) return true;
     int loop_header_offset =
@@ -2934,12 +3005,14 @@ class MaglevGraphBuilder {
     return false;
   }
 
+ public:
   // The fake offset used as a target for all exits of an inlined function.
   int inline_exit_offset() const {
     DCHECK(is_inline());
     return bytecode().length();
   }
 
+ private:
   uint32_t NewObjectId() { return graph_->NewObjectId(); }
 
   LocalIsolate* const local_isolate_;
@@ -3050,7 +3123,10 @@ class MaglevGraphBuilder {
   BasicBlockRef* jump_targets_;
   MergePointInterpreterFrameState** merge_states_;
 
+ public:  // for hacks
   InterpreterFrameState current_interpreter_frame_;
+
+ private:
   compiler::FeedbackSource current_speculation_feedback_;
 
   base::Vector<ValueNode*> inlined_arguments_;

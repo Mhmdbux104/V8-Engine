@@ -55,6 +55,191 @@ namespace v8 {
 namespace internal {
 namespace maglev {
 
+namespace {
+
+class SubstitueUseProcessor {
+ public:
+  explicit SubstitueUseProcessor(ValueNode* from, ValueNode* to)
+      : from_(from), to_(to) {}
+
+  void PreProcessGraph(Graph* graph) {}
+  void PostProcessGraph(Graph* graph) {}
+  BlockProcessResult PreProcessBasicBlock(BasicBlock* block) {
+    return BlockProcessResult::kContinue;
+  }
+  void PostPhiProcessing() {}
+
+  template <typename NodeT>
+  ProcessResult Process(NodeT* node, const ProcessingState& state) {
+    for (Input& input : *node) {
+      if (input.node() == from_) {
+        std::cout << "Substituting " << from_ << " with " << to_ << std::endl;
+        input.set_node(to_);
+        to_->add_use();
+      }
+    }
+    if constexpr (NodeT::kProperties.can_eager_deopt()) {
+      detail::DeepForEachInputForEager<detail::DeoptFrameVisitMode::kOther>(
+          node->eager_deopt_info(),
+          [&](ValueNode*& node, InputLocation* input) {
+            if (node == from_) {
+              std::cout << "Substituting (in eager deopt) " << from_ << " with "
+                        << to_ << std::endl;
+              node = to_;
+              to_->add_use();
+            }
+          });
+    }
+    if constexpr (NodeT::kProperties.can_lazy_deopt()) {
+      detail::DeepForEachInputForLazy<detail::DeoptFrameVisitMode::kOther>(
+          node->lazy_deopt_info(), [&](ValueNode*& node, InputLocation* input) {
+            if (node == from_) {
+              std::cout << "Substituting (in lazy deopt) " << from_ << " with "
+                        << to_ << std::endl;
+              node = to_;
+              to_->add_use();
+            }
+          });
+    }
+    return ProcessResult::kContinue;
+  }
+
+ private:
+  ValueNode* from_;
+  ValueNode* to_;
+};
+
+ValueNode* BuildInlineFunction(LocalIsolate* local_isolate, Graph* graph,
+                               MaglevCallerDetails* details) {
+  compiler::JSHeapBroker* broker = details->builder->broker();
+  const compiler::SharedFunctionInfoRef shared =
+      details->callee->shared_function_info();
+  compiler::FeedbackVectorRef feedback_vector = details->callee->feedback();
+  compiler::BytecodeArrayRef bytecode = shared.GetBytecodeArray(broker);
+
+  if (v8_flags.maglev_print_inlined &&
+      details->builder->TopLevelFunctionPassMaglevPrintFilter() &&
+      (v8_flags.print_maglev_code || v8_flags.print_maglev_graph ||
+       v8_flags.print_maglev_graphs ||
+       v8_flags.trace_maglev_inlining_verbose)) {
+    std::cout << "== Inlining " << Brief(*shared.object()) << std::endl;
+    BytecodeArray::Disassemble(bytecode.object(), std::cout);
+    if (v8_flags.maglev_print_feedback) {
+      i::Print(*feedback_vector.object(), std::cout);
+    }
+  } else if (v8_flags.trace_maglev_graph_building) {
+    std::cout << "== Inlining " << shared.object() << std::endl;
+  }
+
+  graph->add_inlined_bytecode_size(bytecode.length());
+  // TODO(victorgomes): propagate source position correctly.
+  graph->inlined_functions().push_back(
+      OptimizedCompilationInfo::InlinedFunctionHolder(
+          shared.object(), bytecode.object(), SourcePosition()));
+  if (feedback_vector.object()->invocation_count_before_stable(kRelaxedLoad) >
+      v8_flags.invocation_count_for_early_optimization) {
+    details->builder->compilation_unit()
+        ->info()
+        ->set_could_not_inline_all_candidates();
+  }
+  int inlining_id = static_cast<int>(graph->inlined_functions().size() - 1);
+
+  // Create a new graph builder for the inlined function.
+  MaglevGraphBuilder inner_graph_builder(local_isolate, details->callee, graph,
+                                         inlining_id, details);
+
+  auto generic_node = details->generic_call_node;
+  BasicBlock* current_block = generic_node->owner();
+
+  auto it =
+      std::find(graph->blocks().begin(), graph->blocks().end(), current_block);
+  CHECK_NE(it, graph->blocks().end());
+  size_t index = std::distance(graph->blocks().begin(), it);
+
+  std::vector<BasicBlock*> saved_blocks(graph->blocks().begin() + index + 1,
+                                        graph->blocks().end());
+  graph->blocks().resize(index + 1);
+
+  Node::List rem_nodes;
+  ControlNode* control_node = current_block->SplitAt(generic_node, rem_nodes);
+  DCHECK_EQ(*rem_nodes.begin(), generic_node);
+  rem_nodes.DropHead();  // Drop generic node.
+
+  //  split basic block at generic_node.
+  // Set the inner graph builder to build in the current block.
+  inner_graph_builder.set_current_block(current_block);
+
+  ReduceResult result = inner_graph_builder.BuildInlineFunction(
+      generic_node->context().node(), generic_node->closure().node(),
+      generic_node->new_target().node(), details->arguments);
+
+  if (result.IsDoneWithAbort()) {
+    UNREACHABLE();
+    // // DCHECK_NULL(inner_graph_builder.current_block_);
+    // // current_block_ = nullptr;
+    // if (v8_flags.trace_maglev_graph_building) {
+    //   std::cout << "== Finished inlining (abort) " << shared.object()
+    //             << std::endl;
+    // }
+    // // return ReduceResult::DoneWithAbort();
+  }
+
+  DCHECK(result.IsDoneWithValue());
+  // Resume execution using the final block of the inner builder.
+
+  BasicBlock* end_block = inner_graph_builder.current_block();
+
+  // Modify owners in rem_nodes.
+  for (Node* n : rem_nodes) {
+    n->set_owner(end_block);
+  }
+  // Append to end_block.
+  end_block->nodes().Append(std::move(rem_nodes));
+  CHECK_NULL(end_block->control_node());
+  control_node->set_owner(end_block);
+  end_block->set_control_node(control_node);
+
+  if (control_node->Is<JumpLoop>()) {
+    // We need to update the predecessor of the LoopHeader.
+    BasicBlock* loop_header = control_node->Cast<JumpLoop>()->target();
+    CHECK(loop_header->is_loop());
+    auto state = loop_header->state();
+    CHECK_EQ(state->predecessor_count(), 2);
+    state->set_predecessor_at(1, end_block);
+  }
+
+  graph->Add(end_block);
+  if (details->callee->has_graph_labeller()) {
+    // details->callee->graph_labeller()->RegisterNode(control_node,
+    // compilation_unit_,
+    //                                BytecodeOffset(iterator_.current_offset()),
+    //                                current_source_position_);
+    details->callee->graph_labeller()->RegisterBasicBlock(end_block);
+    // if (v8_flags.trace_maglev_graph_building) {
+    //   bool kSkipTargets = true;
+    //   std::cout << "  " << control_node << "  "
+    //             << PrintNodeLabel(graph_labeller(), control_node) << ": "
+    //             << PrintNode(graph_labeller(), control_node, kSkipTargets)
+    //             << std::endl;
+    // }
+  }
+
+  for (auto bb : saved_blocks) {
+    graph->Add(bb);
+  }
+
+  if (v8_flags.trace_maglev_graph_building) {
+    std::cout << "== Finished inlining " << shared.object() << std::endl;
+  }
+
+  return inner_graph_builder.current_interpreter_frame_.accumulator();
+
+  // Now substitute all uses of generic_node to result!!
+
+  // return result;
+}
+}  // namespace
+
 // static
 bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
                              MaglevCompilationInfo* compilation_info) {
@@ -107,6 +292,29 @@ bool MaglevCompiler::Compile(LocalIsolate* local_isolate,
 
       if (is_tracing_enabled && v8_flags.print_maglev_graphs) {
         std::cout << "\nAfter graph building" << std::endl;
+        PrintGraph(std::cout, compilation_info, graph);
+      }
+    }
+
+    if (v8_flags.maglev_non_greedy_inlining) {
+      // TODO(victorgomes): Add some logic to choose which function to inline.
+      // TODO(victorgomes): Check maximum before inlining?
+      while (!graph->inlineable_calls().empty()) {
+        if (graph->total_inlined_bytecode_size() >
+            v8_flags.max_maglev_inlined_bytecode_size_cumulative) {
+          // No more inlining.
+          break;
+        }
+        MaglevCallerDetails* details = graph->inlineable_calls().back();
+        graph->inlineable_calls().pop_back();
+        ValueNode* result = BuildInlineFunction(local_isolate, graph, details);
+        GraphProcessor<SubstitueUseProcessor> substitute_use(
+            details->generic_call_node, result);
+        substitute_use.ProcessGraph(graph);
+      }
+
+      if (is_tracing_enabled && v8_flags.print_maglev_graphs) {
+        std::cout << "\nAfter inlining" << std::endl;
         PrintGraph(std::cout, compilation_info, graph);
       }
     }

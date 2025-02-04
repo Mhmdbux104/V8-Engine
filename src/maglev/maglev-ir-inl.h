@@ -27,6 +27,7 @@ namespace detail {
 enum class DeoptFrameVisitMode {
   kDefault,
   kRemoveIdentities,
+  kOther,
 };
 
 template <DeoptFrameVisitMode mode, typename T>
@@ -116,7 +117,7 @@ void DeepForVirtualObject(VirtualObject* vobject,
           DeepForVirtualObject<mode>(inner_vobject, input_location,
                                      virtual_objects, f);
         } else {
-          f(alloc, input_location);
+          f(value, input_location);
           input_location +=
               inner_vobject->InputLocationSizeNeeded(virtual_objects) + 1;
         }
@@ -152,7 +153,7 @@ void DeepForEachInputAndVirtualObject(
         return DeepForVirtualObject<mode>(vobject, input_location,
                                           virtual_objects, f);
       } else {
-        f(alloc, input_location);
+        f(node, input_location);
         input_location += vobject->InputLocationSizeNeeded(virtual_objects) + 1;
       }
     } else {

@@ -5,6 +5,7 @@
 #ifndef V8_MAGLEV_MAGLEV_BASIC_BLOCK_H_
 #define V8_MAGLEV_MAGLEV_BASIC_BLOCK_H_
 
+#include <utility>
 #include <vector>
 
 #include "src/base/small-vector.h"
@@ -12,6 +13,7 @@
 #include "src/compiler/turboshaft/snapshot-table.h"
 #include "src/maglev/maglev-interpreter-frame-state.h"
 #include "src/maglev/maglev-ir.h"
+#include "src/zone/zone-containers.h"
 #include "src/zone/zone-list.h"
 #include "src/zone/zone.h"
 
@@ -65,6 +67,14 @@ class BasicBlock {
   void set_control_node(ControlNode* control_node) {
     DCHECK_NULL(control_node_);
     control_node_ = control_node;
+  }
+
+  ControlNode* SplitAt(Node* node, Node::List& rem) {
+    DCHECK(nodes_.Contains(node));
+    nodes_.SplitAt(rem, node);
+    ControlNode* control = control_node_;
+    control_node_ = nullptr;
+    return control;
   }
 
   bool has_phi() const { return has_state() && state_->has_phi(); }

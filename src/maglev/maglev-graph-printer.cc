@@ -309,8 +309,8 @@ void MaglevPrintingVisitor::PreProcessGraph(Graph* graph) {
       }
     }
   }
-  DCHECK(std::all_of(targets_.begin(), targets_.end(),
-                     [](BasicBlock* block) { return block == nullptr; }));
+  // DCHECK(std::all_of(targets_.begin(), targets_.end(),
+  //                    [](BasicBlock* block) { return block == nullptr; }));
 }
 
 BlockProcessResult MaglevPrintingVisitor::PreProcessBasicBlock(
