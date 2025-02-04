@@ -16,6 +16,46 @@
       "message": "ptal.\n\nI already discussed it with clemens that I would like to resurrect the flag since I use it quite heavily when debugging generated code.",
       "revId": "083145e99c789cb3aabfb0c284ba77262754db52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab76fefd_c9455eed",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-04T15:01:06Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "083145e99c789cb3aabfb0c284ba77262754db52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7152cc85_08f31b4c",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2292,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-04T15:01:06Z",
+      "side": 1,
+      "message": "I would prefer if this had the same default as in the case where it\u0027s a read-only flag. Would you be okay with that?",
+      "range": {
+        "startLine": 2292,
+        "startChar": 27,
+        "endLine": 2292,
+        "endChar": 32
+      },
+      "revId": "083145e99c789cb3aabfb0c284ba77262754db52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
