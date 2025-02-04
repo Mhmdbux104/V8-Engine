@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ef807c0f_40f2e411",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3473,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-04T13:09:54Z",
+      "side": 0,
+      "message": "Was this by design that we did not pin this register even though `LOAD_INSTANCE_FIELD` might allocate a register for the instance?\nIs that because semantically we only need this register pinned once the value was written to it? In either way, this seems all incredibly brittle?",
+      "range": {
+        "startLine": 3473,
+        "startChar": 31,
+        "endLine": 3473,
+        "endChar": 67
+      },
+      "revId": "ce196cab5a3566536d62e43720a1928397296475",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
