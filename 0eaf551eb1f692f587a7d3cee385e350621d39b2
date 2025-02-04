@@ -52,6 +52,23 @@
       "parentUuid": "c4eeea4c_51719214",
       "revId": "0eaf551eb1f692f587a7d3cee385e350621d39b2",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c3c845c2_2f673509",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-02-04T08:37:54Z",
+      "side": 1,
+      "message": "Hi Matthias, can you please stamp this CL? We need a second +1 to merge it and Clemens is OOO.",
+      "revId": "0eaf551eb1f692f587a7d3cee385e350621d39b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
