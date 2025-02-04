@@ -54,10 +54,7 @@ try {
 } catch (e) {}
 
 function __f_1(__v_6) {
-  return (
-    /* FunctionCallMutator: Replaced __f_0 with __f_0 */
-    __f_0(__v_6, __v_6)
-  );
+  return __f_0(__v_6, __v_6);
 }
 
 try {
@@ -102,7 +99,6 @@ try {
 } catch (e) {}
 
 try {
-  /* FunctionCallMutator: Replaced __f_1 with __f_1 */
   __f_1(__v_1,
   /* NumberMutator: Replaced 3 with 16 */
   16);

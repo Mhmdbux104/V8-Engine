@@ -10,7 +10,19 @@
 const babelTraverse = require('@babel/traverse').default;
 const babelTypes = require('@babel/types');
 
+class MutationContext {
+  constructor () {
+    this.asyncFunctions = new Set();
+  }
+}
+
+const EMPTY_DEFAULT_CONTEXT = new MutationContext();
+
 class Mutator {
+  constructor() {
+    this.context = EMPTY_DEFAULT_CONTEXT;
+  }
+
   get visitor() {
     return null;
   }
@@ -36,7 +48,8 @@ class Mutator {
     babelTraverse(ast, visitor);
   }
 
-  mutate(source) {
+  mutate(source, context) {
+    this.context = context;
     if (Array.isArray(this.visitor)) {
       for (const visitor of this.visitor) {
         this._traverse(source.ast, visitor);
@@ -95,4 +108,5 @@ class Mutator {
 
 module.exports = {
   Mutator: Mutator,
+  MutationContext: MutationContext,
 }

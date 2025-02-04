@@ -15,6 +15,8 @@ const common = require('./common.js');
 const random = require('../random.js');
 const mutator = require('./mutator.js');
 
+const REPLACE_CROSS_ASYNC_PROB = 0.2;
+
 function _liftExpressionsToStatements(path, nodes) {
   // If the node we're replacing is an expression in an expression statement,
   // lift the replacement nodes into statements too.
@@ -23,6 +25,18 @@ function _liftExpressionsToStatements(path, nodes) {
   }
 
   return nodes.map(n => babelTypes.expressionStatement(n));
+}
+
+/**
+ * Allow function replacements that don't keep the async property only
+ * with a small probability.
+ */
+function canReplaceAsync(context, oldFunc, newFunc) {
+  const oldIsAsync = context.asyncFunctions.has(oldFunc.name);
+  const newIsAsync = context.asyncFunctions.has(newFunc.name);
+
+  return (oldIsAsync == newIsAsync ||
+          random.choose(module.exports.REPLACE_CROSS_ASYNC_PROB));
 }
 
 class FunctionCallMutator extends mutator.Mutator {
@@ -51,7 +65,13 @@ class FunctionCallMutator extends mutator.Mutator {
         const probability = random.random();
         if (probability < 0.3) {
           const randFunc = common.randomFunction(path);
-          if (randFunc) {
+
+          // Replace function only if it's not the same and if we don't replace
+          // async with non-async or the other way around, except with a low
+          // probability.
+          if (randFunc && path.node.callee.name != randFunc.name &&
+              canReplaceAsync(
+                  thisMutator.context, path.node.callee, randFunc)) {
             thisMutator.annotate(
                 path.node,
                 `Replaced ${path.node.callee.name} with ${randFunc.name}`);
@@ -145,5 +165,6 @@ class FunctionCallMutator extends mutator.Mutator {
 }
 
 module.exports = {
+  REPLACE_CROSS_ASYNC_PROB: REPLACE_CROSS_ASYNC_PROB,
   FunctionCallMutator: FunctionCallMutator,
 };
