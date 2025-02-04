@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b16037a_a56f932f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-04T17:24:50Z",
+      "side": 1,
+      "message": "Matthias: PTAL.\n\nLeszek: FYI.",
+      "revId": "a287bd8a980543609e2080d1e8082ff58e34d7a4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
