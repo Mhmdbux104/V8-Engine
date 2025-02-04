@@ -634,7 +634,7 @@ void WasmTableObject::UpdateDispatchTable(
     // The function's code_pointer is not a compiled wrapper.
     // Opportunistically check if a matching wrapper has already been
     // compiled, but otherwise don't eagerly compile it now.
-    Handle<JSReceiver> callable(function_data->GetCallable(), isolate);
+    Handle<JSReceiver> callable(*function, isolate);
     const wasm::CanonicalSig* sig =
         wasm::GetWasmEngine()->type_canonicalizer()->LookupFunctionSignature(
             sig_id);
@@ -643,10 +643,7 @@ void WasmTableObject::UpdateDispatchTable(
                                       wasm::WellKnownImport::kUninstantiated);
     wasm::ImportCallKind kind = resolved.kind();
     callable = resolved.callable();  // Update to ultimate target.
-    // Note: it is possible that kind == kLinkError here; e.g. that happens when
-    // the WasmJSFunction wraps another function that doesn't have the same
-    // signature. We don't need to check for that case: it's safe to do the
-    // cache lookup below, it just won't find a code object.
+    DCHECK_NE(wasm::ImportCallKind::kLinkError, kind);
     int expected_arity = static_cast<int>(sig->parameter_count());
     if (kind == wasm::ImportCallKind::kJSFunctionArityMismatch) {
       expected_arity = Cast<JSFunction>(callable)
