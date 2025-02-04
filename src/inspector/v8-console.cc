@@ -13,6 +13,7 @@
 #include "src/base/lazy-instance.h"
 #include "src/base/macros.h"
 #include "src/base/platform/time.h"
+#include "src/base/utils/random-number-generator.h"
 #include "src/debug/debug-interface.h"
 #include "src/inspector/injected-script.h"
 #include "src/inspector/inspected-context.h"
@@ -461,16 +462,11 @@ void V8Console::TimeStamp(const v8::debug::ConsoleCallArguments& info,
   TRACE_EVENT(TRACE_DISABLED_BY_DEFAULT("v8.inspector"), "V8Console::TimeStamp",
               "data", ([&](perfetto::TracedValue context) {
                 auto dict = std::move(context).WriteDictionary();
-
-                uint64_t name_hash =
-                    std::hash<std::string>{}("V8Console::TimeStamp");
-                uint64_t timestamp_hash = std::hash<uint64_t>{}(
-                    v8::base::TimeTicks::Now().ToInternalValue());
-                uint64_t hash =
-                    v8::base::hash_combine(name_hash, timestamp_hash);
+                v8::base::RandomNumberGenerator rng;
+                uint64_t trace_id = static_cast<uint64_t>(rng.NextInt64());
                 v8::CpuProfiler::CpuProfiler::CollectSample(
-                    m_inspector->isolate(), hash);
-                dict.Add("sampleTraceId", hash);
+                    m_inspector->isolate(), trace_id);
+                dict.Add("sampleTraceId", trace_id);
                 static const char* kNames[] = {"name",  "start",      "end",
                                                "track", "trackGroup", "color"};
                 for (int i = 0; i < info.Length() &&
@@ -574,14 +570,11 @@ void V8Console::runTask(const v8::FunctionCallbackInfo<v8::Value>& info) {
         TRACE_DISABLED_BY_DEFAULT("v8.inspector"), "V8Console::runTask", "data",
         ([&](perfetto::TracedValue context) {
           auto dict = std::move(context).WriteDictionary();
-          uint64_t task_id_hash =
-              std::hash<uint64_t>{}(reinterpret_cast<uint64_t>(taskInfo->Id()));
-          uint64_t timestamp_hash = std::hash<uint64_t>{}(
-              v8::base::TimeTicks::Now().ToInternalValue());
-          uint64_t hash = v8::base::hash_combine(task_id_hash, timestamp_hash);
-
-          v8::CpuProfiler::CpuProfiler::CollectSample(isolate, hash);
-          dict.Add("sampleTraceId", hash);
+          v8::base::RandomNumberGenerator rng;
+          uint64_t trace_id = static_cast<uint64_t>(rng.NextInt64()) ^
+                              reinterpret_cast<uint64_t>(taskInfo->Id());
+          v8::CpuProfiler::CpuProfiler::CollectSample(isolate, trace_id);
+          dict.Add("sampleTraceId", trace_id);
         }));
 #endif  // V8_USE_PERFETTO
 
