@@ -144,7 +144,9 @@ class V8_EXPORT_PRIVATE CppHeap final
       CollectionType,
       GarbageCollectionFlags = GarbageCollectionFlagValues::kNoFlags);
   void StartMarking();
-  bool AdvanceTracing(v8::base::TimeDelta max_duration);
+  bool AdvanceTracing(v8::base::TimeDelta max_duration,
+                      size_t marked_bytes_limit);
+  size_t last_bytes_marked() const;
   bool IsTracingDone() const;
   void ProcessCrossThreadWeakness();
   void FinishMarkingAndProcessWeakness();

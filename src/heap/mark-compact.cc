@@ -2248,10 +2248,12 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
 
 void MarkCompactCollector::PerformWrapperTracing() {
   auto* cpp_heap = CppHeap::From(heap_->cpp_heap_);
-  if (!cpp_heap) return;
+  if (!cpp_heap) {
+    return;
+  }
 
   TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_MARK_EMBEDDER_TRACING);
-  cpp_heap->AdvanceTracing(v8::base::TimeDelta::Max());
+  cpp_heap->AdvanceTracing(v8::base::TimeDelta::Max(), SIZE_MAX);
 }
 
 namespace {
