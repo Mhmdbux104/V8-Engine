@@ -16,6 +16,162 @@
       "message": "Hi all, \n\nThis CL is a follow up patch for DevTools Enhanced Traces script rundown traces from https://chromium-review.googlesource.com/c/v8/v8/+/5417443.\nIn profiling session, we want to capture all the scripts available to rehydrate an exported performance trace. In the previous CL, we captured the script via scriptParsed and we\u0027re able to rehydrate the profiling session if it was recorded from blank page. However, for normal recording, we need a way to catch up on previously parsed scripts, so this patch is aiming to achieve that by iterating through heap to capture all the already-parsed script in order to complete the script rundown.",
       "revId": "8890856d4e646be724b985e6462ed33ed4a33c5a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a15b4fc1_a10b4cc4",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4424,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-02-04T09:12:47Z",
+      "side": 1,
+      "message": "I presume this was all verbatim copy-pasted?",
+      "range": {
+        "startLine": 4424,
+        "startChar": 0,
+        "endLine": 4424,
+        "endChar": 35
+      },
+      "revId": "8890856d4e646be724b985e6462ed33ed4a33c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f0d71e0_f0495cdd",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4425,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-02-04T09:12:47Z",
+      "side": 1,
+      "message": "Since this is now an instance method, let\u0027s add `  DisallowGarbageCollection no_gc;`",
+      "range": {
+        "startLine": 4425,
+        "startChar": 27,
+        "endLine": 4425,
+        "endChar": 37
+      },
+      "revId": "8890856d4e646be724b985e6462ed33ed4a33c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c489939_2521b9dd",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4441,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-02-04T09:12:47Z",
+      "side": 1,
+      "message": "future-nit: If I\u0027m not mistaken, we should have tracing support for v8 strings by now which should make this much more lightweight, since decoding can happen offline.",
+      "range": {
+        "startLine": 4441,
+        "startChar": 56,
+        "endLine": 4441,
+        "endChar": 65
+      },
+      "revId": "8890856d4e646be724b985e6462ed33ed4a33c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cfd91cab_38eafd12",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4448,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-02-04T09:12:47Z",
+      "side": 1,
+      "message": "nit: let\u0027s add `DisallowGarbageCollection no_gc;`",
+      "range": {
+        "startLine": 4448,
+        "startChar": 0,
+        "endLine": 4448,
+        "endChar": 40
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "176b5a0e_da8269c9",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/objects/objects.cc",
+              "range": {
+                "startLine": 4449,
+                "startChar": 0,
+                "endLine": 4449,
+                "endChar": 0
+              },
+              "replacement": "  DisallowGarbageCollection no_gc;\n"
+            }
+          ]
+        }
+      ],
+      "revId": "8890856d4e646be724b985e6462ed33ed4a33c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fbe0fa1_3d5b12ca",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4449,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-02-04T09:12:47Z",
+      "side": 1,
+      "message": "nit: early return (the diff is broken anyway at this point 😊)",
+      "range": {
+        "startLine": 4449,
+        "startChar": 0,
+        "endLine": 4449,
+        "endChar": 33
+      },
+      "revId": "8890856d4e646be724b985e6462ed33ed4a33c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5352e10d_5a10a406",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-02-04T09:12:47Z",
+      "side": 1,
+      "message": "You could iterate over `isolate-\u003efactory()-\u003escript_list();` instead of the whole heap.",
+      "range": {
+        "startLine": 645,
+        "startChar": 0,
+        "endLine": 649,
+        "endChar": 49
+      },
+      "revId": "8890856d4e646be724b985e6462ed33ed4a33c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
