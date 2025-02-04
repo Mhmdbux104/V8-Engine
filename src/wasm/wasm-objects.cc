@@ -634,7 +634,7 @@ void WasmTableObject::UpdateDispatchTable(
     // The function's code_pointer is not a compiled wrapper.
     // Opportunistically check if a matching wrapper has already been
     // compiled, but otherwise don't eagerly compile it now.
-    Handle<JSReceiver> callable(function_data->GetCallable(), isolate);
+    Handle<JSReceiver> callable(*function, isolate);
     const wasm::CanonicalSig* sig =
         wasm::GetWasmEngine()->type_canonicalizer()->LookupFunctionSignature(
             sig_id);
