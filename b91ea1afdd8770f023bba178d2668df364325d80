@@ -1,0 +1,107 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "112385f8_eb5cb437",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-04T11:30:45Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "b91ea1afdd8770f023bba178d2668df364325d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ef9430a_e7508b2e",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/crossover_mutator.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 121,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-04T11:30:45Z",
+      "side": 1,
+      "message": "We use the generic sample here now for code simplicity. In prod, there are no cases with more than 2 dependencies however (simply not supported by the snippet db creator).",
+      "range": {
+        "startLine": 121,
+        "startChar": 34,
+        "endLine": 121,
+        "endChar": 47
+      },
+      "revId": "b91ea1afdd8770f023bba178d2668df364325d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f13b285c_8e35c489",
+        "filename": "tools/clusterfuzz/js_fuzzer/random.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 76,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-04T11:30:45Z",
+      "side": 1,
+      "message": "Fast O(1) space and time implementation for the frequently used 2-sample case.",
+      "range": {
+        "startLine": 76,
+        "startChar": 9,
+        "endLine": 76,
+        "endChar": 20
+      },
+      "revId": "b91ea1afdd8770f023bba178d2668df364325d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6ab34e3d_a5592d1f",
+        "filename": "tools/clusterfuzz/js_fuzzer/random.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 106,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-04T11:30:45Z",
+      "side": 1,
+      "message": "In practice this is dead code because we never use this with more than sample size 2. But this generic method makes the calling code simpler.",
+      "range": {
+        "startLine": 104,
+        "startChar": 2,
+        "endLine": 106,
+        "endChar": 29
+      },
+      "revId": "b91ea1afdd8770f023bba178d2668df364325d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a28a9222_4fe641fa",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/mutate_objects_expected.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 39,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-04T11:30:45Z",
+      "side": 1,
+      "message": "These are all arbitrary pseudo-random mutations. They all changed in some way because I changed the underlying sample implementation. This file is more a demonstration what the object mutator does without asserting anything. The new baseline looks still fine.",
+      "revId": "b91ea1afdd8770f023bba178d2668df364325d80",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

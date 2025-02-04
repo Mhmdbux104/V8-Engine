@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e248a2fe_1028a2f2",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/regress/duplicates/duplicates_expected.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-04T11:30:45Z",
+      "side": 1,
+      "message": "This is syntactically incorret. Fixed in a later patchset.",
+      "range": {
+        "startLine": 23,
+        "startChar": 0,
+        "endLine": 25,
+        "endChar": 2
+      },
+      "revId": "7107403e535ce3bbfbbf119632d63fe9c38349ec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

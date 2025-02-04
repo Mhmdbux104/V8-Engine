@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8f25e60_bebb660c",
+        "filename": "tools/clusterfuzz/js_fuzzer/random.js",
+        "patchSetId": 7
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-04T11:30:45Z",
+      "side": 0,
+      "message": "This was only used in one place in the object mutator with hard-coded sample size 2. We use the new method below for this now.\n\nThis algorithm was also made for iterables with no indexing, which we don\u0027t need.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 29,
+        "endChar": 34
+      },
+      "revId": "c18e4a41b76d486afc6a04efbfe444c28d41dc33",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
