@@ -16,6 +16,41 @@
       "message": "This compiled OK for x64, which supports an extra constructor, but not for arm64 since https://crrev.com/c/5713169.",
       "revId": "824ab9e8580e9b1c7ffeb3c4e25188ebadb01e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "aa39062c_ab478c2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-04T21:39:56Z",
+      "side": 1,
+      "message": "Shouldn\u0027t arm64 also support the extra consturctor? Otherwise we\u0027ll likely see build failures whenever someone uses the extra constructor.",
+      "parentUuid": "d75ae876_995b2ba8",
+      "revId": "824ab9e8580e9b1c7ffeb3c4e25188ebadb01e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e8a9d88_caf5d4a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-04T21:39:56Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "824ab9e8580e9b1c7ffeb3c4e25188ebadb01e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
