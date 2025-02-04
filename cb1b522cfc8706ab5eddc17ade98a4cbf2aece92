@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "cb1b522cfc8706ab5eddc17ade98a4cbf2aece92",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b3b0bb0_2660bbd3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-04T09:33:21Z",
+      "side": 1,
+      "message": "lgtm\n\nIf we were previously increasing priority when we shouldn\u0027t have and now we\u0027re not, we might see some UMA regression of more marking work moving to the main thread (mainly incremental steps I assume). Fyi.",
+      "revId": "cb1b522cfc8706ab5eddc17ade98a4cbf2aece92",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
