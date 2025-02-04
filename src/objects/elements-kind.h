@@ -102,62 +102,69 @@ namespace internal {
   RAB_GSAB_TYPED_ARRAYS_WITH_NON_RAB_GSAB_ELEMENTS_KIND_BASE(V)  \
   RAB_GSAB_TYPED_ARRAYS_WITH_NON_RAB_GSAB_ELEMENTS_KIND_FLOAT16(V)
 
+#define FOR_ALL_ELEMENTS_KIND(V_NORMAL, V_TYPED_ARRAY)                         \
+  /* The "fast" kind for elements that only contain SMI values. Must be first  \
+   * to make it possible to efficiently check maps for this kind.*/            \
+  V_NORMAL(PACKED_SMI_ELEMENTS)                                                \
+  V_NORMAL(HOLEY_SMI_ELEMENTS)                                                 \
+                                                                               \
+  /* The "fast" kind for tagged values. Must be second to make it possible to  \
+   * efficiently check maps for this and the PACKED_SMI_ELEMENTS kind together \
+   * at once. */                                                               \
+  V_NORMAL(PACKED_ELEMENTS)                                                    \
+  V_NORMAL(HOLEY_ELEMENTS)                                                     \
+                                                                               \
+  /* The "fast" kind for unwrapped, non-tagged double values.*/                \
+  V_NORMAL(PACKED_DOUBLE_ELEMENTS)                                             \
+  V_NORMAL(HOLEY_DOUBLE_ELEMENTS)                                              \
+                                                                               \
+  /* The nonextensible kind for elements.*/                                    \
+  V_NORMAL(PACKED_NONEXTENSIBLE_ELEMENTS)                                      \
+  V_NORMAL(HOLEY_NONEXTENSIBLE_ELEMENTS)                                       \
+                                                                               \
+  /* The sealed kind for elements.*/                                           \
+  V_NORMAL(PACKED_SEALED_ELEMENTS)                                             \
+  V_NORMAL(HOLEY_SEALED_ELEMENTS)                                              \
+                                                                               \
+  /* The frozen kind for elements.*/                                           \
+  V_NORMAL(PACKED_FROZEN_ELEMENTS)                                             \
+  V_NORMAL(HOLEY_FROZEN_ELEMENTS)                                              \
+                                                                               \
+  /* SharedArray elements kind. A FAST_SEALED_ELEMENTS variation useful to     \
+   * code specific paths for SharedArrays. */                                  \
+  V_NORMAL(SHARED_ARRAY_ELEMENTS)                                              \
+                                                                               \
+  /* The "slow" kind. */                                                       \
+  V_NORMAL(DICTIONARY_ELEMENTS)                                                \
+                                                                               \
+  /* Elements kind of the "arguments" object (only in sloppy mode).*/          \
+  V_NORMAL(FAST_SLOPPY_ARGUMENTS_ELEMENTS)                                     \
+  V_NORMAL(SLOW_SLOPPY_ARGUMENTS_ELEMENTS)                                     \
+                                                                               \
+  /* For string wrapper objects ("new String('...')"), the string's characters \
+   * are overlaid onto a regular elements backing store. */                    \
+  V_NORMAL(FAST_STRING_WRAPPER_ELEMENTS)                                       \
+  V_NORMAL(SLOW_STRING_WRAPPER_ELEMENTS)                                       \
+                                                                               \
+  /* Fixed typed arrays. */                                                    \
+  TYPED_ARRAYS(V_TYPED_ARRAY)                                                  \
+  RAB_GSAB_TYPED_ARRAYS(V_TYPED_ARRAY)                                         \
+                                                                               \
+  /* WasmObject elements kind. The actual elements type is read from the       \
+   * respective WasmTypeInfo. */                                               \
+  V_NORMAL(WASM_ARRAY_ELEMENTS)                                                \
+                                                                               \
+  /* Sentinel ElementsKind for objects with no elements. */                    \
+  V_NORMAL(NO_ELEMENTS)
+
 enum ElementsKind : uint8_t {
-  // The "fast" kind for elements that only contain SMI values. Must be first
-  // to make it possible to efficiently check maps for this kind.
-  PACKED_SMI_ELEMENTS,
-  HOLEY_SMI_ELEMENTS,
+#define DEF_NORMAL_ELEMENT_KIND(kind) kind,
+#define DEF_TYPED_ARRAY_ELEMENTS_KIND(Type, type, TYPE, ctype) TYPE##_ELEMENTS,
 
-  // The "fast" kind for tagged values. Must be second to make it possible to
-  // efficiently check maps for this and the PACKED_SMI_ELEMENTS kind
-  // together at once.
-  PACKED_ELEMENTS,
-  HOLEY_ELEMENTS,
+  FOR_ALL_ELEMENTS_KIND(DEF_NORMAL_ELEMENT_KIND, DEF_TYPED_ARRAY_ELEMENTS_KIND)
 
-  // The "fast" kind for unwrapped, non-tagged double values.
-  PACKED_DOUBLE_ELEMENTS,
-  HOLEY_DOUBLE_ELEMENTS,
-
-  // The nonextensible kind for elements.
-  PACKED_NONEXTENSIBLE_ELEMENTS,
-  HOLEY_NONEXTENSIBLE_ELEMENTS,
-
-  // The sealed kind for elements.
-  PACKED_SEALED_ELEMENTS,
-  HOLEY_SEALED_ELEMENTS,
-
-  // The frozen kind for elements.
-  PACKED_FROZEN_ELEMENTS,
-  HOLEY_FROZEN_ELEMENTS,
-
-  // SharedArray elements kind. A FAST_SEALED_ELEMENTS variation useful to
-  // code specific paths for SharedArrays.
-  SHARED_ARRAY_ELEMENTS,
-
-  // The "slow" kind.
-  DICTIONARY_ELEMENTS,
-
-  // Elements kind of the "arguments" object (only in sloppy mode).
-  FAST_SLOPPY_ARGUMENTS_ELEMENTS,
-  SLOW_SLOPPY_ARGUMENTS_ELEMENTS,
-
-  // For string wrapper objects ("new String('...')"), the string's characters
-  // are overlaid onto a regular elements backing store.
-  FAST_STRING_WRAPPER_ELEMENTS,
-  SLOW_STRING_WRAPPER_ELEMENTS,
-
-// Fixed typed arrays.
-#define TYPED_ARRAY_ELEMENTS_KIND(Type, type, TYPE, ctype) TYPE##_ELEMENTS,
-  TYPED_ARRAYS(TYPED_ARRAY_ELEMENTS_KIND)
-      RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_ELEMENTS_KIND)
-#undef TYPED_ARRAY_ELEMENTS_KIND
-
-  // WasmObject elements kind. The actual elements type is read from the
-  // respective WasmTypeInfo.
-  WASM_ARRAY_ELEMENTS,
-
-  // Sentinel ElementsKind for objects with no elements.
-  NO_ELEMENTS,
+#undef DEF_NORMAL_ELEMENT_KIND
+#undef DEF_TYPED_ARRAY_ELEMENTS_KIND
 
   // Derived constants from ElementsKind.
   FIRST_ELEMENTS_KIND = PACKED_SMI_ELEMENTS,
@@ -181,6 +188,8 @@ enum ElementsKind : uint8_t {
   SYSTEM_POINTER_ELEMENTS = PACKED_ELEMENTS,
 #endif
 };
+
+std::ostream& operator<<(std::ostream& os, ElementsKind kind);
 
 constexpr int kElementsKindCount = LAST_ELEMENTS_KIND - FIRST_ELEMENTS_KIND + 1;
 constexpr int kFastElementsKindCount =

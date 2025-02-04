@@ -86,54 +86,15 @@ int GetDefaultHeaderSizeForElementsKind(ElementsKind elements_kind) {
 
 const char* ElementsKindToString(ElementsKind kind) {
   switch (kind) {
-    case PACKED_SMI_ELEMENTS:
-      return "PACKED_SMI_ELEMENTS";
-    case HOLEY_SMI_ELEMENTS:
-      return "HOLEY_SMI_ELEMENTS";
-    case PACKED_ELEMENTS:
-      return "PACKED_ELEMENTS";
-    case HOLEY_ELEMENTS:
-      return "HOLEY_ELEMENTS";
-    case PACKED_DOUBLE_ELEMENTS:
-      return "PACKED_DOUBLE_ELEMENTS";
-    case HOLEY_DOUBLE_ELEMENTS:
-      return "HOLEY_DOUBLE_ELEMENTS";
-    case PACKED_NONEXTENSIBLE_ELEMENTS:
-      return "PACKED_NONEXTENSIBLE_ELEMENTS";
-    case HOLEY_NONEXTENSIBLE_ELEMENTS:
-      return "HOLEY_NONEXTENSIBLE_ELEMENTS";
-    case PACKED_SEALED_ELEMENTS:
-      return "PACKED_SEALED_ELEMENTS";
-    case HOLEY_SEALED_ELEMENTS:
-      return "HOLEY_SEALED_ELEMENTS";
-    case PACKED_FROZEN_ELEMENTS:
-      return "PACKED_FROZEN_ELEMENTS";
-    case HOLEY_FROZEN_ELEMENTS:
-      return "HOLEY_FROZEN_ELEMENTS";
-    case DICTIONARY_ELEMENTS:
-      return "DICTIONARY_ELEMENTS";
-    case FAST_SLOPPY_ARGUMENTS_ELEMENTS:
-      return "FAST_SLOPPY_ARGUMENTS_ELEMENTS";
-    case SLOW_SLOPPY_ARGUMENTS_ELEMENTS:
-      return "SLOW_SLOPPY_ARGUMENTS_ELEMENTS";
-    case FAST_STRING_WRAPPER_ELEMENTS:
-      return "FAST_STRING_WRAPPER_ELEMENTS";
-    case SLOW_STRING_WRAPPER_ELEMENTS:
-      return "SLOW_STRING_WRAPPER_ELEMENTS";
-
-#define PRINT_NAME(Type, type, TYPE, _) \
-  case TYPE##_ELEMENTS:                 \
-    return #TYPE "ELEMENTS";
-
-      TYPED_ARRAYS(PRINT_NAME);
-      RAB_GSAB_TYPED_ARRAYS(PRINT_NAME);
-#undef PRINT_NAME
-    case WASM_ARRAY_ELEMENTS:
-      return "WASM_ARRAY_ELEMENTS";
-    case SHARED_ARRAY_ELEMENTS:
-      return "SHARED_ARRAY_ELEMENTS";
-    case NO_ELEMENTS:
-      return "NO_ELEMENTS";
+#define CASE_NORMAL_KIND(kind) \
+  case kind:                   \
+    return #kind;
+#define CASE_TYPED_ARRAY_KIND(Type, type, TYPE, ctype) \
+  case TYPE##_ELEMENTS:                                \
+    return #TYPE "_ELEMENTS";
+    FOR_ALL_ELEMENTS_KIND(CASE_NORMAL_KIND, CASE_TYPED_ARRAY_KIND)
+#undef CASE_NORMAL_KIND
+#undef CASE_TYPED_ARRAY_KIND
   }
   UNREACHABLE();
 }
@@ -286,6 +247,10 @@ bool UnionElementsKindUptoSize(ElementsKind* a_out, ElementsKind b) {
       break;
   }
   return false;
+}
+
+std::ostream& operator<<(std::ostream& os, ElementsKind kind) {
+  return os << ElementsKindToString(kind);
 }
 
 }  // namespace internal
