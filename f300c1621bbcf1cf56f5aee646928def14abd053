@@ -16,6 +16,52 @@
       "message": "I refactored some APIs to reduce repetitive calls to func-\u003eshared() like https://chromium-review.googlesource.com/c/v8/v8/+/6192936/4/src/api/api.cc",
       "revId": "f300c1621bbcf1cf56f5aee646928def14abd053",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4a893c82_2829dbdc",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5732,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-02-04T08:46:06Z",
+      "side": 1,
+      "message": "nit: might be worthwhile changing here as well",
+      "range": {
+        "startLine": 5730,
+        "startChar": 0,
+        "endLine": 5732,
+        "endChar": 26
+      },
+      "revId": "f300c1621bbcf1cf56f5aee646928def14abd053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "096f2072_0be5ffe3",
+        "filename": "src/api/api.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5741,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-02-04T08:46:06Z",
+      "side": 1,
+      "message": "I think we only need `script` here:\n```suggestion\n  auto script \u003d func-\u003eshared()-\u003escript();\n```",
+      "range": {
+        "startLine": 5741,
+        "startChar": 0,
+        "endLine": 5741,
+        "endChar": 31
+      },
+      "revId": "f300c1621bbcf1cf56f5aee646928def14abd053",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
