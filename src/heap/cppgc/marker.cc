@@ -150,6 +150,19 @@ void MarkerBase::IncrementalMarkingTask::Run() {
   }
 }
 
+namespace {
+
+std::unique_ptr<heap::base::IncrementalMarkingSchedule>
+CreateIncrementalMarkingSchedule(MarkingConfig config) {
+  return config.bailout_of_marking_when_ahead_of_schedule
+             ? ::heap::base::IncrementalMarkingSchedule::
+                   CreateWithZeroMinimumMarkedBytesPerStep()
+             : ::heap::base::IncrementalMarkingSchedule::
+                   CreateWithDefaultMinimumMarkedBytesPerStep();
+}
+
+}  // namespace
+
 MarkerBase::MarkerBase(HeapBase& heap, cppgc::Platform* platform,
                        MarkingConfig config)
     : heap_(heap),
@@ -158,11 +171,22 @@ MarkerBase::MarkerBase(HeapBase& heap, cppgc::Platform* platform,
       foreground_task_runner_(platform_->GetForegroundTaskRunner()),
       mutator_marking_state_(heap, marking_worklists_,
                              heap.compactor().compaction_worklists()),
-      schedule_(config.bailout_of_marking_when_ahead_of_schedule
-                    ? ::heap::base::IncrementalMarkingSchedule::
-                          CreateWithZeroMinimumMarkedBytesPerStep()
-                    : ::heap::base::IncrementalMarkingSchedule::
-                          CreateWithDefaultMinimumMarkedBytesPerStep()) {
+      owned_schedule_(CreateIncrementalMarkingSchedule(config)),
+      schedule_(owned_schedule_.get()) {
+  DCHECK_IMPLIES(config_.collection_type == CollectionType::kMinor,
+                 heap_.generational_gc_supported());
+}
+
+MarkerBase::MarkerBase(HeapBase& heap, cppgc::Platform* platform,
+                       heap::base::IncrementalMarkingSchedule* schedule,
+                       MarkingConfig config)
+    : heap_(heap),
+      config_(config),
+      platform_(platform),
+      foreground_task_runner_(platform_->GetForegroundTaskRunner()),
+      mutator_marking_state_(heap, marking_worklists_,
+                             heap.compactor().compaction_worklists()),
+      schedule_(schedule) {
   DCHECK_IMPLIES(config_.collection_type == CollectionType::kMinor,
                  heap_.generational_gc_supported());
 }
@@ -229,7 +253,7 @@ void MarkerBase::StartMarking() {
         heap().stats_collector(), StatsCollector::kMarkIncrementalStart);
 
     // Performing incremental or concurrent marking.
-    schedule_->NotifyIncrementalMarkingStart();
+    schedule()->NotifyIncrementalMarkingStart();
     // Scanning the stack is expensive so we only do it at the atomic pause.
     VisitLocalRoots(StackState::kNoHeapPointers);
     ScheduleIncrementalMarkingTask();
@@ -588,15 +612,16 @@ void MarkerBase::NotifyConcurrentMarkingOfWorkIfNeeded(
 
 void MarkerBase::AddMutatorThreadMarkedBytes(size_t marked_bytes) {
   mutator_thread_marked_bytes_ += marked_bytes;
-  schedule_->AddMutatorThreadMarkedBytes(marked_bytes);
+  schedule()->AddMutatorThreadMarkedBytes(marked_bytes);
 }
 
 bool MarkerBase::AdvanceMarkingWithLimits(v8::base::TimeDelta max_duration,
                                           size_t marked_bytes_limit) {
   bool is_done = false;
+  last_bytes_marked_ = 0;
   if (V8_LIKELY(!main_marking_disabled_for_testing_)) {
     if (marked_bytes_limit == 0) {
-      marked_bytes_limit = GetNextIncrementalStepDuration(*schedule_, heap_);
+      marked_bytes_limit = GetNextIncrementalStepDuration(*schedule(), heap_);
     }
     StatsCollector::EnabledScope deadline_scope(
         heap().stats_collector(),
@@ -604,7 +629,8 @@ bool MarkerBase::AdvanceMarkingWithLimits(v8::base::TimeDelta max_duration,
         max_duration.InMillisecondsF(), "max_bytes", marked_bytes_limit);
     const auto deadline = v8::base::TimeTicks::Now() + max_duration;
     is_done = ProcessWorklistsWithDeadline(marked_bytes_limit, deadline);
-    AddMutatorThreadMarkedBytes(mutator_marking_state_.RecentlyMarkedBytes());
+    last_bytes_marked_ = mutator_marking_state_.RecentlyMarkedBytes();
+    AddMutatorThreadMarkedBytes(last_bytes_marked_);
   }
   mutator_marking_state_.Publish();
   if (!is_done) {
@@ -628,7 +654,7 @@ bool MarkerBase::ProcessWorklistsWithDeadline(
   do {
     mutator_marking_state_.ResetDidDiscoverNewEphemeronPairs();
     if ((config_.marking_type == MarkingConfig::MarkingType::kAtomic) ||
-        schedule_->ShouldFlushEphemeronPairs()) {
+        schedule()->ShouldFlushEphemeronPairs()) {
       mutator_marking_state_.FlushDiscoveredEphemeronPairs();
     }
 
@@ -749,7 +775,7 @@ bool MarkerBase::IsAheadOfSchedule() const {
       kNumOfBailoutObjectsForNormalTask) {
     return false;
   }
-  if (schedule_->GetCurrentStepInfo().is_behind_expectation()) {
+  if (schedule()->GetCurrentStepInfo().is_behind_expectation()) {
     return false;
   }
   return true;
@@ -785,7 +811,7 @@ Marker::Marker(HeapBase& heap, cppgc::Platform* platform, MarkingConfig config)
       conservative_marking_visitor_(heap, mutator_marking_state_,
                                     marking_visitor_) {
   concurrent_marker_ = std::make_unique<ConcurrentMarker>(
-      heap_, marking_worklists_, *schedule_, platform_);
+      heap_, marking_worklists_, *schedule(), platform_);
 }
 
 }  // namespace internal
