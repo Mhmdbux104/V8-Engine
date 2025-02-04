@@ -56,6 +56,30 @@
       },
       "revId": "df05407674af3d3934a585f9989098f23d09cb9f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "596dc5aa_59ff2a0e",
+        "filename": "src/wasm/wasm-objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2372,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-04T17:38:01Z",
+      "side": 1,
+      "message": "As discussed offline: went for `used_length` instead, because that\u0027s conceptually the same at this point, and introducing another variable for the same thing would also be somewhat confusing.",
+      "parentUuid": "4192ebe3_92035c0d",
+      "range": {
+        "startLine": 2372,
+        "startChar": 2,
+        "endLine": 2372,
+        "endChar": 29
+      },
+      "revId": "df05407674af3d3934a585f9989098f23d09cb9f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
