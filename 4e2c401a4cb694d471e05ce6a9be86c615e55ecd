@@ -33,6 +33,41 @@
       "message": "lgtm",
       "revId": "4e2c401a4cb694d471e05ce6a9be86c615e55ecd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "676387d4_c4b16b1c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-02-04T14:55:53Z",
+      "side": 1,
+      "message": "Thank you, let\u0027s see if `linux-rel` and the other CI bots are happy too...",
+      "revId": "4e2c401a4cb694d471e05ce6a9be86c615e55ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "98e1a39c_41d42ebb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-02-04T14:55:53Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c9f7b2b2_c9b749fd",
+      "revId": "4e2c401a4cb694d471e05ce6a9be86c615e55ecd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
