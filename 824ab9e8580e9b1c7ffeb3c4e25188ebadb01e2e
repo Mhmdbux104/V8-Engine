@@ -69,6 +69,24 @@
       "parentUuid": "aa39062c_ab478c2a",
       "revId": "824ab9e8580e9b1c7ffeb3c4e25188ebadb01e2e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5a5a86ab_23b34643",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-04T23:16:36Z",
+      "side": 1,
+      "message": "Removing the old constructor from x64 sgtm as well.\nCan you upload a separate CL for that?",
+      "parentUuid": "9e4b06c1_35b26dc4",
+      "revId": "824ab9e8580e9b1c7ffeb3c4e25188ebadb01e2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
