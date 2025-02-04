@@ -24,6 +24,7 @@ enum Opcode {
   Goto = "Goto",
   Branch = "Branch",
   TaggedBitcast = "TaggedBitcast",
+  Phi = "Phi",
 }
 
 enum BranchHint {
@@ -443,6 +444,48 @@ class CompactOperationPrinter_WordBinop extends CompactOperationPrinter {
   }
 }
 
+class CompactOperationPrinter_Phi extends CompactOperationPrinter {
+  rep : RegisterRepresentation;
+
+  constructor(operation: TurboshaftGraphOperation, properties: string) {
+    super(operation);
+
+    const options = this.parseOptions(properties, 1);
+    this.rep = toEnum(RegisterRepresentation, options[0]);
+  }
+
+  public override Print(id: number, input: InputPrinter): string {
+    let type_symbol: string;
+    switch (this.rep) {
+      case RegisterRepresentation.Word32:
+        type_symbol = "w32";
+        break;
+      case RegisterRepresentation.Word32:
+        type_symbol = "w64";
+        break;
+      case RegisterRepresentation.Float32:
+        type_symbol = "f32";
+        break;
+      case RegisterRepresentation.Float64:
+        type_symbol = "f64";
+        break;
+      case RegisterRepresentation.Tagged:
+        type_symbol = "T";
+        break;
+      case RegisterRepresentation.Compressed:
+        type_symbol = "C";
+        break;
+      case RegisterRepresentation.Simd128:
+        type_symbol = "S128";
+        break;
+      case RegisterRepresentation.Simd256:
+        type_symbol = "S256";
+        break;
+    }
+    return `v${id} = φ${this.sub(type_symbol)} (${[...Array(this.GetInputCount())].map((_, i) => input(i)).join(',')})`;
+  }
+}
+
 enum Comparison_Kind {
   Equal = "Equal",
   SignedLessThan = "SignedLessThan",
@@ -779,6 +822,8 @@ export class TurboshaftGraphOperation extends Node<TurboshaftGraphEdge<Turboshaf
           return new CompactOperationPrinter_Goto_Branch(this, properties);
         case Opcode.TaggedBitcast:
           return new CompactOperationPrinter_TaggedBitcast(this, properties);
+        case Opcode.Phi:
+          return new CompactOperationPrinter_Phi(this, properties);
         default:
           return null;
       }
