@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "581e1979_3fdf9250",
+        "filename": "src/base/fpu.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-04T11:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "659c55b5_3da87798",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "0cc1c2bb3c7ede088dab77c2192f6ee39967033c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82e8fc8b_5a319a2c",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-02-03T19:57:02Z",
       "side": 1,
       "message": "`bool`",
+      "range": {
+        "startLine": 41,
+        "startChar": 0,
+        "endLine": 41,
+        "endChar": 4
+      },
+      "revId": "0cc1c2bb3c7ede088dab77c2192f6ee39967033c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dc2da6e_a5d1e977",
+        "filename": "src/base/fpu.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 41,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-04T11:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82e8fc8b_5a319a2c",
       "range": {
         "startLine": 41,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f2e498e_b9338768",
+        "filename": "src/base/fpu.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 80,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-04T11:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "12a7c49d_c9c76f18",
+      "range": {
+        "startLine": 80,
+        "startChar": 0,
+        "endLine": 80,
+        "endChar": 4
+      },
+      "revId": "0cc1c2bb3c7ede088dab77c2192f6ee39967033c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2adc706_533a5878",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-02-03T19:57:02Z",
       "side": 1,
       "message": "`SetStatusWord`",
+      "range": {
+        "startLine": 89,
+        "startChar": 2,
+        "endLine": 89,
+        "endChar": 8
+      },
+      "revId": "0cc1c2bb3c7ede088dab77c2192f6ee39967033c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1f235332_e90f4452",
+        "filename": "src/base/fpu.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-04T11:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2adc706_533a5878",
       "range": {
         "startLine": 89,
         "startChar": 2,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "42d53011_9b919595",
+        "filename": "src/base/fpu.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-04T11:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2b63ceee_b89529b7",
+      "range": {
+        "startLine": 1,
+        "startChar": 13,
+        "endLine": 1,
+        "endChar": 17
+      },
+      "revId": "0cc1c2bb3c7ede088dab77c2192f6ee39967033c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "42130db1_f68d8586",
@@ -163,6 +283,30 @@
       "writtenOn": "2025-02-03T19:57:02Z",
       "side": 1,
       "message": "nit: here, too, I\u0027d spell it out: `setFlushDenormals`.",
+      "range": {
+        "startLine": 4040,
+        "startChar": 33,
+        "endLine": 4040,
+        "endChar": 48
+      },
+      "revId": "0cc1c2bb3c7ede088dab77c2192f6ee39967033c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9f6db36b_a9097919",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4040,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-04T11:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "42130db1_f68d8586",
       "range": {
         "startLine": 4040,
         "startChar": 33,
@@ -198,6 +342,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "309d3593_65b4c5f5",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5746,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-04T11:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "989ea276_5f735a06",
+      "range": {
+        "startLine": 5746,
+        "startChar": 28,
+        "endLine": 5746,
+        "endChar": 43
+      },
+      "revId": "0cc1c2bb3c7ede088dab77c2192f6ee39967033c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "39f7aa24_6eccdd82",
         "filename": "src/d8/d8.h",
         "patchSetId": 1
@@ -209,6 +377,30 @@
       "writtenOn": "2025-02-03T19:57:02Z",
       "side": 1,
       "message": "nit: I don\u0027t feel strongly about it, but I\u0027d spell it out for the exposed flag name: `flush-denormals`. \n(The internal function/variable names don\u0027t matter as much, as we can refactor them at any time without impacting scripts / testcases / bot configs / muscle memory / etc.)",
+      "range": {
+        "startLine": 515,
+        "startChar": 47,
+        "endLine": 515,
+        "endChar": 60
+      },
+      "revId": "0cc1c2bb3c7ede088dab77c2192f6ee39967033c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "faf4dd97_99c49757",
+        "filename": "src/d8/d8.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 515,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-04T11:53:34Z",
+      "side": 1,
+      "message": "I just updated everything, figured it was easier to do now rather than later.",
+      "parentUuid": "39f7aa24_6eccdd82",
       "range": {
         "startLine": 515,
         "startChar": 47,
@@ -242,6 +434,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccfcfe59_a947959a",
+        "filename": "test/mjsunit/d8/flush-denorms-flag.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-04T11:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5a8e6c26_0fb6d5d9",
+      "range": {
+        "startLine": 5,
+        "startChar": 12,
+        "endLine": 5,
+        "endChar": 25
+      },
+      "revId": "0cc1c2bb3c7ede088dab77c2192f6ee39967033c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1e020c4d_e9b1e0cf",
@@ -255,6 +471,30 @@
       "writtenOn": "2025-02-03T19:57:02Z",
       "side": 1,
       "message": "nit: remember to change this too",
+      "range": {
+        "startLine": 6,
+        "startChar": 8,
+        "endLine": 6,
+        "endChar": 23
+      },
+      "revId": "0cc1c2bb3c7ede088dab77c2192f6ee39967033c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3eacd489_74b1e158",
+        "filename": "test/mjsunit/d8/flush-denorms-helper.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-04T11:53:34Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1e020c4d_e9b1e0cf",
       "range": {
         "startLine": 6,
         "startChar": 8,
