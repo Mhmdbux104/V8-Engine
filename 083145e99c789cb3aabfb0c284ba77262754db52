@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceebcf45_26b1f79e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-04T13:11:04Z",
+      "side": 1,
+      "message": "ptal.\n\nI already discussed it with clemens that I would like to resurrect the flag since I use it quite heavily when debugging generated code.",
+      "revId": "083145e99c789cb3aabfb0c284ba77262754db52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
