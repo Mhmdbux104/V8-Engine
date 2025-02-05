@@ -6798,6 +6798,41 @@ TNode<Int32T> CodeStubAssembler::TryFloat64ToInt32(TNode<Float64T> value,
   return value32;
 }
 
+TNode<Int52T> CodeStubAssembler::TryFloat64ToInt52(TNode<Float64T> value,
+                                                   Label* if_failed) {
+  DCHECK(Is64());
+  TNode<Int64T> value_int64 = ChangeFloat64ToInt64(value);
+  TNode<Float64T> value_roundtrip = ChangeInt64ToFloat64(value_int64);
+  Label if_int64(this);
+  GotoIfNot(Float64Equal(value, value_roundtrip), if_failed);
+  GotoIfNot(Word64Equal(value_int64, Int64Constant(0)), &if_int64);
+
+  // if (value == -0.0)
+  Branch(Word64Equal(BitcastFloat64ToInt64(value), Int64Constant(0)), &if_int64,
+         if_failed);
+
+  BIND(&if_int64);
+  // Check if Int52, ie (value - kMinInt52) >> 52 == 0.
+  TNode<Int64T> shifted_value = Word64Shr(
+      Int64Sub(value_int64, Int64Constant(kMinInt52)), Uint64Constant(52));
+  GotoIfNot(Word64Equal(shifted_value, Int64Constant(0)), if_failed);
+  return UncheckedCast<Int52T>(value_int64);
+}
+
+TNode<BoolT> CodeStubAssembler::Float64FitsInt52(TNode<Float64T> value) {
+  if (!Is64()) return BoolConstant(false);
+
+  Label done(this);
+  TVARIABLE(BoolT, result, BoolConstant(false));
+
+  TryFloat64ToInt52(value, &done);
+  result = BoolConstant(true);
+  Goto(&done);
+
+  BIND(&done);
+  return result.value();
+}
+
 TNode<Float16RawBitsT> CodeStubAssembler::TruncateFloat64ToFloat16(
     TNode<Float64T> value) {
   TVARIABLE(Float16RawBitsT, float16_out);

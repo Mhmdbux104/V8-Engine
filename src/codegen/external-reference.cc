@@ -885,6 +885,10 @@ ExternalReference ExternalReference::script_context_mutable_heap_number_flag() {
   return ExternalReference(&v8_flags.script_context_mutable_heap_number);
 }
 
+ExternalReference ExternalReference::enable_int52_feedback_flag() {
+  return ExternalReference(&v8_flags.enable_int52_feedback);
+}
+
 ExternalReference ExternalReference::script_context_mutable_heap_int32_flag() {
 #ifdef SUPPORT_SCRIPT_CONTEXT_MUTABLE_HEAP_INT32
   return ExternalReference(&v8_flags.script_context_mutable_heap_int32);

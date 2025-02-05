@@ -4,6 +4,7 @@
 
 #include "src/compiler/js-type-hint-lowering.h"
 
+#include "src/base/logging.h"
 #include "src/compiler/js-graph.h"
 #include "src/compiler/js-heap-broker.h"
 #include "src/compiler/opcodes.h"
@@ -25,6 +26,9 @@ bool BinaryOperationHintToNumberOperationHint(
       return true;
     case BinaryOperationHint::kSignedSmallInputs:
       *number_hint = NumberOperationHint::kSignedSmallInputs;
+      return true;
+    case BinaryOperationHint::kInt52:
+      *number_hint = NumberOperationHint::kInt52;
       return true;
     case BinaryOperationHint::kNumber:
       *number_hint = NumberOperationHint::kNumber;
@@ -48,6 +52,7 @@ bool BinaryOperationHintToBigIntOperationHint(
   switch (binop_hint) {
     case BinaryOperationHint::kSignedSmall:
     case BinaryOperationHint::kSignedSmallInputs:
+    case BinaryOperationHint::kInt52:
     case BinaryOperationHint::kNumber:
     case BinaryOperationHint::kNumberOrOddball:
     case BinaryOperationHint::kAny:
@@ -146,12 +151,16 @@ class JSSpeculativeBinopBuilder final {
       case IrOpcode::kJSAdd:
         if (hint == NumberOperationHint::kSignedSmall) {
           return simplified()->SpeculativeSafeIntegerAdd(hint);
+        } else if (hint == NumberOperationHint::kInt52) {
+          return simplified()->SpeculativeInt52Add(hint);
         } else {
           return simplified()->SpeculativeNumberAdd(hint);
         }
       case IrOpcode::kJSSubtract:
         if (hint == NumberOperationHint::kSignedSmall) {
           return simplified()->SpeculativeSafeIntegerSubtract(hint);
+        } else if (hint == NumberOperationHint::kInt52) {
+          return simplified()->SpeculativeInt52Subtract(hint);
         } else {
           return simplified()->SpeculativeNumberSubtract(hint);
         }

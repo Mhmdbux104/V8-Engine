@@ -1118,6 +1118,8 @@ bool Typer::Visitor::InductionVariablePhiTypeIsPrefixedPoint(
       CASE(NumberSubtract)
       CASE(SpeculativeNumberAdd)
       CASE(SpeculativeNumberSubtract)
+      CASE(SpeculativeInt52Add)
+      CASE(SpeculativeInt52Subtract)
       CASE(SpeculativeSafeIntegerAdd)
       CASE(SpeculativeSafeIntegerSubtract)
 #undef CASE

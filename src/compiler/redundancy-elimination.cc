@@ -60,6 +60,8 @@ Reduction RedundancyElimination::Reduce(Node* node) {
       return ReduceSpeculativeNumberComparison(node);
     case IrOpcode::kSpeculativeNumberAdd:
     case IrOpcode::kSpeculativeNumberSubtract:
+    case IrOpcode::kSpeculativeInt52Add:
+    case IrOpcode::kSpeculativeInt52Subtract:
     case IrOpcode::kSpeculativeSafeIntegerAdd:
     case IrOpcode::kSpeculativeSafeIntegerSubtract:
     case IrOpcode::kSpeculativeToNumber:
@@ -247,8 +249,10 @@ Subsumption CheckSubsumes(Node const* a, Node const* b,
         case IrOpcode::kCheckedUint64ToTaggedSigned:
           break;
         case IrOpcode::kCheckedFloat64ToInt32:
+        case IrOpcode::kCheckedFloat64ToInt52:
         case IrOpcode::kCheckedFloat64ToInt64:
         case IrOpcode::kCheckedTaggedToInt32:
+        case IrOpcode::kCheckedTaggedToInt52:
         case IrOpcode::kCheckedTaggedToInt64: {
           const CheckMinusZeroParameters& ap =
               CheckMinusZeroParametersOf(a->op());
@@ -448,6 +452,8 @@ Reduction RedundancyElimination::ReduceSpeculativeNumberComparison(Node* node) {
 Reduction RedundancyElimination::ReduceSpeculativeNumberOperation(Node* node) {
   DCHECK(node->opcode() == IrOpcode::kSpeculativeNumberAdd ||
          node->opcode() == IrOpcode::kSpeculativeNumberSubtract ||
+         node->opcode() == IrOpcode::kSpeculativeInt52Add ||
+         node->opcode() == IrOpcode::kSpeculativeInt52Subtract ||
          node->opcode() == IrOpcode::kSpeculativeSafeIntegerAdd ||
          node->opcode() == IrOpcode::kSpeculativeSafeIntegerSubtract ||
          node->opcode() == IrOpcode::kSpeculativeToNumber);
