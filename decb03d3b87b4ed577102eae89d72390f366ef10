@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "17b0909c_cc516646",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-02-05T17:17:17Z",
+      "side": 1,
+      "message": "This started from [this comment][1]. I\u0027m not sure if it\u0027s worth it, after all, except for a bug fix in patchset 4 (see separate comment).  PTAL.\n\n[1]: https://chromium-review.googlesource.com/c/v8/v8/+/6230156/comments/d75ae876_995b2ba8",
+      "revId": "decb03d3b87b4ed577102eae89d72390f366ef10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "456a2eb1_609af59b",
+        "filename": "test/unittests/assembler/macro-assembler-arm-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-02-05T17:17:17Z",
+      "side": 1,
+      "message": "This test started failing with my changes, but I cannot see the connection. It\u0027s probably a bug that existed since the zone allocators were added to the macro assembler, and for some reason it did not hit the bots. If we abandon the CL, it should land separately.",
+      "revId": "decb03d3b87b4ed577102eae89d72390f366ef10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
