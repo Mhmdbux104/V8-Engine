@@ -26,6 +26,7 @@
 #include "src/heap/parked-scope.h"
 #include "src/interpreter/bytecode-flags-and-tokens.h"
 #include "src/objects/fixed-array.h"
+#include "src/objects/instance-type-inl.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/js-array.h"
 #include "src/objects/js-generator.h"
@@ -175,21 +176,14 @@ namespace {
 // ---
 
 bool IsStoreToNonEscapedObject(const NodeBase* node) {
-  switch (node->opcode()) {
-    case Opcode::kStoreMap:
-    case Opcode::kStoreTaggedFieldWithWriteBarrier:
-    case Opcode::kStoreTaggedFieldNoWriteBarrier:
-    case Opcode::kStoreScriptContextSlotWithWriteBarrier:
-    case Opcode::kStoreFloat64:
-      DCHECK_GT(node->input_count(), 0);
-      if (InlinedAllocation* alloc =
-              node->input(0).node()->template TryCast<InlinedAllocation>()) {
-        return alloc->HasBeenAnalysed() && alloc->HasBeenElided();
-      }
-      return false;
-    default:
-      return false;
+  if (CanBeStoreToNonEscapedObject(node->opcode())) {
+    DCHECK_GT(node->input_count(), 0);
+    if (InlinedAllocation* alloc =
+            node->input(0).node()->template TryCast<InlinedAllocation>()) {
+      return alloc->HasBeenAnalysed() && alloc->HasBeenElided();
+    }
   }
+  return false;
 }
 
 void PrintInputs(std::ostream& os, MaglevGraphLabeller* graph_labeller,
@@ -382,12 +376,11 @@ size_t GetInputLocationSizeForVirtualObjectSlot(
 
 size_t VirtualObject::InputLocationSizeNeeded(
     VirtualObject::List virtual_objects) const {
-  if (type() != kDefault) return 0;
   size_t size = 0;
-  for (uint32_t i = 0; i < slot_count(); i++) {
-    size += GetInputLocationSizeForVirtualObjectSlot(virtual_objects,
-                                                     slots_.data[i]);
-  }
+  ForEachValueNode([&](ValueNode* value_node) {
+    size +=
+        GetInputLocationSizeForVirtualObjectSlot(virtual_objects, value_node);
+  });
   return size;
 }
 
@@ -5147,40 +5140,47 @@ void StringConcat::GenerateCode(MaglevAssembler* masm,
   DCHECK_EQ(kReturnRegister0, ToRegister(result()));
 }
 
-void StringWrapperConcat::SetValueLocationConstraints() {
-  using D = StringAdd_CheckNoneDescriptor;
-  UseFixed(lhs(), D::GetRegisterParameter(D::kLeft));
-  UseFixed(rhs(), D::GetRegisterParameter(D::kRight));
-  DefineAsFixed(this, kReturnRegister0);
+void StringWrapperUnwrap::SetValueLocationConstraints() {
+  UseRegister(value_input());
+  DefineSameAsFirst(this);
+}
+void StringWrapperUnwrap::GenerateCode(MaglevAssembler* masm,
+                                       const ProcessingState& state) {
+  Register input = ToRegister(value_input());
+  Label done;
+  __ JumpIfString(input, &done, Label::kNear);
+  __ LoadTaggedField(input, input, JSPrimitiveWrapper::kValueOffset);
+  __ bind(&done);
 }
 
-void StringWrapperConcat::GenerateCode(MaglevAssembler* masm,
-                                       const ProcessingState& state) {
-  MaglevAssembler::TemporaryRegisterScope temps(masm);
-
-  Register left = ToRegister(lhs());
-  Label left_done;
-  __ JumpIfString(left, &left_done);
-  __ LoadTaggedField(left, left, JSPrimitiveWrapper::kValueOffset);
-  __ Jump(&left_done);
-
-  __ bind(&left_done);
-
-  Register right = ToRegister(rhs());
-  Label right_done;
-  __ JumpIfString(right, &right_done);
-  __ LoadTaggedField(right, right, JSPrimitiveWrapper::kValueOffset);
-  __ Jump(&right_done);
-
-  __ bind(&right_done);
-
-  __ CallBuiltin<Builtin::kStringAdd_CheckNone>(
-      masm->native_context().object(),  // context
-      left,                             // left
-      right                             // right
-  );
-  masm->DefineExceptionHandlerAndLazyDeoptPoint(this);
-  DCHECK_EQ(kReturnRegister0, ToRegister(result()));
+void ThinStringUnwrap::SetValueLocationConstraints() {
+  UseRegister(value_input());
+  DefineSameAsFirst(this);
+}
+void ThinStringUnwrap::GenerateCode(MaglevAssembler* masm,
+                                    const ProcessingState& state) {
+  Register input = ToRegister(value_input());
+  Label thin, ok;
+  {
+    MaglevAssembler::TemporaryRegisterScope temps(masm);
+    Register scratch = temps.AcquireScratch();
+#ifdef V8_STATIC_ROOTS
+    __ LoadCompressedMap(scratch, input);
+    __ CompareRange(
+        scratch,
+        InstanceTypeChecker::kUniqueMapRangeOfStringType::kThinString.first,
+        InstanceTypeChecker::kUniqueMapRangeOfStringType::kThinString.second);
+    __ JumpIf(kEqual, &thin, Label::kNear);
+#else
+    __ LoadInstanceType(scratch, input);
+    __ TestInt32AndJumpIfAnySet(scratch, kThinStringTagBit, &thin,
+                                Label::kNear);
+#endif  // V8_STATIC_ROOTS
+    __ Jump(&ok, Label::kNear);
+  }
+  __ bind(&thin);
+  __ LoadThinStringValue(input, input);
+  __ bind(&ok);
 }
 
 void StringEqual::SetValueLocationConstraints() {
@@ -7509,7 +7509,9 @@ void AllocationBlock::PrintParams(std::ostream& os,
 
 void InlinedAllocation::PrintParams(std::ostream& os,
                                     MaglevGraphLabeller* graph_labeller) const {
-  os << "(" << *object()->map().object() << ")";
+  if (object()->has_static_map()) {
+    os << "(" << object()->type() << " " << *object()->map().object() << ")";
+  }
 }
 
 void VirtualObject::PrintParams(std::ostream& os,
@@ -7743,6 +7745,9 @@ void StoreFloat64::PrintParams(std::ostream& os,
 void StoreInt32::PrintParams(std::ostream& os,
                              MaglevGraphLabeller* graph_labeller) const {
   os << "(0x" << std::hex << offset() << std::dec << ")";
+  if (IsStoreToNonEscapedObject(this)) {
+    os << " 🪦";
+  }
 }
 
 void StoreTaggedFieldNoWriteBarrier::PrintParams(
