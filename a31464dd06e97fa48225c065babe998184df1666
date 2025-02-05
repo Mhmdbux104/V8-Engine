@@ -16,6 +16,23 @@
       "message": "ptal (this is one of the last ones i promise...)",
       "revId": "a31464dd06e97fa48225c065babe998184df1666",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "87661b55_4ea344c4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-05T08:52:01Z",
+      "side": 1,
+      "message": "Makes sense, LGTM",
+      "revId": "a31464dd06e97fa48225c065babe998184df1666",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
