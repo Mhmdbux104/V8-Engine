@@ -56,6 +56,30 @@
       },
       "revId": "083145e99c789cb3aabfb0c284ba77262754db52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6006f840_614fedd3",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2292,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-05T09:00:53Z",
+      "side": 1,
+      "message": "Sure, we can.\n\nBut I guess then I would need to set both to false. It\u0027s nice to first see the message when you debug and only then choose the trap-only behavior.\n\nThis also means that the value will always be overwritten by debug_code (that\u0027s why I set it to false).",
+      "parentUuid": "7152cc85_08f31b4c",
+      "range": {
+        "startLine": 2292,
+        "startChar": 27,
+        "endLine": 2292,
+        "endChar": 32
+      },
+      "revId": "083145e99c789cb3aabfb0c284ba77262754db52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
