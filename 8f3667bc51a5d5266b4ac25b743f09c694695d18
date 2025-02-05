@@ -1,6 +1,46 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "794b5207_7a658eab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-05T08:15:41Z",
+      "side": 1,
+      "message": "Nico, could you review this?",
+      "revId": "8f3667bc51a5d5266b4ac25b743f09c694695d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1fcd82fe_9dd02d54",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-05T08:15:41Z",
+      "side": 1,
+      "message": "I\u0027m a bit surprised that you need this because values loaded from Float16 arrays are always converted to Float64 once loaded, no? If that\u0027s the case, the you shouldn\u0027t need to update anything here, since TF already knows how to deal with Float64 values in deopts.",
+      "range": {
+        "startLine": 1411,
+        "startChar": 9,
+        "endLine": 1415,
+        "endChar": 55
+      },
+      "revId": "8f3667bc51a5d5266b4ac25b743f09c694695d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43556df9_3f3a3133",
