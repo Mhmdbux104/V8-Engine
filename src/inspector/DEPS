@@ -12,6 +12,7 @@ include_rules = [
   "+src/base/platform/time.h",
   "+src/base/safe_conversions.h",
   "+src/base/template-utils.h",
+  "+src/base/utils/random-number-generator.h",
   "+src/numbers/conversions.h",
   "+src/inspector",
   "+src/tracing",
