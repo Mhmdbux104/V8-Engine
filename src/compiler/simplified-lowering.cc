@@ -258,6 +258,13 @@ constexpr bool SupportsFpParamsInCLinkage() {
 #endif
 }
 
+bool IsLoadFloat16ArrayElement(Node* node) {
+  Operator::Opcode opcode = node->op()->opcode();
+  return (opcode == IrOpcode::kLoadTypedElement ||
+          opcode == IrOpcode::kLoadDataViewElement) &&
+         ExternalArrayTypeOf(node->op()) == kExternalFloat16Array;
+}
+
 }  // namespace
 
 #ifdef DEBUG
@@ -1389,6 +1396,13 @@ class RepresentationSelector {
       DCHECK(type.Is(TypeCache::Get()->kSafeInteger));
       return MachineType(rep, MachineSemantic::kInt64);
     }
+    if (rep == MachineRepresentation::kWord16) {
+      if (type.Is(Type::Number())) {
+        // Loads from Float16Arrays are raw bits as word16s but have the Number
+        // type, since not all archs have native float16 representation.
+        return MachineType::Float64();
+      }
+    }
     MachineType machine_type(rep, DeoptValueSemanticOf(type));
     DCHECK_IMPLIES(
         machine_type.representation() == MachineRepresentation::kWord32,
@@ -1403,12 +1417,17 @@ class RepresentationSelector {
   void VisitStateValues(Node* node) {
     if (propagate<T>()) {
       for (int i = 0; i < node->InputCount(); i++) {
-        // BigInt64s are rematerialized in deoptimization. The other BigInts
-        // must be rematerialized before deoptimization. By propagating an
-        // AnyTagged use, the RepresentationChanger is going to insert the
-        // necessary conversions.
         if (IsLargeBigInt(TypeOf(node->InputAt(i)))) {
+          // BigInt64s are rematerialized in deoptimization. The other BigInts
+          // must be rematerialized before deoptimization. By propagating an
+          // AnyTagged use, the RepresentationChanger is going to insert the
+          // necessary conversions.
           EnqueueInput<T>(node, i, UseInfo::AnyTagged());
+        } else if (IsLoadFloat16ArrayElement(node->InputAt(i))) {
+          // Loads from Float16Arrays are raw bits as word16s but have the
+          // Number type, since not all archs have native float16
+          // representation. Rematerialize them as float64s in deoptimization.
+          EnqueueInput<T>(node, i, UseInfo::Float64());
         } else {
           EnqueueInput<T>(node, i, UseInfo::Any());
         }
@@ -1421,6 +1440,8 @@ class RepresentationSelector {
         Node* input = node->InputAt(i);
         if (IsLargeBigInt(TypeOf(input))) {
           ConvertInput(node, i, UseInfo::AnyTagged());
+        } else if (IsLoadFloat16ArrayElement(input)) {
+          ConvertInput(node, i, UseInfo::Float64());
         }
 
         (*types)[i] =
