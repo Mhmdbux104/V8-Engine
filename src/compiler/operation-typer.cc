@@ -718,6 +718,22 @@ Type OperationTyper::NumberSubtract(Type lhs, Type rhs) {
   return type;
 }
 
+Type OperationTyper::SpeculativeInt52Add(Type lhs, Type rhs) {
+  Type result = SpeculativeNumberAdd(lhs, rhs);
+  if (lhs.Is(cache_->kInt52) || rhs.Is(cache_->kInt52)) {
+    return Type::Intersect(result, cache_->kInt52, zone());
+  }
+  return result;
+}
+
+Type OperationTyper::SpeculativeInt52Subtract(Type lhs, Type rhs) {
+  Type result = SpeculativeNumberSubtract(lhs, rhs);
+  if (lhs.Is(cache_->kInt52) || rhs.Is(cache_->kInt52)) {
+    return Type::Intersect(result, cache_->kInt52, zone());
+  }
+  return result;
+}
+
 Type OperationTyper::SpeculativeSafeIntegerAdd(Type lhs, Type rhs) {
   Type result = SpeculativeNumberAdd(lhs, rhs);
   // If we have a Smi or Int32 feedback, the representation selection will
