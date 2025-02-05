@@ -82,6 +82,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f286dac4_f8eff9c2",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1415,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-05T23:58:23Z",
+      "side": 1,
+      "message": "Yeah, that\u0027s my understanding.",
+      "parentUuid": "9655c6ac_65e15283",
+      "range": {
+        "startLine": 1411,
+        "startChar": 9,
+        "endLine": 1415,
+        "endChar": 55
+      },
+      "revId": "8f3667bc51a5d5266b4ac25b743f09c694695d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "43556df9_3f3a3133",
@@ -95,6 +119,24 @@
       "writtenOn": "2025-02-05T05:22:27Z",
       "side": 1,
       "message": "The reason for `accumulator_rep` being its own variable and being overridden here, instead of just using `GetInfo(accumulator)-\u003erepresentation()` in L1463 below, is that if a new conversion node is inserted, `GetInfo(new_node)` can have an id that\u0027ll go out of bounds of the NodeInfo array in `RepresentationSelector`. I don\u0027t really understand why this works today for the BigInt conversion.",
+      "revId": "8f3667bc51a5d5266b4ac25b743f09c694695d18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8569ad49_686fe68d",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 1479,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-05T23:58:23Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "43556df9_3f3a3133",
       "revId": "8f3667bc51a5d5266b4ac25b743f09c694695d18",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
