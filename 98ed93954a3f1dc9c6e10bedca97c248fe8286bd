@@ -93,6 +93,24 @@
       "parentUuid": "99a03465_b3d4a8db",
       "revId": "98ed93954a3f1dc9c6e10bedca97c248fe8286bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "766a61b7_28315449",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1447167
+      },
+      "writtenOn": "2025-02-05T17:47:08Z",
+      "side": 1,
+      "message": "thanks for pointing out the performance overhead, Connor. I opted to use an id generated based on the process id and an atomic number as suggested by Benedikt. PTAnotherL",
+      "parentUuid": "d2042e5a_4ee31550",
+      "revId": "98ed93954a3f1dc9c6e10bedca97c248fe8286bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
