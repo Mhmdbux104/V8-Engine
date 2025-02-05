@@ -11,9 +11,12 @@
 const babelTemplate = require('@babel/template').default;
 const babelTypes = require('@babel/types');
 
+const assert = require('assert');
 const common = require('./common.js');
 const random = require('../random.js');
 const mutator = require('./mutator.js');
+
+const REPLACE_CROSS_ASYNC_PROB = 0.2;
 
 function _liftExpressionsToStatements(path, nodes) {
   // If the node we're replacing is an expression in an expression statement,
@@ -23,6 +26,42 @@ function _liftExpressionsToStatements(path, nodes) {
   }
 
   return nodes.map(n => babelTypes.expressionStatement(n));
+}
+
+/**
+ * Allow function replacements that don't keep the async property only
+ * with a small probability.
+ */
+function availableReplacementFunctionNames(path, context) {
+  const available = common.availableFunctionNames(path);
+  const oldFunc = path.node.callee.name;
+  available.delete(oldFunc);
+
+  if (random.choose(module.exports.REPLACE_CROSS_ASYNC_PROB)) {
+    return Array.from(available.values());
+  }
+
+  const oldIsAsync = context.asyncFunctions.has(oldFunc);
+  let result = new Array();
+  if (oldIsAsync) {
+    for (const name of available.values()) {
+      if (context.asyncFunctions.has(name)) {
+        result.push(name);
+      }
+    }
+  } else {
+    for (const name of available.values()) {
+      if (!context.asyncFunctions.has(name)) {
+        result.push(name);
+      }
+    }
+  }
+  return result;
+}
+
+function randomReplacementFunctionName(path, context) {
+  const replacements = availableReplacementFunctionNames(path, context);
+  return random.single(replacements);
 }
 
 class FunctionCallMutator extends mutator.Mutator {
@@ -50,13 +89,15 @@ class FunctionCallMutator extends mutator.Mutator {
 
         const probability = random.random();
         if (probability < 0.3) {
-          const randFunc = common.randomFunction(path);
-          if (randFunc) {
+          assert(thisMutator.context);
+          const replacement = randomReplacementFunctionName(
+              path, thisMutator.context);
+          if (replacement) {
             thisMutator.annotate(
                 path.node,
-                `Replaced ${path.node.callee.name} with ${randFunc.name}`);
+                `Replaced ${path.node.callee.name} with ${replacement}`);
 
-            path.node.callee = randFunc;
+            path.node.callee = babelTypes.identifier(replacement);
           }
         } else if (probability < 0.7 && thisMutator.settings.engine == 'v8') {
           const prepareTemplate = babelTemplate(
@@ -145,5 +186,6 @@ class FunctionCallMutator extends mutator.Mutator {
 }
 
 module.exports = {
+  REPLACE_CROSS_ASYNC_PROB: REPLACE_CROSS_ASYNC_PROB,
   FunctionCallMutator: FunctionCallMutator,
 };
