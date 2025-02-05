@@ -583,6 +583,7 @@ DEFINE_BOOL(maglev_destroy_on_background, true,
             "Destroy compilation jobs on background thread")
 DEFINE_BOOL(maglev_inline_api_calls, false,
             "Inline CallApiCallback builtin into generated code")
+DEFINE_BOOL(maglev_cons_string_elision, true, "Fast path for cons strings")
 DEFINE_EXPERIMENTAL_FEATURE(maglev_licm, "loop invariant code motion")
 DEFINE_WEAK_IMPLICATION(maglev_future, maglev_speculative_hoist_phi_untagging)
 DEFINE_WEAK_IMPLICATION(maglev_future, maglev_inline_api_calls)
@@ -1348,8 +1349,8 @@ DEFINE_BOOL(concurrent_osr, true, "enable concurrent OSR")
 DEFINE_BOOL(maglev_escape_analysis, true,
             "avoid inlined allocation of objects that cannot escape")
 DEFINE_BOOL(trace_maglev_escape_analysis, false, "trace maglev escape analysis")
-DEFINE_EXPERIMENTAL_FEATURE(maglev_object_tracking,
-                            "track object changes to avoid escaping them")
+DEFINE_BOOL(maglev_object_tracking, true,
+            "track object changes to avoid escaping them")
 DEFINE_WEAK_IMPLICATION(maglev_future, maglev_object_tracking)
 DEFINE_BOOL(trace_maglev_object_tracking, false,
             "trace load/stores from maglev virtual objects")

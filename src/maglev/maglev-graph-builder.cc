@@ -50,6 +50,7 @@
 #include "src/objects/feedback-vector.h"
 #include "src/objects/fixed-array.h"
 #include "src/objects/heap-number-inl.h"
+#include "src/objects/instance-type-inl.h"
 #include "src/objects/js-array.h"
 #include "src/objects/js-function.h"
 #include "src/objects/js-objects.h"
@@ -2560,6 +2561,196 @@ ReduceResult MaglevGraphBuilder::VisitUnaryOperation() {
   return ReduceResult::Done();
 }
 
+MaybeReduceResult MaglevGraphBuilder::TryBuildNewConsString(
+    ValueNode* left, ValueNode* right, AllocationType allocation_type) {
+  // This optimization is also done by Turboshaft.
+  if (compilation_unit_->info()->for_turboshaft_frontend())
+    return ReduceResult::Fail();
+  if (!v8_flags.maglev_cons_string_elision) return ReduceResult::Fail();
+  bool result_is_cons_string = false;
+  bool left_maybe_thin = true;
+  bool right_maybe_thin = true;
+  bool input_maybe_empty = false;
+
+  size_t min_length = 0;
+
+  auto PrecheckInput = [&](ValueNode* input, bool& maybe_thin) {
+    const PossibleMaps* possible_maps = nullptr;
+    if (const NodeInfo* info = known_node_aspects().TryGetInfoFor(input)) {
+      if (info->possible_maps_are_known()) {
+        possible_maps = &info->possible_maps();
+      }
+    }
+    auto maybe_constant = TryGetConstant(broker(), local_isolate(), input);
+    PossibleMaps const_possible_maps;
+    if (!possible_maps && maybe_constant) {
+      const_possible_maps.insert(maybe_constant->map(broker()), zone());
+      possible_maps = &const_possible_maps;
+      if (maybe_constant->AsString().length() == 0) {
+        input_maybe_empty = true;
+      }
+    }
+    if (possible_maps) {
+      maybe_thin = false;
+      bool all_cons = true;
+      for (auto map : *possible_maps) {
+        auto instance_type = map.instance_type();
+        if (!InstanceTypeChecker::IsConsString(instance_type)) {
+          if (!maybe_constant) {
+            input_maybe_empty = true;
+          }
+          all_cons = false;
+        }
+        if (InstanceTypeChecker::IsThinString(instance_type)) {
+          maybe_thin = true;
+        }
+      }
+      if (all_cons) {
+        result_is_cons_string = true;
+      }
+    } else {
+      switch (input->opcode()) {
+        case Opcode::kNumberToString:
+          break;
+        default:
+          input_maybe_empty = true;
+          break;
+      }
+    }
+
+    if (maybe_constant) {
+      min_length += maybe_constant->AsString().length();
+    } else if (auto inlined = input->TryCast<InlinedAllocation>()) {
+      if (inlined->object()->type() == VirtualObject::kConsString) {
+        result_is_cons_string = true;
+      }
+    } else if (input->Is<StringConcat>()) {
+      maybe_thin = false;
+    }
+    result_is_cons_string =
+        result_is_cons_string || min_length >= ConsString::kMinLength;
+  };
+  PrecheckInput(left, left_maybe_thin);
+  PrecheckInput(right, right_maybe_thin);
+
+  if (!result_is_cons_string) return MaybeReduceResult::Fail();
+  std::cout << ".";
+  ValueNode* left_length = BuildLoadStringLength(left);
+  ValueNode* right_length = BuildLoadStringLength(right);
+
+  // The new length is unused if one length is zero. However we cannot put it
+  // into BuildConsString since that one must return a ValueNode for the Select
+  // below.
+  // TODO(olivf): Find a way to skip it if either string is zero length.
+  ValueNode* new_length;
+  MaybeReduceResult folded =
+      TryFoldInt32BinaryOperation<Operation::kAdd>(left_length, right_length);
+  if (folded.HasValue()) {
+    new_length = folded.value();
+  } else {
+    new_length = AddNewNode<Int32AddWithOverflow>({left_length, right_length});
+  }
+  RETURN_IF_ABORT(TryBuildCheckInt32Condition(
+      new_length, GetInt32Constant(String::kMaxLength),
+      AssertCondition::kUnsignedLessThan, DeoptimizeReason::kStringTooLarge));
+
+  ValueNode* new_map;
+  new_map = GetRootConstant(RootIndex::kConsOneByteStringMap);
+
+  auto BuildConsString = [&]() {
+    if (left_maybe_thin) {
+      left = BuildUnwrapThinString(left);
+    }
+    if (right_maybe_thin) {
+      right = BuildUnwrapThinString(right);
+    }
+
+    VirtualObject* cons_string =
+        CreateConsString(new_map, new_length, left, right);
+    ValueNode* allocation =
+        BuildInlinedAllocation(cons_string, AllocationType::kYoung);
+    // TODO(leszeks): Don't eagerly clear the raw allocation, have the
+    // next side effect clear it.
+    ClearCurrentAllocationBlock();
+    return allocation;
+  };
+
+  if (!input_maybe_empty) {
+    return BuildConsString();
+  }
+
+  return Select(
+      [&](auto& builder) {
+        return BuildBranchIfInt32Compare(builder, Operation::kEqual,
+                                         left_length, GetInt32Constant(0));
+      },
+      [&] { return right; },
+      [&] {
+        return Select(
+            [&](auto& builder) {
+              return BuildBranchIfInt32Compare(builder, Operation::kEqual,
+                                               right_length,
+                                               GetInt32Constant(0));
+            },
+            [&] { return left; }, [&] { return BuildConsString(); });
+      });
+}
+
+ValueNode* MaglevGraphBuilder::BuildUnwrapThinString(ValueNode* input) {
+  DCHECK(!compilation_unit_->info()->for_turboshaft_frontend());
+  DCHECK(NodeTypeIs(GetType(input), NodeType::kString));
+  if (NodeTypeIs(GetType(input), NodeType::kInternalizedString)) return input;
+  switch (input->opcode()) {
+    case Opcode::kNumberToString:
+    case Opcode::kStringConcat:
+    case Opcode::kThinStringUnwrap:
+      return input;
+    default:
+      break;
+  }
+  auto maybe_constant = TryGetConstant(broker(), local_isolate(), input);
+  if (maybe_constant) {
+    DCHECK(maybe_constant->IsString());
+    if (!InstanceTypeChecker::IsThinString(
+            maybe_constant->map(broker()).instance_type())) {
+      return input;
+    }
+  }
+  return AddNewNode<ThinStringUnwrap>({input});
+}
+
+ValueNode* MaglevGraphBuilder::BuildUnwrapStringWrapper(ValueNode* input) {
+  NodeType known_type;
+  DCHECK(NodeTypeIs(GetType(input), NodeType::kStringOrStringWrapper));
+  if (EnsureType(input, NodeType::kString, &known_type)) return input;
+  return AddNewNode<StringWrapperUnwrap>({input});
+}
+
+ReduceResult MaglevGraphBuilder::BuildStringConcat(ValueNode* left,
+                                                   ValueNode* right) {
+  if (RootConstant* root_constant = left->TryCast<RootConstant>()) {
+    if (root_constant->index() == RootIndex::kempty_string) {
+      BuildCheckString(right);
+      // The right side is already in the accumulator register.
+      return ReduceResult::Done();
+    }
+  }
+  if (RootConstant* root_constant = right->TryCast<RootConstant>()) {
+    if (root_constant->index() == RootIndex::kempty_string) {
+      BuildCheckString(left);
+      MoveNodeBetweenRegisters(iterator_.GetRegisterOperand(0),
+                               interpreter::Register::virtual_accumulator());
+      return ReduceResult::Done();
+    }
+  }
+  BuildCheckString(left);
+  BuildCheckString(right);
+  PROCESS_AND_RETURN_IF_DONE(TryBuildNewConsString(left, right),
+                             SetAccumulator);
+  SetAccumulator(AddNewNode<StringConcat>({left, right}));
+  return ReduceResult::Done();
+}
+
 template <Operation kOperation>
 ReduceResult MaglevGraphBuilder::VisitBinaryOperation() {
   FeedbackNexus nexus = FeedbackNexusForOperand(1);
@@ -2594,26 +2785,7 @@ ReduceResult MaglevGraphBuilder::VisitBinaryOperation() {
       if constexpr (kOperation == Operation::kAdd) {
         ValueNode* left = LoadRegister(0);
         ValueNode* right = GetAccumulator();
-        if (RootConstant* root_constant = left->TryCast<RootConstant>()) {
-          if (root_constant->index() == RootIndex::kempty_string) {
-            BuildCheckString(right);
-            // The right side is already in the accumulator register.
-            return ReduceResult::Done();
-          }
-        }
-        if (RootConstant* root_constant = right->TryCast<RootConstant>()) {
-          if (root_constant->index() == RootIndex::kempty_string) {
-            BuildCheckString(left);
-            MoveNodeBetweenRegisters(
-                iterator_.GetRegisterOperand(0),
-                interpreter::Register::virtual_accumulator());
-            return ReduceResult::Done();
-          }
-        }
-        BuildCheckString(left);
-        BuildCheckString(right);
-        SetAccumulator(AddNewNode<StringConcat>({left, right}));
-        return ReduceResult::Done();
+        return BuildStringConcat(left, right);
       }
       break;
     case BinaryOperationHint::kStringOrStringWrapper:
@@ -2625,8 +2797,8 @@ ReduceResult MaglevGraphBuilder::VisitBinaryOperation() {
           ValueNode* right = GetAccumulator();
           BuildCheckStringOrStringWrapper(left);
           BuildCheckStringOrStringWrapper(right);
-          SetAccumulator(AddNewNode<StringWrapperConcat>({left, right}));
-          return ReduceResult::Done();
+          return BuildStringConcat(BuildUnwrapStringWrapper(left),
+                                   BuildUnwrapStringWrapper(right));
         }
       }
       [[fallthrough]];
@@ -4184,9 +4356,21 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kHoleyFloat64ToTagged:
       return NodeType::kNumberOrOddball;
     case Opcode::kAllocationBlock:
-    case Opcode::kInlinedAllocation:
-      return StaticTypeForMap(node->Cast<InlinedAllocation>()->object()->map(),
-                              broker);
+    case Opcode::kInlinedAllocation: {
+      auto obj = node->Cast<InlinedAllocation>()->object();
+      if (obj->has_static_map()) {
+        return StaticTypeForMap(obj->map(), broker);
+      } else {
+        switch (obj->type()) {
+          case VirtualObject::kConsString:
+            return NodeType::kString;
+          case VirtualObject::kDefault:
+          case VirtualObject::kHeapNumber:
+          case VirtualObject::kFixedDoubleArray:
+            UNREACHABLE();
+        }
+      }
+    }
     case Opcode::kRootConstant: {
       RootConstant* constant = node->Cast<RootConstant>();
       switch (constant->index()) {
@@ -4216,7 +4400,8 @@ NodeType StaticTypeForNode(compiler::JSHeapBroker* broker,
     case Opcode::kToString:
     case Opcode::kNumberToString:
     case Opcode::kStringConcat:
-    case Opcode::kStringWrapperConcat:
+    case Opcode::kStringWrapperUnwrap:
+    case Opcode::kThinStringUnwrap:
       return NodeType::kString;
     case Opcode::kCheckedInternalizedString:
       return NodeType::kInternalizedString;
@@ -4981,7 +5166,6 @@ bool MaglevGraphBuilder::CanElideWriteBarrier(ValueNode* object,
 void MaglevGraphBuilder::BuildInitializeStore(InlinedAllocation* object,
                                               ValueNode* value, int offset) {
   const bool value_is_trusted = value->Is<TrustedConstant>();
-  DCHECK(value->is_tagged());
   if (InlinedAllocation* inlined_value = value->TryCast<InlinedAllocation>()) {
     // Add to the escape set.
     auto escape_deps = graph()->allocations_escape_map().find(object);
@@ -4994,12 +5178,22 @@ void MaglevGraphBuilder::BuildInitializeStore(InlinedAllocation* object,
     inlined_value->AddNonEscapingUses();
   }
   if (value_is_trusted) {
+    DCHECK(value->is_tagged());
     BuildStoreTrustedPointerField(object, value, offset,
                                   value->Cast<TrustedConstant>()->tag(),
                                   StoreTaggedMode::kInitializing);
   } else {
-    BuildStoreTaggedField(object, value, offset,
-                          StoreTaggedMode::kInitializing);
+    switch (value->value_representation()) {
+      case ValueRepresentation::kTagged:
+        BuildStoreTaggedField(object, value, offset,
+                              StoreTaggedMode::kInitializing);
+        break;
+      case ValueRepresentation::kInt32:
+        AddNewNode<StoreInt32>({object, value}, offset);
+        break;
+      default:
+        UNREACHABLE();
+    }
   }
 }
 
@@ -5018,17 +5212,20 @@ bool IsEscaping(Graph* graph, InlinedAllocation* alloc) {
 
 bool VerifyIsNotEscaping(VirtualObject::List vos, InlinedAllocation* alloc) {
   for (VirtualObject* vo : vos) {
-    if (vo->type() != VirtualObject::kDefault) continue;
     if (vo->allocation() == alloc) continue;
-    for (uint32_t i = 0; i < vo->slot_count(); i++) {
-      ValueNode* nested_value = vo->get_by_index(i);
-      if (!nested_value->Is<InlinedAllocation>()) continue;
+    bool escaped = false;
+    vo->ForEachValueNode([&](ValueNode* nested_value) {
+      if (escaped) return;
+      if (!nested_value->Is<InlinedAllocation>()) return;
       ValueNode* nested_alloc = nested_value->Cast<InlinedAllocation>();
       if (nested_alloc == alloc) {
-        if (vo->allocation()->IsEscaping()) return false;
-        if (!VerifyIsNotEscaping(vos, vo->allocation())) return false;
+        if (vo->allocation()->IsEscaping() ||
+            !VerifyIsNotEscaping(vos, vo->allocation())) {
+          escaped = true;
+        }
       }
-    }
+    });
+    if (escaped) return false;
   }
   return true;
 }
@@ -7010,6 +7207,12 @@ ValueNode* MaglevGraphBuilder::BuildLoadStringLength(ValueNode* string) {
                 << PrintNode(graph_labeller(), result.value()) << std::endl;
     }
     return result.value();
+  }
+  if (auto allocation = string->TryCast<InlinedAllocation>()) {
+    return allocation->object()->string_length();
+  }
+  if (auto const_string = TryGetConstant(broker(), local_isolate(), string)) {
+    return GetInt32Constant(const_string->AsString().length());
   }
   ValueNode* result = AddNewNode<StringLength>({string});
   RecordKnownProperty(string,
@@ -12131,23 +12334,9 @@ MaglevGraphBuilder::TryReadBoilerplateForFastLiteral(
 
 VirtualObject* MaglevGraphBuilder::DeepCopyVirtualObject(VirtualObject* old) {
   CHECK_EQ(old->type(), VirtualObject::kDefault);
-  ValueNode** slots = zone()->AllocateArray<ValueNode*>(old->slot_count());
-  VirtualObject* vobject = NodeBase::New<VirtualObject>(
-      zone(), 0, old->map(), NewObjectId(), old->slot_count(), slots);
+  VirtualObject* vobject = old->Clone(NewObjectId(), zone());
   current_interpreter_frame_.add_object(vobject);
-  for (int i = 0; i < static_cast<int>(old->slot_count()); i++) {
-    vobject->set_by_index(i, old->get_by_index(i));
-  }
-  vobject->set_allocation(old->allocation());
   old->allocation()->UpdateObject(vobject);
-  return vobject;
-}
-
-VirtualObject* MaglevGraphBuilder::CreateVirtualObjectForMerge(
-    compiler::MapRef map, uint32_t slot_count) {
-  ValueNode** slots = zone()->AllocateArray<ValueNode*>(slot_count);
-  VirtualObject* vobject = NodeBase::New<VirtualObject>(
-      zone(), 0, map, NewObjectId(), slot_count, slots);
   return vobject;
 }
 
@@ -12176,6 +12365,15 @@ VirtualObject* MaglevGraphBuilder::CreateDoubleFixedArray(
       zone(), 0, broker()->fixed_double_array_map(), NewObjectId(),
       elements_length, elements);
   return vobject;
+}
+
+VirtualObject* MaglevGraphBuilder::CreateConsString(ValueNode* map,
+                                                    ValueNode* length,
+                                                    ValueNode* first,
+                                                    ValueNode* second) {
+  return NodeBase::New<VirtualObject>(
+      zone(), 0, NewObjectId(),
+      VirtualObject::ConsString{map, length, {first, second}});
 }
 
 VirtualObject* MaglevGraphBuilder::CreateJSObject(compiler::MapRef map) {
@@ -12430,9 +12628,7 @@ void MaglevGraphBuilder::AddNonEscapingUses(InlinedAllocation* allocation,
 }
 
 void MaglevGraphBuilder::AddDeoptUse(VirtualObject* vobject) {
-  if (vobject->type() != VirtualObject::kDefault) return;
-  for (uint32_t i = 0; i < vobject->slot_count(); i++) {
-    ValueNode* value = vobject->get_by_index(i);
+  vobject->ForEachValueNode([&](ValueNode* value) {
     if (InlinedAllocation* nested_allocation =
             value->TryCast<InlinedAllocation>()) {
       VirtualObject* nested_object =
@@ -12446,7 +12642,27 @@ void MaglevGraphBuilder::AddDeoptUse(VirtualObject* vobject) {
                value->opcode() != Opcode::kRestLength) {
       AddDeoptUse(value);
     }
-  }
+  });
+}
+
+ValueNode* MaglevGraphBuilder::BuildInlinedAllocationForConsString(
+    VirtualObject* vobject, AllocationType allocation_type) {
+  InlinedAllocation* allocation =
+      ExtendOrReallocateCurrentAllocationBlock(allocation_type, vobject);
+  DCHECK_EQ(vobject->cons_string().length->value_representation(),
+            ValueRepresentation::kInt32);
+  AddNonEscapingUses(allocation, 5);
+  BuildInitializeStore(allocation, vobject->cons_string().map,
+                       HeapObject::kMapOffset);
+  BuildInitializeStore(allocation, GetInt32Constant(Name::kEmptyHashField),
+                       offsetof(ConsString, raw_hash_field_));
+  BuildInitializeStore(allocation, vobject->cons_string().length,
+                       offsetof(ConsString, length_));
+  BuildInitializeStore(allocation, vobject->cons_string().first(),
+                       offsetof(ConsString, first_));
+  BuildInitializeStore(allocation, vobject->cons_string().second(),
+                       offsetof(ConsString, second_));
+  return allocation;
 }
 
 ValueNode* MaglevGraphBuilder::BuildInlinedAllocationForHeapNumber(
@@ -12488,40 +12704,47 @@ ValueNode* MaglevGraphBuilder::BuildInlinedAllocationForDoubleFixedArray(
 ValueNode* MaglevGraphBuilder::BuildInlinedAllocation(
     VirtualObject* vobject, AllocationType allocation_type) {
   current_interpreter_frame_.add_object(vobject);
-  if (vobject->type() == VirtualObject::kHeapNumber) {
-    return BuildInlinedAllocationForHeapNumber(vobject, allocation_type);
-  }
-  if (vobject->type() == VirtualObject::kFixedDoubleArray) {
-    return BuildInlinedAllocationForDoubleFixedArray(vobject, allocation_type);
-  }
-  SmallZoneVector<ValueNode*, 8> values(vobject->slot_count(), zone());
-  for (uint32_t i = 0; i < vobject->slot_count(); i++) {
-    ValueNode* node = vobject->get_by_index(i);
-    if (node->Is<VirtualObject>()) {
-      VirtualObject* nested = node->Cast<VirtualObject>();
-      node = BuildInlinedAllocation(nested, allocation_type);
-      vobject->set_by_index(i, node);
-    } else if (node->Is<Float64Constant>()) {
-      node = BuildInlinedAllocationForHeapNumber(
-          CreateHeapNumber(node->Cast<Float64Constant>()->value()),
-          allocation_type);
-    } else {
-      node = GetTaggedValue(node);
+  switch (vobject->type()) {
+    case VirtualObject::kHeapNumber:
+      return BuildInlinedAllocationForHeapNumber(vobject, allocation_type);
+    case VirtualObject::kFixedDoubleArray:
+      return BuildInlinedAllocationForDoubleFixedArray(vobject,
+                                                       allocation_type);
+    case VirtualObject::kConsString:
+      return BuildInlinedAllocationForConsString(vobject, allocation_type);
+    case VirtualObject::kDefault: {
+      SmallZoneVector<ValueNode*, 8> values(zone());
+      vobject->ForEachValueNodeInput([&](ValueNode* node, ValueNode*& input) {
+        if (node->Is<VirtualObject>()) {
+          VirtualObject* nested = node->Cast<VirtualObject>();
+          node = BuildInlinedAllocation(nested, allocation_type);
+          input = node;
+        } else if (node->Is<Float64Constant>()) {
+          node = BuildInlinedAllocationForHeapNumber(
+              CreateHeapNumber(node->Cast<Float64Constant>()->value()),
+              allocation_type);
+        } else {
+          node = GetTaggedValue(node);
+        }
+        values.push_back(node);
+      });
+      InlinedAllocation* allocation =
+          ExtendOrReallocateCurrentAllocationBlock(allocation_type, vobject);
+      AddNonEscapingUses(allocation, static_cast<int>(values.size()));
+      if (vobject->has_static_map()) {
+        AddNonEscapingUses(allocation, 1);
+        BuildStoreMap(allocation, vobject->map(),
+                      StoreMap::initializing_kind(allocation_type));
+      }
+      for (uint32_t i = 0; i < values.size(); i++) {
+        BuildInitializeStore(allocation, values[i], (i + 1) * kTaggedSize);
+      }
+      if (is_loop_effect_tracking()) {
+        loop_effects_->allocations.insert(allocation);
+      }
+      return allocation;
     }
-    values[i] = node;
   }
-  InlinedAllocation* allocation =
-      ExtendOrReallocateCurrentAllocationBlock(allocation_type, vobject);
-  AddNonEscapingUses(allocation, vobject->slot_count() + 1);
-  BuildStoreMap(allocation, vobject->map(),
-                StoreMap::initializing_kind(allocation_type));
-  for (uint32_t i = 0; i < vobject->slot_count(); i++) {
-    BuildInitializeStore(allocation, values[i], (i + 1) * kTaggedSize);
-  }
-  if (is_loop_effect_tracking()) {
-    loop_effects_->allocations.insert(allocation);
-  }
-  return allocation;
 }
 
 ValueNode* MaglevGraphBuilder::BuildInlinedArgumentsElements(int start_index,

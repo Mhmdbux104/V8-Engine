@@ -167,11 +167,7 @@ class LoopOptimizationProcessor {
 
 template <typename NodeT>
 constexpr bool CanBeStoreToNonEscapedObject() {
-  return std::is_same_v<NodeT, StoreMap> ||
-         std::is_same_v<NodeT, StoreTaggedFieldWithWriteBarrier> ||
-         std::is_same_v<NodeT, StoreTaggedFieldNoWriteBarrier> ||
-         std::is_same_v<NodeT, StoreTrustedPointerFieldWithWriteBarrier> ||
-         std::is_same_v<NodeT, StoreFloat64>;
+  return CanBeStoreToNonEscapedObject(NodeBase::opcode_of<NodeT>);
 }
 
 class AnyUseMarkingProcessor {
@@ -254,6 +250,8 @@ class AnyUseMarkingProcessor {
         // Try to capture the allocation. This can still change if a escaped
         // allocation has this value as one of its dependencies.
         alloc->SetElided();
+        if (alloc->object()->type() == VirtualObject::kConsString)
+          std::cout << "-";
       }
     }
     // Check that we've reached a fixpoint.
