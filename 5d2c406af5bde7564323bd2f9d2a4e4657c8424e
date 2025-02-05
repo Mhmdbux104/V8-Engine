@@ -16,6 +16,24 @@
       "message": "`iterator_symbol()` name is already handled here, but it reports a slightly different error location. In case of `--no-lazy-feedback-allocation` we ended up generatig error via this method.\n\nThis is a follow-up to https://crrev.com/c/3013935.",
       "revId": "5d2c406af5bde7564323bd2f9d2a4e4657c8424e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f1d9774_52bd669a",
+        "filename": "src/ic/ic.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 419,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-02-05T09:03:22Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "a5608372_0f00803d",
+      "revId": "5d2c406af5bde7564323bd2f9d2a4e4657c8424e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
