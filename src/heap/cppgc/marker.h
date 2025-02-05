@@ -98,6 +98,10 @@ class V8_EXPORT_PRIVATE MarkerBase {
       v8::base::TimeDelta = kMaximumIncrementalStepDuration,
       size_t marked_bytes_limit = 0);
 
+  // Returns the size of the bytes marked in the last invocation of
+  // `AdvanceMarkingWithLimits()`.
+  size_t last_bytes_marked() const { return last_bytes_marked_; }
+
   // Signals leaving the atomic marking pause. This method expects no more
   // objects to be marked and merely updates marking states if needed.
   void LeaveAtomicPause();
@@ -160,14 +164,16 @@ class V8_EXPORT_PRIVATE MarkerBase {
       v8::base::TimeDelta::FromMilliseconds(2);
 
   MarkerBase(HeapBase&, cppgc::Platform*, MarkingConfig);
+  MarkerBase(HeapBase&, cppgc::Platform*,
+             heap::base::IncrementalMarkingSchedule*, MarkingConfig);
 
   virtual cppgc::Visitor& visitor() = 0;
   virtual ConservativeTracingVisitor& conservative_visitor() = 0;
   virtual heap::base::StackVisitor& stack_visitor() = 0;
 
-  heap::base::IncrementalMarkingSchedule* schedule() { return schedule_.get(); }
+  heap::base::IncrementalMarkingSchedule* schedule() { return schedule_; }
   const heap::base::IncrementalMarkingSchedule* schedule() const {
-    return schedule_.get();
+    return schedule_;
   }
 
   // Processes the worklists with given deadlines. The deadlines are only
@@ -204,9 +210,11 @@ class V8_EXPORT_PRIVATE MarkerBase {
 
   MarkingWorklists marking_worklists_;
   MutatorMarkingState mutator_marking_state_;
+  size_t last_bytes_marked_ = 0;
   bool is_marking_{false};
 
-  std::unique_ptr<heap::base::IncrementalMarkingSchedule> schedule_;
+  std::unique_ptr<heap::base::IncrementalMarkingSchedule> owned_schedule_;
+  heap::base::IncrementalMarkingSchedule* schedule_;
   std::unique_ptr<ConcurrentMarkerBase> concurrent_marker_{nullptr};
 
   size_t mutator_thread_marked_bytes_ = 0;
