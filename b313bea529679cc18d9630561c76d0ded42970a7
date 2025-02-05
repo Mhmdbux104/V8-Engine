@@ -16,6 +16,69 @@
       "message": "Looks like I didn\u0027t review fpu.cc hard enough originally 😊\n\n+Leszek for src/base/fpu.cc",
       "revId": "b313bea529679cc18d9630561c76d0ded42970a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65089863_832806a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-05T10:00:09Z",
+      "side": 1,
+      "message": "LGTM with clarification questions.",
+      "revId": "b313bea529679cc18d9630561c76d0ded42970a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37615037_6b18bdf6",
+        "filename": "test/mjsunit/wasm/denormals.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-05T10:00:09Z",
+      "side": 1,
+      "message": "So who controls this in the browser? Will this be consistent when running wasm or can this change many times during the lifetime of a wasm function?",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "b313bea529679cc18d9630561c76d0ded42970a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0a0e5448_aa643d20",
+        "filename": "test/mjsunit/wasm/denormals.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-05T10:00:09Z",
+      "side": 1,
+      "message": "So the behavior doesn\u0027t only depend on the instantiation time but also on the actual flag value when running it? I\u0027m not sure I fully understand this.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 41
+      },
+      "revId": "b313bea529679cc18d9630561c76d0ded42970a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
