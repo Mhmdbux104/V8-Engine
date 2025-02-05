@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c1a98dc5_c889f777",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-05T15:56:31Z",
+      "side": 1,
+      "message": "Seems like a wash on perf, so I\u0027ll take the refactor.",
+      "revId": "45a7eaf3db933dbf21fc0ac0c0cdbb6f6c2d8e8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
