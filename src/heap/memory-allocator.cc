@@ -16,6 +16,7 @@
 #include "src/heap/heap-inl.h"
 #include "src/heap/heap.h"
 #include "src/heap/memory-chunk-metadata.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-metadata.h"
 #include "src/heap/read-only-spaces.h"
 #include "src/heap/zapping.h"
@@ -59,7 +60,12 @@ MemoryAllocator::MemoryAllocator(Isolate* isolate,
       code_page_allocator_(code_page_allocator),
       trusted_page_allocator_(trusted_page_allocator),
       capacity_(RoundUp(capacity, PageMetadata::kPageSize)),
-      pool_(this) {
+      pool_(this)
+#ifdef V8_COMPRESS_POINTERS
+      ,
+      data_pages_registry_(isolate_)
+#endif  // V8_COMPRESS_POINTERS
+{
   DCHECK_NOT_NULL(data_page_allocator_);
   DCHECK_NOT_NULL(code_page_allocator_);
   DCHECK_NOT_NULL(trusted_page_allocator_);
@@ -376,10 +382,11 @@ void MemoryAllocator::PerformFreeMemory(MutablePageMetadata* chunk_metadata) {
   DeleteMemoryChunk(chunk_metadata);
 }
 
-void MemoryAllocator::Free(MemoryAllocator::FreeMode mode,
+void MemoryAllocator::Free(AllocationSpace space,
+                           MemoryAllocator::FreeMode mode,
                            MutablePageMetadata* chunk_metadata) {
   MemoryChunk* chunk = chunk_metadata->Chunk();
-  RecordMemoryChunkDestroyed(chunk);
+  RecordMemoryChunkDestroyed(space, chunk);
 
   switch (mode) {
     case FreeMode::kImmediately:
@@ -458,7 +465,7 @@ PageMetadata* MemoryAllocator::AllocatePage(
 #endif  // DEBUG
 
   space->InitializePage(metadata);
-  RecordMemoryChunkCreated(chunk);
+  RecordMemoryChunkCreated(space->identity(), chunk);
   return metadata;
 }
 
@@ -523,7 +530,7 @@ LargePageMetadata* MemoryAllocator::AllocateLargePage(
   if (chunk->executable()) RegisterExecutableMemoryChunk(metadata);
 #endif  // DEBUG
 
-  RecordMemoryChunkCreated(chunk);
+  RecordMemoryChunkCreated(space->identity(), chunk);
   return metadata;
 }
 
@@ -580,57 +587,66 @@ bool MemoryAllocator::SetPermissionsOnExecutableMemoryChunk(VirtualMemory* vm,
 }
 
 const MemoryChunk* MemoryAllocator::LookupChunkContainingAddress(
-    Address addr) const {
+    Address addr, ChunkLookupMode mode) const {
   // All threads should be either parked or in a safepoint whenever this method
   // is called, thus pages cannot be allocated or freed at the same time and a
   // mutex is not required here.
-  // As the address may not correspond to a valid heap object, the chunk we
-  // obtain below is not necessarily a valid chunk.
-  MemoryChunk* chunk = MemoryChunk::FromAddress(addr);
-  // Check if it corresponds to a known normal or large page.
-  if (auto normal_page_it = normal_pages_.find(chunk);
-      normal_page_it != normal_pages_.end()) {
-    // The chunk is a normal page.
-    // auto* normal_page = PageMetadata::cast(chunk);
-    DCHECK_LE((*normal_page_it)->address(), addr);
-    if (chunk->Metadata()->Contains(addr)) return chunk;
-  } else if (auto large_page_it = large_pages_.upper_bound(chunk);
-             large_page_it != large_pages_.begin()) {
-    // The chunk could be inside a large page.
-    DCHECK_IMPLIES(large_page_it != large_pages_.end(),
-                   addr < (*large_page_it)->address());
-    auto* large_page_chunk = *std::next(large_page_it, -1);
-    DCHECK_NOT_NULL(large_page_chunk);
-    DCHECK_LE(large_page_chunk->address(), addr);
-    if (large_page_chunk->Metadata()->Contains(addr)) return large_page_chunk;
+  if (const MemoryChunk* chunk = data_pages_registry_.GetPageForAddress(addr)) {
+    return chunk;
   }
-  // Not found in any page.
-  return nullptr;
+  if (mode == ChunkLookupMode::kDataOnly) {
+    return nullptr;
+  }
+  return non_data_pages_registry_.GetPageForAddress(addr);
 }
 
-void MemoryAllocator::RecordMemoryChunkCreated(const MemoryChunk* chunk) {
+void MemoryAllocator::RecordMemoryChunkCreated(AllocationSpace space,
+                                               const MemoryChunk* chunk) {
   base::SpinningMutexGuard guard(&chunks_mutex_);
-  if (chunk->IsLargePage()) {
-    auto result = large_pages_.insert(chunk);
-    USE(result);
-    DCHECK(result.second);
-  } else {
-    auto result = normal_pages_.insert(chunk);
-    USE(result);
-    DCHECK(result.second);
+  switch (space) {
+    case CODE_SPACE:
+    case CODE_LO_SPACE:
+    case TRUSTED_SPACE:
+    case SHARED_TRUSTED_SPACE:
+    case TRUSTED_LO_SPACE:
+    case SHARED_TRUSTED_LO_SPACE:
+      if (chunk->IsLargePage()) {
+        non_data_pages_registry_.AddLargePage(chunk);
+      } else {
+        non_data_pages_registry_.AddNormalPage(chunk);
+      }
+      break;
+    default:
+      if (chunk->IsLargePage()) {
+        data_pages_registry_.AddLargePage(chunk);
+      } else {
+        data_pages_registry_.AddNormalPage(chunk);
+      }
   }
 }
 
-void MemoryAllocator::RecordMemoryChunkDestroyed(const MemoryChunk* chunk) {
+void MemoryAllocator::RecordMemoryChunkDestroyed(AllocationSpace space,
+                                                 const MemoryChunk* chunk) {
   base::SpinningMutexGuard guard(&chunks_mutex_);
-  if (chunk->IsLargePage()) {
-    auto size = large_pages_.erase(chunk);
-    USE(size);
-    DCHECK_EQ(1u, size);
-  } else {
-    auto size = normal_pages_.erase(chunk);
-    USE(size);
-    DCHECK_EQ(1u, size);
+  switch (space) {
+    case CODE_SPACE:
+    case CODE_LO_SPACE:
+    case TRUSTED_SPACE:
+    case SHARED_TRUSTED_SPACE:
+    case TRUSTED_LO_SPACE:
+    case SHARED_TRUSTED_LO_SPACE:
+      if (chunk->IsLargePage()) {
+        non_data_pages_registry_.RemoveLargePage(chunk);
+      } else {
+        non_data_pages_registry_.RemoveNormalPage(chunk);
+      }
+      break;
+    default:
+      if (chunk->IsLargePage()) {
+        data_pages_registry_.RemoveLargePage(chunk);
+      } else {
+        data_pages_registry_.RemoveNormalPage(chunk);
+      }
   }
 }
 
