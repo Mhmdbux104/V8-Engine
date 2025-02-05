@@ -275,8 +275,12 @@ class UnifiedHeapConservativeMarkingVisitor final
 
 class UnifiedHeapMarker final : public cppgc::internal::MarkerBase {
  public:
+  UnifiedHeapMarker(cppgc::internal::HeapBase& cpp_heap,
+                    cppgc::Platform* platform,
+                    cppgc::internal::MarkingConfig config);
   UnifiedHeapMarker(Heap* v8_heap, cppgc::internal::HeapBase& cpp_heap,
                     cppgc::Platform* platform,
+                    ::heap::base::IncrementalMarkingSchedule* schedule,
                     cppgc::internal::MarkingConfig config);
 
   ~UnifiedHeapMarker() final = default;
@@ -310,11 +314,26 @@ class UnifiedHeapMarker final : public cppgc::internal::MarkerBase {
   UnifiedHeapConservativeMarkingVisitor conservative_marking_visitor_;
 };
 
-UnifiedHeapMarker::UnifiedHeapMarker(Heap* v8_heap,
-                                     cppgc::internal::HeapBase& heap,
+UnifiedHeapMarker::UnifiedHeapMarker(cppgc::internal::HeapBase& heap,
                                      cppgc::Platform* platform,
                                      cppgc::internal::MarkingConfig config)
     : cppgc::internal::MarkerBase(heap, platform, config),
+      mutator_unified_heap_marking_state_(nullptr, nullptr,
+                                          config.collection_type),
+      marking_visitor_(std::make_unique<MutatorUnifiedHeapMarkingVisitor>(
+          heap, mutator_marking_state_, mutator_unified_heap_marking_state_)),
+      conservative_marking_visitor_(heap, mutator_marking_state_,
+                                    *marking_visitor_) {
+  concurrent_marker_ = std::make_unique<UnifiedHeapConcurrentMarker>(
+      heap_, nullptr, marking_worklists_, *schedule(), platform_,
+      mutator_unified_heap_marking_state_, config.collection_type);
+}
+
+UnifiedHeapMarker::UnifiedHeapMarker(
+    Heap* v8_heap, cppgc::internal::HeapBase& heap, cppgc::Platform* platform,
+    ::heap::base::IncrementalMarkingSchedule* non_owned_schedule,
+    cppgc::internal::MarkingConfig config)
+    : cppgc::internal::MarkerBase(heap, platform, non_owned_schedule, config),
       mutator_unified_heap_marking_state_(v8_heap, nullptr,
                                           config.collection_type),
       marking_visitor_(std::make_unique<MutatorUnifiedHeapMarkingVisitor>(
@@ -780,9 +799,16 @@ void CppHeap::InitializeMarking(CollectionType collection_type,
     compactor_.InitializeIfShouldCompact(marking_config.marking_type,
                                          marking_config.stack_state);
   }
-  marker_ = std::make_unique<UnifiedHeapMarker>(
-      isolate_ ? isolate()->heap() : nullptr, AsBase(), platform_.get(),
-      marking_config);
+  if (isolate_) {
+    auto* v8_heap = isolate()->heap();
+    marker_ = std::make_unique<UnifiedHeapMarker>(
+        v8_heap, AsBase(), platform_.get(),
+        v8_heap->incremental_marking()->schedule(), marking_config);
+
+  } else {
+    marker_ = std::make_unique<UnifiedHeapMarker>(
+        nullptr, AsBase(), platform_.get(), nullptr, marking_config);
+  }
 }
 
 namespace {
@@ -809,6 +835,11 @@ void CppHeap::StartMarking() {
   }
   marker_->StartMarking();
   marking_done_ = false;
+}
+
+size_t CppHeap::last_bytes_marked() const {
+  DCHECK(TracingInitialized());
+  return TracingInitialized() ? marker_->last_bytes_marked() : 0;
 }
 
 bool CppHeap::AdvanceMarking(v8::base::TimeDelta max_duration,
