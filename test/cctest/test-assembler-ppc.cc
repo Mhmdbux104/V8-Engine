@@ -53,7 +53,7 @@ TEST(0) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   __ add(r3, r3, r4);
   __ blr();
@@ -78,7 +78,7 @@ TEST(1) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
   Label L, C;
 
   __ mr(r4, r3);
@@ -113,7 +113,7 @@ TEST(2) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
   Label L, C;
 
   __ mr(r4, r3);
@@ -168,7 +168,7 @@ TEST(3) {
   };
   T t;
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
 // build a frame
 #if V8_TARGET_ARCH_PPC64
@@ -256,7 +256,7 @@ TEST(4) {
 
   // Create a function that accepts &t, and loads, manipulates, and stores
   // the doubles and floats.
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
   Label L, C;
 
   if (CpuFeatures::IsSupported(VFP3)) {
@@ -371,7 +371,7 @@ TEST(5) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   if (CpuFeatures::IsSupported(ARMv7)) {
     CpuFeatures::Scope scope(ARMv7);
@@ -407,7 +407,7 @@ TEST(6) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   if (CpuFeatures::IsSupported(ARMv7)) {
     CpuFeatures::Scope scope(ARMv7);
@@ -449,7 +449,7 @@ static void TestRoundingMode(VCVTTypes types,
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   if (CpuFeatures::IsSupported(VFP3)) {
     CpuFeatures::Scope scope(VFP3);
@@ -653,7 +653,7 @@ TEST(8) {
 
   // Create a function that uses vldm/vstm to move some double and
   // single precision values around in memory.
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   if (CpuFeatures::IsSupported(VFP2)) {
     CpuFeatures::Scope scope(VFP2);
@@ -764,7 +764,7 @@ TEST(9) {
 
   // Create a function that uses vldm/vstm to move some double and
   // single precision values around in memory.
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   if (CpuFeatures::IsSupported(VFP2)) {
     CpuFeatures::Scope scope(VFP2);
@@ -879,7 +879,7 @@ TEST(10) {
 
   // Create a function that uses vldm/vstm to move some double and
   // single precision values around in memory.
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   if (CpuFeatures::IsSupported(VFP2)) {
     CpuFeatures::Scope scope(VFP2);
@@ -975,7 +975,7 @@ TEST(11) {
   i.a = 0xABCD0001;
   i.b = 0xABCD0000;
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   // Test HeapObject untagging.
   __ ldr(r1, MemOperand(r0, offsetof(I, a)));
@@ -1029,7 +1029,7 @@ TEST(12) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
   Label target;
   __ b(eq, &target);
   __ b(ne, &target);
@@ -1043,7 +1043,7 @@ TEST(WordSizedVectorInstructions) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
   // Testing word sized vector operations.
   __ li(r0, Operand(5));  // v0 = {5, 5, 5, 5}
   __ mtvsrd(v0, r0);

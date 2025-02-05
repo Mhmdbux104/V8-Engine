@@ -2,6 +2,7 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include "src/zone/accounting-allocator.h"
 #if V8_TARGET_ARCH_X64
 
 #include "src/codegen/flush-instruction-cache.h"
@@ -52,8 +53,9 @@ void Deoptimizer::PatchToJump(Address pc, Address new_pc) {
   // We'll overwrite only one instruction of 5-bytes. Give enough
   // space not to try to grow the buffer.
   constexpr int kSize = 32;
+  AccountingAllocator dummy_allocator;
   Assembler masm(
-      AssemblerOptions{},
+      &dummy_allocator, AssemblerOptions{},
       ExternalAssemblerBuffer(reinterpret_cast<uint8_t*>(pc), kSize));
   int offset = static_cast<int>(new_pc - pc);
   masm.jmp_rel(offset);
