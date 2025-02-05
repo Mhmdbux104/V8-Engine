@@ -100,6 +100,7 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
              GarbageCollectionReason gc_reason);
   // Returns true if incremental marking was running and false otherwise.
   bool Stop();
+  void ClearSchedule();
 
   void UpdateMarkingWorklistAfterScavenge();
   void UpdateExternalPointerTableAfterScavenge();
@@ -142,6 +143,10 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
 
   uint64_t current_trace_id() const { return current_trace_id_.value(); }
 
+  ::heap::base::IncrementalMarkingSchedule* schedule() {
+    return schedule_.get();
+  }
+
  private:
   class Observer final : public AllocationObserver {
    public:
@@ -179,9 +184,11 @@ class V8_EXPORT_PRIVATE IncrementalMarking final {
   bool ShouldWaitForTask();
   bool TryInitializeTaskTimeout();
 
-  // Returns the actual used time.
-  v8::base::TimeDelta CppHeapStep(v8::base::TimeDelta expected_duration);
-  void Step(v8::base::TimeDelta max_duration, size_t max_bytes_to_process,
+  // Returns the actual used time and actually marked bytes.
+  std::pair<v8::base::TimeDelta, size_t> CppHeapStep(
+      v8::base::TimeDelta max_duration, size_t marked_bytes_limit);
+
+  void Step(v8::base::TimeDelta max_duration, size_t marked_bytes_limit,
             StepOrigin step_origin);
 
   size_t OldGenerationSizeOfObjects() const;

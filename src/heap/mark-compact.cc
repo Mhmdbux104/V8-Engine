@@ -500,6 +500,7 @@ void MarkCompactCollector::CollectGarbage() {
   if (auto* cpp_heap = CppHeap::From(heap_->cpp_heap_)) {
     cpp_heap->FinishMarkingAndProcessWeakness();
   }
+  heap_->incremental_marking()->ClearSchedule();
 
   heap_->memory_measurement()->FinishProcessing(native_context_stats_);
 
@@ -2248,7 +2249,9 @@ void MarkCompactCollector::MarkTransitiveClosureLinear() {
 
 void MarkCompactCollector::PerformWrapperTracing() {
   auto* cpp_heap = CppHeap::From(heap_->cpp_heap_);
-  if (!cpp_heap) return;
+  if (!cpp_heap) {
+    return;
+  }
 
   TRACE_GC(heap_->tracer(), GCTracer::Scope::MC_MARK_EMBEDDER_TRACING);
   cpp_heap->AdvanceMarking(v8::base::TimeDelta::Max(), SIZE_MAX);

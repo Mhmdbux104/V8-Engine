@@ -6,6 +6,7 @@
 
 #include "include/cppgc/platform.h"
 #include "src/heap/cppgc/heap-base.h"
+#include "src/heap/cppgc/heap-config.h"
 #include "src/heap/cppgc/heap-object-header.h"
 #include "src/heap/cppgc/marking-state.h"
 #include "src/heap/cppgc/marking-visitor.h"

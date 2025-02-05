@@ -150,6 +150,19 @@ void MarkerBase::IncrementalMarkingTask::Run() {
   }
 }
 
+namespace {
+
+std::unique_ptr<heap::base::IncrementalMarkingSchedule>
+CreateIncrementalMarkingSchedule(MarkingConfig config) {
+  return config.bailout_of_marking_when_ahead_of_schedule
+             ? ::heap::base::IncrementalMarkingSchedule::
+                   CreateWithZeroMinimumMarkedBytesPerStep()
+             : ::heap::base::IncrementalMarkingSchedule::
+                   CreateWithDefaultMinimumMarkedBytesPerStep();
+}
+
+}  // namespace
+
 MarkerBase::MarkerBase(HeapBase& heap, cppgc::Platform* platform,
                        MarkingConfig config)
     : heap_(heap),
@@ -158,11 +171,24 @@ MarkerBase::MarkerBase(HeapBase& heap, cppgc::Platform* platform,
       foreground_task_runner_(platform_->GetForegroundTaskRunner()),
       mutator_marking_state_(heap, marking_worklists_,
                              heap.compactor().compaction_worklists()),
-      schedule_(config.bailout_of_marking_when_ahead_of_schedule
-                    ? ::heap::base::IncrementalMarkingSchedule::
-                          CreateWithZeroMinimumMarkedBytesPerStep()
-                    : ::heap::base::IncrementalMarkingSchedule::
-                          CreateWithDefaultMinimumMarkedBytesPerStep()) {
+      owned_schedule_(CreateIncrementalMarkingSchedule(config)),
+      schedule_(owned_schedule_.get()) {
+  DCHECK_IMPLIES(config_.collection_type == CollectionType::kMinor,
+                 heap_.generational_gc_supported());
+}
+
+MarkerBase::MarkerBase(HeapBase& heap, cppgc::Platform* platform,
+                       heap::base::IncrementalMarkingSchedule* schedule,
+                       MarkingConfig config)
+    : heap_(heap),
+      config_(config),
+      platform_(platform),
+      foreground_task_runner_(platform_->GetForegroundTaskRunner()),
+      mutator_marking_state_(heap, marking_worklists_,
+                             heap.compactor().compaction_worklists()),
+      owned_schedule_(schedule ? nullptr
+                               : CreateIncrementalMarkingSchedule(config)),
+      schedule_(schedule ? schedule : owned_schedule_.get()) {
   DCHECK_IMPLIES(config_.collection_type == CollectionType::kMinor,
                  heap_.generational_gc_supported());
 }
@@ -594,6 +620,7 @@ void MarkerBase::AddMutatorThreadMarkedBytes(size_t marked_bytes) {
 bool MarkerBase::AdvanceMarkingWithLimits(v8::base::TimeDelta max_duration,
                                           size_t marked_bytes_limit) {
   bool is_done = false;
+  last_bytes_marked_ = 0;
   if (V8_LIKELY(!main_marking_disabled_for_testing_)) {
     if (marked_bytes_limit == 0) {
       marked_bytes_limit = GetNextIncrementalStepDuration(*schedule(), heap_);
@@ -604,7 +631,8 @@ bool MarkerBase::AdvanceMarkingWithLimits(v8::base::TimeDelta max_duration,
         max_duration.InMillisecondsF(), "max_bytes", marked_bytes_limit);
     const auto deadline = v8::base::TimeTicks::Now() + max_duration;
     is_done = ProcessWorklistsWithDeadline(marked_bytes_limit, deadline);
-    AddMutatorThreadMarkedBytes(mutator_marking_state_.RecentlyMarkedBytes());
+    last_bytes_marked_ = mutator_marking_state_.RecentlyMarkedBytes();
+    AddMutatorThreadMarkedBytes(last_bytes_marked_);
   }
   mutator_marking_state_.Publish();
   if (!is_done) {
