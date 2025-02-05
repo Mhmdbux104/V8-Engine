@@ -1682,6 +1682,13 @@
   'wasm/fast-api-calls-with-wellknown-imports-floats': [SKIP],
   'regress/wasm/regress-368086282': [SKIP],
 
+<<<<<<< HEAD   (bf3bcc Version 13.4.114.10)
+=======
+  # Flush to zero is not supported yet.
+  'd8/flush-denormals-flag': [SKIP],
+  'd8/flush-denormals-helper': [SKIP],
+  'wasm/denormals': [SKIP]
+>>>>>>> CHANGE (013e43 [wasm] skip FTZ tests on ppc64 and x390x)
 }],  # arch in [ppc64, s390x]'
 
 ##############################################################################
