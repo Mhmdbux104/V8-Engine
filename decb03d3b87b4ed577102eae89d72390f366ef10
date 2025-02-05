@@ -20,6 +20,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e4c821e3_9f7bb747",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-05T20:28:15Z",
+      "side": 1,
+      "message": "This is indeed more convoluted than I expected.\nI think what I realized before and I\u0027m only now realizing is that the Assembler class is only ever used from platform specific files. I was previously assuming that Assembler is initialized from some bottleneck but that doesn\u0027t appear to be the case.\nGiven that, I\u0027m not sure anymore that this is worth it.\nSorry for the wild goose chase.",
+      "parentUuid": "17b0909c_cc516646",
+      "revId": "decb03d3b87b4ed577102eae89d72390f366ef10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "456a2eb1_609af59b",
         "filename": "test/unittests/assembler/macro-assembler-arm-unittest.cc",
         "patchSetId": 4
