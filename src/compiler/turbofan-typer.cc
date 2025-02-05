@@ -2446,6 +2446,10 @@ Type Typer::Visitor::TypeCheckNumber(Node* node) {
   return typer_->operation_typer_.CheckNumber(Operand(node, 0));
 }
 
+Type Typer::Visitor::TypeCheckNumberOrUndefined(Node* node) {
+  return typer_->operation_typer_.CheckNumberOrUndefined(Operand(node, 0));
+}
+
 Type Typer::Visitor::TypeCheckNumberFitsInt32(Node* node) {
   return typer_->operation_typer_.CheckNumberFitsInt32(Operand(node, 0));
 }
@@ -2486,6 +2490,11 @@ Type Typer::Visitor::TypeCheckFloat64Hole(Node* node) {
 
 Type Typer::Visitor::TypeChangeFloat64HoleToTagged(Node* node) {
   return typer_->operation_typer_.CheckFloat64Hole(Operand(node, 0));
+}
+
+Type Typer::Visitor::TypeChangeFloat64OrUndefinedOrHoleToTagged(Node* node) {
+  Type arg = Operand(node, 0);
+  return Type::Intersect(arg, Type::NumberOrUndefinedOrHole(), zone());
 }
 
 Type Typer::Visitor::TypeCheckNotTaggedHole(Node* node) {

@@ -5266,6 +5266,8 @@ void MaglevGraphBuilder::BuildStoreFixedDoubleArrayElement(ValueNode* elements,
 
 ValueNode* MaglevGraphBuilder::BuildLoadHoleyFixedDoubleArrayElement(
     ValueNode* elements, ValueNode* index, bool convert_hole) {
+  std::cout << "BuildLoadHoleyFixedDoubleArrayElement::convert_hole = "
+            << convert_hole << std::endl;
   if (convert_hole) {
     return AddNewNode<LoadHoleyFixedDoubleArrayElement>({elements, index});
   } else {
@@ -6275,6 +6277,8 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildElementLoadOnJSArrayOrJSObject(
   auto emit_load = [&]() -> MaybeReduceResult {
     ValueNode* result;
     if (elements_kind == HOLEY_DOUBLE_ELEMENTS) {
+      std::cout << "CTHAU: " << CanTreatHoleAsUndefined(maps)
+                << ", LMHH: " << LoadModeHandlesHoles(load_mode) << std::endl;
       result = BuildLoadHoleyFixedDoubleArrayElement(
           elements_array, index,
           CanTreatHoleAsUndefined(maps) && LoadModeHandlesHoles(load_mode));

@@ -692,6 +692,26 @@ OpIndex GraphBuilder::Process(
     case IrOpcode::kChangeFloat16RawBitsToFloat64:
       return __ Float16Change(Map(node->InputAt(0)),
                               Float16ChangeOp::Kind::kToFloat64);
+
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+    case IrOpcode::kNumberSilenceNaN: {
+      DCHECK_EQ(SilenceNanModeOf(node->op()),
+                SilenceNanMode::kPreserveUndefined);
+      V<Float64> input = Map(node->InputAt(0));
+      V<Word32> lo = __ Float64ExtractLowWord32(input);
+      V<Word32> hi = __ Float64ExtractHighWord32(input);
+      Label<Float64> done(this);
+      V<Word32> is_undefined =
+          __ Word32BitwiseAnd(__ Word32Equal(lo, kUndefinedNanLower32),
+                              __ Word32Equal(hi, kUndefinedNanUpper32));
+      GOTO_IF(is_undefined, done, input);
+      GOTO(done, __ Float64SilenceNaN(input));
+
+      BIND(done, result);
+      return result;
+    }
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+
     case IrOpcode::kTruncateInt64ToInt32:
       return __ TruncateWord64ToWord32(Map(node->InputAt(0)));
     case IrOpcode::kTruncateFloat32ToInt32:
@@ -836,6 +856,8 @@ OpIndex GraphBuilder::Process(
                            HeapObject, WrongInstanceType, {})
       CHECK_OBJECT_IS_CASE(CheckNumber, Number, None, NotANumber,
                            CheckParametersOf(op).feedback())
+      CHECK_OBJECT_IS_CASE(CheckNumberOrUndefined, NumberOrUndefined, None,
+                           NotANumber, CheckParametersOf(op).feedback())
       CHECK_OBJECT_IS_CASE(CheckNumberFitsInt32, NumberFitsInt32, None,
                            NotInt32, CheckParametersOf(op).feedback())
       CHECK_OBJECT_IS_CASE(CheckReceiver, Receiver, HeapObject,
@@ -930,7 +952,7 @@ OpIndex GraphBuilder::Process(
       CONVERT_PRIMITIVE_TO_OBJECT_CASE(ChangeUint64ToTagged, Number, Word64,
                                        Unsigned)
       CONVERT_PRIMITIVE_TO_OBJECT_CASE(ChangeFloat64ToTaggedPointer, HeapNumber,
-                                       Float64, Signed)
+                                       Float64, Double)
       CONVERT_PRIMITIVE_TO_OBJECT_CASE(ChangeInt64ToBigInt, BigInt, Word64,
                                        Signed)
       CONVERT_PRIMITIVE_TO_OBJECT_CASE(ChangeUint64ToBigInt, BigInt, Word64,
@@ -944,14 +966,27 @@ OpIndex GraphBuilder::Process(
       CONVERT_PRIMITIVE_TO_OBJECT_CASE(StringFromSingleCodePoint, String,
                                        Word32, CodePoint)
       CONVERT_PRIMITIVE_TO_OBJECT_CASE(ChangeFloat64HoleToTagged,
-                                       HeapNumberOrUndefined, Float64, Signed)
+                                       HeapNumberOrUndefined, Float64,
+                                       DoubleOrHole)
+      CONVERT_PRIMITIVE_TO_OBJECT_CASE(ChangeFloat64OrUndefinedOrHoleToTagged,
+                                       HeapNumberOrUndefined, Float64,
+                                       DoubleOrUndefinedOrHole)
 
     case IrOpcode::kChangeFloat64ToTagged:
       return __ ConvertUntaggedToJSPrimitive(
           Map(node->InputAt(0)),
           ConvertUntaggedToJSPrimitiveOp::JSPrimitiveKind::kNumber,
           RegisterRepresentation::Float64(),
-          ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kSigned,
+          ConvertUntaggedToJSPrimitiveOp::InputInterpretation::kDouble,
+          CheckMinusZeroModeOf(node->op()));
+    case IrOpcode::kChangeFloat64OrUndefinedToTagged:
+      return __ ConvertUntaggedToJSPrimitive(
+          Map(node->InputAt(0)),
+          ConvertUntaggedToJSPrimitiveOp::JSPrimitiveKind::
+              kHeapNumberOrUndefined,
+          RegisterRepresentation::Float64(),
+          ConvertUntaggedToJSPrimitiveOp::InputInterpretation::
+              kDoubleOrUndefined,
           CheckMinusZeroModeOf(node->op()));
 #undef CONVERT_PRIMITIVE_TO_OBJECT_CASE
 
