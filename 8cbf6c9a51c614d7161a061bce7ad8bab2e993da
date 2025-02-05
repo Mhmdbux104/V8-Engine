@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "65d476ae_0d4ed6a0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-05T03:42:16Z",
+      "side": 1,
+      "message": "Darius, PTAL again. I could use a close review because I\u0027m still not 100% sure this is right.\n\nThe issue is that there is no real float16 MachineRepresentation that we can use. In the previous version, I was using `MachineRepresentation::Word16`, which isn\u0027t correct because uses that have a word-sized `UseInfo` won\u0027t insert the float16 conversion.\n\nThis CL eagerly inserts fp16-\u003efp64 conversions whenever any representation is asked for, like what happens for BigInts being converted to tagged.\n\nAs an aside, I\u0027m not sure `MachineRepresentation::kFloat16` should actually exist because it doesn\u0027t have codegen everywhere so we can\u0027t really use it at a higher level.",
+      "revId": "8cbf6c9a51c614d7161a061bce7ad8bab2e993da",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
