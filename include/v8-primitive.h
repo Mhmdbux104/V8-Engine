@@ -310,9 +310,29 @@ class V8_EXPORT String : public Name {
     /**
      * Returns an estimate of the memory occupied by this external string, to be
      * used by V8 when producing a heap snapshot. If this function returns -1,
-     * then V8 will estimate the external size based on the string length.
+     * then V8 will estimate the external size based on the string length. This
+     * function should return only memory that is uniquely owned by this
+     * resource. If the resource has shared ownership of a secondary allocation,
+     * it can report that memory by implementing EstimateSharedStorage.
      */
-    virtual int EstimateMemoryUsage() const { return -1; }
+    virtual size_t EstimateMemoryUsage() const {
+      return static_cast<size_t>(-1);
+    }
+
+    class V8_EXPORT SharedStorageRecorder {
+     public:
+      /**
+       * Record that a shared allocation at the given location has the given
+       * size.
+       */
+      virtual void RecordSharedStorage(const void* location, size_t size) = 0;
+    };
+
+    /**
+     * Estimates memory that this string resource may share with other string
+     * resources, to be used by V8 when producing a heap snapshot.
+     */
+    virtual void EstimateSharedStorage(SharedStorageRecorder* recorder) const {}
 
     // Disallow copying and assigning.
     ExternalStringResourceBase(const ExternalStringResourceBase&) = delete;
