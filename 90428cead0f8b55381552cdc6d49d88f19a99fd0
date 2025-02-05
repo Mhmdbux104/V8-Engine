@@ -16,6 +16,24 @@
       "message": "`pid` can and should be static since it won\u0027t change - otherwise this would do an extra syscall.",
       "revId": "90428cead0f8b55381552cdc6d49d88f19a99fd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7e3086d5_731698b1",
+        "filename": "src/tracing/trace-id.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1378407
+      },
+      "writtenOn": "2025-02-05T21:36:57Z",
+      "side": 1,
+      "message": "but... as Benedikt mentioned, since these don\u0027t need to be globally unique across all processes (we segment the samples in the profiler based on trace/threadid/whatever in other ways first), seems you can get away with dropping the usage of pid?\n\nAny reason this can\u0027t just return seq (assuming it becomes uint64_t)?",
+      "parentUuid": "5bcbd7a0_3f797f5d",
+      "revId": "90428cead0f8b55381552cdc6d49d88f19a99fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
