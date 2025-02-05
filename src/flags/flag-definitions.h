@@ -686,6 +686,9 @@ DEFINE_BOOL(maglev_skip_migration_check_for_polymorphic_access, false,
 DEFINE_WEAK_IMPLICATION(future, flush_baseline_code)
 #endif
 
+DEFINE_EXPERIMENTAL_FEATURE(additive_safe_int_feedback,
+                            "Enable the use of AdditiveSafeInteger feedback")
+
 DEFINE_BOOL(
     enable_enumerated_keyed_access_bytecode, true,
     "enable generating GetEnumeratedKeyedProperty bytecode for keyed access")
