@@ -16,6 +16,40 @@
       "message": "PTAL",
       "revId": "f4a5d40ad65bf6d53c7c6a5c56310137f42050a9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e41e8475_a5bd2150",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2010,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-05T12:09:57Z",
+      "side": 1,
+      "message": "I\u0027m afraid that this DCHECK could legitimately fail if we try to serialize an object containing sub-objects from another native context.\n\nYou could have recorded the `entry_object-\u003emap()-\u003emap()` along with `initial_XXX_proto_` and fall back to the old way of checking the initial protos if `entry_object-\u003emap()-\u003emap() !\u003d object-\u003emap()-\u003emap()`.",
+      "revId": "f4a5d40ad65bf6d53c7c6a5c56310137f42050a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "999591c7_cb49e226",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2023,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-05T12:09:57Z",
+      "side": 1,
+      "message": "Ditto.",
+      "revId": "f4a5d40ad65bf6d53c7c6a5c56310137f42050a9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
