@@ -111,6 +111,24 @@
       "parentUuid": "d2042e5a_4ee31550",
       "revId": "98ed93954a3f1dc9c6e10bedca97c248fe8286bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6e70ba83_4ca35ed8",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1378407
+      },
+      "writtenOn": "2025-02-05T21:29:24Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "766a61b7_28315449",
+      "revId": "98ed93954a3f1dc9c6e10bedca97c248fe8286bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
