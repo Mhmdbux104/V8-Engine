@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "36db519f_4040d8ac",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-05T13:52:49Z",
+      "side": 1,
+      "message": "PTAL, this is mostly a refactor that hopefully is also a mild optimisation",
+      "revId": "eeb0f3bdb91147cc6a21781fa22db2be071c1e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
