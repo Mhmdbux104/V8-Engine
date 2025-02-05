@@ -80,6 +80,30 @@
       },
       "revId": "083145e99c789cb3aabfb0c284ba77262754db52",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb1db187_0dc0325c",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2292,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-05T09:03:15Z",
+      "side": 1,
+      "message": "Meant to say that in release mode trap_on_abort being true is overwritten by debug_code being false.",
+      "parentUuid": "6006f840_614fedd3",
+      "range": {
+        "startLine": 2292,
+        "startChar": 27,
+        "endLine": 2292,
+        "endChar": 32
+      },
+      "revId": "083145e99c789cb3aabfb0c284ba77262754db52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
