@@ -50,7 +50,8 @@ class InnerPointerResolutionTest
 
   ~InnerPointerResolutionTest() override {
     for (auto [id, page] : pages_)
-      allocator()->Free(MemoryAllocator::FreeMode::kImmediately, page);
+      allocator()->Free(page->owner_identity(),
+                        MemoryAllocator::FreeMode::kImmediately, page);
   }
 
   InnerPointerResolutionTest(const InnerPointerResolutionTest&) = delete;
@@ -90,7 +91,8 @@ class InnerPointerResolutionTest
     DCHECK_LE(0, page_id);
     auto it = pages_.find(page_id);
     DCHECK_NE(pages_.end(), it);
-    allocator()->Free(MemoryAllocator::FreeMode::kImmediately, it->second);
+    allocator()->Free(it->second->owner_identity(),
+                      MemoryAllocator::FreeMode::kImmediately, it->second);
     pages_.erase(it);
   }
 
@@ -687,8 +689,12 @@ TEST_F(InnerPointerResolutionHeapTest, UnusedRegularYoungPages) {
   EXPECT_TRUE(weak2.IsEmpty());
   EXPECT_TRUE(!strong.IsEmpty());
   // The two pages should still be around, in the new space.
-  EXPECT_EQ(page1, allocator->LookupChunkContainingAddress(inner_ptr1));
-  EXPECT_EQ(page2, allocator->LookupChunkContainingAddress(inner_ptr2));
+  EXPECT_EQ(page1,
+            allocator->LookupChunkContainingAddress(
+                inner_ptr1, MemoryAllocator::ChunkLookupMode::kDataOnly));
+  EXPECT_EQ(page2,
+            allocator->LookupChunkContainingAddress(
+                inner_ptr2, MemoryAllocator::ChunkLookupMode::kDataOnly));
   EXPECT_EQ(AllocationSpace::NEW_SPACE,
             MutablePageMetadata::cast(page1->Metadata())->owner_identity());
   EXPECT_EQ(AllocationSpace::NEW_SPACE,
@@ -712,8 +718,12 @@ TEST_F(InnerPointerResolutionHeapTest, UnusedRegularYoungPages) {
   EXPECT_EQ(AllocationSpace::NEW_SPACE,
             MutablePageMetadata::cast(page2->Metadata())->owner_identity());
   // The two pages should still be around, in the new space.
-  EXPECT_EQ(page1, allocator->LookupChunkContainingAddress(inner_ptr1));
-  EXPECT_EQ(page2, allocator->LookupChunkContainingAddress(inner_ptr2));
+  EXPECT_EQ(page1,
+            allocator->LookupChunkContainingAddress(
+                inner_ptr1, MemoryAllocator::ChunkLookupMode::kDataOnly));
+  EXPECT_EQ(page2,
+            allocator->LookupChunkContainingAddress(
+                inner_ptr2, MemoryAllocator::ChunkLookupMode::kDataOnly));
   EXPECT_TRUE(v8_flags.minor_ms || page1->IsToPage());
   EXPECT_TRUE(v8_flags.minor_ms || page2->IsToPage());
 
@@ -795,7 +805,7 @@ TEST_F(InnerPointerResolutionHeapTest, RegularPageAfterEnd) {
   EXPECT_EQ(kNullAddress, ResolveInnerPointer(inner_ptr));
 
   // Deallocate the page.
-  allocator->Free(MemoryAllocator::FreeMode::kImmediately, page);
+  allocator->Free(OLD_SPACE, MemoryAllocator::FreeMode::kImmediately, page);
 }
 
 TEST_F(InnerPointerResolutionHeapTest, LargePageAfterEnd) {
@@ -819,7 +829,7 @@ TEST_F(InnerPointerResolutionHeapTest, LargePageAfterEnd) {
   EXPECT_EQ(kNullAddress, ResolveInnerPointer(inner_ptr));
 
   // Deallocate the page.
-  allocator->Free(MemoryAllocator::FreeMode::kImmediately, page);
+  allocator->Free(LO_SPACE, MemoryAllocator::FreeMode::kImmediately, page);
 }
 
 }  // namespace internal

@@ -165,7 +165,8 @@ void SemiSpace::RewindPages(int num_pages) {
     CHECK_NOT_NULL(last);
     uncommitted_physical_memory += last->CommittedPhysicalMemory();
     memory_chunk_list_.Remove(last);
-    heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kPool, last);
+    heap()->memory_allocator()->Free(NEW_SPACE,
+                                     MemoryAllocator::FreeMode::kPool, last);
     num_pages--;
   }
   DecrementCommittedPhysicalMemory(uncommitted_physical_memory);

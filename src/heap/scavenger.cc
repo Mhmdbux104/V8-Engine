@@ -442,6 +442,8 @@ class YoungGenerationConservativeStackVisitor
 
  private:
   static constexpr bool kOnlyVisitMainV8Cage [[maybe_unused]] = true;
+  static constexpr MemoryAllocator::ChunkLookupMode kChunkLookupMode =
+      MemoryAllocator::ChunkLookupMode::kDataOnly;
 
   static bool FilterPage(const MemoryChunk* chunk) {
     return chunk->IsFromPage();

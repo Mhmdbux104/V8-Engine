@@ -10,6 +10,7 @@
 #include "src/common/globals.h"
 #include "src/heap/base/stack.h"
 #include "src/heap/marking.h"
+#include "src/heap/memory-allocator.h"
 #include "src/heap/memory-chunk.h"
 #include "src/objects/objects.h"
 
@@ -84,6 +85,8 @@ class V8_EXPORT_PRIVATE ConservativeStackVisitor
 
  private:
   static constexpr bool kOnlyVisitMainV8Cage = false;
+  static constexpr MemoryAllocator::ChunkLookupMode kChunkLookupMode =
+      MemoryAllocator::ChunkLookupMode::kAllCages;
 
   static bool FilterPage(const MemoryChunk* chunk) {
     return v8_flags.sticky_mark_bits || !chunk->IsFromPage();
