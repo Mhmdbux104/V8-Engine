@@ -3,6 +3,29 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a2507934_ba2a037e",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2025-02-05T08:33:46Z",
+      "side": 1,
+      "message": "Please fix this WARNING reported by Spellchecker: \"precission\" is a possible misspelling of \"precision\", \"percussion\", or \"precession\".\n\nAnalyzer Description: Checks for common typos.\nOwner: chops-source-team@google.com\n\n\"precission\" is a possible misspelling of \"precision\", \"percussion\", or \"precession\".\n\nTo bypass Spellchecker, add a footer with DISABLE_SPELLCHECKER",
+      "range": {
+        "startLine": 11,
+        "startChar": 8,
+        "endLine": 11,
+        "endChar": 18
+      },
+      "revId": "98ed93954a3f1dc9c6e10bedca97c248fe8286bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bd07191e_739cfd5f",
         "filename": "src/inspector/v8-console.cc",
         "patchSetId": 1
@@ -32,6 +55,24 @@
       "side": 1,
       "message": "re \"There\u0027s still the potential for collisions...\", strike that. I overlooked the \"embedder entropy source\" that is used here. TimeTicks or /dev/urandom are just fallbacks that I suppose can be ignored, assuming that entropy source is designed to not return the same value if called in the same instant across two processes.",
       "parentUuid": "bd07191e_739cfd5f",
+      "revId": "98ed93954a3f1dc9c6e10bedca97c248fe8286bd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99a03465_b3d4a8db",
+        "filename": "src/inspector/v8-console.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 465,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2025-02-05T08:33:46Z",
+      "side": 1,
+      "message": "Differentiation between different processes should be done via the process/thread ID in perfetto. The RNG might even be overkill here, and I could image that a simple static atomic64 would also do the trick with atomic-increment.\n\nYou\u0027re call 😊",
+      "parentUuid": "8f9056c9_f561fd91",
       "revId": "98ed93954a3f1dc9c6e10bedca97c248fe8286bd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
