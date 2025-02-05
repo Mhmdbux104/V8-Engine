@@ -287,7 +287,7 @@ void LiftoffAssembler::PatchPrepareStackFrame(
   // not cause the assembler to try to grow the buffer.
   constexpr int kAvailableSpace = 64;
   Assembler patching_assembler(
-      AssemblerOptions{},
+      zone(), AssemblerOptions{},
       ExternalAssemblerBuffer(buffer_start_ + offset, kAvailableSpace));
 
   if (V8_LIKELY(frame_size < 4 * KB)) {

@@ -49,9 +49,11 @@ using DisasmX64Test = TestWithIsolate;
 
 namespace {
 
+AccountingAllocator dummy_allocator;
+
 Handle<Code> CreateDummyCode(Isolate* isolate) {
   uint8_t buffer[128];
-  Assembler assm(AssemblerOptions{},
+  Assembler assm(&dummy_allocator, AssemblerOptions{},
                  ExternalAssemblerBuffer(buffer, sizeof(buffer)));
   __ nop();
 
@@ -67,7 +69,7 @@ Handle<Code> CreateDummyCode(Isolate* isolate) {
 TEST_F(DisasmX64Test, DisasmX64) {
   HandleScope handle_scope(isolate());
   uint8_t buffer[8192];
-  Assembler assm(AssemblerOptions{},
+  Assembler assm(&dummy_allocator, AssemblerOptions{},
                  ExternalAssemblerBuffer(buffer, sizeof buffer));
   // Some instructions are tested in DisasmX64CheckOutput.
 
@@ -328,7 +330,7 @@ constexpr int kAssemblerBufferSize = 8192;
 // buffer using |InstructionDecode|.
 struct DisassemblerTester {
   DisassemblerTester()
-      : assm_(AssemblerOptions{},
+      : assm_(&dummy_allocator, AssemblerOptions{},
               ExternalAssemblerBuffer(buffer_, sizeof(buffer_))),
         disasm(converter_) {}
 

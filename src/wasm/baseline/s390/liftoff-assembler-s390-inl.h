@@ -160,7 +160,7 @@ void LiftoffAssembler::PatchPrepareStackFrame(
   constexpr int LayInstrSize = 6;
 
   Assembler patching_assembler(
-      AssemblerOptions{},
+      zone(), AssemblerOptions{},
       ExternalAssemblerBuffer(buffer_start_ + offset, LayInstrSize + kGap));
   if (V8_LIKELY(frame_size < 4 * KB)) {
     patching_assembler.lay(sp, MemOperand(sp, -frame_size));

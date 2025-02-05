@@ -196,7 +196,7 @@ void LiftoffAssembler::PatchPrepareStackFrame(
   }
 
   Assembler patching_assembler(
-      AssemblerOptions{},
+      zone(), AssemblerOptions{},
       ExternalAssemblerBuffer(buffer_start_ + offset, kInstrSize + kGap));
 
   if (V8_LIKELY(frame_size < 4 * KB)) {

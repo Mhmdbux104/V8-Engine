@@ -303,14 +303,12 @@ class V8_EXPORT_PRIVATE Assembler : public AssemblerBase {
   // relocation information starting from the end of the buffer. See CodeDesc
   // for a detailed comment on the layout (globals.h).
   //
-  // If the provided buffer is nullptr, the assembler allocates and grows its
-  // own buffer. Otherwise it takes ownership of the provided buffer.
-  explicit Assembler(const AssemblerOptions&,
-                     std::unique_ptr<AssemblerBuffer> = {});
-  // For compatibility with assemblers that require a zone.
-  Assembler(const MaybeAssemblerZone&, const AssemblerOptions& options,
-            std::unique_ptr<AssemblerBuffer> buffer = {})
-      : Assembler(options, std::move(buffer)) {}
+  // The first parameter, which is here ignored, is for compatibility with
+  // assemblers that require a zone. If the provided buffer is nullptr, the
+  // assembler allocates and grows its own buffer. Otherwise it takes ownership
+  // of the provided buffer.
+  Assembler(const MaybeAssemblerZone& zone, const AssemblerOptions& options,
+            std::unique_ptr<AssemblerBuffer> buffer = {});
 
   ~Assembler() override;
 
@@ -1372,8 +1370,8 @@ class EnsureSpace {
 
 class PatchingAssembler : public Assembler {
  public:
-  PatchingAssembler(const AssemblerOptions& options, uint8_t* address,
-                    int instructions);
+  PatchingAssembler(Zone* zone, const AssemblerOptions& options,
+                    uint8_t* address, int instructions);
   ~PatchingAssembler();
 
   void Emit(Address addr);

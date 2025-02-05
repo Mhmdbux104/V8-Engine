@@ -53,7 +53,7 @@ TEST(AssemblerIa320) {
   HandleScope scope(isolate);
 
   uint8_t buffer[256];
-  Assembler assm(AssemblerOptions{},
+  Assembler assm(isolate->allocator(), AssemblerOptions{},
                  ExternalAssemblerBuffer(buffer, sizeof buffer));
 
   __ mov(eax, Operand(esp, 4));
@@ -81,7 +81,7 @@ TEST(AssemblerIa321) {
   HandleScope scope(isolate);
 
   uint8_t buffer[256];
-  Assembler assm(AssemblerOptions{},
+  Assembler assm(isolate->allocator(), AssemblerOptions{},
                  ExternalAssemblerBuffer(buffer, sizeof buffer));
   Label L, C;
 
@@ -119,7 +119,7 @@ TEST(AssemblerIa322) {
   HandleScope scope(isolate);
 
   uint8_t buffer[256];
-  Assembler assm(AssemblerOptions{},
+  Assembler assm(isolate->allocator(), AssemblerOptions{},
                  ExternalAssemblerBuffer(buffer, sizeof buffer));
   Label L, C;
 
@@ -162,7 +162,7 @@ TEST(AssemblerIa323) {
   HandleScope scope(isolate);
 
   uint8_t buffer[256];
-  Assembler assm(AssemblerOptions{},
+  Assembler assm(isolate->allocator(), AssemblerOptions{},
                  ExternalAssemblerBuffer(buffer, sizeof buffer));
 
   __ cvttss2si(eax, Operand(esp, 4));
@@ -191,7 +191,7 @@ TEST(AssemblerIa324) {
   HandleScope scope(isolate);
 
   uint8_t buffer[256];
-  Assembler assm(AssemblerOptions{},
+  Assembler assm(isolate->allocator(), AssemblerOptions{},
                  ExternalAssemblerBuffer(buffer, sizeof buffer));
 
   __ cvttsd2si(eax, Operand(esp, 4));
@@ -219,7 +219,7 @@ TEST(AssemblerIa325) {
   HandleScope scope(isolate);
 
   uint8_t buffer[256];
-  Assembler assm(AssemblerOptions{},
+  Assembler assm(isolate->allocator(), AssemblerOptions{},
                  ExternalAssemblerBuffer(buffer, sizeof buffer));
 
   __ mov(eax, Operand(reinterpret_cast<intptr_t>(&baz), RelocInfo::NO_INFO));
@@ -242,7 +242,7 @@ TEST(AssemblerIa326) {
   Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
   uint8_t buffer[256];
-  Assembler assm(AssemblerOptions{},
+  Assembler assm(isolate->allocator(), AssemblerOptions{},
                  ExternalAssemblerBuffer(buffer, sizeof buffer));
 
   __ movsd(xmm0, Operand(esp, 1 * kSystemPointerSize));
@@ -280,7 +280,7 @@ TEST(AssemblerIa328) {
   Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
   uint8_t buffer[256];
-  Assembler assm(AssemblerOptions{},
+  Assembler assm(isolate->allocator(), AssemblerOptions{},
                  ExternalAssemblerBuffer(buffer, sizeof buffer));
   __ mov(eax, Operand(esp, 4));
   __ cvtsi2sd(xmm0, eax);
@@ -310,7 +310,7 @@ TEST(AssemblerIa3210) {
   CcTest::InitializeVM();
   Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate->allocator(), AssemblerOptions{});
 
   Label target;
   __ j(equal, &target);
@@ -325,7 +325,7 @@ TEST(AssemblerMultiByteNop) {
   Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
   uint8_t buffer[1024];
-  Assembler assm(AssemblerOptions{},
+  Assembler assm(isolate->allocator(), AssemblerOptions{},
                  ExternalAssemblerBuffer(buffer, sizeof(buffer)));
   __ push(ebx);
   __ push(ecx);
@@ -399,7 +399,7 @@ void DoSSE2(const v8::FunctionCallbackInfo<v8::Value>& info) {
   CHECK_EQ(ELEMENT_COUNT, vec->Length());
 
   uint8_t buffer[256];
-  Assembler assm(AssemblerOptions{},
+  Assembler assm(isolate->allocator(), AssemblerOptions{},
                  ExternalAssemblerBuffer(buffer, sizeof buffer));
 
   // Remove return address from the stack for fix stack frame alignment.
@@ -1388,7 +1388,7 @@ TEST(AssemblerIa32JumpTables1) {
   CcTest::InitializeVM();
   Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate->allocator(), AssemblerOptions{});
 
   const int kNumCases = 512;
   int values[kNumCases];
@@ -1435,7 +1435,7 @@ TEST(AssemblerIa32JumpTables2) {
   CcTest::InitializeVM();
   Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate->allocator(), AssemblerOptions{});
 
   const int kNumCases = 512;
   int values[kNumCases];
@@ -1484,7 +1484,7 @@ TEST(Regress621926) {
   CcTest::InitializeVM();
   Isolate* isolate = reinterpret_cast<Isolate*>(CcTest::isolate());
   HandleScope scope(isolate);
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate->allocator(), AssemblerOptions{});
 
   uint16_t a = 42;
 

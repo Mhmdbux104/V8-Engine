@@ -53,6 +53,10 @@
 namespace v8 {
 namespace internal {
 
+namespace {
+constexpr Zone* dummy_zone = nullptr;
+}  // anonymous namespace
+
 static const unsigned kArmv6 = 0u;
 static const unsigned kArmv7 = kArmv6 | (1u << ARMv7);
 static const unsigned kArmv7WithSudiv = kArmv7 | (1u << ARMv7_SUDIV);
@@ -520,7 +524,8 @@ const Instr kLdrRegFpNegOffsetPattern =
 const Instr kStrRegFpNegOffsetPattern = al | B26 | NegOffset | fp.code() * B16;
 const Instr kLdrStrInstrTypeMask = 0xFFFF0000;
 
-Assembler::Assembler(const AssemblerOptions& options,
+Assembler::Assembler(const MaybeAssemblerZone& zone,
+                     const AssemblerOptions& options,
                      std::unique_ptr<AssemblerBuffer> buffer)
     : AssemblerBase(options, std::move(buffer)),
       pending_32_bit_constants_(),
@@ -857,8 +862,9 @@ void Assembler::target_at_put(int pos, int target_pos) {
     if (is_uint8(target24)) {
       // If the target fits in a byte then only patch with a mov
       // instruction.
-      PatchingAssembler patcher(
-          options(), reinterpret_cast<uint8_t*>(buffer_start_ + pos), 1);
+      PatchingAssembler patcher(dummy_zone, options(),
+                                reinterpret_cast<uint8_t*>(buffer_start_ + pos),
+                                1);
       patcher.mov(dst, Operand(target24));
     } else {
       uint16_t target16_0 = target24 & kImm16Mask;
@@ -867,12 +873,14 @@ void Assembler::target_at_put(int pos, int target_pos) {
         // Patch with movw/movt.
         if (target16_1 == 0) {
           PatchingAssembler patcher(
-              options(), reinterpret_cast<uint8_t*>(buffer_start_ + pos), 1);
+              dummy_zone, options(),
+              reinterpret_cast<uint8_t*>(buffer_start_ + pos), 1);
           CpuFeatureScope scope(&patcher, ARMv7);
           patcher.movw(dst, target16_0);
         } else {
           PatchingAssembler patcher(
-              options(), reinterpret_cast<uint8_t*>(buffer_start_ + pos), 2);
+              dummy_zone, options(),
+              reinterpret_cast<uint8_t*>(buffer_start_ + pos), 2);
           CpuFeatureScope scope(&patcher, ARMv7);
           patcher.movw(dst, target16_0);
           patcher.movt(dst, target16_1);
@@ -884,12 +892,14 @@ void Assembler::target_at_put(int pos, int target_pos) {
         uint8_t target8_2 = target16_1 & kImm8Mask;
         if (target8_2 == 0) {
           PatchingAssembler patcher(
-              options(), reinterpret_cast<uint8_t*>(buffer_start_ + pos), 2);
+              dummy_zone, options(),
+              reinterpret_cast<uint8_t*>(buffer_start_ + pos), 2);
           patcher.mov(dst, Operand(target8_0));
           patcher.orr(dst, dst, Operand(target8_1 << 8));
         } else {
           PatchingAssembler patcher(
-              options(), reinterpret_cast<uint8_t*>(buffer_start_ + pos), 3);
+              dummy_zone, options(),
+              reinterpret_cast<uint8_t*>(buffer_start_ + pos), 3);
           patcher.mov(dst, Operand(target8_0));
           patcher.orr(dst, dst, Operand(target8_1 << 8));
           patcher.orr(dst, dst, Operand(target8_2 << 16));
@@ -5485,10 +5495,12 @@ void Assembler::CheckConstPool(bool force_emit, bool require_jump) {
   constant_pool_deadline_ = kMaxInt;
 }
 
-PatchingAssembler::PatchingAssembler(const AssemblerOptions& options,
+PatchingAssembler::PatchingAssembler(Zone* zone,
+                                     const AssemblerOptions& options,
                                      uint8_t* address, int instructions)
-    : Assembler(options, ExternalAssemblerBuffer(
-                             address, instructions * kInstrSize + kGap)) {
+    : Assembler(
+          zone, options,
+          ExternalAssemblerBuffer(address, instructions * kInstrSize + kGap)) {
   DCHECK_EQ(reloc_info_writer.pos(), buffer_start_ + buffer_->size());
 }
 

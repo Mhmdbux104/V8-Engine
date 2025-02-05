@@ -74,9 +74,13 @@ static const Register arg2 = rsi;
 
 #define __ masm.
 
+namespace {
+AccountingAllocator dummy_allocator;
+}  // anonymous namespace
+
 TEST_F(AssemblerX64Test, AssemblerX64ReturnOperation) {
   auto buffer = AllocateAssemblerBuffer();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
 
   // Assemble a simple function that copies argument 2 and returns it.
   __ movq(rax, arg2);
@@ -94,7 +98,7 @@ TEST_F(AssemblerX64Test, AssemblerX64ReturnOperation) {
 
 TEST_F(AssemblerX64Test, AssemblerX64StackOperations) {
   auto buffer = AllocateAssemblerBuffer();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
 
   // Assemble a simple function that copies argument 2 and returns it.
   // We compile without stack frame pointers, so the gdb debugger shows
@@ -122,7 +126,7 @@ TEST_F(AssemblerX64Test, AssemblerX64StackOperations) {
 
 TEST_F(AssemblerX64Test, AssemblerX64ArithmeticOperations) {
   auto buffer = AllocateAssemblerBuffer();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
 
   // Assemble a simple function that adds arguments returning the sum.
   __ movq(rax, arg2);
@@ -140,7 +144,7 @@ TEST_F(AssemblerX64Test, AssemblerX64ArithmeticOperations) {
 
 TEST_F(AssemblerX64Test, AssemblerX64CmpbOperation) {
   auto buffer = AllocateAssemblerBuffer();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
 
   // Assemble a function that compare argument byte returing 1 if equal else 0.
   // On Windows, it compares rcx with rdx which does not require REX prefix;
@@ -167,7 +171,7 @@ TEST_F(AssemblerX64Test, AssemblerX64CmpbOperation) {
 
 TEST_F(AssemblerX64Test, AssemblerX64ImulOperation) {
   auto buffer = AllocateAssemblerBuffer();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
 
   // Assemble a simple function that multiplies arguments returning the high
   // word.
@@ -191,7 +195,7 @@ TEST_F(AssemblerX64Test, AssemblerX64ImulOperation) {
 
 TEST_F(AssemblerX64Test, AssemblerX64testbwqOperation) {
   auto buffer = AllocateAssemblerBuffer();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
 
   __ pushq(rbx);
   __ pushq(rdi);
@@ -355,7 +359,7 @@ TEST_F(AssemblerX64Test, AssemblerX64testbwqOperation) {
 
 TEST_F(AssemblerX64Test, AssemblerX64XchglOperations) {
   auto buffer = AllocateAssemblerBuffer();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
 
   __ movq(rax, Operand(arg1, 0));
   __ movq(r11, Operand(arg2, 0));
@@ -379,7 +383,7 @@ TEST_F(AssemblerX64Test, AssemblerX64XchglOperations) {
 
 TEST_F(AssemblerX64Test, AssemblerX64OrlOperations) {
   auto buffer = AllocateAssemblerBuffer();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
 
   __ movq(rax, Operand(arg2, 0));
   __ orl(Operand(arg1, 0), rax);
@@ -399,7 +403,7 @@ TEST_F(AssemblerX64Test, AssemblerX64OrlOperations) {
 
 TEST_F(AssemblerX64Test, AssemblerX64RollOperations) {
   auto buffer = AllocateAssemblerBuffer();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
 
   __ movq(rax, arg1);
   __ roll(rax, Immediate(1));
@@ -417,7 +421,7 @@ TEST_F(AssemblerX64Test, AssemblerX64RollOperations) {
 
 TEST_F(AssemblerX64Test, AssemblerX64SublOperations) {
   auto buffer = AllocateAssemblerBuffer();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
 
   __ movq(rax, Operand(arg2, 0));
   __ subl(Operand(arg1, 0), rax);
@@ -437,7 +441,7 @@ TEST_F(AssemblerX64Test, AssemblerX64SublOperations) {
 
 TEST_F(AssemblerX64Test, AssemblerX64TestlOperations) {
   auto buffer = AllocateAssemblerBuffer();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
 
   // Set rax with the ZF flag of the testl instruction.
   Label done;
@@ -464,7 +468,7 @@ TEST_F(AssemblerX64Test, AssemblerX64TestwOperations) {
   using F = uint16_t(uint16_t * x);
 
   auto buffer = AllocateAssemblerBuffer();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
 
   // Set rax with the ZF flag of the testl instruction.
   Label done;
@@ -487,7 +491,7 @@ TEST_F(AssemblerX64Test, AssemblerX64TestwOperations) {
 
 TEST_F(AssemblerX64Test, AssemblerX64XorlOperations) {
   auto buffer = AllocateAssemblerBuffer();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
 
   __ movq(rax, Operand(arg2, 0));
   __ xorl(Operand(arg1, 0), rax);
@@ -507,7 +511,7 @@ TEST_F(AssemblerX64Test, AssemblerX64XorlOperations) {
 
 TEST_F(AssemblerX64Test, AssemblerX64MemoryOperands) {
   auto buffer = AllocateAssemblerBuffer();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
 
   // Assemble a simple function that copies argument 2 and returns it.
   __ pushq(rbp);
@@ -537,7 +541,7 @@ TEST_F(AssemblerX64Test, AssemblerX64MemoryOperands) {
 
 TEST_F(AssemblerX64Test, AssemblerX64ControlFlow) {
   auto buffer = AllocateAssemblerBuffer();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
 
   // Assemble a simple function that copies argument 1 and returns it.
   __ pushq(rbp);
@@ -562,7 +566,7 @@ TEST_F(AssemblerX64Test, AssemblerX64ControlFlow) {
 
 TEST_F(AssemblerX64Test, AssemblerX64LoopImmediates) {
   auto buffer = AllocateAssemblerBuffer();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
 
   // Assemble two loops using rax as counter, and verify the ending counts.
   Label Fail;
@@ -652,7 +656,7 @@ TEST_F(AssemblerX64Test, OperandRegisterDependency) {
 TEST_F(AssemblerX64Test, AssemblerX64LabelChaining) {
   // Test chaining of label usages within instructions (issue 1644).
 
-  Assembler masm(AssemblerOptions{});
+  Assembler masm(&dummy_allocator, AssemblerOptions{});
 
   Label target;
   __ j(equal, &target);
@@ -664,7 +668,7 @@ TEST_F(AssemblerX64Test, AssemblerX64LabelChaining) {
 TEST_F(AssemblerX64Test, AssemblerMultiByteNop) {
   uint8_t buffer[1024];
   Isolate* isolate = i_isolate();
-  Assembler masm(AssemblerOptions{},
+  Assembler masm(&dummy_allocator, AssemblerOptions{},
                  ExternalAssemblerBuffer(buffer, sizeof(buffer)));
   __ pushq(rbx);
   __ pushq(rcx);
@@ -737,7 +741,7 @@ void DoSSE2(const v8::FunctionCallbackInfo<v8::Value>& info) {
   CHECK_EQ(ELEMENT_COUNT, vec->Length());
 
   Isolate* i_isolate = reinterpret_cast<v8::internal::Isolate*>(isolate);
-  Assembler masm(AssemblerOptions{},
+  Assembler masm(&dummy_allocator, AssemblerOptions{},
                  ExternalAssemblerBuffer(buffer, sizeof(buffer)));
 
   // Remove return address from the stack for fix stack frame alignment.
@@ -824,7 +828,7 @@ TEST_F(AssemblerX64Test, AssemblerX64Extractps) {
 
   uint8_t buffer[256];
   Isolate* isolate = i_isolate();
-  Assembler masm(AssemblerOptions{},
+  Assembler masm(&dummy_allocator, AssemblerOptions{},
                  ExternalAssemblerBuffer(buffer, sizeof(buffer)));
   {
     CpuFeatureScope fscope2(&masm, SSE4_1);
@@ -1357,7 +1361,7 @@ TEST_F(AssemblerX64Test, AssemblerX64SSE_ss) {
   Isolate* isolate = i_isolate();
   HandleScope scope(isolate);
   uint8_t buffer[1024];
-  Assembler masm(AssemblerOptions{},
+  Assembler masm(&dummy_allocator, AssemblerOptions{},
                  ExternalAssemblerBuffer(buffer, sizeof(buffer)));
   {
     Label exit;
@@ -1434,7 +1438,7 @@ TEST_F(AssemblerX64Test, AssemblerX64AVX_ss) {
   Isolate* isolate = i_isolate();
   HandleScope scope(isolate);
   uint8_t buffer[1024];
-  Assembler masm(AssemblerOptions{},
+  Assembler masm(&dummy_allocator, AssemblerOptions{},
                  ExternalAssemblerBuffer(buffer, sizeof(buffer)));
   {
     CpuFeatureScope avx_scope(&masm, AVX);
@@ -1518,7 +1522,7 @@ TEST_F(AssemblerX64Test, AssemblerX64AVX_sd) {
   Isolate* isolate = i_isolate();
   HandleScope scope(isolate);
   uint8_t buffer[1024];
-  Assembler masm(AssemblerOptions{},
+  Assembler masm(&dummy_allocator, AssemblerOptions{},
                  ExternalAssemblerBuffer(buffer, sizeof(buffer)));
   {
     CpuFeatureScope avx_scope(&masm, AVX);
@@ -2410,7 +2414,7 @@ TEST_F(AssemblerX64Test, AssemblerX64JumpTables2) {
 
 TEST_F(AssemblerX64Test, AssemblerX64PslldWithXmm15) {
   auto buffer = AllocateAssemblerBuffer();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
 
   __ movq(xmm15, arg1);
   __ pslld(xmm15, 1);
@@ -2465,7 +2469,7 @@ TEST_F(AssemblerX64Test, AssemblerX64Regmove256bit) {
 
   auto buffer = AllocateAssemblerBuffer();
   Isolate* isolate = i_isolate();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
   CpuFeatureScope fscope(&masm, AVX);
 
   __ vmovdqa(ymm0, ymm1);
@@ -2536,7 +2540,7 @@ TEST_F(AssemblerX64Test, AssemblerX64AVX2Op256bit) {
 
   auto buffer = AllocateAssemblerBuffer();
   Isolate* isolate = i_isolate();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
   CpuFeatureScope fscope(&masm, AVX2);
 
   __ vpshufd(ymm1, ymm2, 85);
@@ -2630,7 +2634,7 @@ TEST_F(AssemblerX64Test, AssemblerX64FloatingPoint256bit) {
 
   auto buffer = AllocateAssemblerBuffer();
   Isolate* isolate = i_isolate();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
   CpuFeatureScope fscope(&masm, AVX);
 
   __ vandpd(ymm1, ymm3, ymm5);
@@ -2727,7 +2731,7 @@ TEST_F(AssemblerX64Test, AssemblerX64Integer256bit) {
 
   auto buffer = AllocateAssemblerBuffer();
   Isolate* isolate = i_isolate();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
   CpuFeatureScope fscope(&masm, AVX2);
 
   // SSE2_AVX_INSTRUCTION
@@ -2843,7 +2847,7 @@ TEST_F(AssemblerX64Test, AssemblerX64CmpOperations256bit) {
 
   auto buffer = AllocateAssemblerBuffer();
   Isolate* isolate = i_isolate();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
   CpuFeatureScope fscope(&masm, AVX);
 
   __ vcmpeqps(ymm1, ymm2, ymm4);
@@ -2895,7 +2899,7 @@ TEST_F(AssemblerX64Test, AssemblerX64FMA256bit) {
 
   auto buffer = AllocateAssemblerBuffer();
   Isolate* isolate = i_isolate();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
   CpuFeatureScope fscope(&masm, FMA3);
 
   __ vfmadd132ps(ymm1, ymm2, ymm4);
@@ -2992,7 +2996,7 @@ TEST_F(AssemblerX64Test, AssemblerX64ShiftImm128bit) {
 
   auto buffer = AllocateAssemblerBuffer();
   Isolate* isolate = i_isolate();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
   CpuFeatureScope fscope(&masm, AVX);
 
   __ vpsrlw(xmm8, xmm2, 4);
@@ -3037,7 +3041,7 @@ TEST_F(AssemblerX64Test, AssemblerX64ShiftImm256bit) {
 
   auto buffer = AllocateAssemblerBuffer();
   Isolate* isolate = i_isolate();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
   CpuFeatureScope fscope(&masm, AVX2);
 
   __ vpsrlw(ymm0, ymm2, 4);
@@ -3082,7 +3086,7 @@ TEST_F(AssemblerX64Test, AssemblerX64BinOp256bit) {
     if (!CpuFeatures::IsSupported(AVX)) return;
     auto buffer = AllocateAssemblerBuffer();
     Isolate* isolate = i_isolate();
-    Assembler masm(AssemblerOptions{}, buffer->CreateView());
+    Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
     CpuFeatureScope fscope(&masm, AVX);
 
     //  add
@@ -3134,7 +3138,7 @@ TEST_F(AssemblerX64Test, AssemblerX64BinOp256bit) {
 
     auto buffer = AllocateAssemblerBuffer();
     Isolate* isolate = i_isolate();
-    Assembler masm(AssemblerOptions{}, buffer->CreateView());
+    Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
     CpuFeatureScope fscope(&masm, AVX2);
 
     //  add
@@ -3193,7 +3197,7 @@ TEST_F(AssemblerX64Test, F16C) {
 
   auto buffer = AllocateAssemblerBuffer();
   Isolate* isolate = i_isolate();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
   CpuFeatureScope fscope(&masm, F16C);
 
   __ vcvtph2ps(ymm0, xmm1);
@@ -3220,7 +3224,7 @@ TEST_F(AssemblerX64Test, AssemblerX64AVXVNNI) {
 
   auto buffer = AllocateAssemblerBuffer();
   Isolate* isolate = i_isolate();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
   CpuFeatureScope fscope(&masm, AVX_VNNI);
 
   __ vpdpbusd(xmm1, xmm2, xmm3);
@@ -3247,7 +3251,7 @@ TEST_F(AssemblerX64Test, AssemblerX64AVXVNNIINT8) {
 
   auto buffer = AllocateAssemblerBuffer();
   Isolate* isolate = i_isolate();
-  Assembler masm(AssemblerOptions{}, buffer->CreateView());
+  Assembler masm(&dummy_allocator, AssemblerOptions{}, buffer->CreateView());
   CpuFeatureScope fscope(&masm, AVX_VNNI_INT8);
 
   __ vpdpbssd(xmm12, xmm13, xmm14);
