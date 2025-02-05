@@ -60,6 +60,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "4c24a17f_cb7a4931",
+        "filename": "src/strings/string-hasher-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 124,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-05T14:52:56Z",
+      "side": 1,
+      "message": "I still like them, this was supposed to be strict GT :)",
+      "parentUuid": "9e775531_f742b70f",
+      "range": {
+        "startLine": 124,
+        "startChar": 2,
+        "endLine": 124,
+        "endChar": 11
+      },
+      "revId": "eeb0f3bdb91147cc6a21781fa22db2be071c1e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "4bf15866_3c40f081",
         "filename": "src/strings/string-hasher-inl.h",
         "patchSetId": 5
@@ -94,6 +118,30 @@
       "writtenOn": "2025-02-05T14:15:47Z",
       "side": 1,
       "message": "nit: same as above: not really useful check on an unsigned type.",
+      "range": {
+        "startLine": 180,
+        "startChar": 2,
+        "endLine": 180,
+        "endChar": 11
+      },
+      "revId": "eeb0f3bdb91147cc6a21781fa22db2be071c1e9d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5a51f6b_2129e8a8",
+        "filename": "src/strings/string-hasher-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 180,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-05T14:52:56Z",
+      "side": 1,
+      "message": "As above.",
+      "parentUuid": "b3feadd3_ecb0e957",
       "range": {
         "startLine": 180,
         "startChar": 2,
