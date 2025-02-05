@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "181eaa17_3e980ca9",
+        "filename": "src/compiler/node-properties.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 410,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-05T13:50:59Z",
+      "side": 1,
+      "message": "Mmmh actually I have some doubts about this because of the `IsSame(receiver, object)` below, which your CL could invalidate.\n\nCould you also update `IsSame` to look through TypeGuards ?",
+      "range": {
+        "startLine": 408,
+        "startChar": 2,
+        "endLine": 410,
+        "endChar": 3
+      },
+      "revId": "fe45d9b1d48517997afcf725e2f6b38f433e3f38",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
