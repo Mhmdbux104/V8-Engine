@@ -2602,6 +2602,9 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<Smi> TryFloat32ToSmi(TNode<Float32T> number, Label* not_smi);
   TNode<Smi> TryFloat64ToSmi(TNode<Float64T> number, Label* not_smi);
   TNode<Int32T> TryFloat64ToInt32(TNode<Float64T> number, Label* if_failed);
+  TNode<Int52T> TryFloat64ToInt52(TNode<Float64T> number, Label* if_failed);
+
+  TNode<BoolT> Float64FitsInt52(TNode<Float64T> number);
 
   TNode<Uint32T> BitcastFloat16ToUint32(TNode<Float16RawBitsT> value);
   TNode<Float16RawBitsT> BitcastUint32ToFloat16(TNode<Uint32T> value);
@@ -2910,6 +2913,10 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
 #else
     return BoolConstant(false);
 #endif  // SUPPORT_SCRIPT_CONTEXT_MUTABLE_HEAP_INT32
+  }
+
+  TNode<BoolT> IsInt52FeedbackEnabled() {
+    return LoadRuntimeFlag(ExternalReference::enable_int52_feedback_flag());
   }
 
   // True iff |object| is a Smi or a HeapNumber or a BigInt.

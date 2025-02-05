@@ -6,6 +6,7 @@
 
 #include "include/v8-fast-api-calls.h"
 #include "src/base/lazy-instance.h"
+#include "src/base/logging.h"
 #include "src/compiler/linkage.h"
 #include "src/compiler/opcodes.h"
 #include "src/compiler/operator.h"
@@ -316,6 +317,8 @@ size_t hash_value(CheckTaggedInputMode mode) {
 
 std::ostream& operator<<(std::ostream& os, CheckTaggedInputMode mode) {
   switch (mode) {
+    case CheckTaggedInputMode::kInt52:
+      return os << "Int52";
     case CheckTaggedInputMode::kNumber:
       return os << "Number";
     case CheckTaggedInputMode::kNumberOrBoolean:
@@ -572,6 +575,8 @@ std::ostream& operator<<(std::ostream& os, NumberOperationHint hint) {
       return os << "SignedSmall";
     case NumberOperationHint::kSignedSmallInputs:
       return os << "SignedSmallInputs";
+    case NumberOperationHint::kInt52:
+      return os << "Int52";
     case NumberOperationHint::kNumber:
       return os << "Number";
     case NumberOperationHint::kNumberOrBoolean:
@@ -602,6 +607,8 @@ NumberOperationHint NumberOperationHintOf(const Operator* op) {
          op->opcode() == IrOpcode::kSpeculativeNumberEqual ||
          op->opcode() == IrOpcode::kSpeculativeNumberLessThan ||
          op->opcode() == IrOpcode::kSpeculativeNumberLessThanOrEqual ||
+         op->opcode() == IrOpcode::kSpeculativeInt52Add ||
+         op->opcode() == IrOpcode::kSpeculativeInt52Subtract ||
          op->opcode() == IrOpcode::kSpeculativeSafeIntegerAdd ||
          op->opcode() == IrOpcode::kSpeculativeSafeIntegerSubtract);
   return OpParameter<NumberOperationHint>(op);
@@ -752,8 +759,10 @@ bool operator==(CheckTaggedInputParameters const& lhs,
 
 const CheckMinusZeroParameters& CheckMinusZeroParametersOf(const Operator* op) {
   DCHECK(op->opcode() == IrOpcode::kCheckedTaggedToInt32 ||
+         op->opcode() == IrOpcode::kCheckedTaggedToInt52 ||
          op->opcode() == IrOpcode::kCheckedTaggedToInt64 ||
          op->opcode() == IrOpcode::kCheckedFloat64ToInt32 ||
+         op->opcode() == IrOpcode::kCheckedFloat64ToInt52 ||
          op->opcode() == IrOpcode::kCheckedFloat64ToInt64);
   return OpParameter<CheckMinusZeroParameters>(op);
 }
@@ -962,6 +971,8 @@ bool operator==(AssertNotNullParameters const& lhs,
   V(CheckedInt32Sub, 2, 1)                \
   V(CheckedUint32Div, 2, 1)               \
   V(CheckedUint32Mod, 2, 1)               \
+  V(CheckedInt52Add, 2, 1)                \
+  V(CheckedInt52Sub, 2, 1)                \
   V(CheckedInt64Add, 2, 1)                \
   V(CheckedInt64Sub, 2, 1)                \
   V(CheckedInt64Mul, 2, 1)                \
@@ -1140,6 +1151,21 @@ struct SimplifiedOperatorGlobalCache final {
       kCheckedFloat64ToInt32DontCheckForMinusZeroOperator;
 
   template <CheckForMinusZeroMode kMode>
+  struct CheckedFloat64ToInt52Operator final
+      : public Operator1<CheckMinusZeroParameters> {
+    CheckedFloat64ToInt52Operator()
+        : Operator1<CheckMinusZeroParameters>(
+              IrOpcode::kCheckedFloat64ToInt52,
+              Operator::kFoldable | Operator::kNoThrow, "CheckedFloat64ToInt52",
+              1, 1, 1, 1, 1, 0,
+              CheckMinusZeroParameters(kMode, FeedbackSource())) {}
+  };
+  CheckedFloat64ToInt52Operator<CheckForMinusZeroMode::kCheckForMinusZero>
+      kCheckedFloat64ToInt52CheckForMinusZeroOperator;
+  CheckedFloat64ToInt52Operator<CheckForMinusZeroMode::kDontCheckForMinusZero>
+      kCheckedFloat64ToInt52DontCheckForMinusZeroOperator;
+
+  template <CheckForMinusZeroMode kMode>
   struct CheckedFloat64ToInt64Operator final
       : public Operator1<CheckMinusZeroParameters> {
     CheckedFloat64ToInt64Operator()
@@ -1168,6 +1194,21 @@ struct SimplifiedOperatorGlobalCache final {
       kCheckedTaggedToInt32CheckForMinusZeroOperator;
   CheckedTaggedToInt32Operator<CheckForMinusZeroMode::kDontCheckForMinusZero>
       kCheckedTaggedToInt32DontCheckForMinusZeroOperator;
+
+  template <CheckForMinusZeroMode kMode>
+  struct CheckedTaggedToInt52Operator final
+      : public Operator1<CheckMinusZeroParameters> {
+    CheckedTaggedToInt52Operator()
+        : Operator1<CheckMinusZeroParameters>(
+              IrOpcode::kCheckedTaggedToInt52,
+              Operator::kFoldable | Operator::kNoThrow, "CheckedTaggedToInt52",
+              1, 1, 1, 1, 1, 0,
+              CheckMinusZeroParameters(kMode, FeedbackSource())) {}
+  };
+  CheckedTaggedToInt52Operator<CheckForMinusZeroMode::kCheckForMinusZero>
+      kCheckedTaggedToInt52CheckForMinusZeroOperator;
+  CheckedTaggedToInt52Operator<CheckForMinusZeroMode::kDontCheckForMinusZero>
+      kCheckedTaggedToInt52DontCheckForMinusZeroOperator;
 
   template <CheckForMinusZeroMode kMode>
   struct CheckedTaggedToInt64Operator final
@@ -1211,6 +1252,8 @@ struct SimplifiedOperatorGlobalCache final {
               "CheckedTruncateTaggedToWord32", 1, 1, 1, 1, 1, 0,
               CheckTaggedInputParameters(kMode, FeedbackSource())) {}
   };
+  CheckedTruncateTaggedToWord32Operator<CheckTaggedInputMode::kInt52>
+      kCheckedTruncateTaggedToWord32Int52Operator;
   CheckedTruncateTaggedToWord32Operator<CheckTaggedInputMode::kNumber>
       kCheckedTruncateTaggedToWord32NumberOperator;
   CheckedTruncateTaggedToWord32Operator<CheckTaggedInputMode::kNumberOrOddball>
@@ -1327,20 +1370,21 @@ struct SimplifiedOperatorGlobalCache final {
 
 #endif
 
-#define SPECULATIVE_NUMBER_BINOP(Name)                                      \
-  template <NumberOperationHint kHint>                                      \
-  struct Name##Operator final : public Operator1<NumberOperationHint> {     \
-    Name##Operator()                                                        \
-        : Operator1<NumberOperationHint>(                                   \
-              IrOpcode::k##Name, Operator::kFoldable | Operator::kNoThrow,  \
-              #Name, 2, 1, 1, 1, 1, 0, kHint) {}                            \
-  };                                                                        \
-  Name##Operator<NumberOperationHint::kSignedSmall>                         \
-      k##Name##SignedSmallOperator;                                         \
-  Name##Operator<NumberOperationHint::kSignedSmallInputs>                   \
-      k##Name##SignedSmallInputsOperator;                                   \
-  Name##Operator<NumberOperationHint::kNumber> k##Name##NumberOperator;     \
-  Name##Operator<NumberOperationHint::kNumberOrOddball>                     \
+#define SPECULATIVE_NUMBER_BINOP(Name)                                     \
+  template <NumberOperationHint kHint>                                     \
+  struct Name##Operator final : public Operator1<NumberOperationHint> {    \
+    Name##Operator()                                                       \
+        : Operator1<NumberOperationHint>(                                  \
+              IrOpcode::k##Name, Operator::kFoldable | Operator::kNoThrow, \
+              #Name, 2, 1, 1, 1, 1, 0, kHint) {}                           \
+  };                                                                       \
+  Name##Operator<NumberOperationHint::kSignedSmall>                        \
+      k##Name##SignedSmallOperator;                                        \
+  Name##Operator<NumberOperationHint::kSignedSmallInputs>                  \
+      k##Name##SignedSmallInputsOperator;                                  \
+  Name##Operator<NumberOperationHint::kInt52> k##Name##SafeIntOperator;    \
+  Name##Operator<NumberOperationHint::kNumber> k##Name##NumberOperator;    \
+  Name##Operator<NumberOperationHint::kNumberOrOddball>                    \
       k##Name##NumberOrOddballOperator;
   SPECULATIVE_NUMBER_BINOP_LIST(SPECULATIVE_NUMBER_BINOP)
 #undef SPECULATIVE_NUMBER_BINOP
@@ -1739,6 +1783,22 @@ const Operator* SimplifiedOperatorBuilder::CheckedFloat64ToInt32(
       1, 1, 1, 0, CheckMinusZeroParameters(mode, feedback));
 }
 
+const Operator* SimplifiedOperatorBuilder::CheckedFloat64ToInt52(
+    CheckForMinusZeroMode mode, const FeedbackSource& feedback) {
+  if (!feedback.IsValid()) {
+    switch (mode) {
+      case CheckForMinusZeroMode::kCheckForMinusZero:
+        return &cache_.kCheckedFloat64ToInt52CheckForMinusZeroOperator;
+      case CheckForMinusZeroMode::kDontCheckForMinusZero:
+        return &cache_.kCheckedFloat64ToInt52DontCheckForMinusZeroOperator;
+    }
+  }
+  return zone()->New<Operator1<CheckMinusZeroParameters>>(
+      IrOpcode::kCheckedFloat64ToInt52,
+      Operator::kFoldable | Operator::kNoThrow, "CheckedFloat64ToInt52", 1, 1,
+      1, 1, 1, 0, CheckMinusZeroParameters(mode, feedback));
+}
+
 const Operator* SimplifiedOperatorBuilder::CheckedFloat64ToInt64(
     CheckForMinusZeroMode mode, const FeedbackSource& feedback) {
   if (!feedback.IsValid()) {
@@ -1771,6 +1831,22 @@ const Operator* SimplifiedOperatorBuilder::CheckedTaggedToInt32(
       CheckMinusZeroParameters(mode, feedback));
 }
 
+const Operator* SimplifiedOperatorBuilder::CheckedTaggedToInt52(
+    CheckForMinusZeroMode mode, const FeedbackSource& feedback) {
+  if (!feedback.IsValid()) {
+    switch (mode) {
+      case CheckForMinusZeroMode::kCheckForMinusZero:
+        return &cache_.kCheckedTaggedToInt52CheckForMinusZeroOperator;
+      case CheckForMinusZeroMode::kDontCheckForMinusZero:
+        return &cache_.kCheckedTaggedToInt52DontCheckForMinusZeroOperator;
+    }
+  }
+  return zone()->New<Operator1<CheckMinusZeroParameters>>(
+      IrOpcode::kCheckedTaggedToInt52, Operator::kFoldable | Operator::kNoThrow,
+      "CheckedTaggedToInt52", 1, 1, 1, 1, 1, 0,
+      CheckMinusZeroParameters(mode, feedback));
+}
+
 const Operator* SimplifiedOperatorBuilder::CheckedTaggedToInt64(
     CheckForMinusZeroMode mode, const FeedbackSource& feedback) {
   if (!feedback.IsValid()) {
@@ -1791,6 +1867,8 @@ const Operator* SimplifiedOperatorBuilder::CheckedTaggedToFloat64(
     CheckTaggedInputMode mode, const FeedbackSource& feedback) {
   if (!feedback.IsValid()) {
     switch (mode) {
+      case CheckTaggedInputMode::kInt52:
+        UNREACHABLE();
       case CheckTaggedInputMode::kNumber:
         return &cache_.kCheckedTaggedToFloat64NumberOperator;
       case CheckTaggedInputMode::kNumberOrBoolean:
@@ -1809,6 +1887,8 @@ const Operator* SimplifiedOperatorBuilder::CheckedTruncateTaggedToWord32(
     CheckTaggedInputMode mode, const FeedbackSource& feedback) {
   if (!feedback.IsValid()) {
     switch (mode) {
+      case CheckTaggedInputMode::kInt52:
+        return &cache_.kCheckedTruncateTaggedToWord32Int52Operator;
       case CheckTaggedInputMode::kNumber:
         return &cache_.kCheckedTruncateTaggedToWord32NumberOperator;
       case CheckTaggedInputMode::kNumberOrBoolean:
@@ -1950,6 +2030,7 @@ const Operator* SimplifiedOperatorBuilder::SpeculativeToNumber(
         return &cache_.kSpeculativeToNumberSignedSmallOperator;
       case NumberOperationHint::kSignedSmallInputs:
         break;
+      case NumberOperationHint::kInt52:
       case NumberOperationHint::kNumber:
         return &cache_.kSpeculativeToNumberNumberOperator;
       case NumberOperationHint::kNumberOrBoolean:
@@ -2206,6 +2287,8 @@ const Operator* SimplifiedOperatorBuilder::AllocateRaw(
         return &cache_.k##Name##SignedSmallOperator;                          \
       case NumberOperationHint::kSignedSmallInputs:                           \
         return &cache_.k##Name##SignedSmallInputsOperator;                    \
+      case NumberOperationHint::kInt52:                                       \
+        return &cache_.k##Name##SafeIntOperator;                              \
       case NumberOperationHint::kNumber:                                      \
         return &cache_.k##Name##NumberOperator;                               \
       case NumberOperationHint::kNumberOrBoolean:                             \
@@ -2228,6 +2311,7 @@ const Operator* SimplifiedOperatorBuilder::SpeculativeNumberEqual(
       return &cache_.kSpeculativeNumberEqualSignedSmallOperator;
     case NumberOperationHint::kSignedSmallInputs:
       return &cache_.kSpeculativeNumberEqualSignedSmallInputsOperator;
+    case NumberOperationHint::kInt52:
     case NumberOperationHint::kNumber:
       return &cache_.kSpeculativeNumberEqualNumberOperator;
     case NumberOperationHint::kNumberOrBoolean:
