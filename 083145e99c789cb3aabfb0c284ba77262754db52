@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4cbfa63f_f7a0c5d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-05T11:33:16Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "083145e99c789cb3aabfb0c284ba77262754db52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "7152cc85_08f31b4c",
@@ -96,6 +113,30 @@
       "side": 1,
       "message": "Meant to say that in release mode trap_on_abort being true is overwritten by debug_code being false.",
       "parentUuid": "6006f840_614fedd3",
+      "range": {
+        "startLine": 2292,
+        "startChar": 27,
+        "endLine": 2292,
+        "endChar": 32
+      },
+      "revId": "083145e99c789cb3aabfb0c284ba77262754db52",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "91346155_acdab9bf",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2292,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-05T11:33:16Z",
+      "side": 1,
+      "message": "After thinking through the boolean logic again, I\u0027m fine with this.\n\nMy main concern is that I want Release builds with _compile-time_ support for debug code to still have the same default runtime behavior as what we ship. IOW, GN args `is_debug \u003d false v8_enable_debug_code \u003d true` without any runtime flags should use the same trap-on-abort behavior as shipping Chrome builds. Since `v8_flags.debug_code` defaults to off in that scenario, that should be the case.\n(Which makes me wonder what your scenario is. Debug build with explicit `--nodebug-code` but you do want to see the abort message?)",
+      "parentUuid": "bb1db187_0dc0325c",
       "range": {
         "startLine": 2292,
         "startChar": 27,
