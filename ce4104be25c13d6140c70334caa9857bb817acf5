@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4188592f_8e71c1dc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-02-05T19:37:05Z",
+      "side": 1,
+      "message": "PTAL\nI disabled WPT test because it is incorrect after Promise.resolve change.\nA PR for a test sent to WPT and will be reenabled after sync https://github.com/web-platform-tests/wpt/pull/50514",
+      "revId": "ce4104be25c13d6140c70334caa9857bb817acf5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
