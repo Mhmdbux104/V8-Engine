@@ -23,7 +23,14 @@ template <typename Cage>
 class V8HeapCompressionSchemeImpl {
  public:
   V8_INLINE static constexpr Address GetPtrComprCageBaseAddress(
-      Address on_heap_addr);
+      Address on_heap_addr) {
+#ifdef V8_COMPRESS_POINTERS
+    return RoundDown<kPtrComprCageBaseAlignment>(on_heap_addr);
+#else
+    UNREACHABLE();
+    return {};
+#endif  // V8_COMPRESS_POINTERS
+  }
 
   V8_INLINE static Address GetPtrComprCageBaseAddress(
       PtrComprCageBase cage_base);
