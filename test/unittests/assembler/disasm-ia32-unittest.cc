@@ -48,7 +48,7 @@ using DisasmIa320Test = TestWithIsolate;
 TEST_F(DisasmIa320Test, DisasmIa320) {
   HandleScope handle_scope(isolate());
   uint8_t buffer[8192];
-  Assembler assm(AssemblerOptions{},
+  Assembler assm(isolate()->allocator(), AssemblerOptions{},
                  ExternalAssemblerBuffer(buffer, sizeof buffer));
   // Short immediate instructions
   __ adc(eax, 12345678);

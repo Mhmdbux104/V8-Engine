@@ -1342,7 +1342,7 @@ TEST(MIPS15) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   Label target;
   __ beq(v0, v1, &target);

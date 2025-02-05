@@ -302,7 +302,8 @@ void Assembler::AllocateAndInstallRequestedHeapNumbers(LocalIsolate* isolate) {
 // Emit a single byte. Must always be inlined.
 #define EMIT(x) *pc_++ = (x)
 
-Assembler::Assembler(const AssemblerOptions& options,
+Assembler::Assembler(const MaybeAssemblerZone& zone,
+                     const AssemblerOptions& options,
                      std::unique_ptr<AssemblerBuffer> buffer)
     : AssemblerBase(options, std::move(buffer)) {
   reloc_info_writer.Reposition(buffer_start_ + buffer_->size(), pc_);

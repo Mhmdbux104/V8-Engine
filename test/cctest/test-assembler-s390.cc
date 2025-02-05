@@ -53,7 +53,7 @@ TEST(0) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   __ lhi(r1, Operand(3));    // test 4-byte instr
   __ llilf(r2, Operand(4));  // test 6-byte instr
@@ -80,7 +80,7 @@ TEST(1) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
   Label L, C;
 
 #if defined(_AIX)
@@ -120,7 +120,7 @@ TEST(2) {
 
   // Create a function that accepts &t, and loads, manipulates, and stores
   // the doubles and floats.
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
   Label L, C;
 
 #if defined(_AIX)
@@ -169,7 +169,7 @@ TEST(3) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   __ ar(r14, r13);
   __ sr(r14, r13);
@@ -223,7 +223,7 @@ TEST(4) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
   Label L2, L3, L4;
 
   __ chi(r2, Operand(10));
@@ -268,7 +268,7 @@ TEST(5) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   __ mov(r2, Operand(0x12345678));
   __ ExtractBitRange(r3, r2, 3, 2);
@@ -296,7 +296,7 @@ TEST(6) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   Label yes;
 
@@ -330,7 +330,7 @@ TEST(7) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   Label yes;
 
@@ -362,7 +362,7 @@ TEST(8) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   // Zero upper bits of r3/r4
   __ llihf(r3, Operand::Zero());
@@ -394,7 +394,7 @@ TEST(9) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   __ lzdr(d4);
   __ b(r14);
@@ -425,7 +425,7 @@ TEST(10) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   Label ok, failed;
 
@@ -503,7 +503,7 @@ TEST(11) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   Label ok, failed, continue1, continue2;
   // r1 - operand; r3 - inc / test val
@@ -557,7 +557,7 @@ TEST(12) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   Label ok, failed, continue1, continue2;
   // r1 - operand; r3 - inc / test val
@@ -616,7 +616,7 @@ TEST(13) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   Label done, error;
 
@@ -681,7 +681,7 @@ TEST(14) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   Label done, error;
 
@@ -771,7 +771,7 @@ TEST(15) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   Label done, error;
 
@@ -861,7 +861,7 @@ TEST(16) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   Label done, error;
 
@@ -908,7 +908,7 @@ TEST(17) {
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
 
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   Label done, error;
 
@@ -976,7 +976,7 @@ TEST(18) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate()->allocator(), AssemblerOptions{});
 
   Label done, error;
   Label continue1, continue2, continue3, continue4;

@@ -5127,7 +5127,7 @@ TEST(LA15) {
   CcTest::InitializeVM();
   Isolate* isolate = CcTest::i_isolate();
   HandleScope scope(isolate);
-  Assembler assm(AssemblerOptions{});
+  Assembler assm(isolate->allocator(), AssemblerOptions{});
 
   Label target;
   __ beq(a0, a1, &target);

@@ -67,7 +67,7 @@ bool DisassembleAndCompare(uint8_t* pc, const char* compare_string) {
 #define SET_UP()                                                  \
   HandleScope scope(isolate());                                   \
   uint8_t* buffer = reinterpret_cast<uint8_t*>(malloc(4 * 1024)); \
-  Assembler assm(AssemblerOptions{},                              \
+  Assembler assm(isolate()->allocator(), AssemblerOptions{},      \
                  ExternalAssemblerBuffer(buffer, 4 * 1024));      \
   bool failure = false;
 

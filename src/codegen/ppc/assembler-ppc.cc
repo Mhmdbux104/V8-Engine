@@ -209,7 +209,8 @@ void Assembler::AllocateAndInstallRequestedHeapNumbers(LocalIsolate* isolate) {
 // -----------------------------------------------------------------------------
 // Specific instructions, constants, and masks.
 
-Assembler::Assembler(const AssemblerOptions& options,
+Assembler::Assembler(const MaybeAssemblerZone& zone,
+                     const AssemblerOptions& options,
                      std::unique_ptr<AssemblerBuffer> buffer)
     : AssemblerBase(options, std::move(buffer)),
       scratch_register_list_({ip}),
@@ -2188,10 +2189,12 @@ void Assembler::CheckTrampolinePool() {
   }
 }
 
-PatchingAssembler::PatchingAssembler(const AssemblerOptions& options,
+PatchingAssembler::PatchingAssembler(Zone* zone,
+                                     const AssemblerOptions& options,
                                      uint8_t* address, int instructions)
-    : Assembler(options, ExternalAssemblerBuffer(
-                             address, instructions * kInstrSize + kGap)) {
+    : Assembler(
+          zone, options,
+          ExternalAssemblerBuffer(address, instructions * kInstrSize + kGap)) {
   DCHECK_EQ(reloc_info_writer.pos(), buffer_start_ + buffer_->size());
 }
 
