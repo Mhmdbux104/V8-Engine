@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "aee4f08e_9af87cfd",
+        "filename": "test/mjsunit/wasm/denormals.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 26,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-05T11:38:14Z",
+      "side": 1,
+      "message": "The contract is that the embedder ensures consistency of the flag throughout the lifetime of a V8 isolate, and V8 ensures not to screw it up internally. So this `d8` helper allows us to write tests that are more fine-grained than what we expect from production code.",
+      "parentUuid": "37615037_6b18bdf6",
+      "range": {
+        "startLine": 26,
+        "startChar": 0,
+        "endLine": 26,
+        "endChar": 32
+      },
+      "revId": "b313bea529679cc18d9630561c76d0ded42970a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0a0e5448_aa643d20",
@@ -94,6 +118,30 @@
       "writtenOn": "2025-02-05T10:00:09Z",
       "side": 1,
       "message": "So the behavior doesn\u0027t only depend on the instantiation time but also on the actual flag value when running it? I\u0027m not sure I fully understand this.",
+      "range": {
+        "startLine": 32,
+        "startChar": 0,
+        "endLine": 32,
+        "endChar": 41
+      },
+      "revId": "b313bea529679cc18d9630561c76d0ded42970a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e03ecb_68da89aa",
+        "filename": "test/mjsunit/wasm/denormals.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 32,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-05T11:38:14Z",
+      "side": 1,
+      "message": "The actual flag value controls the CPU\u0027s behavior, which is directly observable via unoptimized code; this is why embedder cooperation is critical. What this CL ensures is that optimized code doesn\u0027t mix up one isolate\u0027s (or Wasm instantiation\u0027s) behavior with another\u0027s via constant folding and per-process code caching.",
+      "parentUuid": "0a0e5448_aa643d20",
       "range": {
         "startLine": 32,
         "startChar": 0,
