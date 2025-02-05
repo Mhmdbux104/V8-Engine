@@ -52,6 +52,29 @@
       "parentUuid": "a0303616_f1ab750b",
       "revId": "4d0d31f41b8b4ff35ccbb1d0b5a1f4b51e270d8f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1aac3409_04bf628c",
+        "filename": "src/runtime/runtime-object.cc",
+        "patchSetId": 30
+      },
+      "lineNbr": 1691,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-05T14:16:43Z",
+      "side": 1,
+      "message": "This should be replaced with `!IsJSReceiver(receiver)`. It could be a Smi, which currently is crashing (at some later point when we try to read the map).\n\nQuick repro:\n`out/x64.debug/d8 --allow-natives-syntax -e \"%GetPrivateMember(1, \u0027a\u0027)\"`\nor type `(1).#a` at the DevTools console.\n\nSame below (1708).\n\nAs a general rule, please avoid *any* occurrence of the pattern `if (IsFoo(x)) { ... } else { Cast\u003cBar\u003e(x); }`. The risk is too great that besides `IsFoo(x)` and `IsBar(x)` there\u0027s some third case, either now or in the future. Please always use:\n```\nif (IsFoo(x)) {\n  Cast\u003cFoo\u003e(x);\n} else if (IsBar(x)) {\n  Cast\u003cBar\u003e(x);\n} else {\n  UNREACHABLE();\n}\n```\nor similar as the situation requires.",
+      "range": {
+        "startLine": 1691,
+        "startChar": 6,
+        "endLine": 1691,
+        "endChar": 42
+      },
+      "revId": "4d0d31f41b8b4ff35ccbb1d0b5a1f4b51e270d8f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
