@@ -9,11 +9,13 @@
 #include <memory>
 #include <optional>
 #include <set>
+#include <type_traits>
 #include <unordered_set>
 #include <utility>
 
 #include "include/v8-platform.h"
 #include "src/base/bounded-page-allocator.h"
+#include "src/base/build_config.h"
 #include "src/base/export-template.h"
 #include "src/base/hashing.h"
 #include "src/base/macros.h"
@@ -22,10 +24,13 @@
 #include "src/common/globals.h"
 #include "src/heap/code-range.h"
 #include "src/heap/memory-chunk-metadata.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-metadata.h"
 #include "src/heap/spaces.h"
+#include "src/objects/tagged.h"
 #include "src/tasks/cancelable-task.h"
 #include "src/utils/allocation.h"
+#include "v8-internal.h"
 
 namespace v8 {
 namespace internal {
@@ -142,7 +147,8 @@ class MemoryAllocator {
   std::unique_ptr<::v8::PageAllocator::SharedMemoryMapping> RemapSharedPage(
       ::v8::PageAllocator::SharedMemory* shared_memory, Address new_address);
 
-  V8_EXPORT_PRIVATE void Free(MemoryAllocator::FreeMode mode,
+  V8_EXPORT_PRIVATE void Free(AllocationSpace space,
+                              MemoryAllocator::FreeMode mode,
                               MutablePageMetadata* chunk);
   void FreeReadOnlyPage(ReadOnlyPageMetadata* chunk);
 
@@ -235,12 +241,15 @@ class MemoryAllocator {
 
   // Return the normal or large page that contains this address, if it is owned
   // by this heap, otherwise a nullptr.
+  enum class ChunkLookupMode { kDataOnly, kAllCages };
   V8_EXPORT_PRIVATE const MemoryChunk* LookupChunkContainingAddress(
-      Address addr) const;
+      Address addr, ChunkLookupMode mode) const;
 
   // Insert and remove normal and large pages that are owned by this heap.
-  void RecordMemoryChunkCreated(const MemoryChunk* chunk);
-  void RecordMemoryChunkDestroyed(const MemoryChunk* chunk);
+  void RecordMemoryChunkCreated(AllocationSpace space,
+                                const MemoryChunk* chunk);
+  void RecordMemoryChunkDestroyed(AllocationSpace space,
+                                  const MemoryChunk* chunk);
 
   // We postpone page freeing until the pointer-update phase is done (updating
   // slots may happen for dead objects which point to dead memory).
@@ -439,9 +448,155 @@ class MemoryAllocator {
 
   // Allocated normal and large pages are stored here, to be used during
   // conservative stack scanning.
-  std::unordered_set<const MemoryChunk*, base::hash<const MemoryChunk*>>
-      normal_pages_;
-  std::set<const MemoryChunk*> large_pages_;
+  template <typename ConcreteType>
+  class PageRegistryBase {
+   public:
+    V8_INLINE void AddLargePage(const MemoryChunk* chunk) {
+      auto result = large_pages_.insert(chunk);
+      USE(result);
+      DCHECK(result.second);
+    }
+    V8_INLINE void RemoveLargePage(const MemoryChunk* chunk) {
+      auto size = large_pages_.erase(chunk);
+      USE(size);
+      DCHECK_EQ(1u, size);
+    }
+
+    V8_INLINE const MemoryChunk* GetPageForAddress(Address addr) const {
+      const MemoryChunk* chunk = MemoryChunk::FromAddress(addr);
+      // Check if it corresponds to a known normal or large page.
+      if (static_cast<const ConcreteType*>(this)->ContainsNormalPage(chunk)) {
+        // The chunk is a normal page.
+        if (chunk->Metadata()->Contains(addr)) return chunk;
+      } else if (auto large_page_it = large_pages_.upper_bound(chunk);
+                 large_page_it != large_pages_.begin()) {
+        // The chunk could be inside a large page.
+        DCHECK_IMPLIES(large_page_it != large_pages_.end(),
+                       addr < (*large_page_it)->address());
+        auto* large_page_chunk = *std::next(large_page_it, -1);
+        DCHECK_NOT_NULL(large_page_chunk);
+        DCHECK_LE(large_page_chunk->address(), addr);
+        if (large_page_chunk->Metadata()->Contains(addr))
+          return large_page_chunk;
+      }
+      // Not found in any page.
+      return nullptr;
+    }
+
+   private:
+    std::set<const MemoryChunk*> large_pages_;
+  };
+
+  enum class PageRegistryNormalPagesMode { kBitmap, kUnorderedSet };
+
+  template <PageRegistryNormalPagesMode normal_pages_mode>
+  class PageRegistry;
+
+  template <>
+  class PageRegistry<PageRegistryNormalPagesMode::kUnorderedSet>
+      : public PageRegistryBase<
+            PageRegistry<PageRegistryNormalPagesMode::kUnorderedSet>> {
+   public:
+    V8_INLINE void AddNormalPage(const MemoryChunk* chunk) {
+      auto result = normal_pages_.insert(chunk);
+      USE(result);
+      DCHECK(result.second);
+    }
+    V8_INLINE void RemoveNormalPage(const MemoryChunk* chunk) {
+      auto size = normal_pages_.erase(chunk);
+      USE(size);
+      DCHECK_EQ(1u, size);
+    }
+
+   private:
+    V8_INLINE bool ContainsNormalPage(const MemoryChunk* chunk) const {
+      return normal_pages_.find(chunk) != normal_pages_.end();
+    }
+
+    std::unordered_set<const MemoryChunk*, base::hash<const MemoryChunk*>>
+        normal_pages_;
+
+    friend class PageRegistryBase<
+        PageRegistry<PageRegistryNormalPagesMode::kUnorderedSet>>;
+  };
+
+  template <>
+  class PageRegistry<PageRegistryNormalPagesMode::kBitmap>
+      : public PageRegistryBase<
+            PageRegistry<PageRegistryNormalPagesMode::kBitmap>> {
+    class NormalPagesBitmap {
+     public:
+      V8_INLINE void Add(const MemoryChunk* chunk) {
+        const auto [index, mask] = GetPageSlotIndexAndMask(chunk);
+        bitmap_[index] |= mask;
+      }
+      V8_INLINE void Remove(const MemoryChunk* chunk) {
+        const auto [index, mask] = GetPageSlotIndexAndMask(chunk);
+        bitmap_[index] &= ~mask;
+      }
+      V8_INLINE bool Contains(const MemoryChunk* chunk) const {
+        const auto [index, mask] = GetPageSlotIndexAndMask(chunk);
+        return (bitmap_[index] & mask);
+      }
+
+     private:
+      using SlotType = uint8_t;
+      static constexpr unsigned kSlotSize = CHAR_BIT * sizeof(SlotType);
+      static constexpr unsigned kBitmapSize =
+          (kPtrComprCageReservationSize / kRegularPageSize) / kSlotSize;
+
+      V8_INLINE static std::tuple<unsigned, unsigned> GetPageSlotIndexAndMask(
+          const MemoryChunk* chunk) {
+        const Tagged_t chunk_index = static_cast<v8::internal::Tagged_t>(
+                                         reinterpret_cast<uintptr_t>(chunk)) >>
+                                     kPageSizeBits;
+        const unsigned index = chunk_index / kSlotSize;
+        DCHECK_LT(index, kBitmapSize);
+        return {index, 1 << (chunk_index % kSlotSize)};
+      }
+
+      SlotType bitmap_[kBitmapSize] = {0};
+    };
+
+   public:
+    explicit PageRegistry(PtrComprCageBase cage_base) : cage_base_(cage_base) {}
+
+    V8_INLINE void AddNormalPage(const MemoryChunk* chunk) {
+      DCHECK_EQ(V8HeapCompressionScheme::GetPtrComprCageBaseAddress(
+                    reinterpret_cast<Address>(chunk)),
+                cage_base_.address());
+      DCHECK(!normal_pages_.Contains(chunk));
+      normal_pages_.Add(chunk);
+    }
+    V8_INLINE void RemoveNormalPage(const MemoryChunk* chunk) {
+      DCHECK_EQ(V8HeapCompressionScheme::GetPtrComprCageBaseAddress(
+                    reinterpret_cast<Address>(chunk)),
+                cage_base_.address());
+      DCHECK(normal_pages_.Contains(chunk));
+      normal_pages_.Remove(chunk);
+    }
+
+   private:
+    V8_INLINE bool ContainsNormalPage(const MemoryChunk* chunk) const {
+      return (V8HeapCompressionScheme::GetPtrComprCageBaseAddress(
+                  reinterpret_cast<Address>(chunk)) == cage_base_.address()) &&
+             normal_pages_.Contains(chunk);
+    }
+
+    const PtrComprCageBase cage_base_;
+    NormalPagesBitmap normal_pages_;
+
+    friend class PageRegistryBase<
+        PageRegistry<PageRegistryNormalPagesMode::kBitmap>>;
+  };
+
+#ifdef V8_COMPRESS_POINTERS
+  PageRegistry<PageRegistryNormalPagesMode::kBitmap> data_pages_registry_;
+#else
+  PageRegistry<PageRegistryNormalPagesMode::kUnorderedSet> data_pages_registry_;
+#endif  // V8_COMPRESS_POINTERS
+  PageRegistry<PageRegistryNormalPagesMode::kUnorderedSet>
+      non_data_pages_registry_;
 
   mutable base::SpinningMutex chunks_mutex_;
 

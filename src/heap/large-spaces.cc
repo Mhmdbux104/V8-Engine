@@ -70,8 +70,8 @@ void LargeObjectSpace::TearDown() {
         DeleteEvent("LargeObjectChunk",
                     reinterpret_cast<void*>(page->ChunkAddress())));
     memory_chunk_list_.Remove(page);
-    heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kImmediately,
-                                     page);
+    heap()->memory_allocator()->Free(
+        identity(), MemoryAllocator::FreeMode::kImmediately, page);
   }
 }
 
@@ -423,8 +423,8 @@ void NewLargeObjectSpace::FreeDeadObjects(
       if (v8_flags.concurrent_marking && is_marking) {
         heap()->concurrent_marking()->ClearMemoryChunkData(page);
       }
-      heap()->memory_allocator()->Free(MemoryAllocator::FreeMode::kImmediately,
-                                       page);
+      heap()->memory_allocator()->Free(
+          NEW_LO_SPACE, MemoryAllocator::FreeMode::kImmediately, page);
     } else {
       surviving_object_size += static_cast<size_t>(object->Size(cage_base));
     }

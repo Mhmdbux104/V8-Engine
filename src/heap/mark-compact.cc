@@ -6055,7 +6055,7 @@ void MarkCompactCollector::SweepLargeSpace(LargeObjectSpace* space) {
     if (!marking_state_->IsMarked(object)) {
       // Object is dead and page can be released.
       space->RemovePage(current);
-      heap_->memory_allocator()->Free(free_mode, current);
+      heap_->memory_allocator()->Free(space->identity(), free_mode, current);
 
       continue;
     }
