@@ -405,6 +405,9 @@ OptionalMapRef NodeProperties::GetJSCreateMap(JSHeapBroker* broker,
 NodeProperties::InferMapsResult NodeProperties::InferMapsUnsafe(
     JSHeapBroker* broker, Node* receiver, Effect effect,
     ZoneRefSet<Map>* maps_out) {
+  if (receiver->opcode() == IrOpcode::kTypeGuard) {
+    receiver = receiver->InputAt(0);
+  }
   HeapObjectMatcher m(receiver);
   if (m.HasResolvedValue()) {
     HeapObjectRef ref = m.Ref(broker);
