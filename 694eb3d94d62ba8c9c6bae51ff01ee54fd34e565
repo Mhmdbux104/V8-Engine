@@ -1,0 +1,204 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5f5bed6_b0230de2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-06T09:17:43Z",
+      "side": 1,
+      "message": "PTAL. Hope this is not overkill for the magnitude of the problem. I had a slightly simpler version in patch https://crrev.com/c/6227578/1 where I was just dropping function replacements if they were wrongly chosen. In the current version we only choose replacments from the correct pool of functions in the first place, which is a bit more involved.",
+      "revId": "694eb3d94d62ba8c9c6bae51ff01ee54fd34e565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9f741b7_685427b9",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/common.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-06T09:17:43Z",
+      "side": 1,
+      "message": "Refactoring - the upper method is turned into a generator and this new method is again the same as before, using the above and filling an array.",
+      "range": {
+        "startLine": 153,
+        "startChar": 9,
+        "endLine": 153,
+        "endChar": 30
+      },
+      "revId": "694eb3d94d62ba8c9c6bae51ff01ee54fd34e565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6c21fa1d_ae5792f8",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/common.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-06T09:17:43Z",
+      "side": 1,
+      "message": "This is the same as availableFunctions, not not babel identifiers, but just their name strings in a set.",
+      "range": {
+        "startLine": 169,
+        "startChar": 9,
+        "endLine": 169,
+        "endChar": 31
+      },
+      "revId": "694eb3d94d62ba8c9c6bae51ff01ee54fd34e565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6da6b09b_029cc5f4",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/function_call_mutator.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-06T09:17:43Z",
+      "side": 1,
+      "message": "The node version we have on the bots is too old to have the set operations difference and intersection. With those, this code would be slightly simpler.",
+      "range": {
+        "startLine": 48,
+        "startChar": 2,
+        "endLine": 55,
+        "endChar": 16
+      },
+      "revId": "694eb3d94d62ba8c9c6bae51ff01ee54fd34e565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c662b82_9fcef19a",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/function_call_mutator.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 90,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-06T09:17:43Z",
+      "side": 1,
+      "message": "In the new version we only choose a function name. The old version from common.randomFunction already wrapped this in a babel identifier.",
+      "range": {
+        "startLine": 90,
+        "startChar": 31,
+        "endLine": 90,
+        "endChar": 66
+      },
+      "revId": "694eb3d94d62ba8c9c6bae51ff01ee54fd34e565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f652000d_46070473",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/normalizer.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 29,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-06T09:17:43Z",
+      "side": 1,
+      "message": "Refactoring - context is now the new mutation context, hence renaming this existing thing here.",
+      "range": {
+        "startLine": 29,
+        "startChar": 9,
+        "endLine": 29,
+        "endChar": 26
+      },
+      "revId": "694eb3d94d62ba8c9c6bae51ff01ee54fd34e565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d11a938c_c6f9e7ca",
+        "filename": "tools/clusterfuzz/js_fuzzer/script_mutator.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 238,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-06T09:17:43Z",
+      "side": 1,
+      "message": "This is the high-level entry point to create one output test case. In this scope we create a context and hand it around to all mutators.",
+      "revId": "694eb3d94d62ba8c9c6bae51ff01ee54fd34e565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "747d9f76_ea453179",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/mutation_order/output_expected.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-06T09:17:43Z",
+      "side": 1,
+      "message": "This is more a demo than a test. This executes in a pseudo-random fashion with a fixed seed. Unfortunately if the random sequence changes slightly in the beginning, the whole course of the test changes.\n\nHere, the function-call mutator runs before the number mutator. Because I made a few changes to how available functions are selected, the RNG state changes and everything done later is entirely different.\n\nGoing through the file, this all looks legit still.",
+      "revId": "694eb3d94d62ba8c9c6bae51ff01ee54fd34e565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47fc279a_105c6ace",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/regress/async/full_async_expected.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-06T09:17:43Z",
+      "side": 1,
+      "message": "Here we simulate allowing cross-async replacements in all cases. Hence at every call site the replacement can be from all other 3 functions.",
+      "revId": "694eb3d94d62ba8c9c6bae51ff01ee54fd34e565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f840761_14a37962",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/regress/async/no_async_expected.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-06T09:17:43Z",
+      "side": 1,
+      "message": "Here we simulate not allowing cross-async replacements in all cases. Hence at every call site the replacement can only be the one other function with the same property.",
+      "revId": "694eb3d94d62ba8c9c6bae51ff01ee54fd34e565",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ca72afd_5feda2cf",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/mutation_order/output_expected.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 58,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-06T09:17:43Z",
+      "side": 0,
+      "message": "Fly by fix: In the old version this would also replace with the same function and leave a useless comment. The new version doesn\u0027t select the same any more and by that will make slightly more real replacements in total.",
+      "range": {
+        "startLine": 58,
+        "startChar": 4,
+        "endLine": 58,
+        "endChar": 56
+      },
+      "revId": "db92fd8d570ebfcb5e1ccad20663b2f9794b2076",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
