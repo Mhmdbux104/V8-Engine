@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c787e46_358d9be8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-06T18:55:26Z",
+      "side": 1,
+      "message": "code lgtm but the motivation is unclear to me. Is this a performance optimization or needed for migrations?",
+      "revId": "0073a2c72df62804620eddc711ecb42994ed9457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
