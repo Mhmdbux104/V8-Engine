@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44fbf9f5_d8c13b79",
+        "filename": "src/d8/d8.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2648,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-06T10:55:53Z",
+      "side": 1,
+      "message": "Could we alternatively rather return undefined here? We already do that in a bunch of other places, e.g. non-allowed runtime functions. If we throw, this just leads to more fuzz tests bailing out. But the overall fuzz input test might be alright and runnable with this method neutered...",
+      "range": {
+        "startLine": 2646,
+        "startChar": 4,
+        "endLine": 2648,
+        "endChar": 52
+      },
+      "revId": "6d9dcb1af30f74419eb0e19bae0b45c1e03cde9c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
