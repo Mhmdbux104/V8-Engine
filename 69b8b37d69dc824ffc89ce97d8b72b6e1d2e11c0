@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4fa12f45_9aa1d451",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-06T09:53:02Z",
+      "side": 1,
+      "message": "I think you will need to revert this before: https://chromium-review.googlesource.com/c/v8/v8/+/6233508",
+      "revId": "69b8b37d69dc824ffc89ce97d8b72b6e1d2e11c0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
