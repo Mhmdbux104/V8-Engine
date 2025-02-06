@@ -34,6 +34,24 @@
       "parentUuid": "5bcbd7a0_3f797f5d",
       "revId": "90428cead0f8b55381552cdc6d49d88f19a99fd0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4159e1ae_6cf7f9e5",
+        "filename": "src/tracing/trace-id.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2025-02-06T08:06:11Z",
+      "side": 1,
+      "message": "I discussed this with Andres yesterday, and Andres felt that it\u0027s too much of a hassle to do in the post-processing. But after thinking about this for a day, I think I feel that I agree more strongly with Connor here: Let\u0027s just put a sequence number into the trace_id, which is unique within the pid scope, and let the post-processing do the mapping (it\u0027s also not rocket science there, instead of a `map\u003cTraceId, TraceEvent\u003e` you now have a `map\u003cpair\u003cProcessId, TraceId\u003e, TraceEvent\u003e`.\n\nThere are other IDs in Perfetto that are already scoped to processes or even threads.",
+      "parentUuid": "7e3086d5_731698b1",
+      "revId": "90428cead0f8b55381552cdc6d49d88f19a99fd0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
