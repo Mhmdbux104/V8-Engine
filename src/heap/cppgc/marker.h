@@ -164,6 +164,7 @@ class V8_EXPORT_PRIVATE MarkerBase {
   virtual cppgc::Visitor& visitor() = 0;
   virtual ConservativeTracingVisitor& conservative_visitor() = 0;
   virtual heap::base::StackVisitor& stack_visitor() = 0;
+  virtual ConcurrentMarkerBase& concurrent_marker() = 0;
 
   heap::base::IncrementalMarkingSchedule* schedule() { return schedule_.get(); }
   const heap::base::IncrementalMarkingSchedule* schedule() const {
@@ -207,7 +208,6 @@ class V8_EXPORT_PRIVATE MarkerBase {
   bool is_marking_{false};
 
   std::unique_ptr<heap::base::IncrementalMarkingSchedule> schedule_;
-  std::unique_ptr<ConcurrentMarkerBase> concurrent_marker_{nullptr};
 
   size_t mutator_thread_marked_bytes_ = 0;
 
@@ -222,16 +222,21 @@ class V8_EXPORT_PRIVATE Marker final : public MarkerBase {
 
  protected:
   cppgc::Visitor& visitor() final { return marking_visitor_; }
+
   ConservativeTracingVisitor& conservative_visitor() final {
     return conservative_marking_visitor_;
   }
+
   heap::base::StackVisitor& stack_visitor() final {
     return conservative_marking_visitor_;
   }
 
+  ConcurrentMarkerBase& concurrent_marker() final { return concurrent_marker_; }
+
  private:
   MutatorMarkingVisitor marking_visitor_;
   ConservativeMarkingVisitor conservative_marking_visitor_;
+  ConcurrentMarker concurrent_marker_;
 };
 
 template <MarkerBase::WriteBarrierType type>
