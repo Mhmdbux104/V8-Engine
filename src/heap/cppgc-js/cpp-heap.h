@@ -147,6 +147,7 @@ class V8_EXPORT_PRIVATE CppHeap final
   bool AdvanceMarking(v8::base::TimeDelta max_duration,
                       size_t marked_bytes_limit);
   bool IsMarkingDone() const;
+  size_t last_bytes_marked() const;
   void ProcessCrossThreadWeakness();
   void FinishMarkingAndProcessWeakness();
   void CompactAndSweep();
