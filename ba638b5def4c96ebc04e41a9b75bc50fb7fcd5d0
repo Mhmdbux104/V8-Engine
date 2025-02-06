@@ -67,6 +67,23 @@
       "message": "base lgtm",
       "revId": "ba638b5def4c96ebc04e41a9b75bc50fb7fcd5d0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "385b551a_237e5ee3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-06T09:48:30Z",
+      "side": 1,
+      "message": "Thanks everyone!",
+      "revId": "ba638b5def4c96ebc04e41a9b75bc50fb7fcd5d0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
