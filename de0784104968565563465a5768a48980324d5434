@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ab815d8_ee73d7e3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-06T12:36:06Z",
+      "side": 1,
+      "message": "Anton, ptal\nOmer, fyi\n\nThe bug that blocked the roll was in a different area which I will reland separately",
+      "revId": "de0784104968565563465a5768a48980324d5434",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
