@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b0ba3389_64961420",
+        "filename": "test/wasm-spec-tests/wasm-spec-tests.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-06T10:43:04Z",
+      "side": 0,
+      "message": "Shouldn\u0027t we keep this as documentation?",
+      "revId": "ba5d73c76f22ad0b1237c5e979f219e2ae7d68d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
