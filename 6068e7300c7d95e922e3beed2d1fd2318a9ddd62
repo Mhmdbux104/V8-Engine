@@ -20,6 +20,23 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "6a111426_69814934",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-06T13:45:17Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "6068e7300c7d95e922e3beed2d1fd2318a9ddd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "33a134cf_53577896",
         "filename": "src/wasm/wasm-js.cc",
         "patchSetId": 1
