@@ -124,6 +124,24 @@
       "parentUuid": "61ffb1a3_32ecaf26",
       "revId": "75bab24cf98ee213e8590d041a20cc5147391966",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb9cb1c2_06280996",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2340,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-06T12:24:35Z",
+      "side": 1,
+      "message": "Currently, we have the following modes in Masm:\n```\n a) Masm::root_array_available(),\n   b) options().enable_root_relative_access,\n   c) options().isolate_independent_code,\n d) embed external reference value into the code.\n```\nI confused (b) with \"force generating root-relative access for external constants\" while (b) is actually something different - it\u0027s about generating root-relative accesses also for external references pointing to objects that might not have predictable offsets from root register (i.e. to stuff outside of IsolateData). That\u0027s why we disable this mode when we might need to serialize/deserialize the code and thus have different offsets in a new process.\n\nSo, it seems that (c) is what we can use as a workaround for Wasm code. Long-term the Wasm engine should probably be bound to an IsolateGroup (since the code pointer table lives there) but let\u0027s try to not move that far yet.\n\nCould you please try to revert the changes and just enable (c) in `WasmAssemblerOptions()`/`WasmStubAssemblerOptions()` for multi-cage config to make `LoadAddress(..)` generate an indirect load of external reference instead of embedding the address into the code?",
+      "parentUuid": "6ce5e612_8096511d",
+      "revId": "75bab24cf98ee213e8590d041a20cc5147391966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
