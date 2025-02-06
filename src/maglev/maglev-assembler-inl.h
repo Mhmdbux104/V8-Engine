@@ -965,6 +965,21 @@ inline void MaglevAssembler::StringLength(Register result, Register string) {
                   sizeof(int32_t));
 }
 
+inline void MaglevAssembler::LoadThinStringValue(Register result,
+                                                 Register string) {
+  if (v8_flags.debug_code) {
+    TemporaryRegisterScope temps(this);
+    Register scratch = temps.AcquireScratch();
+    Label ok;
+    LoadInstanceType(scratch, string);
+    AndInt32(scratch, kThinStringTag);
+    JumpIfEqual(scratch, kThinStringTag, &ok);
+    Abort(AbortReason::kUnexpectedValue);
+    bind(&ok);
+  }
+  LoadTaggedField(result, string, offsetof(ThinString, actual_));
+}
+
 void MaglevAssembler::LoadMapForCompare(Register dst, Register obj) {
 #ifdef V8_COMPRESS_POINTERS
   MacroAssembler::LoadCompressedMap(dst, obj);
