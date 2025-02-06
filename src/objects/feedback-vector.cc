@@ -1056,15 +1056,6 @@ void FeedbackNexus::ConfigureCloneObject(
   }
 }
 
-int FeedbackNexus::GetCallCount() {
-  DCHECK(IsCallICKind(kind()));
-
-  Tagged<Object> call_count = Cast<Object>(GetFeedbackExtra());
-  CHECK(IsSmi(call_count));
-  uint32_t value = static_cast<uint32_t>(Smi::ToInt(call_count));
-  return CallCountField::decode(value);
-}
-
 void FeedbackNexus::SetSpeculationMode(SpeculationMode mode) {
   DCHECK(IsCallICKind(kind()));
 
@@ -1095,17 +1086,6 @@ CallFeedbackContent FeedbackNexus::GetCallFeedbackContent() {
   CHECK(IsSmi(call_count));
   uint32_t value = static_cast<uint32_t>(Smi::ToInt(call_count));
   return CallFeedbackContentField::decode(value);
-}
-
-float FeedbackNexus::ComputeCallFrequency() {
-  DCHECK(IsCallICKind(kind()));
-
-  double const invocation_count = vector()->invocation_count(kRelaxedLoad);
-  double const call_count = GetCallCount();
-  if (invocation_count == 0.0) {  // Prevent division by 0.
-    return 0.0f;
-  }
-  return static_cast<float>(call_count / invocation_count);
 }
 
 void FeedbackNexus::ConfigureMonomorphic(

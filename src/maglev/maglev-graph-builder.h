@@ -199,7 +199,6 @@ struct MaglevCallerDetails {
   CatchBlockDetails catch_block;
   int catch_deopt_frame_distance;
   bool is_inside_loop;
-  float call_frequency;
   // Only available if non-greedy inlining, otherwise nullptr.
   CallKnownJSFunction* generic_call_node;
 };
@@ -2059,14 +2058,12 @@ class MaglevGraphBuilder {
       compiler::SharedFunctionInfoRef shared,
       compiler::OptionalFeedbackVectorRef feedback_vector, CallArguments& args,
       const compiler::FeedbackSource& feedback_source);
-  bool CanInlineCall(compiler::SharedFunctionInfoRef shared,
-                     float call_frequency);
+  bool CanInlineCall(compiler::SharedFunctionInfoRef shared);
   bool ShouldEagerInlineCall(compiler::SharedFunctionInfoRef shared);
   ReduceResult BuildEagerInlineCall(
       ValueNode* context, ValueNode* function, ValueNode* new_target,
       compiler::SharedFunctionInfoRef shared,
-      compiler::OptionalFeedbackVectorRef feedback_vector, CallArguments& args,
-      float call_frequency);
+      compiler::OptionalFeedbackVectorRef feedback_vector, CallArguments& args);
   MaybeReduceResult TryBuildInlineCall(
       ValueNode* context, ValueNode* function, ValueNode* new_target,
 #ifdef V8_ENABLE_LEAPTIERING
@@ -2933,11 +2930,6 @@ class MaglevGraphBuilder {
   int register_count() const { return compilation_unit_->register_count(); }
   KnownNodeAspects& known_node_aspects() {
     return *current_interpreter_frame_.known_node_aspects();
-  }
-
-  float GetCurrentCallFrequency() {
-    if (!is_inline()) return 1.0f;
-    return caller_details_->call_frequency;
   }
 
   int argument_count() const {

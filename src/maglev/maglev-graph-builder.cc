@@ -7968,8 +7968,7 @@ ReduceResult MaglevGraphBuilder::BuildInlineFunction(ValueNode* context,
 #define TRACE_CANNOT_INLINE(...) \
   TRACE_INLINING("  cannot inline " << shared << ": " << __VA_ARGS__)
 
-bool MaglevGraphBuilder::CanInlineCall(compiler::SharedFunctionInfoRef shared,
-                                       float call_frequency) {
+bool MaglevGraphBuilder::CanInlineCall(compiler::SharedFunctionInfoRef shared) {
   if (graph()->total_inlined_bytecode_size() >
       v8_flags.max_maglev_inlined_bytecode_size_cumulative) {
     compilation_unit_->info()->set_could_not_inline_all_candidates();
@@ -8005,12 +8004,6 @@ bool MaglevGraphBuilder::CanInlineCall(compiler::SharedFunctionInfoRef shared,
   }
   if (v8_flags.maglev_non_eager_inlining && IsInsideTryBlock()) {
     TRACE_CANNOT_INLINE("non greedy inlining does not support catch blocks");
-    return false;
-  }
-  if (call_frequency < v8_flags.min_maglev_inlining_frequency) {
-    TRACE_CANNOT_INLINE("call frequency ("
-                        << call_frequency << ") < minimum threshold ("
-                        << v8_flags.min_maglev_inlining_frequency << ")");
     return false;
   }
   if (bytecode.length() > v8_flags.max_maglev_inlined_bytecode_size) {
@@ -8060,19 +8053,10 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildInlineCall(
     return {};
   }
 
-  float feedback_frequency = 0.0f;
-  if (feedback_source.IsValid()) {
-    compiler::ProcessedFeedback const& feedback =
-        broker()->GetFeedbackForCall(feedback_source);
-    feedback_frequency =
-        feedback.IsInsufficient() ? 0.0f : feedback.AsCall().frequency();
-  }
-  float call_frequency = feedback_frequency * GetCurrentCallFrequency();
-
-  if (!CanInlineCall(shared, call_frequency)) return {};
+  if (!CanInlineCall(shared)) return {};
   if (ShouldEagerInlineCall(shared)) {
     return BuildEagerInlineCall(context, function, new_target, shared,
-                                feedback_vector, args, call_frequency);
+                                feedback_vector, args);
   }
 
   // Should we inline call?
@@ -8085,7 +8069,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildInlineCall(
 
   if (!v8_flags.maglev_non_eager_inlining) {
     return BuildEagerInlineCall(context, function, new_target, shared,
-                                feedback_vector, args, call_frequency);
+                                feedback_vector, args);
   }
 
   TRACE_INLINING("  considering " << shared << " for inlining");
@@ -8113,7 +8097,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildInlineCall(
       /* loop effects */ nullptr,
       ZoneUnorderedMap<KnownNodeAspects::LoadedContextSlotsKey, Node*>(zone()),
       CatchBlockDetails{}, CatchBlockDeoptFrameDistance() + 1, IsInsideLoop(),
-      call_frequency, generic_call);
+      generic_call);
   graph()->inlineable_calls().push_back(caller_details);
   return generic_call;
 }
@@ -8121,8 +8105,7 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildInlineCall(
 ReduceResult MaglevGraphBuilder::BuildEagerInlineCall(
     ValueNode* context, ValueNode* function, ValueNode* new_target,
     compiler::SharedFunctionInfoRef shared,
-    compiler::OptionalFeedbackVectorRef feedback_vector, CallArguments& args,
-    float call_frequency) {
+    compiler::OptionalFeedbackVectorRef feedback_vector, CallArguments& args) {
   DCHECK_EQ(args.mode(), CallArguments::kDefault);
 
   // Merge catch block state if needed.
@@ -8156,7 +8139,6 @@ ReduceResult MaglevGraphBuilder::BuildEagerInlineCall(
       catch_block_details,
       CatchBlockDeoptFrameDistance() + 1,
       IsInsideLoop(),
-      call_frequency,
       /* generic_call_node */ nullptr};
 
   // Create a new graph builder for the inlined function.

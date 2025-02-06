@@ -52,11 +52,6 @@ FeedbackCellRef JSCreateClosureNode::GetFeedbackCellRefChecked(
   return MakeRef(broker, Cast<FeedbackCell>(m.ResolvedValue()));
 }
 
-std::ostream& operator<<(std::ostream& os, CallFrequency const& f) {
-  if (f.IsUnknown()) return os << "unknown";
-  return os << f.value();
-}
-
 std::ostream& operator<<(std::ostream& os,
                          ConstructForwardVarargsParameters const& p) {
   return os << p.arity() << ", " << p.start_index();
@@ -70,8 +65,7 @@ ConstructForwardVarargsParameters const& ConstructForwardVarargsParametersOf(
 
 bool operator==(ConstructParameters const& lhs,
                 ConstructParameters const& rhs) {
-  return lhs.arity() == rhs.arity() && lhs.frequency() == rhs.frequency() &&
-         lhs.feedback() == rhs.feedback();
+  return lhs.arity() == rhs.arity() && lhs.feedback() == rhs.feedback();
 }
 
 bool operator!=(ConstructParameters const& lhs,
@@ -80,12 +74,11 @@ bool operator!=(ConstructParameters const& lhs,
 }
 
 size_t hash_value(ConstructParameters const& p) {
-  return base::hash_combine(p.arity(), p.frequency(),
-                            FeedbackSource::Hash()(p.feedback()));
+  return base::hash_combine(p.arity(), FeedbackSource::Hash()(p.feedback()));
 }
 
 std::ostream& operator<<(std::ostream& os, ConstructParameters const& p) {
-  return os << p.arity() << ", " << p.frequency();
+  return os << p.arity();
 }
 
 ConstructParameters const& ConstructParametersOf(Operator const* op) {
@@ -97,8 +90,8 @@ ConstructParameters const& ConstructParametersOf(Operator const* op) {
 }
 
 std::ostream& operator<<(std::ostream& os, CallParameters const& p) {
-  return os << p.arity() << ", " << p.frequency() << ", " << p.convert_mode()
-            << ", " << p.speculation_mode() << ", " << p.feedback_relation();
+  return os << p.arity() << ", " << p.convert_mode() << ", "
+            << p.speculation_mode() << ", " << p.feedback_relation();
 }
 
 const CallParameters& CallParametersOf(const Operator* op) {
@@ -880,11 +873,11 @@ const Operator* JSOperatorBuilder::CallForwardVarargs(size_t arity,
 }
 
 const Operator* JSOperatorBuilder::Call(
-    size_t arity, CallFrequency const& frequency,
-    FeedbackSource const& feedback, ConvertReceiverMode convert_mode,
-    SpeculationMode speculation_mode, CallFeedbackRelation feedback_relation) {
-  CallParameters parameters(arity, frequency, feedback, convert_mode,
-                            speculation_mode, feedback_relation);
+    size_t arity, FeedbackSource const& feedback,
+    ConvertReceiverMode convert_mode, SpeculationMode speculation_mode,
+    CallFeedbackRelation feedback_relation) {
+  CallParameters parameters(arity, feedback, convert_mode, speculation_mode,
+                            feedback_relation);
   return zone()->New<Operator1<CallParameters>>(   // --
       IrOpcode::kJSCall, Operator::kNoProperties,  // opcode
       "JSCall",                                    // name
@@ -893,12 +886,12 @@ const Operator* JSOperatorBuilder::Call(
 }
 
 const Operator* JSOperatorBuilder::CallWithArrayLike(
-    const CallFrequency& frequency, const FeedbackSource& feedback,
-    SpeculationMode speculation_mode, CallFeedbackRelation feedback_relation) {
+    const FeedbackSource& feedback, SpeculationMode speculation_mode,
+    CallFeedbackRelation feedback_relation) {
   static constexpr int kTheArrayLikeObject = 1;
   CallParameters parameters(
-      JSCallWithArrayLikeNode::ArityForArgc(kTheArrayLikeObject), frequency,
-      feedback, ConvertReceiverMode::kAny, speculation_mode, feedback_relation);
+      JSCallWithArrayLikeNode::ArityForArgc(kTheArrayLikeObject), feedback,
+      ConvertReceiverMode::kAny, speculation_mode, feedback_relation);
   return zone()->New<Operator1<CallParameters>>(                // --
       IrOpcode::kJSCallWithArrayLike, Operator::kNoProperties,  // opcode
       "JSCallWithArrayLike",                                    // name
@@ -907,14 +900,12 @@ const Operator* JSOperatorBuilder::CallWithArrayLike(
 }
 
 const Operator* JSOperatorBuilder::CallWithSpread(
-    uint32_t arity, CallFrequency const& frequency,
-    FeedbackSource const& feedback, SpeculationMode speculation_mode,
-    CallFeedbackRelation feedback_relation) {
+    uint32_t arity, FeedbackSource const& feedback,
+    SpeculationMode speculation_mode, CallFeedbackRelation feedback_relation) {
   DCHECK_IMPLIES(speculation_mode == SpeculationMode::kAllowSpeculation,
                  feedback.IsValid());
-  CallParameters parameters(arity, frequency, feedback,
-                            ConvertReceiverMode::kAny, speculation_mode,
-                            feedback_relation);
+  CallParameters parameters(arity, feedback, ConvertReceiverMode::kAny,
+                            speculation_mode, feedback_relation);
   return zone()->New<Operator1<CallParameters>>(             // --
       IrOpcode::kJSCallWithSpread, Operator::kNoProperties,  // opcode
       "JSCallWithSpread",                                    // name
@@ -973,12 +964,9 @@ const Operator* JSOperatorBuilder::ConstructForwardVarargs(
       parameters);  // parameter
 }
 
-// Note: frequency is taken by reference to work around a GCC bug
-// on AIX (v8:8193).
 const Operator* JSOperatorBuilder::Construct(uint32_t arity,
-                                             CallFrequency const& frequency,
                                              FeedbackSource const& feedback) {
-  ConstructParameters parameters(arity, frequency, feedback);
+  ConstructParameters parameters(arity, feedback);
   return zone()->New<Operator1<ConstructParameters>>(   // --
       IrOpcode::kJSConstruct, Operator::kNoProperties,  // opcode
       "JSConstruct",                                    // name
@@ -987,11 +975,11 @@ const Operator* JSOperatorBuilder::Construct(uint32_t arity,
 }
 
 const Operator* JSOperatorBuilder::ConstructWithArrayLike(
-    CallFrequency const& frequency, FeedbackSource const& feedback) {
+    FeedbackSource const& feedback) {
   static constexpr int kTheArrayLikeObject = 1;
   ConstructParameters parameters(
       JSConstructWithArrayLikeNode::ArityForArgc(kTheArrayLikeObject),
-      frequency, feedback);
+      feedback);
   return zone()->New<Operator1<ConstructParameters>>(  // --
       IrOpcode::kJSConstructWithArrayLike,             // opcode
       Operator::kNoProperties,                         // properties
@@ -1001,9 +989,8 @@ const Operator* JSOperatorBuilder::ConstructWithArrayLike(
 }
 
 const Operator* JSOperatorBuilder::ConstructWithSpread(
-    uint32_t arity, CallFrequency const& frequency,
-    FeedbackSource const& feedback) {
-  ConstructParameters parameters(arity, frequency, feedback);
+    uint32_t arity, FeedbackSource const& feedback) {
+  ConstructParameters parameters(arity, feedback);
   return zone()->New<Operator1<ConstructParameters>>(             // --
       IrOpcode::kJSConstructWithSpread, Operator::kNoProperties,  // opcode
       "JSConstructWithSpread",                                    // name
@@ -1012,12 +999,12 @@ const Operator* JSOperatorBuilder::ConstructWithSpread(
 }
 
 const Operator* JSOperatorBuilder::ConstructForwardAllArgs(
-    CallFrequency const& frequency, FeedbackSource const& feedback) {
+    FeedbackSource const& feedback) {
   // Use 0 as a fake arity. This operator will be reduced away to either a call
   // to Builtin::kConstructForwardAllArgs or an ordinary
   // JSConstruct.
   ConstructParameters parameters(JSConstructForwardAllArgsNode::ArityForArgc(0),
-                                 frequency, feedback);
+                                 feedback);
   return zone()->New<Operator1<ConstructParameters>>(                 // --
       IrOpcode::kJSConstructForwardAllArgs, Operator::kNoProperties,  // opcode
       "JSConstructForwardAllArgs",                                    // name

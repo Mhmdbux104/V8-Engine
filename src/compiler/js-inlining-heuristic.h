@@ -80,7 +80,6 @@ class JSInliningHeuristic final : public AdvancedReducer {
     OptionalSharedFunctionInfoRef shared_info;
     int num_functions;
     Node* node = nullptr;     // The call site at which to inline.
-    CallFrequency frequency;  // Relative frequency of this call site.
     int total_size = 0;
   };
 

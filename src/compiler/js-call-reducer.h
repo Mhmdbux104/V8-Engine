@@ -23,7 +23,6 @@ class JSGlobalProxy;
 namespace compiler {
 
 // Forward declarations.
-class CallFrequency;
 class CommonOperatorBuilder;
 class CompilationDependencies;
 struct FeedbackSource;
@@ -135,13 +134,13 @@ class V8_EXPORT_PRIVATE JSCallReducer final : public AdvancedReducer {
 
   Reduction ReduceCallOrConstructWithArrayLikeOrSpreadOfCreateArguments(
       Node* node, Node* arguments_list, int arraylike_or_spread_index,
-      CallFrequency const& frequency, FeedbackSource const& feedback,
-      SpeculationMode speculation_mode, CallFeedbackRelation feedback_relation);
+      FeedbackSource const& feedback, SpeculationMode speculation_mode,
+      CallFeedbackRelation feedback_relation);
   Reduction ReduceCallOrConstructWithArrayLikeOrSpread(
       Node* node, int argument_count, int arraylike_or_spread_index,
-      CallFrequency const& frequency, FeedbackSource const& feedback_source,
-      SpeculationMode speculation_mode, CallFeedbackRelation feedback_relation,
-      Node* target, Effect effect, Control control);
+      FeedbackSource const& feedback_source, SpeculationMode speculation_mode,
+      CallFeedbackRelation feedback_relation, Node* target, Effect effect,
+      Control control);
   Reduction ReduceJSConstruct(Node* node);
   Reduction ReduceJSConstructWithArrayLike(Node* node);
   Reduction ReduceJSConstructWithSpread(Node* node);

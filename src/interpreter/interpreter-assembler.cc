@@ -892,9 +892,6 @@ TNode<Object> InterpreterAssembler::ConstructWithSpread(
   GotoIf(IsUndefined(maybe_feedback_vector), &construct);
   TNode<FeedbackVector> feedback_vector = CAST(maybe_feedback_vector);
 
-  // Increment the call count.
-  IncrementCallCount(feedback_vector, slot_id);
-
   // Check if we have monomorphic {new_target} feedback already.
   TNode<HeapObjectReference> feedback =
       CAST(LoadFeedbackVectorSlot(feedback_vector, slot_id));

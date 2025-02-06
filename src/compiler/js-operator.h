@@ -81,40 +81,6 @@ class JSOperator final : public AllStatic {
   }
 };
 
-// Defines the frequency a given Call/Construct site was executed. For some
-// call sites the frequency is not known.
-class CallFrequency final {
- public:
-  CallFrequency() : value_(std::numeric_limits<float>::quiet_NaN()) {}
-  explicit CallFrequency(float value) : value_(value) {
-    DCHECK(!std::isnan(value));
-  }
-
-  bool IsKnown() const { return !IsUnknown(); }
-  bool IsUnknown() const { return std::isnan(value_); }
-  float value() const {
-    DCHECK(IsKnown());
-    return value_;
-  }
-
-  bool operator==(CallFrequency const& that) const {
-    return base::bit_cast<uint32_t>(this->value_) ==
-           base::bit_cast<uint32_t>(that.value_);
-  }
-  bool operator!=(CallFrequency const& that) const { return !(*this == that); }
-
-  friend size_t hash_value(CallFrequency const& f) {
-    return base::bit_cast<uint32_t>(f.value_);
-  }
-
-  static constexpr float kNoFeedbackCallFrequency = -1;
-
- private:
-  float value_;
-};
-
-std::ostream& operator<<(std::ostream&, CallFrequency const&);
-
 // Defines the flags for a JavaScript call forwarding parameters. This
 // is used as parameter by JSConstructForwardVarargs operators.
 class ConstructForwardVarargsParameters final {
@@ -159,9 +125,8 @@ class ConstructParameters final {
   // Checked to equal JSConstructNode::kExtraInputCount below.
   static constexpr int kExtraConstructInputCount = 3;
 
-  ConstructParameters(uint32_t arity, CallFrequency const& frequency,
-                      FeedbackSource const& feedback)
-      : arity_(arity), frequency_(frequency), feedback_(feedback) {
+  ConstructParameters(uint32_t arity, FeedbackSource const& feedback)
+      : arity_(arity), feedback_(feedback) {
     DCHECK_GE(arity, kExtraConstructInputCount);
     DCHECK(is_int32(arity));
   }
@@ -177,12 +142,10 @@ class ConstructParameters final {
     return static_cast<int>(arity_ - kExtraConstructInputCount);
   }
 
-  CallFrequency const& frequency() const { return frequency_; }
   FeedbackSource const& feedback() const { return feedback_; }
 
  private:
   uint32_t const arity_;
-  CallFrequency const frequency_;
   FeedbackSource const feedback_;
 };
 
@@ -238,8 +201,7 @@ class CallParameters final {
   // Checked to equal JSCallNode::kExtraInputCount below.
   static constexpr int kExtraCallInputCount = 3;
 
-  CallParameters(size_t arity, CallFrequency const& frequency,
-                 FeedbackSource const& feedback,
+  CallParameters(size_t arity, FeedbackSource const& feedback,
                  ConvertReceiverMode convert_mode,
                  SpeculationMode speculation_mode,
                  CallFeedbackRelation feedback_relation)
@@ -247,7 +209,6 @@ class CallParameters final {
                    CallFeedbackRelationField::encode(feedback_relation) |
                    SpeculationModeField::encode(speculation_mode) |
                    ConvertReceiverModeField::encode(convert_mode)),
-        frequency_(frequency),
         feedback_(feedback) {
     // CallFeedbackRelation is ignored if the feedback slot is invalid.
     DCHECK_IMPLIES(speculation_mode == SpeculationMode::kAllowSpeculation,
@@ -265,7 +226,6 @@ class CallParameters final {
     return static_cast<int>(arity() - kExtraCallInputCount);
   }
 
-  CallFrequency const& frequency() const { return frequency_; }
   ConvertReceiverMode convert_mode() const {
     return ConvertReceiverModeField::decode(bit_field_);
   }
@@ -281,7 +241,6 @@ class CallParameters final {
 
   bool operator==(CallParameters const& that) const {
     return this->bit_field_ == that.bit_field_ &&
-           this->frequency_ == that.frequency_ &&
            this->feedback_ == that.feedback_;
   }
   bool operator!=(CallParameters const& that) const { return !(*this == that); }
@@ -289,8 +248,7 @@ class CallParameters final {
  private:
   friend size_t hash_value(CallParameters const& p) {
     FeedbackSource::Hash feedback_hash;
-    return base::hash_combine(p.bit_field_, p.frequency_,
-                              feedback_hash(p.feedback_));
+    return base::hash_combine(p.bit_field_, feedback_hash(p.feedback_));
   }
 
   using ArityField = base::BitField<size_t, 0, 27>;
@@ -299,7 +257,6 @@ class CallParameters final {
   using ConvertReceiverModeField = base::BitField<ConvertReceiverMode, 30, 2>;
 
   uint32_t const bit_field_;
-  CallFrequency const frequency_;
   FeedbackSource const feedback_;
 };
 
@@ -984,20 +941,17 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
 
   const Operator* CallForwardVarargs(size_t arity, uint32_t start_index);
   const Operator* Call(
-      size_t arity, CallFrequency const& frequency = CallFrequency(),
-      FeedbackSource const& feedback = FeedbackSource(),
+      size_t arity, FeedbackSource const& feedback = FeedbackSource(),
       ConvertReceiverMode convert_mode = ConvertReceiverMode::kAny,
       SpeculationMode speculation_mode = SpeculationMode::kDisallowSpeculation,
       CallFeedbackRelation feedback_relation =
           CallFeedbackRelation::kUnrelated);
   const Operator* CallWithArrayLike(
-      CallFrequency const& frequency,
       const FeedbackSource& feedback = FeedbackSource{},
       SpeculationMode speculation_mode = SpeculationMode::kDisallowSpeculation,
       CallFeedbackRelation feedback_relation = CallFeedbackRelation::kTarget);
   const Operator* CallWithSpread(
-      uint32_t arity, CallFrequency const& frequency = CallFrequency(),
-      FeedbackSource const& feedback = FeedbackSource(),
+      uint32_t arity, FeedbackSource const& feedback = FeedbackSource(),
       SpeculationMode speculation_mode = SpeculationMode::kDisallowSpeculation,
       CallFeedbackRelation feedback_relation = CallFeedbackRelation::kTarget);
   const Operator* CallRuntime(Runtime::FunctionId id);
@@ -1019,15 +973,11 @@ class V8_EXPORT_PRIVATE JSOperatorBuilder final
 
   const Operator* ConstructForwardVarargs(size_t arity, uint32_t start_index);
   const Operator* Construct(uint32_t arity,
-                            CallFrequency const& frequency = CallFrequency(),
                             FeedbackSource const& feedback = FeedbackSource());
-  const Operator* ConstructWithArrayLike(CallFrequency const& frequency,
-                                         FeedbackSource const& feedback);
+  const Operator* ConstructWithArrayLike(FeedbackSource const& feedback);
   const Operator* ConstructWithSpread(
-      uint32_t arity, CallFrequency const& frequency = CallFrequency(),
-      FeedbackSource const& feedback = FeedbackSource());
+      uint32_t arity, FeedbackSource const& feedback = FeedbackSource());
   const Operator* ConstructForwardAllArgs(
-      CallFrequency const& frequency = CallFrequency(),
       FeedbackSource const& feedback = FeedbackSource());
 
   const Operator* LoadProperty(FeedbackSource const& feedback);
