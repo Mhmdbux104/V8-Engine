@@ -312,6 +312,35 @@ class CanonicalArrayType : public ArrayTypeBase {
   CanonicalValueType rep_;
 };
 
+class ContType : public ZoneObject {
+ public:
+  constexpr explicit ContType(ModuleTypeIndex idx) : indx_(idx) {}
+
+  bool operator==(const ContType& other) const { return indx_ == other.indx_; }
+  bool operator!=(const ContType& other) const { return indx_ != other.indx_; }
+
+  ModuleTypeIndex contfun_typeindex() const { return indx_; }
+
+ private:
+  ModuleTypeIndex indx_;
+};
+
+class CanonicalContType : public ZoneObject {
+ public:
+  explicit CanonicalContType(CanonicalTypeIndex idx) : indx_(idx) {}
+
+  bool operator==(const CanonicalContType& other) const {
+    return indx_ == other.indx_;
+  }
+  bool operator!=(const CanonicalContType& other) const {
+    return indx_ != other.indx_;
+  }
+
+  CanonicalTypeIndex contfun_typeindex() const { return indx_; }
+
+ private:
+  CanonicalTypeIndex indx_;
+};
 }  // namespace v8::internal::wasm
 
 #endif  // V8_WASM_STRUCT_TYPES_H_
