@@ -33,6 +33,24 @@
       "message": "If you add `No-Presubmit: true`, can you land this without reformatting a bunch of stuff? It seems weird that you need to do this.",
       "revId": "6cad2e2b08c898e39dc03043e32664e00d30e176",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee24e129_fad9ff67",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-06T15:16:33Z",
+      "side": 1,
+      "message": "As far as I understand it, no, that would lead to every other CL (after the clang-format change has landed) running into the same presubmit failure as this runs on every single CL and expects that running the formatter will not lead to changes on these .mjs files and on the .tq files (which I\u0027d call a bug of how this presubmit check is set up).",
+      "parentUuid": "8ea8971c_c79cf06f",
+      "revId": "6cad2e2b08c898e39dc03043e32664e00d30e176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
