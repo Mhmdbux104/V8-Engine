@@ -16,6 +16,24 @@
       "message": "code lgtm but the motivation is unclear to me. Is this a performance optimization or needed for migrations?",
       "revId": "0073a2c72df62804620eddc711ecb42994ed9457",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c9d163db_56b11a73",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-02-06T19:29:12Z",
+      "side": 1,
+      "message": "Both, sort of. We now have `base::SmallVector\u003cHandle\u003cT\u003e\u003e` and we want to migrate the handles to direct. We could turn it into a `DirectHandleVector\u003cT\u003e`, but this lacks the inline storage, so it will probably be less efficient. We discussed it earlier with Leszek offline.",
+      "parentUuid": "4c787e46_358d9be8",
+      "revId": "0073a2c72df62804620eddc711ecb42994ed9457",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
