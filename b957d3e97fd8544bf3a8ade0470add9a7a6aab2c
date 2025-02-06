@@ -16,6 +16,23 @@
       "message": "Seth and Simon, PTAL at this V8-only CL to speed up heap snapshot transfers a bit and also modernize the number-serialization logic. If this looks good, I\u0027ll add one of the owners of the files to review further (or please feel free to add them too). Thank you!",
       "revId": "b957d3e97fd8544bf3a8ade0470add9a7a6aab2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "84d35d7f_01bd2a2a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2025-02-06T15:59:44Z",
+      "side": 1,
+      "message": "Looks great! I\u0027m always excited to see changes that remove more lines than they add, and 7% is a substantial speedup.",
+      "revId": "b957d3e97fd8544bf3a8ade0470add9a7a6aab2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
