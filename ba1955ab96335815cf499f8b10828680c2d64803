@@ -1,0 +1,262 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46673d4c_0beac000",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-06T05:20:03Z",
+      "side": 1,
+      "message": "LGTM, great! :)",
+      "revId": "ba1955ab96335815cf499f8b10828680c2d64803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ed1a732_fcfe9149",
+        "filename": "src/maglev/maglev-basic-block.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-06T05:20:03Z",
+      "side": 1,
+      "message": "nit: I\u0027d make that a pointer; I don\u0027t like mutating reference arguments, I think that it makes it harder to figure out what\u0027s happening from the caller\u0027s side.",
+      "range": {
+        "startLine": 70,
+        "startChar": 40,
+        "endLine": 70,
+        "endChar": 41
+      },
+      "revId": "ba1955ab96335815cf499f8b10828680c2d64803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "30af3abc_9d279324",
+        "filename": "src/maglev/maglev-deopt-frame-visitor.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 1,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-06T05:20:03Z",
+      "side": 1,
+      "message": "I\u0027m guessing that this file is just copy-paste from maglev-inl.h and I don\u0027t need to compare side by side to find differences?",
+      "revId": "ba1955ab96335815cf499f8b10828680c2d64803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0811fe55_6d6f5192",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8078,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-06T05:20:03Z",
+      "side": 1,
+      "message": "Having an inlining depth limit is a good idea I think, for cases where recursive functions do weird things (for cases like `function f() { return g() } function g() { return f() }` for instance). \n(but also, the inlining depth limit for Maglev and Turbolev should probably be different)",
+      "range": {
+        "startLine": 8078,
+        "startChar": 2,
+        "endLine": 8078,
+        "endChar": 27
+      },
+      "revId": "ba1955ab96335815cf499f8b10828680c2d64803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fced3cc_ea89145d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8111,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-06T05:20:03Z",
+      "side": 1,
+      "message": "nit: you could remove this comment",
+      "range": {
+        "startLine": 8111,
+        "startChar": 6,
+        "endLine": 8111,
+        "endChar": 32
+      },
+      "revId": "ba1955ab96335815cf499f8b10828680c2d64803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5e35754_40337258",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 82,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-06T05:20:03Z",
+      "side": 1,
+      "message": "That\u0027s fine for the initial prototype, but it will obviously have to replaced by something else. Maybe the easiest would be to reuse the original node as return value? It should be a Call, so you could overwrite it with an Identity or a Phi.\n\nActually, thinking about it, the next step is also to re-optimize uses, so you\u0027ll clearly need to store uses when building the graph, so yea, this UpdateInputsProcessor will be obsolete then anyways.",
+      "range": {
+        "startLine": 80,
+        "startChar": 6,
+        "endLine": 82,
+        "endChar": 42
+      },
+      "revId": "ba1955ab96335815cf499f8b10828680c2d64803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c556be4_a115f103",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 95,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-06T05:20:03Z",
+      "side": 1,
+      "message": "I\u0027d prefer `CallKnownJSFunction*` over `auto`",
+      "range": {
+        "startLine": 95,
+        "startChar": 4,
+        "endLine": 95,
+        "endChar": 8
+      },
+      "revId": "ba1955ab96335815cf499f8b10828680c2d64803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8c0c3fe3_5c8cca16",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-06T05:20:03Z",
+      "side": 1,
+      "message": "Out of curiosity, is that important? Is it because the GraphProcessor iterates blocks in order rather than using a BFS on the successors or something like that?",
+      "range": {
+        "startLine": 98,
+        "startChar": 61,
+        "endLine": 99,
+        "endChar": 44
+      },
+      "revId": "ba1955ab96335815cf499f8b10828680c2d64803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab0fd660_9924eef3",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 100,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-06T05:20:03Z",
+      "side": 1,
+      "message": "I\u0027d also drop this `auto` in favor of `std::vector\u003cBasicBlock*\u003e`",
+      "range": {
+        "startLine": 100,
+        "startChar": 4,
+        "endLine": 100,
+        "endChar": 8
+      },
+      "revId": "ba1955ab96335815cf499f8b10828680c2d64803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6602086c_66979546",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 153,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-06T05:20:03Z",
+      "side": 1,
+      "message": "Don\u0027t you need to update the `predecessor_` field of the destination(s) of `control_node` when it\u0027s not a JumpLoop?",
+      "revId": "ba1955ab96335815cf499f8b10828680c2d64803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e43c6be1_0fc0431f",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 162,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-06T05:20:03Z",
+      "side": 1,
+      "message": "Can you add a comment explaining what this function does? In particular, what it returns, and if it stops before or after `block`.",
+      "range": {
+        "startLine": 162,
+        "startChar": 27,
+        "endLine": 162,
+        "endChar": 42
+      },
+      "revId": "ba1955ab96335815cf499f8b10828680c2d64803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "07aa0fd4_c724d1b1",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 169,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-06T05:20:03Z",
+      "side": 1,
+      "message": "Maybe add a `TODO` to consider using a linked list of blocks in MalgevGraph rather than a ZoneVector?",
+      "range": {
+        "startLine": 163,
+        "startChar": 3,
+        "endLine": 169,
+        "endChar": 35
+      },
+      "revId": "ba1955ab96335815cf499f8b10828680c2d64803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
