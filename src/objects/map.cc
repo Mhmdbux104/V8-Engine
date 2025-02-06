@@ -849,7 +849,7 @@ HandleType<Map> Map::Update(Isolate* isolate, HandleType<Map> map) {
   if constexpr (std::is_convertible_v<HandleType<Map>, Handle<Map>>) {
     return MapUpdater{isolate, map}.Update();
   } else {
-    return MapUpdater{isolate, indirect_handle(map, isolate)}.Update();
+    return MapUpdater{isolate, DUMMY_indirect_handle(map, isolate)}.Update();
   }
 }
 
@@ -1076,7 +1076,8 @@ bool Map::IsMapInArrayPrototypeChain(Isolate* isolate) const {
   return false;
 }
 
-DirectHandle<Map> Map::TransitionElementsTo(Isolate* isolate, Handle<Map> map,
+DirectHandle<Map> Map::TransitionElementsTo(Isolate* isolate,
+                                            DirectHandle<Map> map,
                                             ElementsKind to_kind) {
   ElementsKind from_kind = map->elements_kind();
   if (from_kind == to_kind) return map;
