@@ -39,6 +39,30 @@
       },
       "revId": "2a1c963fe3f1fdbb68891a0713bad52598c67d30",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0146bbc5_de1f746f",
+        "filename": "src/inspector/v8-heap-profiler-agent-impl.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 337,
+      "author": {
+        "id": 1118373
+      },
+      "writtenOn": "2025-02-06T14:03:18Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2afa7dc6_033135a4",
+      "range": {
+        "startLine": 337,
+        "startChar": 2,
+        "endLine": 337,
+        "endChar": 14
+      },
+      "revId": "2a1c963fe3f1fdbb68891a0713bad52598c67d30",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
