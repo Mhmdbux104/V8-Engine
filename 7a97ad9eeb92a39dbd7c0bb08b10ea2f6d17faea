@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc3ca0ce_7a95d523",
+        "filename": "src/tracing/trace-id.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 8,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2025-02-06T13:19:52Z",
+      "side": 1,
+      "message": "You don\u0027t need this `#include`.",
+      "fixSuggestions": [
+        {
+          "fixId": "8a3b5664_14dedf22",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tracing/trace-id.h",
+              "range": {
+                "startLine": 8,
+                "startChar": 0,
+                "endLine": 9,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "7a97ad9eeb92a39dbd7c0bb08b10ea2f6d17faea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9abc8a49_e346fce0",
+        "filename": "src/tracing/trace-id.h",
+        "patchSetId": 7
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1183894
+      },
+      "writtenOn": "2025-02-06T13:19:52Z",
+      "side": 1,
+      "message": "Replace `static` with `V8_INLINE` here, and remove the `#ifdef V8_USE_PERFETTO` guard.",
+      "fixSuggestions": [
+        {
+          "fixId": "1cc2e848_91a67f07",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/tracing/trace-id.h",
+              "range": {
+                "startLine": 13,
+                "startChar": 0,
+                "endLine": 15,
+                "endChar": 0
+              },
+              "replacement": "V8_INLINE uint64_t TraceId() {\n"
+            },
+            {
+              "path": "src/tracing/trace-id.h",
+              "range": {
+                "startLine": 18,
+                "startChar": 0,
+                "endLine": 19,
+                "endChar": 0
+              },
+              "replacement": ""
+            }
+          ]
+        }
+      ],
+      "revId": "7a97ad9eeb92a39dbd7c0bb08b10ea2f6d17faea",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
