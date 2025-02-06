@@ -16,6 +16,86 @@
       "message": "Shu, the fallback part is ready for review. Thanks!",
       "revId": "f49a6b4467e1ef180a1ad654c559c3fb96487766",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44776538_112ad633",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-06T21:15:49Z",
+      "side": 1,
+      "message": "lgtm!",
+      "revId": "f49a6b4467e1ef180a1ad654c559c3fb96487766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2f557259_c5a858d4",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-06T21:15:49Z",
+      "side": 1,
+      "message": "Nit: alternating cap case\n\n```suggestion\nchar ConvertNibbleToHex(uint8_t nibble) {\n```",
+      "range": {
+        "startLine": 448,
+        "startChar": 5,
+        "endLine": 448,
+        "endChar": 26
+      },
+      "revId": "f49a6b4467e1ef180a1ad654c559c3fb96487766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5e60e534_033156c3",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-06T21:15:49Z",
+      "side": 1,
+      "message": "```suggestion\nBUILTIN(Uint8ArrayPrototypeToHex) {\n```",
+      "range": {
+        "startLine": 701,
+        "startChar": 8,
+        "endLine": 701,
+        "endChar": 23
+      },
+      "revId": "f49a6b4467e1ef180a1ad654c559c3fb96487766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eedfd4bf_6c5607d1",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-06T21:15:49Z",
+      "side": 1,
+      "message": "```suggestion\n  int byte_length \u003d static_cast\u003cint\u003e(uint8array-\u003eGetLength());\n```\n\nNit, I think it reads nicer.",
+      "revId": "f49a6b4467e1ef180a1ad654c559c3fb96487766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
