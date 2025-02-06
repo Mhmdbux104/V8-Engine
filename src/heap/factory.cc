@@ -4725,6 +4725,18 @@ Handle<JSFunction> Factory::JSFunctionBuilder::Build() {
   }
 
   Compiler::PostInstantiation(isolate_, result, &is_compiled_scope);
+  if (IsScript(sfi_->script())) {
+    Tagged<Script> script = Cast<Script>(sfi_->script());
+    if (script->id() < 4096) {
+      Tagged<Object> object =
+          isolate_->native_context()->closures()->get(script->id());
+      if (object != ReadOnlyRoots(isolate_).empty_weak_fixed_array() &&
+          IsWeakFixedArray(object)) {
+        Tagged<WeakFixedArray> closures = Cast<WeakFixedArray>(object);
+        closures->set(sfi_->function_literal_id(), MakeWeak(*result));
+      }
+    }
+  }
   return result;
 }
 

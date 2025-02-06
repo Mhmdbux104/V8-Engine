@@ -443,6 +443,12 @@ MaybeHandle<JSFunction> InstantiateFunction(
     TemplateInfo::CacheTemplateInstantiation<JSObject, FunctionTemplateInfo>(
         isolate, native_context, data, TemplateInfo::CachingMode::kUnlimited,
         function);
+    if (function->shared()->feedback_data() ==
+        *isolate->factory()->undefined_value()) {
+      Handle<FixedUInt32Array> array = FixedUInt32Array::New(isolate, 1);
+      array->set(0, data->serial_number());
+      function->shared()->set_feedback_data(*array, kReleaseStore);
+    }
   }
   MaybeDirectHandle<JSObject> result =
       ConfigureInstance(isolate, function, data);

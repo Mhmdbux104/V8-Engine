@@ -8035,14 +8035,15 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildInlinedCall(
     std::cout << "== Inlining " << shared.object() << std::endl;
   }
 
-  graph()->inlined_functions().push_back(
+  compilation_unit_->info()->inlined_functions().push_back(
       OptimizedCompilationInfo::InlinedFunctionHolder(
           shared.object(), bytecode.object(), current_source_position_));
   if (feedback_vector->object()->invocation_count_before_stable(kRelaxedLoad) >
       v8_flags.invocation_count_for_early_optimization) {
     compilation_unit_->info()->set_could_not_inline_all_candidates();
   }
-  int inlining_id = static_cast<int>(graph()->inlined_functions().size() - 1);
+  int inlining_id = static_cast<int>(
+      compilation_unit_->info()->inlined_functions().size() - 1);
 
   // Create a new compilation unit and graph builder for the inlined
   // function.
