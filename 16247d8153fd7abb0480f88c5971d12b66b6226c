@@ -105,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c69812b2_5d27903e",
+        "filename": "src/codegen/code-stub-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 8319,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-06T13:35:33Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "9e638d93_26e72c9a",
+      "range": {
+        "startLine": 8319,
+        "startChar": 28,
+        "endLine": 8319,
+        "endChar": 40
+      },
+      "revId": "16247d8153fd7abb0480f88c5971d12b66b6226c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "72091bb0_2456fe15",
@@ -118,6 +142,30 @@
       "writtenOn": "2024-11-25T12:19:30Z",
       "side": 1,
       "message": "nit: document",
+      "range": {
+        "startLine": 2888,
+        "startChar": 15,
+        "endLine": 2888,
+        "endChar": 36
+      },
+      "revId": "16247d8153fd7abb0480f88c5971d12b66b6226c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ad9761f6_0f7eed25",
+        "filename": "src/codegen/code-stub-assembler.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2888,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-06T13:35:33Z",
+      "side": 1,
+      "message": "deprecated?",
+      "parentUuid": "72091bb0_2456fe15",
       "range": {
         "startLine": 2888,
         "startChar": 15,

@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ec1dd9de_d14816fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-06T13:35:33Z",
+      "side": 1,
+      "message": "This is ready for another review! After several iterations (focusing on safe integer inputs, truncation, and int32 feedback), I\u0027ve implemented a solution using additive safe int53 integers.  This involves a shifted int64 addition, performed only when one of the inputs is guaranteed to be within the safe int53 range.\n\nPTAL again. I\u0027ve added tests and disallowed negative zero.  While we could potentially allow -0 (since addition with a value within the safe range would be safe), I\u0027ve excluded it for now.  We can revisit this decision if needed.\n\nThis improves stanford-crupto-* benchmark for ±28-38%. 0.6% overall in JS2.",
+      "revId": "994d4a4774d9214aa8ccf6f155a01fa55d0e79eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
