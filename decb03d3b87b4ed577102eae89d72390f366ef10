@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "681c83e9_5528f9f0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-02-06T10:03:29Z",
+      "side": 1,
+      "message": "No problem, I agree it\u0027s not worth it.  I\u0027ll close this CL.",
+      "parentUuid": "e4c821e3_9f7bb747",
+      "revId": "decb03d3b87b4ed577102eae89d72390f366ef10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "456a2eb1_609af59b",
@@ -49,6 +67,24 @@
       "writtenOn": "2025-02-05T17:17:17Z",
       "side": 1,
       "message": "This test started failing with my changes, but I cannot see the connection. It\u0027s probably a bug that existed since the zone allocators were added to the macro assembler, and for some reason it did not hit the bots. If we abandon the CL, it should land separately.",
+      "revId": "decb03d3b87b4ed577102eae89d72390f366ef10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "26a88ba6_8617ea6e",
+        "filename": "test/unittests/assembler/macro-assembler-arm-unittest.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 120,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-02-06T10:03:29Z",
+      "side": 1,
+      "message": "This fix was moved here: https://crrev.com/c/6236977",
+      "parentUuid": "456a2eb1_609af59b",
       "revId": "decb03d3b87b4ed577102eae89d72390f366ef10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
