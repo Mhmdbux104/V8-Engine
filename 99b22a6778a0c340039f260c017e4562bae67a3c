@@ -16,6 +16,23 @@
       "message": "Anton, ptal\nOmer, fyi",
       "revId": "99b22a6778a0c340039f260c017e4562bae67a3c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d1a27099_0c7a1fae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1344750
+      },
+      "writtenOn": "2025-02-06T12:51:55Z",
+      "side": 1,
+      "message": "lgtm for consistency",
+      "revId": "99b22a6778a0c340039f260c017e4562bae67a3c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
