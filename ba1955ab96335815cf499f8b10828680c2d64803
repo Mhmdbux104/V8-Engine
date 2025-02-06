@@ -335,6 +335,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d7627cf9_222685ba",
+        "filename": "src/maglev/maglev-inlining.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 99,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-06T09:31:31Z",
+      "side": 1,
+      "message": "I don\u0027t think that the GraphProcessor would still work. Well, the GraphProcessor itself would not technically break, but it would visit blocks in the wrong order, which will break any processor that relies on inputs being visited before uses.\n\nBut yea it\u0027s nice to maintain this invariant if it\u0027s not costly/hard to do :)",
+      "parentUuid": "b3e0dbae_cfafef4a",
+      "range": {
+        "startLine": 98,
+        "startChar": 61,
+        "endLine": 99,
+        "endChar": 44
+      },
+      "revId": "ba1955ab96335815cf499f8b10828680c2d64803",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ab0fd660_9924eef3",
