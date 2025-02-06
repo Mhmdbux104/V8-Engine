@@ -156,6 +156,16 @@ class ScriptMutator {
         'chakra_stubs', sourceHelpers.loadResource('chakra_stubs.js'));
   }
 
+  _addSpidermonkeyStubsIfNeeded(dependencies, input) {
+    if (dependencies.has('spidermonkey_stubs') ||
+        !input.absPath.includes('spidermonkey')) {
+      return;
+    }
+    dependencies.set(
+        'spidermonkey_stubs',
+        sourceHelpers.loadResource('spidermonkey_stubs.js'));
+  }
+
   mutate(source, context) {
     let mutators = this.mutators.slice();
     let annotations = [];
@@ -196,7 +206,8 @@ class ScriptMutator {
         // also need to load the dependencies they point to.
         this._addJSTestStubsIfNeeded(dependencies, input);
         this._addChakraStubsIfNeeded(dependencies, input);
-        this._addMjsunitIfNeeded(dependencies, input)
+        this._addMjsunitIfNeeded(dependencies, input);
+        this._addSpidermonkeyStubsIfNeeded(dependencies, input);
         this._addSpiderMonkeyShellIfNeeded(dependencies, input);
       } catch (e) {
         console.log(
