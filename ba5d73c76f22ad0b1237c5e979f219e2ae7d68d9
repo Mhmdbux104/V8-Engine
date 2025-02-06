@@ -16,6 +16,24 @@
       "message": "Shouldn\u0027t we keep this as documentation?",
       "revId": "ba5d73c76f22ad0b1237c5e979f219e2ae7d68d9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5a10eb12_49a22452",
+        "filename": "test/wasm-spec-tests/wasm-spec-tests.status",
+        "patchSetId": 1
+      },
+      "lineNbr": 19,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-02-06T10:44:44Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "b0ba3389_64961420",
+      "revId": "ba5d73c76f22ad0b1237c5e979f219e2ae7d68d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
