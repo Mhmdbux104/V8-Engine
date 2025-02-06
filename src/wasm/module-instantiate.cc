@@ -778,6 +778,17 @@ ImportCallKind ResolvedWasmImport::ComputeKind(
     if (!js_function_data->MatchesSignature(expected_sig_id)) {
       return ImportCallKind::kLinkError;
     }
+    if (IsJSFunction(js_function_data->GetCallable())) {
+      Tagged<SharedFunctionInfo> sfi =
+          Cast<JSFunction>(js_function_data->GetCallable())->shared();
+      if (sfi->HasWasmJSFunctionData()) {
+        // Special case for nested WasmJSFunction: link the WasmJSFunction
+        // itself and not the inner object. Otherwise when the wrapper tiers up,
+        // we will try to link the inner WasmJSFunction which is incorrect.
+        return ImportCallKind::kUseCallBuiltin;
+      }
+    }
+    SetCallable(isolate, js_function_data->GetCallable());
   }
   if (WasmCapiFunction::IsWasmCapiFunction(*callable_)) {
     // TODO(jkummerow): Update this to follow the style of the other kinds of
