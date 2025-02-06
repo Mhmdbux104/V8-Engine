@@ -921,6 +921,9 @@
   'regress/regress-1432470': [SKIP],
   'wasm/imported-dataview-bytelength': [SKIP],
 
+  # Needs 64-bit integer add.
+  'additive-safe-int-feedback': [SKIP],
+
   # Needs 64-bit number register support
   'compiler/fast-api-calls-64-bit-integer-values': [SKIP],
   'wasm/fast-api-calls-with-wellknown-imports-i64': [SKIP],
@@ -2541,6 +2544,9 @@
   'optimized-map': [SKIP],
   'compiler/bound-functions-serialize': [SKIP],
   'field-type-tracking': [SKIP],
+
+  # Maglev does not support additive safe ints.
+  'additive-safe-int-feedback': [SKIP],
 
   # --maglev-inline-api-calls is currently not supported by the translation.
   'regress/regress-crbug-1496606': [SKIP],
