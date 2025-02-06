@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d87a4d9_6e92d01f",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 448,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-06T21:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2f557259_c5a858d4",
+      "range": {
+        "startLine": 448,
+        "startChar": 5,
+        "endLine": 448,
+        "endChar": 26
+      },
+      "revId": "f49a6b4467e1ef180a1ad654c559c3fb96487766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5e60e534_033156c3",
@@ -81,6 +105,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fe70129e_611f30ee",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 701,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-06T21:38:30Z",
+      "side": 1,
+      "message": "I applied the same comment on `ToBase64` builtin as well.",
+      "parentUuid": "5e60e534_033156c3",
+      "range": {
+        "startLine": 701,
+        "startChar": 8,
+        "endLine": 701,
+        "endChar": 23
+      },
+      "revId": "f49a6b4467e1ef180a1ad654c559c3fb96487766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eedfd4bf_6c5607d1",
@@ -94,6 +142,24 @@
       "writtenOn": "2025-02-06T21:15:49Z",
       "side": 1,
       "message": "```suggestion\n  int byte_length \u003d static_cast\u003cint\u003e(uint8array-\u003eGetLength());\n```\n\nNit, I think it reads nicer.",
+      "revId": "f49a6b4467e1ef180a1ad654c559c3fb96487766",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f51e09e1_c317a1d4",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 722,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-06T21:38:30Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "eedfd4bf_6c5607d1",
       "revId": "f49a6b4467e1ef180a1ad654c559c3fb96487766",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
