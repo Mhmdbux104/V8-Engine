@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3a04f29a_6322ebee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-06T11:53:37Z",
+      "side": 1,
+      "message": "PTAL: Matthias overall, Stephen for src/sandbox (and general thoughts on the sandbox-related aspects of this).\n\nI first tried a much more general approach: changing all `has_foo()` accessors for trusted fields to require an `Isolate*` and check for unpublished entries. But then I realized that doing so added a bunch of useless overhead to a bunch of code that *shouldn\u0027t* ever have to care (where assuming regularly published entries is indeed preferable to flush out any bugs or corruptions as early as possible), so I pivoted to this very narrow approach. Let me know if you disagree.\n\nIf it turns out that we\u0027ll need many more instances of this special case, then we may reconsider what kind of infrastructure we want for it. For now I could only identify this one place that was affected.",
+      "revId": "6068e7300c7d95e922e3beed2d1fd2318a9ddd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "33a134cf_53577896",
+        "filename": "src/wasm/wasm-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2156,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-06T11:53:37Z",
+      "side": 1,
+      "message": "The `trusted_data()` accessor will return an unusable pointer anyway if the handle isn\u0027t valid, so we don\u0027t need a release-mode `CHECK` here.",
+      "range": {
+        "startLine": 2156,
+        "startChar": 10,
+        "endLine": 2156,
+        "endChar": 16
+      },
+      "revId": "6068e7300c7d95e922e3beed2d1fd2318a9ddd62",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

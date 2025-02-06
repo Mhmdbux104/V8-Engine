@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2d344ea1_53ba42ac",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1329,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-06T11:53:37Z",
+      "side": 0,
+      "message": "Avoiding this accessor here is something of a forward-looking refactoring: an earlier version of this patch required it, and our planned future changes to TPT entry handling will require it, so I kept the change in this CL.",
+      "range": {
+        "startLine": 1329,
+        "startChar": 21,
+        "endLine": 1329,
+        "endChar": 49
+      },
+      "revId": "ba5d73c76f22ad0b1237c5e979f219e2ae7d68d9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
