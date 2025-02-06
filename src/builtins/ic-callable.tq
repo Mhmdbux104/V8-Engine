@@ -5,7 +5,6 @@
 namespace ic {
 namespace callable {
 
-extern macro IncrementCallCount(FeedbackVector, uintptr): void;
 const kCallFeedbackContentFieldMask: constexpr int32
     generates 'FeedbackNexus::CallFeedbackContentField::kMask';
 const kCallFeedbackContentFieldShift: constexpr uint32
@@ -99,7 +98,6 @@ macro CollectCallFeedback(
       Is<FeedbackVector>(maybeFeedbackVector));
   const feedbackVector =
       Cast<FeedbackVector>(maybeFeedbackVector) otherwise return;
-  IncrementCallCount(feedbackVector, slotId);
 
   try {
     const feedback: MaybeObject =
@@ -241,7 +239,6 @@ macro CollectConstructFeedback(
       maybeFeedbackVector, updateFeedbackMode) otherwise goto ConstructGeneric;
   // TODO(42200059): Propagate TaggedIndex usage.
   const slotIdUintptr = Unsigned(TaggedIndexToIntPtr(slotId));
-  IncrementCallCount(feedbackVector, slotIdUintptr);
 
   try {
     const feedback: MaybeObject =

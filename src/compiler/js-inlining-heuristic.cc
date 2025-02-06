@@ -238,23 +238,6 @@ Reduction JSInliningHeuristic::Reduce(Node* node) {
   }
   if (!can_inline_candidate) return NoChange();
 
-  // Gather feedback on how often this call site has been hit before.
-  if (node->opcode() == IrOpcode::kJSCall) {
-    CallParameters const p = CallParametersOf(node->op());
-    candidate.frequency = p.frequency();
-  } else {
-    ConstructParameters const p = ConstructParametersOf(node->op());
-    candidate.frequency = p.frequency();
-  }
-
-  // Don't consider a {candidate} whose frequency is below the
-  // threshold, i.e. a call site that is only hit once every N
-  // invocations of the caller.
-  if (candidate.frequency.IsKnown() &&
-      candidate.frequency.value() < v8_flags.min_inlining_frequency) {
-    return NoChange();
-  }
-
   // Found a candidate. Insert it into the set of seen nodes s.t. we don't
   // revisit in the future. Note this insertion happens here and not earlier in
   // order to make inlining decisions order-independent. A node may not be a
@@ -792,31 +775,12 @@ Reduction JSInliningHeuristic::InlineCandidate(Candidate const& candidate,
 bool JSInliningHeuristic::CandidateCompare::operator()(
     const Candidate& left, const Candidate& right) const {
   constexpr bool kInlineLeftFirst = true, kInlineRightFirst = false;
-  if (right.frequency.IsUnknown()) {
-    if (left.frequency.IsUnknown()) {
-      // If left and right are both unknown then the ordering is indeterminate,
-      // which breaks strict weak ordering requirements, so we fall back to the
-      // node id as a tie breaker.
-      if (left.total_size < right.total_size) {
-        return kInlineLeftFirst;
-      } else if (left.total_size > right.total_size) {
-        return kInlineRightFirst;
-      } else {
-        return left.node->id() > right.node->id();
-      }
-    } else {
-      return kInlineLeftFirst;
-    }
-  } else if (left.frequency.IsUnknown()) {
-    return kInlineRightFirst;
-  }
-
-  int left_score = FastD2IChecked(left.frequency.value() / left.total_size);
-  int right_score = FastD2IChecked(right.frequency.value() / right.total_size);
-
-  if (left_score > right_score) {
+  // If left and right are both unknown then the ordering is indeterminate,
+  // which breaks strict weak ordering requirements, so we fall back to the
+  // node id as a tie breaker.
+  if (left.total_size < right.total_size) {
     return kInlineLeftFirst;
-  } else if (left_score < right_score) {
+  } else if (left.total_size > right.total_size) {
     return kInlineRightFirst;
   } else {
     return left.node->id() > right.node->id();
@@ -828,8 +792,8 @@ void JSInliningHeuristic::PrintCandidates() {
   os << candidates_.size() << " candidate(s) for inlining:" << std::endl;
   for (const Candidate& candidate : candidates_) {
     os << "- candidate: " << candidate.node->op()->mnemonic() << " node #"
-       << candidate.node->id() << " with frequency " << candidate.frequency
-       << ", " << candidate.num_functions << " target(s):" << std::endl;
+       << candidate.node->id() << ", " << candidate.num_functions
+       << " target(s):" << std::endl;
     for (int i = 0; i < candidate.num_functions; ++i) {
       SharedFunctionInfoRef shared =
           candidate.functions[i].has_value()

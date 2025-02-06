@@ -870,13 +870,12 @@ struct GraphBuilderPhase {
     UnparkedScopeIfNeeded scope(broker);
     JSFunctionRef closure = MakeRef(broker, data->info()->closure());
     BytecodeArrayRef bytecode = MakeRef(broker, data->info()->bytecode_array());
-    CallFrequency frequency(1.0f);
     BuildGraphFromBytecode(
         broker, temp_zone, closure.shared(broker), bytecode,
         closure.raw_feedback_cell(broker), data->info()->osr_offset(),
-        data->jsgraph(), frequency, data->source_positions(),
-        data->node_origins(), SourcePosition::kNotInlined,
-        data->info()->code_kind(), flags, &data->info()->tick_counter(),
+        data->jsgraph(), data->source_positions(), data->node_origins(),
+        SourcePosition::kNotInlined, data->info()->code_kind(), flags,
+        &data->info()->tick_counter(),
         ObserveNodeInfo{data->observe_node_manager(),
                         data->info()->node_observer()});
 

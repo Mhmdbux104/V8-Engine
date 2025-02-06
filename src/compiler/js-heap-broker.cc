@@ -729,11 +729,9 @@ ProcessedFeedback const& JSHeapBroker::ReadFeedbackForCall(
     }
   }
 
-  float frequency = nexus.ComputeCallFrequency();
   SpeculationMode mode = nexus.GetSpeculationMode();
   CallFeedbackContent content = nexus.GetCallFeedbackContent();
-  return *zone()->New<CallFeedback>(target_ref, frequency, mode, content,
-                                    nexus.kind());
+  return *zone()->New<CallFeedback>(target_ref, mode, content, nexus.kind());
 }
 
 BinaryOperationHint JSHeapBroker::GetFeedbackForBinaryOperation(

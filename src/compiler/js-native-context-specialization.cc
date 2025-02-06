@@ -808,8 +808,7 @@ Reduction JSNativeContextSpecialization::ReduceJSInstanceOf(Node* node) {
     node->ReplaceInput(6, effect);
     node->ReplaceInput(7, control);
     NodeProperties::ChangeOp(
-        node, javascript()->Call(JSCallNode::ArityForArgc(1), CallFrequency(),
-                                 FeedbackSource(),
+        node, javascript()->Call(JSCallNode::ArityForArgc(1), FeedbackSource(),
                                  ConvertReceiverMode::kNotNullOrUndefined));
 
     // Rewire the value uses of {node} to ToBoolean conversion of the result.
@@ -2080,10 +2079,10 @@ Reduction JSNativeContextSpecialization::ReduceJSGetIterator(Node* node) {
   SpeculationMode mode = feedback.IsInsufficient()
                              ? SpeculationMode::kDisallowSpeculation
                              : feedback.AsCall().speculation_mode();
-  const Operator* call_op = javascript()->Call(
-      JSCallNode::ArityForArgc(0), CallFrequency(), p.callFeedback(),
-      ConvertReceiverMode::kNotNullOrUndefined, mode,
-      CallFeedbackRelation::kTarget);
+  const Operator* call_op =
+      javascript()->Call(JSCallNode::ArityForArgc(0), p.callFeedback(),
+                         ConvertReceiverMode::kNotNullOrUndefined, mode,
+                         CallFeedbackRelation::kTarget);
   // Lazy deopt to check the call result is JSReceiver.
   Node* call_lazy_deopt_frame_state = CreateStubBuiltinContinuationFrameState(
       jsgraph(), Builtin::kCallIteratorWithFeedbackLazyDeoptContinuation,
@@ -2856,8 +2855,7 @@ Node* JSNativeContextSpecialization::InlinePropertyGetterCall(
     Node* feedback = jsgraph()->UndefinedConstant();
     value = *effect = *control = graph()->NewNode(
         jsgraph()->javascript()->Call(JSCallNode::ArityForArgc(0),
-                                      CallFrequency(), FeedbackSource(),
-                                      receiver_mode),
+                                      FeedbackSource(), receiver_mode),
         target, receiver, feedback, context, frame_state, *effect, *control);
   } else {
     // Disable optimizations for super ICs using API getters, so that we get
@@ -2894,12 +2892,12 @@ void JSNativeContextSpecialization::InlinePropertySetterCall(
   // Introduce the call to the setter function.
   if (constant.IsJSFunction()) {
     Node* feedback = jsgraph()->UndefinedConstant();
-    *effect = *control = graph()->NewNode(
-        jsgraph()->javascript()->Call(JSCallNode::ArityForArgc(1),
-                                      CallFrequency(), FeedbackSource(),
-                                      ConvertReceiverMode::kNotNullOrUndefined),
-        target, receiver, value, feedback, context, frame_state, *effect,
-        *control);
+    *effect = *control =
+        graph()->NewNode(jsgraph()->javascript()->Call(
+                             JSCallNode::ArityForArgc(1), FeedbackSource(),
+                             ConvertReceiverMode::kNotNullOrUndefined),
+                         target, receiver, value, feedback, context,
+                         frame_state, *effect, *control);
   } else {
     Node* api_holder = access_info.api_holder().has_value()
                            ? jsgraph()->ConstantNoHole(

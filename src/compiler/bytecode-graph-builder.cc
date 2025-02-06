@@ -39,14 +39,16 @@ namespace compiler {
 
 class BytecodeGraphBuilder {
  public:
-  BytecodeGraphBuilder(
-      JSHeapBroker* broker, Zone* local_zone, NativeContextRef native_context,
-      SharedFunctionInfoRef shared_info, BytecodeArrayRef bytecode,
-      FeedbackCellRef feedback_cell, BytecodeOffset osr_offset,
-      JSGraph* jsgraph, CallFrequency const& invocation_frequency,
-      SourcePositionTable* source_positions, NodeOriginTable* node_origins,
-      int inlining_id, CodeKind code_kind, BytecodeGraphBuilderFlags flags,
-      TickCounter* tick_counter, ObserveNodeInfo const& observe_node_info);
+  BytecodeGraphBuilder(JSHeapBroker* broker, Zone* local_zone,
+                       NativeContextRef native_context,
+                       SharedFunctionInfoRef shared_info,
+                       BytecodeArrayRef bytecode, FeedbackCellRef feedback_cell,
+                       BytecodeOffset osr_offset, JSGraph* jsgraph,
+                       SourcePositionTable* source_positions,
+                       NodeOriginTable* node_origins, int inlining_id,
+                       CodeKind code_kind, BytecodeGraphBuilderFlags flags,
+                       TickCounter* tick_counter,
+                       ObserveNodeInfo const& observe_node_info);
 
   BytecodeGraphBuilder(const BytecodeGraphBuilder&) = delete;
   BytecodeGraphBuilder& operator=(const BytecodeGraphBuilder&) = delete;
@@ -304,11 +306,6 @@ class BytecodeGraphBuilder {
   // Helper function to create for-in mode from the recorded type feedback.
   ForInMode GetForInMode(FeedbackSlot slot);
 
-  // Helper function to compute call frequency from the recorded type
-  // feedback. Returns unknown if invocation count is unknown. Returns 0 if
-  // feedback is insufficient.
-  CallFrequency ComputeCallFrequency(int slot_id) const;
-
   // Helper function to extract the speculation mode from the recorded type
   // feedback. Returns kDisallowSpeculation if feedback is insufficient.
   SpeculationMode GetSpeculationMode(int slot_id) const;
@@ -461,7 +458,6 @@ class BytecodeGraphBuilder {
   BytecodeArrayRef const bytecode_array_;
   FeedbackCellRef const feedback_cell_;
   FeedbackVectorRef const feedback_vector_;
-  CallFrequency const invocation_frequency_;
   JSTypeHintLowering const type_hint_lowering_;
   const FrameStateFunctionInfo* const frame_state_function_info_;
   SourcePositionTableIterator source_position_iterator_;
@@ -1047,7 +1043,6 @@ BytecodeGraphBuilder::BytecodeGraphBuilder(
     JSHeapBroker* broker, Zone* local_zone, NativeContextRef native_context,
     SharedFunctionInfoRef shared_info, BytecodeArrayRef bytecode,
     FeedbackCellRef feedback_cell, BytecodeOffset osr_offset, JSGraph* jsgraph,
-    CallFrequency const& invocation_frequency,
     SourcePositionTable* source_positions, NodeOriginTable* node_origins,
     int inlining_id, CodeKind code_kind, BytecodeGraphBuilderFlags flags,
     TickCounter* tick_counter, ObserveNodeInfo const& observe_node_info)
@@ -1062,7 +1057,6 @@ BytecodeGraphBuilder::BytecodeGraphBuilder(
       bytecode_array_(bytecode),
       feedback_cell_(feedback_cell),
       feedback_vector_(feedback_cell.feedback_vector(broker).value()),
-      invocation_frequency_(invocation_frequency),
       type_hint_lowering_(
           broker, jsgraph, feedback_vector_,
           (flags & BytecodeGraphBuilderFlag::kBailoutOnUninitialized)
@@ -2522,13 +2516,12 @@ void BytecodeGraphBuilder::BuildCall(ConvertReceiverMode receiver_mode,
   PrepareEagerCheckpoint();
 
   FeedbackSource feedback = CreateFeedbackSource(slot_id);
-  CallFrequency frequency = ComputeCallFrequency(slot_id);
   SpeculationMode speculation_mode = GetSpeculationMode(slot_id);
   CallFeedbackRelation call_feedback_relation =
       ComputeCallFeedbackRelation(slot_id);
   const Operator* op =
-      javascript()->Call(arg_count, frequency, feedback, receiver_mode,
-                         speculation_mode, call_feedback_relation);
+      javascript()->Call(arg_count, feedback, receiver_mode, speculation_mode,
+                         call_feedback_relation);
   DCHECK(IrOpcode::IsFeedbackCollectingOpcode(op->opcode()));
 
   JSTypeHintLowering::LoweringResult lowering = TryBuildSimplifiedCall(
@@ -2682,10 +2675,9 @@ void BytecodeGraphBuilder::VisitCallWithSpread() {
                                                     first_arg, arg_count);
   int const slot_id = bytecode_iterator().GetIndexOperand(3);
   FeedbackSource feedback = CreateFeedbackSource(slot_id);
-  CallFrequency frequency = ComputeCallFrequency(slot_id);
   SpeculationMode speculation_mode = GetSpeculationMode(slot_id);
   const Operator* op = javascript()->CallWithSpread(
-      JSCallWithSpreadNode::ArityForArgc(arg_count), frequency, feedback,
+      JSCallWithSpreadNode::ArityForArgc(arg_count), feedback,
       speculation_mode);
   DCHECK(IrOpcode::IsFeedbackCollectingOpcode(op->opcode()));
 
@@ -2817,10 +2809,9 @@ void BytecodeGraphBuilder::VisitConstruct() {
   Node* new_target = environment()->LookupAccumulator();
   Node* callee = environment()->LookupRegister(callee_reg);
 
-  CallFrequency frequency = ComputeCallFrequency(slot_id);
   const uint32_t arg_count = static_cast<uint32_t>(reg_count);
   const uint32_t arity = JSConstructNode::ArityForArgc(arg_count);
-  const Operator* op = javascript()->Construct(arity, frequency, feedback);
+  const Operator* op = javascript()->Construct(arity, feedback);
   DCHECK(IrOpcode::IsFeedbackCollectingOpcode(op->opcode()));
   Node* const* args = GetConstructArgumentsFromRegister(callee, new_target,
                                                         first_reg, arg_count);
@@ -2849,11 +2840,9 @@ void BytecodeGraphBuilder::VisitConstructWithSpread() {
   Node* new_target = environment()->LookupAccumulator();
   Node* callee = environment()->LookupRegister(callee_reg);
 
-  CallFrequency frequency = ComputeCallFrequency(slot_id);
   const uint32_t arg_count = static_cast<uint32_t>(reg_count);
   const uint32_t arity = JSConstructNode::ArityForArgc(arg_count);
-  const Operator* op =
-      javascript()->ConstructWithSpread(arity, frequency, feedback);
+  const Operator* op = javascript()->ConstructWithSpread(arity, feedback);
   DCHECK(IrOpcode::IsFeedbackCollectingOpcode(op->opcode()));
   Node* const* args = GetConstructArgumentsFromRegister(callee, new_target,
                                                         first_reg, arg_count);
@@ -2878,7 +2867,6 @@ void BytecodeGraphBuilder::VisitConstructForwardAllArgs() {
   FeedbackSource feedback = CreateFeedbackSource(slot_id);
   Node* new_target = environment()->LookupAccumulator();
   Node* callee = environment()->LookupRegister(callee_reg);
-  CallFrequency frequency = ComputeCallFrequency(slot_id);
 
   // Use 0 as a fake argument count.
   //
@@ -2898,8 +2886,7 @@ void BytecodeGraphBuilder::VisitConstructForwardAllArgs() {
   construct_args[cursor++] = new_target;
   construct_args[cursor++] = feedback_vector_node();
 
-  const Operator* op =
-      javascript()->ConstructForwardAllArgs(frequency, feedback);
+  const Operator* op = javascript()->ConstructForwardAllArgs(feedback);
   JSTypeHintLowering::LoweringResult lowering =
       TryBuildSimplifiedConstruct(op, construct_args, arg_count, feedback.slot);
   if (lowering.IsExit()) return;
@@ -3099,20 +3086,6 @@ ForInMode BytecodeGraphBuilder::GetForInMode(FeedbackSlot slot) {
       return ForInMode::kGeneric;
   }
   UNREACHABLE();
-}
-
-CallFrequency BytecodeGraphBuilder::ComputeCallFrequency(int slot_id) const {
-  if (invocation_frequency_.IsUnknown()) return CallFrequency();
-  FeedbackSlot slot = FeedbackVector::ToSlot(slot_id);
-  FeedbackSource source(feedback_vector(), slot);
-  ProcessedFeedback const& feedback = broker()->GetFeedbackForCall(source);
-  float feedback_frequency =
-      feedback.IsInsufficient() ? 0.0f : feedback.AsCall().frequency();
-  if (feedback_frequency == 0.0f) {  // Prevent multiplying zero and infinity.
-    return CallFrequency(0.0f);
-  } else {
-    return CallFrequency(feedback_frequency * invocation_frequency_.value());
-  }
 }
 
 SpeculationMode BytecodeGraphBuilder::GetSpeculationMode(int slot_id) const {
@@ -4644,15 +4617,14 @@ void BuildGraphFromBytecode(
     JSHeapBroker* broker, Zone* local_zone, SharedFunctionInfoRef shared_info,
     BytecodeArrayRef bytecode, FeedbackCellRef feedback_cell,
     BytecodeOffset osr_offset, JSGraph* jsgraph,
-    CallFrequency const& invocation_frequency,
     SourcePositionTable* source_positions, NodeOriginTable* node_origins,
     int inlining_id, CodeKind code_kind, BytecodeGraphBuilderFlags flags,
     TickCounter* tick_counter, ObserveNodeInfo const& observe_node_info) {
   BytecodeGraphBuilder builder(
       broker, local_zone, broker->target_native_context(), shared_info,
-      bytecode, feedback_cell, osr_offset, jsgraph, invocation_frequency,
-      source_positions, node_origins, inlining_id, code_kind, flags,
-      tick_counter, observe_node_info);
+      bytecode, feedback_cell, osr_offset, jsgraph, source_positions,
+      node_origins, inlining_id, code_kind, flags, tick_counter,
+      observe_node_info);
   builder.CreateGraph();
 }
 

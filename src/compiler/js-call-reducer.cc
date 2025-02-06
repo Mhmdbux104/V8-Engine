@@ -596,13 +596,11 @@ class PromiseBuiltinReducerAssembler : public JSCallReducerAssembler {
   void CallPromiseExecutor(TNode<Object> executor, TNode<JSFunction> resolve,
                            TNode<JSFunction> reject, FrameState frame_state) {
     JSConstructNode n(node_ptr());
-    const ConstructParameters& p = n.Parameters();
     FeedbackSource no_feedback_source{};
     Node* no_feedback = UndefinedConstant();
     MayThrow(_ {
       return AddNode<Object>(graph()->NewNode(
-          javascript()->Call(JSCallNode::ArityForArgc(2), p.frequency(),
-                             no_feedback_source,
+          javascript()->Call(JSCallNode::ArityForArgc(2), no_feedback_source,
                              ConvertReceiverMode::kNullOrUndefined),
           executor, UndefinedConstant(), resolve, reject, no_feedback,
           n.context(), frame_state, effect(), control()));
@@ -612,13 +610,11 @@ class PromiseBuiltinReducerAssembler : public JSCallReducerAssembler {
   void CallPromiseReject(TNode<JSFunction> reject, TNode<Object> exception,
                          FrameState frame_state) {
     JSConstructNode n(node_ptr());
-    const ConstructParameters& p = n.Parameters();
     FeedbackSource no_feedback_source{};
     Node* no_feedback = UndefinedConstant();
     MayThrow(_ {
       return AddNode<Object>(graph()->NewNode(
-          javascript()->Call(JSCallNode::ArityForArgc(1), p.frequency(),
-                             no_feedback_source,
+          javascript()->Call(JSCallNode::ArityForArgc(1), no_feedback_source,
                              ConvertReceiverMode::kNullOrUndefined),
           reject, UndefinedConstant(), exception, no_feedback, n.context(),
           frame_state, effect(), control()));
@@ -837,9 +833,8 @@ TNode<Object> JSCallReducerAssembler::JSCall3(
   CallParameters const& p = n.Parameters();
   return MayThrow(_ {
     return AddNode<Object>(graph()->NewNode(
-        javascript()->Call(JSCallNode::ArityForArgc(3), p.frequency(),
-                           p.feedback(), ConvertReceiverMode::kAny,
-                           p.speculation_mode(),
+        javascript()->Call(JSCallNode::ArityForArgc(3), p.feedback(),
+                           ConvertReceiverMode::kAny, p.speculation_mode(),
                            CallFeedbackRelation::kUnrelated),
         function, this_arg, arg0, arg1, arg2, n.feedback_vector(),
         ContextInput(), frame_state, effect(), control()));
@@ -854,9 +849,8 @@ TNode<Object> JSCallReducerAssembler::JSCall4(
   CallParameters const& p = n.Parameters();
   return MayThrow(_ {
     return AddNode<Object>(graph()->NewNode(
-        javascript()->Call(JSCallNode::ArityForArgc(4), p.frequency(),
-                           p.feedback(), ConvertReceiverMode::kAny,
-                           p.speculation_mode(),
+        javascript()->Call(JSCallNode::ArityForArgc(4), p.feedback(),
+                           ConvertReceiverMode::kAny, p.speculation_mode(),
                            CallFeedbackRelation::kUnrelated),
         function, this_arg, arg0, arg1, arg2, arg3, n.feedback_vector(),
         ContextInput(), frame_state, effect(), control()));
@@ -1273,8 +1267,8 @@ TNode<Object> JSCallReducerAssembler::ReduceJSCallMathMinMaxWithArrayLike(
   // recursion.
   NodeProperties::ChangeOp(
       call, javascript()->CallWithArrayLike(
-                p.frequency(), p.feedback(),
-                SpeculationMode::kDisallowSpeculation, p.feedback_relation()));
+                p.feedback(), SpeculationMode::kDisallowSpeculation,
+                p.feedback_relation()));
   Goto(&done, call);
 
   Bind(&done);
@@ -1348,7 +1342,7 @@ TNode<Object> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypeAt(
     // recursion on the node we're creating (since, after all, it's calling
     // Array.Prototype.at).
     const Operator* op = javascript()->Call(
-        JSCallNode::ArityForArgc(1), p.frequency(), p.feedback(),
+        JSCallNode::ArityForArgc(1), p.feedback(),
         ConvertReceiverMode::kNotNullOrUndefined,
         SpeculationMode::kDisallowSpeculation, CallFeedbackRelation::kTarget);
     Node* fallback_builtin = node_ptr()->InputAt(0);
@@ -2769,9 +2763,9 @@ Reduction JSCallReducer::ReduceFunctionPrototypeApply(Node* node) {
     }
     // Change {node} to a {JSCall} and try to reduce further.
     NodeProperties::ChangeOp(
-        node, javascript()->Call(JSCallNode::ArityForArgc(arity), p.frequency(),
-                                 p.feedback(), convert_mode,
-                                 p.speculation_mode(), new_feedback_relation));
+        node, javascript()->Call(JSCallNode::ArityForArgc(arity), p.feedback(),
+                                 convert_mode, p.speculation_mode(),
+                                 new_feedback_relation));
     return Changed(node).FollowedBy(ReduceJSCall(node));
   }
 
@@ -2798,9 +2792,8 @@ Reduction JSCallReducer::ReduceFunctionPrototypeApply(Node* node) {
 
     // Morph the {node} to a {JSCallWithArrayLike}.
     NodeProperties::ChangeOp(
-        node, javascript()->CallWithArrayLike(p.frequency(), p.feedback(),
-                                              p.speculation_mode(),
-                                              new_feedback_relation));
+        node, javascript()->CallWithArrayLike(
+                  p.feedback(), p.speculation_mode(), new_feedback_relation));
     return Changed(node).FollowedBy(ReduceJSCallWithArrayLike(node));
   }
 
@@ -2827,8 +2820,7 @@ Reduction JSCallReducer::ReduceFunctionPrototypeApply(Node* node) {
   Node* effect0 = effect;
   Node* control0 = control;
   Node* value0 = effect0 = control0 = graph()->NewNode(
-      javascript()->CallWithArrayLike(p.frequency(), p.feedback(),
-                                      p.speculation_mode(),
+      javascript()->CallWithArrayLike(p.feedback(), p.speculation_mode(),
                                       new_feedback_relation),
       target, this_argument, arguments_list, n.feedback_vector(), context,
       frame_state, effect0, control0);
@@ -3045,8 +3037,8 @@ Reduction JSCallReducer::ReduceFunctionPrototypeCall(Node* node) {
     --arity;
   }
   NodeProperties::ChangeOp(
-      node, javascript()->Call(JSCallNode::ArityForArgc(arity), p.frequency(),
-                               p.feedback(), convert_mode, p.speculation_mode(),
+      node, javascript()->Call(JSCallNode::ArityForArgc(arity), p.feedback(),
+                               convert_mode, p.speculation_mode(),
                                CallFeedbackRelation::kUnrelated));
   // Try to further reduce the JSCall {node}.
   return Changed(node).FollowedBy(ReduceJSCall(node));
@@ -3315,8 +3307,7 @@ Reduction JSCallReducer::ReduceReflectApply(Node* node) {
     node->RemoveInput(arity);
   }
   NodeProperties::ChangeOp(
-      node, javascript()->CallWithArrayLike(p.frequency(), p.feedback(),
-                                            p.speculation_mode(),
+      node, javascript()->CallWithArrayLike(p.feedback(), p.speculation_mode(),
                                             CallFeedbackRelation::kUnrelated));
   return Changed(node).FollowedBy(ReduceJSCallWithArrayLike(node));
 }
@@ -3352,8 +3343,8 @@ Reduction JSCallReducer::ReduceReflectConstruct(Node* node) {
   node->ReplaceInput(JSConstructNode::NewTargetIndex(), arg_new_target);
   node->ReplaceInput(JSConstructNode::ArgumentIndex(0), arg_argument_list);
 
-  NodeProperties::ChangeOp(
-      node, javascript()->ConstructWithArrayLike(p.frequency(), p.feedback()));
+  NodeProperties::ChangeOp(node,
+                           javascript()->ConstructWithArrayLike(p.feedback()));
   return Changed(node).FollowedBy(ReduceJSConstructWithArrayLike(node));
 }
 
@@ -4240,8 +4231,8 @@ Node* JSCallReducer::CheckArrayLength(Node* array, ElementsKind elements_kind,
 Reduction
 JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpreadOfCreateArguments(
     Node* node, Node* arguments_list, int arraylike_or_spread_index,
-    CallFrequency const& frequency, FeedbackSource const& feedback,
-    SpeculationMode speculation_mode, CallFeedbackRelation feedback_relation) {
+    FeedbackSource const& feedback, SpeculationMode speculation_mode,
+    CallFeedbackRelation feedback_relation) {
   DCHECK_EQ(arguments_list->opcode(), IrOpcode::kJSCreateArguments);
 
   // Check if {node} is the only value user of {arguments_list} (except for
@@ -4397,14 +4388,14 @@ JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpreadOfCreateArguments(
 
   if (IsCallWithArrayLikeOrSpread(node)) {
     NodeProperties::ChangeOp(
-        node, javascript()->Call(JSCallNode::ArityForArgc(argc), frequency,
-                                 feedback, ConvertReceiverMode::kAny,
-                                 speculation_mode, feedback_relation));
+        node, javascript()->Call(JSCallNode::ArityForArgc(argc), feedback,
+                                 ConvertReceiverMode::kAny, speculation_mode,
+                                 feedback_relation));
     return Changed(node).FollowedBy(ReduceJSCall(node));
   } else {
     NodeProperties::ChangeOp(
-        node, javascript()->Construct(JSConstructNode::ArityForArgc(argc),
-                                      frequency, feedback));
+        node,
+        javascript()->Construct(JSConstructNode::ArityForArgc(argc), feedback));
 
     // Check whether the given new target value is a constructor function. The
     // replacement {JSConstruct} operator only checks the passed target value
@@ -4416,9 +4407,9 @@ JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpreadOfCreateArguments(
 
 Reduction JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpread(
     Node* node, int argument_count, int arraylike_or_spread_index,
-    CallFrequency const& frequency, FeedbackSource const& feedback_source,
-    SpeculationMode speculation_mode, CallFeedbackRelation feedback_relation,
-    Node* target, Effect effect, Control control) {
+    FeedbackSource const& feedback_source, SpeculationMode speculation_mode,
+    CallFeedbackRelation feedback_relation, Node* target, Effect effect,
+    Control control) {
   DCHECK(IsCallOrConstructWithArrayLike(node) ||
          IsCallOrConstructWithSpread(node));
   DCHECK_IMPLIES(speculation_mode == SpeculationMode::kAllowSpeculation,
@@ -4429,8 +4420,8 @@ Reduction JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpread(
 
   if (arguments_list->opcode() == IrOpcode::kJSCreateArguments) {
     return ReduceCallOrConstructWithArrayLikeOrSpreadOfCreateArguments(
-        node, arguments_list, arraylike_or_spread_index, frequency,
-        feedback_source, speculation_mode, feedback_relation);
+        node, arguments_list, arraylike_or_spread_index, feedback_source,
+        speculation_mode, feedback_relation);
   }
 
   if (!v8_flags.turbo_optimize_apply) return NoChange();
@@ -4546,7 +4537,7 @@ Reduction JSCallReducer::ReduceCallOrConstructWithArrayLikeOrSpread(
   NodeProperties::ChangeOp(
       node,
       javascript()->Call(JSCallNode::ArityForArgc(new_argument_count),
-                         frequency, feedback_source, ConvertReceiverMode::kAny,
+                         feedback_source, ConvertReceiverMode::kAny,
                          speculation_mode, CallFeedbackRelation::kUnrelated));
   NodeProperties::ReplaceEffectInput(node, effect);
   return Changed(node).FollowedBy(ReduceJSCall(node));
@@ -4628,10 +4619,9 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
       }
 
       NodeProperties::ChangeOp(
-          node,
-          javascript()->Call(JSCallNode::ArityForArgc(arity), p.frequency(),
-                             p.feedback(), convert_mode, p.speculation_mode(),
-                             CallFeedbackRelation::kUnrelated));
+          node, javascript()->Call(
+                    JSCallNode::ArityForArgc(arity), p.feedback(), convert_mode,
+                    p.speculation_mode(), CallFeedbackRelation::kUnrelated));
 
       // Try to further reduce the JSCall {node}.
       return Changed(node).FollowedBy(ReduceJSCall(node));
@@ -4689,10 +4679,9 @@ Reduction JSCallReducer::ReduceJSCall(Node* node) {
             ? ConvertReceiverMode::kAny
             : ConvertReceiverMode::kNotNullOrUndefined;
     NodeProperties::ChangeOp(
-        node,
-        javascript()->Call(JSCallNode::ArityForArgc(arity), p.frequency(),
-                           p.feedback(), convert_mode, p.speculation_mode(),
-                           CallFeedbackRelation::kUnrelated));
+        node, javascript()->Call(JSCallNode::ArityForArgc(arity), p.feedback(),
+                                 convert_mode, p.speculation_mode(),
+                                 CallFeedbackRelation::kUnrelated));
 
     // Try to further reduce the JSCall {node}.
     return Changed(node).FollowedBy(ReduceJSCall(node));
@@ -5214,9 +5203,9 @@ TNode<Object> JSCallReducerAssembler::ReduceJSCallWithArrayLikeOrSpreadOfEmpty(
         TNode<Object> call = CopyNode();
         static_cast<Node*>(call)->RemoveInput(n.LastArgumentIndex());
         NodeProperties::ChangeOp(
-            call, javascript()->Call(p.arity() - 1, p.frequency(), p.feedback(),
-                                     p.convert_mode(), p.speculation_mode(),
-                                     p.feedback_relation()));
+            call,
+            javascript()->Call(p.arity() - 1, p.feedback(), p.convert_mode(),
+                               p.speculation_mode(), p.feedback_relation()));
         return call;
       })
       .Else([&]() {
@@ -5277,9 +5266,9 @@ Reduction JSCallReducer::ReduceJSCallWithArrayLike(Node* node) {
   }
 
   return ReduceCallOrConstructWithArrayLikeOrSpread(
-      node, n.ArgumentCount(), n.LastArgumentIndex(), p.frequency(),
-      p.feedback(), p.speculation_mode(), p.feedback_relation(), n.target(),
-      n.effect(), n.control());
+      node, n.ArgumentCount(), n.LastArgumentIndex(), p.feedback(),
+      p.speculation_mode(), p.feedback_relation(), n.target(), n.effect(),
+      n.control());
 }
 
 Reduction JSCallReducer::ReduceJSCallWithSpread(Node* node) {
@@ -5292,9 +5281,9 @@ Reduction JSCallReducer::ReduceJSCallWithSpread(Node* node) {
     return NoChange();
   }
   return ReduceCallOrConstructWithArrayLikeOrSpread(
-      node, n.ArgumentCount(), n.LastArgumentIndex(), p.frequency(),
-      p.feedback(), p.speculation_mode(), p.feedback_relation(), n.target(),
-      n.effect(), n.control());
+      node, n.ArgumentCount(), n.LastArgumentIndex(), p.feedback(),
+      p.speculation_mode(), p.feedback_relation(), n.target(), n.effect(),
+      n.control());
 }
 
 Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
@@ -5495,7 +5484,7 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
       // Update the JSConstruct operator on {node}.
       NodeProperties::ChangeOp(
           node, javascript()->Construct(JSConstructNode::ArityForArgc(arity),
-                                        p.frequency(), FeedbackSource()));
+                                        FeedbackSource()));
 
       // Try to further reduce the JSConstruct {node}.
       return Changed(node).FollowedBy(ReduceJSConstruct(node));
@@ -5538,7 +5527,7 @@ Reduction JSCallReducer::ReduceJSConstruct(Node* node) {
     // Update the JSConstruct operator on {node}.
     NodeProperties::ChangeOp(
         node, javascript()->Construct(JSConstructNode::ArityForArgc(arity),
-                                      p.frequency(), FeedbackSource()));
+                                      FeedbackSource()));
 
     // Try to further reduce the JSConstruct {node}.
     return Changed(node).FollowedBy(ReduceJSConstruct(node));
@@ -5742,7 +5731,7 @@ Reduction JSCallReducer::ReduceJSConstructWithArrayLike(Node* node) {
   const int arraylike_index = n.LastArgumentIndex();
   DCHECK_EQ(n.ArgumentCount(), 1);  // The arraylike object.
   return ReduceCallOrConstructWithArrayLikeOrSpread(
-      node, n.ArgumentCount(), arraylike_index, p.frequency(), p.feedback(),
+      node, n.ArgumentCount(), arraylike_index, p.feedback(),
       SpeculationMode::kDisallowSpeculation, CallFeedbackRelation::kTarget,
       n.target(), n.effect(), n.control());
 }
@@ -5753,7 +5742,7 @@ Reduction JSCallReducer::ReduceJSConstructWithSpread(Node* node) {
   const int spread_index = n.LastArgumentIndex();
   DCHECK_GE(n.ArgumentCount(), 1);  // At least the spread.
   return ReduceCallOrConstructWithArrayLikeOrSpread(
-      node, n.ArgumentCount(), spread_index, p.frequency(), p.feedback(),
+      node, n.ArgumentCount(), spread_index, p.feedback(),
       SpeculationMode::kDisallowSpeculation, CallFeedbackRelation::kTarget,
       n.target(), n.effect(), n.control());
 }
@@ -5787,7 +5776,7 @@ Reduction JSCallReducer::ReduceJSConstructForwardAllArgs(Node* node) {
   ConstructParameters const& p = n.Parameters();
   NodeProperties::ChangeOp(
       node, javascript()->Construct(JSConstructNode::ArityForArgc(argc),
-                                    p.frequency(), p.feedback()));
+                                    p.feedback()));
   CheckIfConstructor(node);
   return Changed(node).FollowedBy(ReduceJSConstruct(node));
 }
@@ -7339,10 +7328,10 @@ Reduction JSCallReducer::ReducePromisePrototypeCatch(Node* node) {
     node->InsertInput(graph()->zone(), 2, jsgraph()->UndefinedConstant());
   }
   NodeProperties::ChangeOp(
-      node, javascript()->Call(
-                JSCallNode::ArityForArgc(arity), p.frequency(), p.feedback(),
-                ConvertReceiverMode::kNotNullOrUndefined, p.speculation_mode(),
-                CallFeedbackRelation::kUnrelated));
+      node, javascript()->Call(JSCallNode::ArityForArgc(arity), p.feedback(),
+                               ConvertReceiverMode::kNotNullOrUndefined,
+                               p.speculation_mode(),
+                               CallFeedbackRelation::kUnrelated));
   return Changed(node).FollowedBy(ReducePromisePrototypeThen(node));
 }
 
@@ -7470,10 +7459,10 @@ Reduction JSCallReducer::ReducePromisePrototypeFinally(Node* node) {
   node->ReplaceInput(2, then_finally);
   node->ReplaceInput(3, catch_finally);
   NodeProperties::ChangeOp(
-      node, javascript()->Call(
-                JSCallNode::ArityForArgc(arity), p.frequency(), p.feedback(),
-                ConvertReceiverMode::kNotNullOrUndefined, p.speculation_mode(),
-                CallFeedbackRelation::kUnrelated));
+      node, javascript()->Call(JSCallNode::ArityForArgc(arity), p.feedback(),
+                               ConvertReceiverMode::kNotNullOrUndefined,
+                               p.speculation_mode(),
+                               CallFeedbackRelation::kUnrelated));
   return Changed(node).FollowedBy(ReducePromisePrototypeThen(node));
 }
 
