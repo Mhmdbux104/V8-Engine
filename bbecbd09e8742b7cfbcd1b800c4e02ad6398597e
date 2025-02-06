@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eabad2c5_1d623aa1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-06T14:33:07Z",
+      "side": 1,
+      "message": "PTAL.\n\nMichael: FYI.",
+      "revId": "bbecbd09e8742b7cfbcd1b800c4e02ad6398597e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a4800d7_a1abfb02",
+        "filename": "DEPS",
+        "patchSetId": 1
+      },
+      "lineNbr": 129,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-06T14:33:07Z",
+      "side": 1,
+      "message": "Copied this hash from https://chromium-review.googlesource.com/c/v8/v8/+/6237877/1/DEPS.",
+      "range": {
+        "startLine": 129,
+        "startChar": 66,
+        "endLine": 129,
+        "endChar": 106
+      },
+      "revId": "bbecbd09e8742b7cfbcd1b800c4e02ad6398597e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
