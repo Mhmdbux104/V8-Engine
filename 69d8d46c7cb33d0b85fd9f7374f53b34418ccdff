@@ -16,6 +16,23 @@
       "message": "Shu, PTAL. Thanks",
       "revId": "69d8d46c7cb33d0b85fd9f7374f53b34418ccdff",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90e8c7cb_56714cfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-06T19:49:50Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "69d8d46c7cb33d0b85fd9f7374f53b34418ccdff",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
