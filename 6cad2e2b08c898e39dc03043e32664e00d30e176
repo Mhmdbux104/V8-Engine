@@ -16,6 +16,23 @@
       "message": "@jkummerow@chromium.org: PTAL.\n@leszeks@chromium.org: Please approve the formatting change for `third_party/v8/builtins/array-sort.tq`. See https://issues.chromium.org/u/1/issues/347509735#comment24 for further details on why this is needed.",
       "revId": "6cad2e2b08c898e39dc03043e32664e00d30e176",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ea8971c_c79cf06f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1001629
+      },
+      "writtenOn": "2025-02-06T15:12:25Z",
+      "side": 1,
+      "message": "If you add `No-Presubmit: true`, can you land this without reformatting a bunch of stuff? It seems weird that you need to do this.",
+      "revId": "6cad2e2b08c898e39dc03043e32664e00d30e176",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
