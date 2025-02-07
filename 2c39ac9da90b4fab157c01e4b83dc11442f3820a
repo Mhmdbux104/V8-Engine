@@ -69,6 +69,24 @@
       "parentUuid": "16bc80bc_fe3ae835",
       "revId": "2c39ac9da90b4fab157c01e4b83dc11442f3820a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4328c24d_20d5c4b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1232329
+      },
+      "writtenOn": "2025-02-07T08:12:03Z",
+      "side": 1,
+      "message": "Hmm,`v8_jitless` is also enabled when `v8_enable_lite_mode` is true, isn\u0027t it? As you can see, this CL enables `v8_jitless` mode by setting `v8_enable_lite_mode` to true if the target_os is `tvos`. (Please correct me if I misunderstand.)",
+      "parentUuid": "90ce22fc_3cca8ad7",
+      "revId": "2c39ac9da90b4fab157c01e4b83dc11442f3820a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
