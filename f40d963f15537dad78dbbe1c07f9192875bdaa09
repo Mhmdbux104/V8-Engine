@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "f40d963f15537dad78dbbe1c07f9192875bdaa09",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eab6938e_78d15eb1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-07T09:54:17Z",
+      "side": 1,
+      "message": "LGTM with a question.",
+      "revId": "f40d963f15537dad78dbbe1c07f9192875bdaa09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e369941e_4d859d08",
+        "filename": "src/wasm/module-instantiate.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 784,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-07T09:54:17Z",
+      "side": 1,
+      "message": "What if `sfi-\u003eHasWasmExportedFunctionData()`? Perhaps this should be `HasWasmFunctionData()` to catch both cases?",
+      "range": {
+        "startLine": 784,
+        "startChar": 15,
+        "endLine": 784,
+        "endChar": 36
+      },
+      "revId": "f40d963f15537dad78dbbe1c07f9192875bdaa09",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
