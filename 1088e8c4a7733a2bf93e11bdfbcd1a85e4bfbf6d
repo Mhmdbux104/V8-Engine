@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bb9bc131_63be29f4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-02-07T10:07:40Z",
+      "side": 1,
+      "message": "Yet another almost entirely automatic migration CL...\n\n- Patchset #1 has only trivial automatic migrations --- I have verified them with the script that I have sent, and also reviewed them manually.\n- Patchset #2 has \"almost trivial\" migrations.\n- The remaining patchsets are rebases and necessary fixes.",
+      "revId": "1088e8c4a7733a2bf93e11bdfbcd1a85e4bfbf6d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
