@@ -87,6 +87,24 @@
       "parentUuid": "90ce22fc_3cca8ad7",
       "revId": "2c39ac9da90b4fab157c01e4b83dc11442f3820a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8a0c5fef_e385e1de",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-07T08:20:01Z",
+      "side": 1,
+      "message": "Lite mode enables jitless and also focuses more on memory. If you just care about running in an environment without JIT, then I think jitless is the right flag.",
+      "parentUuid": "4328c24d_20d5c4b7",
+      "revId": "2c39ac9da90b4fab157c01e4b83dc11442f3820a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
