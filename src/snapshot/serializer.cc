@@ -846,6 +846,8 @@ void Serializer::ObjectSerializer::Serialize(SlotType slot_type) {
     Cast<Script>(object_)->set_line_ends(Smi::zero());
     Cast<Script>(object_)->set_compiled_lazy_function_positions(
         ReadOnlyRoots(isolate()).undefined_value());
+    Cast<Script>(object_)->set_closures(
+        ReadOnlyRoots(isolate()).empty_weak_fixed_array(), SKIP_WRITE_BARRIER);
   }
 
 #if V8_ENABLE_WEBASSEMBLY

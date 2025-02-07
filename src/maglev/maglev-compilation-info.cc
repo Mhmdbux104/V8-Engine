@@ -67,6 +67,13 @@ static bool SpecializeToFunctionContext(
   if (function->shared()->function_context_independent_compiled()) {
     return false;
   }
+  if (function->shared()->cached_tiering_decision_by_serialization() ==
+          CachedTieringDecisionBySerialization::kRightNowMaglev &&
+      Cast<FixedUInt32Array>(function->shared()->feedback_data())->get(1) >>
+              31 ==
+          1) {
+    return false;
+  }
   return function->raw_feedback_cell()->map() ==
          ReadOnlyRoots(isolate).one_closure_cell_map();
 }
