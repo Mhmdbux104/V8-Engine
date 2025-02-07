@@ -141,6 +141,24 @@
       "parentUuid": "b7022ff1_655a058c",
       "revId": "2c39ac9da90b4fab157c01e4b83dc11442f3820a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f454c6ac_075ff6e1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1232329
+      },
+      "writtenOn": "2025-02-07T10:20:55Z",
+      "side": 1,
+      "message": "ok, I see. I slightly updated the description for this CL.",
+      "parentUuid": "c37d6c26_023c8035",
+      "revId": "2c39ac9da90b4fab157c01e4b83dc11442f3820a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
