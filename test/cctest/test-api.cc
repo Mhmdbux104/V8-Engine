@@ -13386,6 +13386,14 @@ UNINITIALIZED_TEST(DefaultIsolateGroup) {
   TestAllocateAndNewForTwoIsolateGroups(create_params, group1, group2);
 }
 
+UNINITIALIZED_TEST(IsolateGroupLeaptiering) {
+  if (!v8::IsolateGroup::CanCreateNewGroups()) return;
+#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+  i::IsolateGroup::set_current(nullptr);
+#endif
+  v8::IsolateGroup group = v8::IsolateGroup::Create();
+}
+
 UNINITIALIZED_TEST(TwoIsolateGroups) {
   if (!v8::IsolateGroup::CanCreateNewGroups()) return;
 

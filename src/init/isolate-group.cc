@@ -30,6 +30,22 @@ IsolateGroup* IsolateGroup::current_non_inlined() { return current_; }
 void IsolateGroup::set_current_non_inlined(IsolateGroup* group) {
   current_ = group;
 }
+
+struct ScopedIsolateGroupAccessScope {
+  explicit ScopedIsolateGroupAccessScope(IsolateGroup* group)
+      : previous_(IsolateGroup::current()) {
+    IsolateGroup::set_current(group);
+  }
+
+  ~ScopedIsolateGroupAccessScope() { IsolateGroup::set_current(previous_); }
+  IsolateGroup* previous_;
+};
+#else
+struct ScopedIsolateGroupAccessScope {
+  explicit ScopedIsolateGroupAccessScope(IsolateGroup*) = default;
+
+  ~ScopedIsolateGroupAccessScope() = default;
+};
 #endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
 
 IsolateGroup* IsolateGroup::default_isolate_group_ = nullptr;
@@ -271,6 +287,8 @@ IsolateGroup* IsolateGroup::New() {
   group->Initialize(false);
 #endif
   CHECK_NOT_NULL(group->page_allocator_);
+
+  ScopedIsolateGroupAccessScope group_access_scope(group);
   ExternalReferenceTable::InitializeOncePerIsolateGroup(
       group->external_ref_table());
   return group;
