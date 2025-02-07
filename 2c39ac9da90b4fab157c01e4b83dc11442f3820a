@@ -51,6 +51,24 @@
       "parentUuid": "90ef00f6_197d7670",
       "revId": "2c39ac9da90b4fab157c01e4b83dc11442f3820a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "90ce22fc_3cca8ad7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-07T08:05:22Z",
+      "side": 1,
+      "message": "https://source.chromium.org/chromium/chromium/src/+/main:v8/BUILD.gn;l\u003d434?q\u003dv8_jitless\u0026ss\u003dchromium\n\n`v8_jitless` is the build time flag that preserves some optimizations. I think `--jitless` should also work at runtime.",
+      "parentUuid": "16bc80bc_fe3ae835",
+      "revId": "2c39ac9da90b4fab157c01e4b83dc11442f3820a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
