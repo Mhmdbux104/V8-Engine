@@ -445,6 +445,110 @@ uintptr_t ArrayIndexOfIncludesDouble(Address array_start, uintptr_t array_len,
       array_start, array_len, from_index, search_element);
 }
 
+// http://0x80.pl/notesen/2014-09-21-convert-to-hex.html
+namespace {
+
+void BytesToNibbles(const char* bytes, int length, uint8_t* nibbles) {
+  for (int i = 0; i < length; i++) {
+    nibbles[2 * i] = bytes[i] >> 4;        // High nibble
+    nibbles[2 * i + 1] = bytes[i] & 0x0F;  // Low nibble
+  }
+}
+
+char ConvertNibbleToHex(uint8_t nibble) {
+  const char correction = 'a' - '0' - 10;
+  const char c = nibble + '0';
+  uint8_t temp = 128 - 10 + nibble;
+  uint8_t msb = temp & 0x80;
+  uint8_t mask = msb - (msb >> 7);
+  return c + (mask & correction);
+}
+
+void Uint8ArraytoHexSlow(uint8_t* nibbles, int length,
+                         Handle<SeqOneByteString>& string_output) {
+  for (int i = 0; i < length; i++) {
+    string_output->SeqOneByteStringSet(i, ConvertNibbleToHex(nibbles[i]));
+  }
+}
+
+/**
+The following procedure converts 16 nibbles at a time:
+
+uint8_t nine[9]         = packed_byte(9);
+uint8_t ascii0[9]       = packed_byte('0');
+uint8_t correction[9]   = packed_byte('a' - 10 - '0');
+
+// assembler
+movdqu    nibbles_x_16, %xmm0
+movdqa    %xmm0, %xmm1
+
+// convert to ASCII
+paddb     ascii0, %xmm1
+
+// make mask
+pcmpgtb   nine, %xmm0
+
+// correct result
+pand      correction, %xmm0
+paddb     %xmm1, %xmm0
+
+// save result...
+*/
+
+#ifdef __SSE3__
+void Uint8ArraytoHexFastWithSSE(uint8_t* all_nibbles, uint8_t* output,
+                                int length) {
+  int i;
+  for (i = 0; i + 16 <= length; i += 16) {
+    // Load data into SSE registers
+    __m128i nibbles =
+        _mm_loadu_si128(reinterpret_cast<__m128i*>(&all_nibbles[i]));
+    __m128i nine = _mm_set1_epi8(9);
+    __m128i ascii_0 = _mm_set1_epi8('0');
+    __m128i correction = _mm_set1_epi8('a' - 10 - '0');
+
+    // Make a copy for ASCII conversion
+    __m128i ascii_result = _mm_add_epi8(nibbles, ascii_0);
+
+    // Create a mask for values greater than 9
+    __m128i mask = _mm_cmpgt_epi8(nibbles, nine);
+
+    // Apply correction
+    __m128i corrected_result = _mm_and_si128(mask, correction);
+    corrected_result = _mm_add_epi8(ascii_result, corrected_result);
+
+    // Store the result
+    _mm_storeu_si128(reinterpret_cast<__m128i*>(&output[i]), corrected_result);
+  }
+
+  for (; i < length; ++i) {
+    output[i] = ConvertNibbleToHex(all_nibbles[i]);
+  }
+}
+#endif
+}  // namespace
+
+Tagged<Object> Uint8ArraytoHexFastOrSlow(
+    const char* bytes, int length, Handle<SeqOneByteString>& string_output) {
+  std::unique_ptr<uint8_t[]> nibbles = std::make_unique<uint8_t[]>(length * 2);
+  BytesToNibbles(bytes, length, nibbles.get());
+
+  if (get_vectorization_kind() == SimdKinds::kAVX2 ||
+      get_vectorization_kind() == SimdKinds::kSSE) {
+#ifdef __SSE3__
+    {
+      DisallowGarbageCollection no_gc;
+      Uint8ArraytoHexFastWithSSE(nibbles.get(), string_output->GetChars(no_gc),
+                                 length * 2);
+      string_output->ClearPadding();
+    }
+#endif
+  } else {
+    Uint8ArraytoHexSlow(nibbles.get(), length * 2, string_output);
+  }
+  return *string_output;
+}
+
 #ifdef NEON64
 #undef NEON64
 #endif

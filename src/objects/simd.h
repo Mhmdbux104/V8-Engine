@@ -8,6 +8,7 @@
 #include <cstdint>
 
 #include "include/v8-internal.h"
+#include "src/objects/string.h"
 
 namespace v8 {
 namespace internal {
@@ -19,6 +20,8 @@ uintptr_t ArrayIndexOfIncludesSmiOrObject(Address array_start,
 uintptr_t ArrayIndexOfIncludesDouble(Address array_start, uintptr_t array_len,
                                      uintptr_t from_index,
                                      Address search_element);
+Tagged<Object> Uint8ArraytoHexFastOrSlow(
+    const char* bytes, int length, Handle<SeqOneByteString>& string_output);
 
 }  // namespace internal
 }  // namespace v8
