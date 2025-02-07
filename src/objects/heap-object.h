@@ -347,8 +347,9 @@ class HeapObject : public TaggedImpl<HeapObjectReferenceType::STRONG, Address> {
   //
   // These are only available when the sandbox is enabled, in which case they
   // are the under-the-hood implementation of trusted pointers.
-  inline void InitSelfIndirectPointerField(size_t offset,
-                                           IsolateForSandbox isolate);
+  inline void InitSelfIndirectPointerField(
+      size_t offset, IsolateForSandbox isolate,
+      TrustedPointerPublishingScope* opt_publishing_scope);
 
   // Trusted pointers.
   //
