@@ -105,6 +105,24 @@
       "parentUuid": "4328c24d_20d5c4b7",
       "revId": "2c39ac9da90b4fab157c01e4b83dc11442f3820a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7022ff1_655a058c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1232329
+      },
+      "writtenOn": "2025-02-07T08:45:37Z",
+      "side": 1,
+      "message": "I see what\u0027s the different between the jitless and the lite mode. I\u0027m not sure if tvOS doesn\u0027t need to care about the memory, but I think that we also need to care about more memory like iOS, because the AppleTV also doesn\u0027t have a big size of RAM.\n\nBut, can we revisit here when we\u0027re sure we only need to disable JIT?",
+      "parentUuid": "8a0c5fef_e385e1de",
+      "revId": "2c39ac9da90b4fab157c01e4b83dc11442f3820a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
