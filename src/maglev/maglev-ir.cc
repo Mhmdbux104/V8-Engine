@@ -905,6 +905,33 @@ void InlinedAllocation::VerifyInputs(
   CheckValueInputIs(this, 0, Opcode::kAllocationBlock, graph_labeller);
 }
 
+void AllocationBlock::Pretenure() {
+  if (allocation_type_ == AllocationType::kOld) return;
+  allocation_type_ = AllocationType::kOld;
+  for (auto alloc : allocation_list_) {
+    alloc->object()->ForEachDeoptInput([&](ValueNode* value) {
+      // The cons string builder creates Phis. Let's pretenure all inputs.
+      if (auto phi = value->TryCast<Phi>()) {
+        for (int i = 0; i < phi->input_count(); ++i) {
+          if (auto next_alloc =
+                  phi->input(i).node()->TryCast<InlinedAllocation>()) {
+            next_alloc->allocation_block()
+                .node()
+                ->Cast<AllocationBlock>()
+                ->Pretenure();
+          }
+        }
+      }
+      if (auto next_alloc = value->TryCast<InlinedAllocation>()) {
+        next_alloc->allocation_block()
+            .node()
+            ->Cast<AllocationBlock>()
+            ->Pretenure();
+      }
+    });
+  }
+}
+
 // ---
 // Reify constants
 // ---

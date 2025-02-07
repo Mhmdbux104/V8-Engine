@@ -5967,6 +5967,8 @@ class AllocationBlock : public FixedInputValueNodeT<0, AllocationBlock> {
     size_ += alloc->size();
   }
 
+  void Pretenure();
+
  private:
   AllocationType allocation_type_;
   int size_ = 0;
