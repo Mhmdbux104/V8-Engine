@@ -733,7 +733,16 @@ PipelineCompilationJob::Status PipelineCompilationJob::PrepareJobImpl(
   // generated code on the native context keyed on SharedFunctionInfo.
   // TODO(mythria): Check if it is better to key the OSR cache on JSFunction and
   // allow context specialization for OSR code.
-  if (!compilation_info()
+  if ((compilation_info()
+               ->shared_info()
+               ->cached_tiering_decision_by_serialization() !=
+           CachedTieringDecisionBySerialization::kRightNowTurbofan ||
+       Cast<FixedUInt32Array>(
+           compilation_info()->shared_info()->feedback_data())
+                   ->get(1) >>
+               31 ==
+           0) &&
+      !compilation_info()
            ->shared_info()
            ->function_context_independent_compiled() &&
       compilation_info()->closure()->raw_feedback_cell()->map() ==

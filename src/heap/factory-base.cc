@@ -408,6 +408,7 @@ Handle<Script> FactoryBase<Impl>::NewScriptWithId(
                                                    SKIP_WRITE_BARRIER);
     raw->set_eval_from_position(0);
     raw->set_infos(roots.empty_weak_fixed_array(), SKIP_WRITE_BARRIER);
+    raw->set_closures(roots.empty_weak_fixed_array(), SKIP_WRITE_BARRIER);
     raw->set_flags(0);
     raw->set_host_defined_options(roots.empty_fixed_array(),
                                   SKIP_WRITE_BARRIER);

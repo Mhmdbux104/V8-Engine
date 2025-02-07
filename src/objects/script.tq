@@ -48,6 +48,7 @@ extern class Script extends Struct {
       Undefined;
   eval_from_position: Smi|Foreign;  // Smi or Managed<wasm::NativeModule>
   infos: WeakFixedArray|WeakArrayList;
+  closures: WeakFixedArray|WeakArrayList;
 
   // [compiled_lazy_function_positions]: ArrayList containing SMIs marking
   // the start positions of lazy functions which got compiled.
