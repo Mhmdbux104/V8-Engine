@@ -16,6 +16,23 @@
       "message": "I had to fix two things (patchset #3) that came up when I tried to migrate some of these handle vectors:\n\n1. `base::SmallVector` uses a `T*` directly as an iterator. The existing implementation of `WrappedIterator` (which is required for converting between `element_type\u003dDirectHandleUnchecked\u003cT\u003e` and `value_type\u003dDirectHandle\u003cT\u003e`) did not work correctly in this case.\n2. `base::SmallVector` has a custom `erase` method for trimming the vector, which expects an `element_type*`; I had to fix the iterator types because it was not compiling correctly.\n\nPTAL and stamp again. Sorry for this.",
       "revId": "acf1a0a369761bd9600ddd2353a8a8e40881c08d",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b934cdcf_94ca0420",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-07T06:25:26Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "acf1a0a369761bd9600ddd2353a8a8e40881c08d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
