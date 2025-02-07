@@ -33,6 +33,24 @@
       "message": "I guess you care abot memory over performance as well? Otherwise, there\u0027s a jitless mode which just disables the JIT but still keeps the focus on performance over memory.",
       "revId": "2c39ac9da90b4fab157c01e4b83dc11442f3820a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "16bc80bc_fe3ae835",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1232329
+      },
+      "writtenOn": "2025-02-07T07:57:06Z",
+      "side": 1,
+      "message": "Now is an early stage how to handle the jit in tvOS. But, if there is such a mode which only disables the JIT and keeps the focus on performance, it\u0027s worth to try. Could you let me know what\u0027s the mode?",
+      "parentUuid": "90ef00f6_197d7670",
+      "revId": "2c39ac9da90b4fab157c01e4b83dc11442f3820a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
