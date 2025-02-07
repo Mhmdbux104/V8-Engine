@@ -9,6 +9,9 @@
 #include "include/v8-platform.h"
 #include "include/v8config.h"
 #include "src/base/bounds.h"
+#include "src/base/lazy-instance.h"
+#include "src/base/platform/mutex.h"
+#include "src/base/region-allocator.h"
 #include "src/common/globals.h"
 #include "src/trap-handler/trap-handler.h"
 #include "testing/gtest/include/gtest/gtest_prod.h"  // nogncheck
@@ -242,6 +245,46 @@ class V8_EXPORT_PRIVATE Sandbox {
 
   V8_INLINE static Sandbox* GetDefault() { return default_sandbox_; }
 
+  // Backend allocator shared by all ArrayBufferAllocator instances inside one
+  // sandbox. This way, there is a single region of virtual address space
+  // reserved inside a sandbox from which all ArrayBufferAllocators allocate
+  // their memory, instead of each allocator creating their own region, which
+  // may cause address space exhaustion inside the sandbox.
+  // TODO(chromium:1340224): replace this with a more efficient allocator.
+  class BackendAllocator {
+   public:
+    BackendAllocator() = default;
+    BackendAllocator(const BackendAllocator&) = delete;
+    BackendAllocator& operator=(const BackendAllocator&) = delete;
+
+    void Init(Sandbox* sandbox);
+
+    bool is_initialized() const { return !!sandbox_; }
+
+    v8::PageAllocator* page_allocator() { return sandbox_->page_allocator(); }
+
+    ~BackendAllocator();
+
+    void* Allocate(size_t length);
+
+    void Free(void* data);
+
+   private:
+    // Use a region allocator with a "page size" of 128 bytes as a reasonable
+    // compromise between the number of regions it has to manage and the amount
+    // of memory wasted due to rounding allocation sizes up to the page size.
+    static constexpr size_t kAllocationGranularity = 128;
+    // The backing memory's accessible region is grown in chunks of this size.
+    static constexpr size_t kChunkSize = 1 * MB;
+
+    std::unique_ptr<base::RegionAllocator> region_alloc_;
+    size_t end_of_accessible_region_ = 0;
+    Sandbox* sandbox_ = nullptr;
+    base::SpinningMutex mutex_;
+  };
+
+  BackendAllocator* GetBackendAllocator();
+
  private:
   // The SequentialUnmapperTest calls the private Initialize method to create a
   // sandbox without guard regions, which would consume too much memory.
@@ -320,6 +363,8 @@ class V8_EXPORT_PRIVATE Sandbox {
 #ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
   thread_local static Sandbox* current_;
 #endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
+
+  base::LeakyObject<BackendAllocator> backend_allocator_;
 };
 
 #endif  // V8_ENABLE_SANDBOX
