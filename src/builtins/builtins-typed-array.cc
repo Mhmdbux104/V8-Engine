@@ -11,6 +11,7 @@
 #include "src/objects/heap-number-inl.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/simd.h"
 #include "third_party/simdutf/simdutf.h"
 
 namespace v8 {
@@ -444,16 +445,6 @@ Maybe<simdutf::result> ArrayBufferFromBase64(
   return Just<simdutf::result>(simd_result);
 }
 
-// http://0x80.pl/notesen/2014-09-21-convert-to-hex.html
-char ConvertNibbleToHex(uint8_t nibble) {
-  const char correction = 'a' - '0' - 10;
-  const char c = nibble + '0';
-  uint8_t temp = 128 - 10 + nibble;
-  uint8_t msb = temp & 0x80;
-  uint8_t mask = msb - (msb >> 7);
-  return c + (mask & correction);
-}
-
 }  // namespace
 
 // https://tc39.es/proposal-arraybuffer-base64/spec/#sec-uint8array.frombase64
@@ -719,9 +710,9 @@ BUILTIN(Uint8ArrayPrototypeToHex) {
                                   method_name)));
   }
   //  3. Let toEncode be ? GetUint8ArrayBytes(O).
-  int byte_length = static_cast<int>(uint8array->GetLength());
+  int length = static_cast<int>(uint8array->GetLength());
 
-  if (byte_length == 0) {
+  if (length == 0) {
     return *isolate->factory()->empty_string();
   }
 
@@ -731,24 +722,13 @@ BUILTIN(Uint8ArrayPrototypeToHex) {
   //   4. Let out be the empty String.
   Handle<SeqOneByteString> output;
   ASSIGN_RETURN_FAILURE_ON_EXCEPTION(
-      isolate, output,
-      isolate->factory()->NewRawOneByteString((byte_length) * 2));
+      isolate, output, isolate->factory()->NewRawOneByteString((length) * 2));
   //  5. For each byte byte of toEncode, do
   //    a. Let hex be Number::toString(𝔽(byte), 16).
   //    b. Set hex to StringPad(hex, 2, "0", start).
   //    c. Set out to the string-concatenation of out and hex.
-  int index = 0;
-  for (int i = 0; i < byte_length; i++) {
-    uint8_t byte = bytes[i];
-    uint8_t high = byte >> 4;
-    uint8_t low = byte & 0x0F;
-
-    output->SeqOneByteStringSet(index++, ConvertNibbleToHex(high));
-    output->SeqOneByteStringSet(index++, ConvertNibbleToHex(low));
-  }
-
   //  6. Return out.
-  return *output;
+  return Uint8ArraytoHexFastOrSlow(bytes, length, output);
 }
 
 }  // namespace internal
