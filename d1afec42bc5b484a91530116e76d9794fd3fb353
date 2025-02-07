@@ -33,6 +33,24 @@
       "message": "I had to add this workaround since gdb didn\u0027t always manage to handle the temporary objects.",
       "revId": "d1afec42bc5b484a91530116e76d9794fd3fb353",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e88969e7_05e75611",
+        "filename": "src/diagnostics/objects-printer.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 4191,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-07T12:43:48Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f0876232_848a49c7",
+      "revId": "d1afec42bc5b484a91530116e76d9794fd3fb353",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
