@@ -16,6 +16,24 @@
       "message": "I don\u0027t understand why this block is removed.",
       "revId": "38c8e7e89ad8dc7549cefb0c3bdf5e2472aa76f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf519166_8dfdf975",
+        "filename": "src/execution/loong64/simulator-loong64.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2222,
+      "author": {
+        "id": 1378037
+      },
+      "writtenOn": "2025-02-07T08:57:07Z",
+      "side": 0,
+      "message": "Because it seems that these codes are useless, these cases all go into the `fp_call` branch below, but arg0-arg3 are not used in that case.",
+      "parentUuid": "76f5f52f_6706be16",
+      "revId": "38c8e7e89ad8dc7549cefb0c3bdf5e2472aa76f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
