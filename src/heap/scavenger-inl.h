@@ -8,9 +8,11 @@
 #include "src/codegen/assembler-inl.h"
 #include "src/heap/evacuation-allocator-inl.h"
 #include "src/heap/heap-layout-inl.h"
+#include "src/heap/heap-layout.h"
 #include "src/heap/heap-visitor-inl.h"
 #include "src/heap/incremental-marking-inl.h"
 #include "src/heap/marking-state-inl.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-metadata.h"
 #include "src/heap/new-spaces.h"
 #include "src/heap/pretenuring-handler-inl.h"
@@ -390,6 +392,13 @@ SlotCallbackResult Scavenger::ScavengeObject(THeapObjectSlot p,
     return HeapLayout::InYoungGeneration(dest) ? KEEP_SLOT : REMOVE_SLOT;
   }
 
+  MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+  if (chunk->IsQuarantined()) {
+    PinAndPushObject(object, first_word);
+    return chunk->IsFlagSet(MemoryChunk::WILL_BE_PROMOTED) ? REMOVE_SLOT
+                                                           : KEEP_SLOT;
+  }
+
   Tagged<Map> map = first_word.ToMap();
   // AllocationMementos are unrooted and shouldn't survive a scavenge
   DCHECK_NE(ReadOnlyRoots(heap()).allocation_memento_map(), map);
@@ -411,7 +420,9 @@ SlotCallbackResult Scavenger::CheckAndScavengeObject(Heap* heap, TSlot slot) {
     SlotCallbackResult result =
         ScavengeObject(THeapObjectSlot(slot), heap_object);
     DCHECK_IMPLIES(result == REMOVE_SLOT,
-                   !HeapLayout::InYoungGeneration((*slot).GetHeapObject()));
+                   !HeapLayout::InYoungGeneration((*slot).GetHeapObject()) ||
+                       MemoryChunk::FromHeapObject(heap_object)
+                           ->IsFlagSet(MemoryChunk::WILL_BE_PROMOTED));
     return result;
   } else if (Heap::InToPage(object)) {
     // Already updated slot. This can happen when processing of the work list
