@@ -20,6 +20,24 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "ec81ac13_2bd50c4a",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-02-07T13:06:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81ed1150_4da97e27",
+      "revId": "f6e9c8b4efa5ea8c980d8e9b2696c942d1e052ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "be75a9bd_24daaa9b",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 1
@@ -48,6 +66,30 @@
       "writtenOn": "2025-02-07T12:54:39Z",
       "side": 1,
       "message": "And `code_pointer_table_address` too?",
+      "range": {
+        "startLine": 276,
+        "startChar": 38,
+        "endLine": 276,
+        "endChar": 63
+      },
+      "revId": "f6e9c8b4efa5ea8c980d8e9b2696c942d1e052ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a5f16380_5dc5adc9",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-02-07T13:06:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8470fe42_183d6d89",
       "range": {
         "startLine": 276,
         "startChar": 38,
