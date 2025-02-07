@@ -18,6 +18,46 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eed4718d_319d8edb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-07T06:23:20Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "84c8daf72f0be48a1d7ad4d5e3b1f8231f49cb74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c31f1757_34c0b4fa",
+        "filename": "src/heap/cppgc-js/cpp-heap.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-07T06:23:20Z",
+      "side": 1,
+      "message": "I assume the unique_ptr in line 320 above will be \"owned\" schedule, not the used schedule, right?\nOtherwise a unique_ptr will be a problem for sharing the schedule.",
+      "range": {
+        "startLine": 335,
+        "startChar": 26,
+        "endLine": 335,
+        "endChar": 43
+      },
+      "revId": "84c8daf72f0be48a1d7ad4d5e3b1f8231f49cb74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6928dc66_0c4a0a3c",
@@ -31,6 +71,30 @@
       "writtenOn": "2025-02-06T18:04:58Z",
       "side": 1,
       "message": "In my CL that blocked the roll I missed that `RecentlyMarkedBytes()` _does not_ reset `marked_bytes()` and left it out in the limit. The consequence was that on some tests the incremental marker did not make progress and kept repeatedly posting tasks, eventually running into a timeout.",
+      "range": {
+        "startLine": 601,
+        "startChar": 50,
+        "endLine": 601,
+        "endChar": 62
+      },
+      "revId": "84c8daf72f0be48a1d7ad4d5e3b1f8231f49cb74",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "40376de6_13587e49",
+        "filename": "src/heap/cppgc/marker.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 601,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-07T06:23:20Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6928dc66_0c4a0a3c",
       "range": {
         "startLine": 601,
         "startChar": 50,
