@@ -1,0 +1,61 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81ed1150_4da97e27",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-07T12:54:39Z",
+      "side": 1,
+      "message": "Could you please limit the comment width to 72 chars and add\n```\nBug: 42204573 \n```\n?",
+      "revId": "f6e9c8b4efa5ea8c980d8e9b2696c942d1e052ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "be75a9bd_24daaa9b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-07T12:54:39Z",
+      "side": 1,
+      "message": "lgtm with nits",
+      "revId": "f6e9c8b4efa5ea8c980d8e9b2696c942d1e052ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8470fe42_183d6d89",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 276,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-07T12:54:39Z",
+      "side": 1,
+      "message": "And `code_pointer_table_address` too?",
+      "range": {
+        "startLine": 276,
+        "startChar": 38,
+        "endLine": 276,
+        "endChar": 63
+      },
+      "revId": "f6e9c8b4efa5ea8c980d8e9b2696c942d1e052ad",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
