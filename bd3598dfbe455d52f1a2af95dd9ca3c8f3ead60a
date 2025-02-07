@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3403ce06_cc11d5ba",
+        "filename": "src/sandbox/isolate-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 70,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-07T14:50:20Z",
+      "side": 0,
+      "message": "If there was a way to say `if (IsLocalIsolate()) return nullptr;` here, then this CL would be that one-liner. But `IsolateForSandbox` is just a wrapper around an `Isolate*`, so the rest of the CL exists to make this decision on a higher level and thread it through.",
+      "range": {
+        "startLine": 70,
+        "startChar": 2,
+        "endLine": 70,
+        "endChar": 54
+      },
+      "revId": "bd3598dfbe455d52f1a2af95dd9ca3c8f3ead60a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

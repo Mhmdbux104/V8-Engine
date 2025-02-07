@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "667af545_b4b62b35",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-07T14:50:20Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "a80deef1ecab3f1e0086c7e463df688a2c5f8c5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bbe230c4_3d8414e1",
+        "filename": "src/execution/isolate.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2260,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-07T14:50:20Z",
+      "side": 1,
+      "message": "Moved here from the deleted wrapper in `IsolateForSandbox`.",
+      "range": {
+        "startLine": 2259,
+        "startChar": 4,
+        "endLine": 2260,
+        "endChar": 34
+      },
+      "revId": "a80deef1ecab3f1e0086c7e463df688a2c5f8c5b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
