@@ -12,6 +12,7 @@
 #include "src/base/logging.h"
 #include "src/base/macros.h"
 #include "src/base/small-vector.h"
+#include "src/codegen/optimized-compilation-info.h"
 #include "src/common/globals.h"
 #include "src/objects/elements-kind.h"
 #include "src/objects/feedback-cell.h"
@@ -244,6 +245,12 @@ class FeedbackVector
   DECL_GETTER(metadata, Tagged<FeedbackMetadata>)
   DECL_ACQUIRE_GETTER(metadata, Tagged<FeedbackMetadata>)
 
+  bool Serialize(
+      Isolate* isolate, DirectHandle<JSFunction> function,
+      OptimizedCompilationInfo::InlinedFunctionList& inlined_functions,
+      int instruction_size, int osr_offset, bool turbofan_osr);
+  bool Deserialize(Isolate* isolate, DirectHandle<JSFunction> function);
+
   // Forward declare the non-atomic accessors.
   using TorqueGeneratedFeedbackVector::invocation_count;
   using TorqueGeneratedFeedbackVector::set_invocation_count;
@@ -329,6 +336,20 @@ class FeedbackVector
   // TODO(olivf): Have a more granular (e.g., per loop) mechanism.
   inline bool was_once_deoptimized() const;
   inline void set_was_once_deoptimized();
+
+  inline bool profiling() const;
+  inline void set_profiling(bool value);
+
+  inline bool deserialized() const;
+  inline void set_deserialized(bool value);
+
+  inline bool delay_deserialize() const;
+  inline void set_delay_deserialize(bool value);
+
+  inline SmiElementsToNonSmiElementsState
+  smi_elements_to_non_smi_elements_state() const;
+  void set_smi_elements_to_non_smi_elements_state(
+      SmiElementsToNonSmiElementsState state);
 
   void reset_flags();
 
@@ -969,7 +990,6 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
   // Make sure we don't overflow the smi.
   static_assert(LEXICAL_MODE_BIT_FIELDS_Ranges::kBitsCount <= kSmiValueSize);
 
- private:
   template <typename FeedbackType>
   inline void SetFeedback(Tagged<FeedbackType> feedback,
                           WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
@@ -978,6 +998,7 @@ class V8_EXPORT_PRIVATE FeedbackNexus final {
                           Tagged<FeedbackExtraType> feedback_extra,
                           WriteBarrierMode mode_extra = UPDATE_WRITE_BARRIER);
 
+ private:
   inline Tagged<MaybeObject> UninitializedSentinel() const;
   inline Tagged<MaybeObject> MegamorphicSentinel() const;
   inline Tagged<MaybeObject> MegaDOMSentinel() const;

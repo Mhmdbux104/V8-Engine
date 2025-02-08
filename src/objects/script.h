@@ -87,6 +87,10 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
   // infos for eval created from this script.
   DECL_ACCESSORS(infos, Tagged<WeakFixedArray>)
 
+  // [closures]: weak fixed array containing all closures created from this
+  // script.
+  DECL_ACCESSORS(closures, Tagged<WeakFixedArray>)
+
 #if V8_ENABLE_WEBASSEMBLY
   // [wasm_breakpoint_infos]: the list of {BreakPointInfo} objects describing
   // all WebAssembly breakpoints for modules/instances managed via this script.
