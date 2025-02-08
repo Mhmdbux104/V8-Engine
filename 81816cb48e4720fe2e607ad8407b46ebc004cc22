@@ -16,6 +16,137 @@
       "message": "This CL is ready for review. For now just SSE intrinsics are added. I am going to add NEON in a follow-up CL. PTAL. Thanks!",
       "revId": "81816cb48e4720fe2e607ad8407b46ebc004cc22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7ac39907_ee099657",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-08T00:16:02Z",
+      "side": 1,
+      "message": "Ilya, could you PTAL at just the SIMD algorithm using the SSE intrinsics (`Uint8ArraytoHexFastWithSSE`)?",
+      "revId": "81816cb48e4720fe2e607ad8407b46ebc004cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "189e8b3c_56c21265",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-08T00:16:02Z",
+      "side": 1,
+      "message": "You can combine getting the length and doing the detached check with one call:\n\n```\nbool out_of_bounds \u003d false;\nsize_t len \u003d uint8array-\u003eGetLength(out_of_bounds);\nif (out_of_bounds) {\n  // Throw for detached or OOB\n}\n```",
+      "revId": "81816cb48e4720fe2e607ad8407b46ebc004cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e097c584_0104593a",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-08T00:16:02Z",
+      "side": 1,
+      "message": "I missed this when reviewing the fallback. This should be a `size_t`. A `Uint8Array` can be too large to be encoded into a string, since our strings have a max length of `String::kMaxLength`. You should manually check if the `uint8array`\u0027s length is larger than `String::kMaxLength / 2`, and do `THROW_NEW_ERROR(isolate(), NewInvalidStringLengthError())` if it is too long.\n\nThe current `static_cast\u003cint\u003e` will end up losing precision (mod 2^32), which can return a smaller number which will be the wrong length.",
+      "range": {
+        "startLine": 713,
+        "startChar": 15,
+        "endLine": 713,
+        "endChar": 31
+      },
+      "revId": "81816cb48e4720fe2e607ad8407b46ebc004cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58da770a_d504ef8f",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-08T00:16:02Z",
+      "side": 1,
+      "message": "Ilya, could you take a look at this function?\n\n(Is this reinterpret_cast legal? I don\u0027t really know how these intrinsics work.)",
+      "revId": "81816cb48e4720fe2e607ad8407b46ebc004cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "408039dd_3b4dd0dd",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-08T00:16:02Z",
+      "side": 1,
+      "message": "Using an intermediate buffer to hold the nibbles doesn\u0027t seem right to me. Please convert it on-the-fly as needed instead, since this is requiring twice the amount of peak memory.\n\nSo for the SSE version you\u0027d convert 8 bytes at a time, for the slow version 1 byte at a time.",
+      "revId": "81816cb48e4720fe2e607ad8407b46ebc004cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "31a42421_51632cf9",
+        "filename": "src/objects/simd.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-08T00:16:02Z",
+      "side": 1,
+      "message": "`FastOrSlow` isn\u0027t very descriptive since it cancels out. :) I\u0027d just name this `Uint8ArrayToHex`.",
+      "range": {
+        "startLine": 23,
+        "startChar": 15,
+        "endLine": 23,
+        "endChar": 40
+      },
+      "revId": "81816cb48e4720fe2e607ad8407b46ebc004cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5ab48d4_9ab82185",
+        "filename": "src/objects/simd.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-08T00:16:02Z",
+      "side": 1,
+      "message": "```suggestion\n    const char* bytes, int length, DirectHandle\u003cSeqOneByteString\u003e string_output);\n```\n\nGuess we should use `DirectHandle`s. Also `Handle`s are never passed by reference.",
+      "revId": "81816cb48e4720fe2e607ad8407b46ebc004cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
