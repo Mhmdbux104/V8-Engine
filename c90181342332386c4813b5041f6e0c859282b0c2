@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "01ff469f_f92b0933",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3242306
+      },
+      "writtenOn": "2025-02-09T08:34:27Z",
+      "side": 1,
+      "message": "Hi. I maintain a Go binding for V8, and I\u0027m seeing build failures on OS X (LLVM) with this CL. I don\u0027t understand why I\u0027m the only one, and only with LLVM. 😊\n\nIt seems libc++ thinks there is a missing `std::pointer_traits` for `MemorySpan::Iterator`. Switching to using `uint8_t*` as the pointer type in the vector constructor makes it compile.\n\nAnyone seem the same thing?\n\n```\n/usr/include/c++/v1/__memory/pointer_traits.h:182:20: note: in instantiation of template class \u0027std::pointer_traits\u003cv8::MemorySpan\u003cconst unsigned char\u003e::Iterator\u003e\u0027 requested here\n  182 |     decltype((void)pointer_traits\u003c_Pointer\u003e::to_address(std::declval\u003cconst _Pointer\u0026\u003e()))\n  ...\n../../v8/src/inspector/string-util.h:59:14: note: in instantiation of function template specialization \u0027std::make_shared\u003cstd::vector\u003cunsigned char\u003e, v8::MemorySpan\u003cconst unsigned char\u003e::Iterator, v8::MemorySpan\u003cconst unsigned char\u003e::Iterator, void\u003e\u0027 requested here\n   59 |         std::make_shared\u003cstd::vector\u003cuint8_t\u003e\u003e(span.begin(), span.end()));\n```\n\nThe failing build: https://github.com/tommie/v8go/actions/runs/12794008498/job/35668248351\n\nThe complete error message: https://github.com/tommie/v8go/issues/81",
+      "revId": "c90181342332386c4813b5041f6e0c859282b0c2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
