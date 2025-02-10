@@ -1,0 +1,72 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5e1d99e5_81eadda8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-10T12:02:58Z",
+      "side": 1,
+      "message": "Reading through my mails and only finding this now. Some comments, happy to discuss offline.",
+      "revId": "bd10ccc8f3ef6819dedfcb7a41fd8c79333d39a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2419af63_a898bfdc",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3435,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-10T12:02:58Z",
+      "side": 1,
+      "message": "nit: `need_ool_code` is always `true` here.",
+      "revId": "bd10ccc8f3ef6819dedfcb7a41fd8c79333d39a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "594e9ccc_fccf63f4",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3466,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-10T12:02:58Z",
+      "side": 1,
+      "message": "Two questions / concerns:\n1) `pinned` is not actually read before the `clear` call below, so why do we even modify it?\n2) Is it guaranteed that `index.high_gp()` is not already pinned before? I don\u0027t see how. If it\u0027s not guaranteed, then the `pinned.clear` call below could clear a bit which was set before, which looks a bit dangerous.\n\nFurther thought:\nWe had multiple such discussions already before. I guess we should never have introduced the `clear` method. A better approach is often to have an \"inner\" pinned set which has potentially more registers set than the \"outer\" set. Maybe it\u0027s not too late to remove the `clear` method...",
+      "revId": "bd10ccc8f3ef6819dedfcb7a41fd8c79333d39a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5781a046_26d95443",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3499,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-10T12:02:58Z",
+      "side": 1,
+      "message": "If I read the code correctly then `need_ool_code` is also always `true` here. It also must be `true` because we would otherwise jump to a `nullptr` `Label` below.\n\nSo we can just remove `need_ool_code` completely now.",
+      "revId": "bd10ccc8f3ef6819dedfcb7a41fd8c79333d39a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
