@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "1b0483e96934d4738d006e6bd21260fba12c3840",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b75b410d_eefddeec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1122079
+      },
+      "writtenOn": "2025-02-10T18:32:47Z",
+      "side": 1,
+      "message": "Please add a Merged: prefix to the CL before landing.",
+      "revId": "1b0483e96934d4738d006e6bd21260fba12c3840",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
