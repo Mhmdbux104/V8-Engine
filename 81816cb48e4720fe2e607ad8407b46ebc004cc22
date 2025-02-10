@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "037396b8_a3f177df",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-10T19:09:49Z",
+      "side": 1,
+      "message": "Ilya, could you PTAL at the SIMD algorithm using the SSE intrinsics (Uint8ArraytoHexFastWithSSE)? Thanks!",
+      "revId": "81816cb48e4720fe2e607ad8407b46ebc004cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "189e8b3c_56c21265",
