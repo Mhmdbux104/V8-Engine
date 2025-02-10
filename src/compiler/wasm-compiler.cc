@@ -1849,6 +1849,7 @@ AssemblerOptions WasmAssemblerOptions() {
       // Relocation info required to serialize {WasmCode} for proper functions.
       .record_reloc_info_for_serialization = true,
       .enable_root_relative_access = false,
+      .isolate_independent_code = true,
       .is_wasm = true,
   };
 }
@@ -1858,6 +1859,7 @@ AssemblerOptions WasmStubAssemblerOptions() {
       // Relocation info not necessary because stubs are not serialized.
       .record_reloc_info_for_serialization = false,
       .enable_root_relative_access = false,
+      .isolate_independent_code = true,
       // TODO(jkummerow): Would it be better to have a far jump table in
       // the wrapper cache's code space, and call builtins through that?
       .builtin_call_jump_mode = BuiltinCallJumpMode::kIndirect,
