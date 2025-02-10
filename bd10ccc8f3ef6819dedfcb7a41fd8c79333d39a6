@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "20038a12_358100f3",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3435,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-10T13:13:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2419af63_a898bfdc",
+      "revId": "bd10ccc8f3ef6819dedfcb7a41fd8c79333d39a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "594e9ccc_fccf63f4",
@@ -52,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8bf6a063_ee4a44dd",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3466,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-10T13:13:11Z",
+      "side": 1,
+      "message": "Yeah, makes sense, we shouldn\u0027t do this here: https://chromium-review.googlesource.com/c/v8/v8/+/6249239\n\nIt looks like there aren\u0027t many usages of `LiftoffRegList::clear` in specific operations, so yes, maybe it could be made private with a friend declaration for any \"liftoff infrastructure\" usages (like `LoadToReg`?).",
+      "parentUuid": "594e9ccc_fccf63f4",
+      "revId": "bd10ccc8f3ef6819dedfcb7a41fd8c79333d39a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5781a046_26d95443",
@@ -65,6 +101,24 @@
       "writtenOn": "2025-02-10T12:02:58Z",
       "side": 1,
       "message": "If I read the code correctly then `need_ool_code` is also always `true` here. It also must be `true` because we would otherwise jump to a `nullptr` `Label` below.\n\nSo we can just remove `need_ool_code` completely now.",
+      "revId": "bd10ccc8f3ef6819dedfcb7a41fd8c79333d39a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1863d60c_1845a649",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 3499,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-10T13:13:11Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5781a046_26d95443",
       "revId": "bd10ccc8f3ef6819dedfcb7a41fd8c79333d39a6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
