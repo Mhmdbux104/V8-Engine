@@ -2664,7 +2664,9 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNewConsString(
   auto GetMinLength = [&](ValueNode* input) -> size_t {
     if (auto maybe_constant =
             TryGetConstant(broker(), local_isolate(), input)) {
-      return maybe_constant->AsString().length();
+      if (maybe_constant->IsString()) {
+        return maybe_constant->AsString().length();
+      }
     }
     switch (input->opcode()) {
       case Opcode::kNumberToString:
@@ -2684,12 +2686,18 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNewConsString(
 
   size_t left_min_length = GetMinLength(left);
   size_t right_min_length = GetMinLength(right);
-  bool result_is_cons_string =
-      left_min_length + right_min_length >= ConsString::kMinLength;
-
-  // TODO(olivf): Support the fast case with a non-cons string fallback.
-  if (!result_is_cons_string) return MaybeReduceResult::Fail();
-
+  if (left_min_length + right_min_length < ConsString::kMinLength) {
+    if (left->Is<StringConcat>()) {
+      left_min_length = GetMinLength(left->input(0).node()) +
+                        GetMinLength(left->input(1).node());
+    }
+  }
+  if (left_min_length + right_min_length < ConsString::kMinLength) {
+    if (right->Is<StringConcat>()) {
+      right_min_length = GetMinLength(right->input(0).node()) +
+                         GetMinLength(right->input(1).node());
+    }
+  }
   // For the builder pattern where the lhs is a cons string, we will see a phi
   // from the Select that compares against the empty string. We can refine the
   // min_length by checking the phi inputs. This might help us elide the Select.
@@ -2705,6 +2713,14 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildNewConsString(
         }
       }
     }
+  }
+
+  bool result_is_cons_string =
+      left_min_length + right_min_length >= ConsString::kMinLength;
+
+  // TODO(olivf): Support the fast case with a non-cons string fallback.
+  if (!result_is_cons_string) {
+    return MaybeReduceResult::Fail();
   }
 
   left = BuildUnwrapThinString(left);
