@@ -22,6 +22,30 @@
       },
       "revId": "32a8e4e471b21d330c8ca125791f9e3b9a145e85",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db592f0c_5d6aca8a",
+        "filename": "src/base/platform/mutex.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-02-10T12:54:09Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "041bc784_00ad326d",
+      "range": {
+        "startLine": 17,
+        "startChar": 2,
+        "endLine": 17,
+        "endChar": 5
+      },
+      "revId": "32a8e4e471b21d330c8ca125791f9e3b9a145e85",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
