@@ -43,6 +43,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "32b42e94_5dab3848",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4424,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2025-02-10T22:11:57Z",
+      "side": 1,
+      "message": "Not exactly, I removed the parts that extract start/end line/column and hash as they seem to be failing on runtime (guessing due to those functions trying to allocate space on heap)\n\nFor now the only dependency, which is enhanced traces, can get around without those information but down the line if we need those information I may come back and see if we\u0027re able to add them back.",
+      "parentUuid": "a15b4fc1_a10b4cc4",
+      "range": {
+        "startLine": 4424,
+        "startChar": 0,
+        "endLine": 4424,
+        "endChar": 35
+      },
+      "revId": "8890856d4e646be724b985e6462ed33ed4a33c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "1f0d71e0_f0495cdd",
         "filename": "src/objects/objects.cc",
         "patchSetId": 11
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-04T09:12:47Z",
       "side": 1,
       "message": "Since this is now an instance method, let\u0027s add `  DisallowGarbageCollection no_gc;`",
+      "range": {
+        "startLine": 4425,
+        "startChar": 27,
+        "endLine": 4425,
+        "endChar": 37
+      },
+      "revId": "8890856d4e646be724b985e6462ed33ed4a33c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c68cf9fc_11c06d82",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4425,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2025-02-10T22:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1f0d71e0_f0495cdd",
       "range": {
         "startLine": 4425,
         "startChar": 27,
@@ -128,6 +176,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b4aa933e_d5301add",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4448,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2025-02-10T22:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "cfd91cab_38eafd12",
+      "range": {
+        "startLine": 4448,
+        "startChar": 0,
+        "endLine": 4448,
+        "endChar": 40
+      },
+      "revId": "8890856d4e646be724b985e6462ed33ed4a33c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1fbe0fa1_3d5b12ca",
@@ -151,6 +223,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e11e4a12_5431553c",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4449,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2025-02-10T22:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "1fbe0fa1_3d5b12ca",
+      "range": {
+        "startLine": 4449,
+        "startChar": 0,
+        "endLine": 4449,
+        "endChar": 33
+      },
+      "revId": "8890856d4e646be724b985e6462ed33ed4a33c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5352e10d_5a10a406",
@@ -164,6 +260,30 @@
       "writtenOn": "2025-02-04T09:12:47Z",
       "side": 1,
       "message": "You could iterate over `isolate-\u003efactory()-\u003escript_list();` instead of the whole heap.",
+      "range": {
+        "startLine": 645,
+        "startChar": 0,
+        "endLine": 649,
+        "endChar": 49
+      },
+      "revId": "8890856d4e646be724b985e6462ed33ed4a33c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d981e960_cbae3a3b",
+        "filename": "src/profiler/cpu-profiler.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 649,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2025-02-10T22:11:57Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5352e10d_5a10a406",
       "range": {
         "startLine": 645,
         "startChar": 0,
