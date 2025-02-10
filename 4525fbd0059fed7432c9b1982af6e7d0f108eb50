@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f0f95a97_2196bf14",
+        "filename": "tools/clusterfuzz/js_fuzzer/exceptions.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 150,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-10T09:58:00Z",
+      "side": 0,
+      "message": "This is now covered by demanding only flags starting with -- below.",
+      "range": {
+        "startLine": 150,
+        "startChar": 3,
+        "endLine": 150,
+        "endChar": 15
+      },
+      "revId": "4525fbd0059fed7432c9b1982af6e7d0f108eb50",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
