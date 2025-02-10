@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4575d8f_797977e0",
+        "filename": "src/common/globals.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 1987,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-10T14:10:07Z",
+      "side": 1,
+      "message": "Oops... it was supposed to be 64 - 53 ....",
+      "parentUuid": "58bffece_6e071424",
+      "range": {
+        "startLine": 1987,
+        "startChar": 14,
+        "endLine": 1987,
+        "endChar": 57
+      },
+      "revId": "994d4a4774d9214aa8ccf6f155a01fa55d0e79eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "b82b32c2_102f7bfc",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-02-10T12:39:48Z",
       "side": 1,
       "message": "I don\u0027t understand this typing. If we assume that we will always deopt on inputs/result outside of ASI-range, then we could intersect with that here unconditionally. If not, then why do we require that only one of the inputs is in ASI-range?\n\n(same below)",
+      "range": {
+        "startLine": 716,
+        "startChar": 0,
+        "endLine": 721,
+        "endChar": 16
+      },
+      "revId": "994d4a4774d9214aa8ccf6f155a01fa55d0e79eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d3555c5_3249b2b7",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-10T14:10:07Z",
+      "side": 1,
+      "message": "We only speculate if _one_ of the inputs is known to be in the additive safe range. Otherwise we do a normal Float64Add and don\u0027t speculate.",
+      "parentUuid": "b82b32c2_102f7bfc",
       "range": {
         "startLine": 716,
         "startChar": 0,
@@ -104,6 +152,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1ab94bf4_6883d1b5",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-10T14:10:07Z",
+      "side": 1,
+      "message": "This might be dead. My understanding is that DoubleRepresentableInt64 is an integer that can be represented in double (ie, converting it back and forth yields the same value). This is different than safe integer where the entire range (interval) is representable.\n\nhttps://source.chromium.org/chromium/chromium/src/+/main:v8/src/compiler/globals.h;l\u003d173?q\u003dcompiler%2Fgl\u0026ss\u003dchromium\n\nI\u0027ll investigate in a followup if we can delete this, because I think it is dead.",
+      "parentUuid": "f5033d81_6bb5a491",
+      "range": {
+        "startLine": 1261,
+        "startChar": 0,
+        "endLine": 1263,
+        "endChar": 63
+      },
+      "revId": "994d4a4774d9214aa8ccf6f155a01fa55d0e79eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "88020e09_98fe21a8",
@@ -117,6 +189,30 @@
       "writtenOn": "2025-02-10T12:39:48Z",
       "side": 1,
       "message": "I think this case needs some comments, because it\u0027s not obvious why this is necessary and works like this. My understanding: We might have word32 truncation of the result, which is why we can lower to 32 bit addition even if the inputs might be outside 2^32, we still need to propagate the `CheckedSafeIntAsWord32` info, because we need to make sure that we deopt for non-integer values. And this is not fully subsumed by the above case because we might not have static ASI-ranges on the inputs but rely on feedback.",
+      "range": {
+        "startLine": 1819,
+        "startChar": 2,
+        "endLine": 1826,
+        "endChar": 7
+      },
+      "revId": "994d4a4774d9214aa8ccf6f155a01fa55d0e79eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8d042aac_0bffe728",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-10T14:10:07Z",
+      "side": 1,
+      "message": "That\u0027s correct, but we also need to check if the inputs are in the safe range, since the addition of two numbers in the unsafe range yields a different number than float add. I added a comment.",
+      "parentUuid": "88020e09_98fe21a8",
       "range": {
         "startLine": 1819,
         "startChar": 2,
@@ -150,6 +246,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9fe4bc36_18228c0e",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1829,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-10T14:10:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "963f520a_9c324bc9",
+      "range": {
+        "startLine": 1829,
+        "startChar": 4,
+        "endLine": 1829,
+        "endChar": 6
+      },
+      "revId": "994d4a4774d9214aa8ccf6f155a01fa55d0e79eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e3e5d2e8_8db4176d",
@@ -173,6 +293,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "2bf12159_6b6596c8",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-10T14:10:07Z",
+      "side": 1,
+      "message": "Honestly, I am not sure either. I added the LIKELY to follow the same pattern of the other cases. Not sure if it matters that much for this CL. Maybe we should investigate all of them later in a follow up.",
+      "parentUuid": "e3e5d2e8_8db4176d",
+      "range": {
+        "startLine": 1236,
+        "startChar": 12,
+        "endLine": 1236,
+        "endChar": 18
+      },
+      "revId": "994d4a4774d9214aa8ccf6f155a01fa55d0e79eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "5fbb0514_4230e106",
@@ -186,6 +330,30 @@
       "writtenOn": "2025-02-10T12:39:48Z",
       "side": 1,
       "message": "To be more consistent, the name of this thing should be `CheckedSafeIntTruncatingWord32`.",
+      "range": {
+        "startLine": 246,
+        "startChar": 17,
+        "endLine": 246,
+        "endChar": 39
+      },
+      "revId": "994d4a4774d9214aa8ccf6f155a01fa55d0e79eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11a59dbb_4f2ee5b5",
+        "filename": "src/compiler/use-info.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-10T14:10:07Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "5fbb0514_4230e106",
       "range": {
         "startLine": 246,
         "startChar": 17,
