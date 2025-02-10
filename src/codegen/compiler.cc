@@ -522,9 +522,10 @@ uint64_t GetNextTraceId() {
 
 TurbofanCompilationJob::TurbofanCompilationJob(
     Isolate* isolate, OptimizedCompilationInfo* compilation_info,
-    State initial_state)
+    State initial_state, OptimizingCompileDispatcher* dispatcher)
     : OptimizedCompilationJob("Turbofan", initial_state),
       isolate_(isolate),
+      optimizing_compile_dispatcher_(dispatcher),
       compilation_info_(compilation_info),
       trace_id_(GetNextTraceId() ^ reinterpret_cast<uintptr_t>(this)) {}
 
