@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3ecf2bb_0e270f39",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-02-10T21:10:33Z",
+      "side": 1,
+      "message": "Hi Leszek,\n\nThis Cl is failing a lot of tests (maxes out quickly) when built with gcc, including on x64. Would you know if there is anything clang specific here?\n\nsample failure:\n```\n\u003d\u003d\u003d cctest/test-api/ForeignFunctionReceiver \u003d\u003d\u003d                               \n#\n# Fatal error in ../../src/parsing/preparse-data.cc, line 729\n# Debug check failed: scope_data_-\u003eReadUint8() \u003d\u003d name-\u003eraw_data()[i] (\u0027\\0\u0027 vs. \u002778\u0027).\n```",
+      "revId": "c4ba98bdbeca81c30fcaf9a0bfd007f42449ab7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
