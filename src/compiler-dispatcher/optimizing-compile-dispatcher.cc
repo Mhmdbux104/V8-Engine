@@ -127,6 +127,8 @@ OptimizingCompileTaskExecutor::OptimizingCompileTaskExecutor(
         base::OwnedVector<OptimizingCompileTaskState>::New(max_tasks);
     job_handle_ = V8::GetCurrentPlatform()->PostJob(
         kTaskPriority, std::make_unique<CompileTask>(this));
+  } else {
+    CHECK(false);
   }
 }
 
