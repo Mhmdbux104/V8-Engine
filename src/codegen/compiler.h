@@ -470,7 +470,7 @@ class TurbofanCompilationJob : public OptimizedCompilationJob {
  public:
   V8_EXPORT_PRIVATE TurbofanCompilationJob(
       Isolate* isolate, OptimizedCompilationInfo* compilation_info,
-      State initial_state);
+      State initial_state, OptimizingCompileDispatcher* dispatcher);
 
   OptimizedCompilationInfo* compilation_info() const {
     return compilation_info_;
@@ -497,8 +497,13 @@ class TurbofanCompilationJob : public OptimizedCompilationJob {
 
   Isolate* isolate() const { return isolate_; }
 
+  OptimizingCompileDispatcher* optimizing_compile_dispatcher() const {
+    return optimizing_compile_dispatcher_;
+  }
+
  private:
   Isolate* const isolate_;
+  OptimizingCompileDispatcher* const optimizing_compile_dispatcher_;
   OptimizedCompilationInfo* const compilation_info_;
   uint64_t trace_id_;
 };
