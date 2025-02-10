@@ -16,6 +16,23 @@
       "message": "PTAL",
       "revId": "f5026c2652fbd11de4740e12e461d62e078f556b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35e5a5cc_075d69d7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-10T13:47:46Z",
+      "side": 1,
+      "message": "LGTM. You\u0027ll need to skip the test in case `\u0027no_simd_hardware \u003d\u003d True\u0027` (in `mjsunit.status`).",
+      "revId": "f5026c2652fbd11de4740e12e461d62e078f556b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
