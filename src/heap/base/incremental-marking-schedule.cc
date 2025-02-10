@@ -37,6 +37,13 @@ IncrementalMarkingSchedule::CreateWithZeroMinimumMarkedBytesPerStep(
       new IncrementalMarkingSchedule(0, predictable_schedule));
 }
 
+// static
+std::unique_ptr<IncrementalMarkingSchedule> IncrementalMarkingSchedule::Create(
+    bool predictable_schedule) {
+  return std::unique_ptr<IncrementalMarkingSchedule>(
+      new IncrementalMarkingSchedule(0, predictable_schedule));
+}
+
 IncrementalMarkingSchedule::IncrementalMarkingSchedule(
     size_t min_marked_bytes_per_step, bool predictable_schedule)
     : min_marked_bytes_per_step_(min_marked_bytes_per_step),
