@@ -190,6 +190,21 @@ enum class GCFlag : uint8_t {
 using GCFlags = base::Flags<GCFlag, uint8_t>;
 DEFINE_OPERATORS_FOR_FLAGS(GCFlags)
 
+// Reason for running OOM. Each reason should have a comment that is
+// descriptive.
+enum class OOMReason : uint8_t {
+  // TODO(mlippautz): TODO.
+  kReachedHeapLimit,
+};
+
+// This string will actually show up in crash/.
+constexpr const char* ToString(OOMReason oom_reason) {
+  switch (oom_reason) {
+    case OOMReason::kReachedHeapLimit:
+      return "Reached heap limit";
+  }
+}
+
 class Heap final {
  public:
   enum class HeapGrowingMode { kSlow, kConservative, kMinimal, kDefault };
@@ -341,6 +356,7 @@ class Heap final {
 
   [[noreturn]] V8_EXPORT_PRIVATE void FatalProcessOutOfMemory(
       const char* location);
+  [[noreturn]] V8_EXPORT_PRIVATE void FatalProcessOutOfMemory(OOMReason reason);
 
   // Checks whether the space is valid.
   static bool IsValidAllocationSpace(AllocationSpace space);

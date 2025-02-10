@@ -1752,7 +1752,7 @@ void Heap::CollectGarbage(AllocationSpace space,
       if (v8_flags.heap_snapshot_on_oom) {
         heap_profiler()->WriteSnapshotToDiskAfterGC();
       }
-      FatalProcessOutOfMemory("Reached heap limit");
+      FatalProcessOutOfMemory(OOMReason::kReachedHeapLimit);
     }
   }
 
@@ -6334,6 +6334,10 @@ void Heap::CompactRetainedMaps(Tagged<WeakArrayList> retained_maps) {
 
 void Heap::FatalProcessOutOfMemory(const char* location) {
   V8::FatalProcessOutOfMemory(isolate(), location, V8::kHeapOOM);
+}
+
+void Heap::FatalProcessOutOfMemory(OOMReason reason) {
+  V8::FatalProcessOutOfMemory(isolate(), ToString(reason), V8::kHeapOOM);
 }
 
 #ifdef DEBUG
