@@ -1,0 +1,164 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "69412cb0_b8e608da",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 18
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-10T12:53:14Z",
+      "side": 1,
+      "message": "Nice! LGTM!",
+      "revId": "c13421f772619ff6186a62aae79641bfaf9fbdd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "09fd1637_b4e05896",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-10T12:53:14Z",
+      "side": 1,
+      "message": "Assert(kEqual, AbortReason::kUnexpectedValue);",
+      "range": {
+        "startLine": 976,
+        "startChar": 0,
+        "endLine": 978,
+        "endChar": 14
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "3f047df2_6c8c3dc1",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "src/maglev/maglev-assembler-inl.h",
+              "range": {
+                "startLine": 973,
+                "startChar": 0,
+                "endLine": 974,
+                "endChar": 0
+              },
+              "replacement": ""
+            },
+            {
+              "path": "src/maglev/maglev-assembler-inl.h",
+              "range": {
+                "startLine": 976,
+                "startChar": 0,
+                "endLine": 979,
+                "endChar": 0
+              },
+              "replacement": "    Assert(kEqual, AbortReason::kUnexpectedValue);\n"
+            }
+          ]
+        }
+      ],
+      "revId": "c13421f772619ff6186a62aae79641bfaf9fbdd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77999741_f6785696",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 7784,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-10T12:53:14Z",
+      "side": 1,
+      "message": "Shouldn\u0027t we put this in the MaglevPrinter? For all stores that could be elided?",
+      "range": {
+        "startLine": 7782,
+        "startChar": 0,
+        "endLine": 7784,
+        "endChar": 3
+      },
+      "revId": "c13421f772619ff6186a62aae79641bfaf9fbdd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e1df5dd5_ac9e1ef4",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 5605,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-10T12:53:14Z",
+      "side": 1,
+      "message": "Function\u0026\u0026",
+      "range": {
+        "startLine": 5605,
+        "startChar": 40,
+        "endLine": 5605,
+        "endChar": 48
+      },
+      "revId": "c13421f772619ff6186a62aae79641bfaf9fbdd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "38662168_88c904cc",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 5625,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-10T12:53:14Z",
+      "side": 1,
+      "message": "Function\u0026\u0026",
+      "range": {
+        "startLine": 5625,
+        "startChar": 32,
+        "endLine": 5625,
+        "endChar": 40
+      },
+      "revId": "c13421f772619ff6186a62aae79641bfaf9fbdd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a9680e6_12282171",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 5733,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-10T12:53:14Z",
+      "side": 1,
+      "message": "Why the optional map if we already track the map in cons_string_?",
+      "range": {
+        "startLine": 5733,
+        "startChar": 0,
+        "endLine": 5733,
+        "endChar": 32
+      },
+      "revId": "c13421f772619ff6186a62aae79641bfaf9fbdd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
