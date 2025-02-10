@@ -546,7 +546,8 @@ PipelineCompilationJob::PipelineCompilationJob(
     // we pass it to the CompilationJob constructor, but it is not
     // dereferenced there.
     : TurbofanCompilationJob(isolate, &compilation_info_,
-                             CompilationJob::State::kReadyToPrepare),
+                             CompilationJob::State::kReadyToPrepare,
+                             isolate->optimizing_compile_dispatcher()),
       zone_(isolate->allocator(), kPipelineCompilationJobZoneName),
       zone_stats_(isolate->allocator()),
       compilation_info_(&zone_, isolate, shared_info, function, code_kind,
@@ -1901,7 +1902,8 @@ class WasmHeapStubCompilationJob final : public TurbofanCompilationJob {
       // we pass it to the CompilationJob constructor, but it is not
       // dereferenced there.
       : TurbofanCompilationJob(isolate, &info_,
-                               CompilationJob::State::kReadyToExecute),
+                               CompilationJob::State::kReadyToExecute,
+                               isolate->optimizing_compile_dispatcher()),
         debug_name_(std::move(debug_name)),
         info_(base::CStrVector(debug_name_.get()), graph->zone(), kind),
         call_descriptor_(call_descriptor),
@@ -2572,7 +2574,8 @@ CodeAssemblerCompilationJob::CodeAssemblerCompilationJob(
     CodeKind code_kind, const char* name,
     const ProfileDataFromFile* profile_data, int finalize_order)
     : TurbofanCompilationJob(isolate, &compilation_info_,
-                             State::kReadyToPrepare),
+                             State::kReadyToPrepare,
+                             isolate->optimizing_compile_dispatcher()),
       generator_(generator),
       installer_(installer),
       profile_data_(profile_data),
