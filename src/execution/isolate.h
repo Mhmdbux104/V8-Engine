@@ -2725,7 +2725,6 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   bool detailed_source_positions_for_profiling_;
   bool preprocessing_exception_ = false;
 
-  OptimizingCompileTaskExecutor* optimizing_compile_task_executor_ = nullptr;
   OptimizingCompileDispatcher* optimizing_compile_dispatcher_ = nullptr;
   OptimizingCompileDispatcher*
       enqueue_optimizing_compile_dispatcher_for_testing_ = nullptr;
