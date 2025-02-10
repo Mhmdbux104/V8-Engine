@@ -142,6 +142,24 @@
       "parentUuid": "6ce5e612_8096511d",
       "revId": "75bab24cf98ee213e8590d041a20cc5147391966",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f3208351_ead30a8c",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2340,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-10T12:10:54Z",
+      "side": 1,
+      "message": "Thanks Igor, I\u0027ve checked (c) but it doesn\u0027t work because MacroAssemblerBase::IndirectLoadExternalReference requires MacroAssemblerBase::isolate() to be not null but it is null for Wasm compilation threads.",
+      "parentUuid": "bb9cb1c2_06280996",
+      "revId": "75bab24cf98ee213e8590d041a20cc5147391966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
