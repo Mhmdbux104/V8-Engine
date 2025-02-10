@@ -16,6 +16,184 @@
       "message": "This is ready for another review! After several iterations (focusing on safe integer inputs, truncation, and int32 feedback), I\u0027ve implemented a solution using additive safe int53 integers.  This involves a shifted int64 addition, performed only when one of the inputs is guaranteed to be within the safe int53 range.\n\nPTAL again. I\u0027ve added tests and disallowed negative zero.  While we could potentially allow -0 (since addition with a value within the safe range would be safe), I\u0027ve excluded it for now.  We can revisit this decision if needed.\n\nThis improves stanford-crupto-* benchmark for ±28-38%. 0.6% overall in JS2.",
       "revId": "994d4a4774d9214aa8ccf6f155a01fa55d0e79eb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1723b910_14df4e69",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 23
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-10T12:39:48Z",
+      "side": 1,
+      "message": "Looks mostly good, just a few comments",
+      "revId": "994d4a4774d9214aa8ccf6f155a01fa55d0e79eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58bffece_6e071424",
+        "filename": "src/common/globals.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 1987,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-10T12:39:48Z",
+      "side": 1,
+      "message": "nit: This is confusing. Is this comment intended?",
+      "range": {
+        "startLine": 1987,
+        "startChar": 14,
+        "endLine": 1987,
+        "endChar": 57
+      },
+      "revId": "994d4a4774d9214aa8ccf6f155a01fa55d0e79eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b82b32c2_102f7bfc",
+        "filename": "src/compiler/operation-typer.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 721,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-10T12:39:48Z",
+      "side": 1,
+      "message": "I don\u0027t understand this typing. If we assume that we will always deopt on inputs/result outside of ASI-range, then we could intersect with that here unconditionally. If not, then why do we require that only one of the inputs is in ASI-range?\n\n(same below)",
+      "range": {
+        "startLine": 716,
+        "startChar": 0,
+        "endLine": 721,
+        "endChar": 16
+      },
+      "revId": "994d4a4774d9214aa8ccf6f155a01fa55d0e79eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f5033d81_6bb5a491",
+        "filename": "src/compiler/representation-change.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1263,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-10T12:39:48Z",
+      "side": 1,
+      "message": "I am mega confused about this type.\na.) Is this even used anywhere?\nb.) What\u0027s the connection/difference to ASI?\nc.) Is there a possibility that we run into this case instead?\n\nCan you take a quick look at that. Thanks",
+      "range": {
+        "startLine": 1261,
+        "startChar": 0,
+        "endLine": 1263,
+        "endChar": 63
+      },
+      "revId": "994d4a4774d9214aa8ccf6f155a01fa55d0e79eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "88020e09_98fe21a8",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1826,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-10T12:39:48Z",
+      "side": 1,
+      "message": "I think this case needs some comments, because it\u0027s not obvious why this is necessary and works like this. My understanding: We might have word32 truncation of the result, which is why we can lower to 32 bit addition even if the inputs might be outside 2^32, we still need to propagate the `CheckedSafeIntAsWord32` info, because we need to make sure that we deopt for non-integer values. And this is not fully subsumed by the above case because we might not have static ASI-ranges on the inputs but rely on feedback.",
+      "range": {
+        "startLine": 1819,
+        "startChar": 2,
+        "endLine": 1826,
+        "endChar": 7
+      },
+      "revId": "994d4a4774d9214aa8ccf6f155a01fa55d0e79eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "963f520a_9c324bc9",
+        "filename": "src/compiler/simplified-lowering.cc",
+        "patchSetId": 23
+      },
+      "lineNbr": 1829,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-10T12:39:48Z",
+      "side": 1,
+      "message": "maybe turn this into an `else if`, because if fell here through the above case we have already checked that we cannot `CanSpeculativeAdditiveSafeInteger`.",
+      "range": {
+        "startLine": 1829,
+        "startChar": 4,
+        "endLine": 1829,
+        "endChar": 6
+      },
+      "revId": "994d4a4774d9214aa8ccf6f155a01fa55d0e79eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e3e5d2e8_8db4176d",
+        "filename": "src/compiler/turboshaft/machine-lowering-reducer-inl.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 1236,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-10T12:39:48Z",
+      "side": 1,
+      "message": "nit: I see that we have this in the other cases too (probably because we ported this 1:1 from former `EffectControlLinearizer`) but I\u0027m wondering if this assumption is really accurate.",
+      "range": {
+        "startLine": 1236,
+        "startChar": 12,
+        "endLine": 1236,
+        "endChar": 18
+      },
+      "revId": "994d4a4774d9214aa8ccf6f155a01fa55d0e79eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5fbb0514_4230e106",
+        "filename": "src/compiler/use-info.h",
+        "patchSetId": 23
+      },
+      "lineNbr": 246,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-10T12:39:48Z",
+      "side": 1,
+      "message": "To be more consistent, the name of this thing should be `CheckedSafeIntTruncatingWord32`.",
+      "range": {
+        "startLine": 246,
+        "startChar": 17,
+        "endLine": 246,
+        "endChar": 39
+      },
+      "revId": "994d4a4774d9214aa8ccf6f155a01fa55d0e79eb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
