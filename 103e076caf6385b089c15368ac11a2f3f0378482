@@ -34,6 +34,41 @@
       "parentUuid": "47b120de_3bfbecb9",
       "revId": "103e076caf6385b089c15368ac11a2f3f0378482",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bde239ec_7a76705b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-10T15:56:19Z",
+      "side": 1,
+      "message": "alright, lgtm then. let\u0027s keep it like this for now.",
+      "revId": "103e076caf6385b089c15368ac11a2f3f0378482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f4493e9e_146def5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-10T15:56:19Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d56cd0ef_f72c939e",
+      "revId": "103e076caf6385b089c15368ac11a2f3f0378482",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
