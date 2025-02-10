@@ -16,6 +16,40 @@
       "message": "Ping",
       "revId": "262a61ab623c9496c77c612714ff0e8deea4b58f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1dc47892_c8740959",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-10T12:10:11Z",
+      "side": 1,
+      "message": "I just returned from vacation, so only seeing this now. Please see https://issues.chromium.org/issues/385160704#comment3 for why we generally avoid this, and how to approach this instead.",
+      "revId": "262a61ab623c9496c77c612714ff0e8deea4b58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d29b845f_5501189b",
+        "filename": "src/wasm/wasm-engine.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2176,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-10T12:10:11Z",
+      "side": 1,
+      "message": "Note how the other functions around here always return the *minimum* of the flag value and the static constant to avoid the issues mentioned in the bug. I.e. the flag can only be used to *lower* the limit.",
+      "revId": "262a61ab623c9496c77c612714ff0e8deea4b58f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
