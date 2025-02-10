@@ -64,6 +64,8 @@ class V8_EXPORT_PRIVATE IncrementalMarkingSchedule final {
   CreateWithDefaultMinimumMarkedBytesPerStep(bool predictable_schedule = false);
   static std::unique_ptr<IncrementalMarkingSchedule>
   CreateWithZeroMinimumMarkedBytesPerStep(bool predictable_schedule = false);
+  static std::unique_ptr<IncrementalMarkingSchedule> Create(
+      bool predictable_schedule = false);
 
   IncrementalMarkingSchedule(const IncrementalMarkingSchedule&) = delete;
   IncrementalMarkingSchedule& operator=(const IncrementalMarkingSchedule&) =
