@@ -235,6 +235,19 @@
 
   # Disabled since v8_flags.always_use_string_forwarding_table is now READONLY.
   'string-forwarding-table': [SKIP],
+<<<<<<< HEAD   (79c3c1 Version 13.3.415.21)
+=======
+
+  # Slow tests in the lower_limits_mode.
+  # The lower limits makes EphemeronHashTables more inefficient by making hashes
+  # collide more. This tests adds many objects to a WeakMap and that is very
+  # slow in the lower_limits_mode.
+  'es6/big-weakmap': [PASS, HEAVY, ['lower_limits_mode', SKIP]],
+
+  # TODO(thibaudm): Register allocation struggles with the function in this
+  # test, which has the maximum allowed number of parameters.
+  'regress/regress-crbug-724153': [SLOW],
+>>>>>>> CHANGE (84a0e2 Reland "Lower the maximum JS parameter count")
 }],  # ALWAYS
 
 ################################################################################
