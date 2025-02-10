@@ -309,7 +309,10 @@ class V8_BASE_EXPORT OS {
 
   static int GetCurrentProcessId();
 
-  static int GetCurrentThreadId();
+  V8_INLINE static int GetCurrentThreadId() {
+    static thread_local int id = GetCurrentThreadIdInternal();
+    return id;
+  }
 
   static void AdjustSchedulingParams();
 
@@ -359,6 +362,8 @@ class V8_BASE_EXPORT OS {
   static void SetDataReadOnly(void* address, size_t size);
 
  private:
+  static int GetCurrentThreadIdInternal();
+
   // These classes use the private memory management API below.
   friend class AddressSpaceReservation;
   friend class MemoryMappedFile;
