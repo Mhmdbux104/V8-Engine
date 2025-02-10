@@ -522,9 +522,12 @@ uint64_t GetNextTraceId() {
 
 TurbofanCompilationJob::TurbofanCompilationJob(
     Isolate* isolate, OptimizedCompilationInfo* compilation_info,
-    State initial_state)
+    State initial_state,
+    OptimizingCompileDispatcher* optimizing_compile_dispatcher_for_testing)
     : OptimizedCompilationJob("Turbofan", initial_state),
       isolate_(isolate),
+      optimizing_compile_dispatcher_for_testing_(
+          optimizing_compile_dispatcher_for_testing),
       compilation_info_(compilation_info),
       trace_id_(GetNextTraceId() ^ reinterpret_cast<uintptr_t>(this)) {}
 
@@ -650,6 +653,17 @@ uint64_t TurbofanCompilationJob::trace_id() const {
   // id more unique on platforms where just the `this` pointer is likely to be
   // reused.
   return trace_id_;
+}
+
+void TurbofanCompilationJob::set_optimizing_compile_dispatcher_for_testing(
+    OptimizingCompileDispatcher* dispatcher) {
+  DCHECK_NULL(optimizing_compile_dispatcher_for_testing_);
+  optimizing_compile_dispatcher_for_testing_ = dispatcher;
+}
+
+OptimizingCompileDispatcher*
+TurbofanCompilationJob::optimizing_compile_dispatcher_for_testing() const {
+  return optimizing_compile_dispatcher_for_testing_;
 }
 
 // ----------------------------------------------------------------------------
