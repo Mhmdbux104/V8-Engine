@@ -1,0 +1,135 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5b0049fb_c5eea9bc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-10T16:10:27Z",
+      "side": 1,
+      "message": "First CL for the base concept. If overall this sounds reasonable (and we think we can apply this to the remaining usages), I\u0027ll take a look into the more complicated ones. 😊",
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "99ac114d_2e4bfb8a",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2093,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-10T16:10:27Z",
+      "side": 1,
+      "message": "Difficulty: The trap gets used in two places with a c call in between...\nThere are multiple similar places (things like `MemoryCopy`). I\u0027m not so sure if it would be great to duplicate the trap label given that it increases code size and potentially metadata size?",
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b9d900d_e4a4496b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2619,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-10T16:10:27Z",
+      "side": 1,
+      "message": "This and the other cases in this function call `EmitIntDivOrRem` which performs `assm-\u003eSpillRegisters(rdx, rax);` in liftoff-assembler-x64.h` (other backends don\u0027t seem to have this issue), so ideally I think this implementation would just create the label on its own after the spilling (and we pass the trap builtin as an argument instead.)\n\nHowever, the creation of the OOL trap label is in the compiler, so we\u0027d go back from assembler to compiler which isn\u0027t very clean, so we\u0027d need to figure out how to do this nicely.",
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36b22002_9da715d2",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3363,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-10T16:10:27Z",
+      "side": 1,
+      "message": "That\u0027s obviously the risk compared to expecting the frozen state as a parameter: It is slightly easier to discard the `FreezeCacheState`. I\u0027d assume however that this is \"safe enough\"?",
+      "range": {
+        "startLine": 3363,
+        "startChar": 11,
+        "endLine": 3363,
+        "endChar": 54
+      },
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4b1b7a8_99e2469b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3377,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-10T16:10:27Z",
+      "side": 1,
+      "message": "Feel free to post any naming nits, I didn\u0027t wanna call it `OutOfLineTrapLabel` but people might be confused what `ool` is.\nI also started with making the label accessible via the `operator*`, similar to a `std::optional` etc. but discarded that once I realized I also need to expose the frozen state.",
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9d9fff7a_dbe0e8bd",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3380,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-10T16:10:27Z",
+      "side": 1,
+      "message": "This gets used e.g. by the division by zero traps, so I guess we should drop this `DCHECK`?",
+      "range": {
+        "startLine": 3380,
+        "startChar": 4,
+        "endLine": 3380,
+        "endChar": 76
+      },
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c3c76ea8_75e1fd4d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7546,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-10T16:10:27Z",
+      "side": 1,
+      "message": "This one will also need some larger refactoring.\nThe `TypeCheck` object exists so that (iirc) `ref.cast`, `br_on_cast` and `br_on_cast_fail` and `ref.test` can share parts of the type check logic.\nHowever, the `Initialize` pops the input and optionally loads `null` into another unused register.",
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
