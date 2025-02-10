@@ -142,11 +142,13 @@ class V8_EXPORT_PRIVATE CppHeap final
 
   void InitializeMarking(
       CollectionType,
+      std::shared_ptr<::heap::base::IncrementalMarkingSchedule> schedule = {},
       GarbageCollectionFlags = GarbageCollectionFlagValues::kNoFlags);
   void StartMarking();
   bool AdvanceMarking(v8::base::TimeDelta max_duration,
                       size_t marked_bytes_limit);
   bool IsMarkingDone() const;
+  size_t last_bytes_marked() const;
   void ProcessCrossThreadWeakness();
   void FinishMarkingAndProcessWeakness();
   void CompactAndSweep();
@@ -226,6 +228,9 @@ class V8_EXPORT_PRIVATE CppHeap final
   void StartIncrementalGarbageCollectionForTesting() final;
   void FinalizeIncrementalGarbageCollectionForTesting(
       cppgc::EmbedderStackState) final;
+
+  static std::unique_ptr<::heap::base::IncrementalMarkingSchedule>
+  CreateDefaultMarkingSchedule();
 
   MarkingType SelectMarkingType() const;
   SweepingType SelectSweepingType() const;
