@@ -16,6 +16,23 @@
       "message": "PTAL. This prepares updating some of the packages.",
       "revId": "48de8de219c91e622c171e34805ddcc4ed74b07a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2e7f4e74_6adf1855",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-10T07:43:27Z",
+      "side": 1,
+      "message": "Hmm... looks like the package integrity is broken after this update. First the trybots passed, but then started failing from the next run on. The two follow up CLs also have now failing trybots, but I think it\u0027s from here.\n\nMaybe the docker image for node on this bot doesn\u0027t work well with this package-lock file and installs different package versions. Will need to investigate and maybe decouple the last change in this chain, since it\u0027s actually independent.",
+      "revId": "48de8de219c91e622c171e34805ddcc4ed74b07a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
