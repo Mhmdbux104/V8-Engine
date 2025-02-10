@@ -69,6 +69,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "134869a4_182be106",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 978,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-10T15:23:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "09fd1637_b4e05896",
+      "range": {
+        "startLine": 976,
+        "startChar": 0,
+        "endLine": 978,
+        "endChar": 14
+      },
+      "revId": "c13421f772619ff6186a62aae79641bfaf9fbdd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "77999741_f6785696",
@@ -82,6 +106,30 @@
       "writtenOn": "2025-02-10T12:53:14Z",
       "side": 1,
       "message": "Shouldn\u0027t we put this in the MaglevPrinter? For all stores that could be elided?",
+      "range": {
+        "startLine": 7782,
+        "startChar": 0,
+        "endLine": 7784,
+        "endChar": 3
+      },
+      "revId": "c13421f772619ff6186a62aae79641bfaf9fbdd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4de37f5_034898ec",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 18
+      },
+      "lineNbr": 7784,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-10T15:23:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77999741_f6785696",
       "range": {
         "startLine": 7782,
         "startChar": 0,
@@ -115,6 +163,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bfb9ce9a_8d0ba919",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 5605,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-10T15:23:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e1df5dd5_ac9e1ef4",
+      "range": {
+        "startLine": 5605,
+        "startChar": 40,
+        "endLine": 5605,
+        "endChar": 48
+      },
+      "revId": "c13421f772619ff6186a62aae79641bfaf9fbdd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "38662168_88c904cc",
@@ -138,6 +210,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "79e7cad5_0a312c78",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 5625,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-10T15:23:13Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "38662168_88c904cc",
+      "range": {
+        "startLine": 5625,
+        "startChar": 32,
+        "endLine": 5625,
+        "endChar": 40
+      },
+      "revId": "c13421f772619ff6186a62aae79641bfaf9fbdd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8a9680e6_12282171",
@@ -151,6 +247,30 @@
       "writtenOn": "2025-02-10T12:53:14Z",
       "side": 1,
       "message": "Why the optional map if we already track the map in cons_string_?",
+      "range": {
+        "startLine": 5733,
+        "startChar": 0,
+        "endLine": 5733,
+        "endChar": 32
+      },
+      "revId": "c13421f772619ff6186a62aae79641bfaf9fbdd4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2a78ed2_f18a281d",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 18
+      },
+      "lineNbr": 5733,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-10T15:23:13Z",
+      "side": 1,
+      "message": "Because it is needed for the other types. It needs to be optional so I can leave it uninitialized in the ConsString case.",
+      "parentUuid": "8a9680e6_12282171",
       "range": {
         "startLine": 5733,
         "startChar": 0,
