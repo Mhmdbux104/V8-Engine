@@ -158,6 +158,24 @@
       "parentUuid": "5c8e50d8_79221217",
       "revId": "c4ba98bdbeca81c30fcaf9a0bfd007f42449ab7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3990542_82e97045",
+        "filename": "src/ast/ast-value-factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-02-11T14:28:52Z",
+      "side": 1,
+      "message": "`static` does the trick, would you want me to add it globally since Michaël Zasso seems to experince it on clang too?",
+      "parentUuid": "9fd6315d_8cac942b",
+      "revId": "c4ba98bdbeca81c30fcaf9a0bfd007f42449ab7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
