@@ -1,0 +1,67 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2e13b08_7b344d5f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-11T14:02:37Z",
+      "side": 1,
+      "message": "PTAL.",
+      "revId": "c008ad47d4f1afd5ca7a0fbb6b2886490f7e8bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "85a60325_e1f70979",
+        "filename": "src/sandbox/trusted-pointer-scope.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 50,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-11T14:02:37Z",
+      "side": 1,
+      "message": "If you prefer, I could instead make the `TrustedPointerPublishingScope` stackable/nestable: if that scope remembered its previous scope, then the GC could set up its own scope and mark it as successful. The approach currently implemented by this CL seemed simpler and (slightly) cheaper.",
+      "range": {
+        "startLine": 50,
+        "startChar": 6,
+        "endLine": 50,
+        "endChar": 42
+      },
+      "revId": "c008ad47d4f1afd5ca7a0fbb6b2886490f7e8bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "774d1d4c_9fe487a8",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 2050,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-11T14:02:37Z",
+      "side": 1,
+      "message": "Drive-by fix, flushed out by the repro case on the bug. Only relevant for debugging (`if (tracer_)`).",
+      "range": {
+        "startLine": 2050,
+        "startChar": 24,
+        "endLine": 2050,
+        "endChar": 28
+      },
+      "revId": "c008ad47d4f1afd5ca7a0fbb6b2886490f7e8bd3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
