@@ -51,6 +51,75 @@
       "parentUuid": "fea1599a_b7a1ae5b",
       "revId": "b4aeffc69a9b26744c46e82cc8353185faccfe0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c914d9bc_8711ee11",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-11T16:50:21Z",
+      "side": 1,
+      "message": "Ok, please port x64 version to other platforms.",
+      "parentUuid": "af293108_8e4b2dc9",
+      "revId": "b4aeffc69a9b26744c46e82cc8353185faccfe0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6eb31c6f_b4137e39",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-11T16:50:21Z",
+      "side": 1,
+      "message": "Please add these comments in all the ports.\n```\n  // Embed the code pointer table base address into the code.\n```",
+      "revId": "b4aeffc69a9b26744c46e82cc8353185faccfe0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dc6ab162_887388ae",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-11T16:50:21Z",
+      "side": 1,
+      "message": "```\n  // Force indirect load via root register as a workaround for\n  // isolate-independent code (for example, for Wasm).\n```",
+      "revId": "b4aeffc69a9b26744c46e82cc8353185faccfe0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ff0cc810_ff0d5564",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-11T16:50:21Z",
+      "side": 1,
+      "message": "This line is a leftover.",
+      "revId": "b4aeffc69a9b26744c46e82cc8353185faccfe0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
