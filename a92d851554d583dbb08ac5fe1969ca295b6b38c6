@@ -51,6 +51,167 @@
       "parentUuid": "edb9c275_9ea034df",
       "revId": "a92d851554d583dbb08ac5fe1969ca295b6b38c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "538dd539_2d4d4092",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-02-11T11:00:28Z",
+      "side": 1,
+      "message": "nit: see comment further down, might be worth adding a constant now.",
+      "range": {
+        "startLine": 319,
+        "startChar": 13,
+        "endLine": 319,
+        "endChar": 37
+      },
+      "revId": "a92d851554d583dbb08ac5fe1969ca295b6b38c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d223d96a_a7396466",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-02-11T11:00:28Z",
+      "side": 1,
+      "message": "nit: If we\u0027d go with my suggestion below, `SharedMemoryUsageRecorder` might be a bit less confusing when reading the APU fir the first time.",
+      "range": {
+        "startLine": 322,
+        "startChar": 20,
+        "endLine": 322,
+        "endChar": 41
+      },
+      "revId": "a92d851554d583dbb08ac5fe1969ca295b6b38c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e7424050_8a555585",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-02-11T11:00:28Z",
+      "side": 1,
+      "message": "bike shed: clunky but maybe more consistent: `EstimateSharedMemoryUsage()` ? (no strong opinion :P)",
+      "range": {
+        "startLine": 335,
+        "startChar": 17,
+        "endLine": 335,
+        "endChar": 38
+      },
+      "revId": "a92d851554d583dbb08ac5fe1969ca295b6b38c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "20627a0b_feaaa7db",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-02-11T11:00:28Z",
+      "side": 1,
+      "message": "```suggestion\n  size_t external_string_size \u003d resource ? resource-\u003eEstimateMemoryUsage() : 0;\n```",
+      "range": {
+        "startLine": 553,
+        "startChar": 9,
+        "endLine": 553,
+        "endChar": 22
+      },
+      "revId": "a92d851554d583dbb08ac5fe1969ca295b6b38c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a60fb63e_05487656",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-02-11T11:00:28Z",
+      "side": 1,
+      "message": "maybe let\u0027s add a `DCHECK_LE(external_size, std::numeric_limits\u003cint\u003e::max())` after the `static_cast\u003csize_t\u003e(-1)` check",
+      "range": {
+        "startLine": 553,
+        "startChar": 0,
+        "endLine": 553,
+        "endChar": 72
+      },
+      "revId": "a92d851554d583dbb08ac5fe1969ca295b6b38c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f2266e50_c764561d",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-02-11T11:00:28Z",
+      "side": 1,
+      "message": "nit: maybe let\u0027s declare this as a constant to make the connection within EstimateMemoryUsage a bit more clear.",
+      "range": {
+        "startLine": 554,
+        "startChar": 26,
+        "endLine": 554,
+        "endChar": 49
+      },
+      "revId": "a92d851554d583dbb08ac5fe1969ca295b6b38c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46b11f8d_5eb8dd15",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-02-11T11:00:28Z",
+      "side": 1,
+      "message": "UNREACHABLE()",
+      "range": {
+        "startLine": 1553,
+        "startChar": 0,
+        "endLine": 1553,
+        "endChar": 18
+      },
+      "revId": "a92d851554d583dbb08ac5fe1969ca295b6b38c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
