@@ -1,0 +1,84 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ccf199aa_a8a74e49",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-11T17:22:57Z",
+      "side": 1,
+      "message": "looks good, just nits",
+      "revId": "bf2d5511f9254c86a19e3ccc7df6e4c37a9c3dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d4a842b2_6bef6ec8",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-11T17:22:57Z",
+      "side": 1,
+      "message": "Here and below: please update the class name once we reach consensus.",
+      "range": {
+        "startLine": 359,
+        "startChar": 37,
+        "endLine": 359,
+        "endChar": 75
+      },
+      "revId": "bf2d5511f9254c86a19e3ccc7df6e4c37a9c3dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b927d831_6faffea5",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 48,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-11T17:22:57Z",
+      "side": 1,
+      "message": "Thinking out loud, maybe something like `SandboxedArrayBufferAllocator` would be a better name for it.",
+      "range": {
+        "startLine": 48,
+        "startChar": 6,
+        "endLine": 48,
+        "endChar": 22
+      },
+      "revId": "bf2d5511f9254c86a19e3ccc7df6e4c37a9c3dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c01754ed_c66b91dc",
+        "filename": "src/init/isolate-group.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 294,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-11T17:22:57Z",
+      "side": 1,
+      "message": "Given that it\u0027s only three pointers + mutex I think it\u0027s fine to define it as a regular field instead of leaky object.",
+      "revId": "bf2d5511f9254c86a19e3ccc7df6e4c37a9c3dec",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
