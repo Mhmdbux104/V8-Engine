@@ -122,6 +122,24 @@
       "parentUuid": "030d77dc_bf5d910d",
       "revId": "c4ba98bdbeca81c30fcaf9a0bfd007f42449ab7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c8e50d8_79221217",
+        "filename": "src/ast/ast-value-factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-02-11T14:12:09Z",
+      "side": 1,
+      "message": "`strlen` seems fine. Doing a quick test with `const char a[] \u003d \"hi\";`:\ngcc outputs\n```\nmovw    $26984, -11(%rbp)\n```\nclang outputs\n```\n.section        .rodata\n.asciz  \"hi\"\n\n.text\nmovw    .L__const.main.a(%rip), %ax\n```\nso clang is putting in in RO memory and gcc directly on the stack. We are passing a pointer to this to `literal()`. Seems like it\u0027s goign out of scope at the end of the constructor in gcc?",
+      "parentUuid": "648ebf8e_59c85acd",
+      "revId": "c4ba98bdbeca81c30fcaf9a0bfd007f42449ab7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
