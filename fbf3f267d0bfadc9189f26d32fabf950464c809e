@@ -33,6 +33,24 @@
       "message": "lgtm.\n\ninteresting that we count that way... should we maybe have an additional hard limit?",
       "revId": "fbf3f267d0bfadc9189f26d32fabf950464c809e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56183d87_c4626d3b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-11T10:31:25Z",
+      "side": 1,
+      "message": "Yeah, I didn\u0027t know either. It might make sense to add an additional limit. I suspect it was a bug before my refactoring. And then when I \"fixed\" the bug, it regressed some benchmarks.",
+      "parentUuid": "b69d7f7b_dc98d929",
+      "revId": "fbf3f267d0bfadc9189f26d32fabf950464c809e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
