@@ -641,9 +641,24 @@ void Deserializer<IsolateT>::PostProcessNewObject(DirectHandle<Map> map,
   } else if (InstanceTypeChecker::IsCode(instance_type)) {
     Tagged<Code> code = Cast<Code>(raw_obj);
     if (!code->has_instruction_stream()) {
+      // TODO(Wenqin): not the critical place for setting up invoke ISX builtin
+      // #if V8_ENABLE_ISX_BUILTIN
+      //       if(code->builtin_id() == Builtin::kStoreFastElementIC_InBounds){
+      //         code->SetInstructionStartForOffHeapBuiltin(
+      //           main_thread_isolate(),
+      //           EmbeddedData::FromBlob(main_thread_isolate())
+      //                                      .InstructionStartOf(Builtin::kStoreFastElementIC_InBounds_ISX));
+      //       } else {
+      //         code->SetInstructionStartForOffHeapBuiltin(
+      //           main_thread_isolate(),
+      //           EmbeddedData::FromBlob(main_thread_isolate())
+      //                                      .InstructionStartOf(code->builtin_id()));
+      //       }
+      // #else
       code->SetInstructionStartForOffHeapBuiltin(
           main_thread_isolate(), EmbeddedData::FromBlob(main_thread_isolate())
                                      .InstructionStartOf(code->builtin_id()));
+      // #endif // V8_ENABLE_ISX_BUILTIN
     } else {
       code->UpdateInstructionStart(main_thread_isolate(),
                                    code->instruction_stream());

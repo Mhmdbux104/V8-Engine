@@ -5011,6 +5011,7 @@ void FinalizeBuiltinCodeObjects(Isolate* isolate) {
   EmbeddedData d = EmbeddedData::FromBlob(isolate);
   HandleScope scope(isolate);
   static_assert(Builtins::kAllBuiltinsAreIsolateIndependent);
+  // printf("FinalizeBuiltinCodeObjects when launching V8!\n");
   for (Builtin builtin = Builtins::kFirst; builtin <= Builtins::kLast;
        ++builtin) {
     DirectHandle<Code> old_code = isolate->builtins()->code_handle(builtin);
