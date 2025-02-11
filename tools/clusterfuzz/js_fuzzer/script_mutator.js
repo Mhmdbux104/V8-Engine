@@ -30,6 +30,10 @@ const { ObjectMutator } = require('./mutators/object_mutator.js');
 const { VariableMutator } = require('./mutators/variable_mutator.js');
 const { VariableOrObjectMutator } = require('./mutators/variable_or_object_mutation.js');
 
+const CHAKRA_WASM_MODULE_BUILDER_REL = 'chakra/WasmSpec/testsuite/harness/wasm-module-builder.js'
+const CHAKRA_WASM_CONSTANTS_REL = 'chakra/WasmSpec/testsuite/harness/wasm-constants.js'
+const V8_WASM_MODULE_BUILDER_REL = 'v8/test/mjsunit/wasm/wasm-module-builder.js';
+
 const MAX_EXTRA_MUTATIONS = 5;
 
 function defaultSettings() {
@@ -186,6 +190,26 @@ class ScriptMutator {
     }
   }
 
+  resolveCollisions(inputs) {
+    let hasWasmModuleBuilder = false;
+    inputs.forEach(input => {
+      console.log(input.relPath)
+      console.log(input.dependentPaths)
+      console.log(path.join(input.corpus.inputDir, V8_WASM_MODULE_BUILDER_REL));
+      hasWasmModuleBuilder |= input.dependentPaths.includes(
+          path.join(input.corpus.inputDir, V8_WASM_MODULE_BUILDER_REL));
+    });
+    if (!hasWasmModuleBuilder) {
+      return;
+    }
+    inputs.forEach(input => {
+      input.dependentPaths.filter(
+          path.join(input.corpus.inputDir, CHAKRA_WASM_MODULE_BUILDER_REL));
+      input.dependentPaths.filter(
+          path.join(input.corpus.inputDir, CHAKRA_WASM_CONSTANTS_REL));
+    });
+  }
+
   // Returns parsed dependencies for inputs.
   resolveInputDependencies(inputs) {
     const dependencies = new Map();
@@ -225,6 +249,7 @@ class ScriptMutator {
 
   // Combines input dependencies with fuzzer resources.
   resolveDependencies(inputs) {
+    this.resolveCollisions(inputs);
     const dependencies = this.resolveInputDependencies(inputs);
 
     // Add stubs for non-standard functions in the beginning.
