@@ -16,6 +16,23 @@
       "message": "PTAL!",
       "revId": "fbf3f267d0bfadc9189f26d32fabf950464c809e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b69d7f7b_dc98d929",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-11T09:37:10Z",
+      "side": 1,
+      "message": "lgtm.\n\ninteresting that we count that way... should we maybe have an additional hard limit?",
+      "revId": "fbf3f267d0bfadc9189f26d32fabf950464c809e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
