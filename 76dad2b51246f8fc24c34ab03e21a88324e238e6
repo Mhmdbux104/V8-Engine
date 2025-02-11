@@ -16,6 +16,40 @@
       "message": "PTAL (last one for today, I promise)",
       "revId": "76dad2b51246f8fc24c34ab03e21a88324e238e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d9702237_95015163",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-11T10:03:15Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "76dad2b51246f8fc24c34ab03e21a88324e238e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "206b3e54_61ac7034",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2550,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-11T10:03:15Z",
+      "side": 1,
+      "message": "BTW, we could as well handle here `XXX_NONEXTENSIBLE_ELEMENTS`, `XXX_SEALED_ELEMENTS` and `XXX_FROZEN_ELEMENTS`.",
+      "revId": "76dad2b51246f8fc24c34ab03e21a88324e238e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
