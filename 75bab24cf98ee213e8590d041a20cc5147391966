@@ -160,6 +160,24 @@
       "parentUuid": "bb9cb1c2_06280996",
       "revId": "75bab24cf98ee213e8590d041a20cc5147391966",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2b6df098_5c2c8465",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2340,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-11T12:25:44Z",
+      "side": 1,
+      "message": "Ah, I see... let me think a bit more.",
+      "parentUuid": "f3208351_ead30a8c",
+      "revId": "75bab24cf98ee213e8590d041a20cc5147391966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
