@@ -33,6 +33,42 @@
       "message": "This might also be the source of a syntax error we\u0027re seeing in the Node.js-V8 canary integration: https://github.com/nodejs/node-v8/issues/298",
       "revId": "c4ba98bdbeca81c30fcaf9a0bfd007f42449ab7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "baaf4818_d1c86746",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-11T10:15:50Z",
+      "side": 1,
+      "message": "There could be a difference in how gcc handles `\\x`-encoded bytes in string literals (see the macro list in `src/init/heap-symbols.h`)?",
+      "parentUuid": "b3ecf2bb_0e270f39",
+      "revId": "c4ba98bdbeca81c30fcaf9a0bfd007f42449ab7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ebf2e918_174d0d12",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-11T10:15:50Z",
+      "side": 1,
+      "message": "Are you compiling with gcc? We didn\u0027t notice anythign on our own node integration bot.",
+      "parentUuid": "efa8f2e3_23e1562b",
+      "revId": "c4ba98bdbeca81c30fcaf9a0bfd007f42449ab7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
