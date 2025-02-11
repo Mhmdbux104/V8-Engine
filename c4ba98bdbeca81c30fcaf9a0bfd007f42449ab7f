@@ -212,6 +212,24 @@
       "parentUuid": "d3990542_82e97045",
       "revId": "c4ba98bdbeca81c30fcaf9a0bfd007f42449ab7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "15c34782_bd890b00",
+        "filename": "src/ast/ast-value-factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-02-11T15:15:17Z",
+      "side": 1,
+      "message": "no problem, patched here https://crrev.com/c/6253739.",
+      "parentUuid": "576036d6_a930a4f7",
+      "revId": "c4ba98bdbeca81c30fcaf9a0bfd007f42449ab7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
