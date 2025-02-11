@@ -134,6 +134,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "92eaa9eb_abe4e97b",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-11T00:22:14Z",
+      "side": 1,
+      "message": "You\u0027re right, I was mistaken in what `GetLengthOrOutOfBounds` does. We should still throw the same error message though, since OOB TypedArrays are treated like detached. I\u0027ll comment on the new code.",
+      "parentUuid": "c3ae2da4_8c759240",
+      "revId": "81816cb48e4720fe2e607ad8407b46ebc004cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58da770a_d504ef8f",

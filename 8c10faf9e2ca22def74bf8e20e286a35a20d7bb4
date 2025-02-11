@@ -1,0 +1,123 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa2baeff_d0dd5a2e",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 643,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-11T00:22:14Z",
+      "side": 1,
+      "message": "```suggestion\n  if (uint8array-\u003eWasDetached() || out_of_bounds) {\n```",
+      "revId": "8c10faf9e2ca22def74bf8e20e286a35a20d7bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "170e9ae0_b86535f8",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 650,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-11T00:22:14Z",
+      "side": 1,
+      "message": "`/ 2` isn\u0027t the right calculation for base64, only for hex (since each byte outputs 2 characters). Please check the actual `output_length` against `String::kMaxLength` below.",
+      "revId": "8c10faf9e2ca22def74bf8e20e286a35a20d7bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5b20242b_fe52c9c0",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 730,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-11T00:22:14Z",
+      "side": 1,
+      "message": "```suggestion\n  if (uint8array-\u003eWasDetached() || out_of_bounds) {\n```\n\n\"Out of bounds\" in this case means that the entire TypedArray is out of bounds, for TAs backed by resizable buffers. Those TAs are treated just like TAs viewing detached buffers, so throw the same error message.",
+      "revId": "8c10faf9e2ca22def74bf8e20e286a35a20d7bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1739593_85b7bdf0",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 460,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-11T00:22:14Z",
+      "side": 1,
+      "message": "```suggestion\nvoid Uint8ArrayToHexSlow(const char* bytes, size_t length,\n```",
+      "revId": "8c10faf9e2ca22def74bf8e20e286a35a20d7bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2890b5c7_8c50e751",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-11T00:22:14Z",
+      "side": 1,
+      "message": "A `unique_ptr` does a heap allocation (i.e. with `new` and `delete` under the hood), which is wasteful here since we only use this as a temporary buffer. You should allocate this on the stack with `uint8_t nibbles_buffer[16]`.\n\nThe general rule is stack allocate everything that\u0027s only needed for the duration of the function.",
+      "revId": "8c10faf9e2ca22def74bf8e20e286a35a20d7bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7d0a29a6_b6131dc2",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 544,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-11T00:22:14Z",
+      "side": 1,
+      "message": "```suggestion\nTagged\u003cObject\u003e Uint8ArrayToHex(const char* bytes, size_t length,\n```",
+      "revId": "8c10faf9e2ca22def74bf8e20e286a35a20d7bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a2c2effc_ee7646f4",
+        "filename": "src/objects/simd.h",
+        "patchSetId": 13
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-11T00:22:14Z",
+      "side": 1,
+      "message": "```suggestion\nTagged\u003cObject\u003e Uint8ArrayToHex(const char* bytes, size_t length,\n```",
+      "revId": "8c10faf9e2ca22def74bf8e20e286a35a20d7bb4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
