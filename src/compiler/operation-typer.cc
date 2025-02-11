@@ -1333,6 +1333,15 @@ Type OperationTyper::CheckBounds(Type index, Type length) {
   return Type::Intersect(index, upper_bound, zone());
 }
 
+Type OperationTyper::CheckInt32Hole(Type type) {
+  if (type.Maybe(Type::Hole())) {
+    // Turn a "hole" into undefined.
+    type = Type::Intersect(type, Type::Number(), zone());
+    type = Type::Union(type, Type::Undefined(), zone());
+  }
+  return type;
+}
+
 Type OperationTyper::CheckFloat64Hole(Type type) {
   if (type.Maybe(Type::Hole())) {
     // Turn a "hole" into undefined.

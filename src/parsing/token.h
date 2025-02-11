@@ -165,7 +165,7 @@ namespace internal {
   K(kTrueLiteral, "true", 0)                                                  \
   K(kFalseLiteral, "false", 0)                                                \
   T(kNumber, nullptr, 0)                                                      \
-  T(kSmi, nullptr, 0)                                                         \
+  T(kInt32, nullptr, 0)                                                       \
   T(kBigInt, nullptr, 0)                                                      \
   T(kString, nullptr, 0)                                                      \
                                                                               \

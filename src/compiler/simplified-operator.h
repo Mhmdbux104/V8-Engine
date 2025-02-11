@@ -484,6 +484,7 @@ ZoneRefSet<Map> const& CompareMapsParametersOf(Operator const*)
 
 // A descriptor for growing elements backing stores.
 enum class GrowFastElementsMode : uint8_t {
+  kInt32Elements,
   kDoubleElements,
   kSmiOrObjectElements
 };
@@ -1017,6 +1018,7 @@ class V8_EXPORT_PRIVATE SimplifiedOperatorBuilder final
   const Operator* CheckEqualsInternalizedString();
   const Operator* CheckEqualsSymbol();
   const Operator* CheckFloat64Hole(CheckFloat64HoleMode, FeedbackSource const&);
+  const Operator* CheckInt32Hole(CheckFloat64HoleMode, FeedbackSource const&);
   const Operator* CheckHeapObject();
   const Operator* CheckIf(DeoptimizeReason deoptimize_reason,
                           const FeedbackSource& feedback = FeedbackSource());

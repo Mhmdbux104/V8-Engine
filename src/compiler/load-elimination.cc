@@ -845,7 +845,8 @@ Reduction LoadElimination::ReduceMaybeGrowFastElements(Node* node) {
   Node* const effect = NodeProperties::GetEffectInput(node);
   AbstractState const* state = node_states_.Get(effect);
   if (state == nullptr) return NoChange();
-  if (params.mode() == GrowFastElementsMode::kDoubleElements) {
+  if (params.mode() == GrowFastElementsMode::kInt32Elements ||
+      params.mode() == GrowFastElementsMode::kDoubleElements) {
     // We know that the resulting elements have the fixed double array map.
     state = state->SetMaps(
         node, ZoneRefSet<Map>(broker()->fixed_double_array_map()), zone());

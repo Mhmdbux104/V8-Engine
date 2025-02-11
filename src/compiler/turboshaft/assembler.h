@@ -3575,6 +3575,11 @@ class TurboshaftAssemblerOpInterface
     return CallBuiltin<typename BuiltinCallDescriptor::FindOrderedHashSetEntry>(
         isolate, context, {set, key});
   }
+  V<Object> CallBuiltin_GrowFastInt32Elements(Isolate* isolate,
+                                              V<Object> object, V<Smi> size) {
+    return CallBuiltin<typename BuiltinCallDescriptor::GrowFastInt32Elements>(
+        isolate, {object, size});
+  }
   V<Object> CallBuiltin_GrowFastDoubleElements(Isolate* isolate,
                                                V<Object> object, V<Smi> size) {
     return CallBuiltin<typename BuiltinCallDescriptor::GrowFastDoubleElements>(

@@ -265,7 +265,8 @@ void JSObject::SetMapAndElements(DirectHandle<JSObject> object,
          (value->map() == ReadOnlyRoots(isolate).fixed_array_map() ||
           value->map() == ReadOnlyRoots(isolate).fixed_cow_array_map()));
   DCHECK((*value == ReadOnlyRoots(isolate).empty_fixed_array()) ||
-         (object->map()->has_fast_double_elements() ==
+         ((object->map()->has_fast_int32_elements() ||
+           object->map()->has_fast_double_elements()) ==
           IsFixedDoubleArray(*value)));
   object->set_elements(*value);
 }
@@ -740,7 +741,7 @@ DEF_GETTER(JSObject, GetElementsKind, ElementsKind) {
     if (IsSmiOrObjectElementsKind(kind)) {
       CHECK(map == GetReadOnlyRoots().fixed_array_map() ||
             map == GetReadOnlyRoots().fixed_cow_array_map());
-    } else if (IsDoubleElementsKind(kind)) {
+    } else if (IsInt32ElementsKind(kind) || IsDoubleElementsKind(kind)) {
       CHECK(IsFixedDoubleArray(fixed_array, cage_base) ||
             fixed_array == GetReadOnlyRoots().empty_fixed_array());
     } else if (kind == DICTIONARY_ELEMENTS) {
@@ -770,6 +771,10 @@ DEF_GETTER(JSObject, HasSmiElements, bool) {
 
 DEF_GETTER(JSObject, HasSmiOrObjectElements, bool) {
   return IsSmiOrObjectElementsKind(GetElementsKind(cage_base));
+}
+
+DEF_GETTER(JSObject, HasInt32Elements, bool) {
+  return IsInt32ElementsKind(GetElementsKind(cage_base));
 }
 
 DEF_GETTER(JSObject, HasDoubleElements, bool) {

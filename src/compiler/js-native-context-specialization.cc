@@ -3349,6 +3349,11 @@ JSNativeContextSpecialization::BuildElementAccess(
   // TODO(bmeurer): We currently specialize based on elements kind. We should
   // also be able to properly support strings and other JSObjects here.
   ElementsKind elements_kind = access_info.elements_kind();
+  if (IsInt32ElementsKind(elements_kind)) {
+    effect =
+        graph()->NewNode(jsgraph_->machine()->DebugBreak(), effect, control);
+    // elements_kind = access_info.elements_kind();
+  }
   ZoneVector<MapRef> const& receiver_maps =
       access_info.lookup_start_object_maps();
 
@@ -3413,7 +3418,10 @@ JSNativeContextSpecialization::BuildElementAccess(
   // Compute the element access.
   Type element_type = Type::NonInternal();
   MachineType element_machine_type = MachineType::AnyTagged();
-  if (IsDoubleElementsKind(elements_kind)) {
+  if (IsInt32ElementsKind(elements_kind)) {
+    element_type = Type::Signed32();
+    element_machine_type = MachineType::Int32();
+  } else if (IsDoubleElementsKind(elements_kind)) {
     element_type = Type::Number();
     element_machine_type = MachineType::Float64();
   } else if (IsSmiElementsKind(elements_kind)) {
@@ -3460,11 +3468,17 @@ JSNativeContextSpecialization::BuildElementAccess(
                                        CheckBoundsFlag::kAbortOnOutOfBounds),
                                index, length, etrue, if_true);
         }
-
+        auto loaded_index = index;
+        if (IsInt32ElementsKind(elements_kind)) {
+          // TODO(victorgomes): multyply index by 2!!
+          loaded_index =
+              graph()->NewNode(simplified()->NumberMultiply(), index,
+                               graph()->NewNode((common()->NumberConstant(2))));
+        }
         // Perform the actual load
         vtrue = etrue =
             graph()->NewNode(simplified()->LoadElement(element_access),
-                             elements, index, etrue, if_true);
+                             elements, loaded_index, etrue, if_true);
 
         // Handle loading from holey backing stores correctly by mapping
         // the hole to undefined.
@@ -3473,6 +3487,11 @@ JSNativeContextSpecialization::BuildElementAccess(
           // Turn the hole into undefined.
           vtrue = graph()->NewNode(simplified()->ConvertTaggedHoleToUndefined(),
                                    vtrue);
+        } else if (elements_kind == HOLEY_INT32_ELEMENTS) {
+          vtrue = etrue = graph()->NewNode(
+              simplified()->CheckInt32Hole(
+                  CheckFloat64HoleMode::kAllowReturnHole, FeedbackSource()),
+              vtrue, etrue, if_true);
         } else if (elements_kind == HOLEY_DOUBLE_ELEMENTS) {
           // Return the signaling NaN hole directly if all uses are
           // truncating.
@@ -3501,10 +3520,17 @@ JSNativeContextSpecialization::BuildElementAccess(
       value = graph()->NewNode(common()->Phi(MachineRepresentation::kTagged, 2),
                                vtrue, vfalse, control);
     } else {
+      auto loaded_index = index;
+      if (IsInt32ElementsKind(elements_kind)) {
+        // TODO(victorgomes): multyply index by 2!!
+        loaded_index =
+            graph()->NewNode(simplified()->NumberMultiply(), index,
+                             graph()->NewNode((common()->NumberConstant(2))));
+      }
       // Perform the actual load.
       value = effect =
           graph()->NewNode(simplified()->LoadElement(element_access), elements,
-                           index, effect, control);
+                           loaded_index, effect, control);
 
       // Handle loading from holey backing stores correctly, by either mapping
       // the hole to undefined if possible, or deoptimizing otherwise.
@@ -3519,6 +3545,18 @@ JSNativeContextSpecialization::BuildElementAccess(
           // Bailout if we see the hole.
           value = effect = graph()->NewNode(simplified()->CheckNotTaggedHole(),
                                             value, effect, control);
+        }
+      } else if (elements_kind == HOLEY_INT32_ELEMENTS) {
+        if (CanTreatHoleAsUndefined(receiver_maps)) {
+          value = effect = graph()->NewNode(
+              simplified()->CheckInt32Hole(
+                  CheckFloat64HoleMode::kAllowReturnHole, FeedbackSource()),
+              value, effect, control);
+        } else {
+          value = effect = graph()->NewNode(
+              simplified()->CheckInt32Hole(
+                  CheckFloat64HoleMode::kNeverReturnHole, FeedbackSource()),
+              value, effect, control);
         }
       } else if (elements_kind == HOLEY_DOUBLE_ELEMENTS) {
         // Perform the hole check on the result.
@@ -3574,9 +3612,17 @@ JSNativeContextSpecialization::BuildElementAccess(
               FeedbackSource(), CheckBoundsFlag::kConvertStringAndMinusZero),
           index, length, etrue, if_true);
 
+      auto loaded_check = checked;
+      if (IsInt32ElementsKind(elements_kind)) {
+        // TODO(victorgomes): multyply index by 2!!
+        loaded_check =
+            graph()->NewNode(simplified()->NumberMultiply(), checked,
+                             graph()->NewNode((common()->NumberConstant(2))));
+      }
+
       Node* element = etrue =
           graph()->NewNode(simplified()->LoadElement(element_access), elements,
-                           checked, etrue, if_true);
+                           loaded_check, etrue, if_true);
 
       Node* vtrue;
       if (CanTreatHoleAsUndefined(receiver_maps)) {
@@ -3599,6 +3645,11 @@ JSNativeContextSpecialization::BuildElementAccess(
           // Bailout if we see the hole.
           etrue = graph()->NewNode(simplified()->CheckNotTaggedHole(), element,
                                    etrue, if_true);
+        } else if (elements_kind == HOLEY_INT32_ELEMENTS) {
+          etrue = graph()->NewNode(
+              simplified()->CheckInt32Hole(
+                  CheckFloat64HoleMode::kNeverReturnHole, FeedbackSource()),
+              element, etrue, if_true);
         } else {
           etrue = graph()->NewNode(
               simplified()->CheckFloat64Hole(
@@ -3619,7 +3670,11 @@ JSNativeContextSpecialization::BuildElementAccess(
            keyed_mode.access_mode() == AccessMode::kStoreInLiteral ||
            keyed_mode.access_mode() == AccessMode::kDefine);
 
-    if (IsSmiElementsKind(elements_kind)) {
+    if (IsInt32ElementsKind(elements_kind)) {
+      value = effect =
+          graph()->NewNode(simplified()->CheckNumberFitsInt32(FeedbackSource()),
+                           value, effect, control);
+    } else if (IsSmiElementsKind(elements_kind)) {
       value = effect = graph()->NewNode(
           simplified()->CheckSmi(FeedbackSource()), value, effect, control);
     } else if (IsDoubleElementsKind(elements_kind)) {
@@ -3668,9 +3723,15 @@ JSNativeContextSpecialization::BuildElementAccess(
               FeedbackSource(), CheckBoundsFlag::kConvertStringAndMinusZero),
           index, limit, effect, control);
 
+      // if (IsInt32ElementsKind(elements_kind)) {
+      //   UNREACHABLE();
+      // }
+
       // Grow {elements} backing store if necessary.
       GrowFastElementsMode mode =
-          IsDoubleElementsKind(elements_kind)
+          IsInt32ElementsKind(elements_kind)
+              ? GrowFastElementsMode::kInt32Elements
+          : IsDoubleElementsKind(elements_kind)
               ? GrowFastElementsMode::kDoubleElements
               : GrowFastElementsMode::kSmiOrObjectElements;
       elements = effect = graph()->NewNode(
@@ -3718,9 +3779,17 @@ JSNativeContextSpecialization::BuildElementAccess(
       }
     }
 
+    auto store_index = index;
+    if (IsInt32ElementsKind(elements_kind)) {
+      // TODO(victorgomes): multyply index by 2!!
+      store_index =
+          graph()->NewNode(simplified()->NumberMultiply(), index,
+                           graph()->NewNode((common()->NumberConstant(2))));
+    }
+
     // Perform the actual element access.
     effect = graph()->NewNode(simplified()->StoreElement(element_access),
-                              elements, index, value, effect, control);
+                              elements, store_index, value, effect, control);
   }
 
   return ValueEffectControl(value, effect, control);

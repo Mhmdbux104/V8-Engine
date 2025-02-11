@@ -324,6 +324,7 @@ namespace internal {
                                                                                \
   /* TurboFan support builtins */                                              \
   TFS(CopyFastSmiOrObjectElements, NeedsContext::kNo, kObject)                 \
+  TFC(GrowFastInt32Elements, GrowArrayElements)                                \
   TFC(GrowFastDoubleElements, GrowArrayElements)                               \
   TFC(GrowFastSmiOrObjectElements, GrowArrayElements)                          \
                                                                                \
@@ -1575,7 +1576,7 @@ namespace internal {
   CPP(TemporalPlainTimePrototypeMillisecond, JSParameterCount(0))              \
   /* Temporal #sec-get-temporal.plaintime.prototype.microsecond */             \
   CPP(TemporalPlainTimePrototypeMicrosecond, JSParameterCount(0))              \
-  /* Temporal #sec-get-temporal.plaintime.prototype.nanosecond */               \
+  /* Temporal #sec-get-temporal.plaintime.prototype.nanosecond */              \
   CPP(TemporalPlainTimePrototypeNanosecond, JSParameterCount(0))               \
   /* Temporal #sec-temporal.plaintime.prototype.add */                         \
   CPP(TemporalPlainTimePrototypeAdd, kDontAdaptArgumentsSentinel)              \

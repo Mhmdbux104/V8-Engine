@@ -8,6 +8,7 @@
 #include <optional>
 
 #include "src/base/container-utils.h"
+#include "src/base/logging.h"
 #include "src/base/small-vector.h"
 #include "src/builtins/builtins-promise.h"
 #include "src/builtins/builtins-utils.h"
@@ -172,7 +173,7 @@ class JSCallReducerAssembler : public JSGraphAssembler {
 
   TNode<Object> ConvertHoleToUndefined(TNode<Object> value, ElementsKind kind) {
     DCHECK(IsHoleyElementsKind(kind));
-    if (kind == HOLEY_DOUBLE_ELEMENTS) {
+    if (kind == HOLEY_INT32_ELEMENTS || kind == HOLEY_DOUBLE_ELEMENTS) {
       return AddNode<Number>(
           graph()->NewNode(simplified()->ChangeFloat64HoleToTagged(), value));
     }
@@ -521,7 +522,12 @@ class IteratingArrayBuiltinReducerAssembler : public JSCallReducerAssembler {
   }
   void StoreFixedArrayBaseElement(TNode<FixedArrayBase> o, TNode<Number> index,
                                   TNode<Object> v, ElementsKind kind) {
-    StoreElement(AccessBuilder::ForFixedArrayElement(kind), o, index, v);
+    auto store_index =
+        (kind == PACKED_INT32_ELEMENTS)
+            ? graph()->NewNode(simplified()->NumberMultiply(), index,
+                               graph()->NewNode((common()->NumberConstant(2))))
+            : index;
+    StoreElement(AccessBuilder::ForFixedArrayElement(kind), o, store_index, v);
   }
 
   TNode<FixedArrayBase> LoadElements(TNode<JSObject> o) {
@@ -532,6 +538,9 @@ class IteratingArrayBuiltinReducerAssembler : public JSCallReducerAssembler {
   }
 
   TNode<Boolean> HoleCheck(ElementsKind kind, TNode<Object> v) {
+    if (IsInt32ElementsKind(kind)) {
+      UNREACHABLE();
+    }
     return IsDoubleElementsKind(kind)
                ? NumberIsFloat64Hole(TNode<Number>::UncheckedCast(v))
                : IsTheHole(v);
@@ -1256,6 +1265,10 @@ TNode<Object> JSCallReducerAssembler::ReduceJSCallMathMinMaxWithArrayLike(
                                         NumberConstant(PACKED_DOUBLE_ELEMENTS));
   GotoIfNot(check_element_kind, &call_builtin);
 
+  auto check_element_kind2 = NumberEqual(arguments_list_elements_kind,
+                                         NumberConstant(PACKED_INT32_ELEMENTS));
+  GotoIfNot(check_element_kind2, &call_builtin);
+
   // If {arguments_list} is a JSArray with PACKED_DOUBLE_ELEMENTS, calculate the
   // result with inlined loop.
   TNode<JSArray> array_arguments_list =
@@ -1381,6 +1394,7 @@ TNode<Number> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypePush(
   TNode<JSArray> receiver = ReceiverInputAs<JSArray>();
   TNode<Map> receiver_map = LoadMap(receiver);
 
+  auto int32_label = MakeLabel(argument_reps);
   auto double_label = MakeLabel(argument_reps);
   auto smi_label = MakeLabel(argument_reps);
   auto object_label = MakeLabel(argument_reps);
@@ -1391,7 +1405,9 @@ TNode<Number> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypePush(
 
     if (i < receiver_maps.size() - 1) {
       TNode<Boolean> is_map_equal = ReferenceEqual(receiver_map, Constant(map));
-      if (IsDoubleElementsKind(kind)) {
+      if (IsInt32ElementsKind(kind)) {
+        GotoIf(is_map_equal, &int32_label, argument_nodes);
+      } else if (IsDoubleElementsKind(kind)) {
         GotoIf(is_map_equal, &double_label, argument_nodes);
       } else if (IsSmiElementsKind(kind)) {
         GotoIf(is_map_equal, &smi_label, argument_nodes);
@@ -1399,7 +1415,9 @@ TNode<Number> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypePush(
         GotoIf(is_map_equal, &object_label, argument_nodes);
       }
     } else {
-      if (IsDoubleElementsKind(kind)) {
+      if (IsInt32ElementsKind(kind)) {
+        Goto(&int32_label, argument_nodes);
+      } else if (IsDoubleElementsKind(kind)) {
         Goto(&double_label, argument_nodes);
       } else if (IsSmiElementsKind(kind)) {
         Goto(&smi_label, argument_nodes);
@@ -1415,7 +1433,8 @@ TNode<Number> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypePush(
                               base::SmallVector<Node*, 1>& push_arguments) {
     // Only support PACKED_ELEMENTS and PACKED_DOUBLE_ELEMENTS, as "markers" of
     // what the elements array is (a FixedArray or FixedDoubleArray).
-    DCHECK(kind == PACKED_ELEMENTS || kind == PACKED_DOUBLE_ELEMENTS);
+    DCHECK(kind == PACKED_ELEMENTS || kind == PACKED_INT32_ELEMENTS ||
+           kind == PACKED_DOUBLE_ELEMENTS);
 
     // Load the "length" property of the {receiver}.
     TNode<Smi> length = LoadJSArrayLength(receiver, kind);
@@ -1450,6 +1469,17 @@ TNode<Number> IteratingArrayBuiltinReducerAssembler::ReduceArrayPrototypePush(
 
     Goto(&return_label, return_value);
   };
+
+  if (int32_label.IsUsed()) {
+    Bind(&int32_label);
+    base::SmallVector<Node*, 1> push_arguments(num_push_arguments);
+    for (int i = 0; i < num_push_arguments; ++i) {
+      Node* value = CheckNumberFitsInt32(
+          TNode<Object>::UncheckedCast(int32_label.PhiAt(i)));
+      push_arguments[i] = value;
+    }
+    build_array_push(PACKED_INT32_ELEMENTS, push_arguments);
+  }
 
   if (double_label.IsUsed()) {
     Bind(&double_label);
@@ -3550,7 +3580,9 @@ bool CanInlineArrayResizingBuiltin(JSHeapBroker* broker,
     if (!map.supports_fast_array_resize(broker)) return false;
     // TODO(turbofan): We should also handle fast holey double elements once
     // we got the hole NaN mess sorted out in TurboFan/V8.
-    if (map.elements_kind() == HOLEY_DOUBLE_ELEMENTS && !builtin_is_push) {
+    if ((map.elements_kind() == HOLEY_INT32_ELEMENTS ||
+         map.elements_kind() == HOLEY_DOUBLE_ELEMENTS) &&
+        !builtin_is_push) {
       return false;
     }
     ElementsKind current_kind = map.elements_kind();
@@ -4140,7 +4172,7 @@ bool IsCallWithArrayLikeOrSpread(Node* node) {
 
 Node* JSCallReducer::ConvertHoleToUndefined(Node* value, ElementsKind kind) {
   DCHECK(IsHoleyElementsKind(kind));
-  if (kind == HOLEY_DOUBLE_ELEMENTS) {
+  if (kind == HOLEY_INT32_ELEMENTS || kind == HOLEY_DOUBLE_ELEMENTS) {
     return graph()->NewNode(simplified()->ChangeFloat64HoleToTagged(), value);
   }
   return graph()->NewNode(simplified()->ConvertTaggedHoleToUndefined(), value);

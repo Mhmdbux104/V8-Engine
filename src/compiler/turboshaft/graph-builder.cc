@@ -1973,6 +1973,18 @@ OpIndex GraphBuilder::Process(
           CheckFloat64HoleParametersOf(node->op()).feedback());
     }
 
+    case IrOpcode::kCheckInt32Hole: {
+      DCHECK(dominating_frame_state.valid());
+      V<Float64> value = Map(node->InputAt(0));
+      // TODO(tebbi): If we did partial block cloning, we could emit a
+      // `DeoptimizeIf` operation here. Alternatively, we could use a branch and
+      // a separate block with an unconditional `Deoptimize`.
+      return __ ChangeOrDeopt(
+          value, dominating_frame_state, ChangeOrDeoptOp::Kind::kInt32NotHole,
+          CheckForMinusZeroMode::kDontCheckForMinusZero,
+          CheckFloat64HoleParametersOf(node->op()).feedback());
+    }
+
     case IrOpcode::kCheckNotTaggedHole: {
       DCHECK(dominating_frame_state.valid());
       V<Object> value = Map(node->InputAt(0));

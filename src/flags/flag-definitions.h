@@ -700,6 +700,8 @@ DEFINE_BOOL(const_tracking_let, true,
 DEFINE_BOOL(script_context_mutable_heap_number, true,
             "Use mutable heap numbers in script contexts")
 
+DEFINE_BOOL(enable_int32_elements_kind, false, "Enable Int32 elements kind")
+
 #if defined(V8_31BIT_SMIS_ON_64BIT_ARCH) || defined(V8_TARGET_ARCH_32_BIT)
 #define SUPPORT_SCRIPT_CONTEXT_MUTABLE_HEAP_INT32
 DEFINE_BOOL(script_context_mutable_heap_int32, true,

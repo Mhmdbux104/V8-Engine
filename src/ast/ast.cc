@@ -15,6 +15,7 @@
 #include "src/builtins/builtins-constructor.h"
 #include "src/builtins/builtins.h"
 #include "src/common/assert-scope.h"
+#include "src/flags/flags.h"
 #include "src/heap/local-factory-inl.h"
 #include "src/numbers/conversions-inl.h"
 #include "src/objects/contexts.h"
@@ -66,6 +67,10 @@ MaterializedLiteral* AstNode::AsMaterializedLiteral() {
 
 bool Expression::IsSmiLiteral() const {
   return IsLiteral() && AsLiteral()->type() == Literal::kSmi;
+}
+
+bool Expression::IsInt32Literal() const {
+  return IsLiteral() && AsLiteral()->type() == Literal::kInt32;
 }
 
 bool Expression::IsNumberLiteral() const {
@@ -623,8 +628,18 @@ void ArrayLiteralBoilerplateBuilder::InitDepthAndFlags() {
             // The hole is allowed in holey double arrays (and holey Smi
             // arrays), so ignore it as far as is_all_number is concerned.
             break;
+          case Literal::kInt32:
+            if (v8_flags.enable_int32_elements_kind) {
+              if (kind == PACKED_SMI_ELEMENTS) kind = PACKED_INT32_ELEMENTS;
+              DCHECK_EQ(kind, GetMoreGeneralElementsKind(
+                                  kind, PACKED_INT32_ELEMENTS));
+              break;
+            }
+            [[fallthrough]];
           case Literal::kHeapNumber:
-            if (kind == PACKED_SMI_ELEMENTS) kind = PACKED_DOUBLE_ELEMENTS;
+            if (kind == PACKED_SMI_ELEMENTS || kind == PACKED_INT32_ELEMENTS) {
+              kind = PACKED_DOUBLE_ELEMENTS;
+            }
             DCHECK_EQ(kind,
                       GetMoreGeneralElementsKind(kind, PACKED_DOUBLE_ELEMENTS));
             break;
@@ -666,10 +681,9 @@ void ArrayLiteralBoilerplateBuilder::BuildBoilerplateDescription(
   int constants_length =
       first_spread_index_ >= 0 ? first_spread_index_ : values_->length();
   ElementsKind kind = boilerplate_descriptor_kind();
-  bool use_doubles = IsDoubleElementsKind(kind);
 
   DirectHandle<FixedArrayBase> elements;
-  if (use_doubles) {
+  if (IsInt32OrDoubleElementsKind(kind)) {
     elements = isolate->factory()->NewFixedDoubleArray(constants_length,
                                                        AllocationType::kOld);
   } else {
@@ -682,7 +696,24 @@ void ArrayLiteralBoilerplateBuilder::BuildBoilerplateDescription(
   for (; array_index < constants_length; array_index++) {
     Expression* element = values_->at(array_index);
     DCHECK(!element->IsSpread());
-    if (use_doubles) {
+    if (IsInt32ElementsKind(kind)) {
+      Literal* literal = element->AsLiteral();
+
+      if (literal && literal->type() == Literal::kTheHole) {
+        DCHECK(IsHoleyElementsKind(kind));
+        DCHECK(IsTheHole(*GetBoilerplateValue(element, isolate), isolate));
+        Cast<FixedDoubleArray>(*elements)->set_the_hole(array_index);
+        continue;
+      } else if (literal && literal->IsNumber()) {
+        Cast<FixedDoubleArray>(*elements)->set_representation(
+            array_index, literal->AsInt32Literal());
+      } else {
+        DCHECK(
+            IsUninitialized(*GetBoilerplateValue(element, isolate), isolate));
+        Cast<FixedDoubleArray>(*elements)->set(array_index, 0);
+      }
+
+    } else if (IsDoubleElementsKind(kind)) {
       Literal* literal = element->AsLiteral();
 
       if (literal && literal->type() == Literal::kTheHole) {
@@ -1033,9 +1064,10 @@ bool Literal::ToUint32(uint32_t* value) const {
     case kString:
       return string_->AsArrayIndex(value);
     case kSmi:
-      if (smi_ < 0) return false;
-      *value = static_cast<uint32_t>(smi_);
+      if (int32_ < 0) return false;
+      *value = static_cast<uint32_t>(int32_);
       return true;
+    case kInt32:
     case kHeapNumber:
       return DoubleToUint32IfEqualToSelf(AsNumber(), value);
     default:
@@ -1051,7 +1083,10 @@ template <typename IsolateT>
 DirectHandle<Object> Literal::BuildValue(IsolateT* isolate) const {
   switch (type()) {
     case kSmi:
-      return direct_handle(Smi::FromInt(smi_), isolate);
+      return direct_handle(Smi::FromInt(int32_), isolate);
+    case kInt32:
+      return isolate->factory()->template NewNumber<AllocationType::kOld>(
+          int32_);
     case kHeapNumber:
       return isolate->factory()->template NewNumber<AllocationType::kOld>(
           number_);
@@ -1082,7 +1117,8 @@ template EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
 bool Literal::ToBooleanIsTrue() const {
   switch (type()) {
     case kSmi:
-      return smi_ != 0;
+    case kInt32:
+      return int32_ != 0;
     case kHeapNumber:
       return DoubleToBoolean(number_);
     case kString:
@@ -1139,9 +1175,8 @@ bool Literal::Match(void* a, void* b) {
 }
 
 Literal* AstNodeFactory::NewNumberLiteral(double number, int pos) {
-  int int_value;
-  if (DoubleToSmiInteger(number, &int_value)) {
-    return NewSmiLiteral(int_value, pos);
+  if (IsInt32Double(number)) {
+    return NewIntLiteral(static_cast<int32_t>(number), pos);
   }
   return zone_->New<Literal>(number, pos);
 }

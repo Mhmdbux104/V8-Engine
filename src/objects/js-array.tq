@@ -239,7 +239,18 @@ struct FastJSArrayWitness {
 
   macro LoadElementNoHole(implicit context: Context)(k: Smi): JSAny
       labels FoundHole {
-    if (this.hasDoubles) {
+    if (this.hasInt32s) {
+      const elements: FixedDoubleArray =
+          Cast<FixedDoubleArray>(this.unstable.elements) otherwise unreachable;
+      typeswitch (LoadInt32Element(elements, k)) {
+        case (TheHole): {
+          goto FoundHole;
+        }
+        case (value: JSAny): {
+          return value;
+        }
+      }
+    } else if (this.hasDoubles) {
       return LoadElementNoHole<FixedDoubleArray>(this.unstable, k)
           otherwise FoundHole;
     } else {
@@ -285,6 +296,8 @@ struct FastJSArrayWitness {
       BuildAppendJSArray(
           ElementsKind::HOLEY_DOUBLE_ELEMENTS, this.unstable, value)
           otherwise Failed;
+    } else if (this.hasInt32s) {
+      unreachable;
     } else if (this.hasSmis) {
       BuildAppendJSArray(ElementsKind::HOLEY_SMI_ELEMENTS, this.unstable, value)
           otherwise Failed;
@@ -299,7 +312,9 @@ struct FastJSArrayWitness {
 
   macro MoveElements(dst: intptr, src: intptr, length: intptr): void {
     dcheck(this.arrayIsPushable);
-    if (this.hasDoubles) {
+    if (this.hasInt32s) {
+      unreachable;
+    } else if (this.hasDoubles) {
       const elements: FixedDoubleArray =
           Cast<FixedDoubleArray>(this.unstable.elements)
           otherwise unreachable;
@@ -319,6 +334,7 @@ struct FastJSArrayWitness {
   unstable: FastJSArray;
   const map: Map;
   const hasDoubles: bool;
+  const hasInt32s: bool;
   const hasSmis: bool;
   arrayIsPushable: bool;
 }
@@ -330,6 +346,7 @@ macro NewFastJSArrayWitness(array: FastJSArray): FastJSArrayWitness {
     unstable: array,
     map: array.map,
     hasDoubles: IsDoubleElementsKind(kind),
+    hasInt32s: IsInt32ElementsKind(kind),
     hasSmis:
         IsElementsKindLessThanOrEqual(kind, ElementsKind::HOLEY_SMI_ELEMENTS),
     arrayIsPushable: false
@@ -355,7 +372,18 @@ struct FastJSArrayForReadWitness {
 
   macro LoadElementNoHole(implicit context: Context)(k: Smi): JSAny
       labels FoundHole {
-    if (this.hasDoubles) {
+    if (this.hasInt32s) {
+      const elements: FixedDoubleArray =
+          Cast<FixedDoubleArray>(this.unstable.elements) otherwise unreachable;
+      typeswitch (LoadInt32Element(elements, k)) {
+        case (TheHole): {
+          goto FoundHole;
+        }
+        case (value: JSAny): {
+          return value;
+        }
+      }
+    } else if (this.hasDoubles) {
       return LoadElementNoHole<FixedDoubleArray>(this.unstable, k)
           otherwise FoundHole;
     } else {
@@ -368,6 +396,7 @@ struct FastJSArrayForReadWitness {
   unstable: FastJSArrayForRead;
   const map: Map;
   const hasDoubles: bool;
+  const hasInt32s: bool;
 }
 
 macro NewFastJSArrayForReadWitness(array: FastJSArrayForRead):
@@ -377,6 +406,7 @@ macro NewFastJSArrayForReadWitness(array: FastJSArrayForRead):
     stable: array,
     unstable: array,
     map: array.map,
-    hasDoubles: IsDoubleElementsKind(kind)
+    hasDoubles: IsDoubleElementsKind(kind),
+    hasInt32s: IsInt32ElementsKind(kind)
   };
 }

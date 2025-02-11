@@ -8,6 +8,7 @@
 #include <optional>
 #include <ostream>
 
+#include "src/base/logging.h"
 #include "src/builtins/accessors.h"
 #include "src/compiler/compilation-dependencies.h"
 #include "src/compiler/heap-refs.h"
@@ -1037,7 +1038,8 @@ Maybe<ElementsKind> GeneralizeElementsKind(ElementsKind this_kind,
     this_kind = GetHoleyElementsKind(this_kind);
   }
   if (this_kind == that_kind) return Just(this_kind);
-  if (IsDoubleElementsKind(that_kind) == IsDoubleElementsKind(this_kind)) {
+  if (IsInt32OrDoubleElementsKind(that_kind) ==
+      IsInt32OrDoubleElementsKind(this_kind)) {
     if (IsMoreGeneralElementsKindTransition(that_kind, this_kind)) {
       return Just(this_kind);
     }
@@ -1116,7 +1118,7 @@ PropertyAccessInfo AccessInfoFactory::LookupSpecialFieldAccessor(
       // elements, a smi in the range [0, FixedArray::kMaxLength]
       // in case of other fast elements, and [0, kMaxUInt32] in
       // case of other arrays.
-      if (IsDoubleElementsKind(map.elements_kind())) {
+      if (IsInt32OrDoubleElementsKind(map.elements_kind())) {
         field_type = type_cache_->kFixedDoubleArrayLengthType;
         field_representation = Representation::Smi();
       } else if (IsFastElementsKind(map.elements_kind())) {

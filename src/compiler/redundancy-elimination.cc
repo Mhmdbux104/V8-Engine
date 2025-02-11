@@ -30,6 +30,7 @@ Reduction RedundancyElimination::Reduce(Node* node) {
     case IrOpcode::kCheckClosure:
     case IrOpcode::kCheckEqualsInternalizedString:
     case IrOpcode::kCheckEqualsSymbol:
+    case IrOpcode::kCheckInt32Hole:
     case IrOpcode::kCheckFloat64Hole:
     case IrOpcode::kCheckHeapObject:
     case IrOpcode::kCheckIf:

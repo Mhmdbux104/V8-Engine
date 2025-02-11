@@ -94,6 +94,10 @@ const char* ElementsKindToString(ElementsKind kind) {
       return "PACKED_ELEMENTS";
     case HOLEY_ELEMENTS:
       return "HOLEY_ELEMENTS";
+    case PACKED_INT32_ELEMENTS:
+      return "PACKED_INT32_ELEMENTS";
+    case HOLEY_INT32_ELEMENTS:
+      return "HOLEY_INT32_ELEMENTS";
     case PACKED_DOUBLE_ELEMENTS:
       return "PACKED_DOUBLE_ELEMENTS";
     case HOLEY_DOUBLE_ELEMENTS:
@@ -141,15 +145,19 @@ const char* ElementsKindToString(ElementsKind kind) {
 const ElementsKind kFastElementsKindSequence[kFastElementsKindCount] = {
     PACKED_SMI_ELEMENTS,     // 0
     HOLEY_SMI_ELEMENTS,      // 1
-    PACKED_DOUBLE_ELEMENTS,  // 2
-    HOLEY_DOUBLE_ELEMENTS,   // 3
-    PACKED_ELEMENTS,         // 4
-    HOLEY_ELEMENTS           // 5
+    PACKED_INT32_ELEMENTS,   // 2
+    HOLEY_INT32_ELEMENTS,    // 3
+    PACKED_DOUBLE_ELEMENTS,  // 4
+    HOLEY_DOUBLE_ELEMENTS,   // 5
+    PACKED_ELEMENTS,         // 6
+    HOLEY_ELEMENTS           // 7
 };
 static_assert(PACKED_SMI_ELEMENTS == FIRST_FAST_ELEMENTS_KIND);
 // Verify that kFastElementsKindPackedToHoley is correct.
 static_assert(PACKED_SMI_ELEMENTS + kFastElementsKindPackedToHoley ==
               HOLEY_SMI_ELEMENTS);
+static_assert(PACKED_INT32_ELEMENTS + kFastElementsKindPackedToHoley ==
+              HOLEY_INT32_ELEMENTS);
 static_assert(PACKED_DOUBLE_ELEMENTS + kFastElementsKindPackedToHoley ==
               HOLEY_DOUBLE_ELEMENTS);
 static_assert(PACKED_ELEMENTS + kFastElementsKindPackedToHoley ==
@@ -190,8 +198,17 @@ bool IsMoreGeneralElementsKindTransition(ElementsKind from_kind,
       return to_kind != PACKED_SMI_ELEMENTS;
     case HOLEY_SMI_ELEMENTS:
       return to_kind != PACKED_SMI_ELEMENTS && to_kind != HOLEY_SMI_ELEMENTS;
+    case PACKED_INT32_ELEMENTS:
+      return to_kind != PACKED_SMI_ELEMENTS && to_kind != HOLEY_SMI_ELEMENTS &&
+             to_kind != PACKED_INT32_ELEMENTS;
+    case HOLEY_INT32_ELEMENTS:
+      return to_kind != PACKED_SMI_ELEMENTS && to_kind != HOLEY_SMI_ELEMENTS &&
+             to_kind != PACKED_INT32_ELEMENTS &&
+             to_kind != HOLEY_INT32_ELEMENTS;
     case PACKED_DOUBLE_ELEMENTS:
       return to_kind != PACKED_SMI_ELEMENTS && to_kind != HOLEY_SMI_ELEMENTS &&
+             to_kind != PACKED_INT32_ELEMENTS &&
+             to_kind != HOLEY_INT32_ELEMENTS &&
              to_kind != PACKED_DOUBLE_ELEMENTS;
     case HOLEY_DOUBLE_ELEMENTS:
       return to_kind == PACKED_ELEMENTS || to_kind == HOLEY_ELEMENTS;

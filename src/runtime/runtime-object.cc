@@ -695,7 +695,8 @@ RUNTIME_FUNCTION(Runtime_GetProperty) {
       // doubles for those future calls in the case that the elements would
       // become PACKED_DOUBLE_ELEMENTS.
       ElementsKind elements_kind = lookup_start_object->GetElementsKind();
-      if (IsDoubleElementsKind(elements_kind)) {
+      if (IsInt32ElementsKind(elements_kind) ||
+          IsDoubleElementsKind(elements_kind)) {
         if (Smi::ToInt(*key_obj) >= lookup_start_object->elements()->length()) {
           elements_kind = IsHoleyElementsKind(elements_kind) ? HOLEY_ELEMENTS
                                                              : PACKED_ELEMENTS;

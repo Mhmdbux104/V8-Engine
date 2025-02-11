@@ -4483,7 +4483,9 @@ void MaybeGrowFastElements::GenerateCode(MaglevAssembler* masm,
               } else {
                 __ SmiTag(index);
               }
-              if (IsDoubleElementsKind(node->elements_kind())) {
+              if (IsInt32ElementsKind(node->elements_kind())) {
+                __ CallBuiltin<Builtin::kGrowFastInt32Elements>(object, index);
+              } else if (IsDoubleElementsKind(node->elements_kind())) {
                 __ CallBuiltin<Builtin::kGrowFastDoubleElements>(object, index);
               } else {
                 __ CallBuiltin<Builtin::kGrowFastSmiOrObjectElements>(object,

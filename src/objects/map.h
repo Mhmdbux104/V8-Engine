@@ -452,6 +452,7 @@ class Map : public TorqueGeneratedMap<Map, HeapObject> {
   // Tells whether the instance has fast elements.
   inline bool has_fast_object_elements() const;
   inline bool has_fast_smi_or_object_elements() const;
+  inline bool has_fast_int32_elements() const;
   inline bool has_fast_double_elements() const;
   inline bool has_fast_elements() const;
   inline bool has_fast_packed_elements() const;

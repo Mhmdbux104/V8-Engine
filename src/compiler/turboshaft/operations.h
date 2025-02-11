@@ -2292,6 +2292,7 @@ struct ChangeOrDeoptOp : FixedArityOperationT<2, ChangeOrDeoptOp> {
     kFloat64ToInt32,
     kFloat64ToUint32,
     kFloat64ToInt64,
+    kInt32NotHole,
     kFloat64NotHole,
   };
   Kind kind;
@@ -2306,6 +2307,7 @@ struct ChangeOrDeoptOp : FixedArityOperationT<2, ChangeOrDeoptOp> {
       case Kind::kUint64ToInt32:
       case Kind::kFloat64ToInt32:
       case Kind::kFloat64ToUint32:
+      case Kind::kInt32NotHole:
         return RepVector<RegisterRepresentation::Word32()>();
       case Kind::kUint64ToInt64:
       case Kind::kFloat64ToInt64:
@@ -2319,6 +2321,7 @@ struct ChangeOrDeoptOp : FixedArityOperationT<2, ChangeOrDeoptOp> {
       ZoneVector<MaybeRegisterRepresentation>& storage) const {
     switch (kind) {
       case Kind::kUint32ToInt32:
+      case Kind::kInt32NotHole:
         return MaybeRepVector<MaybeRegisterRepresentation::Word32()>();
       case Kind::kInt64ToInt32:
       case Kind::kUint64ToInt32:

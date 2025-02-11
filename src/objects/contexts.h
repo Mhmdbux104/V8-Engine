@@ -198,6 +198,10 @@ enum ContextLookupFlags {
     js_array_holey_smi_elements_map)                                           \
   V(JS_ARRAY_PACKED_ELEMENTS_MAP_INDEX, Map, js_array_packed_elements_map)     \
   V(JS_ARRAY_HOLEY_ELEMENTS_MAP_INDEX, Map, js_array_holey_elements_map)       \
+  V(JS_ARRAY_PACKED_INT32_ELEMENTS_MAP_INDEX, Map,                             \
+    js_array_packed_int32_elements_map)                                        \
+  V(JS_ARRAY_HOLEY_INT32_ELEMENTS_MAP_INDEX, Map,                              \
+    js_array_holey_int32_elements_map)                                         \
   V(JS_ARRAY_PACKED_DOUBLE_ELEMENTS_MAP_INDEX, Map,                            \
     js_array_packed_double_elements_map)                                       \
   V(JS_ARRAY_HOLEY_DOUBLE_ELEMENTS_MAP_INDEX, Map,                             \

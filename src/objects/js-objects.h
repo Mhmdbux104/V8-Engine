@@ -414,6 +414,9 @@ class JSObject : public TorqueGeneratedJSObject<JSObject, JSReceiver> {
   DECL_GETTER(HasFastElements, bool)
   // Returns true if an object has any of the PACKED elements kinds.
   DECL_GETTER(HasFastPackedElements, bool)
+  // Returns true if an object has elements of PACKED_INT32_ELEMENTS or
+  // HOLEY_INT32_ELEMENTS ElementsKind.
+  DECL_GETTER(HasInt32Elements, bool)
   // Returns true if an object has elements of PACKED_DOUBLE_ELEMENTS or
   // HOLEY_DOUBLE_ELEMENTS ElementsKind.
   DECL_GETTER(HasDoubleElements, bool)

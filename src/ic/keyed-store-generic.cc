@@ -6,13 +6,16 @@
 
 #include <optional>
 
+#include "src/base/logging.h"
 #include "src/codegen/code-factory.h"
 #include "src/codegen/code-stub-assembler-inl.h"
 #include "src/codegen/interface-descriptors.h"
+#include "src/codegen/machine-type.h"
 #include "src/common/globals.h"
 #include "src/execution/isolate.h"
 #include "src/ic/accessor-assembler.h"
 #include "src/objects/contexts.h"
+#include "src/objects/elements-kind.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/objects-inl.h"
 
@@ -126,6 +129,8 @@ class KeyedStoreGenericAssembler : public AccessorAssembler {
   void BranchIfPrototypesMayHaveReadOnlyElements(
       TNode<Map> receiver_map, Label* maybe_read_only_elements,
       Label* only_fast_writable_elements);
+
+  void RewritePackedInt32ElementsAsDouble(TNode<FixedDoubleArray> elements);
 
   void TryRewriteElements(TNode<JSObject> receiver, TNode<Map> receiver_map,
                           TNode<FixedArrayBase> elements,
@@ -290,6 +295,35 @@ void KeyedStoreGenericAssembler::BranchIfPrototypesMayHaveReadOnlyElements(
   }
 }
 
+void KeyedStoreGenericAssembler::RewritePackedInt32ElementsAsDouble(
+    TNode<FixedDoubleArray> elements) {
+  TVARIABLE(IntPtrT, offset,
+            ElementOffsetFromIndex(
+                IntPtrConstant(0), PACKED_INT32_ELEMENTS,
+                OFFSET_OF_DATA_START(FixedDoubleArray) - kHeapObjectTag));
+  TNode<IntPtrT> end_offset = ElementOffsetFromIndex(
+      LoadAndUntagFixedArrayBaseLength(elements), PACKED_INT32_ELEMENTS,
+      OFFSET_OF_DATA_START(FixedDoubleArray) - kHeapObjectTag);
+  Label loop(this, {&offset}), done(this);
+  Goto(&loop);
+
+  BIND(&loop);
+  GotoIfNot(IntPtrLessThan(offset.value(), end_offset), &done);
+  {
+    // No need to check for holeyness, since the input elements is packed.
+    TNode<Int32T> value = Load<Int32T>(
+        elements, IntPtrAdd(offset.value(),
+                            IntPtrConstant(kIeeeDoubleMantissaWordOffset)));
+    TNode<Float64T> double_value = ChangeInt32ToFloat64(value);
+    StoreNoWriteBarrier(MachineRepresentation::kFloat64, elements,
+                        offset.value(), double_value);
+  }
+  offset = IntPtrAdd(offset.value(), IntPtrConstant(kDoubleSize));
+  Goto(&loop);
+
+  BIND(&done);
+}
+
 void KeyedStoreGenericAssembler::TryRewriteElements(
     TNode<JSObject> receiver, TNode<Map> receiver_map,
     TNode<FixedArrayBase> elements, TNode<NativeContext> native_context,
@@ -325,10 +359,14 @@ void KeyedStoreGenericAssembler::TryRewriteElements(
   // Found a supported transition target map, perform the transition!
   BIND(&perform_transition);
   {
-    if (IsDoubleElementsKind(from_kind) != IsDoubleElementsKind(to_kind)) {
+    if (IsInt32OrDoubleElementsKind(from_kind) !=
+        IsInt32OrDoubleElementsKind(to_kind)) {
       TNode<IntPtrT> capacity = LoadAndUntagFixedArrayBaseLength(elements);
       GrowElementsCapacity(receiver, elements, from_kind, to_kind, capacity,
                            capacity, bailout);
+    } else if (IsInt32ElementsKind(from_kind) &&
+               IsDoubleElementsKind(to_kind)) {
+      RewritePackedInt32ElementsAsDouble(CAST(elements));
     }
     StoreMap(receiver, var_target_map.value());
   }
@@ -429,9 +467,10 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
                 OFFSET_OF_DATA_START(FixedDoubleArray));
   const int kHeaderSize = OFFSET_OF_DATA_START(FixedArray) - kHeapObjectTag;
 
-  Label check_double_elements(this), check_cow_elements(this);
+  Label check_double_fixed_array(this), check_double_elements(this),
+      check_cow_elements(this);
   TNode<Map> elements_map = LoadMap(elements);
-  GotoIf(IsNotFixedArrayMap(elements_map), &check_double_elements);
+  GotoIf(IsNotFixedArrayMap(elements_map), &check_double_fixed_array);
 
   // FixedArray backing store -> Smi or object elements.
   {
@@ -550,8 +589,99 @@ void KeyedStoreGenericAssembler::StoreElementWithCapacity(
     }
   }
 
-  BIND(&check_double_elements);
+  BIND(&check_double_fixed_array);
   GotoIf(IsNotFixedDoubleArrayMap(elements_map), &check_cow_elements);
+  GotoIf(IsDoubleElementsKind(Signed(elements_kind)), &check_double_elements);
+  // FixedDoubleArray backing store -> int32 elements.
+  {
+    TNode<IntPtrT> offset =
+        ElementOffsetFromIndex(index, PACKED_INT32_ELEMENTS, kHeaderSize);
+    if (!IsDefineKeyedOwnInLiteral()) {
+      // Check if we're about to overwrite the hole. We can safely do that
+      // only if there can be no setters on the prototype chain.
+      {
+        Label hole_check_passed(this);
+        // If we know that we're storing beyond the previous array length, we
+        // can skip the hole check (and always assume the hole).
+        if (update_length == kDontChangeLength) {
+          Label found_hole(this);
+          LoadDoubleWithHoleCheck(elements, offset, &found_hole,
+                                  MachineType::None());
+          Goto(&hole_check_passed);
+          BIND(&found_hole);
+        }
+        BranchIfPrototypesMayHaveReadOnlyElements(receiver_map, slow,
+                                                  &hole_check_passed);
+        BIND(&hole_check_passed);
+      }
+    }
+
+    // Try to store the value as an int32.
+    {
+      Label not_int32_value(this);
+      TNode<IntPtrT> int32_value =
+          TryTaggedToInt32AsIntPtr(value, &not_int32_value);
+
+      // If we're about to introduce holes, ensure holey elements.
+      if (update_length == kBumpLengthWithGap) {
+        TryChangeToHoleyMap(receiver, receiver_map, elements_kind, context,
+                            PACKED_INT32_ELEMENTS, slow);
+      }
+      StoreNoWriteBarrier(
+          MachineRepresentation::kWord32, elements,
+          IntPtrAdd(offset, IntPtrConstant(kIeeeDoubleExponentWordOffset)),
+          IntPtrConstant(0));
+      StoreNoWriteBarrier(
+          MachineRepresentation::kWord32, elements,
+          IntPtrAdd(offset, IntPtrConstant(kIeeeDoubleMantissaWordOffset)),
+          int32_value);
+      MaybeUpdateLengthAndReturn(receiver, index, value, update_length);
+
+      BIND(&not_int32_value);
+    }
+
+    // Try to store the value as a double.
+    {
+      Label non_number_value(this);
+      TNode<Float64T> double_value =
+          TryTaggedToFloat64(value, &non_number_value);
+      TNode<NativeContext> native_context = LoadNativeContext(context);
+      // If we're adding holes at the end, always transition to a holey
+      // elements kind, otherwise try to remain packed.
+      ElementsKind target_kind = update_length == kBumpLengthWithGap
+                                     ? HOLEY_DOUBLE_ELEMENTS
+                                     : PACKED_DOUBLE_ELEMENTS;
+      TryRewriteElements(receiver, receiver_map, elements, native_context,
+                         PACKED_INT32_ELEMENTS, target_kind, slow);
+      // Reload migrated elements.
+      TNode<FixedArrayBase> double_elements = LoadElements(receiver);
+      TNode<IntPtrT> double_offset =
+          ElementOffsetFromIndex(index, PACKED_DOUBLE_ELEMENTS, kHeaderSize);
+      // Make sure we do not store signalling NaNs into double arrays.
+      StoreNoWriteBarrier(MachineRepresentation::kFloat64, double_elements,
+                          double_offset, Float64SilenceNaN(double_value));
+      MaybeUpdateLengthAndReturn(receiver, index, value, update_length);
+      BIND(&non_number_value);
+    }
+
+    // Transition to object elements.
+    {
+      TNode<NativeContext> native_context = LoadNativeContext(context);
+      ElementsKind target_kind = update_length == kBumpLengthWithGap
+                                     ? HOLEY_ELEMENTS
+                                     : PACKED_ELEMENTS;
+      TryRewriteElements(receiver, receiver_map, elements, native_context,
+                         PACKED_INT32_ELEMENTS, target_kind, slow);
+      // Reload migrated elements.
+      TNode<FixedArrayBase> fast_elements = LoadElements(receiver);
+      TNode<IntPtrT> fast_offset =
+          ElementOffsetFromIndex(index, PACKED_ELEMENTS, kHeaderSize);
+      Store(fast_elements, fast_offset, value);
+      MaybeUpdateLengthAndReturn(receiver, index, value, update_length);
+    }
+  }
+
+  BIND(&check_double_elements);
   // FixedDoubleArray backing store -> double elements.
   {
     TNode<IntPtrT> offset =

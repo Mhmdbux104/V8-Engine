@@ -708,6 +708,9 @@ void AstPrinter::PrintLiteral(Literal* literal, bool quote) {
     case Literal::kSmi:
       Print("%d", Smi::ToInt(literal->AsSmiLiteral()));
       break;
+    case Literal::kInt32:
+      Print("%d", literal->AsInt32Literal());
+      break;
     case Literal::kHeapNumber:
       Print("%g", literal->AsNumber());
       break;

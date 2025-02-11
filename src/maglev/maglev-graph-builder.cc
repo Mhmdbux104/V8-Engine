@@ -9054,12 +9054,38 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypePush(
   // Kinds we care about are all paired in the first 6 values of ElementsKind,
   // so we can use integer division to truncate holeyness.
   auto elements_kind_to_index = [&](ElementsKind kind) {
-    static_assert(kFastElementsKindCount <= 6);
-    static_assert(kFastElementsKindPackedToHoley == 1);
-    return static_cast<uint8_t>(kind) / 2;
+    // TODO(victorgomes): is this assert correct if <= 8?
+    // static_assert(kFastElementsKindCount <= 6);
+    // static_assert(kFastElementsKindPackedToHoley == 1);
+    // return static_cast<uint8_t>(kind) / 2;
+    // TODO(victorgomes): Deal with int32
+    switch (kind) {
+      case PACKED_SMI_ELEMENTS:
+      case HOLEY_SMI_ELEMENTS:
+        return 0;
+      case PACKED_ELEMENTS:
+      case HOLEY_ELEMENTS:
+        return 1;
+      case PACKED_DOUBLE_ELEMENTS:
+      case HOLEY_DOUBLE_ELEMENTS:
+        return 2;
+      default:
+        UNREACHABLE();
+    }
   };
   auto index_to_elements_kind = [&](uint8_t kind_index) {
-    return static_cast<ElementsKind>(kind_index * 2);
+    // return static_cast<ElementsKind>(kind_index * 2);
+    // TODO(victorgomes): Deal with int32
+    switch (kind_index) {
+      case 0:
+        return PACKED_SMI_ELEMENTS;
+      case 1:
+        return PACKED_ELEMENTS;
+      case 2:
+        return PACKED_DOUBLE_ELEMENTS;
+      default:
+        UNREACHABLE();
+    }
   };
   int unique_kind_count;
   if (!CanInlineArrayResizingBuiltin(broker(), possible_maps, map_kinds,
@@ -9196,15 +9222,39 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceArrayPrototypePop(
   // |   3   |    HOLEY_DOUBLE_ELEMENTS                     |
   // +-------+----------------------------------------------+
   auto elements_kind_to_index = [&](ElementsKind kind) {
-    uint8_t kind_int = static_cast<uint8_t>(kind);
-    uint8_t kind_index = ((kind_int & 0x4) >> 1) | (kind_int & 0x1);
-    DCHECK_LT(kind_index, max_kind_count);
-    return kind_index;
+    // TODO(victorgomes): Deal with int32
+    switch (kind) {
+      case PACKED_SMI_ELEMENTS:
+      case PACKED_ELEMENTS:
+        return 0;
+      case HOLEY_SMI_ELEMENTS:
+      case HOLEY_ELEMENTS:
+        return 1;
+      case PACKED_DOUBLE_ELEMENTS:
+        return 2;
+      case HOLEY_DOUBLE_ELEMENTS:
+        return 3;
+      default:
+        UNREACHABLE();
+    }
   };
   auto index_to_elements_kind = [&](uint8_t kind_index) {
-    uint8_t kind_int;
-    kind_int = ((kind_index & 0x2) << 1) | (kind_index & 0x1);
-    return static_cast<ElementsKind>(kind_int);
+    // TODO(victorgomes): Deal with int32
+    switch (kind_index) {
+      case 0:
+        return PACKED_ELEMENTS;
+      case 1:
+        return HOLEY_ELEMENTS;
+      case 2:
+        return PACKED_DOUBLE_ELEMENTS;
+      case 3:
+        return HOLEY_DOUBLE_ELEMENTS;
+      default:
+        UNREACHABLE();
+    }
+    // uint8_t kind_int;
+    // kind_int = ((kind_index & 0x2) << 1) | (kind_index & 0x1);
+    // return static_cast<ElementsKind>(kind_int);
   };
 
   int unique_kind_count;

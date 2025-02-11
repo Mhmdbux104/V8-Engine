@@ -181,7 +181,7 @@ void Parser::ReportUnexpectedTokenAt(Scanner::Location location,
     case Token::kEos:
       message = MessageTemplate::kUnexpectedEOS;
       break;
-    case Token::kSmi:
+    case Token::kInt32:
     case Token::kNumber:
     case Token::kBigInt:
       message = MessageTemplate::kUnexpectedTokenNumber;
@@ -427,7 +427,7 @@ Expression* Parser::NewThrowError(Runtime::FunctionId id,
                                   MessageTemplate message,
                                   const AstRawString* arg, int pos) {
   ScopedPtrList<Expression> args(pointer_buffer());
-  args.Add(factory()->NewSmiLiteral(static_cast<int>(message), pos));
+  args.Add(factory()->NewIntLiteral(static_cast<int>(message), pos));
   args.Add(factory()->NewStringLiteral(arg, pos));
   CallRuntime* call_constructor = factory()->NewCallRuntime(id, args, pos);
   return factory()->NewThrow(call_constructor, pos);
@@ -481,9 +481,9 @@ Expression* Parser::ExpressionFromLiteral(Token::Value token, int pos) {
       return factory()->NewBooleanLiteral(true, pos);
     case Token::kFalseLiteral:
       return factory()->NewBooleanLiteral(false, pos);
-    case Token::kSmi: {
-      uint32_t value = scanner()->smi_value();
-      return factory()->NewSmiLiteral(value, pos);
+    case Token::kInt32: {
+      uint32_t value = scanner()->int32_value();
+      return factory()->NewIntLiteral(value, pos);
     }
     case Token::kNumber: {
       double value = scanner()->DoubleValue();
@@ -2326,7 +2326,7 @@ Statement* Parser::DesugarLexicalBindingsInForStatement(
   if (next) {
     first = NewTemporary(temp_name);
     VariableProxy* first_proxy = factory()->NewVariableProxy(first);
-    Expression* const1 = factory()->NewSmiLiteral(1, kNoSourcePosition);
+    Expression* const1 = factory()->NewIntLiteral(1, kNoSourcePosition);
     Assignment* assignment = factory()->NewAssignment(
         Token::kAssign, first_proxy, const1, kNoSourcePosition);
     Statement* assignment_statement =
@@ -2380,7 +2380,7 @@ Statement* Parser::DesugarLexicalBindingsInForStatement(
       Expression* compare = nullptr;
       // Make compare expression: first == 1.
       {
-        Expression* const1 = factory()->NewSmiLiteral(1, kNoSourcePosition);
+        Expression* const1 = factory()->NewIntLiteral(1, kNoSourcePosition);
         VariableProxy* first_proxy = factory()->NewVariableProxy(first);
         compare = factory()->NewCompareOperation(Token::kEq, first_proxy,
                                                  const1, kNoSourcePosition);
@@ -2389,7 +2389,7 @@ Statement* Parser::DesugarLexicalBindingsInForStatement(
       // Make statement: first = 0.
       {
         VariableProxy* first_proxy = factory()->NewVariableProxy(first);
-        Expression* const0 = factory()->NewSmiLiteral(0, kNoSourcePosition);
+        Expression* const0 = factory()->NewIntLiteral(0, kNoSourcePosition);
         Assignment* assignment = factory()->NewAssignment(
             Token::kAssign, first_proxy, const0, kNoSourcePosition);
         clear_first =
@@ -2404,7 +2404,7 @@ Statement* Parser::DesugarLexicalBindingsInForStatement(
     // Make statement: flag = 1.
     {
       VariableProxy* flag_proxy = factory()->NewVariableProxy(flag);
-      Expression* const1 = factory()->NewSmiLiteral(1, kNoSourcePosition);
+      Expression* const1 = factory()->NewIntLiteral(1, kNoSourcePosition);
       Assignment* assignment = factory()->NewAssignment(
           Token::kAssign, flag_proxy, const1, kNoSourcePosition);
       Statement* assignment_statement =
@@ -2426,7 +2426,7 @@ Statement* Parser::DesugarLexicalBindingsInForStatement(
     // Make cond expression for main loop: flag == 1.
     Expression* flag_cond = nullptr;
     {
-      Expression* const1 = factory()->NewSmiLiteral(1, kNoSourcePosition);
+      Expression* const1 = factory()->NewIntLiteral(1, kNoSourcePosition);
       VariableProxy* flag_proxy = factory()->NewVariableProxy(flag);
       flag_cond = factory()->NewCompareOperation(Token::kEq, flag_proxy, const1,
                                                  kNoSourcePosition);
@@ -2439,7 +2439,7 @@ Statement* Parser::DesugarLexicalBindingsInForStatement(
       // Make expression: flag = 0.
       {
         VariableProxy* flag_proxy = factory()->NewVariableProxy(flag);
-        Expression* const0 = factory()->NewSmiLiteral(0, kNoSourcePosition);
+        Expression* const0 = factory()->NewIntLiteral(0, kNoSourcePosition);
         compound_next = factory()->NewAssignment(Token::kAssign, flag_proxy,
                                                  const0, kNoSourcePosition);
       }
@@ -2472,7 +2472,7 @@ Statement* Parser::DesugarLexicalBindingsInForStatement(
       Expression* compare = nullptr;
       // Make compare expression: flag == 1.
       {
-        Expression* const1 = factory()->NewSmiLiteral(1, kNoSourcePosition);
+        Expression* const1 = factory()->NewIntLiteral(1, kNoSourcePosition);
         VariableProxy* flag_proxy = factory()->NewVariableProxy(flag);
         compare = factory()->NewCompareOperation(Token::kEq, flag_proxy, const1,
                                                  kNoSourcePosition);

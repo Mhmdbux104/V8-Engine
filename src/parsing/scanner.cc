@@ -697,7 +697,7 @@ bool Scanner::ScanDecimalDigits(bool allow_numeric_separator) {
   return true;
 }
 
-bool Scanner::ScanDecimalAsSmiWithNumericSeparators(uint64_t* value) {
+bool Scanner::ScanDecimalAsInt32WithNumericSeparators(uint64_t* value) {
   bool separator_seen = false;
   while (IsDecimalDigit(c0_) || c0_ == '_') {
     if (c0_ == '_') {
@@ -726,9 +726,10 @@ bool Scanner::ScanDecimalAsSmiWithNumericSeparators(uint64_t* value) {
   return true;
 }
 
-bool Scanner::ScanDecimalAsSmi(uint64_t* value, bool allow_numeric_separator) {
+bool Scanner::ScanDecimalAsInt32(uint64_t* value,
+                                 bool allow_numeric_separator) {
   if (allow_numeric_separator) {
-    return ScanDecimalAsSmiWithNumericSeparators(value);
+    return ScanDecimalAsInt32WithNumericSeparators(value);
   }
 
   while (IsDecimalDigit(c0_)) {
@@ -834,23 +835,23 @@ Token::Value Scanner::ScanNumber(bool seen_period) {
     // Parse decimal digits and allow trailing fractional part.
     if (IsDecimalNumberKind(kind)) {
       bool allow_numeric_separator = kind != DECIMAL_WITH_LEADING_ZERO;
-      // This is an optimization for parsing Decimal numbers as Smi's.
+      // This is an optimization for parsing Decimal numbers as Integers.
       if (at_start) {
         uint64_t value = 0;
         // scan subsequent decimal digits
-        if (!ScanDecimalAsSmi(&value, allow_numeric_separator)) {
+        if (!ScanDecimalAsInt32(&value, allow_numeric_separator)) {
           return Token::kIllegal;
         }
 
         if (next().literal_chars.one_byte_literal().length() <= 10 &&
-            value <= Smi::kMaxValue && c0_ != '.' && !IsIdentifierStart(c0_)) {
-          next().smi_value = static_cast<uint32_t>(value);
+            value <= INT32_MAX && c0_ != '.' && !IsIdentifierStart(c0_)) {
+          next().int32_value = static_cast<uint32_t>(value);
 
           if (kind == DECIMAL_WITH_LEADING_ZERO) {
             octal_pos_ = Location(start_pos, source_pos());
             octal_message_ = MessageTemplate::kStrictDecimalWithLeadingZero;
           }
-          return Token::kSmi;
+          return Token::kInt32;
         }
       }
 

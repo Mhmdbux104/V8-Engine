@@ -7,11 +7,13 @@
 
 #include "include/v8-fast-api-calls.h"
 #include "src/api/api.h"
+#include "src/base/logging.h"
 #include "src/common/assert-scope.h"
 #include "src/execution/microtask-queue.h"
 #include "src/flags/flags.h"
 #include "src/handles/handles-inl.h"
 #include "src/heap/heap-inl.h"
+#include "src/objects/elements-kind.h"
 #include "src/objects/foreign-inl.h"
 #include "src/objects/objects-inl.h"
 
@@ -308,6 +310,8 @@ bool CopyAndConvertArrayToCppBuffer(Local<Array> src, T* dst,
       CopySmiElementsToTypedBuffer(dst, length,
                                    i::Cast<i::FixedArray>(elements));
       return true;
+    case i::PACKED_INT32_ELEMENTS:
+      UNIMPLEMENTED();
     case i::PACKED_DOUBLE_ELEMENTS:
       CopyDoubleElementsToTypedBuffer(dst, length,
                                       i::Cast<i::FixedDoubleArray>(elements));

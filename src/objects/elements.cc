@@ -4,7 +4,10 @@
 
 #include "src/objects/elements.h"
 
+#include <cmath>
+
 #include "src/base/atomicops.h"
+#include "src/base/logging.h"
 #include "src/base/safe_conversions.h"
 #include "src/common/message-template.h"
 #include "src/execution/arguments.h"
@@ -16,12 +19,14 @@
 #include "src/heap/heap-write-barrier-inl.h"
 #include "src/numbers/conversions.h"
 #include "src/objects/arguments-inl.h"
+#include "src/objects/elements-kind.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/js-array-buffer-inl.h"
 #include "src/objects/js-array-inl.h"
 #include "src/objects/js-shared-array-inl.h"
 #include "src/objects/keys.h"
 #include "src/objects/objects-inl.h"
+#include "src/objects/objects.h"
 #include "src/objects/slots-atomic-inl.h"
 #include "src/objects/slots.h"
 #include "src/utils/utils.h"
@@ -48,6 +53,9 @@
 //         - FastPackedFrozenObjectElementsAccessor
 //         - FastHoleyFrozenObjectElementsAccessor
 //       - FastHoleyObjectElementsAccessor
+//     - FastInt32ElementsAccessor
+//       - FastPackedInt32ElementsAccessor
+//       - FastHoleyInt32ElementsAccessor
 //     - FastDoubleElementsAccessor
 //       - FastPackedDoubleElementsAccessor
 //       - FastHoleyDoubleElementsAccessor
@@ -112,6 +120,8 @@ enum Where { AT_START, AT_END };
   V(FastHoleySmiElementsAccessor, HOLEY_SMI_ELEMENTS, FixedArray)             \
   V(FastPackedObjectElementsAccessor, PACKED_ELEMENTS, FixedArray)            \
   V(FastHoleyObjectElementsAccessor, HOLEY_ELEMENTS, FixedArray)              \
+  V(FastPackedInt32ElementsAccessor, PACKED_INT32_ELEMENTS, FixedDoubleArray) \
+  V(FastHoleyInt32ElementsAccessor, HOLEY_INT32_ELEMENTS, FixedDoubleArray)   \
   V(FastPackedDoubleElementsAccessor, PACKED_DOUBLE_ELEMENTS,                 \
     FixedDoubleArray)                                                         \
   V(FastHoleyDoubleElementsAccessor, HOLEY_DOUBLE_ELEMENTS, FixedDoubleArray) \
@@ -187,7 +197,7 @@ WriteBarrierMode GetWriteBarrierMode(Tagged<FixedArrayBase> elements,
                                      ElementsKind kind,
                                      const DisallowGarbageCollection& promise) {
   if (IsSmiElementsKind(kind)) return SKIP_WRITE_BARRIER;
-  if (IsDoubleElementsKind(kind)) return SKIP_WRITE_BARRIER;
+  if (IsInt32OrDoubleElementsKind(kind)) return SKIP_WRITE_BARRIER;
   return elements->GetWriteBarrierMode(promise);
 }
 
@@ -270,6 +280,63 @@ void CopyDictionaryToObjectElements(Isolate* isolate,
       to->set(i + to_start, value, write_barrier_mode);
     } else {
       to->set_the_hole(isolate, i + to_start);
+    }
+  }
+}
+
+// NOTE: this method violates the handlified function signature convention:
+// raw pointer parameters in the function that allocates.
+// See ElementsAccessorBase::CopyElements() for details.
+void CopyInt32ToObjectElements(Isolate* isolate,
+                               Tagged<FixedArrayBase> from_base,
+                               uint32_t from_start,
+                               Tagged<FixedArrayBase> to_base,
+                               uint32_t to_start, int raw_copy_size) {
+  int copy_size = raw_copy_size;
+  if (raw_copy_size < 0) {
+    DisallowGarbageCollection no_gc;
+    DCHECK_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
+    copy_size = std::min(from_base->length() - from_start,
+                         to_base->length() - to_start);
+    // Also initialize the area that will be copied over since HeapNumber
+    // allocation below can cause an incremental marking step, requiring all
+    // existing heap objects to be propertly initialized.
+    int start = to_start;
+    int length = to_base->length() - start;
+    if (length > 0) {
+      MemsetTagged(Cast<FixedArray>(to_base)->RawFieldOfElementAt(start),
+                   ReadOnlyRoots(isolate).the_hole_value(), length);
+    }
+  }
+
+  DCHECK((copy_size + static_cast<int>(to_start)) <= to_base->length() &&
+         (copy_size + static_cast<int>(from_start)) <= from_base->length());
+  if (copy_size == 0) return;
+
+  // From here on, the code below could actually allocate. Therefore the raw
+  // values are wrapped into handles.
+  DirectHandle<FixedDoubleArray> from(Cast<FixedDoubleArray>(from_base),
+                                      isolate);
+  DirectHandle<FixedArray> to(Cast<FixedArray>(to_base), isolate);
+
+  // Use an outer loop to not waste too much time on creating HandleScopes.
+  // On the other hand we might overflow a single handle scope depending on
+  // the copy_size.
+  int offset = 0;
+  while (offset < copy_size) {
+    HandleScope scope(isolate);
+    offset += 100;
+    for (int i = offset - 100; i < offset && i < copy_size; ++i) {
+      if (from->is_the_hole(i + from_start)) {
+        to->set(i + to_start, ReadOnlyRoots(isolate).the_hole_value(),
+                UPDATE_WRITE_BARRIER);
+      } else {
+        int32_t value =
+            static_cast<int32_t>(from->get_representation(i + from_start));
+        to->set(i + to_start,
+                *isolate->factory()->NewNumber(static_cast<double>(value)),
+                UPDATE_WRITE_BARRIER);
+      }
     }
   }
 }
@@ -361,6 +428,169 @@ void CopyDoubleToDoubleElements(Tagged<FixedArrayBase> from_base,
 #endif
 }
 
+void CopySmiToInt32Elements(Tagged<FixedArrayBase> from_base,
+                            uint32_t from_start, Tagged<FixedArrayBase> to_base,
+                            uint32_t to_start, int raw_copy_size) {
+  DisallowGarbageCollection no_gc;
+  int copy_size = raw_copy_size;
+  if (raw_copy_size < 0) {
+    DCHECK_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
+    copy_size = from_base->length() - from_start;
+    for (int i = to_start + copy_size; i < to_base->length(); ++i) {
+      Cast<FixedDoubleArray>(to_base)->set_the_hole(i);
+    }
+  }
+  DCHECK((copy_size + static_cast<int>(to_start)) <= to_base->length() &&
+         (copy_size + static_cast<int>(from_start)) <= from_base->length());
+  if (copy_size == 0) return;
+  Tagged<FixedArray> from = Cast<FixedArray>(from_base);
+  Tagged<FixedDoubleArray> to = Cast<FixedDoubleArray>(to_base);
+  Tagged<Object> the_hole = GetReadOnlyRoots().the_hole_value();
+  for (uint32_t from_end = from_start + static_cast<uint32_t>(copy_size);
+       from_start < from_end; from_start++, to_start++) {
+    Tagged<Object> hole_or_smi = from->get(from_start);
+    if (hole_or_smi == the_hole) {
+      to->set_the_hole(to_start);
+    } else {
+      to->set_representation(to_start,
+                             static_cast<uint64_t>(Smi::ToInt(hole_or_smi)));
+    }
+  }
+}
+
+void CopyPackedSmiToInt32Elements(Tagged<FixedArrayBase> from_base,
+                                  uint32_t from_start,
+                                  Tagged<FixedArrayBase> to_base,
+                                  uint32_t to_start, int packed_size,
+                                  int raw_copy_size) {
+  DisallowGarbageCollection no_gc;
+  int copy_size = raw_copy_size;
+  uint32_t to_end;
+  if (raw_copy_size < 0) {
+    DCHECK_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
+    copy_size = packed_size - from_start;
+    to_end = to_base->length();
+    for (uint32_t i = to_start + copy_size; i < to_end; ++i) {
+      Cast<FixedDoubleArray>(to_base)->set_the_hole(i);
+    }
+  } else {
+    to_end = to_start + static_cast<uint32_t>(copy_size);
+  }
+  DCHECK(static_cast<int>(to_end) <= to_base->length());
+  DCHECK(packed_size >= 0 && packed_size <= copy_size);
+  DCHECK((copy_size + static_cast<int>(to_start)) <= to_base->length() &&
+         (copy_size + static_cast<int>(from_start)) <= from_base->length());
+  if (copy_size == 0) return;
+  Tagged<FixedArray> from = Cast<FixedArray>(from_base);
+  Tagged<FixedDoubleArray> to = Cast<FixedDoubleArray>(to_base);
+  for (uint32_t from_end = from_start + static_cast<uint32_t>(packed_size);
+       from_start < from_end; from_start++, to_start++) {
+    Tagged<Object> smi = from->get(from_start);
+    DCHECK(IsSmi(smi));
+    to->set_representation(to_start,
+                           static_cast<uint64_t>(static_cast<uint32_t>(
+                               static_cast<int32_t>(Smi::ToInt(smi)))));
+  }
+}
+
+void CopyDoubleToInt32Elements(Tagged<FixedArrayBase> from_base,
+                               uint32_t from_start,
+                               Tagged<FixedArrayBase> to_base,
+                               uint32_t to_start, int raw_copy_size) {
+  DisallowGarbageCollection no_gc;
+  int copy_size = raw_copy_size;
+  if (raw_copy_size < 0) {
+    DCHECK_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
+    copy_size = std::min(from_base->length() - from_start,
+                         to_base->length() - to_start);
+    for (int i = to_start + copy_size; i < to_base->length(); ++i) {
+      Cast<FixedDoubleArray>(to_base)->set_the_hole(i);
+    }
+  }
+  DCHECK((copy_size + static_cast<int>(to_start)) <= to_base->length() &&
+         (copy_size + static_cast<int>(from_start)) <= from_base->length());
+  if (copy_size == 0) return;
+  Tagged<FixedDoubleArray> from = Cast<FixedDoubleArray>(from_base);
+  Tagged<FixedDoubleArray> to = Cast<FixedDoubleArray>(to_base);
+  for (uint32_t from_end = from_start + static_cast<uint32_t>(copy_size);
+       from_start < from_end; from_start++, to_start++) {
+    if (from->is_the_hole(from_start)) {
+      to->set_the_hole(to_start);
+    } else {
+      double double_value = from->get_scalar(from_start);
+      int32_t value = static_cast<int32_t>(double_value);
+      DCHECK((double)value == double_value);
+      DCHECK(double_value != 0 || !std::signbit(double_value));
+      to->set_representation(to_start, static_cast<uint64_t>(value));
+    }
+  }
+}
+
+void CopyObjectToInt32Elements(Tagged<FixedArrayBase> from_base,
+                               uint32_t from_start,
+                               Tagged<FixedArrayBase> to_base,
+                               uint32_t to_start, int raw_copy_size) {
+  DisallowGarbageCollection no_gc;
+  int copy_size = raw_copy_size;
+  if (raw_copy_size < 0) {
+    DCHECK_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
+    copy_size = from_base->length() - from_start;
+    for (int i = to_start + copy_size; i < to_base->length(); ++i) {
+      Cast<FixedDoubleArray>(to_base)->set_the_hole(i);
+    }
+  }
+  DCHECK((copy_size + static_cast<int>(to_start)) <= to_base->length() &&
+         (copy_size + static_cast<int>(from_start)) <= from_base->length());
+  if (copy_size == 0) return;
+  Tagged<FixedArray> from = Cast<FixedArray>(from_base);
+  Tagged<FixedDoubleArray> to = Cast<FixedDoubleArray>(to_base);
+  Tagged<Hole> the_hole = GetReadOnlyRoots().the_hole_value();
+  for (uint32_t from_end = from_start + copy_size; from_start < from_end;
+       from_start++, to_start++) {
+    Tagged<Object> hole_or_object = from->get(from_start);
+    if (hole_or_object == the_hole) {
+      to->set_the_hole(to_start);
+    } else {
+      int32_t value;
+      CHECK(Object::ToInt32(hole_or_object, &value));
+      to->set_representation(to_start, static_cast<uint64_t>(value));
+    }
+  }
+}
+
+void CopyDictionaryToInt32Elements(Isolate* isolate,
+                                   Tagged<FixedArrayBase> from_base,
+                                   uint32_t from_start,
+                                   Tagged<FixedArrayBase> to_base,
+                                   uint32_t to_start, int raw_copy_size) {
+  DisallowGarbageCollection no_gc;
+  Tagged<NumberDictionary> from = Cast<NumberDictionary>(from_base);
+  int copy_size = raw_copy_size;
+  if (copy_size < 0) {
+    DCHECK_EQ(kCopyToEndAndInitializeToHole, copy_size);
+    copy_size = from->max_number_key() + 1 - from_start;
+    for (int i = to_start + copy_size; i < to_base->length(); ++i) {
+      Cast<FixedDoubleArray>(to_base)->set_the_hole(i);
+    }
+  }
+  if (copy_size == 0) return;
+  Tagged<FixedDoubleArray> to = Cast<FixedDoubleArray>(to_base);
+  uint32_t to_length = to->length();
+  if (to_start + copy_size > to_length) {
+    copy_size = to_length - to_start;
+  }
+  for (int i = 0; i < copy_size; i++) {
+    InternalIndex entry = from->FindEntry(isolate, i + from_start);
+    if (entry.is_found()) {
+      int32_t value;
+      CHECK(Object::ToInt32(from->ValueAt(entry), &value));
+      to->set_representation(i + to_start, static_cast<uint64_t>(value));
+    } else {
+      to->set_the_hole(i + to_start);
+    }
+  }
+}
+
 void CopySmiToDoubleElements(Tagged<FixedArrayBase> from_base,
                              uint32_t from_start,
                              Tagged<FixedArrayBase> to_base, uint32_t to_start,
@@ -421,6 +651,36 @@ void CopyPackedSmiToDoubleElements(Tagged<FixedArrayBase> from_base,
     Tagged<Object> smi = from->get(from_start);
     DCHECK(!IsTheHole(smi));
     to->set(to_start, Smi::ToInt(smi));
+  }
+}
+
+void CopyInt32ToDoubleElements(Tagged<FixedArrayBase> from_base,
+                               uint32_t from_start,
+                               Tagged<FixedArrayBase> to_base,
+                               uint32_t to_start, int raw_copy_size) {
+  DisallowGarbageCollection no_gc;
+  int copy_size = raw_copy_size;
+  if (raw_copy_size < 0) {
+    DCHECK_EQ(kCopyToEndAndInitializeToHole, raw_copy_size);
+    copy_size = std::min(from_base->length() - from_start,
+                         to_base->length() - to_start);
+    for (int i = to_start + copy_size; i < to_base->length(); ++i) {
+      Cast<FixedDoubleArray>(to_base)->set_the_hole(i);
+    }
+  }
+  DCHECK((copy_size + static_cast<int>(to_start)) <= to_base->length() &&
+         (copy_size + static_cast<int>(from_start)) <= from_base->length());
+  if (copy_size == 0) return;
+  Tagged<FixedDoubleArray> from = Cast<FixedDoubleArray>(from_base);
+  Tagged<FixedDoubleArray> to = Cast<FixedDoubleArray>(to_base);
+  for (uint32_t from_end = from_start + static_cast<uint32_t>(copy_size);
+       from_start < from_end; from_start++, to_start++) {
+    if (from->is_the_hole(from_start)) {
+      to->set_the_hole(to_start);
+    } else {
+      to->set(to_start,
+              static_cast<int32_t>(from->get_representation(from_start)));
+    }
   }
 }
 
@@ -911,7 +1171,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
     DirectHandle<FixedArrayBase> new_elements;
     // TODO(victorgomes): Retrieve native context in optimized code
     // and remove the check isolate->context().is_null().
-    if (IsDoubleElementsKind(kind())) {
+    if (IsInt32OrDoubleElementsKind(kind())) {
       if (!isolate->context().is_null() &&
           !base::IsInRange(capacity, 0, FixedDoubleArray::kMaxLength)) {
         THROW_NEW_ERROR(isolate,
@@ -956,14 +1216,16 @@ class ElementsAccessorBase : public InternalElementsAccessor {
 
       DirectHandle<FixedArrayBase> from_elements(object->elements(), isolate);
       if (object->elements() == ReadOnlyRoots(isolate).empty_fixed_array() ||
-          IsDoubleElementsKind(from_kind) == IsDoubleElementsKind(to_kind)) {
+          IsInt32OrDoubleElementsKind(from_kind) ==
+              IsInt32OrDoubleElementsKind(to_kind)) {
         // No change is needed to the elements() buffer, the transition
         // only requires a map change.
         JSObject::MigrateToMap(isolate, object, to_map);
       } else {
-        DCHECK(
-            (IsSmiElementsKind(from_kind) && IsDoubleElementsKind(to_kind)) ||
-            (IsDoubleElementsKind(from_kind) && IsObjectElementsKind(to_kind)));
+        DCHECK((IsSmiElementsKind(from_kind) &&
+                IsInt32OrDoubleElementsKind(to_kind)) ||
+               (IsInt32OrDoubleElementsKind(from_kind) &&
+                IsObjectElementsKind(to_kind)));
         uint32_t capacity = static_cast<uint32_t>(object->elements()->length());
         DirectHandle<FixedArrayBase> elements;
         ASSIGN_RETURN_ON_EXCEPTION_VALUE(
@@ -995,7 +1257,8 @@ class ElementsAccessorBase : public InternalElementsAccessor {
                                               object->GetIsolate());
     // This method should only be called if there's a reason to update the
     // elements.
-    DCHECK(IsDoubleElementsKind(from_kind) != IsDoubleElementsKind(kind()) ||
+    DCHECK(IsInt32OrDoubleElementsKind(from_kind) !=
+               IsInt32OrDoubleElementsKind(kind()) ||
            IsDictionaryElementsKind(from_kind) ||
            static_cast<uint32_t>(old_elements->length()) < capacity);
     return Subclass::BasicGrowCapacityAndConvertImpl(
@@ -1050,7 +1313,7 @@ class ElementsAccessorBase : public InternalElementsAccessor {
                                               object->GetIsolate());
     uint32_t new_capacity = JSObject::NewElementsCapacity(index + 1);
     DCHECK(static_cast<uint32_t>(old_elements->length()) < new_capacity);
-    const uint32_t kMaxLength = IsDoubleElementsKind(kind())
+    const uint32_t kMaxLength = IsInt32OrDoubleElementsKind(kind())
                                     ? FixedDoubleArray::kMaxLength
                                     : FixedArray::kMaxLength;
     if (new_capacity > kMaxLength) {
@@ -2204,7 +2467,8 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     ElementsKind from_kind = object->GetElementsKind();
     ElementsKind to_kind = Subclass::kind();
     if (IsDictionaryElementsKind(from_kind) ||
-        IsDoubleElementsKind(from_kind) != IsDoubleElementsKind(to_kind) ||
+        IsInt32OrDoubleElementsKind(from_kind) !=
+            IsInt32OrDoubleElementsKind(to_kind) ||
         Subclass::GetCapacityImpl(*object, object->elements()) !=
             new_capacity) {
       MAYBE_RETURN(Subclass::GrowCapacityAndConvertImpl(object, new_capacity),
@@ -2285,7 +2549,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     Tagged<Map> map = elements->map();
     if (IsSmiOrObjectElementsKind(KindTraits::Kind)) {
       DCHECK_NE(map, ReadOnlyRoots(heap).fixed_double_array_map());
-    } else if (IsDoubleElementsKind(KindTraits::Kind)) {
+    } else if (IsInt32OrDoubleElementsKind(KindTraits::Kind)) {
       DCHECK_NE(map, ReadOnlyRoots(heap).fixed_cow_array_map());
       if (map == ReadOnlyRoots(heap).fixed_array_map()) DCHECK_EQ(0u, length);
     } else {
@@ -2305,6 +2569,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
                                   IsTheHole(element, isolate)));
       }
     } else if (KindTraits::Kind == PACKED_ELEMENTS ||
+               KindTraits::Kind == PACKED_INT32_ELEMENTS ||
                KindTraits::Kind == PACKED_DOUBLE_ELEMENTS) {
       for (int i = 0; i < length_int; i++) {
         DCHECK(!backing_store->is_the_hole(isolate, i));
@@ -2441,7 +2706,7 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
         } else {
           // Search for The Hole in HOLEY_DOUBLE_ELEMENTS or
           // PACKED_DOUBLE_ELEMENTS.
-          DCHECK(IsDoubleElementsKind(Subclass::kind()));
+          DCHECK(IsInt32OrDoubleElementsKind(Subclass::kind()));
           Tagged<FixedDoubleArray> elements =
               Cast<FixedDoubleArray>(receiver->elements());
 
@@ -2474,7 +2739,22 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
     } else {
       if (!IsNaN(value)) {
         double search_number = Object::NumberValue(value);
-        if (IsDoubleElementsKind(Subclass::kind())) {
+        if (IsInt32ElementsKind(Subclass::kind())) {
+          // Search for non-NaN Number in PACKED_DOUBLE_ELEMENTS or
+          // HOLEY_DOUBLE_ELEMENTS --- Skip TheHole, and trust UCOMISD or
+          // similar operation for result.
+          Tagged<FixedDoubleArray> elements =
+              Cast<FixedDoubleArray>(receiver->elements());
+
+          for (size_t k = start_from; k < length; ++k) {
+            if (elements->is_the_hole(static_cast<int>(k))) continue;
+            if (static_cast<double>(elements->get_representation(
+                    static_cast<int>(k))) == search_number) {
+              return Just(true);
+            }
+          }
+          return Just(false);
+        } else if (IsDoubleElementsKind(Subclass::kind())) {
           // Search for non-NaN Number in PACKED_DOUBLE_ELEMENTS or
           // HOLEY_DOUBLE_ELEMENTS --- Skip TheHole, and trust UCOMISD or
           // similar operation for result.
@@ -2508,7 +2788,9 @@ class FastElementsAccessor : public ElementsAccessorBase<Subclass, KindTraits> {
         // abort if ElementsKind is PACKED_SMI_ELEMENTS or HOLEY_SMI_ELEMENTS
         if (IsSmiElementsKind(Subclass::kind())) return Just(false);
 
-        if (IsDoubleElementsKind(Subclass::kind())) {
+        if (IsInt32ElementsKind(Subclass::kind())) {
+          return Just(false);
+        } else if (IsDoubleElementsKind(Subclass::kind())) {
           // Search for NaN in PACKED_DOUBLE_ELEMENTS or
           // HOLEY_DOUBLE_ELEMENTS --- Skip The Hole and trust
           // std::isnan(elementK) for result
@@ -2691,6 +2973,14 @@ class FastSmiOrObjectElementsAccessor
         CopyObjectToObjectElements(isolate, from, from_kind, from_start, to,
                                    to_kind, to_start, copy_size);
         break;
+      case PACKED_INT32_ELEMENTS:
+      case HOLEY_INT32_ELEMENTS: {
+        AllowGarbageCollection allow_allocation;
+        DCHECK(IsObjectElementsKind(to_kind));
+        CopyInt32ToObjectElements(isolate, from, from_start, to, to_start,
+                                  copy_size);
+        break;
+      }
       case PACKED_DOUBLE_ELEMENTS:
       case HOLEY_DOUBLE_ELEMENTS: {
         AllowGarbageCollection allow_allocation;
@@ -3113,6 +3403,166 @@ template <ElementsKind Kind, typename ElementType, ElementsKind SourceKind,
 struct CopyBetweenBackingStoresImpl;
 
 template <typename Subclass, typename KindTraits>
+class FastInt32ElementsAccessor
+    : public FastElementsAccessor<Subclass, KindTraits> {
+ public:
+  static Handle<Object> GetImpl(Isolate* isolate,
+                                Tagged<FixedArrayBase> backing_store,
+                                InternalIndex entry) {
+    uint64_t repr = Cast<FixedDoubleArray>(backing_store)
+                        ->get_representation(entry.as_int());
+    if (repr == kHoleNanInt64) {
+      return isolate->factory()->the_hole_value();
+    }
+    DCHECK((repr >> 32) == 0);
+    int32_t value = static_cast<int32_t>(repr);
+    if (Smi::IsValid(value)) {
+      return handle(Smi::FromInt(value), isolate);
+    }
+    return isolate->factory()->NewNumber(value);
+  }
+
+  static inline void SetImpl(DirectHandle<JSObject> holder, InternalIndex entry,
+                             Tagged<Object> value) {
+    SetImpl(holder->elements(), entry, value);
+  }
+
+  static inline void SetImpl(Tagged<FixedArrayBase> backing_store,
+                             InternalIndex entry, Tagged<Object> value) {
+    int32_t int32_value;
+    CHECK(Object::ToInt32(value, &int32_value));
+    Cast<FixedDoubleArray>(backing_store)
+        ->set_representation(entry.as_int(),
+                             static_cast<uint32_t>(int32_value));
+  }
+
+  static inline void SetImpl(Tagged<FixedArrayBase> backing_store,
+                             InternalIndex entry, Tagged<Object> value,
+                             WriteBarrierMode mode) {
+    int32_t int32_value;
+    CHECK(Object::ToInt32(value, &int32_value));
+    Cast<FixedDoubleArray>(backing_store)
+        ->set_representation(entry.as_int(),
+                             static_cast<uint32_t>(int32_value));
+  }
+
+  static void CopyElementsImpl(Isolate* isolate, Tagged<FixedArrayBase> from,
+                               uint32_t from_start, Tagged<FixedArrayBase> to,
+                               ElementsKind from_kind, uint32_t to_start,
+                               int packed_size, int copy_size) {
+    DisallowGarbageCollection no_gc;
+    switch (from_kind) {
+      case PACKED_SMI_ELEMENTS:
+        CopyPackedSmiToInt32Elements(from, from_start, to, to_start,
+                                     packed_size, copy_size);
+        break;
+      case HOLEY_SMI_ELEMENTS:
+        CopySmiToInt32Elements(from, from_start, to, to_start, copy_size);
+        break;
+      case PACKED_INT32_ELEMENTS:
+      case HOLEY_INT32_ELEMENTS:
+        // We copy the int32 values as if they were doubles.
+        CopyDoubleToDoubleElements(from, from_start, to, to_start, copy_size);
+        break;
+      case PACKED_DOUBLE_ELEMENTS:
+      case HOLEY_DOUBLE_ELEMENTS:
+        CopyDoubleToInt32Elements(from, from_start, to, to_start, copy_size);
+        break;
+      case PACKED_ELEMENTS:
+      case PACKED_FROZEN_ELEMENTS:
+      case PACKED_SEALED_ELEMENTS:
+      case PACKED_NONEXTENSIBLE_ELEMENTS:
+      case HOLEY_ELEMENTS:
+      case HOLEY_FROZEN_ELEMENTS:
+      case HOLEY_SEALED_ELEMENTS:
+      case HOLEY_NONEXTENSIBLE_ELEMENTS:
+      case SHARED_ARRAY_ELEMENTS:
+        CopyObjectToInt32Elements(from, from_start, to, to_start, copy_size);
+        break;
+      case DICTIONARY_ELEMENTS:
+        CopyDictionaryToInt32Elements(isolate, from, from_start, to, to_start,
+                                      copy_size);
+        break;
+      case FAST_SLOPPY_ARGUMENTS_ELEMENTS:
+      case SLOW_SLOPPY_ARGUMENTS_ELEMENTS:
+      case FAST_STRING_WRAPPER_ELEMENTS:
+      case SLOW_STRING_WRAPPER_ELEMENTS:
+      case WASM_ARRAY_ELEMENTS:
+      case NO_ELEMENTS:
+#define TYPED_ARRAY_CASE(Type, type, TYPE, ctype) case TYPE##_ELEMENTS:
+        TYPED_ARRAYS(TYPED_ARRAY_CASE)
+        RAB_GSAB_TYPED_ARRAYS(TYPED_ARRAY_CASE)
+#undef TYPED_ARRAY_CASE
+        // This function is currently only used for JSArrays with non-zero
+        // length.
+        UNREACHABLE();
+    }
+  }
+
+  static Maybe<bool> CollectValuesOrEntriesImpl(
+      Isolate* isolate, DirectHandle<JSObject> object,
+      DirectHandle<FixedArray> values_or_entries, bool get_entries,
+      int* nof_items, PropertyFilter filter) {
+    DirectHandle<FixedDoubleArray> elements(
+        Cast<FixedDoubleArray>(object->elements()), isolate);
+    int count = 0;
+    uint32_t length = elements->length();
+    for (uint32_t index = 0; index < length; ++index) {
+      InternalIndex entry(index);
+      if (!Subclass::HasEntryImpl(isolate, *elements, entry)) continue;
+      DirectHandle<Object> value = Subclass::GetImpl(isolate, *elements, entry);
+      if (get_entries) {
+        value = MakeEntryPair(isolate, index, value);
+      }
+      values_or_entries->set(count++, *value);
+    }
+    *nof_items = count;
+    return Just(true);
+  }
+
+  static Maybe<int64_t> IndexOfValueImpl(Isolate* isolate,
+                                         DirectHandle<JSObject> receiver,
+                                         DirectHandle<Object> search_value,
+                                         size_t start_from, size_t length) {
+    DCHECK(JSObject::PrototypeHasNoElements(isolate, *receiver));
+    DisallowGarbageCollection no_gc;
+    Tagged<FixedArrayBase> elements_base = receiver->elements();
+    length = std::min(static_cast<size_t>(elements_base->length()), length);
+
+    if (start_from >= length) return Just<int64_t>(-1);
+    int32_t value;
+    if (!Object::ToInt32(*search_value, &value)) {
+      return Just<int64_t>(-1);
+    }
+
+    Tagged<FixedDoubleArray> elements =
+        Cast<FixedDoubleArray>(receiver->elements());
+    static_assert(FixedDoubleArray::kMaxLength <=
+                  std::numeric_limits<int>::max());
+    for (size_t k = start_from; k < length; ++k) {
+      int k_int = static_cast<int>(k);
+      if (elements->is_the_hole(k_int)) {
+        continue;
+      }
+      if (static_cast<int32_t>(elements->get_representation(k_int)) == value) {
+        return Just<int64_t>(k);
+      }
+    }
+    return Just<int64_t>(-1);
+  }
+};
+
+class FastPackedInt32ElementsAccessor
+    : public FastInt32ElementsAccessor<
+          FastPackedInt32ElementsAccessor,
+          ElementsKindTraits<PACKED_INT32_ELEMENTS>> {};
+
+class FastHoleyInt32ElementsAccessor
+    : public FastInt32ElementsAccessor<
+          FastHoleyInt32ElementsAccessor,
+          ElementsKindTraits<HOLEY_INT32_ELEMENTS>> {};
+
+template <typename Subclass, typename KindTraits>
 class FastDoubleElementsAccessor
     : public FastElementsAccessor<Subclass, KindTraits> {
  public:
@@ -3159,6 +3609,10 @@ class FastDoubleElementsAccessor
         break;
       case HOLEY_SMI_ELEMENTS:
         CopySmiToDoubleElements(from, from_start, to, to_start, copy_size);
+        break;
+      case PACKED_INT32_ELEMENTS:
+      case HOLEY_INT32_ELEMENTS:
+        CopyInt32ToDoubleElements(from, from_start, to, to_start, copy_size);
         break;
       case PACKED_DOUBLE_ELEMENTS:
       case HOLEY_DOUBLE_ELEMENTS:
@@ -4059,7 +4513,7 @@ class TypedElementsAccessor
       }
       return true;
     } else if (kind == PACKED_DOUBLE_ELEMENTS) {
-      // Fast-path for packed double kind. We avoid boxing and then immediately
+      // Fast-path for packed int32 kind. We avoid boxing and then immediately
       // unboxing the double here by using get_scalar.
       Tagged<FixedDoubleArray> source_store =
           Cast<FixedDoubleArray>(source->elements());
@@ -4071,6 +4525,22 @@ class TypedElementsAccessor
         SetImpl(dest_data + i, FromScalar(elem), destination_shared);
       }
       return true;
+    } else if (kind == PACKED_INT32_ELEMENTS) {
+      // Fast-path for packed double kind. We avoid boxing and then immediately
+      // unboxing the double here by using get_scalar.
+      Tagged<FixedDoubleArray> source_store =
+          Cast<FixedDoubleArray>(source->elements());
+
+      for (size_t i = 0; i < length; i++) {
+        // Use the from_double conversion for this specific TypedArray type,
+        // rather than relying on C++ to convert elem.
+        int32_t elem = static_cast<int32_t>(
+            source_store->get_representation(static_cast<int>(i)));
+        SetImpl(dest_data + i, FromScalar(elem), destination_shared);
+      }
+      return true;
+    } else if (kind == HOLEY_INT32_ELEMENTS) {
+      UNREACHABLE();
     } else if (kind == HOLEY_DOUBLE_ELEMENTS) {
       Tagged<FixedDoubleArray> source_store =
           Cast<FixedDoubleArray>(source->elements());
@@ -5578,7 +6048,7 @@ MaybeDirectHandle<Object> ArrayConstructInitializeElements(
   // Allocate an appropriately typed elements array.
   ElementsKind elements_kind = array->GetElementsKind();
   DirectHandle<FixedArrayBase> elms;
-  if (IsDoubleElementsKind(elements_kind)) {
+  if (IsInt32OrDoubleElementsKind(elements_kind)) {
     elms =
         Cast<FixedArrayBase>(factory->NewFixedDoubleArray(number_of_elements));
   } else {
@@ -5733,7 +6203,8 @@ DirectHandle<JSArray> ElementsAccessor::Concat(Isolate* isolate,
     for (uint32_t i = 0; i < concat_size; i++) {
       Tagged<Object> arg = (*args)[i];
       ElementsKind arg_kind = Cast<JSArray>(arg)->GetElementsKind();
-      has_raw_doubles = has_raw_doubles || IsDoubleElementsKind(arg_kind);
+      has_raw_doubles =
+          has_raw_doubles || IsInt32OrDoubleElementsKind(arg_kind);
       is_holey = is_holey || IsHoleyElementsKind(arg_kind);
       result_elements_kind =
           GetMoreGeneralElementsKind(result_elements_kind, arg_kind);

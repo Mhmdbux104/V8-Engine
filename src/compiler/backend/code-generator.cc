@@ -261,6 +261,7 @@ void CodeGenerator::AssembleCode() {
     DCHECK(call_descriptor->IsJSFunctionCall());
     masm()->RecordComment("-- Prologue: check for deoptimization --");
     BailoutIfDeoptimized();
+    // masm()->DebugBreak();
   }
 
   // Define deoptimization literals for all inlined functions.

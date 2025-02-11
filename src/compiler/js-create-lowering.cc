@@ -6,6 +6,7 @@
 
 #include <optional>
 
+#include "src/base/logging.h"
 #include "src/compiler/access-builder.h"
 #include "src/compiler/allocation-builder-inl.h"
 #include "src/compiler/common-operator.h"
@@ -21,6 +22,7 @@
 #include "src/execution/protectors.h"
 #include "src/objects/arguments.h"
 #include "src/objects/contexts.h"
+#include "src/objects/elements-kind.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/heap-number.h"
 #include "src/objects/js-collection-iterator.h"
@@ -493,6 +495,10 @@ Reduction JSCreateLowering::ReduceNewArray(
       jsgraph()->ConstantNoHole(JSArray::kInitialMaxFastElementArray), effect,
       control);
 
+  if (IsInt32ElementsKind(initial_map.elements_kind())) {
+    UNREACHABLE();
+  }
+
   // Construct elements and properties for the resulting JSArray.
   Node* elements = effect =
       graph()->NewNode(IsDoubleElementsKind(initial_map.elements_kind())
@@ -593,6 +599,14 @@ Reduction JSCreateLowering::ReduceNewArray(
       if (!NodeProperties::GetType(value).Is(Type::SignedSmall())) {
         value = effect = graph()->NewNode(
             simplified()->CheckSmi(FeedbackSource()), value, effect, control);
+      }
+    }
+  } else if (IsInt32ElementsKind(elements_kind)) {
+    for (auto& value : values) {
+      if (!NodeProperties::GetType(value).Is(Type::Signed32())) {
+        value = effect = graph()->NewNode(
+            simplified()->CheckNumberFitsInt32(FeedbackSource()), value, effect,
+            control);
       }
     }
   } else if (IsDoubleElementsKind(elements_kind)) {
@@ -723,6 +737,9 @@ Reduction JSCreateLowering::ReduceJSCreateArray(Node* node) {
     if (values_all_smis) {
       // Smis can be stored with any elements kind.
     } else if (values_all_numbers) {
+      // if (elements_kind == PACKED_INT32_ELEMENTS) {
+      //   UNREACHABLE();
+      // }
       elements_kind = GetMoreGeneralElementsKind(
           elements_kind, IsHoleyElementsKind(elements_kind)
                              ? HOLEY_DOUBLE_ELEMENTS
@@ -1687,10 +1704,14 @@ Node* JSCreateLowering::AllocateElements(Node* effect, Node* control,
   DCHECK_LE(1, capacity);
   DCHECK_LE(capacity, JSArray::kInitialMaxFastElementArray);
 
-  Handle<Map> elements_map = IsDoubleElementsKind(elements_kind)
+  // if (IsInt32ElementsKind(elements_kind)) {
+  //   UNREACHABLE();
+  // }
+
+  Handle<Map> elements_map = IsInt32OrDoubleElementsKind(elements_kind)
                                  ? factory()->fixed_double_array_map()
                                  : factory()->fixed_array_map();
-  ElementAccess access = IsDoubleElementsKind(elements_kind)
+  ElementAccess access = IsInt32OrDoubleElementsKind(elements_kind)
                              ? AccessBuilder::ForFixedDoubleArrayElement()
                              : AccessBuilder::ForFixedArrayElement();
   Node* value = jsgraph()->TheHoleConstant();
@@ -1713,19 +1734,33 @@ Node* JSCreateLowering::AllocateElements(Node* effect, Node* control,
   DCHECK_LE(1, capacity);
   DCHECK_LE(capacity, JSArray::kInitialMaxFastElementArray);
 
-  Handle<Map> elements_map = IsDoubleElementsKind(elements_kind)
+  // if (IsInt32ElementsKind(elements_kind)) {
+  //   UNREACHABLE();
+  // }
+
+  Handle<Map> elements_map = IsInt32OrDoubleElementsKind(elements_kind)
                                  ? factory()->fixed_double_array_map()
                                  : factory()->fixed_array_map();
-  ElementAccess access = IsDoubleElementsKind(elements_kind)
-                             ? AccessBuilder::ForFixedDoubleArrayElement()
-                             : AccessBuilder::ForFixedArrayElement();
+  ElementAccess access =
+      IsInt32ElementsKind(elements_kind)
+          ? AccessBuilder::ForFixedDoubleArrayElementAsInt32()
+      : IsDoubleElementsKind(elements_kind)
+          ? AccessBuilder::ForFixedDoubleArrayElement()
+          : AccessBuilder::ForFixedArrayElement();
 
   // Actually allocate the backing store.
   AllocationBuilder a(jsgraph(), broker(), effect, control);
   a.AllocateArray(capacity, MakeRef(broker(), elements_map), allocation);
   for (int i = 0; i < capacity; ++i) {
-    Node* index = jsgraph()->ConstantNoHole(i);
-    a.Store(access, index, values[i]);
+    if (IsInt32ElementsKind(elements_kind)) {
+      Node* index1 = jsgraph()->ConstantNoHole(2 * i);
+      a.Store(access, index1, values[i]);
+      Node* index2 = jsgraph()->ConstantNoHole(2 * i + 1);
+      a.Store(access, index2, jsgraph()->ConstantNoHole(0));
+    } else {
+      Node* index = jsgraph()->ConstantNoHole(i);
+      a.Store(access, index, values[i]);
+    }
   }
   return a.Finish();
 }

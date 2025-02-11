@@ -173,6 +173,14 @@ class MachineLoweringReducer : public Next {
                                          kHoleNanUpper32),
                           frame_state, DeoptimizeReason::kHole, feedback);
         }
+        return input;
+      }
+
+      case ChangeOrDeoptOp::Kind::kInt32NotHole: {
+        // TODO: This is actually wrong!
+        V<Word32> i32_input = V<Word32>::Cast(input);
+        __ DeoptimizeIf(__ Word32Equal(i32_input, kHoleNanUpper32), frame_state,
+                        DeoptimizeReason::kHole, feedback);
 
         return input;
       }
@@ -3165,6 +3173,10 @@ class MachineLoweringReducer : public Next {
     // We need to grow the {elements} for {object}.
     V<Object> new_elements;
     switch (mode) {
+      case GrowFastElementsMode::kInt32Elements:
+        new_elements = __ CallBuiltin_GrowFastInt32Elements(isolate_, object,
+                                                            __ TagSmi(index));
+        break;
       case GrowFastElementsMode::kDoubleElements:
         new_elements = __ CallBuiltin_GrowFastDoubleElements(isolate_, object,
                                                              __ TagSmi(index));

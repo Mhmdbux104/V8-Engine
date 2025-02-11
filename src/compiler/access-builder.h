@@ -351,6 +351,7 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   static ElementAccess ForSloppyArgumentsElementsMappedEntry();
 
   // Provides access to FixedDoubleArray elements.
+  static ElementAccess ForFixedDoubleArrayElementAsInt32();
   static ElementAccess ForFixedDoubleArrayElement();
 
   // Provides access to EnumCache::keys() field.

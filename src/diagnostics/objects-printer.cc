@@ -7,6 +7,7 @@
 #include <optional>
 
 #include "src/api/api-arguments.h"
+#include "src/base/logging.h"
 #include "src/common/assert-scope.h"
 #include "src/common/globals.h"
 #include "src/diagnostics/disasm.h"
@@ -22,6 +23,7 @@
 #include "src/interpreter/bytecodes.h"
 #include "src/objects/all-objects-inl.h"
 #include "src/objects/code-kind.h"
+#include "src/objects/fixed-array.h"
 #include "src/objects/instance-type.h"
 #include "src/objects/js-function-inl.h"
 #include "src/objects/js-objects.h"
@@ -493,12 +495,7 @@ bool JSObject::PrintProperties(std::ostream& os) {
 
 namespace {
 
-template <class T>
-bool IsTheHoleAt(Tagged<T> array, int index) {
-  return false;
-}
 
-template <>
 bool IsTheHoleAt(Tagged<FixedDoubleArray> array, int index) {
   return array->is_the_hole(index);
 }
@@ -515,18 +512,17 @@ bool IsUndefinedAt(Tagged<FixedDoubleArray> array, int index) {
 }
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
 
-template <class T>
-double GetScalarElement(Tagged<T> array, int index) {
+double GetScalarElement(Tagged<FixedDoubleArray> array, int index) {
   if (IsTheHoleAt(array, index)) {
     return std::numeric_limits<double>::quiet_NaN();
   }
   return array->get_scalar(index);
 }
 
-template <class T>
-void DoPrintElements(std::ostream& os, Tagged<Object> object, int length) {
-  const bool print_the_hole = std::is_same_v<T, FixedDoubleArray>;
-  Tagged<T> array = Cast<T>(object);
+template <typename T>
+void PrintFixedDoubleArrayElements(std::ostream& os,
+                                   Tagged<FixedDoubleArray> array, int length,
+                                   T (*get)(Tagged<FixedDoubleArray>, int)) {
   if (length == 0) return;
   int previous_index = 0;
   uint64_t previous_representation = array->get_representation(0);
@@ -544,18 +540,36 @@ void DoPrintElements(std::ostream& os, Tagged<Object> object, int length) {
       ss << '-' << (i - 1);
     }
     os << std::setw(12) << ss.str() << ": ";
-    if (print_the_hole && IsTheHoleAt(array, i - 1)) {
+    if (IsTheHoleAt(array, i - 1)) {
       os << "<the_hole>";
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
     } else if (IsUndefinedAt(array, i - 1)) {
       os << "undefined";
 #endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
     } else {
-      os << GetScalarElement(array, i - 1);
+      os << get(array, i - 1);
     }
     previous_index = i;
     previous_representation = representation;
   }
+}
+
+void PrintFixedDoubleArrayWithDoubleElements(std::ostream& os,
+                                             Tagged<FixedDoubleArray> array,
+                                             int length) {
+  PrintFixedDoubleArrayElements<double>(
+      os, array, length, [](Tagged<FixedDoubleArray> array, int index) {
+        return GetScalarElement(array, index);
+      });
+}
+
+void PrintFixedDoubleArrayWithInt32Elements(std::ostream& os,
+                                            Tagged<FixedDoubleArray> array,
+                                            int length) {
+  PrintFixedDoubleArrayElements<int32_t>(
+      os, array, length, [](Tagged<FixedDoubleArray> array, int index) {
+        return static_cast<int32_t>(array->get_representation(index));
+      });
 }
 
 struct Fp16Printer {
@@ -695,15 +709,19 @@ void JSObject::PrintElements(std::ostream& os) {
     case PACKED_SEALED_ELEMENTS:
     case PACKED_NONEXTENSIBLE_ELEMENTS:
     case FAST_STRING_WRAPPER_ELEMENTS:
-    case SHARED_ARRAY_ELEMENTS: {
+    case SHARED_ARRAY_ELEMENTS:
       PrintFixedArrayElements(os, Cast<FixedArray>(elements()));
       break;
-    }
-    case HOLEY_DOUBLE_ELEMENTS:
-    case PACKED_DOUBLE_ELEMENTS: {
-      DoPrintElements<FixedDoubleArray>(os, elements(), elements()->length());
+    case HOLEY_INT32_ELEMENTS:
+    case PACKED_INT32_ELEMENTS:
+      PrintFixedDoubleArrayWithInt32Elements(
+          os, Cast<FixedDoubleArray>(elements()), elements()->length());
       break;
-    }
+    case HOLEY_DOUBLE_ELEMENTS:
+    case PACKED_DOUBLE_ELEMENTS:
+      PrintFixedDoubleArrayWithDoubleElements(
+          os, Cast<FixedDoubleArray>(elements()), elements()->length());
+      break;
 
 #define PRINT_ELEMENTS(Type, type, TYPE, elementType)                          \
   case TYPE##_ELEMENTS: {                                                      \
@@ -1503,7 +1521,7 @@ void PropertyArray::PropertyArrayPrint(std::ostream& os) {
 void FixedDoubleArray::FixedDoubleArrayPrint(std::ostream& os) {
   PrintHeader(os, "FixedDoubleArray");
   os << "\n - length: " << length();
-  DoPrintElements<FixedDoubleArray>(os, this, length());
+  PrintFixedDoubleArrayWithDoubleElements(os, this, length());
   os << "\n";
 }
 

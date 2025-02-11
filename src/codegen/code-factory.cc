@@ -163,6 +163,8 @@ Callable CodeFactory::ArrayNoArgumentConstructor(
       CASE(HOLEY_SMI_ELEMENTS, HoleySmi, DisableAllocationSites);
       CASE(PACKED_ELEMENTS, Packed, DisableAllocationSites);
       CASE(HOLEY_ELEMENTS, Holey, DisableAllocationSites);
+      CASE(PACKED_INT32_ELEMENTS, PackedDouble, DisableAllocationSites);
+      CASE(HOLEY_INT32_ELEMENTS, HoleyDouble, DisableAllocationSites);
       CASE(PACKED_DOUBLE_ELEMENTS, PackedDouble, DisableAllocationSites);
       CASE(HOLEY_DOUBLE_ELEMENTS, HoleyDouble, DisableAllocationSites);
       default:
@@ -197,6 +199,8 @@ Callable CodeFactory::ArraySingleArgumentConstructor(
       CASE(HOLEY_SMI_ELEMENTS, HoleySmi, DisableAllocationSites);
       CASE(PACKED_ELEMENTS, Packed, DisableAllocationSites);
       CASE(HOLEY_ELEMENTS, Holey, DisableAllocationSites);
+      CASE(PACKED_INT32_ELEMENTS, PackedDouble, DisableAllocationSites);
+      CASE(HOLEY_INT32_ELEMENTS, HoleyDouble, DisableAllocationSites);
       CASE(PACKED_DOUBLE_ELEMENTS, PackedDouble, DisableAllocationSites);
       CASE(HOLEY_DOUBLE_ELEMENTS, HoleyDouble, DisableAllocationSites);
       default:

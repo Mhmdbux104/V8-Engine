@@ -245,6 +245,8 @@ struct BuiltinCallDescriptor {
     static constexpr OpEffects kEffects =
         base_effects.CanWriteMemory().CanReadMemory().CanAllocate();
   };
+  using GrowFastInt32Elements =
+      GrowFastElements<Builtin::kGrowFastInt32Elements>;
   using GrowFastDoubleElements =
       GrowFastElements<Builtin::kGrowFastDoubleElements>;
   using GrowFastSmiOrObjectElements =

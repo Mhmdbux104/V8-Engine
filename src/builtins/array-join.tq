@@ -42,6 +42,17 @@ LoadJoinElement<array::FastSmiOrObjectElements>(
   return element == TheHole ? kEmptyString : UnsafeCast<JSAny>(element);
 }
 
+LoadJoinElement<array::FastInt32Elements>(
+    context: Context, receiver: JSReceiver, _k: uintptr): JSAny {
+  const array: JSArray = UnsafeCast<JSArray>(receiver);
+  const _fixedDoubleArray: FixedDoubleArray =
+      UnsafeCast<FixedDoubleArray>(array.elements);
+  unreachable;
+  // const element: float64 =
+  //     fixedDoubleArray.values[k].Value() otherwise return kEmptyString;
+  // return AllocateHeapNumberWithValue(element);
+}
+
 LoadJoinElement<array::FastDoubleElements>(
     context: Context, receiver: JSReceiver, k: uintptr): JSAny {
   const array: JSArray = UnsafeCast<JSArray>(receiver);
@@ -284,8 +295,8 @@ macro NewBuffer(len: uintptr, sep: String): Buffer {
   };
 }
 
-macro BufferJoin(implicit context: Context)(buffer: Buffer, sep: String):
-    String {
+macro BufferJoin(implicit context: Context)(buffer: Buffer,
+                    sep: String): String {
   dcheck(IsValidPositiveSmi(buffer.totalStringLength));
   if (buffer.totalStringLength == 0) return kEmptyString;
 
@@ -405,6 +416,9 @@ transitioning ArrayJoin<JSArray>(
 
     if (IsElementsKindLessThanOrEqual(kind, ElementsKind::HOLEY_ELEMENTS)) {
       loadFn = LoadJoinElement<array::FastSmiOrObjectElements>;
+    } else if (IsElementsKindLessThanOrEqual(
+                   kind, ElementsKind::HOLEY_INT32_ELEMENTS)) {
+      loadFn = LoadJoinElement<array::FastInt32Elements>;
     } else if (IsElementsKindLessThanOrEqual(
                    kind, ElementsKind::HOLEY_DOUBLE_ELEMENTS)) {
       loadFn = LoadJoinElement<array::FastDoubleElements>;
@@ -557,8 +571,8 @@ builtin JoinStackPush(
 
 // Fast path the common non-nested calls. If the receiver is not already on
 // the stack, add it to the stack and return true. Otherwise return false.
-macro JoinStackPushInline(implicit context: Context)(receiver: JSReceiver):
-    bool {
+macro JoinStackPushInline(implicit context: Context)(
+                             receiver: JSReceiver): bool {
   try {
     const stack: FixedArray = LoadJoinStack()
         otherwise IfUninitialized;
@@ -602,8 +616,8 @@ builtin JoinStackPop(
 }
 
 // Fast path the common non-nested calls.
-macro JoinStackPopInline(implicit context: Context)(receiver: JSReceiver):
-    void {
+macro JoinStackPopInline(implicit context: Context)(
+                            receiver: JSReceiver): void {
   const stack: FixedArray = LoadJoinStack()
       otherwise unreachable;
   const len: intptr = stack.length_intptr;

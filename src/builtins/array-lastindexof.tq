@@ -62,6 +62,38 @@ macro FastArrayLastIndexOf<Elements : type extends FixedArrayBase>(
   return -1;
 }
 
+// TODO: Use same macro as above when we have FixedInt32Array
+macro FastArrayLastIndexOForInt32(
+    context: Context, array: JSArray, from: Smi, searchElement: JSAny): Smi {
+  const elements: FixedDoubleArray =
+      UnsafeCast<FixedDoubleArray>(array.elements);
+  let k: Smi = from;
+
+  // Bug(898785): Due to side-effects in the evaluation of `fromIndex`
+  // the {from} can be out-of-bounds here, so we need to clamp {k} to
+  // the {elements} length. We might be reading holes / hole NaNs still
+  // due to that, but those will be ignored below.
+  if (k >= elements.length) {
+    k = elements.length - 1;
+  }
+
+  while (k >= 0) {
+    const element = LoadInt32Element(elements, k);
+    if (element != TheHole) {
+      const same: Boolean =
+          StrictEqual(searchElement, UnsafeCast<JSAny>(element));
+      if (same == True) {
+        dcheck(Is<FastJSArray>(array));
+        return k;
+      }
+    }
+    --k;
+  }
+
+  dcheck(Is<FastJSArray>(array));
+  return -1;
+}
+
 transitioning macro GetFromIndex(
     context: Context, length: Number, arguments: Arguments): Number {
   // 4. If fromIndex is present, let n be ? ToInteger(fromIndex);
@@ -96,7 +128,14 @@ macro TryFastArrayLastIndexOf(
     return FastArrayLastIndexOf<FixedArray>(
         context, array, fromSmi, searchElement);
   }
+  if (IsInt32ElementsKind(kind)) {
+    // TODO(victorgomes): this is pretty bad, why do we allocate every time to
+    // check a number? If it is not a int32, it is not there!
+    return FastArrayLastIndexOForInt32(context, array, fromSmi, searchElement);
+  }
   dcheck(IsDoubleElementsKind(kind));
+  // TODO(victorgomes): this is pretty bad, why do we allocate every time to
+  // check a number? If it is not a number, it is not there!
   return FastArrayLastIndexOf<FixedDoubleArray>(
       context, array, fromSmi, searchElement);
 }

@@ -12,6 +12,7 @@
 #include "src/objects/dependent-code.h"
 #include "src/objects/descriptor-array-inl.h"
 #include "src/objects/dictionary.h"
+#include "src/objects/elements-kind.h"
 #include "src/objects/field-type.h"
 #include "src/objects/instance-type-inl.h"
 #include "src/objects/js-function-inl.h"
@@ -605,6 +606,10 @@ bool Map::has_fast_object_elements() const {
 
 bool Map::has_fast_smi_or_object_elements() const {
   return IsSmiOrObjectElementsKind(elements_kind());
+}
+
+bool Map::has_fast_int32_elements() const {
+  return IsInt32ElementsKind(elements_kind());
 }
 
 bool Map::has_fast_double_elements() const {

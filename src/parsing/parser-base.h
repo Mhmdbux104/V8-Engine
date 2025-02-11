@@ -2515,11 +2515,11 @@ typename ParserBase<Impl>::ExpressionT ParserBase<Impl>::ParseProperty(
       is_array_index = impl()->IsArrayIndex(prop_info->name, &index);
       break;
 
-    case Token::kSmi:
-      Consume(Token::kSmi);
-      index = scanner()->smi_value();
+    case Token::kInt32:
+      Consume(Token::kInt32);
+      index = scanner()->int32_value();
       is_array_index = true;
-      // Token::kSmi were scanned from their canonical representation.
+      // Token::kInt32 were scanned from their canonical representation.
       prop_info->name = impl()->GetSymbol();
       break;
 

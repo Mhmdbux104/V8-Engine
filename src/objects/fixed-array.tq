@@ -136,6 +136,9 @@ extern macro AllocateFixedArray(
 extern macro AllocateFixedArray(
     constexpr ElementsKind, intptr, constexpr AllocationFlag): FixedArrayBase;
 
+extern macro LoadInt32Element(FixedDoubleArray, Smi): JSAny|TheHole;
+extern macro StoreInt32Element(FixedDoubleArray, Smi, JSAny): void;
+
 extern macro FillEntireFixedArrayWithSmiZero(
     constexpr ElementsKind, FixedArray, intptr): void;
 

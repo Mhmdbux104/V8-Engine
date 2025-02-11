@@ -90,6 +90,7 @@ class V8_EXPORT_PRIVATE OperationTyper {
 
   // Check operators.
   Type CheckBounds(Type index, Type length);
+  Type CheckInt32Hole(Type type);
   Type CheckFloat64Hole(Type type);
   Type CheckNumber(Type type);
   Type CheckNumberFitsInt32(Type type);

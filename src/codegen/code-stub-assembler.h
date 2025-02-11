@@ -21,6 +21,7 @@
 #include "src/objects/bigint.h"
 #include "src/objects/cell.h"
 #include "src/objects/dictionary.h"
+#include "src/objects/elements-kind.h"
 #include "src/objects/feedback-vector.h"
 #include "src/objects/fixed-array.h"
 #include "src/objects/foreign.h"
@@ -773,6 +774,7 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   // Check a value for smi-ness
   TNode<BoolT> TaggedIsSmi(TNode<MaybeObject> a);
   TNode<BoolT> TaggedIsNotSmi(TNode<MaybeObject> a);
+  TNode<BoolT> Int32FitsSmi(TNode<Int32T>);
 
   // Check that the value is a non-negative smi.
   TNode<BoolT> TaggedIsPositiveSmi(TNode<Object> a);
@@ -1552,6 +1554,12 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
                                                int additional_offset = 0);
 
   // Load an array element from a FixedDoubleArray.
+  TNode<Int32T> LoadFixedDoubleArrayElementAsInt32WithOffset(
+      TNode<FixedDoubleArray> object, TNode<IntPtrT> offset,
+      Label* if_hole = nullptr);
+  TNode<Int32T> LoadFixedDoubleArrayElementAsInt32(
+      TNode<FixedDoubleArray> object, TNode<IntPtrT> index,
+      Label* if_hole = nullptr);
   TNode<Float64T> LoadFixedDoubleArrayElement(
       TNode<FixedDoubleArray> object, TNode<IntPtrT> index,
       Label* if_hole = nullptr,
@@ -2144,6 +2152,13 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
       ElementsKind kind, TNode<TIndex> capacity,
       AllocationFlags flags = AllocationFlag::kNone,
       std::optional<TNode<Map>> fixed_array_map = std::nullopt);
+
+  TNode<Object> LoadInt32Element(TNode<FixedDoubleArray> array,
+                                 TNode<Smi> index);
+  TNode<Object> LoadInt32Element(TNode<FixedDoubleArray> array,
+                                 TNode<IntPtrT> index);
+  void StoreInt32Element(TNode<FixedDoubleArray> array, TNode<Smi> index,
+                         TNode<Object> value);
 
   template <typename Function>
   TNode<Object> FastCloneJSObject(TNode<HeapObject> source,
@@ -2962,9 +2977,17 @@ class V8_EXPORT_PRIVATE CodeStubAssembler
   TNode<BoolT> IsDictionaryElementsKind(TNode<Int32T> elements_kind) {
     return ElementsKindEqual(elements_kind, Int32Constant(DICTIONARY_ELEMENTS));
   }
+  TNode<BoolT> IsInt32ElementsKind(TNode<Int32T> elements_kind);
   TNode<BoolT> IsDoubleElementsKind(TNode<Int32T> elements_kind);
+  TNode<BoolT> IsInt32OrDoubleElementsKind(TNode<Int32T> elements_kind);
+  bool IsInt32ElementsKind(ElementsKind kind) {
+    return v8::internal::IsInt32ElementsKind(kind);
+  }
   bool IsDoubleElementsKind(ElementsKind kind) {
     return v8::internal::IsDoubleElementsKind(kind);
+  }
+  bool IsInt32OrDoubleElementsKind(ElementsKind kind) {
+    return v8::internal::IsInt32OrDoubleElementsKind(kind);
   }
   TNode<BoolT> IsFastSmiOrTaggedElementsKind(TNode<Int32T> elements_kind);
   TNode<BoolT> IsFastSmiElementsKind(TNode<Int32T> elements_kind);

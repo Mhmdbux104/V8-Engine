@@ -25,7 +25,9 @@ macro CopyFastPackedArrayForToSpliced(
   // NewJSArray below may allocate. Leave the actual insertion for later since
   // it could transition the ElementsKind.
   if (insertCount > 0) {
-    if constexpr (kind == ElementsKind::PACKED_DOUBLE_ELEMENTS) {
+    if constexpr (
+        kind == ElementsKind::PACKED_INT32_ELEMENTS ||
+        kind == ElementsKind::PACKED_DOUBLE_ELEMENTS) {
       FillFixedDoubleArrayWithZero(
           UnsafeCast<FixedDoubleArray>(copy), actualStart, insertCount);
     } else {
@@ -80,6 +82,10 @@ transitioning macro TryFastArrayToSpliced(
     copy = CopyFastPackedArrayForToSpliced(
         ElementsKind::PACKED_ELEMENTS, array, newLen, actualStart, insertCount,
         actualDeleteCount);
+  } else if (elementsKind == ElementsKind::PACKED_INT32_ELEMENTS) {
+    copy = CopyFastPackedArrayForToSpliced(
+        ElementsKind::PACKED_INT32_ELEMENTS, array, newLen, actualStart,
+        insertCount, actualDeleteCount);
   } else {
     dcheck(elementsKind == ElementsKind::PACKED_DOUBLE_ELEMENTS);
     copy = CopyFastPackedArrayForToSpliced(

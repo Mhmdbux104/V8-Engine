@@ -453,6 +453,7 @@
   V(CheckClosure)                       \
   V(CheckEqualsInternalizedString)      \
   V(CheckEqualsSymbol)                  \
+  V(CheckInt32Hole)                     \
   V(CheckFloat64Hole)                   \
   V(CheckHeapObject)                    \
   V(CheckIf)                            \

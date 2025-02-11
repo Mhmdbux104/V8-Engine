@@ -454,7 +454,7 @@ FieldAccess AccessBuilder::ForJSArrayLength(ElementsKind elements_kind) {
                         MachineType::AnyTagged(),
                         kFullWriteBarrier,
                         "JSArrayLength"};
-  if (IsDoubleElementsKind(elements_kind)) {
+  if (IsInt32OrDoubleElementsKind(elements_kind)) {
     access.type = type_cache->kFixedDoubleArrayLengthType;
     access.machine_type = MachineType::TaggedSigned();
     access.write_barrier_kind = kNoWriteBarrier;
@@ -1218,6 +1218,11 @@ ElementAccess AccessBuilder::ForFixedArrayElement(ElementsKind kind) {
       break;
     case HOLEY_ELEMENTS:
       break;
+    case PACKED_INT32_ELEMENTS:
+      access.type = Type::Signed32();
+      access.write_barrier_kind = kNoWriteBarrier;
+      access.machine_type = MachineType::Int32();
+      break;
     case PACKED_DOUBLE_ELEMENTS:
       access.type = Type::Number();
       access.write_barrier_kind = kNoWriteBarrier;
@@ -1231,6 +1236,14 @@ ElementAccess AccessBuilder::ForFixedArrayElement(ElementsKind kind) {
     default:
       UNREACHABLE();
   }
+  return access;
+}
+
+// static
+ElementAccess AccessBuilder::ForFixedDoubleArrayElementAsInt32() {
+  ElementAccess access = {kTaggedBase, OFFSET_OF_DATA_START(FixedDoubleArray),
+                          TypeCache::Get()->kInt32, MachineType::Int32(),
+                          kNoWriteBarrier};
   return access;
 }
 

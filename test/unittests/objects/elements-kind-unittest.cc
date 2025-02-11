@@ -55,6 +55,7 @@ bool ElementsKindIsHoleyElementsKindForRead(ElementsKind kind) {
   switch (kind) {
     case ElementsKind::HOLEY_SMI_ELEMENTS:
     case ElementsKind::HOLEY_ELEMENTS:
+    case ElementsKind::HOLEY_INT32_ELEMENTS:
     case ElementsKind::HOLEY_DOUBLE_ELEMENTS:
     case ElementsKind::HOLEY_NONEXTENSIBLE_ELEMENTS:
     case ElementsKind::HOLEY_SEALED_ELEMENTS:
@@ -69,6 +70,7 @@ bool ElementsKindIsHoleyElementsKind(ElementsKind kind) {
   switch (kind) {
     case ElementsKind::HOLEY_SMI_ELEMENTS:
     case ElementsKind::HOLEY_ELEMENTS:
+    case ElementsKind::HOLEY_INT32_ELEMENTS:
     case ElementsKind::HOLEY_DOUBLE_ELEMENTS:
       return true;
     default:
@@ -80,6 +82,7 @@ bool ElementsKindIsFastPackedElementsKind(ElementsKind kind) {
   switch (kind) {
     case ElementsKind::PACKED_SMI_ELEMENTS:
     case ElementsKind::PACKED_ELEMENTS:
+    case ElementsKind::PACKED_INT32_ELEMENTS:
     case ElementsKind::PACKED_DOUBLE_ELEMENTS:
       return true;
     default:

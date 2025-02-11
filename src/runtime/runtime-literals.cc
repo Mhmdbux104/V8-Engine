@@ -7,6 +7,7 @@
 #include "src/execution/arguments-inl.h"
 #include "src/execution/isolate-inl.h"
 #include "src/objects/allocation-site-scopes-inl.h"
+#include "src/objects/elements-kind.h"
 #include "src/objects/hash-table-inl.h"
 #include "src/objects/heap-number-inl.h"
 #include "src/objects/js-regexp-inl.h"
@@ -219,6 +220,8 @@ MaybeHandle<JSObject> JSObjectWalkVisitor<ContextObject>::StructureWalk(
 
     case PACKED_SMI_ELEMENTS:
     case HOLEY_SMI_ELEMENTS:
+    case PACKED_INT32_ELEMENTS:
+    case HOLEY_INT32_ELEMENTS:
     case PACKED_DOUBLE_ELEMENTS:
     case HOLEY_DOUBLE_ELEMENTS:
     case NO_ELEMENTS:
@@ -455,7 +458,8 @@ Handle<JSObject> CreateArrayLiteral(
 
   // Create the JSArray.
   Handle<FixedArrayBase> copied_elements_values;
-  if (IsDoubleElementsKind(constant_elements_kind)) {
+  if (IsInt32ElementsKind(constant_elements_kind) ||
+      IsDoubleElementsKind(constant_elements_kind)) {
     copied_elements_values = isolate->factory()->CopyFixedDoubleArray(
         Cast<FixedDoubleArray>(constant_elements_values));
   } else {

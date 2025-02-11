@@ -241,6 +241,8 @@ class JsonStringifier {
 
   Result SerializeSmi(Tagged<Smi> object);
 
+  Result SerializeInt32(int32_t value);
+
   Result SerializeDouble(double number);
   V8_INLINE Result SerializeHeapNumber(DirectHandle<HeapNumber> object) {
     return SerializeDouble(object->value());
@@ -1073,6 +1075,15 @@ JsonStringifier::Result JsonStringifier::SerializeSmi(Tagged<Smi> object) {
   return SUCCESS;
 }
 
+JsonStringifier::Result JsonStringifier::SerializeInt32(int32_t value) {
+  // sizeof(string) includes \0.
+  static const int kBufferSize = sizeof("-2147483648") - 1;
+  char chars[kBufferSize];
+  base::Vector<char> buffer(chars, kBufferSize);
+  AppendString(IntToStringView(value, buffer));
+  return SUCCESS;
+}
+
 JsonStringifier::Result JsonStringifier::SerializeDouble(double number) {
   if (std::isinf(number) || std::isnan(number)) {
     AppendCStringLiteral("null");
@@ -1144,8 +1155,8 @@ JsonStringifier::Result JsonStringifier::SerializeJSArray(
 template <ElementsKind kind>
 JsonStringifier::Result JsonStringifier::SerializeFixedArrayWithInterruptCheck(
     DirectHandle<JSArray> array, uint32_t length, uint32_t* slow_path_index) {
-  static_assert(IsSmiElementsKind(kind) || IsDoubleElementsKind(kind));
-  using ArrayT = std::conditional_t<IsDoubleElementsKind(kind),
+  static_assert(IsSmiElementsKind(kind) || IsInt32OrDoubleElementsKind(kind));
+  using ArrayT = std::conditional_t<IsInt32OrDoubleElementsKind(kind),
                                     FixedDoubleArray, FixedArray>;
 
   StackLimitCheck interrupt_check(isolate_);
@@ -1246,6 +1257,8 @@ JsonStringifier::Result JsonStringifier::SerializeFixedArrayElement(
   Separator(i == 0);
   if constexpr (IsSmiElementsKind(kind)) {
     SerializeSmi(Cast<Smi>(elements->get(i)));
+  } else if constexpr (IsInt32ElementsKind(kind)) {
+    SerializeInt32(static_cast<int32_t>(elements->get_representation(i)));
   } else if constexpr (IsDoubleElementsKind(kind)) {
     SerializeDouble(elements->get_scalar(i));
   } else {
@@ -1866,6 +1879,7 @@ class FastJsonStringifier {
     if (comma) AppendCharacter(',');
   }
   V8_INLINE void SerializeSmi(Tagged<Smi> object);
+  V8_INLINE void SerializeInt32(int32_t value);
   void SerializeDouble(double number);
   V8_INLINE FastJsonStringifierResult SerializeObjectKey(
       Tagged<String> key, bool comma, const DisallowGarbageCollection& no_gc);
@@ -2031,6 +2045,15 @@ void FastJsonStringifier<Char>::SerializeSmi(Tagged<Smi> object) {
   char chars[kBufferSize];
   base::Vector<char> buffer(chars, kBufferSize);
   AppendString(IntToStringView(object.value(), buffer));
+}
+
+template <typename Char>
+void FastJsonStringifier<Char>::SerializeInt32(int32_t value) {
+  // sizeof(string) includes \0.
+  static constexpr int kBufferSize = sizeof("-2147483648") - 1;
+  char chars[kBufferSize];
+  base::Vector<char> buffer(chars, kBufferSize);
+  AppendString(IntToStringView(value, buffer));
 }
 
 template <typename Char>
@@ -2398,7 +2421,7 @@ FastJsonStringifierResult
 FastJsonStringifier<Char>::SerializeFixedArrayWithInterruptCheck(
     Tagged<JSArray> array, uint32_t length, uint32_t start_index,
     uint32_t* bailout_idx) {
-  using ArrayT = std::conditional_t<IsDoubleElementsKind(kind),
+  using ArrayT = std::conditional_t<IsInt32OrDoubleElementsKind(kind),
                                     FixedDoubleArray, FixedArray>;
 
   StackLimitCheck interrupt_check(isolate_);
@@ -2440,7 +2463,7 @@ template <typename Char>
 template <ElementsKind kind>
 FastJsonStringifierResult FastJsonStringifier<Char>::SerializeFixedArray(
     Tagged<JSArray> array, uint32_t limit, uint32_t start_index) {
-  using ArrayT = std::conditional_t<IsDoubleElementsKind(kind),
+  using ArrayT = std::conditional_t<IsInt32OrDoubleElementsKind(kind),
                                     FixedDoubleArray, FixedArray>;
 
   for (uint32_t i = start_index; i < limit; i++) {
@@ -2466,6 +2489,8 @@ FastJsonStringifierResult FastJsonStringifier<Char>::SerializeFixedArrayElement(
   Separator(i > 0);
   if constexpr (IsSmiElementsKind(kind)) {
     SerializeSmi(Cast<Smi>(elements->get(i)));
+  } else if constexpr (IsDoubleElementsKind(kind)) {
+    SerializeInt32(static_cast<int32_t>(elements->get_representation(i)));
   } else if constexpr (IsDoubleElementsKind(kind)) {
     SerializeDouble(elements->get_scalar(i));
   } else {

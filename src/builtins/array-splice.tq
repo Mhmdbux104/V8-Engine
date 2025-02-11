@@ -201,6 +201,7 @@ transitioning macro FastArraySplice(
         args, a, length, newLength, actualStart, insertCount,
         actualDeleteCount);
   } else {
+    dcheck(IsInt32OrDoubleElementsKind(elementsKind));
     FastSplice<FixedDoubleArray, Number>(
         args, a, length, newLength, actualStart, insertCount,
         actualDeleteCount);

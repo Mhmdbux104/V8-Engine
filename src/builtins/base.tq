@@ -359,6 +359,8 @@ extern enum ElementsKind extends int32 {
   HOLEY_SMI_ELEMENTS,
   PACKED_ELEMENTS,
   HOLEY_ELEMENTS,
+  PACKED_INT32_ELEMENTS,
+  HOLEY_INT32_ELEMENTS,
   PACKED_DOUBLE_ELEMENTS,
   HOLEY_DOUBLE_ELEMENTS,
   LAST_ANY_NONEXTENSIBLE_ELEMENTS_KIND,
@@ -988,6 +990,7 @@ extern macro IsElementsKindInRange(
 
 extern macro IsFastElementsKind(constexpr ElementsKind): constexpr bool;
 extern macro IsFastPackedElementsKind(constexpr ElementsKind): constexpr bool;
+extern macro IsInt32ElementsKind(constexpr ElementsKind): constexpr bool;
 extern macro IsDoubleElementsKind(constexpr ElementsKind): constexpr bool;
 
 extern macro GetNonRabGsabElementsKind(ElementsKind): ElementsKind;
@@ -1490,7 +1493,9 @@ extern macro BasicLoadNumberDictionaryElement(NumberDictionary, intptr): JSAny
 
 extern macro IsFastElementsKind(ElementsKind): bool;
 extern macro IsFastPackedElementsKind(ElementsKind): bool;
+extern macro IsInt32ElementsKind(ElementsKind): bool;
 extern macro IsDoubleElementsKind(ElementsKind): bool;
+extern macro IsInt32OrDoubleElementsKind(ElementsKind): bool;
 extern macro IsFastSmiOrTaggedElementsKind(ElementsKind): bool;
 extern macro IsFastSmiElementsKind(ElementsKind): bool;
 extern macro IsHoleyFastElementsKind(ElementsKind): bool;
@@ -1498,6 +1503,8 @@ extern macro IsHoleyFastElementsKind(ElementsKind): bool;
 macro FastHoleyElementsKind(kind: ElementsKind): ElementsKind {
   if (kind == ElementsKind::PACKED_SMI_ELEMENTS) {
     return ElementsKind::HOLEY_SMI_ELEMENTS;
+  } else if (kind == ElementsKind::PACKED_INT32_ELEMENTS) {
+    return ElementsKind::HOLEY_INT32_ELEMENTS;
   } else if (kind == ElementsKind::PACKED_DOUBLE_ELEMENTS) {
     return ElementsKind::HOLEY_DOUBLE_ELEMENTS;
   }
@@ -1506,22 +1513,26 @@ macro FastHoleyElementsKind(kind: ElementsKind): ElementsKind {
 }
 
 macro AllowDoubleElements(kind: ElementsKind): ElementsKind {
-  if (kind == ElementsKind::PACKED_SMI_ELEMENTS) {
+  if (kind == ElementsKind::PACKED_SMI_ELEMENTS ||
+      kind == ElementsKind::PACKED_INT32_ELEMENTS) {
     return ElementsKind::PACKED_DOUBLE_ELEMENTS;
-  } else if (kind == ElementsKind::HOLEY_SMI_ELEMENTS) {
+  } else if (
+      kind == ElementsKind::HOLEY_SMI_ELEMENTS ||
+      kind == ElementsKind::HOLEY_INT32_ELEMENTS) {
     return ElementsKind::HOLEY_DOUBLE_ELEMENTS;
   }
   return kind;
 }
 
 macro AllowNonNumberElements(kind: ElementsKind): ElementsKind {
-  if (kind == ElementsKind::PACKED_SMI_ELEMENTS) {
+  if (kind == ElementsKind::PACKED_SMI_ELEMENTS ||
+      kind == ElementsKind::PACKED_INT32_ELEMENTS ||
+      kind == ElementsKind::PACKED_DOUBLE_ELEMENTS) {
     return ElementsKind::PACKED_ELEMENTS;
-  } else if (kind == ElementsKind::HOLEY_SMI_ELEMENTS) {
-    return ElementsKind::HOLEY_ELEMENTS;
-  } else if (kind == ElementsKind::PACKED_DOUBLE_ELEMENTS) {
-    return ElementsKind::PACKED_ELEMENTS;
-  } else if (kind == ElementsKind::HOLEY_DOUBLE_ELEMENTS) {
+  } else if (
+      kind == ElementsKind::HOLEY_SMI_ELEMENTS ||
+      kind == ElementsKind::HOLEY_INT32_ELEMENTS ||
+      kind == ElementsKind::HOLEY_DOUBLE_ELEMENTS) {
     return ElementsKind::HOLEY_ELEMENTS;
   }
   return kind;
@@ -2055,6 +2066,9 @@ transitioning builtin FastCreateDataProperty(
       if (IsFastSmiElementsKind(kind)) {
         BuildAppendJSArray(ElementsKind::HOLEY_SMI_ELEMENTS, array, value)
             otherwise Slow;
+      } else if (IsInt32ElementsKind(kind)) {
+        BuildAppendJSArray(ElementsKind::HOLEY_INT32_ELEMENTS, array, value)
+            otherwise Slow;
       } else if (IsDoubleElementsKind(kind)) {
         BuildAppendJSArray(ElementsKind::HOLEY_DOUBLE_ELEMENTS, array, value)
             otherwise Slow;
@@ -2074,6 +2088,11 @@ transitioning builtin FastCreateDataProperty(
         const smiValue = Cast<Smi>(value) otherwise Slow;
         const elements = Cast<FixedArray>(array.elements) otherwise unreachable;
         elements[index] = smiValue;
+      } else if (IsInt32ElementsKind(kind)) {
+        const numberValue = Cast<Number>(value) otherwise Slow;
+        const int32Elements = Cast<FixedDoubleArray>(array.elements)
+            otherwise unreachable;
+        StoreInt32Element(int32Elements, index, numberValue);
       } else if (IsDoubleElementsKind(kind)) {
         const numberValue = Cast<Number>(value) otherwise Slow;
         const doubleElements = Cast<FixedDoubleArray>(array.elements)

@@ -7,6 +7,7 @@
 #include <optional>
 
 #include "src/base/container-utils.h"
+#include "src/base/logging.h"
 #include "src/codegen/callable.h"
 #include "src/codegen/machine-type.h"
 #include "src/codegen/tnode.h"
@@ -532,9 +533,13 @@ TNode<FixedArrayBase> JSGraphAssembler::MaybeGrowFastElements(
     ElementsKind kind, const FeedbackSource& feedback, TNode<JSArray> array,
     TNode<FixedArrayBase> elements, TNode<Number> index_needed,
     TNode<Number> old_length) {
-  GrowFastElementsMode mode = IsDoubleElementsKind(kind)
-                                  ? GrowFastElementsMode::kDoubleElements
-                                  : GrowFastElementsMode::kSmiOrObjectElements;
+  // if (IsInt32ElementsKind(kind)) {
+  //   UNREACHABLE();
+  // }
+  GrowFastElementsMode mode =
+      IsInt32ElementsKind(kind)    ? GrowFastElementsMode::kInt32Elements
+      : IsDoubleElementsKind(kind) ? GrowFastElementsMode::kDoubleElements
+                                   : GrowFastElementsMode::kSmiOrObjectElements;
   return AddNode<FixedArrayBase>(graph()->NewNode(
       simplified()->MaybeGrowFastElements(mode, feedback), array, elements,
       index_needed, old_length, effect(), control()));

@@ -366,6 +366,7 @@ TF_BUILTIN(ArrayPrototypePush, CodeStubAssembler) {
   Label default_label(this, &arg_index);
   Label smi_transition(this);
   Label object_push_pre(this);
+  Label int32_push(this, &arg_index);
   Label object_push(this, &arg_index);
   Label double_push(this, &arg_index);
   Label double_transition(this);
@@ -422,14 +423,24 @@ TF_BUILTIN(ArrayPrototypePush, CodeStubAssembler) {
 
   BIND(&object_push_pre);
   {
-    Branch(IsElementsKindGreaterThan(kind, HOLEY_ELEMENTS), &double_push,
-           &object_push);
+    GotoIf(IsElementsKindGreaterThanOrEqual(kind, PACKED_DOUBLE_ELEMENTS),
+           &double_push);
+    Branch(IsElementsKindGreaterThanOrEqual(kind, PACKED_INT32_ELEMENTS),
+           &int32_push, &object_push);
   }
 
   BIND(&object_push);
   {
     TNode<Smi> new_length = BuildAppendJSArray(
         PACKED_ELEMENTS, array_receiver, &args, &arg_index, &default_label);
+    args.PopAndReturn(new_length);
+  }
+
+  BIND(&int32_push);
+  {
+    TNode<Smi> new_length =
+        BuildAppendJSArray(PACKED_INT32_ELEMENTS, array_receiver, &args,
+                           &arg_index, &default_label);
     args.PopAndReturn(new_length);
   }
 
@@ -1671,8 +1682,10 @@ void ArrayBuiltinsAssembler::CreateArrayDispatchSingleArgument(
     static_assert(HOLEY_SMI_ELEMENTS == 1);
     static_assert(PACKED_ELEMENTS == 2);
     static_assert(HOLEY_ELEMENTS == 3);
-    static_assert(PACKED_DOUBLE_ELEMENTS == 4);
-    static_assert(HOLEY_DOUBLE_ELEMENTS == 5);
+    static_assert(PACKED_INT32_ELEMENTS == 4);
+    static_assert(HOLEY_INT32_ELEMENTS == 5);
+    static_assert(PACKED_DOUBLE_ELEMENTS == 6);
+    static_assert(HOLEY_DOUBLE_ELEMENTS == 7);
 
     Label normal_sequence(this);
     TVARIABLE(Int32T, var_elements_kind,

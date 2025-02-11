@@ -42,6 +42,21 @@ TF_BUILTIN(CopyFastSmiOrObjectElements, CodeStubAssembler) {
   Return(target);
 }
 
+TF_BUILTIN(GrowFastInt32Elements, CodeStubAssembler) {
+  auto object = Parameter<JSObject>(Descriptor::kObject);
+  auto key = Parameter<Smi>(Descriptor::kKey);
+
+  Label runtime(this, Label::kDeferred);
+  TNode<FixedArrayBase> elements = LoadElements(object);
+  elements = TryGrowElementsCapacity(object, elements, PACKED_INT32_ELEMENTS,
+                                     key, &runtime);
+  Return(elements);
+
+  BIND(&runtime);
+  TailCallRuntime(Runtime::kGrowArrayElements, NoContextConstant(), object,
+                  key);
+}
+
 TF_BUILTIN(GrowFastDoubleElements, CodeStubAssembler) {
   auto object = Parameter<JSObject>(Descriptor::kObject);
   auto key = Parameter<Smi>(Descriptor::kKey);

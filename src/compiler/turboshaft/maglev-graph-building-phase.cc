@@ -21,6 +21,7 @@
 #include "src/compiler/frame-states.h"
 #include "src/compiler/globals.h"
 #include "src/compiler/js-heap-broker.h"
+#include "src/compiler/simplified-operator.h"
 #include "src/compiler/turboshaft/assembler.h"
 #include "src/compiler/turboshaft/graph.h"
 #include "src/compiler/turboshaft/index.h"
@@ -2548,7 +2549,9 @@ class GraphBuildingNodeProcessor {
                                 const maglev::ProcessingState& state) {
     GET_FRAME_STATE_MAYBE_ABORT(frame_state, node->eager_deopt_info());
     GrowFastElementsMode mode =
-        IsDoubleElementsKind(node->elements_kind())
+        IsInt32ElementsKind(node->elements_kind())
+            ? GrowFastElementsMode::kInt32Elements
+        : IsDoubleElementsKind(node->elements_kind())
             ? GrowFastElementsMode::kDoubleElements
             : GrowFastElementsMode::kSmiOrObjectElements;
     SetMap(node, __ MaybeGrowFastElements(

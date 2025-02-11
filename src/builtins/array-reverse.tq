@@ -127,8 +127,8 @@ transitioning macro GenericArrayReverse(context: Context, receiver: JSAny):
   return object;
 }
 
-macro TryFastPackedArrayReverse(implicit context: Context)(receiver: JSAny):
-    void labels Slow {
+macro TryFastPackedArrayReverse(implicit context: Context)(
+                                   receiver: JSAny): void labels Slow {
   const array: FastJSArray = Cast<FastJSArray>(receiver) otherwise Slow;
 
   const kind: ElementsKind = array.map.elements_kind;
@@ -136,7 +136,10 @@ macro TryFastPackedArrayReverse(implicit context: Context)(receiver: JSAny):
       kind == ElementsKind::PACKED_ELEMENTS) {
     array::EnsureWriteableFastElements(array);
     FastArrayReverse<FixedArray, Object>(array.elements, array.length);
-  } else if (kind == ElementsKind::PACKED_DOUBLE_ELEMENTS) {
+  } else if (
+      kind == ElementsKind::PACKED_INT32_ELEMENTS ||
+      kind == ElementsKind::PACKED_DOUBLE_ELEMENTS) {
+    // TODO(victorgomes): Implement a faster path for int32s.
     FastArrayReverse<FixedDoubleArray, float64_or_undefined_or_hole>(
         array.elements, array.length);
   } else {

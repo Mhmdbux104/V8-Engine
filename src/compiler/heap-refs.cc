@@ -1914,6 +1914,8 @@ MapRef NativeContextRef::GetInitialJSArrayMap(JSHeapBroker* broker,
       return js_array_packed_smi_elements_map(broker);
     case HOLEY_SMI_ELEMENTS:
       return js_array_holey_smi_elements_map(broker);
+    case PACKED_INT32_ELEMENTS:
+      return js_array_packed_int32_elements_map(broker);
     case PACKED_DOUBLE_ELEMENTS:
       return js_array_packed_double_elements_map(broker);
     case HOLEY_DOUBLE_ELEMENTS:

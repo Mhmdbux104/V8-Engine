@@ -240,7 +240,7 @@ std::ostream& operator<<(std::ostream& os, CheckFloat64HoleMode mode) {
 
 CheckFloat64HoleParameters const& CheckFloat64HoleParametersOf(
     Operator const* op) {
-  DCHECK_EQ(IrOpcode::kCheckFloat64Hole, op->opcode());
+  // DCHECK_EQ(IrOpcode::kCheckFloat64Hole, op->opcode());
   return OpParameter<CheckFloat64HoleParameters>(op);
 }
 
@@ -328,6 +328,8 @@ std::ostream& operator<<(std::ostream& os, CheckTaggedInputMode mode) {
 
 std::ostream& operator<<(std::ostream& os, GrowFastElementsMode mode) {
   switch (mode) {
+    case GrowFastElementsMode::kInt32Elements:
+      return os << "Int32Elements";
     case GrowFastElementsMode::kDoubleElements:
       return os << "DoubleElements";
     case GrowFastElementsMode::kSmiOrObjectElements:
@@ -1267,6 +1269,8 @@ struct SimplifiedOperatorGlobalCache final {
                     GrowFastElementsParameters(kMode, FeedbackSource())) {}
   };
 
+  GrowFastElementsOperator<GrowFastElementsMode::kInt32Elements>
+      kGrowFastElementsOperatorInt32Elements;
   GrowFastElementsOperator<GrowFastElementsMode::kDoubleElements>
       kGrowFastElementsOperatorDoubleElements;
   GrowFastElementsOperator<GrowFastElementsMode::kSmiOrObjectElements>
@@ -1890,6 +1894,23 @@ const Operator* SimplifiedOperatorBuilder::CheckFloat64Hole(
       CheckFloat64HoleParameters(mode, feedback));
 }
 
+const Operator* SimplifiedOperatorBuilder::CheckInt32Hole(
+    CheckFloat64HoleMode mode, FeedbackSource const& feedback) {
+  // if (!feedback.IsValid()) {
+  //   switch (mode) {
+  //     case CheckFloat64HoleMode::kAllowReturnHole:
+  //       return &cache_.kCheckFloat64HoleAllowReturnHoleOperator;
+  //     case CheckFloat64HoleMode::kNeverReturnHole:
+  //       return &cache_.kCheckFloat64HoleNeverReturnHoleOperator;
+  //   }
+  //   UNREACHABLE();
+  // }
+  return zone()->New<Operator1<CheckFloat64HoleParameters>>(
+      IrOpcode::kCheckInt32Hole, Operator::kFoldable | Operator::kNoThrow,
+      "CheckInt32Hole", 1, 1, 1, 1, 1, 0,
+      CheckFloat64HoleParameters(mode, feedback));
+}
+
 // TODO(panq): Cache speculative bigint operators.
 #define SPECULATIVE_BIGINT_BINOP(Name)                                         \
   const Operator* SimplifiedOperatorBuilder::Name(BigIntOperationHint hint) {  \
@@ -1973,6 +1994,8 @@ const Operator* SimplifiedOperatorBuilder::MaybeGrowFastElements(
     GrowFastElementsMode mode, const FeedbackSource& feedback) {
   if (!feedback.IsValid()) {
     switch (mode) {
+      case GrowFastElementsMode::kInt32Elements:
+        return &cache_.kGrowFastElementsOperatorInt32Elements;
       case GrowFastElementsMode::kDoubleElements:
         return &cache_.kGrowFastElementsOperatorDoubleElements;
       case GrowFastElementsMode::kSmiOrObjectElements:

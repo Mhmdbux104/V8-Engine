@@ -642,7 +642,7 @@ bool TokenIsLiteral(Token::Value token) {
     case Token::kTrueLiteral:
     case Token::kFalseLiteral:
     case Token::kNumber:
-    case Token::kSmi:
+    case Token::kInt32:
     case Token::kBigInt:
     case Token::kString:
       return true;

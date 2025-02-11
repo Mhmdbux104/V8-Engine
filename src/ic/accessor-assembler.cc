@@ -2482,8 +2482,9 @@ void AccessorAssembler::EmitElementLoad(
     Label* unimplemented_elements_kind, Label* out_of_bounds, Label* miss,
     ExitPoint* exit_point, LoadAccessMode access_mode) {
   Label if_rab_gsab_typed_array(this), if_typed_array(this), if_fast(this),
-      if_fast_packed(this), if_fast_holey(this), if_fast_double(this),
-      if_fast_holey_double(this), if_nonfast(this), if_dictionary(this);
+      if_fast_packed(this), if_fast_holey(this), if_fast_int32(this),
+      if_fast_double(this), if_fast_holey_double(this), if_nonfast(this),
+      if_dictionary(this);
   Branch(Int32GreaterThan(elements_kind,
                           Int32Constant(LAST_ANY_NONEXTENSIBLE_ELEMENTS_KIND)),
          &if_nonfast, &if_fast);
@@ -2500,6 +2501,10 @@ void AccessorAssembler::EmitElementLoad(
         // Handled by if_fast_holey.
         HOLEY_SMI_ELEMENTS, HOLEY_ELEMENTS, HOLEY_NONEXTENSIBLE_ELEMENTS,
         HOLEY_FROZEN_ELEMENTS, HOLEY_SEALED_ELEMENTS,
+        // Handled by if_fast_int32.
+        PACKED_INT32_ELEMENTS,
+        // Handled by if_fast_holey_int32.
+        HOLEY_INT32_ELEMENTS,
         // Handled by if_fast_double.
         PACKED_DOUBLE_ELEMENTS,
         // Handled by if_fast_holey_double.
@@ -2510,6 +2515,10 @@ void AccessorAssembler::EmitElementLoad(
                        // FAST_HOLEY_{SMI,}_ELEMENTS
                        &if_fast_holey, &if_fast_holey, &if_fast_holey,
                        &if_fast_holey, &if_fast_holey,
+                       // PACKED_INT32_ELEMENTS
+                       &if_fast_int32,
+                       // HOLEY_INT32_ELEMENTS
+                       &if_fast_int32,
                        // PACKED_DOUBLE_ELEMENTS
                        &if_fast_double,
                        // HOLEY_DOUBLE_ELEMENTS
@@ -2534,6 +2543,26 @@ void AccessorAssembler::EmitElementLoad(
       GotoIf(TaggedEqual(element, TheHoleConstant()), if_hole);
       exit_point->Return(access_mode == LoadAccessMode::kHas ? TrueConstant()
                                                              : element);
+    }
+
+    BIND(&if_fast_int32);
+    /* BIND(&if_fast_holey_int32); */
+    {
+      Comment("packed int32 elements");
+      if (access_mode == LoadAccessMode::kHas) {
+        exit_point->Return(TrueConstant());
+      } else {
+        TNode<Int32T> value = LoadFixedDoubleArrayElementAsInt32(
+            CAST(elements), intptr_index, if_hole);
+        Label box_value(this);
+        GotoIfNot(Int32FitsSmi(value), &box_value);
+        exit_point->Return(SmiFromInt32(value));
+        BIND(&box_value);
+        {
+          *var_double_value = ChangeInt32ToFloat64(value);
+          Goto(rebox_double);
+        }
+      }
     }
 
     BIND(&if_fast_double);

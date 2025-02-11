@@ -140,6 +140,7 @@ transitioning macro TypedArrayPrototypeSetArray(
     const fastSrc: FastJSArray = Cast<FastJSArray>(src) otherwise goto IfSlow;
     const srcKind: ElementsKind = fastSrc.map.elements_kind;
 
+    // TODO(victorgomes): Add fast path for *_INT32_ELEMENTS.
     // CopyFastNumberJSArrayElementsToTypedArray() can be used only with the
     // following elements kinds:
     // PACKED_SMI_ELEMENTS, HOLEY_SMI_ELEMENTS, PACKED_DOUBLE_ELEMENTS,
