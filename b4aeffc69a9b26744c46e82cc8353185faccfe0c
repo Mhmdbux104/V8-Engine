@@ -3,6 +3,23 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa98bf95_0f6cca6c",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-11T16:58:44Z",
+      "side": 1,
+      "message": "Maybe something like this:\n```\nWasm engine needs to embed code pointer table base address into the\ncode but it\u0027s not known in multi-cage configuration. As a workaround\nload the table address indirectly from IsolateData in such a case.\n```",
+      "revId": "b4aeffc69a9b26744c46e82cc8353185faccfe0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "49abcee7_25a4c610",
         "filename": "src/codegen/external-reference.cc",
         "patchSetId": 4
@@ -101,6 +118,23 @@
       "writtenOn": "2025-02-11T16:50:21Z",
       "side": 1,
       "message": "```\n  // Force indirect load via root register as a workaround for\n  // isolate-independent code (for example, for Wasm).\n```",
+      "revId": "b4aeffc69a9b26744c46e82cc8353185faccfe0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7ec5dd92_e35fc21f",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-11T16:58:44Z",
+      "side": 1,
+      "message": "Ok, final suggesion. Please introduce `LoadCodePointerTableBase` method, ensure that it generates the `IsolateGroup::current()-\u003ecode_pointer_table()-\u003ebase_address()` for single-cage configuration and use `if (isolate())` approach for multi-cage mode.",
       "revId": "b4aeffc69a9b26744c46e82cc8353185faccfe0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
