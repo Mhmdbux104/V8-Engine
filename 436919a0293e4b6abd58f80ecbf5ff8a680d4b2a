@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "297d8149_824f026b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-11T17:27:13Z",
+      "side": 1,
+      "message": "Thanks for the reviews! Rebasing lost the +1 (no more changes to `wasm-compiler.cc` needed, because Clemens just independently dropped all that code).",
+      "revId": "436919a0293e4b6abd58f80ecbf5ff8a680d4b2a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
