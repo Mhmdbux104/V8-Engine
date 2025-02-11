@@ -16,6 +16,24 @@
       "message": "Since IsolateGroup controls creation of the Sandbox it seems that the backend allocator should better belong to the former. Let the Sandbox class be just a reserved region of memory.",
       "revId": "5c3922d7548b9ad51ad9d68cd3d43ba9c25e6ef7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7d63fbd2_bda1a1d7",
+        "filename": "src/sandbox/sandbox.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 367,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-11T16:31:14Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2cf96939_5e04f087",
+      "revId": "5c3922d7548b9ad51ad9d68cd3d43ba9c25e6ef7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
