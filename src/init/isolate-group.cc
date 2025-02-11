@@ -8,6 +8,7 @@
 #include "src/base/platform/memory.h"
 #include "src/base/platform/mutex.h"
 #include "src/common/ptr-compr-inl.h"
+#include "src/compiler-dispatcher/optimizing-compile-dispatcher.h"
 #include "src/execution/isolate.h"
 #include "src/heap/code-range.h"
 #include "src/heap/read-only-heap.h"
@@ -66,7 +67,10 @@ struct PtrComprCageReservationParams
 };
 #endif  // V8_COMPRESS_POINTERS
 
-IsolateGroup::IsolateGroup() {}
+IsolateGroup::IsolateGroup()
+    : optimizing_compile_task_executor_(
+          std::make_unique<OptimizingCompileTaskExecutor>()) {}
+
 IsolateGroup::~IsolateGroup() {
   DCHECK_EQ(reference_count_.load(), 0);
   DCHECK_EQ(isolate_count_, 0);
@@ -302,6 +306,11 @@ void IsolateGroup::ReleaseDefault() {
 #ifdef V8_ENABLE_LEAPTIERING
   group->js_dispatch_table_.TearDown();
 #endif  // V8_ENABLE_LEAPTIERING
+}
+
+OptimizingCompileTaskExecutor*
+IsolateGroup::optimizing_compile_task_executor() {
+  return optimizing_compile_task_executor_.get();
 }
 
 }  // namespace internal
