@@ -69,6 +69,23 @@
       "parentUuid": "efa8f2e3_23e1562b",
       "revId": "c4ba98bdbeca81c30fcaf9a0bfd007f42449ab7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "030d77dc_bf5d910d",
+        "filename": "src/ast/ast-value-factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-02-11T13:09:50Z",
+      "side": 1,
+      "message": "changing this back to:\n```\nconst char* data \u003d str;\n...\n...\nstatic_cast\u003cint\u003e(strlen(data)));\n```\npasses all but 2 tests:\n```\nd8 --test test/mjsunit/mjsunit.js test/mjsunit/escape.js\nexpected \u003c\"%000\"\u003e found \u003c\"0\"\u003e\n\ntest/mjsunit/mjsunit.js test/mjsunit/nul-characters.js\nFailure: expected \u003c2\u003e found \u003c0\u003e\n```\nis data array (on stack) going out of scoping causing UB here? char* data must be in RO memory.",
+      "revId": "c4ba98bdbeca81c30fcaf9a0bfd007f42449ab7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
