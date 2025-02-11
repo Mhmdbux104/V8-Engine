@@ -161,6 +161,7 @@ class ConcurrentBaselineCompiler {
       base::FlushDenormalsScope flush_denormals_scope(
           isolate_->flush_denormals());
       LocalIsolate local_isolate(isolate_, ThreadKind::kBackground);
+      IsolateGroup::set_current(isolate_->isolate_group());
       UnparkedScope unparked_scope(&local_isolate);
       LocalHandleScope handle_scope(&local_isolate);
 

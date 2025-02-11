@@ -390,7 +390,15 @@ HeapVisitor<ConcreteVisitor>::GetObjectFilterReadOnlyAndSmiFast(
 
 template <typename ConcreteVisitor>
 ConcurrentHeapVisitor<ConcreteVisitor>::ConcurrentHeapVisitor(Isolate* isolate)
-    : HeapVisitor<ConcreteVisitor>(isolate) {}
+    : HeapVisitor<ConcreteVisitor>(isolate) {
+  saved_isolate_group_ = IsolateGroup::current();
+  IsolateGroup::set_current(isolate->isolate_group());
+}
+
+template <typename ConcreteVisitor>
+ConcurrentHeapVisitor<ConcreteVisitor>::~ConcurrentHeapVisitor() {
+  IsolateGroup::set_current(saved_isolate_group_);
+}
 
 template <typename T>
 struct ConcurrentVisitorCastHelper {
