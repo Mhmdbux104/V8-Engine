@@ -92,11 +92,12 @@ class CompilerTracer : public AllStatic {
 
   static void TraceStartMaglevCompile(Isolate* isolate,
                                       DirectHandle<JSFunction> function,
-                                      bool osr, ConcurrencyMode mode) {
+                                      bool osr, BytecodeOffset osr_offset,
+                                      ConcurrencyMode mode) {
     if (!v8_flags.trace_opt) return;
     CodeTracer::Scope scope(isolate->GetCodeTracer());
     PrintTracePrefix(scope, "compiling method", function, CodeKind::MAGLEV);
-    if (osr) PrintF(scope.file(), " OSR");
+    if (osr) PrintF(scope.file(), " OSR (%i)", osr_offset.ToInt());
     PrintF(scope.file(), ", mode: %s", ToString(mode));
     PrintTraceSuffix(scope);
   }
@@ -184,12 +185,13 @@ class CompilerTracer : public AllStatic {
 
   static void TraceFinishMaglevCompile(Isolate* isolate,
                                        DirectHandle<JSFunction> function,
-                                       bool osr, double ms_prepare,
-                                       double ms_execute, double ms_finalize) {
+                                       bool osr, BytecodeOffset osr_offset,
+                                       double ms_prepare, double ms_execute,
+                                       double ms_finalize) {
     if (!v8_flags.trace_opt) return;
     CodeTracer::Scope scope(isolate->GetCodeTracer());
     PrintTracePrefix(scope, "completed compiling", function, CodeKind::MAGLEV);
-    if (osr) PrintF(scope.file(), " OSR");
+    if (osr) PrintF(scope.file(), " OSR (%i)", osr_offset.ToInt());
     PrintF(scope.file(), " - took %0.3f, %0.3f, %0.3f ms", ms_prepare,
            ms_execute, ms_finalize);
     PrintTraceSuffix(scope);
@@ -1306,7 +1308,7 @@ MaybeHandle<Code> CompileMaglev(Isolate* isolate, Handle<JSFunction> function,
         IsSynchronous(mode) ? "V8.MaglevPrepare" : "V8.MaglevConcurrentPrepare",
         job->trace_id(), TRACE_EVENT_FLAG_FLOW_OUT);
     CompilerTracer::TraceStartMaglevCompile(isolate, function, job->is_osr(),
-                                            mode);
+                                            job->osr_offset(), mode);
     CompilationJob::Status status = job->PrepareJob(isolate);
     CHECK_EQ(status, CompilationJob::SUCCEEDED);  // TODO(v8:7700): Use status.
   }
@@ -1349,16 +1351,9 @@ MaybeHandle<Code> GetOrCompileOptimized(
 
   DirectHandle<SharedFunctionInfo> shared(function->shared(), isolate);
 
-  // Reset the OSR urgency. If we enter a function OSR should not be triggered.
-  // If we are in fact in a loop we should avoid triggering this compilation
-  // request on every iteration and thereby skipping other interrupts.
-  function->feedback_vector()->reset_osr_urgency();
-
   // Clear the optimization marker on the function so that we don't try to
   // re-optimize.
   if (!IsOSR(osr_offset)) {
-    function->ResetTieringRequests();
-    // Always reset the OSR urgency to ensure we reset it on function entry.
     int invocation_count =
         function->feedback_vector()->invocation_count(kRelaxedLoad);
     if (!(V8_UNLIKELY(v8_flags.testing_d8_test_runner ||
@@ -1370,6 +1365,10 @@ MaybeHandle<Code> GetOrCompileOptimized(
                                                         kRelaxedStore);
       return {};
     }
+    // Reset the OSR urgency. If we enter a function OSR should not be
+    // triggered.
+    function->feedback_vector()->reset_osr_urgency();
+    function->ResetTieringRequests();
   }
 
   // TODO(v8:7700): Distinguish between Maglev and Turbofan.
@@ -1400,9 +1399,8 @@ MaybeHandle<Code> GetOrCompileOptimized(
 
     if (IsOSR(osr_offset)) {
       // One OSR job per function at a time.
-      if (function->osr_tiering_in_progress()) {
-        return {};
-      }
+      if (function->osr_tiering_in_progress()) return {};
+      function->feedback_vector()->lower_osr_urgency();
     }
   }
 
@@ -4518,8 +4516,8 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
       shared->set_cached_tiering_decision(CachedTieringDecision::kEarlyMaglev);
     }
     CompilerTracer::TraceFinishMaglevCompile(
-        isolate, function, job->is_osr(), job->prepare_in_ms(),
-        job->execute_in_ms(), job->finalize_in_ms());
+        isolate, function, job->is_osr(), job->osr_offset(),
+        job->prepare_in_ms(), job->execute_in_ms(), job->finalize_in_ms());
   }
 #endif
 }

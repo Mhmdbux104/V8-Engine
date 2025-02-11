@@ -147,9 +147,6 @@ namespace {
 
 void CompileOptimized(DirectHandle<JSFunction> function, ConcurrencyMode mode,
                       CodeKind target_kind, Isolate* isolate) {
-  // Ensure that the tiering request is reset even if compilation fails.
-  function->ResetTieringRequests();
-
   // As a pre- and post-condition of CompileOptimized, the function *must* be
   // compiled, i.e. the installed InstructionStream object must not be
   // CompileLazy.
@@ -160,6 +157,7 @@ void CompileOptimized(DirectHandle<JSFunction> function, ConcurrencyMode mode,
     // uncompiled function).
     // Instead of calling into Compiler::Compile and having to do exception
     // handling here, we reset and return and thus tail-call into CompileLazy.
+    function->ResetTieringRequests();
     function->ResetIfCodeFlushed(isolate);
     return;
   }
@@ -171,6 +169,7 @@ void CompileOptimized(DirectHandle<JSFunction> function, ConcurrencyMode mode,
     if (function->tiering_in_progress() ||
         function->GetActiveTier(isolate) >= target_kind) {
       static_assert(kTieringStateInProgressBlocksTierup);
+      function->ResetTieringRequests();
       function->SetInterruptBudget(isolate, BudgetModification::kRaise);
       return;
     }
@@ -180,7 +179,10 @@ void CompileOptimized(DirectHandle<JSFunction> function, ConcurrencyMode mode,
   const int gap =
       IsConcurrent(mode) ? 0 : kStackSpaceRequiredForCompilation * KB;
   StackLimitCheck check(isolate);
-  if (check.JsHasOverflowed(gap)) return;
+  if (check.JsHasOverflowed(gap)) {
+    function->ResetTieringRequests();
+    return;
+  }
 
   Compiler::CompileOptimized(isolate, function, mode, target_kind);
 
@@ -734,7 +736,7 @@ Tagged<Object> CompileOptimizedOSRFromMaglev(Isolate* isolate,
 
   if (V8_UNLIKELY(isolate->EfficiencyModeEnabledForTiering() ||
                   isolate->BatterySaverModeEnabled())) {
-    function->feedback_vector()->reset_osr_urgency();
+    function->feedback_vector()->lower_osr_urgency();
     function->SetInterruptBudget(isolate, BudgetModification::kRaise);
     return Smi::zero();
   }
