@@ -50,6 +50,24 @@
       "message": "Nit: Can you add a comment here (or for the lambda) here that this call might trigger GC and therefore needs the object to be properly initialized?",
       "revId": "6db27fb78ff9b73004e495f74859f269aff3f0a7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e72e1a3f_277ec5d9",
+        "filename": "src/objects/js-array-buffer.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 52,
+      "author": {
+        "id": 1147189
+      },
+      "writtenOn": "2025-02-11T10:42:08Z",
+      "side": 1,
+      "message": "Done, thanks!",
+      "parentUuid": "582e80ea_62ac55a2",
+      "revId": "6db27fb78ff9b73004e495f74859f269aff3f0a7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
