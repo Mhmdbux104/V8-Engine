@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1b57a44_32bf8c2a",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/try_catch_toplevel_expected.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-11T12:34:39Z",
+      "side": 0,
+      "message": "In this test simulation, the top-level probability is set artificially to 100%. Therefore it\u0027s expected that all nested wrapping is dropped if there was a parent wrapping applied. In the new version we wrap the body, so we don\u0027t wrapp any inner nodes.\n\nHowever, in the example below, we already wrap the call() and hence not the inner body.",
+      "range": {
+        "startLine": 67,
+        "startChar": 18,
+        "endLine": 67,
+        "endChar": 35
+      },
+      "revId": "e9c253ee6c5b00a3221a92999a6bf95da753b170",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
