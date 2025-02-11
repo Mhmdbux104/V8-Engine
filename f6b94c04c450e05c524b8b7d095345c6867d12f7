@@ -1,0 +1,55 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e843ba2_c766624b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-11T07:53:14Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "f6b94c04c450e05c524b8b7d095345c6867d12f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11db32ae_f87017ef",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/try_catch.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 154,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-11T07:53:14Z",
+      "side": 1,
+      "message": "This is exactly the old behavior for var before https://crrev.com/c/6179802",
+      "revId": "f6b94c04c450e05c524b8b7d095345c6867d12f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bc67a042_e7f05176",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/differential_fuzz/combined_expected.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 27,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-11T07:53:14Z",
+      "side": 1,
+      "message": "We see a couple of more changes in pseudo-random tests as with an additional visited node, the random calls during traversal have changed slightly.",
+      "revId": "f6b94c04c450e05c524b8b7d095345c6867d12f7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
