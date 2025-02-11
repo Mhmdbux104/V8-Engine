@@ -2,7 +2,10 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <cstdint>
+
 #include "src/base/logging.h"
+#include "src/base/macros.h"
 #include "src/builtins/builtins-utils-inl.h"
 #include "src/builtins/builtins.h"
 #include "src/common/message-template.h"
@@ -454,6 +457,30 @@ char ConvertNibbleToHex(uint8_t nibble) {
   return c + (mask & correction);
 }
 
+// http://0x80.pl/notesen/2022-01-17-validating-hex-parse.html
+uint8_t HexToUint8(uint8_t hex) {
+  const uint8_t lo_nibble = hex & 0x0f;
+  uint8_t ascii_09;
+  uint8_t ascii_af;
+
+  if (lo_nibble <= 9) ascii_09 = lo_nibble;
+  // else
+  //     /* error */
+
+  if ((lo_nibble >= 1) && (lo_nibble <= 6)) ascii_af = lo_nibble + 9;
+  // else
+  //     /* error */
+
+  const uint8_t hi_nibble = (hex >> 4) & 0xff;
+  if (hi_nibble == 0x3)
+    return ascii_09;
+  else if ((hi_nibble == 0x4) || (hi_nibble == 0x6))
+    return ascii_af;
+  // else
+  //     /* error */
+  return ascii_09;
+}
+
 }  // namespace
 
 // https://tc39.es/proposal-arraybuffer-base64/spec/#sec-uint8array.frombase64
@@ -749,6 +776,50 @@ BUILTIN(Uint8ArrayPrototypeToHex) {
 
   //  6. Return out.
   return *output;
+}
+
+// https://tc39.es/proposal-arraybuffer-base64/spec/#sec-uint8array.fromhex
+BUILTIN(Uint8ArrayFromHex) {
+  HandleScope scope(isolate);
+
+  // 1. If string is not a String, throw a TypeError exception.
+  DirectHandle<Object> input = args.atOrUndefined(isolate, 1);
+  if (!IsString(*input)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kArgumentIsNonString,
+                              isolate->factory()->input_string()));
+  }
+
+  DirectHandle<String> input_string =
+      String::Flatten(isolate, Cast<String>(input));
+
+  DisallowGarbageCollection no_gc;
+  String::FlatContent input_content = input_string->GetFlatContent(no_gc);
+  size_t input_length = input_content.ToOneByteVector().size();
+
+  // 2. Let result be FromHex(string).
+  // 3. If result.[[Error]] is not none, then
+  //  a. Throw result.[[Error]].
+  DirectHandle<JSArrayBuffer> buffer;
+
+  for (uint32_t i = 0; i < input_length; i++) {
+    uint8_t number = HexToUint8(input_content.Get(i));
+    USE(number);
+  }
+  // 4. Let resultLength be the length of result.[[Bytes]].
+  size_t output_length = (input_length / 2);
+  // maybe have a assert here
+
+  // 5. Let ta be ? AllocateTypedArray("Uint8Array", %Uint8Array%,
+  // "%Uint8Array.prototype%", resultLength).
+  // 6. Set the value at each index of
+  // ta.[[ViewedArrayBuffer]].[[ArrayBufferData]] to the value at the
+  // corresponding index of result.[[Bytes]].
+  // 7. Return ta.
+  DirectHandle<JSTypedArray> result_typed_array =
+      isolate->factory()->NewJSTypedArray(kExternalUint8Array, buffer, 0,
+                                          output_length);
+  return *result_typed_array;
 }
 
 }  // namespace internal
