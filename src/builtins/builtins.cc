@@ -152,6 +152,9 @@ Tagged<Code> Builtins::code(Builtin builtin) {
 }
 
 Handle<Code> Builtins::code_handle(Builtin builtin) {
+  // if(builtin == Builtin::kStoreFastElementIC_InBounds){
+  //   printf("looking for code_handle for StoreFastElementIC_InBounds!\n");
+  // }
   Address* location = &isolate_->builtin_table()[Builtins::ToInt(builtin)];
   return Handle<Code>(location);
 }
@@ -379,6 +382,7 @@ bool Builtins::IsIsolateIndependentBuiltin(Tagged<Code> code) {
 void Builtins::InitializeIsolateDataTables(Isolate* isolate) {
   EmbeddedData embedded_data = EmbeddedData::FromBlob(isolate);
   IsolateData* isolate_data = isolate->isolate_data();
+  // printf("InitializeIsolateDataTables\n");
 
   // The entry table.
   for (Builtin i = Builtins::kFirst; i <= Builtins::kLast; ++i) {
@@ -386,6 +390,13 @@ void Builtins::InitializeIsolateDataTables(Isolate* isolate) {
     DCHECK(!isolate->builtins()->code(i)->has_instruction_stream());
     isolate_data->builtin_entry_table()[ToInt(i)] =
         embedded_data.InstructionStartOf(i);
+#if V8_ENABLE_ISX_BUILTIN
+    if (i == Builtin::kStoreFastElementIC_InBounds) {
+      isolate_data->builtin_entry_table()[ToInt(i)] =
+          embedded_data.InstructionStartOf(
+              Builtin::kStoreFastElementIC_InBounds_ISX);
+    }
+#endif  // V8_ENABLE_ISX_BUILTIN
   }
 
   // T0 tables.
