@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cbee1ae6_b5009c9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-11T13:02:51Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "55ef2027ca3a23fddc24d6d727d7c9277cdadfc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4ee92b22_0e5a96b8",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_try_catch.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 67,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-11T13:02:51Z",
+      "side": 1,
+      "message": "The skip prob is now half of what it was before. This test simulates skipping everything, hence I double this value to maintain the old testing behavior.",
+      "range": {
+        "startLine": 67,
+        "startChar": 32,
+        "endLine": 67,
+        "endChar": 33
+      },
+      "revId": "55ef2027ca3a23fddc24d6d727d7c9277cdadfc5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
