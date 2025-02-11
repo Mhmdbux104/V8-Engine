@@ -65,6 +65,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55e79ee_bb777dc3",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 11
+      },
+      "lineNbr": 4424,
+      "author": {
+        "id": 1132654
+      },
+      "writtenOn": "2025-02-11T13:22:26Z",
+      "side": 1,
+      "message": "Ack.\nMaybe we can add a lazy GetPositionInfo that only returns it if it has been previously allocated (there are various profiling modes where this is the case).\n\nAn alternative is turning this back into a static method on Script again, so we can call allocating methods. This would require using handles again in `CpuProfiler::StartProfiling`.\n\nYet another way would be to completely offload the source position calculation to the trace consumer. Which would help lower the runtime overhead.\n\nI\u0027ll leave this up to you, depending on what information is needed on devtools side.",
+      "parentUuid": "32b42e94_5dab3848",
+      "range": {
+        "startLine": 4424,
+        "startChar": 0,
+        "endLine": 4424,
+        "endChar": 35
+      },
+      "revId": "8890856d4e646be724b985e6462ed33ed4a33c5a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1f0d71e0_f0495cdd",
