@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "c4a25ee5_192318ee",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-02-11T10:22:42Z",
+      "side": 1,
+      "message": "Thanks Igor!",
+      "revId": "76dad2b51246f8fc24c34ab03e21a88324e238e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "206b3e54_61ac7034",
@@ -48,6 +65,24 @@
       "writtenOn": "2025-02-11T10:03:15Z",
       "side": 1,
       "message": "BTW, we could as well handle here `XXX_NONEXTENSIBLE_ELEMENTS`, `XXX_SEALED_ELEMENTS` and `XXX_FROZEN_ELEMENTS`.",
+      "revId": "76dad2b51246f8fc24c34ab03e21a88324e238e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56c1efd4_5bbbb816",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2550,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-02-11T10:22:42Z",
+      "side": 1,
+      "message": "I am just afraid (right now) to add more (uncommon) element types to the fast-path due to all the inlining happening and causing binary size increases.\nTrying if we even need to force inline all the methods or if PGO is smart enough or being smarter where we inline (statement level inlining instead of forcing it on method level) is on my TODO list.",
+      "parentUuid": "206b3e54_61ac7034",
       "revId": "76dad2b51246f8fc24c34ab03e21a88324e238e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
