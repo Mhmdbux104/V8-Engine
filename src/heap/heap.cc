@@ -2436,34 +2436,16 @@ Heap::LimitsCompuatationResult Heap::ComputeNewAllocationLimits(Heap* heap) {
   DCHECK(!heap->using_initial_limit());
   heap->tracer()->RecordGCSizeCounters();
   const HeapGrowingMode mode = heap->CurrentHeapGrowingMode();
-  std::optional<double> v8_gc_speed =
+  std::optional<double> gc_speed =
       heap->tracer()->OldGenerationSpeedInBytesPerMillisecond();
-  double v8_mutator_speed =
-      heap->tracer()->OldGenerationAllocationThroughputInBytesPerMillisecond();
-  double v8_growing_factor = MemoryController<V8HeapTrait>::GrowingFactor(
-      heap, heap->max_old_generation_size(), v8_gc_speed, v8_mutator_speed,
-      mode);
-  std::optional<double> embedder_gc_speed =
-      heap->tracer()->EmbedderSpeedInBytesPerMillisecond();
-  double embedder_speed =
+  double mutator_speed =
+      heap->tracer()->OldGenerationAllocationThroughputInBytesPerMillisecond() +
       heap->tracer()->EmbedderAllocationThroughputInBytesPerMillisecond();
-  double embedder_growing_factor =
-      (embedder_gc_speed.has_value() && embedder_speed > 0)
-          ? MemoryController<GlobalMemoryTrait>::GrowingFactor(
-                heap, heap->max_global_memory_size_, embedder_gc_speed,
-                embedder_speed, mode)
-          : 0;
-  double global_growing_factor =
-      std::max(v8_growing_factor, embedder_growing_factor);
+  ;
+  double global_growing_factor = MemoryController<V8HeapTrait>::GrowingFactor(
+      heap, heap->max_global_memory_size_, gc_speed, mutator_speed, mode);
 
   size_t new_space_capacity = heap->NewSpaceTargetCapacity();
-
-  size_t new_old_generation_allocation_limit =
-      MemoryController<V8HeapTrait>::BoundAllocationLimit(
-          heap, heap->OldGenerationConsumedBytesAtLastGC(),
-          heap->OldGenerationConsumedBytesAtLastGC() * v8_growing_factor,
-          heap->min_old_generation_size_, heap->max_old_generation_size(),
-          new_space_capacity, mode);
 
   DCHECK_GT(global_growing_factor, 0);
   size_t new_global_allocation_limit =
@@ -2473,7 +2455,7 @@ Heap::LimitsCompuatationResult Heap::ComputeNewAllocationLimits(Heap* heap) {
           heap->min_global_memory_size_, heap->max_global_memory_size_,
           new_space_capacity, mode);
 
-  return {new_old_generation_allocation_limit, new_global_allocation_limit};
+  return {new_global_allocation_limit, new_global_allocation_limit};
 }
 
 void Heap::RecomputeLimits(GarbageCollector collector, base::TimeTicks time) {
