@@ -214,6 +214,24 @@
       "parentUuid": "20c020a0_12f4e660",
       "revId": "75bab24cf98ee213e8590d041a20cc5147391966",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2a63597_4af9aaa6",
+        "filename": "src/wasm/module-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2340,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-11T18:07:46Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "36825abe_c315f33d",
+      "revId": "75bab24cf98ee213e8590d041a20cc5147391966",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
