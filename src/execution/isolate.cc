@@ -4602,10 +4602,11 @@ void Isolate::SetIsolateThreadLocals(Isolate* isolate,
   Isolate::SetCurrent(isolate);
   g_current_per_isolate_thread_data_ = data;
 
+  IsolateGroup::set_current(isolate ? isolate->isolate_group() : nullptr);
+
 #ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES
   V8HeapCompressionScheme::InitBase(isolate ? isolate->cage_base()
                                             : kNullAddress);
-  IsolateGroup::set_current(isolate ? isolate->isolate_group() : nullptr);
 #ifdef V8_EXTERNAL_CODE_SPACE
   ExternalCodeCompressionScheme::InitBase(isolate ? isolate->code_cage_base()
                                                   : kNullAddress);
@@ -7603,7 +7604,7 @@ void Isolate::InitializeBuiltinJSDispatchTable() {
   // is not initialized multiple times. This must be blocking as no isolate
   // should be allowed to proceed until the table is initialized.
   base::MutexGuard guard(read_only_dispatch_entries_mutex_.Pointer());
-  JSDispatchTable* jdt = IsolateGroup::current()->js_dispatch_table();
+  JSDispatchTable* jdt = isolate_group()->js_dispatch_table();
 
   bool needs_initialization =
       !V8_STATIC_DISPATCH_HANDLES_BOOL ||

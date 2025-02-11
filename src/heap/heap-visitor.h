@@ -325,6 +325,8 @@ class ConcurrentHeapVisitor : public HeapVisitor<ConcreteVisitor> {
  public:
   V8_INLINE explicit ConcurrentHeapVisitor(Isolate* isolate);
 
+  ~ConcurrentHeapVisitor();
+
   V8_INLINE static constexpr bool EnableConcurrentVisitation() { return false; }
 
  protected:
@@ -341,6 +343,8 @@ class ConcurrentHeapVisitor : public HeapVisitor<ConcreteVisitor> {
  private:
   template <typename T>
   V8_INLINE size_t VisitStringLocked(Tagged<T> object);
+
+  IsolateGroup* saved_isolate_group_ = nullptr;
 
   friend class HeapVisitor<ConcreteVisitor>;
 };

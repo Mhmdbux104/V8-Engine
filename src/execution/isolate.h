@@ -654,7 +654,6 @@ class V8_EXPORT_PRIVATE Isolate final : private HiddenFactory {
   static void Delete(Isolate* isolate);
 
   void SetUpFromReadOnlyArtifacts(ReadOnlyArtifacts* artifacts);
-  void set_read_only_heap(ReadOnlyHeap* ro_heap) { read_only_heap_ = ro_heap; }
 
   // Page allocator that must be used for allocating V8 heap pages.
   v8::PageAllocator* page_allocator() const;

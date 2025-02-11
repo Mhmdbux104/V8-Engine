@@ -55,6 +55,7 @@ class OptimizingCompileTaskExecutor::CompileTask : public v8::JobTask {
         // was destroyed.
         LocalIsolate local_isolate(isolate, ThreadKind::kBackground);
         DCHECK(local_isolate.heap()->IsParked());
+        IsolateGroup::set_current(isolate->isolate_group());
 
         do {
           RunCompilationJob(isolate, local_isolate, job);
