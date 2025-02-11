@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3189cb1_40bac752",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 13
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-11T08:09:28Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "b4c5576837b62d36c22f40d8652b0770d1f0a381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4afeaa1e_a97a518f",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1356087
+      },
+      "writtenOn": "2025-02-11T08:09:28Z",
+      "side": 1,
+      "message": "Why doesn\u0027t the DCHECK hold anymore?",
+      "range": {
+        "startLine": 641,
+        "startChar": 7,
+        "endLine": 641,
+        "endChar": 15
+      },
+      "revId": "b4c5576837b62d36c22f40d8652b0770d1f0a381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
