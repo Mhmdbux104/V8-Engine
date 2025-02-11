@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "356b41e2_b99822f5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-11T18:16:25Z",
+      "side": 1,
+      "message": "For the failures, I have added two new issues crbug.com/395838063 (RegExp), and crbug.com/395838061 (import defer). Also added test failures related to iterator close in helepers in crbug.com/381805376",
+      "revId": "be759e4f57809312fd69f23407c09d4e81b25ee8",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
