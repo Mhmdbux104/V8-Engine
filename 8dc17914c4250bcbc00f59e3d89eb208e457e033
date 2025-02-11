@@ -26,6 +26,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "976db993_8ccfd1c7",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 24
+      },
+      "lineNbr": 11,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-11T12:51:16Z",
+      "side": 1,
+      "message": "We check the inputs are in the safe range (at least one statically at compilation time, the other --or zero-- at runtime) before the integer addition, otherwise we deopt.",
+      "parentUuid": "3446e173_5d48e1d2",
+      "range": {
+        "startLine": 10,
+        "startChar": 47,
+        "endLine": 11,
+        "endChar": 37
+      },
+      "revId": "8dc17914c4250bcbc00f59e3d89eb208e457e033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "5b29471e_c11e3ddc",
         "filename": "/PATCHSET_LEVEL",
         "patchSetId": 24
@@ -54,6 +78,23 @@
       "writtenOn": "2025-02-11T10:35:25Z",
       "side": 1,
       "message": "LGTM",
+      "revId": "8dc17914c4250bcbc00f59e3d89eb208e457e033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "663f3ee3_488653ae",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-11T12:51:16Z",
+      "side": 1,
+      "message": "PTAL again.",
       "revId": "8dc17914c4250bcbc00f59e3d89eb208e457e033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -95,6 +136,30 @@
           ]
         }
       ],
+      "revId": "8dc17914c4250bcbc00f59e3d89eb208e457e033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb1525d3_37a991ef",
+        "filename": "src/common/globals.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 1986,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-11T12:51:16Z",
+      "side": 1,
+      "message": "`kMinAdditiveSafeInteger+ kMinAdditiveSafeInteger` will overflow the safe integer addition, so it does not need to be in the safe integer range. I added `kMinAdditiveSafeInteger+ (kMinAdditiveSafeInteger+1)` since this one does not overflow.",
+      "parentUuid": "09d41467_93eecfcd",
+      "range": {
+        "startLine": 1986,
+        "startChar": 0,
+        "endLine": 1986,
+        "endChar": 13
+      },
       "revId": "8dc17914c4250bcbc00f59e3d89eb208e457e033",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -163,6 +228,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "69375392_2c83fe1d",
+        "filename": "src/common/globals.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 1987,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-11T12:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "870888bf_22c8235f",
+      "range": {
+        "startLine": 1987,
+        "startChar": 42,
+        "endLine": 1987,
+        "endChar": 57
+      },
+      "revId": "8dc17914c4250bcbc00f59e3d89eb208e457e033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d93f5a_e04b25ce",
+        "filename": "src/common/globals.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 1987,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-11T12:51:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f153e22a_59eaa953",
+      "range": {
+        "startLine": 1987,
+        "startChar": 14,
+        "endLine": 1987,
+        "endChar": 39
+      },
+      "revId": "8dc17914c4250bcbc00f59e3d89eb208e457e033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "aad7c5aa_e6704835",
@@ -176,6 +289,30 @@
       "writtenOn": "2025-02-11T11:43:36Z",
       "side": 1,
       "message": "is this \"inputs\" or \"inputs + result\"? Worth a comment either way.",
+      "range": {
+        "startLine": 2253,
+        "startChar": 4,
+        "endLine": 2253,
+        "endChar": 24
+      },
+      "revId": "8dc17914c4250bcbc00f59e3d89eb208e457e033",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a3689ea6_15f646ed",
+        "filename": "src/common/globals.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 2253,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-11T12:51:16Z",
+      "side": 1,
+      "message": "I followed the same pattern as for other fields and documented this in src/compiler/simplified-operator.h.",
+      "parentUuid": "aad7c5aa_e6704835",
       "range": {
         "startLine": 2253,
         "startChar": 4,
