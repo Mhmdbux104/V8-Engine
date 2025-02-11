@@ -5,12 +5,14 @@
 #ifndef V8_HEAP_SCAVENGER_H_
 #define V8_HEAP_SCAVENGER_H_
 
+#include "absl/container/flat_hash_map.h"
 #include "src/base/platform/condition-variable.h"
 #include "src/heap/base/worklist.h"
 #include "src/heap/ephemeron-remembered-set.h"
 #include "src/heap/evacuation-allocator.h"
 #include "src/heap/heap-visitor.h"
 #include "src/heap/index-generator.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-metadata.h"
 #include "src/heap/parallel-work-item.h"
 #include "src/heap/pretenuring-handler.h"
@@ -41,6 +43,22 @@ class Scavenger {
   static constexpr int kCopiedListSegmentSize = 256;
   static constexpr int kPinnedListSegmentSize = 64;
   static constexpr int kPromotedListSegmentSize = 256;
+
+  struct MemoryChunkHash {
+    V8_INLINE size_t operator()(const MemoryChunk* const chunk) const {
+      return absl::HashOf(base::hash<const MemoryChunk*>{}(chunk));
+    }
+  };
+  struct HeapObjectHash {
+    V8_INLINE size_t operator()(const Tagged<HeapObject> object) const {
+      return absl::HashOf(object->address());
+    }
+  };
+  using PinnedObjectsPerPage =
+      absl::flat_hash_map<Tagged<HeapObject>, std::pair<MapWord, size_t>,
+                          HeapObjectHash>;
+  using PinnedObjects =
+      absl::flat_hash_map<MemoryChunk*, PinnedObjectsPerPage, MemoryChunkHash>;
 
   using CopiedList =
       ::heap::base::Worklist<Tagged<HeapObject>, kCopiedListSegmentSize>;
@@ -73,7 +91,7 @@ class Scavenger {
   void Process(JobDelegate* delegate = nullptr);
 
   // Finalize the Scavenger. Needs to be called from the main thread.
-  void Finalize();
+  void Finalize(PinnedObjects& merged_pinned_objects);
   void Publish();
 
   void AddEphemeronHashTable(Tagged<EphemeronHashTable> table);
@@ -81,8 +99,7 @@ class Scavenger {
   // Returns true if the object is a large young object, and false otherwise.
   bool PromoteIfLargeObject(Tagged<HeapObject> object);
 
-  void PushPinnedObject(Tagged<HeapObject> object, Tagged<Map> map);
-  void VisitPinnedObjects();
+  void PinAndPushObject(Tagged<HeapObject> object, MapWord map_word);
 
   size_t bytes_copied() const { return copied_size_; }
   size_t bytes_promoted() const { return promoted_size_; }
@@ -193,6 +210,7 @@ class Scavenger {
   size_t copied_size_{0};
   size_t promoted_size_{0};
   EvacuationAllocator allocator_;
+  PinnedObjects pinned_objects_;
 
   const bool is_logging_;
   const bool is_incremental_marking_;
@@ -252,7 +270,6 @@ class ScavengerCollector {
    private:
     void ProcessItems(JobDelegate* delegate, Scavenger* scavenger);
     void ConcurrentScavengePages(Scavenger* scavenger);
-    void VisitPinnedObjects(Scavenger* scavenger);
 
     ScavengerCollector* collector_;
 
