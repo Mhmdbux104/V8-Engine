@@ -271,6 +271,8 @@ class MaglevConcurrentDispatcher::JobTask final : public v8::JobTask {
     base::FlushDenormalsScope flush_denormals_scope(
         isolate()->flush_denormals());
     LocalIsolate local_isolate(isolate(), ThreadKind::kBackground);
+    IsolateGroup::set_current(isolate()->isolate_group());
+
     DCHECK(local_isolate.heap()->IsParked());
 
     std::unique_ptr<MaglevCompilationJob> job_to_destruct;
