@@ -94,6 +94,48 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "c3ae2da4_8c759240",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-11T00:08:39Z",
+      "side": 1,
+      "message": "I applied your comment but with modifications. `GetLengthOrOutOfBounds` returns false if the buffer is detached so I had to check the detached buffer separately. To throw correspnding error message, I did it in two separate if statements as well. Let me know if I have missed anything here.",
+      "parentUuid": "189e8b3c_56c21265",
+      "revId": "81816cb48e4720fe2e607ad8407b46ebc004cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b25cf8eb_b212efbf",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 713,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-11T00:08:39Z",
+      "side": 1,
+      "message": "That\u0027s a very good point. Thanks for catching this. I removed unnecessary castings in some places, but for `NewRawOneByteString` we have to cast the value to int. Now that we check the validity of it beforehand, I guess it is safe to do the casting for just this one.\nI also applied this comment to `Uint8ArrayPrototypeToBase64`.",
+      "parentUuid": "e097c584_0104593a",
+      "range": {
+        "startLine": 713,
+        "startChar": 15,
+        "endLine": 713,
+        "endChar": 31
+      },
+      "revId": "81816cb48e4720fe2e607ad8407b46ebc004cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "58da770a_d504ef8f",
         "filename": "src/objects/simd.cc",
         "patchSetId": 12
@@ -111,6 +153,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "de5f70f3_4afa8b1b",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-11T00:08:39Z",
+      "side": 1,
+      "message": "@irezvov@chromium.org",
+      "parentUuid": "58da770a_d504ef8f",
+      "revId": "81816cb48e4720fe2e607ad8407b46ebc004cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "408039dd_3b4dd0dd",
         "filename": "src/objects/simd.cc",
         "patchSetId": 12
@@ -122,6 +182,24 @@
       "writtenOn": "2025-02-08T00:16:02Z",
       "side": 1,
       "message": "Using an intermediate buffer to hold the nibbles doesn\u0027t seem right to me. Please convert it on-the-fly as needed instead, since this is requiring twice the amount of peak memory.\n\nSo for the SSE version you\u0027d convert 8 bytes at a time, for the slow version 1 byte at a time.",
+      "revId": "81816cb48e4720fe2e607ad8407b46ebc004cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "599b2512_d1e2bcf4",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 534,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-11T00:08:39Z",
+      "side": 1,
+      "message": "okay, done.",
+      "parentUuid": "408039dd_3b4dd0dd",
       "revId": "81816cb48e4720fe2e607ad8407b46ebc004cc22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -149,6 +227,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "87fc5df2_4b31f36b",
+        "filename": "src/objects/simd.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 23,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-11T00:08:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "31a42421_51632cf9",
+      "range": {
+        "startLine": 23,
+        "startChar": 15,
+        "endLine": 23,
+        "endChar": 40
+      },
+      "revId": "81816cb48e4720fe2e607ad8407b46ebc004cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f5ab48d4_9ab82185",
@@ -162,6 +264,24 @@
       "writtenOn": "2025-02-08T00:16:02Z",
       "side": 1,
       "message": "```suggestion\n    const char* bytes, int length, DirectHandle\u003cSeqOneByteString\u003e string_output);\n```\n\nGuess we should use `DirectHandle`s. Also `Handle`s are never passed by reference.",
+      "revId": "81816cb48e4720fe2e607ad8407b46ebc004cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49600ea8_931705cb",
+        "filename": "src/objects/simd.h",
+        "patchSetId": 12
+      },
+      "lineNbr": 24,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-11T00:08:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f5ab48d4_9ab82185",
       "revId": "81816cb48e4720fe2e607ad8407b46ebc004cc22",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
