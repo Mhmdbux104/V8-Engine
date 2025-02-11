@@ -1,0 +1,90 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e47fc404_72b17c3e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-11T15:49:38Z",
+      "side": 1,
+      "message": "PTAL: Clemens for general Wasm review, Leszek for stamping the rest.",
+      "revId": "9b37a88414734cb529013f1d79b54e8768b5ff71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e23427fd_8b4af747",
+        "filename": "src/compiler/wasm-inlining-into-js.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 284,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-11T15:49:38Z",
+      "side": 1,
+      "message": "I\u0027ll admit that this is slightly non-pretty. But keeping `ValueKind::kRtt` around only for this one (Turbofan!) use case just isn\u0027t worth it.",
+      "range": {
+        "startLine": 284,
+        "startChar": 4,
+        "endLine": 284,
+        "endChar": 36
+      },
+      "revId": "9b37a88414734cb529013f1d79b54e8768b5ff71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "169d52c9_42e1bdc2",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 7071,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-11T15:49:38Z",
+      "side": 1,
+      "message": "Why wrap a type index in a ValueType when we can just pass it directly?",
+      "range": {
+        "startLine": 7071,
+        "startChar": 20,
+        "endLine": 7071,
+        "endChar": 47
+      },
+      "revId": "9b37a88414734cb529013f1d79b54e8768b5ff71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "168624d4_02e687b5",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 519,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-11T15:49:38Z",
+      "side": 1,
+      "message": "This is pointless now because it\u0027s the same as `is_reference` right above, but a bigger refactoring is coming up anyway.",
+      "range": {
+        "startLine": 519,
+        "startChar": 15,
+        "endLine": 519,
+        "endChar": 34
+      },
+      "revId": "9b37a88414734cb529013f1d79b54e8768b5ff71",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
