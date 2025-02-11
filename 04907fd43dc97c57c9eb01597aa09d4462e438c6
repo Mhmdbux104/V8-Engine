@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9d6f055d_ae72772e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-11T16:17:21Z",
+      "side": 1,
+      "message": "This does look like the right approach! Nice! Left some minor comments.",
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "70354a9c_915dd896",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-11T16:17:21Z",
+      "side": 1,
+      "message": "We should also remove this one.",
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99ac114d_2e4bfb8a",
@@ -37,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "9e1bda00_128e65bb",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2093,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-11T16:17:21Z",
+      "side": 1,
+      "message": "Right, ideally we would share the same OOL code if debugging is not enabled. Would it be easy enough to make it conditional on that?",
+      "parentUuid": "99ac114d_2e4bfb8a",
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b9d900d_e4a4496b",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 2
@@ -48,6 +100,24 @@
       "writtenOn": "2025-02-10T16:10:27Z",
       "side": 1,
       "message": "This and the other cases in this function call `EmitIntDivOrRem` which performs `assm-\u003eSpillRegisters(rdx, rax);` in liftoff-assembler-x64.h` (other backends don\u0027t seem to have this issue), so ideally I think this implementation would just create the label on its own after the spilling (and we pass the trap builtin as an argument instead.)\n\nHowever, the creation of the OOL trap label is in the compiler, so we\u0027d go back from assembler to compiler which isn\u0027t very clean, so we\u0027d need to figure out how to do this nicely.",
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ea30731f_deb784e0",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2619,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-11T16:17:21Z",
+      "side": 1,
+      "message": "It looks like we only overwrite `rdx` and `rax` *after* potentially jumping to the trap labels. So we can just spill the registers later to avoid the issue.",
+      "parentUuid": "5b9d900d_e4a4496b",
       "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +145,47 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "477d196b_c5964a0b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3363,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-11T16:17:21Z",
+      "side": 1,
+      "message": "Yeah, you can always shoot yourself in the foot if you want to. I think it\u0027s safe enough.",
+      "parentUuid": "36b22002_9da715d2",
+      "range": {
+        "startLine": 3363,
+        "startChar": 11,
+        "endLine": 3363,
+        "endChar": 54
+      },
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "755a6261_0dbaaccd",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3368,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-11T16:17:21Z",
+      "side": 1,
+      "message": "nit: `explicit` is not needed if there is more than one parameter.",
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d4b1b7a8_99e2469b",
@@ -88,6 +199,24 @@
       "writtenOn": "2025-02-10T16:10:27Z",
       "side": 1,
       "message": "Feel free to post any naming nits, I didn\u0027t wanna call it `OutOfLineTrapLabel` but people might be confused what `ool` is.\nI also started with making the label accessible via the `operator*`, similar to a `std::optional` etc. but discarded that once I realized I also need to expose the frozen state.",
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b06a51b6_38536d27",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3377,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-11T16:17:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "d4b1b7a8_99e2469b",
       "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -117,6 +246,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "6fa4cda1_cdf34758",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3380,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-11T16:17:21Z",
+      "side": 1,
+      "message": "Yes, this `DCHECK` doesn\u0027t make sense. We have no tests for `--no-wasm-bounds-checks` though, so we never failed it :) \n\nMaybe it\u0027s nicer to keep it, but make it a `DCHECK_IMPLIES(builtin \u003d\u003d Builtin::kThrowWasmTrapMemOutOfBounds, v8_flags.wasm_bounds_checks);`.",
+      "parentUuid": "9d9fff7a_dbe0e8bd",
+      "range": {
+        "startLine": 3380,
+        "startChar": 4,
+        "endLine": 3380,
+        "endChar": 76
+      },
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "c3c76ea8_75e1fd4d",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 2
@@ -128,6 +281,24 @@
       "writtenOn": "2025-02-10T16:10:27Z",
       "side": 1,
       "message": "This one will also need some larger refactoring.\nThe `TypeCheck` object exists so that (iirc) `ref.cast`, `br_on_cast` and `br_on_cast_fail` and `ref.test` can share parts of the type check logic.\nHowever, the `Initialize` pops the input and optionally loads `null` into another unused register.",
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1e4960a6_48459268",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7546,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-11T16:17:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "c3c76ea8_75e1fd4d",
       "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
