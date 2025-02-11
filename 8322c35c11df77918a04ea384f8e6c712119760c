@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dbbc2b8_6ab09d30",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-11T00:59:27Z",
+      "side": 1,
+      "message": "lgtm once Ilya takes a look at the use of the SIMD intrinsics in the algorithm itself.",
+      "revId": "8322c35c11df77918a04ea384f8e6c712119760c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
