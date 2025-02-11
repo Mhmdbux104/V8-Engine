@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8e842c09_89899a75",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 4
+      },
+      "lineNbr": 10,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-11T18:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "aa98bf95_0f6cca6c",
+      "revId": "b4aeffc69a9b26744c46e82cc8353185faccfe0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "49abcee7_25a4c610",
@@ -31,6 +49,24 @@
       "writtenOn": "2025-02-11T16:30:25Z",
       "side": 1,
       "message": "Good idea! But what if we drop this version and ...",
+      "revId": "b4aeffc69a9b26744c46e82cc8353185faccfe0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17964967_9a02d764",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-11T18:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "49abcee7_25a4c610",
       "revId": "b4aeffc69a9b26744c46e82cc8353185faccfe0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -105,6 +141,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "51712721_6ee06c51",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 683,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-11T18:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6eb31c6f_b4137e39",
+      "revId": "b4aeffc69a9b26744c46e82cc8353185faccfe0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "dc6ab162_887388ae",
@@ -118,6 +172,24 @@
       "writtenOn": "2025-02-11T16:50:21Z",
       "side": 1,
       "message": "```\n  // Force indirect load via root register as a workaround for\n  // isolate-independent code (for example, for Wasm).\n```",
+      "revId": "b4aeffc69a9b26744c46e82cc8353185faccfe0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e5c25216_d9ad2689",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 686,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-11T18:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "dc6ab162_887388ae",
       "revId": "b4aeffc69a9b26744c46e82cc8353185faccfe0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -139,6 +211,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d6ff7bd_9f4de544",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 689,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-11T18:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "7ec5dd92_e35fc21f",
+      "revId": "b4aeffc69a9b26744c46e82cc8353185faccfe0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ff0cc810_ff0d5564",
@@ -152,6 +242,24 @@
       "writtenOn": "2025-02-11T16:50:21Z",
       "side": 1,
       "message": "This line is a leftover.",
+      "revId": "b4aeffc69a9b26744c46e82cc8353185faccfe0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b08e32b2_abc5dc9b",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 690,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-11T18:07:36Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ff0cc810_ff0d5564",
       "revId": "b4aeffc69a9b26744c46e82cc8353185faccfe0c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
