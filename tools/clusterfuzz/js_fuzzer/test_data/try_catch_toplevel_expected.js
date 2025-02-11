@@ -18,6 +18,7 @@ function blah() {
       }
     }
   } catch (e) {}
+  return 1;
 }
 try {
   blah();
@@ -57,6 +58,7 @@ const complex1 = __wrapTC(() => [1, 2, 3]);
 const complex2 = __wrapTC(() => boom());
 let complex3 = __wrapTC(() => function () {
   let complex4 = [1, 2, 3];
+  return 2;
 }());
 try {
   if (true) {
@@ -73,3 +75,9 @@ try {
     2;
   } catch (e) {}
 }
+try {
+  call(() => {
+    1;
+    2;
+  });
+} catch (e) {}
