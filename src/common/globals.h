@@ -99,6 +99,8 @@ namespace internal {
 #define COMPRESS_POINTERS_BOOL false
 #endif
 
+#define V8_ENABLE_ISX_BUILTIN true
+
 #if COMPRESS_POINTERS_BOOL && V8_TARGET_ARCH_X64
 #define DECOMPRESS_POINTER_BY_ADDRESSING_MODE true
 #else
