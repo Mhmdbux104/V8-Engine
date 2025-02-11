@@ -140,6 +140,24 @@
       "parentUuid": "648ebf8e_59c85acd",
       "revId": "c4ba98bdbeca81c30fcaf9a0bfd007f42449ab7f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fd6315d_8cac942b",
+        "filename": "src/ast/ast-value-factory.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 302,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-11T14:14:24Z",
+      "side": 1,
+      "message": "`strlen` won\u0027t work for the string \"\\0\", because is searches for the first 0 byte.\n\n`gcc` putting this string directly on the stack is unfortunate, is there an annotation to make it behave differently? Maybe mark the variable static?",
+      "parentUuid": "5c8e50d8_79221217",
+      "revId": "c4ba98bdbeca81c30fcaf9a0bfd007f42449ab7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
