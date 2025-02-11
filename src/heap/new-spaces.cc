@@ -406,6 +406,7 @@ void SemiSpace::MoveQuarantinedPage(MemoryChunk* chunk) {
   // to is moved to "to space" to keep pinned objects as live.
   DCHECK_EQ(kToSpace, id_);
   DCHECK(chunk->IsQuarantined());
+  DCHECK(!chunk->IsFlagSet(MemoryChunk::WILL_BE_PROMOTED));
   DCHECK(chunk->IsFromPage());
   PageMetadata* page = PageMetadata::cast(chunk->Metadata());
   SemiSpace& from_space = heap_->semi_space_new_space()->from_space();

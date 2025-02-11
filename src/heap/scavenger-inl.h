@@ -8,9 +8,11 @@
 #include "src/codegen/assembler-inl.h"
 #include "src/heap/evacuation-allocator-inl.h"
 #include "src/heap/heap-layout-inl.h"
+#include "src/heap/heap-layout.h"
 #include "src/heap/heap-visitor-inl.h"
 #include "src/heap/incremental-marking-inl.h"
 #include "src/heap/marking-state-inl.h"
+#include "src/heap/memory-chunk.h"
 #include "src/heap/mutable-page-metadata.h"
 #include "src/heap/new-spaces.h"
 #include "src/heap/pretenuring-handler-inl.h"
@@ -369,10 +371,19 @@ SlotCallbackResult Scavenger::ScavengeObject(THeapObjectSlot p,
   // fence.
   MapWord first_word = object->map_word(kRelaxedLoad);
 
+  MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+
   // If the first word is a forwarding address, the object has already been
   // copied.
   if (first_word.IsForwardingAddress()) {
     Tagged<HeapObject> dest = first_word.ToForwardingAddress(object);
+    DCHECK_IMPLIES(HeapLayout::IsSelfForwarded(object, first_word),
+                   dest == object);
+    if (dest == object) {
+      return chunk->IsFlagSet(MemoryChunk::WILL_BE_PROMOTED) ? REMOVE_SLOT
+                                                             : KEEP_SLOT;
+    }
+
     UpdateHeapObjectReferenceSlot(p, dest);
     SynchronizePageAccess(dest);
     // A forwarded object in new space is either in the second (to) semi space,
@@ -388,6 +399,13 @@ SlotCallbackResult Scavenger::ScavengeObject(THeapObjectSlot p,
     // This load forces us to have memory ordering for the map load above. We
     // need to have the page header properly initialized.
     return HeapLayout::InYoungGeneration(dest) ? KEEP_SLOT : REMOVE_SLOT;
+  }
+
+  if (v8_flags.scavenger_no_evacuation_from_quarantined_pages &&
+      chunk->IsQuarantined()) {
+    PinAndPushObject(object, first_word);
+    return chunk->IsFlagSet(MemoryChunk::WILL_BE_PROMOTED) ? REMOVE_SLOT
+                                                           : KEEP_SLOT;
   }
 
   Tagged<Map> map = first_word.ToMap();
@@ -411,7 +429,9 @@ SlotCallbackResult Scavenger::CheckAndScavengeObject(Heap* heap, TSlot slot) {
     SlotCallbackResult result =
         ScavengeObject(THeapObjectSlot(slot), heap_object);
     DCHECK_IMPLIES(result == REMOVE_SLOT,
-                   !HeapLayout::InYoungGeneration((*slot).GetHeapObject()));
+                   !HeapLayout::InYoungGeneration((*slot).GetHeapObject()) ||
+                       MemoryChunk::FromHeapObject(heap_object)
+                           ->IsFlagSet(MemoryChunk::WILL_BE_PROMOTED));
     return result;
   } else if (Heap::InToPage(object)) {
     // Already updated slot. This can happen when processing of the work list
