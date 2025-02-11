@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bbfc384a_afbf406a",
+        "filename": "src/common/globals.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-02-11T14:30:43Z",
+      "side": 0,
+      "message": "As a nice side-effect we don\u0027t need this special case anymore: the stack size does not need to depend on what happens before initialization.",
+      "range": {
+        "startLine": 168,
+        "startChar": 0,
+        "endLine": 171,
+        "endChar": 0
+      },
+      "revId": "02356eb72f29de3d67cae10c70db0fe6a9e1485d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
