@@ -16,6 +16,23 @@
       "message": "Rezvan, PTAL.",
       "revId": "ed9b9205efecc9e922c698f6ee10e050eee94eca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f51e3e0f_18be8cd4",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-11T23:51:32Z",
+      "side": 1,
+      "message": "lgtm. Thank you!",
+      "revId": "ed9b9205efecc9e922c698f6ee10e050eee94eca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
