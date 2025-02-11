@@ -21,6 +21,7 @@
 #include "src/objects/string-set.h"
 #include "src/strings/string-builder-inl.h"
 #include "src/temporal/temporal-parser.h"
+#include "third_party/rust/chromium_crates_io/vendor/icu_capi-2.0.0-beta1/bindings/cpp/icu4x/FixedDecimalFormatter.hpp"
 
 #ifdef V8_INTL_SUPPORT
 #include "src/objects/intl-objects.h"
@@ -18084,6 +18085,21 @@ MaybeDirectHandle<String> TemporalInstantToString(
     builder.AppendString(time_zone_string);
   }
 
+  builder.AppendString("yolo");
+  std::unique_ptr<icu4x::DataProvider> provider =
+      icu4x::DataProvider::compiled();
+  std::unique_ptr<icu4x::Locale> locale =
+      icu4x::Locale::from_string("bn").ok().value();
+  std::unique_ptr<icu4x::FixedDecimalFormatter> fdf =
+      icu4x::FixedDecimalFormatter::create_with_grouping_strategy(
+          *provider.get(), *locale.get(),
+          icu4x::FixedDecimalGroupingStrategy::Auto)
+          .ok()
+          .value();
+  std::unique_ptr<icu4x::FixedDecimal> decimal =
+      icu4x::FixedDecimal::from(1000007);
+  std::string out = fdf->format(*decimal.get());
+  builder.AppendString("yolo");
   // 10. Return the string-concatenation of dateTimeString and timeZoneString.
   return builder.Finish();
 }
