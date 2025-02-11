@@ -167,6 +167,7 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
   // allocating a new segment.
   // This method is atomic and can be called from background threads.
   uint32_t AllocateEntry(Space* space);
+  std::optional<uint32_t> TryAllocateEntry(Space* space);
 
   // Attempts to allocate an entry in the given space below the specified index.
   //
@@ -188,6 +189,7 @@ class V8_EXPORT_PRIVATE ExternalEntityTable
   // empty. It will then refill the freelist with all entries in the newly
   // allocated segment.
   FreelistHead Extend(Space* space);
+  std::optional<FreelistHead> TryExtend(Space* space);
 
   // Sweeps the given space.
   //

@@ -164,6 +164,24 @@ JSDispatchHandle JSDispatchTable::AllocateAndInitializeEntry(
   return IndexToHandle(index);
 }
 
+std::optional<JSDispatchHandle> JSDispatchTable::TryAllocateAndInitializeEntry(
+    Space* space, uint16_t parameter_count, Tagged<Code> new_code) {
+  DCHECK(space->BelongsTo(this));
+  SBXCHECK(IsCompatibleCode(new_code, parameter_count));
+
+  uint32_t index;
+  if (auto maybe_index = TryAllocateEntry(space)) {
+    index = *maybe_index;
+  } else {
+    return {};
+  }
+  JSDispatchEntry& entry = at(index);
+  CFIMetadataWriteScope write_scope("JSDispatchTable initialize");
+  entry.MakeJSDispatchEntry(new_code.address(), new_code->instruction_start(),
+                            parameter_count, space->allocate_black());
+  return IndexToHandle(index);
+}
+
 void JSDispatchEntry::SetCodeAndEntrypointPointer(Address new_object,
                                                   Address new_entrypoint) {
   Address old_payload = encoded_word_.load(std::memory_order_relaxed);

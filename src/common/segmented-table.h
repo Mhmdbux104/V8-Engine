@@ -192,6 +192,8 @@ class V8_EXPORT_PRIVATE SegmentedTable {
   //
   // The segment is initialized with freelist entries.
   std::pair<Segment, FreelistHead> AllocateAndInitializeSegment();
+  std::optional<std::pair<Segment, FreelistHead>>
+  TryAllocateAndInitializeSegment();
 
   // Initialize a table segment with a freelist.
   //
