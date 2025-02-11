@@ -1993,8 +1993,8 @@ TNode<TrustedObject> CodeStubAssembler::ResolveIndirectPointerHandle(
 
 TNode<Code> CodeStubAssembler::ResolveCodePointerHandle(
     TNode<IndirectPointerHandleT> handle) {
-  TNode<RawPtrT> table =
-      ExternalConstant(ExternalReference::code_pointer_table_address());
+  TNode<RawPtrT> table = ExternalConstant(
+      ExternalReference::code_pointer_table_base_address(isolate()));
   TNode<UintPtrT> offset = ComputeCodePointerTableEntryOffset(handle);
   offset = UintPtrAdd(offset,
                       UintPtrConstant(kCodePointerTableEntryCodeObjectOffset));
@@ -2046,8 +2046,8 @@ TNode<RawPtrT> CodeStubAssembler::LoadCodeEntrypointViaCodePointerField(
 
 TNode<RawPtrT> CodeStubAssembler::LoadCodeEntryFromIndirectPointerHandle(
     TNode<IndirectPointerHandleT> handle, CodeEntrypointTag tag) {
-  TNode<RawPtrT> table =
-      ExternalConstant(ExternalReference::code_pointer_table_address());
+  TNode<RawPtrT> table = ExternalConstant(
+      ExternalReference::code_pointer_table_base_address(isolate()));
   TNode<UintPtrT> offset = ComputeCodePointerTableEntryOffset(handle);
   TNode<UintPtrT> entry = Load<UintPtrT>(table, offset);
   if (tag != 0) {

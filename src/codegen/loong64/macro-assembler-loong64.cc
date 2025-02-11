@@ -362,7 +362,7 @@ void MacroAssembler::ResolveCodePointerHandle(Register destination,
   DCHECK(!AreAliased(handle, destination));
 
   Register table = destination;
-  li(table, ExternalReference::code_pointer_table_address());
+  Ld_d(table, ExternalReference::code_pointer_table_base_address());
   srli_d(handle, handle, kCodePointerHandleShift);
   Alsl_d(destination, handle, table, kCodePointerTableEntrySizeLog2);
   Ld_d(destination,
@@ -379,8 +379,8 @@ void MacroAssembler::LoadCodeEntrypointViaCodePointer(Register destination,
   ASM_CODE_COMMENT(this);
   UseScratchRegisterScope temps(this);
   Register scratch = temps.Acquire();
-  li(scratch, ExternalReference::code_pointer_table_address());
-  Ld_wu(destination, field_operand);
+  Ld_d(scratch, ExternalReference::code_pointer_table_base_address())
+      Ld_wu(destination, field_operand);
   srli_d(destination, destination, kCodePointerHandleShift);
   slli_d(destination, destination, kCodePointerTableEntrySizeLog2);
   Ld_d(destination, MemOperand(scratch, destination));

@@ -479,7 +479,7 @@ void MacroAssembler::ResolveCodePointerHandle(Register destination,
   DCHECK(!AreAliased(handle, destination));
 
   Register table = destination;
-  li(table, ExternalReference::code_pointer_table_address());
+  LoadWord(table, ExternalReference::code_pointer_table_base_address());
   SrlWord(handle, handle, kCodePointerHandleShift);
   CalcScaledAddress(destination, table, handle, kCodePointerTableEntrySizeLog2);
   LoadWord(destination,
@@ -496,7 +496,7 @@ void MacroAssembler::LoadCodeEntrypointViaCodePointer(Register destination,
   ASM_CODE_COMMENT(this);
   UseScratchRegisterScope temps(this);
   Register scratch = temps.Acquire();
-  li(scratch, ExternalReference::code_pointer_table_address());
+  LoadWord(scratch, ExternalReference::code_pointer_table_base_address());
   Lwu(destination, field_operand);
   SrlWord(destination, destination, kCodePointerHandleShift);
   SllWord(destination, destination, kCodePointerTableEntrySizeLog2);
