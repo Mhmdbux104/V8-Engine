@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2c119ac0_ff15c6ef",
+        "filename": "src/compiler-dispatcher/optimizing-compile-dispatcher.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 112,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-02-11T13:08:10Z",
+      "side": 0,
+      "message": "I am not sure there is a good way to get to this value without an Isolate from IsolateGroups ctor. I suppose it\u0027s not too bad to create the job in some scenarios with non-default flags even though it\u0027s not really required. So for simplicity I got rid of this argument.",
+      "revId": "b8ec5c9b7f5d03535c526661221a4fca9930dbc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
