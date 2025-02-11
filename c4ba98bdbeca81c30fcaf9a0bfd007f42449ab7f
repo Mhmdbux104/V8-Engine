@@ -91,6 +91,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "aa541251_9613ace9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1158669
+      },
+      "writtenOn": "2025-02-11T15:03:44Z",
+      "side": 1,
+      "message": "On macOS, in debug mode, I get this error:\n\n```#\n# Fatal error in ../../deps/v8/src/ast/ast.h, line 2817\n# Debug check failed: new_target_var-\u003eraw_name()-\u003eIsOneByteEqualTo(\".new.target\").\n#\n#\n#\n#FailureMessage Object: 0x16b8636e8\n----- Native stack trace -----\n\n 1: 0x104d13dbc node::DumpNativeBacktrace(__sFILE*) [/Users/mzasso/git/nodejs/canary/out/Debug/node_mksnapshot]\n 2: 0x104f965fc node::NodePlatform::GetStackTracePrinter()::$_0::operator()() const [/Users/mzasso/git/nodejs/canary/out/Debug/node_mksnapshot]\n 3: 0x104f965b8 node::NodePlatform::GetStackTracePrinter()::$_0::__invoke() [/Users/mzasso/git/nodejs/canary/out/Debug/node_mksnapshot]\n 4: 0x1074392f4 V8_Fatal(char const*, int, char const*, ...) [/Users/mzasso/git/nodejs/canary/out/Debug/node_mksnapshot]\n 5: 0x107438c60 v8::base::SetFatalFunction(void (*)(char const*, int, char const*)) [/Users/mzasso/git/nodejs/canary/out/Debug/node_mksnapshot]\n 6: 0x10673fa30 v8::internal::SuperCallReference* v8::internal::Zone::New\u003cv8::internal::SuperCallReference, v8::internal::VariableProxy*\u0026, v8::internal::VariableProxy*\u0026, int\u0026\u003e(v8::internal::VariableProxy*\u0026, v8::internal::VariableProxy*\u0026, int\u0026) [/Users/mzasso/git/nodejs/canary/out/Debug/node_mksnapshot]\n 7: 0x106726b40 v8::internal::Parser::DefaultConstructor(v8::internal::AstRawString const*, bool, int) [/Users/mzasso/git/nodejs/canary/out/Debug/node_mksnapshot]\n 8: 0x10673a210 v8::internal::Parser::RewriteClassLiteral(v8::internal::ClassScope*, v8::internal::AstRawString const*, v8::internal::ParserBase\u003cv8::internal::Parser\u003e::ClassInfo*, int) [/Users/mzasso/git/nodejs/canary/out/Debug/node_mksnapshot]\n 9: 0x106750f80 v8::internal::ParserBase\u003cv8::internal::Parser\u003e::ParseClassLiteral(v8::internal::Scope*, v8::internal::AstRawString const*, v8::internal::Scanner::Location, bool, int) [/Users/mzasso/git/nodejs/canary/out/Debug/node_mksnapshot]\n10: 0x10674946c v8::internal::ParserBase\u003cv8::internal::Parser\u003e::ParseBinaryExpression(int) [/Users/mzasso/git/nodejs/canary/out/Debug/node_mksnapshot]\n11: 0x10674772c v8::internal::ParserBase\u003cv8::internal::Parser\u003e::ParseAssignmentExpressionCoverGrammar() [/Users/mzasso/git/nodejs/canary/out/Debug/node_mksnapshot]\n```",
+      "parentUuid": "c48fa339_b6cfdc58",
+      "revId": "c4ba98bdbeca81c30fcaf9a0bfd007f42449ab7f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "030d77dc_bf5d910d",
         "filename": "src/ast/ast-value-factory.cc",
         "patchSetId": 3
