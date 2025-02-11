@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "49abcee7_25a4c610",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 341,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-11T16:30:25Z",
+      "side": 1,
+      "message": "Good idea! But what if we drop this version and ...",
+      "revId": "b4aeffc69a9b26744c46e82cc8353185faccfe0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fea1599a_b7a1ae5b",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-11T16:30:25Z",
+      "side": 1,
+      "message": "... do here\n```\n#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES\n  if (isolate) {\n    // Embed the code pointer table address into the code.\n    return ExternalReference(isolate-\u003ecode_pointer_table_base_address());\n  } else {\n    // Force indirect load via root register as a workaround for\n    // isolate-independent code (for example, for Wasm).\n    return ExternalReference(IsolateFieldId::kCodePointerTableBaseAddress);\n  }\n#else\n  // Embed the code pointer table address into the code.\n  return ExternalReference(\n      IsolateGroup::current()-\u003ecode_pointer_table()-\u003ebase_address());\n}\n#endif  // V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES\n```\nand keep MacroAssembler code as it was before but just add `isolate()` parameter?",
+      "revId": "b4aeffc69a9b26744c46e82cc8353185faccfe0c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
