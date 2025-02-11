@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "10e47f78_b6467199",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 319,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2025-02-11T15:34:50Z",
+      "side": 1,
+      "message": "Good point, that\u0027s a lot clearer.",
+      "parentUuid": "538dd539_2d4d4092",
+      "range": {
+        "startLine": 319,
+        "startChar": 13,
+        "endLine": 319,
+        "endChar": 37
+      },
+      "revId": "a92d851554d583dbb08ac5fe1969ca295b6b38c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d223d96a_a7396466",
@@ -99,6 +123,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1685b7ef_db00d550",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 322,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2025-02-11T15:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d223d96a_a7396466",
+      "range": {
+        "startLine": 322,
+        "startChar": 20,
+        "endLine": 322,
+        "endChar": 41
+      },
+      "revId": "a92d851554d583dbb08ac5fe1969ca295b6b38c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "e7424050_8a555585",
@@ -112,6 +160,30 @@
       "writtenOn": "2025-02-11T11:00:28Z",
       "side": 1,
       "message": "bike shed: clunky but maybe more consistent: `EstimateSharedMemoryUsage()` ? (no strong opinion :P)",
+      "range": {
+        "startLine": 335,
+        "startChar": 17,
+        "endLine": 335,
+        "endChar": 38
+      },
+      "revId": "a92d851554d583dbb08ac5fe1969ca295b6b38c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4718927_25217135",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 335,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2025-02-11T15:34:50Z",
+      "side": 1,
+      "message": "I like that, thanks! Bikeshedding names is well worth the effort on the public API where we\u0027ll be stuck with those names forever.",
+      "parentUuid": "e7424050_8a555585",
       "range": {
         "startLine": 335,
         "startChar": 17,
@@ -168,6 +240,54 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "94089aee_aa15b72a",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2025-02-11T15:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "20627a0b_feaaa7db",
+      "range": {
+        "startLine": 553,
+        "startChar": 9,
+        "endLine": 553,
+        "endChar": 22
+      },
+      "revId": "a92d851554d583dbb08ac5fe1969ca295b6b38c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b6922ef4_432e2e7b",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 553,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2025-02-11T15:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a60fb63e_05487656",
+      "range": {
+        "startLine": 553,
+        "startChar": 0,
+        "endLine": 553,
+        "endChar": 72
+      },
+      "revId": "a92d851554d583dbb08ac5fe1969ca295b6b38c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f2266e50_c764561d",
@@ -191,6 +311,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ee5dfdfd_14e1da2d",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 554,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2025-02-11T15:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "f2266e50_c764561d",
+      "range": {
+        "startLine": 554,
+        "startChar": 26,
+        "endLine": 554,
+        "endChar": 49
+      },
+      "revId": "a92d851554d583dbb08ac5fe1969ca295b6b38c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "46b11f8d_5eb8dd15",
@@ -204,6 +348,30 @@
       "writtenOn": "2025-02-11T11:00:28Z",
       "side": 1,
       "message": "UNREACHABLE()",
+      "range": {
+        "startLine": 1553,
+        "startChar": 0,
+        "endLine": 1553,
+        "endChar": 18
+      },
+      "revId": "a92d851554d583dbb08ac5fe1969ca295b6b38c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d5a252c_c6da1dee",
+        "filename": "src/profiler/heap-snapshot-generator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1553,
+      "author": {
+        "id": 1325508
+      },
+      "writtenOn": "2025-02-11T15:34:50Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "46b11f8d_5eb8dd15",
       "range": {
         "startLine": 1553,
         "startChar": 0,
