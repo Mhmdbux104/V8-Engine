@@ -292,6 +292,15 @@ class ObjectPostProcessor final {
     // attached InstructionStream.
     DCHECK(o->is_builtin());
     DCHECK(!o->has_instruction_stream());
+    // TODO(Wenqin): it's the critical place for setting up invoke ISX builtin,
+    // it seems there is the most important part, because it modify the address
+    // in the code object!!!, which is where the caller will use!!!! we could
+    // modify the general builtin id with ISX builtin id.
+#if V8_ENABLE_ISX_BUILTIN
+    if (o->builtin_id() == Builtin::kStoreFastElementIC_InBounds) {
+      o->set_builtin_id(Builtin::kStoreFastElementIC_InBounds_ISX);
+    }
+#endif  // V8_ENABLE_ISX_BUILTIN
     o->SetInstructionStartForOffHeapBuiltin(
         isolate_,
         EmbeddedData::FromBlob(isolate_).InstructionStartOf(o->builtin_id()));
