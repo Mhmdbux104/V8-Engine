@@ -11,6 +11,7 @@
 const assert = require('assert');
 const { execSync } = require("child_process");
 const fs = require('fs');
+const path = require('path');
 const sinon = require('sinon');
 const tempfile = require('tempfile');
 const tempy = require('tempy');
@@ -280,5 +281,21 @@ describe('Regression tests', () => {
         this.settings, 'test_data/regress/empty_db');
     const mutated = mutator.mutateMultiple([source]).code;
     helpers.assertExpectedResult('regress/iterator/expected.js', mutated);
+  });
+});
+
+describe('DB tests', () => {
+  afterEach(() => {
+    sandbox.restore();
+  });
+
+  it('creates DB with Object.assign', () => {
+    const tmpOut = tempy.directory();
+    const mutateDb = new db.MutateDbWriter(tmpOut);
+    const source = helpers.loadTestData('regress/db/input/input.js');
+    mutateDb.process(source);
+    mutateDb.writeIndex();
+    const content = fs.readFileSync(path.join(tmpOut, 'index.json'), 'utf-8');
+    assert.deepEqual('{"statements":[],"superStatements":[],"all":[]}', content);
   });
 });
