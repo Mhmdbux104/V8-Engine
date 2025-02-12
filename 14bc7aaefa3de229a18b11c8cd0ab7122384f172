@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "55526676_8695915d",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1797,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-02-12T15:13:54Z",
+      "side": 1,
+      "message": "Thanks 😊",
+      "parentUuid": "7f558459_5e0e105b",
+      "revId": "14bc7aaefa3de229a18b11c8cd0ab7122384f172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f093415c_8729f007",
@@ -48,6 +66,24 @@
       "writtenOn": "2025-02-12T15:02:21Z",
       "side": 1,
       "message": "How about `DCHECK_EQ(segment_length, segments_.value()[i].size())` just in case or use the segment\u0027s size explicitly for simplicity?",
+      "revId": "14bc7aaefa3de229a18b11c8cd0ab7122384f172",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3717306b_4c3e6269",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 1813,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-02-12T15:13:54Z",
+      "side": 1,
+      "message": "Good suggestions.\nDid both: Using the segment size for copying + the DCHECK just in case.",
+      "parentUuid": "f093415c_8729f007",
       "revId": "14bc7aaefa3de229a18b11c8cd0ab7122384f172",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
