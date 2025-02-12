@@ -33,6 +33,24 @@
       "message": "Ah, no. This is not going to work too.\nThe syncronization around leaky object creation was guranteed by language - static function fields are guaranteed to be initialized only once (see `DEFINE_LAZY_LEAKY_OBJECT_GETTER`).\nBut our issue here is that we want to synchronize initialization of the already created object.\n\nSo we should have something like this\n```\nSandboxedArrayBufferAllocator*\nIsolateGroup::GetSandboxedArrayBufferAllocator() {\n  // TODO(342905186): Consider initializing it during IsolateGroup\n  // initialization instead of doing it lazily.\n  backend_allocator_.LazyInitialize(sandbox());\n  return \u0026backend_allocator_;\n}\n```\nwhere `SandboxedArrayBufferAllocator backend_allocator_` is a regular field and `LazyInitialize(..)` does lazy initialization while holding the mutex.",
       "revId": "2664dc19541fef97dae1aaedcd09b2e914b68be7",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de2735c6_1d38ba93",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-12T12:05:29Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "81546e5a_1a0d8e56",
+      "revId": "2664dc19541fef97dae1aaedcd09b2e914b68be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
