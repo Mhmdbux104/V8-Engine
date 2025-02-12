@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f6c35ee6_6ccab5ec",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-12T11:15:03Z",
+      "side": 1,
+      "message": "very last comment, I promise!",
+      "revId": "2664dc19541fef97dae1aaedcd09b2e914b68be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81546e5a_1a0d8e56",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-12T11:15:03Z",
+      "side": 1,
+      "message": "Ah, no. This is not going to work too.\nThe syncronization around leaky object creation was guranteed by language - static function fields are guaranteed to be initialized only once (see `DEFINE_LAZY_LEAKY_OBJECT_GETTER`).\nBut our issue here is that we want to synchronize initialization of the already created object.\n\nSo we should have something like this\n```\nSandboxedArrayBufferAllocator*\nIsolateGroup::GetSandboxedArrayBufferAllocator() {\n  // TODO(342905186): Consider initializing it during IsolateGroup\n  // initialization instead of doing it lazily.\n  backend_allocator_.LazyInitialize(sandbox());\n  return \u0026backend_allocator_;\n}\n```\nwhere `SandboxedArrayBufferAllocator backend_allocator_` is a regular field and `LazyInitialize(..)` does lazy initialization while holding the mutex.",
+      "revId": "2664dc19541fef97dae1aaedcd09b2e914b68be7",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
