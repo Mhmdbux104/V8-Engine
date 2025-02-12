@@ -131,6 +131,8 @@ class V8_EXPORT_PRIVATE HeapAllocator final {
     return &shared_space_allocator_.value();
   }
 
+  void CollectAllAvailableGarbage(AllocationType allocation);
+
  private:
   V8_INLINE PagedSpace* code_space() const;
   V8_INLINE CodeLargeObjectSpace* code_lo_space() const;
@@ -157,7 +159,6 @@ class V8_EXPORT_PRIVATE HeapAllocator final {
       AllocationAlignment alignment);
 
   void CollectGarbage(AllocationType allocation);
-  void CollectAllAvailableGarbage(AllocationType allocation);
 
   V8_WARN_UNUSED_RESULT AllocationResult
   RetryAllocateRaw(int size_in_bytes, AllocationType allocation,

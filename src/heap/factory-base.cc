@@ -1392,6 +1392,29 @@ FactoryBase<Impl>::RefineAllocationTypeForInPlaceInternalizableString(
   return impl()->AllocationTypeForInPlaceInternalizableString();
 }
 
+#ifdef V8_ENABLE_LEAPTIERING
+template <typename Impl>
+JSDispatchHandle FactoryBase<Impl>::NewJSDispatchHandle(
+    uint16_t parameter_count, DirectHandle<Code> code,
+    JSDispatchTable::Space* space) {
+  JSDispatchTable* jdt = isolate()->isolate_group()->js_dispatch_table();
+
+  constexpr static int kRetryCount = 2;
+  for (int i = 0; i < kRetryCount; ++i) {
+    if (auto maybe_handle =
+            jdt->TryAllocateAndInitializeEntry(space, parameter_count, *code)) {
+      return *maybe_handle;
+    }
+
+    CHECK(isolate()->initialized());
+    // Dispatch entries are only freed on major GCs.
+    isolate()->heap()->allocator()->CollectAllAvailableGarbage(
+        AllocationType::kOld);
+  }
+  V8::FatalProcessOutOfMemory(nullptr, "Factory::NewJSDispatchHandle");
+}
+#endif  // V8_ENABLE_LEAPTIERING
+
 // Instantiate FactoryBase for the two variants we want.
 template class EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE) FactoryBase<Factory>;
 template class EXPORT_TEMPLATE_DEFINE(V8_EXPORT_PRIVATE)
