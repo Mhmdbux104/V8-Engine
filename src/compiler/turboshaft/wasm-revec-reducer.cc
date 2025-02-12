@@ -80,24 +80,37 @@ class StoreLoadInfo {
         SetInvalid();
         return;
       }
-      // const_op->word64() won't be greater than uint32::max under 32-bits wasm
-      // memory.
-      DCHECK_EQ(const_op->word64(), const_op->word32());
+      // TODO(jiepan): handle const_op->word64() great than uint32::max case
+      if (const_op->word64() != const_op->word32()) {
+        SetInvalid();
+        return;
+      }
       offset_ = const_op->word32();
     }
     const ChangeOp* change = nullptr;
     if constexpr (std::is_same_v<Op, Simd128LoadTransformOp>) {
       change = graph->Get(op->index()).template TryCast<ChangeOp>();
     } else {
-      if (!op->index().has_value()) return;
+      if (!op->index().has_value()) {
+        SetInvalid();
+        return;
+      }
       change = graph->Get(op->index().value()).template TryCast<ChangeOp>();
     }
+
+    // memory64
     if (change == nullptr) {
-      SetInvalid();
+      if constexpr (std::is_same_v<Op, Simd128LoadTransformOp>) {
+        index_ = &(graph->Get(op->index()));
+      } else {
+        index_ = &(graph->Get(op->index().value()));
+      }
       return;
     }
+
     DCHECK_EQ(change->kind, ChangeOp::Kind::kZeroExtend);
     const Operation* change_input = &graph->Get(change->input());
+    index_ = change_input;
     if (const ConstantOp* const_op = change_input->TryCast<ConstantOp>()) {
       DCHECK_EQ(const_op->kind, ConstantOp::Kind::kWord32);
       int new_offset;
@@ -110,13 +123,23 @@ class StoreLoadInfo {
       offset_ = new_offset;
       return;
     }
-    index_ = change_input;
   }
 
   std::optional<int> operator-(const StoreLoadInfo<Op>& rhs) const {
     DCHECK(IsValid() && rhs.IsValid());
-    bool calculatable = base_ == rhs.base_ && index_ == rhs.index_;
+    // base
+    bool calculatable = (base_ == rhs.base_);
 
+    // index
+    const ConstantOp* lhs_const = index_->TryCast<ConstantOp>();
+    const ConstantOp* rhs_const = rhs.index_->template TryCast<ConstantOp>();
+    if (lhs_const && rhs_const) {
+      calculatable &= (*lhs_const == *rhs_const);
+    } else {
+      calculatable &= (index_ == rhs.index_);
+    }
+
+    // kind
     if constexpr (std::is_same_v<Op, Simd128LoadTransformOp>) {
       calculatable &= (op_->load_kind == rhs.op_->load_kind &&
                        op_->transform_kind == rhs.op_->transform_kind);
@@ -793,9 +816,14 @@ bool SLPTree::IsSideEffectFree(OpIndex first, OpIndex second) {
   DCHECK_LE(first.offset(), second.offset());
   if (first == second) return true;
   OpEffects effects = graph().Get(second).Effects();
-  OpIndex prev_node = graph().PreviousIndex(second);
-  while (prev_node != first) {
+  for (OpIndex prev_node = graph().PreviousIndex(second); prev_node != first;
+       prev_node = graph().PreviousIndex(prev_node)) {
     OpEffects prev_effects = graph().Get(prev_node).Effects();
+    if (graph().Get(prev_node).Is<TrapIfOp>() &&
+        graph().Get(prev_node).Cast<TrapIfOp>().trap_id ==
+            TrapId::kTrapMemOutOfBounds) {
+      continue;
+    }
     if ((IsProtectedLoad(graph().Get(second)) &&
          IsProtectedLoad(graph().Get(prev_node)))
             ? CannotSwapProtectedLoads(prev_effects, effects)
@@ -803,7 +831,6 @@ bool SLPTree::IsSideEffectFree(OpIndex first, OpIndex second) {
       TRACE("break side effect %d, %d\n", prev_node.id(), second.id());
       return false;
     }
-    prev_node = graph().PreviousIndex(prev_node);
   }
   return true;
 }

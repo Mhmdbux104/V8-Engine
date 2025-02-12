@@ -5255,7 +5255,7 @@ TEST(RunWasmTurbofan_ShuffleToS256Load8x8U) {
   }
 }
 
-template <typename T>
+template <typename T, bool use_memory64 = false>
 void RunLoadSplatRevecTest(WasmOpcode op, WasmOpcode bin_op,
                            compiler::IrOpcode::Value revec_opcode,
                            T (*expected_op)(T, T)) {
@@ -5266,42 +5266,50 @@ void RunLoadSplatRevecTest(WasmOpcode op, WasmOpcode bin_op,
   constexpr int mem_index = 64;  // LoadSplat from mem index 64 (bytes).
   constexpr uint8_t offset = 16;
 
-#define BUILD_LOADSPLAT(get_op, index)                                         \
-  T* memory = r.builder().AddMemoryElems<T>(kWasmPageSize / sizeof(T));        \
+  using index_type = std::conditional_t<use_memory64, int64_t, int32_t>;
+  wasm::AddressType address_type =
+      use_memory64 ? wasm::AddressType::kI64 : wasm::AddressType::kI32;
+  T* memory = nullptr;
+#define BUILD_LOADSPLAT(TYPE)                                                  \
+  memory = r.builder().template AddMemoryElems<T>(kWasmPageSize / sizeof(T),   \
+                                                  address_type);               \
   uint8_t temp1 = r.AllocateLocal(kWasmS128);                                  \
   uint8_t temp2 = r.AllocateLocal(kWasmS128);                                  \
   uint8_t temp3 = r.AllocateLocal(kWasmS128);                                  \
                                                                                \
   BUILD_AND_CHECK_REVEC_NODE(                                                  \
       r, revec_opcode,                                                         \
-      WASM_LOCAL_SET(temp1, WASM_SIMD_LOAD_OP(op, get_op(index))),             \
+      WASM_LOCAL_SET(temp1, WASM_SIMD_LOAD_OP(op, WASM_LOCAL_GET(0))),         \
       WASM_LOCAL_SET(temp2,                                                    \
-                     WASM_SIMD_BINOP(bin_op, WASM_SIMD_LOAD_MEM(WASM_I32V(0)), \
+                     WASM_SIMD_BINOP(bin_op, WASM_SIMD_LOAD_MEM(TYPE(0)),      \
                                      WASM_LOCAL_GET(temp1))),                  \
       WASM_LOCAL_SET(                                                          \
-          temp3, WASM_SIMD_BINOP(                                              \
-                     bin_op, WASM_SIMD_LOAD_MEM_OFFSET(offset, WASM_I32V(0)),  \
-                     WASM_LOCAL_GET(temp1))),                                  \
+          temp3,                                                               \
+          WASM_SIMD_BINOP(bin_op, WASM_SIMD_LOAD_MEM_OFFSET(offset, TYPE(0)),  \
+                          WASM_LOCAL_GET(temp1))),                             \
                                                                                \
       /* Store the result to the 32-th byte, which is 2*lanes-th element (size \
          T) of memory */                                                       \
-      WASM_SIMD_STORE_MEM(WASM_I32V(32), WASM_LOCAL_GET(temp2)),               \
-      WASM_SIMD_STORE_MEM_OFFSET(offset, WASM_I32V(32),                        \
-                                 WASM_LOCAL_GET(temp3)),                       \
+      WASM_SIMD_STORE_MEM(TYPE(32), WASM_LOCAL_GET(temp2)),                    \
+      WASM_SIMD_STORE_MEM_OFFSET(offset, TYPE(32), WASM_LOCAL_GET(temp3)),     \
       WASM_ONE);                                                               \
                                                                                \
   r.builder().WriteMemory(&memory[1], T(1));                                   \
   r.builder().WriteMemory(&memory[lanes + 1], T(1));
 
   {
-    WasmRunner<int32_t> r(TestExecutionTier::kTurbofan);
+    WasmRunner<int32_t, index_type> r(TestExecutionTier::kTurbofan);
     TSSimd256VerifyScope ts_scope(r.zone());
-    BUILD_LOADSPLAT(WASM_I32V, mem_index)
+    if (use_memory64) {
+      BUILD_LOADSPLAT(WASM_I64V)
+    } else {
+      BUILD_LOADSPLAT(WASM_I32V)
+    }
 
     for (T x : compiler::ValueHelper::GetVector<T>()) {
       // 64-th byte in memory is 4*lanes-th element (size T) of memory.
       r.builder().WriteMemory(&memory[4 * lanes], x);
-      r.Call();
+      r.Call(mem_index);
       T expected = expected_op(1, x);
       CHECK_EQ(expected, memory[2 * lanes + 1]);
       CHECK_EQ(expected, memory[3 * lanes + 1]);
@@ -5310,9 +5318,13 @@ void RunLoadSplatRevecTest(WasmOpcode op, WasmOpcode bin_op,
 
   // Test for OOB.
   {
-    WasmRunner<int32_t, int32_t> r(TestExecutionTier::kTurbofan);
+    WasmRunner<int32_t, index_type> r(TestExecutionTier::kTurbofan);
     TSSimd256VerifyScope ts_scope(r.zone());
-    BUILD_LOADSPLAT(WASM_LOCAL_GET, 0)
+    if (use_memory64) {
+      BUILD_LOADSPLAT(WASM_I64V)
+    } else {
+      BUILD_LOADSPLAT(WASM_I32V)
+    }
 
     // Load splats load sizeof(T) bytes.
     for (uint32_t load_offset = kWasmPageSize - (sizeof(T) - 1);
@@ -5320,12 +5332,12 @@ void RunLoadSplatRevecTest(WasmOpcode op, WasmOpcode bin_op,
       CHECK_TRAP(r.Call(load_offset));
     }
   }
-#undef BUILD_RUN
+#undef BUILD_LOADSPLAT
 }
 
 TEST(RunWasmTurbofan_S256Load8Splat) {
-  RunLoadSplatRevecTest<int8_t>(kExprS128Load8Splat, kExprI32x4Add,
-                                compiler::IrOpcode::kI32x8Add,
+  RunLoadSplatRevecTest<int8_t>(kExprS128Load8Splat, kExprI8x16Add,
+                                compiler::IrOpcode::kI8x32Add,
                                 base::AddWithWraparound);
 }
 
@@ -5347,7 +5359,31 @@ TEST(RunWasmTurbofan_S256Load64Splat) {
                                  base::AddWithWraparound);
 }
 
-template <typename S, typename T>
+TEST(RunWasmTurbofan_S256Load8SplatMemory64) {
+  RunLoadSplatRevecTest<int8_t, true>(kExprS128Load8Splat, kExprI8x16Add,
+                                      compiler::IrOpcode::kI8x32Add,
+                                      base::AddWithWraparound);
+}
+
+TEST(RunWasmTurbofan_S256Load16SplatMemory64) {
+  RunLoadSplatRevecTest<int16_t, true>(kExprS128Load16Splat, kExprI16x8Add,
+                                       compiler::IrOpcode::kI16x16Add,
+                                       base::AddWithWraparound);
+}
+
+TEST(RunWasmTurbofan_S256Load32SplatMemory64) {
+  RunLoadSplatRevecTest<int32_t, true>(kExprS128Load32Splat, kExprI32x4Add,
+                                       compiler::IrOpcode::kI32x8Add,
+                                       base::AddWithWraparound);
+}
+
+TEST(RunWasmTurbofan_S256Load64SplatMemory64) {
+  RunLoadSplatRevecTest<int64_t, true>(kExprS128Load64Splat, kExprI64x2Add,
+                                       compiler::IrOpcode::kI64x4Add,
+                                       base::AddWithWraparound);
+}
+
+template <typename S, typename T, bool use_memory64 = false>
 void RunLoadExtendRevecTest(WasmOpcode op) {
   if (!CpuFeatures::IsSupported(AVX2)) return;
 
@@ -5360,34 +5396,41 @@ void RunLoadExtendRevecTest(WasmOpcode op) {
   constexpr uint8_t offset = 16;
   constexpr int mem_index = 0;  // Load from mem index 0 (bytes).
 
-#define BUILD_LOADEXTEND(get_op, index)                                      \
+  using index_type = std::conditional_t<use_memory64, int64_t, int32_t>;
+  wasm::AddressType address_type =
+      use_memory64 ? wasm::AddressType::kI64 : wasm::AddressType::kI32;
+
+#define BUILD_LOADEXTEND(TYPE)                                               \
   uint8_t temp1 = r.AllocateLocal(kWasmS128);                                \
   uint8_t temp2 = r.AllocateLocal(kWasmS128);                                \
                                                                              \
   BUILD_AND_CHECK_REVEC_NODE(                                                \
       r, compiler::IrOpcode::kStore,                                         \
-      WASM_LOCAL_SET(temp1, WASM_SIMD_LOAD_OP(op, get_op(index))),           \
-      WASM_LOCAL_SET(temp2,                                                  \
-                     WASM_SIMD_LOAD_OP_OFFSET(op, get_op(index), offset_s)), \
+      WASM_LOCAL_SET(temp1, WASM_SIMD_LOAD_OP(op, WASM_LOCAL_GET(0))),       \
+      WASM_LOCAL_SET(                                                        \
+          temp2, WASM_SIMD_LOAD_OP_OFFSET(op, WASM_LOCAL_GET(0), offset_s)), \
                                                                              \
       /* Store the result to the 16-th byte, which is lanes-th element (size \
          S) of memory. */                                                    \
-      WASM_SIMD_STORE_MEM(WASM_I32V(16), WASM_LOCAL_GET(temp1)),             \
-      WASM_SIMD_STORE_MEM_OFFSET(offset, WASM_I32V(16),                      \
-                                 WASM_LOCAL_GET(temp2)),                     \
+      WASM_SIMD_STORE_MEM(TYPE(16), WASM_LOCAL_GET(temp1)),                  \
+      WASM_SIMD_STORE_MEM_OFFSET(offset, TYPE(16), WASM_LOCAL_GET(temp2)),   \
       WASM_ONE);
 
   {
-    WasmRunner<int32_t> r(TestExecutionTier::kTurbofan);
+    WasmRunner<int32_t, index_type> r(TestExecutionTier::kTurbofan);
     TSSimd256VerifyScope ts_scope(r.zone());
-    S* memory = r.builder().AddMemoryElems<S>(kWasmPageSize / sizeof(S));
-    BUILD_LOADEXTEND(WASM_I32V, mem_index)
-
+    S* memory = r.builder().template AddMemoryElems<S>(
+        kWasmPageSize / sizeof(S), address_type);
+    if (use_memory64) {
+      BUILD_LOADEXTEND(WASM_I64V)
+    } else {
+      BUILD_LOADEXTEND(WASM_I32V)
+    }
     for (S x : compiler::ValueHelper::GetVector<S>()) {
       for (int i = 0; i < lanes_s; i++) {
         r.builder().WriteMemory(&memory[i], x);
       }
-      r.Call();
+      r.Call(mem_index);
       for (int i = 0; i < 2 * lanes_t; i++) {
         CHECK_EQ(static_cast<T>(x), reinterpret_cast<T*>(&memory[lanes_s])[i]);
       }
@@ -5396,10 +5439,15 @@ void RunLoadExtendRevecTest(WasmOpcode op) {
 
   // Test for OOB.
   {
-    WasmRunner<int32_t, uint32_t> r(TestExecutionTier::kTurbofan);
+    WasmRunner<int32_t, index_type> r(TestExecutionTier::kTurbofan);
     TSSimd256VerifyScope ts_scope(r.zone());
-    r.builder().AddMemoryElems<S>(kWasmPageSize / sizeof(S));
-    BUILD_LOADEXTEND(WASM_LOCAL_GET, 0)
+    r.builder().template AddMemoryElems<S>(kWasmPageSize / sizeof(S),
+                                           address_type);
+    if (use_memory64) {
+      BUILD_LOADEXTEND(WASM_I64V)
+    } else {
+      BUILD_LOADEXTEND(WASM_I32V)
+    }
 
     // Load extends load 8 bytes, so should trap from -7.
     for (uint32_t load_offset = kWasmPageSize - 7; load_offset < kWasmPageSize;
@@ -5407,30 +5455,55 @@ void RunLoadExtendRevecTest(WasmOpcode op) {
       CHECK_TRAP(r.Call(load_offset));
     }
   }
+#undef BUILD_LOADEXTEND
 }
 
-TEST(S128Load8x8U) {
+TEST(RunWasmTurbofan_S128Load8x8URevec) {
   RunLoadExtendRevecTest<uint8_t, uint16_t>(kExprS128Load8x8U);
 }
 
-TEST(S128Load8x8S) {
+TEST(RunWasmTurbofan_S128Load8x8SRevec) {
   RunLoadExtendRevecTest<int8_t, int16_t>(kExprS128Load8x8S);
 }
 
-TEST(S128Load16x4U) {
+TEST(RunWasmTurbofan_S128Load16x4URevec) {
   RunLoadExtendRevecTest<uint16_t, uint32_t>(kExprS128Load16x4U);
 }
 
-TEST(S128Load16x4S) {
+TEST(RunWasmTurbofan_S128Load16x4SRevec) {
   RunLoadExtendRevecTest<int16_t, int32_t>(kExprS128Load16x4S);
 }
 
-TEST(S128Load32x2U) {
+TEST(RunWasmTurbofan_S128Load32x2URevec) {
   RunLoadExtendRevecTest<uint32_t, uint64_t>(kExprS128Load32x2U);
 }
 
-TEST(S128Load32x2S) {
+TEST(RunWasmTurbofan_S128Load32x2SRevec) {
   RunLoadExtendRevecTest<int32_t, int64_t>(kExprS128Load32x2S);
+}
+
+TEST(RunWasmTurbofan_S128Load8x8URevecMemory64) {
+  RunLoadExtendRevecTest<uint8_t, uint16_t, true>(kExprS128Load8x8U);
+}
+
+TEST(RunWasmTurbofan_S128Load8x8SRevecMemory64) {
+  RunLoadExtendRevecTest<int8_t, int16_t, true>(kExprS128Load8x8S);
+}
+
+TEST(RunWasmTurbofan_S128Load16x4URevecMemory64) {
+  RunLoadExtendRevecTest<uint16_t, uint32_t, true>(kExprS128Load16x4U);
+}
+
+TEST(RunWasmTurbofan_S128Load16x4SRevecMemory64) {
+  RunLoadExtendRevecTest<int16_t, int32_t, true>(kExprS128Load16x4S);
+}
+
+TEST(RunWasmTurbofan_S128Load32x2URevecMemory64) {
+  RunLoadExtendRevecTest<uint32_t, uint64_t, true>(kExprS128Load32x2U);
+}
+
+TEST(RunWasmTurbofan_S128Load32x2SRevecMemory64) {
+  RunLoadExtendRevecTest<int32_t, int64_t, true>(kExprS128Load32x2S);
 }
 
 TEST(RunWasmTurbofan_I8x32Splat) {
