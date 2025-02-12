@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "98a4becc_9260f9b7",
+        "filename": "src/builtins/builtins-typed-array.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-02-12T12:28:18Z",
+      "side": 0,
+      "message": "Didn\u0027t see a regression on JetStream2 or js-perf-test/TypedArrays, so it should be fine to generalise.",
+      "range": {
+        "startLine": 34,
+        "startChar": 2,
+        "endLine": 34,
+        "endChar": 31
+      },
+      "revId": "da6ecc3aa0de4ef8ec735ed5c17f198e34646503",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
