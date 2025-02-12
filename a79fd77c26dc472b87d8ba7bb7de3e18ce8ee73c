@@ -16,6 +16,46 @@
       "message": "PTAL",
       "revId": "a79fd77c26dc472b87d8ba7bb7de3e18ce8ee73c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "11ff5084_8e0b3176",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-12T13:12:27Z",
+      "side": 1,
+      "message": "lgtm with suggestion",
+      "revId": "a79fd77c26dc472b87d8ba7bb7de3e18ce8ee73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "71c49762_4de5ecfa",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 1450,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-12T13:12:27Z",
+      "side": 1,
+      "message": "Here and below: how about porting the `uncopied_src_index` approach here to avoid mixing signed/unsigned types? Here or in a follow-up CL.",
+      "range": {
+        "startLine": 1450,
+        "startChar": 2,
+        "endLine": 1450,
+        "endChar": 9
+      },
+      "revId": "a79fd77c26dc472b87d8ba7bb7de3e18ce8ee73c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
