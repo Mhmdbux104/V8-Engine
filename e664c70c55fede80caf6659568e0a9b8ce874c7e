@@ -16,6 +16,23 @@
       "message": "PTAL, thanks!",
       "revId": "e664c70c55fede80caf6659568e0a9b8ce874c7e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1fd5ab7c_081ccf52",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-12T10:01:07Z",
+      "side": 1,
+      "message": "I am fine with this for now. But please be aware that I intend to remove non-leaptiering code in the next weeks (see https://groups.google.com/g/v8-dev/c/PYk2_GGP2Wk). In case you need more time to port the changes let me know. However, I would like to not delay it too much.",
+      "revId": "e664c70c55fede80caf6659568e0a9b8ce874c7e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
