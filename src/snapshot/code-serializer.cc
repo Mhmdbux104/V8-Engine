@@ -71,6 +71,9 @@ ScriptCompiler::CachedData* CodeSerializer::Serialize(
 
   // Serialize code object.
   DirectHandle<String> source(Cast<String>(script->source()), isolate);
+  if (source->length() > 1 * MB) {
+    return nullptr;
+  }
   DirectHandle<FixedArray> wrapped_arguments;
   if (script->is_wrapped()) {
     wrapped_arguments =
