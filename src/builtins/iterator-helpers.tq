@@ -508,29 +508,45 @@ transitioning javascript builtin IteratorPrototypeDrop(
     const o = Cast<JSReceiver>(receiver)
         otherwise ThrowTypeError(MessageTemplate::kCalledOnNonObject, methodName);
 
-    // 3. Let numLimit be ? ToNumber(limit).
-    const numLimit = ToNumber_Inline(limit);
+    // 3. Let iterated be the Iterator Record { [[Iterator]]: O, [[NextMethod]]:
+    // undefined, [[Done]]: false }.
+    let iterated = IteratorRecord{object: o, next: Undefined};
 
-    // 4. If numLimit is NaN, throw a RangeError exception.
-    if (NumberIsNaN(numLimit)) goto RangeError;
+    let numLimit: Number;
+    try {
+      // 4. Let numLimit be Completion(ToNumber(limit)).
+      numLimit = ToNumber_Inline(limit);
+    } catch (e, message) {
+      // 5. IfAbruptCloseIterator(numLimit, iterated).
+      IteratorCloseOnException(iterated);
+      ReThrowWithMessage(context, e, message);
+    }
 
-    // 5. Let integerLimit be ! ToIntegerOrInfinity(numLimit).
+    // 6. If numLimit is NaN, then
+    //   a. Let error be ThrowCompletion(a newly created RangeError object).
+    //   b. Return ? IteratorClose(iterated, error).
+    if (NumberIsNaN(numLimit)) goto RangeError(iterated);
+
+    // 7. Let integerLimit be ! ToIntegerOrInfinity(numLimit).
     const integerLimit = ToInteger_Inline(numLimit);
 
-    // 6. If integerLimit < 0, throw a RangeError exception.
-    if (integerLimit < 0) goto RangeError;
+    // 8. If integerLimit < 0, then
+    //   a. Let error be ThrowCompletion(a newly created RangeError object).
+    //   b. Return ? IteratorClose(iterated, error).
+    if (integerLimit < 0) goto RangeError(iterated);
 
-    // 5. Let iterated be ? GetIteratorDirect(O).
-    const iterated = GetIteratorDirect(o);
+    // 9. Let iterated be ? GetIteratorDirect(O).
+    iterated = GetIteratorDirect(o);
 
-    // Step 6 implemented in IteratorDropHelperNext
+    // Step 10 implemented in IteratorDropHelperNext
 
-    // 7. Let result be CreateIteratorFromClosure(closure, "Iterator Helper",
+    // 11. Let result be CreateIteratorFromClosure(closure, "Iterator Helper",
     //    %IteratorHelperPrototype%).
-    // 8. Set result.[[UnderlyingIterator]] to iterated.
-    // 9. Return result.
+    // 12. Set result.[[UnderlyingIterator]] to iterated.
+    // 13. Return result.
     return NewJSIteratorDropHelper(iterated, integerLimit);
-  } label RangeError deferred {
+  } label RangeError(iterated: IteratorRecord) deferred {
+    IteratorCloseOnException(iterated);
     ThrowRangeError(MessageTemplate::kMustBePositive, limit);
   }
 }
@@ -975,60 +991,72 @@ transitioning javascript builtin IteratorPrototypeSome(
 transitioning javascript builtin IteratorPrototypeEvery(
     js-implicit context: NativeContext, receiver: JSAny)(
     predicate: JSAny): JSAny {
-  const methodName: constexpr string = 'Iterator.prototype.every';
+  try {
+    const methodName: constexpr string = 'Iterator.prototype.every';
 
-  // 1. Let O be the this value.
-  // 2. If O is not an Object, throw a TypeError exception.
-  const o = Cast<JSReceiver>(receiver)
-      otherwise ThrowTypeError(MessageTemplate::kCalledOnNonObject, methodName);
+    // 1. Let O be the this value.
+    // 2. If O is not an Object, throw a TypeError exception.
+    const o = Cast<JSReceiver>(receiver)
+        otherwise ThrowTypeError(MessageTemplate::kCalledOnNonObject, methodName);
 
-  // 3. If IsCallable(predicate) is false, throw a TypeError exception.
-  const predicate = Cast<Callable>(predicate)
-      otherwise ThrowCalledNonCallable(predicate);
+    // 3. Let iterated be the Iterator Record { [[Iterator]]: O, [[NextMethod]]:
+    // undefined, [[Done]]: false }.
+    let iterated = IteratorRecord{object: o, next: Undefined};
 
-  // 4. Let iterated be ? GetIteratorDirect(O).
-  const iterated = GetIteratorDirect(o);
+    // 4. If IsCallable(predicate) is false, then
+    //   a. Let error be ThrowCompletion(a newly created TypeError object).
+    //   b. Return ? IteratorClose(iterated, error).
 
-  // 5. Let counter be 0.
-  let counter: Number = 0;
+    const predicate = Cast<Callable>(predicate)
+        otherwise goto CloseIteratorAndThrow(iterated);
 
-  const fastIteratorResultMap = GetIteratorResultMap();
+    // 5. Set iterated to ? GetIteratorDirect(O).
+    iterated = GetIteratorDirect(o);
 
-  // 5. Repeat,
-  while (true) {
-    let next: JSReceiver;
-    try {
-      //  a. Let next be ? IteratorStep(iterated).
-      next = IteratorStep(iterated, fastIteratorResultMap)
-          otherwise Done;
-    } label Done {
-      //  b. If next is false, return true.
-      return True;
+    // 6. Let counter be 0.
+    let counter: Number = 0;
+
+    const fastIteratorResultMap = GetIteratorResultMap();
+
+    // 7. Repeat,
+    while (true) {
+      let next: JSReceiver;
+      try {
+        //  a. Let next be ? IteratorStep(iterated).
+        next = IteratorStep(iterated, fastIteratorResultMap)
+            otherwise Done;
+      } label Done {
+        //  b. If next is false, return true.
+        return True;
+      }
+
+      //  c. Let value be ? IteratorValue(next).
+      const value = IteratorValue(next, fastIteratorResultMap);
+
+      let result: JSAny;
+      try {
+        //  d. Let result be Completion(Call(predicate, undefined, « value,
+        //  𝔽(counter) »)).
+        result = Call(context, predicate, Undefined, value, counter);
+      } catch (e, message) {
+        //  e. IfAbruptCloseIterator(result, iterated).
+        IteratorCloseOnException(iterated);
+        ReThrowWithMessage(context, e, message);
+      }
+
+      //  f. If ToBoolean(result) is false, return ? IteratorClose(iterated,
+      //  NormalCompletion(false)).
+      if (ToBoolean(result) == false) {
+        IteratorClose(iterated);
+        return False;
+      }
+
+      //  g. Set counter to counter + 1.
+      counter = counter + 1;
     }
-
-    //  c. Let value be ? IteratorValue(next).
-    const value = IteratorValue(next, fastIteratorResultMap);
-
-    let result: JSAny;
-    try {
-      //  d. Let result be Completion(Call(predicate, undefined, « value,
-      //  𝔽(counter) »)).
-      result = Call(context, predicate, Undefined, value, counter);
-    } catch (e, message) {
-      //  e. IfAbruptCloseIterator(result, iterated).
-      IteratorCloseOnException(iterated);
-      ReThrowWithMessage(context, e, message);
-    }
-
-    //  f. If ToBoolean(result) is false, return ? IteratorClose(iterated,
-    //  NormalCompletion(false)).
-    if (ToBoolean(result) == false) {
-      IteratorClose(iterated);
-      return False;
-    }
-
-    //  g. Set counter to counter + 1.
-    counter = counter + 1;
+  } label CloseIteratorAndThrow(iterated: IteratorRecord) deferred {
+    IteratorCloseOnException(iterated);
+    ThrowCalledNonCallable(predicate);
   }
   unreachable;
 }
