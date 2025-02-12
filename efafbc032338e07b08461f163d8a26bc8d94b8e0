@@ -63,6 +63,30 @@
       },
       "revId": "efafbc032338e07b08461f163d8a26bc8d94b8e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d5faaa3d_d93254eb",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-12T16:50:35Z",
+      "side": 1,
+      "message": "I think perhaps this is an internal config that we should expose externally, it\u0027s a whole new mode for the embedder just like the sandbox is.",
+      "parentUuid": "8605772d_fcb7f5c3",
+      "range": {
+        "startLine": 201,
+        "startChar": 22,
+        "endLine": 201,
+        "endChar": 41
+      },
+      "revId": "efafbc032338e07b08461f163d8a26bc8d94b8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
