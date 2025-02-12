@@ -7350,6 +7350,27 @@ int Heap::NextScriptId() {
         Cast<Smi>(last_script_id_slot.Relaxed_CompareAndSwap(last_id, new_id));
   } while (last_id != last_id_before_cas);
 
+  if (!isolate_->context().is_null() && new_id.value() < 4096) {
+    Tagged<NativeContext> native_context = isolate_->raw_native_context();
+    if (native_context->extension() !=
+        *isolate_->factory()->undefined_value()) {
+      Tagged<FixedArray> all_closures = native_context->all_closures();
+      if (new_id.value() >= all_closures->length()) {
+        int length = all_closures->length();
+        Handle<FixedArray> new_all_closures =
+            isolate_->factory()->NewFixedArrayWithHoles(length * 2);
+        if (!(*new_all_closures).is_null()) {
+          for (int i = 0; i < length; i++) {
+            new_all_closures->set(i, all_closures->get(i));
+          }
+          native_context->set_all_closures(*new_all_closures);
+        }
+      }
+      native_context->all_closures()->set(
+          new_id.value(), ReadOnlyRoots(isolate_).empty_weak_fixed_array());
+    }
+  }
+
   return new_id.value();
 }
 

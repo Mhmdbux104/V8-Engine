@@ -468,6 +468,81 @@ void Deoptimizer::DeoptimizeFunction(Tagged<JSFunction> function,
                                      LazyDeoptimizeReason reason,
                                      Tagged<Code> code) {
   Isolate* isolate = function->GetIsolate();
+  if (v8_flags.trace_feedback_serialization) {
+    static int deopt_count = 0, maglev_count = 0, turbofan_count = 0;
+    static int bytecode_size = 0, maglev_bytecode_size = 0,
+               turbofan_bytecode_size = 0;
+    deopt_count++;
+    bytecode_size += function->shared()->GetBytecodeArray(isolate)->length() +
+                     code->inlined_bytecode_size();
+    printf("%s ", __func__);
+    if (code->is_maglevved()) {
+      maglev_count++;
+      maglev_bytecode_size +=
+          function->shared()->GetBytecodeArray(isolate)->length() +
+          code->inlined_bytecode_size();
+      printf("maglev");
+    } else {
+      turbofan_count++;
+      turbofan_bytecode_size +=
+          function->shared()->GetBytecodeArray(isolate)->length() +
+          code->inlined_bytecode_size();
+      printf("turbofan");
+    }
+    printf(" count %d %d %d bytecode_size %d %d %d %s %s %d %d %d %d %d\n",
+           deopt_count, maglev_count, turbofan_count, bytecode_size,
+           maglev_bytecode_size, turbofan_bytecode_size,
+           Cast<String>(Cast<Script>(function->shared()->script())->name())
+               ->ToCString()
+               .get(),
+           function->DebugNameCStr().get(), function->shared()->StartPosition(),
+           static_cast<int>(function->shared()->cached_tiering_decision()),
+           code->inlined_bytecode_size(), !code->osr_offset().IsNone(),
+           static_cast<int>(
+               function->shared()->cached_tiering_decision_by_serialization()));
+  }
+  if (function->has_feedback_vector() &&
+      function->feedback_vector()->profiling() &&
+      function->shared()->feedback_data() !=
+          *isolate->factory()->undefined_value()) {
+    Tagged<FixedUInt32Array> feedback_data =
+        Cast<FixedUInt32Array>(function->shared()->feedback_data());
+    if (!feedback_data.is_null() && feedback_data->length() > 0) {
+      feedback_data->set(0, feedback_data->get(0) | 1 << 20);
+    }
+  } else if (function->shared()->cached_tiering_decision_by_serialization() ==
+                 CachedTieringDecisionBySerialization::kRightNowMaglev ||
+             function->shared()->cached_tiering_decision_by_serialization() ==
+                 CachedTieringDecisionBySerialization::kRightNowTurbofan) {
+    Tagged<FixedUInt32Array> feedback_data =
+        Cast<FixedUInt32Array>(function->shared()->feedback_data());
+    uint32_t first_feedback_data = feedback_data->get(0);
+    if (((first_feedback_data >> 20) & 1) == 0) {
+      if (((first_feedback_data >> 16) & 1) == 0) {
+        if (v8_flags.trace_feedback_serialization) {
+          static int count = 0;
+          count++;
+          printf("%s %s %d count %d", __FILE__, __func__, __LINE__, count);
+          if (IsScript(function->shared()->script())) {
+            Tagged<Script> script = Cast<Script>(function->shared()->script());
+            if (IsString(script->name())) {
+              printf(" %s", Cast<String>(script->name())->ToCString().get());
+            }
+          }
+          printf(" %s %d\n", function->DebugNameCStr().get(),
+                 function->shared()->StartPosition());
+        }
+        function->feedback_vector()->set_profiling(true);
+        feedback_data->set(0, feedback_data->get(0) | 1 << 16);
+      } else {
+        function->feedback_vector()->set_delay_deserialize(false);
+        function->shared()->set_cached_tiering_decision_by_serialization(
+            CachedTieringDecisionBySerialization::kNormal);
+        function->shared()->set_feedback_data(
+            *isolate->factory()->undefined_value(), kReleaseStore);
+      }
+    }
+  }
   RCS_SCOPE(isolate, RuntimeCallCounterId::kDeoptimizeCode);
   TimerEventScope<TimerEventDeoptimizeCode> timer(isolate);
   TRACE_EVENT0("v8", "V8.DeoptimizeCode");
@@ -1696,6 +1771,13 @@ void Deoptimizer::DoComputeOutputFrames() {
       if (DeoptimizedMaglevvedCodeEarly(isolate(), function_, compiled_code_)) {
         function_->shared()->set_cached_tiering_decision(
             CachedTieringDecision::kDelayMaglev);
+        if (function_->feedback_vector()->profiling() &&
+            function_->shared()->feedback_data() !=
+                *isolate()->factory()->undefined_value()) {
+          Tagged<FixedUInt32Array> feedback_data =
+              Cast<FixedUInt32Array>(function_->shared()->feedback_data());
+          feedback_data->set(0, feedback_data->get(0) | (1 << 16));
+        }
       } else {
         function_->shared()->set_cached_tiering_decision(
             CachedTieringDecision::kNormal);

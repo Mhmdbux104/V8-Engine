@@ -6552,6 +6552,9 @@ bool Genesis::InstallABunchOfRandomThings() {
     native_context()->set_atomics_waitasync_promises(*promises);
   }
 
+  native_context()->set_all_closures(
+      *isolate()->factory()->NewFixedArrayWithHoles(1024));
+
   return true;
 }
 
