@@ -103,6 +103,24 @@
       "parentUuid": "6103bb76_96f603c8",
       "revId": "8a90e223758deefe95210e2a06508919c30f6f7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0d09f775_0d287670",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-12T16:23:16Z",
+      "side": 1,
+      "message": "Correction: after the loop give it a final try:\n```\n  const size_t padded_size \u003d size + alignment - page_size_;\n  return FreeListFindRegion(padded_size);\n```",
+      "parentUuid": "9a5235a7_e4630705",
+      "revId": "8a90e223758deefe95210e2a06508919c30f6f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
