@@ -167,7 +167,11 @@ class LoopOptimizationProcessor {
 
 template <typename NodeT>
 constexpr bool CanBeStoreToNonEscapedObject() {
-  return CanBeStoreToNonEscapedObject(NodeBase::opcode_of<NodeT>);
+  return std::is_same_v<NodeT, StoreMap> ||
+         std::is_same_v<NodeT, StoreTaggedFieldWithWriteBarrier> ||
+         std::is_same_v<NodeT, StoreTaggedFieldNoWriteBarrier> ||
+         std::is_same_v<NodeT, StoreTrustedPointerFieldWithWriteBarrier> ||
+         std::is_same_v<NodeT, StoreFloat64>;
 }
 
 class AnyUseMarkingProcessor {
