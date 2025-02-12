@@ -121,6 +121,24 @@
       "parentUuid": "9a5235a7_e4630705",
       "revId": "8a90e223758deefe95210e2a06508919c30f6f7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "76e8681f_029bb673",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-12T16:25:23Z",
+      "side": 1,
+      "message": "Not after the loop, but in case of\n```\n   if (attempts++ \u003e\u003d N) {\n     // Last resort...\n     const size_t padded_size \u003d size + alignment - page_size_;\n     return FreeListFindRegion(padded_size);\n   }\n```\nsince if allocation of a smaller region fails then allocation of a bigger region will fail too.",
+      "parentUuid": "0d09f775_0d287670",
+      "revId": "8a90e223758deefe95210e2a06508919c30f6f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
