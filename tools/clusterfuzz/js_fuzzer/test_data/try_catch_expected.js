@@ -5,18 +5,14 @@
 // Original: try_catch.js
 function blah() {
   try {
-    try {
-      var a = 10;
-    } catch (e) {}
+    var a = 10;
     try {
       console.log(a);
     } catch (e) {}
   } catch (e) {}
   try {
     label: for (var i = 0; i < 100; i++) {
-      try {
-        var b = 0;
-      } catch (e) {}
+      var b = 0;
       try {
         while (b < 10) {
           try {

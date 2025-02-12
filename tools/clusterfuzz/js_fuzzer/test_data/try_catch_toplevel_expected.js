@@ -5,9 +5,7 @@
 // Original: try_catch.js
 function blah() {
   try {
-    try {
-      var a = 10;
-    } catch (e) {}
+    var a = 10;
     try {
       console.log(a);
     } catch (e) {}
