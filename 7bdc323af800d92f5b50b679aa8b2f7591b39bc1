@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4c6d53b3_ed471ae7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-12T08:11:21Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "7bdc323af800d92f5b50b679aa8b2f7591b39bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "03d8949b_fff17f18",
+        "filename": "tools/clusterfuzz/js_fuzzer/script_mutator.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-12T08:11:21Z",
+      "side": 1,
+      "message": "There are some other alternatives to this small band-aid, but I think they\u0027d be overkill:\n\n1) Traverse the ASTs of all dependencies, track all the variable declaration and automatically detect a possible collission. Drop then one of the dependencies.\n2) As 1, but rewrite all colliding identifier names in the input source and the dependency to avoid a collision.\n\nI think that\u0027d all be too much work for the gain atm.",
+      "range": {
+        "startLine": 201,
+        "startChar": 2,
+        "endLine": 201,
+        "endChar": 19
+      },
+      "revId": "7bdc323af800d92f5b50b679aa8b2f7591b39bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "084fa3aa_b6233b90",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_regressions.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 140,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-12T08:11:21Z",
+      "side": 1,
+      "message": "I forgot to run this on the bot in patch 2 to demonstrate how it failed. Did that only locally. Output:\n\n```\n  1) Regression tests does not collide the module builder:\n     Error: Command failed: node /tmp/5b239d16-9898-4805-a861-7aad887a96f2.js\n/tmp/5b239d16-9898-4805-a861-7aad887a96f2.js:59\nlet collision1 \u003d 42;\n    ^\n\nSyntaxError: Identifier \u0027collision1\u0027 has already been declared\n    at internalCompileFunction (node:internal/vm:76:18)\n    at wrapSafe (node:internal/modules/cjs/loader:1283:20)\n    at Module._compile (node:internal/modules/cjs/loader:1328:27)\n    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)\n    at Module.load (node:internal/modules/cjs/loader:1203:32)\n    at Module._load (node:internal/modules/cjs/loader:1019:12)\n    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)\n    at node:internal/main/run_main_module:28:49\n\nNode.js v18.20.1\n\n      at checkExecSyncError (node:child_process:890:11)\n      at execSync (node:child_process:962:15)\n      at execFile (test/test_regressions.js:44:3)\n      at Context.\u003canonymous\u003e (test/test_regressions.js:146:5)\n      at process.processImmediate (node:internal/timers:476:21)\n\n```",
+      "revId": "7bdc323af800d92f5b50b679aa8b2f7591b39bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5843e36_9c28b268",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/regress/dependency_collision/chakra/WasmSpec/testsuite/harness/wasm-constants.js",
+        "patchSetId": 6
+      },
+      "lineNbr": 4,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-12T08:11:21Z",
+      "side": 1,
+      "message": "The module builder is distributed over two files in Chakra. Maybe it was like that in V8 before in the older version.",
+      "revId": "7bdc323af800d92f5b50b679aa8b2f7591b39bc1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
