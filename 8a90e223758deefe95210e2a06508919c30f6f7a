@@ -85,6 +85,24 @@
       "parentUuid": "82784a55_10514f52",
       "revId": "8a90e223758deefe95210e2a06508919c30f6f7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9a5235a7_e4630705",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-12T16:21:04Z",
+      "side": 1,
+      "message": "Something along the lines of\n```\nRegionAllocator::Region* RegionAllocator::FreeListFindRegion(size_t size, size_t alignment) {\n  Region key(0, size, RegionState::kFree);\n  auto iter \u003d free_regions_.lower_bound(\u0026key);\n  int attempts \u003d 0;\n  while (iter !\u003d free_regions_.end()) {\n    Region* region \u003d *iter;\n    size_t aligned_start \u003d RoundUp(region-\u003ebegin(), alignment);\n    if (region.contains(aligned_start, size)) return region;\n    if (attempts++ \u003e\u003d N) break;\n    ++iter;\n  }\n  return nullptr;\n}\n```",
+      "parentUuid": "6103bb76_96f603c8",
+      "revId": "8a90e223758deefe95210e2a06508919c30f6f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
