@@ -27,7 +27,7 @@ proposal_flags = [
     {
         'name': 'memory64',
         # The memory64 repository is rebased on exnref, so also enable that.
-        'flags': ['--experimental-wasm-exnref']
+        'flags': ['--experimental-wasm-memory64', '--experimental-wasm-exnref']
     },
     {
         'name': 'extended-const',
