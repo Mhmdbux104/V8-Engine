@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9dd0193d_5619016a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-12T12:58:13Z",
+      "side": 1,
+      "message": "looks good, I wonder why does this approach not work for Wasm serialization...",
+      "revId": "95dc48f033df810fa5a0e7dc1d381aa95059bb97",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
