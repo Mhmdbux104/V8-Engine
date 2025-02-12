@@ -16,6 +16,57 @@
       "message": "lgtm once Ilya takes a look at the use of the SIMD intrinsics in the algorithm itself.",
       "revId": "8322c35c11df77918a04ea384f8e6c712119760c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ceabd9ce_28f637f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 14
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-02-12T01:24:38Z",
+      "side": 1,
+      "message": "An algorithm looks good to me, but requires proper alignment attribution.",
+      "revId": "8322c35c11df77918a04ea384f8e6c712119760c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1de54987_8131433c",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-02-12T01:24:38Z",
+      "side": 1,
+      "message": "If you want to load from that memory later you need to specify alignment `__declspec(align(16))`",
+      "revId": "8322c35c11df77918a04ea384f8e6c712119760c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bea9173b_f4443aaf",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-02-12T01:24:38Z",
+      "side": 1,
+      "message": "Same with output. It should be aligned by 16 bytes or you will get memory access violation error.",
+      "revId": "8322c35c11df77918a04ea384f8e6c712119760c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
