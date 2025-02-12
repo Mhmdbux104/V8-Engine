@@ -2438,32 +2438,46 @@ Heap::LimitsCompuatationResult Heap::ComputeNewAllocationLimits(Heap* heap) {
   const HeapGrowingMode mode = heap->CurrentHeapGrowingMode();
   std::optional<double> v8_gc_speed =
       heap->tracer()->OldGenerationSpeedInBytesPerMillisecond();
-  double v8_mutator_speed =
-      heap->tracer()->OldGenerationAllocationThroughputInBytesPerMillisecond();
-  double v8_growing_factor = MemoryController<V8HeapTrait>::GrowingFactor(
-      heap, heap->max_old_generation_size(), v8_gc_speed, v8_mutator_speed,
-      mode);
-  std::optional<double> embedder_gc_speed =
-      heap->tracer()->EmbedderSpeedInBytesPerMillisecond();
-  double embedder_speed =
-      heap->tracer()->EmbedderAllocationThroughputInBytesPerMillisecond();
-  double embedder_growing_factor =
-      (embedder_gc_speed.has_value() && embedder_speed > 0)
-          ? MemoryController<GlobalMemoryTrait>::GrowingFactor(
-                heap, heap->max_global_memory_size_, embedder_gc_speed,
-                embedder_speed, mode)
-          : 0;
-  double global_growing_factor =
-      std::max(v8_growing_factor, embedder_growing_factor);
-
   size_t new_space_capacity = heap->NewSpaceTargetCapacity();
 
-  size_t new_old_generation_allocation_limit =
-      MemoryController<V8HeapTrait>::BoundAllocationLimit(
-          heap, heap->OldGenerationConsumedBytesAtLastGC(),
-          heap->OldGenerationConsumedBytesAtLastGC() * v8_growing_factor,
-          heap->min_old_generation_size_, heap->max_old_generation_size(),
-          new_space_capacity, mode);
+  double global_growing_factor;
+  size_t new_old_generation_allocation_limit;
+  if (v8_flags.gc_global_limit_only) {
+    double v8_mutator_speed =
+        heap->tracer()
+            ->OldGenerationAllocationThroughputInBytesPerMillisecond();
+    double v8_growing_factor = MemoryController<V8HeapTrait>::GrowingFactor(
+        heap, heap->max_old_generation_size(), v8_gc_speed, v8_mutator_speed,
+        mode);
+    std::optional<double> embedder_gc_speed =
+        heap->tracer()->EmbedderSpeedInBytesPerMillisecond();
+    double embedder_speed =
+        heap->tracer()->EmbedderAllocationThroughputInBytesPerMillisecond();
+    double embedder_growing_factor =
+        (embedder_gc_speed.has_value() && embedder_speed > 0)
+            ? MemoryController<GlobalMemoryTrait>::GrowingFactor(
+                  heap, heap->max_global_memory_size_, embedder_gc_speed,
+                  embedder_speed, mode)
+            : 0;
+    global_growing_factor =
+        std::max(v8_growing_factor, embedder_growing_factor);
+
+    new_old_generation_allocation_limit =
+        MemoryController<V8HeapTrait>::BoundAllocationLimit(
+            heap, heap->OldGenerationConsumedBytesAtLastGC(),
+            heap->OldGenerationConsumedBytesAtLastGC() * v8_growing_factor,
+            heap->min_old_generation_size_, heap->max_old_generation_size(),
+            new_space_capacity, mode);
+  } else {
+    double global_mutator_speed =
+        heap->tracer()
+            ->OldGenerationAllocationThroughputInBytesPerMillisecond() +
+        heap->tracer()->EmbedderAllocationThroughputInBytesPerMillisecond();
+    global_growing_factor = MemoryController<GlobalMemoryTrait>::GrowingFactor(
+        heap, heap->max_global_memory_size_, v8_gc_speed, global_mutator_speed,
+        mode);
+    new_old_generation_allocation_limit = std::numeric_limits<size_t>::max();
+  }
 
   DCHECK_GT(global_growing_factor, 0);
   size_t new_global_allocation_limit =
@@ -2472,8 +2486,9 @@ Heap::LimitsCompuatationResult Heap::ComputeNewAllocationLimits(Heap* heap) {
           heap->GlobalConsumedBytesAtLastGC() * global_growing_factor,
           heap->min_global_memory_size_, heap->max_global_memory_size_,
           new_space_capacity, mode);
-
-  return {new_old_generation_allocation_limit, new_global_allocation_limit};
+  return {std::min(new_old_generation_allocation_limit,
+                   new_global_allocation_limit),
+          new_global_allocation_limit};
 }
 
 void Heap::RecomputeLimits(GarbageCollector collector, base::TimeTicks time) {
