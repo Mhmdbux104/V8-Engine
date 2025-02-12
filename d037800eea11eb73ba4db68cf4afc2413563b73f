@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "81ea88b6_47fb60e0",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 359,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-12T10:45:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "b3b9c537_0074fa3c",
+      "range": {
+        "startLine": 359,
+        "startChar": 22,
+        "endLine": 359,
+        "endChar": 44
+      },
+      "revId": "d037800eea11eb73ba4db68cf4afc2413563b73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "420a3daa_57f1a12c",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-02-12T10:02:10Z",
       "side": 1,
       "message": "I\u0027m sorry for going back and forth. Please make it back a leaky object with a comment:\n```\n// TODO(342905186): Consider initializing it during IsolateGroup initialization instead of doing it lazily.\n```\n\nI missed the fact that this method might theoretically be called simultaneously and thus it requires syncronization.\nI think it makes sense to initialize it during IsolateGroup initialization but let\u0027s not change the logic for now.",
+      "revId": "d037800eea11eb73ba4db68cf4afc2413563b73f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dedd5ee9_b3b81572",
+        "filename": "src/init/isolate-group.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 433,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-12T10:45:35Z",
+      "side": 1,
+      "message": "Thanks, I\u0027ve missed that.",
+      "parentUuid": "420a3daa_57f1a12c",
       "revId": "d037800eea11eb73ba4db68cf4afc2413563b73f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
