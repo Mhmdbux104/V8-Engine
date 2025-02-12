@@ -54,6 +54,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "2cb08f76_b675c66d",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-12T23:59:24Z",
+      "side": 1,
+      "message": "I applied your comment Ilya and also changed `_mm_loadu_si128` to `_mm_load_si128` for aligned loading. But, I have a question: nibbles_buffer is defined to be a 16 byte array and we fill it 16 byte at a time. Why we need to specify alignment here?",
+      "parentUuid": "1de54987_8131433c",
+      "revId": "8322c35c11df77918a04ea384f8e6c712119760c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "bea9173b_f4443aaf",
         "filename": "src/objects/simd.cc",
         "patchSetId": 14
@@ -65,6 +83,24 @@
       "writtenOn": "2025-02-12T01:24:38Z",
       "side": 1,
       "message": "Same with output. It should be aligned by 16 bytes or you will get memory access violation error.",
+      "revId": "8322c35c11df77918a04ea384f8e6c712119760c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "45c183d1_3205f168",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-12T23:59:24Z",
+      "side": 1,
+      "message": "To apply your comment, I needed to add `alignas(16)` in line 551. But I have a similar question here as well. The output is a pointer to a `RawOneByteString` we created in `builtins-typed-array.cc`. It has the correct length and here we write 16 byte at a time in it. Do we need the alignment.",
+      "parentUuid": "bea9173b_f4443aaf",
       "revId": "8322c35c11df77918a04ea384f8e6c712119760c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
