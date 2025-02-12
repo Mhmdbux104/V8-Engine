@@ -67,6 +67,24 @@
       "message": "Orthogonal idea, we could have introduced `FreeListFindRegion(size,alignment)` which would interate up to N free regions using original size and fallback to size+alignment approach if that didn\u0027t work.",
       "revId": "8a90e223758deefe95210e2a06508919c30f6f7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6103bb76_96f603c8",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-12T15:44:04Z",
+      "side": 1,
+      "message": "The problem is a bit I think it would be quite a bit slower to do a search which also checks for alignment. Or do you have an idea how to do it?",
+      "parentUuid": "82784a55_10514f52",
+      "revId": "8a90e223758deefe95210e2a06508919c30f6f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
