@@ -16,6 +16,29 @@
       "message": "Shu, PTAL. Thanks!",
       "revId": "82861ded0ad37138b96f4663d47d4a5560fdec8c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3ed5e6c_f3c35362",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 1545,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-12T21:47:52Z",
+      "side": 1,
+      "message": "My understading is that spider monkey tests\u0027 expectations should be updated. For example, the test related to `every` is failing because `Actual [get: every, get: return] and expected [get: every] should have the same contents.` which makes sense to me. If you agree, I will add a comment on the PR about it.",
+      "range": {
+        "startLine": 1541,
+        "startChar": 2,
+        "endLine": 1545,
+        "endChar": 79
+      },
+      "revId": "82861ded0ad37138b96f4663d47d4a5560fdec8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
