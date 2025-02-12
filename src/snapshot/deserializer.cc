@@ -1494,13 +1494,13 @@ int Deserializer<IsolateT>::ReadAllocateJSDispatchEntry(
 
   JSDispatchTable::Space* space =
       isolate()->GetJSDispatchTableSpaceFor(host->address());
-  JSDispatchHandle handle =
-      jdt->AllocateAndInitializeEntry(space, parameter_count);
-  js_dispatch_entries_.push_back(handle);
-  jdt->SetCodeNoWriteBarrier(handle, *code);
+  auto handle =
+      jdt->TryAllocateAndInitializeEntry(space, parameter_count, *code);
+  CHECK(handle);
+  js_dispatch_entries_.push_back(*handle);
   host->Relaxed_WriteField<JSDispatchHandle::underlying_type>(
-      slot_accessor.offset(), handle.value());
-  JS_DISPATCH_HANDLE_WRITE_BARRIER(*host, handle);
+      slot_accessor.offset(), (*handle).value());
+  JS_DISPATCH_HANDLE_WRITE_BARRIER(*host, *handle);
 
   return 1;
 #else
