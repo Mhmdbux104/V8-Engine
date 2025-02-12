@@ -1235,6 +1235,7 @@ void PrintContextWithHeader(std::ostream& os, Tagged<Context> context,
   os << "\n - type: " << context->map()->instance_type();
   os << "\n - scope_info: " << Brief(context->scope_info());
   os << "\n - previous: " << Brief(context->unchecked_previous());
+  os << "\n - feedback table: " << Brief(context->feedback_table());
   os << "\n - native_context: " << Brief(context->native_context());
   if (context->scope_info()->HasContextExtensionSlot()) {
     os << "\n - extension: " << context->extension();

@@ -124,6 +124,10 @@ Tagged<Object> Context::next_context_link() const {
   return get(Context::NEXT_CONTEXT_LINK);
 }
 
+Tagged<HeapObject> Context::feedback_table() const {
+  return Cast<HeapObject>(get(CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
+}
+
 bool Context::has_extension() const {
   return scope_info()->HasContextExtensionSlot() && !IsUndefined(extension());
 }

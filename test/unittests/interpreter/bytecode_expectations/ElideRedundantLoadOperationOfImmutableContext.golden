@@ -20,7 +20,7 @@ frame size: 1
 parameter count: 1
 bytecode array length: 13
 bytecodes: [
-  /*   67 S> */ B(LdaImmutableCurrentContextSlot), U8(2),
+  /*   67 S> */ B(LdaImmutableCurrentContextSlot), U8(3),
                 B(Star0),
   /*   75 E> */ B(GetNamedProperty), R(0), U8(0), U8(0),
   /*   71 E> */ B(SetNamedProperty), R(0), U8(1), U8(2),

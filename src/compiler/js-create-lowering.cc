@@ -1261,7 +1261,7 @@ Reduction JSCreateLowering::ReduceJSCreateFunctionContext(Node* node) {
     Node* control = NodeProperties::GetControlInput(node);
     Node* context = NodeProperties::GetContextInput(node);
     AllocationBuilder a(jsgraph(), broker(), effect, control);
-    static_assert(Context::MIN_CONTEXT_SLOTS == 2);  // Ensure fully covered.
+    static_assert(Context::MIN_CONTEXT_SLOTS == 3);  // Ensure fully covered.
     int context_length = slot_count + Context::MIN_CONTEXT_SLOTS;
     switch (scope_type) {
       case EVAL_SCOPE:
@@ -1278,6 +1278,9 @@ Reduction JSCreateLowering::ReduceJSCreateFunctionContext(Node* node) {
     a.Store(AccessBuilder::ForContextSlot(Context::SCOPE_INFO_INDEX),
             scope_info);
     a.Store(AccessBuilder::ForContextSlot(Context::PREVIOUS_INDEX), context);
+    a.Store(AccessBuilder::ForContextSlot(
+                Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX),
+            jsgraph()->UndefinedConstant());
     for (int i = Context::MIN_CONTEXT_SLOTS; i < context_length; ++i) {
       a.Store(AccessBuilder::ForContextSlot(i), jsgraph()->UndefinedConstant());
     }
@@ -1299,11 +1302,14 @@ Reduction JSCreateLowering::ReduceJSCreateWithContext(Node* node) {
 
   AllocationBuilder a(jsgraph(), broker(), effect, control);
   static_assert(Context::MIN_CONTEXT_EXTENDED_SLOTS ==
-                3);  // Ensure fully covered.
+                4);  // Ensure fully covered.
   a.AllocateContext(Context::MIN_CONTEXT_EXTENDED_SLOTS,
                     native_context().with_context_map(broker()));
   a.Store(AccessBuilder::ForContextSlot(Context::SCOPE_INFO_INDEX), scope_info);
   a.Store(AccessBuilder::ForContextSlot(Context::PREVIOUS_INDEX), context);
+  a.Store(
+      AccessBuilder::ForContextSlot(Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX),
+      jsgraph()->UndefinedConstant());
   a.Store(AccessBuilder::ForContextSlot(Context::EXTENSION_INDEX), extension);
   RelaxControls(node);
   a.FinishAndChange(node);
@@ -1319,11 +1325,14 @@ Reduction JSCreateLowering::ReduceJSCreateCatchContext(Node* node) {
   Node* context = NodeProperties::GetContextInput(node);
 
   AllocationBuilder a(jsgraph(), broker(), effect, control);
-  static_assert(Context::MIN_CONTEXT_SLOTS == 2);  // Ensure fully covered.
+  static_assert(Context::MIN_CONTEXT_SLOTS == 3);  // Ensure fully covered.
   a.AllocateContext(Context::MIN_CONTEXT_SLOTS + 1,
                     native_context().catch_context_map(broker()));
   a.Store(AccessBuilder::ForContextSlot(Context::SCOPE_INFO_INDEX), scope_info);
   a.Store(AccessBuilder::ForContextSlot(Context::PREVIOUS_INDEX), context);
+  a.Store(
+      AccessBuilder::ForContextSlot(Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX),
+      jsgraph()->UndefinedConstant());
   a.Store(AccessBuilder::ForContextSlot(Context::THROWN_OBJECT_INDEX),
           exception);
   RelaxControls(node);
@@ -1344,12 +1353,15 @@ Reduction JSCreateLowering::ReduceJSCreateBlockContext(Node* node) {
     Node* context = NodeProperties::GetContextInput(node);
 
     AllocationBuilder a(jsgraph(), broker(), effect, control);
-    static_assert(Context::MIN_CONTEXT_SLOTS == 2);  // Ensure fully covered.
+    static_assert(Context::MIN_CONTEXT_SLOTS == 3);  // Ensure fully covered.
     a.AllocateContext(context_length,
                       native_context().block_context_map(broker()));
     a.Store(AccessBuilder::ForContextSlot(Context::SCOPE_INFO_INDEX),
             scope_info);
     a.Store(AccessBuilder::ForContextSlot(Context::PREVIOUS_INDEX), context);
+    a.Store(AccessBuilder::ForContextSlot(
+                Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX),
+            jsgraph()->UndefinedConstant());
     for (int i = Context::MIN_CONTEXT_SLOTS; i < context_length; ++i) {
       a.Store(AccessBuilder::ForContextSlot(i), jsgraph()->UndefinedConstant());
     }

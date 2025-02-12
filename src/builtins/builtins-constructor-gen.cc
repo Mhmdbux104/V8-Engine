@@ -422,6 +422,8 @@ TNode<Context> ConstructorBuiltinsAssembler::FastNewFunctionContext(
                                  scope_info);
   StoreObjectFieldNoWriteBarrier(function_context, Context::kPreviousOffset,
                                  context);
+  StoreObjectFieldNoWriteBarrier(function_context, Context::kSideTableOffset,
+                                 UndefinedConstant());
 
   // Initialize the varrest of the slots to undefined.
   TNode<Oddball> undefined = UndefinedConstant();

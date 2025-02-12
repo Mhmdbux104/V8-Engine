@@ -339,6 +339,10 @@ class V8_EXPORT_PRIVATE AccessBuilder final
   // Provides access to Context slots that are known to be Smis.
   static FieldAccess ForContextSlotSmi(size_t index);
 
+  static FieldAccess ForContextSideDataArraySlot(
+      size_t context_slot,
+      WriteBarrierKind write_barrier_kind = kFullWriteBarrier);
+
   // Provides access to WeakFixedArray elements.
   static ElementAccess ForWeakFixedArrayElement();
   static FieldAccess ForWeakFixedArraySlot(int index);

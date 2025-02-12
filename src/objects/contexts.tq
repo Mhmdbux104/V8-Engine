@@ -58,8 +58,12 @@ macro AllocateSyntheticFunctionContext(
     length: Convert<Smi>(slots),
     elements: ...ConstantIterator<Smi>(kInitialContextSlotValue)
   };
+  static_assert(ContextSlot::MIN_CONTEXT_SLOTS == 3);  // Ensure fully covered.
+
   InitContextSlot(result, ContextSlot::SCOPE_INFO_INDEX, kEmptyScopeInfo);
   InitContextSlot(result, ContextSlot::PREVIOUS_INDEX, Undefined);
+  InitContextSlot(
+      result, ContextSlot::CONTEXT_SIDE_TABLE_PROPERTY_INDEX, Undefined);
   return result;
 }
 
@@ -105,6 +109,9 @@ extern enum ContextSlot extends intptr constexpr 'Context::Field' {
   // Zero is used for the NativeContext, Undefined is used for synthetic
   // function contexts.
   PREVIOUS_INDEX: Slot<Context, Context|Zero|Undefined>,
+
+  // This slot holds the const tracking let side data.
+  CONTEXT_SIDE_TABLE_PROPERTY_INDEX: Slot<Context, HeapObject>,
 
   AGGREGATE_ERROR_FUNCTION_INDEX: Slot<NativeContext, JSFunction>,
   ARRAY_BUFFER_FUN_INDEX: Slot<NativeContext, Constructor>,
@@ -190,8 +197,8 @@ extern enum ContextSlot extends intptr constexpr 'Context::Field' {
 
   WRAPPED_FUNCTION_MAP_INDEX: Slot<NativeContext, Map>,
 
-  @sameEnumValueAs(MIN_CONTEXT_SLOTS)
-  CONTEXT_SIDE_TABLE_PROPERTY_INDEX: Slot<Context, HeapObject>,
+  // @sameEnumValueAs(MIN_CONTEXT_SLOTS)
+  // CONTEXT_SIDE_TABLE_PROPERTY_INDEX: Slot<Context, HeapObject>,
 
   MIN_CONTEXT_SLOTS,
   MIN_CONTEXT_EXTENDED_SLOTS,
@@ -291,10 +298,8 @@ extern runtime InvalidateDependentCodeForScriptContextSlot(Context, Object):
 
 macro StoreScriptContextAndUpdateSlotProperty(
     c: Context, index: intptr, newValue: Object): void {
-  const scriptContext = Cast<ScriptContext>(c) otherwise unreachable;
-
   const sideData: Object = *ContextSlot(
-      scriptContext, ContextSlot::CONTEXT_SIDE_TABLE_PROPERTY_INDEX);
+      c, ContextSlot::CONTEXT_SIDE_TABLE_PROPERTY_INDEX);
 
   if (sideData == kEmptyFixedArray) {
     // No side data (maybe the context was created while the side data
@@ -303,7 +308,7 @@ macro StoreScriptContextAndUpdateSlotProperty(
     return;
   }
 
-  const sideDataIndex = index - ContextSlot::MIN_CONTEXT_EXTENDED_SLOTS;
+  const sideDataIndex = index - ContextSlot::MIN_CONTEXT_SLOTS;
   const sideDataFixedArray: FixedArray =
       Cast<FixedArray>(sideData) otherwise unreachable;
 
@@ -486,10 +491,9 @@ macro LoadScriptContextElementImpl(c: Context, i: intptr): Object {
 macro TryLoadMutableHeapNumber(
     c: Context, index: intptr, val: Object): Object {
   if (!Is<HeapNumber>(val)) return val;
-  const scriptContext = Cast<ScriptContext>(c) otherwise unreachable;
 
   const sideData: Object = *ContextSlot(
-      scriptContext, ContextSlot::CONTEXT_SIDE_TABLE_PROPERTY_INDEX);
+      c, ContextSlot::CONTEXT_SIDE_TABLE_PROPERTY_INDEX);
 
   if (sideData == kEmptyFixedArray) {
     // No side data (maybe the context was created while the side data
@@ -497,7 +501,7 @@ macro TryLoadMutableHeapNumber(
     return val;
   }
 
-  const sideDataIndex = index - ContextSlot::MIN_CONTEXT_EXTENDED_SLOTS;
+  const sideDataIndex = index - ContextSlot::MIN_CONTEXT_SLOTS;
   const sideDataFixedArray: FixedArray =
       Cast<FixedArray>(sideData) otherwise unreachable;
 

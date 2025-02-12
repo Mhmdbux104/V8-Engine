@@ -1176,6 +1176,18 @@ FieldAccess AccessBuilder::ForContextSlotSmi(size_t index) {
 }
 
 // static
+FieldAccess AccessBuilder::ForContextSideDataArraySlot(
+    size_t context_slot, WriteBarrierKind write_barrier_kind) {
+  int offset =
+      Context::SideDataElementOffsetFor(static_cast<int>(context_slot));
+  FieldAccess access = {kTaggedBase,        offset,
+                        Handle<Name>(),     OptionalMapRef(),
+                        Type::Any(),        MachineType::AnyTagged(),
+                        write_barrier_kind, "ContextFeedbackSlot"};
+  return access;
+}
+
+// static
 ElementAccess AccessBuilder::ForFixedArrayElement() {
   ElementAccess access = {kTaggedBase, OFFSET_OF_DATA_START(FixedArray),
                           Type::Any(), MachineType::AnyTagged(),

@@ -152,8 +152,7 @@ class MaglevEarlyLoweringReducer : public Next {
         script_context,
         Context::OffsetOfElementAt(Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
     return __ LoadTaggedField(side_table,
-                              FixedArray::OffsetOfElementAt(
-                                  index - Context::MIN_CONTEXT_EXTENDED_SLOTS));
+                              Context::SideDataElementOffsetFor(index));
   }
 
   V<Object> LoadScriptContextPropertyFromSideData(V<Object> side_data) {

@@ -2634,10 +2634,8 @@ void LoadTaggedFieldForScriptContextSlot::GenerateCode(
         __ LoadTaggedField(scratch, script_context,
                            Context::OffsetOfElementAt(
                                Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
-        __ LoadTaggedField(
-            scratch, scratch,
-            FixedArray::OffsetOfElementAt(node->index() -
-                                          Context::MIN_CONTEXT_EXTENDED_SLOTS));
+        __ LoadTaggedField(scratch, scratch,
+                           Context::SideDataElementOffsetFor(node->index()));
 
         __ JumpIfSmi(scratch, &property_loaded);
         __ AssertObjectType(scratch, CONTEXT_SIDE_PROPERTY_CELL_TYPE,
@@ -3620,8 +3618,7 @@ void StoreScriptContextSlotWithWriteBarrier::GenerateCode(
       scratch, context,
       Context::OffsetOfElementAt(Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
   __ LoadTaggedField(scratch, scratch,
-                     FixedArray::OffsetOfElementAt(
-                         index() - Context::MIN_CONTEXT_EXTENDED_SLOTS));
+                     Context::SideDataElementOffsetFor(index()));
 
   __ CompareTaggedAndJumpIf(
       scratch, ContextSidePropertyCell::Other(), kNotEqual,
