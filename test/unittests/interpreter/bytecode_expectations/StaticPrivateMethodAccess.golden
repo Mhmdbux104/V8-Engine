@@ -20,7 +20,7 @@ frame size: 4
 parameter count: 1
 bytecode array length: 32
 bytecodes: [
-  /*   56 S> */ B(LdaCurrentContextSlot), U8(3),
+  /*   56 S> */ B(LdaCurrentContextSlot), U8(4),
                 B(TestReferenceEqual), R(this),
                 B(Mov), R(this), R(1),
                 B(JumpIfTrue), U8(16),
@@ -30,7 +30,7 @@ bytecodes: [
                 B(Star3),
   /*   68 E> */ B(CallRuntime), U16(Runtime::kNewTypeError), R(2), U8(2),
                 B(Throw),
-                B(LdaImmutableCurrentContextSlot), U8(2),
+                B(LdaImmutableCurrentContextSlot), U8(3),
                 B(Star0),
   /*   70 E> */ B(CallAnyReceiver), R(0), R(1), U8(1), U8(0),
   /*   73 S> */ B(Return),
@@ -55,9 +55,9 @@ frame size: 4
 parameter count: 1
 bytecode array length: 40
 bytecodes: [
-  /*   56 S> */ B(LdaImmutableCurrentContextSlot), U8(2),
+  /*   56 S> */ B(LdaImmutableCurrentContextSlot), U8(3),
                 B(Star1),
-                B(LdaCurrentContextSlot), U8(3),
+                B(LdaCurrentContextSlot), U8(4),
                 B(TestReferenceEqual), R(this),
                 B(Mov), R(this), R(0),
                 B(JumpIfTrue), U8(16),
@@ -95,7 +95,7 @@ frame size: 3
 parameter count: 1
 bytecode array length: 37
 bytecodes: [
-  /*   56 S> */ B(LdaCurrentContextSlot), U8(3),
+  /*   56 S> */ B(LdaCurrentContextSlot), U8(4),
                 B(TestReferenceEqual), R(this),
                 B(Mov), R(this), R(0),
                 B(JumpIfTrue), U8(16),
@@ -139,9 +139,9 @@ frame size: 5
 parameter count: 1
 bytecode array length: 127
 bytecodes: [
-  /*   90 S> */ B(LdaImmutableCurrentContextSlot), U8(2),
+  /*   90 S> */ B(LdaImmutableCurrentContextSlot), U8(3),
                 B(Star1),
-                B(LdaCurrentContextSlot), U8(3),
+                B(LdaCurrentContextSlot), U8(4),
                 B(TestReferenceEqual), R(this),
                 B(Mov), R(this), R(0),
                 B(JumpIfTrue), U8(16),
@@ -159,11 +159,11 @@ bytecodes: [
   /*   97 E> */ B(CallRuntime), U16(Runtime::kLoadPrivateSetter), R(1), U8(1),
                 B(Star3),
                 B(CallProperty1), R(3), R(0), R(2), U8(3),
-  /*  105 S> */ B(LdaImmutableCurrentContextSlot), U8(2),
+  /*  105 S> */ B(LdaImmutableCurrentContextSlot), U8(3),
                 B(Star1),
                 B(LdaSmi), I8(1),
                 B(Star2),
-                B(LdaCurrentContextSlot), U8(3),
+                B(LdaCurrentContextSlot), U8(4),
                 B(TestReferenceEqual), R(this),
                 B(Mov), R(this), R(0),
                 B(JumpIfTrue), U8(16),
@@ -176,9 +176,9 @@ bytecodes: [
                 B(CallRuntime), U16(Runtime::kLoadPrivateSetter), R(1), U8(1),
                 B(Star3),
                 B(CallProperty1), R(3), R(0), R(2), U8(5),
-  /*  122 S> */ B(LdaImmutableCurrentContextSlot), U8(2),
+  /*  122 S> */ B(LdaImmutableCurrentContextSlot), U8(3),
                 B(Star1),
-                B(LdaCurrentContextSlot), U8(3),
+                B(LdaCurrentContextSlot), U8(4),
                 B(TestReferenceEqual), R(this),
                 B(Mov), R(this), R(0),
                 B(JumpIfTrue), U8(16),
@@ -212,7 +212,7 @@ frame size: 3
 parameter count: 1
 bytecode array length: 37
 bytecodes: [
-  /*   60 S> */ B(LdaCurrentContextSlot), U8(3),
+  /*   60 S> */ B(LdaCurrentContextSlot), U8(4),
                 B(TestReferenceEqual), R(this),
                 B(Mov), R(this), R(0),
                 B(JumpIfTrue), U8(16),
@@ -249,7 +249,7 @@ frame size: 3
 parameter count: 1
 bytecode array length: 37
 bytecodes: [
-  /*   53 S> */ B(LdaCurrentContextSlot), U8(3),
+  /*   53 S> */ B(LdaCurrentContextSlot), U8(4),
                 B(TestReferenceEqual), R(this),
                 B(Mov), R(this), R(0),
                 B(JumpIfTrue), U8(16),
@@ -286,9 +286,9 @@ frame size: 4
 parameter count: 1
 bytecode array length: 40
 bytecodes: [
-  /*   60 S> */ B(LdaImmutableCurrentContextSlot), U8(2),
+  /*   60 S> */ B(LdaImmutableCurrentContextSlot), U8(3),
                 B(Star1),
-                B(LdaCurrentContextSlot), U8(3),
+                B(LdaCurrentContextSlot), U8(4),
                 B(TestReferenceEqual), R(this),
                 B(Mov), R(this), R(0),
                 B(JumpIfTrue), U8(16),
@@ -325,7 +325,7 @@ frame size: 3
 parameter count: 1
 bytecode array length: 19
 bytecodes: [
-  /*   46 S> */ B(LdaImmutableCurrentContextSlot), U8(3),
+  /*   46 S> */ B(LdaImmutableCurrentContextSlot), U8(4),
   /*   51 E> */ B(GetKeyedProperty), R(this), U8(0),
                 B(Wide), B(LdaSmi), I16(329),
                 B(Star1),

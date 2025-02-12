@@ -1021,8 +1021,8 @@ OptionalObjectRef ContextRef::TryGetSideData(JSHeapBroker* broker,
   // The FixedArray itself will stay constant, but its contents may change while
   // we compile in the background.
   FixedArrayRef side_data_fixed_array = maybe_side_data.value().AsFixedArray();
-  return side_data_fixed_array.TryGet(
-      broker, index - Context::MIN_CONTEXT_EXTENDED_SLOTS);
+  return side_data_fixed_array.TryGet(broker,
+                                      index - Context::MIN_CONTEXT_SLOTS);
 }
 
 void JSHeapBroker::InitializeAndStartSerializing(

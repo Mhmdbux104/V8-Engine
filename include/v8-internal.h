@@ -860,7 +860,7 @@ class Internals {
 #else
   static const int kEmbedderDataSlotExternalPointerOffset = 0;
 #endif
-  static const int kNativeContextEmbedderDataOffset = 6 * kApiTaggedSize;
+  static const int kNativeContextEmbedderDataOffset = 7 * kApiTaggedSize;
   static const int kStringRepresentationAndEncodingMask = 0x0f;
   static const int kStringEncodingMask = 0x8;
   static const int kExternalTwoByteRepresentationTag = 0x02;

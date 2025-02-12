@@ -1631,7 +1631,7 @@ Reduction JSTypedLowering::ReduceJSLoadScriptContext(Node* node) {
             return gasm.SelectIf<Object>(gasm.IsHeapNumberMap(value_map))
                 .Then([&] {
                   size_t side_data_index =
-                      access.index() - Context::MIN_CONTEXT_EXTENDED_SLOTS;
+                      access.index() - Context::MIN_CONTEXT_SLOTS;
                   TNode<FixedArray> side_data = gasm.LoadField<FixedArray>(
                       AccessBuilder::ForContextSlot(
                           Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX),
@@ -1777,8 +1777,7 @@ Reduction JSTypedLowering::ReduceJSStoreScriptContext(Node* node) {
       TNode<Object>::UncheckedCast(NodeProperties::GetValueInput(node, 0));
 
   gasm.IfNot(gasm.ReferenceEqual(old_value, new_value)).Then([&] {
-    size_t side_data_index =
-        access.index() - Context::MIN_CONTEXT_EXTENDED_SLOTS;
+    size_t side_data_index = access.index() - Context::MIN_CONTEXT_SLOTS;
     TNode<FixedArray> side_data = gasm.LoadField<FixedArray>(
         AccessBuilder::ForContextSlot(
             Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX),

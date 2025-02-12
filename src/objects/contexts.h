@@ -490,11 +490,12 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
 
   static const int kScopeInfoOffset = kElementsOffset;
   static const int kPreviousOffset = kScopeInfoOffset + kTaggedSize;
+  static const int kSideTableOffset = kPreviousOffset + kTaggedSize;
 
   /* Header size. */                                                  \
   /* TODO(ishell): use this as header size once MIN_CONTEXT_SLOTS */  \
   /* is removed in favour of offset-based access to common fields. */ \
-  static const int kTodoHeaderSize = kPreviousOffset + kTaggedSize;
+  static const int kTodoHeaderSize = kSideTableOffset + kTaggedSize;
 
   // If the extension slot exists, it is the first slot after the header.
   static const int kExtensionOffset = kTodoHeaderSize;
@@ -530,6 +531,9 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
     SCOPE_INFO_INDEX,
     PREVIOUS_INDEX,
 
+    // This slot holds the const tracking let side data.
+    CONTEXT_SIDE_TABLE_PROPERTY_INDEX,
+
     // This slot only exists if ScopeInfo::HasContextExtensionSlot returns true.
     EXTENSION_INDEX,
 
@@ -556,9 +560,6 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
 
     // These slots hold values in debug evaluate contexts.
     WRAPPED_CONTEXT_INDEX = MIN_CONTEXT_EXTENDED_SLOTS,
-
-    // This slot holds the const tracking let side data.
-    CONTEXT_SIDE_TABLE_PROPERTY_INDEX = MIN_CONTEXT_SLOTS,
   };
 
   static const int kExtensionSize =
@@ -584,6 +585,11 @@ class Context : public TorqueGeneratedContext<Context, HeapObject> {
   inline Tagged<Context> previous() const;
 
   inline Tagged<Object> next_context_link() const;
+
+  inline Tagged<HeapObject> feedback_table() const;
+  V8_EXPORT_PRIVATE void set_feedback_table(
+      Tagged<HeapObject> feedback_table,
+      WriteBarrierMode mode = UPDATE_WRITE_BARRIER);
 
   inline bool has_extension() const;
   inline Tagged<HeapObject> extension() const;

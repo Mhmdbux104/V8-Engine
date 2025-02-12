@@ -12359,12 +12359,16 @@ VirtualObject* MaglevGraphBuilder::CreateContext(
     ValueNode* previous_context, std::optional<ValueNode*> extension) {
   int slot_count = FixedArray::SizeFor(length) / kTaggedSize;
   VirtualObject* context = CreateVirtualObject(map, slot_count);
+  static_assert(Context::MIN_CONTEXT_SLOTS == 3);  // Ensure fully covered.
   context->set(Context::kLengthOffset, GetInt32Constant(length));
   context->set(Context::OffsetOfElementAt(Context::SCOPE_INFO_INDEX),
                GetConstant(scope_info));
   context->set(Context::OffsetOfElementAt(Context::PREVIOUS_INDEX),
                previous_context);
-  int index = Context::PREVIOUS_INDEX + 1;
+  context->set(
+      Context::OffsetOfElementAt(Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX),
+      GetRootConstant(RootIndex::kUndefinedValue));
+  int index = Context::MIN_CONTEXT_SLOTS;
   if (extension.has_value()) {
     context->set(Context::OffsetOfElementAt(Context::EXTENSION_INDEX),
                  extension.value());

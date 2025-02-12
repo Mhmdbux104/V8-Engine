@@ -487,8 +487,7 @@ Tagged<ContextSidePropertyCell> Context::GetOrCreateContextSidePropertyCell(
          v8_flags.const_tracking_let);
   DCHECK(script_context->IsScriptContext());
   DCHECK_NE(property, ContextSidePropertyCell::kOther);
-  int side_data_index =
-      static_cast<int>(index - Context::MIN_CONTEXT_EXTENDED_SLOTS);
+  int side_data_index = static_cast<int>(index - Context::MIN_CONTEXT_SLOTS);
   DirectHandle<FixedArray> side_data(
       Cast<FixedArray>(script_context->get(CONTEXT_SIDE_TABLE_PROPERTY_INDEX)),
       isolate);
@@ -507,8 +506,7 @@ Context::GetScriptContextSideProperty(size_t index) const {
   DCHECK(v8_flags.script_context_mutable_heap_number ||
          v8_flags.const_tracking_let);
   DCHECK(IsScriptContext());
-  int side_data_index =
-      static_cast<int>(index - Context::MIN_CONTEXT_EXTENDED_SLOTS);
+  int side_data_index = static_cast<int>(index - Context::MIN_CONTEXT_SLOTS);
   Tagged<FixedArray> side_data =
       Cast<FixedArray>(get(CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
   Tagged<Object> object = side_data->get(side_data_index);
@@ -537,9 +535,11 @@ DirectHandle<Object> TryLoadMutableHeapNumber(
     DirectHandle<Context> script_context, int index, DirectHandle<Object> value,
     Isolate* isolate) {
   DCHECK(v8_flags.script_context_mutable_heap_number);
+
   DCHECK(script_context->IsScriptContext());
+
   if (!IsHeapNumber(*value)) return value;
-  const int side_data_index = index - Context::MIN_CONTEXT_EXTENDED_SLOTS;
+  const int side_data_index = index - Context::MIN_CONTEXT_SLOTS;
   Tagged<FixedArray> side_data_table = Cast<FixedArray>(
       script_context->get(Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
   if (side_data_table == ReadOnlyRoots(isolate).empty_fixed_array()) {
@@ -584,7 +584,7 @@ void Context::StoreScriptContextAndUpdateSlotProperty(
          v8_flags.const_tracking_let);
   DCHECK(script_context->IsScriptContext());
 
-  const int side_data_index = index - Context::MIN_CONTEXT_EXTENDED_SLOTS;
+  const int side_data_index = index - Context::MIN_CONTEXT_SLOTS;
   DirectHandle<FixedArray> side_data(
       Cast<FixedArray>(
           script_context->get(Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX)),
@@ -822,6 +822,11 @@ void Context::VerifyExtensionSlot(Tagged<HeapObject> extension) {
 }
 #endif  // VERIFY_HEAP
 
+void Context::set_feedback_table(Tagged<HeapObject> object,
+                                 WriteBarrierMode mode) {
+  set(CONTEXT_SIDE_TABLE_PROPERTY_INDEX, object, mode);
+}
+
 void Context::set_extension(Tagged<HeapObject> object, WriteBarrierMode mode) {
   DCHECK(scope_info()->HasContextExtensionSlot());
 #ifdef VERIFY_HEAP
@@ -854,8 +859,8 @@ void NativeContext::IncrementErrorsThrown() {
 
 int NativeContext::GetErrorsThrown() { return errors_thrown().value(); }
 
-static_assert(Context::MIN_CONTEXT_SLOTS == 2);
-static_assert(Context::MIN_CONTEXT_EXTENDED_SLOTS == 3);
+static_assert(Context::MIN_CONTEXT_SLOTS == 3);
+static_assert(Context::MIN_CONTEXT_EXTENDED_SLOTS == 4);
 static_assert(NativeContext::kScopeInfoOffset ==
               Context::OffsetOfElementAt(NativeContext::SCOPE_INFO_INDEX));
 static_assert(NativeContext::kPreviousOffset ==

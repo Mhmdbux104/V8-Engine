@@ -1317,6 +1317,7 @@ Handle<NativeContext> Factory::NewNativeContext() {
   context->set_meta_map(*contextful_meta_map);
   context->set_scope_info(*native_scope_info());
   context->set_previous(Context());
+  context->set_feedback_table(*undefined_value());
   context->set_extension(*undefined_value());
   context->set_errors_thrown(Smi::zero());
   context->set_is_wasm_js_installed(Smi::zero());
@@ -1336,7 +1337,8 @@ DirectHandle<Context> Factory::NewScriptContext(
   DirectHandle<FixedArray> side_data;
   if (v8_flags.const_tracking_let ||
       v8_flags.script_context_mutable_heap_number) {
-    side_data = NewFixedArray(scope_info->ContextLocalCount());
+    const int extension_slot = scope_info->HasContextExtensionSlot() ? 1 : 0;
+    side_data = NewFixedArray(extension_slot + scope_info->ContextLocalCount());
   } else {
     side_data = empty_fixed_array();
   }
@@ -1369,6 +1371,7 @@ DirectHandle<Context> Factory::NewModuleContext(
   DisallowGarbageCollection no_gc;
   context->set_scope_info(*scope_info);
   context->set_previous(*outer);
+  context->set_feedback_table(*undefined_value());
   context->set_extension(*module);
   DCHECK(context->IsModuleContext());
   return direct_handle(context, isolate());
@@ -1394,6 +1397,7 @@ DirectHandle<Context> Factory::NewFunctionContext(
   DisallowGarbageCollection no_gc;
   context->set_scope_info(*scope_info);
   context->set_previous(*outer);
+  context->set_feedback_table(*empty_fixed_array());
   return direct_handle(context, isolate());
 }
 
@@ -1422,6 +1426,7 @@ DirectHandle<Context> Factory::NewCatchContext(
   DCHECK_NEWLY_ALLOCATED_OBJECT_IS_YOUNG(isolate(), context);
   context->set_scope_info(*scope_info, SKIP_WRITE_BARRIER);
   context->set_previous(*previous, SKIP_WRITE_BARRIER);
+  context->set_feedback_table(*undefined_value());
   context->set(Context::THROWN_OBJECT_INDEX, *thrown_object,
                SKIP_WRITE_BARRIER);
   return direct_handle(context, isolate());
@@ -1444,6 +1449,7 @@ Handle<Context> Factory::NewDebugEvaluateContext(
   DCHECK_NEWLY_ALLOCATED_OBJECT_IS_YOUNG(isolate(), context);
   context->set_scope_info(*scope_info, SKIP_WRITE_BARRIER);
   context->set_previous(*previous, SKIP_WRITE_BARRIER);
+  context->set_feedback_table(*undefined_value());
   context->set_extension(*ext, SKIP_WRITE_BARRIER);
   if (!wrapped.is_null()) {
     context->set(Context::WRAPPED_CONTEXT_INDEX, *wrapped, SKIP_WRITE_BARRIER);
@@ -1464,6 +1470,7 @@ Handle<Context> Factory::NewWithContext(DirectHandle<Context> previous,
   DCHECK_NEWLY_ALLOCATED_OBJECT_IS_YOUNG(isolate(), context);
   context->set_scope_info(*scope_info, SKIP_WRITE_BARRIER);
   context->set_previous(*previous, SKIP_WRITE_BARRIER);
+  context->set_feedback_table(*undefined_value());
   context->set_extension(*extension, SKIP_WRITE_BARRIER);
   return handle(context, isolate());
 }
@@ -1480,6 +1487,7 @@ DirectHandle<Context> Factory::NewBlockContext(
   DCHECK_NEWLY_ALLOCATED_OBJECT_IS_YOUNG(isolate(), context);
   context->set_scope_info(*scope_info, SKIP_WRITE_BARRIER);
   context->set_previous(*previous, SKIP_WRITE_BARRIER);
+  context->set_feedback_table(*empty_fixed_array());
   return direct_handle(context, isolate());
 }
 
@@ -1494,6 +1502,7 @@ DirectHandle<Context> Factory::NewBuiltinContext(
   context->set_scope_info(read_only_roots().empty_scope_info(),
                           SKIP_WRITE_BARRIER);
   context->set_previous(*native_context, SKIP_WRITE_BARRIER);
+  context->set_feedback_table(*empty_fixed_array());
   return direct_handle(context, isolate());
 }
 

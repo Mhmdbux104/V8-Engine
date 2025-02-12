@@ -113,10 +113,15 @@ TNode<Object> AsyncBuiltinsAssembler::Await(
         SmiConstant(Context::MIN_CONTEXT_EXTENDED_SLOTS));
     const TNode<Object> empty_scope_info =
         LoadContextElement(native_context, Context::SCOPE_INFO_INDEX);
+    static_assert(Context::MIN_CONTEXT_EXTENDED_SLOTS ==
+                  4);  // Ensure fully covered.
     StoreContextElementNoWriteBarrier(
         closure_context, Context::SCOPE_INFO_INDEX, empty_scope_info);
     StoreContextElementNoWriteBarrier(closure_context, Context::PREVIOUS_INDEX,
                                       native_context);
+    StoreContextElementNoWriteBarrier(
+        closure_context, Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX,
+        UndefinedConstant());
     StoreContextElementNoWriteBarrier(closure_context, Context::EXTENSION_INDEX,
                                       generator);
   }

@@ -1491,10 +1491,10 @@ TEST_F(BytecodeGeneratorTest, CallNew) {
 }
 
 TEST_F(BytecodeGeneratorTest, ContextVariables) {
-  // The wide check below relies on MIN_CONTEXT_SLOTS + 3 + 250 == 256, if this
+  // The wide check below relies on MIN_CONTEXT_SLOTS + 3 + 250 == 257, if this
   // ever changes, the REPEAT_XXX should be changed to output the correct number
   // of unique variables to trigger the wide slot load / store.
-  static_assert(Context::MIN_CONTEXT_EXTENDED_SLOTS + 3 + 250 == 256);
+  static_assert(Context::MIN_CONTEXT_EXTENDED_SLOTS + 3 + 250 == 257);
 
   // For historical reasons, this test expects the first unique identifier
   // to be 896.
