@@ -571,7 +571,8 @@ Parser::Parser(LocalIsolate* local_isolate, ParseInfo* info)
           info->zone(), &scanner_, info->stack_limit(),
           info->ast_value_factory(), info->pending_error_handler(),
           info->runtime_call_stats(), info->v8_file_logger(), info->flags(),
-          true, info->flags().compile_hints_magic_enabled()),
+          true, info->flags().compile_hints_magic_enabled(),
+          info->flags().compile_hints_per_function_magic_enabled()),
       local_isolate_(local_isolate),
       info_(info),
       scanner_(info->character_stream(), flags()),
@@ -2664,7 +2665,9 @@ FunctionLiteral* Parser::ParseFunctionLiteral(
       function_state_->next_function_is_likely_called() || is_wrapped ||
               params_need_validation ||
               (info()->flags().compile_hints_magic_enabled() &&
-               scanner()->SawMagicCommentCompileHintsAll())
+               scanner()->SawMagicCommentCompileHintsAll()) ||
+              (info()->flags().compile_hints_per_function_magic_enabled() &&
+               scanner()->HasCompileHintForCurrentPosition())
           ? FunctionLiteral::kShouldEagerCompile
           : default_eager_compile_hint();
 

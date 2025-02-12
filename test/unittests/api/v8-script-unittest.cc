@@ -554,6 +554,8 @@ TEST_F(CompileHintsTest, CompileHintsMagicCommentBasic) {
   EXPECT_TRUE(FunctionIsCompiled("f2"));
 }
 
+// FIXME: add per function tests
+
 TEST_F(CompileHintsTest, CompileHintsMagicCommentDifferentFunctionTypes) {
   const char* url = "http://www.foo.com/foo.js";
   v8::ScriptOrigin origin(NewString(url), 13, 0);
