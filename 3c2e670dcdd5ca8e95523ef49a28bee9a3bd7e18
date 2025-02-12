@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "96d6674b_986ee928",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-12T17:45:44Z",
+      "side": 1,
+      "message": "Rezvan, PTAL again. I got an index computation wrong w/ surrogate pairs. Also added a new test. Thanks!",
+      "revId": "3c2e670dcdd5ca8e95523ef49a28bee9a3bd7e18",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
