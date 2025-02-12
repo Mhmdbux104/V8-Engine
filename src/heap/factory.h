@@ -563,6 +563,12 @@ class V8_EXPORT_PRIVATE Factory : public FactoryBase<Factory> {
       int size, AllocationAlignment alignment, AllocationType allocation,
       AllocationOrigin origin = AllocationOrigin::kRuntime);
 
+#ifdef V8_ENABLE_LEAPTIERING
+  JSDispatchHandle NewJSDispatchHandle(uint16_t parameter_count,
+                                       DirectHandle<Code> code,
+                                       JSDispatchTable::Space* space);
+#endif
+
   DirectHandle<JSObject> NewFunctionPrototype(
       DirectHandle<JSFunction> function);
 
