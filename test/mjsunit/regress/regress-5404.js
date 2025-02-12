@@ -20,6 +20,4 @@ assertThrows(function() { foo(a); }, RangeError);
 %PrepareFunctionForOptimization(foo);
 %OptimizeFunctionOnNextCall(foo);
 assertThrows(function() { foo(a); }, RangeError);
-
-// Maglev deoptimizes on max string length
-// assertOptimized(foo);
+assertOptimized(foo);

@@ -74,15 +74,17 @@ void DeepForVirtualObject(VirtualObject* vobject,
                           InputLocation*& input_location,
                           const VirtualObject::List& virtual_objects,
                           Function&& f) {
-  vobject->ForEachDeoptInputLocation([&](ValueNode* value, ValueNode*& input) {
+  if (vobject->type() != VirtualObject::kDefault) return;
+  for (uint32_t i = 0; i < vobject->slot_count(); i++) {
+    ValueNode* value = vobject->get_by_index(i);
     if (IsConstantNode(value->opcode())) {
       // No location assigned to constants.
-      return;
+      continue;
     }
     if constexpr (mode == DeoptFrameVisitMode::kRemoveIdentities) {
       if (value->Is<Identity>()) {
         value = value->input(0).node();
-        input = value;
+        vobject->set_by_index(i, value);
       }
     }
     // Special nodes.
@@ -115,7 +117,7 @@ void DeepForVirtualObject(VirtualObject* vobject,
         input_location++;
         break;
     }
-  });
+  }
 }
 
 template <DeoptFrameVisitMode mode, typename Function>
