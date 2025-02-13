@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3395013f_ce1e99f1",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-13T17:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ab2ad623_baa535f7",
+      "range": {
+        "startLine": 339,
+        "startChar": 37,
+        "endLine": 339,
+        "endChar": 68
+      },
+      "revId": "a28901aa967f5f9574d8ec43414320597b4f8395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3a91812_ddd36996",
@@ -54,6 +78,24 @@
       "writtenOn": "2025-02-13T12:33:18Z",
       "side": 1,
       "message": "Please add a prefix `global_` instead and add \n```\n#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES\n  // In multi-cage mode there\u0027s no global code pointer table. \n  UNREACHABLE();\n#else\n```",
+      "revId": "a28901aa967f5f9574d8ec43414320597b4f8395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5c6e3746_ef8f8198",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-13T17:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "d3a91812_ddd36996",
       "revId": "a28901aa967f5f9574d8ec43414320597b4f8395",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +117,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "6074229f_0a6bacc2",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-13T17:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c34819e7_02ea35c4",
+      "revId": "a28901aa967f5f9574d8ec43414320597b4f8395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "55424d4e_44a444d3",
@@ -88,6 +148,30 @@
       "writtenOn": "2025-02-13T12:33:18Z",
       "side": 1,
       "message": "destination",
+      "range": {
+        "startLine": 520,
+        "startChar": 13,
+        "endLine": 520,
+        "endChar": 20
+      },
+      "revId": "a28901aa967f5f9574d8ec43414320597b4f8395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0264eee6_deb802aa",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-13T17:13:39Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "55424d4e_44a444d3",
       "range": {
         "startLine": 520,
         "startChar": 13,
