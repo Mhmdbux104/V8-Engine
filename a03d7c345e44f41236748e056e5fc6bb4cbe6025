@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "56b20550_3e3e0434",
+        "filename": "test/mjsunit/wasm/wasm-gc-inlining.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 73,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-13T15:34:36Z",
+      "side": 0,
+      "message": "So just to clarify: With the loop these calls in the JS functions become polymorphic, thus preventing wasm-into-js inlining (right now afaict it even prevents wrapper inlining as that is also based on the target, not on the target\u0027s signature.)\n\nSo yeah, in this case copy-pasting the test cases is beneficial as it affects the test case.",
+      "range": {
+        "startLine": 73,
+        "startChar": 23,
+        "endLine": 73,
+        "endChar": 29
+      },
+      "revId": "a03d7c345e44f41236748e056e5fc6bb4cbe6025",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
