@@ -7011,6 +7011,7 @@ void AttemptOnStackReplacement(MaglevAssembler* masm,
                              feedback_slot, &deopt, Label::kFar);
 
   // Case 2).
+
   {
     __ LoadByte(scratch0,
                 FieldMemOperand(scratch0, FeedbackVector::kOsrStateOffset));
