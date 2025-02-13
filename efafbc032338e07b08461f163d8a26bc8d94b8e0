@@ -128,6 +128,30 @@
       },
       "revId": "efafbc032338e07b08461f163d8a26bc8d94b8e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "bd3d165c_93175a49",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-13T09:52:17Z",
+      "side": 1,
+      "message": "Can we instead introduce it in a pre-work CL? I don\u0027t like the idea of the API changing back and forth, even if it\u0027s for a short time.",
+      "parentUuid": "6e79611d_a94872d2",
+      "range": {
+        "startLine": 201,
+        "startChar": 22,
+        "endLine": 201,
+        "endChar": 41
+      },
+      "revId": "efafbc032338e07b08461f163d8a26bc8d94b8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
