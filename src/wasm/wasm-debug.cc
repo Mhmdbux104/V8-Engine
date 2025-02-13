@@ -209,6 +209,7 @@ class DebugInfoImpl {
                                             int dead_breakpoint) {
     mutex_.AssertHeld();  // Mutex is held externally.
     DCHECK(!v8_flags.wasm_jitless);
+    DCHECK(!v8_flags.wasm_jitless);
 
     ForDebugging for_debugging = offsets.size() == 1 && offsets[0] == 0
                                      ? kForStepping
@@ -304,6 +305,12 @@ class DebugInfoImpl {
   }
 
   void SetBreakpoint(int func_index, int offset, Isolate* isolate) {
+#if V8_ENABLE_DRUMBRAKE
+    // TODO(paolosev@microsoft.com) - Add support for breakpoints in Wasm
+    // interpreter.
+    if (v8_flags.wasm_jitless) return;
+#endif  // V8_ENABLE_DRUMBRAKE
+
     // TODO(paolosev@microsoft.com) - Add support for breakpoints in Wasm
     // interpreter.
     if (v8_flags.wasm_jitless) return;
@@ -373,6 +380,10 @@ class DebugInfoImpl {
     // TODO(paolosev@microsoft.com) - Add support for breakpoints in Wasm
     // interpreter.
     if (v8_flags.wasm_jitless) return;
+
+    // TODO(paolosev@microsoft.com) - Add support for breakpoints in Wasm
+    // interpreter.
+    if (v8_flags.wasm_jitless) return;
     mutex_.AssertHeld();  // Mutex is held externally.
     WasmCode* new_code = RecompileLiftoffWithBreakpoints(
         func_index, breakpoints, dead_breakpoint);
@@ -380,6 +391,10 @@ class DebugInfoImpl {
   }
 
   void FloodWithBreakpoints(WasmFrame* frame, ReturnLocation return_location) {
+    // TODO(paolosev@microsoft.com) - Add support for breakpoints in Wasm
+    // interpreter.
+    if (v8_flags.wasm_jitless) return;
+
     // TODO(paolosev@microsoft.com) - Add support for breakpoints in Wasm
     // interpreter.
     if (v8_flags.wasm_jitless) return;
@@ -423,6 +438,10 @@ class DebugInfoImpl {
   }
 
   void ClearStepping(WasmFrame* frame) {
+    // TODO(paolosev@microsoft.com) - Add support for breakpoints in Wasm
+    // interpreter.
+    if (v8_flags.wasm_jitless) return;
+
     // TODO(paolosev@microsoft.com) - Add support for breakpoints in Wasm
     // interpreter.
     if (v8_flags.wasm_jitless) return;
