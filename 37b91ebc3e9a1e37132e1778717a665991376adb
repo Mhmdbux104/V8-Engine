@@ -16,6 +16,23 @@
       "message": "There is a crash with mksnapshot when leaptiering\nis enabled so disable for now.",
       "revId": "37b91ebc3e9a1e37132e1778717a665991376adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9e67036_3275e842",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-13T08:52:32Z",
+      "side": 1,
+      "message": "I am fine with this for now. But please be aware that I intend to remove non-leaptiering code in the next weeks (see https://groups.google.com/g/v8-dev/c/PYk2_GGP2Wk). In case you need more time to port the changes let me know. However, I would like to not delay it too much.",
+      "revId": "37b91ebc3e9a1e37132e1778717a665991376adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
