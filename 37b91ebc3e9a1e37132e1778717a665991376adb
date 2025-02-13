@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3c1d97ac_0b530daa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1593042
+      },
+      "writtenOn": "2025-02-13T03:22:06Z",
+      "side": 1,
+      "message": "There is a crash with mksnapshot when leaptiering\nis enabled so disable for now.",
+      "revId": "37b91ebc3e9a1e37132e1778717a665991376adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
