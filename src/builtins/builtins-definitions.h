@@ -1103,6 +1103,8 @@ namespace internal {
   CPP(Uint8ArrayPrototypeToBase64, kDontAdaptArgumentsSentinel)                \
   /* proposal-arraybuffer-base64 #sec-uint8array.prototype.tohex */            \
   CPP(Uint8ArrayPrototypeToHex, kDontAdaptArgumentsSentinel)                   \
+  /* proposal-arraybuffer-base64 #sec-uint8array.fromhex */                    \
+  CPP(Uint8ArrayFromHex, kDontAdaptArgumentsSentinel)                          \
                                                                                \
   /* Wasm */                                                                   \
   IF_WASM_DRUMBRAKE(ASM, WasmInterpreterEntry, WasmDummy)                      \
