@@ -50,6 +50,24 @@
       "message": "Can we unify this with `GetRequestedOptimizationIfAny` below which essentially does the same thing?",
       "revId": "851fa87dc530beeb69aa8cbc094621b783bf0363",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f674e3ef_f12872b0",
+        "filename": "src/objects/js-function-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 306,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-02-13T16:03:53Z",
+      "side": 1,
+      "message": "I don\u0027t really see a nice way of doing that... It generally doesn\u0027t sound like a bad idea, but the ideas seem a little orthogonal as that method deals with concurrency and hence doesn\u0027t combine multiple types into one. It might make most sense to convert TieringBuiltins to a tiering_state() so we can use the non-builtin variants which would allow us to just read the specific bits (although it seems like we don\u0027t actually do that but ok)",
+      "parentUuid": "0f030238_4499f97d",
+      "revId": "851fa87dc530beeb69aa8cbc094621b783bf0363",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
