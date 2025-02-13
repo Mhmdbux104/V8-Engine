@@ -81,6 +81,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bf9b1a7e_6d213061",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2168,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-13T15:24:21Z",
+      "side": 1,
+      "message": "Yeah I didn\u0027t consistently replace them, just in the places where they were `Adapter` dependent. Was planning to do this in the follow up where the Adapter is removed.",
+      "parentUuid": "3ac53c30_9f51ae55",
+      "range": {
+        "startLine": 2168,
+        "startChar": 48,
+        "endLine": 2168,
+        "endChar": 54
+      },
+      "revId": "8d09940c860e45608e786a845a64f423e827e77e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f739ee6f_b5bcf7ae",
@@ -94,6 +118,30 @@
       "writtenOn": "2025-02-13T13:24:56Z",
       "side": 1,
       "message": "I guess we can only remove these once all instruction selectors have been cleaned up?",
+      "range": {
+        "startLine": 2385,
+        "startChar": 27,
+        "endLine": 2385,
+        "endChar": 54
+      },
+      "revId": "8d09940c860e45608e786a845a64f423e827e77e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ba65eed1_017fbb17",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2385,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-13T15:24:21Z",
+      "side": 1,
+      "message": "Yeah, I don\u0027t think they hurt too much having them for a few more days/weeks.",
+      "parentUuid": "f739ee6f_b5bcf7ae",
       "range": {
         "startLine": 2385,
         "startChar": 27,
@@ -127,6 +175,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1fd7bf3_8261fb04",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2399,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-13T15:24:21Z",
+      "side": 1,
+      "message": "Good catch. Done.",
+      "parentUuid": "44c7c5f4_49dad033",
+      "range": {
+        "startLine": 2396,
+        "startChar": 0,
+        "endLine": 2399,
+        "endChar": 10
+      },
+      "revId": "8d09940c860e45608e786a845a64f423e827e77e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a00c3c7b_09992e24",
@@ -150,6 +222,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "120f9fec_ab85014a",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2457,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-13T15:24:21Z",
+      "side": 1,
+      "message": "Yes. Adapter indirection planned for a follow up.",
+      "parentUuid": "a00c3c7b_09992e24",
+      "range": {
+        "startLine": 2457,
+        "startChar": 31,
+        "endLine": 2457,
+        "endChar": 41
+      },
+      "revId": "8d09940c860e45608e786a845a64f423e827e77e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6b857906_30fc4d0f",
@@ -163,6 +259,30 @@
       "writtenOn": "2025-02-13T13:24:56Z",
       "side": 1,
       "message": "Nit: Comment outdated now, let\u0027s remove it.",
+      "range": {
+        "startLine": 2666,
+        "startChar": 2,
+        "endLine": 2667,
+        "endChar": 13
+      },
+      "revId": "8d09940c860e45608e786a845a64f423e827e77e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6804cf54_d45a2ea0",
+        "filename": "src/compiler/backend/ia32/instruction-selector-ia32.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 2667,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-13T15:24:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6b857906_30fc4d0f",
       "range": {
         "startLine": 2666,
         "startChar": 2,
