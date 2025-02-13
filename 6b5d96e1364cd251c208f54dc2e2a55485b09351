@@ -16,6 +16,46 @@
       "message": "PTAL. Patch set 1 is the original patch, PS2 is the fix.",
       "revId": "6b5d96e1364cd251c208f54dc2e2a55485b09351",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "803e42c0_3902f7d0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-13T13:04:32Z",
+      "side": 1,
+      "message": "LGTM with one question / comment.",
+      "revId": "6b5d96e1364cd251c208f54dc2e2a55485b09351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "162b00f0_17173c2a",
+        "filename": "src/sandbox/testing.cc",
+        "patchSetId": 3
+      },
+      "lineNbr": 189,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-13T13:04:32Z",
+      "side": 1,
+      "message": "Are you confident enough that this is correct, or should we include a heap owner?\n(I can\u0027t confirm if this is correct or not)",
+      "range": {
+        "startLine": 185,
+        "startChar": 0,
+        "endLine": 189,
+        "endChar": 58
+      },
+      "revId": "6b5d96e1364cd251c208f54dc2e2a55485b09351",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
