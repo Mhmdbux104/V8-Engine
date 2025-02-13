@@ -52,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fd129189_03f9a512",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 293,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-13T14:45:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "70354a9c_915dd896",
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "99ac114d_2e4bfb8a",
@@ -89,6 +107,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "a92eb309_9d792c1f",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2093,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-13T14:45:21Z",
+      "side": 1,
+      "message": "That depends: Do we still want some safety by design or are we fine with the \"We just use `Label*` here and don\u0027t freeze the state\"?\nIn case of the latter, sure that would be simple. If we\u0027d still like to have it safe by design, we\u0027d need some mechanism to invalidate the label if anything is done that would `DCHECK` if we had frozen the state and then on usage we\u0027d recreate the label in that case but that would require quite some extra work...",
+      "parentUuid": "9e1bda00_128e65bb",
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b9d900d_e4a4496b",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 2
@@ -118,6 +154,24 @@
       "side": 1,
       "message": "It looks like we only overwrite `rdx` and `rax` *after* potentially jumping to the trap labels. So we can just spill the registers later to avoid the issue.",
       "parentUuid": "5b9d900d_e4a4496b",
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5d42b331_c409db93",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2619,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-13T14:45:21Z",
+      "side": 1,
+      "message": "Yes, but we\u0027d still have the issue that with the `RAII` design of this we\u0027ll freeze the state and then we need the whole implementation of `__emit_i32_divs` to not do any register freezing. Or we\u0027d need to `std::move` the `OolTrapLabel` as a `std::optional` into the `emit_i32_divs`, so that the assembler can then destroy the object after having emitted the branch to the label, so that the registers become unfrozen again and it can spill the registers.\n\nWDYT?",
+      "parentUuid": "ea30731f_deb784e0",
       "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -182,6 +236,24 @@
       "writtenOn": "2025-02-11T16:17:21Z",
       "side": 1,
       "message": "nit: `explicit` is not needed if there is more than one parameter.",
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5349c5c1_27b888a1",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3368,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-13T14:45:21Z",
+      "side": 1,
+      "message": "Yeah, this happens when the constructor starts with one argument and later more get added. 😊",
+      "parentUuid": "755a6261_0dbaaccd",
       "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -258,6 +330,30 @@
       "side": 1,
       "message": "Yes, this `DCHECK` doesn\u0027t make sense. We have no tests for `--no-wasm-bounds-checks` though, so we never failed it :) \n\nMaybe it\u0027s nicer to keep it, but make it a `DCHECK_IMPLIES(builtin \u003d\u003d Builtin::kThrowWasmTrapMemOutOfBounds, v8_flags.wasm_bounds_checks);`.",
       "parentUuid": "9d9fff7a_dbe0e8bd",
+      "range": {
+        "startLine": 3380,
+        "startChar": 4,
+        "endLine": 3380,
+        "endChar": 76
+      },
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f07dc314_677b994b",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3380,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-13T14:45:21Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "6fa4cda1_cdf34758",
       "range": {
         "startLine": 3380,
         "startChar": 4,
