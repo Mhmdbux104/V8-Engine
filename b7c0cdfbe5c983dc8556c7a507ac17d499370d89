@@ -33,6 +33,24 @@
       "message": "Lgtm, the plan sounds reasonable. Do you have an estimate of how long it takes to fix the remaining issues? Or is there anything we can help you with? I would like to remove non-leaptiering code asap. Also, non-leaptiering is currently supported on a best-effort basis and essentially untested from our side. Improvements to the tiering might only be added to the leaptiering branch.",
       "revId": "b7c0cdfbe5c983dc8556c7a507ac17d499370d89",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "46df4c5b_d5dc3001",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3296408
+      },
+      "writtenOn": "2025-02-13T14:24:40Z",
+      "side": 1,
+      "message": "I believe that I\u0027ve already fixed rv64 and started working on rv32, ETA Feb 17-18",
+      "parentUuid": "68026d41_50fd5b77",
+      "revId": "b7c0cdfbe5c983dc8556c7a507ac17d499370d89",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
