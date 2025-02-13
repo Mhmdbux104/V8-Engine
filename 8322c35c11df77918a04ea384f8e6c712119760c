@@ -88,6 +88,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cd524cda_a221c234",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-13T19:04:56Z",
+      "side": 1,
+      "message": "Got it. Thanks",
+      "parentUuid": "162343e5_a546b261",
+      "revId": "8322c35c11df77918a04ea384f8e6c712119760c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bea9173b_f4443aaf",
@@ -137,6 +155,24 @@
       "side": 1,
       "message": "On second thought I think it is fine to use unaligned write here, because you write to external(to the function) memory.",
       "parentUuid": "45c183d1_3205f168",
+      "revId": "8322c35c11df77918a04ea384f8e6c712119760c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cb823306_511479e6",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-13T19:04:56Z",
+      "side": 1,
+      "message": "Great. Thanks. So I removed change in line 551 as well.",
+      "parentUuid": "3b218d96_c20fd63d",
       "revId": "8322c35c11df77918a04ea384f8e6c712119760c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
