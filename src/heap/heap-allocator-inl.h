@@ -5,6 +5,8 @@
 #ifndef V8_HEAP_HEAP_ALLOCATOR_INL_H_
 #define V8_HEAP_HEAP_ALLOCATOR_INL_H_
 
+#include <optional>
+
 #include "src/base/logging.h"
 #include "src/common/assert-scope.h"
 #include "src/common/globals.h"
@@ -239,6 +241,19 @@ HeapAllocator::AllocateRawWith(int size, AllocationType allocation,
     return object;
   }
   return HeapObject();
+}
+
+template <typename Function>
+auto HeapAllocator::TryCustomAllocateWithRetry(Function&& Allocate,
+                                               AllocationType allocation) {
+  for (int i = 0; i < 2; ++i) {
+    if (auto maybe = Allocate()) {
+      return maybe;
+    }
+    CollectAllAvailableGarbage(allocation);
+  }
+
+  return typename std::invoke_result<Function>::type();
 }
 
 }  // namespace internal
