@@ -4421,11 +4421,18 @@ void Script::TraceScriptRundown() {
   value->SetString("isolate",
                    std::to_string(reinterpret_cast<size_t>(isolate)));
   value->SetBoolean("isModule", this->origin_options().IsModule());
-  value->SetBoolean("hasSourceUrl", this->HasValidSource());
-  if (this->HasValidSource() && IsString(this->GetNameOrSourceURL())) {
-    value->SetString(
-        "sourceMapUrl",
-        Cast<String>(this->GetNameOrSourceURL())->ToCString().get());
+  value->SetBoolean("hasSourceUrl", this->HasSourceURLComment());
+  if (this->HasValidSource()) {
+    if (this->HasSourceURLComment()) {
+      value->SetString(
+          "sourceUrl",
+          Cast<String>(this->GetNameOrSourceURL())->ToCString().get());
+    }
+    if (this->HasSourceMappingURLComment()) {
+      value->SetString(
+          "sourceMapUrl",
+          Cast<String>(this->GetSourceMappingURL())->ToCString().get());
+    }
   }
   if (IsString(this->name())) {
     value->SetString("url", Cast<String>(this->name())->ToCString().get());
@@ -4706,6 +4713,8 @@ Tagged<Object> Script::GetNameOrSourceURL() {
   if (!IsUndefined(source_url())) return source_url();
   return name();
 }
+
+Tagged<Object> Script::GetSourceMappingURL() { return source_mapping_url(); }
 
 // static
 DirectHandle<String> Script::GetScriptHash(Isolate* isolate,

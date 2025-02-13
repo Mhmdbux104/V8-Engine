@@ -157,12 +157,16 @@ class Script : public TorqueGeneratedScript<Script, Struct> {
   // If the script has a non-empty sourceURL comment.
   inline bool HasSourceURLComment() const;
 
+  // If the script has a non-empty sourceMappingURL comment.
+  inline bool HasSourceMappingURLComment() const;
+
   // Streaming compilation only attaches the source to the Script upon
   // finalization. This predicate returns true, if this script may still be
   // unfinalized.
   inline bool IsMaybeUnfinalized(Isolate* isolate) const;
 
   Tagged<Object> GetNameOrSourceURL();
+  Tagged<Object> GetSourceMappingURL();
   static DirectHandle<String> GetScriptHash(Isolate* isolate,
                                             DirectHandle<Script> script,
                                             bool forceForInspector);
