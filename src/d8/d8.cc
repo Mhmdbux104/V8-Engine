@@ -3536,7 +3536,7 @@ void Shell::QuitOnce(v8::FunctionCallbackInfo<v8::Value>* info) {
                       .FromMaybe(0);
   Isolate* isolate = info->GetIsolate();
   ResetOnProfileEndListener(isolate);
-  isolate->Exit();
+  // isolate->Exit();
 
   // As we exit the process anyway, we do not dispose the platform and other
   // global data and manually unlock to quell DCHECKs. Other isolates might
