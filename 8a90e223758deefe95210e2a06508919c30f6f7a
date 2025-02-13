@@ -139,6 +139,24 @@
       "parentUuid": "0d09f775_0d287670",
       "revId": "8a90e223758deefe95210e2a06508919c30f6f7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "14bd1e3a_a2ca4feb",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-13T10:47:50Z",
+      "side": 1,
+      "message": "Yeah, fair. I was kinda focused on being able to binary search. But I guess once we have found the first big enough segment we probably don\u0027t have to take that many steps in the linear walk for one that is also aligned.",
+      "parentUuid": "76e8681f_029bb673",
+      "revId": "8a90e223758deefe95210e2a06508919c30f6f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
