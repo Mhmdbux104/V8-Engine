@@ -76,6 +76,8 @@ function isMinusZero(n)
 
 function isResultCorrect(_actual, _expected)
 {
+    %DebugPrint(_actual);
+    %DebugPrint(_expected);
     if (_expected === 0)
         return _actual === _expected && (1/_actual) === (1/_expected);
     if (_actual === _expected)

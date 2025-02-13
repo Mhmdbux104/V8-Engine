@@ -715,6 +715,7 @@ void HoleyFloat64ToMaybeNanFloat64::GenerateCode(MaglevAssembler* masm,
   DoubleRegister value = ToDoubleRegister(input());
   // The hole value is a signalling NaN, so just silence it to get the float64
   // value.
+  __ DebugBreak();
   __ Xorpd(kScratchDoubleReg, kScratchDoubleReg);
   __ Subsd(value, kScratchDoubleReg);
 }

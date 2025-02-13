@@ -7,6 +7,7 @@
 function f0() {
   const v2 = [];
   v2[8] = 4.2;
+//  %DebugPrint(v2);
   for (let v4 = 0; v4 < 5; v4++) {
     let v5 = v2[4];
     for (let v6 = 0; v6 < 5; v6++) {

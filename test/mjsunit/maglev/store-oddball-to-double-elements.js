@@ -9,7 +9,9 @@ let o = [0.5]
 function foo(x, store) {
   x + 0.5; // Give x a float64_alternative
   if (store) {
+    console.log("storing");
     o[0] = x;
+    console.log("done-storing");
   }
 }
 
@@ -24,5 +26,9 @@ foo(undefined, false);
 foo(2.3, true);
 assertEquals(2.3, o[0]);
 // Storing an oddball should work and not store the ToNumber of that oddball.
+//%DebugPrint(o);
+console.log("calling foo");
 foo(undefined, true);
+console.log("returned from foo", o);
+%DebugPrint(o);
 assertEquals(undefined, o[0]);
