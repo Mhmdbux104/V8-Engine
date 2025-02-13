@@ -3807,26 +3807,25 @@ void Heap::ActivateMemoryReducerIfNeededOnMainThread() {
 }
 
 Heap::ResizeNewSpaceMode Heap::ShouldResizeNewSpace() {
+  if (v8_flags.predictable) return ResizeNewSpaceMode::kNone;
+
   if (ShouldReduceMemory()) {
     return (v8_flags.predictable) ? ResizeNewSpaceMode::kNone
                                   : ResizeNewSpaceMode::kShrink;
   }
 
   static const size_t kLowAllocationThroughput = 1000;
+  static const size_t kHighAllocationThroughput = 10 * kLowAllocationThroughput;
   const double allocation_throughput =
       tracer_->AllocationThroughputInBytesPerMillisecond();
-  const bool should_shrink = !v8_flags.predictable &&
-                             (allocation_throughput != 0) &&
-                             (allocation_throughput < kLowAllocationThroughput);
 
-  const bool should_grow =
-      (new_space_->TotalCapacity() < new_space_->MaximumCapacity()) &&
-      (survived_since_last_expansion_ > new_space_->TotalCapacity());
-
-  if (should_grow) survived_since_last_expansion_ = 0;
-
-  if (should_grow == should_shrink) return ResizeNewSpaceMode::kNone;
-  return should_grow ? ResizeNewSpaceMode::kGrow : ResizeNewSpaceMode::kShrink;
+  if (allocation_throughput > kHighAllocationThroughput) {
+    return ResizeNewSpaceMode::kGrow;
+  } else if (allocation_throughput < kLowAllocationThroughput) {
+    return ResizeNewSpaceMode::kShrink;
+  } else {
+    return ResizeNewSpaceMode::kNone;
+  }
 }
 
 void Heap::ExpandNewSpaceSize() {
