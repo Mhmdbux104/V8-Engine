@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24fac17e_ec4350aa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-13T12:33:18Z",
+      "side": 1,
+      "message": "looks good, just nits",
+      "revId": "a28901aa967f5f9574d8ec43414320597b4f8395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ab2ad623_baa535f7",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-13T12:33:18Z",
+      "side": 1,
+      "message": "Please add prefix `address_of_` to express that this external reference represents a pointer to the base_address value.",
+      "range": {
+        "startLine": 339,
+        "startChar": 37,
+        "endLine": 339,
+        "endChar": 68
+      },
+      "revId": "a28901aa967f5f9574d8ec43414320597b4f8395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d3a91812_ddd36996",
+        "filename": "src/codegen/external-reference.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 349,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-13T12:33:18Z",
+      "side": 1,
+      "message": "Please add a prefix `global_` instead and add \n```\n#ifdef V8_COMPRESS_POINTERS_IN_MULTIPLE_CAGES\n  // In multi-cage mode there\u0027s no global code pointer table. \n  UNREACHABLE();\n#else\n```",
+      "revId": "a28901aa967f5f9574d8ec43414320597b4f8395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c34819e7_02ea35c4",
+        "filename": "src/codegen/ppc/macro-assembler-ppc.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 1062,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-13T12:33:18Z",
+      "side": 1,
+      "message": "Please consider using `ExternalReferenceAsOperand(..)` here to generate one instruction.",
+      "revId": "a28901aa967f5f9574d8ec43414320597b4f8395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "55424d4e_44a444d3",
+        "filename": "src/codegen/riscv/macro-assembler-riscv.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 520,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-13T12:33:18Z",
+      "side": 1,
+      "message": "destination",
+      "range": {
+        "startLine": 520,
+        "startChar": 13,
+        "endLine": 520,
+        "endChar": 20
+      },
+      "revId": "a28901aa967f5f9574d8ec43414320597b4f8395",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
