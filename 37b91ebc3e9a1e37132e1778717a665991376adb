@@ -50,6 +50,42 @@
       "message": "actually, please add it to the condition that was introduced in https://chromium-review.googlesource.com/c/v8/v8/+/6256379",
       "revId": "37b91ebc3e9a1e37132e1778717a665991376adb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ea2fda3_dca1d0db",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1593042
+      },
+      "writtenOn": "2025-02-13T18:10:38Z",
+      "side": 1,
+      "message": "I\u0027ve added the change to the condition.",
+      "parentUuid": "76a3492b_a5f2193b",
+      "revId": "37b91ebc3e9a1e37132e1778717a665991376adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1d469309_08ebbf5b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1593042
+      },
+      "writtenOn": "2025-02-13T18:10:38Z",
+      "side": 1,
+      "message": "Ah I see that the non-leaptiering code is intended to be removed. \n\nWe are currently debugging why mksnapshot is crashing.\nI do think we will need some more time to find the problem and fix it.\n\nAt the same time we want to respect your time and not delay you too much.",
+      "parentUuid": "e9e67036_3275e842",
+      "revId": "37b91ebc3e9a1e37132e1778717a665991376adb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
