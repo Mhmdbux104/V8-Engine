@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e637aa65_6fe41934",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-13T15:19:06Z",
+      "side": 1,
+      "message": "PTAL. +Clemens, since both my usual reviewers are OOO and the fuzzer is a bit broken due to this bug.",
+      "revId": "381a00e0b79d544cdb51fa2c992ae3b88b4de044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a080085b_651c166f",
+        "filename": "tools/clusterfuzz/js_fuzzer/test/test_regressions.js",
+        "patchSetId": 4
+      },
+      "lineNbr": 286,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-13T15:19:06Z",
+      "side": 1,
+      "message": "Example error from the bot run on patch 2:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8723038628168297553/+/u/js-fuzzer/npm_test/stdout",
+      "revId": "381a00e0b79d544cdb51fa2c992ae3b88b4de044",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
