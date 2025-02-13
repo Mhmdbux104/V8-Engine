@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c341d29f_01110345",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1610537
+      },
+      "writtenOn": "2025-02-13T21:01:36Z",
+      "side": 1,
+      "message": "LGTM, except I haven\u0027t gotten the permission to vote :P Thanks for fixing these values in the traces.\n\nbtw, I also don\u0027t have permission to view this bug: https://issues.chromium.org/issues/394373632, do you know who I may need to reach out to to access it?",
+      "revId": "316f5fd95749b3dc6e99ed674fed227da8229000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
