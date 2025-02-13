@@ -157,6 +157,24 @@
       "parentUuid": "76e8681f_029bb673",
       "revId": "8a90e223758deefe95210e2a06508919c30f6f7a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "27a44fd7_2ec5d73d",
+        "filename": "src/base/region-allocator.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 224,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-13T13:53:39Z",
+      "side": 1,
+      "message": "After playing with a couple of implementations I am actually not convinced it\u0027s worth the additional complexity.\n\nLets assume a default case where we just fill a space with equally sized regions, which are a multiple of the alignment.\n\nWith this CL and your proposed solution the work required is completely unchanged, except for the last allocation, where my CL does one additional lookup.\n\nIn the fragmented case I find it hard to reason.\n\nIf we have small candidates with alignment that does not match, then your solution is worse. We might have to repeatedly (i.e., on every allocation) linearly search through regions which are not compatible and then do a second lookup.\n\nIf we have small candidates with alignment that does match and at the same time no padded regions left, then this CL is bad. We might have to repeatedly do the binary search twice (otoh, previously we would just fail in this case).\n\nAlso, with your solution we might make different splitting decisions than now -- maybe better, maybe worse, I am not sure.",
+      "parentUuid": "14bd1e3a_a2ca4feb",
+      "revId": "8a90e223758deefe95210e2a06508919c30f6f7a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
