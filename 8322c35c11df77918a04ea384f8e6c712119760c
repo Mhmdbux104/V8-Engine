@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "162343e5_a546b261",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 502,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-02-13T18:09:56Z",
+      "side": 1,
+      "message": "We need to guarantee starting address to be 16 bytes aligned as well.",
+      "parentUuid": "2cb08f76_b675c66d",
+      "revId": "8322c35c11df77918a04ea384f8e6c712119760c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bea9173b_f4443aaf",
@@ -101,6 +119,24 @@
       "side": 1,
       "message": "To apply your comment, I needed to add `alignas(16)` in line 551. But I have a similar question here as well. The output is a pointer to a `RawOneByteString` we created in `builtins-typed-array.cc`. It has the correct length and here we write 16 byte at a time in it. Do we need the alignment.",
       "parentUuid": "bea9173b_f4443aaf",
+      "revId": "8322c35c11df77918a04ea384f8e6c712119760c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3b218d96_c20fd63d",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 14
+      },
+      "lineNbr": 528,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-02-13T18:09:56Z",
+      "side": 1,
+      "message": "On second thought I think it is fine to use unaligned write here, because you write to external(to the function) memory.",
+      "parentUuid": "45c183d1_3205f168",
       "revId": "8322c35c11df77918a04ea384f8e6c712119760c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }

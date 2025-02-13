@@ -229,6 +229,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5108a6e6_331a04fe",
+        "filename": "src/objects/simd.cc",
+        "patchSetId": 12
+      },
+      "lineNbr": 505,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-02-13T18:09:56Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "f4eb9b20_511dbea1",
+      "revId": "81816cb48e4720fe2e607ad8407b46ebc004cc22",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "408039dd_3b4dd0dd",
