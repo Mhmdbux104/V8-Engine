@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dcee26c8_1ea38eaa",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-13T21:58:03Z",
+      "side": 1,
+      "message": "Ilya, PTAL.",
+      "revId": "3d00f342fe84b8e8ec9665620a11ccab59c88fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f330d5c_de4caac9",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-13T21:58:03Z",
+      "side": 1,
+      "message": "Ilya, I feel like for two float16 values x and y, it must be the case that `x \u003c\u003e y` \u003d\u003d `(float)x \u003c\u003e (float)y` \u003d\u003d `(double)(float)x \u003c\u003e (double)(float)y`. That is, the `static_cast\u003cdouble\u003e` doesn\u0027t do anything. Do you know if that\u0027s true?",
+      "revId": "3d00f342fe84b8e8ec9665620a11ccab59c88fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
