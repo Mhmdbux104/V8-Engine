@@ -338,6 +338,12 @@ declare_args() {
   # Enable leaptiering
   v8_enable_leaptiering = v8_current_cpu != "mips64el"
 
+  if (current_os == "aix") {
+    # There is a crash with mksnapshot when
+    # leaptiering is enabled so disable for now
+    v8_enable_leaptiering = false
+  }
+
   # Enable the memory corruption API. Useful for testing the sandbox.
   # The memory corruption API is only exposed to JavaScript if sandbox testing
   # mode is enabled at runtime, for example via --sandbox-fuzzing.
