@@ -12,6 +12,7 @@
 #include <optional>
 
 #include "src/common/globals.h"
+#include "src/sandbox/external-pointer-table.h"
 #include "src/utils/allocation.h"
 
 namespace v8 {
@@ -52,9 +53,9 @@ constexpr int kJmpBufPcOffset = offsetof(JumpBuffer, pc);
 constexpr int kJmpBufStackLimitOffset = offsetof(JumpBuffer, stack_limit);
 constexpr int kJmpBufStateOffset = offsetof(JumpBuffer, state);
 
-class StackMemory {
+class StackMemory : public ExternalPointerTable::ManagedResource {
  public:
-  static constexpr ExternalPointerTag kManagedTag = kWasmStackMemoryTag;
+  static constexpr ExternalPointerTag kManagedTag = kWasmManagedStackMemoryTag;
 
   static std::unique_ptr<StackMemory> New() {
     return std::unique_ptr<StackMemory>(new StackMemory());
@@ -166,6 +167,9 @@ class StackMemory {
   constexpr static uint32_t stack_switch_target_sp_offset() {
     return OFFSET_OF(StackMemory, stack_switch_info_) +
            OFFSET_OF(StackMemory::StackSwitchInfo, target_sp);
+  }
+  constexpr static uint32_t jmpbuf_offset() {
+    return OFFSET_OF(StackMemory, jmpbuf_);
   }
 
  private:

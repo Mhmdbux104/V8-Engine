@@ -3876,6 +3876,7 @@ void Isolate::RetireWasmStack(wasm::StackMemory* stack) {
   for (size_t i = 0; i < wasm_stacks().size(); ++i) {
     SLOW_DCHECK(wasm_stacks()[i]->index() == i);
   }
+  stack->ZapExternalPointerTableEntry();
   stack_pool().Add(std::move(stack_ptr));
 }
 

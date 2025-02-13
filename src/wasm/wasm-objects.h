@@ -1483,7 +1483,7 @@ class WasmContinuationObject
 
   using BodyDescriptor = StackedBodyDescriptor<
       FixedBodyDescriptorFor<WasmContinuationObject>,
-      WithExternalPointer<kStackOffset, kWasmStackMemoryTag>,
+      WithExternalPointer<kStackOffset, kWasmManagedStackMemoryTag>,
       WithExternalPointer<kJmpbufOffset, kWasmContinuationJmpbufTag>>;
 
  private:
