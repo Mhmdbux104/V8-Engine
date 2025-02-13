@@ -52,6 +52,24 @@
       "parentUuid": "4acbcf2d_490c9905",
       "revId": "a36b140b4dbdd9aa156f97f101ef1b05cdc935b5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "34d19459_93cd71d9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3296408
+      },
+      "writtenOn": "2025-02-13T07:49:05Z",
+      "side": 1,
+      "message": "I raised 6261487 to temporary disable leapriering for RISC-V and so make mainline buildable. This will prevent new breakage to stay hidden",
+      "parentUuid": "cae81859_c299a43a",
+      "revId": "a36b140b4dbdd9aa156f97f101ef1b05cdc935b5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
