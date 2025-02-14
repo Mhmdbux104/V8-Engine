@@ -20,11 +20,11 @@ frame size: 2
 parameter count: 1
 bytecode array length: 24
 bytecodes: [
-                B(LdaImmutableCurrentContextSlot), U8(3),
+                B(LdaImmutableCurrentContextSlot), U8(4),
                 B(Star0),
                 B(Ldar), R(context),
   /*   44 E> */ B(DefineKeyedOwnProperty), R(this), R(0), U8(0), U8(0),
-  /*   49 S> */ B(LdaImmutableCurrentContextSlot), U8(3),
+  /*   49 S> */ B(LdaImmutableCurrentContextSlot), U8(4),
   /*   61 E> */ B(GetKeyedProperty), R(this), U8(2),
                 B(LdaImmutableCurrentContextSlot), U8(2),
                 B(Star1),
@@ -50,13 +50,13 @@ frame size: 5
 parameter count: 1
 bytecode array length: 32
 bytecodes: [
-                B(LdaImmutableCurrentContextSlot), U8(3),
+                B(LdaImmutableCurrentContextSlot), U8(4),
                 B(Star0),
                 B(Ldar), R(context),
   /*   44 E> */ B(DefineKeyedOwnProperty), R(this), R(0), U8(0), U8(0),
   /*   49 S> */ B(LdaImmutableCurrentContextSlot), U8(2),
                 B(Star2),
-                B(LdaImmutableCurrentContextSlot), U8(3),
+                B(LdaImmutableCurrentContextSlot), U8(4),
   /*   54 E> */ B(GetKeyedProperty), R(this), U8(2),
                 B(Wide), B(LdaSmi), I16(328),
                 B(Star3),
@@ -85,11 +85,11 @@ frame size: 4
 parameter count: 1
 bytecode array length: 29
 bytecodes: [
-                B(LdaImmutableCurrentContextSlot), U8(3),
+                B(LdaImmutableCurrentContextSlot), U8(4),
                 B(Star0),
                 B(Ldar), R(context),
   /*   44 E> */ B(DefineKeyedOwnProperty), R(this), R(0), U8(0), U8(0),
-  /*   49 S> */ B(LdaImmutableCurrentContextSlot), U8(3),
+  /*   49 S> */ B(LdaImmutableCurrentContextSlot), U8(4),
   /*   54 E> */ B(GetKeyedProperty), R(this), U8(2),
                 B(Wide), B(LdaSmi), I16(328),
                 B(Star2),
@@ -118,11 +118,11 @@ frame size: 4
 parameter count: 1
 bytecode array length: 49
 bytecodes: [
-  /*   44 E> */ B(CreateFunctionContext), U8(0), U8(1),
+  /*   44 E> */ B(CreateFunctionContext), U8(0), U8(2),
                 B(PushContext), R(0),
                 B(Ldar), R(this),
                 B(StaCurrentContextSlot), U8(2),
-                B(LdaImmutableContextSlot), R(0), U8(3), U8(0),
+                B(LdaImmutableContextSlot), R(0), U8(4), U8(0),
                 B(Star1),
                 B(Ldar), R(0),
                 B(DefineKeyedOwnProperty), R(this), R(1), U8(0), U8(0),
@@ -130,7 +130,7 @@ bytecodes: [
                 B(Star3),
   /*   61 E> */ B(CallUndefinedReceiver0), R(3), U8(2),
                 B(Star3),
-                B(LdaImmutableContextSlot), R(0), U8(3), U8(0),
+                B(LdaImmutableContextSlot), R(0), U8(4), U8(0),
   /*   63 E> */ B(GetKeyedProperty), R(3), U8(4),
                 B(LdaImmutableContextSlot), R(0), U8(2), U8(0),
                 B(Star2),
@@ -161,9 +161,9 @@ frame size: 8
 parameter count: 1
 bytecode array length: 63
 bytecodes: [
-  /*   89 S> */ B(LdaImmutableCurrentContextSlot), U8(4),
+  /*   89 S> */ B(LdaImmutableCurrentContextSlot), U8(6),
                 B(Star0),
-                B(LdaImmutableCurrentContextSlot), U8(3),
+                B(LdaImmutableCurrentContextSlot), U8(4),
                 B(Star2),
                 B(Ldar), R(0),
   /*   89 E> */ B(GetSuperConstructor), R(1),
@@ -175,7 +175,7 @@ bytecodes: [
                 B(ThrowSuperAlreadyCalledIfNotHole),
                 B(Ldar), R(1),
                 B(StaCurrentContextSlot), U8(2),
-                B(LdaImmutableContextSlot), R(context), U8(3), U8(1),
+                B(LdaImmutableContextSlot), R(context), U8(4), U8(1),
                 B(Star3),
                 B(LdaSmi), I8(1),
                 B(Star5),
@@ -213,9 +213,9 @@ frame size: 8
 parameter count: 1
 bytecode array length: 63
 bytecodes: [
-  /*   88 S> */ B(LdaImmutableCurrentContextSlot), U8(4),
+  /*   88 S> */ B(LdaImmutableCurrentContextSlot), U8(6),
                 B(Star0),
-                B(LdaImmutableCurrentContextSlot), U8(3),
+                B(LdaImmutableCurrentContextSlot), U8(4),
                 B(Star2),
                 B(Ldar), R(0),
   /*   88 E> */ B(GetSuperConstructor), R(1),
@@ -227,7 +227,7 @@ bytecodes: [
                 B(ThrowSuperAlreadyCalledIfNotHole),
                 B(Ldar), R(1),
                 B(StaCurrentContextSlot), U8(2),
-                B(LdaImmutableContextSlot), R(context), U8(3), U8(1),
+                B(LdaImmutableContextSlot), R(context), U8(4), U8(1),
                 B(Star3),
                 B(LdaSmi), I8(1),
                 B(Star5),
@@ -264,9 +264,9 @@ frame size: 8
 parameter count: 1
 bytecode array length: 63
 bytecodes: [
-  /*   88 S> */ B(LdaImmutableCurrentContextSlot), U8(4),
+  /*   88 S> */ B(LdaImmutableCurrentContextSlot), U8(6),
                 B(Star0),
-                B(LdaImmutableCurrentContextSlot), U8(3),
+                B(LdaImmutableCurrentContextSlot), U8(4),
                 B(Star2),
                 B(Ldar), R(0),
   /*   88 E> */ B(GetSuperConstructor), R(1),
@@ -278,7 +278,7 @@ bytecodes: [
                 B(ThrowSuperAlreadyCalledIfNotHole),
                 B(Ldar), R(1),
                 B(StaCurrentContextSlot), U8(2),
-                B(LdaImmutableContextSlot), R(context), U8(3), U8(1),
+                B(LdaImmutableContextSlot), R(context), U8(4), U8(1),
                 B(Star3),
                 B(LdaSmi), I8(1),
                 B(Star5),

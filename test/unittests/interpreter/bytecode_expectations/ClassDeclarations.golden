@@ -92,12 +92,12 @@ frame size: 11
 parameter count: 1
 bytecode array length: 76
 bytecodes: [
-  /*   30 E> */ B(CreateFunctionContext), U8(0), U8(2),
+  /*   30 E> */ B(CreateFunctionContext), U8(0), U8(4),
                 B(PushContext), R(1),
   /*   43 S> */ B(LdaConstant), U8(1),
   /*   43 E> */ B(StaCurrentContextSlot), U8(2),
   /*   57 S> */ B(LdaConstant), U8(2),
-  /*   57 E> */ B(StaCurrentContextSlot), U8(3),
+  /*   57 E> */ B(StaCurrentContextSlot), U8(4),
                 B(CreateBlockContext), U8(3),
                 B(PushContext), R(2),
                 B(LdaTheHole),
@@ -111,7 +111,7 @@ bytecodes: [
                 B(Star7),
                 B(CreateClosure), U8(6), U8(1), U8(2),
                 B(Star8),
-  /*  106 S> */ B(LdaImmutableContextSlot), R(2), U8(3), U8(0),
+  /*  106 S> */ B(LdaImmutableContextSlot), R(2), U8(4), U8(0),
                 B(ToName),
                 B(Star9),
                 B(LdaConstant), U8(7),
@@ -151,7 +151,7 @@ frame size: 7
 parameter count: 1
 bytecode array length: 43
 bytecodes: [
-  /*   30 E> */ B(CreateFunctionContext), U8(0), U8(1),
+  /*   30 E> */ B(CreateFunctionContext), U8(0), U8(2),
                 B(PushContext), R(1),
   /*   46 S> */ B(LdaZero),
   /*   46 E> */ B(StaCurrentContextSlot), U8(2),

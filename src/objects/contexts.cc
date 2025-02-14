@@ -58,6 +58,8 @@ Handle<NameToIndexHashTable> AddLocalNamesFromContext(
 
   for (auto it : ScopeInfo::IterateLocalNames(scope_info)) {
     DirectHandle<Name> name(it->name(), isolate);
+    // // Skip feedback slots.
+    // if (*name == roots.empty_string()) continue;
     if (ignore_duplicates) {
       int32_t hash = NameToIndexShape::Hash(roots, name);
       if (names_table->FindEntry(isolate, roots, name, hash).is_found()) {

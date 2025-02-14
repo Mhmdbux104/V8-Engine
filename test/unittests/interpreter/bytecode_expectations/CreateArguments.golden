@@ -71,7 +71,7 @@ frame size: 2
 parameter count: 2
 bytecode array length: 16
 bytecodes: [
-  /*   10 E> */ B(CreateFunctionContext), U8(0), U8(1),
+  /*   10 E> */ B(CreateFunctionContext), U8(0), U8(2),
                 B(PushContext), R(1),
                 B(Ldar), R(arg0),
                 B(StaCurrentContextSlot), U8(2),
@@ -96,12 +96,12 @@ frame size: 2
 parameter count: 4
 bytecode array length: 20
 bytecodes: [
-  /*   10 E> */ B(CreateFunctionContext), U8(0), U8(3),
+  /*   10 E> */ B(CreateFunctionContext), U8(0), U8(6),
                 B(PushContext), R(1),
                 B(Ldar), R(arg0),
-                B(StaCurrentContextSlot), U8(4),
+                B(StaCurrentContextSlot), U8(6),
                 B(Ldar), R(arg1),
-                B(StaCurrentContextSlot), U8(3),
+                B(StaCurrentContextSlot), U8(4),
                 B(Ldar), R(arg2),
                 B(StaCurrentContextSlot), U8(2),
                 B(CreateMappedArguments),

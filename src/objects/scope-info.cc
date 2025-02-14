@@ -90,6 +90,7 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
       case VariableLocation::CONTEXT:
       case VariableLocation::REPL_GLOBAL:
         context_local_count++;
+        context_local_count++;
         break;
       case VariableLocation::MODULE:
         module_vars_count++;
@@ -280,6 +281,8 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
         context_local_base + local_names_container_size;
     int module_var_entry = scope_info->ModuleVariablesIndex();
 
+    ReadOnlyRoots roots(isolate);
+
     for (Variable* var : *scope->locals()) {
       switch (var->location()) {
         case VariableLocation::CONTEXT:
@@ -298,6 +301,8 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
           if (has_inlined_local_names) {
             scope_info->set(context_local_base + local_index, *var->name(),
                             mode);
+            scope_info->set(context_local_base + local_index + 1,
+                            roots.empty_string(), mode);
           } else {
             Handle<NameToIndexHashTable> new_table = NameToIndexHashTable::Add(
                 isolate, local_names_hashtable, var->name(), local_index);
@@ -305,6 +310,8 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
             USE(new_table);
           }
           scope_info->set(context_local_info_base + local_index,
+                          Smi::FromInt(info));
+          scope_info->set(context_local_info_base + local_index + 1,
                           Smi::FromInt(info));
           break;
         }
@@ -390,8 +397,10 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
       }
       scope_info->set(index++, name, mode);
       scope_info->set(index++, Smi::FromInt(var_index));
-      DCHECK(function_name_info != VariableAllocationInfo::CONTEXT ||
-             var_index == scope_info->ContextLength() - 1);
+      DCHECK_IMPLIES(function_name_info == VariableAllocationInfo::CONTEXT,
+                     var_index == scope_info->ContextLength() - 1 -
+                                      1  // feedback slot for function name
+      );
     }
 
     DCHECK_EQ(index, scope_info->InferredFunctionNameIndex());
@@ -417,7 +426,7 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
 
     DCHECK_EQ(index, scope_info->DependentCodeIndex());
     if (has_dependent_code) {
-      ReadOnlyRoots roots(isolate);
+      // ReadOnlyRoots roots(isolate);
       scope_info->set(index++, DependentCode::empty_dependent_code(roots));
     }
   }
@@ -707,7 +716,8 @@ int ScopeInfo::ContextLength() const {
 
   if (!has_context) return 0;
   return ContextHeaderLength() + context_locals +
-         (function_name_context_slot ? 1 : 0);
+         // +1 for feedback slot
+         (function_name_context_slot ? 1 + 1 : 0);
 }
 
 // Needs to be kept in sync with Scope::UniqueIdInScript and
@@ -1043,7 +1053,7 @@ int ScopeInfo::ReceiverContextSlotIndex() const {
 int ScopeInfo::ParametersStartIndex() const {
   if (ReceiverVariableBits::decode(Flags()) ==
       VariableAllocationInfo::CONTEXT) {
-    return ContextHeaderLength() + 1;
+    return ContextHeaderLength() + 1 + 1;  // +1 for receiver's var feedback
   }
   return ContextHeaderLength();
 }

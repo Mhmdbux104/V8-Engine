@@ -14,14 +14,14 @@ frame size: 10
 parameter count: 1
 bytecode array length: 56
 bytecodes: [
-  /*   10 E> */ B(CreateFunctionContext), U8(0), U8(4),
+  /*   10 E> */ B(CreateFunctionContext), U8(0), U8(7),
                 B(PushContext), R(1),
                 B(Ldar), R(this),
                 B(StaCurrentContextSlot), U8(3),
                 B(CreateMappedArguments),
-                B(StaCurrentContextSlot), U8(5),
+                B(StaCurrentContextSlot), U8(7),
                 B(Ldar), R(0),
-                B(StaCurrentContextSlot), U8(4),
+                B(StaCurrentContextSlot), U8(5),
   /*   14 S> */ B(LdaLookupGlobalSlot), U8(1), U8(0), U8(1),
                 B(Star2),
                 B(LdaConstant), U8(2),
@@ -58,14 +58,14 @@ frame size: 10
 parameter count: 1
 bytecode array length: 58
 bytecodes: [
-  /*   10 E> */ B(CreateFunctionContext), U8(0), U8(4),
+  /*   10 E> */ B(CreateFunctionContext), U8(0), U8(7),
                 B(PushContext), R(1),
                 B(Ldar), R(this),
                 B(StaCurrentContextSlot), U8(3),
                 B(CreateMappedArguments),
-                B(StaCurrentContextSlot), U8(5),
+                B(StaCurrentContextSlot), U8(7),
                 B(Ldar), R(0),
-                B(StaCurrentContextSlot), U8(4),
+                B(StaCurrentContextSlot), U8(5),
   /*   14 S> */ B(LdaLookupGlobalSlot), U8(1), U8(0), U8(1),
                 B(Star2),
                 B(LdaConstant), U8(2),
@@ -103,14 +103,14 @@ frame size: 10
 parameter count: 1
 bytecode array length: 57
 bytecodes: [
-  /*   10 E> */ B(CreateFunctionContext), U8(0), U8(4),
+  /*   10 E> */ B(CreateFunctionContext), U8(0), U8(7),
                 B(PushContext), R(1),
                 B(Ldar), R(this),
                 B(StaCurrentContextSlot), U8(3),
                 B(CreateMappedArguments),
-                B(StaCurrentContextSlot), U8(5),
+                B(StaCurrentContextSlot), U8(7),
                 B(Ldar), R(0),
-                B(StaCurrentContextSlot), U8(4),
+                B(StaCurrentContextSlot), U8(5),
   /*   14 S> */ B(LdaSmi), I8(20),
   /*   16 E> */ B(StaLookupSlot), U8(1), U8(0),
   /*   22 S> */ B(LdaLookupGlobalSlot), U8(2), U8(0), U8(1),
@@ -153,14 +153,14 @@ frame size: 10
 parameter count: 1
 bytecode array length: 56
 bytecodes: [
-  /*   38 E> */ B(CreateFunctionContext), U8(0), U8(4),
+  /*   38 E> */ B(CreateFunctionContext), U8(0), U8(7),
                 B(PushContext), R(1),
                 B(Ldar), R(this),
                 B(StaCurrentContextSlot), U8(3),
                 B(CreateMappedArguments),
-                B(StaCurrentContextSlot), U8(5),
+                B(StaCurrentContextSlot), U8(7),
                 B(Ldar), R(0),
-                B(StaCurrentContextSlot), U8(4),
+                B(StaCurrentContextSlot), U8(5),
   /*   44 S> */ B(LdaLookupGlobalSlot), U8(1), U8(0), U8(1),
                 B(Star2),
                 B(LdaConstant), U8(2),
@@ -177,7 +177,7 @@ bytecodes: [
                 B(CallRuntime), U16(Runtime::kResolvePossiblyDirectEval), R(4), U8(6),
                 B(Star2),
   /*   44 E> */ B(CallUndefinedReceiver1), R(2), R(3), U8(2),
-  /*   66 S> */ B(LdaLookupContextSlot), U8(3), U8(4), U8(1),
+  /*   66 S> */ B(LdaLookupContextSlot), U8(3), U8(6), U8(1),
   /*   75 S> */ B(Return),
 ]
 constant pool: [
@@ -202,14 +202,14 @@ frame size: 10
 parameter count: 1
 bytecode array length: 56
 bytecodes: [
-  /*   34 E> */ B(CreateFunctionContext), U8(0), U8(4),
+  /*   34 E> */ B(CreateFunctionContext), U8(0), U8(7),
                 B(PushContext), R(1),
                 B(Ldar), R(this),
                 B(StaCurrentContextSlot), U8(3),
                 B(CreateMappedArguments),
-                B(StaCurrentContextSlot), U8(5),
+                B(StaCurrentContextSlot), U8(7),
                 B(Ldar), R(0),
-                B(StaCurrentContextSlot), U8(4),
+                B(StaCurrentContextSlot), U8(5),
   /*   40 S> */ B(LdaLookupGlobalSlot), U8(1), U8(0), U8(1),
                 B(Star2),
                 B(LdaConstant), U8(2),

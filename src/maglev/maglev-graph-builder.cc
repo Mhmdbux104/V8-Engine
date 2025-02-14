@@ -12967,7 +12967,7 @@ VirtualObject* MaglevGraphBuilder::BuildVirtualArgumentsObject() {
         DCHECK(CanAllocateSloppyArgumentElements());
         int param_idx_in_ctxt = compilation_unit_->shared_function_info()
                                     .context_parameters_start() +
-                                param_count - 1;
+                                (param_count - 1) * 2;  // *2 for feedback
         // The {unmapped_elements} correspond to the extra arguments
         // (overapplication) that do not need be "mapped" to the actual
         // arguments. Mapped arguments are accessed via the context, whereas
@@ -12981,7 +12981,8 @@ VirtualObject* MaglevGraphBuilder::BuildVirtualArgumentsObject() {
           VirtualObject* elements = CreateMappedArgumentsElements(
               broker()->sloppy_arguments_elements_map(), mapped_count,
               GetContext(), unmapped_elements);
-          for (int i = 0; i < mapped_count; i++, param_idx_in_ctxt--) {
+          for (int i = 0; i < mapped_count; i++, param_idx_in_ctxt--,
+                   param_idx_in_ctxt--) {  // extra -1 is for feedback
             elements->set(SloppyArgumentsElements::OffsetOfElementAt(i),
                           GetInt32Constant(param_idx_in_ctxt));
           }
@@ -12998,7 +12999,8 @@ VirtualObject* MaglevGraphBuilder::BuildVirtualArgumentsObject() {
               broker()->sloppy_arguments_elements_map(), param_count,
               GetContext(), unmapped_elements);
           ValueNode* the_hole_value = GetConstant(broker()->the_hole_value());
-          for (int i = 0; i < param_count; i++, param_idx_in_ctxt--) {
+          for (int i = 0; i < param_count; i++, param_idx_in_ctxt--,
+                   param_idx_in_ctxt--) {  // extra -1 is for feedback
             ValueNode* value = Select(
                 [&](auto& builder) {
                   return BuildBranchIfInt32Compare(builder,

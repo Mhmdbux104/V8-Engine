@@ -87,6 +87,8 @@ struct ParameterMapIterator {
   macro Next(): Smi labels NoMore {
     if (this.currentIndex == this.endInterationIndex) goto NoMore;
     this.currentIndex--;
+    this.currentIndex--;  // extra -1 for feedback
+    //    Print("=== ParameterMapIterator.Next: ", SmiTag(this.currentIndex));
     return Convert<Smi>(this.currentIndex);
   }
   currentIndex: intptr;
@@ -102,6 +104,7 @@ macro NewParameterMapIterator(
   if (flags.receiver_variable ==
       FromConstexpr<VariableAllocationInfo>(VariableAllocationInfo::CONTEXT)) {
     ++contextHeaderSize;
+    ++contextHeaderSize;  // skip feedback too
   }
   // Copy the parameter slots and the holes in the arguments.
   // We need to fill in mapped_count slots. They index the context,
@@ -111,8 +114,16 @@ macro NewParameterMapIterator(
   //   context_header_size+parameter_count-1 ..
   //       context_header_size+argument_count-mapped_count
   // We loop from right to left.
-  const afterLastContextIndex = contextHeaderSize + formalParameterCount;
-  const firstContextIndex = afterLastContextIndex - mappedCount;
+  const afterLastContextIndex = contextHeaderSize + formalParameterCount * 2;
+  const firstContextIndex = afterLastContextIndex - mappedCount * 2;
+  /*
+    Print("=== NewParameterMapIterator");
+    Print("=== contextHeaderSize: ", SmiTag(contextHeaderSize));
+    Print("=== formalParameterCount: ", SmiTag(formalParameterCount));
+    Print("=== mappedCount: ", SmiTag(mappedCount));
+    Print("=== afterLastContextIndex: ", SmiTag(afterLastContextIndex));
+    Print("=== firstContextIndex: ", SmiTag(firstContextIndex));
+  //*/
   return ParameterMapIterator{
     currentIndex: afterLastContextIndex,
     endInterationIndex: firstContextIndex
@@ -305,6 +316,11 @@ macro AccessSloppyArgumentsCommon(
   try {
     if (OutOfBounds(key, elements.length)) goto Unmapped;
     const mappedIndex = elements.mapped_entries[key];
+    /*
+        Print("=== AccessSloppyArgumentsCommon: key: ", key);
+        Print("=== AccessSloppyArgumentsCommon: elements: ", elements);
+        Print("=== AccessSloppyArgumentsCommon: mappedIndex: ", mappedIndex);
+    //*/
     typeswitch (mappedIndex) {
       case (contextIndex: Smi): {
         return &(elements.context.elements[contextIndex]);

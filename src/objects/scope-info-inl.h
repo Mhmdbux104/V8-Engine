@@ -57,7 +57,15 @@ class ScopeInfo::LocalNamesRange {
     Iterator& operator++() {
       DCHECK_LT(index_, range_->max_index());
       ++index_;
-      if (range_->inlined()) return *this;
+      if (range_->inlined()) {
+        // Inlined names table contains entries for feedback slots,
+        // skip them.
+        if (index_ < range_->max_index() &&
+            name() == GetReadOnlyRoots().empty_string()) {
+          ++index_;
+        }
+        return *this;
+      }
       advance_hashtable_index();
       return *this;
     }

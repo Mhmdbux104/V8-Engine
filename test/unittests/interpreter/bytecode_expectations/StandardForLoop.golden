@@ -46,14 +46,14 @@ frame size: 15
 parameter count: 1
 bytecode array length: 151
 bytecodes: [
-  /*   10 E> */ B(CreateFunctionContext), U8(0), U8(4),
+  /*   10 E> */ B(CreateFunctionContext), U8(0), U8(7),
                 B(PushContext), R(4),
                 B(Ldar), R(this),
                 B(StaCurrentContextSlot), U8(3),
                 B(CreateMappedArguments),
-                B(StaCurrentContextSlot), U8(5),
+                B(StaCurrentContextSlot), U8(7),
                 B(Ldar), R(3),
-                B(StaCurrentContextSlot), U8(4),
+                B(StaCurrentContextSlot), U8(5),
                 B(CreateBlockContext), U8(1),
                 B(PushContext), R(5),
                 B(LdaTheHole),

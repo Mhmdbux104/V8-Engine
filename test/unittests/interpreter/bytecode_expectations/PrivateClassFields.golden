@@ -167,7 +167,7 @@ bytecodes: [
                 B(LdaConstant), U8(10),
                 B(Star5),
                 B(CallRuntime), U16(Runtime::kCreatePrivateNameSymbol), R(5), U8(1),
-                B(StaCurrentContextSlot), U8(3),
+                B(StaCurrentContextSlot), U8(4),
                 B(LdaTheHole),
                 B(Star11),
                 B(CreateClosure), U8(12), U8(3), U8(2),

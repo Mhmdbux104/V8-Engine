@@ -12811,7 +12811,7 @@ TEST_F(ParsingTest, LexicalLoopVariable) {
       i::Variable* loop_var = loop_block->LookupLocal(var_name);
       CHECK_NOT_NULL(loop_var);
       CHECK(loop_var->IsContextSlot());
-      CHECK_EQ(loop_block->ContextLocalCount(), 1);
+      CHECK_EQ(loop_block->ContextLocalCount(), 1 + 1);  // +1 for feedback slot
 
       i::Variable* loop_var2 = loop_block->inner_scope()->LookupLocal(var_name);
       CHECK_NE(loop_var, loop_var2);
@@ -12855,12 +12855,13 @@ TEST_F(ParsingTest, LexicalLoopVariable) {
       i::Variable* loop_var = loop_block->LookupLocal(var_name);
       CHECK_NOT_NULL(loop_var);
       CHECK(loop_var->IsContextSlot());
-      CHECK_EQ(loop_block->ContextLocalCount(), 1);
+      CHECK_EQ(loop_block->ContextLocalCount(), 1 + 1);  // +1 for feedback slot
 
       i::Variable* loop_var2 = loop_block->inner_scope()->LookupLocal(var_name);
       CHECK_NE(loop_var, loop_var2);
       CHECK(loop_var2->IsContextSlot());
-      CHECK_EQ(loop_block->inner_scope()->ContextLocalCount(), 1);
+      // +1 for feedback slot
+      CHECK_EQ(loop_block->inner_scope()->ContextLocalCount(), 1 + 1);
     });
   }
 
@@ -12903,7 +12904,8 @@ TEST_F(ParsingTest, LexicalLoopVariable) {
       i::Variable* loop_var2 = loop_block->inner_scope()->LookupLocal(var_name);
       CHECK_NE(loop_var, loop_var2);
       CHECK(loop_var2->IsContextSlot());
-      CHECK_EQ(loop_block->inner_scope()->ContextLocalCount(), 1);
+      // +1 for feedback slot
+      CHECK_EQ(loop_block->inner_scope()->ContextLocalCount(), 1 + 1);
     });
   }
 }

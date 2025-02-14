@@ -475,7 +475,8 @@ Scope* Scope::DeserializeScopeChain(IsolateT* isolate, Zone* zone,
       }
     } else {
       DCHECK_EQ(scope_info->scope_type(), CATCH_SCOPE);
-      DCHECK_EQ(scope_info->ContextLocalCount(), 1);
+      // DCHECK_EQ(scope_info->ContextLocalCount(), 1);
+      DCHECK_EQ(scope_info->ContextLocalCount(), 1 + 1);  // +1 for feedback
       DCHECK_EQ(scope_info->ContextLocalMode(0), VariableMode::kVar);
       DCHECK_EQ(scope_info->ContextLocalInitFlag(0), kCreatedInitialized);
       DCHECK(scope_info->HasInlinedLocalNames());
@@ -2437,6 +2438,7 @@ void Scope::AllocateStackSlot(Variable* var) {
 
 void Scope::AllocateHeapSlot(Variable* var) {
   var->AllocateTo(VariableLocation::CONTEXT, num_heap_slots_++);
+  num_heap_slots_++;
 }
 
 void DeclarationScope::AllocateParameterLocals() {
@@ -2856,7 +2858,8 @@ int Scope::ContextLocalCount() const {
   bool is_function_var_in_context =
       function != nullptr && function->IsContextSlot();
   return num_heap_slots() - ContextHeaderLength() -
-         (is_function_var_in_context ? 1 : 0);
+         // +1 for feedback slot
+         (is_function_var_in_context ? 1 + 1 : 0);
 }
 
 bool IsComplementaryAccessorPair(VariableMode a, VariableMode b) {
