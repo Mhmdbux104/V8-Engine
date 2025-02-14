@@ -248,6 +248,30 @@
       },
       "revId": "efafbc032338e07b08461f163d8a26bc8d94b8e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "480bd3a5_da9cfd7c",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-14T16:19:24Z",
+      "side": 1,
+      "message": "shall we make the value of `v8_enable_pointer_compression_shared_cage` depend on `v8_enable_isolate_groups`?",
+      "parentUuid": "1a522054_32c986ea",
+      "range": {
+        "startLine": 201,
+        "startChar": 22,
+        "endLine": 201,
+        "endChar": 41
+      },
+      "revId": "efafbc032338e07b08461f163d8a26bc8d94b8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
