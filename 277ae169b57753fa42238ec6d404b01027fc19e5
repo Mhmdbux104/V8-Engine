@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c0235860_5565b48b",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 2665,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-14T14:28:33Z",
+      "side": 1,
+      "message": "note that std::function mallocs, so if you can make this recursion work without it, that would be preferable.",
+      "range": {
+        "startLine": 2665,
+        "startChar": 4,
+        "endLine": 2665,
+        "endChar": 59
+      },
+      "revId": "277ae169b57753fa42238ec6d404b01027fc19e5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
