@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b7452498_dd593b25",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3226,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-02-14T08:47:29Z",
+      "side": 1,
+      "message": "IIUC then we\u0027d need to \"enter\" the scope via `CurrentScope` in [VisitForOfStatement]. Could we simply set the scope on the `ForOfStatement` node and conditionally enter it `VisitForOfStatement`? Or does all of this work mostly by accident and I have to turn the \"subject\" expression of ForOf into a ExpressionStatement and wrap it in a proper Block?\n\n[VisitForOfStatement]: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/interpreter/bytecode-generator.cc;l\u003d3102;drc\u003d5f14562c01775211a40ebc3056d0a773c3569008",
+      "range": {
+        "startLine": 3226,
+        "startChar": 0,
+        "endLine": 3226,
+        "endChar": 62
+      },
+      "revId": "85ca191308b29f09b316e3dcceb0fc4caa9361ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
