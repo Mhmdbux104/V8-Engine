@@ -4479,6 +4479,13 @@ Maybe<bool> Value::InstanceOf(v8::Local<v8::Context> context,
   return Just(i::IsTrue(*result, i_isolate));
 }
 
+uint32_t Value::GetHash(v8::Isolate* external_isolate) {
+  i::Isolate* i_isolate = reinterpret_cast<i::Isolate*>(external_isolate);
+  ENTER_V8_NO_SCRIPT_NO_EXCEPTION(i_isolate);
+  return i::Object::GetOrCreateHash(*Utils::OpenDirectHandle(this), i_isolate)
+      .value();
+}
+
 Maybe<bool> v8::Object::Set(v8::Local<v8::Context> context,
                             v8::Local<Value> key, v8::Local<Value> value) {
   auto i_isolate = reinterpret_cast<i::Isolate*>(context->GetIsolate());
