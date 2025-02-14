@@ -70,6 +70,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d5d768f0_b522faa0",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-14T21:32:21Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "1fcc7f0b_843b8901",
+      "revId": "82861ded0ad37138b96f4663d47d4a5560fdec8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3ed5e6c_f3c35362",
