@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2ee90c7a_20276502",
+        "filename": "src/parsing/preparser.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 425,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-02-14T09:45:07Z",
+      "side": 0,
+      "message": "Looks like this is unused? Save to remove since the compiler is not complaining?",
+      "range": {
+        "startLine": 425,
+        "startChar": 42,
+        "endLine": 425,
+        "endChar": 77
+      },
+      "revId": "63cb5b3519339bb90a50f5d2150c527d1a6ab96f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
