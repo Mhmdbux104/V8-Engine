@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bddbf8be_fbde7fd9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-14T10:05:27Z",
+      "side": 1,
+      "message": "Thanks for the review! CQ\u0027ing.",
+      "revId": "e83365da67c15c54197aa3ced7f655727530caf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "32de43fd_e023bc15",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-02-14T09:52:28Z",
       "side": 1,
       "message": "So this also saves one indirection compared to the `CallBuiltinThroughJumptable` and we might want to adapt other performance-critical places to using this as well?\n(Did you measure if changing the calling convention here had an impact on the improvement on the dart benchmark?)",
+      "range": {
+        "startLine": 7521,
+        "startChar": 2,
+        "endLine": 7521,
+        "endChar": 22
+      },
+      "revId": "e83365da67c15c54197aa3ced7f655727530caf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e83e66a3_ded28ebe",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7521,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-14T10:05:27Z",
+      "side": 1,
+      "message": "We might want to use this more for hot calls, yes. I haven\u0027t measured the specific benefit.",
+      "parentUuid": "32de43fd_e023bc15",
       "range": {
         "startLine": 7521,
         "startChar": 2,
