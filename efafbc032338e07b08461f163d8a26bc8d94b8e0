@@ -224,6 +224,30 @@
       },
       "revId": "efafbc032338e07b08461f163d8a26bc8d94b8e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1a522054_32c986ea",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-14T16:16:37Z",
+      "side": 1,
+      "message": "Yes, please disable it by default for Chromium builds\n```\n  v8_enable_isolate_groups \u003d !build_with_chromium\n```\nand update `external_v8_defines` and `enabled_external_v8_defines` too.",
+      "parentUuid": "918db97d_06e2649b",
+      "range": {
+        "startLine": 201,
+        "startChar": 22,
+        "endLine": 201,
+        "endChar": 41
+      },
+      "revId": "efafbc032338e07b08461f163d8a26bc8d94b8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
