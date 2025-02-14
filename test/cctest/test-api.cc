@@ -3405,7 +3405,9 @@ THREADED_TEST(IdentityHash) {
   Local<v8::Object> obj = v8::Object::New(isolate);
   int hash = obj->GetIdentityHash();
   int hash1 = obj->GetIdentityHash();
+  int hash2 = obj->GetHash(isolate);
   CHECK_EQ(hash, hash1);
+  CHECK_EQ(hash, hash2);
   int hash2 = v8::Object::New(isolate)->GetIdentityHash();
   // Since the identity hash is essentially a random number two consecutive
   // objects should not be assigned the same hash code. If the test below fails
