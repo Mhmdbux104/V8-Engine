@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "cee32eb5_0af670c1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2025-02-14T16:29:56Z",
+      "side": 1,
+      "message": "aiming to stop depending on internals in rusty_v8 code: https://github.com/denoland/rusty_v8/blob/main/src/binding.cc#L3432-L3442",
+      "revId": "8ec0bf955288f0bb1571f04aa255eaf204b29673",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
