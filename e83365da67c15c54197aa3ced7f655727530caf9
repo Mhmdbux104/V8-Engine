@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d6a87188_9bc4f6cb",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-14T09:52:28Z",
+      "side": 1,
+      "message": "LGTM with a clarification question.",
+      "revId": "e83365da67c15c54197aa3ced7f655727530caf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "32de43fd_e023bc15",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 7521,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-14T09:52:28Z",
+      "side": 1,
+      "message": "So this also saves one indirection compared to the `CallBuiltinThroughJumptable` and we might want to adapt other performance-critical places to using this as well?\n(Did you measure if changing the calling convention here had an impact on the improvement on the dart benchmark?)",
+      "range": {
+        "startLine": 7521,
+        "startChar": 2,
+        "endLine": 7521,
+        "endChar": 22
+      },
+      "revId": "e83365da67c15c54197aa3ced7f655727530caf9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
