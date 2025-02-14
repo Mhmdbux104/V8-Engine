@@ -125,6 +125,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "86103227_d1953bcf",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2093,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-14T11:32:23Z",
+      "side": 1,
+      "message": "Good question. There are two general approaches:\n1) Always freeze, even if debugging is not enabled. Pro: We can pass the `FreezeCacheState` as we currently do, and we use the same logic for debugging vs non-debugging. Con: We need to duplicate OOL code unnecessarily.\n2) We only freeze when needed (i.e. if debugging is enabled). Pro: Less code (no unnecessary duplication of OOL code). Con: We cannot pass the `FreezeCacheState`, or we need to allocate a new one right before the branch if debugging is disabled.\n\nIf we go for 2) I would propose to completely stop passing the `FreezeCacheState` and instead only rely on the `DCHECK`s on potentially spilling methods.\n\nWDYT?",
+      "parentUuid": "a92eb309_9d792c1f",
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b9d900d_e4a4496b",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 2
@@ -172,6 +190,24 @@
       "side": 1,
       "message": "Yes, but we\u0027d still have the issue that with the `RAII` design of this we\u0027ll freeze the state and then we need the whole implementation of `__emit_i32_divs` to not do any register freezing. Or we\u0027d need to `std::move` the `OolTrapLabel` as a `std::optional` into the `emit_i32_divs`, so that the assembler can then destroy the object after having emitted the branch to the label, so that the registers become unfrozen again and it can spill the registers.\n\nWDYT?",
       "parentUuid": "ea30731f_deb784e0",
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6212f9f3_ab953f93",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2619,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-14T11:32:23Z",
+      "side": 1,
+      "message": "Right, I also don\u0027t see an elegant solution to this. We do a lot of manual stuff in the lines above anyway. In particular, we don\u0027t keep the `FreezeCacheState` alive currently. So maybe just allocating a new one and passing it as `std::optional` is the best we can do?\nOr alternatively we change the implementation of `emit_i32_divs` on x64 and avoid spilling. If the registers are in use, we would then just push them, modify them, do the division, and pop the original. push+pop shouldn\u0027t be significanly more costly than spilling, and code size also shouldn\u0027t increase too much.",
+      "parentUuid": "5d42b331_c409db93",
       "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
