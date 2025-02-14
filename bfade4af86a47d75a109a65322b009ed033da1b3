@@ -16,6 +16,23 @@
       "message": "LGTM.",
       "revId": "bfade4af86a47d75a109a65322b009ed033da1b3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29cf0bee_409a3e02",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 9
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1572588
+      },
+      "writtenOn": "2025-02-14T07:38:20Z",
+      "side": 1,
+      "message": "BTW，if you could add this Bug: 42204201 to the commit msg, that would associate this patch with the bug.",
+      "revId": "bfade4af86a47d75a109a65322b009ed033da1b3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ],
   "submitRequirementResults": [
