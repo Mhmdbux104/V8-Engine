@@ -105,6 +105,24 @@
       "parentUuid": "5112adbe_46830f56",
       "revId": "3d00f342fe84b8e8ec9665620a11ccab59c88fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "559539a3_0863a453",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-02-14T18:53:59Z",
+      "side": 1,
+      "message": "I didn\u0027t realized it CompareFloat16RawBits behaves like \"less than\". In that case \n```\nreturn CompareNum\u003cfloat\u003e(fp16_ieee_to_fp32_value(x), fp16_ieee_to_fp32_value(y));\n``` is enough. But I would consider to rename that function to `LessThanFloat16RawBits`",
+      "parentUuid": "6dc7707d_e339d151",
+      "revId": "3d00f342fe84b8e8ec9665620a11ccab59c88fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
