@@ -2,10 +2,15 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#include <cstdint>
+
 #include "src/base/logging.h"
+#include "src/base/macros.h"
 #include "src/builtins/builtins-utils-inl.h"
 #include "src/builtins/builtins.h"
+#include "src/common/assert-scope.h"
 #include "src/common/message-template.h"
+#include "src/execution/isolate.h"
 #include "src/logging/counters.h"
 #include "src/objects/elements.h"
 #include "src/objects/heap-number-inl.h"
@@ -437,6 +442,20 @@ Maybe<simdutf::result> ArrayBufferFromBase64(
   return Just<simdutf::result>(simd_result);
 }
 
+Maybe<uint8_t> HexToUint8(Isolate* isolate, char hex) {
+  if (hex >= '0' && hex <= '9') {
+    return Just<uint8_t>(hex - '0');
+  } else if (hex >= 'a' && hex <= 'f') {
+    return Just<uint8_t>(hex - 'a' + 10);
+  } else if (hex >= 'A' && hex <= 'F') {
+    return Just<uint8_t>(hex - 'A' + 10);
+  }
+  // we needed new error message
+  isolate->Throw(*isolate->factory()->NewSyntaxError(
+      MessageTemplate::kInvalidStringLength));
+  return Nothing<uint8_t>();
+}
+
 }  // namespace
 
 // https://tc39.es/proposal-arraybuffer-base64/spec/#sec-uint8array.frombase64
@@ -684,6 +703,88 @@ BUILTIN(Uint8ArrayPrototypeToBase64) {
   // without padding, so we do not need to modify the output based on
   // padding here.
   return *output;
+}
+
+// https://tc39.es/proposal-arraybuffer-base64/spec/#sec-uint8array.fromhex
+BUILTIN(Uint8ArrayFromHex) {
+  HandleScope scope(isolate);
+
+  // 1. If string is not a String, throw a TypeError exception.
+  DirectHandle<Object> input = args.atOrUndefined(isolate, 1);
+  if (!IsString(*input)) {
+    THROW_NEW_ERROR_RETURN_FAILURE(
+        isolate, NewTypeError(MessageTemplate::kArgumentIsNonString,
+                              isolate->factory()->input_string()));
+  }
+
+  DirectHandle<String> input_string =
+      String::Flatten(isolate, Cast<String>(input));
+
+  // 2. Let result be FromHex(string).
+  // 3. If result.[[Error]] is not none, then
+  //  a. Throw result.[[Error]].
+  DirectHandle<JSArrayBuffer> buffer;
+  size_t output_length = 0;
+
+  {
+    DisallowGarbageCollection no_gc;
+    String::FlatContent input_content = input_string->GetFlatContent(no_gc);
+
+    {
+      AllowGarbageCollection gc;
+      if (input_content.IsTwoByte()) {
+        // probably need a new error message
+        THROW_NEW_ERROR_RETURN_FAILURE(
+            isolate, NewSyntaxError(MessageTemplate::kInvalidStringLength));
+      }
+    }
+
+    size_t input_length = input_content.ToOneByteVector().size();
+
+    {
+      AllowGarbageCollection gc;
+      if (input_length % 2 != 0) {
+        THROW_NEW_ERROR_RETURN_FAILURE(
+            isolate, NewSyntaxError(MessageTemplate::kInvalidStringLength));
+      }
+    }
+
+    // 4. Let resultLength be the length of result.[[Bytes]].
+    output_length = (input_length / 2);
+    // maybe have a assert here
+    std::unique_ptr<uint8_t[]> output =
+        std::make_unique<uint8_t[]>(output_length);
+    size_t index = 0;
+
+    {
+      AllowGarbageCollection gc;
+      for (uint32_t i = 0; i < input_length; i += 2) {
+        char higher = input_content.Get(i);
+        char lower = input_content.Get(i + 1);
+        uint8_t result = 0;
+        uint8_t result_low = 0;
+        MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, result,
+                                                 HexToUint8(isolate, higher));
+        MAYBE_ASSIGN_RETURN_FAILURE_ON_EXCEPTION(isolate, result_low,
+                                                 HexToUint8(isolate, lower));
+        result <<= 4;
+        result += result_low;
+        output[index++] = result;
+      }
+      memcpy(buffer->backing_store(), output.get(), output_length);
+    }
+  }
+
+  // 5. Let ta be ? AllocateTypedArray("Uint8Array", %Uint8Array%,
+  // "%Uint8Array.prototype%", resultLength).
+  // 6. Set the value at each index of
+  // ta.[[ViewedArrayBuffer]].[[ArrayBufferData]] to the value at the
+  // corresponding index of result.[[Bytes]].
+  // 7. Return ta.
+  DirectHandle<JSTypedArray> result_typed_array =
+      isolate->factory()->NewJSTypedArray(kExternalUint8Array, buffer, 0,
+                                          output_length);
+  return *result_typed_array;
 }
 
 // https://tc39.es/proposal-arraybuffer-base64/spec/#sec-uint8array.prototype.tohex
