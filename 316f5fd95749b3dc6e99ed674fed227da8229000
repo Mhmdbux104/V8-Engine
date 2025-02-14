@@ -34,6 +34,69 @@
       "parentUuid": "c341d29f_01110345",
       "revId": "316f5fd95749b3dc6e99ed674fed227da8229000",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "17d52a94_f5f03a78",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-14T07:46:43Z",
+      "side": 1,
+      "message": "lgtm with comments",
+      "revId": "316f5fd95749b3dc6e99ed674fed227da8229000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e05de63d_6269786c",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4429,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-14T07:46:43Z",
+      "side": 1,
+      "message": "I suppose this could be just `source_url()`?",
+      "range": {
+        "startLine": 4429,
+        "startChar": 29,
+        "endLine": 4429,
+        "endChar": 47
+      },
+      "revId": "316f5fd95749b3dc6e99ed674fed227da8229000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1ba79733_33642d27",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4717,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-14T07:46:43Z",
+      "side": 1,
+      "message": "why add a second getter?",
+      "range": {
+        "startLine": 4717,
+        "startChar": 23,
+        "endLine": 4717,
+        "endChar": 42
+      },
+      "revId": "316f5fd95749b3dc6e99ed674fed227da8229000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
