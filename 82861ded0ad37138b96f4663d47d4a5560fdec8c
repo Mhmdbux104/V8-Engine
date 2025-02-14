@@ -18,6 +18,40 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed9381c3_d9bd7438",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-14T18:31:18Z",
+      "side": 1,
+      "message": "lgtm. The refactoring cleanup below is just a suggestion.",
+      "revId": "82861ded0ad37138b96f4663d47d4a5560fdec8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "615f1fbd_47e04178",
+        "filename": "src/builtins/iterator-helpers.tq",
+        "patchSetId": 4
+      },
+      "lineNbr": 229,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-14T18:31:18Z",
+      "side": 1,
+      "message": "So I see that `IteratorCloseOnException` only uses the `object` field of the `IteratorRecord`. In all these paths you\u0027re creating an `IteratorRecord` with `next: Undefined` just for calling this, which seems annoying. I don\u0027t think it\u0027s a performance issue, since Torque structs aren\u0027t real allocations, and if the `next` field is unused, the node should get optimized out later. Still, it\u0027s roundabout.\n\nI suggest refactoring `IteratorCloseOnException` to take an iterator object directly, like `IteratorCloseOnExceptionDirect` or something, and then `IteratorCloseOnException` can just be `IteratorCloseOnExceptionDirector(iteratorRecord.object)`.\n\nThen this CL can be simplified.",
+      "revId": "82861ded0ad37138b96f4663d47d4a5560fdec8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "d3ed5e6c_f3c35362",
@@ -31,6 +65,30 @@
       "writtenOn": "2025-02-12T21:47:52Z",
       "side": 1,
       "message": "My understading is that spider monkey tests\u0027 expectations should be updated. For example, the test related to `every` is failing because `Actual [get: every, get: return] and expected [get: every] should have the same contents.` which makes sense to me. If you agree, I will add a comment on the PR about it.",
+      "range": {
+        "startLine": 1541,
+        "startChar": 2,
+        "endLine": 1545,
+        "endChar": 79
+      },
+      "revId": "82861ded0ad37138b96f4663d47d4a5560fdec8c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dafd2547_57ad6b34",
+        "filename": "test/test262/test262.status",
+        "patchSetId": 4
+      },
+      "lineNbr": 1545,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-14T18:31:18Z",
+      "side": 1,
+      "message": "I agree with your analysis. It doesn\u0027t look like these tests have been updated for the upstream normative PR that does the IteratorClose.",
+      "parentUuid": "d3ed5e6c_f3c35362",
       "range": {
         "startLine": 1541,
         "startChar": 2,
