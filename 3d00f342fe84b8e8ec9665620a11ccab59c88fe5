@@ -33,6 +33,24 @@
       "message": "Ilya, I feel like for two float16 values x and y, it must be the case that `x \u003c\u003e y` \u003d\u003d `(float)x \u003c\u003e (float)y` \u003d\u003d `(double)(float)x \u003c\u003e (double)(float)y`. That is, the `static_cast\u003cdouble\u003e` doesn\u0027t do anything. Do you know if that\u0027s true?",
       "revId": "3d00f342fe84b8e8ec9665620a11ccab59c88fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d6e7ca69_751e1bdd",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-02-14T18:40:52Z",
+      "side": 1,
+      "message": "I think the only exception is -0 \u003d\u003d 0. So if x or y !\u003d 0x8000 or 0x0, then it stands. And yes, a cast to double doesn\u0027t add anything here. We actually doesn\u0027t need conversion at all:\n\n\n```suggestion\n  static uint16_t F16_EXP \u003d 0x7C;\n  static uint16_t F16_MAN \u003d 0x3F;\n  return (x \u003d\u003d 0x8000 \u0026\u0026 y \u003d\u003d 0) || (x \u003d\u003d 0 \u0026\u0026 y \u003d\u003d 0x8000) || (x \u003d\u003d y \u0026\u0026 (x \u0026 F16_EXP !\u003d F16_EXP || x \u0026 F16_MAN  \u003d\u003d 0) \u0026\u0026 (y \u0026 F16_EXP !\u003d F16_EXP || y \u0026 F16_MAN \u003d\u003d 0);\n```",
+      "parentUuid": "5f330d5c_de4caac9",
+      "revId": "3d00f342fe84b8e8ec9665620a11ccab59c88fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
