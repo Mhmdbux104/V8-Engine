@@ -200,6 +200,30 @@
       },
       "revId": "efafbc032338e07b08461f163d8a26bc8d94b8e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "524246f0_9b24911e",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-14T16:08:29Z",
+      "side": 1,
+      "message": "the existing `v8_enable_pointer_compression_shared_cage \u003d false` (that\u0027s the current config, right) is fine as the exported gn arg",
+      "parentUuid": "918db97d_06e2649b",
+      "range": {
+        "startLine": 201,
+        "startChar": 22,
+        "endLine": 201,
+        "endChar": 41
+      },
+      "revId": "efafbc032338e07b08461f163d8a26bc8d94b8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
