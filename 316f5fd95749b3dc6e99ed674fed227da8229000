@@ -76,6 +76,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "d4ff6376_d401206d",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4429,
+      "author": {
+        "id": 1378407
+      },
+      "writtenOn": "2025-02-14T18:50:22Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e05de63d_6269786c",
+      "range": {
+        "startLine": 4429,
+        "startChar": 29,
+        "endLine": 4429,
+        "endChar": 47
+      },
+      "revId": "316f5fd95749b3dc6e99ed674fed227da8229000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "1ba79733_33642d27",
@@ -89,6 +113,30 @@
       "writtenOn": "2025-02-14T07:46:43Z",
       "side": 1,
       "message": "why add a second getter?",
+      "range": {
+        "startLine": 4717,
+        "startChar": 23,
+        "endLine": 4717,
+        "endChar": 42
+      },
+      "revId": "316f5fd95749b3dc6e99ed674fed227da8229000",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a382fa90_a22be495",
+        "filename": "src/objects/objects.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 4717,
+      "author": {
+        "id": 1378407
+      },
+      "writtenOn": "2025-02-14T18:50:22Z",
+      "side": 1,
+      "message": "I was just pattern matching and following what seemed like the coding style. Removed since you\u0027re saying it\u0027s unexpected.",
+      "parentUuid": "1ba79733_33642d27",
       "range": {
         "startLine": 4717,
         "startChar": 23,
