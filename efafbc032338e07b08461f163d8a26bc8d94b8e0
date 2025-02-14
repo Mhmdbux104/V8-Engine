@@ -272,6 +272,30 @@
       },
       "revId": "efafbc032338e07b08461f163d8a26bc8d94b8e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "46a4148a_61deb817",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-14T16:30:37Z",
+      "side": 1,
+      "message": "Oops mid-air collision. \nCurrent `v8::IsolateGroup` API is independent from any of the other flags. We\u0027ll keep on using the `i::IsolateGroup` internally anyway, so I think it should be enough to just make the V8 API part hidable (`v8::IsolateGroup` and friends) with a default state \"false\" for Chromium builds.",
+      "parentUuid": "1a522054_32c986ea",
+      "range": {
+        "startLine": 201,
+        "startChar": 22,
+        "endLine": 201,
+        "endChar": 41
+      },
+      "revId": "efafbc032338e07b08461f163d8a26bc8d94b8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
