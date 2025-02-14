@@ -20,6 +20,40 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8ad6f56c_153accd5",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-14T23:42:39Z",
+      "side": 1,
+      "message": "```suggestion\nvoid ProcessPerFunctionCompileHints(const base::Vector\u003cconst uint8_t\u003e\u0026 data,\n```",
+      "revId": "77cfdd4578331097aa2b8f16fbff8de9ec69acaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3602e80c_f74633d9",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-14T23:42:39Z",
+      "side": 1,
+      "message": "Worth doing a `positions.shrink_to_fit()`, since it\u0027ll be live for the duration of the parsing session?",
+      "revId": "77cfdd4578331097aa2b8f16fbff8de9ec69acaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5f9b6010_dc81ab08",
         "filename": "src/parsing/scanner.cc",
         "patchSetId": 6
