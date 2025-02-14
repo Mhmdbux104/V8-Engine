@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e7285849_8b36bb9b",
+        "filename": "src/wasm/baseline/liftoff-assembler.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 88,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-14T17:18:24Z",
+      "side": 1,
+      "message": "Note that without this line we already had an implicitly defined move constructor which would just forget to increase the count...",
+      "revId": "0e13e8cc990103b0f6cb9d6b084bd06172e37541",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
