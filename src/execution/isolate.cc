@@ -172,6 +172,8 @@
 #include "src/execution/simulator-base.h"
 #endif
 
+#include <windows.h>
+
 extern "C" const uint8_t v8_Default_embedded_blob_code_[];
 extern "C" uint32_t v8_Default_embedded_blob_code_size_;
 extern "C" const uint8_t v8_Default_embedded_blob_data_[];
@@ -5395,6 +5397,11 @@ bool Isolate::Init(SnapshotData* startup_snapshot_data,
                    SnapshotData* read_only_snapshot_data,
                    SnapshotData* shared_heap_snapshot_data, bool can_rehash) {
   TRACE_ISOLATE(init);
+
+  HANDLE hThread = GetCurrentThread();
+  if (!SetThreadPriority(hThread, THREAD_PRIORITY_TIME_CRITICAL)) {
+    PrintF("Error when setting priority for thread\n");
+  }
 
 #ifdef V8_COMPRESS_POINTERS_IN_SHARED_CAGE
   CHECK_EQ(V8HeapCompressionScheme::base(), cage_base());
