@@ -822,13 +822,14 @@ class MaglevGraphBuilder {
         ProcessMergePoint(offset, preserve_known_node_aspects);
       }
 
-      if (is_loop_effect_tracking_enabled() && merge_state->is_loop()) {
-        BeginLoopEffects(offset);
-      }
       // We pass nullptr for the `predecessor` argument of StartNewBlock because
       // this block is guaranteed to have a merge_state_, and hence to not have
       // a `predecessor_` field.
       StartNewBlock(offset, /*predecessor*/ nullptr);
+      if (is_loop_effect_tracking_enabled() && merge_state->is_loop()) {
+        DCHECK(current_block_);
+        BeginLoopEffects(current_block_);
+      }
     } else if (V8_UNLIKELY(current_block_ == nullptr)) {
       // If we don't have a current block, the bytecode must be dead (because of
       // some earlier deopt). Mark this bytecode dead too and return.
@@ -1762,7 +1763,7 @@ class MaglevGraphBuilder {
       // part of emitting the store.
       node->ClearUnstableNodeAspects(known_node_aspects());
       if (is_loop_effect_tracking()) {
-        loop_effects_->unstable_aspects_cleared = true;
+        loop_effects_->NodeClearedUnstableAspects(node);
       }
     }
 
@@ -1892,6 +1893,8 @@ class MaglevGraphBuilder {
     // stores within known_node_aspects. For this we could use a stack of
     // stores, which we push on split and pop on merge.
     unobserved_context_slot_stores_.clear();
+
+    current_block_->set_loop_header(TryGetCurrentLoopHeader());
 
     BasicBlock* block = current_block_;
     current_block_ = nullptr;
@@ -2638,7 +2641,7 @@ class MaglevGraphBuilder {
                                     const Function& GetResult);
   MaybeReduceResult TryReduceTypeOf(ValueNode* value);
 
-  void BeginLoopEffects(int loop_header);
+  void BeginLoopEffects(BasicBlock* loop_header);
   void EndLoopEffects(int loop_header);
   void MergeIntoFrameState(BasicBlock* block, int target);
   void MergeDeadIntoFrameState(int target);
@@ -3055,6 +3058,21 @@ class MaglevGraphBuilder {
     return v8_flags.maglev_escape_analysis || v8_flags.maglev_licm;
   }
   bool is_loop_effect_tracking() { return loop_effects_; }
+  inline BasicBlock* TryGetCurrentLoopHeader() {
+    if (!is_loop_effect_tracking()) return nullptr;
+    if (loop_effects_->loop_header) {
+      DCHECK(loop_effects_->loop_header->is_loop());
+      return loop_effects_->loop_header;
+    }
+    // Can happen in peeling
+    if (loop_effects_stack_.size() > 1) {
+      LoopEffects* parent = *(loop_effects_stack_.end() - 2);
+      DCHECK_IMPLIES(parent->loop_header, parent->loop_header->is_loop());
+      return parent->loop_header;
+    }
+    return nullptr;
+  }
+
   LoopEffects* loop_effects_ = nullptr;
   ZoneDeque<LoopEffects*> loop_effects_stack_;
 

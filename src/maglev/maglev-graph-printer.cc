@@ -377,22 +377,27 @@ BlockProcessResult MaglevPrintingVisitor::PreProcessBasicBlock(
     }
     if (const LoopEffects* loop_effects = block->state()->loop_effects()) {
       os_ << " (effects:";
-      if (loop_effects->unstable_aspects_cleared) {
-        if (loop_effects->unstable_aspects_cleared) {
-          os_ << " ua";
-        }
-        if (loop_effects->context_slot_written.size()) {
-          os_ << " c" << loop_effects->context_slot_written.size();
-        }
-        if (loop_effects->objects_written.size()) {
-          os_ << " o" << loop_effects->objects_written.size();
-        }
-        if (loop_effects->keys_cleared.size()) {
-          os_ << " k" << loop_effects->keys_cleared.size();
-        }
+      if (!loop_effects->unstable_aspects_cleared.empty()) {
+        os_ << " ua";
+      }
+      if (loop_effects->context_slot_written.size()) {
+        os_ << " c" << loop_effects->context_slot_written.size();
+      }
+      if (loop_effects->objects_written.size()) {
+        os_ << " o" << loop_effects->objects_written.size();
+      }
+      if (loop_effects->keys_cleared.size()) {
+        os_ << " k" << loop_effects->keys_cleared.size();
       }
       os_ << ")";
     }
+  }
+  if (block->in_loop() && block->AlwaysExecutedInLoop()) {
+    os_ << " (in ";
+    if (block->AlwaysExecutedInLoop()) {
+      os_ << "dominating ";
+    }
+    os_ << "loop: " << graph_labeller_->BlockId(block->loop_header()) << ")";
   }
   os_ << "\n";
 

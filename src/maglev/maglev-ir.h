@@ -1899,6 +1899,10 @@ class NodeBase : public ZoneObject {
     return *(input_base() - index);
   }
 
+  constexpr ValueNode* input_node(int index) const {
+    return input(index).node();
+  }
+
   // Input iterators, use like:
   //
   //  for (Input& input : *node) { ... }
@@ -6289,6 +6293,10 @@ class CheckMaps : public FixedInputNodeT<1, CheckMaps> {
 
   const compiler::ZoneRefSet<Map>& maps() const { return maps_; }
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
+  void ensure_check_heap_object() {
+    set_bitfield(bitfield() |
+                 CheckTypeBitField::encode(CheckType::kCheckHeapObject));
+  }
 
   static constexpr int kReceiverIndex = 0;
   Input& receiver_input() { return input(kReceiverIndex); }
@@ -6778,6 +6786,10 @@ class CheckMapsWithMigration
   static constexpr int kReceiverIndex = 0;
   Input& receiver_input() { return input(kReceiverIndex); }
   CheckType check_type() const { return CheckTypeBitField::decode(bitfield()); }
+  void ensure_check_heap_object() {
+    set_bitfield(bitfield() |
+                 CheckTypeBitField::encode(CheckType::kCheckHeapObject));
+  }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
