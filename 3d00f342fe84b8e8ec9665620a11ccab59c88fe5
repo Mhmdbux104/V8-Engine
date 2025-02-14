@@ -87,6 +87,24 @@
       "parentUuid": "c27a06aa_0c3691ac",
       "revId": "3d00f342fe84b8e8ec9665620a11ccab59c88fe5",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6dc7707d_e339d151",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-14T18:47:08Z",
+      "side": 1,
+      "message": "Wait I\u0027m confused, this is testing for \"is less than\" for sorting, not equality. I suppose we can compute that without conversion at all too, but need to mask for NaN?",
+      "parentUuid": "5112adbe_46830f56",
+      "revId": "3d00f342fe84b8e8ec9665620a11ccab59c88fe5",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
