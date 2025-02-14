@@ -143,6 +143,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "48c1115d_adaa441d",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2093,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-14T17:04:30Z",
+      "side": 1,
+      "message": "I\u0027ve now adapted all remaining use cases excluding the div/rem issue by \"duplicating\" the traps.\nWith `--liftoff-only --no-wasm-lazy-compilation --dump-counters` I couldn\u0027t see any effect on `V8.WasmGeneratedCodeBytes` for either sheets (e.g. due to `ref.cast \u003cabstract heaptype\u003e`) nor on photoshop 2021 (e.g. due to `memory.init`, `memory.fill`, `memory.copy`).\nEither I\u0027m missing something or we deduplicate same ool code for same source location or these modules don\u0027t use any of the affected instructions?\n\nIn either case, I\u0027d say we should be fine with the potential extra bytes?",
+      "parentUuid": "86103227_d1953bcf",
+      "revId": "04907fd43dc97c57c9eb01597aa09d4462e438c6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "5b9d900d_e4a4496b",
         "filename": "src/wasm/baseline/liftoff-compiler.cc",
         "patchSetId": 2
