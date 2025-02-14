@@ -22,6 +22,30 @@
       },
       "revId": "85ca191308b29f09b316e3dcceb0fc4caa9361ef",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ea231ab2_be0cb2c1",
+        "filename": "src/interpreter/bytecode-generator.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3226,
+      "author": {
+        "id": 1323977
+      },
+      "writtenOn": "2025-02-14T09:39:55Z",
+      "side": 1,
+      "message": "I bolted the subject_scope onto the `ForEachStatement` and entered it in the bytecode generator. PTAL 😊",
+      "parentUuid": "b7452498_dd593b25",
+      "range": {
+        "startLine": 3226,
+        "startChar": 0,
+        "endLine": 3226,
+        "endChar": 62
+      },
+      "revId": "85ca191308b29f09b316e3dcceb0fc4caa9361ef",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
