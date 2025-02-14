@@ -1,0 +1,101 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a78999cb_081e4dfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-14T23:40:47Z",
+      "side": 1,
+      "message": "lgtm but I didn\u0027t review the python VLQ encoding closely at all.",
+      "revId": "77cfdd4578331097aa2b8f16fbff8de9ec69acaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5f9b6010_dc81ab08",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-14T23:40:47Z",
+      "side": 1,
+      "message": "Doesn\u0027t seem like this needs to be re-zeroed, unless I\u0027m missing something.",
+      "range": {
+        "startLine": 346,
+        "startChar": 4,
+        "endLine": 346,
+        "endChar": 43
+      },
+      "revId": "77cfdd4578331097aa2b8f16fbff8de9ec69acaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "13b4cb78_b796efca",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-14T23:40:47Z",
+      "side": 1,
+      "message": "How was 3 chosen?",
+      "revId": "77cfdd4578331097aa2b8f16fbff8de9ec69acaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9fbf9c8c_bfc844db",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-14T23:40:47Z",
+      "side": 1,
+      "message": "Nit: `idx` instead of `ix`?",
+      "range": {
+        "startLine": 771,
+        "startChar": 9,
+        "endLine": 771,
+        "endChar": 48
+      },
+      "revId": "77cfdd4578331097aa2b8f16fbff8de9ec69acaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f612137b_855b2faf",
+        "filename": "tools/explicit-compile-hints/generate-explicit-function-compile-hints.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-14T23:40:47Z",
+      "side": 1,
+      "message": "To make sure I understand, the `parse-function` event is for functions that were preparsed then actually got lazily parsed (i.e. run at least once)?",
+      "revId": "77cfdd4578331097aa2b8f16fbff8de9ec69acaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
