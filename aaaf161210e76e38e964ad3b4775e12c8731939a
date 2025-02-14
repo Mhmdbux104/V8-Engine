@@ -16,6 +16,23 @@
       "message": "Backprting to 13.4",
       "revId": "aaaf161210e76e38e964ad3b4775e12c8731939a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "0fcf08f5_b04b8f37",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-14T15:38:23Z",
+      "side": 1,
+      "message": "Do you need this backport for your own downstream pipelines? I\u0027m not sure whether backmerging upstream might kick off something on our side (respins or whatever)",
+      "revId": "aaaf161210e76e38e964ad3b4775e12c8731939a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
