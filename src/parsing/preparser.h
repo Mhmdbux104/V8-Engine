@@ -416,14 +416,14 @@ class PreParserStatement {
   PreParserStatementList cases() { return PreParserStatementList(); }
 
   void set_scope(Scope* scope) {}
+  void set_subject_scope(Scope* scope) {}
   void Initialize(const PreParserExpression& cond, PreParserStatement body,
                   const SourceRange& body_range = {}) {}
   void Initialize(PreParserStatement init, const PreParserExpression& cond,
                   PreParserStatement next, PreParserStatement body,
                   const SourceRange& body_range = {}) {}
   void Initialize(PreParserExpression each, const PreParserExpression& subject,
-                  PreParserStatement body, const SourceRange& body_range = {}) {
-  }
+                  PreParserStatement body, Scope* subject_scope) {}
 
  protected:
   enum Type {
