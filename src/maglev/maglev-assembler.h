@@ -631,6 +631,9 @@ class V8_EXPORT_PRIVATE MaglevAssembler : public MacroAssembler {
   inline void JumpIfByte(Condition cc, Register value, int32_t byte,
                          Label* target, Label::Distance distance = Label::kFar);
 
+  inline void JumpIfNotUndefinedNan(DoubleRegister value, Register scratch,
+                                    Label* target,
+                                    Label::Distance distance = Label::kFar);
   inline void JumpIfHoleNan(DoubleRegister value, Register scratch,
                             Label* target,
                             Label::Distance distance = Label::kFar);
