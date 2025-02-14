@@ -176,6 +176,30 @@
       },
       "revId": "efafbc032338e07b08461f163d8a26bc8d94b8e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "918db97d_06e2649b",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-14T16:04:10Z",
+      "side": 1,
+      "message": "sorry, do we want new exported config, like v8_enable_isolate_groups for this new API?",
+      "parentUuid": "13b36b0e_0188095a",
+      "range": {
+        "startLine": 201,
+        "startChar": 22,
+        "endLine": 201,
+        "endChar": 41
+      },
+      "revId": "efafbc032338e07b08461f163d8a26bc8d94b8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
