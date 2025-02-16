@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "88aa0f4a_3f1d3886",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1545467
+      },
+      "writtenOn": "2025-02-16T03:00:01Z",
+      "side": 1,
+      "message": "Hey, Rezvan. PTAL.\nI was bored on a plane and played a little bit with `HandleRemainingNibbles`\u0027s performance.\nFill free to disregard if you think performance benefits are neglegible comparing to the introduced complexity.\nYou can check microbenchmarking results here as well https://quick-bench.com/q/1U17tNLDUqImJkiqQ_vnYChqC0s",
+      "revId": "a4b198c53e4e317307f7929c28d009fb94305b2f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
