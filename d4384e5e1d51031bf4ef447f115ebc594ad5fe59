@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd61e30a_15354ce9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-17T10:17:57Z",
+      "side": 1,
+      "message": "LGTM with a comment.",
+      "revId": "d4384e5e1d51031bf4ef447f115ebc594ad5fe59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eaf1b9e6_832f04cb",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-17T10:17:57Z",
+      "side": 1,
+      "message": "`1u` (or `1\u003c\u003c30`), otherwise it\u0027s undefined behavior.",
+      "range": {
+        "startLine": 215,
+        "startChar": 53,
+        "endLine": 215,
+        "endChar": 54
+      },
+      "revId": "d4384e5e1d51031bf4ef447f115ebc594ad5fe59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
