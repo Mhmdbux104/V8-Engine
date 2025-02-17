@@ -244,11 +244,14 @@ HeapAllocator::AllocateRawWith(int size, AllocationType allocation,
 template <typename Function>
 auto HeapAllocator::TryCustomAllocateWithRetry(Function&& Allocate,
                                                AllocationType allocation) {
+  if (auto maybe = Allocate()) {
+    return maybe;
+  }
   for (int i = 0; i < 2; ++i) {
+    CollectAllAvailableGarbage(allocation);
     if (auto maybe = Allocate()) {
       return maybe;
     }
-    CollectAllAvailableGarbage(allocation);
   }
 
   return typename std::invoke_result<Function>::type();
