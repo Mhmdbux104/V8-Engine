@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b241bba8_67acba0d",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/loop_mutations_expected.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 30,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-17T20:23:11Z",
+      "side": 1,
+      "message": "Note, a couple of assignments to the loop variable where part of the original code. The changes from the fuzzer are all marked with comments.",
+      "range": {
+        "startLine": 30,
+        "startChar": 2,
+        "endLine": 30,
+        "endChar": 16
+      },
+      "revId": "b80f7a666da83e5c6ec7dbe1e412062af3d120b2",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

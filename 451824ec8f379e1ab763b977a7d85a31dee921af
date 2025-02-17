@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "47208198_8e0bd8ed",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/loop_mutations_expected.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 20,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-17T20:23:11Z",
+      "side": 1,
+      "message": "Note: in view 2..3 it looks like there are a couple of arbitrary changes from the VariableOrObjectMutator first. This is because this mutator\u0027s traversal runs after the VariableMutator in the default order. The VariableMutator has a small change below, which changes all the subsequent pseudo-random stuff.",
+      "range": {
+        "startLine": 20,
+        "startChar": 2,
+        "endLine": 20,
+        "endChar": 32
+      },
+      "revId": "451824ec8f379e1ab763b977a7d85a31dee921af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7fdca2f8_fbeee907",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/loop_mutations_expected.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-17T20:23:11Z",
+      "side": 1,
+      "message": "Here is a fix in the view 2..3: Previously __v_1 was wrongly replaced with the loop variable __v_7.",
+      "range": {
+        "startLine": 21,
+        "startChar": 2,
+        "endLine": 21,
+        "endChar": 7
+      },
+      "revId": "451824ec8f379e1ab763b977a7d85a31dee921af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "56e0a046_f59136b0",
+        "filename": "tools/clusterfuzz/js_fuzzer/test_data/loop_mutations_expected.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 28,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-17T20:23:11Z",
+      "side": 1,
+      "message": "Also here (view 3..5): Some of the wrong assignments to __v_7 are now dropped. In the original code, there were a few assigmnets however, which still remain as intended.",
+      "range": {
+        "startLine": 28,
+        "startChar": 2,
+        "endLine": 28,
+        "endChar": 16
+      },
+      "revId": "451824ec8f379e1ab763b977a7d85a31dee921af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
