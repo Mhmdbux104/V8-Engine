@@ -155,6 +155,7 @@ void FeedbackVector::set_osr_urgency(int urgency) {
 }
 
 void FeedbackVector::reset_osr_urgency() { set_osr_urgency(0); }
+void FeedbackVector::lower_osr_urgency() { set_osr_urgency(osr_urgency() - 1); }
 
 void FeedbackVector::RequestOsrAtNextOpportunity() {
   set_osr_urgency(kMaxOsrUrgency);

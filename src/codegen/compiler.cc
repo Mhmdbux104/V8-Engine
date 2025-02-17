@@ -1345,19 +1345,21 @@ MaybeHandle<Code> GetOrCompileOptimized(
     Isolate* isolate, DirectHandle<JSFunction> function, ConcurrencyMode mode,
     CodeKind code_kind, BytecodeOffset osr_offset = BytecodeOffset::None(),
     CompileResultBehavior result_behavior = CompileResultBehavior::kDefault) {
+  if (IsOSR(osr_offset)) {
+    function->PrintOptimizationStatus(
+        "^%s (osr %i)", CodeKindToString(code_kind), osr_offset.ToInt());
+  } else {
+    function->PrintOptimizationStatus("^%s", CodeKindToString(code_kind));
+  }
   DCHECK(CodeKindIsOptimizedJSFunction(code_kind));
 
   DirectHandle<SharedFunctionInfo> shared(function->shared(), isolate);
 
-  // Reset the OSR urgency. If we enter a function OSR should not be triggered.
-  // If we are in fact in a loop we should avoid triggering this compilation
-  // request on every iteration and thereby skipping other interrupts.
-  function->feedback_vector()->reset_osr_urgency();
-
   // Clear the optimization marker on the function so that we don't try to
   // re-optimize.
-  if (!IsOSR(osr_offset)) {
-    function->ResetTieringRequests();
+  if (IsOSR(osr_offset)) {
+    function->feedback_vector()->reset_osr_urgency();
+  } else {
     // Always reset the OSR urgency to ensure we reset it on function entry.
     int invocation_count =
         function->feedback_vector()->invocation_count(kRelaxedLoad);
@@ -1370,6 +1372,12 @@ MaybeHandle<Code> GetOrCompileOptimized(
                                                         kRelaxedStore);
       return {};
     }
+    // Reset the OSR urgency. If we enter a function OSR should not be
+    // triggered. If we are in fact in a loop we should avoid triggering this
+    // compilation request on every iteration and thereby skipping other
+    // interrupts.
+    function->feedback_vector()->reset_osr_urgency();
+    function->ResetTieringRequests();
   }
 
   // TODO(v8:7700): Distinguish between Maglev and Turbofan.
@@ -1400,9 +1408,7 @@ MaybeHandle<Code> GetOrCompileOptimized(
 
     if (IsOSR(osr_offset)) {
       // One OSR job per function at a time.
-      if (function->osr_tiering_in_progress()) {
-        return {};
-      }
+      if (function->osr_tiering_in_progress()) return {};
     }
   }
 
@@ -3020,8 +3026,8 @@ bool Compiler::Compile(Isolate* isolate, DirectHandle<JSFunction> function,
   // which means we are compiling after a bytecode flush.
   // TODO(verwaest/mythria): Investigate if allocating feedback vector
   // immediately after a flush would be better.
-  JSFunction::InitializeFeedbackCell(function, is_compiled_scope, true);
   function->ResetTieringRequests();
+  JSFunction::InitializeFeedbackCell(function, is_compiled_scope, true);
 
   function->UpdateCode(*code);
 
@@ -3164,7 +3170,6 @@ bool Compiler::FinalizeBackgroundCompileTask(BackgroundCompileTask* task,
 void Compiler::CompileOptimized(Isolate* isolate,
                                 DirectHandle<JSFunction> function,
                                 ConcurrencyMode mode, CodeKind code_kind) {
-  function->PrintOptimizationStatus("^%s", CodeKindToString(code_kind));
   DCHECK(CodeKindIsOptimizedJSFunction(code_kind));
   DCHECK(AllowCompilation::IsAllowed(isolate));
 
@@ -4474,7 +4479,6 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
 
   DirectHandle<JSFunction> function = job->function();
   BytecodeOffset osr_offset = job->osr_offset();
-  function->SetTieringInProgress(false, osr_offset);
 
   if (function->ActiveTierIsTurbofan(isolate) && !job->is_osr()) {
     CompilerTracer::TraceAbortedMaglevCompile(
@@ -4518,6 +4522,7 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
             CachedTieringDecision::kEarlySparkplug) {
       shared->set_cached_tiering_decision(CachedTieringDecision::kEarlyMaglev);
     }
+    function->SetTieringInProgress(false, osr_offset);
     CompilerTracer::TraceFinishMaglevCompile(
         isolate, function, job->is_osr(), job->prepare_in_ms(),
         job->execute_in_ms(), job->finalize_in_ms());
