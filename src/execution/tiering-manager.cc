@@ -185,10 +185,13 @@ int InterruptBudgetFor(Isolate* isolate, std::optional<CodeKind> code_kind,
       function->GetRequestedOptimizationIfAny(isolate);
   if (existing_request == CodeKind::TURBOFAN_JS ||
       (code_kind.has_value() && code_kind.value() == CodeKind::TURBOFAN_JS)) {
-    return v8_flags.invocation_count_for_osr * bytecode_length;
+    int urgency = function->feedback_vector()->osr_urgency();
+    return (v8_flags.invocation_count_for_osr * bytecode_length) >> urgency;
   }
   if (maglev::IsMaglevOsrEnabled() && existing_request == CodeKind::MAGLEV) {
-    return v8_flags.invocation_count_for_maglev_osr * bytecode_length;
+    int urgency = function->feedback_vector()->osr_urgency();
+    return (v8_flags.invocation_count_for_maglev_osr * bytecode_length) >>
+           urgency;
   }
   if (TiersUpToMaglev(code_kind) &&
       !function->IsTieringRequestedOrInProgress()) {
