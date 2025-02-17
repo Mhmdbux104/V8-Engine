@@ -161,6 +161,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "eb7931bf_c1f820f8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2025-02-17T14:17:38Z",
+      "side": 1,
+      "message": "thanks, will try to get to it after tc39 :)",
+      "parentUuid": "48e0c5b9_d2797c39",
+      "revId": "d4384e5e1d51031bf4ef447f115ebc594ad5fe59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eaf1b9e6_832f04cb",
@@ -174,6 +192,30 @@
       "writtenOn": "2025-02-17T10:17:57Z",
       "side": 1,
       "message": "`1u` (or `1\u003c\u003c30`), otherwise it\u0027s undefined behavior.",
+      "range": {
+        "startLine": 215,
+        "startChar": 53,
+        "endLine": 215,
+        "endChar": 54
+      },
+      "revId": "d4384e5e1d51031bf4ef447f115ebc594ad5fe59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d51ec8ea_a15314e6",
+        "filename": "src/objects/bigint.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 215,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2025-02-17T14:17:38Z",
+      "side": 1,
+      "message": "done",
+      "parentUuid": "eaf1b9e6_832f04cb",
       "range": {
         "startLine": 215,
         "startChar": 53,
