@@ -816,7 +816,7 @@ EXTERNAL_POINTER_ACCESSORS(WasmContinuationObject, jmpbuf, Address,
                            kJmpbufOffset, kWasmContinuationJmpbufTag)
 
 EXTERNAL_POINTER_ACCESSORS(WasmContinuationObject, stack, Address, kStackOffset,
-                           kWasmStackMemoryTag)
+                           kWasmManagedStackMemoryTag)
 
 #include "src/objects/object-macros-undef.h"
 
