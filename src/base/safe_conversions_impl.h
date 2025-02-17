@@ -2,15 +2,15 @@
 // Use of this source code is governed by a BSD-style license that can be
 // found in the LICENSE file.
 
+#ifndef V8_BASE_SAFE_CONVERSIONS_IMPL_H_
+#define V8_BASE_SAFE_CONVERSIONS_IMPL_H_
+
 // Slightly adapted for inclusion in V8.
 // Copyright 2014 the V8 project authors. All rights reserved.
 // List of adaptations:
 // - include guard names
 // - wrap in v8 namespace
 // - formatting (git cl format)
-
-#ifndef V8_BASE_SAFE_CONVERSIONS_IMPL_H_
-#define V8_BASE_SAFE_CONVERSIONS_IMPL_H_
 
 #include <stddef.h>
 #include <stdint.h>
