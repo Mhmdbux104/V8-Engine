@@ -1299,7 +1299,11 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       CheckTypeIs(node, Type::Boolean());
       break;
     case IrOpcode::kNumberIsFloat64Hole:
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+      CheckValueInputIs(node, 0, Type::NumberOrUndefinedOrHole());
+#else
       CheckValueInputIs(node, 0, Type::NumberOrHole());
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
       CheckTypeIs(node, Type::Boolean());
       break;
     case IrOpcode::kNumberIsFinite:
@@ -1483,6 +1487,8 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
     }
     case IrOpcode::kChangeFloat64ToTaggedPointer:
       break;
+    case IrOpcode::kChangeFloat64OrUndefinedToTagged:
+      break;
     case IrOpcode::kChangeTaggedToBit: {
       // Boolean /\ TaggedPtr -> Boolean /\ UntaggedInt1
       // TODO(neis): Activate once ChangeRepresentation works in typer.
@@ -1558,6 +1564,10 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
     case IrOpcode::kCheckNumber:
       CheckValueInputIs(node, 0, Type::Any());
       CheckTypeIs(node, Type::Number());
+      break;
+    case IrOpcode::kCheckNumberOrUndefined:
+      CheckValueInputIs(node, 0, Type::Any());
+      CheckTypeIs(node, Type::NumberOrUndefined());
       break;
     case IrOpcode::kCheckNumberFitsInt32:
       CheckValueInputIs(node, 0, Type::Any());
@@ -1639,12 +1649,20 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       CheckTypeIs(node, Type::Number());
       break;
     case IrOpcode::kCheckFloat64Hole:
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+      CheckValueInputIs(node, 0, Type::NumberOrUndefinedOrHole());
+#else
       CheckValueInputIs(node, 0, Type::NumberOrHole());
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
       CheckTypeIs(node, Type::NumberOrUndefined());
       break;
     case IrOpcode::kChangeFloat64HoleToTagged:
       CheckValueInputIs(node, 0, Type::NumberOrHole());
       CheckTypeIs(node, Type::NumberOrUndefined());
+      break;
+    case IrOpcode::kChangeFloat64OrUndefinedOrHoleToTagged:
+      CheckValueInputIs(node, 0, Type::NumberOrUndefinedOrHole());
+      CheckTypeIs(node, Type::NumberOrUndefinedOrHole());
       break;
     case IrOpcode::kCheckNotTaggedHole:
       CheckValueInputIs(node, 0, Type::Any());
@@ -1731,8 +1749,13 @@ void Verifier::Visitor::Check(Node* node, const AllNodes& all) {
       CheckNotTyped(node);
       break;
     case IrOpcode::kNumberSilenceNaN:
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+      CheckValueInputIs(node, 0, Type::NumberOrUndefined());
+      CheckTypeIs(node, Type::NumberOrUndefined());
+#else
       CheckValueInputIs(node, 0, Type::Number());
       CheckTypeIs(node, Type::Number());
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
       break;
     case IrOpcode::kMapGuard:
       CheckNotTyped(node);

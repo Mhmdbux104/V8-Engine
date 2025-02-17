@@ -1379,6 +1379,7 @@ void AccessorAssembler::HandleStoreICHandlerCase(
   Label if_proto_handler(this), call_handler(this),
       store_transition_or_global_or_accessor(this);
 
+  // Print("HandleStoreICHandlerCase [0]");
   Branch(TaggedIsSmi(handler), &if_smi_handler, &if_nonsmi_handler);
 
   Label if_slow(this);
@@ -1387,6 +1388,7 @@ void AccessorAssembler::HandleStoreICHandlerCase(
   // for the encoding format.
   BIND(&if_smi_handler);
   {
+    // Print("HandleStoreICHandlerCase [1]");
     TNode<Object> holder = p->receiver();
     TNode<Int32T> handler_word = SmiToInt32(CAST(handler));
 
@@ -1429,6 +1431,7 @@ void AccessorAssembler::HandleStoreICHandlerCase(
     if (!p->IsAnyDefineOwn()) {
       BIND(&dictionary_found);
       {
+        // Print("HandleStoreICHandlerCase [2]");
         Label if_constant(this), done(this);
         TNode<Uint32T> details =
             LoadDetailsByKeyIndex(properties, var_name_index.value());
@@ -1450,6 +1453,8 @@ void AccessorAssembler::HandleStoreICHandlerCase(
     }
     BIND(&if_fast_smi);
     {
+      // Print("HandleStoreICHandlerCase [3]");
+
       Label data(this), shared_struct_field(this), native_data_property(this);
       GotoIf(Word32Equal(handler_kind, STORE_KIND(kNativeDataProperty)),
              &native_data_property);
@@ -1483,6 +1488,8 @@ void AccessorAssembler::HandleStoreICHandlerCase(
 
     BIND(&if_slow);
     {
+      // Print("HandleStoreICHandlerCase [4]");
+
       Comment("store_slow");
       // The slow case calls into the runtime to complete the store without
       // causing an IC miss that would otherwise cause a transition to the
@@ -1506,6 +1513,8 @@ void AccessorAssembler::HandleStoreICHandlerCase(
 
   BIND(&if_nonsmi_handler);
   {
+    // Print("HandleStoreICHandlerCase [5]");
+
     TNode<HeapObjectReference> ref_handler = CAST(handler);
     GotoIf(IsWeakOrCleared(ref_handler),
            &store_transition_or_global_or_accessor);
@@ -1515,6 +1524,8 @@ void AccessorAssembler::HandleStoreICHandlerCase(
 
     BIND(&if_proto_handler);
     {
+      // Print("HandleStoreICHandlerCase [5a]");
+
       // Note, although DefineOwnICs don't reqiure checking for prototype
       // chain modifications the proto handlers shape is still used for
       // StoreHandler::StoreElementTransition in order to store both Code
@@ -1526,6 +1537,8 @@ void AccessorAssembler::HandleStoreICHandlerCase(
     // |handler| is a heap object. Must be code, call it.
     BIND(&call_handler);
     {
+      // Print("HandleStoreICHandlerCase [5b]");
+
       TNode<Code> code_handler = CAST(strong_handler);
       TailCallStub(StoreWithVectorDescriptor{}, code_handler, p->context(),
                    p->receiver(), p->name(), p->value(), p->slot(),
@@ -1535,6 +1548,8 @@ void AccessorAssembler::HandleStoreICHandlerCase(
 
   BIND(&store_transition_or_global_or_accessor);
   {
+    // Print("HandleStoreICHandlerCase [6]");
+
     // Load value or miss if the {handler} weak cell is cleared.
     CSA_DCHECK(this, IsWeakOrCleared(handler));
     TNode<HeapObject> strong_handler = GetHeapObjectAssumeWeak(handler, miss);
@@ -1782,6 +1797,8 @@ void AccessorAssembler::OverwriteExistingFastDataProperty(
           StoreObjectField(object, field_offset, heap_number);
         } else {
           GotoIf(IsPropertyDetailsConst(details), slow);
+          CSA_DCHECK(this, Word32Equal(Int32Constant(0),
+                                       IsDoubleUndefined(double_value)));
           TNode<HeapNumber> heap_number =
               CAST(LoadObjectField(object, field_offset));
           StoreHeapNumberValue(heap_number, double_value);
@@ -1846,6 +1863,8 @@ void AccessorAssembler::OverwriteExistingFastDataProperty(
           TNode<HeapNumber> heap_number =
               CAST(LoadPropertyArrayElement(properties, backing_store_index));
           TNode<Float64T> double_value = ChangeNumberToFloat64(CAST(value));
+          CSA_DCHECK(this, Word32Equal(Int32Constant(0),
+                                       IsDoubleUndefined(double_value)));
           StoreHeapNumberValue(heap_number, double_value);
           Goto(&done);
         }
@@ -1956,6 +1975,7 @@ void AccessorAssembler::HandleStoreICProtoHandler(
              &if_transitioning_element_store);
       BIND(&if_element_store);
       {
+        // // Print("HandleStoreICProtoHandler [0]", code_handler);
         TailCallStub(StoreWithVectorDescriptor{}, code_handler, p->context(),
                      p->receiver(), p->name(), p->value(), p->slot(),
                      p->vector());
@@ -1967,8 +1987,10 @@ void AccessorAssembler::HandleStoreICProtoHandler(
             LoadHandlerDataField(handler, 1);
         TNode<Map> transition_map =
             CAST(GetHeapObjectAssumeWeak(maybe_transition_map, miss));
+        // Print("HandleStoreICProtoHandler [1]");
 
         GotoIf(IsDeprecatedMap(transition_map), miss);
+        // Print("HandleStoreICProtoHandler [2]");
 
         TailCallStub(StoreTransitionDescriptor{}, code_handler, p->context(),
                      p->receiver(), p->name(), transition_map, p->value(),
@@ -1999,6 +2021,7 @@ void AccessorAssembler::HandleStoreICProtoHandler(
   {
     Label if_add_normal(this), if_store_global_proxy(this), if_api_setter(this),
         if_accessor(this), if_native_data_property(this);
+    // Print("HandleStoreICProtoHandler [3]");
 
     CSA_DCHECK(this, TaggedIsSmi(smi_handler));
     TNode<Int32T> handler_word = SmiToInt32(CAST(smi_handler));
@@ -2032,6 +2055,8 @@ void AccessorAssembler::HandleStoreICProtoHandler(
 
     BIND(&if_add_normal);
     {
+      // Print("HandleStoreICProtoHandler [4]");
+
       // This is a case of "transitioning store" to a dictionary mode object
       // when the property does not exist. The "existing property" case is
       // covered above by LookupOnLookupStartObject bit handling of the smi
@@ -2055,6 +2080,8 @@ void AccessorAssembler::HandleStoreICProtoHandler(
 
     BIND(&if_accessor);
     {
+      // Print("HandleStoreICProtoHandler [5]");
+
       Comment("accessor_store");
       // The "holder" slot (data1) in the from-prototype StoreHandler is
       // instead directly the setter function.
@@ -2072,6 +2099,8 @@ void AccessorAssembler::HandleStoreICProtoHandler(
 
     BIND(&if_api_setter);
     {
+      // Print("HandleStoreICProtoHandler [6]");
+
       Comment("api_setter");
       CSA_DCHECK(this, TaggedIsNotSmi(handler));
       TNode<FunctionTemplateInfo> function_template_info = CAST(holder);
@@ -2111,6 +2140,8 @@ void AccessorAssembler::HandleStoreICProtoHandler(
 
     BIND(&if_store_global_proxy);
     {
+      // Print("HandleStoreICProtoHandler [7]");
+
       ExitPoint direct_exit(this);
       // StoreGlobalIC_PropertyCellCase doesn't properly handle private names
       // but they are not expected here anyway.
@@ -2542,8 +2573,8 @@ void AccessorAssembler::EmitElementLoad(
       if (access_mode == LoadAccessMode::kHas) {
         exit_point->Return(TrueConstant());
       } else {
-        *var_double_value =
-            LoadFixedDoubleArrayElement(CAST(elements), intptr_index);
+        *var_double_value = LoadFixedDoubleArrayElement(
+            CAST(elements), intptr_index, nullptr, nullptr);
         Goto(rebox_double);
       }
     }
@@ -2552,13 +2583,13 @@ void AccessorAssembler::EmitElementLoad(
     {
       Comment("holey double elements");
       if (access_mode == LoadAccessMode::kHas) {
-        LoadFixedDoubleArrayElement(CAST(elements), intptr_index, if_hole,
-                                    MachineType::None());
+        LoadFixedDoubleArrayElement(CAST(elements), intptr_index, nullptr,
+                                    if_hole, MachineType::None());
         exit_point->Return(TrueConstant());
       } else {
 #ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
         Label if_undefined(this);
-        TNode<Float64T> value = LoadFixedDoubleArrayElementWithUndefinedCheck(
+        TNode<Float64T> value = LoadFixedDoubleArrayElement(
             CAST(elements), intptr_index, &if_undefined, if_hole);
         *var_double_value = value;
         Goto(rebox_double);
@@ -4092,7 +4123,10 @@ void AccessorAssembler::StoreGlobalIC_PropertyCellCase(
 void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
   Label miss(this, Label::kDeferred);
   {
+    // static_assert(false); // Follow through here where we should trigger the
+    // transition from PACKED_DOUBLE_ELEMENTS to HOLEY_DOUBLE_ELEMENTS.
     TVARIABLE(MaybeObject, var_handler);
+    // Print("KeyedStoreIC");
 
     Label if_handler(this, &var_handler),
         try_polymorphic(this, Label::kDeferred),
@@ -4100,10 +4134,13 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
         no_feedback(this, Label::kDeferred),
         try_polymorphic_name(this, Label::kDeferred);
 
+    // Print("KeyedStoreIC [0]");
     TNode<Map> receiver_map = LoadReceiverMap(p->receiver());
     GotoIf(IsDeprecatedMap(receiver_map), &miss);
+    // Print("KeyedStoreIC [1]");
 
     GotoIf(IsUndefined(p->vector()), &no_feedback);
+    // Print("KeyedStoreIC [2]");
 
     // Check monomorphic case.
     TNode<HeapObjectReference> weak_receiver_map = MakeWeak(receiver_map);
@@ -4112,6 +4149,7 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
                            &if_handler, &var_handler, &try_polymorphic);
     BIND(&if_handler);
     {
+      // Print("KeyedStoreIC [3]");
       Comment("KeyedStoreIC_if_handler");
       HandleStoreICHandlerCase(p, var_handler.value(), &miss,
                                ICMode::kNonGlobalIC, kSupportElements);
@@ -4120,6 +4158,7 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
     BIND(&try_polymorphic);
     TNode<HeapObject> strong_feedback = GetHeapObjectIfStrong(feedback, &miss);
     {
+      // Print("KeyedStoreIC [4]");
       // CheckPolymorphic case.
       Comment("KeyedStoreIC_try_polymorphic");
       GotoIfNot(IsWeakFixedArrayMap(LoadMap(strong_feedback)),
@@ -4130,6 +4169,7 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
 
     BIND(&try_megamorphic);
     {
+      // Print("KeyedStoreIC [5]");
       // Check megamorphic case.
       Comment("KeyedStoreIC_try_megamorphic");
       Branch(TaggedEqual(strong_feedback, MegamorphicSymbolConstant()),
@@ -4138,6 +4178,7 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
 
     BIND(&no_feedback);
     {
+      // Print("KeyedStoreIC [6]");
       TailCallBuiltin(Builtin::kKeyedStoreIC_Megamorphic, p->context(),
                       p->receiver(), p->name(), p->value(), p->slot(),
                       p->vector());
@@ -4145,6 +4186,7 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
 
     BIND(&try_polymorphic_name);
     {
+      // Print("KeyedStoreIC [7]");
       // We might have a name in feedback, and a fixed array in the next slot.
       Comment("KeyedStoreIC_try_polymorphic_name");
       GotoIfNot(TaggedEqual(strong_feedback, p->name()), &miss);
@@ -4159,6 +4201,7 @@ void AccessorAssembler::KeyedStoreIC(const StoreICParameters* p) {
   }
   BIND(&miss);
   {
+    // Print("KeyedStoreIC [8]");
     Comment("KeyedStoreIC_miss");
     TailCallRuntime(Runtime::kKeyedStoreIC_Miss, p->context(), p->value(),
                     p->slot(), p->vector(), p->receiver(), p->name());

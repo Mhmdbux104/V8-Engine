@@ -6518,6 +6518,9 @@ MaybeReduceResult MaglevGraphBuilder::TryBuildElementLoadOnJSArrayOrJSObject(
   auto emit_load = [&]() -> MaybeReduceResult {
     ValueNode* result;
     if (elements_kind == HOLEY_DOUBLE_ELEMENTS) {
+      // std::cout << "CTHAU: " << CanTreatHoleAsUndefined(maps)
+      //           << ", LMHH: " << LoadModeHandlesHoles(load_mode) <<
+      //           std::endl;
       result = BuildLoadHoleyFixedDoubleArrayElement(
           elements_array, index,
           CanTreatHoleAsUndefined(maps) && LoadModeHandlesHoles(load_mode));
