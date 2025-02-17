@@ -16,6 +16,46 @@
       "message": "PTAL (and ignore the Windows failure, I\u0027ll add the missing V8_EXPORT_PRIVATE before landing ;) )",
       "revId": "9f57900c5dc7980474d8e69a2d611cd712726976",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66c816cd_2cb602b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-17T16:02:16Z",
+      "side": 1,
+      "message": "LGTM with nit",
+      "revId": "9f57900c5dc7980474d8e69a2d611cd712726976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b06436b7_66cb6e60",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-17T16:02:16Z",
+      "side": 1,
+      "message": "nit: Could use `std::adjacent_find` for this.",
+      "range": {
+        "startLine": 257,
+        "startChar": 4,
+        "endLine": 258,
+        "endChar": 49
+      },
+      "revId": "9f57900c5dc7980474d8e69a2d611cd712726976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
