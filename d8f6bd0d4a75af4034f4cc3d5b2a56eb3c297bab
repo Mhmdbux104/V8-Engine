@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b3682d00_dfc51bd5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-17T10:41:10Z",
+      "side": 1,
+      "message": "Let me know when you consider this done, and I\u0027ll to a final review. Also happy to discuss things further and try to fix all remaining problems in this one CL.",
+      "revId": "d8f6bd0d4a75af4034f4cc3d5b2a56eb3c297bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c728fc2_5000a8b2",
@@ -20,6 +37,64 @@
         "endLine": 2407,
         "endChar": 61
       },
+      "revId": "d8f6bd0d4a75af4034f4cc3d5b2a56eb3c297bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ed263b75_d8317f11",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2407,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-17T10:41:10Z",
+      "side": 1,
+      "message": "Nope, no gp scratch registers on ia32. Because we don\u0027t have many gp registers anyway.\nWe should carefully check this, but it seems as if this scratch register is not used anyway, because we have the root register and we should be able to address the external reference directly as an operand (see `ExternalReferenceAsOperand`, which is where this scratch register is being used). Maybe we can just pass `no_reg`, with a comment?\n\nThe `CacheStatePreservingTempRegisters` scope could use some comments, but it\u0027s indeed meant for similar use cases. It uses free registers if there are any, and otherwise it pushes registers to the stack to make them available as scratch registers, and pops them back on destruction. We obviously shouldn\u0027t jump to OOL code while this scope object is alive, but otherwise this \"push and pop\" approach is generally an escape hatch to avoid spilling even if there are no free registers.",
+      "parentUuid": "0c728fc2_5000a8b2",
+      "range": {
+        "startLine": 2407,
+        "startChar": 18,
+        "endLine": 2407,
+        "endChar": 61
+      },
+      "revId": "d8f6bd0d4a75af4034f4cc3d5b2a56eb3c297bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d2dfd5e3_7a95f577",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 2093,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-17T10:41:10Z",
+      "side": 1,
+      "message": "Note: Here it\u0027s really unfortunate that we allocate OOL code which we might never actually use (if the `emit_type_conversion` method returns `false`). But that should be a super rare case, because the C-call which we emit then is quite expensive anyway.",
+      "revId": "d8f6bd0d4a75af4034f4cc3d5b2a56eb3c297bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "44009670_d7855e27",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7446,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-17T10:41:10Z",
+      "side": 1,
+      "message": "This is a weird design: We first allocate the `TypeCheck`, then we *always* (AFAICS) call the `Initialize` method. This is probably to be able to call private methods in the `LiftoffCompiler` in the `Initialize` method?\nIf so, it should probably be a method which creates, initializes, and then returns the `TypeCheck` object. But that\u0027s a separate refactoring.",
       "revId": "d8f6bd0d4a75af4034f4cc3d5b2a56eb3c297bab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
