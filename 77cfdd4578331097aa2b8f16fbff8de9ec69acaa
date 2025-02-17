@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1f0b53f_e5b1e167",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 6
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-02-17T08:46:04Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "77cfdd4578331097aa2b8f16fbff8de9ec69acaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8ad6f56c_153accd5",
@@ -35,6 +52,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "f27e6926_e01b3e2f",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 255,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-02-17T08:46:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "8ad6f56c_153accd5",
+      "revId": "77cfdd4578331097aa2b8f16fbff8de9ec69acaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3602e80c_f74633d9",
@@ -48,6 +83,24 @@
       "writtenOn": "2025-02-14T23:42:39Z",
       "side": 1,
       "message": "Worth doing a `positions.shrink_to_fit()`, since it\u0027ll be live for the duration of the parsing session?",
+      "revId": "77cfdd4578331097aa2b8f16fbff8de9ec69acaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ecce5ed5_c93406bf",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 274,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-02-17T08:46:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "3602e80c_f74633d9",
       "revId": "77cfdd4578331097aa2b8f16fbff8de9ec69acaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -75,6 +128,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "579596c2_c552dccf",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 346,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-02-17T08:46:04Z",
+      "side": 1,
+      "message": "Hmm, ProcessPerFunctionCompileHints will overwrite the whole per_function_compile_hint_positions_, so if we don\u0027t re-zero, we will not find the compile hints we just inserted.\n\nI made this clearer by moving per_function_compile_hints_positions_.clear(); here, so the index \u003d zero goes with it.",
+      "parentUuid": "5f9b6010_dc81ab08",
+      "range": {
+        "startLine": 346,
+        "startChar": 4,
+        "endLine": 346,
+        "endChar": 43
+      },
+      "revId": "77cfdd4578331097aa2b8f16fbff8de9ec69acaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "13b4cb78_b796efca",
@@ -88,6 +165,24 @@
       "writtenOn": "2025-02-14T23:40:47Z",
       "side": 1,
       "message": "How was 3 chosen?",
+      "revId": "77cfdd4578331097aa2b8f16fbff8de9ec69acaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "53a4211e_9e19a866",
+        "filename": "src/parsing/scanner.cc",
+        "patchSetId": 6
+      },
+      "lineNbr": 356,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-02-17T08:46:04Z",
+      "side": 1,
+      "message": "Not scientifically! I thought it\u0027s good to have some slack to account for folks maybe not taking into account that the newline after the comment doesn\u0027t count, and also to account for off-by-one character positions (some tools might think the first character of the file is position 0, some might think it\u0027s position 1).\n\nI\u0027ll land this as is, I can do follow-ups here if you have ideas about how to choose the slack amount better and/or whether we should have slack to begin with.",
+      "parentUuid": "13b4cb78_b796efca",
       "revId": "77cfdd4578331097aa2b8f16fbff8de9ec69acaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
@@ -115,6 +210,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "e8ed755b_c3cced23",
+        "filename": "src/parsing/scanner.h",
+        "patchSetId": 6
+      },
+      "lineNbr": 771,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-02-17T08:46:04Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "9fbf9c8c_bfc844db",
+      "range": {
+        "startLine": 771,
+        "startChar": 9,
+        "endLine": 771,
+        "endChar": 48
+      },
+      "revId": "77cfdd4578331097aa2b8f16fbff8de9ec69acaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f612137b_855b2faf",
@@ -128,6 +247,24 @@
       "writtenOn": "2025-02-14T23:40:47Z",
       "side": 1,
       "message": "To make sure I understand, the `parse-function` event is for functions that were preparsed then actually got lazily parsed (i.e. run at least once)?",
+      "revId": "77cfdd4578331097aa2b8f16fbff8de9ec69acaa",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd96265a_f8669aee",
+        "filename": "tools/explicit-compile-hints/generate-explicit-function-compile-hints.py",
+        "patchSetId": 6
+      },
+      "lineNbr": 158,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-02-17T08:46:04Z",
+      "side": 1,
+      "message": "Yes, exactly",
+      "parentUuid": "f612137b_855b2faf",
       "revId": "77cfdd4578331097aa2b8f16fbff8de9ec69acaa",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
