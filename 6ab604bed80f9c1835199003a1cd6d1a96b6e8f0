@@ -16,6 +16,40 @@
       "message": "PTAL again",
       "revId": "6ab604bed80f9c1835199003a1cd6d1a96b6e8f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c50ad8d8_df2a1988",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-02-17T13:49:09Z",
+      "side": 1,
+      "message": "Thanks, LGTM with one nit",
+      "revId": "6ab604bed80f9c1835199003a1cd6d1a96b6e8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "48b72a0d_574e2be2",
+        "filename": "src/heap/heap-allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-02-17T13:49:09Z",
+      "side": 1,
+      "message": "Nit: Wdyt about adding `OrFailSlowPath` to signal that this either suceeds or crashes? It would also be more uniform with the regular `AllocateRaw` method naming.",
+      "revId": "6ab604bed80f9c1835199003a1cd6d1a96b6e8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
