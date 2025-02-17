@@ -73,6 +73,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1b3492b3_31b1c994",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-17T12:51:52Z",
+      "side": 1,
+      "message": "Documentation helps; I\u0027d be tempted to additionally mix in (with xor) some process-specific value to ensure that hashes are not consistent across runs (and therefore no one relies on them being consistent) -- this is what Abseil did with their hashmaps to avoid tests relying on hash iteration order.",
+      "parentUuid": "3a23507c_4a3e2085",
+      "revId": "d4384e5e1d51031bf4ef447f115ebc594ad5fe59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eaf1b9e6_832f04cb",
         "filename": "src/objects/bigint.h",
         "patchSetId": 4
