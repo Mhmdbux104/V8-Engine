@@ -127,6 +127,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "8feb50dd_4581b5b7",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2025-02-17T14:04:51Z",
+      "side": 1,
+      "message": "hmm, currently this only reads the isolate from the object itself (and of course, identity hashed objects are the ones we don\u0027t care about for xoring here, since they\u0027re already unique per isolate)... It wouldn\u0027t really be possible to implement Hash traits in rust if it always had to accept an isolate parameter. So in terms of impl i\u0027d rather do a per-process seed. If you feel strongly about something being present i can wire it up in this CL.",
+      "parentUuid": "e558170d_f148c2cb",
+      "revId": "d4384e5e1d51031bf4ef447f115ebc594ad5fe59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eaf1b9e6_832f04cb",
         "filename": "src/objects/bigint.h",
         "patchSetId": 4
