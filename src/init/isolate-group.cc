@@ -138,9 +138,8 @@ void IsolateGroup::Initialize(bool process_wide) {
 
 // static
 void IsolateGroup::InitializeOncePerProcess() {
-  static base::LeakyObject<IsolateGroup> default_isolate_group;
-  default_isolate_group_ = default_isolate_group.get();
-
+  CHECK_NULL(default_isolate_group_);
+  default_isolate_group_ = new IsolateGroup;
   IsolateGroup* group = GetDefault();
 
   DCHECK_NULL(group->page_allocator_);
@@ -305,6 +304,9 @@ void IsolateGroup::ReleaseDefault() {
 #ifdef V8_ENABLE_LEAPTIERING
   group->js_dispatch_table_.TearDown();
 #endif  // V8_ENABLE_LEAPTIERING
+
+  group->Release();
+  default_isolate_group_ = nullptr;
 }
 
 }  // namespace internal
