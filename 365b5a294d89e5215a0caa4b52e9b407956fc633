@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "71b8ee76_26eb4903",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-17T15:28:35Z",
+      "side": 1,
+      "message": "Just saw this when reviewing your CL. We can delay this until after your CL lands if you prefer that.",
+      "revId": "365b5a294d89e5215a0caa4b52e9b407956fc633",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
