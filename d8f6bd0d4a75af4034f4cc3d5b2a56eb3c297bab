@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4858f5ee_66f02ec1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-17T14:13:23Z",
+      "side": 1,
+      "message": "Thanks a lot, it seems everything but the div/mod issue is addressed (I\u0027ll run the CQ to verify, then I\u0027ll reiterate that one, maybe we can take a look on it together tomorrow, given I\u0027m not really sure how to tackle that. Thanks a lot for all your support on this CL, your input was crucial in helping me figuring out how to address the different issues!",
+      "parentUuid": "b3682d00_dfc51bd5",
+      "revId": "d8f6bd0d4a75af4034f4cc3d5b2a56eb3c297bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "0c728fc2_5000a8b2",
@@ -65,6 +83,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "00a6d295_11ed842c",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2407,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-17T14:13:23Z",
+      "side": 1,
+      "message": "Yeah, turns out that the `CacheStatePreservingTempRegisters` work, my issue was double-using the scratch fp register... 😞\nI fixed that and added some comments, instead of doing \"wrong\" `GetUnusedRegister` calls, we instead replace it with potentially brittle implementations of scratch and temp registers.\n`no_reg` doesn\u0027t work, we indeed make use of that register. (`options.isolate_independent_code` is false, Liftoff doesn\u0027t seem to set this in `DefaultLiftoffOptions()`. Is this an oversight?)",
+      "parentUuid": "ed263b75_d8317f11",
+      "range": {
+        "startLine": 2407,
+        "startChar": 18,
+        "endLine": 2407,
+        "endChar": 61
+      },
+      "revId": "d8f6bd0d4a75af4034f4cc3d5b2a56eb3c297bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d2dfd5e3_7a95f577",
@@ -95,6 +137,24 @@
       "writtenOn": "2025-02-17T10:41:10Z",
       "side": 1,
       "message": "This is a weird design: We first allocate the `TypeCheck`, then we *always* (AFAICS) call the `Initialize` method. This is probably to be able to call private methods in the `LiftoffCompiler` in the `Initialize` method?\nIf so, it should probably be a method which creates, initializes, and then returns the `TypeCheck` object. But that\u0027s a separate refactoring.",
+      "revId": "d8f6bd0d4a75af4034f4cc3d5b2a56eb3c297bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "905091c7_c2324956",
+        "filename": "src/wasm/baseline/liftoff-compiler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 7446,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-17T14:13:23Z",
+      "side": 1,
+      "message": "Yeah, I agree, having a constructor and an `Initialize` function is a bit weird (especially as the initializer is void, so it isn\u0027t about \"I need to return something from the initializer and I don\u0027t like out params\").",
+      "parentUuid": "44009670_d7855e27",
       "revId": "d8f6bd0d4a75af4034f4cc3d5b2a56eb3c297bab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
