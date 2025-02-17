@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "133f5c8b_18aa935e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-17T16:53:16Z",
+      "side": 1,
+      "message": "ptal again",
+      "revId": "6ab604bed80f9c1835199003a1cd6d1a96b6e8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a3b29203_7cedfa80",
@@ -54,6 +71,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "7acefc0a_08bada4d",
+        "filename": "src/heap/heap-allocator-inl.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 252,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-17T16:53:16Z",
+      "side": 1,
+      "message": "I could get rid of auto with `invoke_result\u003cFunction, AllocationType\u003e::type` as the return type (although I\u0027d rather not for readability).\n\nHowever, that still doesn\u0027t allow us to call `CustomAllocateWithRetry` from a caller outside of heap-allocator.cc, unless I put these into the -inl file.\n\nOtherwise, I think I would basically need to make JSDispatchHandle explicit in the result type (e.g. extend AllocationResult with a union?) and not use the trick with passing lambdas. Up to you...\n\nI can add a `[[likely]]` attribute to hint at the fast case part...",
+      "parentUuid": "a3b29203_7cedfa80",
+      "revId": "6ab604bed80f9c1835199003a1cd6d1a96b6e8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "48b72a0d_574e2be2",
         "filename": "src/heap/heap-allocator.h",
         "patchSetId": 4
@@ -65,6 +100,24 @@
       "writtenOn": "2025-02-17T13:49:09Z",
       "side": 1,
       "message": "Nit: Wdyt about adding `OrFailSlowPath` to signal that this either suceeds or crashes? It would also be more uniform with the regular `AllocateRaw` method naming.",
+      "revId": "6ab604bed80f9c1835199003a1cd6d1a96b6e8f0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "de1c062b_b1764d57",
+        "filename": "src/heap/heap-allocator.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 135,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-17T16:53:16Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "48b72a0d_574e2be2",
       "revId": "6ab604bed80f9c1835199003a1cd6d1a96b6e8f0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
