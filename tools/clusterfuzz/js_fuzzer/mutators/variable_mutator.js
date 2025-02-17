@@ -19,6 +19,9 @@ function _isInFunctionParam(path) {
   return child && child.parentKey === 'params';
 }
 
+// Skip possible loop-variable mutations with a high probability.
+const SKIP_LOOP_VAR_PROB = 0.95;
+
 /**
  * Returns true if path appears on the left-hand side of a variable declarator.
  *
@@ -42,6 +45,16 @@ class VariableMutator extends mutator.Mutator {
     const thisMutator = this;
 
     return {
+      AssignmentExpression(path) {
+        // Don't change assignments to loop variables, also outside of loop
+        // conditions.
+        if (babelTypes.isIdentifier(path.node.left) &&
+            common.isVariableIdentifier(path.node.left.name) &&
+            thisMutator.context.loopVariables.has(path.node.left.name) &&
+            random.choose(module.exports.SKIP_LOOP_VAR_PROB)) {
+          path.skip();
+        }
+      },
       Identifier(path) {
         if (!random.choose(thisMutator.settings.MUTATE_VARIABLES)) {
           return;
@@ -82,5 +95,6 @@ class VariableMutator extends mutator.Mutator {
 }
 
 module.exports = {
+  SKIP_LOOP_VAR_PROB: SKIP_LOOP_VAR_PROB,
   VariableMutator: VariableMutator,
 };
