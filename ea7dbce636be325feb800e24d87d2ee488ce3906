@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e18e62bc_8238eecc",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1500921
+      },
+      "writtenOn": "2025-02-17T12:41:33Z",
+      "side": 1,
+      "message": "Sorry for the delay on this, I\u0027m just back from holiday and trying to figure what is wrong with the configuration here. I\u0027m assuming I\u0027ve missed, or misplaced, something in the top-level BUILD.gn file but that thing is quite a beast to navigate. Has anyone got any ideas, or tips how to keep track of the nested conditionals within the GN files?",
+      "revId": "ea7dbce636be325feb800e24d87d2ee488ce3906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
