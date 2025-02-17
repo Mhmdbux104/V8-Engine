@@ -1016,14 +1016,8 @@ OptionalObjectRef ContextRef::TryGetSideData(JSHeapBroker* broker,
     return {};
   }
 
-  OptionalObjectRef maybe_side_data =
-      get(broker, Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX);
-  if (!maybe_side_data.has_value()) return {};
-  // The FixedArray itself will stay constant, but its contents may change while
-  // we compile in the background.
-  FixedArrayRef side_data_fixed_array = maybe_side_data.value().AsFixedArray();
-  return side_data_fixed_array.TryGet(
-      broker, index - Context::MIN_CONTEXT_EXTENDED_SLOTS);
+  int side_data_index = index + 1;
+  return get(broker, side_data_index);
 }
 
 void JSHeapBroker::InitializeAndStartSerializing(

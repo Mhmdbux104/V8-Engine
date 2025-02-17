@@ -175,6 +175,9 @@ class ScopeInfo : public TorqueGeneratedScopeInfo<ScopeInfo, HeapObject> {
   // Return whether the given context local variable is static.
   IsStaticFlag ContextLocalIsStaticFlag(int var) const;
 
+  // Return whether the given context local variable has feedback slot.
+  HasFeedbackFlag ContextLocalHasFeedbackFlag(int var) const;
+
   // Return the initialization flag of the given context local.
   InitializationFlag ContextLocalInitFlag(int var) const;
 

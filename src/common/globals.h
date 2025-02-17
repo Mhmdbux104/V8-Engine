@@ -2209,6 +2209,8 @@ enum InitializationFlag : uint8_t { kNeedsInitialization, kCreatedInitialized };
 // class scope as receivers.
 enum class IsStaticFlag : uint8_t { kNotStatic, kStatic };
 
+enum HasFeedbackFlag : uint8_t { kNoFeedback, kHasFeedback };
+
 enum MaybeAssignedFlag : uint8_t { kNotAssigned, kMaybeAssigned };
 
 enum class InterpreterPushArgsMode : unsigned {

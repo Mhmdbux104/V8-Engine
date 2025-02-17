@@ -38,10 +38,10 @@ class Variable final : public ZoneObject {
                    LocationField::encode(VariableLocation::UNALLOCATED) |
                    VariableKindField::encode(kind) |
                    IsStaticFlagField::encode(is_static_flag)),
-        hole_check_analysis_bit_field_(HoleCheckBitmapIndexField::encode(
-                                           kUncacheableHoleCheckBitmapIndex) |
-                                       ForceHoleInitializationFlagField::encode(
-                                           kHoleInitializationNotForced)) {
+        bit_field2_(HoleCheckBitmapIndexField::encode(
+                        kUncacheableHoleCheckBitmapIndex) |
+                    ForceHoleInitializationFlagField::encode(
+                        kHoleInitializationNotForced)) {
     // Var declared variables never need initialization.
     DCHECK(!(mode == VariableMode::kVar &&
              initialization_flag == kNeedsInitialization));
@@ -74,6 +74,16 @@ class Variable final : public ZoneObject {
     return IsStaticFlagField::decode(bit_field_);
   }
   bool is_static() const { return is_static_flag() == IsStaticFlag::kStatic; }
+
+  HasFeedbackFlag has_feedback_flag() const {
+    return HasFeedbackFlagField::decode(bit_field2_);
+  }
+  void set_has_feedback_flag(HasFeedbackFlag has_feedback_flag) {
+    bit_field2_ = HasFeedbackFlagField::update(bit_field2_, has_feedback_flag);
+  }
+  bool has_feedback() const {
+    return has_feedback_flag() == HasFeedbackFlag::kHasFeedback;
+  }
 
   bool has_forced_context_allocation() const {
     return ForceContextAllocationBit::decode(bit_field_);
@@ -177,8 +187,7 @@ class Variable final : public ZoneObject {
                                      kHasHoleCheckUseInSameClosureScope
   };
   ForceHoleInitializationFlag force_hole_initialization_flag_field() const {
-    return ForceHoleInitializationFlagField::decode(
-        hole_check_analysis_bit_field_);
+    return ForceHoleInitializationFlagField::decode(bit_field2_);
   }
 
   bool IsHoleInitializationForced() const {
@@ -199,8 +208,7 @@ class Variable final : public ZoneObject {
     DCHECK_NE(kHoleInitializationNotForced, flag);
     DCHECK(IsLexicalVariableMode(mode()) ||
            IsPrivateMethodOrAccessorVariableMode(mode()));
-    hole_check_analysis_bit_field_ |=
-        ForceHoleInitializationFlagField::encode(flag);
+    bit_field2_ |= ForceHoleInitializationFlagField::encode(flag);
   }
 
   // The first N-1 lexical bindings that need hole checks in a compilation are
@@ -218,8 +226,8 @@ class Variable final : public ZoneObject {
       std::numeric_limits<HoleCheckBitmap>::digits;
 
   void ResetHoleCheckBitmapIndex() {
-    hole_check_analysis_bit_field_ = HoleCheckBitmapIndexField::update(
-        hole_check_analysis_bit_field_, kUncacheableHoleCheckBitmapIndex);
+    bit_field2_ = HoleCheckBitmapIndexField::update(
+        bit_field2_, kUncacheableHoleCheckBitmapIndex);
   }
 
   void RememberHoleCheckInBitmap(HoleCheckBitmap& bitmap,
@@ -332,14 +340,14 @@ class Variable final : public ZoneObject {
   int index_;
   int initializer_position_;
   uint16_t bit_field_;
-  uint16_t hole_check_analysis_bit_field_;
+  uint16_t bit_field2_;
 
   void set_maybe_assigned() {
     bit_field_ = MaybeAssignedFlagField::update(bit_field_, kMaybeAssigned);
   }
 
   uint8_t HoleCheckBitmapIndex() const {
-    return HoleCheckBitmapIndexField::decode(hole_check_analysis_bit_field_);
+    return HoleCheckBitmapIndexField::decode(bit_field2_);
   }
 
   void AssignHoleCheckBitmapIndex(ZoneVector<Variable*>& list,
@@ -358,6 +366,8 @@ class Variable final : public ZoneObject {
   using HoleCheckBitmapIndexField = base::BitField16<uint8_t, 0, 8>;
   using ForceHoleInitializationFlagField =
       HoleCheckBitmapIndexField::Next<ForceHoleInitializationFlag, 2>;
+  using HasFeedbackFlagField =
+      ForceHoleInitializationFlagField::Next<HasFeedbackFlag, 1>;
 
   Variable** next() { return &next_; }
   friend List;

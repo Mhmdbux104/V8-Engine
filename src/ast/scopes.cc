@@ -1855,6 +1855,12 @@ void PrintVar(int indent, Variable* var) {
       !var->binding_needs_init()) {
     if (comma) PrintF(", ");
     PrintF("hole initialization elided");
+    comma = true;
+  }
+  if (var->has_feedback()) {
+    if (comma) PrintF(", ");
+    PrintF("has feedback");
+    comma = true;
   }
   PrintF("\n");
 }
@@ -2437,6 +2443,22 @@ void Scope::AllocateStackSlot(Variable* var) {
 
 void Scope::AllocateHeapSlot(Variable* var) {
   var->AllocateTo(VariableLocation::CONTEXT, num_heap_slots_++);
+  if (is_script_scope()) {
+    // Allocate slot for feedback.
+    num_heap_slots_++;
+    var->set_has_feedback_flag(HasFeedbackFlag::kHasFeedback);
+  } else {
+    DCHECK(!var->has_feedback());
+  }
+  // if (!is_catch_scope() && var->kind() == NORMAL_VARIABLE &&
+  //     IsDeclaredVariableMode(var->mode()) &&
+  //     var->mode() != VariableMode::kConst) {
+  //   // Allocate slot for feedback.
+  //   num_heap_slots_++;
+  //   var->set_has_feedback_flag(HasFeedbackFlag::kHasFeedback);
+  // } else {
+  //   DCHECK(!var->has_feedback());
+  // }
 }
 
 void DeclarationScope::AllocateParameterLocals() {
@@ -2855,6 +2877,7 @@ int Scope::ContextLocalCount() const {
       is_function_scope() ? AsDeclarationScope()->function_var() : nullptr;
   bool is_function_var_in_context =
       function != nullptr && function->IsContextSlot();
+  DCHECK_IMPLIES(is_function_var_in_context, !function->has_feedback());
   return num_heap_slots() - ContextHeaderLength() -
          (is_function_var_in_context ? 1 : 0);
 }

@@ -673,13 +673,7 @@ void MaglevAssembler::GenerateCheckConstTrackingLetCellFooter(Register context,
   Label smi_data, deopt;
 
   // Load the const tracking let side data.
-  LoadTaggedField(
-      data, context,
-      Context::OffsetOfElementAt(Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
-
-  LoadTaggedField(data, data,
-                  FixedArray::OffsetOfElementAt(
-                      index - Context::MIN_CONTEXT_EXTENDED_SLOTS));
+  LoadTaggedField(data, context, Context::OffsetOfElementAt(index + 1));
 
   // Load property.
   JumpIfSmi(data, &smi_data, Label::kNear);

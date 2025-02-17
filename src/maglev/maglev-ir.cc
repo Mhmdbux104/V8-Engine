@@ -2612,7 +2612,7 @@ void LoadTaggedFieldForScriptContextSlot::GenerateCode(
   // Load value from context.
   __ LoadTaggedField(value, script_context, offset());
 
-  // Check side table if HeapNumber.
+  // Check feedback if HeapNumber.
   __ JumpIfSmi(value, *done);
   __ CompareMapWithRoot(value, RootIndex::kHeapNumberMap, scratch);
   __ JumpToDeferredIf(
@@ -2622,15 +2622,9 @@ void LoadTaggedFieldForScriptContextSlot::GenerateCode(
          ZoneLabelRef done) {
         Label property_loaded;
         Label check_heap_number, allocate;
-        // Load side table.
-        // TODO(victorgomes): Should we hoist the side_table?
+        // Load feedback.
         __ LoadTaggedField(scratch, script_context,
-                           Context::OffsetOfElementAt(
-                               Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
-        __ LoadTaggedField(
-            scratch, scratch,
-            FixedArray::OffsetOfElementAt(node->index() -
-                                          Context::MIN_CONTEXT_EXTENDED_SLOTS));
+                           Context::OffsetOfElementAt(node->index() + 1));
 
         __ JumpIfSmi(scratch, &property_loaded);
         __ AssertObjectType(scratch, CONTEXT_SIDE_PROPERTY_CELL_TYPE,
@@ -3608,13 +3602,7 @@ void StoreScriptContextSlotWithWriteBarrier::GenerateCode(
   __ CompareTaggedAndJumpIf(old_value, new_value, kEqual, *done);
 
   // Load property.
-  // TODO(victorgomes): Should we hoist the side_table?
-  __ LoadTaggedField(
-      scratch, context,
-      Context::OffsetOfElementAt(Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
-  __ LoadTaggedField(scratch, scratch,
-                     FixedArray::OffsetOfElementAt(
-                         index() - Context::MIN_CONTEXT_EXTENDED_SLOTS));
+  __ LoadTaggedField(scratch, context, Context::OffsetOfElementAt(index() + 1));
 
   __ CompareTaggedAndJumpIf(
       scratch, ContextSidePropertyCell::Other(), kNotEqual,

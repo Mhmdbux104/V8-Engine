@@ -2844,6 +2844,8 @@ IGNITION_HANDLER(CreateMappedArguments, InterpreterAssembler) {
       LoadObjectField<Uint32T>(shared_info, SharedFunctionInfo::kFlagsOffset);
   TNode<BoolT> has_duplicate_parameters =
       IsSetWord32<SharedFunctionInfo::HasDuplicateParametersBit>(flags);
+  // has_duplicate_parameters =
+  //     Word32Or(has_duplicate_parameters, IsMockArrayBufferAllocatorFlag());
   Branch(has_duplicate_parameters, &if_duplicate_parameters,
          &if_not_duplicate_parameters);
 

@@ -90,6 +90,9 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
       case VariableLocation::CONTEXT:
       case VariableLocation::REPL_GLOBAL:
         context_local_count++;
+        if (var->has_feedback()) {
+          context_local_count++;  // Feedback slot.
+        }
         break;
       case VariableLocation::MODULE:
         module_vars_count++;
@@ -280,6 +283,8 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
         context_local_base + local_names_container_size;
     int module_var_entry = scope_info->ModuleVariablesIndex();
 
+    ReadOnlyRoots roots(isolate);
+
     for (Variable* var : *scope->locals()) {
       switch (var->location()) {
         case VariableLocation::CONTEXT:
@@ -294,10 +299,15 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
               InitFlagBit::encode(var->initialization_flag()) |
               MaybeAssignedFlagBit::encode(var->maybe_assigned()) |
               ParameterNumberBits::encode(ParameterNumberBits::kMax) |
-              IsStaticFlagBit::encode(var->is_static_flag());
+              IsStaticFlagBit::encode(var->is_static_flag()) |
+              HasFeedbackFlagBit::encode(var->has_feedback_flag());
           if (has_inlined_local_names) {
             scope_info->set(context_local_base + local_index, *var->name(),
                             mode);
+            if (var->has_feedback()) {
+              scope_info->set(context_local_base + local_index + 1,
+                              roots.empty_string(), mode);
+            }
           } else {
             Handle<NameToIndexHashTable> new_table = NameToIndexHashTable::Add(
                 isolate, local_names_hashtable, var->name(), local_index);
@@ -306,6 +316,10 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
           }
           scope_info->set(context_local_info_base + local_index,
                           Smi::FromInt(info));
+          if (var->has_feedback()) {
+            scope_info->set(context_local_info_base + local_index + 1,
+                            Smi::FromInt(info));
+          }
           break;
         }
         case VariableLocation::MODULE: {
@@ -319,6 +333,7 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
                   TorqueGeneratedModuleVariableOffsets::kIndexOffset /
                       kTaggedSize,
               Smi::FromInt(var->index()));
+          DCHECK(!var->has_feedback());
           uint32_t properties =
               VariableModeBits::encode(var->mode()) |
               InitFlagBit::encode(var->initialization_flag()) |
@@ -390,8 +405,8 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
       }
       scope_info->set(index++, name, mode);
       scope_info->set(index++, Smi::FromInt(var_index));
-      DCHECK(function_name_info != VariableAllocationInfo::CONTEXT ||
-             var_index == scope_info->ContextLength() - 1);
+      DCHECK_IMPLIES(function_name_info == VariableAllocationInfo::CONTEXT,
+                     var_index == scope_info->ContextLength() - 1);
     }
 
     DCHECK_EQ(index, scope_info->InferredFunctionNameIndex());
@@ -417,7 +432,7 @@ Handle<ScopeInfo> ScopeInfo::Create(IsolateT* isolate, Zone* zone, Scope* scope,
 
     DCHECK_EQ(index, scope_info->DependentCodeIndex());
     if (has_dependent_code) {
-      ReadOnlyRoots roots(isolate);
+      // ReadOnlyRoots roots(isolate);
       scope_info->set(index++, DependentCode::empty_dependent_code(roots));
     }
   }
@@ -908,6 +923,11 @@ VariableMode ScopeInfo::ContextLocalMode(int var) const {
 IsStaticFlag ScopeInfo::ContextLocalIsStaticFlag(int var) const {
   int value = context_local_infos(var);
   return IsStaticFlagBit::decode(value);
+}
+
+HasFeedbackFlag ScopeInfo::ContextLocalHasFeedbackFlag(int var) const {
+  int value = context_local_infos(var);
+  return HasFeedbackFlagBit::decode(value);
 }
 
 InitializationFlag ScopeInfo::ContextLocalInitFlag(int var) const {

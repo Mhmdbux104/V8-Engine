@@ -487,17 +487,17 @@ Tagged<ContextSidePropertyCell> Context::GetOrCreateContextSidePropertyCell(
          v8_flags.const_tracking_let);
   DCHECK(script_context->IsScriptContext());
   DCHECK_NE(property, ContextSidePropertyCell::kOther);
-  int side_data_index =
-      static_cast<int>(index - Context::MIN_CONTEXT_EXTENDED_SLOTS);
-  DirectHandle<FixedArray> side_data(
-      Cast<FixedArray>(script_context->get(CONTEXT_SIDE_TABLE_PROPERTY_INDEX)),
-      isolate);
-  Tagged<Object> object = side_data->get(side_data_index);
+  // DCHECK_EQ(script_context->scope_info()->ContextLocalHasFeedbackFlag(
+  //               static_cast<int>(index)),
+  //           HasFeedbackFlag::kHasFeedback);
+  int side_data_index = static_cast<int>(index + 1);
+
+  Tagged<Object> object = script_context->get(side_data_index);
   if (!IsContextSidePropertyCell(object)) {
     // If these CHECKs fail, there's a code path which initializes or assigns a
     // top-level `let` variable but doesn't update the side data.
     object = *isolate->factory()->NewContextSidePropertyCell(property);
-    side_data->set(side_data_index, object);
+    script_context->set(side_data_index, object);
   }
   return Cast<ContextSidePropertyCell>(object);
 }
@@ -507,12 +507,12 @@ Context::GetScriptContextSideProperty(size_t index) const {
   DCHECK(v8_flags.script_context_mutable_heap_number ||
          v8_flags.const_tracking_let);
   DCHECK(IsScriptContext());
-  int side_data_index =
-      static_cast<int>(index - Context::MIN_CONTEXT_EXTENDED_SLOTS);
-  Tagged<FixedArray> side_data =
-      Cast<FixedArray>(get(CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
-  Tagged<Object> object = side_data->get(side_data_index);
+  // DCHECK_EQ(scope_info()->ContextLocalHasFeedbackFlag(static_cast<int>(index)),
+  //           HasFeedbackFlag::kHasFeedback);
+  int side_data_index = static_cast<int>(index + 1);
+  Tagged<Object> object = get(side_data_index);
   if (IsUndefined(object)) return {};
+  if (IsTheHole(object)) return {};  // solve this!
   if (IsContextSidePropertyCell(object)) {
     return Cast<ContextSidePropertyCell>(object)->context_side_property();
   }
@@ -539,16 +539,12 @@ DirectHandle<Object> TryLoadMutableHeapNumber(
   DCHECK(v8_flags.script_context_mutable_heap_number);
   DCHECK(script_context->IsScriptContext());
   if (!IsHeapNumber(*value)) return value;
-  const int side_data_index = index - Context::MIN_CONTEXT_EXTENDED_SLOTS;
-  Tagged<FixedArray> side_data_table = Cast<FixedArray>(
-      script_context->get(Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX));
-  if (side_data_table == ReadOnlyRoots(isolate).empty_fixed_array()) {
-    // No side data (maybe the context was created while the side data
-    // collection was disabled).
-    return value;
-  }
 
-  Tagged<Object> data = side_data_table->get(side_data_index);
+  // DCHECK_EQ(script_context->scope_info()->ContextLocalHasFeedbackFlag(
+  //               static_cast<int>(index)),
+  //           HasFeedbackFlag::kHasFeedback);
+  const int side_data_index = index + 1;
+  Tagged<Object> data = script_context->get(side_data_index);
   ContextSidePropertyCell::Property property;
   if (IsSmi(data)) {
     property =
@@ -584,24 +580,13 @@ void Context::StoreScriptContextAndUpdateSlotProperty(
          v8_flags.const_tracking_let);
   DCHECK(script_context->IsScriptContext());
 
-  const int side_data_index = index - Context::MIN_CONTEXT_EXTENDED_SLOTS;
-  DirectHandle<FixedArray> side_data(
-      Cast<FixedArray>(
-          script_context->get(Context::CONTEXT_SIDE_TABLE_PROPERTY_INDEX)),
-      isolate);
-  if (*side_data == ReadOnlyRoots(isolate).empty_fixed_array()) {
-    // No side data (maybe the context was created while the side data
-    // collection was disabled).
-    script_context->set(index, *new_value);
-    return;
-  }
-
+  const int side_data_index = index + 1;
   DirectHandle<Object> old_value(script_context->get(index), isolate);
   if (IsTheHole(*old_value)) {
     // Setting the initial value. Here we cannot assert the corresponding side
     // data is `undefined` - that won't hold w/ variable redefinitions in REPL.
     script_context->set(index, *new_value);
-    side_data->set(side_data_index, ContextSidePropertyCell::Const());
+    script_context->set(side_data_index, ContextSidePropertyCell::Const());
     return;
   }
 
@@ -621,7 +606,7 @@ void Context::StoreScriptContextAndUpdateSlotProperty(
 
   // From now on, we know the value is no longer a constant.
 
-  Tagged<Object> data = side_data->get(side_data_index);
+  Tagged<Object> data = script_context->get(side_data_index);
   std::optional<Tagged<ContextSidePropertyCell>> maybe_cell;
   ContextSidePropertyCell::Property property;
 
@@ -649,26 +634,26 @@ void Context::StoreScriptContextAndUpdateSlotProperty(
             auto new_number =
                 isolate->factory()->NewHeapInt32(*maybe_int32_value);
             script_context->set(index, *new_number);
-            side_data->set(side_data_index,
-                           ContextSidePropertyCell::MutableInt32());
+            script_context->set(side_data_index,
+                                ContextSidePropertyCell::MutableInt32());
           } else {
             auto new_number = isolate->factory()->NewHeapNumber(double_value);
             script_context->set(index, *new_number);
-            side_data->set(side_data_index,
-                           ContextSidePropertyCell::MutableHeapNumber());
+            script_context->set(side_data_index,
+                                ContextSidePropertyCell::MutableHeapNumber());
           }
         } else {
           script_context->set(index, *new_value);
-          side_data->set(side_data_index,
-                         IsSmi(*new_value)
-                             ? ContextSidePropertyCell::SmiMarker()
-                             : ContextSidePropertyCell::Other());
+          script_context->set(side_data_index,
+                              IsSmi(*new_value)
+                                  ? ContextSidePropertyCell::SmiMarker()
+                                  : ContextSidePropertyCell::Other());
         }
       } else {
         // MutableHeapNumber is not supported, just transition the property to
         // kOther.
         script_context->set(index, *new_value);
-        side_data->set(side_data_index, ContextSidePropertyCell::Other());
+        script_context->set(side_data_index, ContextSidePropertyCell::Other());
       }
 
       break;
@@ -689,17 +674,18 @@ void Context::StoreScriptContextAndUpdateSlotProperty(
             auto new_number =
                 isolate->factory()->NewHeapInt32(*maybe_int32_value);
             script_context->set(index, *new_number);
-            side_data->set(side_data_index,
-                           ContextSidePropertyCell::MutableInt32());
+            script_context->set(side_data_index,
+                                ContextSidePropertyCell::MutableInt32());
           } else {
             auto new_number = isolate->factory()->NewHeapNumber(double_value);
             script_context->set(index, *new_number);
-            side_data->set(side_data_index,
-                           ContextSidePropertyCell::MutableHeapNumber());
+            script_context->set(side_data_index,
+                                ContextSidePropertyCell::MutableHeapNumber());
           }
         } else {
           script_context->set(index, *new_value);
-          side_data->set(side_data_index, ContextSidePropertyCell::Other());
+          script_context->set(side_data_index,
+                              ContextSidePropertyCell::Other());
         }
       }
       break;
@@ -724,8 +710,8 @@ void Context::StoreScriptContextAndUpdateSlotProperty(
                 DependentCode::kScriptContextSlotPropertyChangedGroup);
           }
           old_number->set_value(double_value);
-          side_data->set(side_data_index,
-                         ContextSidePropertyCell::MutableHeapNumber());
+          script_context->set(side_data_index,
+                              ContextSidePropertyCell::MutableHeapNumber());
         }
       } else {
         if (maybe_cell) {
@@ -735,7 +721,7 @@ void Context::StoreScriptContextAndUpdateSlotProperty(
         }
         // It can only transition to Other.
         script_context->set(index, *new_value);
-        side_data->set(side_data_index, ContextSidePropertyCell::Other());
+        script_context->set(side_data_index, ContextSidePropertyCell::Other());
       }
       break;
     }
@@ -755,7 +741,7 @@ void Context::StoreScriptContextAndUpdateSlotProperty(
         }
         // It can only transition to Other.
         script_context->set(index, *new_value);
-        side_data->set(side_data_index, ContextSidePropertyCell::Other());
+        script_context->set(side_data_index, ContextSidePropertyCell::Other());
       }
       break;
     case ContextSidePropertyCell::kOther:

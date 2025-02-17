@@ -52,6 +52,8 @@ extern enum InitializationFlag extends uint32 {
 
 extern enum IsStaticFlag extends uint32 { kNotStatic, kStatic }
 
+extern enum HasFeedbackFlag extends uint32 { kNoFeedback, kHasFeedback }
+
 extern enum MaybeAssignedFlag extends uint32 { kNotAssigned, kMaybeAssigned }
 
 // Properties of scopes.
@@ -104,6 +106,7 @@ bitfield struct VariableProperties extends uint31 {
   maybe_assigned_flag: MaybeAssignedFlag: 1 bit;
   parameter_number: uint32: 16 bit;
   is_static_flag: IsStaticFlag: 1 bit;
+  has_feedback_flag: HasFeedbackFlag: 1 bit;
 }
 
 struct ModuleVariable {

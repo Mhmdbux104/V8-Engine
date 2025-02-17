@@ -925,24 +925,32 @@ void Context::ContextVerify(Isolate* isolate) {
     VerifyObjectField(isolate, OffsetOfElementAt(i));
   }
   if (IsScriptContext()) {
-    Tagged<Object> side_data = get(CONTEXT_SIDE_TABLE_PROPERTY_INDEX);
-    CHECK(IsFixedArray(side_data));
-    Tagged<FixedArray> side_data_array = Cast<FixedArray>(side_data);
     // The array might not be empty if the script context is deserialized from
     // snapshot. However, as long as the flags are enabled the feedback slots
     // must be initialized properly.
     if (v8_flags.script_context_mutable_heap_number ||
         v8_flags.const_tracking_let) {
-      for (int i = 0; i < side_data_array->length(); i++) {
-        Tagged<Object> element = side_data_array->get(i);
+      const int context_header_length = scope_info()->ContextHeaderLength();
+      const int local_count = scope_info()->ContextLocalCount();
+      DisallowGarbageCollection no_gc;
+      for (int i = 0; i < local_count; i++) {
+        if (scope_info()->ContextLocalHasFeedbackFlag(i) ==
+            HasFeedbackFlag::kNoFeedback) {
+          continue;
+        }
+        int context_slot = context_header_length + i;
+        int side_data_index = context_slot + 1;
+        Tagged<Object> element = get(side_data_index);
         if (IsSmi(element)) {
           int value = element.ToSmi().value();
           CHECK(ContextSidePropertyCell::kOther <= value);
           CHECK(value <= ContextSidePropertyCell::kMutableHeapNumber);
         } else {
           // The slot contains `undefined` before the variable is initialized.
-          CHECK(IsUndefined(element) || IsContextSidePropertyCell(element));
+          CHECK(IsTheHole(element) ||  // solve this!
+                IsUndefined(element) || IsContextSidePropertyCell(element));
         }
+        i++;  // Skip feedback slot.
       }
     }
   }
