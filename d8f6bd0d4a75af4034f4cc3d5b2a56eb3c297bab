@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "0c728fc2_5000a8b2",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2407,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-17T09:25:44Z",
+      "side": 1,
+      "message": "We don\u0027t really have `gp` scratch registers do we?\nThe `EmitTruncateFloatToInt` takes the `Trap* label` meaning we can\u0027t really allocate any registers at this point if we don\u0027t want to eliminate the safepoint.\nI\u0027ve seen there is a `CacheStatePreservingTempRegisters` but that didn\u0027t seem to work here (and I\u0027m not quite sure what it\u0027s doing.)",
+      "range": {
+        "startLine": 2407,
+        "startChar": 18,
+        "endLine": 2407,
+        "endChar": 61
+      },
+      "revId": "d8f6bd0d4a75af4034f4cc3d5b2a56eb3c297bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
