@@ -107,6 +107,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "d46c7e36_363b26f7",
+        "filename": "src/wasm/baseline/ia32/liftoff-assembler-ia32-inl.h",
+        "patchSetId": 5
+      },
+      "lineNbr": 2407,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-17T14:29:52Z",
+      "side": 1,
+      "message": "IIRC then I tried enabling `isolate_independent_code` at some point, but this produced obscure errors, and I ran out of time trying to fix that.\nWith external references there is also still the problem that we often create them relative to the isolate, and then resolve them back into offsets based on the isolate address. This doesn\u0027t work if we don\u0027t have an isolate in the first place. We should probably switch all this to the new design of `IsolateFieldId`: https://source.chromium.org/chromium/chromium/src/+/main:v8/src/execution/isolate-data.h;l\u003d205;drc\u003d798b98d70313e6a55bcf9cc85bc7ca7d42ca6d23",
+      "parentUuid": "00a6d295_11ed842c",
+      "range": {
+        "startLine": 2407,
+        "startChar": 18,
+        "endLine": 2407,
+        "endChar": 61
+      },
+      "revId": "d8f6bd0d4a75af4034f4cc3d5b2a56eb3c297bab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "d2dfd5e3_7a95f577",
