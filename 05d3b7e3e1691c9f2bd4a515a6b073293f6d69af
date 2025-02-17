@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f3c7c245_7ee5581e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-17T09:02:46Z",
+      "side": 1,
+      "message": "LGTM (after very shallow review of the files that have only replacements)",
+      "revId": "05d3b7e3e1691c9f2bd4a515a6b073293f6d69af",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
