@@ -250,8 +250,7 @@ auto HeapAllocator::TryCustomAllocateWithRetry(Function&& Allocate,
     }
     CollectAllAvailableGarbage(allocation);
   }
-
-  return typename std::invoke_result<Function>::type();
+  return Allocate();
 }
 
 }  // namespace internal
