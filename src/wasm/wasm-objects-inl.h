@@ -812,9 +812,6 @@ TRUSTED_POINTER_ACCESSORS(WasmTagObject, trusted_data, WasmTrustedInstanceData,
                           kTrustedDataOffset,
                           kWasmTrustedInstanceDataIndirectPointerTag)
 
-EXTERNAL_POINTER_ACCESSORS(WasmContinuationObject, jmpbuf, Address,
-                           kJmpbufOffset, kWasmContinuationJmpbufTag)
-
 EXTERNAL_POINTER_ACCESSORS(WasmContinuationObject, stack, Address, kStackOffset,
                            kWasmManagedStackMemoryTag)
 
