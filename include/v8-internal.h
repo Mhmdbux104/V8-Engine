@@ -578,7 +578,6 @@ enum ExternalPointerTag : uint16_t {
   kWasmTypeInfoNativeTypeTag,
   kWasmExportedFunctionDataSignatureTag,
   kWasmContinuationJmpbufTag,
-  kWasmStackMemoryTag,
   kWasmIndirectFunctionTargetTag,
 
   // Foreigns
@@ -615,6 +614,7 @@ enum ExternalPointerTag : uint16_t {
   kWasmFuncDataTag,
   kWasmManagedDataTag,
   kWasmNativeModuleTag,
+  kWasmManagedStackMemoryTag,
   kIcuBreakIteratorTag,
   kIcuUnicodeStringTag,
   kIcuListFormatterTag,

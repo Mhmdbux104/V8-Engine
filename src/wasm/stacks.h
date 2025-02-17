@@ -12,6 +12,7 @@
 #include <optional>
 
 #include "src/common/globals.h"
+#include "src/sandbox/external-pointer-table.h"
 #include "src/utils/allocation.h"
 
 namespace v8 {
@@ -52,9 +53,13 @@ constexpr int kJmpBufPcOffset = offsetof(JumpBuffer, pc);
 constexpr int kJmpBufStackLimitOffset = offsetof(JumpBuffer, stack_limit);
 constexpr int kJmpBufStateOffset = offsetof(JumpBuffer, state);
 
+#ifdef V8_ENABLE_SANDBOX
+class StackMemory : public ExternalPointerTable::ManagedResource {
+#else
 class StackMemory {
+#endif
  public:
-  static constexpr ExternalPointerTag kManagedTag = kWasmStackMemoryTag;
+  static constexpr ExternalPointerTag kManagedTag = kWasmManagedStackMemoryTag;
 
   static std::unique_ptr<StackMemory> New() {
     return std::unique_ptr<StackMemory>(new StackMemory());

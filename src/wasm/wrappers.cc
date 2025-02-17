@@ -1156,7 +1156,7 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
         V<WasmContinuationObject>::Cast(LOAD_ROOT(ActiveContinuation));
     V<WordPtr> stack_data = __ LoadExternalPointerFromObject(
         active_continuation, WasmContinuationObject::kStackOffset,
-        kWasmStackMemoryTag);
+        kWasmManagedStackMemoryTag);
     __ Store(stack_data, __ FramePointer(), StoreOp::Kind::RawAligned(),
              MemoryRepresentation::UintPtr(), compiler::kNoWriteBarrier,
              StackMemory::stack_switch_source_fp_offset());
@@ -1212,7 +1212,7 @@ class WasmWrapperTSGraphBuilder : public WasmGraphBuilderBase {
           V<WasmContinuationObject>::Cast(LOAD_ROOT(ActiveContinuation));
       V<WordPtr> stack_data = __ LoadExternalPointerFromObject(
           active_continuation, WasmContinuationObject::kStackOffset,
-          kWasmStackMemoryTag);
+          kWasmManagedStackMemoryTag);
       __ Store(stack_data, __ UintPtrConstant(0), StoreOp::Kind::RawAligned(),
                MemoryRepresentation::UintPtr(), compiler::kNoWriteBarrier,
                StackMemory::stack_switch_source_fp_offset());
