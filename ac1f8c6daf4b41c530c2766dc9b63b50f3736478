@@ -33,6 +33,24 @@
       "message": "I think this is fine but want to confirm intended semantics here. It\u0027s the case that `phase` isn\u0027t part of the module map key, right? So even though these are two separate V8 API hooks for backward compat reasons, it\u0027s up to the embedder to make sure to not duplicate module map entries.",
       "revId": "ac1f8c6daf4b41c530c2766dc9b63b50f3736478",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "42888ee7_d37aa5d6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3397972
+      },
+      "writtenOn": "2025-02-17T09:53:38Z",
+      "side": 1,
+      "message": "Yes, `phase` is not part of the module map key.\n\nGuy mentioned in https://gist.github.com/guybedford/a7799084231a0dcf53fdfde7723c9124 that an alternative to the current API semantic is that adding an embedder hook `HostGetModuleSource(mod)` to ensure that `phase` can not be part of the host module map key. But this requires embedders to create a synthetic v8::Module instance even for `source` phase only imports.",
+      "parentUuid": "370d6b9b_2ea69d1f",
+      "revId": "ac1f8c6daf4b41c530c2766dc9b63b50f3736478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
