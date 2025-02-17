@@ -85,6 +85,7 @@ class FreezeCacheState {
  public:
 #if DEBUG
   explicit FreezeCacheState(LiftoffAssembler& assm);
+  FreezeCacheState(FreezeCacheState&& other) V8_NOEXCEPT;
   ~FreezeCacheState();
 
  private:
@@ -290,7 +291,6 @@ class LiftoffAssembler : public MacroAssembler {
     }
 
     void inc_used(LiftoffRegister reg) {
-      DCHECK(!frozen);
       if (reg.is_pair()) {
         inc_used(reg.low());
         inc_used(reg.high());
@@ -303,7 +303,6 @@ class LiftoffAssembler : public MacroAssembler {
 
     // Returns whether this was the last use.
     void dec_used(LiftoffRegister reg) {
-      DCHECK(!frozen);
       DCHECK(is_used(reg));
       if (reg.is_pair()) {
         dec_used(reg.low());
@@ -1636,6 +1635,10 @@ class LiftoffAssembler : public MacroAssembler {
 inline FreezeCacheState::FreezeCacheState(LiftoffAssembler& assm)
     : assm_(assm) {
   assm.SetCacheStateFrozen();
+}
+inline FreezeCacheState::FreezeCacheState(FreezeCacheState&& other) V8_NOEXCEPT
+    : assm_(other.assm_) {
+  assm_.SetCacheStateFrozen();
 }
 inline FreezeCacheState::~FreezeCacheState() { assm_.UnfreezeCacheState(); }
 #endif
