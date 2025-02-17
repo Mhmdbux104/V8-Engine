@@ -37,6 +37,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "522f2cb5_ee041f80",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-17T10:52:04Z",
+      "side": 1,
+      "message": "Yes indeed, I\u0027m already not pleased about the existing API which exposes internal hashes and this would make it worse. What is the use-case here, and does it rely on hashes being stable across versions?",
+      "parentUuid": "151d8461_31ed1f2e",
+      "revId": "d4384e5e1d51031bf4ef447f115ebc594ad5fe59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eaf1b9e6_832f04cb",
         "filename": "src/objects/bigint.h",
         "patchSetId": 4
