@@ -320,6 +320,30 @@
       },
       "revId": "efafbc032338e07b08461f163d8a26bc8d94b8e0",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d115681e_c14952c9",
+        "filename": "include/v8-array-buffer.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 201,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-17T11:44:54Z",
+      "side": 1,
+      "message": "SGTM with a nit: let\u0027s use `#if defined(V8_COMPRESS_POINTERS) \u0026\u0026 !defined(V8_COMPRESS_POINTERS_IN_SHARED_CAGE)` at API level and use `#if COMPRESS_POINTERS_IN_MULTIPLE_CAGES_BOOL` internally where necessary.",
+      "parentUuid": "7e58bbb7_59213a2c",
+      "range": {
+        "startLine": 201,
+        "startChar": 22,
+        "endLine": 201,
+        "endChar": 41
+      },
+      "revId": "efafbc032338e07b08461f163d8a26bc8d94b8e0",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
