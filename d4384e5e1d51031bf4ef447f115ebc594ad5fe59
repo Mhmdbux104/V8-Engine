@@ -55,6 +55,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "3a23507c_4a3e2085",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1437132
+      },
+      "writtenOn": "2025-02-17T12:28:56Z",
+      "side": 1,
+      "message": "This is used to expose Hash trait impls in rusty_v8. Currently we implement it by accessing the `i::Object::GetHash` api directly, so the behavior of that is already known to be good. I also don\u0027t know of anyone relying on them for anything beyond in-memory data structures. Should I just document for some leg room that hash is only guaranteed to be stable within a single isolate/process?",
+      "parentUuid": "522f2cb5_ee041f80",
+      "revId": "d4384e5e1d51031bf4ef447f115ebc594ad5fe59",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "eaf1b9e6_832f04cb",
         "filename": "src/objects/bigint.h",
         "patchSetId": 4
