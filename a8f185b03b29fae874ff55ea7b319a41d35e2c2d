@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "49e1bca4_831a13b6",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-17T08:38:37Z",
+      "side": 1,
+      "message": "ptal again. To address leszeks comment I moved the lambda out to a member function.",
+      "revId": "a8f185b03b29fae874ff55ea7b319a41d35e2c2d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
