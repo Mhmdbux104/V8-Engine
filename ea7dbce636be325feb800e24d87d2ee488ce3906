@@ -16,6 +16,24 @@
       "message": "Sorry for the delay on this, I\u0027m just back from holiday and trying to figure what is wrong with the configuration here. I\u0027m assuming I\u0027ve missed, or misplaced, something in the top-level BUILD.gn file but that thing is quite a beast to navigate. Has anyone got any ideas, or tips how to keep track of the nested conditionals within the GN files?",
       "revId": "ea7dbce636be325feb800e24d87d2ee488ce3906",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a4eda18c_6d74aba5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 15
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-17T12:46:20Z",
+      "side": 1,
+      "message": "I assume it\u0027s just an issue with marking the C++ symbols as exported via `V8_EXPORT_PRIVATE`, so they are visible when linking `WasmShuffleAnalyzer::Run` into the unittest. (might be more than just the run function, you could just mark that one with `V8_EXPORT_PRIVATE`, upload it and run the bot on it (probably `v8_win_arm64_compile_dbg` should be sufficient.)",
+      "parentUuid": "e18e62bc_8238eecc",
+      "revId": "ea7dbce636be325feb800e24d87d2ee488ce3906",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
