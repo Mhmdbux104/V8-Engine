@@ -73,6 +73,30 @@
       },
       "revId": "5d81aca5f2ab7d5cb5febdd578b1a7d7a54f9581",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "927738eb_f6a46edc",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 3313062
+      },
+      "writtenOn": "2025-02-18T15:18:56Z",
+      "side": 1,
+      "message": "thanks Leszek, yes, it should be `options().isolate_DEPendent` in that case \nbut it is not equal to `!options().isolate_INDEPendent_code`and that is why I used isolate() here.\nfor example, `!options().isolate_independent_code` could mean that isolate() \u003d\u003d null but I need it to be non null,so, the right check is `!options().isolate_independent_code \u0026\u0026 isolate()` but the first part is assumed if `isolate() !\u003d nullptr` but I\u0027ve fixed the check anyway to be precise",
+      "parentUuid": "4b4757e1_91bdbf70",
+      "range": {
+        "startLine": 692,
+        "startChar": 6,
+        "endLine": 692,
+        "endChar": 13
+      },
+      "revId": "5d81aca5f2ab7d5cb5febdd578b1a7d7a54f9581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
