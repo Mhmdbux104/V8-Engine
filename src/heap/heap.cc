@@ -3834,6 +3834,24 @@ Heap::ResizeNewSpaceMode Heap::ShouldResizeNewSpace() {
   return should_grow ? ResizeNewSpaceMode::kGrow : ResizeNewSpaceMode::kShrink;
 }
 
+void Heap::AdjustNewSpaceSize() {
+  const ResizeNewSpaceMode mode = ShouldResizeNewSpace();
+  AdjustNewSpaceSizeForMode(mode);
+}
+
+void Heap::AdjustNewSpaceSizeForMode(ResizeNewSpaceMode mode) {
+  switch (mode) {
+    case ResizeNewSpaceMode::kShrink:
+      ReduceNewSpaceSize();
+      break;
+    case ResizeNewSpaceMode::kGrow:
+      ExpandNewSpaceSize();
+      break;
+    case ResizeNewSpaceMode::kNone:
+      break;
+  }
+}
+
 void Heap::ExpandNewSpaceSize() {
   // Grow the size of new space if there is room to grow, and enough data
   // has survived scavenge since the last expansion.
