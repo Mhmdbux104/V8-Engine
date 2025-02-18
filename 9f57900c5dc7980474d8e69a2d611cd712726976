@@ -56,6 +56,30 @@
       },
       "revId": "9f57900c5dc7980474d8e69a2d611cd712726976",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c7edb119_e7877040",
+        "filename": "src/compiler/turboshaft/structural-optimization-reducer.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 258,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-18T08:22:56Z",
+      "side": 1,
+      "message": "Ah nice, I really should learn C++ at some point 😄\nDone, thanks!",
+      "parentUuid": "b06436b7_66cb6e60",
+      "range": {
+        "startLine": 257,
+        "startChar": 4,
+        "endLine": 258,
+        "endChar": 49
+      },
+      "revId": "9f57900c5dc7980474d8e69a2d611cd712726976",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
