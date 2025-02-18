@@ -17,10 +17,11 @@ bitfield struct FeedbackVectorFlags extends uint16 {
   @ifnot(V8_ENABLE_LEAPTIERING) maybe_has_turbofan_code: bool: 1 bit;
   osr_tiering_in_progress: bool: 1 bit;
   interrupt_budget_reset_by_ic_change: bool: 1 bit;
+  deoptimized_in_hoisted_check: bool: 1 bit;
   @if(V8_ENABLE_LEAPTIERING) all_your_bits_are_belong_to_jgruber:
-      uint32: 13 bit;
+      uint32: 12 bit;
   @ifnot(V8_ENABLE_LEAPTIERING) all_your_bits_are_belong_to_jgruber:
-      uint32: 8 bit;
+      uint32: 6 bit;
 }
 
 bitfield struct OsrState extends uint8 {
