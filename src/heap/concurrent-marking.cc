@@ -246,6 +246,10 @@ class ConcurrentMarking::JobTaskMajor : public v8::JobTask {
 
   // v8::JobTask overrides.
   void Run(JobDelegate* delegate) override {
+    Isolate* isolate = concurrent_marking_->heap_->isolate();
+    Isolate* saved_isolate = Isolate::TryGetCurrent();
+    Isolate::SetCurrent(isolate);
+
     // In case multi-cage pointer compression mode is enabled ensure that
     // current thread's cage base values are properly initialized.
     PtrComprCageAccessScope ptr_compr_cage_access_scope(
@@ -265,6 +269,8 @@ class ConcurrentMarking::JobTaskMajor : public v8::JobTask {
                                     mark_compact_epoch_,
                                     should_keep_ages_unchanged_);
     }
+
+    Isolate::SetCurrent(saved_isolate);
   }
 
   size_t GetMaxConcurrency(size_t worker_count) const override {
@@ -295,6 +301,10 @@ class ConcurrentMarking::JobTaskMinor : public v8::JobTask {
 
   // v8::JobTask overrides.
   void Run(JobDelegate* delegate) override {
+    Isolate* isolate = concurrent_marking_->heap_->isolate();
+    Isolate* saved_isolate = Isolate::TryGetCurrent();
+    Isolate::SetCurrent(isolate);
+
     // In case multi-cage pointer compression mode is enabled ensure that
     // current thread's cage base values are properly initialized.
     PtrComprCageAccessScope ptr_compr_cage_access_scope(
@@ -313,6 +323,8 @@ class ConcurrentMarking::JobTaskMinor : public v8::JobTask {
                                TRACE_EVENT_FLAG_FLOW_IN);
       concurrent_marking_->RunMinor(delegate);
     }
+
+    Isolate::SetCurrent(saved_isolate);
   }
 
   size_t GetMaxConcurrency(size_t worker_count) const override {
