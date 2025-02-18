@@ -117,6 +117,22 @@ IsolateForPointerCompression::GetCppHeapPointerTableSpace() {
 
 #endif  // V8_COMPRESS_POINTERS
 
+V8_INLINE IsolateForSandbox GetIsolateForSandbox(Tagged<HeapObject> object) {
+#ifdef V8_ENABLE_SANDBOX
+  // This method can be used on shared objects as opposed to
+  // GetHeapFromWritableObject because it only returns IsolateForSandbox instead
+  // of the Isolate. This is because shared objects will go to shared external
+  // pointer table which is the same for main and all worker isolates.
+  MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+  Isolate* isolate = Isolate::FromHeap(chunk->GetHeap());
+  SBXCHECK_EQ(isolate, Isolate::Current());
+  return isolate;
+#else
+  // Not used in non-sandbox mode.
+  return {};
+#endif
+}
+
 V8_INLINE IsolateForSandbox GetCurrentIsolateForSandbox() {
 #ifdef V8_ENABLE_SANDBOX
   return Isolate::Current();
