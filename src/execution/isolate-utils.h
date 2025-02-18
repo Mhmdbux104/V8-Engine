@@ -19,7 +19,7 @@ class HeapObjectLayout;
 // returns nullptr.
 V8_INLINE PtrComprCageBase GetPtrComprCageBase(Tagged<HeapObject> object);
 
-V8_INLINE Heap* GetHeapFromWritableObject(Tagged<HeapObject> object);
+Heap* GetHeapFromWritableObject(Tagged<HeapObject> object);
 
 V8_INLINE Isolate* GetIsolateFromWritableObject(Tagged<HeapObject> object);
 
