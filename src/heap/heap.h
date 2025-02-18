@@ -571,6 +571,8 @@ class Heap final {
       ArrayBufferExtension* extension, int64_t delta);
   void DetachArrayBufferExtension(ArrayBufferExtension* extension);
 
+  void ExpandNewSpaceSizeForTesting();
+
   IsolateSafepoint* safepoint() { return safepoint_.get(); }
 
   V8_EXPORT_PRIVATE double MonotonicallyIncreasingTimeInMs() const;
@@ -1794,6 +1796,9 @@ class Heap final {
 
   enum class ResizeNewSpaceMode { kShrink, kGrow, kNone };
   ResizeNewSpaceMode ShouldResizeNewSpace();
+
+  void AdjustNewSpaceSize();
+  void AdjustNewSpaceSizeForMode(ResizeNewSpaceMode mode);
   void ExpandNewSpaceSize();
   void ReduceNewSpaceSize();
 
