@@ -98,6 +98,30 @@
       },
       "revId": "1cb0fae601d21867255f15ea1b0eb2a906e82fda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "7a40423f_fef61084",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3277,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-18T17:02:26Z",
+      "side": 1,
+      "message": "Actually thinking for two seconds more, we could just add an iterator...",
+      "parentUuid": "f939d0a2_655f1187",
+      "range": {
+        "startLine": 3273,
+        "startChar": 0,
+        "endLine": 3277,
+        "endChar": 0
+      },
+      "revId": "1cb0fae601d21867255f15ea1b0eb2a906e82fda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
