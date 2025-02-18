@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "1cb0fae601d21867255f15ea1b0eb2a906e82fda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2365cc5_fe2a687d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-18T16:53:35Z",
+      "side": 1,
+      "message": "t\u0027",
+      "revId": "1cb0fae601d21867255f15ea1b0eb2a906e82fda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4067541e_495e88ea",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3277,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-18T16:53:35Z",
+      "side": 1,
+      "message": "This feels a bit cumbersome to me.\n\nSome alternative ideas:\n * Adding a `Input\u0026 raw_input(int i)` method to `Node` (or `NodeBase`, wherever this makes more sense)\n * Making the caller cast the node to `Node*` before calling `input`",
+      "range": {
+        "startLine": 3273,
+        "startChar": 0,
+        "endLine": 3277,
+        "endChar": 0
+      },
+      "revId": "1cb0fae601d21867255f15ea1b0eb2a906e82fda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
