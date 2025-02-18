@@ -85,6 +85,24 @@
       "parentUuid": "206b3e54_61ac7034",
       "revId": "76dad2b51246f8fc24c34ab03e21a88324e238e6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "48186990_1f3b812c",
+        "filename": "src/json/json-stringifier.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 2550,
+      "author": {
+        "id": 1468500
+      },
+      "writtenOn": "2025-02-18T12:13:50Z",
+      "side": 1,
+      "message": "Discussed offline: Will try in a follow-up.",
+      "parentUuid": "56c1efd4_5bbbb816",
+      "revId": "76dad2b51246f8fc24c34ab03e21a88324e238e6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
