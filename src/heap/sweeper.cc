@@ -128,7 +128,10 @@ class Sweeper::MajorSweeperJob final : public JobTask {
   MajorSweeperJob& operator=(const MajorSweeperJob&) = delete;
 
   void Run(JobDelegate* delegate) final {
+    Isolate* saved_isolate = Isolate::TryGetCurrent();
+    Isolate::SetCurrent(sweeper_->heap_->isolate());
     RunImpl(delegate, delegate->IsJoiningThread());
+    Isolate::SetCurrent(saved_isolate);
   }
 
   size_t GetMaxConcurrency(size_t worker_count) const override {
@@ -191,7 +194,10 @@ class Sweeper::MinorSweeperJob final : public JobTask {
   MinorSweeperJob& operator=(const MinorSweeperJob&) = delete;
 
   void Run(JobDelegate* delegate) final {
+    Isolate* saved_isolate = Isolate::TryGetCurrent();
+    Isolate::SetCurrent(sweeper_->heap_->isolate());
     RunImpl(delegate, delegate->IsJoiningThread());
+    Isolate::SetCurrent(saved_isolate);
   }
 
   size_t GetMaxConcurrency(size_t worker_count) const override {

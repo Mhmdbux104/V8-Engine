@@ -197,6 +197,8 @@ void ArrayBufferSweeper::SweepingState::SweepingJob::Run(
     JobDelegate* delegate) {
   const ThreadKind thread_kind =
       delegate->IsJoiningThread() ? ThreadKind::kMain : ThreadKind::kBackground;
+  Isolate* saved_isolate = Isolate::TryGetCurrent();
+  Isolate::SetCurrent(heap_->isolate());
   if (treat_all_young_as_promoted_ == TreatAllYoungAsPromoted::kNo) {
     // Waiting for promoted page iteration is only needed when not all young
     // array buffers are promoted.
@@ -215,7 +217,10 @@ void ArrayBufferSweeper::SweepingState::SweepingJob::Run(
     const bool finished =
         local_sweeper_.ContributeAndWaitForPromotedPagesIteration(delegate);
     DCHECK_IMPLIES(delegate->IsJoiningThread(), finished);
-    if (!finished) return;
+    if (!finished) {
+      Isolate::SetCurrent(saved_isolate);
+      return;
+    }
     DCHECK(!heap_->sweeper()->IsIteratingPromotedPages());
   }
   GCTracer::Scope::ScopeId scope_id =
@@ -229,6 +234,7 @@ void ArrayBufferSweeper::SweepingState::SweepingJob::Run(
   TRACE_GC_EPOCH_WITH_FLOW(heap_->tracer(), scope_id, thread_kind, trace_id_,
                            TRACE_EVENT_FLAG_FLOW_IN);
   Sweep(delegate);
+  Isolate::SetCurrent(saved_isolate);
 }
 
 ArrayBufferSweeper::SweepingState::SweepingState(
