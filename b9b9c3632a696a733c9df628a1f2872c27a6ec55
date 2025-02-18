@@ -58,6 +58,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "af8e1264_0342a048",
+        "filename": "src/heap/base/incremental-marking-schedule.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 44,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-18T07:28:51Z",
+      "side": 1,
+      "message": "I kept this create method and this is now used from production.",
+      "parentUuid": "1c5bfed9_1928f6c8",
+      "range": {
+        "startLine": 44,
+        "startChar": 37,
+        "endLine": 44,
+        "endChar": 38
+      },
+      "revId": "b9b9c3632a696a733c9df628a1f2872c27a6ec55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "18073cd4_ab18e0a2",
@@ -71,6 +95,30 @@
       "writtenOn": "2025-02-10T19:32:53Z",
       "side": 1,
       "message": "Are these still used outside of tests? If not, we should probably remove them.",
+      "range": {
+        "startLine": 63,
+        "startChar": 2,
+        "endLine": 66,
+        "endChar": 77
+      },
+      "revId": "b9b9c3632a696a733c9df628a1f2872c27a6ec55",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7f0b3c6b_04bfb9fa",
+        "filename": "src/heap/base/incremental-marking-schedule.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 66,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-18T07:28:51Z",
+      "side": 1,
+      "message": "I kept a CreateForTesting method that allows passing bytes. I think this is nice to check that we return a minimum size that can (but is not necessarily) 0.",
+      "parentUuid": "18073cd4_ab18e0a2",
       "range": {
         "startLine": 63,
         "startChar": 2,
