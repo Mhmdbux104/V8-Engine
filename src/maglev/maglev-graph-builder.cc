@@ -5393,8 +5393,21 @@ Node* MaglevGraphBuilder::BuildStoreTaggedField(ValueNode* object,
     return AddNewNode<StoreTaggedFieldNoWriteBarrier>({object, value}, offset,
                                                       store_mode);
   } else {
-    return AddNewNode<StoreTaggedFieldWithWriteBarrier>({object, value}, offset,
-                                                        store_mode);
+    Node* store = AddNewNode<StoreTaggedFieldWithWriteBarrier>(
+        {object, value}, offset, store_mode);
+    // Detect stores that would create old-to-new references and pretenure the
+    // value.
+    if (v8_flags.maglev_pretenure_store_values) {
+      if (auto alloc = object->TryCast<InlinedAllocation>()) {
+        if (alloc->allocation_block()->allocation_type() ==
+            AllocationType::kOld) {
+          if (auto value_alloc = value->TryCast<InlinedAllocation>()) {
+            value_alloc->allocation_block()->Pretenure();
+          }
+        }
+      }
+    }
+    return store;
   }
 }
 
