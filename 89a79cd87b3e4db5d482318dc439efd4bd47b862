@@ -54,6 +54,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "29c1da7c_adbe77c8",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 9,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-02-18T15:41:05Z",
+      "side": 1,
+      "message": "my bad, the typo in the commit message was fixed, but a regression test would be indeed nice.",
+      "parentUuid": "db61552b_443a3eaa",
+      "revId": "89a79cd87b3e4db5d482318dc439efd4bd47b862",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "699f0d92_4f5c81c5",
