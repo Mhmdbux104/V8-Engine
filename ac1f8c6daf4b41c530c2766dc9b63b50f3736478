@@ -51,6 +51,41 @@
       "parentUuid": "370d6b9b_2ea69d1f",
       "revId": "ac1f8c6daf4b41c530c2766dc9b63b50f3736478",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "4a614c1e_e14eb739",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-18T17:41:14Z",
+      "side": 1,
+      "message": "lgtm",
+      "revId": "ac1f8c6daf4b41c530c2766dc9b63b50f3736478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3e30ae62_b7814509",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-18T17:41:14Z",
+      "side": 1,
+      "message": "Acknowledged, thanks for confirming. I don\u0027t think there\u0027s a need to redesign the public API.",
+      "parentUuid": "42888ee7_d37aa5d6",
+      "revId": "ac1f8c6daf4b41c530c2766dc9b63b50f3736478",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
