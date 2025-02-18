@@ -15,6 +15,10 @@ ALL_VARIANT_FLAGS = {
     "stress_regexp_jit": [["--regexp-tier-up-ticks=0"]],
     "experimental_regexp": [["--default-to-experimental-regexp-engine"]],
     "jitless": [["--jitless", "--wasm-jitless-if-available-for-testing"]],
+    "jit_fuzzing_maglev": [[
+        "--jit-fuzzing",
+        "--optimize-on-next-call-optimizes-to-maglev",
+    ]],
     "sparkplug": [["--sparkplug"]],
     "maglev": [["--maglev"]],
     "maglev_future": [["--maglev", "--maglev-future"]],
