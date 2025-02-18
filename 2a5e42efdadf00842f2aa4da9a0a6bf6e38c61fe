@@ -16,6 +16,24 @@
       "message": "I guess we can only land this CL after the `Attach` and `Detach` API functions got deleted, because with this CL `Attach` does not work anymore.",
       "revId": "2a5e42efdadf00842f2aa4da9a0a6bf6e38c61fe",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36aa65c5_6e1fc2d3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-18T13:48:32Z",
+      "side": 1,
+      "message": "Yeah, I think you need to fully deprecate/delete to make this work. (... and not introduce new creation flags...)",
+      "parentUuid": "ab001350_ee4636be",
+      "revId": "2a5e42efdadf00842f2aa4da9a0a6bf6e38c61fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
