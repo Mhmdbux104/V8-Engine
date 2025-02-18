@@ -74,6 +74,14 @@ class V8_EXPORT_PRIVATE IsolateForPointerCompression final {
 #endif  // V8_COMPRESS_POINTERS
 };
 
+// Use this function instead of `Internals::GetIsolateForSandbox` for internal
+// code, as this function is fully inlinable.
+// Note that this method might return an isolate which is not the "current" one
+// as returned by `Isolate::Current()`. Use `GetCurrentIsolateForSandbox`
+// instead where possible.
+// TODO(396607238): Replace all callers with `GetCurrentIsolateForSandbox()`.
+V8_INLINE IsolateForSandbox GetIsolateForSandbox(Tagged<HeapObject> object);
+
 V8_INLINE IsolateForSandbox GetCurrentIsolateForSandbox();
 
 }  // namespace v8::internal
