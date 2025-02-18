@@ -21,20 +21,19 @@ constexpr auto kTimeDeltaForPredictableSchedule =
 }  // namespace
 
 // static
-std::unique_ptr<IncrementalMarkingSchedule>
-IncrementalMarkingSchedule::CreateWithDefaultMinimumMarkedBytesPerStep(
+std::unique_ptr<IncrementalMarkingSchedule> IncrementalMarkingSchedule::Create(
     bool predictable_schedule) {
   return std::unique_ptr<IncrementalMarkingSchedule>(
-      new IncrementalMarkingSchedule(
-          kDefaultMinimumMarkedBytesPerIncrementalStep, predictable_schedule));
+      new IncrementalMarkingSchedule(0, predictable_schedule));
 }
 
 // static
 std::unique_ptr<IncrementalMarkingSchedule>
-IncrementalMarkingSchedule::CreateWithZeroMinimumMarkedBytesPerStep(
-    bool predictable_schedule) {
+IncrementalMarkingSchedule::CreateWithMarkedBytesPerStepForTesting(
+    size_t min_marked_bytes_per_step, bool predictable_schedule) {
   return std::unique_ptr<IncrementalMarkingSchedule>(
-      new IncrementalMarkingSchedule(0, predictable_schedule));
+      new IncrementalMarkingSchedule(min_marked_bytes_per_step,
+                                     predictable_schedule));
 }
 
 IncrementalMarkingSchedule::IncrementalMarkingSchedule(
@@ -47,11 +46,16 @@ IncrementalMarkingSchedule::IncrementalMarkingSchedule(
 }
 
 void IncrementalMarkingSchedule::NotifyIncrementalMarkingStart() {
-  DCHECK(incremental_marking_start_time_.IsNull());
+  if (!incremental_marking_start_time_.IsNull()) {
+    return;
+  }
   incremental_marking_start_time_ = v8::base::TimeTicks::Now();
 }
 
 void IncrementalMarkingSchedule::NotifyConcurrentMarkingStart() {
+  if (!last_concurrently_marked_bytes_update_.IsNull()) {
+    return;
+  }
   last_concurrently_marked_bytes_update_ = v8::base::TimeTicks::Now();
 }
 
