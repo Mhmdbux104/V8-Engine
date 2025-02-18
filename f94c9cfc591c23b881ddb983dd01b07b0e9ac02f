@@ -16,6 +16,24 @@
       "message": "Hello,\n\nThis CL is crashing mksnapshot with a segmentation fault when `v8_enable_external_code_space \u003d false` with pntr compression enabled, including on x64:\n```\nv8_enable_pointer_compression \u003d true\nv8_enable_external_code_space \u003d false\n```",
       "revId": "f94c9cfc591c23b881ddb983dd01b07b0e9ac02f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fde2cd60_2269d284",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-02-18T18:05:05Z",
+      "side": 1,
+      "message": "I believe I have a fix for that here: https://chromium-review.googlesource.com/c/v8/v8/+/6276172. Could you please check as well to make sure?",
+      "parentUuid": "77b2f6a0_bd67c501",
+      "revId": "f94c9cfc591c23b881ddb983dd01b07b0e9ac02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
