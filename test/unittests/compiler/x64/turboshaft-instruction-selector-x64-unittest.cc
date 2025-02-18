@@ -1150,6 +1150,26 @@ TEST_F(TurboshaftInstructionSelectorTest, Int32Mul9BecomesLea) {
   EXPECT_EQ(s.ToVreg(p0), s.ToVreg(s[0]->InputAt(1)));
 }
 
+// TODO(dmercadier): copy all of the TurboshaftInstructionSelectorMultTest
+// unittests from IA32, and make sure they work.
+TEST_F(TurboshaftInstructionSelectorTest, Int32Mul9AddBecomesLea) {
+  StreamBuilder m(this, MachineType::Uint32(), MachineType::Uint32(),
+                  MachineType::Uint32());
+  OpIndex const p0 = m.Parameter(0);
+  OpIndex const c1 = m.Int32Constant(9);
+  OpIndex const n1 = m.Word32Mul(p0, c1);
+  OpIndex const n2 = m.Word32Add(n1, c1);
+  m.Return(n2);
+  Stream s = m.Build();
+  ASSERT_EQ(1U, s.size());
+  EXPECT_EQ(kX64Lea32, s[0]->arch_opcode());
+  EXPECT_EQ(kMode_MR8I, s[0]->addressing_mode());
+  ASSERT_EQ(3U, s[0]->InputCount());
+  EXPECT_EQ(s.ToVreg(p0), s.ToVreg(s[0]->InputAt(0)));
+  EXPECT_EQ(s.ToVreg(p0), s.ToVreg(s[0]->InputAt(1)));
+  EXPECT_TRUE(s[0]->InputAt(2)->IsImmediate());
+}
+
 // -----------------------------------------------------------------------------
 // Word32ShiftLeft.
 
