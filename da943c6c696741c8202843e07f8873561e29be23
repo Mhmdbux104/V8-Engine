@@ -16,6 +16,23 @@
       "message": "ptal",
       "revId": "da943c6c696741c8202843e07f8873561e29be23",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f02f9ce3_7d3e6199",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-18T16:10:39Z",
+      "side": 1,
+      "message": "ok, this needs to land on top of https://chromium-review.googlesource.com/c/v8/v8/+/6244457 which contains a drive-by fix :/ waiting...",
+      "revId": "da943c6c696741c8202843e07f8873561e29be23",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
