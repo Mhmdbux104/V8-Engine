@@ -39,6 +39,30 @@
       },
       "revId": "b4c5576837b62d36c22f40d8652b0770d1f0a381",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "37267144_ac187d0b",
+        "filename": "src/heap/incremental-marking.cc",
+        "patchSetId": 13
+      },
+      "lineNbr": 641,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-18T09:25:57Z",
+      "side": 1,
+      "message": "Because I got rid of getting the CppHeap and the null check in the caller. We only get it once in here and check whether it exists.",
+      "parentUuid": "4afeaa1e_a97a518f",
+      "range": {
+        "startLine": 641,
+        "startChar": 7,
+        "endLine": 641,
+        "endChar": 15
+      },
+      "revId": "b4c5576837b62d36c22f40d8652b0770d1f0a381",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
