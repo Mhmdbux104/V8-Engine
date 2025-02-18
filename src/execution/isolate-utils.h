@@ -5,6 +5,7 @@
 #ifndef V8_EXECUTION_ISOLATE_UTILS_H_
 #define V8_EXECUTION_ISOLATE_UTILS_H_
 
+#include "src/base/macros.h"
 #include "src/common/globals.h"
 
 namespace v8 {
@@ -19,7 +20,7 @@ class HeapObjectLayout;
 // returns nullptr.
 V8_INLINE PtrComprCageBase GetPtrComprCageBase(Tagged<HeapObject> object);
 
-V8_INLINE Heap* GetHeapFromWritableObject(Tagged<HeapObject> object);
+V8_EXPORT_PRIVATE Heap* GetHeapFromWritableObject(Tagged<HeapObject> object);
 
 V8_INLINE Isolate* GetIsolateFromWritableObject(Tagged<HeapObject> object);
 

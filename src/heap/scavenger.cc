@@ -258,6 +258,9 @@ ScavengerCollector::JobTask::JobTask(
                     GCTracer::Scope::SCAVENGER)) {}
 
 void ScavengerCollector::JobTask::Run(JobDelegate* delegate) {
+  Isolate* isolate = collector_->isolate_;
+  Isolate* saved_isolate = Isolate::TryGetCurrent();
+  Isolate::SetCurrent(isolate);
   DCHECK_LT(delegate->GetTaskId(), scavengers_->size());
   // In case multi-cage pointer compression mode is enabled ensure that
   // current thread's cage base values are properly initialized.
@@ -279,6 +282,8 @@ void ScavengerCollector::JobTask::Run(JobDelegate* delegate) {
         ThreadKind::kBackground, trace_id_, TRACE_EVENT_FLAG_FLOW_IN);
     ProcessItems(delegate, scavenger);
   }
+
+  Isolate::SetCurrent(saved_isolate);
 }
 
 size_t ScavengerCollector::JobTask::GetMaxConcurrency(
