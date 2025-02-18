@@ -74,6 +74,30 @@
       },
       "revId": "1cb0fae601d21867255f15ea1b0eb2a906e82fda",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f939d0a2_655f1187",
+        "filename": "src/maglev/maglev-ir.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 3277,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-18T17:00:52Z",
+      "side": 1,
+      "message": "Right, I didn\u0027t particularly like this tbh. So I was hoping for that comment 😊\n\nThe former seems simple enough, though also a bit ugly. But probably less ugly than my \"solution\".\n\nRe. the latter. The method is actually on NodeBase, so I am not sure if there is a non-UB way of getting that cast?",
+      "parentUuid": "4067541e_495e88ea",
+      "range": {
+        "startLine": 3273,
+        "startChar": 0,
+        "endLine": 3277,
+        "endChar": 0
+      },
+      "revId": "1cb0fae601d21867255f15ea1b0eb2a906e82fda",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
