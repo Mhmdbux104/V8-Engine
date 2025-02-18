@@ -18,6 +18,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "3d3d9680_27230836",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-18T16:08:02Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "aa43926c1af520d69da38f0b2f15d37e15c2b44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "09f7cea7_3abdccad",
@@ -31,6 +48,30 @@
       "writtenOn": "2025-02-18T16:00:17Z",
       "side": 1,
       "message": "```suggestion\nvoid AllocationBlock::Pretenure() {\n  DCHECK(v8_flags.maglev_pretenure_store_values);\n  if (allocation_type_ \u003d\u003d AllocationType::kOld) return;\n```",
+      "range": {
+        "startLine": 912,
+        "startChar": 3,
+        "endLine": 913,
+        "endChar": 17
+      },
+      "revId": "aa43926c1af520d69da38f0b2f15d37e15c2b44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1cdaa3b_db42bebc",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 913,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-18T16:08:02Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "09f7cea7_3abdccad",
       "range": {
         "startLine": 912,
         "startChar": 3,
