@@ -16,6 +16,24 @@
       "message": "The bug has been still waiting for the approval to be merged to M126.",
       "revId": "507ccd93f0067fe90847ba1f0847316fe5140471",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2c652f2c_e3335da0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1396747
+      },
+      "writtenOn": "2025-02-18T08:35:15Z",
+      "side": 1,
+      "message": "We need 2x votes for landing this, please add multiple reviews next time to unblock the merge.",
+      "parentUuid": "ba581af1_3e2e91fe",
+      "revId": "507ccd93f0067fe90847ba1f0847316fe5140471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
