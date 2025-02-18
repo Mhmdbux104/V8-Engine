@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab001350_ee4636be",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 8
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1141154
+      },
+      "writtenOn": "2025-02-18T13:03:53Z",
+      "side": 1,
+      "message": "I guess we can only land this CL after the `Attach` and `Detach` API functions got deleted, because with this CL `Attach` does not work anymore.",
+      "revId": "2a5e42efdadf00842f2aa4da9a0a6bf6e38c61fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
