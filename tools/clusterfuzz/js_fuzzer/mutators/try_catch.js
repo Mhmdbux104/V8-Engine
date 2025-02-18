@@ -134,11 +134,11 @@ class AddTryCatchMutator extends mutator.Mutator {
           // Track original source location fraction in [0, 1).
           thisMutator.loc = 0;
           // Target probability for skipping try-catch.
-          thisMutator.skipProb = DEFAULT_SKIP_PROB;
+          thisMutator.skipProb = module.exports.DEFAULT_SKIP_PROB;
           // Target probability for not nesting try-catch.
-          thisMutator.toplevelProb = DEFAULT_TOPLEVEL_PROB;
+          thisMutator.toplevelProb = module.exports.DEFAULT_TOPLEVEL_PROB;
           // Maybe deviate from target probability for the entire test.
-          if (random.choose(IGNORE_DEFAULT_PROB)) {
+          if (random.choose(module.exports.IGNORE_DEFAULT_PROB)) {
             thisMutator.skipProb = random.uniform(0, 0.5);
             thisMutator.toplevelProb = random.uniform(0, 1);
             thisMutator.annotate(
@@ -224,6 +224,9 @@ class AddTryCatchMutator extends mutator.Mutator {
 }
 
 module.exports = {
+  DEFAULT_SKIP_PROB: DEFAULT_SKIP_PROB,
+  DEFAULT_TOPLEVEL_PROB: DEFAULT_TOPLEVEL_PROB,
+  IGNORE_DEFAULT_PROB: IGNORE_DEFAULT_PROB,
   AddTryCatchMutator: AddTryCatchMutator,
   wrapTryCatch: wrapTryCatch,
 }
