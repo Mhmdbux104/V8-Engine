@@ -50,6 +50,29 @@
       "message": "Leszek PTAL",
       "revId": "5d81aca5f2ab7d5cb5febdd578b1a7d7a54f9581",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4b4757e1_91bdbf70",
+        "filename": "src/codegen/x64/macro-assembler-x64.cc",
+        "patchSetId": 8
+      },
+      "lineNbr": 692,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-18T12:12:00Z",
+      "side": 1,
+      "message": "should this rather use `options().isolate_independent_code`?",
+      "range": {
+        "startLine": 692,
+        "startChar": 6,
+        "endLine": 692,
+        "endChar": 13
+      },
+      "revId": "5d81aca5f2ab7d5cb5febdd578b1a7d7a54f9581",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
