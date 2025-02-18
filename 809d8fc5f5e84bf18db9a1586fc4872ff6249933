@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b9638398_921a945a",
+        "filename": "include/v8-primitive.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 267,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-02-18T08:36:53Z",
+      "side": 1,
+      "message": "Variables like this are often named with a _return suffix eg processed_characters_return to indicate they are output parameters, not input parameters.",
+      "revId": "809d8fc5f5e84bf18db9a1586fc4872ff6249933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
