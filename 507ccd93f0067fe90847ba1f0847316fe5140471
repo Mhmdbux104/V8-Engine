@@ -52,6 +52,23 @@
       "parentUuid": "2c652f2c_e3335da0",
       "revId": "507ccd93f0067fe90847ba1f0847316fe5140471",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2b6d7cea_88189b18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516057
+      },
+      "writtenOn": "2025-02-18T18:44:28Z",
+      "side": 1,
+      "message": "Hi Lutz/Darius, thanks for reviewing the CL, could you please also submit it? I don\u0027t have permissions to do it",
+      "revId": "507ccd93f0067fe90847ba1f0847316fe5140471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
