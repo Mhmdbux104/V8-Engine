@@ -57,6 +57,23 @@
       "parentUuid": "b9638398_921a945a",
       "revId": "809d8fc5f5e84bf18db9a1586fc4872ff6249933",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8ce3e43_c249dae0",
+        "filename": "test/cctest/test-api.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 8624,
+      "author": {
+        "id": 1118894
+      },
+      "writtenOn": "2025-02-18T09:43:23Z",
+      "side": 1,
+      "message": "There should be some tests where the output buffer is too small and the correct number of bytes is written and characters reported back.\n\nThere should also be tests where an n-byte encoding only has m bytes of space in the output buffer and therefore cannot be written.  For n,m values of 2,0  2,1  3,0  3,1  3,2  4,0  4,1  4,2  4,3.",
+      "revId": "809d8fc5f5e84bf18db9a1586fc4872ff6249933",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
