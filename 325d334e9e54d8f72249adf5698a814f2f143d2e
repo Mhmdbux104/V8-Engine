@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1283630c_248d49a5",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1537152
+      },
+      "writtenOn": "2025-02-18T17:16:47Z",
+      "side": 1,
+      "message": "cbruni@, seth.brenith@. PTAL 😊",
+      "revId": "325d334e9e54d8f72249adf5698a814f2f143d2e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
