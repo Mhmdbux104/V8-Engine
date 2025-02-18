@@ -3270,7 +3270,10 @@ class Float64Negate : public FixedInputValueNodeT<1, Float64Negate> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3315,7 +3318,10 @@ class Float64Ieee754Unary
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   int MaxCallStackArgs() const;
   void SetValueLocationConstraints();
@@ -3341,7 +3347,10 @@ class CheckInt32IsSmi : public FixedInputNodeT<1, CheckInt32IsSmi> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3358,7 +3367,10 @@ class CheckUint32IsSmi : public FixedInputNodeT<1, CheckUint32IsSmi> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kUint32};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3375,7 +3387,10 @@ class CheckIntPtrIsSmi : public FixedInputNodeT<1, CheckIntPtrIsSmi> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kIntPtr};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3393,7 +3408,10 @@ class CheckHoleyFloat64IsSmi
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3411,7 +3429,10 @@ class CheckedSmiTagInt32 : public FixedInputValueNodeT<1, CheckedSmiTagInt32> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3435,7 +3456,10 @@ class CheckedSmiSizedInt32
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3454,7 +3478,10 @@ class CheckedSmiTagUint32
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kUint32};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3473,7 +3500,10 @@ class CheckedSmiTagIntPtr
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kIntPtr};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3491,7 +3521,10 @@ class UnsafeSmiTagInt32 : public FixedInputValueNodeT<1, UnsafeSmiTagInt32> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
@@ -3515,7 +3548,10 @@ class UnsafeSmiTagUint32 : public FixedInputValueNodeT<1, UnsafeSmiTagUint32> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kUint32};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
@@ -3539,7 +3575,10 @@ class UnsafeSmiTagIntPtr : public FixedInputValueNodeT<1, UnsafeSmiTagIntPtr> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kIntPtr};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
@@ -3564,7 +3603,10 @@ class CheckedSmiUntag : public FixedInputValueNodeT<1, CheckedSmiUntag> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
@@ -3588,7 +3630,10 @@ class UnsafeSmiUntag : public FixedInputValueNodeT<1, UnsafeSmiUntag> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
 #ifdef V8_COMPRESS_POINTERS
   void MarkTaggedInputsAsDecompressing() {
@@ -3692,7 +3737,10 @@ class Int32ToUint8Clamped
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3710,7 +3758,10 @@ class Uint32ToUint8Clamped
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kUint32};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3728,7 +3779,10 @@ class Float64ToUint8Clamped
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3747,7 +3801,10 @@ class CheckedNumberToUint8Clamped
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3766,7 +3823,10 @@ class Int32ToNumber : public FixedInputValueNodeT<1, Int32ToNumber> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -3786,7 +3846,10 @@ class Uint32ToNumber : public FixedInputValueNodeT<1, Uint32ToNumber> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kUint32};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -3806,7 +3869,10 @@ class IntPtrToNumber : public FixedInputValueNodeT<1, IntPtrToNumber> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kIntPtr};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -3828,7 +3894,10 @@ class Float64ToTagged : public FixedInputValueNodeT<1, Float64ToTagged> {
                                               OpProperties::DeferredCall() |
                                               OpProperties::ConversionNode();
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -3865,7 +3934,10 @@ class Float64ToHeapNumberForField
                                               OpProperties::CanAllocate() |
                                               OpProperties::DeferredCall();
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -3888,7 +3960,10 @@ class HoleyFloat64ToTagged
                                               OpProperties::DeferredCall() |
                                               OpProperties::ConversionNode();
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -3925,7 +4000,10 @@ class CheckedSmiTagFloat64
   static constexpr OpProperties kProperties =
       OpProperties::EagerDeopt() | OpProperties::ConversionNode();
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -3946,7 +4024,10 @@ class CheckedInt32ToUint32
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3966,7 +4047,10 @@ class CheckedIntPtrToUint32
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kIntPtr};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -3985,7 +4069,10 @@ class UnsafeInt32ToUint32
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4005,7 +4092,10 @@ class CheckedUint32ToInt32
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kUint32};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4025,7 +4115,10 @@ class CheckedIntPtrToInt32
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kIntPtr};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4044,7 +4137,10 @@ class ChangeInt32ToFloat64
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4063,7 +4159,10 @@ class ChangeUint32ToFloat64
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kUint32};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4082,7 +4181,10 @@ class ChangeIntPtrToFloat64
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kIntPtr};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4102,7 +4204,10 @@ class CheckedTruncateFloat64ToInt32
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4120,7 +4225,10 @@ class Int32AbsWithOverflow
       typename Base::InputTypes kInputTypes{ValueRepresentation::kInt32};
 
   static constexpr int kValueIndex = 0;
-  Input& input() { return Node::input(kValueIndex); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(kValueIndex);
+  }
 
   explicit Int32AbsWithOverflow(uint64_t bitfield) : Base(bitfield) {}
 
@@ -4139,7 +4247,10 @@ class Float64Abs : public FixedInputValueNodeT<1, Float64Abs> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4169,7 +4280,10 @@ class Float64Round : public FixedInputValueNodeT<1, Float64Round> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
   Kind kind() const { return kind_; }
 
   void SetValueLocationConstraints();
@@ -4195,7 +4309,10 @@ class CheckedTruncateFloat64ToUint32
                                               OpProperties::Uint32() |
                                               OpProperties::ConversionNode();
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4213,7 +4330,10 @@ class CheckedTruncateFloat64ToUint32
     static constexpr typename Base::InputTypes kInputTypes{        \
         ValueRepresentation::k##from_repr};                        \
                                                                    \
-    Input& input() { return Node::input(0); }                      \
+    Input& input(int i = 0) {                                      \
+      DCHECK_EQ(i, 0);                                             \
+      return Node::input(0);                                       \
+    }                                                              \
                                                                    \
     void SetValueLocationConstraints();                            \
     void GenerateCode(MaglevAssembler*, const ProcessingState&);   \
@@ -4250,7 +4370,10 @@ class CheckedNumberOrOddballToFloat64OrHoleyFloat64
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   TaggedToFloat64ConversionType conversion_type() const {
     return TaggedToFloat64ConversionTypeOffset::decode(Base::bitfield());
@@ -4311,7 +4434,10 @@ class CheckedNumberToInt32
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4333,7 +4459,10 @@ class UncheckedNumberOrOddballToFloat64
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4363,7 +4492,10 @@ class CheckedHoleyFloat64ToFloat64
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -4382,7 +4514,10 @@ class HoleyFloat64ToMaybeNanFloat64
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   int MaxCallStackArgs() const { return 0; }
   void SetValueLocationConstraints();
@@ -4399,7 +4534,10 @@ class HoleyFloat64IsHole : public FixedInputValueNodeT<1, HoleyFloat64IsHole> {
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kHoleyFloat64};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4420,7 +4558,10 @@ class TruncateNumberOrOddballToInt32
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -4452,7 +4593,10 @@ class CheckedTruncateNumberOrOddballToInt32
   static constexpr
       typename Base::InputTypes kInputTypes{ValueRepresentation::kTagged};
 
-  Input& input() { return Node::input(0); }
+  Input& input(int i = 0) {
+    DCHECK_EQ(i, 0);
+    return Node::input(0);
+  }
 
   void SetValueLocationConstraints();
   void GenerateCode(MaglevAssembler*, const ProcessingState&);
@@ -5087,7 +5231,7 @@ class RegisterInput : public FixedInputValueNodeT<0, RegisterInput> {
   explicit RegisterInput(uint64_t bitfield, Register input)
       : Base(bitfield), input_(input) {}
 
-  Register input() const { return input_; }
+  Register input_register() const { return input_; }
 
   static constexpr OpProperties kProperties = OpProperties::NotIdempotent();
 
@@ -5410,11 +5554,13 @@ class VirtualObject : public FixedInputValueNodeT<0, VirtualObject> {
  public:
   class List;
 
-  enum Type {
+  enum Type : uint8_t {
     kDefault,
     kHeapNumber,
     kFixedDoubleArray,
     kConsString,
+
+    kLast = kConsString
   };
 
   friend std::ostream& operator<<(std::ostream& out, Type type) {

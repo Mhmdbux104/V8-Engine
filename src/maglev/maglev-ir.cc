@@ -903,6 +903,7 @@ void InlinedAllocation::VerifyInputs(
     MaglevGraphLabeller* graph_labeller) const {
   Base::VerifyInputs(graph_labeller);
   CheckValueInputIs(this, 0, Opcode::kAllocationBlock, graph_labeller);
+  CHECK_LE(object()->type(), VirtualObject::Type::kLast);
 }
 
 // ---
@@ -1182,7 +1183,7 @@ void FunctionEntryStackCheck::GenerateCode(MaglevAssembler* masm,
 }
 
 void RegisterInput::SetValueLocationConstraints() {
-  DefineAsFixed(this, input());
+  DefineAsFixed(this, input_register());
 }
 void RegisterInput::GenerateCode(MaglevAssembler* masm,
                                  const ProcessingState& state) {
@@ -7505,7 +7506,7 @@ void StoreGlobal::PrintParams(std::ostream& os,
 
 void RegisterInput::PrintParams(std::ostream& os,
                                 MaglevGraphLabeller* graph_labeller) const {
-  os << "(" << input() << ")";
+  os << "(" << input_register() << ")";
 }
 
 void RootConstant::PrintParams(std::ostream& os,
