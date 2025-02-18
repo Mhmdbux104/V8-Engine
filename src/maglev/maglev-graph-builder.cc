@@ -13410,7 +13410,8 @@ void MaglevGraphBuilder::BuildLoopForPeeling() {
   bool track_peeled_effects =
       v8_flags.maglev_optimistic_peeled_loops && peeled_iteration_count_ == 2;
   if (track_peeled_effects) {
-    BeginLoopEffects(loop_header);
+    // Since this is not actually a loop it also does not have a loop header.
+    BeginLoopEffects(nullptr);
   }
 
 #ifdef DEBUG
@@ -13437,7 +13438,7 @@ void MaglevGraphBuilder::BuildLoopForPeeling() {
     KillPeeledLoopTargets(peeled_iteration_count_);
     peeled_iteration_count_ = 0;
     if (track_peeled_effects) {
-      EndLoopEffects(loop_header);
+      EndLoopEffects(loop_header, track_peeled_effects);
     }
     return;
   }
@@ -13493,7 +13494,16 @@ void MaglevGraphBuilder::BuildLoopForPeeling() {
       &bytecode_analysis_.GetLoopInfoFor(loop_header),
       /* has_been_peeled */ true);
 
-  BasicBlock* block = FinishBlock<Jump>({}, &jump_targets_[loop_header]);
+  DCHECK_NE(iterator_.current_offset(), loop_header);
+  iterator_.SetOffset(loop_header);
+
+  BasicBlock* block;
+  if (need_checkpointed_loop_entry()) {
+    block = FinishBlock<CheckpointedJump>({}, &jump_targets_[loop_header]);
+  } else {
+    block = FinishBlock<Jump>({}, &jump_targets_[loop_header]);
+  }
+
   // If we ever want more peelings, we should ensure that only the last one
   // creates a loop header.
   DCHECK_LE(peeled_iteration_count_, 1);
@@ -13504,10 +13514,8 @@ void MaglevGraphBuilder::BuildLoopForPeeling() {
       in_peeled_iteration(), loop_effects_);
 
   if (track_peeled_effects) {
-    EndLoopEffects(loop_header);
+    EndLoopEffects(loop_header, track_peeled_effects);
   }
-  DCHECK_NE(iterator_.current_offset(), loop_header);
-  iterator_.SetOffset(loop_header);
 }
 
 void MaglevGraphBuilder::OsrAnalyzePrequel() {
@@ -13529,14 +13537,20 @@ void MaglevGraphBuilder::OsrAnalyzePrequel() {
   }
 }
 
-void MaglevGraphBuilder::BeginLoopEffects(int loop_header) {
+void MaglevGraphBuilder::BeginLoopEffects(BasicBlock* loop_header) {
   loop_effects_stack_.push_back(zone()->New<LoopEffects>(loop_header, zone()));
+  if (!loop_header) {
+    loop_effects_stack_.back()->loop_header = CurrentLoopHeader();
+  }
   loop_effects_ = loop_effects_stack_.back();
 }
 
-void MaglevGraphBuilder::EndLoopEffects(int loop_header) {
+void MaglevGraphBuilder::EndLoopEffects(int loop_header, bool peeled_effects) {
   DCHECK_EQ(loop_effects_, loop_effects_stack_.back());
-  DCHECK_EQ(loop_effects_->loop_header, loop_header);
+  if (loop_effects_->loop_header && !peeled_effects) {
+    DCHECK_EQ(loop_effects_->loop_header,
+              jump_targets_[loop_header].block_ptr());
+  }
   // TODO(olivf): Update merge states dominated by the loop header with
   // information we know to be unaffected by the loop.
   if (merge_states_[loop_header] && merge_states_[loop_header]->is_loop()) {

@@ -67,6 +67,9 @@ class MaglevInliner {
       : local_isolate_(local_isolate), graph_(graph) {}
 
   void Run() {
+    // TODO(olivf): For LICM the current_loop_ of the caller needs to be patched
+    // in the inlined graph.
+    DCHECK(!v8_flags.maglev_licm);
     // TODO(victorgomes): Add some heuristics to choose which function to
     // inline.
     while (!graph_->inlineable_calls().empty()) {
@@ -138,6 +141,9 @@ class MaglevInliner {
     CHECK_NULL(final_block->control_node());
     control_node->set_owner(final_block);
     final_block->set_control_node(control_node);
+    if (details->loop_effects) {
+      final_block->set_loop_header(details->loop_effects->loop_header);
+    }
 
     // Add the final block to the graph.
     graph_->Add(final_block);

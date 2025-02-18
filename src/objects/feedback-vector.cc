@@ -387,7 +387,7 @@ void FeedbackVector::AddToVectorsForProfilingTools(
 #ifdef V8_ENABLE_LEAPTIERING
 
 void FeedbackVector::set_tiering_in_progress(bool in_progress) {
-  set_flags(TieringInProgressBit::update(flags(), in_progress));
+  set_flags(TieringInProgressBit::update(flags(), in_progress), kRelaxedStore);
 }
 
 #else

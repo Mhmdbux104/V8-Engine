@@ -33,6 +33,9 @@ OBJECT_CONSTRUCTORS_IMPL(FeedbackMetadata, HeapObject)
 NEVER_READ_ONLY_SPACE_IMPL(FeedbackVector)
 NEVER_READ_ONLY_SPACE_IMPL(ClosureFeedbackCellArray)
 
+UINT16_ACCESSORS(FeedbackVector, flags, kFlagsOffset)
+RELAXED_UINT16_ACCESSORS(FeedbackVector, flags, kFlagsOffset)
+
 INT32_ACCESSORS(FeedbackMetadata, slot_count, kSlotCountOffset)
 
 INT32_ACCESSORS(FeedbackMetadata, create_closure_slot_count,
@@ -193,14 +196,12 @@ void FeedbackVector::set_interrupt_budget_reset_by_ic_change(bool value) {
   set_flags(InterruptBudgetResetByIcChangeBit::update(flags(), value));
 }
 
-bool FeedbackVector::was_once_deoptimized() const {
-  return invocation_count_before_stable(kRelaxedLoad) ==
-         kInvocationCountBeforeStableDeoptSentinel;
+bool FeedbackVector::deoptimized_in_hoisted_check() const {
+  return DeoptimizedInHoistedCheckBit::decode(flags());
 }
 
-void FeedbackVector::set_was_once_deoptimized() {
-  set_invocation_count_before_stable(kInvocationCountBeforeStableDeoptSentinel,
-                                     kRelaxedStore);
+void FeedbackVector::set_deoptimized_in_hoisted_check() {
+  set_flags(DeoptimizedInHoistedCheckBit::update(flags(), true), kRelaxedStore);
 }
 
 #ifdef V8_ENABLE_LEAPTIERING
