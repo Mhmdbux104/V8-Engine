@@ -16,6 +16,29 @@
       "message": "PTAL!",
       "revId": "04507f405c7c5cfa6f39043e035c3119ee262b17",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8e576c7b_789e0a1a",
+        "filename": "src/ic/binary-op-assembler.cc",
+        "patchSetId": 5
+      },
+      "lineNbr": 110,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-18T12:19:45Z",
+      "side": 1,
+      "message": "I don\u0027t get it, how would a Smi not be an additive safe int?",
+      "range": {
+        "startLine": 110,
+        "startChar": 42,
+        "endLine": 110,
+        "endChar": 54
+      },
+      "revId": "04507f405c7c5cfa6f39043e035c3119ee262b17",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
