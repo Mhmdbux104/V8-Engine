@@ -4632,6 +4632,21 @@ void Isolate::SetIsolateThreadLocals(Isolate* isolate,
   }
 }
 
+V8_INLINE Heap* GetHeapFromWritableObject(Tagged<HeapObject> object) {
+  MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+  // Do not use this method on shared objects. This method would always return
+  // the shared space isolate for shared objects. However, on worker isolates
+  // this might be different from the current isolate. In such cases either
+  // require the current isolate as an additional argument from the caller or
+  // use Isolate::Current(). From there you can access the shared space isolate
+  // with `isolate->shared_space_isolate()` if needed.
+  DCHECK(!chunk->InWritableSharedSpace());
+  Heap* heap = chunk->GetHeap();
+  Isolate* current = Isolate::Current();
+  CHECK_EQ(heap->isolate(), current);
+  return current->heap();
+}
+
 Isolate::~Isolate() {
   TRACE_ISOLATE(destructor);
   DCHECK_NULL(current_deoptimizer_);
