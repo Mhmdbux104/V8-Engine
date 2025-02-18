@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b2f6a0_bd67c501",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 7
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1323125
+      },
+      "writtenOn": "2025-02-18T16:05:53Z",
+      "side": 1,
+      "message": "Hello,\n\nThis CL is crashing mksnapshot with a segmentation fault when `v8_enable_external_code_space \u003d false` with pntr compression enabled, including on x64:\n```\nv8_enable_pointer_compression \u003d true\nv8_enable_external_code_space \u003d false\n```",
+      "revId": "f94c9cfc591c23b881ddb983dd01b07b0e9ac02f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
