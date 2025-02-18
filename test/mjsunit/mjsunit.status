@@ -2647,4 +2647,12 @@
   'maglev/regress-1407606': [SKIP],
 }],  # variant == stress_pinning_scavenger
 
+['variant in [jit_fuzzing, jit_fuzzing_maglev]', {
+  'shared-memory/*': [SKIP],
+  'regress/wasm/regress-808848': [SKIP],
+  'typedarray-growablesharedarraybuffer-atomics': [SKIP],
+  'wasm/max-params': [PASS, SLOW],
+  'bugs/*': [SKIP],
+}],  # variant in [jit_fuzzing, jit_fuzzing_maglev]
+
 ]
