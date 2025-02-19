@@ -16,6 +16,23 @@
       "message": "Shu, thanks for the pointer to how to fix this issue. About the question on why the `AddOneSuspendPointIfBlockContainsAwaitUsing` returns `function_state`, I don\u0027t know. (I know it is not the good answer, I should know why I implemented anything in any way. I am sorry about it.) Also, I realized it does not even need the `function_state` as the parameter. So I removed the parameter as well. PTAL. Thanks.",
       "revId": "edd115455c61584b5e4eb037d7db47f59900b397",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dac6c6c5_701de36e",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5947,
+      "author": {
+        "id": 1362925
+      },
+      "writtenOn": "2025-02-19T16:41:09Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem correct to me to be inside `ParseVariableStatement`. Wouldn\u0027t this add an additional suspend point _per_ `using` statement, instead of a single one for the entire block?\n\nThat said it is less error-prone to try to add the suspend point closer to the point of parsing the `await using` than at the end of the block. But since only a single suspend point is needed for the whole block, you\u0027d need another bit on the scope to track whether a suspend point has already been added for this scope.\n\nI think you\u0027d do this in two steps:\n\n1. Move https://source.chromium.org/chromium/chromium/src/+/main:v8/src/parsing/parser-base.h;l\u003d4486;drc\u003d8b7ec5d99ad2d76762011a50ed1c14d754e3ff5f above the `switch`\n2. Add a suspend point here https://source.chromium.org/chromium/chromium/src/+/main:v8/src/parsing/parser-base.h;l\u003d4477;drc\u003d8b7ec5d99ad2d76762011a50ed1c14d754e3ff5f if `target_scope` hasn\u0027t already had a suspend point added, and set that bit to true.\n\nThat should cover all cases, and then you can remove `AddOneSuspendPointIfBlockContainsAwaitUsing` and its uses entirely.\n\nDoes that make sense?",
+      "revId": "edd115455c61584b5e4eb037d7db47f59900b397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
