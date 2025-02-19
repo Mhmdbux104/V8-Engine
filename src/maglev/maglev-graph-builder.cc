@@ -3123,7 +3123,7 @@ ReduceResult MaglevGraphBuilder::VisitCompareOperation() {
         default:
           break;
       }
-      return !CheckType(value, NodeType::kNumber);
+      return !CheckType(value, NodeType::kNumberOrBoolean);
     };
     return MaybeOddball(LoadRegister(0)) || MaybeOddball(GetAccumulator());
   };
