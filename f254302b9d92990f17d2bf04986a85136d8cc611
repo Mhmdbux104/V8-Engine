@@ -36,6 +36,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dfcbe7e0_582b5ef3",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-02-19T11:37:25Z",
+      "side": 1,
+      "message": "Thanks for testing in Chromium!",
+      "parentUuid": "cfc2ab52_40717d41",
+      "revId": "f254302b9d92990f17d2bf04986a85136d8cc611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "302787a7_eb7f36be",
@@ -72,6 +90,30 @@
       "writtenOn": "2025-02-19T11:33:50Z",
       "side": 1,
       "message": "Done",
+      "parentUuid": "302787a7_eb7f36be",
+      "range": {
+        "startLine": 3372,
+        "startChar": 6,
+        "endLine": 3372,
+        "endChar": 56
+      },
+      "revId": "f254302b9d92990f17d2bf04986a85136d8cc611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "029abf99_41887f46",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 2
+      },
+      "lineNbr": 3372,
+      "author": {
+        "id": 1557311
+      },
+      "writtenOn": "2025-02-19T11:37:25Z",
+      "side": 1,
+      "message": "Up to you, the callback in Chromium/Blink that adds the sample is not totally trivial (accesses a thread-safe static variable, so possibly some other synchronization involved), https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/platform/bindings/v8_per_isolate_data.cc;l\u003d449;drc\u003d798b98d70313e6a55bcf9cc85bc7ca7d42ca6d23;bpv\u003d1;bpt\u003d1\n\n*Edit*: I see that you already made the change, thanks!",
       "parentUuid": "302787a7_eb7f36be",
       "range": {
         "startLine": 3372,
