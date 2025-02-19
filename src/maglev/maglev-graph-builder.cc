@@ -2645,6 +2645,9 @@ ValueNode* MaglevGraphBuilder::BuildNewConsStringMap(ValueNode* left,
           : BuildLoadTaggedField(right, HeapObject::kMapOffset);
   // TODO(olivf): Evaluate if using maglev controlflow to select the map could
   // be faster here.
+  if (IsConstantNode(right_map->opcode())) {
+    return AddNewNode<ConsStringMap>({right_map, left_map});
+  }
   return AddNewNode<ConsStringMap>({left_map, right_map});
 }
 
