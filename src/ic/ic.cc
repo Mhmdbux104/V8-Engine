@@ -51,16 +51,14 @@ namespace v8 {
 namespace internal {
 
 // Aliases to avoid having to repeat the class.
-// With C++20 we can use "using" to introduce scoped enums.
-constexpr InlineCacheState NO_FEEDBACK = InlineCacheState::NO_FEEDBACK;
-constexpr InlineCacheState UNINITIALIZED = InlineCacheState::UNINITIALIZED;
-constexpr InlineCacheState MONOMORPHIC = InlineCacheState::MONOMORPHIC;
-constexpr InlineCacheState RECOMPUTE_HANDLER =
-    InlineCacheState::RECOMPUTE_HANDLER;
-constexpr InlineCacheState POLYMORPHIC = InlineCacheState::POLYMORPHIC;
-constexpr InlineCacheState MEGAMORPHIC = InlineCacheState::MEGAMORPHIC;
-constexpr InlineCacheState MEGADOM = InlineCacheState::MEGADOM;
-constexpr InlineCacheState GENERIC = InlineCacheState::GENERIC;
+using InlineCacheState::GENERIC;
+using InlineCacheState::MEGADOM;
+using InlineCacheState::MEGAMORPHIC;
+using InlineCacheState::MONOMORPHIC;
+using InlineCacheState::NO_FEEDBACK;
+using InlineCacheState::POLYMORPHIC;
+using InlineCacheState::RECOMPUTE_HANDLER;
+using InlineCacheState::UNINITIALIZED;
 
 char IC::TransitionMarkFromState(IC::State state) {
   switch (state) {
