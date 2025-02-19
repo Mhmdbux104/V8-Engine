@@ -27,7 +27,7 @@ import os
 import subprocess
 import sys
 
-PROCESSES = cpu_count()
+PROCESSES = 8 or cpu_count()
 BASE_PATH = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TEST_CASES = os.path.join(BASE_PATH, 'workdir', 'output')
 FUZZ_ONE = os.path.join(BASE_PATH, 'tools', 'fuzz_one.py')
@@ -68,24 +68,29 @@ class Stats(object):
     self.total = 0
     self.crash = 0
     self.timeout = 0
+    self.slow = 0
+    self.very_slow = 0
     self.failure = 0
     self.dupe = 0
     self.failures = []
-    self.known_states = set()
+    self.known_states = {}
 
   def add(self, stats, failures):
     # Aggregate common stats.
     self.total += stats['total']
     self.crash += stats['crash']
     self.timeout += stats['timeout']
+    self.slow += stats['slow']
+    self.very_slow += stats['very_slow']
 
     # Dedupe failures.
     for failure in failures:
-      if failure['source'] in self.known_states:
+      if failure['state'] in self.known_states:
+        self.known_states[failure['state']] += 1
         self.dupe += 1
         continue
 
-      self.known_states.add(failure['source'])
+      self.known_states[failure['state']] = 1
       self.failure += 1
       self.failures.append(failure)
 
@@ -97,6 +102,8 @@ class Stats(object):
       'failure': self.failure,
       'dupe': self.dupe,
       'timeout': self.timeout,
+      'slow': self.slow,
+      'very_slow': self.very_slow,
     }
 
 all_stats = Stats()
@@ -118,8 +125,46 @@ for stats, failures in pool.imap_unordered(run, range(RUNS)):
     json.dump(all_stats.failures, f)
 
 print('Ran %(total)d test cases (%(timeout)d timeouts, '
+      '(%(very_slow)d very slow, (%(slow)d slow, '
       '%(crash)d crashes, %(failure)d failures, %(dupe)d dupes)'
       % all_stats.stats)
 
+
+failure_map = {}
 for failure in all_stats.failures:
-  print(failure)
+  failure_map[failure['state']] = failure
+
+
+def limit_output(output):
+  lines = list(output.splitlines())
+  cut_lines = lines[-20:]
+  if len(lines) != len(cut_lines):
+    cut_lines = ['[...]'] + cut_lines
+  return '\n'.join(cut_lines)
+
+
+sorted_states = sorted(all_stats.known_states.items(), key=(lambda x: x[1]), reverse=True)
+
+print('')
+print('**************************************************************************************')
+print('Overview:')
+print('')
+print('State, Count')
+
+for state, count in sorted_states:
+  print(f'{state}, {count}')
+
+print('')
+print('**************************************************************************************')
+print('Details:')
+print('')
+
+for state, count in sorted_states:
+  failure = failure_map[state]
+  print('**************************************************************************************')
+  print(f'State: {state}, Count: {count}')
+  print(f'Source: {failure["input"]}')
+  print(f'Original source: {failure["source"] or "n/a"}')
+  print('Output:')
+  print(limit_output(failure['output']))
+  print('')
