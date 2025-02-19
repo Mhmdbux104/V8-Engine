@@ -53,7 +53,7 @@ class V8_EXPORT_PRIVATE IncrementalMarkingSchedule final {
 
   // Step size used when no progress is being made. This step size should allow
   // for finalizing marking.
-  static constexpr size_t kStepSizeWhenNotMakingProgress = 64 * 1024;
+  static constexpr size_t kStepSizeWhenNotMakingProgress = 256 * 1024;
 
   static std::unique_ptr<IncrementalMarkingSchedule> Create(
       bool predictable_schedule = false);
@@ -65,10 +65,12 @@ class V8_EXPORT_PRIVATE IncrementalMarkingSchedule final {
   IncrementalMarkingSchedule& operator=(const IncrementalMarkingSchedule&) =
       delete;
 
-  // Notifies the schedule that incremental marking has been started.
+  // Notifies the schedule that incremental marking has been started. Can be
+  // called multiple times and is a nop after the first notification.
   void NotifyIncrementalMarkingStart();
 
-  // Notifies the schedule that concurrent marking has been started.
+  // Notifies the schedule that concurrent marking has been started. Can be
+  // called multiple times and is a nop after the first notification.
   void NotifyConcurrentMarkingStart();
 
   // Adds or removes bytes marked on the mutator thread. Must be called from the
