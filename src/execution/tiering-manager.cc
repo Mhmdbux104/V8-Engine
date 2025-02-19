@@ -190,6 +190,10 @@ int InterruptBudgetFor(Isolate* isolate, std::optional<CodeKind> code_kind,
   if (maglev::IsMaglevOsrEnabled() && existing_request == CodeKind::MAGLEV) {
     return v8_flags.invocation_count_for_maglev_osr * bytecode_length;
   }
+
+  // Avoid interrupts while we're already tiering.
+  if (function->tiering_in_progress()) return INT_MAX / 2;
+
   if (TiersUpToMaglev(code_kind) &&
       !function->IsTieringRequestedOrInProgress()) {
     if (v8_flags.profile_guided_optimization) {
