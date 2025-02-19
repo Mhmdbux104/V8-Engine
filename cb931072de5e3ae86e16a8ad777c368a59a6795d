@@ -56,6 +56,24 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "1c2b4f7c_b06df0cd",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2025-02-19T15:58:56Z",
+      "side": 1,
+      "message": "I couldn\u0027t find a way to run jetstream2 but I\u0027ve run kraken benchmarks which shows promising results. Is there a way to run this on CI, to validate the correctness of the result?\n```\n                               benchmark:    score |  master_ |      % |\n\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d+\u003d\u003d\u003d\u003d\u003d\u003d\u003d\u003d+\n                           ai-astar-orig:     40.1 S     44.0 S    9.7 |\n               audio-beat-detection-orig:     29.1 S     32.3 S   11.0 |\n                          audio-dft-orig:     51.0 S     54.0 S    5.9 |\n                          audio-fft-orig:     23.9 S     26.5 S   10.9 |\n                   audio-oscillator-orig:     31.5 S     34.7 S   10.2 |\n              imaging-gaussian-blur-orig:     64.1 S     71.4 S   11.4 |\n                   imaging-darkroom-orig:     59.0 S     65.1 S   10.3 |\n                 imaging-desaturate-orig:     36.2 S     38.5 S    6.4 |\n               json-parse-financial-orig:     15.2 S     16.3 S    7.2 |\n           json-stringify-tinderbox-orig:     13.0 S     14.4 S   10.8 |\n                stanford-crypto-aes-orig:     34.3 S     37.9 S   10.5 |\n                stanford-crypto-ccm-orig:     37.5 S     41.3 S   10.1 |\n             stanford-crypto-pbkdf2-orig:     32.1 S     35.4 S   10.3 |\n   stanford-crypto-sha256-iterative-orig:     14.2 S     16.0 S   12.7 |\n                                  Kraken:    481.2 S    527.9 S    9.7 |\n---------------------------------------------------+----------+--------+\n```",
+      "parentUuid": "e50ec9db_8f20550c",
+      "revId": "cb931072de5e3ae86e16a8ad777c368a59a6795d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "8fca31f0_d00a90b8",
         "filename": "src/objects/string.h",
         "patchSetId": 2
