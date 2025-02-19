@@ -56,6 +56,30 @@
       },
       "revId": "7ddda434d1783d656e3aa54fdf5e114f0a8268df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f271f028_9b709654",
+        "filename": "test/mjsunit/compiler/regress-396463255.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-02-19T10:29:15Z",
+      "side": 1,
+      "message": "This doesn\u0027t seem to repro the issue:\n```\nconst gsab \u003d new SharedArrayBuffer(4, {\"maxByteLength\": 8});\nconst ta_gsab \u003d new Uint16Array(gsab);\nfunction f0(ta) {\n  return ta.length;\n}\nfunction f1() {\n  const ta_normal \u003d new Uint32Array();\n  return f0(ta_normal) + f0(ta_gsab);\n}\n%PrepareFunctionForOptimization(f1);\n%PrepareFunctionForOptimization(f0);\nf1();\n%OptimizeFunctionOnNextCall(f1);\n\ntry {\n  f1();\n} catch {}\n```\nso idk.",
+      "parentUuid": "5c366488_d1d48189",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 5
+      },
+      "revId": "7ddda434d1783d656e3aa54fdf5e114f0a8268df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
