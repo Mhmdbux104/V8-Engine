@@ -33,6 +33,23 @@
       "message": "Hello, could you plase also add your review Giovanni? We need two votes to be able to submit it. And because Gyuyoung is the author, I won\u0027t be able to submit it, could you please submit it as well?",
       "revId": "ab7515304e191b2bf0f2573c8b0f198955f46404",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b1f32d95_bd103135",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390894
+      },
+      "writtenOn": "2025-02-19T18:02:30Z",
+      "side": 1,
+      "message": "I am sorry but I can\u0027t: I do not have voting rights 😞",
+      "revId": "ab7515304e191b2bf0f2573c8b0f198955f46404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
