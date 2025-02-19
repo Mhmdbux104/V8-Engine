@@ -69,6 +69,23 @@
       "message": "Hi Lutz/Darius, thanks for reviewing the CL, could you please also submit it? I don\u0027t have permissions to do it",
       "revId": "507ccd93f0067fe90847ba1f0847316fe5140471",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b5d70471_5298e060",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3562289
+      },
+      "writtenOn": "2025-02-19T02:02:50Z",
+      "side": 1,
+      "message": "Add `Giovanni Pezzino` to reviewer as a sherriff of LTS.",
+      "revId": "507ccd93f0067fe90847ba1f0847316fe5140471",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
