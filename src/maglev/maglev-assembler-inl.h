@@ -971,8 +971,10 @@ inline void MaglevAssembler::LoadThinStringValue(Register result,
     TemporaryRegisterScope temps(this);
     Register scratch = temps.AcquireScratch();
     LoadInstanceType(scratch, string);
-    AndInt32(scratch, kThinStringTag);
-    Assert(kEqual, AbortReason::kUnexpectedValue);
+    Label ok;
+    TestInt32AndJumpIfAnySet(scratch, kThinStringTag, &ok);
+    Abort(AbortReason::kUnexpectedValue);
+    bind(&ok);
   }
   LoadTaggedField(result, string, offsetof(ThinString, actual_));
 }
