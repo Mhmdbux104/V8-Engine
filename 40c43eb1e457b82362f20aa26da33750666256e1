@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7621020c_2363ef36",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-19T14:22:24Z",
+      "side": 1,
+      "message": "Who doesn\u0027t like writing new data structures? In particular if they are concurrent? :D",
+      "revId": "40c43eb1e457b82362f20aa26da33750666256e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
