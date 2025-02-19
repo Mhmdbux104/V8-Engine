@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "808ed678_1a0677b1",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1390894
+      },
+      "writtenOn": "2025-02-19T09:23:07Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "ab7515304e191b2bf0f2573c8b0f198955f46404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
