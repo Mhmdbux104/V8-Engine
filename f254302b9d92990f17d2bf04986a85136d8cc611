@@ -18,6 +18,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "cfc2ab52_40717d41",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-19T11:27:18Z",
+      "side": 1,
+      "message": "Verified on chrome with the flutter web demo (not really interacting with the UI a lot):\n- Histogram: V8.WasmDeoptsPerFunction recorded 22 samples, mean \u003d 0.1 (flags \u003d 0x41) [#]\n0  -------------------O                                                      (19 \u003d 86.4%)\n1  ---O                                                                      (3 \u003d 13.6%) {86.4%}\n2  ...",
+      "parentUuid": "75d5597a_9f093c6a",
+      "revId": "f254302b9d92990f17d2bf04986a85136d8cc611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "302787a7_eb7f36be",
