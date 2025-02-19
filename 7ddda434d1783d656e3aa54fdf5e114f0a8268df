@@ -16,6 +16,46 @@
       "message": "ptal",
       "revId": "7ddda434d1783d656e3aa54fdf5e114f0a8268df",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1a110179_b929a704",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-19T10:10:20Z",
+      "side": 1,
+      "message": "LGTM",
+      "revId": "7ddda434d1783d656e3aa54fdf5e114f0a8268df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5c366488_d1d48189",
+        "filename": "test/mjsunit/compiler/regress-396463255.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 15,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-19T10:10:20Z",
+      "side": 1,
+      "message": "Would just `return ta.length` be enough? (you might need to adapt `f1` as well, with something like `return f0(ta_normal) + f0(ta_gsab)` so that the result of `f0` is used)",
+      "range": {
+        "startLine": 10,
+        "startChar": 2,
+        "endLine": 15,
+        "endChar": 5
+      },
+      "revId": "7ddda434d1783d656e3aa54fdf5e114f0a8268df",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
