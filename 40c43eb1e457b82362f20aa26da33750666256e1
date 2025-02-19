@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "4de5edec_0e09e28d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-19T15:00:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "731a064a_21707469",
+      "range": {
+        "startLine": 12,
+        "startChar": 31,
+        "endLine": 12,
+        "endChar": 41
+      },
+      "revId": "40c43eb1e457b82362f20aa26da33750666256e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "ae184ee3_c72e8edc",
@@ -37,6 +61,30 @@
       "writtenOn": "2025-02-19T14:46:15Z",
       "side": 1,
       "message": "nit: `having been written`",
+      "range": {
+        "startLine": 14,
+        "startChar": 16,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "40c43eb1e457b82362f20aa26da33750666256e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "2011fd59_ec26a29d",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-19T15:00:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "ae184ee3_c72e8edc",
       "range": {
         "startLine": 14,
         "startChar": 16,
@@ -122,6 +170,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "948e51ee_55130949",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-19T15:00:26Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "a8b76be5_9e5e5146",
+      "range": {
+        "startLine": 414,
+        "startChar": 30,
+        "endLine": 414,
+        "endChar": 40
+      },
+      "revId": "40c43eb1e457b82362f20aa26da33750666256e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "93781e43_8d26d154",
@@ -145,6 +217,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd7a0925_2d435703",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-19T15:00:26Z",
+      "side": 1,
+      "message": "As discussed, a nullptr-access (or close to 0x0 address) should be classified correctly by Clusterfuzz (see https://github.com/google/clusterfuzz/blob/master/src/clusterfuzz/stacktraces/__init__.py#L390).",
+      "parentUuid": "93781e43_8d26d154",
+      "range": {
+        "startLine": 420,
+        "startChar": 38,
+        "endLine": 420,
+        "endChar": 45
+      },
+      "revId": "40c43eb1e457b82362f20aa26da33750666256e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "58be5134_83c86cc4",
@@ -158,6 +254,30 @@
       "writtenOn": "2025-02-19T14:46:15Z",
       "side": 1,
       "message": "what matters is that it\u0027s executed after `reserve()`, no?",
+      "range": {
+        "startLine": 446,
+        "startChar": 57,
+        "endLine": 446,
+        "endChar": 79
+      },
+      "revId": "40c43eb1e457b82362f20aa26da33750666256e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b854425c_f852613d",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-19T15:00:26Z",
+      "side": 1,
+      "message": "I think it\u0027s indeed `CheckMaxCanonicalIndex()` which is important here. This ensures that `index` is within `[0, kMaxCanonicalTypes)`, and hence `segment_idx` is not OOB.",
+      "parentUuid": "58be5134_83c86cc4",
       "range": {
         "startLine": 446,
         "startChar": 57,
