@@ -149,7 +149,8 @@ UseInfo CheckedUseInfoAsFloat64FromHint(
   UNREACHABLE();
 }
 
-UseInfo TruncatingUseInfoFromRepresentation(MachineRepresentation rep) {
+UseInfo TruncatingUseInfoFromRepresentation(
+    MachineRepresentation rep, const Type& type_hint = Type::Any()) {
   switch (rep) {
     case MachineRepresentation::kTaggedSigned:
       return UseInfo::TaggedSigned();
@@ -159,6 +160,11 @@ UseInfo TruncatingUseInfoFromRepresentation(MachineRepresentation rep) {
     case MachineRepresentation::kMapWord:
       return UseInfo::AnyTagged();
     case MachineRepresentation::kFloat64:
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+      if (type_hint.Maybe(Type::Undefined())) {
+        return UseInfo::TruncatingFloat64OrUndefined();
+      }
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
       return UseInfo::TruncatingFloat64();
     case MachineRepresentation::kFloat32:
       return UseInfo::Float32();
@@ -3474,9 +3480,17 @@ class RepresentationSelector {
                        MachineRepresentation::kFloat64);
           if (lower<T>()) DeferReplacement(node, node->InputAt(0));
         } else {
-          VisitUnop<T>(node, UseInfo::TruncatingFloat64(),
-                       MachineRepresentation::kFloat64);
-          if (lower<T>()) ChangeOp(node, Float64Op(node));
+          SilenceNanMode mode = SilenceNanModeOf(node->op());
+          if (mode == SilenceNanMode::kSilenceUndefined) {
+            VisitUnop<T>(node, UseInfo::TruncatingFloat64(),
+                         MachineRepresentation::kFloat64);
+            if (lower<T>()) ChangeOp(node, Float64Op(node));
+          } else {
+            DCHECK_EQ(mode, SilenceNanMode::kPreserveUndefined);
+            VisitUnop<T>(node, UseInfo::TruncatingFloat64OrUndefined(),
+                         MachineRepresentation::kFloat64);
+            // We preserve NumberSilenceNaN here and lower in graph builder.
+          }
         }
         return;
       }
@@ -3890,6 +3904,16 @@ class RepresentationSelector {
         }
         return;
       }
+      case IrOpcode::kCheckNumberOrUndefined: {
+        Type const input_type = TypeOf(node->InputAt(0));
+        if (input_type.Is(Type::NumberOrUndefined())) {
+          VisitNoop<T>(node, truncation);
+        } else {
+          VisitUnop<T>(node, UseInfo::AnyTagged(),
+                       MachineRepresentation::kTagged);
+        }
+        return;
+      }
       case IrOpcode::kCheckNumberFitsInt32: {
         Type const input_type = TypeOf(node->InputAt(0));
         if (input_type.Is(Type::Signed32())) {
@@ -4063,7 +4087,7 @@ class RepresentationSelector {
         ProcessInput<T>(node, 1, UseInfo::Word());                // index
         ProcessInput<T>(node, 2,
                         TruncatingUseInfoFromRepresentation(
-                            element_representation));  // value
+                            element_representation, access.type));  // value
         ProcessRemainingInputs<T>(node, 3);
         SetOutput<T>(node, MachineRepresentation::kNone);
         if (lower<T>()) {
@@ -4516,12 +4540,21 @@ class RepresentationSelector {
             return;
           }
         }
+#ifdef V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
+        VisitUnop<T>(
+            node, UseInfo(MachineRepresentation::kFloat64, Truncation::Any()),
+            MachineRepresentation::kFloat64, Type::NumberOrUndefined());
+        if (lower<T>() && input_type.Is(Type::NumberOrUndefined())) {
+          DeferReplacement(node, node->InputAt(0));
+        }
+#else
         VisitUnop<T>(
             node, UseInfo(MachineRepresentation::kFloat64, Truncation::Any()),
             MachineRepresentation::kFloat64, Type::Number());
         if (lower<T>() && input_type.Is(Type::Number())) {
           DeferReplacement(node, node->InputAt(0));
         }
+#endif  // V8_ENABLE_EXPERIMENTAL_UNDEFINED_DOUBLE
         return;
       }
       case IrOpcode::kChangeFloat64HoleToTagged: {
@@ -4534,6 +4567,13 @@ class RepresentationSelector {
           if (lower<T>()) DeferReplacement(node, node->InputAt(0));
           return;
         }
+        VisitUnop<T>(
+            node, UseInfo(MachineRepresentation::kFloat64, Truncation::Any()),
+            MachineRepresentation::kTagged);
+        return;
+      }
+      case IrOpcode::kChangeFloat64OrUndefinedOrHoleToTagged: {
+        // FIXME: Use truncation.
         VisitUnop<T>(
             node, UseInfo(MachineRepresentation::kFloat64, Truncation::Any()),
             MachineRepresentation::kTagged);
@@ -4559,6 +4599,12 @@ class RepresentationSelector {
           if (lower<T>()) DeferReplacement(node, node->InputAt(0));
         } else if (InputIs(node, Type::NumberOrHole()) &&
                    truncation.TruncatesOddballAndBigIntToNumber()) {
+          // Propagate the Float64 truncation.
+          VisitUnop<T>(node, UseInfo::TruncatingFloat64(),
+                       MachineRepresentation::kFloat64);
+          if (lower<T>()) DeferReplacement(node, node->InputAt(0));
+        } else if (InputIs(node, Type::NumberOrUndefinedOrHole()) &&
+                   truncation.TruncatesBooleanAndNullAndBigIntToNumber()) {
           // Propagate the Float64 truncation.
           VisitUnop<T>(node, UseInfo::TruncatingFloat64(),
                        MachineRepresentation::kFloat64);
