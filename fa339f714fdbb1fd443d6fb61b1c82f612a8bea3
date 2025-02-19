@@ -35,6 +35,23 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "630d39ab_d3b8c280",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-02-19T13:31:18Z",
+      "side": 1,
+      "message": "thanks!",
+      "revId": "fa339f714fdbb1fd443d6fb61b1c82f612a8bea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "937751a7_50584ff8",
@@ -48,6 +65,24 @@
       "writtenOn": "2025-02-19T13:22:57Z",
       "side": 1,
       "message": "should we maybe have both tests? The current one and yours?",
+      "revId": "fa339f714fdbb1fd443d6fb61b1c82f612a8bea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "5ae06f6a_e7426362",
+        "filename": "test/mjsunit/maglev/strict-equals-number-boolean.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1115961
+      },
+      "writtenOn": "2025-02-19T13:31:18Z",
+      "side": 1,
+      "message": "As discussed offline: The existing test has the \"Any\" feedback type so it\u0027s not very interesting, it\u0027ll just call the builtin. And if we fix the feedback collection to produce the NumberOrBoolean hint, then that test will essentially become the same as this fixed version, so, at that point it will be uninteresting.\n\n-\u003e not keeping it",
+      "parentUuid": "937751a7_50584ff8",
       "revId": "fa339f714fdbb1fd443d6fb61b1c82f612a8bea3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
