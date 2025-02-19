@@ -50,6 +50,23 @@
       "message": "I am sorry but I can\u0027t: I do not have voting rights 😞",
       "revId": "ab7515304e191b2bf0f2573c8b0f198955f46404",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3cf89022_8eb311b0",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1516057
+      },
+      "writtenOn": "2025-02-19T18:38:19Z",
+      "side": 1,
+      "message": "Thanks for your review Darius, could you please also submit the CL? I don\u0027t have rights for submitting it",
+      "revId": "ab7515304e191b2bf0f2573c8b0f198955f46404",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
