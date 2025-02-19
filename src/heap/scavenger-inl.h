@@ -204,6 +204,15 @@ SlotCallbackResult Scavenger::EvacuateObjectDefault(
     return KEEP_SLOT;
   }
 
+  if (v8_flags.scavenger_no_evacuation_from_quarantined_pages) {
+    MemoryChunk* chunk = MemoryChunk::FromHeapObject(object);
+    if (chunk->IsQuarantined()) {
+      PinAndPushObject(chunk, object, MapWord::FromMap(map));
+      return chunk->IsFlagSet(MemoryChunk::WILL_BE_PROMOTED) ? REMOVE_SLOT
+                                                             : KEEP_SLOT;
+    }
+  }
+
   SLOW_DCHECK(static_cast<size_t>(object_size) <=
               MemoryChunkLayout::AllocatableMemoryInDataPage());
 
@@ -373,6 +382,15 @@ SlotCallbackResult Scavenger::ScavengeObject(THeapObjectSlot p,
   // copied.
   if (first_word.IsForwardingAddress()) {
     Tagged<HeapObject> dest = first_word.ToForwardingAddress(object);
+    DCHECK_IMPLIES(HeapLayout::IsSelfForwarded(object, first_word),
+                   dest == object);
+    if (dest == object) {
+      return MemoryChunk::FromHeapObject(object)->IsFlagSet(
+                 MemoryChunk::WILL_BE_PROMOTED)
+                 ? REMOVE_SLOT
+                 : KEEP_SLOT;
+    }
+
     UpdateHeapObjectReferenceSlot(p, dest);
     SynchronizePageAccess(dest);
     // A forwarded object in new space is either in the second (to) semi space,
@@ -411,7 +429,9 @@ SlotCallbackResult Scavenger::CheckAndScavengeObject(Heap* heap, TSlot slot) {
     SlotCallbackResult result =
         ScavengeObject(THeapObjectSlot(slot), heap_object);
     DCHECK_IMPLIES(result == REMOVE_SLOT,
-                   !HeapLayout::InYoungGeneration((*slot).GetHeapObject()));
+                   !HeapLayout::InYoungGeneration((*slot).GetHeapObject()) ||
+                       MemoryChunk::FromHeapObject(heap_object)
+                           ->IsFlagSet(MemoryChunk::WILL_BE_PROMOTED));
     return result;
   } else if (Heap::InToPage(object)) {
     // Already updated slot. This can happen when processing of the work list
