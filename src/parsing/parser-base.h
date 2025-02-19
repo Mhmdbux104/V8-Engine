@@ -1206,7 +1206,7 @@ class ParserBase {
          !scanner()->HasLineTerminatorAfterNextNext() &&
          IfNextUsingKeyword(PeekAheadAhead())));
   }
-  FunctionState* AddOneSuspendPointIfBlockContainsAwaitUsing(
+  void AddOneSuspendPointIfBlockContainsAwaitUsing(
       Scope* scope, FunctionState* function_state) {
     if (scope->has_await_using_declaration()) {
       // Since, we handle async disposal of resources by promise chaining, just
@@ -1215,7 +1215,6 @@ class ParserBase {
       // `finally` block of rewritten block.
       function_state->AddSuspend();
     }
-    return function_state;
   }
   const PendingCompilationErrorHandler* pending_error_handler() const {
     return pending_error_handler_;
@@ -4857,8 +4856,8 @@ void ParserBase<Impl>::ParseFunctionBody(
         ParseStatementList(&inner_body, closing_token);
         if (IsAsyncFunction(kind)) {
           inner_scope->set_end_position(end_position());
-          function_state_ = AddOneSuspendPointIfBlockContainsAwaitUsing(
-              inner_scope, function_state_);
+          AddOneSuspendPointIfBlockContainsAwaitUsing(inner_scope,
+                                                      function_state_);
         }
       }
       if (IsDerivedConstructor(kind)) {
@@ -5682,7 +5681,6 @@ void ParserBase<Impl>::ParseStatementList(StatementListT* body,
     if (stat->IsEmptyStatement()) continue;
     body->Add(stat);
   }
-  function_state_ =
       AddOneSuspendPointIfBlockContainsAwaitUsing(scope(), function_state_);
 }
 
@@ -5894,7 +5892,6 @@ typename ParserBase<Impl>::BlockT ParserBase<Impl>::ParseBlock(
 
     impl()->RecordBlockSourceRange(body, end_pos);
     body->set_scope(scope()->FinalizeBlockScope());
-    function_state_ =
         AddOneSuspendPointIfBlockContainsAwaitUsing(scope(), function_state_);
   }
 
@@ -5949,6 +5946,7 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseVariableStatement(
   DeclarationParsingResult parsing_result;
   ParseVariableDeclarations(var_context, &parsing_result, names);
   ExpectSemicolon();
+  AddOneSuspendPointIfBlockContainsAwaitUsing(scope(), function_state_);
   return impl()->BuildInitializationBlock(&parsing_result);
 }
 
@@ -6393,7 +6391,6 @@ typename ParserBase<Impl>::StatementT ParserBase<Impl>::ParseSwitchStatement(
     scope()->set_end_position(end_pos);
     impl()->RecordSwitchStatementSourceRange(switch_statement, end_pos);
     Scope* switch_scope = scope()->FinalizeBlockScope();
-    function_state_ =
         AddOneSuspendPointIfBlockContainsAwaitUsing(scope(), function_state_);
     if (switch_scope != nullptr) {
       return impl()->RewriteSwitchStatement(switch_statement, switch_scope);
