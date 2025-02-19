@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab578258_0f9dc9b4",
+        "filename": "src/heap/heap-write-barrier-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-19T10:52:20Z",
+      "side": 1,
+      "message": "lol? (see includes below)",
+      "revId": "2c9ae623984529e54fb14e356cbe9bd95b07a04d",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
