@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a1efb0d5_0c34f7a8",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-19T16:49:58Z",
+      "side": 1,
+      "message": "PTAL, this came up when trying to use PA for d8 -- no reason to make our debug runs slower than necessary.",
+      "revId": "20c03153e2077ae33080f6fb38ae18fc67030221",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
