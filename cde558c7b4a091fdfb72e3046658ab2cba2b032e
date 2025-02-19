@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "5270161b_9af128e0",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-19T11:06:41Z",
+      "side": 1,
+      "message": "ah yes, this should be kThinStringTagBit. good catch!",
+      "parentUuid": "71b0739c_a3988f5d",
+      "range": {
+        "startLine": 975,
+        "startChar": 4,
+        "endLine": 975,
+        "endChar": 28
+      },
+      "revId": "cde558c7b4a091fdfb72e3046658ab2cba2b032e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "efb85204_0b97e796",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-19T10:56:57Z",
       "side": 1,
       "message": "nit: Can you run `git cl format --js` on that file to fix this \u003e80 chars line?",
+      "range": {
+        "startLine": 117,
+        "startChar": 2,
+        "endLine": 117,
+        "endChar": 84
+      },
+      "revId": "cde558c7b4a091fdfb72e3046658ab2cba2b032e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7e99e15b_66adf91e",
+        "filename": "test/mjsunit/thin-strings.js",
+        "patchSetId": 1
+      },
+      "lineNbr": 117,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-19T11:06:41Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "efb85204_0b97e796",
       "range": {
         "startLine": 117,
         "startChar": 2,
