@@ -940,7 +940,7 @@ bool MinorMarkSweepCollector::StartSweepNewSpace() {
 
     if (ShouldMovePage(p, live_bytes_on_page, p->wasted_memory())) {
       EvacuateExternalPointerReferences(p);
-      heap_->new_space()->PromotePageToOldSpace(p);
+      heap_->new_space()->PromotePageToOldSpace(p, false);
       has_promoted_pages = true;
       sweeper()->AddPromotedPage(p);
     } else {
