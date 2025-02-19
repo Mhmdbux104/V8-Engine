@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5bc81c98_ec3ef7cd",
+        "filename": "test/mjsunit/wasm/deopt/deopt-too-many-inputs.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 6,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-19T17:40:50Z",
+      "side": 0,
+      "message": "This was already covering the original issue with int64 lowering resulting in too many inputs into the `FrameStateOp` in Turboshaft.\nI think the new message test is nicer anyways, so I didn\u0027t even care about adapting this if you don\u0027t think we really need this extra test.",
+      "revId": "f24675072d5aecbc4e9b56b5387428f777386a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

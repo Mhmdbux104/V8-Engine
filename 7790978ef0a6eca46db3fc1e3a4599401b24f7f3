@@ -115,6 +115,30 @@
       },
       "revId": "7790978ef0a6eca46db3fc1e3a4599401b24f7f3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "b5b09ffd_1288ab45",
+        "filename": "src/wasm/turboshaft-graph-interface.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 5928,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-19T17:40:50Z",
+      "side": 1,
+      "message": "Ah, sorry, I removed the comment about int64 lowering accidentally. I\u0027ll add it back.\nAs your test case highlights, we need the `42` or something similar:\nThe ISel does not emit a deopt node, it emits a comparison operation (in this case `Word32Equal` which has a continuation (the deopt point) and takes all the frame state inputs as inputs, so that the continuation works.\nIn your test case the total number of inputs is lower than uint16_max by multiple inputs because of that. We don\u0027t really know how many inputs there are exactly because it could be all kinds of comparisons in theory (based on the `DeoptimizeIf` condition).\n\nSo with your static_assert we should still be able to choose a large `max_deopt_input_count` that if fully filled with `i64` on each level of the max inlining depth on a 32 bit platform would still fulfill the assertion but fail at instruction selection.\nWe don\u0027t want to worry about these \"off by one\" or \"off by some\" errors if the actual number doesn\u0027t really matter (other than making the `max_deopt_input_count` slightly more limited).",
+      "parentUuid": "8bb65db2_61d55619",
+      "range": {
+        "startLine": 5928,
+        "startChar": 18,
+        "endLine": 5928,
+        "endChar": 54
+      },
+      "revId": "7790978ef0a6eca46db3fc1e3a4599401b24f7f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
