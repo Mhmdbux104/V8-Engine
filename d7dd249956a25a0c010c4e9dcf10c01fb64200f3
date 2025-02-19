@@ -41,6 +41,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "9efc4826_7a26a582",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5185,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-19T16:20:35Z",
+      "side": 1,
+      "message": "Actually why not 😊 Good idea!",
+      "parentUuid": "ad1917e2_a934e284",
+      "range": {
+        "startLine": 5185,
+        "startChar": 7,
+        "endLine": 5185,
+        "endChar": 31
+      },
+      "revId": "d7dd249956a25a0c010c4e9dcf10c01fb64200f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "51bd21ec_d19ee4a3",
@@ -54,6 +78,30 @@
       "writtenOn": "2025-02-19T14:38:53Z",
       "side": 1,
       "message": "nit: I would suggest to also add `static_assert`s here:\n```\nstatic_assert(kTwoByteStringTag \u003d\u003d 0);\n```\nIMO besides making sure this keeps working, it also helps understanding the code.",
+      "range": {
+        "startLine": 5196,
+        "startChar": 43,
+        "endLine": 5196,
+        "endChar": 62
+      },
+      "revId": "d7dd249956a25a0c010c4e9dcf10c01fb64200f3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "321e7c0e_7ffd98cc",
+        "filename": "src/maglev/maglev-ir.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 5196,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-19T16:20:35Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "51bd21ec_d19ee4a3",
       "range": {
         "startLine": 5196,
         "startChar": 43,
