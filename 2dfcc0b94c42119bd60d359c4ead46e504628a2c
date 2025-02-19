@@ -33,6 +33,29 @@
       "message": "ptal (oops, I didn\u0027t realize stephen is ooo)",
       "revId": "2dfcc0b94c42119bd60d359c4ead46e504628a2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "40695b2d_893a1293",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-02-19T11:31:08Z",
+      "side": 1,
+      "message": "As discussed in chat, I think this might overflow if the length lookup goes through GetVariableLengthOrOutOfBounds. Maybe we can add a SBXCHECK in that function that it can\u0027t return anything larger than kMaxSafeBufferSizeForSandbox?",
+      "range": {
+        "startLine": 166,
+        "startChar": 13,
+        "endLine": 166,
+        "endChar": 35
+      },
+      "revId": "2dfcc0b94c42119bd60d359c4ead46e504628a2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
