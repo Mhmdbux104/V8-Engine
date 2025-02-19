@@ -16,6 +16,40 @@
       "message": "ptal",
       "revId": "fa339f714fdbb1fd443d6fb61b1c82f612a8bea3",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c02d23df_5d6f529f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-19T13:22:57Z",
+      "side": 1,
+      "message": "thanks",
+      "revId": "fa339f714fdbb1fd443d6fb61b1c82f612a8bea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "937751a7_50584ff8",
+        "filename": "test/mjsunit/maglev/strict-equals-number-boolean.js",
+        "patchSetId": 3
+      },
+      "lineNbr": 17,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-19T13:22:57Z",
+      "side": 1,
+      "message": "should we maybe have both tests? The current one and yours?",
+      "revId": "fa339f714fdbb1fd443d6fb61b1c82f612a8bea3",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
