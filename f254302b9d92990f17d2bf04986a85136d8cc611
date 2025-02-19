@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75d5597a_9f093c6a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1549182
+      },
+      "writtenOn": "2025-02-19T11:14:43Z",
+      "side": 1,
+      "message": "PTAL, I\u0027ll locally verify that we get these 0-samples in chromium. (We don\u0027t really have tests for the counters in V8.)",
+      "revId": "f254302b9d92990f17d2bf04986a85136d8cc611",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
