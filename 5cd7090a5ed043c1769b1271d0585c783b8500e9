@@ -16,6 +16,24 @@
       "message": "Please keep this blank line to visually separate shipped features.",
       "revId": "5cd7090a5ed043c1769b1271d0585c783b8500e9",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1bbe01d3_d57577c7",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 11
+      },
+      "lineNbr": 111,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-02-19T23:12:17Z",
+      "side": 0,
+      "message": "Acknowledged",
+      "parentUuid": "2937fae3_cd87087c",
+      "revId": "5cd7090a5ed043c1769b1271d0585c783b8500e9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
