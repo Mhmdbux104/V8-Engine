@@ -1,6 +1,52 @@
 {
   "comments": [
     {
+      "unresolved": true,
+      "key": {
+        "uuid": "731a064a_21707469",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 12,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-19T14:46:15Z",
+      "side": 1,
+      "message": "nit: `structure`",
+      "range": {
+        "startLine": 12,
+        "startChar": 31,
+        "endLine": 12,
+        "endChar": 41
+      },
+      "revId": "40c43eb1e457b82362f20aa26da33750666256e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ae184ee3_c72e8edc",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 2
+      },
+      "lineNbr": 14,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-19T14:46:15Z",
+      "side": 1,
+      "message": "nit: `having been written`",
+      "range": {
+        "startLine": 14,
+        "startChar": 16,
+        "endLine": 14,
+        "endChar": 23
+      },
+      "revId": "40c43eb1e457b82362f20aa26da33750666256e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": false,
       "key": {
         "uuid": "7621020c_2363ef36",
@@ -14,6 +60,110 @@
       "writtenOn": "2025-02-19T14:22:24Z",
       "side": 1,
       "message": "Who doesn\u0027t like writing new data structures? In particular if they are concurrent? :D",
+      "revId": "40c43eb1e457b82362f20aa26da33750666256e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "94e12cd6_0258233b",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-19T14:46:15Z",
+      "side": 1,
+      "message": "LGTM with nits.",
+      "revId": "40c43eb1e457b82362f20aa26da33750666256e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fabfd846_dc882f79",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-19T14:46:15Z",
+      "side": 1,
+      "message": "What could possibly go wrong? 😄",
+      "parentUuid": "7621020c_2363ef36",
+      "revId": "40c43eb1e457b82362f20aa26da33750666256e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a8b76be5_9e5e5146",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 414,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-19T14:46:15Z",
+      "side": 1,
+      "message": "nit: `structure`",
+      "range": {
+        "startLine": 414,
+        "startChar": 30,
+        "endLine": 414,
+        "endChar": 40
+      },
+      "revId": "40c43eb1e457b82362f20aa26da33750666256e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "93781e43_8d26d154",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 420,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-19T14:46:15Z",
+      "side": 1,
+      "message": "Agreed. Would an `SBXCHECK` help fuzzers recognize this as a safe crash though?",
+      "range": {
+        "startLine": 420,
+        "startChar": 38,
+        "endLine": 420,
+        "endChar": 45
+      },
+      "revId": "40c43eb1e457b82362f20aa26da33750666256e1",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "58be5134_83c86cc4",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 446,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-19T14:46:15Z",
+      "side": 1,
+      "message": "what matters is that it\u0027s executed after `reserve()`, no?",
+      "range": {
+        "startLine": 446,
+        "startChar": 57,
+        "endLine": 446,
+        "endChar": 79
+      },
       "revId": "40c43eb1e457b82362f20aa26da33750666256e1",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
