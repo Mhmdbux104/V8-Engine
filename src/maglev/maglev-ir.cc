@@ -5166,7 +5166,7 @@ void StringConcat::GenerateCode(MaglevAssembler* masm,
 void ConsStringMap::SetValueLocationConstraints() {
   UseRegister(lhs());
   UseRegister(rhs());
-  DefineAsRegister(this);
+  DefineSameAsFirst(this);
 }
 void ConsStringMap::GenerateCode(MaglevAssembler* masm,
                                  const ProcessingState& state) {
@@ -5175,23 +5175,35 @@ void ConsStringMap::GenerateCode(MaglevAssembler* masm,
   Register left = ToRegister(lhs());
   Register right = ToRegister(rhs());
 
+  bool left_contains_one_byte_res_map =
+      lhs().node()->Is<RootConstant>() &&
+      lhs().node()->Cast<RootConstant>()->index() ==
+          RootIndex::kConsOneByteStringMap;
+
 #ifdef V8_STATIC_ROOTS
-  __ TestInt32AndJumpIfAnySet(left, InstanceTypeChecker::kTwoByteStringMapBit,
-                              &two_byte, Label::kNear);
+  if (!left_contains_one_byte_res_map) {
+    __ TestInt32AndJumpIfAnySet(left, InstanceTypeChecker::kTwoByteStringMapBit,
+                                &two_byte, Label::kNear);
+  }
   __ TestInt32AndJumpIfAnySet(right, InstanceTypeChecker::kTwoByteStringMapBit,
                               &two_byte, Label::kNear);
 #else
   MaglevAssembler::TemporaryRegisterScope temps(masm);
   Register scratch = temps.AcquireScratch();
   static_assert(kTwoByteStringTag == 0);
-  __ LoadByte(scratch, FieldMemOperand(left, Map::kInstanceTypeOffset));
-  __ TestInt32AndJumpIfAllClear(scratch, kStringEncodingMask, &two_byte,
-                                Label::kNear);
+  if (!left_contains_one_byte_res_map) {
+    __ LoadByte(scratch, FieldMemOperand(left, Map::kInstanceTypeOffset));
+    __ TestInt32AndJumpIfAllClear(scratch, kStringEncodingMask, &two_byte,
+                                  Label::kNear);
+  }
   __ LoadByte(scratch, FieldMemOperand(right, Map::kInstanceTypeOffset));
   __ TestInt32AndJumpIfAllClear(scratch, kStringEncodingMask, &two_byte,
                                 Label::kNear);
 #endif  // V8_STATIC_ROOTS
-  __ LoadRoot(res, RootIndex::kConsOneByteStringMap);
+  DCHECK_EQ(left, res);
+  if (!left_contains_one_byte_res_map) {
+    __ LoadRoot(res, RootIndex::kConsOneByteStringMap);
+  }
   __ Jump(&ok, Label::kNear);
 
   __ bind(&two_byte);
