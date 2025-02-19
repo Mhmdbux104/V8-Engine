@@ -16,6 +16,24 @@
       "message": "It turned out that these fixes were actually not needed if we move `GetIsolateForSandbox` to another inl header (see https://crrev.com/c/6276459). It\u0027s still valid fixes, so WDYT about landing this anyway?",
       "revId": "a6025337a4130d8aa5baec46d0b72e3bbc109f6c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "dd5dea2e_8a029e0d",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-19T13:03:34Z",
+      "side": 1,
+      "message": "Resolved.",
+      "parentUuid": "11ee205e_6f79c25d",
+      "revId": "a6025337a4130d8aa5baec46d0b72e3bbc109f6c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
