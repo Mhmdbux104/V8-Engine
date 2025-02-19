@@ -24,6 +24,7 @@
 
 // Has to be the last include (doesn't have include guards):
 #include "src/objects/object-macros.h"
+#include "third_party/simdutf/simdutf.h"
 
 namespace v8::internal {
 
@@ -561,11 +562,12 @@ V8_OBJECT class String : public Name {
                                          DirectHandle<String> string);
 
   static inline bool IsAscii(const char* chars, uint32_t length) {
-    return IsAscii(reinterpret_cast<const uint8_t*>(chars), length);
+    return simdutf::validate_ascii(chars, length);
   }
 
   static inline bool IsAscii(const uint8_t* chars, uint32_t length) {
-    return NonAsciiStart(chars, length) >= length;
+    return simdutf::validate_ascii(reinterpret_cast<const char*>(chars),
+                                   length);
   }
 
   static inline uint32_t NonOneByteStart(const base::uc16* chars,
