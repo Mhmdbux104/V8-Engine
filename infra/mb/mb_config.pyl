@@ -644,7 +644,7 @@
     'release_x64_test_features_gcmole_trybot': [
       'release_trybot', 'x64', 'v8_enable_test_features', 'gcmole'],
     'release_x64_test_features_trybot': [
-      'release_trybot', 'x64', 'v8_enable_test_features'],
+      'release_trybot', 'x64', 'v8_enable_test_features', 'asan'],
     'release_x64_tsan': [
       'release_bot', 'x64', 'tsan'],
     'release_x64_tsan_no_cm': [
