@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c905cb0b_38748e9f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-02-19T15:04:36Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "fb73c2c853e31850cef327f8b6d31810f37eb19a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "033955a9_106c6437",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3881,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-02-19T15:04:36Z",
+      "side": 1,
+      "message": "Michael: Does this line make sense to you?\nI was hitting a DCHECK before adding it, something about an unexpected freelist entry during evacuation of the EPT.\nI assumed it was because the host object was still live at this point so the GC would potentially try to visit the entry again after having already zapped it. So I added this line to clear the ExternalPointer field and it does seem to resolve the issue.",
+      "revId": "fb73c2c853e31850cef327f8b6d31810f37eb19a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
