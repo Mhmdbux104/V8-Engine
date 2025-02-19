@@ -69,6 +69,24 @@
       "parentUuid": "2082e6b8_56b5f9d1",
       "revId": "edd115455c61584b5e4eb037d7db47f59900b397",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "24d43fef_b454f23d",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5947,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-19T18:58:10Z",
+      "side": 1,
+      "message": "Applied step 1 as well.",
+      "parentUuid": "10227e44_d92a712d",
+      "revId": "edd115455c61584b5e4eb037d7db47f59900b397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
