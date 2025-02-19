@@ -16,6 +16,23 @@
       "message": "PTAL; this fixes the majority of failures in https://crrev.com/c/6276459.",
       "revId": "df44a7bffbeb8f46bc2cc986b0dcc9695f16eddb",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "95aaaf38_6278648e",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-19T12:07:04Z",
+      "side": 1,
+      "message": "I think this is currently okay as GC will only ever reach objects that are owned by a single Isolate here. Even for shared GCs this should hold as the main isolate owns the shared space and only this Isolate is allowed to reclaim memory here.\n\n+Dominik to check my reasoning. Please wait for this review as well.",
+      "revId": "df44a7bffbeb8f46bc2cc986b0dcc9695f16eddb",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
