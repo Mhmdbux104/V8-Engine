@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "51ea8b7f_f2fef432",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 3542690
+      },
+      "writtenOn": "2025-02-19T17:50:08Z",
+      "side": 1,
+      "message": "Typical situation in maglev I\u0027m tying to improve:\n```\n0x4c42c8c8   388  00157e93       andi      t4, a0, 0x1\n0x4c42c8cc   38c  620e9863       bne       t4, zero_reg, 1584 -\u003e 0x4c42cefc  \u003c+0x9bc\u003e\n0x4c42c8d0   390  42055e93       srai      t4, a0, 32\n0x4c42c8d4   394  000e8e9b       sext.w    t4, t4\n                    [  - MulOverflow32@../../v8/src/codegen/riscv/macro-assembler-riscv.cc:6010\n0x4c42c8d8   398  06000e13       li        t3, 96\n0x4c42c8dc   39c  000e899b       sext.w    s3, t4\n0x4c42c8e0   3a0  000e0f1b       sext.w    t5, t3\n0x4c42c8e4   3a4  03e989b3       mul       s3, s3, t5\n```",
+      "revId": "d5d9ff4b66e54280374a3e3d449225c9421b62a6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
