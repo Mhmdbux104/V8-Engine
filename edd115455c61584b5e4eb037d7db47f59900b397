@@ -51,6 +51,24 @@
       "parentUuid": "dac6c6c5_701de36e",
       "revId": "edd115455c61584b5e4eb037d7db47f59900b397",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "10227e44_d92a712d",
+        "filename": "src/parsing/parser-base.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 5947,
+      "author": {
+        "id": 1569532
+      },
+      "writtenOn": "2025-02-19T17:39:43Z",
+      "side": 1,
+      "message": "I got your point. I agree that we don\u0027t need the second bit. But I am not sure about the steps you mentioned. Step 1 is not applicable since we determine `descriptor.mode` in the switch statement and then use it to get the `target_scope`. I added the check after getting the target_scope.",
+      "parentUuid": "2082e6b8_56b5f9d1",
+      "revId": "edd115455c61584b5e4eb037d7db47f59900b397",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
