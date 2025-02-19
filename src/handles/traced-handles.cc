@@ -388,10 +388,14 @@ void TracedHandles::ComputeWeaknessForYoungObjects() {
 
 void TracedHandles::ProcessYoungObjects(
     RootVisitor* visitor, WeakSlotCallbackWithHeap should_reset_handle) {
-  if (!v8_flags.reclaim_unmodified_wrappers) return;
+  if (!v8_flags.reclaim_unmodified_wrappers) {
+    return;
+  }
 
   auto* const handler = isolate_->heap()->GetEmbedderRootsHandler();
-  if (!handler) return;
+  if (!handler) {
+    return;
+  }
 
   // ResetRoot should not trigger allocations in CppGC.
   if (auto* cpp_heap = CppHeap::From(isolate_->heap()->cpp_heap())) {
@@ -408,27 +412,28 @@ void TracedHandles::ProcessYoungObjects(
     it++;
 
     for (auto* node : *block) {
-      if (!node->is_in_young_list()) continue;
+      if (!node->is_weak()) {
+        continue;
+      }
       DCHECK(node->is_in_use());
+      DCHECK(node->is_in_young_list());
 
-      bool should_reset =
+      const bool should_reset =
           should_reset_handle(isolate_->heap(), node->location());
       if (should_reset) {
-        CHECK(node->is_weak());
-        CHECK(!is_marking_);
+        DCHECK(!is_marking_);
         FullObjectSlot slot = node->location();
         handler->ResetRoot(
             *reinterpret_cast<v8::TracedReference<v8::Value>*>(&slot));
         // Mark as cleared due to weak semantics.
         node->set_raw_object(kTracedHandleMinorGCWeakResetZapValue);
-        CHECK(!node->is_in_use());
+        DCHECK(!node->is_in_use());
+        DCHECK(!node->is_weak());
       } else {
-        if (node->is_weak()) {
-          node->set_weak(false);
-          if (visitor) {
-            visitor->VisitRootPointer(Root::kGlobalHandles, nullptr,
-                                      node->location());
-          }
+        node->set_weak(false);
+        if (visitor) {
+          visitor->VisitRootPointer(Root::kTracedHandles, nullptr,
+                                    node->location());
         }
       }
     }
