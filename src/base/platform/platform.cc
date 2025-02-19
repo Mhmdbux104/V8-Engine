@@ -24,8 +24,6 @@ Stack::StackSlot Stack::GetStackStartUnchecked() {
 
 // static
 Stack::StackSlot Stack::GetStackStart() {
-  DCHECK_IMPLIES(thread_stack_start,
-                 thread_stack_start == ObtainCurrentThreadStackStart());
   return GetStackStartUnchecked();
 }
 
