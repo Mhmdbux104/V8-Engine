@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "80664655_76bea838",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1123071
+      },
+      "writtenOn": "2025-02-19T14:58:17Z",
+      "side": 1,
+      "message": "Hannes can you stamp this? Gerrit seems to not want to allow me to submit without two votes even though I\u0027m using new auth and have a chromium linked account.",
+      "revId": "a2a85262f5c6d57369e75c9efd9df100d76465fe",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
