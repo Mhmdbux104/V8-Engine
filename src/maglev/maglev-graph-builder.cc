@@ -9055,6 +9055,18 @@ MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeCodePointAt(
       BuiltinStringPrototypeCharCodeOrCodePointAt::kCodePointAt);
 }
 
+MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeCharAt(
+    compiler::JSFunctionRef target, CallArguments& args) {
+  if (!CanSpeculateCall()) {
+    return ReduceResult::Fail();
+  }
+  ValueNode* char_code;
+  // TODO(olivf): Do this in one step.
+  GET_VALUE_OR_ABORT(char_code,
+                     TryReduceStringPrototypeCharCodeAt(target, args));
+  return AddNewNode<BuiltinStringFromCharCode>({char_code});
+}
+
 MaybeReduceResult MaglevGraphBuilder::TryReduceStringPrototypeIterator(
     compiler::JSFunctionRef target, CallArguments& args) {
   if (!CanSpeculateCall()) return {};
