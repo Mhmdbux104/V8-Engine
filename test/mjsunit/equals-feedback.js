@@ -245,10 +245,7 @@ test(%GetUndetectable(), {c: 16}, false, 'Receiver');
 test(true, true, true, 'NumberOrBoolean');
 test(false, false, true, 'NumberOrBoolean');
 
-// TODO(397375000): This should be NumberOrBoolean too.
-testStrict(true, false, false, 'Any');
-
-testLoose(true, false, false, 'NumberOrBoolean');
+test(true, false, false, 'NumberOrBoolean');
 
 // TODO(397375000): These should be NumberOrOddball.
 testOneWay(true, null, '===', false, 'Any');

@@ -15717,10 +15717,10 @@ TNode<Boolean> CodeStubAssembler::StrictEqual(
               TNode<Uint16T> rhs_instance_type = LoadMapInstanceType(rhs_map);
 
               Label if_lhsissymbol(this), if_lhsisreceiver(this),
-                  if_lhsisoddball(this);
+                  if_lhsisoddball(this), if_lhsisboolean(this);
               GotoIf(IsJSReceiverInstanceType(lhs_instance_type),
                      &if_lhsisreceiver);
-              GotoIf(IsBooleanMap(lhs_map), &if_not_equivalent_types);
+              GotoIf(IsBooleanMap(lhs_map), &if_lhsisboolean);
               GotoIf(IsOddballInstanceType(lhs_instance_type),
                      &if_lhsisoddball);
               Branch(IsSymbolInstanceType(lhs_instance_type), &if_lhsissymbol,
@@ -15738,6 +15738,22 @@ TNode<Boolean> CodeStubAssembler::StrictEqual(
                     CompareOperationFeedback::kReceiverOrNullOrUndefined);
                 GotoIf(IsOddballInstanceType(rhs_instance_type), &if_notequal);
                 Goto(&if_not_equivalent_types);
+              }
+
+              BIND(&if_lhsisboolean);
+              {
+                CombineFeedback(var_type_feedback,
+                                CompareOperationFeedback::kBoolean);
+                // rhs also boolean -> the Boolean feedback type is correct and
+                // we don't need anything more.
+                GotoIf(IsBooleanMap(rhs_map), &if_notequal);
+                // The only feedback type Boolean can be combined with is
+                // Oddball. Everything else turns to Any.
+                GotoIfNot(IsOddballInstanceType(rhs_instance_type),
+                          &if_not_equivalent_types);
+                CombineFeedback(var_type_feedback,
+                                CompareOperationFeedback::kOddball);
+                Goto(&if_notequal);
               }
 
               BIND(&if_lhsisoddball);
