@@ -553,9 +553,7 @@ class ConservativeObjectPinningVisitor final
             scavenger, pinned_objects) {}
 
  private:
-  void HandlePointer(FullObjectSlot p) {
-    HandleHeapObject(Cast<HeapObject>(*p));
-  }
+  void HandlePointer(FullObjectSlot p) {}
 
   friend class ObjectPinningVisitorBase<ConservativeObjectPinningVisitor>;
 };
@@ -784,8 +782,7 @@ void ScavengerCollector::CollectGarbage() {
             }
           });
 
-      if (v8_flags.scavenger_pinning_objects &&
-          heap_->IsGCWithMainThreadStack()) {
+      if (heap_->IsGCWithMainThreadStack()) {
         // Pinning objects must be the first step and must happen before
         // scavenging any objects. Specifically we must all pin all objects
         // before visiting other pinned objects. If we scavenge some object X
