@@ -35,6 +35,24 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "a8313822_73a42b18",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-19T12:17:07Z",
+      "side": 1,
+      "message": "right, that\u0027s not guaranteed. It could be 0.",
+      "parentUuid": "4fbc9563_c74ee8db",
+      "revId": "ac8a122e11c7befcdfc6629e864f84d2fbf1f44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "a73b8adc_4f8c9bba",
@@ -48,6 +66,30 @@
       "writtenOn": "2025-02-19T11:41:07Z",
       "side": 1,
       "message": "```suggestion\n    Label ok;\n    static_assert(base::bits::CountPopulation(kThinStringTagBit) \u003d\u003d 1);\n    TestInt32AndJumpIfAnySet(scratch, kThinStringTagBit, \u0026ok);\n```",
+      "range": {
+        "startLine": 974,
+        "startChar": 4,
+        "endLine": 975,
+        "endChar": 62
+      },
+      "revId": "ac8a122e11c7befcdfc6629e864f84d2fbf1f44e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aac2d6c9_e371cb10",
+        "filename": "src/maglev/maglev-assembler-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 975,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-19T12:17:07Z",
+      "side": 1,
+      "message": "Fix applied.",
+      "parentUuid": "a73b8adc_4f8c9bba",
       "range": {
         "startLine": 974,
         "startChar": 4,
