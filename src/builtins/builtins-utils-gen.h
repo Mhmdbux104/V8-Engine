@@ -58,6 +58,13 @@ class CodeAssemblerState;
   }                                                                         \
   void Name##Assembler::Generate##Name##Impl()
 
+#if V8_ENABLE_ISX_BUILTIN
+#define TF_BUILTIN_ISX(Name, AssemblerBase) \
+  TF_BUILTIN(Name##_ISX, AssemblerBase)
+#else
+#define TF_BUILTIN_ISX(Name, AssemblerBase)
+#endif  // V8_ENABLE_ISX_BUILTIN
+
 #define TS_BUILTIN(Name, BaseAssembler)                                     \
   class Name##Assembler : public BaseAssembler {                            \
    public:                                                                  \
