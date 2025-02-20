@@ -56,6 +56,30 @@
       },
       "revId": "2dfcc0b94c42119bd60d359c4ead46e504628a2c",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13438294_d4db9e04",
+        "filename": "src/runtime/runtime-typedarray.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 166,
+      "author": {
+        "id": 1120979
+      },
+      "writtenOn": "2025-02-20T14:20:53Z",
+      "side": 1,
+      "message": "I\u0027ll look into this in a separate CL. I think we should just assume here that GetVariableLengthOrOutOfBounds returns a value in kMaxSafeBufferSizeForSandbox, that won\u0027t overflow with this multiplication.",
+      "parentUuid": "40695b2d_893a1293",
+      "range": {
+        "startLine": 166,
+        "startChar": 13,
+        "endLine": 166,
+        "endChar": 35
+      },
+      "revId": "2dfcc0b94c42119bd60d359c4ead46e504628a2c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
