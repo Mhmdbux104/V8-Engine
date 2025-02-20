@@ -469,10 +469,11 @@ void SetupIsolateDelegate::SetupBuiltinsInternal(Isolate* isolate) {
   // is enabled, allocations needs to be deterministic. Having main-thread
   // generated builtins in the middle of the list breaks determinism.
   BUILTIN_LIST(BUILD_CPP_WITHOUT_JOB, BUILD_TSJ_WITHOUT_JOB, NOP,
-               BUILD_TSC_WITHOUT_JOB, NOP, NOP, NOP, NOP,
-               BUILD_ASM_WITHOUT_JOB);
+               BUILD_TSC_WITHOUT_JOB, NOP, NOP, NOP, NOP, BUILD_ASM_WITHOUT_JOB,
+               IGNORE_BUILTIN);
   BUILTIN_LIST(NOP, NOP, BUILD_TFJ_WITH_JOB, NOP, BUILD_TFC_WITH_JOB,
-               BUILD_TFS_WITH_JOB, BUILD_TFH_WITH_JOB, BUILD_BCH_WITH_JOB, NOP)
+               BUILD_TFS_WITH_JOB, BUILD_TFH_WITH_JOB, BUILD_BCH_WITH_JOB, NOP,
+               IGNORE_BUILTIN)
 
 #undef BUILD_CPP_WITHOUT_JOB
 #undef BUILD_TSJ_WITHOUT_JOB
