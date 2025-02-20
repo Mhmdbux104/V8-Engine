@@ -509,6 +509,9 @@ DEFINE_EXPERIMENTAL_FEATURE(scavenger_precise_pinning_objects,
                             "won't move.")
 DEFINE_IMPLICATION(scavenger_precise_pinning_objects, separate_gc_phases)
 
+DEFINE_BOOL(scavenger_no_evacuation_from_quarantined_pages, true,
+            "Don't evacaute object away from quarantined pages.")
+
 #ifdef V8_ENABLE_LOCAL_OFF_STACK_CHECK
 #define V8_ENABLE_LOCAL_OFF_STACK_CHECK_BOOL true
 #else
