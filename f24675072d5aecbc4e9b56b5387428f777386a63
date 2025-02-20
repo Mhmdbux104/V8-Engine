@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9442fe9b_59e005f2",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-20T09:53:03Z",
+      "side": 1,
+      "message": "Argh, looks like the upload of the new patchset with the fixed typos somehow failed. The console output does not exist any more, so I don\u0027t know what went wrong.\nAs it was only typos in the commit message (which cannot be fixed any more), and one minor typo in a static assertion, I would just leave it as is now.",
+      "revId": "f24675072d5aecbc4e9b56b5387428f777386a63",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
