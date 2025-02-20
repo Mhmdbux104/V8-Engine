@@ -179,6 +179,7 @@
 
 // Has to be the last include (doesn't have include guards):
 #include "src/api/api-macros.h"
+#include "third_party/simdutf/simdutf.h"
 
 namespace v8 {
 
