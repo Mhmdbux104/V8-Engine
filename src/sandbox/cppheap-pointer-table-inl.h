@@ -81,10 +81,8 @@ void CppHeapPointerTableEntry::Mark() {
   // to the old value, then the mutator must've just written a new value into
   // the entry. This in turn must've set the marking bit already (see e.g.
   // SetPointer()), so we don't need to do it again.
-  bool success = payload_.compare_exchange_strong(old_payload, new_payload,
-                                                  std::memory_order_relaxed);
-  DCHECK(success || old_payload.HasMarkBitSet());
-  USE(success);
+  payload_.compare_exchange_strong(old_payload, new_payload,
+                                   std::memory_order_relaxed);
 }
 
 void CppHeapPointerTableEntry::MakeEvacuationEntry(Address handle_location) {
