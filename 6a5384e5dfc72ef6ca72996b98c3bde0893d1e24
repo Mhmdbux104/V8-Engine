@@ -39,6 +39,30 @@
       },
       "revId": "6a5384e5dfc72ef6ca72996b98c3bde0893d1e24",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "1dd7d893_a73ed1a3",
+        "filename": "src/flags/flag-definitions.h",
+        "patchSetId": 1
+      },
+      "lineNbr": 1224,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-20T10:29:45Z",
+      "side": 1,
+      "message": "I\u0027m not convinced that `--trace-turbo` is thread-safe. But I agree that more often than not, I\u0027d like this to be the default. I\u0027ll weakly-imply it from `--trace-turbo` (but not set it to `true` by default, because this is usually not great with `--trace-turbo-graph` because outputs from various graphs end up being mixed up)",
+      "parentUuid": "ba0dfe5e_f2c2a7d7",
+      "range": {
+        "startLine": 1224,
+        "startChar": 38,
+        "endLine": 1224,
+        "endChar": 43
+      },
+      "revId": "6a5384e5dfc72ef6ca72996b98c3bde0893d1e24",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
