@@ -51,6 +51,24 @@
       "parentUuid": "033955a9_106c6437",
       "revId": "fb73c2c853e31850cef327f8b6d31810f37eb19a",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36eb0a04_2f3046e4",
+        "filename": "src/execution/isolate.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 3881,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-02-20T09:54:39Z",
+      "side": 1,
+      "message": "I see. Maybe that doesn\u0027t work then. And I just thought of another issue: in the attack scenario, there is a corrupted object that still holds onto this EPT entry. So clearing the field from the active continuation is not enough, the GC could still visit the EPT entry from this corrupted object.",
+      "parentUuid": "12c88035_53aa5fa2",
+      "revId": "fb73c2c853e31850cef327f8b6d31810f37eb19a",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
