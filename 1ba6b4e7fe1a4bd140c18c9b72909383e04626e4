@@ -43,6 +43,30 @@
     {
       "unresolved": false,
       "key": {
+        "uuid": "b7691c89_7bad5970",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-02-20T19:58:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "8a09e8ab_ed31f3e7",
+      "range": {
+        "startLine": 278,
+        "startChar": 19,
+        "endLine": 278,
+        "endChar": 58
+      },
+      "revId": "1ba6b4e7fe1a4bd140c18c9b72909383e04626e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
         "uuid": "6088a986_a1451ff8",
         "filename": "src/wasm/module-decoder-impl.h",
         "patchSetId": 24
@@ -110,6 +134,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "32df750f_37313983",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-02-20T19:58:00Z",
+      "side": 1,
+      "message": "Perhaps there was a misunderstanding. I thought that this was to ensure a type-specfic NULL value for continuations. I have removed it.",
+      "parentUuid": "fa41bdf6_7de2efdd",
+      "range": {
+        "startLine": 737,
+        "startChar": 4,
+        "endLine": 738,
+        "endChar": 48
+      },
+      "revId": "1ba6b4e7fe1a4bd140c18c9b72909383e04626e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e5da4d7_cee9e096",
@@ -123,6 +171,30 @@
       "writtenOn": "2025-02-20T14:25:37Z",
       "side": 1,
       "message": "All of this (the next 120 lines) has moved to `canonical-types.cc`, please don\u0027t duplicate it here. Just keep this function as it was.",
+      "range": {
+        "startLine": 343,
+        "startChar": 2,
+        "endLine": 343,
+        "endChar": 77
+      },
+      "revId": "1ba6b4e7fe1a4bd140c18c9b72909383e04626e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "9b460c8c_d80eb882",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-02-20T19:58:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "6e5da4d7_cee9e096",
       "range": {
         "startLine": 343,
         "startChar": 2,
@@ -156,6 +228,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b55f470d_846c5c37",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3541,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-02-20T19:58:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "274d3a72_98d8c959",
+      "range": {
+        "startLine": 3541,
+        "startChar": 21,
+        "endLine": 3541,
+        "endChar": 53
+      },
+      "revId": "1ba6b4e7fe1a4bd140c18c9b72909383e04626e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "798e6073_2aef959a",
@@ -169,6 +265,30 @@
       "writtenOn": "2025-02-20T14:25:37Z",
       "side": 1,
       "message": "You can drop this, and lines 383, 384, 393, 396, 397: we have a loop below (lines 784/785 as of this patch set) that checks for each type that it is the result of being unioned or intersected with itself.",
+      "range": {
+        "startLine": 380,
+        "startChar": 4,
+        "endLine": 380,
+        "endChar": 44
+      },
+      "revId": "1ba6b4e7fe1a4bd140c18c9b72909383e04626e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "3ddc5510_63566f8f",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1313031
+      },
+      "writtenOn": "2025-02-20T19:58:00Z",
+      "side": 1,
+      "message": "Acknowledged",
+      "parentUuid": "798e6073_2aef959a",
       "range": {
         "startLine": 380,
         "startChar": 4,
