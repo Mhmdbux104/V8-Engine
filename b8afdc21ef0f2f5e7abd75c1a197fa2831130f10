@@ -16,6 +16,24 @@
       "message": "Ah, just realized that Clemens is not a `pipeline.cc` OWNER, hence adding Thibaud.",
       "revId": "b8afdc21ef0f2f5e7abd75c1a197fa2831130f10",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "782d56c5_78d0e4ca",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-20T15:19:20Z",
+      "side": 1,
+      "message": "It\u0027s OK, there is always a compiler owner lurking around... LGTM :p",
+      "parentUuid": "022f56db_1d549306",
+      "revId": "b8afdc21ef0f2f5e7abd75c1a197fa2831130f10",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
