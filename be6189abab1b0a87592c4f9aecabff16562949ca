@@ -33,6 +33,24 @@
       "message": "Lgtm, thanks a lot for this. How many ignores would it take to remove the --no-fail flag?",
       "revId": "be6189abab1b0a87592c4f9aecabff16562949ca",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "fca2448e_b030345f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 16
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-20T08:15:14Z",
+      "side": 1,
+      "message": "That\u0027d be the run in patch 4:\nhttps://ci.chromium.org/ui/p/v8/builders/try/v8_linux64_fyi_rel/b8722589263094311985/overview\n\nWe bail out by default after 100 test failures and don\u0027t continue testing, see:\nhttps://logs.chromium.org/logs/v8/buildbucket/cr-buildbucket/8722589263094311985/+/u/Mjsunit_-_jit_fuzzing/stdout\n\nHere we bailed out. So it\u0027s hard to say how many more than these 100 there would be. We could run tests locally to check without that bail-out flag.\n\nBut whatever the number is, I think it\u0027s more reasonable to execute these tests and get dcheck and crash coverage for them as well. We\u0027d loose that if we just skipped them.\n\nAnother possibility would be to run with a modified mjsunit.js, but that might get into the same direction as --no-fail...\n\nOr we could make the various state checking methods smarter in regards to --jit-fuzzing, e.g. assertOptimized or similar. They seem to work with e.g. the no-optimization variant. So there must be some logic in there to be more permissive. But for this purpose here, I think this might be overkill.",
+      "parentUuid": "85d2e7bf_6da2ed8a",
+      "revId": "be6189abab1b0a87592c4f9aecabff16562949ca",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
