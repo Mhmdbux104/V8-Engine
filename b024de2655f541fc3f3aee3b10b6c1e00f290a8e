@@ -50,6 +50,24 @@
       "message": "Nit: Can we use `Isolate::Current()` here and above?",
       "revId": "b024de2655f541fc3f3aee3b10b6c1e00f290a8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d36d74a4_d27eda27",
+        "filename": "src/sandbox/isolate-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1177599
+      },
+      "writtenOn": "2025-02-20T16:29:25Z",
+      "side": 1,
+      "message": "This would fail with a DCHECK inside `Isolate::Current()` then if no isolate has been set. This version fail with a nice \"0x... !\u003d \u003cnil\u003e\" error message, which I found easier to work with.",
+      "parentUuid": "05e4aa9d_2a2d964a",
+      "revId": "b024de2655f541fc3f3aee3b10b6c1e00f290a8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
