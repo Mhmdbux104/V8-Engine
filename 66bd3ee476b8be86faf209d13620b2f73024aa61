@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e1751b4a_07eb16ce",
+        "filename": "tools/clusterfuzz/js_fuzzer/mutators/function_call_mutator.js",
+        "patchSetId": 2
+      },
+      "lineNbr": 43,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-20T15:32:33Z",
+      "side": 0,
+      "message": "That got introduced in a more recent JS version sadly.",
+      "range": {
+        "startLine": 43,
+        "startChar": 24,
+        "endLine": 43,
+        "endChar": 34
+      },
+      "revId": "66bd3ee476b8be86faf209d13620b2f73024aa61",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
