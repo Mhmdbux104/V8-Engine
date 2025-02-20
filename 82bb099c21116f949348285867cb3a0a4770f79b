@@ -33,6 +33,24 @@
       "message": "this was probably intended to go behind some tracing flag?",
       "revId": "82bb099c21116f949348285867cb3a0a4770f79b",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "29fe6479_e878090a",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1348,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-02-20T10:02:45Z",
+      "side": 1,
+      "message": "The flag is checked inside of PrintOptimizationStatus. I renamed it TraceOptimizationStatus (since the flag is anyway called --trace-opt-status) to make it a bit more clear.",
+      "parentUuid": "c39ca053_3bc8fbdf",
+      "revId": "82bb099c21116f949348285867cb3a0a4770f79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }

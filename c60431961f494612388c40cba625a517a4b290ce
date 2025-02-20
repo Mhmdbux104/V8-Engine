@@ -16,6 +16,24 @@
       "message": "Not sure about this change. Doesn\u0027t that mean that the early returns below will make us permanently stuck in \"tiering in progress\" state.",
       "revId": "c60431961f494612388c40cba625a517a4b290ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35d5ae57_33ebcc87",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4483,
+      "author": {
+        "id": 1184114
+      },
+      "writtenOn": "2025-02-20T10:02:45Z",
+      "side": 0,
+      "message": "Both those early returns are fine to get stuck.\n- If the active tier is TF we don\u0027t want to tier up further anyway.\n- If the native context is detached we don\u0027t want to run code in that context anymore. That\u0027s also why we just drop the code. Compiling the code but dropping it would be worse. This might even improve system health on native context navigation...",
+      "parentUuid": "dcdf993a_feb4f0e2",
+      "revId": "c60431961f494612388c40cba625a517a4b290ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
