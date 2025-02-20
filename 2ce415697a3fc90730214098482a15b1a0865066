@@ -16,6 +16,115 @@
       "message": "PTAL! :)",
       "revId": "2ce415697a3fc90730214098482a15b1a0865066",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "371cc1d6_b74fe996",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-20T09:57:17Z",
+      "side": 1,
+      "message": "Nice! LGTM!",
+      "revId": "2ce415697a3fc90730214098482a15b1a0865066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa7069fc_bdafb73c",
+        "filename": "src/maglev/maglev-compilation-info.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 84,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-20T09:57:17Z",
+      "side": 1,
+      "message": "+1. is_turbolev is a better name! 😊",
+      "range": {
+        "startLine": 84,
+        "startChar": 7,
+        "endLine": 84,
+        "endChar": 18
+      },
+      "revId": "2ce415697a3fc90730214098482a15b1a0865066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50a7652b_8986caa8",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9372,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-20T09:57:17Z",
+      "side": 1,
+      "message": "Not sure if I agree with this statement. We can create a FindOrderedHashEntry node for Maglev. Maybe add a TODO: investigate if it worth to inline this in Maglev or something.",
+      "range": {
+        "startLine": 9369,
+        "startChar": 0,
+        "endLine": 9372,
+        "endChar": 18
+      },
+      "revId": "2ce415697a3fc90730214098482a15b1a0865066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "cffd205c_92a85a8f",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9435,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-20T09:57:17Z",
+      "side": 1,
+      "message": "Nit: This is not needed. AddNewNode will call it if key is not a tagged value.",
+      "range": {
+        "startLine": 9435,
+        "startChar": 16,
+        "endLine": 9435,
+        "endChar": 30
+      },
+      "revId": "2ce415697a3fc90730214098482a15b1a0865066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "11def76c_6d73bf14",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 12856,
+      "author": {
+        "id": 1368302
+      },
+      "writtenOn": "2025-02-20T09:57:17Z",
+      "side": 1,
+      "message": "Just for curiosity, why do we disable this for turbolev?",
+      "range": {
+        "startLine": 12856,
+        "startChar": 30,
+        "endLine": 12856,
+        "endChar": 41
+      },
+      "revId": "2ce415697a3fc90730214098482a15b1a0865066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
