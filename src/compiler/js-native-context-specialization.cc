@@ -723,8 +723,8 @@ Reduction JSNativeContextSpecialization::ReduceJSInstanceOf(Node* node) {
 
   MapRef receiver_map = receiver->map(broker());
   NameRef name = broker()->has_instance_symbol();
-  PropertyAccessInfo access_info =
-      broker()->GetPropertyAccessInfo(receiver_map, name, AccessMode::kLoad);
+  PropertyAccessInfo access_info = broker()->GetPropertyAccessInfo(
+      receiver_map, name, AccessMode::kLoad, true);
 
   // TODO(v8:11457) Support dictionary mode holders here.
   if (access_info.IsInvalid() || access_info.HasDictionaryHolder()) {
@@ -1043,7 +1043,7 @@ Reduction JSNativeContextSpecialization::ReduceJSResolvePromise(Node* node) {
 
   for (MapRef map : resolution_maps) {
     access_infos.push_back(broker()->GetPropertyAccessInfo(
-        map, broker()->then_string(), AccessMode::kLoad));
+        map, broker()->then_string(), AccessMode::kLoad, true));
   }
   PropertyAccessInfo access_info =
       access_info_factory.FinalizePropertyAccessInfosAsOne(access_infos,
@@ -1565,8 +1565,8 @@ Reduction JSNativeContextSpecialization::ReduceNamedAccess(
         return NoChange();
       }
 
-      PropertyAccessInfo access_info =
-          broker()->GetPropertyAccessInfo(map, feedback.name(), access_mode);
+      PropertyAccessInfo access_info = broker()->GetPropertyAccessInfo(
+          map, feedback.name(), access_mode, true);
       access_infos_for_feedback.push_back(access_info);
     }
 
