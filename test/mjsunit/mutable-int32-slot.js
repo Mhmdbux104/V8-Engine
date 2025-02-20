@@ -35,6 +35,7 @@ let x = 0;
   // We should deopt.
   x = 12.3;
   assertFalse(isOptimized(read));
+  %PrepareFunctionForOptimization(read);
   assertEquals(12.3, read());
 
   // Optimize again.
@@ -61,6 +62,7 @@ let y = 0;
   }
 
   // Should transition to Int32.
+  y = 1;
   %PrepareFunctionForOptimization(read);
   %PrepareFunctionForOptimization(write);
   write(0x4fffffff);
@@ -85,6 +87,7 @@ let y = 0;
   // We should deopt.
   write(12.3);
   assertFalse(isOptimized(read));
+  %PrepareFunctionForOptimization(read);
   assertEquals(12.3, read());
   assertFalse(isOptimized(write));
 
@@ -119,6 +122,7 @@ let z = 0;
   // Should deopt in -0.0.
   z = -0.0;
   assertFalse(isOptimized(read));
+  %PrepareFunctionForOptimization(read);
   assertEquals(-0.0, read());
 
   // Optimize again.
