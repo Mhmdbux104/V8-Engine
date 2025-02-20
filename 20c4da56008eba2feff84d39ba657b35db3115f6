@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d0bb33e9_901355f7",
+        "filename": "src/api/api-simd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-20T15:21:38Z",
+      "side": 1,
+      "message": "since you already started using simdutf, wouldn\u0027t `simdutf::utf8_length_from_latin1` do this job?",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "20c4da56008eba2feff84d39ba657b35db3115f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
