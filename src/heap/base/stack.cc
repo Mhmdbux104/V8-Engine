@@ -8,8 +8,9 @@
 
 #include "src/base/sanitizer/asan.h"
 #include "src/base/sanitizer/msan.h"
-#include "src/heap/base/memory-tagging.h"
 #include "src/base/sanitizer/tsan.h"
+#include "src/execution/simulator.h"
+#include "src/heap/base/memory-tagging.h"
 
 namespace heap::base {
 
@@ -165,6 +166,7 @@ void Stack::IteratePointersUntilMarker(StackVisitor* visitor) const {
   SuspendTagCheckingScope s;
   IteratePointersInStack(visitor, current_segment_);
   IteratePointersInUnsafeStackIfNecessary(visitor, current_segment_);
+  v8::internal::SimulatorStack::IterateRegistersAndStack(visitor);
 }
 
 void Stack::IterateBackgroundStacks(StackVisitor* visitor) const {
