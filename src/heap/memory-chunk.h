@@ -133,6 +133,9 @@ class V8_EXPORT_PRIVATE MemoryChunk final {
     // further allocations (to make it easier to keep track of the intermediate
     // generation). This flag should only ever be set during a scavenge cycle.
     IS_QUARANTINED = 1u << 23,
+
+    // A new space page that will be promoted to old space by the end of the GC.
+    WILL_BE_PROMOTED = 1u << 24,
   };
 
   using MainThreadFlags = base::Flags<Flag, uintptr_t>;
