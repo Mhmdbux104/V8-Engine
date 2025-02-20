@@ -246,6 +246,24 @@ V8_WARN_UNUSED_RESULT Maybe<bool> TryFastArrayFill(
   RETURN_ON_EXCEPTION_VALUE(isolate, accessor->Fill(array, value, start, end),
                             Nothing<bool>());
 
+  Tagged<Map> map = array->map();
+  ElementsKind kind = map->elements_kind();
+  if (IsHoleyElementsKind(kind) && start == 0 &&
+      Object::NumberValue(array->length()) <= end) {
+    ElementsKind to_kind = GetPackedElementsKind(kind);
+    // Check if we can go back in the elements kind transition chain.
+    Tagged<Map> back_pointer;
+    if (map->TryGetBackPointer(isolate, &back_pointer)) {
+      DirectHandle<Map> new_map(back_pointer, isolate);
+      JSObject::MigrateToMap(isolate, array, new_map);
+      if (v8_flags.trace_elements_transitions) {
+        DirectHandle<FixedArrayBase> elms(array->elements(), isolate);
+        JSObject::PrintElementsTransition(stdout, array, kind, elms, to_kind,
+                                          elms);
+      }
+    }
+  }
+
   // It's possible the JSArray's 'length' property was assigned to after the
   // length was loaded due to user code during argument coercion of the start
   // and end parameters. The spec algorithm does a Set, meaning the length would
