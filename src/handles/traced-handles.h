@@ -158,6 +158,9 @@ class TracedNodeBlock final {
       return &ConcreteTraits::GetListNode(tnb).next_;
     }
     static bool non_empty(TracedNodeBlock* tnb) { return tnb != nullptr; }
+    static bool is_in_list(TracedNodeBlock* tnb) {
+      return prev(tnb) != nullptr;
+    }
   };
 
  public:
@@ -231,6 +234,7 @@ class TracedNodeBlock final {
 
   bool IsFull() const { return used_ == capacity_; }
   bool IsEmpty() const { return used_ == 0; }
+  size_t used() const { return used_; }
 
   size_t size_bytes() const {
     return sizeof(*this) + capacity_ * sizeof(TracedNode);
@@ -239,6 +243,20 @@ class TracedNodeBlock final {
   bool InYoungList() const { return in_young_list_; }
 
   void SetInYoungList(bool in_young_list) { in_young_list_ = in_young_list; }
+
+  bool TryProcess() {
+    bool f = false;
+    return processed_.compare_exchange_strong(
+               f, true, std::memory_order_relaxed) == false;
+  }
+  void ClearProcessed() {
+    processed_.store(false, std::memory_order_relaxed);
+    reprocess_ = false;
+  }
+  void MarkForReprocessing() { reprocess_ = true; }
+  bool NeedsReprocessing() const { return reprocess_; }
+
+  void PostProcessingForWeakProcessing();
 
  private:
   TracedNodeBlock(TracedHandles&, TracedNode::IndexType);
@@ -251,6 +269,9 @@ class TracedNodeBlock final {
   const TracedNode::IndexType capacity_ = 0;
   TracedNode::IndexType first_free_node_ = 0;
   bool in_young_list_ = false;
+  bool reprocess_ = false;
+
+  std::atomic<bool> processed_{false};
 };
 
 // TracedHandles hold handles that must go through cppgc's tracing methods. The
@@ -349,6 +370,7 @@ class V8_EXPORT_PRIVATE TracedHandles final {
   bool is_sweeping_on_mutator_thread_ = false;
   size_t used_nodes_ = 0;
   size_t block_size_bytes_ = 0;
+  bool disable_block_handling_on_free_ = false;
 };
 
 }  // namespace v8::internal

@@ -128,6 +128,12 @@ class DoublyThreadedList {
     return iterator{next};
   }
 
+  bool Contains(T needle) const {
+    const bool is_in_list = DTLTraits::is_in_list(needle);
+    DCHECK_EQ(is_in_list, ContainsSlow(needle));
+    return is_in_list;
+  }
+
   bool ContainsSlow(T needle) const {
     for (T element : *this) {
       if (element == needle) {
