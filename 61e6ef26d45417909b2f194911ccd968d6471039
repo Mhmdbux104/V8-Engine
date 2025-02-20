@@ -1,0 +1,73 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a5a161a5_71f9e305",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-20T12:00:45Z",
+      "side": 0,
+      "message": "It\u0027s a shame that we never took the time to really look at whether this was a good / useful thing or not...",
+      "range": {
+        "startLine": 1646,
+        "startChar": 0,
+        "endLine": 1653,
+        "endChar": 2
+      },
+      "revId": "61e6ef26d45417909b2f194911ccd968d6471039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8badd83d_86dc2e80",
+        "filename": "src/logging/runtime-call-stats.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-20T12:00:45Z",
+      "side": 0,
+      "message": "Maybe also remove branch-condition-duplicator.{cc,h} as well?",
+      "range": {
+        "startLine": 339,
+        "startChar": 43,
+        "endLine": 339,
+        "endChar": 69
+      },
+      "revId": "61e6ef26d45417909b2f194911ccd968d6471039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "81093a69_c7ca6406",
+        "filename": "src/logging/runtime-call-stats.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-20T12:00:45Z",
+      "side": 0,
+      "message": "I guess that decompresion-optimizer.{h,cc} can also go?",
+      "range": {
+        "startLine": 348,
+        "startChar": 43,
+        "endLine": 348,
+        "endChar": 68
+      },
+      "revId": "61e6ef26d45417909b2f194911ccd968d6471039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

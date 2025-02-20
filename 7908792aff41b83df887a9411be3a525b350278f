@@ -16,6 +16,69 @@
       "message": "PTAL, thanks",
       "revId": "7908792aff41b83df887a9411be3a525b350278f",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "93b7ad0e_05b9c0a9",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-20T12:00:45Z",
+      "side": 1,
+      "message": "LGTM % comments",
+      "revId": "7908792aff41b83df887a9411be3a525b350278f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb5a9c47_e3658a83",
+        "filename": "src/compiler/turbofan-graph-visualizer.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 81,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-20T12:00:45Z",
+      "side": 1,
+      "message": "At some point, we should consider to update our Windows build to have a prepass that adds V8_EXPORT_PRIVATE before each function, class definition, global variable, etc.... :/",
+      "range": {
+        "startLine": 81,
+        "startChar": 7,
+        "endLine": 81,
+        "endChar": 24
+      },
+      "revId": "7908792aff41b83df887a9411be3a525b350278f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c4553a1d_297ee256",
+        "filename": "src/compiler/turboshaft/pipelines.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 109,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-20T12:00:45Z",
+      "side": 1,
+      "message": "I assume that this just a copy-paste from the header?",
+      "range": {
+        "startLine": 22,
+        "startChar": 0,
+        "endLine": 109,
+        "endChar": 1
+      },
+      "revId": "7908792aff41b83df887a9411be3a525b350278f",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
