@@ -22,6 +22,30 @@
       },
       "revId": "20c4da56008eba2feff84d39ba657b35db3115f6",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "d691bb04_d6465ea5",
+        "filename": "src/api/api-simd.cc",
+        "patchSetId": 7
+      },
+      "lineNbr": 16,
+      "author": {
+        "id": 3624803
+      },
+      "writtenOn": "2025-02-20T16:13:08Z",
+      "side": 1,
+      "message": "I think so yes. I\u0027ll open a new CR for this.",
+      "parentUuid": "d0bb33e9_901355f7",
+      "range": {
+        "startLine": 16,
+        "startChar": 4,
+        "endLine": 16,
+        "endChar": 30
+      },
+      "revId": "20c4da56008eba2feff84d39ba657b35db3115f6",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
