@@ -24,6 +24,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "bb456f7e_25a84a45",
+        "filename": "src/compiler/pipeline.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 1653,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-20T12:46:19Z",
+      "side": 0,
+      "message": "Oh I thought we would still run this in the TS pipeline, but it seems we don\u0027t. But we can add it at any time (`BitcastElider` still around).",
+      "parentUuid": "a5a161a5_71f9e305",
+      "range": {
+        "startLine": 1646,
+        "startChar": 0,
+        "endLine": 1653,
+        "endChar": 2
+      },
+      "revId": "61e6ef26d45417909b2f194911ccd968d6471039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "8badd83d_86dc2e80",
@@ -47,6 +71,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "da882e24_31131484",
+        "filename": "src/logging/runtime-call-stats.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 339,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-20T12:46:19Z",
+      "side": 0,
+      "message": "Done",
+      "parentUuid": "8badd83d_86dc2e80",
+      "range": {
+        "startLine": 339,
+        "startChar": 43,
+        "endLine": 339,
+        "endChar": 69
+      },
+      "revId": "61e6ef26d45417909b2f194911ccd968d6471039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "81093a69_c7ca6406",
@@ -60,6 +108,30 @@
       "writtenOn": "2025-02-20T12:00:45Z",
       "side": 0,
       "message": "I guess that decompresion-optimizer.{h,cc} can also go?",
+      "range": {
+        "startLine": 348,
+        "startChar": 43,
+        "endLine": 348,
+        "endChar": 68
+      },
+      "revId": "61e6ef26d45417909b2f194911ccd968d6471039",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ede413b9_c2bd6f98",
+        "filename": "src/logging/runtime-call-stats.h",
+        "patchSetId": 4
+      },
+      "lineNbr": 348,
+      "author": {
+        "id": 1374077
+      },
+      "writtenOn": "2025-02-20T12:46:19Z",
+      "side": 0,
+      "message": "good point. Removed them, but I kept the `decompression-optimizer-unittest.cc` file around (but disabled) so we have it at hand for porting.",
+      "parentUuid": "81093a69_c7ca6406",
       "range": {
         "startLine": 348,
         "startChar": 43,
