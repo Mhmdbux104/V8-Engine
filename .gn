@@ -27,8 +27,14 @@ no_check_targets = [
 default_args = {
   # Disable js dependencies like the closure compiler.
   enable_js_protobuf = false
+
   # Disable rust dependencies.
   enable_rust = false
+
+  # Prefer a slightly faster allocator, even in debug mode.
+  partition_alloc_is_debug = false
+  partition_alloc_dcheck_always_on = false
+  enable_pkeys = false  # Temporary until resolving a partition_alloc issue.
 }
 
 # These are the list of GN files that run exec_script. This whitelist exists
