@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "db6ea9d2_f9fe6dfe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-20T14:02:42Z",
+      "side": 1,
+      "message": "PTAL, since you were looking at the entropy here too.",
+      "revId": "a50614dfdec9b0ddb3ec191f7b46b30a08802dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
