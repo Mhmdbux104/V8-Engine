@@ -22,8 +22,8 @@ FUZZ_EXE = os.path.join(BASE_PATH, 'workdir', 'fuzzer', 'ochang_js_fuzzer')
 INPUT_DIR = os.path.join(BASE_PATH, 'workdir', 'input')
 TEST_CASES = os.path.join(BASE_PATH, 'workdir', 'output')
 
-COUNT = 64
-FUZZ = ('FUZZ_MODE=foozzie APP_NAME=d8 APP_DIR=%s %s -o %%s -n %s -i %s > %%s'
+COUNT = 16
+FUZZ = ('APP_NAME=d8 APP_DIR=%s %s -o %%s -n %s -i %s > %%s'
         % (APP_DIR, FUZZ_EXE, COUNT, INPUT_DIR))
 
 assert(len(sys.argv) > 1)
