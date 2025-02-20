@@ -10,8 +10,8 @@ class C extends Array {};
 for (let i = 0; i < 3; i++) {
 
   function store_global() { global = new C(); };
-  store_global();
   %PrepareFunctionForOptimization(store_global);
+  store_global();
   store_global();
   %OptimizeFunctionOnNextCall(store_global);
   store_global();
@@ -20,8 +20,8 @@ for (let i = 0; i < 3; i++) {
 
   function load_global() { global.p1 = {}; global.p2 = {}; }
   if (i) {
-    load_global();
     %PrepareFunctionForOptimization(load_global);
+    load_global();
     load_global();
     %OptimizeFunctionOnNextCall(load_global);
     load_global();

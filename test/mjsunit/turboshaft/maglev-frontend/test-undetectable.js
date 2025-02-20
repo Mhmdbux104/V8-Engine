@@ -19,6 +19,7 @@ assertOptimized(check_undetectable);
 var undetectable = %GetUndetectable();
 // Should deoptimize because of invalidated NoUndetectableObjects protector.
 assertUnoptimized(check_undetectable);
+%PrepareFunctionForOptimization(check_undetectable);
 assertEquals(17, check_undetectable(undetectable));
 %OptimizeFunctionOnNextCall(check_undetectable);
 assertEquals(17, check_undetectable(%GetUndetectable()));

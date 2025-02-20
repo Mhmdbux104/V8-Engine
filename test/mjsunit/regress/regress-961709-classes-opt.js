@@ -26,8 +26,8 @@ o.__proto__.__proto__ = new Int32Array(3);
 assertUnoptimized(foo);
 
 // Check it still works
-assertEquals(undefined, foo(o, 3));
 %PrepareFunctionForOptimization(foo);
+assertEquals(undefined, foo(o, 3));
 assertEquals(undefined, foo(o, 3));
 %OptimizeFunctionOnNextCall(foo);
 assertEquals(undefined, foo(o, 3));

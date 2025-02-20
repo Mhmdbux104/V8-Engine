@@ -20,7 +20,9 @@ assertFalse(isNeverOptimize());
     var f = function(x) {
       return 2 * x;
     };
-    %PrepareFunctionForOptimization(f);
+    if (i == 0) {
+      %PrepareFunctionForOptimization(f);
+    }
     sum += f(i);
 
     if (i == 1) {
