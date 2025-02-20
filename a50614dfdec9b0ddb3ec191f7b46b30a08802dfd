@@ -16,6 +16,23 @@
       "message": "PTAL, since you were looking at the entropy here too.",
       "revId": "a50614dfdec9b0ddb3ec191f7b46b30a08802dfd",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b79cb206_5cc5fc75",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 3
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1381588
+      },
+      "writtenOn": "2025-02-20T14:28:39Z",
+      "side": 1,
+      "message": "I confirmed that resolution should now be the full 53 bits and it falls within the limits of [0,1). It\u0027s also great that the test case covers all relevant bits now. LGTM, thanks!",
+      "revId": "a50614dfdec9b0ddb3ec191f7b46b30a08802dfd",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
