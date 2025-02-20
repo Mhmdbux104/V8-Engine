@@ -16,6 +16,29 @@
       "message": "PTAL",
       "revId": "73dfa22ba18e0c432d81e791e6670b188d3cd696",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "00b9ea28_e06b15e2",
+        "filename": "src/sandbox/cppheap-pointer-table-inl.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 83,
+      "author": {
+        "id": 1131764
+      },
+      "writtenOn": "2025-02-20T07:54:16Z",
+      "side": 1,
+      "message": "This part of the comment needs updating?",
+      "range": {
+        "startLine": 82,
+        "startChar": 16,
+        "endLine": 83,
+        "endChar": 52
+      },
+      "revId": "73dfa22ba18e0c432d81e791e6670b188d3cd696",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
