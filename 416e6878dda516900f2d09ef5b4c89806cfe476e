@@ -39,6 +39,30 @@
       },
       "revId": "416e6878dda516900f2d09ef5b4c89806cfe476e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "4f6c4994_d2afa8f2",
+        "filename": "BUILD.gn",
+        "patchSetId": 17
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-20T10:57:05Z",
+      "side": 1,
+      "message": "I\u0027ll have to figure this out, node-ci can probably set whatever flags we want it to.",
+      "parentUuid": "36829253_ff99f0eb",
+      "range": {
+        "startLine": 495,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 40
+      },
+      "revId": "416e6878dda516900f2d09ef5b4c89806cfe476e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
