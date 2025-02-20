@@ -158,6 +158,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "ed7899b5_662e7b0b",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-20T20:39:35Z",
+      "side": 1,
+      "message": "No, there is no such magic. We have exactly two null-values, one for Wasm (which supports trap handler based null checks) and one for JS (which supports whatever JS needs from its sentinel oddballs, such as fast to-string and to-number conversions). So almost everything in Wasm-land should use WasmNull, the obvious exception being `externref`.",
+      "parentUuid": "32df750f_37313983",
+      "range": {
+        "startLine": 737,
+        "startChar": 4,
+        "endLine": 738,
+        "endChar": 48
+      },
+      "revId": "1ba6b4e7fe1a4bd140c18c9b72909383e04626e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "6e5da4d7_cee9e096",

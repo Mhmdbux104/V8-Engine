@@ -1,6 +1,23 @@
 {
   "comments": [
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "035472c9_b1fba768",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 25
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-20T20:39:35Z",
+      "side": 1,
+      "message": "still LGTM",
+      "revId": "1dc8dc5c2a77763b7065248a1199dbac3ed4e9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "117f1539_2e0091ad",
@@ -14,6 +31,47 @@
       "writtenOn": "2025-02-20T20:27:13Z",
       "side": 1,
       "message": "Looks like we\u0027re missing the corresponding additions for kContShared and kNoContShared in `is_abstract_shared` and `representation_non_shared` above.\n\nDoes V8 compile with `-Wswitch`? In Binaryen we are able to make similar switches exhaustive, so the compiler errors out when we forget to add things like this. I would be nice if this were possible in V8 as well.",
+      "revId": "1dc8dc5c2a77763b7065248a1199dbac3ed4e9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "7b701897_6aff2b10",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 25
+      },
+      "lineNbr": 345,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-20T20:39:35Z",
+      "side": 1,
+      "message": "Don\u0027t worry about it, all three of these functions are about to go away.\n\nRegarding the more general point: yes, we\u0027d like to move towards having more exhaustive `switch` statements, but that\u0027s not trivial, especially with the current `HeapType` design (where we intentionally cast all indexed types into the `Representation` enum, requiring `default:` cases _everywhere_). I\u0027m working on it 😊",
+      "parentUuid": "117f1539_2e0091ad",
+      "revId": "1dc8dc5c2a77763b7065248a1199dbac3ed4e9ab",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "a1d431b0_11a0b881",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 25
+      },
+      "lineNbr": 390,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-20T20:39:35Z",
+      "side": 1,
+      "message": "This one\u0027s still superfluous.",
+      "range": {
+        "startLine": 390,
+        "startChar": 4,
+        "endLine": 390,
+        "endChar": 37
+      },
       "revId": "1dc8dc5c2a77763b7065248a1199dbac3ed4e9ab",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
