@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f7798ef_5eaf6b50",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 2
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-20T07:41:11Z",
+      "side": 1,
+      "message": "PTAL",
+      "revId": "eede7800315ff2a210842048c5b83779daf259bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a23acff4_82b6caa5",
+        "filename": "lib/builders.star",
+        "patchSetId": 2
+      },
+      "lineNbr": 138,
+      "author": {
+        "id": 1115956
+      },
+      "writtenOn": "2025-02-20T07:41:11Z",
+      "side": 1,
+      "message": "FYI: This is used on most other non-experimental builders, which had this logic already. But those also get beta/stable coverage, which we don\u0027t need for the sandbox tester.\n\nThe logic is: All V8 builders that run V8 tests have a parent builder that compiles.",
+      "range": {
+        "startLine": 137,
+        "startChar": 16,
+        "endLine": 138,
+        "endChar": 53
+      },
+      "revId": "eede7800315ff2a210842048c5b83779daf259bf",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
