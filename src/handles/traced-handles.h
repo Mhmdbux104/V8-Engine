@@ -334,6 +334,8 @@ class V8_EXPORT_PRIVATE TracedHandles final {
   void Copy(const TracedNode& from_node, Address** to);
   void Move(TracedNode& from_node, Address** from, Address** to);
 
+  bool SupportsClearingWeakNonLiveWrappers();
+
   TracedNodeBlock::OverallList blocks_;
   size_t num_blocks_ = 0;
   TracedNodeBlock::UsableList usable_blocks_;
