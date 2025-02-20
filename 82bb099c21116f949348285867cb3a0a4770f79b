@@ -1,0 +1,38 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "19d5a085_5979ad1a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 10
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-20T08:09:46Z",
+      "side": 1,
+      "message": "I am still a bit baffled by the huge effect and unsure if this is doing what we think it does.",
+      "revId": "82bb099c21116f949348285867cb3a0a4770f79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c39ca053_3bc8fbdf",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 1348,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-20T08:09:46Z",
+      "side": 1,
+      "message": "this was probably intended to go behind some tracing flag?",
+      "revId": "82bb099c21116f949348285867cb3a0a4770f79b",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
