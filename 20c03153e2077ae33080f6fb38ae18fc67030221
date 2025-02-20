@@ -33,6 +33,24 @@
       "message": "Should we make this a SLOW_DCHECK(). It\u0027s unlikely to go wrong but would be nice to somehow still maintain checked.",
       "revId": "20c03153e2077ae33080f6fb38ae18fc67030221",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6a563105_4c0dc43f",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1175774
+      },
+      "writtenOn": "2025-02-20T09:02:58Z",
+      "side": 1,
+      "message": "I tried to make this a SLOW_DCHECK and it failed in the linker -- it seems we don\u0027t have any SLOW_DCHECKs in /base, potentially because we might use it before flags are parsed.",
+      "parentUuid": "914cdc48_3f176f41",
+      "revId": "20c03153e2077ae33080f6fb38ae18fc67030221",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
