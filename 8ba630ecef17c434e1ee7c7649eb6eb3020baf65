@@ -16,6 +16,126 @@
       "message": "PTAL",
       "revId": "8ba630ecef17c434e1ee7c7649eb6eb3020baf65",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "b7101a92_cd588a4a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 4
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-20T11:13:23Z",
+      "side": 1,
+      "message": "some comments",
+      "revId": "8ba630ecef17c434e1ee7c7649eb6eb3020baf65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "28691736_c7cab5da",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-20T11:13:23Z",
+      "side": 1,
+      "message": "It might be useful to introduce `isolate-\u003eisolate_group()-\u003ebacking_store_page_allocator()` with respective comment about how it\u0027s different from `IsolateGroup::page_allocator()` and which one should be used when.",
+      "revId": "8ba630ecef17c434e1ee7c7649eb6eb3020baf65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "243f4021_18041c46",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 332,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-20T11:13:23Z",
+      "side": 1,
+      "message": "Same here: `backing_store_page_allocator()`, then we can remove `#ifdef V8_ENABLE_SANDBOX`.",
+      "range": {
+        "startLine": 332,
+        "startChar": 42,
+        "endLine": 332,
+        "endChar": 67
+      },
+      "revId": "8ba630ecef17c434e1ee7c7649eb6eb3020baf65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8b21ca7_8e1c5174",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 333,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-20T11:13:23Z",
+      "side": 1,
+      "message": "I\u0027m afraid this might not always work for multi-sandbox configuration. When isolate is not provided it\u0027s not clear in which sandbox should this memory be allocated and allocation of memory in a wrong sandbox might make it unaddressable from IsolateGroup.\n\nV8 uses nullptr Isolate in `v8::ArrayBuffer::NewResizableBackingStore(..)` which is used by Chrome [1] and it\u0027s not clear whether we can rely on any Isolate to be entered when this function is called.\n\nPlease prepend this code with something like\n```\n#if multicage\n  CHECK_WITH_MSG(\n      isolate || Sandbox::current(), \n      \"One must enter an v8::Isolate before allocating resizable array backing stores\");\n#endif\n```\nin order to make this kind of issues clearly visible.\n\n[1] https://source.chromium.org/chromium/chromium/src/+/main:third_party/blink/renderer/core/typed_arrays/array_buffer/array_buffer_contents.cc;l\u003d167?q\u003dNewResizableBackingStore\u0026ss\u003dchromium",
+      "revId": "8ba630ecef17c434e1ee7c7649eb6eb3020baf65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0c30424_c1465546",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 691,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-20T11:13:23Z",
+      "side": 1,
+      "message": "This constructor shouldn\u0027t need any page allocators because it provides custom deleter. Please pass `nullptr` here.",
+      "range": {
+        "startLine": 691,
+        "startChar": 33,
+        "endLine": 691,
+        "endChar": 62
+      },
+      "revId": "8ba630ecef17c434e1ee7c7649eb6eb3020baf65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1eca1335_918d0928",
+        "filename": "src/objects/backing-store.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 711,
+      "author": {
+        "id": 1183889
+      },
+      "writtenOn": "2025-02-20T11:13:23Z",
+      "side": 1,
+      "message": "Same here, empty backing store destructor shouldn\u0027t access page allocator as it\u0027s not clear which one should be used in this case.",
+      "range": {
+        "startLine": 711,
+        "startChar": 33,
+        "endLine": 711,
+        "endChar": 62
+      },
+      "revId": "8ba630ecef17c434e1ee7c7649eb6eb3020baf65",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
