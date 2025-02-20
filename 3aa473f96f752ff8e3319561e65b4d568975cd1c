@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "d8a4c287_7863d67c",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1345975
+      },
+      "writtenOn": "2025-02-20T14:55:34Z",
+      "side": 1,
+      "message": "PTAL, temporarily skipping this test on Windows to unblock the roll.\nThe original CL fixes a security issue, so I think this is safer than reverting the CL.",
+      "revId": "3aa473f96f752ff8e3319561e65b4d568975cd1c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
