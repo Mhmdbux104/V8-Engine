@@ -1,0 +1,182 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8f3267b5_cbf56f38",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 24
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-20T14:25:37Z",
+      "side": 1,
+      "message": "LGTM with some comments.\n\nGiven the size of this CL (and the size of the rebasing diff: https://chromium-review.googlesource.com/c/v8/v8/+/6158267/10..24) I\u0027d like to see this landed sooner rather than later, even if we then still have to iterate on some of the details.",
+      "revId": "1ba6b4e7fe1a4bd140c18c9b72909383e04626e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "8a09e8ab_ed31f3e7",
+        "filename": "src/wasm/canonical-types.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 278,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-20T14:25:37Z",
+      "side": 1,
+      "message": "Not essential, but it\u0027d be nice to copy the tweak of line 251 here: `+kMaxCanonicalTypes` so that e.g. \"global index 0\" and \"group-relative index 0\" get different hash values.",
+      "range": {
+        "startLine": 278,
+        "startChar": 19,
+        "endLine": 278,
+        "endChar": 58
+      },
+      "revId": "1ba6b4e7fe1a4bd140c18c9b72909383e04626e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "6088a986_a1451ff8",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 662,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-20T14:25:37Z",
+      "side": 1,
+      "message": "Fine for now.\nNit on the method name: UpperCamelCase would be more appropriate, snake_case is only for very cheap accessors and similar.\nI think the right place to put this would be the loop starting in line 746. My upcoming CL will refactor that anyway (because we have more cases where validating certain things needs to happen after all types have been decoded), so please just land this as-is and I\u0027ll clean it up later.",
+      "range": {
+        "startLine": 662,
+        "startChar": 7,
+        "endLine": 662,
+        "endChar": 27
+      },
+      "revId": "1ba6b4e7fe1a4bd140c18c9b72909383e04626e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e9baff73_5665bea9",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 670,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-20T14:25:37Z",
+      "side": 1,
+      "message": "Another non-urgent nit: if you called `errorf()` here instead of at the call site, you could put this information in the error message.",
+      "range": {
+        "startLine": 670,
+        "startChar": 6,
+        "endLine": 670,
+        "endChar": 57
+      },
+      "revId": "1ba6b4e7fe1a4bd140c18c9b72909383e04626e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "fa41bdf6_7de2efdd",
+        "filename": "src/wasm/value-type.h",
+        "patchSetId": 24
+      },
+      "lineNbr": 738,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-20T14:25:37Z",
+      "side": 1,
+      "message": "Why? Unless you have a solid reason to use the JS `null` value, these two lines should just be dropped. And if you do have a solid reason, please document it here.",
+      "range": {
+        "startLine": 737,
+        "startChar": 4,
+        "endLine": 738,
+        "endChar": 48
+      },
+      "revId": "1ba6b4e7fe1a4bd140c18c9b72909383e04626e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "6e5da4d7_cee9e096",
+        "filename": "src/wasm/wasm-subtyping.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 343,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-20T14:25:37Z",
+      "side": 1,
+      "message": "All of this (the next 120 lines) has moved to `canonical-types.cc`, please don\u0027t duplicate it here. Just keep this function as it was.",
+      "range": {
+        "startLine": 343,
+        "startChar": 2,
+        "endLine": 343,
+        "endChar": 77
+      },
+      "revId": "1ba6b4e7fe1a4bd140c18c9b72909383e04626e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "274d3a72_98d8c959",
+        "filename": "test/unittests/wasm/module-decoder-unittest.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 3541,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-20T14:25:37Z",
+      "side": 1,
+      "message": "nit: can you use `// --` here to improve readability with appropriate line breaks? Something like:\n```\n  static const uint8_t cont_sub_group[] \u003d {SECTION(\n      Type,                                         // --\n      ENTRY_COUNT(2),                               // two groups\n      kWasmRecursiveTypeGroupCode, ENTRY_COUNT(4),  // --\n      SIG_ENTRY_i_k,                                // --\n      SIG_ENTRY_k_i,                                // --\n      kWasmSubtypeCode, 0, CONT_ENTRY(0),  // 0 supertypes, non-final\n      CONT_ENTRY(1),                                // --\n      kWasmRecursiveTypeGroupCode, ENTRY_COUNT(1),  // --\n      // supertype count \u003d\u003d 1, supertype index \u003d\u003d 2 (is a cont type)\n      kWasmSubtypeCode, 1, 2, CONT_ENTRY(0))};\n```",
+      "range": {
+        "startLine": 3541,
+        "startChar": 21,
+        "endLine": 3541,
+        "endChar": 53
+      },
+      "revId": "1ba6b4e7fe1a4bd140c18c9b72909383e04626e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "798e6073_2aef959a",
+        "filename": "test/unittests/wasm/subtyping-unittest.cc",
+        "patchSetId": 24
+      },
+      "lineNbr": 380,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-20T14:25:37Z",
+      "side": 1,
+      "message": "You can drop this, and lines 383, 384, 393, 396, 397: we have a loop below (lines 784/785 as of this patch set) that checks for each type that it is the result of being unioned or intersected with itself.",
+      "range": {
+        "startLine": 380,
+        "startChar": 4,
+        "endLine": 380,
+        "endChar": 44
+      },
+      "revId": "1ba6b4e7fe1a4bd140c18c9b72909383e04626e4",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

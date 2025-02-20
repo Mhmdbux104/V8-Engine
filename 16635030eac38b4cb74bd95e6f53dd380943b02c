@@ -342,6 +342,30 @@
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "0996cb29_34429590",
+        "filename": "src/wasm/module-decoder-impl.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 618,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-20T14:25:37Z",
+      "side": 1,
+      "message": "Meta-nit: to use Gerrit\u0027s features as effective communication tools, leave comment threads in \"unresolved\" state when you want your reviewer to take another look at it.",
+      "parentUuid": "400f6a1f_eb58f679",
+      "range": {
+        "startLine": 618,
+        "startChar": 8,
+        "endLine": 618,
+        "endChar": 30
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "bed5231f_4d818ef1",
@@ -592,6 +616,30 @@
       "side": 1,
       "message": "wasmfx is the informal \u0027brand name\u0027 associated with the core stack switching proposal. Otherwise, I would have chosen a different flag name.",
       "parentUuid": "23d107db_d9180d0d",
+      "range": {
+        "startLine": 78,
+        "startChar": 4,
+        "endLine": 78,
+        "endChar": 10
+      },
+      "revId": "16635030eac38b4cb74bd95e6f53dd380943b02c",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "ab51fbd5_0d51be54",
+        "filename": "src/wasm/wasm-feature-flags.h",
+        "patchSetId": 10
+      },
+      "lineNbr": 78,
+      "author": {
+        "id": 1115935
+      },
+      "writtenOn": "2025-02-20T14:25:37Z",
+      "side": 1,
+      "message": "Well, the proposal that had the brand name \"WasmGC\" had the feature name \"gc\" here. But if you like the wasm-wasm duplication of `--experimental-wasm-wasmfx`, fine, I don\u0027t feel strongly about it.",
+      "parentUuid": "00b4ac32_b08b2794",
       "range": {
         "startLine": 78,
         "startChar": 4,
