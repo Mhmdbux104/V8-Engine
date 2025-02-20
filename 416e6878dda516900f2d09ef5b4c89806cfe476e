@@ -1,0 +1,44 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "13d7e1c7_87206321",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 17
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2025-02-20T10:38:30Z",
+      "side": 1,
+      "message": "This is now passing the tests. Thanks @lizeb@chromium.org\n\nWe can wait for `partition_alloc` to be updated, or disable the culprit DCHECK temporarily if we want to merge this sooner.\nWe can still review what we have so far.",
+      "revId": "416e6878dda516900f2d09ef5b4c89806cfe476e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "36829253_ff99f0eb",
+        "filename": "BUILD.gn",
+        "patchSetId": 17
+      },
+      "lineNbr": 499,
+      "author": {
+        "id": 1228344
+      },
+      "writtenOn": "2025-02-20T10:38:30Z",
+      "side": 1,
+      "message": "Dawn has `dawn_standalone`. Unsure what would be the equivalent for `v8`. Do you have any advice? `build_with_v8_embedder` looked promising, but it doesn\u0027t for node.",
+      "range": {
+        "startLine": 495,
+        "startChar": 0,
+        "endLine": 499,
+        "endChar": 40
+      },
+      "revId": "416e6878dda516900f2d09ef5b4c89806cfe476e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}
