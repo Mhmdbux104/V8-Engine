@@ -68,6 +68,24 @@
       "parentUuid": "05e4aa9d_2a2d964a",
       "revId": "b024de2655f541fc3f3aee3b10b6c1e00f290a8e",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "475cd19b_df68f332",
+        "filename": "src/sandbox/isolate-inl.h",
+        "patchSetId": 3
+      },
+      "lineNbr": 89,
+      "author": {
+        "id": 1357035
+      },
+      "writtenOn": "2025-02-20T16:32:44Z",
+      "side": 1,
+      "message": "Makes sense!",
+      "parentUuid": "d36d74a4_d27eda27",
+      "revId": "b024de2655f541fc3f3aee3b10b6c1e00f290a8e",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
