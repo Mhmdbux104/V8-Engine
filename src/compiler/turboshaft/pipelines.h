@@ -106,7 +106,7 @@ class Pipeline {
     PrintTurboshaftGraph(data_, zone, code_tracer, phase_name);
   }
 
-  void TraceSequence(const char* phase_name) {
+  V8_EXPORT_PRIVATE void TraceSequence(const char* phase_name) {
     if (info()->trace_turbo_json()) {
       UnparkedScopeIfNeeded scope(data()->broker());
       AllowHandleDereference allow_deref;
