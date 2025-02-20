@@ -122,6 +122,7 @@ FullObjectSlot TracedHandles::Create(
     young_blocks_.PushFront(block);
     block->SetInYoungList(true);
     DCHECK(block->InYoungList());
+    num_young_blocks_++;
   }
   if (needs_black_allocation) {
     WriteBarrier::MarkingFromTracedHandle(object);

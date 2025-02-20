@@ -121,6 +121,11 @@ void TracedHandles::RefillUsableNodeBlocks() {
 
 void TracedHandles::FreeNode(TracedNode* node, Address zap_value) {
   auto& block = TracedNodeBlock::From(*node);
+  if (disable_block_handling_on_free_) {
+    // The list of blocks and used nodes will be updated separately.
+    block.FreeNode(node, zap_value);
+    return;
+  }
   if (V8_UNLIKELY(block.IsFull())) {
     DCHECK(!usable_blocks_.ContainsSlow(&block));
     usable_blocks_.PushFront(&block);
@@ -132,6 +137,7 @@ void TracedHandles::FreeNode(TracedNode* node, Address zap_value) {
     if (block.InYoungList()) {
       young_blocks_.Remove(&block);
       block.SetInYoungList(false);
+      num_young_blocks_--;
     }
     num_blocks_--;
     empty_blocks_.push_back(&block);
@@ -292,6 +298,7 @@ void TracedHandles::UpdateListOfYoungNodes() {
     } else {
       it = young_blocks_.RemoveAt(it);
       block->SetInYoungList(false);
+      num_young_blocks_--;
     }
   }
 }
@@ -334,6 +341,7 @@ void TracedHandles::ResetDeadNodes(
     if (block->InYoungList()) {
       young_blocks_.Remove(block);
       block->SetInYoungList(false);
+      num_young_blocks_--;
     }
   }
 
@@ -377,14 +385,81 @@ bool TracedHandles::SupportsClearingWeakNonLiveWrappers() {
   return true;
 }
 
-void TracedHandles::ComputeWeaknessForYoungObjects() {
-  if (!SupportsClearingWeakNonLiveWrappers()) {
-    return;
+namespace {
+
+template <typename Derived>
+class ParallelWeakHandlesProcessor {
+ public:
+  class Job : public v8::JobTask {
+   public:
+    explicit Job(Derived& derived) : derived_(derived) {}
+
+    void Run(JobDelegate* delegate) override {
+      auto it = derived_.young_blocks_.begin();
+      size_t current = 0;
+      for (size_t index = derived_.processed_young_blocks_.fetch_add(
+               1, std::memory_order_relaxed);
+           index < derived_.num_young_blocks_; index++) {
+        while (current < index) {
+          it++;
+          current++;
+        }
+        TracedNodeBlock* block = *it;
+        DCHECK(block->InYoungList());
+        if (delegate->IsJoiningThread()) {
+          derived_.template ProcessBlock</*IsMainThread=*/true>(block);
+        } else {
+          derived_.template ProcessBlock</*IsMainThread=*/false>(block);
+        }
+        // TracedNodeBlock is the minimum granularity of processing.
+        if (delegate->ShouldYield()) {
+          return;
+        }
+      }
+    }
+
+    size_t GetMaxConcurrency(size_t worker_count) const override {
+      constexpr size_t kMaxParallelTasks = 8u;
+      const auto blocks_left =
+          derived_.num_young_blocks_ -
+          derived_.processed_young_blocks_.load(std::memory_order_relaxed);
+      return std::min(kMaxParallelTasks, blocks_left);
+    }
+
+   private:
+    Derived& derived_;
+  };
+
+  ParallelWeakHandlesProcessor(TracedNodeBlock::YoungList& young_blocks,
+                               size_t num_young_blocks)
+      : young_blocks_(young_blocks), num_young_blocks_(num_young_blocks) {}
+
+  void Run() {
+    V8::GetCurrentPlatform()
+        ->CreateJob(v8::TaskPriority::kUserBlocking,
+                    std::make_unique<Job>(static_cast<Derived&>(*this)))
+        ->Join();
   }
-  for (auto* block : young_blocks_) {
-    DCHECK(block->InYoungList());
-    for (auto* node : *block) {
-      if (!node->is_in_young_list()) continue;
+
+ private:
+  TracedNodeBlock::YoungList& young_blocks_;
+  const size_t num_young_blocks_;
+  std::atomic<size_t> processed_young_blocks_{0};
+};
+
+class ComputeWeaknessProcessor final
+    : public ParallelWeakHandlesProcessor<ComputeWeaknessProcessor> {
+ public:
+  ComputeWeaknessProcessor(TracedNodeBlock::YoungList& young_blocks,
+                           size_t num_young_blocks)
+      : ParallelWeakHandlesProcessor(young_blocks, num_young_blocks) {}
+
+  template <bool IsMainThread>
+  void ProcessBlock(TracedNodeBlock* block) {
+    for (TracedNode* node : *block) {
+      if (!node->is_in_young_list()) {
+        return;
+      }
       DCHECK(node->is_in_use());
       DCHECK(!node->is_weak());
       if (node->is_droppable() &&
@@ -393,7 +468,81 @@ void TracedHandles::ComputeWeaknessForYoungObjects() {
       }
     }
   }
+};
+
+}  // namespace
+
+void TracedHandles::ComputeWeaknessForYoungObjects() {
+  if (!SupportsClearingWeakNonLiveWrappers()) {
+    return;
+  }
+  ComputeWeaknessProcessor(young_blocks_, num_young_blocks_).Run();
 }
+
+namespace {
+
+class ClearWeaknessProcessor final
+    : public ParallelWeakHandlesProcessor<ClearWeaknessProcessor> {
+ public:
+  ClearWeaknessProcessor(TracedNodeBlock::YoungList& young_blocks,
+                         size_t num_young_blocks, Heap* heap,
+                         RootVisitor* visitor,
+                         WeakSlotCallbackWithHeap should_reset_handle)
+      : ParallelWeakHandlesProcessor(young_blocks, num_young_blocks),
+        heap_(heap),
+        visitor_(visitor),
+        handler_(heap->GetEmbedderRootsHandler()),
+        should_reset_handle_(should_reset_handle) {}
+
+  template <bool IsMainThread>
+  void ProcessBlock(TracedNodeBlock* block) {
+    const auto saved_used_nodes_in_block = block->used();
+    for (TracedNode* node : *block) {
+      if (!node->is_weak()) {
+        return;
+      }
+      DCHECK(node->is_in_use());
+      DCHECK(node->is_in_young_list());
+
+      const bool should_reset = should_reset_handle_(heap_, node->location());
+      if (should_reset) {
+        FullObjectSlot slot = node->location();
+        bool node_cleared = true;
+        if constexpr (IsMainThread) {
+          handler_->ResetRoot(
+              *reinterpret_cast<v8::TracedReference<v8::Value>*>(&slot));
+        } else {
+          node_cleared = handler_->TryResetRoot(
+              *reinterpret_cast<v8::TracedReference<v8::Value>*>(&slot));
+        }
+        if (node_cleared) {
+          // Mark as cleared due to weak semantics.
+          node->set_raw_object(kTracedHandleMinorGCWeakResetZapValue);
+          DCHECK(!node->is_in_use());
+          DCHECK(!node->is_weak());
+        } else {
+          block->SetReprocessing(true);
+        }
+      } else {
+        node->set_weak(false);
+        if (visitor_) {
+          visitor_->VisitRootPointer(Root::kTracedHandles, nullptr,
+                                     node->location());
+        }
+      }
+    }
+    DCHECK_GE(saved_used_nodes_in_block, block->used());
+    block->SetLocallyFreed(saved_used_nodes_in_block - block->used());
+  }
+
+ private:
+  Heap* heap_;
+  RootVisitor* visitor_;
+  EmbedderRootsHandler* handler_;
+  WeakSlotCallbackWithHeap should_reset_handle_;
+};
+
+}  // namespace
 
 void TracedHandles::ProcessWeakYoungObjects(
     RootVisitor* visitor, WeakSlotCallbackWithHeap should_reset_handle) {
@@ -408,7 +557,60 @@ void TracedHandles::ProcessWeakYoungObjects(
     cpp_heap->EnterNoGCScope();
   }
 
-  auto* const handler = heap->GetEmbedderRootsHandler();
+#ifdef DEBUG
+  size_t num_young_blocks = 0;
+  for (auto it = young_blocks_.begin(); it != young_blocks_.end(); it++) {
+    TracedNodeBlock* block = *it;
+    DCHECK(block->InYoungList());
+    DCHECK(!block->NeedsReprocessing());
+    num_young_blocks++;
+  }
+  DCHECK_EQ(num_young_blocks_, num_young_blocks);
+#endif
+
+  disable_block_handling_on_free_ = true;
+  ClearWeaknessProcessor cwp(young_blocks_, num_young_blocks_, heap, visitor,
+                             should_reset_handle);
+  cwp.Run();
+  disable_block_handling_on_free_ = false;
+
+  // Post processing on block level.
+  for (auto it = young_blocks_.begin(); it != young_blocks_.end();) {
+    TracedNodeBlock* block = *it;
+
+    // Avoid iterator invalidation by incrementing iterator here before a block
+    // is possible removed below.
+    it++;
+
+    DCHECK(block->InYoungList());
+    // Freeing a node will not make the block fuller, so IsFull() should mean
+    // that the block was already not usable before freeing.
+    CHECK_IMPLIES(block->IsFull(), !usable_blocks_.Contains(block));
+    if (!block->IsFull() && !block->IsEmpty()) {
+      // A block is usable but may have been full before. Check if we need to
+      // add it to the usable blocks.
+      if (!usable_blocks_.Contains(block)) {
+        usable_blocks_.PushFront(block);
+      }
+    } else if (block->IsEmpty()) {
+      // A non-empty block got empty during freeing.
+      DCHECK(!block->NeedsReprocessing());
+      if (usable_blocks_.Contains(block)) {
+        usable_blocks_.Remove(block);
+      }
+      blocks_.Remove(block);
+      DCHECK(block->InYoungList());
+      young_blocks_.Remove(block);
+      block->SetInYoungList(false);
+      num_young_blocks_--;
+      empty_blocks_.push_back(block);
+      num_blocks_--;
+    }
+
+    used_nodes_ -= block->LocallyFreed();
+    block->SetLocallyFreed(0);
+  }
+
   for (auto it = young_blocks_.begin(); it != young_blocks_.end();) {
     TracedNodeBlock* block = *it;
     DCHECK(block->InYoungList());
@@ -417,31 +619,16 @@ void TracedHandles::ProcessWeakYoungObjects(
     // ResetRoot().
     it++;
 
-    for (auto* node : *block) {
-      if (!node->is_weak()) {
-        continue;
-      }
-      DCHECK(node->is_in_use());
-      DCHECK(node->is_in_young_list());
-
-      const bool should_reset = should_reset_handle(heap, node->location());
-      if (should_reset) {
-        DCHECK(!is_marking_);
-        FullObjectSlot slot = node->location();
-        handler->ResetRoot(
-            *reinterpret_cast<v8::TracedReference<v8::Value>*>(&slot));
-        // Mark as cleared due to weak semantics.
-        node->set_raw_object(kTracedHandleMinorGCWeakResetZapValue);
-        DCHECK(!node->is_in_use());
-        DCHECK(!node->is_weak());
-      } else {
-        node->set_weak(false);
-        if (visitor) {
-          visitor->VisitRootPointer(Root::kTracedHandles, nullptr,
-                                    node->location());
-        }
-      }
+    if (!block->NeedsReprocessing()) {
+      continue;
     }
+    block->SetReprocessing(false);
+    cwp.template ProcessBlock</*IsMainThread=*/true>(block);
+    DCHECK(!block->NeedsReprocessing());
+    // The nodes are fully freed and accounted but still reported as locally
+    // freed as we reuse the processor.
+    DCHECK_GT(block->LocallyFreed(), 0);
+    block->SetLocallyFreed(0);
   }
 
   if (auto* cpp_heap = CppHeap::From(isolate_->heap()->cpp_heap())) {
