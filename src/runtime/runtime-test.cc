@@ -397,6 +397,7 @@ Tagged<Object> OptimizeFunctionOnNextCall(RuntimeArguments& args,
   TraceManualRecompile(*function, target_kind, concurrency_mode);
   JSFunction::EnsureFeedbackVector(isolate, function, &is_compiled_scope);
   if (function->GetActiveTier(isolate) != target_kind) {
+    function->SetTieringInProgress(false);
     function->RequestOptimization(isolate, target_kind, concurrency_mode);
   }
 
@@ -627,12 +628,15 @@ RUNTIME_FUNCTION(Runtime_PrepareFunctionForOptimization) {
 
   if (IsAsmWasmFunction(isolate, *function)) return CrashUnlessFuzzing(isolate);
 
+  // Reset any pending tiering requests to avoid getting optimized early.
+  function->ResetTieringRequests();
+  // Mark the function as already being tiered up to avoid additional requests.
+  function->SetTieringInProgress(true);
+
   // Hold onto the bytecode array between marking and optimization to ensure
   // it's not flushed.
-  if (v8_flags.testing_d8_test_runner || v8_flags.allow_natives_syntax) {
-    ManualOptimizationTable::MarkFunctionForManualOptimization(
-        isolate, function, &is_compiled_scope);
-  }
+  ManualOptimizationTable::MarkFunctionForManualOptimization(
+      isolate, function, &is_compiled_scope);
 
   return ReadOnlyRoots(isolate).undefined_value();
 }

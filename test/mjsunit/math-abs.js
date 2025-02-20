@@ -103,10 +103,10 @@ function foo(x) {
   return Math.abs(x);
 }
 // Get some smi type feedback.
-for(var i = 0; i < 1000; i++) {
+%PrepareFunctionForOptimization(foo);
+for(var i = 0; i < 10; i++) {
   foo(-i);
 }
-%PrepareFunctionForOptimization(foo);
 assertEquals(42, foo(-42));
 %OptimizeFunctionOnNextCall(foo)
 assertEquals(42, foo(-42));

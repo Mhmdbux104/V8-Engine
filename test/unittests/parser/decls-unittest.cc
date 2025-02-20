@@ -931,7 +931,7 @@ TEST_F(DeclsTest, CrossScriptStoreICs) {
                   Number::New(isolate(), 20));
     context.Check(
         "'use strict';"
-        "let x = 5;"
+        "let x = 5; %PrepareFunctionForOptimization(f);"
         "f(8); x",
         EXPECT_RESULT, Number::New(isolate(), 8));
     context.Check("global.x", EXPECT_RESULT, Number::New(isolate(), 20));

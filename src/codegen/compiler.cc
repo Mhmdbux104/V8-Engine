@@ -4485,12 +4485,12 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
   DirectHandle<JSFunction> function = job->function();
   BytecodeOffset osr_offset = job->osr_offset();
 
-  if (function->ActiveTierIsTurbofan(isolate) && !job->is_osr()) {
-    function->SetTieringInProgress(false, osr_offset);
-    CompilerTracer::TraceAbortedMaglevCompile(
-        isolate, function, BailoutReason::kHigherTierAvailable);
-    return;
-  }
+  // If this check fails you might have written a test that manually mucks with
+  // optimization, and failed to ensure no implicit compilation jobs were
+  // started after deoptimization. You can block implicit reoptimization by
+  // calling %PrepareFunctionOnNextCall.
+  CHECK_IMPLIES(function->ActiveTierIsTurbofan(isolate), job->is_osr());
+
   // Discard code compiled for a discarded native context without finalization.
   if (function->native_context()->global_object()->IsDetached()) {
     CompilerTracer::TraceAbortedMaglevCompile(

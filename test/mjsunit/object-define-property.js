@@ -1067,8 +1067,11 @@ testGetterOnProto(111, obj3);
 testGetterOnProto(111, obj3);
 testGetterOnProto(111, obj3);
 
+assertTrue(isOptimized(testGetterOnProto));
 Object.defineProperty(obj1, "quebec", { get: anotherGetter });
+assertFalse(isOptimized(testGetterOnProto));
 
+%PrepareFunctionForOptimization(testGetterOnProto);
 testGetterOnProto(222, obj3);
 testGetterOnProto(222, obj3);
 %PrepareFunctionForOptimization(testGetterOnProto);
@@ -1099,8 +1102,11 @@ testSetterOnProto(445, obj3);
 testSetterOnProto(445, obj3);
 testSetterOnProto(445, obj3);
 
+assertTrue(isOptimized(testSetterOnProto));
 Object.defineProperty(obj1, "romeo", { set: anotherSetter });
+assertFalse(isOptimized(testSetterOnProto));
 
+%PrepareFunctionForOptimization(testSetterOnProto);
 testSetterOnProto(446, obj3);
 testSetterOnProto(446, obj3);
 %PrepareFunctionForOptimization(testSetterOnProto);
