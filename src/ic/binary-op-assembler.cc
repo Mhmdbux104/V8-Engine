@@ -106,8 +106,10 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
       {
         var_fadd_lhs = SmiToFloat64(lhs_smi);
         var_fadd_rhs = SmiToFloat64(rhs_smi);
-        var_type_feedback =
-            SmiConstant(BinaryOperationFeedback::kAdditiveSafeInteger);
+        var_type_feedback = SelectSmiConstant(
+            IsAdditiveSafeIntegerFeedback(var_fadd_rhs.value()),
+            BinaryOperationFeedback::kAdditiveSafeInteger,
+            BinaryOperationFeedback::kNumber);
         Goto(&do_fadd);
       }
     }
@@ -148,7 +150,7 @@ TNode<Object> BinaryOpAssembler::Generate_AddWithFeedback(
       var_fadd_lhs = LoadHeapNumberValue(lhs_heap_object);
       var_fadd_rhs = SmiToFloat64(CAST(rhs));
       var_type_feedback =
-          SelectSmiConstant(IsAdditiveSafeIntegerFeedback(var_fadd_lhs.value()),
+          SelectSmiConstant(IsAdditiveSafeIntegerFeedbackEnabled(),
                             BinaryOperationFeedback::kAdditiveSafeInteger,
                             BinaryOperationFeedback::kNumber);
       Goto(&do_fadd);
