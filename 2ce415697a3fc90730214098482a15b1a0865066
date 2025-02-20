@@ -83,6 +83,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "42a02eeb_2eb9351d",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 9372,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-20T10:04:18Z",
+      "side": 1,
+      "message": "Right, so I considered it (cf some left overs in patchset 1), but `FindOrderedHashEntry` on its own does basically nothing. The one that\u0027s really giving the performance boost is `FindOrderedHashMapEntryForInt32Key`, which needs to be lowered without builtin call, and this lowering is a bit too large for Maglev I think, no?",
+      "parentUuid": "50a7652b_8986caa8",
+      "range": {
+        "startLine": 9369,
+        "startChar": 0,
+        "endLine": 9372,
+        "endChar": 18
+      },
+      "revId": "2ce415697a3fc90730214098482a15b1a0865066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "cffd205c_92a85a8f",
         "filename": "src/maglev/maglev-graph-builder.cc",
         "patchSetId": 4
@@ -117,6 +141,30 @@
       "writtenOn": "2025-02-20T09:57:17Z",
       "side": 1,
       "message": "Just for curiosity, why do we disable this for turbolev?",
+      "range": {
+        "startLine": 12856,
+        "startChar": 30,
+        "endLine": 12856,
+        "endChar": 41
+      },
+      "revId": "2ce415697a3fc90730214098482a15b1a0865066",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "aa15bce5_6566abad",
+        "filename": "src/maglev/maglev-graph-builder.cc",
+        "patchSetId": 4
+      },
+      "lineNbr": 12856,
+      "author": {
+        "id": 1535927
+      },
+      "writtenOn": "2025-02-20T10:04:18Z",
+      "side": 1,
+      "message": "Because 1) allocation folding makes the graph harder to analyze: fresh objects for instance (which need to be tracked by Load Elimination, Store Store Elimination and Late Escape Analysis) then can be either `AllocateOp` or `WordPtrAdd(AllocateOp, ...)`, etc. and 2) Turboshaft has a \"memory optimization\" phases that does allocation folding (and better that what Maglev does, in particular around loops and branches).",
+      "parentUuid": "11def76c_6d73bf14",
       "range": {
         "startLine": 12856,
         "startChar": 30,
