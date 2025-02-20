@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "c5449d62_31ad1845",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 12
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-20T12:31:40Z",
+      "side": 1,
+      "message": "lgtm, checked some traces locally. I have to eat my own words. It looks to me as really the speedups come from the reduced interrups and we don\u0027t e.g., compile different things...",
+      "revId": "2338cad9a7c26a1b1f56f04d1f1013662d2e6dc9",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    }
+  ]
+}

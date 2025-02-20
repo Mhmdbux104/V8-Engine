@@ -52,6 +52,24 @@
       "parentUuid": "35d5ae57_33ebcc87",
       "revId": "c60431961f494612388c40cba625a517a4b290ce",
       "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "f1d18e8b_db5f2d0b",
+        "filename": "src/codegen/compiler.cc",
+        "patchSetId": 10
+      },
+      "lineNbr": 4483,
+      "author": {
+        "id": 1559107
+      },
+      "writtenOn": "2025-02-20T12:31:40Z",
+      "side": 0,
+      "message": "sg. indeed it would probably be best if that is a dcheck that we never end up there.",
+      "parentUuid": "afb0882e_d2eba97e",
+      "revId": "c60431961f494612388c40cba625a517a4b290ce",
+      "serverId": "3ce6091f-6c88-37e8-8c75-72f92ae8dfba"
     }
   ]
 }
