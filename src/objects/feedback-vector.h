@@ -253,9 +253,11 @@ class FeedbackVector
   using TorqueGeneratedFeedbackVector::set_invocation_count_before_stable;
   DECL_RELAXED_UINT8_ACCESSORS(invocation_count_before_stable)
 
-  // In case a function deoptimizes we set invocation_count_before_stable to
-  // this sentinel.
-  static constexpr uint8_t kInvocationCountBeforeStableDeoptSentinel = 0xff;
+  using TorqueGeneratedFeedbackVector::deoptimization_count;
+  using TorqueGeneratedFeedbackVector::set_deoptimization_count;
+  DECL_RELAXED_UINT8_ACCESSORS(deoptimization_count)
+  inline void clear_deoptimization_count();
+  inline void increment_deoptimization_count(RelaxedStoreTag tag);
 
   // The [osr_urgency] controls when OSR is attempted, and is incremented as
   // the function becomes hotter. When the current loop depth is less than the
@@ -328,7 +330,6 @@ class FeedbackVector
   // free (such as hoisting checks out of loops).
   // TODO(olivf): Have a more granular (e.g., per loop) mechanism.
   inline bool was_once_deoptimized() const;
-  inline void set_was_once_deoptimized();
 
   void reset_flags();
 

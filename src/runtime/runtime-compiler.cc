@@ -233,6 +233,7 @@ RUNTIME_FUNCTION(Runtime_MarkLazyDeoptimized) {
   HandleScope scope(isolate);
   DCHECK_EQ(2, args.length());
   DirectHandle<JSFunction> function = args.at<JSFunction>(0);
+  function->feedback_vector()->increment_deoptimization_count(kRelaxedStore);
   bool reoptimize = (*args.at<Smi>(1)).value();
 
   IsCompiledScope is_compiled_scope(function->shared(), isolate);

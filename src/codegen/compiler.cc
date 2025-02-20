@@ -1109,6 +1109,9 @@ bool CompileTurbofan_NotConcurrent(Isolate* isolate,
   }
 
   if (job->FinalizeJob(isolate) != CompilationJob::SUCCEEDED) {
+    compilation_info->closure()
+        ->feedback_vector()
+        ->increment_deoptimization_count(kRelaxedStore);
     CompilerTracer::TraceAbortedJob(isolate, compilation_info,
                                     job->prepare_in_ms(), job->execute_in_ms(),
                                     job->finalize_in_ms());
@@ -4530,12 +4533,14 @@ void Compiler::FinalizeMaglevCompilationJob(maglev::MaglevCompilationJob* job,
             CachedTieringDecision::kEarlySparkplug) {
       shared->set_cached_tiering_decision(CachedTieringDecision::kEarlyMaglev);
     }
+    function->feedback_vector()->clear_deoptimization_count();
     CompilerTracer::TraceFinishMaglevCompile(
         isolate, function, job->is_osr(), job->prepare_in_ms(),
         job->execute_in_ms(), job->finalize_in_ms());
   } else {
     CompilerTracer::TraceAbortedMaglevCompile(isolate, function,
                                               job->bailout_reason_);
+    function->feedback_vector()->increment_deoptimization_count(kRelaxedStore);
   }
   function->SetTieringInProgress(false, osr_offset);
 #endif

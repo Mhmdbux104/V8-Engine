@@ -950,6 +950,8 @@ DEFINE_BOOL_READONLY(string_slices, true, "use string slices")
 DEFINE_INT(invocation_count_for_feedback_allocation, 8,
            "invocation count required for allocating feedback vectors")
 
+DEFINE_FLOAT(back_off_on_deopts, 1.1, "")
+
 // Tiering: Maglev.
 #if defined(ANDROID)
 DEFINE_INT(invocation_count_for_maglev, 1000,

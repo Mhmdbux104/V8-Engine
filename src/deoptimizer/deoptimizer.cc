@@ -1710,7 +1710,7 @@ void Deoptimizer::DoComputeOutputFrames() {
     function_->SetTieringInProgress(false);
     function_->SetInterruptBudget(isolate_, BudgetModification::kReset,
                                   CodeKind::INTERPRETED_FUNCTION);
-    function_->feedback_vector()->set_was_once_deoptimized();
+    function_->feedback_vector()->increment_deoptimization_count(kRelaxedStore);
   }
 
   // Print some helpful diagnostic information.

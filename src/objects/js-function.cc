@@ -347,6 +347,11 @@ void JSFunction::SetInterruptBudget(
     case BudgetModification::kReset:
       break;
   }
+  if (v8_flags.back_off_on_deopts > 1.0 &&
+      feedback_vector()->deoptimization_count() > 1) {
+    new_budget *=
+        feedback_vector()->deoptimization_count() * v8_flags.back_off_on_deopts;
+  }
   raw_feedback_cell()->set_interrupt_budget(new_budget);
 }
 

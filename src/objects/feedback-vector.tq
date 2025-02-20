@@ -4,7 +4,7 @@
 
 type TieringState extends uint16 constexpr 'TieringState';
 
-bitfield struct FeedbackVectorFlags extends uint16 {
+bitfield struct FeedbackVectorFlags extends uint8 {
   @if(V8_ENABLE_LEAPTIERING) tiering_in_progress: bool: 1 bit;
   @ifnot(V8_ENABLE_LEAPTIERING) tiering_state: TieringState: 3 bit;
   // Set for non-executed functions with --log-function-events in order to
@@ -18,9 +18,7 @@ bitfield struct FeedbackVectorFlags extends uint16 {
   osr_tiering_in_progress: bool: 1 bit;
   interrupt_budget_reset_by_ic_change: bool: 1 bit;
   @if(V8_ENABLE_LEAPTIERING) all_your_bits_are_belong_to_jgruber:
-      uint32: 13 bit;
-  @ifnot(V8_ENABLE_LEAPTIERING) all_your_bits_are_belong_to_jgruber:
-      uint32: 8 bit;
+      uint32: 5 bit;
 }
 
 bitfield struct OsrState extends uint8 {
@@ -50,6 +48,7 @@ extern class FeedbackVector extends HeapObject {
   invocation_count_before_stable: uint8;
   osr_state: OsrState;
   flags: FeedbackVectorFlags;
+  deoptimization_count: uint8;
   shared_function_info: SharedFunctionInfo;
   closure_feedback_cell_array: ClosureFeedbackCellArray;
   parent_feedback_cell: FeedbackCell;

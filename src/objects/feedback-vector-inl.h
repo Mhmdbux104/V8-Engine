@@ -144,6 +144,21 @@ void FeedbackVector::clear_invocation_count(RelaxedStoreTag tag) {
 RELAXED_UINT8_ACCESSORS(FeedbackVector, invocation_count_before_stable,
                         kInvocationCountBeforeStableOffset)
 
+RELAXED_UINT8_ACCESSORS(FeedbackVector, deoptimization_count,
+                        kDeoptimizationCountOffset)
+
+void FeedbackVector::clear_deoptimization_count() {
+  set_deoptimization_count(0);
+}
+
+void FeedbackVector::increment_deoptimization_count(RelaxedStoreTag tag) {
+  uint8_t count = deoptimization_count(kRelaxedLoad);
+  if (count < 0xff) {
+    count++;
+    set_deoptimization_count(count, tag);
+  }
+}
+
 int FeedbackVector::osr_urgency() const {
   return OsrUrgencyBits::decode(osr_state());
 }
@@ -194,13 +209,7 @@ void FeedbackVector::set_interrupt_budget_reset_by_ic_change(bool value) {
 }
 
 bool FeedbackVector::was_once_deoptimized() const {
-  return invocation_count_before_stable(kRelaxedLoad) ==
-         kInvocationCountBeforeStableDeoptSentinel;
-}
-
-void FeedbackVector::set_was_once_deoptimized() {
-  set_invocation_count_before_stable(kInvocationCountBeforeStableDeoptSentinel,
-                                     kRelaxedStore);
+  return deoptimization_count(kRelaxedLoad) > 0;
 }
 
 #ifdef V8_ENABLE_LEAPTIERING

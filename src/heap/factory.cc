@@ -467,6 +467,7 @@ Handle<FeedbackVector> Factory::NewFeedbackVector(
   vector->set_invocation_count_before_stable(0);
   vector->reset_osr_state();
   vector->reset_flags();
+  vector->clear_deoptimization_count();
 #ifndef V8_ENABLE_LEAPTIERING
   vector->set_maybe_optimized_code(ClearedValue(isolate()));
   vector->set_log_next_execution(v8_flags.log_function_events);
